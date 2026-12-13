@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Details about the HTTP endpoints offered by the Remote Control API.
+
 This page describes the HTTP endpoints offered by the Remote Control API, and details the format of the message body you need to include when you call each endpoint.
 
 ## GET remote/info
@@ -41,16 +43,18 @@ Send the request with an empty request body. A successful request returns a 200 
 
 Use this endpoint to call a function exposed by a specified `UObject` that is currently in memory in the Editor: typically an Actor in the current Level or an Asset in your Project.
 
-You can call any function that is callable from Blueprint. This includes any function defined in C++ with the `BlueprintCallable` specifier, or any function that is defined and implemented entirely in Blueprint.
+> [!TIP]
+>
+> You can call any function that is callable from Blueprint. This includes any function defined in C++ with the `BlueprintCallable` specifier, or any function that is defined and implemented entirely in Blueprint.
 
 When you call this endpoint, you must pass a JSON payload with the following properties:
 
 | Property | Description |
 | --- | --- |
-| `objectPath` | The path that uniquely identifies the `UObject` you want to interact with. For more information on finding this path, see [About UObject Paths](https://dev.epicgames.com/documentation/unreal-engine/remote-control-api-http-reference-for-unreal-engine?application_version=5.8#aboutuobjectpaths) below. |
+| `objectPath` | The path that uniquely identifies the `UObject` you want to interact with. For more information on finding this path, see [About UObject Paths](remote-control-api-http-reference-for-unreal-engine.md#aboutuobjectpaths) below. |
 | `functionName` | The name of the function you want to call from the specified `UObject`. If your function is defined in C++, its original name may not match the display name shown in Blueprint. In this case, use the function name defined in C++. |
 | `parameters` | An object that defines the parameters you want to pass to the function.   * The name of each property in this object should be the name of a parameter accepted by the function you call.  ``` 	If your function is defined in C++, the original parameter name may not match the value you see in the Blueprint Editor. In this case, use the paramter name defined in C++. For example, in the code below, the second parameter needs to be specified as `bSweep` to match its C++ definition, although it is exposed in the equivalent Blueprint node as **Sweep**. ```  * The value of the property may be any simple value such as a number or a Boolean value. Or, if the function requires you to pass an object, you can provide a JSON object that encapsulates the properties of that object. The Remote Control system will use the values you provide to attempt to create a new object of the necessary type. For example, in the code below, the `NewLocation` is automatically used to create a new Vector.   You don't have to include a property in this object for every parameter the function accepts. For any parameter that you omit, the Web Remote Control system will construct a default object of the appropriate type. |
-| `generateTransaction` | Defines whether or not the Editor should record this function call in the Project's transaction history. Setting this property to `true` has the following effects:   * Any changes made by the function will be undoable. The Editor records an entry in the Project's **Undo History** panel for this function call. A user working in the Unreal Editor can then roll back the effect of the change. This entry is always under the name **Remote Call Transaction Wrap**, regardless of the function you call: Remote transactions listed in the Undo History * If you're in a [Multi-User Editing](https://dev.epicgames.com/documentation/unreal-engine/multi-user-editing-in-unreal-engine?application_version=5.8) session, the change will be replicated to other connected users. |
+| `generateTransaction` | Defines whether or not the Editor should record this function call in the Project's transaction history. Setting this property to `true` has the following effects:   * Any changes made by the function will be undoable. The Editor records an entry in the Project's **Undo History** panel for this function call. A user working in the Unreal Editor can then roll back the effect of the change. This entry is always under the name **Remote Call Transaction Wrap**, regardless of the function you call: Remote transactions listed in the Undo History * If you're in a [Multi-User Editing](multi-user-editing-in-unreal-engine.md) session, the change will be replicated to other connected users. |
 
 The call returns a JSON payload that contains the return value of the function called, along with any other output parameters specified in the function's definition.
 
@@ -98,15 +102,19 @@ A successful request gives a `200` status with the following response body:
 	}
 ```
 
-In this case, the `SweepHitResult` is included in the return value because the original definition of the `SetActorLocation()` function in the `Engine/Source/Runtime/Engine/Classes/GameFramework/Actor.h` file defines it as an output parameter: that is, a non-const reference to a data value that is produced by the function call.
+> [!TIP]
+>
+> In this case, the `SweepHitResult` is included in the return value because the original definition of the `SetActorLocation()` function in the `Engine/Source/Runtime/Engine/Classes/GameFramework/Actor.h` file defines it as an output parameter: that is, a non-const reference to a data value that is produced by the function call.
 
 ## PUT remote/object/property
 
 Use this endpoint to access property values exposed by a specified UObject currently in memory in the Editor: typically an Actor or an Asset.
 
-If the UObject you are accessing is an instance of a C++ class, this includes any class members defined in C++ as properties that are accessible to Blueprint, subject to the restrictions below.
-
-If the UObject you are accessing is an instance of a Blueprint class, this includes any Blueprint variables owned by that class, subject to the restrictions below.
+> [!TIP]
+>
+> If the UObject you are accessing is an instance of a C++ class, this includes any class members defined in C++ as properties that are accessible to Blueprint, subject to the restrictions below.
+>
+> If the UObject you are accessing is an instance of a Blueprint class, this includes any Blueprint variables owned by that class, subject to the restrictions below.
 
 This endpoint can only access properties that meet certain criteria:
 
@@ -125,9 +133,9 @@ When you call this endpoint, you must pass a JSON payload with the following pro
 
 | Property | Description |
 | --- | --- |
-| `objectPath` | The path that uniquely identifies the `UObject` you want to interact with. For more information on finding this path, see [About UObject Paths](https://dev.epicgames.com/documentation/unreal-engine/remote-control-api-http-reference-for-unreal-engine?application_version=5.8#aboutuobjectpaths) below. |
+| `objectPath` | The path that uniquely identifies the `UObject` you want to interact with. For more information on finding this path, see [About UObject Paths](remote-control-api-http-reference-for-unreal-engine.md#aboutuobjectpaths) below. |
 | `propertyName` | The name of the property you want to read or modify. If you omit this property in a call with `READ_ACCESS`, the response will list all readable properties available on the specified `UObject`. |
-| `access` | Defines the kind of access request you are making for the property. This can be any of the following values:   * `READ_ACCESS` specifies that you are making a request for the current value of a property, or for all properties on the specified `UObject`. * `WRITE_ACCESS` specifies that you want to set a new value for one or more properties, which you define in the `propertyValue` object. * `WRITE_TRANSACTION_ACCESS` is the same as `WRITE_ACCESS`, but records the property value change in the Project's transaction history. This is similar to the `generateTransaction` property of the `remote/object/call` endpoint. It has the following effects:   + The Editor handles the property modification exactly as if it had been done in the **Details** panel of the Unreal Editor. This may invoke additional code inside the Editor to handle pre-change and post-change events linked to that property.   + If you're in a [Multi-User Editing](https://dev.epicgames.com/documentation/unreal-engine/multi-user-editing-in-unreal-engine?application_version=5.8) session, the change will be replicated to other connected users.   + This option makes the change undoable. If you set this property to `true`, the Editor records an entry in the Project's **Undo History** panel for this property change. A user working in the Unreal Editor can then roll back the effect of the change. This entry is always under the name **Remote Set Object Property**: Remote Set Object Property |
+| `access` | Defines the kind of access request you are making for the property. This can be any of the following values:   * `READ_ACCESS` specifies that you are making a request for the current value of a property, or for all properties on the specified `UObject`. * `WRITE_ACCESS` specifies that you want to set a new value for one or more properties, which you define in the `propertyValue` object. * `WRITE_TRANSACTION_ACCESS` is the same as `WRITE_ACCESS`, but records the property value change in the Project's transaction history. This is similar to the `generateTransaction` property of the `remote/object/call` endpoint. It has the following effects:   + The Editor handles the property modification exactly as if it had been done in the **Details** panel of the Unreal Editor. This may invoke additional code inside the Editor to handle pre-change and post-change events linked to that property.   + If you're in a [Multi-User Editing](multi-user-editing-in-unreal-engine.md) session, the change will be replicated to other connected users.   + This option makes the change undoable. If you set this property to `true`, the Editor records an entry in the Project's **Undo History** panel for this property change. A user working in the Unreal Editor can then roll back the effect of the change. This entry is always under the name **Remote Set Object Property**: Remote Set Object Property |
 | `propertyValue` | When you make a request with `WRITE_ACCESS` or `WRITE_TRANSACTION_ACCESS`, you use this object to specify the properties you want to modify, and the new value you want to set for each of those properties.  This must be a JSON object in which the name of each field matches the name of a writeable property on the specified `UObject`, and the value of each field is the new value that you want to set for that property. |
 
 The call returns a JSON payload that contains the information you requested, or the result of your write request.
@@ -460,12 +468,14 @@ A successful request returns the following response body with an array of respon
 
 ## PUT remote/object/event
 
-This route is experimental. Enable it by adding the following console variable to your project's **DefaultEngine.ini** file.
-
-```
-	[Console Variables]
-	WebControl.EnableExperimentalRoutes = 1
-```
+> [!WARNING]
+>
+> This route is experimental. Enable it by adding the following console variable to your project's **DefaultEngine.ini** file.
+>
+> ```
+> 	[Console Variables]
+> 	WebControl.EnableExperimentalRoutes = 1
+> ```
 
 Use this endpoint to receive the object's next event, such as receiving an update when an object's property changes. The route will not return until the event has occurred.
 
@@ -504,7 +514,9 @@ In general, these object paths follow the format:
 	/path/PackageName.ObjectName:SubObjectName.SubObject
 ```
 
-Programmers who work with the Engine in C++ may recognize this format as the same one accepted by functions like `FindObject()` and `StaticFindObject()`.
+> [!TIP]
+>
+> Programmers who work with the Engine in C++ may recognize this format as the same one accepted by functions like `FindObject()` and `StaticFindObject()`.
 
 For example, to deconstruct an Actor path shown in the request examples above:
 
@@ -573,19 +585,21 @@ The `ReturnValue` field in the response body gives you an array of paths for all
 	}
 ```
 
-For details on installing the **Editor Scripting Utilities** Plugin, see [Scripting and Automating the Editor](https://dev.epicgames.com/documentation/unreal-engine/scripting-and-automating-the-unreal-editor?application_version=5.8).
+> [!NOTE]
+>
+> For details on installing the **Editor Scripting Utilities** Plugin, see [Scripting and Automating the Editor](scripting-and-automating-the-unreal-editor.md).
 
-
-
-During [Play in Editor (PIE)](https://dev.epicgames.com/documentation/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.8) mode, **UEDPIE\_X\_** is added as a prefix to the Map's name, where **X** is the PIE instance ID. Using the first returned value above as an example, the object path during PIE would be:
-
-```
-	"objectPath" : "/Game/ThirdPersonBP/Maps/UEDPIE_0_ThirdPersonExampleMap.ThirdPersonExampleMap:PersistentLevel.LightmassImportanceVolume_0"
-```
+> [!TIP]
+>
+> During [Play in Editor (PIE)](playing-and-simulating-in-unreal-engine.md) mode, **UEDPIE\_X\_** is added as a prefix to the Map's name, where **X** is the PIE instance ID. Using the first returned value above as an example, the object path during PIE would be:
+>
+> ```
+> 	"objectPath" : "/Game/ThirdPersonBP/Maps/UEDPIE_0_ThirdPersonExampleMap.ThirdPersonExampleMap:PersistentLevel.LightmassImportanceVolume_0"
+> ```
 
 ### Paths for Blueprint Function Libraries
 
-To remotely call custom [Blueprint Function Libraries](https://dev.epicgames.com/documentation/unreal-engine/blueprint-function-libraries-in-unreal-engine?application_version=5.8) with static methods, the object path must point to the [Class Default Object (CDO)](https://dev.epicgames.com/documentation/unreal-engine/objects-in-unreal-engine?application_version=5.8), which is the one object that a UCLASS maintains. The following sections explain how to build the object path for C++ and Python objects.
+To remotely call custom [Blueprint Function Libraries](blueprint-function-libraries-in-unreal-engine.md) with static methods, the object path must point to the [Class Default Object (CDO)](objects-in-unreal-engine.md), which is the one object that a UCLASS maintains. The following sections explain how to build the object path for C++ and Python objects.
 
 #### C++
 

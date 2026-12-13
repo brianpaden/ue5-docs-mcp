@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Details what Datasmith features work on which different platforms.
+
 This page describes which features of Datasmith work on which different platforms when you download Unreal Engine through the Epic Games Launcher, and when you build the engine yourself from its source code distribution.
 
 ## Supported File Formats by Platform
@@ -38,43 +40,11 @@ When you rebuild Unreal Engine yourself from its source code distribution, the D
 | **MDL** | ![Unsupported](https://dev.epicgames.com/community/api/documentation/image/bfd9edf6-ebd1-4213-9ca9-ae95c0d4c803) |
 | **Deltagen and VRED** | ![Supported](https://dev.epicgames.com/community/api/documentation/image/5f1bdc85-b479-41dc-a9ce-3f87ac26d328) |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You may be able to compile Unreal Engine with some of the unsupported features listed above if you download and install the required software development kits from third parties.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You may be able to compile Unreal Engine with some of the unsupported features listed above if you download and install the required software development kits from third parties.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Support for gITF is now native to UE.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Support for gITF is now native to UE.
 
 ## Datasmith Export Plugins
 
@@ -90,42 +60,10 @@ The pre-built versions of the Datasmith Exporter Plugins on the [Datasmith expor
 | **Archicad** | ![Supported](https://dev.epicgames.com/community/api/documentation/image/198304f5-4f03-42a6-bfee-72a9709f0928) | ![Supported](https://dev.epicgames.com/community/api/documentation/image/9a595b43-a914-4dbc-b572-e863ee253bce) |
 | **Solidworks** | ![Supported](https://dev.epicgames.com/community/api/documentation/image/d4b6bc95-c428-442d-965a-3177a6bd73ea) | n/a \* |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "* Not available on macOS.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> \* Not available on macOS.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "** As of Unreal Engine 5.3, Autodesk now manages newer versions of the Revit exporter plugin and is shipped directly in Revit 2024+. UE still supports this plugin and you can get older versions of the plugin from the download page.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> \*\* As of Unreal Engine 5.3, Autodesk now manages newer versions of the Revit exporter plugin and is shipped directly in Revit 2024+. UE still supports this plugin and you can get older versions of the plugin from the download page.
 
 When you rebuild Unreal Engine yourself from its source code distribution, you can rebuild the Datasmith Exporter Plugins for Windows. However, you need to download and install the SDK for your source application from [Trimble](https://extensions.sketchup.com/en/developer_center/sketchup_sdk) or [Autodesk](https://www.autodesk.com/developer-network/overview).

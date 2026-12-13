@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use the DMX Patch Tool to quickly apply DMX Libraries and Patches.
+
 The **DMX Patch tool** provides you a way to quickly set the DMX library and patch of a given selection of actors within the **World Outliner**.
 
 A DMX library is the main data structure that holds information in regards to:
@@ -42,4 +44,4 @@ The DMX Patch tool offers 3 functionalities:
 * Applies the same patch to all selected actors.
 * Also renames the selected actors so they match the provided patch names.
 
-For more information on DMX patches and libraries, see the [DMX Overview](https://dev.epicgames.com/documentation/unreal-engine/dmx-overview?application_version=5.8).
+For more information on DMX patches and libraries, see the [DMX Overview](dmx-overview.md).

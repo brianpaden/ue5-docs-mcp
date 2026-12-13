@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of the AudioLink API.
+
 **AudioLink** is an API that connects Unreal Audio Engine to external software, such as other audio engines. By using hardware abstraction, AudioLink bypasses the need for direct hardware access and provides the strengths of both Unreal Audio Engine and the connected software.
 
 ## What Can AudioLink Transmit?
@@ -26,13 +28,17 @@ The AudioLink properties are accessible through the **Sound Attenuation** asset 
 
 You can set the **Enable Send to AudioLink** flag and the **AudioLink Settings Override** property in the Sound Attenuation asset's **Details** panel, under **Attenuation (AudioLink)**.
 
-Despite the name, the Sound Attenuation asset functions as a collection of source properties and is not for attenuation exclusively.
+> [!NOTE]
+>
+> Despite the name, the Sound Attenuation asset functions as a collection of source properties and is not for attenuation exclusively.
 
 ### Enabling Submix Transmission
 
 You can set the **Send to Audio Link** flag and the **Audio Link Settings** property in the submix's **Details** panel, under **Audio Link**.
 
-Combining the same submixes and sources can cause stacking and loud results in the mixed audio.
+> [!WARNING]
+>
+> Combining the same submixes and sources can cause stacking and loud results in the mixed audio.
 
 ### Enabling Audio Component Transmission
 
@@ -41,10 +47,10 @@ Audio Component support is included with AudioLink, but is often unnecessary as 
 Audio Component transmission requires a custom approach depending on the implementation. However, the Blueprint interface is standardized. Implement `AudioLinkBlueprintInterface` to provide access to the following API.
 
 ![Blueprint Interface](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0c4a09c3-3847-4fa2-8ebf-b8ba86f1f8e2/bp_interface.png)
-
-
-* On the **SetLinkSound** function, you can set **NewSound** to any `USoundBase` object, including a MetaSound, Sound Wave, or Sound Cue.
-* We deliberately named the **PlayLink** function so you can include it in Components with other "Play" calls. If necessary, you can redirect the PlayLink function.
+> [!NOTE]
+>
+> * On the **SetLinkSound** function, you can set **NewSound** to any `USoundBase` object, including a MetaSound, Sound Wave, or Sound Cue.
+> * We deliberately named the **PlayLink** function so you can include it in Components with other "Play" calls. If necessary, you can redirect the PlayLink function.
 
 ## How to Disable AudioLink
 

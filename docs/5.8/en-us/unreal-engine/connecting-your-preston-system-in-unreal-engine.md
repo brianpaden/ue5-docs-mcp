@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A guide to how to use the LiveLink Preston MDR Plugin with a virtual camera.
+
 ## Steps
 
 Follow these steps if you are using a Preston system with your production camera.

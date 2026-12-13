@@ -4,47 +4,19 @@
 
 > Application Version: 5.8
 
-After applying [Sky Atmosphere](https://dev.epicgames.com/documentation/unreal-engine/sky-atmosphere-component-in-unreal-engine?application_version=5.8) or [Exponential Height Fog](https://dev.epicgames.com/documentation/unreal-engine/exponential-height-fog-in-unreal-engine?application_version=5.8) to a world, you can add local variations to the fog using **Local Fog Volumes**. A local fog volume is a placeable actor containing a spherical area of fog that fades out radially.
+An overview of locally placed volumes to create height-based fog effects.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27100422,
-  "caption_left": "A scene with placed local fog volumes with | atmosphere and height fog.",
-  "image_right_id": 27100423,
-  "caption_right": "A scene using only atmosphere and height fog.",
-  "image_left": {
-    "id": 27100422,
-    "file_name": "lfv-withfog.png",
-    "file_size": 6274363,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T16:52:29.718+00:00",
-    "height": 1190,
-    "width": 2518,
-    "storage_key": "b903136a-f212-49b9-8fe8-5ffe754e68b0",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27100423,
-    "file_name": "lfv-withoutfog.png",
-    "file_size": 6369424,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T16:52:29.893+00:00",
-    "height": 1190,
-    "width": 2518,
-    "storage_key": "d1897f64-34d9-4fbc-86b8-edf1f1e171f0",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "b903136a-f212-49b9-8fe8-5ffe754e68b0",
-  "image_right_storage_key": "d1897f64-34d9-4fbc-86b8-edf1f1e171f0",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+After applying [Sky Atmosphere](sky-atmosphere-component-in-unreal-engine.md) or [Exponential Height Fog](exponential-height-fog-in-unreal-engine.md) to a world, you can add local variations to the fog using **Local Fog Volumes**. A local fog volume is a placeable actor containing a spherical area of fog that fades out radially.
 
-[Volumetric Fog](https://dev.epicgames.com/documentation/unreal-engine/volumetric-fog-in-unreal-engine?application_version=5.8) can also be used to create local variation in fog, using meshes and materials instead of local fog volumes. Volumetric fog provides shadowing and lighting effects, as well as different shapes of fog, but it requires a higher performance cost and does not work on some low-end platforms. Local fog volumes work across low-end and high-end platforms with multiple scalability levels, and provide consistent visuals with other fog and lighting systems. You can also use both features together. The following table compares the two features.
+![A scene with placed local fog volumes with | atmosphere and height fog.](https://dev.epicgames.com/community/api/documentation/image/b903136a-f212-49b9-8fe8-5ffe754e68b0)
+
+_A scene with placed local fog volumes with | atmosphere and height fog._
+
+![A scene using only atmosphere and height fog.](https://dev.epicgames.com/community/api/documentation/image/d1897f64-34d9-4fbc-86b8-edf1f1e171f0)
+
+_A scene using only atmosphere and height fog._
+
+[Volumetric Fog](volumetric-fog-in-unreal-engine.md) can also be used to create local variation in fog, using meshes and materials instead of local fog volumes. Volumetric fog provides shadowing and lighting effects, as well as different shapes of fog, but it requires a higher performance cost and does not work on some low-end platforms. Local fog volumes work across low-end and high-end platforms with multiple scalability levels, and provide consistent visuals with other fog and lighting systems. You can also use both features together. The following table compares the two features.
 
 | Local Fog Volumes | Volumetric Fog |
 | --- | --- |
@@ -101,7 +73,7 @@ Local Fog Volumes contain the following properties:
 | **Fog Emissive** | Controls the emissive color of this fog volume. |
 | **Start Distance** | The distance from the camera, in centimeters, after which this volume starts to appear. It can't be closer than the global start distance set by `r.LocalFogVolume.GlobalStartDistance`, which is 10 meters by default. |
 | Sorting |   |
-| **Fog Sort Priority** | The priority can be used as a way to override the sorting by distance. A lower value means the volume is considered further away. For example, it will draw behind volumes with higher priorities. |
+| **Fog Sort Priority** | The priority can be used as a way to override the sorting by distance. A lower value means the volume is considered further away. For example, it will draw behind volumes with higher priorities. > [!NOTE] > This setting is not used when Volumetric Fog is enabled in the Exponential Height Fog settings. |
 
 The Project Settings contains the following properties for local fog volumes found in the **Engine > Rendering** section:
 
@@ -134,132 +106,17 @@ The **Fog Emissive** defines the color of the light emitted by the fog. The emit
 
 The **Scattering Distribution** controls how much the incoming light scatters in various directions. Zero scatters light equally in all directions while something closer to a value of 1 scatters predominantly in the direction of the light.
 
-```json
-{
-  "type": "sequence_slider",
-  "caption": "Drag the slider to see Local Fog Scattering Distribution changes from low to high starting with 0, 0.25 , 0.5, 0.75, 0.98, and 0.99",
-  "images": [
-    {
-      "image_id": 27100424,
-      "storage_key": "e84ac201-4266-4dc4-9209-5372dfcd460f",
-      "context": "documentation",
-      "image": {
-        "id": 27100424,
-        "file_name": "lfv-scatteringdist-1.png",
-        "file_size": 2432016,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T16:52:30.100+00:00",
-        "height": 791,
-        "width": 1600,
-        "storage_key": "e84ac201-4266-4dc4-9209-5372dfcd460f",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 27100425,
-      "storage_key": "cb1d2171-b2d9-4beb-acbd-1998a8937738",
-      "context": "documentation",
-      "image": {
-        "id": 27100425,
-        "file_name": "lfv-scatteringdist-2.png",
-        "file_size": 2471633,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T16:52:30.184+00:00",
-        "height": 791,
-        "width": 1600,
-        "storage_key": "cb1d2171-b2d9-4beb-acbd-1998a8937738",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 27100426,
-      "storage_key": "5d298361-21fd-4534-ae63-e8c036a4560b",
-      "context": "documentation",
-      "image": {
-        "id": 27100426,
-        "file_name": "lfv-scatteringdist-3.png",
-        "file_size": 2424937,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T16:52:30.264+00:00",
-        "height": 791,
-        "width": 1600,
-        "storage_key": "5d298361-21fd-4534-ae63-e8c036a4560b",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 27100427,
-      "storage_key": "ab6b3c33-b13e-4596-ba95-5e48e2db1625",
-      "context": "documentation",
-      "image": {
-        "id": 27100427,
-        "file_name": "lfv-scatteringdist-4.png",
-        "file_size": 2361787,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T16:52:30.384+00:00",
-        "height": 791,
-        "width": 1600,
-        "storage_key": "ab6b3c33-b13e-4596-ba95-5e48e2db1625",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 27100428,
-      "storage_key": "ef6dc141-9008-46da-b91e-b3f8e774d601",
-      "context": "documentation",
-      "image": {
-        "id": 27100428,
-        "file_name": "lfv-scatteringdist-5.png",
-        "file_size": 2388884,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T16:52:30.474+00:00",
-        "height": 791,
-        "width": 1600,
-        "storage_key": "ef6dc141-9008-46da-b91e-b3f8e774d601",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 27100429,
-      "storage_key": "57d9b05c-8c00-4b39-ae95-d15bf48f69af",
-      "context": "documentation",
-      "image": {
-        "id": 27100429,
-        "file_name": "lfv-scatteringdist-6.png",
-        "file_size": 2601697,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T16:52:30.567+00:00",
-        "height": 791,
-        "width": 1600,
-        "storage_key": "57d9b05c-8c00-4b39-ae95-d15bf48f69af",
-        "context": "documentation"
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+_Drag the slider to see Local Fog Scattering Distribution changes from low to high starting with 0, 0.25 , 0.5, 0.75, 0.98, and 0.99_
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To have volumetric fog light shafts, volumetric fog must be enabled and the scattering distribution needs to be closer to zero. The default scattering distribution of 0.2 is a good starting point.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+1. ![Step 1](https://dev.epicgames.com/community/api/documentation/image/e84ac201-4266-4dc4-9209-5372dfcd460f)
+2. ![Step 2](https://dev.epicgames.com/community/api/documentation/image/cb1d2171-b2d9-4beb-acbd-1998a8937738)
+3. ![Step 3](https://dev.epicgames.com/community/api/documentation/image/5d298361-21fd-4534-ae63-e8c036a4560b)
+4. ![Step 4](https://dev.epicgames.com/community/api/documentation/image/ab6b3c33-b13e-4596-ba95-5e48e2db1625)
+5. ![Step 5](https://dev.epicgames.com/community/api/documentation/image/ef6dc141-9008-46da-b91e-b3f8e774d601)
+6. ![Step 6](https://dev.epicgames.com/community/api/documentation/image/57d9b05c-8c00-4b39-ae95-d15bf48f69af)
+
+> [!TIP]
+> To have volumetric fog light shafts, volumetric fog must be enabled and the scattering distribution needs to be closer to zero. The default scattering distribution of 0.2 is a good starting point.
 
 ### Fog Distribution
 
@@ -271,24 +128,8 @@ The **Radial Fog Density** and **Height Fog Density** control the look of the vo
 
 *Examples of local fog volumes. (Left to Right) Fog with radial density, fog with height density, and fog with a combination of radial and height densities.*
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The phase function of a local fog volume controls the uniformity of the light within the volume. Shadows and light functions are ignored because the lighting is evaluated using fast analytical integrals.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The phase function of a local fog volume controls the uniformity of the light within the volume. Shadows and light functions are ignored because the lighting is evaluated using fast analytical integrals.
 
 The **Height Fog Falloff** controls how the density of the fog decreases as the height increases. Smaller values make larger visible transitions, whereas larger values have smaller transitions.
 
@@ -315,24 +156,8 @@ Below are two examples showing overlapping local fog volumes without and with vo
 | ![Two local fog volumes with different color composited.](https://dev.epicgames.com/community/api/documentation/image/d30643d0-0379-4221-9e55-67a13a7e3073) | ![Two local fog volumes with different color composited with volumetric fog enabled.](https://dev.epicgames.com/community/api/documentation/image/9b8dd083-0be1-41c7-b82c-ebc115deec31) |
 | Two local Fog Volumes of different color composited. | Two Local Fog Volumes with different color composited with Volumetric Fog enabled. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Because volumetric fog is voxelized as participating media, and not sorted, it can result in visuals that look different. For example if the scattering distribution (Phase function) is different from that of the volumetric fog’s, the result could look different.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Because volumetric fog is voxelized as participating media, and not sorted, it can result in visuals that look different. For example if the scattering distribution (Phase function) is different from that of the volumetric fog’s, the result could look different.
 
 When volumetric fog is enabled, fog is voxelized to sort appropriately. However, when local fog volumes are used without volumetric fog, you can use the **Fog Sort Priority** setting to override sorting by distance. Lower values means the volume is considered farther away — the volume will draw behind others. Larger values will consider the volume closer to the camera and thus should render on top of others.
 
@@ -370,24 +195,8 @@ Below shows what the tile debug views look like when enabled using the example s
 | ![Tile Debug View 1](https://dev.epicgames.com/community/api/documentation/image/84c45d15-a475-4a03-a528-8ab4790daad0) | ![Tile Debug View 2](https://dev.epicgames.com/community/api/documentation/image/af4e8c21-3535-414e-886d-5c18f67bdf80) |
 | r.LocalFogVolume.TileDebug 1 | r.LocalFogVolume.TileDebug 2 |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The tile debug views do not work when volumetric fog is enabled.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The tile debug views do not work when volumetric fog is enabled.
 
 ## Useful Console Variables
 

@@ -4,19 +4,25 @@
 
 > Application Version: 5.8
 
-Animation blending, as a concept, simply means making a smooth transition between two or more animations on a single character or Skeletal Mesh. In Unreal Engine, there are various ways in which such blending can be applied either through [Blend Spaces](https://dev.epicgames.com/documentation/unreal-engine/blend-spaces-in-unreal-engine?application_version=5.8), through additive methods by literally combining two animations based on a weighted bias or alpha value, or even applying direct overrides of the existing pose.
+Demonstrates how to blend animations together, in this case, a character that can move and fire a weapon at the same time.
+
+Animation blending, as a concept, simply means making a smooth transition between two or more animations on a single character or Skeletal Mesh. In Unreal Engine, there are various ways in which such blending can be applied either through [Blend Spaces](blend-spaces-in-unreal-engine.md), through additive methods by literally combining two animations based on a weighted bias or alpha value, or even applying direct overrides of the existing pose.
 
 You can also send animation directly to specific bones within the Skeleton and all of its children. For instance, you can start with an animation in which the character is running, but then selectively apply a shooting animation to the upper body of the character. The final result would be a character that can run around and shoot at the same time, similar to the video below.
+
+[Video: 0\_c18m7gw3](https://dev.epicgames.com/community/api/cms/videos/0_c18m7gw3/embed.html)
 
 ## 1 - Setting up the Animation to Blend
 
 In this step, we change our default player character and create an AnimMontage for the animation we want to layer in on top of our movement animations.
 
-For this guide we are using the **Blueprint Third Person Template** project and have added the **Animation Starter Pack** to the project:
-
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/55cb5e81-5902-4064-b2d0-2769f6ad84a8/animationassetpack.png)
-
-You can download the Animation Starter Pack for free through the **Marketplace** from the Epic Launcher.
+> [!NOTE]
+>
+> For this guide we are using the **Blueprint Third Person Template** project and have added the **Animation Starter Pack** to the project:
+>
+> ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/55cb5e81-5902-4064-b2d0-2769f6ad84a8/animationassetpack.png)
+>
+> You can download the Animation Starter Pack for free through the **Marketplace** from the Epic Launcher.
 
 1. With your project open, inside the **Content Browser** under the **Content/ThirdPersonBP/Blueprints** folder, open the **ThirdPersonGameMode** Blueprint.
 2. Under **Default Pawn Class**, click the drop-down menu and select the **Ue4ASP\_Character**.
@@ -27,9 +33,9 @@ You can download the Animation Starter Pack for free through the **Marketplace**
 5. **Right-click** on the **Fire\_Shotgun\_Ironsights** animation, select **Create** then **Create AnimMontage**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5d5d6bf3-029c-4e67-84cf-bcb55d05632a/animations2.png)
-
-
-   You can filter the window by typing "Fire" inside the search window as shown above.
+   > [!NOTE]
+   >
+   > You can filter the window by typing "Fire" inside the search window as shown above.
 6. Open the new AnimMontage and click the magnifying glass icon.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8fea44bd-ed09-467e-ac49-825769542681/animations3.png)
@@ -38,9 +44,9 @@ You can download the Animation Starter Pack for free through the **Marketplace**
 7. Click the **Add Slot** button, then name the slot **UpperBody** then click **Save**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e6d04075-e895-4145-b389-199e02b52f52/animations4.png)
-
-
-   Although we chose the name "UpperBody" here, we are not targeting the upperbody just yet but have assigned the name so we know where we are targeting.
+   > [!NOTE]
+   >
+   > Although we chose the name "UpperBody" here, we are not targeting the upperbody just yet but have assigned the name so we know where we are targeting.
 8. Click the drop-down menu inside the **Montage Group** section and change it to **DefaultGroup.UpperBody**, then close the window.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b1fd2636-1671-418c-a8c2-69ead62ba1f6/animations5.png)
@@ -163,6 +169,8 @@ In this final step, we define the method in which to layer our blended animation
 10. **Play** in the editor.
 
 ### End Result
+
+[Video: 0\_c18m7gw3](https://dev.epicgames.com/community/api/cms/videos/0_c18m7gw3/embed.html)
 
 You will see that when you hold the **Left Mouse Button** down, the character will play the shooting AnimMontage. You can walk around while shooting, you can even crouch (by holding **C**) and shoot as well. You could use this same guide to play a melee attack, reload animation or any other animation that you want to be able to do while moving around.
 

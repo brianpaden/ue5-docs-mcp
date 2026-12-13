@@ -4,37 +4,23 @@
 
 > Application Version: 5.8
 
+Reference of the Installed Build process, including an overview of how to write Installed Build scripts.
+
 Developers always look for ways to efficiently deliver build solutions for various hardware profiles and operating systems. An **Installed Build** is a fully featured Unreal Engine (UE) build that you can redistribute to get your team up and running with the engine quickly. From a technical standpoint, an Installed build contains precompiled binaries for UE and a static library for each target platform in development and shipping configurations.
 
 The Installed Build process automates build packages and tools needed to make an Installed Build version of UE. In summary, making an Installed Build is the process of setting up default target platforms, compiling UE with its tools and editor, running tests, and deploying the Installed Build version of UE to targeted platforms.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "In addition to making your build, you should download UE from Launcher; for more information see <a data-document-id=\"3228589\" href=\"https://dev.epicgames.com/documentation/unreal-engine/downloading-source-code-in-unreal-engine?application_version=5.8\">Download Unreal Engine Source Code</a><a href=\"programming-and-scripting\\development-environment-setup\\downloading-unreal-engine-source-code\"></a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> In addition to making your build, you should download UE from Launcher; for more information see [Download Unreal Engine Source Code](downloading-source-code-in-unreal-engine.md).
 
 ## Making an Installed Build
 
-You can create Installed Builds using the [BuildGraph](https://dev.epicgames.com/documentation/unreal-engine/buildgraph-for-unreal-engine?application_version=5.8) scripting system with the Installed Build script located in the folder with your downloaded source code at `[UERoot]/Engine/Build/InstalledBuild.xml`.
+You can create Installed Builds using the [BuildGraph](buildgraph-for-unreal-engine.md) scripting system with the Installed Build script located in the folder with your downloaded source code at `[UERoot]/Engine/Build/InstalledBuild.xml`.
 
 To create an Installed Build:
 
 1. Open **Command Prompt** on your system.
-2. Input command line to run the Installed Build Script by invoking the **AutomationTool**. This command looks like the following: Replace `5.x` with your UE version and `[PLATFORM]` with either `Win64`, `Linux`, or `Mac`, depending on your system Let's get familiar with the parts of this command line: `C:\EpicSource\UE_5.x\UnrealEngine-5.x\` - Location of downloaded source code (may differ on your PC). Replace `5.x` with your Unreal Engine version (for example, `5.6`) `Engine\Build\BatchFiles\RunUAT.bat` - Path to the Unreal Automation Tool command file used to run the build. `-target="Make Installed Build [PLATFORM]"` - The target platform to build the engine for. Replace `[PLATFORM]` with either `Win64`, `Linux`, or `Mac`). `-script=Engine/Build/InstalledEngineBuild.xml` - Location of the file, that contain options for installation process. You can also adjust additional [Installed Build Script Options](https://dev.epicgames.com/documentation/unreal-engine/installed-build-reference-guide-for-unreal-engine?application_version=5.8).
+2. Input command line to run the Installed Build Script by invoking the **AutomationTool**. This command looks like the following: ```cpp C:\EpicSource\UE_5.x\UnrealEngine-5.x\Engine\Build\BatchFiles\RunUAT.bat BuildGraph -target="Make Installed Build [PLATFORM]" -script="Engine/Build/InstalledEngineBuild.xml" -clean ``` Replace `5.x` with your UE version and `[PLATFORM]` with either `Win64`, `Linux`, or `Mac`, depending on your system Let's get familiar with the parts of this command line: `C:\EpicSource\UE_5.x\UnrealEngine-5.x\` - Location of downloaded source code (may differ on your PC). Replace `5.x` with your Unreal Engine version (for example, `5.6`) `Engine\Build\BatchFiles\RunUAT.bat` - Path to the Unreal Automation Tool command file used to run the build. `-target="Make Installed Build [PLATFORM]"` - The target platform to build the engine for. Replace `[PLATFORM]` with either `Win64`, `Linux`, or `Mac`). `-script=Engine/Build/InstalledEngineBuild.xml` - Location of the file, that contain options for installation process. You can also adjust additional [Installed Build Script Options](installed-build-reference-guide-for-unreal-engine.md). > [!NOTE] > If you use additional [Installed Build Script Options](installed-build-reference-guide-for-unreal-engine.md), your code will look as follows (depends on settings you adjust): > > ```cpp > C:\EpicSource\UE_5.x\UnrealEngine-5.x\Engine\Build\BatchFiles\RunUAT.bat BuildGraph -target="Make Installed Build [PLATFORM]" -script="Engine/Build/InstalledEngineBuild.xml" -set:WithWin64=true -set:WithMac=true -set:WithTVOS=false -set:WithLinux=false > ``` > > Where *`5.x`* is your Unreal Engine version.
 3. By default, your Installed Build should be located in the `LocalBuilds/Engine/` folder of your Unreal Engine directory. If you specified a different directory to publish to, navigate to that directory instead.
 
 ## Installed Build Script Options
@@ -52,20 +38,20 @@ The available options are listed in the table below.
 | `-set:WithWin32=[true/false]` | true | Include the Win32 target platform. |
 | `-set:WithMac=[true/false]` | true | Include the Mac target platform. |
 | `-set:WithAndroid=[true/false]` | true | Include the Android target platform. |
-| `-set:WithIOS=[true/false]` | true | Include the iOS target platform. |
-| `-set:WithTVOS=[true/false]` | true | Include the tvOS target platform. |
+| `-set:WithIOS=[true/false]` | true | Include the iOS target platform. > [!NOTE] > Enabling this option requires a Mac set up for remote building. |
+| `-set:WithTVOS=[true/false]` | true | Include the tvOS target platform. > [!NOTE] > Enabling this option requires a Mac set up for remote building. |
 | `-set:WithLinux=[true/false]` | true | Include the Linux target platform. |
 | `-set:WithLinuxArm64[true/false]` | true | Include the Linux Arm64 target platform. |
-| `-set:WithPS4=[true/false]` | false | Include the PS4 target platform. |
-| `-set:WithPS5=[true/false]` | false | Include the PS5 target platform. |
-| `-set:WithSwitch=[true/false]` | false | Include the Switch target platform. |
+| `-set:WithPS4=[true/false]` | false | Include the PS4 target platform. > [!NOTE] > Enabling this option requires the PS4 SDK. |
+| `-set:WithPS5=[true/false]` | false | Include the PS5 target platform. > [!NOTE] > Enabling this option requires the PS5 SDK. |
+| `-set:WithSwitch=[true/false]` | false | Include the Switch target platform. > [!NOTE] > Enabling this option requires the SwitchSDK. |
 | `-set:WithSwitch2=[true/false]` | false | Include the Switch2 target platform. Enabling this option requires the Switch2SDK. |
-| `-set:WithXboxOneGDK=[true/false]` | false | Include the legacy WithXboxOneGDK target. |
-| `-set:WithGDK=[true/false]` | false | Include the GDK target platform. |
-| `-set:WithXB1=[true/false]` | false | Include the XB1 target platform. |
-| `-set:WithWinGDK=[true/false]` | false | Include the WinGDK target platform. |
+| `-set:WithXboxOneGDK=[true/false]` | false | Include the legacy WithXboxOneGDK target. > [!NOTE] > Enabling this option requires the Xbox One SDK. |
+| `-set:WithGDK=[true/false]` | false | Include the GDK target platform. > [!NOTE] > Enabling this option requires the GDK. |
+| `-set:WithXB1=[true/false]` | false | Include the XB1 target platform. > [!NOTE] > Enabling this options requires the XB1 XDK. |
+| `-set:WithWinGDK=[true/false]` | false | Include the WinGDK target platform. > [!NOTE] > Enabling this option requires the WinGDK. |
 | `-set:WithXSX=[true/false]` | false | Include the XSX target platform. |
-| `-set:WithDDC=[true/false]` | true | Build a stand-alone derived-data cache for the engine content and templates. |
+| `-set:WithDDC=[true/false]` | true | Build a stand-alone derived-data cache for the engine content and templates. > [!NOTE] > Building a stand-alone [Derived Data Cache (DDC)](using-derived-data-cache-in-unreal-engine.md) for the engine and template content can be one of the slowest aspects of the build. If you don't need a stand-alone DDC, you can skip this step by appending `-set:WithDDC=false` to the command line. |
 | `-set:HostPlatformDDCOnly=[true/false]` | true | Whether to include DDC for the host platform only. |
 | `-set:WithClient=[true/false]` | false | Include precompiled client targets. |
 | `-set:WithServer=[true/false]` | false | Include precompiled server targets. |
@@ -93,7 +79,7 @@ The "EngineAssociation" field in a `.uproject` file identifies which Editor vers
 When distributing an Installed Build to a team, make sure that the build's identifier is common to everyone. This will prevent the Editor from prompting for version selection and then updating the `.uproject` file with a locally-generated unique identifier. Setting a custom identifier can be done as follows:
 
 - On **Windows**, add a registry key to `HKEY_CURRENT_USER\SOFTWARE\Epic Games\UnrealEngine\Builds` that uses your identifier as its key, and the path to the Engine as its value. For example, the key might be `MyCustom419` , and the value might be `D:\CustomUE`.
-- On **Mac**, open `/Users/MyName/Library/Application Support/Epic/UnrealEngine/Install.ini` and add an entry to the `[Installations]` section that uses your identifier as the key, and the path to the engine as the value. For example:
+- On **Mac**, open `/Users/MyName/Library/Application Support/Epic/UnrealEngine/Install.ini` and add an entry to the `[Installations]` section that uses your identifier as the key, and the path to the engine as the value. For example: ```cpp [Installations] MyCustom419 = /Users/MyName/CustomUE ```
 
 ## Choosing this Deployment Method
 

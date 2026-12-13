@@ -1,6 +1,6 @@
 # Construction Event
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/ConstructionEvent
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/constructionevent
 
 > Application Version: 5.8
 

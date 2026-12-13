@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for Chaos Vehicle debug commands, helping users visualize the vehicle physics simulation.
+
 **Chaos Vehicles** come with a variety of debug commands to help you visualize what is happening during the vehicle simulation. All the vehicle-specific commands start with `p.vehicle`. The commands are enabled by following them with `1`, and are disabled by following them with `0`. These commands either enable or disable vehicle physics or render debug lines in the scene.
 
 Many of the debug rendering commands are called from the physics thread and need to be enabled with the `p.chaos.debugdraw.enabled 1` command before they can be visualized in the scene.

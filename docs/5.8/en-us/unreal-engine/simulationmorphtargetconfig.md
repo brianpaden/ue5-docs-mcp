@@ -1,6 +1,6 @@
 # SimulationMorphTargetConfig
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SimulationMorphTargetConfig
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/simulationmorphtargetconfig
 
 > Application Version: 5.8
 

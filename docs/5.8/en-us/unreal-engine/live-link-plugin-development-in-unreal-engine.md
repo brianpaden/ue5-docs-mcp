@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of plugin development and integration with Live Link.
+
 There are two paths for integrating in Live Link:
 
 * Building an Unreal Engine plugin that exposes a new Source to Live Link.
@@ -14,7 +16,9 @@ This is the recommended approach for anyone that already has there own streaming
 
 This is the approach we have taken for our Maya and Motionbuilder plugins.
 
-If you have more than one Network Adapater in your machine and want to specify which one to recieve data from, you will need to specify the [**Unicast Endpoint**](https://dev.epicgames.com/documentation/unreal-engine/live-link-in-unreal-engine?application_version=5.8#udpmessaging) in your Project Settings.
+> [!WARNING]
+>
+> If you have more than one Network Adapater in your machine and want to specify which one to recieve data from, you will need to specify the [**Unicast Endpoint**](live-link-in-unreal-engine.md#udpmessaging) in your Project Settings.
 
 ## Live Link Source
 

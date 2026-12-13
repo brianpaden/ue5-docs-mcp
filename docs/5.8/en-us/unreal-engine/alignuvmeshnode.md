@@ -1,6 +1,6 @@
 # AlignUVMeshNode
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/AlignUVMeshNode
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/alignuvmeshnode
 
 > Application Version: 5.8
 

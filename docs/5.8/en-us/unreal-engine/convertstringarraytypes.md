@@ -1,6 +1,6 @@
 # ConvertStringArrayTypes
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/ConvertStringArrayTypes
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/convertstringarraytypes
 
 > Application Version: 5.8
 

@@ -1,8 +1,10 @@
 # SimulationVelocityScaleConfig
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SimulationVelocityScaleConfig
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/simulationvelocityscaleconfig
 
 > Application Version: 5.8
+
+SimulationVelocityScaleConfig (v1) Velocity scale properties configuration node.
 
 ### Description
 

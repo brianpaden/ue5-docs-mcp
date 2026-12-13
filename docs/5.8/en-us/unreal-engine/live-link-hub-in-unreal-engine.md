@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn to use the Live Link Hub application.
+
 Live Link Hub is a stand-alone application for streaming real time animation data from Motion Capture software into Unreal Engine and UEFN.
 
 It is suitable for both solo users and professional performance capture and virtual production stages using multi-user editor sessions.
@@ -14,12 +16,12 @@ Live Link Hub supplements and augments the Live Link functionality first introdu
 
 ## Quick Start
 
-- [Related Document](en-us/unreal-engine/live-link-hub-quick-start-in-unreal-engine.md)
+- [Live Link Hub Quick Start](live-link-hub-quick-start-in-unreal-engine.md) — Get started using the Live Link Hub application.
 
 ## UI Reference
 
-- Related Document
+- [Live Link Hub UI Reference](live-link-hub-ui-reference-for-unreal-engine.md) — Learn how to use the Live Link Hub UI
 
 ## Capture Manager
 
-- [Related Document](en-us/unreal-engine/capture-manager.md)
+- [Capture Manager](capture-manager.md) — Learn how to use the Capture Manager layout in Live Link Hub.

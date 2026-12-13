@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Describes how to keep any changes made through Sequencer when it has completed or restore changes back to their original state.
+
 When working in Sequencer, you may make changes to the properties of your Actors that you want to persist after the cinematic finishes. For example, you might create a cinematic where a player unlocks and opens a door, and the door remains in the open state afterward. In a film production environment, however, you may want animated values in a shot to return to their pre-animated state so they don't bleed into the next shot. With the **When Finished** property, you can determine on a per-track basis whether tracks should return to their pre-animated state or keep changes when the sequence finishes.
 
 In this how-to guide, you will use the When Finished property to restore the color change of a light but keep the changes made to the movement of a door.
@@ -12,7 +14,9 @@ In this how-to guide, you will use the When Finished property to restore the col
 
 ## Steps
 
-For this how-to guide, we are using the **Blueprint Third Person Template** with **Starter Content** enabled.
+> [!NOTE]
+>
+> For this how-to guide, we are using the **Blueprint Third Person Template** with **Starter Content** enabled.
 
 1. From the **Content/StarterContent/Props** folder, drag an **SM\_Door** and **SM\_DoorFrame** into the **Level Viewport** and position the door inside the frame.
 
@@ -91,6 +95,8 @@ For this how-to guide, we are using the **Blueprint Third Person Template** with
 ## End Result
 
 When you play in the level, the light will change colors before returning to white. Our door, however, will remain in the opened state.
+
+[Video: 0\_0sruk24c](https://dev.epicgames.com/community/api/cms/videos/0_0sruk24c/embed.html)
 
 For the light inside our shot, we used the default **When Finished** property value of **Restore State**, which will restore it back to its original state when the shot is finished.
 For the door, however, we changed the When Finished property to **Keep State** preserving our changes and keeping the door in the open state when the cinematic completes.

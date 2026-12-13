@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-When transitioning between character animation clips in the **Sequencer** [Animation Track](https://dev.epicgames.com/documentation/unreal-engine/cinematic-animation-track-in-unreal-engine?application_version=5.8), you can use the **Motion Blending** tools to further increase the blend quality. Using Motion Blending tools, you can dynamically transition an animation clip's motion and world position between clips. This is especially useful when working with animations that contain world displacement data.
+Use Motion Blending tools to seamlessly transition animation motion between animations clips in Sequencer.
+
+When transitioning between character animation clips in the **Sequencer** [Animation Track](cinematic-animation-track-in-unreal-engine.md), you can use the **Motion Blending** tools to further increase the blend quality. Using Motion Blending tools, you can dynamically transition an animation clip's motion and world position between clips. This is especially useful when working with animations that contain world displacement data.
 
 Here, a character transitions from a walk animation to a run animation. Without any blending, the transition is a hard cut. Using a simple blend, but without motion blending, the animation still resets the character's position to the animation's origin point, but the character's mesh is transitioned smoothly. By blending the animations with motion blending, the world position is preserved and the animation transitions smoothly.
 
@@ -99,10 +101,14 @@ The **Blend First Child of Root** property ignores the root bone and insead blen
 | --- | --- |
 | without first child of root property | with first child of root property |
 
-Blending between animation with root motion and animations with non-root motion may not have optimal results.
+> [!WARNING]
+>
+> Blending between animation with root motion and animations with non-root motion may not have optimal results.
 
 ## Control Rig Integration
 
-To further edit the blending between animations in Sequencer, such as making minor edits and tweaks to a character's limbs, foot placement, or position, you can use an [Additive FK Control Rig](https://dev.epicgames.com/documentation/unreal-engine/fk-control-rig-in-unreal-engine?application_version=5.8#additivefk) to manually key a character's animations, without overriding the effect of motion blending.
+To further edit the blending between animations in Sequencer, such as making minor edits and tweaks to a character's limbs, foot placement, or position, you can use an [Additive FK Control Rig](fk-control-rig-in-unreal-engine.md#additivefk) to manually key a character's animations, without overriding the effect of motion blending.
 
 For more information about animating in Unreal Engine, see the following documentation:
+
+- [Animating with Control Rig](animating-with-control-rig-in-unreal-engine.md) — Start animating your Control rig using various tools and workflows.

@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+Assets that store an arbitrary set of Scalar and Vector Parameters which can be referenced in any Material.
+
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a48052f4-3c85-49a8-b43f-e2ee94c87664/globalparams1.jpg)
 
-A **MaterialParameterCollection** is an asset that stores an arbitrary set of [scalar and vector parameters](https://dev.epicgames.com/documentation/unreal-engine/creating-and-using-material-instances-in-unreal-engine?application_version=5.8) which you can reference in an Material. It is a powerful tool that artists can use to pass global data into multiple Materials at once. You can also use Material Parameter Collections to drive per-level effects, such as snow amount, destruction amount, wetness, and so on, which would otherwise require setting individual parameter values within many different Material Instances in your Level.
+A **MaterialParameterCollection** is an asset that stores an arbitrary set of [scalar and vector parameters](creating-and-using-material-instances-in-unreal-engine.md) which you can reference in an Material. It is a powerful tool that artists can use to pass global data into multiple Materials at once. You can also use Material Parameter Collections to drive per-level effects, such as snow amount, destruction amount, wetness, and so on, which would otherwise require setting individual parameter values within many different Material Instances in your Level.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f7402073-920c-4e79-95c6-552fe83076af/globalparams1.png) ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e731c7a3-fccd-4543-bde9-63f5537d3820/globalparams2.png)
 
@@ -90,6 +92,8 @@ To demonstrate the Material Collection Parameter's usefulness in controlling the
    ![Apply Materials to objects in level](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/83e2ccc6-eb5a-4861-81ef-aa7914d2d8d6/apply-materials-in-level.png)
 3. Now when you open the Material Parameter Collection and change the **EmissivePower** value, the new value will immediately propagate to both the base Material and the Material Instance.
 
+   [Video: 1\_3dmj9n9k](https://dev.epicgames.com/community/api/cms/videos/1_3dmj9n9k/embed.html)
+
 ## Updating Material Parameters Collections Through Blueprints
 
 You can also interact with Material Parameter Collections through Blueprints. This is an extremely powerful tool, as it means players can manipulate the appearance of a Material during game play. The example below demonstrates how to change the **EmissivePower** of the two Materials in response to a keystroke. At runtime, pressing the **B** key will make the emissive value brighter, and pressing the **D** key will make it dimmer. Releasing either key sets the parameter back to its original value of **1**.
@@ -115,6 +119,8 @@ You can also interact with Material Parameter Collections through Blueprints. Th
    ![EmissivePower values](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5ba09745-e0f8-49ff-aa92-ef70cbe442bf/emissive-power-values.png)
 6. Click **Compile** in Blueprint Editor toolbar to compile the Level Blueprint. You can now test the changes in-game.
 7. Click the **Play in Editor** icon in the Editor toolbar, and test the Blueprint by pressing and releasing the **B** and **D** keys. The results are shown in the video below.
+
+   [Video: 1\_n86l9azb](https://dev.epicgames.com/community/api/cms/videos/1_n86l9azb/embed.html)
 
 ## Limitations and Performance Characteristics
 

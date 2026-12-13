@@ -4,37 +4,51 @@
 
 > Application Version: 5.8
 
+An overview of how surface meshes and materials are used to render water.
+
 The Water system is made up of two key elements: an editable water surface, and a water surface material. These two elements determine how water in your project behaves and interacts with the objects it comes into contact with. This can mean something as simple as how the water material reflects and refracts light onto objects that come into contact with its surface. For gameplay, it can be how a character creates ripples in the water surface while moving through it, or how buoyant an object is as it floats on the surface of the water.
 
 ## Water Surface Mesh
 
 The Water system has its own spline-based meshing system that defines areas within the world that should contain water. It uses a **Water Zone** to set properties that apply to all **Water Body Actors** (rivers, lakes, and oceans) that are placed in the Level. The Water mesh primarily defines the quality and detail of the water surface being rendered.
 
+![Create Landscape](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b79b2727-1276-4b19-8c25-35e43c00b9ac/01-create-landscape.png)
+
 Click image for full size.
 
 You must place the Water Zone in a scene to generate the surface of a Water Body type in the Level. By itself, the Water Zone doesn't render a surface. Water Bodies use splines to define areas within the Level that represent rivers, lakes, and oceans. The splines define where water mesh tiles are drawn and rendered by the Water Zone. This is more efficient because it only renders a surface mesh that is visible within the current camera view.
 
+[Video: 1\_honzqp46](https://dev.epicgames.com/community/api/cms/videos/1_honzqp46/embed.html)
+
 When a Water Zone is in the scene, dragging and dropping a Water Body into the scene adds or removes tiles that represent the water surface. Because all Water Bodies use the same mesh to render water surfaces, they blend seamlessly together (see below). This also means you can have transitions between different types of water surfaces, such as a rapid river flowing into either a calm lake or a turbulent ocean.
 
+[Video: 1\_xdfc1n0c](https://dev.epicgames.com/community/api/cms/videos/1_xdfc1n0c/embed.html)
 
-
-Enable the Water Mesh wireframe view by using the console command `r.Water.WaterMesh.ShowWireframe 1` to see how these transitions between different Water Bodies interact to create a seamless surface.
-
-`r.Water.WaterMesh.ShowWireframe 0` disable.
+> [!TIP]
+>
+> Enable the Water Mesh wireframe view by using the console command `r.Water.WaterMesh.ShowWireframe 1` to see how these transitions between different Water Bodies interact to create a seamless surface.
+>
+> `r.Water.WaterMesh.ShowWireframe 0` disable.
 
 ## Water Zone
 
 The **Water Zone** controls the quality of the surface mesh that makes up the tiles of the individual Water Bodies placed in the Level. The individual Water Bodies also have their own hard limit for size in the Level. It also provides additional options specific to the Ocean Water Body.
 
+![watermeshactordetails](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3ab5b1f2-e610-4803-bfd1-3811a3a43e74/02-water-mesh-actor-details.png)
+
 Click image for full size.
 
-These settings can significantly impact performance when using highly tessellated surfaces and large extents.
+> [!WARNING]
+>
+> These settings can significantly impact performance when using highly tessellated surfaces and large extents.
 
 ### Water Mesh Level Of Detail Scaling and Tessellation
 
 Level of detail (LOD) or the water mesh tiles is handled by traversing a quadtree each frame to generate an optimized set of tiles that are visible on screen. Those tiles are then collapsed for each level of detail when possible, to apply more or less density where it matters most — nearest the current camera view.
 
 Each level of detail is made up of a concentric circle around the camera view based on distance, where each lower level of detail is farther from the camera and contains half the number of vertices as the level that precedes it.
+
+[Video: 1\_w2r7y0y5](https://dev.epicgames.com/community/api/cms/videos/1_w2r7y0y5/embed.html)
 
 With traditional levels of detail geometry, such as with a Static Mesh, geometry quickly transitions from one level to another based on screen size, which can cause the mesh to have a noticeable transition as one level is switched with another. Because the Water system uses a mesh tile to represent its surface, as the levels of detail transition, they morph into and out of one another, such that four quads morph into a single quad when switching to a lower level of detail, or into 16 when switching to a higher level of detail (see the example below)
 
@@ -57,18 +71,22 @@ When setting these properties, it's important to balance the following:
 
 Keep in mind that your water materials can also have fine detail that the water system doesn't need to handle through tessellation.
 
+[Video: 1\_c4dmt38l](https://dev.epicgames.com/community/api/cms/videos/1_c4dmt38l/embed.html)
 
-
-Enable visualization of water tiles by:
-
-* Using the **Brush Wireframe** View Mode in the Level Viewport. This is ideal when you don't have a lot of geometry in the scene, or only have water meshes that are visible.
-* Using console commands to render water meshes as wireframes:
-  + `r.Water.WaterMesh.ShowWireframe 1` displays all water meshes as wireframes.
-  + `r.Water.WaterMesh.ShowWireframeAtBaseHeight 1` displays all water meshes at their flat base height position.
+> [!TIP]
+>
+> Enable visualization of water tiles by:
+>
+> * Using the **Brush Wireframe** View Mode in the Level Viewport. This is ideal when you don't have a lot of geometry in the scene, or only have water meshes that are visible.
+> * Using console commands to render water meshes as wireframes:
+>   + `r.Water.WaterMesh.ShowWireframe 1` displays all water meshes as wireframes.
+>   + `r.Water.WaterMesh.ShowWireframeAtBaseHeight 1` displays all water meshes at their flat base height position.
 
 ### Water Mesh Tile Size, Extents and Far Distance
 
 The Water Mesh Actor provides options for defining the size of individual tiles that make up the Level's water mesh, defining how many tiles there are along each exist, and handles long distances for oceans where the sky meets the water.
+
+![Water Mesh Tile Settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/663b4cd6-0a23-4ac4-bcce-27a7b58b0563/05-water-mesh-tile-settings.png)
 
 Click image for full size.
 
@@ -109,15 +127,17 @@ From an aerial perspective, it is clearly visible where the highly tessellated w
 
 ![Water Mesh Actor Far Distance: Enabled](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d2d29563-00dd-437c-b041-0a43e0a54a21/17-water-mesh-actor-far-distance-enabled.png "Water Mesh Actor Far Distance Enabled")
 
-
-
-A simplified Material Instance of the base water material, called **Water\_FarMesh**, is available for use in the `Water Content/Materials/WaterSurface` folder of your Content Browser.
+> [!TIP]
+>
+> A simplified Material Instance of the base water material, called **Water\_FarMesh**, is available for use in the `Water Content/Materials/WaterSurface` folder of your Content Browser.
 
 ## Water Materials and Underwater Post Processing
 
 The Water system uses several different types of materials to handle rendering of the water surface and transitions between different types of Water Bodies, such as a river flowing into the ocean. The Water system also uses a Post Process Material to define the look below the surface of the water.
 
 Each Water Body has a set of material assignment slots that can be used to override the preconfigured default water materials.
+
+![Underwater post process settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2e5f8b28-9f8a-46bb-bcb7-fb0c7f2b2068/18-under-water-post-process-settings.png)
 
 Click image for full size.
 
@@ -129,14 +149,16 @@ In the images below, you can see how parameters for float values, RGBA colors, a
 
 |  |  |
 | --- | --- |
-| Click image for full size. | Click image for full size. |
+| Water basematerial Click image for full size. | Water material instance Click image for full size. |
 | Base Material with Switches and Parameters | Material Instance using the Override Switches and Parameters |
 
 Click image for full size.
 
 Most material parameters are similar across the Water Body types using their Lake, Ocean, or River materials. The one exception is the River's material. The River material contains specific parameters that other Water Body materials don't have, such as velocity, flow control, density, and more. However, River Water Bodies do not have a parameter for waves, whereas Oceans and Lakes do.
 
-Explore each of the different Water Body type Material Instances by opening the `Water Content/Materials/WaterSurface` folder in the Content Browser.
+> [!TIP]
+>
+> Explore each of the different Water Body type Material Instances by opening the `Water Content/Materials/WaterSurface` folder in the Content Browser.
 
 ### River Water Body Material Transitions
 
@@ -154,27 +176,37 @@ In the simple example scene below, a landmass is used that contains a Lake Water
 
 An important aspect of water, depending on your project, is transitioning from above to below the water's surface. The Water system handles this using post processing.
 
-Water Bodies each have an **Underwater Post Process Material** assigned, that drives transition through the water's surface using a [Post Process Material](https://dev.epicgames.com/documentation/unreal-engine/post-process-materials-in-unreal-engine?application_version=5.8). Underwater post processing happens automatically when a camera is within the bounds of a given Water Body and is submerged below the water's surface. The Post Process Material also handles transitioning in and out of water by masking out parts of the scene that are not underwater to create a partially underwater view.
+Water Bodies each have an **Underwater Post Process Material** assigned, that drives transition through the water's surface using a [Post Process Material](post-process-materials-in-unreal-engine.md). Underwater post processing happens automatically when a camera is within the bounds of a given Water Body and is submerged below the water's surface. The Post Process Material also handles transitioning in and out of water by masking out parts of the scene that are not underwater to create a partially underwater view.
+
+![Water underwater post processing](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0152f718-0aa5-4dce-9a2d-7cb3dc3c0ced/22-water-underwater-post-processing.png)
 
 Click image for full size.
 
 Each Water Body's **Details** panel includes specific settings for the Actor, and provides access to the **Post Processing Settings** to further adjust the look of being underwater without needing to open and manually configure material properties.
 
+![Water underwater post processing material slot](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4abee4a0-dc05-4898-89bd-f4615cc03d77/23-water-under-water-post-processing-material-slot.png)
+
 Click image for full size.
 
-For optimization purposes, the underwater post processing is only active when the camera is under, or slightly above, the water's surface. This is meant to take into account Lakes and Oceans where wave peaks and valleys can cause the camera to become fully or partially submerged. The underwater post process requires that **Generate Collision** be enabled for this underwater post processing to work.
-
-Also, Water Body tile meshes are able to seamlessly blend using the transitional materials of the River Water Body. However, should the look of the underwater post processing differ significantly between two Water Bodies (such as moving from a clear river to a murky lake), there is a hard transition as the camera moves between the two post processing volumes.
+> [!NOTE]
+>
+> For optimization purposes, the underwater post processing is only active when the camera is under, or slightly above, the water's surface. This is meant to take into account Lakes and Oceans where wave peaks and valleys can cause the camera to become fully or partially submerged. The underwater post process requires that **Generate Collision** be enabled for this underwater post processing to work.
+>
+> Also, Water Body tile meshes are able to seamlessly blend using the transitional materials of the River Water Body. However, should the look of the underwater post processing differ significantly between two Water Bodies (such as moving from a clear river to a murky lake), there is a hard transition as the camera moves between the two post processing volumes.
 
 ### Single Layer Water Material Shading Model
 
 The **Single Layer Water** shading model is used for all default water materials because it renders a cost-effective translucency method using a single depth layer. This physically-based shading model supports proper light scattering, absorption, reflection and refraction, and shadowing on the surface of water.
 
+![Water single layer water material](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/76b60fcd-f893-482f-96c0-a9ac62c1ccf8/24-water-single-layer-water-material.png)
+
 Click image for full size.
 
-All default water materials assigned to Water Bodies use the Single Layer Water shading model. Any shading model can be used with Water Bodies.
-
-For more information on this shading model, see [Single Layer Water Shading Model](https://dev.epicgames.com/documentation/unreal-engine/single-layer-water-shading-model-in-unreal-engine?application_version=5.8).
+> [!NOTE]
+>
+> All default water materials assigned to Water Bodies use the Single Layer Water shading model. Any shading model can be used with Water Bodies.
+>
+> For more information on this shading model, see [Single Layer Water Shading Model](single-layer-water-shading-model-in-unreal-engine.md).
 
 ### Creating Your Own Water Material
 

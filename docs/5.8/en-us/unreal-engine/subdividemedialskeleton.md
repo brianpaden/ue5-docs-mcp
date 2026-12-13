@@ -1,6 +1,6 @@
 # SubdivideMedialSkeleton
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SubdivideMedialSkeleton
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/subdividemedialskeleton
 
 > Application Version: 5.8
 

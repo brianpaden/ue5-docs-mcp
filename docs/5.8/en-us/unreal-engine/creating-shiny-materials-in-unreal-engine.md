@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+A guide for making shiny Materials
+
 Every object in the real world has some degree of shininess to it. In some cases this shininess (or reflectivity) is obvious, as with mirrors, chrome, or glass. Other times it is more subtle, as with painted wood, or smooth but unpolished stone / concrete.
 
-In Unreal Engine, you can simulate the shininess of objects using the **Metallic, Specular, and Roughness** [Material inputs](https://dev.epicgames.com/documentation/unreal-engine/material-inputs-in-unreal-engine?application_version=5.8). This tutorial demonstrates a few common ways to introduce shininess in your Materials.
+In Unreal Engine, you can simulate the shininess of objects using the **Metallic, Specular, and Roughness** [Material inputs](material-inputs-in-unreal-engine.md). This tutorial demonstrates a few common ways to introduce shininess in your Materials.
 
 ## Shininess
 
@@ -51,7 +53,9 @@ On the far left, the sphere has a Roughness value of **0** and appears fully mir
 
 ## Specular & Shininess
 
-In 99 percent of cases, you will not need to adjust the **Specular** input. The default value of **0.5** is suitable (and accurate) for most Materials.
+> [!NOTE]
+>
+> In 99 percent of cases, you will not need to adjust the **Specular** input. The default value of **0.5** is suitable (and accurate) for most Materials.
 
 The **Specular** input can also have an effect on the shininess of a Material. Pushing the Specular value closer to 1 will make the reflections or specular highlights of a Material appear brighter and stronger. Lowering that value closer to 0 will weaken the specular reflections until they are almost invisible.
 
@@ -67,13 +71,15 @@ The default specular value of 0.5 accurately reproduces the measured specularity
 
 Use the following steps to create a shiny Material.
 
-This tutorial uses textures from the Unreal Engine **Starter Content**. If you did not include the Starter Content in your project, read the [Migrating content](https://dev.epicgames.com/documentation/unreal-engine/migrating-assets-in-unreal-engine?application_version=5.8)
-page for information about how to move content between projects. This way you can add the Starter Content to your current project.
+> [!NOTE]
+>
+> This tutorial uses textures from the Unreal Engine **Starter Content**. If you did not include the Starter Content in your project, read the [Migrating content](migrating-assets-in-unreal-engine.md)
+> page for information about how to move content between projects. This way you can add the Starter Content to your current project.
 
 1. **Right-click** in the Content Browser and choose **Material** from the Create Basic Asset section in the context menu.
 
    ![Create new Material](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d3d8fae3-4429-4bb3-9bed-b3ead715abb9/create-material.png)
-2. Name the Material **ShinyMaterial** and then **double-click** the thumbnail to open it in the [Material Editor](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-editor-user-guide?application_version=5.8).
+2. Name the Material **ShinyMaterial** and then **double-click** the thumbnail to open it in the [Material Editor](unreal-engine-material-editor-user-guide.md).
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6a117eb8-590b-4078-9044-5104855fd1b1/double-click-material.png)
 3. With the Material open, add the following Textures and Material Expression Nodes to the Material Graph. You can find the textures in the **StarterContent > Textures** folder in the Content Browser.
@@ -87,7 +93,7 @@ page for information about how to move content between projects. This way you ca
    * **Metallic:** Default Value **0**
    * **Specular:** Default Value **0.5**
    * **Roughness:** Default Value **0.5**![Rename parameters](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6d09422d-4e75-4e98-a8c4-9cab208878b8/rename-parameters.png)
-5. Connect all of the Material Expression nodes to their corresponding inputs on the [Main Material Node](https://dev.epicgames.com/documentation/unreal-engine/using-the-main-material-node-in-unreal-engine?application_version=5.8). When completed, the Material Graph should look something like this:
+5. Connect all of the Material Expression nodes to their corresponding inputs on the [Main Material Node](using-the-main-material-node-in-unreal-engine.md). When completed, the Material Graph should look something like this:
 
    ![Connect Material Expressions](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/da32ec9a-5c08-4662-ad5b-9ffb4fb81ec0/connect-material-expressions.png)
 6. Click the **Apply** and **Save** buttons in the toolbar to compile the Material and then close the Material Editor.
@@ -96,7 +102,9 @@ page for information about how to move content between projects. This way you ca
 7. Find the **ShinyMaterial** asset in the Content Browser, **right-click** it and select the **Create Material Instance** option from the context menu.
 
    ![Create Material Instance](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1afb3d13-10ad-44e4-b2f2-4e9e4dcef426/create-material-instance.png)
-8. **Double-click** the Material Instance in the Content Browser to open it in the [Material Instance Editor](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-instance-editor-ui?application_version=5.8). In the Instance Editor, enable all three **Global Scalar Parameter Values** by checking the box next to each parameter name.
+8. **Double-click** the Material Instance in the Content Browser to open it in the [Material Instance Editor](unreal-engine-material-instance-editor-ui.md). In the Instance Editor, enable all three **Global Scalar Parameter Values** by checking the box next to each parameter name.
+
+   ![Override parameter values](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/59b3f473-4569-475f-b60f-97033be52b55/override-parameter-values.png)
 
 With the **Scalar Parameter Values** enabled, you can change the values and immediately see your changes in the preview viewport. For example, if you set **Metallic to 1** and then set **Roughness to 0.2**, you will get a very shiny metal that looks like gold, with some surface imperfections from the normal map.
 
@@ -114,6 +122,6 @@ Finally, if you set **Metallic to 0** and **Roughness to 0.15** the surface stop
 
 When you configure the **Roughness** value for your Materials remember that most objects have some degree of shininess. Even surfaces that you wouldn't normally think of as reflective tend to show some kind of specular highlight when hit by a strong enough light source.
 
-Most of the time you should avoid using 0 or 1 for your Roughness value, and instead use a value that falls somewhere between the two extremes. Texture masks are often used to add variation and noise to the Roughness value. This produces surfaces that are not uniformely shiny or dull, but some interesting combination of both. Read about [texture masking](https://dev.epicgames.com/documentation/unreal-engine/using-texture-masks-in-unreal-engine?application_version=5.8) here.
+Most of the time you should avoid using 0 or 1 for your Roughness value, and instead use a value that falls somewhere between the two extremes. Texture masks are often used to add variation and noise to the Roughness value. This produces surfaces that are not uniformely shiny or dull, but some interesting combination of both. Read about [texture masking](using-texture-masks-in-unreal-engine.md) here.
 
 Remember to consider the performance cost of reflective Materials, and be mindful when using a lot of Metallic surfaces in close proximity. Materials can have a high performance cost when Metallic objects reflect one another, or reflect one another's reflections.

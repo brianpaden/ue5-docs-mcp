@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference guide to the Collision Presets section.
+
 There are a large number of properties and settings in the Collision Presets/Collision Response section of the Collision Properties category, so they've been separated out for clarity.
 
 ## Properties
@@ -14,16 +16,16 @@ Below are the properties for the Collision Presets, a sub-category in the Collis
 
 ### Collision Presets
 
-* [**Collision Presets Defaults**](https://dev.epicgames.com/documentation/unreal-engine/collision-response-reference-in-unreal-engine?application_version=5.8#collisionpresetsdefaults)
-* [**Collision Enabled**](https://dev.epicgames.com/documentation/unreal-engine/collision-response-reference-in-unreal-engine?application_version=5.8#collisionenabled)
-* [**Object Type**](https://dev.epicgames.com/documentation/unreal-engine/collision-response-reference-in-unreal-engine?application_version=5.8#objecttype)
-* [**Collision Responses**](https://dev.epicgames.com/documentation/unreal-engine/collision-response-reference-in-unreal-engine?application_version=5.8#collisionresponses)
-* [**Trace Responses**](https://dev.epicgames.com/documentation/unreal-engine/collision-response-reference-in-unreal-engine?application_version=5.8#traceresponses)
-* [**Object Responses**](https://dev.epicgames.com/documentation/unreal-engine/collision-response-reference-in-unreal-engine?application_version=5.8#objectresponses)
+* [**Collision Presets Defaults**](collision-response-reference-in-unreal-engine.md#collisionpresetsdefaults)
+* [**Collision Enabled**](collision-response-reference-in-unreal-engine.md#collisionenabled)
+* [**Object Type**](collision-response-reference-in-unreal-engine.md#objecttype)
+* [**Collision Responses**](collision-response-reference-in-unreal-engine.md#collisionresponses)
+* [**Trace Responses**](collision-response-reference-in-unreal-engine.md#traceresponses)
+* [**Object Responses**](collision-response-reference-in-unreal-engine.md#objectresponses)
 
 #### Collision Presets Defaults
 
-The default collision profiles and any you have created in Project **Settings** -> **Engine** -> **Collision** -> **Preset** (see: [Add a Custom Object Type to Your Project](https://dev.epicgames.com/documentation/unreal-engine/add-a-custom-object-type-to-your-project-in-unreal-engine?application_version=5.8) for information on creating custom collision profiles), will appear here.
+The default collision profiles and any you have created in Project **Settings** -> **Engine** -> **Collision** -> **Preset** (see: [Add a Custom Object Type to Your Project](add-a-custom-object-type-to-your-project-in-unreal-engine.md) for information on creating custom collision profiles), will appear here.
 
 | Property | Description |
 | --- | --- |

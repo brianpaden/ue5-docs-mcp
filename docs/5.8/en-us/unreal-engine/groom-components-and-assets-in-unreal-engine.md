@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+The assets and components to use and render grooms.
+
 Traditionally, creating hair for use in real-time games and projects is done using card-based techniques, or other similar approximations. Card-based workflows use many flag sheets (or cards) to give the approximate shape and motion of a much larger number of individual hairs. Unreal Engine's groom system and tools provide a workflow for you to render hair using strand-based techniques, which significantly improves visual fidelity of simulated hair for real-time use cases.
 
-While no standard file format currently exists for hair grooms, Unreal Engine's groom system provides a naming convention-based scheme using Alembic file types to ingest data exported from your modeling application to Unreal Engine. This convention-based naming supports multiple hair groupings within a single file, such as hair for the head, vellus hair, beard, eyelashes, and eyebrows. This groom system also uses its own hair shader and rendering system, along with dynamic physics integration driven by [Niagara](https://dev.epicgames.com/documentation/unreal-engine/creating-visual-effects-in-niagara-for-unreal-engine?application_version=5.8).
+While no standard file format currently exists for hair grooms, Unreal Engine's groom system provides a naming convention-based scheme using Alembic file types to ingest data exported from your modeling application to Unreal Engine. This convention-based naming supports multiple hair groupings within a single file, such as hair for the head, vellus hair, beard, eyelashes, and eyebrows. This groom system also uses its own hair shader and rendering system, along with dynamic physics integration driven by [Niagara](creating-visual-effects-in-niagara-for-unreal-engine.md).
 
 Setting up a groom for a character in Unreal Engine requires several parts:
 
@@ -14,7 +16,9 @@ Setting up a groom for a character in Unreal Engine requires several parts:
 * A **Groom Binding** asset that links a groom to a skeletal mesh.
 * A **Groom Component** that represents instances of groom assets.
 
-Unreal Engine's groom system provides a minimal viable implementation of strand-based groom importing, editing, rendering, and simulation. The system does not provide a hair grooming solution, like being able to shape hair. This should be done in applications like Maya with [XGen](https://knowledge.autodesk.com/support/maya/learn-explore/caas/CloudHelp/cloudhelp/2015/ENU/Maya/files/GUID-47644337-40F0-4766-BD3B-4104F9F9B7E2-htm.html), [Ornatrix](https://ephere.com/plugins/autodesk/max/ornatrix/), [Yeti](https://peregrinelabs.com/yeti/), [Shave and a Haircut](https://www.unrealengine.com/en-US/programs/shave-and-a-haircut?sessionInvalidated=true), or [Houdini](https://www.sidefx.com/docs/houdini/fur/workflow.html).
+> [!NOTE]
+>
+> Unreal Engine's groom system provides a minimal viable implementation of strand-based groom importing, editing, rendering, and simulation. The system does not provide a hair grooming solution, like being able to shape hair. This should be done in applications like Maya with [XGen](https://knowledge.autodesk.com/support/maya/learn-explore/caas/CloudHelp/cloudhelp/2015/ENU/Maya/files/GUID-47644337-40F0-4766-BD3B-4104F9F9B7E2-htm.html), [Ornatrix](https://ephere.com/plugins/autodesk/max/ornatrix/), [Yeti](https://peregrinelabs.com/yeti/), [Shave and a Haircut](https://www.unrealengine.com/en-US/programs/shave-and-a-haircut?sessionInvalidated=true), or [Houdini](https://www.sidefx.com/docs/houdini/fur/workflow.html).
 
 ## Groom Asset
 
@@ -24,12 +28,12 @@ A **Groom** asset is created when you import an Alembic (\*.abc) file. These ass
 
 When you open a groom asset, you can do the following in the Groom Asset Editor:
 
-* [Assign Materials](https://dev.epicgames.com/documentation/unreal-engine/groom-materials-in-unreal-engine?application_version=5.8)
-* [Define levels of detail settings that represent strands, cards, or a mesh](https://dev.epicgames.com/documentation/unreal-engine/setting-up-level-of-detail-for-grooms-in-unreal-engine?application_version=5.8)
-* [Enable and configure physics settings](https://dev.epicgames.com/documentation/unreal-engine/enabling-physics-simulation-on-grooms-in-unreal-engine?application_version=5.8)
-* [Debug your groom with different view modes](https://dev.epicgames.com/documentation/unreal-engine/debugging-grooms-in-unreal-engine?application_version=5.8)
+* [Assign Materials](groom-materials-in-unreal-engine.md)
+* [Define levels of detail settings that represent strands, cards, or a mesh](setting-up-level-of-detail-for-grooms-in-unreal-engine.md)
+* [Enable and configure physics settings](enabling-physics-simulation-on-grooms-in-unreal-engine.md)
+* [Debug your groom with different view modes](debugging-grooms-in-unreal-engine.md)
 
-For more information about using this asset editor, see [Groom Asset Editor](https://dev.epicgames.com/documentation/unreal-engine/groom-asset-editor-user-guide-in-unreal-engine?application_version=5.8).
+For more information about using this asset editor, see [Groom Asset Editor](groom-asset-editor-user-guide-in-unreal-engine.md).
 
 ## Groom Binding
 
@@ -37,7 +41,7 @@ For more information about using this asset editor, see [Groom Asset Editor](htt
 
 ![Groom Binding Asset Editor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ae7c948b-b338-4ea0-8508-89f360f9dd3c/groom-binding-asset.png)
 
-For more information about this type of asset, see [Groom Bindings](https://dev.epicgames.com/documentation/unreal-engine/setting-up-bindings-for-grooms-in-unreal-engine?application_version=5.8).
+For more information about this type of asset, see [Groom Bindings](setting-up-bindings-for-grooms-in-unreal-engine.md).
 
 ## Groom Component
 

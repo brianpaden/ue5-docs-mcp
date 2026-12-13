@@ -4,11 +4,15 @@
 
 > Application Version: 5.8
 
+Setting up and using depth of field on mobile platforms.
+
 The following depth of field (DOF) method provides an optimized and low-cost depth of field effect for mobile platforms using the Forward rendering path.
 
 ## Gaussian
 
-Gaussian depth of field has been removed for use with the **Deferred Renderer** and **Desktop Forward Renderer** and only supports mobile platforms. To use this Gaussian DOF while working in Editor on a desktop computer, enable one of the mobile platform previewers using the [Mobile Previewer](https://dev.epicgames.com/documentation/404).
+> [!WARNING]
+>
+> Gaussian depth of field has been removed for use with the **Deferred Renderer** and **Desktop Forward Renderer** and only supports mobile platforms. To use this Gaussian DOF while working in Editor on a desktop computer, enable one of the mobile platform previewers using the [Mobile Previewer](https://dev.epicgames.com/documentation/404).
 
 The **Gaussian** depth of field method blurs the scene using a standard [Gaussian blur](https://en.wikipedia.org/wiki/Gaussian_blur) (or smoothing) function. Gaussian DOF blur foreground and background uses a fixed-size Gaussian blur kernel, which is very fast on lower-end hardware, such as mobile. This enables performance to be maintained with lower overhead costs where performance is critical.
 
@@ -31,6 +35,8 @@ Visualizing the **Depth of Field Layers** also includes useful information relev
 ## Focal Distance
 
 The **Focal Distance** represents the focal region and the angle of view that will be captured. A longer focal length has a shallow depth of field causing objects to be more blurred outside of the focal region while shorter focal lengths have a wider depth of field with sharper focus and fewer objects out of focus. The f-stop number can stay the same and changing the lens size adjusts how shallow or wide the depth of field effect is.
+
+![Focal Distance](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4890bf2c-4c79-4e87-afd4-ced68dfae42f/image_5.png)
 
 Click image for full size.
 
@@ -60,8 +66,8 @@ The Gaussian DOF settings and properties can be found under the Post Process Vol
 | **Near Transition Region** | The distance in Unreal Units from the focal region on the side nearer to the camera over which the scene transitions from focused to blurred when using Bokeh or Gaussian DOF. |
 | **Far Transition Region** | The distance in Unreal units from the focal region on the side farthest from the camera over which the scene transitions from focused to blurred when using Bokeh or Gaussian DOF. |
 | **Scale** | This blends the DOF in the scene. A value of 0 turns it off. |
-| **Near Blur Size** | The maximum size (in percent of the view width) of the near blur for Gaussian-based DOF.  Note that performance cost scales with size. |
-| **Far Blur Size** | The maximum size (in percent of the view width) of the far blur for Gaussian-based DOF.  Note that performance cost scales with size. |
+| **Near Blur Size** | The maximum size (in percent of the view width) of the near blur for Gaussian-based DOF.  [!NOTE]  Note that performance cost scales with size. |
+| **Far Blur Size** | The maximum size (in percent of the view width) of the far blur for Gaussian-based DOF.  [!NOTE]  Note that performance cost scales with size. |
 | **Occlusion** | The occlusion tweak factor of 1. Using a value of 0.18 gets natural occlusion and a value of 0.4 solves layer color leaking issues. |
-| **Sky Distance** | Artificial distance to allow the skybox to be in focus (for example, 200000 units), where values less than 0 will disable the feature.  Note that this feature can cost performance. |
-| **Vignette Size** | Artificial circular mask to (near) blur content outside the radius diameter in percent of the screen width.  It adds performance costs if the mask is used. |
+| **Sky Distance** | Artificial distance to allow the skybox to be in focus (for example, 200000 units), where values less than 0 will disable the feature.  [!NOTE]  Note that this feature can cost performance. |
+| **Vignette Size** | Artificial circular mask to (near) blur content outside the radius diameter in percent of the screen width.  [!NOTE]  It adds performance costs if the mask is used. |

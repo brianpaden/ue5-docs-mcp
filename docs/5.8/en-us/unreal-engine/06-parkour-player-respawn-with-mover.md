@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use Mover to teleport the player to a respawn location.
+
 In this part of the Mover Plugin tutorial series, you’ll implement two ways to respawn the player:
 
 - If the player touches a danger zone, use Mover to return them to a respawn point so they can try that segment of the course again.
@@ -54,7 +56,7 @@ The **Respawn** function queues two pieces of movement on the Pawn's Mover compo
 To implement a Respawn function that moves the player to their respawn point, follow these steps:
 
 1. In BP\_ParkourPlayerController, create a new function named `Respawn`.
-2. In the **Respawn** function graph, drag off the function entry node and create a **Queue Instant Movement Effect** node (where the **Target** is **Mover Component**). ![Image](https://dev.epicgames.com/community/api/documentation/image/c582056f-42fe-4689-953e-8b7a98469abd)
+2. In the **Respawn** function graph, drag off the function entry node and create a **Queue Instant Movement Effect** node (where the **Target** is **Mover Component**). > [!TIP] > To find this node, you may need to disable **Context Sensitive**. Remember to re-enable it the next time you open the node actions list. ![Image](https://dev.epicgames.com/community/api/documentation/image/c582056f-42fe-4689-953e-8b7a98469abd)
 3. After **Queue Instant Movement Effect**, create a **Queue Layered Move** node. ![Image](https://dev.epicgames.com/community/api/documentation/image/63c42935-ba7b-44ac-a441-d2c44c1a4052)
 4. Add the controlled Pawn’s Mover Component as the Target of both nodes: Below the function entry node, add a **Get Controlled Pawn** node. Drag off the **Return Value** pin and add a **Get Component by Class** node. In the node, change **Component Class** to **Mover Component**. Connect the **Get Component by Class** node’s **Return Value** to both **Queue** nodes’ **Target** pins. ![Image](https://dev.epicgames.com/community/api/documentation/image/ba44f1fb-a6e7-4fb0-9c6c-ee31eb960f79)
 5. Set up the Instant Movement Effect: Drag off the **Instant Movement Effec**t pin and add a **Make Teleport Instant Movement Effect** node. From the **My Blueprints** panel, drag the **Respawn Location** and **Respawn Rotation** variables onto their matching pins in the **Movement Effect** node. For **Use Actor Rotation**, remove the checkmark to set it to false. Now the effect applies **Target Rotation** instead of keeping the Pawn's current rotation. ![Image](https://dev.epicgames.com/community/api/documentation/image/58b67150-3e9e-4f00-8de0-c91af291f4c2)
@@ -74,7 +76,7 @@ The player should be able to restart the level to try again when they are ready.
 To add an Input Action that restarts the level, follow these steps:
 
 1. In your **Content > Parkour > Input > Actions** folder, create a new Input Action named `IA_Restart`.
-2. Add a binding for **IA\_Restart** in your Input Mapping Context (IMC\_Mover). In the binding, add a **Trigger** and set it to **Pressed**. ![Image](https://dev.epicgames.com/community/api/documentation/image/63c57822-a1d4-462e-8524-04fdeac8f616)
+2. Add a binding for **IA\_Restart** in your Input Mapping Context (IMC\_Mover). In the binding, add a **Trigger** and set it to **Pressed**. ![Image](https://dev.epicgames.com/community/api/documentation/image/63c57822-a1d4-462e-8524-04fdeac8f616) > [!NOTE] > Add a binding for a game controller if you are supporting both types of input.
 3. Restarting the level isn’t Pawn behavior, so it’s best to add this control to the Player Controller. In BP\_ParkourPlayerController’s **Event Graph**, add an **IA\_Restart** Enhanced Input Action event node. ![Image](https://dev.epicgames.com/community/api/documentation/image/a3cd0ab1-d3da-4385-936b-954ecbfd808b)
 4. Expand the node to see more pin options. Drag off the **Started** pin and add a **Get Current Level Name** node.
 5. Drag off the **Get Current Level Name** node and add an **Open Level (by Name)** node. Connect the **Return Value** and **Level Name** pins. ![Image](https://dev.epicgames.com/community/api/documentation/image/b698778f-06e3-49cd-98c9-b69155fdf663)
@@ -103,24 +105,8 @@ To call **CheckIfFinished** when the player collects a checkpoint, follow these 
 2. Drag off the second **Set** node and call **CheckIfFinished**. This function call updates the **Finished** variable if the player has collected all checkpoints. ![Image](https://dev.epicgames.com/community/api/documentation/image/5fc1ad78-c191-4d34-bd5e-e63517230a02)
 3. Save and compile and Blueprint.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "These steps track whether the player has collected every checkpoint. Nothing in this tutorial acts on that result, but the <b>Finished</b> variable gives you a hook for your own end-of-run logic. For example, saving a best run time, or displaying a Widget Blueprint that congratulates the player and prompts them to play again or go to the next level.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> These steps track whether the player has collected every checkpoint. Nothing in this tutorial acts on that result, but the **Finished** variable gives you a hook for your own end-of-run logic. For example, saving a best run time, or displaying a Widget Blueprint that congratulates the player and prompts them to play again or go to the next level.
 
 ## Create a Danger Zone
 
@@ -163,7 +149,7 @@ Add a **BP\_DangerZone** to your level and resize it as desired. Now play your g
 
 In your obstacle course, place danger zones beneath the parts of the course where a missed jump would otherwise leave the player stranded, such as the gaps between platforms.
 
-After the final checkpoint, add a message with a [Text Render Actor](https://dev.epicgames.com/documentation/unreal-engine/designer-01-project-setup-and-level-blockout-in-unreal-engine?application_version=5.8), imported asset, or [Widget Blueprint](https://dev.epicgames.com/documentation/unreal-engine/widget-blueprints-in-umg-for-unreal-engine?application_version=5.8) (UI message) that tells the player they need to press the Restart key (R or other button) to try again.
+After the final checkpoint, add a message with a [Text Render Actor](designer-01-project-setup-and-level-blockout-in-unreal-engine.md), imported asset, or [Widget Blueprint](widget-blueprints-in-umg-for-unreal-engine.md) (UI message) that tells the player they need to press the Restart key (R or other button) to try again.
 
 ## Building Your Obstacle Course
 
@@ -212,10 +198,10 @@ Add signs where a section introduces a new move, and include the controls the pl
 
 ## Next Up
 
-You did it! You have a parkour character, a full obstacle course, and a respawn loop. To add more to your game, these modules from [Your First Game in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/your-first-game-in-unreal-engine?application_version=5.8) cover features that build on what you've made:
+You did it! You have a parkour character, a full obstacle course, and a respawn loop. To add more to your game, these modules from [Your First Game in Unreal Engine](your-first-game-in-unreal-engine.md) cover features that build on what you've made:
 
-- [Related Document](en-us/unreal-engine/module-2-setting-up-the-start-countdown-in-unreal-engine.md)
+- [Module 2: Setting Up the Start Countdown](module-2-setting-up-the-start-countdown-in-unreal-engine.md) — In this module, we will show you how to create a countdown timer that plays at the start of the level. You will create an animated 3, 2, 1 countdown using Unreal Motion Graphics (UMG) and then use Blueprint logic to make it play at the start of the level.
 
-- [Related Document](en-us/unreal-engine/module-3-creating-the-game-timer-in-unreal-engine.md)
+- [Module 3: Creating the Game Timer](module-3-creating-the-game-timer-in-unreal-engine.md) — In this module, we will show you how to create a game timer that counts down and tracks the time in Blueprint, and convert the time to a minutes and seconds format.
 
-- [Related Document](en-us/unreal-engine/module-4-creating-the-game-over-and-level-complete-screens.md)
+- [Module 4: Creating the Game Over and Level Complete Screens](module-4-creating-the-game-over-and-level-complete-screens.md) — Create win and loss states using Game Over and Level Complete screens built in Unreal Motion Graphics (UMG).

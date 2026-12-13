@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to calibrate the display of content on the LED wall for capture with a given camera.
+
 ## Overview
 
 This document covers the steps to calibrate the display of content on the LED wall for capture with a given camera. The steps that are covered in more detail below are:
@@ -32,7 +34,7 @@ The important point is that the virtual scene is linear, and that the goal is fo
 
 The **Bloom Intensity** and **Vignette Intensity** should be set to **0.0**, as these effects are typically not desirable on the output to the LED wall. Additionally, you should set the **Expand Gamut** amount to **0.0** as well as the **Tone Curve** amount. It should be noted that the Tone Curve amount will automatically be set to zero when OCIO is active, but Expand Gamut is under user control.
 
-The OCIO conversion requires an OCIO Configuration Asset which refers to your local OCIO config file. Additionally, this Asset has an allowlist of colorspaces from the OCIO config that are then available for use by UE. See [this page](https://dev.epicgames.com/documentation/unreal-engine/opencolorio-quick-start-for-unreal-engine?application_version=5.8) for more info on how to associate a particular Source and Destination colorspace with a nDisplay output viewport.
+The OCIO conversion requires an OCIO Configuration Asset which refers to your local OCIO config file. Additionally, this Asset has an allowlist of colorspaces from the OCIO config that are then available for use by UE. See [this page](opencolorio-quick-start-for-unreal-engine.md) for more info on how to associate a particular Source and Destination colorspace with a nDisplay output viewport.
 
 * OCIO conversion from linear to signal value.
   + Source color space: Linear Working Color Space
@@ -43,9 +45,11 @@ The OCIO conversion requires an OCIO Configuration Asset which refers to your lo
     - Camera calibration matrix
     - Linear to PQ conversion
 
-While it is possible to use **Post Process Materials (PPMs)** After Tonemapping when OCIO is active, they will be operating on encoded data. This can give unexpected results, because all values that are available to the PPM are in the output signal color space and color encoding.
-
-If you need to alter the scene using a PPM, it is preferable to use it Before Tonemapping. This will ensure that the material is operating on linear values. If, for example, you wanted to provide your own color correction controls, this would be a suitable place for those operations.
+> [!NOTE]
+>
+> While it is possible to use **Post Process Materials (PPMs)** After Tonemapping when OCIO is active, they will be operating on encoded data. This can give unexpected results, because all values that are available to the PPM are in the output signal color space and color encoding.
+>
+> If you need to alter the scene using a PPM, it is preferable to use it Before Tonemapping. This will ensure that the material is operating on linear values. If, for example, you wanted to provide your own color correction controls, this would be a suitable place for those operations.
 
 ## Details of OCIO conversion
 
@@ -89,7 +93,9 @@ To set up the sequence of steps, a few individual OCIO color spaces need to be d
 			- !<CDLTransform> {slope: [100, 100, 100], direction: inverse}
 ```
 
-The OCIO Linear Reference space is the same as the Linear Camera Calibration space in this example, so there is no color conversion needed in the Gamut sRGB space.
+> [!NOTE]
+>
+> The OCIO Linear Reference space is the same as the Linear Camera Calibration space in this example, so there is no color conversion needed in the Gamut sRGB space.
 
 The actual target color space is the conversion to the Encoded Signal Color Space, as shown here. The conversion includes a Color Matrix followed by an encoding from Linear to PQ. The derivation of this Color Matrix is described later. The values in the Matrix Transform below are only shown as an example; these values must be replaced by the calibration done for your particular LEDs and camera.
 

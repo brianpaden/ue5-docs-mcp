@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Nodes that are called from gameplay code to begin execution of an individual network within the EventGraph.
+
 **Events** are nodes that are called from gameplay code to begin execution of an individual network
 within the **EventGraph**. They enable Blueprints to perform a series of actions in response to
 certain events that occur within the game, such as when the game starts, when a level resets, or when a player takes damage.
@@ -16,7 +18,9 @@ An event can only execute a single object. If you want to trigger multiple actio
 
 ## Event Level Reset
 
-This Blueprint Event node is only available in the Level Blueprint.
+> [!NOTE]
+>
+> This Blueprint Event node is only available in the Level Blueprint.
 
 ![LevelReset.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d66b5831-3660-46f2-8c53-b608f163dcdc/levelreset.png)
 
@@ -36,7 +40,9 @@ This event will execute when a number of conditions are met at the same time:
 * Both Actors that are to execute the event have **Generate Overlap Events** set to true.
 * And finally, both Actors' collision starts overlapping; moving together or one is created overlapping the other.
 
-For more information on collision, see: [Collision Responses](https://dev.epicgames.com/documentation/unreal-engine/collision-in-unreal-engine?application_version=5.8).
+> [!NOTE]
+>
+> For more information on collision, see: [Collision Responses](collision-in-unreal-engine.md).
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d6592c8e-b5d3-42cc-a025-96ee00c2a12c/beginoverlapex.png)
 
@@ -57,7 +63,9 @@ This event will execute when a number of conditions are met at the same time:
 * Both Actors that are to execute the event have **Generate Overlap Events** set to true.
 * And finally, both Actors' collision stop overlapping; moving apart or if one is destroyed.
 
-For more information on collision, see: [Collision Responses](https://dev.epicgames.com/documentation/unreal-engine/collision-in-unreal-engine?application_version=5.8).
+> [!NOTE]
+>
+> For more information on collision, see: [Collision Responses](collision-in-unreal-engine.md).
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a379f070-3b68-4b99-978a-fd945df45665/endoverlapex.png)
 
@@ -74,7 +82,9 @@ When this Blueprint Actor stops overlapping any other Actor except the Actor sto
 
 This event will execute as long as the collision settings on one of the Actors involved have **Simulation Generates Hit Events** set to true.
 
-If you are creating movement using Sweeps, you will get this event even if you don't have the flag selected. This occurs as long as the Sweep stops you from moving past the blocking object.
+> [!NOTE]
+>
+> If you are creating movement using Sweeps, you will get this event even if you don't have the flag selected. This occurs as long as the Sweep stops you from moving past the blocking object.
 
 | Item | Description |
 | --- | --- |
@@ -108,6 +118,8 @@ This event is passed along when general damage is to be dealt. Like drowning or 
 | **Instigated By** | Controller - The Controller of the Object that is responsible for the damage. This could be the Player Controller that fired a gun or an AIController that threw the grenade to deal the damage. |
 | **Damage Causer** | Actor - The Actor that caused the damage. This would be like a bullet or explosion. |
 
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cc443abf-b133-4954-85b8-9d6661c3b12c/anydamageex.png)
+
 Here if the damage being dealt to the Actor is coming from Water, it will subtract health and print a warning to the screen.
 
 ## Event Point Damage
@@ -131,6 +143,8 @@ This Blueprint Event node executes only on the server. For single player games, 
 | **Instigated By** | Actor - The Actor that is responsible for the damage. This would be the Actor that fired a gun or threw the grenade to deal the damage. |
 | **Damage Causer** | Actor - The Actor that caused the damage. This would be like a bullet or explosion. |
 
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/20fac8df-7513-440d-9efa-11a7bc323f04/pointdamageex.png)
+
 In this example, when any damage is received, the damage dealt is subtracted from the Actor's health, but if the Head of the Actor is hit then the Actor's health is set to -1.
 
 ## Event Radial Damage
@@ -150,6 +164,8 @@ The **Radial Damage** Event is called whenever the parent Actor for this sequenc
 | **Hit Info** | Struct HitResult - All the data collected in a Hit, you can pull off and "break" this result to gain access to the individual bits of data. |
 | **Instigated By** | Controller - The Controller (AI or Player) that instigated the damage. |
 | **Damage Causer** | Actor - The Actor that caused the damage. Could be a bullet, rocket, laser, or a character punching another. |
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fd683cfc-68cf-475a-8430-9c6a1e1d710f/radialdamageex.png)
 
 ## Event Actor Begin Cursor Over
 
@@ -206,7 +222,9 @@ This event is executed when the Actor is Destroyed.
 
 In this example, the variable of Score is being set to Value plus Score.
 
-The Destroyed Event will be deprecated in a future release! The functionality of the Destroyed function has been incorporated into the EndPlay function.
+> [!WARNING]
+>
+> The Destroyed Event will be deprecated in a future release! The functionality of the Destroyed function has been incorporated into the EndPlay function.
 
 ## Event Tick
 
@@ -225,7 +243,9 @@ This example uses Delta Seconds to form a countdown timer that displays in the l
 
 ## Event Receive Draw HUD
 
-This Event is only available to Blueprint Classes that inherit from the HUD class.
+> [!NOTE]
+>
+> This Event is only available to Blueprint Classes that inherit from the HUD class.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/412e4728-40ba-4b79-b309-d9f0aa3a7fce/drawhud.png)
 
@@ -237,6 +257,8 @@ This is a specialized event that enables Blueprints to draw to the HUD. The HUD 
 | **Size X** | Int - The width of the render window in pixels. |
 | **Size Y** | Int - The height of the render window in pixels. |
 
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/25f83551-dede-4a6d-8501-7f5e16e107ca/drawhudex.png)
+
 This will create a clickable Hit Box in the center of the render window, with a red box behind it so you can see it.
 
 ## Custom Event
@@ -245,7 +267,9 @@ This will create a clickable Hit Box in the center of the render window, with a 
 
 The Custom Event node is a specialized node with its own workflow.
 
-To learn more:
-
-* [Custom Events](https://dev.epicgames.com/documentation/unreal-engine/custom-events-in-unreal-engine?application_version=5.8): Create your own events that can be called at any point in your Blueprint's sequence.
-* [Calling Events through Sequencer](https://dev.epicgames.com/documentation/unreal-engine/fire-blueprint-events-during-cinematics-in-unreal-engine?application_version=5.8): Create events to be triggered at specific times during the playback of a cinematic sequence.
+> [!NOTE]
+>
+> To learn more:
+>
+> * [Custom Events](custom-events-in-unreal-engine.md): Create your own events that can be called at any point in your Blueprint's sequence.
+> * [Calling Events through Sequencer](fire-blueprint-events-during-cinematics-in-unreal-engine.md): Create events to be triggered at specific times during the playback of a cinematic sequence.

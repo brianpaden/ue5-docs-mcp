@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-[Sequencer](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-sequencer-movie-tool-overview?application_version=5.8), our in-engine cinematic editor, can be used in conjunction with the Composure compositing system.
+Product documentation including reference and guides for Unreal Engine
+
+[Sequencer](unreal-engine-sequencer-movie-tool-overview.md), our in-engine cinematic editor, can be used in conjunction with the Composure compositing system.
 
 ![Using Composure with Sequencer](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/aa214da4-16c5-41a7-8aeb-ea880c777505/composure-sequencer.gif "composure-sequencer.gif")
 
@@ -17,13 +19,17 @@ Primarily, Sequencer can be used to:
 
 Any Composure element can be added to a sequence to indicate that its output should be exported when rendering out the sequence using the **Render Movie Settings** dialog with the **ComposureExport** output format.
 
+![Render Movie Settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/14f6cde3-39ba-4419-a43d-92dbad9084e5/ue5_01-render-movie-settings.png)
+
 Click image to expand.
 
 When such elements are rendered as part of this process, their final output will be written out to disk as an EXR image using the filename format specified in the dialog. Additional format specifiers can be included in the directory and filename options for the **{element}** and **{pass}**.
 
-When multiple elements are included for **Export Output** in Sequencer, they will write over the same image file if **{element}** is not included in the name.
+> [!NOTE]
+>
+> When multiple elements are included for **Export Output** in Sequencer, they will write over the same image file if **{element}** is not included in the name.
 
-
+![Output Directory](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b1476723-ebb5-44a7-a4b4-9740c6657515/ue5_02-output-directory.png)
 
 Click image to expand.
 

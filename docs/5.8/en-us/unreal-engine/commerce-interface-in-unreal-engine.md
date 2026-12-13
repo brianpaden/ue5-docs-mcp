@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Purchase and redeem game content outside of gameplay.
+
 The **Online Services Commerce Interface** is Unreal Engine's foundation for any game service that provides players the ability to purchase or redeem game content outside of gameplay. The Commerce Interface consists of two primary components:
 
 - **Transactions**: the process of purchasing store items with platform currency. Once the transaction is complete, the interface will grant the player the appropriate entitlements.
@@ -58,13 +60,13 @@ After successfully purchasing and redeeming `PRODUCT_A`, the user decides to ent
 
 ## Converting Code from the Online Subsystem
 
-The Online Services Commerce Interface is responsible for all code owned by both the **Store** (read-only code) and **Purchase** (read / write code) interfaces from the [Online Subsystem](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-in-unreal-engine?application_version=5.8). The following table shows the correspondence between objects from the Online Systems Commerce Interface and their counterparts from the older Online Subsystem.
+The Online Services Commerce Interface is responsible for all code owned by both the **Store** (read-only code) and **Purchase** (read / write code) interfaces from the [Online Subsystem](online-subsystem-in-unreal-engine.md). The following table shows the correspondence between objects from the Online Systems Commerce Interface and their counterparts from the older Online Subsystem.
 
 | Online Services |   | Online Subsystem |   |
 | --- | --- | --- | --- |
 | **Interface** | **Object** | **Interface** | **Object** |
-| Commerce | Offer | [Store](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-store-interface-in-unreal-engine?application_version=5.5) | Offer |
-| Commerce | Entitlement | [Purchase](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-purchase-interface-in-unreal-engine?application_version=5.8) | Entitlement |
+| Commerce | Offer | [Store](online-subsystem-store-interface-in-unreal-engine.md) | Offer |
+| Commerce | Entitlement | [Purchase](online-subsystem-purchase-interface-in-unreal-engine.md) | Entitlement |
 
 ## More Information
 
@@ -72,24 +74,12 @@ The Online Services Commerce Interface is responsible for all code owned by both
 
 We welcome you to consult the `Commerce.h` header file directly for more information as needed. The Commerce Interface header file `Commerce.h` is located in the following directory:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "Engine\\Plugins\\Online\\OnlineServices\\Source\\OnlineServicesInterface\\Public\\Online",
-  "lines_of_code": 1,
-  "id": 150050,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTAwNTAsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNjozNiswMDowMCJ9--cdeb34ede829277d7e6b99824c85fbc6e3b8475bfd28106469b792184ef1725c",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+Engine\Plugins\Online\OnlineServices\Source\OnlineServicesInterface\Public\Online
 ```
 
-For a step-by-step guide on how to obtain the UE source code, refer to our documentation on [Downloading Unreal Engine Source Code](https://dev.epicgames.com/documentation/unreal-engine/downloading-source-code-in-unreal-engine?application_version=5.8).
+For a step-by-step guide on how to obtain the UE source code, refer to our documentation on [Downloading Unreal Engine Source Code](downloading-source-code-in-unreal-engine.md).
 
 ### Function Parameters and Return Types
 
-Refer to the [Functions](https://dev.epicgames.com/documentation/unreal-engine/overview-of-online-services-in-unreal-engine?application_version=5.5#functions) section of the Online Services Overview page for an explanation of function parameters and return types, including how to pass parameters and processing the results when functions return.
+Refer to the [Functions](overview-of-online-services-in-unreal-engine.md#functions) section of the Online Services Overview page for an explanation of function parameters and return types, including how to pass parameters and processing the results when functions return.

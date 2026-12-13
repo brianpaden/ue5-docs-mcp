@@ -1,6 +1,6 @@
 # Get Parent Weights
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetParentWeights
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getparentweights
 
 > Application Version: 5.8
 

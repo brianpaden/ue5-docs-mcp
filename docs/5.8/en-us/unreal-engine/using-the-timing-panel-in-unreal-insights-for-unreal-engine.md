@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+View a timeline with a detailed breakdown of CPU and GPU usage.
+
 The **Timing panel** shows a detailed view of CPU/GPU usage organized into separate tracks for each thread. Each track represents a processing thread and displays a timeline of events. The width of each event indicates how much time the thread spent processing it.
 
 ![Default view of the timing panel.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0f68118e-eb3a-4571-98d6-21471f5d76e1/main-image.png)
@@ -95,7 +97,9 @@ As an example, you can create a metadata filter with the key "AssetPath" with St
 
 The second example below shows a combination of a metadata filter with other types of filters. It searches for all timer name events with the name "FRDGBufferPool\_CreateBuffer" that have a metadata field with the key "SizeInBytes" of a type Int, and a value greater than 6500.
 
-You can use the special string \* to display all events that have attached metadata, regardless of key, type, or value.
+> [!NOTE]
+>
+> You can use the special string \* to display all events that have attached metadata, regardless of key, type, or value.
 
 ## View Mode
 
@@ -131,7 +135,9 @@ The following coloring modes are available for CPU and GPU thread tracks:
 
 ## Context Switches
 
-Context Switches are supported on Windows, XB1/XSX, and PS4/PS5 platforms.
+> [!NOTE]
+>
+> Context Switches are supported on Windows, XB1/XSX, and PS4/PS5 platforms.
 
 **Context Switches** provide additional display options for viewing GPU and CPU threads in the Timing Panel, as well as new options in their context menus. However, this functionality is not enabled by default. To enable the **ContextSwitch** trace channel, add `-trace=default,contextswitch` in the command line for running Unreal Editor or your application. For example:
 
@@ -141,11 +147,13 @@ Command Line
 	MyGame.exe -trace=default,ContextSwitch -tracehost=1.2.3.4
 ```
 
-On Windows, depending on your user permission settings, you need to run the command line or your application as an Administrator for the ContextSwitch channel to take effect.
+> [!WARNING]
+>
+> On Windows, depending on your user permission settings, you need to run the command line or your application as an Administrator for the ContextSwitch channel to take effect.
 
 Once you have recorded a trace session with this channel active, open your trace file in Unreal Insights. If a session has the ContextSwitch enabled, then the following information is displayed in the Timing Insights view:
 
-See the [Context Switches](https://dev.epicgames.com/documentation/unreal-engine/context-switches-in-unreal-engine-5?application_version=5.8) page for more information.
+See the [Context Switches](context-switches-in-unreal-engine-5.md) page for more information.
 
 ## Tasks
 
@@ -159,4 +167,4 @@ When Task support is enabled, task events will appear in the timeline. Additiona
 
 ![Example of tasks displayed in the Timing panel.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b7832534-1d24-4dc2-8e05-592c6f9286c3/tasks.png)
 
-See the [Task Graph Insights](https://dev.epicgames.com/documentation/unreal-engine/task-graph-insights-in-unreal-engine-5?application_version=5.8) page for more information.
+See the [Task Graph Insights](task-graph-insights-in-unreal-engine-5.md) page for more information.

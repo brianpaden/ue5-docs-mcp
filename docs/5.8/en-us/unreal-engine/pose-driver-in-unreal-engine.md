@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
-You can use the **Pose Driver** [Animation Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8) node to drive [Pose Assets](https://dev.epicgames.com/documentation/unreal-engine/animation-pose-assets-in-unreal-engine?application_version=5.8) using [animation curve](https://dev.epicgames.com/documentation/unreal-engine/animation-curves-in-unreal-engine?application_version=5.8) values to animate characters.
+Describes how to use the Pose Driver to drive Pose Asset or Curve values based on a bone's movement.
+
+You can use the **Pose Driver** [Animation Blueprint](animation-blueprints-in-unreal-engine.md) node to drive [Pose Assets](animation-pose-assets-in-unreal-engine.md) using [animation curve](animation-curves-in-unreal-engine.md) values to animate characters.
 
 ![pose driver aniamtion blueprint node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/53707b89-a67d-4d45-8fab-401d9a0897fe/posedrivernode.png)
 
-While the [Pose Blender](https://dev.epicgames.com/documentation/unreal-engine/pose-blender-in-unreal-engine?application_version=5.8) and [Pose by Name](https://dev.epicgames.com/documentation/unreal-engine/pose-blender-in-unreal-engine?application_version=5.8#posebyname) Animation Blueprint nodes are used to blend Pose Assets with existing animation poses, the Pose Driver node is used to drive the contained poses within a Pose Assets to animate characters.
+While the [Pose Blender](pose-blender-in-unreal-engine.md) and [Pose by Name](pose-blender-in-unreal-engine.md#posebyname) Animation Blueprint nodes are used to blend Pose Assets with existing animation poses, the Pose Driver node is used to drive the contained poses within a Pose Assets to animate characters.
 
 With the Pose Driver node, you can use bone motion to drive the Pose Asset playback at runtime.
 
@@ -17,9 +19,11 @@ With the Pose Driver node, you can use bone motion to drive the Pose Asset playb
 | pose driver demo using animation sequence curves to drive anim curve | anim graph with pose driver |
 | Viewport | Graph |
 
-By selecting a Pose Asset, setting [Pose Targets](https://dev.epicgames.com/documentation/unreal-engine/pose-driver-in-unreal-engine?application_version=5.8#posetargets) and a **Source Bone**, you can control the behavior of how the Pose Asset is driven using the source bone motion data.
+By selecting a Pose Asset, setting [Pose Targets](pose-driver-in-unreal-engine.md#posetargets) and a **Source Bone**, you can control the behavior of how the Pose Asset is driven using the source bone motion data.
 
-When reselecting a Pose Driver node's pose asset, and importing a new set of poses using the **Tool** property, you must create a new **Pose Driver** node.
+> [!WARNING]
+>
+> When reselecting a Pose Driver node's pose asset, and importing a new set of poses using the **Tool** property, you must create a new **Pose Driver** node.
 
 ## Pose Targets
 
@@ -59,12 +63,12 @@ The following properties can be adjusted for each individual Pose Target registe
 | **Drive** | Here you can select which pose from the set Pose Asset to drive using the Pose Target. |
 | **Hidden** | When enable this property will hide this Pose Target from debug drawing. |
 | **Override** | Here you can set an override the pose targets blending method and function. In the first field you can set the Blending Method form the following options:   * **Euclidian** * **Quaternion** * **Swing Angle** * **Twist Angle** * **Default Method**   In second field you can select an override blending function from the following options:   * **Gaussin** * **Exponential** * **Linear** * **Cubic** * **Quintic** * **Default Function** |
-| **Curve** | Enable this property when the Pose Target is an [Animation Curve](https://dev.epicgames.com/documentation/unreal-engine/animation-curves-in-unreal-engine?application_version=5.8) rather than an animation pose. When using animation poses as pose targets, disable this property. |
+| **Curve** | Enable this property when the Pose Target is an [Animation Curve](animation-curves-in-unreal-engine.md) rather than an animation pose. When using animation poses as pose targets, disable this property. |
 | **X**, **Y** and **Z** | Here you can reference and adjust the **X**, **Y**, and **Z** values of the Pose Target location. Which, by default, can be seen in the **Viewport** as a **green object**. If all values are set to Zero, the motion of the pose target will be isolated to the **Source Bone** and its **Children**. |
 
 ### Curve-Based Pose Targets
 
-Pose Targets can also be driven by [Animation Curves](https://dev.epicgames.com/documentation/unreal-engine/animation-curves-in-unreal-engine?application_version=5.8) instead of using a **Pose Asset**. In the Details panel of a **Pose Driver** node, set the **Drive Output** property to **Drive Curves**.
+Pose Targets can also be driven by [Animation Curves](animation-curves-in-unreal-engine.md) instead of using a **Pose Asset**. In the Details panel of a **Pose Driver** node, set the **Drive Output** property to **Drive Curves**.
 
 ![drive output property in pose driver details panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/beec09d5-f9a4-4a61-ace6-e542d4315676/driveoutput.png)
 
@@ -82,7 +86,7 @@ Here you can reference a list of the Pose Driver node's properties.
 | --- | --- |
 | **Source Bones** | Select a bone from the character's **skeleton** to use as a **Source Bone** to apply the driven animation pose parameters based on orientation. Many source bones can be added, but at least one is required. **Add (+)** Indexes, to define source bones to drive the pose orientation from. |
 | **Eval Space Bone** | Here, you can select optional bones from the character's **skeleton** to evaluate the **Source Bone**'s transform. If not specified, the **local space** of **Source Bone** is used. |
-| **Eval from Ref Pose** | When enabled, the Source Bone orientation and transform will be evaluated relative to its **Reference Pose** position. This is recommended when using **Swing** and **Twist Angle** as **Distance Method**, since the twist will be computed from the character's **Reference Pose**. When disabled, the **local space** of **Source Bone** will be used.  When **Eval Space Bone** is set, **Eval from Ref Pose** will be ignored. |
+| **Eval from Ref Pose** | When enabled, the Source Bone orientation and transform will be evaluated relative to its **Reference Pose** position. This is recommended when using **Swing** and **Twist Angle** as **Distance Method**, since the twist will be computed from the character's **Reference Pose**. When disabled, the **local space** of **Source Bone** will be used.  [!WARNING]  When **Eval Space Bone** is set, **Eval from Ref Pose** will be ignored. |
 | **Only Drive Selected Bones** | When enabled, all bones that are not set in the **Only Drive Bones** property will be filtered out. |
 | **Only Drive Bones** | Here you can add and select bones from the character's skeleton, to be exclusively used when the **Only Drive Selected Bones** property is enabled. |
 | **Solver Type** | Here you can specify which type of blending solver to use. Typically, the **Additive** solver requires normalization, and the **Interpolation** solver does not. The **Interpolative** solver also has smoother blending, whereas the **Additive** solver requires more targets but has a more precise control over the influence of each target.   * **Additive**: The additive solver sums up contributions from each target. It's faster but may require more targets for a good coverage, and requires the normalization step to be performed for smooth results. * **Interpolative**: The interpolative solver interpolates the values from each target based on distance. As long as the input values are within the area bounded by the targets, the interpolation is well-behaved and return weight values within the 0% - 100% limit with no normalization required. Interpolation also gives smoother results, with fewer targets, than additive but at a higher computational cost. |

@@ -1,6 +1,6 @@
 # ExtractBodyPartsArrayFromBodySizeParts
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/ExtractBodyPartsArrayFromBodySizeParts
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/extractbodypartsarrayfrombodysizeparts
 
 > Application Version: 5.8
 

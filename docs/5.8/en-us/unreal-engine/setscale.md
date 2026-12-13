@@ -1,6 +1,6 @@
 # Set Scale
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetScale
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setscale
 
 > Application Version: 5.8
 

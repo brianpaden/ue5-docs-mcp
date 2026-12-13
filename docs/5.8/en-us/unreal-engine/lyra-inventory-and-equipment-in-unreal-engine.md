@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Explore the Inventory and Equipment systems used in the Lyra Sample Game.
+
 ## Lyra Inventory and Equipment
 
 An **Inventory** is a collection of items that are in your possession, but they may also be stowed away, perhaps hidden inside a container such as a backpack.
@@ -41,7 +43,9 @@ Lyra has a variety of fragments you can be apply to inventory items:
 | InventoryFragment\_QuickbarIcon | Determines HUD icons used for items that occupy a slot in the player's quick bar UI. |
 | InventoryFragment\_ReticleConfig | Specifies alternative HUD reticle classes to instantiate when this inventory item is equipped. |
 
-You can customize Lyra's Inventory Fragment Item effects by implementing new fragment types.
+> [!NOTE]
+>
+> You can customize Lyra's Inventory Fragment Item effects by implementing new fragment types.
 
 ## Item Pickups
 
@@ -49,9 +53,11 @@ The `ALyraWeaponSpawner` class contains an example of how pickups function toget
 
 ## Equipment
 
-**Equipment** is an item that can be equipped to a player, potentially changing their gameplay visuals, UI, or granting passive or active [Abilities](https://dev.epicgames.com/documentation/unreal-engine/abilities-in-lyra-in-unreal-engine?application_version=5.8). Typically an equipped item is instantiated based on an inventory item.
+**Equipment** is an item that can be equipped to a player, potentially changing their gameplay visuals, UI, or granting passive or active [Abilities](abilities-in-lyra-in-unreal-engine.md). Typically an equipped item is instantiated based on an inventory item.
 
-Unlike inventory items, equipment items only exist when equipped.
+> [!NOTE]
+>
+> Unlike inventory items, equipment items only exist when equipped.
 
 ## Relationship with UI
 
@@ -61,7 +67,9 @@ The **Quick Bar** is a player HUD area where equipable inventory items are shown
 
 As you choose different quick bar slots, weapons in the player's inventory are equipped, and unequipped.
 
-See the **W\_QuickBar** and **W\_QuickBarSlot** widget Blueprints for implementation details.
+> [!NOTE]
+>
+> See the **W\_QuickBar** and **W\_QuickBarSlot** widget Blueprints for implementation details.
 
 ### Custom Reticles
 

@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+A quick guide on the elements needed to begin working with Blueprints.
+
 This page aims to quickly get you started using **Blueprints** by covering the most basic use cases and commonly used actions.
 
-For more detailed information on Blueprints, refer to the [Blueprints Visual Scripting](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8) documentation.
+For more detailed information on Blueprints, refer to the [Blueprints Visual Scripting](blueprints-visual-scripting-in-unreal-engine.md) documentation.
 
 ## Creating Blueprints
 
@@ -18,10 +20,10 @@ There are several methods in which you can create Blueprints, the first is throu
 2. Select **Blueprint Class** from the **Create Basic Asset** section of the dropdown menu.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/846ba685-3440-4abb-b515-7fc74402a95a/contentbrowserdropdown.png)
-
-
-   You can create several different [types of Blueprint Assets](https://dev.epicgames.com/documentation/unreal-engine/types-of-blueprints-in-unreal-engine?application_version=5.8) from the **Blueprints** option under **Create Advanced Asset**.
-3. Choose a **Parent Class** for your Blueprint Asset. See [Parent Classes](https://dev.epicgames.com/documentation/unreal-engine/blueprint-class-assets-in-unreal-engine?application_version=5.8#parentclasses) for more information.
+   > [!NOTE]
+   >
+   > You can create several different [types of Blueprint Assets](types-of-blueprints-in-unreal-engine.md) from the **Blueprints** option under **Create Advanced Asset**.
+3. Choose a **Parent Class** for your Blueprint Asset. See [Parent Classes](blueprint-class-assets-in-unreal-engine.md#parentclasses) for more information.
 
    ![Choose a Parent Class](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b4cc035a-4fad-4b19-90d2-39d538604814/new_asset_parent_class.png)
 
@@ -34,9 +36,9 @@ After you select your class, a new Blueprint asset will be added to the **Conten
 You can also create a Blueprint by **Right-clicking** on an asset in the **Content Browser**, then under *Asset Actions*, selecting the **Create Blueprint Using This...** option.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5a774673-5fd6-4fb6-b65e-68eb5ce1504f/basic8.png)
-
-
-This option is only available for assets that support it - Static Meshes, Skeletal Meshes, Particle Effects, Sound Cues or Sound Waves, etc. If the option is not available for the selected asset, it will appear grayed out.
+> [!NOTE]
+>
+> This option is only available for assets that support it - Static Meshes, Skeletal Meshes, Particle Effects, Sound Cues or Sound Waves, etc. If the option is not available for the selected asset, it will appear grayed out.
 
 After selecting the **Create Blueprint Using This...** option, you will be prompted on where you want to save the Blueprint. After confirming your save location, the Blueprint will automatically open in the Blueprint Editor.
 
@@ -54,7 +56,7 @@ Or with the Blueprint selected in the **Content Browser**, you can **Right-click
 
 ## Placing Blueprint Nodes
 
-There are several methods in which you can place nodes while using the **Graph** (see [Placing Nodes](https://dev.epicgames.com/documentation/unreal-engine/placing-nodes-in-unreal-engine?application_version=5.8) for more information), this section will show you the most common method as well as how to connect nodes together.
+There are several methods in which you can place nodes while using the **Graph** (see [Placing Nodes](placing-nodes-in-unreal-engine.md) for more information), this section will show you the most common method as well as how to connect nodes together.
 
 Most of the time when placing nodes, you will use the **Context Menu** which can be accessed by **Right-clicking** inside a Blueprint graph.
 
@@ -96,7 +98,7 @@ And here is an example of a conversion in progress.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7447f5f4-eea6-4c8a-801a-7c3b8cbc446a/conversionnode.png)
 
-* See [Blueprint Editor Cheat Sheet](https://dev.epicgames.com/documentation/unreal-engine/blueprint-editor-cheat-sheet-in-unreal-engine?application_version=5.8) for additional node based actions and shortcuts.
+* See [Blueprint Editor Cheat Sheet](blueprint-editor-cheat-sheet-in-unreal-engine.md) for additional node based actions and shortcuts.
 
 ## Creating Variables
 
@@ -111,4 +113,4 @@ You can create variables for your Blueprints from the **MyBlueprint** window, by
 
 Once you have created a variable, you will need to be able to define the properties of the variable.
 
-* See [Blueprint Variables](https://dev.epicgames.com/documentation/unreal-engine/blueprint-variables-in-unreal-engine?application_version=5.8) for more information on variable types and more on working with them.
+* See [Blueprint Variables](blueprint-variables-in-unreal-engine.md) for more information on variable types and more on working with them.

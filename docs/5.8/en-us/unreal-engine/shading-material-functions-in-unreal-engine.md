@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Functions for handling special shading types, such as Fuzzy Shading networks.
+
 The Shading Material functions provide for specialized shading operations, such as fuzzy shading and adjusting the shape of a specular highlight.
 
 ## FuzzyShading

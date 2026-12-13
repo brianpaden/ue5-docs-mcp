@@ -4,17 +4,19 @@
 
 > Application Version: 5.8
 
+A tool designed for Virtual Production that corrects depth of field mismatches between for physical and virtual cameras.
+
 ## Introduction
 
 ### The challenge with DOF on an LED wall
 
 Managing Depth of Field (DOF) on an LED wall for In-Camera VFX (ICVFX) is a long-standing challenge. This is due in part to the fact that two DOFs are present, one from the virtual camera rendering using nDisplay on the LED wall, and the other from the physical camera. With these two cameras, matching Focus, Iris, and Zoom, the resulting image is inaccurate and blurrier than would otherwise be expected, and there is a break in the continuity between physical and virtual props and set dressing.
 
-![A depth of field continuity break between physical and virtual elements.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fcf8bfb7-a215-43e6-b55f-a54e34b84f82/image_1.png)
+![A depth of field continuity break between physical and virtual elements.](https://dev.epicgames.com/community/api/documentation/image/6db1d4be-c96f-40c7-a86e-a0c773ea1f31)
 
 In other scenarios, to mitigate the extra blurring effect, DOF is sometimes disabled leading to a lack of depth in the virtual background, or arbitrary adjustments are applied to the focus distance and aperture to attempt to achieve an desired accurate or creative result. These methods can result in non-accurate depth of field falloff and send confusing lens data downstream into post production.
 
-![Correcting the depth of field continuity break.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a06b07d4-db95-4ab2-87bb-26bb77fda440/image_2.png)
+![Correcting the depth of field continuity break.](https://dev.epicgames.com/community/api/documentation/image/c1a71458-9258-4bc0-a8db-1010b6c9cad5)
 
 ### ICVFX Depth of Field Compensation
 
@@ -24,7 +26,7 @@ This feature is new and experimental; it has been rigorously tested and visually
 
 ## ICVFX DOF Compensation: How to use the feature
 
-![An In Camera VFX shoot in progress.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/969a7268-a440-4ce5-8f43-cb383b617914/image_3.png)
+![An In Camera VFX shoot in progress.](https://dev.epicgames.com/community/api/documentation/image/7bafabb9-c6d2-47e0-a649-41e89ae95d0a)
 
 ### Prerequisites
 
@@ -44,24 +46,18 @@ Lastly, ensure the minimum engine scalability setting for Post Processing is set
 
 Prerequisites in summary:
 
-* Camera tracking
-* Reasonably accurate LED wall mesh
-* Lens encoding (ideal but optional)
-* Lens file (ideal but optional
-* All Cine Camera actor settings must match the real world camera
-  + Focus distance
-  + Aperture (Iris)
-  + Focal length (zoom)
-  + Sensor size
-  + Squeeze factor
-  + Aperture blade count
-* Minimum engine scalability: Epic
+- Camera tracking
+- Reasonably accurate LED wall mesh
+- Lens encoding (ideal but optional)
+- Lens file (ideal but optional
+- All Cine Camera actor settings must match the real world camera Focus distance Aperture (Iris) Focal length (zoom) Sensor size Squeeze factor Aperture blade count
+- Minimum engine scalability: Epic
 
 ### Location
 
 The ICVFX Depth of Field Compensation feature is located on the ICVFX Camera Component of the nDisplay Config actor.
 
-![ICVFX Depth of Field settings under the ICVFX Camera Component.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3e2eea92-77b5-4518-9992-f8bb45c64d33/image_4.png)
+![ICVFX Depth of Field settings under the ICVFX Camera Component.](https://dev.epicgames.com/community/api/documentation/image/b1870ceb-306b-41d1-8990-3f10c89b9ff9)
 
 ### Controls
 
@@ -70,13 +66,13 @@ The two main controls are:
 1. Enabling the feature
 2. Depth of Field Gain
 
-![Main ICVFX Depth of Field controls.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/27ec5d6b-6aef-4730-b460-6d07826172bf/image_5.png)
+![Main ICVFX Depth of Field controls.](https://dev.epicgames.com/community/api/documentation/image/30603a2d-8ddf-4417-bb2c-34fd6f370c28)
 
 Enabling the feature immediately compensates for DOF on the LED wall using the nDisplay render. You can also observe this compensation on the nDisplay Config actor preview render.
 
 The **Depth of Field Gain** property is the main creative control, as it defines how shallow the depth of field is. A value of 1 is default and represents a match with the real world lens. A gain value higher than 1 (max 4) will make the DOF falloff more shallow. For example if you want a DOF which is twice as shallow then set the gain to 2. Gain values lower than 1 will make the DOF less shallow, i.e lower gain numbers increase the depth of field. For example, to halve how shallow the DOF is then set the DOF gain to 0.5. This works all the way down to a value of 0, at which point there is no DOF in the rendered LED wall content.
 
-![Additional ICVFX Depth of Field controls.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e0582f5a-a547-41e7-9157-8a779a68061b/image_6.png)
+![Additional ICVFX Depth of Field controls.](https://dev.epicgames.com/community/api/documentation/image/6291685f-4dbe-4e78-8543-c9678857af4b)
 
 Other controls include the **Automatically Set Distance to Wall** and **Distance to Wall Offset** properties. As this feature is experimental, the development team wanted to include controls to allow users to tinker and experiment, however these are not required to be altered for regular intended use. The Automatically Set Distance to Wall property is enabled by default and is responsible for providing a dynamic update of the compensation based on the camera’s position.
 
@@ -90,8 +86,9 @@ Improvements have been made to the way the Cine Camera actor and ICVFX Camera Co
 
 The ICVFX Stage app also includes controls for the ICVFX Depth of Field compensation. This provides remote control on set for enabling and disabling compensation, adjusting the distance to wall offset and controlling the DOF Gain. When no lens encoding system is present, from the app it is possible to control all of the Cine Camera actor lens parameters, including focal length, aperture, focus distance, and its associated settings.
 
-![The ICVFX Stage app on a tablet.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/742bd615-d7f0-45cd-b131-cf18b613009b/image_7.png)
-![Controlling ICVFX Depth of Field Compensation from a tablet.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/19b51138-a649-4fc9-aeef-9d28ba5457ab/image_8.png)
+![The ICVFX Stage app on a tablet.](https://dev.epicgames.com/community/api/documentation/image/319c37d2-511a-420d-95bb-7736c3adc608)
+
+![Controlling ICVFX Depth of Field Compensation from a tablet.](https://dev.epicgames.com/community/api/documentation/image/bc0fef2d-1d1f-418c-9766-e0346cf545a2)
 
 ## ICVFX Depth of Field Compensation: Caveats
 
@@ -101,7 +98,7 @@ Bokeh rendered on the wall will appear slightly softer when compared with the bo
 
 ### Convert T-stop to F-stop
 
-The Unreal engine Cine Camera actor expects F-stop values to be entered, therefore if your lens is in T-stops you will want to convert to F-stop for the most accurate results. However you may find very good results using the T-stop value without conversion, so don’t sweat it.
+The Unreal Engine Cine Camera Actor expects F-stop values to be entered, therefore if your lens is in T-stops you will want to convert to F-stop for the most accurate results. However you may find very good results using the T-stop value without conversion, so don’t sweat it.
 
 ### Asymmetric Frustum Overscan
 

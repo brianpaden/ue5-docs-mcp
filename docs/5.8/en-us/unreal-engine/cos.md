@@ -1,6 +1,6 @@
 # Cos
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Cos
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/cos
 
 > Application Version: 5.8
 

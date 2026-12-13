@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Details about the WebSocket endpoints offered by the Remote Control API for controlling the engine remotely.
+
 This page describes the WebSocket message types offered by the **Remote Control API**. A sample HTML file with JavaScript functions is provided at the end of this page to show how to use and test these WebSocket messages.
 
 By default, the WebSocket port in the engine is 30020. Connect to the WebSocket server at `ws://127.0.0.1:30020` to start sending messages. You can change the WebSocket port for your project.
@@ -26,7 +28,7 @@ The Remote Control API uses the JSON format for its WebSocket messages. All WebS
 
 ### WebSocket Message Type - HTTP
 
-Use this message type to call an HTTP route through a WebSocket message. See the [Remote Control API HTTP Reference](https://dev.epicgames.com/documentation/unreal-engine/remote-control-api-http-reference-for-unreal-engine?application_version=5.8) for more information on HTTP routes that can be called.
+Use this message type to call an HTTP route through a WebSocket message. See the [Remote Control API HTTP Reference](remote-control-api-http-reference-for-unreal-engine.md) for more information on HTTP routes that can be called.
 
 Example JSON message:
 

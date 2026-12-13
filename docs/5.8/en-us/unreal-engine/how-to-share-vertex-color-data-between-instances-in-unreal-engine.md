@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This demonstrates how you can share color data between vertex and texture color modes.
+
 There are situations when it’s useful to maintain both **Vertex Color** and **Texture Color** data on an instance of a painted mesh, like when one platform supports one mesh painting method but not another. For example, platforms with lower-end specifications may not support the virtual textures that are required to use texture color data. In this case, the platform running the project would need to use vertex color data.
 
 To deploy your content to a range of platforms, you need a way to copy data between mesh painting modes supported by these platforms without needing to do the work twice.
@@ -30,7 +32,7 @@ To copy data between these tools:
 
     ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d1bb02d0-9e0c-4ef0-aee2-cea93d57afce/mp-sharing-fromvertex.png)
 
-The **Paint** tool settings in each mesh paint mode has a **Color View Mode** under the **Visualization** category where you can select different color channels to inspect the color data. For more information on the color view mode and its visualization setting, see the “Visualization Settings” section of [Mesh Paint Mode Tools and Settings](https://dev.epicgames.com/documentation/unreal-engine/mesh-paint-tool-reference-in-unreal-engine?application_version=5.8)
+The **Paint** tool settings in each mesh paint mode has a **Color View Mode** under the **Visualization** category where you can select different color channels to inspect the color data. For more information on the color view mode and its visualization setting, see the “Visualization Settings” section of [Mesh Paint Mode Tools and Settings](mesh-paint-tool-reference-in-unreal-engine.md)
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a8548a07-8981-4cb9-b347-854909fa2497/mp-sharing-colorviewmode.png)
 
@@ -43,10 +45,12 @@ You can switch between the Vertex Color and Texture Color modes to see the curre
 |  |  |
 | Vertex Color Mode after copying Texture Color Data | Texture Color Mode after copying Vertex Color Data |
 
-For any Nanite-enabled mesh, per-instance vertex color cannot be visualized, even if it exists. To view this color data, you must temporarily disable Nanite in the editor. You can use one of the following ways to do this:
-
-* Use the console command `r.Nanite 0`.
-* On the mesh component, check the box for **Disallow Nanite** to force the component to use the fallback mesh when Nanite is enabled on the mesh.
+> [!TIP]
+>
+> For any Nanite-enabled mesh, per-instance vertex color cannot be visualized, even if it exists. To view this color data, you must temporarily disable Nanite in the editor. You can use one of the following ways to do this:
+>
+> * Use the console command `r.Nanite 0`.
+> * On the mesh component, check the box for **Disallow Nanite** to force the component to use the fallback mesh when Nanite is enabled on the mesh.
 
 ## Painting to both Vertex Color and Texture Color
 
@@ -72,5 +76,5 @@ Below is a simplified example showing the **MeshPaintTextureReplace** node handl
 
 To learn more about setting up materials for mesh painting, see these pages:
 
-* [Setting Up a Vertex Color Material for Mesh Painting](https://dev.epicgames.com/documentation/unreal-engine/setting-up-a-vertex-color-material-for-mesh-painting-in-unreal-engine?application_version=5.8)
-* [Setting Up a Material and Mesh for Texture Color Painting](https://dev.epicgames.com/documentation/unreal-engine/setting-up-a-material-and-mesh-for-texture-color-painting-in-unreal-engine?application_version=5.8)
+* [Setting Up a Vertex Color Material for Mesh Painting](setting-up-a-vertex-color-material-for-mesh-painting-in-unreal-engine.md)
+* [Setting Up a Material and Mesh for Texture Color Painting](setting-up-a-material-and-mesh-for-texture-color-painting-in-unreal-engine.md)

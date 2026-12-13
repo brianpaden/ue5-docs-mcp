@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
+Describes the MAXScript interface exposed by Datasmith, and how to use it to export or synchronize a 3ds Max scene.
+
 When you install the **Datasmith 3ds Max Exporter** plugin, it adds a small `Datasmith_Export` interface to the MAXScript environment. Use the interface to automate exports of 3ds Max scenes to `.udatasmith` files, instead of manually exporting scenes. This page describes the methods that the `Datasmith_Export` interface exposes.
 
-The syntax for Datasmith 3ds Max export scripts changed in version 5.1. Scripts written for previous versions will not work in version 5.1. You can rewrite existing scripts using the new syntax described on this page.
+> [!WARNING]
+> The syntax for Datasmith 3ds Max export scripts changed in version 5.1. Scripts written for previous versions will not work in version 5.1. You can rewrite existing scripts using the new syntax described on this page.
 
-
-
-Some of these methods correspond to commands on the Datasmith tab of the 3ds Max Ribbon (see The [3ds Max Ribbon](https://dev.epicgames.com/documentation/unreal-engine/the-datasmith-3ds-max-ui-for-exporting-to-unreal-engine?application_version=5.8#the3dsmaxribbon)). When you call a method in MAXScript, the user interface for the corresponding command in the ribbon might not update immediately. To refresh the user interface, go to another tab in the 3dsMax ribbon, and then return to the Datasmith tab.
+> [!NOTE]
+> Some of these methods correspond to commands on the Datasmith tab of the 3ds Max Ribbon (see The [3ds Max Ribbon](the-datasmith-3ds-max-ui-for-exporting-to-unreal-engine.md)). When you call a method in MAXScript, the user interface for the corresponding command in the ribbon might not update immediately. To refresh the user interface, go to another tab in the 3dsMax ribbon, and then return to the Datasmith tab.
 
 ## Getting and Setting Export Options
 
@@ -22,8 +24,8 @@ Returns `true` if Datasmith is set to export the full animation timeline, and `f
 
 Specifies whether Datasmith exports the full animation timeline or the current frame.
 
-* `true`: Datasmith exports the full animation timeline.
-* `false`: Datasmith exports the current frame only.
+- `true`: Datasmith exports the full animation timeline.
+- `false`: Datasmith exports the current frame only.
 
 ### Datasmith\_GetExportOption\_TextureResolution()
 
@@ -39,13 +41,23 @@ Returns the index value of the current resolution limit for baked procedural tex
 | 5 | 4 megapixels |
 | 6 | 16 megapixels |
 
-For more information about limiting baked procedural texture resolution, see [Procedural Textures](https://dev.epicgames.com/documentation/unreal-engine/how-datasmith-translates-3ds-max-content-for-unreal-engine?application_version=5.8#proceduraltextures).
+For more information about limiting baked procedural texture resolution, see [Procedural Textures](working-with-content/datasmith/software-interop-guides/3ds-max/translate-3ds-max-content#ProceduralTextures).
 
 ### Datasmith\_SetExportOption\_TextureResolution
 
 Specifies the maximum resolution for baked procedural textures that Datasmith exports. Accepts values between 0 and 6. Each value corresponds to the number of pixels in a target resolution, regardless of the specific widths / heights of exported textures.
 
-For more information about limiting baked procedural texture resolution, see [Procedural Textures](https://dev.epicgames.com/documentation/unreal-engine/how-datasmith-translates-3ds-max-content-for-unreal-engine?application_version=5.8#proceduraltextures).
+| Value | Resolution |
+| --- | --- |
+| 0 | 4096 pixels |
+| 1 | 16,384 pixels |
+| 2 | 65,536 pixels |
+| 3 | 0.25 megapixels |
+| 4 | 1 megapixel |
+| 5 | 4 megapixels |
+| 6 | 16 megapixels |
+
+For more information about limiting baked procedural texture resolution, see [Procedural Textures](working-with-content/datasmith/software-interop-guides/3ds-max/translate-3ds-max-content#ProceduralTextures).
 
 **Example:**
 
@@ -64,11 +76,15 @@ Use these commands to log custom messages to the Datasmith Messages window. Each
 | Error | Red |
 | Completion | Green |
 
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6031ed16-8ec5-4db6-a95a-c0aaa23bfc85/datasmith-3ds-max-message-types.png)
+![Image](https://dev.epicgames.com/community/api/documentation/image/297ee1e4-ec70-49c4-b5a0-4886339c7865)
 
 ### Datasmith\_LogInfo
 
 Logs an Info-type message to the Datasmith Messages window. Info messages appear in gray.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `<msg>` | string | The message to output to the Datasmith Messages window |
 
 **Example:** `Datasmith_LogInfo "this is an Info message"`
 
@@ -122,8 +138,8 @@ This method takes the following arguments:
 | --- | --- | --- | --- |
 | `name` | string | The name of the file to export, without the file extension. | n |
 | `path` | string | The full path to the directory to export the file to. | n |
-| `selected:` | boolean | Specifies whether Datasmith exports the entire scene, or only the currently selected objects.   * `true`: Datasmith exports only the visible selected objects. * `false`: Datasmith exports the entire scene (visible objects only). | y |
-| `quiet:` | boolean | * `true`: Datasmith exports the `.udatasmith` file silently, meaning it does not open any associated UI or display a progress bar. This is useful for automation scenarios. * `false`: Datasmith displays a progress bar and other associated UI when it exports the scene. | y |
+| `selected:` | boolean | Specifies whether Datasmith exports the entire scene, or only the currently selected objects. `true`: Datasmith exports only the visible selected objects. `false`: Datasmith exports the entire scene (visible objects only). | y |
+| `quiet:` | boolean | `true`: Datasmith exports the `.udatasmith` file silently, meaning it does not open any associated UI or display a progress bar. This is useful for automation scenarios. `false`: Datasmith displays a progress bar and other associated UI when it exports the scene. | y |
 
 **Example:**
 
@@ -161,8 +177,8 @@ Returns `true` if Datasmith is set to output statistics to the Datasmith Message
 
 Specifies whether Datasmith outputs statistics to the Datasmith Messages window when you synchronize the scene using Direct Link or Direct Link Auto Sync
 
-* `true`: Datasmith outputs statistics to the Datasmith Messages window.
-* `false`: Datasmith does not output statistics.
+- `true`: Datasmith outputs statistics to the Datasmith Messages window.
+- `false`: Datasmith does not output statistics.
 
 ### Datasmith\_SetAutoSyncDelay
 
@@ -190,21 +206,23 @@ Updates the Datasmith 3ds Max Exporter plugin's scene representation to match cu
 
 Returns `true` if the scene changed since the last update, `false` otherwise.
 
-When you use the Synchronize command from the Datasmith tab of the 3ds Max ribbon, Datasmith first calls this command, and then, if it detects any changes, calls `Datasmith_DirectLinkUpdateScene()`.
+> [!NOTE]
+> When you use the Synchronize command from the Datasmith tab of the 3ds Max ribbon, Datasmith first calls this command, and then, if it detects any changes, calls `Datasmith_DirectLinkUpdateScene()`.
 
 This method takes the following arguments:
 
 | Parameter | Type | Description | Optional? |
 | --- | --- | --- | --- |
-| `quiet:` | boolean | * `true`: Datasmith updates the scene silently, meaning it does not open any associated UI or display a progress bar. This is useful for automation scenarios. * `false`: Datasmith displays a progress bar and other associated UI when it updates the scene. | y |
+| `quiet:` | boolean | `true`: Datasmith updates the scene silently, meaning it does not open any associated UI or display a progress bar. This is useful for automation scenarios. `false`: Datasmith displays a progress bar and other associated UI when it updates the scene. | y |
 
 ### Datasmith\_DirectLinkUpdateScene()
 
 Synchronizes the Datasmith 3ds Max Exporter plugin's scene representation with Unreal Engine via Datasmith Direct Link. Sets up tracking for scene changes.
 
-When you use the Synchronize command from the Datasmith tab of the 3ds Max ribbon, Datasmith first calls Datasmith\_UpdateScene(). If it detects any changes, it then calls this method.
+> [!NOTE]
+> When you use the Synchronize command from the Datasmith tab of the 3ds Max ribbon, Datasmith first calls Datasmith\_UpdateScene(). If it detects any changes, it then calls this method.
 
-For more information, see File Export Panel in [The Datasmith 3ds Max UI](https://dev.epicgames.com/documentation/unreal-engine/the-datasmith-3ds-max-ui-for-exporting-to-unreal-engine?application_version=5.8), and [Synchronizing 3ds Max and Unreal with Direct Link](https://dev.epicgames.com/documentation/unreal-engine/using-direct-link-to-synchronize-3ds-max-and-unreal-engine?application_version=5.8).
+For more information, see File Export Panel in [The Datasmith 3ds Max UI](the-datasmith-3ds-max-ui-for-exporting-to-unreal-engine.md), and [Synchronizing 3ds Max and Unreal Engine with Direct Link](working-with-content/datasmith/software-interop-guides/3ds-max/sync-3ds-max-unreal).
 
 ### Datasmith\_Reset()
 

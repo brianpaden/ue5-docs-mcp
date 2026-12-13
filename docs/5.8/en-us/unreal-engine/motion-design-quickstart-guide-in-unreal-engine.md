@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+Get started working with Motion Design.
+
 ## What is Motion Design?
 
-Motion Design is an Internal Editor plugin for broadcasting. You can use it for graphics creation, playout, and real-time data visualization for live television, news, weather, sports production, interstitial graphics, and a variety of other use cases that call for rapid design and animation workflows. The plugin resembles [UMG](https://dev.epicgames.com/documentation/unreal-engine/umg-editor-reference-for-unreal-engine?application_version=5.8) in its user interface but contains features that are not possible within widgets, for example 3D parametric shapes and a dynamic material builder.
+Motion Design is an Internal Editor plugin for broadcasting. You can use it for graphics creation, playout, and real-time data visualization for live television, news, weather, sports production, interstitial graphics, and a variety of other use cases that call for rapid design and animation workflows. The plugin resembles [UMG](umg-editor-reference-for-unreal-engine.md) in its user interface but contains features that are not possible within widgets, for example 3D parametric shapes and a dynamic material builder.
 
 ## Enabling the Motion Design Plugins
 
@@ -34,9 +36,9 @@ To create a Motion Design scene, create an empty level or choose from one of the
 You can also use the Motion Design tools without changing the entire interface by switching to the **Motion Design Mode** in the Modes dropdown. You can activate this Mode by pressing the SHIFT+9 keys on your keyboard.
 
 ![Activate Motion Design Mode](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/516da432-185b-4bb4-b723-98cb3684abfd/motion-design-mode.png)
-
-
-You can delete the scene later. To delete the scene, use the **Deactivate Scene** button in the same drop-down you’ve used earlier. You can also delete the **Default Scene** group manually.
+> [!NOTE]
+>
+> You can delete the scene later. To delete the scene, use the **Deactivate Scene** button in the same drop-down you’ve used earlier. You can also delete the **Default Scene** group manually.
 
 ## Motion Design UI Overview
 
@@ -186,7 +188,7 @@ The Alignment tab shows the following:
 
 ![Sequencer in Motion Design](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/59a64feb-6114-43dc-8543-aa9c7fc20fce/image_13.png)
 
-[Sequencer](https://dev.epicgames.com/documentation/unreal-engine/cinematics-and-movie-making-in-unreal-engine?application_version=5.8) is the key tool for creating, modifying, and previewing animations. Motion Design adds some additional tools and features to the regular Sequencer in Unreal Engine.
+[Sequencer](cinematics-and-movie-making-in-unreal-engine.md) is the key tool for creating, modifying, and previewing animations. Motion Design adds some additional tools and features to the regular Sequencer in Unreal Engine.
 
 The UI includes:
 
@@ -261,7 +263,7 @@ The Motion Design Animators Stack contains the following:
 
 ![Remote Control in Motion Design](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d29da406-c3fd-47e0-ad03-db92ff711c66/image_16.png)
 
-Motion Design includes a linked [Remote Control](https://dev.epicgames.com/documentation/unreal-engine/remote-control-for-unreal-engine?application_version=5.8) preset and contains parameters for actors, Modifiers, and Animators.
+Motion Design includes a linked [Remote Control](remote-control-for-unreal-engine.md) preset and contains parameters for actors, Modifiers, and Animators.
 
 To open the Remote Control window, go to the **Motion Design** dropdown and select **Remote Control**.
 

@@ -4,9 +4,13 @@
 
 > Application Version: 5.8
 
+This how-to covers the procedures for creating new Physics Bodies in a Physics Asset using the Physics Asset Tool.
+
 The Physics Asset Tool enables you to add or replace the **Physics Bodies** and their associated **Shapes** (**Boxes**, **Spheres**, **Capsules**, **Tapered Capsules**, and so on) attached to the **Bones** make up your Physics Asset.
 
-By default, the **Physics Editor Skeleton Tree** panel only shows the Physics Bodies. Adding and replacing Physics Bodies is easier if you use the **Options** dropdown menu in the Skeleton Tree panel to show the **Bones** and **Primitives** as well.
+> [!TIP]
+>
+> By default, the **Physics Editor Skeleton Tree** panel only shows the Physics Bodies. Adding and replacing Physics Bodies is easier if you use the **Options** dropdown menu in the Skeleton Tree panel to show the **Bones** and **Primitives** as well.
 
 ## Adding Physics Bodies to Bones
 

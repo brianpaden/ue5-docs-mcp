@@ -1,6 +1,6 @@
 # AddUVChannel
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/AddUVChannel
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/adduvchannel
 
 > Application Version: 5.8
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A multi-platform command that dumps intermediary RDG textures and buffers to disk for investigating and debugging rendering issues.
+
 **DumpGPU** is a platform-agnostic console command that dumps the intermediary rendering resource binaries of a captured frame to disk. The dump is stored with .json and .bin files that can then be browsed using a lightweight webpage viewer.
 
 ![gpu dump viewer](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5ee66270-b67e-4ae6-9405-c8aba15d6e91/gpu-dump-viewer.png)
@@ -32,20 +34,22 @@ To initiate the process of creating a GPU dump of the frame, enter the command `
 
 Once the command is initiated, it needs to copy the intermediary rendering resources to disk. To handle this, capture speed is traded for memory to limit out of memory failures from occurring. This ensures that the dump can reliably gather data of artifacts that are rare or difficult to reproduce without crashing a process that was able to reproduce it.
 
-The amount of persistent memory needed for a dump to know whether a resource has been already dumped or not is negligible.
+> [!NOTE]
+>
+> The amount of persistent memory needed for a dump to know whether a resource has been already dumped or not is negligible.
+>
+> If the amount of memory required to dump a resource is larger than the available memory in the system, the resource will not be dumped. Instead, a warning is placed in the log.
 
-If the amount of memory required to dump a resource is larger than the available memory in the system, the resource will not be dumped. Instead, a warning is placed in the log.
-
-
-
-The `DumpGPU` command is available on **Debug**, **DebugGame**, **Development**, and **Test** builds, but it can be enabled on **Shipping** builds with the `Project.Target.cs`.
-
-```
-	GlobalDefinitions.Add("ALLOW_CONSOLE_IN_SHIPPING=1");
-	GlobalDefinitions.Add("ALLOW_DUMPGPU_IN_SHIPPING=1");
-```
-
-These should be used for debugging testing purposes shipping only rendering problems and **should not** be enabled when actually shipping the project.
+> [!TIP]
+>
+> The `DumpGPU` command is available on **Debug**, **DebugGame**, **Development**, and **Test** builds, but it can be enabled on **Shipping** builds with the `Project.Target.cs`.
+>
+> ```
+> 	GlobalDefinitions.Add("ALLOW_CONSOLE_IN_SHIPPING=1");
+> 	GlobalDefinitions.Add("ALLOW_DUMPGPU_IN_SHIPPING=1");
+> ```
+>
+> These should be used for debugging testing purposes shipping only rendering problems and **should not** be enabled when actually shipping the project.
 
 ### Save Location of GPU Dumps
 
@@ -55,9 +59,11 @@ When a GPU dump is performed, it is stored in the project's root directory under
 
 For **Staged** builds, they are saved in the Stage's Saved directory, with the path format: **[Staged Directory] / [Platform Name] / [Project Name] / Saved / GPUDumps**.
 
-All dumps are uncompressed raw resources, which means they can take up a lot of disk space. However, it is highly compressible as a Zip file. For example, the Matrix: Awakens technical demo produced dumps that were approximately 8Gb uncompressed, and 2.2Gb once zipped.
-
-Zipping dumps can be useful when sharing data with others.
+> [!TIP]
+>
+> All dumps are uncompressed raw resources, which means they can take up a lot of disk space. However, it is highly compressible as a Zip file. For example, the Matrix: Awakens technical demo produced dumps that were approximately 8Gb uncompressed, and 2.2Gb once zipped.
+>
+> Zipping dumps can be useful when sharing data with others.
 
 #### Mobile Platform Dump Save Location
 
@@ -66,7 +72,7 @@ For Mobile platforms, the GPU dumps are saved in the following locations:
 | Mobile Platform | Save Location File Path |
 | --- | --- |
 | **iOS** | `[Path to App Container]/Documents/[ProjectName]/Saved/GPUDumps/` |
-| **Android** | `/storage/emulated/0/UnrealGame/[ProjectName]/[ProjectName]/Saved/GPUDumps/`  Stencil buffer will be empty on Android OpenGL. |
+| **Android** | `/storage/emulated/0/UnrealGame/[ProjectName]/[ProjectName]/Saved/GPUDumps/`  [!NOTE]  Stencil buffer will be empty on Android OpenGL. |
 
 ### Dump Settings
 
@@ -106,7 +112,9 @@ The GPUDumpViewer is a web application and functions similarly to any browser-ba
 * Navigation with the forward and back buttons will move between any previously viewed pages.
 * If sharing a capture with someone, you can share the link after the # part to link them directly to a panel and part of the dump. For example, `#display_output_resource(96,'0000000067e1bfa0.mip0');`
 
-When you open GPUDumpViewer, you can cycle through a bunch of tips and tricks in the main viewing area.
+> [!TIP]
+>
+> When you open GPUDumpViewer, you can cycle through a bunch of tips and tricks in the main viewing area.
 
 ![gpu dump viewer highlighted sections](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/eebae2cc-5858-4b87-90eb-0c11a903c011/gpu-dump-viewer-sections.png)
 
@@ -131,9 +139,9 @@ The **Infos** panel contains a summary of the GPU Dump. You'll find useful infor
 The **CVars** panel includes a searchable list of any rendering console variables — ones that begin with `.r.*` or `.sg.*`, or contain the RHI keyword — that were run before the dump occured.
 
 ![gpu dump viewer cvars panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/35fa84e6-ff09-4941-8fab-9b1f54a395ca/gpu-dump-viewer-cvars-panel.png)
-
-
-Console variables are captured at the beginning of the frame. Therefore, some might be subject to changes if gameplay toggles cvars at runtime.
+> [!NOTE]
+>
+> Console variables are captured at the beginning of the frame. Therefore, some might be subject to changes if gameplay toggles cvars at runtime.
 
 #### Log Panel
 
@@ -181,7 +189,9 @@ The Texture Viewer includes several buttons along the top of the displayed textu
 
 Hovering the mouse over the texture returns the current RGBA values of the cursor texel position. Left-clicking the mouse will capture and hold the texel RGBA position value.
 
-The value displayed for the Cursor Texel Pos and Selected Texel Pos includes many more digits than the precision allowed by the pixel format encoding. This is because the webpage decodes the texel in javascript using [double precision floating point format](https://en.wikipedia.org/wiki/Double-precision_floating-point_format).
+> [!NOTE]
+>
+> The value displayed for the Cursor Texel Pos and Selected Texel Pos includes many more digits than the precision allowed by the pixel format encoding. This is because the webpage decodes the texel in javascript using [double precision floating point format](https://en.wikipedia.org/wiki/Double-precision_floating-point_format).
 
 For parts of the texture you want to examine more closely, you can use the mouse wheel to zoom in and out of the texture. When zoomed in, you can right-click and drag to move around the texture.
 
@@ -201,9 +211,9 @@ The area below the displayed texture provides key information about the texture 
 The **Texture Descriptor** displays information about the currently displayed texture. This is the one set up on `FRDGBuilder::CreateTexture()`.
 
 ![gpu dump viewer texture descriptor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/063986ed-8fde-469f-9f77-77722400f1f5/gpu-dump-viewer-texture-descriptor.png)
-
-
-At this time, the `DumpGPU` command only dumps `FRDGTexture` and only supports non-MSAA Texture2D. This includes depth, stencil, and mip levels. Texture2DArray, Texture2DMS, Texture3D, TextureCube, TextureCubeArray are metadata like HTILE, CMask & cie are not supported yet
+> [!NOTE]
+>
+> At this time, the `DumpGPU` command only dumps `FRDGTexture` and only supports non-MSAA Texture2D. This includes depth, stencil, and mip levels. Texture2DArray, Texture2DMS, Texture3D, TextureCube, TextureCubeArray are metadata like HTILE, CMask & cie are not supported yet
 
 ##### WebGL 2.0 Visualization Shader
 
@@ -215,7 +225,9 @@ The WebGL 2.0 canvas window is an editable text box that can be used to write an
 
 The syntax for WebGL 2.0 shaders differs from those that Unreal Engine uses with its Unreal Shader Format (.*usf) and Unreal Shader Header (*.ush) files used to write internal rendering code with HLSL. A link to the [WebGL 2.0 quick reference card](https://www.khronos.org/files/webgl20-reference-guide.pdf) for GLSL syntax is linked at the bottom of the compilation window.
 
-The `fetchTexel(uv)` is not standard GLSL. Instead, it is a custom function that automatically handles pixel formats that are not normally supported by WebGL2.0.
+> [!NOTE]
+>
+> The `fetchTexel(uv)` is not standard GLSL. Instead, it is a custom function that automatically handles pixel formats that are not normally supported by WebGL2.0.
 
 ##### Passes being Modified and Read
 
@@ -250,10 +262,13 @@ The format of the list can be customized and supports the following:
 
 Because the GPUDumpViewer doesn't know how the data should be interpreted, the buffer defaults to data visualization using the `hex(uint)` format unless it has the `DrawIndirect` usage flag, in which case the `Uint` format is used.
 
-The templated `FRDGBufferDesc::Create*()` function can be used to create your `FRDGBuffer` with a shader parameter structure, making it more convienent to browse the buffer's content.
+> [!TIP]
+>
+> The templated `FRDGBufferDesc::Create*()` function can be used to create your `FRDGBuffer` with a shader parameter structure, making it more convienent to browse the buffer's content.
+>
+> ![gpu dump viewer create buffer code snippet](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ea29e80e-9542-4d40-8c49-573062a4e137/gpu-dump-viewer-create-buffer-code-snippet.png)
+> ![gpu dump viewer create buffer in viewer](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4b98e781-11fa-457c-985f-61a14973cc37/gpu-dump-viewer-create-buffer-code-snippet-1.png)
 
-![gpu dump viewer create buffer code snippet](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ea29e80e-9542-4d40-8c49-573062a4e137/gpu-dump-viewer-create-buffer-code-snippet.png)
-![gpu dump viewer create buffer in viewer](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4b98e781-11fa-457c-985f-61a14973cc37/gpu-dump-viewer-create-buffer-code-snippet-1.png)
-
-
-The buffer automatically switches to displaying members per-column instead of per-row when the descriptor `NumElements` is greater than 1.
+> [!NOTE]
+>
+> The buffer automatically switches to displaying members per-column instead of per-row when the descriptor `NumElements` is greater than 1.

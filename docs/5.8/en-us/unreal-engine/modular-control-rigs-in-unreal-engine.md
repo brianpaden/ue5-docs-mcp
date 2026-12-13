@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use Modular Rigging tools to quickly rig characters in Unreal Engine.
+
 A **Modular Control Rig** is a digital animation rig in Unreal Engine that has been created by combining a series of pre-built [Control Rig](animating-characters-and-objects\ControlRig) assets called **Modules**. A **Module** is a Control Rig component that represents a part of the character’s body, such as an Arm, Leg, or Spine, that can be used to automatically create a set of controls and rig the part of the body, enabling it to receive animation data. Modules can be **connected** together to form a complete animation rig for articulation to drive a skeleton.
 
 This document will provide an overview of how to rig characters using the Modular Control Rig framework.
@@ -23,24 +25,8 @@ Here you can read about how to get started rigging characters using the Modular 
 
 ![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/f1b32b8e-9e34-4c02-a06a-259ab4be61df)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This plugin is not required to use Modular Control Rigs in Unreal Engine, however it contains the pre configured <a data-anchor-id=\"24565\" data-document-id=\"3232067\" href=\"https://dev.epicgames.com/documentation/unreal-engine/modular-control-rigs-in-unreal-engine?application_version=5.8#module\">Modules</a> that the included workflow example uses, and is recommended to get started using Modular Control Rigs. This plugin is designed to be optional and can be loaded and unloaded depending on your project’s needs.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This plugin is not required to use Modular Control Rigs in Unreal Engine, however it contains the pre configured [Modules](modular-control-rigs-in-unreal-engine.md#module) that the included workflow example uses, and is recommended to get started using Modular Control Rigs. This plugin is designed to be optional and can be loaded and unloaded depending on your project’s needs.
 
 ### Preview Scene Settings
 
@@ -157,24 +143,8 @@ You can also mirror modules to make the process of creating a Modular Control Ri
 
 [Video: V_s7Rc00](https://dev.epicgames.com/community/api/cms/videos/V_s7Rc00/embed.html)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Sockets need to exist for the mirrored module connectors’ to resolve properly.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Sockets need to exist for the mirrored module connectors’ to resolve properly.
 
 ### Resolving Connectors
 
@@ -216,24 +186,8 @@ If you are creating and using custom Control Rig modules, you can set which Root
 
 ![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/00d859a8-e4b6-4d94-b392-dd8c0224f0c7)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "It is recommended to use this Module as it exists. It is better to create a new Root Module to edit that resides in your project or with your asset.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> It is recommended to use this Module as it exists. It is better to create a new Root Module to edit that resides in your project or with your asset.
 
 ## Creating your first Module
 
@@ -250,24 +204,8 @@ Here you can reference an example workflow of creating a custom Module for a Mod
 
 1. Import a Skeletal Mesh. This will serve as a **template** for building your Module. There are prebuilt **templates** that can be used in the **ControlRigModules** plugin as shown below, or you can use your own.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Since the module will be referencing this asset, it should be as lightweight as possible.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Since the module will be referencing this asset, it should be as lightweight as possible.
 
 1. Set the following properties in the **Class Settings:**
 
@@ -275,7 +213,7 @@ Here you can reference an example workflow of creating a custom Module for a Mod
 | --- | --- |
 | **Name** | Set the Module name that will show in the Modular Rig editor. |
 | **Type** | Set the kind of Module this is (default to Module). |
-| **Icon** | Set a visual icon to show in the Modular Rig editor. You can select one of the provided icons using the drop down menu in the property. |
+| **Icon** | Set a visual icon to show in the Modular Rig editor. You can select one of the provided icons using the drop down menu in the property. > [!NOTE] > Packaged with the Control Rig Modules plugin is a series of prebuilt icons that you can use or modify for your new modules. You can find these assets located in the following file path: > `…Engine > Plugins > Control Rig Modules Content > Modules > Icons` > > ![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/a689119e-717d-4aa9-9847-1a15c28dd0d5) |
 | **Category** | Here you can set a categorization value for the module. |
 | **Keywords** | Keywords to describe the module. |
 | **Description** | Here you can give a description of the Module that will appear in instances such as when you hover over the Module in the Editor. |
@@ -291,7 +229,7 @@ There are two **types** of Connectors:
 | Type | Description |
 | --- | --- |
 | **Primary** | Modules can only contain one Primary Connector. It is recommended that Primary Connector resolves to a socket on the Skeletal Mesh. When creating a Primary Connector you should consider the following: There can be only one Primary Connector per Module which is created automatically when a Control Rig asset is converted to a Module. The Primary Connector is the first connector to be resolved, and should resolve to a socket on the Skeletal Mesh. It is recommended to give the Primary Connector the Socket Type Rule. |
-| **Secondary** | Modules can contain multiple Secondary Connectors. It is recommended that these Connectors resolve to Bones, Nulls, or Controls. When creating Secondary Connectors, you can think of them as any additional Connectors that need to be resolved for the Module to function for the purpose you are designing it. There can be multiple Secondary Connectors per module. It is recommended to give Secondary Connectors the Bones, Controls, or Nulls Type Rules, depending on how it is resolving to your Skeletal Mesh. |
+| **Secondary** | Modules can contain multiple Secondary Connectors. It is recommended that these Connectors resolve to Bones, Nulls, or Controls. When creating Secondary Connectors, you can think of them as any additional Connectors that need to be resolved for the Module to function for the purpose you are designing it. There can be multiple Secondary Connectors per module. It is recommended to give Secondary Connectors the Bones, Controls, or Nulls Type Rules, depending on how it is resolving to your Skeletal Mesh. > [!NOTE] > If a Secondary Connector is Optional the connector does not have to resolve for the module to work properly. |
 
 Connectors can contain **Rules.** These rules dictate what can resolve to that connector. Here you can reference a list of the available rules you can assign to a Connector, and a description of their functionality:
 
@@ -348,70 +286,22 @@ For example, the Construction event runs for all Modules, the Forwards solve run
 
 ![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/88b9005b-9a26-4c32-b8dc-a540205344c3)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "In future releases we may offer more control over how the order of Module execution is determined. Certain scenarios may require skipping a module temporarily, or running a Module twice. We may also offer to change the order of execution completely.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> In future releases we may offer more control over how the order of Module execution is determined. Certain scenarios may require skipping a module temporarily, or running a Module twice. We may also offer to change the order of execution completely.
 
 ### Execution Stack
 
 Modular Control Rigs do not use a VM (Virtual Machine) for itself, even though each module may use a VM. As a result of the execution stack, the Modular Rig is empty or not visible in the user interface.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "In a future release we may add more functionality to allow the Modular Rig to use its own VM for advanced scenarios, at which point the execution stack may become visible again.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> In a future release we may add more functionality to allow the Modular Rig to use its own VM for advanced scenarios, at which point the execution stack may become visible again.
 
 ### Performance
 
 Modular Control Rigs are currently more performance expensive than a single inlined Control Rig, the performance difference should be marginal though.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "We expect the benefits of ease-of-use and speed of building a character rig to outweigh the performance hit. We’ll improve the performance in the future however, in order to close the gap and possibly even succeed to make the Modular Rig faster than a comparable inlined Control Rig. There are many potential performance improvements on the horizon to look forward to.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> We expect the benefits of ease-of-use and speed of building a character rig to outweigh the performance hit. We’ll improve the performance in the future however, in order to close the gap and possibly even succeed to make the Modular Rig faster than a comparable inlined Control Rig. There are many potential performance improvements on the horizon to look forward to.
 
 ### API
 
@@ -423,18 +313,8 @@ The Modular Rig is a special Control Rig, so it shares all of the Control Rig AP
 
 In Python the model and controller can be accessed using the following scripts:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "model = rig_blueprint.modular_rig_model\n\ncontroller = rig_blueprint.get_modular_rig_controller()",
-  "lines_of_code": 3,
-  "id": 185893,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODU4OTMsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0MDoxMiswMDowMCJ9--025df321db97993e9422bc59f8b11f2edf7335530d46eceb839076315ae3df45",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+model = rig_blueprint.modular_rig_model
+
+controller = rig_blueprint.get_modular_rig_controller()
 ```

@@ -1,8 +1,10 @@
 # SimulationStretchConfig
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SimulationStretchConfig
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/simulationstretchconfig
 
 > Application Version: 5.8
+
+SimulationStretchConfig (v1) Stretching constraint property configuration node.
 
 ### Description
 

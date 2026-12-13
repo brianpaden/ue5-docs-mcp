@@ -1,8 +1,10 @@
 # SimulationAerodynamicsConfig
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SimulationAerodynamicsConfig
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/simulationaerodynamicsconfig
 
 > Application Version: 5.8
+
+SimulationAerodynamicsConfig (v1) Aerodynamics properties configuration node.
 
 ### Description
 

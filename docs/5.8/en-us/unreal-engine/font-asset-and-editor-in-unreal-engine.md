@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of the Font Asset and Editor
+
 This page covers the **Font** and **Font Face** asset types that can be used with the **Font Editor**.
 
 ## Font Assets
@@ -32,6 +34,8 @@ When you open your Font Face Asset, you have access to the settings for **Hintin
 ## Font Editor
 
 When you double-click on a Font asset in the **Content Browser**, it will open up inside of the **Font Editor** window.
+
+![The Font Editor window](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3d4ab4db-395a-47f9-9911-cfe2bd4ae588/ue5_1-02-font-editor-window.png)
 
 Click image for a full view.
 
@@ -93,6 +97,8 @@ In this window, you can change the Font Cache Type as well as change the Font Si
 ## Example Font Asset
 
 An example Font asset is shown below.
+
+![Example Font Asset](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8f11879c-87c5-4e66-a252-ce4fb70c603f/ue5_1-10-example-font-asset.png)
 
 Click image for a full view.
 

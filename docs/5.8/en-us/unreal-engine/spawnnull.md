@@ -1,8 +1,10 @@
 # Spawn Null
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SpawnNull
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/spawnnull
 
 > Application Version: 5.8
+
+Adds a new null to the hierarchy Note: This node only runs as part of the construction event.
 
 ### Description
 

@@ -4,16 +4,18 @@
 
 > Application Version: 5.8
 
-With the addition of a `CharacterMovementComponent`, a `CapsuleComponent`, and a `SkeletalMeshComponent`, the [Pawn](https://dev.epicgames.com/documentation/unreal-engine/controllers-in-unreal-engine?application_version=5.8) class is extended into the highly-featured **Character** class.
+Overview of Characters
+
+With the addition of a `CharacterMovementComponent`, a `CapsuleComponent`, and a `SkeletalMeshComponent`, the [Pawn](controllers-in-unreal-engine.md) class is extended into the highly-featured **Character** class.
 A Character is designed for a vertically-oriented player representation that can walk, run, jump, fly, and swim through the world. This class also contains implementations of basic networking and input models.
 
 ### SkeletalMeshComponent
 
-Unlike Pawns, Characters come with a `SkeletalMeshComponent` to enable advanced animations that use a skeleton. It is possible for other Skeletal Meshes to be added to Character-derived classes, but this is the main Skeletal Mesh associated with the Character. For more on Skeletal Meshes, refer to [Skeletal Mesh Actors](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-actors-in-unreal-engine?application_version=5.8) and [Skeletal Mesh Animation System](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-animation-system-in-unreal-engine?application_version=5.8)
+Unlike Pawns, Characters come with a `SkeletalMeshComponent` to enable advanced animations that use a skeleton. It is possible for other Skeletal Meshes to be added to Character-derived classes, but this is the main Skeletal Mesh associated with the Character. For more on Skeletal Meshes, refer to [Skeletal Mesh Actors](skeletal-mesh-actors-in-unreal-engine.md) and [Skeletal Mesh Animation System](skeletal-mesh-animation-system-in-unreal-engine.md)
 
 ### CapsuleComponent
 
-The `CapsuleComponent` is used for movement collision. In order to calculate complicated geometries for the `CharacterMovementComponent`, there is an assumption that the collision component in the Character class is a vertically-oriented capsule. Refer to [Collision](https://dev.epicgames.com/documentation/unreal-engine/collision-in-unreal-engine?application_version=5.8) and [Setting Up Collisions With Static Meshes](https://dev.epicgames.com/documentation/unreal-engine/setting-up-collisions-with-static-meshes-in-unreal-engine?application_version=5.8)
+The `CapsuleComponent` is used for movement collision. In order to calculate complicated geometries for the `CharacterMovementComponent`, there is an assumption that the collision component in the Character class is a vertically-oriented capsule. Refer to [Collision](collision-in-unreal-engine.md) and [Setting Up Collisions With Static Meshes](setting-up-collisions-with-static-meshes-in-unreal-engine.md)
 
 ### CharacterMovementComponent
 

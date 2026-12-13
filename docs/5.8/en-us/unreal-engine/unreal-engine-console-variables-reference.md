@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+List of console variables available for Unreal Engine.
+
 ## Animation
 
 | **Variable** | **Default Value** | **Description** |

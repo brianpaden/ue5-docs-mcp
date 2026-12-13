@@ -4,17 +4,21 @@
 
 > Application Version: 5.8
 
+An overview of adding and using your own Global Shaders.
+
 **Global Shaders** are shaders that are not created using the Material Editor. Instead, they are created using C++, operate on fixed geometry and do not need to interface with materials or a mesh. Sometimes more advanced functionality is required to achieve a desired look and a custom shader pass is necessary to do this.
 
 Some examples of Global Shaders would be rendering post-processing effects, dispatching compute shaders, and clearing the screen.
 
 ## Unreal Shader Files
 
-Unreal Engine uses **Unreal Shader** (.usf) files to store and read information about the shaders it uses. The source files of any new shaders created need to be stored in the `Engine/Shaders` folder. If a [shader is part of a plugin](https://dev.epicgames.com/documentation/unreal-engine/shaders-in-plugins-for-unreal-engine?application_version=5.8), it should be stored in the `Plugin/Shaders` folder instead.
+Unreal Engine uses **Unreal Shader** (.usf) files to store and read information about the shaders it uses. The source files of any new shaders created need to be stored in the `Engine/Shaders` folder. If a [shader is part of a plugin](shaders-in-plugins-for-unreal-engine.md), it should be stored in the `Plugin/Shaders` folder instead.
 
-Use the command **r.ShaderDevelopmentMode=1** in your **ConsoleVariables.ini** file to get detailed logs on shader compiles.
-
-See [Shader Development](https://dev.epicgames.com/documentation/unreal-engine/shader-development-in-unreal-engine?application_version=5.8) for more information.
+> [!TIP]
+>
+> Use the command **r.ShaderDevelopmentMode=1** in your **ConsoleVariables.ini** file to get detailed logs on shader compiles.
+>
+> See [Shader Development](shader-development-in-unreal-engine.md) for more information.
 
 ## Example Global Shader
 
@@ -92,13 +96,15 @@ A **Shader Type** is a template or class that is specified by shader code, which
 
 This macro maps the type (`FMyTestVS`) to the .usf file (`MyTest.usf`), the shader entry point (`MainVS`), and the frequency/shader stage (`SF_Vertex`). It also causes the shader to be added to the compilation list, as long as its `ShouldCache()` method returns *true*.
 
-Whichever module you add your `FGlobalShader` to *must* be loaded before the engine starts, or you will get an assert, such as:
-
-```
-	> `Shader type was loaded after engine init. Use `ELoadingPhase::PostConfigInit` on your module to cause it to load earlier.`
-```
-
-After a game or editor has launched, a dynamic module is not allowed to add its own shader type.
+> [!NOTE]
+>
+> Whichever module you add your `FGlobalShader` to *must* be loaded before the engine starts, or you will get an assert, such as:
+>
+> ```
+> 	> `Shader type was loaded after engine init. Use `ELoadingPhase::PostConfigInit` on your module to cause it to load earlier.`
+> ```
+>
+> After a game or editor has launched, a dynamic module is not allowed to add its own shader type.
 
 ### Declaring the Pixel Shader
 

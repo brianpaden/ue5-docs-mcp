@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-Understanding how data is represented and manipulated in the [Material Editor](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-editor-user-guide?application_version=5.8) is one of the principle concepts in Unreal Engine Material creation. The inputs on the [Main Material Node](https://dev.epicgames.com/documentation/unreal-engine/using-the-main-material-node-in-unreal-engine?application_version=5.8), which define the physical attributes of a Material, are each programmed to accept a specific type of data. Similarly, many of the Material Expression nodes used to build Materials will fail to compile unless they receive a specific kind of data on their inputs.
+An introduction to the four types of float data in the Material Editor
+
+Understanding how data is represented and manipulated in the [Material Editor](unreal-engine-material-editor-user-guide.md) is one of the principle concepts in Unreal Engine Material creation. The inputs on the [Main Material Node](using-the-main-material-node-in-unreal-engine.md), which define the physical attributes of a Material, are each programmed to accept a specific type of data. Similarly, many of the Material Expression nodes used to build Materials will fail to compile unless they receive a specific kind of data on their inputs.
 
 This page provides an overview of the four data types available in the Material Editor and examples of how they are frequently used.
 
@@ -39,11 +41,11 @@ A **Scalar Parameter** also stores a float. Unlike a Constant, the Scalar Parame
 
 ![Scalar Parameter](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2ff2264d-528f-4b1e-9ecd-231012ce9a86/scalar-parameter.png)
 
-For more information about when and how to use Scalar Parameters instead of Constants, read the [Instanced Materials](https://dev.epicgames.com/documentation/unreal-engine/instanced-materials-in-unreal-engine?application_version=5.8) documentation.
+For more information about when and how to use Scalar Parameters instead of Constants, read the [Instanced Materials](instanced-materials-in-unreal-engine.md) documentation.
 
 #### Examples
 
-Certain inputs on the [Main Material Node](https://dev.epicgames.com/documentation/unreal-engine/using-the-main-material-node-in-unreal-engine?application_version=5.8) are defined by a float. For example, the **Metallic**, **Specular**, and **Roughness** [inputs](https://dev.epicgames.com/documentation/unreal-engine/material-inputs-in-unreal-engine?application_version=5.8) all accept a float value between 0 and 1. Therefore, you can pass a Constant Material Expression or Scalar Parameter directly into the Main Material Node to define these attributes.
+Certain inputs on the [Main Material Node](using-the-main-material-node-in-unreal-engine.md) are defined by a float. For example, the **Metallic**, **Specular**, and **Roughness** [inputs](material-inputs-in-unreal-engine.md) all accept a float value between 0 and 1. Therefore, you can pass a Constant Material Expression or Scalar Parameter directly into the Main Material Node to define these attributes.
 
 ![Scalar and Constant Material Expressions](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3797e8de-f293-418c-8b29-bfed99382fd4/scalar-and-constant-example.png)
 
@@ -133,14 +135,14 @@ This emphasizes an important aspect of Material creation. Ultimately the informa
 Beyond representing color, you could use a Vector Parameter to parameterize four discrete but related values. One such use of the node is in the Megascans parent Material, where a Vector Parameter is used to parameterize the UV tiling and offset of the Material.
 
 ![Vector Parameter in Megascans Material](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/99c52b10-aa79-4600-ab44-b90f961dbf51/megascans-vector-parameter.png)
+> [!NOTE]
+>
+> Notice that the RGBA channels were renamed in this example to Tiling X, Tiling Y, Offset X, and Offset Y. You can rename the channels of a Vector Parameter in the Details panel under **Parameter Customization > Channel Names**. These names are visible in the Material Instance Editor when an artist overrides parameter values.
 
-
-Notice that the RGBA channels were renamed in this example to Tiling X, Tiling Y, Offset X, and Offset Y. You can rename the channels of a Vector Parameter in the Details panel under **Parameter Customization > Channel Names**. These names are visible in the Material Instance Editor when an artist overrides parameter values.
-
-Read more about the [Vector Parameter](https://dev.epicgames.com/documentation/unreal-engine/material-parameter-expressions-in-unreal-engine?application_version=5.8#vectorparameter) node here, and learn more about [Material parameterization](https://dev.epicgames.com/documentation/unreal-engine/instanced-materials-in-unreal-engine?application_version=5.8) on these pages.
+Read more about the [Vector Parameter](material-parameter-expressions-in-unreal-engine.md#vectorparameter) node here, and learn more about [Material parameterization](instanced-materials-in-unreal-engine.md) on these pages.
 
 ## Further Reading
 
 The four data types introduced on this page form the basis of all information that travels through a Material Graph. It is important to understand that data types are not necessarily immutable. For example, you can combine two floats to form a float2. Similarly, you can extract or isolate a single float from a larger data type.
 
-Continue reading about manipulating data types and rules for performing arithmetic in a Material graph here: [Material Data Manipulation and Arithmetic](https://dev.epicgames.com/documentation/unreal-engine/material-data-manipulation-and-arithmetic-in-unreal-engine?application_version=5.8).
+Continue reading about manipulating data types and rules for performing arithmetic in a Material graph here: [Material Data Manipulation and Arithmetic](material-data-manipulation-and-arithmetic-in-unreal-engine.md).

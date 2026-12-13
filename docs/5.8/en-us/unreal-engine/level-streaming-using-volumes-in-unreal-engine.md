@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to use volumes to control the streaming of Levels based on the player's viewpoint.
+
 We want to start streaming in the patio level here, so that by the time the player rounds the corner and begins approaching the patio, the streaming level
 will be loaded and visible.
 
@@ -33,8 +35,10 @@ represented by a *Character*.
 2. Arrange the **Level Streaming Volume** to encompass the whole walkable area of **SunTemple\_Streaming**.
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/72acbd6f-08a7-45dd-9888-adc51a005a9b/lsvplacement.png)
 
-   Keep in mind that the logic for Level Streaming Volumes tracks where your active camera is, so if you have a camera placed at a distance from your player's Pawn or Character, you may need to adjust the
-   size and placement of the Level Streaming Volume accordingly.
+   > [!TIP]
+   >
+   > Keep in mind that the logic for Level Streaming Volumes tracks where your active camera is, so if you have a camera placed at a distance from your player's Pawn or Character, you may need to adjust the
+   > size and placement of the Level Streaming Volume accordingly.
 3. Click on **Windows**, then select **Levels**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/58f51eb6-ee3c-4717-9707-8730e73bceca/windowlevels.png)

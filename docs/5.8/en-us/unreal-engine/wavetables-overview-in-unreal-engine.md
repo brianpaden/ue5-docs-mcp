@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of the wavetable synthesis system.
+
 **WaveTables** store periodic wave data in lookup tables and provide a way to perform wavetable synthesis and sampling in **MetaSounds**.
 
 ## WaveTable Banks
@@ -14,13 +16,15 @@ You can create a WaveTable Bank in the **Content Browser** by clicking the **Add
 
 ### Editor
 
+![WaveTable Bank Editor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a7ea71f2-11bd-4ad5-a54a-62ef58a1eb6a/wavetable_bank_editor.png)
+
 Click image for full size.
 
 You can edit a WaveTable Bank in the **WaveTable Bank Editor**. Double-click a WaveTable Bank in the Content Browser to open the WaveTable Bank Editor.
 
 The WaveTable Bank Editor has three main UI components.
 
-1. **Curve Editor Toolbar** - Use these tools to change your viewing mode or edit Custom Curve Type WaveTables. For more information about the toolbar and editing curves, see [Curve Editor](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8).
+1. **Curve Editor Toolbar** - Use these tools to change your viewing mode or edit Custom Curve Type WaveTables. For more information about the toolbar and editing curves, see [Curve Editor](animation-curve-editor-in-unreal-engine.md).
 2. **Details** **Panel** - Edit the WaveTable Bank's properties.
 3. **Transform Curve** **Panel** - View all of the WaveTable curves in the WaveTable Bank.
 
@@ -46,7 +50,7 @@ There are three categories of WaveTable MetaSound nodes.
 * Envelopes
 * Utility
 
-For more information about each of the nodes below, see [MetaSounds Reference Guide](https://dev.epicgames.com/documentation/unreal-engine/metasounds-reference-guide-in-unreal-engine?application_version=5.8).
+For more information about each of the nodes below, see [MetaSounds Reference Guide](metasounds-reference-guide-in-unreal-engine.md).
 
 ### Generators
 

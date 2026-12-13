@@ -1,6 +1,6 @@
 # Get Pose Curve Names
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetPoseCurveNames
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getposecurvenames
 
 > Application Version: 5.8
 

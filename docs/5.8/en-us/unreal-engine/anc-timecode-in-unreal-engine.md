@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to use the SMPTE ANC timecode feature with Nvidia Rivermax.
+
 ## Introduction
 
 Unreal Engine's Rivermax plugin now supports **ancillary (ANC) timecode** based synchronization. The **ST 2110-40** protocol carries a SMPTE ATC LTC timecode alongside an ST 2110-20 video stream. The video and ANC streams share a 90 kHz RTP clock, so the receiver can match each ANC packet to the corresponding video frame and stamp the resulting media sample with an exact timecode.
@@ -27,7 +29,7 @@ In the **Nvidia Rivermax Output** asset, configure the settings as described bel
 | **Alignment Mode** | Alignment Point | PTP-locked scheduling; required for receiver-side sync. |
 | **Do Continuous Output** | Enabled | Keeps the stream alive between rendered frames. |
 | **Frame Locking Mode** | Block on Reservation | Prevents dropped timecodes under load; only stalls if the GPU falls behind. |
-| **Do Frame Counter Timestamping** | Disabled | Only used for nDisplay workflows. Encodes Engine Frame number into the stream timestamp making Unreal Engine Frame locked synchronization possible. For more information, refer to the [nDisplay workflows for SMPTE 2110](https://dev.epicgames.com/documentation/unreal-engine/ndisplay-workflows-for-smpte-2110-in-unreal-engine?application_version=5.8) documentation. |
+| **Do Frame Counter Timestamping** | Disabled | Only used for nDisplay workflows. Encodes Engine Frame number into the stream timestamp making Unreal Engine Frame locked synchronization possible. For more information, refer to the [nDisplay workflows for SMPTE 2110](ndisplay-workflows-for-smpte-2110-in-unreal-engine.md) documentation. |
 | Video |   |   |
 | **Video oStream** → **Use GPU Direct** | Enabled | Reduces latency and CPU load. |
 
@@ -72,5 +74,5 @@ For best results, configure ANC on both ends and use `RivermaxTimecodeProvider`.
 ## Verifying Sync
 
 - In the receiver's level, the active timecode should match the sender's render timecode.
-- Enable `LogRivermaxMedia` at `VeryVerbose` to see decoded ANC timecodes per RTP timestamp:
+- Enable `LogRivermaxMedia` at `VeryVerbose` to see decoded ANC timecodes per RTP timestamp: ```text ANC Timecode ts=2147483648: 10:30:15:23 ```
 - The decoded timecode appears on every video sample that had a matching ANC packet: `FMediaIOCoreTextureSample::GetTimecode()`.

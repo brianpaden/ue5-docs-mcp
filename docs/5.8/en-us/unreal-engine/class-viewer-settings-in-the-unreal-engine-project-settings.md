@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the Class Viewer Settings section of the Unreal Engine Project Settings.
+
 ## Class Viewer
 
 ### Class Visibility Management

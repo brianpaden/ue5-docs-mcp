@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Explore the foundations of the Mesh Terrain experimental plugin.
+
 ## What is Mesh Terrain?
 
 **Mesh Terrain** is a new experimental technology for developing larger, more feature-rich worlds. Since the terrain is not based on classic height field workflows like the existing landscape tools, you are free to make more complex terrain with overhangs, tunnels, sheer cliff walls, and any type of shape you can imagine.
@@ -27,4 +29,9 @@ In addition, you no longer need to keep the resolution uniform across the entire
 
 ### Mesh Terrain Resources
 
-- [Related Document](en-us/unreal-engine/mesh-terrain-in-unreal-engine.md)
+- [Accessing Mesh Terrain](accessing-mesh-terrain-in-unreal-engine.md) — Learn how to set up your project to use Mesh Terrain, and access the features in the editor.
+- [Crafting Mesh Terrain](crafting-mesh-terrain-in-unreal-engine.md) — Learn how to craft your mesh terrain using modifiers, and the sculpt and paint tools.
+- [Mesh Partition Definition](mesh-partition-definition-in-unreal-engine.md) — An overview of how to set up a mesh partition definition.
+- [Mesh Terrain Material](mesh-terrain-material-in-unreal-engine.md) — An overview of how to use mesh terrain material.
+- [PCG and Mesh Terrain](pcg-and-mesh-terrain-in-unreal-engine.md) — An overview of how to use PCG with mesh terrain.
+- [Runtime Virtual Textures and Mesh Terrain](runtime-virtual-textures-and-mesh-terrain-in-unreal-engine.md) — An overview of using runtime virtual textures with mesh terrain.

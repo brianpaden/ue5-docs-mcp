@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A reference guide for the various models available for controlling the attenuation of sounds.
+
 Reference for the Sound Attenuation settings asset, which controls various aspects of how sound behaves over distance relative to the listener. Usually, the player is the listener, but not always, and so for the purposes of this document, we will use the term 'listener'.
 
 ## Attenuation (Volume)
@@ -47,6 +49,8 @@ When using this function, the changes in volume are lesser at close distances, w
 This function attempts to model a more 'naturalistic' falloff behavior to produce behaviors that closer match reality. This function is a kind of 'middle ground' between the Logarithmic and Inverse functions.
 
 #### Custom
+
+![Custom Function Settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/048fef4a-ef89-4879-89af-002eb160e92e/02-custom-attenuation-curve.png)
 
 Click for full image.
 
@@ -265,6 +269,8 @@ This uses the inbuilt scaling function (either linear or logarithmic depending o
 
 This enables you to create custom scaling curves for the low pass and high pass filters independently.
 
+![Custom Curves](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9fffff13-39cf-4a6e-817c-8d2256a84904/28-custom-curve-air-absorption-method.png)
+
 Click for full image.
 
 ## Attenuation (Focus)
@@ -360,6 +366,8 @@ This property defines the method used to determine how much of the sound is sent
 The amount of the sound sent to the reverb effect will be determined by interpolating between the values defined in the Min/Max Send Levels, over the distances defined in the Min/Max Distance values.
 
 #### Custom Curve
+
+![Custom Curve](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c5ce257b-e3e0-47f0-b600-5461e8831d17/32-custom-reverb-send-curve.png)
 
 Click for full image.
 
@@ -467,6 +475,8 @@ This property defines the minimum distance to attenuate priority.
 This property defines the maximum distance to attenuate priority.
 
 ## Attenuation (Submix)
+
+![Attenuation Submix Properties](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/007dccb5-47f1-451c-b656-4faf652fa55a/37-attenuation-submix-properties.png)
 
 Click for full image.
 

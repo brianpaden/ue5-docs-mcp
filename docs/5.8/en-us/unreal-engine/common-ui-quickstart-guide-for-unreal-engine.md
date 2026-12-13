@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A first-time walkthrough of Common UI's core features.
+
 This page provides a walkthrough for how to set up **Common UI** in your project. You will learn the following in this guide:
 
 * Setting up your viewport to support **Input Routing**.
@@ -26,7 +28,9 @@ If you need your own custom game viewport class, you will need to extend it from
 
 Common UI uses Input Action Data Tables to create named actions that can be associated with various platform-specific inputs. For examples, see **GenericInputActionDataTable** in Common UI's content folder, or **NavigationInputActionDataTable** in the Content Example project.
 
-Common UI's Input Action Data Tables are not related to the input actions used in Project Settings or the Advanced Input System. They are exclusively used for managing UI input.
+> [!NOTE]
+>
+> Common UI's Input Action Data Tables are not related to the input actions used in Project Settings or the Advanced Input System. They are exclusively used for managing UI input.
 
 1. Right-click in the **Content Browser**, then click **Miscellaneous** > **Data Table Asset**.
 2. Select **CommonInputActionDataBase** as your row structure, then click **OK** to create a new Input Action Data Table.
@@ -38,6 +42,8 @@ Common UI's Input Action Data Tables are not related to the input actions used i
 4. Populate the Input Action with a name and information about which keys activate it.
 
 Input Actions consist of the following parameters:
+
+![Input Action as seen in the data table](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d3afcc1f-9bd7-4972-b355-27db6b45a175/inputactionbuttonexample.png)
 
 | **Parameter** | **Description** |
 | --- | --- |
@@ -52,9 +58,9 @@ Input Actions consist of the following parameters:
 Common UI widgets map these abstract actions to actual inputs. For example, you can add a data table and row name reference to the **Triggering Input Action** in the **CommonButtonBase** widget. After that, pressing the button associated with that action will activate the Common UI button.
 
 ![Defining the triggering input action for a Common UI button](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/140b1fb8-f998-41c0-8249-b1c588c9c269/triggeringinputaction.png)
-
-
-For fewer version control conflicts, group related sets of actions into their own data tables. For example, put all menu navigation actions into one table together, then put actions for more specialized menus into their own tables as well. After that, create a single composite data table that references those data tables.
+> [!TIP]
+>
+> For fewer version control conflicts, group related sets of actions into their own data tables. For example, put all menu navigation actions into one table together, then put actions for more specialized menus into their own tables as well. After that, create a single composite data table that references those data tables.
 
 ## 3. Default Navigation Action Setup
 
@@ -79,6 +85,8 @@ The asset specified above will be loaded by Common UI and used for default navig
 2. Search for **CommonInputBaseControllerData** and click **Select** to create a new Controller Data Asset.
 3. Populate the Controller Data Asset with assets and information about one of the controllers you plan to support.
 
+   ![Example of a Controller Data asset with generic buttons](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d066f58a-bada-4fc0-ad83-ecd8ba3cf53c/controllerdata.png)
+
    | **Parameter** | **Description** |
    | --- | --- |
    | **Input Type** | Set this to Gamepad, Mouse and Keyboard, or Touch. |
@@ -87,7 +95,11 @@ The asset specified above will be loaded by Common UI and used for default navig
    | **Input Brush Key Sets** | Mapping of multiple keys to a single UI element. Useful for D-Pads and other inputs that can potentially map to different axes. |
 4. Once you have created Controller Data for all inputs you plan to support, these classes must be added to their associated platforms under **Project Settings** > **Game** > **Common Input Settings** > **Platform Input**.
 
-The **Default Gamepad Name** must exactly match the **Gamepad Name** field in one of your Controller Data Assets, otherwise it will not be recognized and its icons will not appear.
+   ![Assign Controller Data Assets in the Platform Input menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1b0b3852-f350-4639-b1c3-ebfd1a8caedd/platforminputs.png)
+
+> [!NOTE]
+>
+> The **Default Gamepad Name** must exactly match the **Gamepad Name** field in one of your Controller Data Assets, otherwise it will not be recognized and its icons will not appear.
 
 Assign each gamepad's data to the **Controller Data** array for its corresponding platform. You can have multiple gamepads associated with a single platform. For example, PC games would typically support a mouse and keyboard Controller Data as well as a generic gamepad. However, you can also add Controller Data for specific gamepad models.
 
@@ -108,10 +120,18 @@ To make a common style asset:
 
    ![The Common Style classes can be Blueprinted](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8bdcbedc-9737-4d6f-b2fc-2392ac0744c9/commonstyleclasses.png)
 2. Populate its **Details** with the styling information that you want to apply to Common UI widgets. These are typically the same as the styling options on standard UMG widget.
+
+   ![Style assets show fields commonly found in UMG widget styling options](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/09f75f7c-d676-433a-84b1-9d4b5d442ce0/textstyleexample.png)
 3. Assign it to a Common UI widget of the appropriate type. For example, if you create a **Common Text Style** asset, you would assign it to the **Style** field in the Common Text Widget.
 
+   ![An example of a text style applied to a Common Text Widget](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d0b7c34a-4146-44c8-8321-3fd07d1512ef/textstyleapplied.png)
+
    You can also assign these to the **Template Styles** in **Project Settings** > **Plugins** > **Common UI Editor**.
+
+   ![Project Settings Common UI Editor Menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8127bdae-a36f-4f43-b637-98bdb5e25e7d/commonuieditormenu.png)
 
 Any Common UI widgets that you have not manually assigned a style will use the appropriate Template Style instead. This makes it easy to create a global default style for your application.
 
 The **Project Settings** > **Plugins** > **Common UI Framework** menu features several more global assets, including a **Default Throbber Material** that is used in loading screens, and a **Default Image Resource Object** that displays as a placeholder for UI assets that have not been loaded.
+
+![Project Settings Common UI Framework Menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0b60d354-a1da-40a4-a5ff-8f749b6218d1/commonuiframeworkmenu.png)

@@ -1,6 +1,6 @@
 # Curve
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Curve
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/curve
 
 > Application Version: 5.8
 

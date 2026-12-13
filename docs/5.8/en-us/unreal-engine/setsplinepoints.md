@@ -1,6 +1,6 @@
 # Set Spline Points
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetSplinePoints
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setsplinepoints
 
 > Application Version: 5.8
 

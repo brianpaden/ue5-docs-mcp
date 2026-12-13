@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A breakdown of the UI elements of the Blueprint Editor when working on Blueprint Classes where only the class defaults have changed from the parent.
+
 A **Data-Only Blueprint** is a Blueprint Class that contains only the code (in the form of node graphs), variables, and components
 inherited from its parent. These allow those inherited properties to be tweaked and modified, but no new elements can be added.
 These are essentially a replacement for archetypes and can be used to allow designers to tweak properties or set items with variations.

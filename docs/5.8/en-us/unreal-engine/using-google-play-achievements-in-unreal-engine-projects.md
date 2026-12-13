@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Using Google Play Achievements to increase player engagement.
+
 ![Banner Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/602d06a2-61e2-4fd8-8cb6-56e9e27e7c6c/achievements-banner.png "Banner Image")
 
 ## Configuration
@@ -17,6 +19,8 @@ For your Unreal Project:
    ![Open Project Settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cede3c85-8c7a-46e5-b86e-f3ce32f97f1c/ue5_1-01-open-project-settings.png "Open Project Settings")
 2. On the left, Select the **Platforms: Android** tab. Navigate to the **Google Play Services** section and configure project for Google Play services platform.
 
+   ![Configure project for Google Play services](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5490ef50-daed-4bff-a230-b44308a93588/ue5_1-02-configure-project-for-google-play.png)
+
    Click to full view
 3. In the **Google Play Services** section, check the **Enable Google Play Support** option.
 4. Enter the App ID for your game in the **Games App ID** field.
@@ -24,11 +28,15 @@ For your Unreal Project:
 6. Add an element to the **Achievement Map**.
 7. In the **Achievement Map** you'll need to enter a **Name** that is only used within your Unreal Project and the **Achievement ID** you set up in your Google Play Services.
 
+   ![Set other options in the Google Play Services section](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c586f660-b034-4840-9f2f-d1b5d72cac34/ue5_1-03-set-options-for-google-play.png)
+
    Click to full view
 
    All of these values are available in the Google Play Developer Console for your App and Game Services.
 
-Since the **Name** value in the achievement map is only a mapping for the Google Play Services **Achievement ID**, and iOS is directly referred to by their **Achievement Reference**, and if you are releasing on both Android and iOS platforms, enter the Achievement Reference from your iOS Game Center settings as your **Name** so you only have to call one node regardless of platform.
+> [!TIP]
+>
+> Since the **Name** value in the achievement map is only a mapping for the Google Play Services **Achievement ID**, and iOS is directly referred to by their **Achievement Reference**, and if you are releasing on both Android and iOS platforms, enter the Achievement Reference from your iOS Game Center settings as your **Name** so you only have to call one node regardless of platform.
 
 ## Caching your Achievements
 
@@ -67,9 +75,9 @@ Note that it is a **latent** node, and thusly has a number of execution output p
 The example below is from the **Global Game Instance** Blueprint in the Unreal Match 3 sample game. There's a loop that compares the current achievement value to the metrics required to increase that achievement, and if progress has been made, the **Write Achievement** event is called:
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5aaafac6-48f6-493e-a2c1-871bb3dd000a/writeachievement.png)
-
-
-This was done because latent nodes can't be used in Functions.
+> [!NOTE]
+>
+> This was done because latent nodes can't be used in Functions.
 
 ## Showing the Platform Specific Achievement Screen
 

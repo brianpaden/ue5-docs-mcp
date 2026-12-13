@@ -82,17 +82,65 @@ def test_no_versions_message(tmp_path: Path) -> None:
         app.STATE.close()
 
 
-async def _list_tool_names() -> list[str]:
-    tools = await app.mcp.list_tools()
-    return sorted(t.name for t in tools)
+def test_compare_doc_versions(two_versions: Path) -> None:
+    # Identical content across 5.7 and 5.8 (ignoring metadata lines)
+    same = app.compare_doc_versions("lumen-global-illumination", "5.7", "5.8")
+    assert "No content differences" in same
+
+    # Modify 5.8 page and verify diff
+    page_58 = two_versions / "5.8" / "en-us" / "unreal-engine" / "lumen-global-illumination.md"
+    page_58.write_text(
+        page_58.read_text(encoding="utf-8") + "\n## New in 5.8\n\nFaster Lumen GI.\n",
+        encoding="utf-8",
+    )
+    diff_out = app.compare_doc_versions("lumen-global-illumination", "5.7", "5.8")
+    assert "+## New in 5.8" in diff_out
+    assert "+Faster Lumen GI." in diff_out
+
+    # Page added only in 5.8
+    added = two_versions / "5.8" / "en-us" / "unreal-engine" / "new-58-feature.md"
+    added.write_text("# New 5.8 Feature\n\nDetails.\n", encoding="utf-8")
+    added_out = app.compare_doc_versions("new-58-feature", "5.7", "5.8")
+    assert "new in UE 5.8" in added_out
+
+    # Missing in both
+    assert "not found" in app.compare_doc_versions("totally-missing", "5.7", "5.8")
+    # Missing version
+    assert "not found" in app.compare_doc_versions("lumen-global-illumination", "5.7", "9.9")
 
 
-def test_registered_mcp_tools() -> None:
+def test_registered_mcp_tools_resources_and_prompts(two_versions: Path) -> None:
     import anyio
 
-    assert anyio.run(_list_tool_names) == [
+    async def inspect_server() -> tuple[list[str], list[bool], list[str], list[str], list[str]]:
+        tools = await app.mcp.list_tools()
+        resources = await app.mcp.list_resources()
+        templates = await app.mcp.list_resource_templates()
+        prompts = await app.mcp.list_prompts()
+        return (
+            sorted(t.name for t in tools),
+            [bool(t.annotations and t.annotations.read_only_hint) for t in tools],
+            [str(r.uri) for r in resources],
+            sorted(t.uri_template for t in templates),
+            sorted(p.name for p in prompts),
+        )
+
+    tool_names, read_only_flags, res_uris, tmpl_uris, prompt_names = anyio.run(inspect_server)
+    assert tool_names == [
+        "compare_doc_versions",
         "get_doc",
         "list_sections",
         "list_versions",
         "search_docs",
     ]
+    assert all(read_only_flags)
+    assert "ue5://versions" in res_uris
+    assert tmpl_uris == ["ue5://docs/{version}/{slug}", "ue5://toc/{version}"]
+    assert prompt_names == ["compare_ue_versions", "explain_ue_topic", "ue_cpp_api_lookup"]
+
+    assert "**UE 5.8**" in app.resource_versions()
+    assert "Rendering" in app.resource_toc("5.8")
+    assert "Lumen Global Illumination" in app.resource_doc("5.8", "lumen-global-illumination")
+    assert "explain" in app.explain_ue_topic("Lumen", version="5.8").lower()
+    assert "compare_doc_versions" in app.compare_ue_versions("Lumen", "5.7", "5.8")
+    assert "mode='keyword'" in app.ue_cpp_api_lookup("AActor")

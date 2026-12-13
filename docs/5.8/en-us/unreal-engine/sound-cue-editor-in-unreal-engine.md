@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of Sound Waves, Sound Cues, and the Sound Cue Editor.
+
 ![Sound Cue Editor Overview](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4df189f0-2985-4c4b-979a-970dfc81cefb/sound-cue-editor-overview.png)
 
 The Sound Cue Editor is a node-based editor that is used to design Sound Cue assets. Sound Cues contain a Sound Node Graph which can store references to imported audio assets, known as Sound Waves, or contain instructions on how to manipulate audio as it flows through the graph.
@@ -14,9 +16,11 @@ A **Sound Wave** asset is created by importing an audio file and wrapping it wit
 
 In Sound Cues, Sound Wave references are built into the Sound Node Graph by using a Wave Player Sound Node or a Wave Param Sound Node.
 
-See [Importing Audio Files](https://dev.epicgames.com/documentation/unreal-engine/importing-audio-files?application_version=5.8) for information on how to create Sound Waves.
+See [Importing Audio Files](importing-audio-files.md) for information on how to create Sound Waves.
 
-A Sound Wave's properties work as a base and can influence any Sound Cues which contain it. For example, increasing the pitch or volume will increase it everywhere it is referenced.
+> [!NOTE]
+>
+> A Sound Wave's properties work as a base and can influence any Sound Cues which contain it. For example, increasing the pitch or volume will increase it everywhere it is referenced.
 
 ## Sound Cue
 
@@ -34,7 +38,7 @@ To create a Sound Cue, do the following:
 
 You can open the Sound Cue Editor by double-clicking a Sound Cue asset in the **Content Browser** or by right-clicking a Sound Cue asset in the **Content Browser** and then clicking **Edit** on the context menu.
 
-For more information about the Sound Cue Editor's User Interface, see the [Sound Cue Editor UI](https://dev.epicgames.com/documentation/unreal-engine/sound-cue-editor-ui-in-unreal-engine?application_version=5.8) documentation.
+For more information about the Sound Cue Editor's User Interface, see the [Sound Cue Editor UI](sound-cue-editor-ui-in-unreal-engine.md) documentation.
 
 ## Sound Node Graph
 
@@ -58,8 +62,8 @@ To preview playback, use the play buttons located in the toolbar at the top of t
 While a Sound Cue is playing, to aid in debugging, the wires of currently active nodes turn red. This makes it easy to follow the Sound Cue's construction in real time.
 
 ![Sound Node Graph Example 00 Playing](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9620a6e2-1916-4999-bfde-e45d827aaed4/sound-node-graph-example-00-playing.png)
+> [!TIP]
+>
+> Due to the connection pin locations on Sound Nodes, it's highly recommended to build a Sound Node Graph from left to right. Start with Sound Wave playing nodes (such as Wave Player or Wave Param), then all relevant control nodes (such as Delay or Modulator), and end with the Output node.
 
-
-Due to the connection pin locations on Sound Nodes, it's highly recommended to build a Sound Node Graph from left to right. Start with Sound Wave playing nodes (such as Wave Player or Wave Param), then all relevant control nodes (such as Delay or Modulator), and end with the Output node.
-
-For explanations of the nodes available for use within the Sound Cue Editor, see the [Sound Cue Reference](https://dev.epicgames.com/documentation/unreal-engine/sound-cue-reference-for-unreal-engine?application_version=5.8) documentation.
+For explanations of the nodes available for use within the Sound Cue Editor, see the [Sound Cue Reference](sound-cue-reference-for-unreal-engine.md) documentation.

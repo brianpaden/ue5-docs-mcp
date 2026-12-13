@@ -1,6 +1,6 @@
 # Transform Location
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/TransformLocation
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/transformlocation
 
 > Application Version: 5.8
 

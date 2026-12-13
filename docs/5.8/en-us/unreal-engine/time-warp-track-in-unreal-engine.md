@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
+Change the playback speed of a sequence using the Time Warp track in Sequencer.
+
 You can change the playback speed of a sequence using the **Time Warp** track in Sequencer. Add a play rate curve to the track to change the fixed playback speed of the whole sequencer, or add a time warp curve to change the playback speed of the sequence dynamically using keyframes.
 
-The **Time Warp** track affects the timing of the objects inside the level sequence, but not the rest of the game. To affect the timing of the entire game, use the [Time Dilation](https://dev.epicgames.com/documentation/unreal-engine/cinematic-playback-rate-in-unreal-engine?application_version=5.8) track.
+The **Time Warp** track affects the timing of the objects inside the level sequence, but not the rest of the game. To affect the timing of the entire game, use the [Time Dilation](cinematic-playback-rate-in-unreal-engine.md) track.
 
 ## Prerequisites
 
-You have an understanding of [Sequencer](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-sequencer-movie-tool-overview?application_version=5.8) and [Tracks](https://dev.epicgames.com/documentation/unreal-engine/sequencer-track-list-in-unreal-engine?application_version=5.8).
+You have an understanding of [Sequencer](unreal-engine-sequencer-movie-tool-overview.md) and [Tracks](sequencer-track-list-in-unreal-engine.md).
 
 ## Create a Time Warp Track
 
@@ -27,7 +29,7 @@ When adding a time warp curve, keys are automatically added in the start and end
 
 ## Usage
 
-You can edit a play rate curve or a time warp curve in Sequencer by moving the playhead and adjusting the value in the track. You can also use [Show Curves](https://dev.epicgames.com/documentation/unreal-engine/creating-animation-keyframes-in-unreal-engine?application_version=5.8#show-curves) to edit the curves in Sequencer.
+You can edit a play rate curve or a time warp curve in Sequencer by moving the playhead and adjusting the value in the track. You can also use [Show Curves](creating-animation-keyframes-in-unreal-engine.md#show-curves) to edit the curves in Sequencer.
 
 For a time warp curve, the value in the track is a frame number. For example, you could select frame 22 and set the time warp value to 30. Then, when playing back the sequence, frames 0 to 30 of the sequence will be sped up and shown between frames 0 and 22 of playback.
 

@@ -4,13 +4,17 @@
 
 > Application Version: 5.8
 
+Use LiveLink with XR devices through the LiveLinkXR plugin
+
 **Live Link** provides a common interface for streaming and processing animation data from external sources into Unreal Engine (UE). It is designed to be extensible through Unreal Plugins, allowing third parties to develop new features— with no need to make and maintain Engine changes.
 
 **LiveLinkXR** extends this functionality to be used with XR devices. By using the LiveLinkXR plugin, you can add XR sources such as Vive Trackers and HMDs for use with the Live Link tool.
 
-LiveLinkXR currently only supports OpenXR. Currently the SteamVR platform supports headless rendering via OpenXR (running VR without invoking a render). To use Vive Trackers you must have SteamVR running and set it as your open XR runtime:
-
-![The SteamVR Settings window](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a9e71951-cd8a-4b8f-9d83-ccec68703541/llxr_steamvrsettings.png)
+> [!NOTE]
+>
+> LiveLinkXR currently only supports OpenXR. Currently the SteamVR platform supports headless rendering via OpenXR (running VR without invoking a render). To use Vive Trackers you must have SteamVR running and set it as your open XR runtime:
+>
+> ![The SteamVR Settings window](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a9e71951-cd8a-4b8f-9d83-ccec68703541/llxr_steamvrsettings.png)
 
 This article walks you through setting up and configuring the LiveLinkXR plugin, adjusting the tools various settings, and provides potential troubleshooting and workaround steps.
 
@@ -53,11 +57,13 @@ The LiveLinkXR Source settings allow you to adjust data sources and adjust the l
 
 ## Adding a LiveLinkXR Source
 
-Although the process below was drafted using a Vive HMD with trackers, you should be able to use Live Link XR with any VR device that is supported by SteamVR.
+> [!NOTE]
+>
+> Although the process below was drafted using a Vive HMD with trackers, you should be able to use Live Link XR with any VR device that is supported by SteamVR.
 
-
-
-SteamVR must be running to add a new LiveLinkXR source. Consult the [SteamVR Troubleshooting page](https://support.steampowered.com/kb_article.php?ref=8566-SDZC-9326) for help setting up SteamVR.
+> [!WARNING]
+>
+> SteamVR must be running to add a new LiveLinkXR source. Consult the [SteamVR Troubleshooting page](https://support.steampowered.com/kb_article.php?ref=8566-SDZC-9326) for help setting up SteamVR.
 
 Once the LiveLinkXR plugin is enabled and you have adjusted the settings to match your needs, you will be able to add a XR source.
 
@@ -68,8 +74,10 @@ Once the LiveLinkXR plugin is enabled and you have adjusted the settings to matc
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a379db95-abec-443c-862b-d4b33b2eba3e/llxr_livelinkxrnewsource.png)
 
-If you want to use more than one Tracker Puck then you must set the role for each puck in SteamVR using the SteamVR Vive Tracker settings window:
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/11e5580f-0903-4fcd-bce9-12be5ef48b0c/llxr_vivetrackerssettings.png)
+> [!NOTE]
+>
+> If you want to use more than one Tracker Puck then you must set the role for each puck in SteamVR using the SteamVR Vive Tracker settings window:
+> ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/11e5580f-0903-4fcd-bce9-12be5ef48b0c/llxr_vivetrackerssettings.png)
 
 ## Associating VR Sources with Blueprints and Meshes
 
@@ -86,15 +94,17 @@ After you enable the LiveLinkXR plugin, your project will gain access to LiveLin
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/47c29c4e-fdb8-4fd6-9bb6-bcf777d96ab5/llxr_livelinkxrblueprints.png)
 4. Drag the **BP\_LiveLinkXR\_DataHandler** into your scene.
 
-   You can verify the tracking data you're receiving with the Toggle Debug Vis option. Do this by using the **Toggle Debug Vis** debugging tool.
-
-   1. After you have set up sources in **Live Link** and have dragged the **BP\_LiveLinkXR\_DataHandler** into your scene, select the handler from the **World Outlier** and navigate to the **Details** panel.
-   1. Expand the **Default** category and click the **Toggle Debug Vis** button.
-
-   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/59e0aa25-f182-4d99-a290-5b096e805c2b/llxr_datahandlertoggledebugvis.png)
-
-   1. A **BP\_LiveLinkXR\_DebugVis** debug visualization should appear in your level for each **Live Link Source** that you have set up.
-   1. These items should then move around based on their real-world movements.
+   > [!NOTE]
+   >
+   > You can verify the tracking data you're receiving with the Toggle Debug Vis option. Do this by using the **Toggle Debug Vis** debugging tool.
+   >
+   > 1. After you have set up sources in **Live Link** and have dragged the **BP\_LiveLinkXR\_DataHandler** into your scene, select the handler from the **World Outlier** and navigate to the **Details** panel.
+   > 1. Expand the **Default** category and click the **Toggle Debug Vis** button.
+   >
+   > ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/59e0aa25-f182-4d99-a290-5b096e805c2b/llxr_datahandlertoggledebugvis.png)
+   >
+   > 1. A **BP\_LiveLinkXR\_DebugVis** debug visualization should appear in your level for each **Live Link Source** that you have set up.
+   > 1. These items should then move around based on their real-world movements.
 5. Select **BP\_LiveLinkXR\_DataHandler** from the **World Outliner** and navigate to the **Details** panel.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f83cbaec-ca3a-48a8-a1b9-7aeb4d99461e/llxr_datahandlerdetails.png)
@@ -133,11 +143,15 @@ On the left is the location information for the BP\_LiveLinkXR\_DataHandler acto
 
 By default, you cannot use the Vive Trackers without an HMD. This section outlines a potential workaround that should allow you to use Trackers without an HMD within UE.
 
-This process is a potential workaround that is unsupported by Valve, HTC, or Epic. It has the potential to stop working unexpectedly or cause unexpected issues with SteamVR. We recommend that you only attempt this workaround if you are an expert with SteamVR troubleshooting.
+> [!WARNING]
+>
+> This process is a potential workaround that is unsupported by Valve, HTC, or Epic. It has the potential to stop working unexpectedly or cause unexpected issues with SteamVR. We recommend that you only attempt this workaround if you are an expert with SteamVR troubleshooting.
 
 1. First, fully shut down Steam and SteamVR.
 
-   Ensure this by checking the Task Manager for any lingering Steam processes after closing the main program.
+   > [!TIP]
+   >
+   > Ensure this by checking the Task Manager for any lingering Steam processes after closing the main program.
 2. Locate the following file on your computer: `<Steam Install Directory> /steamapps/common/SteamVR/drivers/null/resources/settings/default.vrsettings`.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/53fc4953-4888-450d-a40e-6e30b92177f1/llxr_workaroundsteamvrsettings_raw.png)
@@ -149,16 +163,16 @@ This process is a potential workaround that is unsupported by Valve, HTC, or Epi
 6. In the `driver_null` object, change the `enable` property value from `false` to `true`.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e8c49eaf-ea38-453e-b8ca-64ca16928612/llxr_workaroundsteamvrsettingsnullenable_raw.png)
-
-
-   If using nDisplay, set `windowWidth`, `windowHeight`, `renderWidth`, and `renderHeight` to **0** (zero). This will help you to avoid the un-minimizable VR Composer window in the middle of the screen.
+   > [!NOTE]
+   >
+   > If using nDisplay, set `windowWidth`, `windowHeight`, `renderWidth`, and `renderHeight` to **0** (zero). This will help you to avoid the un-minimizable VR Composer window in the middle of the screen.
 7. Save and close.
 8. Locate the following file: `<Steam Install Directory>/steamapps/common/SteamVR/resources/settings/default.vrsettings`.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/aeb598e2-9894-4152-8721-7b65d88f915e/llxr_workaroundsteamvrsettingssecondfile.png)
-
-
-   The file names are similar, but they are located in different folders.
+   > [!NOTE]
+   >
+   > The file names are similar, but they are located in different folders.
 9. Create a backup of the `default.vrsettings` file.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/72035122-b4ce-4b96-a38e-e9160387dcb5/llxr_workaroundsteamvrsettingssecondbackup.png)

@@ -1,6 +1,6 @@
 # Tiling Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/TilingSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/tilingsampler
 
 > Application Version: 5.8
 

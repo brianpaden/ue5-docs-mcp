@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A tool designed for Virtual Production to bring demanding and often used tools into a single interface.
+
 ## ICVFX Editor: Introduction
 
 In this course, you will discover the In-Camera VFX Editor, set it up in your projects, and explore some of the various features and settings within the panel.
@@ -148,7 +150,9 @@ Setting whether a Light Card is always rendered above or below the ICVFX Camera 
 
 Created content will be automatically added to a layer that is treated as light card content by nDisplay. This does not work with World Partition due to the fact that the Layers system is incompatible with World Partition.
 
-nDisplay does not currently support World Partition levels.
+> [!NOTE]
+>
+> nDisplay does not currently support World Partition levels.
 
 ### Templates
 
@@ -187,9 +191,11 @@ There is an Actor Hidden in Game column toggle to hide content from the nDisplay
 All PostProcessVolume actors available in the current level will appear in the left-hand panel.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/db69fe14-c67e-480a-af32-17ceb3019716/icvfx-16.png)
-  
-
-If there are unexpected color changes when grading the nDisplay Config Actor, check to see if there are any color grading modifications applied to the PostProcessVolumes (PPV). PPV grading is applied to the scene before viewport grading is.
+> [!TIP]
+>
+>   
+>
+> If there are unexpected color changes when grading the nDisplay Config Actor, check to see if there are any color grading modifications applied to the PostProcessVolumes (PPV). PPV grading is applied to the scene before viewport grading is.
 
 #### Color Correction Regions
 
@@ -200,7 +206,9 @@ Color Correction Regions cannot currently be viewed in the In-Camera VFX Editor 
 * All Color Correction Region actors available in the current level will appear in the left-hand panel
 * Selecting one makes the color grading drawer show its properties for modification
 
-Labels don’t currently show for Color Correction Regions.
+> [!NOTE]
+>
+> Labels don’t currently show for Color Correction Regions.
 
 ### In-Camera VFX Drawer
 
@@ -262,6 +270,6 @@ From the nDisplay Config Root Actor you can quickly change viewport screen perce
 
 From the ICVFX Camera Component you can modify Inner Frustum properties such as overscan, screen percentage and border visibility and style. Chroma Key fill and style for the inner frustum can be set from the central column with the option to use a custom made Chroma Key. OpenColorIO for the inner frustum can be set for all nodes or on a per node basis (useful if a node(s) displays on a different LED panel type to the rest of the cluster).
 
-The [ICVFX Depth of Field Compensation](https://dev.epicgames.com/documentation/unreal-engine/in-camera-vfx-depth-of-field-compensation-for-unreal-engine?application_version=5.8) feature is located on the ICVFX Camera Component of the nDisplay Config actor.
+The [ICVFX Depth of Field Compensation](https://dev.epicgames.com/documentation/unreal-engine/incamera-vfx-depth-of-field-compensation-for-unreal-engine?application_version=5.8) feature is located on the ICVFX Camera Component of the nDisplay Config actor.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5013aeb6-546f-49b4-99f6-5ef642402ce5/icvfx-25.png)

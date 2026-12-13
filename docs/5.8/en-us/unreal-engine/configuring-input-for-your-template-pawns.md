@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to change the controls for your template character.
+
 Many templates include a character you can control using your keyboard, mouse, or controller. In Unreal Engine terms, this is called a **Pawn**.
 
 You can view existing controls for your Pawn and configure new ones in the **Input** section of the **Project Settings**. To open it:

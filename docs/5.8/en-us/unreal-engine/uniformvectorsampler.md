@@ -1,8 +1,10 @@
 # Uniform Vector Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/UniformVectorSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/uniformvectorsampler
 
 > Application Version: 5.8
+
+Uniform Vector Sampler (v1) Output a uniform vector sampler
 
 ### Description
 

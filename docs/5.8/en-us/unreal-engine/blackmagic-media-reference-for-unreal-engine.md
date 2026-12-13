@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Describes the options and settings exposed by the Blackmagic Design Media Framework components.
+
 This page describes the options and settings exposed on Blackmagic Media Framework objects.
 
 ## Supported Blackmagic Cards
@@ -37,24 +39,8 @@ The settings described here are available in the Configuration dropdown menu acc
 
 The settings in the Details panel shown under **Blackmagic** > **Configuration** are always greyed-out, as they are set through the Configuration dropdown menu. The values for these settings are shown as a reference. Depending on the specific Media Source asset, some of the reference fields might not apply.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Media Source Details panel settings are shared for all capture cards, so some of the settings will be nonfunctional. Check carefully what settings are appropriate for your Blackmagic capture card.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The Media Source Details panel settings are shared for all capture cards, so some of the settings will be nonfunctional. Check carefully what settings are appropriate for your Blackmagic capture card.
 
 ![Blackmagic Source Details panel](https://dev.epicgames.com/community/api/documentation/image/1096359b-bad2-4984-abe5-97efd52219cf)
 
@@ -130,24 +116,8 @@ The settings described here are available in the Configuration dropdown menu acc
 
 The settings in the Details panel shown under **Blackmagic** > **Configuration** are always greyed-out, as they are set through the Configuration dropdown menu. The values for these settings are shown as a reference. Depending on the specific Media Output asset, some of the reference fields might not apply.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Media Source Details panel settings are shared for all capture cards, so some of the settings will be nonfunctional. Check carefully what settings are appropriate for your Blackmagic capture card.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The Media Source Details panel settings are shared for all capture cards, so some of the settings will be nonfunctional. Check carefully what settings are appropriate for your Blackmagic capture card.
 
 ![Blackmagic Output Details panel](https://dev.epicgames.com/community/api/documentation/image/6a5b5a56-9400-4a67-b556-a434051aead8)
 
@@ -178,7 +148,7 @@ The settings in the Details panel shown under **Blackmagic** > **Configuration**
 | **Output Channel Count** | Determines how many audio channels are output on the card. Must be greater than the number of audio channels used in the engine. |
 | **Audio Bit Depth** | Determines how many bits are used per audio sample. A higher bit depth means a greater dynamic range. |
 | **Timecode Format** | Determines whether Unreal Engine should embed timecode in the output feed, and which timecode format it should use. |
-| **Pixel Format** | Determines the order of the color channels that make up each pixel, and the number of bits in each channel. |
+| **Pixel Format** | Determines the order of the color channels that make up each pixel, and the number of bits in each channel. > [!TIP] > If you want to output the alpha, set the **Output Type**setting to **Fill and Key**, and use the **Key Source**to send the alpha to an output port on your Blackmagic card. |
 | **Output Audio** | Enable to send the engine’s audio alongside the video signal on the output. |
 | Output - HDR |   |
 | **EOTF** | Determines the mathematical function the engine uses to convert the digital signal into brightness. |

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An introduction to getting started with SteamVR
+
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bb031dfd-4ed7-43f1-9646-b7e3976b6a2c/t_vive_hmd.png)
 
 The SteamVR SDK is unlike other Unreal Engine (UE) Virtual Reality SDKs as it is not bound to be used with a particular Head Mounted Display (HMD). Because of this UE projects that are developed for SteamVR can be used with any HMD that supports SteamVR. The following guide will help to highlight some information that you need to know about when developing content for SteamVR and UE.
@@ -25,7 +27,9 @@ Below you will find the frame rate that your UE project must meet when using Ste
 
 ## SteamVR Sanity Check
 
-Unreal Engine will automatically use SteamVR if a supported HMD is plugged in and the SteamVR plug-in is enabled. If for some reason SteamVR is not working first check that the SteamVR plug-in is enabled. You can find the SteamVR plugin under the **Virtual Reality** section in the [Plug-in](https://dev.epicgames.com/documentation/unreal-engine/plugins-in-unreal-engine?application_version=5.8) menu.
+Unreal Engine will automatically use SteamVR if a supported HMD is plugged in and the SteamVR plug-in is enabled. If for some reason SteamVR is not working first check that the SteamVR plug-in is enabled. You can find the SteamVR plugin under the **Virtual Reality** section in the [Plug-in](plugins-in-unreal-engine.md) menu.
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fd482123-0d20-484b-b6c7-402574146aaa/steamvrbp_00.png)
 
 Click for full image.
 
@@ -39,9 +43,9 @@ SteamVR will not work with any of the UE Editor viewports or the default Play In
 2. From the drop-down menu, select the **VR Preview** option and then put your Rift on to view your project in VR.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/60d4598e-971d-4812-9959-9325aa9fdc75/rift_preview_01.jpg)
-
-
-   Once you have changed the play mode to the VR Preview option, your project will always launch in VR, even when using shortcuts like **ALT + P**.
+   > [!NOTE]
+   >
+   > Once you have changed the play mode to the VR Preview option, your project will always launch in VR, even when using shortcuts like **ALT + P**.
 
 ## SteamVR Mirror Mode
 
@@ -51,6 +55,8 @@ The SteamVR Headset Mirror enables you to see what the user sees in the HMD. Ena
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7ea767b1-ca78-4c17-8aa1-5445bb16e3b4/steamvrbp_02.png)
 2. The mirror will then be displayed in a new window called **Headset Mirror**, like in the image below.
+
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ad7bd13a-f0b0-48a6-bf6c-4b43a6d99e40/steamvrbp_03.png)
 
    The above image shows exactly what the user would be seeing inside their HMD.
 

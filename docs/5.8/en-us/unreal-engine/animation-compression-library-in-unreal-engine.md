@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of the Animation Compression Library plugin.
+
 The **Animation Compression Library** (**ACL**) is a plugin that introduces more robust and customizable compression codecs that you can use to further customize your animation compression.
 
 #### Prerequisites
@@ -25,7 +27,9 @@ Additionally you can create new Bone and Curve Compression Settings assets and s
 | defaut bone animation compression library assets | defaut curve aniamtion compression library asset |
 | Bone Compression Settings | Curve Compression Settings |
 
-It is recommended to use the default **Anim Compress ACL** codec for most projects, which is designed to produce the most optimal results for most use cases.
+> [!TIP]
+>
+> It is recommended to use the default **Anim Compress ACL** codec for most projects, which is designed to produce the most optimal results for most use cases.
 
 ### Changing the Default Compression Settings
 
@@ -37,7 +41,9 @@ This entry points to the default Compression Settings assets contained within th
 
 To set the default compression settings asset to use the default ACL Compression Settings asset, use the following entry path: `BoneCompressionSettings="/Plugins/AnimationCompressionLibraryContent/ACLAnimBoneCompressionSettings`
 
-To set the entry to use a custom asset, the path will point to wherever your asset is stored. For example, `BoneCompressionSettings="/Game/Compression/MySettings` for a file located in the following file path: `.../MyProject/Content/Compression/MySettings.uasset`.
+> [!NOTE]
+>
+> To set the entry to use a custom asset, the path will point to wherever your asset is stored. For example, `BoneCompressionSettings="/Game/Compression/MySettings` for a file located in the following file path: `.../MyProject/Content/Compression/MySettings.uasset`.
 
 ## ACL Bone Compression
 
@@ -67,7 +73,7 @@ To use the ACL Database codec, you must first create a new **ACL Database** asse
 
 ![create a animation compression library database asset](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/065c65ff-b620-4412-92a5-15bda86f3e41/createacldatabaseasset.png)
 
-After creating the asset you can double-click the asset to expand its settings. For more information see the [ACL Database Settings](https://dev.epicgames.com/documentation/unreal-engine/animation-compression-library-in-unreal-engine?application_version=5.8#acldatabasesettings) section.
+After creating the asset you can double-click the asset to expand its settings. For more information see the [ACL Database Settings](animation-compression-library-in-unreal-engine.md#acldatabasesettings) section.
 
 Once your database asset is configured, it must be referenced in the Anim Compress ACL Database codec's Database Asset property.
 
@@ -106,7 +112,9 @@ This codec is identical to the Anim Compress ACL codec with the added ability to
 
 Frame stripping with ACL is much more powerful than the UE frame stripping. The ACL allows you to control how much data you want to strip and it will pick the least important keyframes from all animations within the database. This means that some sequences might retain more keyframes than others if they are more important which could mean that ACL framestripping can result in far less destructive compression and can also be globally optimized across many sequences.
 
-It is recommended that you test your frame stripping results when compressing animations. While the ACL will strip keyframes that contribute the least error, it may not perform as well for individual sequences when compared to compressing entire animation sets. The error may be lower, but the perceived fidelity loss may be higher than using Unreal Engines default frame stripping techniques. Unreal Engine's frame stripping tagrets a fixed frame rate, which removes keyframes in a uniform manner. While this method does not attempt any preservation of more important key frames, resulting in higher error, the perceived fidelity loss could be lower than the ACL solution.
+> [!NOTE]
+>
+> It is recommended that you test your frame stripping results when compressing animations. While the ACL will strip keyframes that contribute the least error, it may not perform as well for individual sequences when compared to compressing entire animation sets. The error may be lower, but the perceived fidelity loss may be higher than using Unreal Engines default frame stripping techniques. Unreal Engine's frame stripping tagrets a fixed frame rate, which removes keyframes in a uniform manner. While this method does not attempt any preservation of more important key frames, resulting in higher error, the perceived fidelity loss could be lower than the ACL solution.
 
 In a cooked build, no data will be streamed by default. The default visual fidelity level is at its lowest. In order to increase it, data must be streamed. This is exposed through the blueprint interface.
 
@@ -120,7 +128,9 @@ When the visual fidelity changes, memory is allocated and freed on demand to acc
 
 Using the custom ACL compression codec allows you to tweak and control every aspect of the ACL.
 
-The Custom ACL codec is provided mostly for debugging purposes and therefore should not be needed in production. It's also important to note, that as a result of supporting every option possible, decompression can often end up being a bit slower as less code is stripped by the compiler.
+> [!NOTE]
+>
+> The Custom ACL codec is provided mostly for debugging purposes and therefore should not be needed in production. It's also important to note, that as a result of supporting every option possible, decompression can often end up being a bit slower as less code is stripped by the compiler.
 
 ### Custom ACL Settings
 
@@ -139,7 +149,7 @@ Here you can reference a list of the Anim Compress Custom ACL codec's properties
 
 ## ACL Curve Compression Reference
 
-You can use the ACL Curve compression codec to compress animation curve data for things like [Animation Modifiers](https://dev.epicgames.com/documentation/unreal-engine/animation-modifiers-in-unreal-engine?application_version=5.8) and [Morph Targets](https://dev.epicgames.com/documentation/unreal-engine/morph-target-previewer?application_version=5.8). The ACL Curve codec works especially well when compressing Morph Targets if you provide a Skeletal Mesh as a reference for the compression codec. With a reference mesh, the codec can calculate and store a vertex displacement precision value instead of a generic scalar track precision value to compress mesh deformation curve tracks. Here you can reference a list of the ACL Curve Compression Codec properties and a description of their function.
+You can use the ACL Curve compression codec to compress animation curve data for things like [Animation Modifiers](animation-modifiers-in-unreal-engine.md) and [Morph Targets](morph-target-previewer.md). The ACL Curve codec works especially well when compressing Morph Targets if you provide a Skeletal Mesh as a reference for the compression codec. With a reference mesh, the codec can calculate and store a vertex displacement precision value instead of a generic scalar track precision value to compress mesh deformation curve tracks. Here you can reference a list of the ACL Curve Compression Codec properties and a description of their function.
 
 ![custom bone compression asset animation compression library settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a2ff24d9-35bb-4793-8b30-65a30e70f282/customcurve.png)
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn about Level Sequences and the primary features of the Sequencer Editor.
+
 Sequencer gives users the ability to create in-game cinematics through its specialized multi-track editor. By creating Level Sequences, adding tracks, and creating keyframes you can manipulate objects, characters, and cameras.
 
 This page provides an overview of Sequencer Actors, Level Sequence Assets, and the primary features of Sequencer.
@@ -51,7 +53,7 @@ An alternate way of creating and assigning your sequence is to click **Add/Impor
 
 ![create level sequence](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7daae85b-71bd-4dac-96ce-3200ab4fb471/createseq2.png)
 
-Once the sequence Asset has been created, navigate to the **[Place Actors](https://dev.epicgames.com/documentation/unreal-engine/placing-actors-in-unreal-engine?application_version=5.8)** panel and drag in a **Level Sequence Actor** from the **Cinematic** category.
+Once the sequence Asset has been created, navigate to the **[Place Actors](placing-actors-in-unreal-engine.md)** panel and drag in a **Level Sequence Actor** from the **Cinematic** category.
 
 ![add sequence actor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9ef55f7d-04a9-4377-9ceb-9212cb22a8a6/addseqactor.png)
 
@@ -82,9 +84,9 @@ Or by double-clicking the **Level Sequence** property icon in the **Details** pa
 You can also open it by double-clicking the Level Sequence Asset in the **Content Browser**.
 
 ![open sequencer](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8a06b9f6-1bba-4de6-99f3-32b4e6c39b8a/openseq3.png)
-
-
-When opening a sequence from the Content Browser, you must currently have a Level opened in which this sequence is being referenced. Otherwise the contents will be unbound.
+> [!NOTE]
+>
+> When opening a sequence from the Content Browser, you must currently have a Level opened in which this sequence is being referenced. Otherwise the contents will be unbound.
 
 Finally, you can open it by navigating to the main menu bar and clicking **Window > Cinematics > Sequencer**.
 
@@ -92,17 +94,50 @@ Finally, you can open it by navigating to the main menu bar and clicking **Windo
 
 Visit the  page for more information on the Sequencer editor.
 
+- [Curve Editor](animation-curve-editor-in-unreal-engine.md) — Tweak your keyframes and curves by using the Curve Editor and tools within it.
 
+- [Actor Sequence Component](sequencer-blueprint-component-in-unreal-engine.md) — Describes how you can embed Sequences within Actor Blueprints using an Actor Sequence Component.
 
+- [Take Recorder](take-recorder-in-unreal-engine.md) — Record Editor, Gameplay, and Live Link Actors with Take Recorder.
 
+- [Keyframing](creating-animation-keyframes-in-unreal-engine.md) — Animate objects, actors, and properties in Sequencer by keyframing them and utilizing sections.
 
+- [Editor Preferences and Project Settings](cinematic-editor-and-project-settings-in-unreal-engine.md) — Tweak Sequencer's behavior using Editor and Project Settings.
 
+- [Render Movie](old-render-movie-in-unreal-engine.md) — Describes the options available to you when rendering out your cinematic sequences.
 
+- [Importing and Exporting FBX files](import-and-export-cinematic-fbx-animations-in-unreal-engine.md) — Describes how you can export FBX files from Sequencer and import FBX files to Sequencer.
 
+- [Template Sequences](template-sequences-in-unreal-engine.md) — Reuse animation data created in sequencer with Template Sequences.
 
+- [Sequencer Tags and Groups](cinematic-tags-and-groups-in-unreal-engine.md) — Reference your Sequencer Actors using Tags for Blueprint scripting, and organize your tracks with Groups.
 
+- [Sequencer Playlists](sequencer-playlists-in-unreal-engine.md) — Prepare and trigger Sequences during your virtual production session.
 
+- [Python Scripting in Sequencer](python-scripting-in-sequencer-in-unreal-engine.md) — Learn common Python scripting commands and features used with Sequencer.
 
 ## Sequencer Features
 
 The following pages detail the primary animation and movie-making features of Sequencer.
+
+- [Curve Editor](animation-curve-editor-in-unreal-engine.md) — Tweak your keyframes and curves by using the Curve Editor and tools within it.
+
+- [Actor Sequence Component](sequencer-blueprint-component-in-unreal-engine.md) — Describes how you can embed Sequences within Actor Blueprints using an Actor Sequence Component.
+
+- [Take Recorder](take-recorder-in-unreal-engine.md) — Record Editor, Gameplay, and Live Link Actors with Take Recorder.
+
+- [Keyframing](creating-animation-keyframes-in-unreal-engine.md) — Animate objects, actors, and properties in Sequencer by keyframing them and utilizing sections.
+
+- [Editor Preferences and Project Settings](cinematic-editor-and-project-settings-in-unreal-engine.md) — Tweak Sequencer's behavior using Editor and Project Settings.
+
+- [Render Movie](old-render-movie-in-unreal-engine.md) — Describes the options available to you when rendering out your cinematic sequences.
+
+- [Importing and Exporting FBX files](import-and-export-cinematic-fbx-animations-in-unreal-engine.md) — Describes how you can export FBX files from Sequencer and import FBX files to Sequencer.
+
+- [Template Sequences](template-sequences-in-unreal-engine.md) — Reuse animation data created in sequencer with Template Sequences.
+
+- [Sequencer Tags and Groups](cinematic-tags-and-groups-in-unreal-engine.md) — Reference your Sequencer Actors using Tags for Blueprint scripting, and organize your tracks with Groups.
+
+- [Sequencer Playlists](sequencer-playlists-in-unreal-engine.md) — Prepare and trigger Sequences during your virtual production session.
+
+- [Python Scripting in Sequencer](python-scripting-in-sequencer-in-unreal-engine.md) — Learn common Python scripting commands and features used with Sequencer.

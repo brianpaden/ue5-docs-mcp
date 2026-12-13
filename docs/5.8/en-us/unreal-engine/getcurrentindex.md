@@ -1,6 +1,6 @@
 # GetCurrentIndex
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/GetCurrentIndex
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getcurrentindex
 
 > Application Version: 5.8
 

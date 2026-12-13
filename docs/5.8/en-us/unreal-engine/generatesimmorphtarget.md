@@ -1,6 +1,6 @@
 # GenerateSimMorphTarget
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/GenerateSimMorphTarget
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/generatesimmorphtarget
 
 > Application Version: 5.8
 

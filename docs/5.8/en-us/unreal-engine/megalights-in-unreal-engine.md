@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A whole new direct lighting path to place many dynamic and shadowed area lights in a scene.
+
 MegaLights is a whole new direct lighting path in Unreal Engine 5 enabling artists to place orders of magnitudes more dynamic and shadowed area lights than they could ever before.
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/c22bfe42-91b0-40d8-b159-3083241b8ed1)
@@ -16,7 +18,7 @@ MegaLights not only reduces the cost of dynamic shadowing, it also reduces the c
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/f3c2b406-5134-4fb6-ac35-342d885e5b44)
 
-MegaLights also supports [Volumetric Fog](https://dev.epicgames.com/documentation/unreal-engine/volumetric-fog-in-unreal-engine?application_version=5.8) and translucency.
+MegaLights also supports [Volumetric Fog](volumetric-fog-in-unreal-engine.md) and translucency.
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/833b47b2-81c0-452d-a988-50a20b7f2986)
 
@@ -30,47 +32,15 @@ Once enabled, all local lights are handled by the MegaLights system. MegaLights 
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/1c905809-94b8-4fb1-86c0-cccce0722399)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "While Virtual Shadow Maps will cast shadows directly from the non-simplified Nanite geometry, it only approximates area shadows. There is CPU, memory and GPU time overhead for VSMs on a per-light basis for preparing shadow map depths in advance.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> While Virtual Shadow Maps will cast shadows directly from the non-simplified Nanite geometry, it only approximates area shadows. There is CPU, memory and GPU time overhead for VSMs on a per-light basis for preparing shadow map depths in advance.
 
 For a more fine-grained control inside a single project, MegaLights can be enabled or disabled using Post Process Volume settings.
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/daa08843-0473-4cce-93fb-c7407b687c9f)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "MegaLights can be disabled per scalability level or device profile with <code>r.MegaLights.Allowed 0</code>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> MegaLights can be disabled per scalability level or device profile with `r.MegaLights.Allowed 0`.
 
 ## Technique Overview
 
@@ -110,24 +80,8 @@ In the example below, part of the textured rect light is inside the wall and eve
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/b58edf88-89d1-431e-8530-bc1399353709)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To minimize noise avoid placing lights inside geometry, optimize light attenuation range, spotlight cone angles, and rect light barn doors to narrow down the influence of light.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> To minimize noise avoid placing lights inside geometry, optimize light attenuation range, spotlight cone angles, and rect light barn doors to narrow down the influence of light.
 
 ### Lighting Complexity Visualization
 
@@ -150,24 +104,8 @@ MegaLights exposes two shadowing methods, which can be selected per light using 
 
 In practice most projects use ray tracing for all their local lights due to performance reasons and if they need a higher quality light source like a strong directional light then they simply exclude it from the MegaLights altogether.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "By default, all lights, especially larger area light sources with softer shadows or less important lights, should use Ray Tracing, as softer lights don’t need precise shadow casters. It’s also worth allocating a bit more budget for the Ray Tracing Scene, as higher quality ray tracing representation allows for more lights going through the cheaper ray tracing path.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> By default, all lights, especially larger area light sources with softer shadows or less important lights, should use Ray Tracing, as softer lights don’t need precise shadow casters. It’s also worth allocating a bit more budget for the Ray Tracing Scene, as higher quality ray tracing representation allows for more lights going through the cheaper ray tracing path.
 
 ## Ray Tracing Shadow Quality
 
@@ -177,30 +115,14 @@ MegaLights exposes a set of visualizations which are useful to investigate shado
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/950eb45b-20e8-41a3-995e-6e5299d6ca6d)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Screen space traces may obfuscate ray tracing scene mismatches. It can be useful to temporarily disable them using show flags in order to see how shadows would look when screen space traces fail due to shadow casting geometry being offscreen or occluded.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Screen space traces may obfuscate ray tracing scene mismatches. It can be useful to temporarily disable them using show flags in order to see how shadows would look when screen space traces fail due to shadow casting geometry being offscreen or occluded.
 
 If some shadows are missing or disappearing with distance, it may be due to Ray Tracing Scene culling. You can start adjusting culling by using the console commands under `r.RayTracing.Culling.*`. You’ll want to look at the culling mode, radius, and solid angle variables.
 
 For culling purposes, you can merge smaller objects together using **Ray Tracing Group Id**, so that they are culled together using their merged bounds.
 
-For more detailed information about Ray Tracing Scene culling controls, see the [Ray Tracing Performance Guide](https://dev.epicgames.com/documentation/unreal-engine/ray-tracing-performance-guide-in-unreal-engine?application_version=5.5).
+For more detailed information about Ray Tracing Scene culling controls, see the [Ray Tracing Performance Guide](ray-tracing-performance-guide-in-unreal-engine.md).
 
 Ray Tracing Scene is based on automatically simplified Nanite Fallback Meshes. Default settings can sometimes result in fallback meshes that are too low quality for the purposes of shadowing and may require manual adjustment. Follow these steps to do this:
 
@@ -211,26 +133,10 @@ Ray Tracing Scene is based on automatically simplified Nanite Fallback Meshes. D
 3. A new setting is revealed named **Fallback Relative Error**, and you can set its value. Reducing the value increases the number of triangles and fidelity of the Nanite Fallback mesh.
 4. Once you’re done, click **Apply Changes** to rebuild the Nanite Fallback Mesh.
 
-For more information about setting up Nanite Fallback Meshes, see [Nanite Virtualized Geometry](https://dev.epicgames.com/documentation/unreal-engine/nanite-virtualized-geometry-in-unreal-engine?application_version=5.8).
+For more information about setting up Nanite Fallback Meshes, see [Nanite Virtualized Geometry](nanite-virtualized-geometry-in-unreal-engine.md).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Nanite Fallback Mesh triangle count and number of instances included in the Ray Tracing Scene will affect ray tracing BVH build times, used memory, and ray tracing performance. We recommend carefully increasing them according to the available performance and memory budget of your project.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Nanite Fallback Mesh triangle count and number of instances included in the Ray Tracing Scene will affect ray tracing BVH build times, used memory, and ray tracing performance. We recommend carefully increasing them according to the available performance and memory budget of your project.
 
 For non real-time rendering, it’s also possible to use `r.RayTracing.Nanite.Mode 1`, which builds the Ray Tracing Scene out of full detail Nanite Meshes. This has a large performance and memory cost and can result in hitches during scene or camera animation when the Nanite LOD cut changes and its BVH needs to be rebuilt.
 
@@ -240,28 +146,12 @@ MegaLights uses the Ray Tracing Scene when casting shadows for larger geometry d
 
 The MegaLights show flags in the Level Viewport's **Show > MegaLights** menu can be used to temporarily disable screen space traces for troubleshooting. This can be also done using `ShowFlag.MegaLightsScreenTraces 0` console command.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For traces that extend past the ray tracing scene coverage (or when the far field representation is too coarse), MegaLights supports distant screen traces. The length of the distant screen traces is defined as a percentage of the screen using <code class=\"inline-code\">r.MegaLights.DistantScreenTraces.Length</code>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> For traces that extend past the ray tracing scene coverage (or when the far field representation is too coarse), MegaLights supports distant screen traces. The length of the distant screen traces is defined as a percentage of the screen using `r.MegaLights.DistantScreenTraces.Length`.
 
 ## Light Functions
 
-Light Functions are supported as long as they are compatible with the [Light Function Atlas](https://dev.epicgames.com/documentation/unreal-engine/using-light-functions-in-unreal-engine?application_version=5.8) and if the Light Function atlas is enabled in the project settings.
+Light Functions are supported as long as they are compatible with the [Light Function Atlas](using-light-functions-in-unreal-engine.md) and if the Light Function atlas is enabled in the project settings.
 
 ## Alpha Masking
 
@@ -279,13 +169,13 @@ Strong directional lights can also make indoors noisy by redirecting some sample
 
 ## Far Field
 
-MegaLights implements [Far Field](https://dev.epicgames.com/documentation/unreal-engine/ray-tracing-performance-guide-in-unreal-engine?application_version=5.5#far-field) traces, which allow extending shadow ray range past the TLAS culling range with a relatively low overhead by tracing against very simplified and merged HLOD1 meshes.
+MegaLights implements [Far Field](ray-tracing-performance-guide-in-unreal-engine.md#far-field) traces, which allow extending shadow ray range past the TLAS culling range with a relatively low overhead by tracing against very simplified and merged HLOD1 meshes.
 
-Far Field traces are enabled by the console variable `r.MegaLights.HardwareRayTracing.FarField` in the `DefaultEngine.ini` configuration file, and requires the use of World Partition's [Hierarchical Level of Detail (HLOD)](https://dev.epicgames.com/documentation/unreal-engine/world-partition-hierarchical-level-of-detail-in-unreal-engine?application_version=5.8). Far Field requires the use of HLOD1 to be built.
+Far Field traces are enabled by the console variable `r.MegaLights.HardwareRayTracing.FarField` in the `DefaultEngine.ini` configuration file, and requires the use of World Partition's [Hierarchical Level of Detail (HLOD)](world-partition-hierarchical-level-of-detail-in-unreal-engine.md). Far Field requires the use of HLOD1 to be built.
 
 ## Particle Lights
 
-MegaLights supports particle lights but only for those spawned by [Niagara systems](https://dev.epicgames.com/documentation/unreal-engine/overview-of-niagara-effects-for-unreal-engine?application_version=5.8) currently. They can also be made shadow casting when handled by MegaLights.
+MegaLights supports particle lights but only for those spawned by [Niagara systems](overview-of-niagara-effects-for-unreal-engine.md) currently. They can also be made shadow casting when handled by MegaLights.
 
 By default, particle lights will only be handled by MegaLights when users enable it explicitly in assets. This behavior can be changed using the console variable `r.MegaLights.SimpleLightMode`, where setting it to 2 makes MegaLights handle all particle lights — shadow casting still needs to be enabled per asset — and setting it to 0 disables particle lights from MegaLights.
 
@@ -298,49 +188,17 @@ _Niagara emitter with MegaLights settings._
 1. Select the Light Renderer module under the emitter.
 2. In the **Details** panel, enable **Allow Mega Lights** and **Mega Lights Cast Shadows**. Checking the second setting makes the particle lights cast shadows. Checking the first setting enables MegaLights for the lights spawned.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Since an emitter can spawn a lot of lights, care needs to be taken to avoid having too many strong lights affecting a screen pixel at the same time. Otherwise, quality may degrade noticeably. We recommend keeping the lights small, sparse in space, and only enable shadow casting on a small number of particle lights.&nbsp;",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Since an emitter can spawn a lot of lights, care needs to be taken to avoid having too many strong lights affecting a screen pixel at the same time. Otherwise, quality may degrade noticeably. We recommend keeping the lights small, sparse in space, and only enable shadow casting on a small number of particle lights.
 
 ## Lit Translucency and Volumetric Fog
 
-MegaLights integrates with the [Translucency Lighting Volume](https://dev.epicgames.com/documentation/unreal-engine/lit-translucency-in-unreal-engine?application_version=5.8) and [Volumetric Fog](https://dev.epicgames.com/documentation/unreal-engine/volumetric-fog-in-unreal-engine?application_version=5.8) to stochastically evaluate lighting and shadowing on those volumes. It uses the same importance-sampling approach as opaque surfaces, tracing a fixed number of shadow rays per voxel and denoising the result.
+MegaLights integrates with the [Translucency Lighting Volume](lit-translucency-in-unreal-engine.md) and [Volumetric Fog](volumetric-fog-in-unreal-engine.md) to stochastically evaluate lighting and shadowing on those volumes. It uses the same importance-sampling approach as opaque surfaces, tracing a fixed number of shadow rays per voxel and denoising the result.
 
 Shadowing is calculated using a shared froxel volume, which means both features share the same sampling and tracing work. The resolution of the volume is defined using `r.MegaLights.Volume.GridPixelSize` and `r.MegaLights.Volume.GridSizeZ`. Its coverage is automatically extended based on `r.TranslucencyLightingVolume.OuterDistance` and the View Distance of the active Exponential Height Fog component.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Changing these settings will affect the quality of shadowing on both lit translucency and volumetric fog. Lower resolutions can result in blurrier, less stable shadowing, while higher resolutions increase GPU cost.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Changing these settings will affect the quality of shadowing on both lit translucency and volumetric fog. Lower resolutions can result in blurrier, less stable shadowing, while higher resolutions increase GPU cost.
 
 ## Forward Shaded Translucency
 
@@ -349,24 +207,8 @@ Forward shading for translucency is split into two paths:
 - **Front layer**: The frontmost visible layer uses a dedicated pass to calculate high quality per-pixel direct lighting. This path supports the full feature set matching the quality of opaque surface lighting.
 - **Other layers**: All layers behind the front layer use the translucency lighting volume used for lit translucency to calculate approximate lighting. Diffuse lighting is read directly from the volume. Specular lighting is approximated using a single dominant light direction derived from the surrounding lighting. This approximation is lower quality than the front layer but is significantly cheaper as it requires no additional sampling and tracing work.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Using a dedicated pass for front layer lighting can add significant overhead to rendering time when there is a lot of forward shaded translucency on screen. See Performance section below for more information and scalability options.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Using a dedicated pass for front layer lighting can add significant overhead to rendering time when there is a lot of forward shaded translucency on screen. See Performance section below for more information and scalability options.
 
 Images below demonstrate the difference between forward shading using front layer translucency and lighting volume:
 
@@ -394,24 +236,8 @@ Each sample for a shadowed light needs to trace a ray, which can get expensive i
 
 The third factor is the number of overlapping lights per pixel. All lights affecting a given pixel have to be estimated in order to select good samples. While the cost is much smaller than deferred light evaluation it still can get expensive if lights don’t have tight culling radius or are clustered in one spot.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<code class=\"inline-code\">r.LightCulling.LightAttenuationFalloff</code> can be used to tighten light influence range improving quality and performance at an expense of cutting off part of the light energy.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> `r.LightCulling.LightAttenuationFalloff` can be used to tighten light influence range improving quality and performance at an expense of cutting off part of the light energy.
 
 - There’s an additional memory, CPU and GPU overhead for generating shadow map depths per each light, which uses Virtual Shadow Map for shadowing instead of Ray Tracing.
 
@@ -419,66 +245,18 @@ It’s recommended to only use Ray Tracing for this reason.
 
 - There’s also a small cost for pixels on screen with complex BRDFs and affected by heavy light types, like textured rect lights.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "MegaLights cost is mostly constant, and there isn’t a large difference between unshadowed and shadowed lights, so all lights in the scene can have shadows enabled.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> MegaLights cost is mostly constant, and there isn’t a large difference between unshadowed and shadowed lights, so all lights in the scene can have shadows enabled.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Ideally, MegaLights should be used with Lumen HWRT, which allows sharing Ray Tracing Scene overhead and optimizations between both systems.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Ideally, MegaLights should be used with Lumen HWRT, which allows sharing Ray Tracing Scene overhead and optimizations between both systems.
 
 Front Layer Translucency adds a separate GBuffer rendering pass for the frontmost layer of forward shaded translucent surfaces (the cost of this pass is shared with Lumen Front Layer Reflections when enabled). This is followed by a full MegaLights lighting pass, including tile classification, sample generation, ray tracing, and denoising. The cost scales with the number of on-screen pixels covered by forward shaded translucent surfaces, and in situations where most of the screen has forward shaded translucency it can end up doubling the overall lighting cost depending on the selected scalability settings.
 
 `Stat GPU` shows GPU timing overview, including the MegaLights pass. In-depth timings can be obtained using built-in `ProfileGPU` or third party profilers.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Unreal Engine uses Async Compute to overlap multiple dispatches from various features. <code class=\"inline-code\">Stat GPU</code> and <code class=\"inline-code\">ProfileGPU</code> timings will be distorted by the overlapping work until you disable Async Compute using the <code class=\"inline-code\">r.RDG.AsyncCompute 0</code> console command. Profiling with async compute enabled is important for understanding the final performance, but it also makes it challenging to measure performance of an individual feature.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Unreal Engine uses Async Compute to overlap multiple dispatches from various features. `Stat GPU` and `ProfileGPU` timings will be distorted by the overlapping work until you disable Async Compute using the `r.RDG.AsyncCompute 0` console command. Profiling with async compute enabled is important for understanding the final performance, but it also makes it challenging to measure performance of an individual feature.
 
 Although MegaLights is fully GPU driven, there’s still some legacy CPU cost per light. If all lights are MegaLights using ray tracing, most of the per light CPU cost can be removed by skipping local light primitive interactions. `r.Visibility.LocalLightPrimitiveInteraction` defaults to 2, which does this automatically when MegaLights is enabled in the project settings. Set it to 0 to skip them in all cases.
 
@@ -491,24 +269,8 @@ These are the primary controls for scalability of MegaLights:
 - r`.MegaLights.DownsampleMode` controls the downsample factor for sampling and tracing.
 - `r.MegaLights.NumSamplesPerPixel` controls how many samples and traces are done per downsampled pixel.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For scalability of lighting for volumetric fog and hair strands, you can use console variables under <code class=\"inline-code\">r.Megalights.Volume.*</code> and <code class=\"inline-code\">r.MegaLights.HairStrands.*</code> to adjust lighting quality for them.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> For scalability of lighting for volumetric fog and hair strands, you can use console variables under `r.Megalights.Volume.*` and `r.MegaLights.HairStrands.*` to adjust lighting quality for them.
 
 Front Layer Translucency supports a number of scalability options to balance lighting quality and performance:
 
@@ -520,7 +282,7 @@ Reference mode can be used to scale quality further for offline rendering. Refer
 
 ### Ray Tracing Performance
 
-A large part of MegaLights is tracing rays. Certain geometry configurations or types can have considerable impact on the performance of tracing rays. This often includes skeletal meshes without ray tracing specific LODs, large objects full of empty space or objects rotated off the main axis. For in-depth information about optimizing the Ray Tracing Scene, see the [Ray Tracing Performance Guide](https://dev.epicgames.com/documentation/unreal-engine/ray-tracing-performance-guide-in-unreal-engine?application_version=5.8).
+A large part of MegaLights is tracing rays. Certain geometry configurations or types can have considerable impact on the performance of tracing rays. This often includes skeletal meshes without ray tracing specific LODs, large objects full of empty space or objects rotated off the main axis. For in-depth information about optimizing the Ray Tracing Scene, see the [Ray Tracing Performance Guide](ray-tracing-performance-guide-in-unreal-engine.md).
 
 On supported platforms it’s possible to use `r.MegaLights.VisualizeRays.MinIterations` to visualize the most expensive rays in the scene. This can be useful to track down the most expensive objects in the BVH in order to optimize them by merging or simplifying geometry.
 

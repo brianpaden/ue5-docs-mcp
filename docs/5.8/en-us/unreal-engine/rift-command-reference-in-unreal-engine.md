@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Information on the various commands you can use with the Rift.
+
 Below you will find various INI and Console commands that can be used to adjust the way UE4 and the Oculus Rift interact with one another.
 
 | Command | Description |

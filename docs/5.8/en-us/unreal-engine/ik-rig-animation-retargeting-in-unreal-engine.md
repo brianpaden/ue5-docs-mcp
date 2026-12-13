@@ -4,35 +4,21 @@
 
 > Application Version: 5.8
 
-You can use **IK Rigs** to create animation retargeting between different **skeletal meshes**. This differs from Unreal Engine's traditional [Animation Retargeting](https://dev.epicgames.com/documentation/unreal-engine/animation-retargeting-in-unreal-engine?application_version=5.8) feature in that you can transfer animation between skeletons with varying numbers of bones, bone names, and orientations, while optionally maintaining precise hand or foot contact points using IK.
+Share and transfer animation between characters of any size using IK Rigs and IK Retargeting.
+
+You can use **IK Rigs** to create animation retargeting between different **skeletal meshes**. This differs from Unreal Engine's traditional [Animation Retargeting](animation-retargeting-in-unreal-engine.md) feature in that you can transfer animation between skeletons with varying numbers of bones, bone names, and orientations, while optionally maintaining precise hand or foot contact points using IK.
 
 Retargeting animations provide a way to share animation data between multiple different skeletons, without needing to create and manage new animations outside of UE.
 
 This page provides an overview of the **Retarget Editor**.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For information about using UE’s automatic retargeting tools, see the <a data-document-id=\"3231049\" href=\"https://dev.epicgames.com/documentation/unreal-engine/auto-retargeting-in-unreal-engine?application_version=5.8\">Retarget Editor</a> documentation.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> For information about using UE’s automatic retargeting tools, see the [Retarget Editor](auto-retargeting-in-unreal-engine.md) documentation.
 
 ### Prerequisites
 
 - Your project has two different skeletal meshes to evaluate the retargeting process.
-- You already created IK Rig assets and defined retargeting chains within them. Refer to the [Retargeting Bipeds with IK Rig](https://dev.epicgames.com/documentation/unreal-engine/retargeting-bipeds-with-ik-rig-in-unreal-engine?application_version=5.8) page for how to do this.
+- You already created IK Rig assets and defined retargeting chains within them. Refer to the [Retargeting Bipeds with IK Rig](retargeting-bipeds-with-ik-rig-in-unreal-engine.md) page for how to do this.
 
 ## Creation and Overview
 
@@ -44,30 +30,14 @@ The retarget editor contains the following tools and options:
 
 ![An example of the retarget editor with callouts for all the panels and tools.](https://dev.epicgames.com/community/api/documentation/image/6137f835-3ef4-44b8-819d-b78fc544f4f0)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The <b>Play</b> button is now on the toolbar, click <b>Run Retarget</b> to play the retargeted animation.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The **Play** button is now on the toolbar, click **Run Retarget** to play the retargeted animation.
 
 1. **Toolbar**: Here you can save changes, browse associated assets, and more. **Run Retarget** and **Show Retarget Pose**: Provides a way to edit, save, and import the base retarget poses on either the source or target character. **Asset Settings**: Shows the different settings for the Asset and other various display options such as Preview Mesh, Mesh Offsets, Op Stack Execution, and more. **Override Sets**: Button to open the Override Sets panel. **Variables**: Button to open the Variables panel.
-2. **Op Stack** and **Hierarchy** panel: **[Op Stack](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine?application_version=5.8#retargeting-stack-framework)**: The retarget editor reads the order of operations from the top down to construct the retarget. **[Hierarchy](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine?application_version=5.8#hierarchy-display)**: A list of character bones appears. Select a character and filter bones and their assigned chains from the list of bones.
-3. **Asset Browser** and **Variables** panel: **[Asset Browser](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine?application_version=5.8#preview-animation-and-export)**: Select the animations from the source to preview in the editor and export the selected animations. **[Variables](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine?application_version=5.8#variables)**: Add variables to the list and create custom Retarget Pose From Mesh AnimNodes for the retarget asset.
+2. **Op Stack** and **Hierarchy** panel: **[Op Stack](ik-rig-animation-retargeting-in-unreal-engine.md#retargeting-stack-framework)**: The retarget editor reads the order of operations from the top down to construct the retarget. **[Hierarchy](ik-rig-animation-retargeting-in-unreal-engine.md#hierarchy-display)**: A list of character bones appears. Select a character and filter bones and their assigned chains from the list of bones.
+3. **Asset Browser** and **Variables** panel: **[Asset Browser](ik-rig-animation-retargeting-in-unreal-engine.md#preview-animation-and-export)**: Select the animations from the source to preview in the editor and export the selected animations. **[Variables](ik-rig-animation-retargeting-in-unreal-engine.md#variables)**: Add variables to the list and create custom Retarget Pose From Mesh AnimNodes for the retarget asset.
 4. **Retarget Output Log**: Displays debug information, warnings, and errors indicating the current status of your retarget editor.
-5. **Details**, **Preview Settings**, and **Override Sets** panel: **Details**: A list of settings appear in the panel when an operation or a bone is selected. **Preview Settings**: Different previews of the retargeted animations appear in the editor and the viewport. **[Override Sets](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine?application_version=5.8#override-sets)**: When an override is selected, you can override specific retarget operation (op) property values, and enable or disable individual operations.
+5. **Details**, **Preview Settings**, and **Override Sets** panel: **Details**: A list of settings appear in the panel when an operation or a bone is selected. **Preview Settings**: Different previews of the retargeted animations appear in the editor and the viewport. **[Override Sets](ik-rig-animation-retargeting-in-unreal-engine.md#override-sets)**: When an override is selected, you can override specific retarget operation (op) property values, and enable or disable individual operations.
 6. **Viewport**: Here you can preview and debug the source, and target characters being retargeted.
 
 ## Retarget Chains
@@ -83,10 +53,10 @@ For example, if your target character contains more arm joints than your source,
 
 ### Chain Creation
 
-Retargeting chains are automatically created from the [IK Rig Editor](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-in-unreal-engine?application_version=5.8)  toolbar by clicking **Auto Create Retarget Chains**. To create a chain, open the IK Rig asset for both characters, navigate to the IK Retargeting panel, then do the following:
+Retargeting chains are automatically created from the [IK Rig Editor](ik-rig-in-unreal-engine.md)  toolbar by clicking **Auto Create Retarget Chains**. To create a chain, open the IK Rig asset for both characters, navigate to the IK Retargeting panel, then do the following:
 
 1. Click **Add New Chain (+)**. ![Select Add New chain from the IK Retargeting panel to add a new chain to your target character](https://dev.epicgames.com/community/api/documentation/image/a7a161f3-1f87-401a-bd13-77efa4cfa11f)
-2. In the **Add New Retarget Chain** dialog window, ensure **Chain Name** is set correctly, then click **Add Chain**. In most cases, the IK rig automatically assigns this value from its list of [common chain names](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine?application_version=5.8#chain-properties-and-names). ![Provide a new name for the Chain Name then select Add Chain.](https://dev.epicgames.com/community/api/documentation/image/6855b690-da34-454f-a653-06a4a8b1c58b)
+2. In the **Add New Retarget Chain** dialog window, ensure **Chain Name** is set correctly, then click **Add Chain**. In most cases, the IK rig automatically assigns this value from its list of [common chain names](ik-rig-animation-retargeting-in-unreal-engine.md#chain-properties-and-names). ![Provide a new name for the Chain Name then select Add Chain.](https://dev.epicgames.com/community/api/documentation/image/6855b690-da34-454f-a653-06a4a8b1c58b) > [!NOTE] > Typically you do not need to add [IK goals](ik-rig-in-unreal-engine.md#ik-goals) unless your retargeting requires additional IK adjustments, such as **[Speed Planting](https://dev.epicgames.com/documentation/unreal-engine/retargeting-operation-stack-in-unreal-engine?application_version=5.7#speed-plant-ik-goals)**, **[Stride Warping](https://dev.epicgames.com/documentation/unreal-engine/retargeting-operation-stack-in-unreal-engine?application_version=5.7#speed-plant-ik-goals)**, or **[Blend to Source](https://dev.epicgames.com/documentation/unreal-engine/retargeting-operation-stack-in-unreal-engine?application_version=5.7#blend-to-source)**. Add IK goals to your new retarget chain by selecting **Add Chain and Goal**. Afterward, you’ll be prompted to create an [IK solver](ik-rig-in-unreal-engine.md#create-solvers) and determine how the solver behaves.
 
 You can also create chains by selecting every bone in the intended chain, right-clicking on them in the **Hierarchy** panel, and selecting **New Retarget Chain…**
 
@@ -100,10 +70,10 @@ Chains require the following parameters to be set:
 
 | Name | Description |
 | --- | --- |
-| **Chain Name** | The name of this chain. This name can be arbitrary, but it should match with the intended retarget chain in the other IK rig. |
+| **Chain Name** | The name of this chain. This name can be arbitrary, but it should match with the intended retarget chain in the other IK rig. > [!NOTE] > The matching chain name process is determined by a [fuzzy](https://en.wikipedia.org/wiki/Approximate_string_matching) string match. Therefore, while your chain names in each IK rig do not have to match perfectly, you should still try to match them. For example, a chain name of `ArmLeft` can match to `left_arm` as long as there isn't a name that might be more accurate. |
 | **Start Bone** | The starting Bone of the retarget chain. If you are retargeting an arm, then typically you would select the upper arm bone here. |
 | **End Bone** | The ending Bone of the retarget chain. If you are retargeting an arm, then typically you would select the hand bone here. |
-| **IK Goal** | You can optionally select an [IK Goal](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-in-unreal-engine?application_version=5.8#ik-goals) here in order to stabilize limbs or chains which may not be retargeting with good accuracy. This means you also need to create [Solvers](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-solvers-in-unreal-engine?application_version=5.8) for those goals, which executes their solve after the retargeting process. |
+| **IK Goal** | You can optionally select an [IK Goal](ik-rig-in-unreal-engine.md#ik-goals) here in order to stabilize limbs or chains which may not be retargeting with good accuracy. This means you also need to create [Solvers](ik-rig-solvers-in-unreal-engine.md) for those goals, which executes their solve after the retargeting process. |
 
 The **Chain Name** property automatically fills in itself depending on the name of the selected bones used when creating the chain. The system looks for common bone names used, and then picks a name that best matches the selected bones. This mapping list is as follows:
 
@@ -125,24 +95,8 @@ The **Chain Name** property automatically fills in itself depending on the name 
 
 For symmetrical chains, such as arms and legs, the auto-naming feature is determined by comparing the average location of the bones in the chain, and then assigning a prefix of **Left** or **Right**. If the selected bones are mostly located on the negative X side, they are "Left", positive X is "Right", and if they are relatively centered on the X axis, then they are considered "Center" and no prefix is applied.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If multiple chains are created for bones with similar names, a numerical suffix will apply for each subsequent chain. For example, if you were retargeting a creature with multiple heads, then the resulting chains would read as <strong>Head_1</strong>, <strong>Head_2</strong>, and <strong>Head_3</strong>. You can manually name your chains however you like, but this convention is helpful to establish standard naming conventions and retarget quickly using other IK Rigs.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If multiple chains are created for bones with similar names, a numerical suffix will apply for each subsequent chain. For example, if you were retargeting a creature with multiple heads, then the resulting chains would read as **Head\_1**, **Head\_2**, and **Head\_3**. You can manually name your chains however you like, but this convention is helpful to establish standard naming conventions and retarget quickly using other IK Rigs.
 
 ### Pelvis
 
@@ -170,24 +124,8 @@ Some operations have a sub-stack of operations for custom logic and evaluations 
 
 All retargeting operations support setting custom LOD thresholds. Custom LOD thresholds are set per-operation, this provides a way to skip costly steps automatically at higher LODs. Some operations have debugging capabilities in their settings.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can create your own ops using C++.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> You can create your own ops using C++.
 
 Visit the **[Retarget Operation Stack](https://dev.epicgames.com/documentation/unreal-engine/retargeting-operation-stack-in-unreal-engine?application_version=5.7)** page to learn more about the retargeting operation stack and the individual operations.
 
@@ -202,62 +140,16 @@ Depending on the reference poses of the characters being retargeted, you might n
 
 You can resolve reference pose discrepancies by toggling to **Editing Retarget Pose** in the toolbar, then edit, import, or export different poses using the **Retarget Pose** tools in the **Hierarchy** panel.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26961119,
-  "caption_left": "Running Retarget",
-  "image_right_id": 26961120,
-  "caption_right": "Editing Retarget Pose",
-  "image_left": {
-    "id": 26961119,
-    "file_name": "Running Retarget.png",
-    "file_size": 339508,
-    "content_type": "image/png",
-    "created_at": "2026-06-19T19:47:41.779+00:00",
-    "height": 540,
-    "width": 1037,
-    "storage_key": "3f68fb69-5fcf-4baa-845b-732fb585cdf9",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26961120,
-    "file_name": "Editing Retarget Pose.png",
-    "file_size": 357321,
-    "content_type": "image/png",
-    "created_at": "2026-06-19T19:47:41.933+00:00",
-    "height": 540,
-    "width": 1037,
-    "storage_key": "c9c1a2d1-4073-4e89-b7f1-0989ff081eb8",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "3f68fb69-5fcf-4baa-845b-732fb585cdf9",
-  "image_right_storage_key": "c9c1a2d1-4073-4e89-b7f1-0989ff081eb8",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Running Retarget](https://dev.epicgames.com/community/api/documentation/image/3f68fb69-5fcf-4baa-845b-732fb585cdf9)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Clicking <b>Source</b> or <b>Target</b> changes the focus of the Retarget Pose tools and Hierarchy panel to either the source or target character.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+_Running Retarget_
+
+![Editing Retarget Pose](https://dev.epicgames.com/community/api/documentation/image/c9c1a2d1-4073-4e89-b7f1-0989ff081eb8)
+
+_Editing Retarget Pose_
+
+> [!NOTE]
+> Clicking **Source** or **Target** changes the focus of the Retarget Pose tools and Hierarchy panel to either the source or target character.
 
 ### Create and Edit Pose
 
@@ -267,28 +159,12 @@ Although you can edit the **Default Pose** for any of your retargeted characters
 
 Next, ensure **Current Retarget Pose** is set to your new pose, then **enable Edit Mode**. You can now select and modify bones in the viewport and match the poses. When finished, **disable** Edit Mode.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For extra precision, you can numerically modify retarget poses in the <strong>Details </strong>panel where a rotation value of 0, 0, 0 returns the bone to its reference pose.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For extra precision, you can numerically modify retarget poses in the **Details** panel where a rotation value of 0, 0, 0 returns the bone to its reference pose.
 
 ### Importing and Exporting Poses
 
-Rather than manually creating new retarget poses, you can also import them from [Animation Sequences](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8) or [Pose Assets](https://dev.epicgames.com/documentation/unreal-engine/animation-pose-assets-in-unreal-engine?application_version=5.8).
+Rather than manually creating new retarget poses, you can also import them from [Animation Sequences](animation-sequences-in-unreal-engine.md) or [Pose Assets](animation-pose-assets-in-unreal-engine.md).
 
 To import from an **Animation Sequence**, click **Create (+) > Import from Animation Sequence**. In the dialog window, select the sequence to import from and set the following parameters:
 
@@ -312,7 +188,7 @@ The Retarget Pose area also contains the following miscellaneous tools to assist
 | Name | Description |
 | --- | --- |
 | **Current Retarget Pose** | Displays the current Retarget Pose used by either the Source or Target character. Initially this will only list **Default Pose**, and populates when you create new poses. You can click the dropdown menu to select different poses. ![Image](https://dev.epicgames.com/community/api/documentation/image/663d6b2b-1c76-43aa-b691-1bbafbdbf1f1) |
-| **Running Retargeter / Edit Retarget Pose** | When enabled, this engages the retargeter so you can preview the results of the current retarget pose using animation sequences. Disabling this switches back to Edit Retarget Pose mode, where you can continue to make further refinements if necessary. [Video: V_pj15qG](https://dev.epicgames.com/community/api/cms/videos/V_pj15qG/embed.html) |
+| **Running Retargeter / Edit Retarget Pose** | When enabled, this engages the retargeter so you can preview the results of the current retarget pose using animation sequences. Disabling this switches back to Edit Retarget Pose mode, where you can continue to make further refinements if necessary. [Video: V_pj15qG](https://dev.epicgames.com/community/api/cms/videos/V_pj15qG/embed.html) > [!NOTE] > The viewport highlights in a blue outline to indicate that the Edit Retarget Pose mode is enabled. |
 | **Retarget Pose Blend** | When making several edits to a retarget pose, it may be helpful to preview what changes have occurred on which bones. To help this, you can edit the Retarget Pose Blend slider. Setting it to **0** changes the pose back to the Skeletal Meshes default reference pose. Setting it to **1** changes the pose to the current Retarget Pose. [Video: V_DO66zC](https://dev.epicgames.com/community/api/cms/videos/V_DO66zC/embed.html) |
 | **Reset** | You can use the **Reset** menu to reset the retarget pose back to the skeletal meshes default reference pose. You can select the following options: **Reset Selected Bones** resets only the bones you have selected in the viewport or Hierarchy. **Reset Selected and Children Bones** resets only the bones you have selected and their children in the viewport or Hierarchy. **Reset All** resets all bones. ![Image](https://dev.epicgames.com/community/api/documentation/image/915c3de3-7970-49fc-8ad7-a80da83d5f41) |
 | **Auto Align** | Automatically aligns bones on the source skeleton to target, or aligns the bones of the target skeleton to the source. You can select the following options: **Align All Bones** resets the retarget pose and then auto aligns all retargeted bones using the specified method. **Align Selected** aligns selected bones using the specified method. **Align Selected and Children** auto aligns select bones and their children (recursive) using the specified method. **Alignment Method** aligns bones based on the selected method: **Direction** aligns the direction of the bone to match that of the equivalent bone in the other skeleton. Uses the chain hierarchy to define a direction vector. **Local Rotation Axes** aligns the local axes of the bone to match those of the equivalent bone in the other skeleton. May produce nonsensical results on skeletons with different rotation directions. **Global Rotation Axes** aligns the global axes of the bone to match those of the equivalent bone in the other skeleton. May produce nonsensical results on skeletons with different rotation directions. **Mesh** generates a direction vector for the bone based on the principal axis of the vertices weighted to the bone. **Snap Character to Ground** translates the whole skeleton vertically to restore original height from the ground. Uses the selected bone as the reference point for a grounded limb. Otherwise searches the bone for the lowest retargeted bone. |
@@ -321,7 +197,7 @@ The Retarget Pose area also contains the following miscellaneous tools to assist
 
 ## Hierarchy Display
 
-The **Hierarchy** panel displays the skeletal hierarchy of either the source or target character, depending on which is enabled. Bone names indicate if they are used in [Retarget Chains](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine?application_version=5.5#retarget-chains) by highlighting in addition to the retarget chain column displaying the name of the chain being used.
+The **Hierarchy** panel displays the skeletal hierarchy of either the source or target character, depending on which is enabled. Bone names indicate if they are used in [Retarget Chains](ik-rig-animation-retargeting-in-unreal-engine.md#retarget-chains) by highlighting in addition to the retarget chain column displaying the name of the chain being used.
 
 ![hierarchy panel](https://dev.epicgames.com/community/api/documentation/image/1076a954-a4c9-4a32-b455-555ba0612e31)
 
@@ -343,7 +219,7 @@ The **Asset Browser** panel is used to preview and export the retargeting effect
 
 [Video: V_JfA7un](https://dev.epicgames.com/community/api/cms/videos/V_JfA7un/embed.html)
 
-Once you are satisfied with your retargeting results on the target character, you can export the animations to compatible [Animation Sequences](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8) for that character's Skeleton. To do this, select the animations you want to export in the **Asset Browser** panel, then click **Export Selected Animations**.
+Once you are satisfied with your retargeting results on the target character, you can export the animations to compatible [Animation Sequences](animation-sequences-in-unreal-engine.md) for that character's Skeleton. To do this, select the animations you want to export in the **Asset Browser** panel, then click **Export Selected Animations**.
 
 ![export selected animations](https://dev.epicgames.com/community/api/documentation/image/d7d1ee45-1cee-4861-81b6-9128f715f1a6)
 
@@ -376,8 +252,8 @@ The runtime for each operation is visible in the Details panel when the **Asset 
 | **Source Mesh Offset** | Similar to **Target Mesh Offset**, this is a positional offset you can apply to the source Skeletal Mesh to offset it from the target. |
 | **Show Source Mesh** | Show or hide the source skeleton mesh in the editor viewport. |
 | **Show Target Mesh** | Show or hide the target skeleton mesh in the editor viewport. |
-| **Show Source Skeleton** | Show or hide the source skeleton in the editor viewport. |
-| **Show Target Skeleton** | Show or hide the target skeleton in the editor viewport. |
+| **Show Source Skeleton** | Show or hide the source skeleton in the editor viewport. > [!NOTE] > The viewport must be showing bone to see the skeleton. |
+| **Show Target Skeleton** | Show or hide the target skeleton in the editor viewport. > [!NOTE] > The viewport must be showing bone to see the skeleton. |
 | **Override Source Skeleton Color** | Override the source skeleton color in the editor viewport. |
 | **Source Override Color** | Select a new skeleton color. |
 | **Override Target Skeleton Color** | Override the target skeleton color in the editor viewport. |
@@ -425,24 +301,8 @@ You can turn individual ops on and off in the Op Stack through an override set, 
 
 ![An example of overriding a set using an operation.](https://dev.epicgames.com/community/api/documentation/image/c3b45da2-1c5a-4b3d-abc5-d6175ae4437b)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For more information, see <b><a data-anchor-id=\"23881\" data-document-id=\"4787969\" href=\"https://dev.epicgames.com/documentation/unreal-engine/retargeting-operation-stack-in-unreal-engine-5-8?application_version=5.8#retarget-pose\">Retarget Pose Op</a></b>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For more information, see **[Retarget Pose Op](retargeting-operation-stack-in-unreal-engine-5-8.md#retarget-pose)**.
 
 ### Export Overrides
 
@@ -476,24 +336,8 @@ You can assign a Retarget Override Set on the Retarget Pose From Mesh AnimNode a
 
 You can declare single value Blueprint-like variables in the retarget editor and bind them to op properties within a Retarget Override Set.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You cannot use arrays, maps, or sets.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> You cannot use arrays, maps, or sets.
 
 ![A single declared variable.](https://dev.epicgames.com/community/api/documentation/image/57b87847-e745-4595-b71b-cc1f30fdecde)
 

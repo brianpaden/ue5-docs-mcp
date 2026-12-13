@@ -4,24 +4,10 @@
 
 > Application Version: 5.8
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The following guide is meant for users who have downloaded and built Unreal Engine from its source code, which we have made available on GitHub. For more information, see <a href=\"programming-and-scripting/development-environment-setup/downloading-unreal-engine-source-code\">Downloading Unreal Engine Source Code</a>",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+A guide to automatically generate project files for games and modules in the current workspace.
+
+> [!NOTE]
+> The following guide is meant for users who have downloaded and built Unreal Engine from its source code, which we have made available on GitHub. For more information, see [Downloading Unreal Engine Source Code](programming-and-scripting/development-environment-setup/downloading-unreal-engine-source-code)
 
 If you download the latest **Unreal Engine (UE)** code, you might notice that there are no **Visual Studio (VS)** or **Xcode** project files included for compiling and running the engine or example games. You will need to run a script that generates project files for you to load:
 
@@ -32,24 +18,8 @@ For VS developers, this will generate a `UE5.sln` file in the same directory. Yo
 
 By default, we generate buildable projects for all available platforms that we detected SDKs for, so that you will be able to build and debug console and mobile platforms as well. If you want to generate projects only for the current platform you are running on (for example, Windows.), run the `GenerateProjectFiles.bat` with the `-CurrentPlatform` argument. The project files will be a little lighter.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Remember to re-run <code>GenerateProjectFiles.bat</code> after syncing new code changes from source control. If you forget to do this, you will most likely run into problems when compiling or running your game.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Remember to re-run `GenerateProjectFiles.bat` after syncing new code changes from source control. If you forget to do this, you will most likely run into problems when compiling or running your game.
 
 If you make local changes to modules such as adding or removing source files, you should re-run `GenerateProjectFiles.bat`. We do not recommend manually making changes to project files.
 
@@ -122,7 +92,7 @@ You can use the **Batch Build** feature in VS. You can find this under the **Bui
 
 ### Integration With UnrealVS Extension
 
-The [UnrealVS Extension](https://dev.epicgames.com/documentation/unreal-engine/using-the-unrealvs-extension-for-unreal-engine-cplusplus-projects?application_version=5.5) for VS includes a tool-bar button that you can click to re-generate project files for the currently loaded solution.
+The [UnrealVS Extension](using-the-unrealvs-extension-for-unreal-engine-cplusplus-projects.md) for VS includes a tool-bar button that you can click to re-generate project files for the currently loaded solution.
 
 You can also bind a shortcut key to this feature. In VS, open **Tools > Options > Environment > Keyboard**, then search for UnrealVS.RefreshProjects.
 

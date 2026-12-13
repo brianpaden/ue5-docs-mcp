@@ -1,8 +1,10 @@
 # Remove
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Remove
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/remove
 
 > Application Version: 5.8
+
+Removes an element from an array by index. Modifies the input array.
 
 ### Description
 

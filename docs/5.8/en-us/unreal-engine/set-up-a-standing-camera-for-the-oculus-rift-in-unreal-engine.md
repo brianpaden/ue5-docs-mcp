@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Setting up the UE camera to work with a standing Oculus Rift experience.
+
 Skill\_family: Tutorial Level 1
 Version:5.0
 Parent: sharing-and-releasing-projects/xr-development/supported-xr-platforms/developing-for-oculus/OculusHowTo
@@ -26,27 +28,41 @@ Below you will find instructions on setting up a Pawn to work with a standing Oc
    | **Scene** | VRCameraRoot |
    | **Camera** | VRCamera |
 
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/817643da-a144-4f94-980a-3278d9acccb3/ht_rift_camera_setup_03.png)
+
    Click for full image.
 
    When
 
-   No matter what VR HMD you are using, this is the Epic recommended way to set up a VR camera as it allows you to offset the position of the camera without having to move the actual camera.
+   > [!NOTE]
+   >
+   > No matter what VR HMD you are using, this is the Epic recommended way to set up a VR camera as it allows you to offset the position of the camera without having to move the actual camera.
 2. Next, open up the Pawn Blueprint if not already open and in the **Event Graph** drag off the **Event Begin Play** node to show the Executable Actions list. In the list search for the **Set Tracking Origin** node and click on it to add it to the Event Graph.
+
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ed47a165-d956-4e93-9575-c611ee07ff3d/ht_rift_camera_setup_09.png)
 
    Click for full image.
 3. The Set Tracking Origin node has two options, **Floor Level** and **Eye Level**. For a standing experience, you will need to keep the **Origin** of the Set Tracking Origin node to the default of **Floor Level**.
 
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/424ae9fd-a3d1-427d-8bb3-59f1539407f4/ht_rift_camera_setup_10.png)
+
    Click for full image.
 4. Drag the Pawn Blueprint from the Content Browser to a level, making sure that it is placed at 0,0,0 in the level.
 
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2b0d7795-b91e-4250-abec-936f04ee96de/ht_rift_camera_setup_06.png)
+
    Click for full image.
 5. Select the Pawn Blueprint that was put in the level and in the **Details** panel under the **Pawn** setting, set the **Auto Possess Player** from **Disabled** to **Player 0**.
+
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/713a12d5-1c06-462a-9bf9-f1b0684389de/ht_rift_standing_camera_04.png)
 
    Click for full image.
 
 ## End Result
 
 Finally, go to the **Main Toolbar** and change the **Play Mode** to **VR Preview** and then press the **Play** button. When you put your Oculus Rift HMD on and view the level while standing, you should see something similar to the following video.
+
+[Video: https://www.youtube.com/watch?v=stJAjmg6b4g](https://www.youtube.com/watch?v=stJAjmg6b4g)
 
 ## UE Project Downloads
 

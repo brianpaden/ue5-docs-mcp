@@ -1,8 +1,10 @@
 # Radial Gradient Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/RadialGradientSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/radialgradientsampler
 
 > Application Version: 5.8
+
+Radial Gradient Sampler (v1) Output a radial gradient sampler
 
 ### Description
 

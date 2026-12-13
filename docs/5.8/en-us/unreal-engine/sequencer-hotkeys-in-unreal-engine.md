@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A list and description of Sequencer's main hotkeys.
+
 The following is a list of Sequencer's main hotkeys and their functions.
 
 ## Playback and Timing
@@ -19,7 +21,7 @@ The following is a list of Sequencer's main hotkeys and their functions.
 | **Right Arrow** | Steps forward in the sequence by a single frame. |
 | **L** | Shuttles forward. Shuttle is an editing concept that describes playing the sequencer at incremental speeds. Pressing this key will start playing the sequence and repeatedly pressing it will increase the speed. |
 | **J** | Shuttles backward. If the sequence is already playing or shuttling forward, then this will decrease the speed with each press and eventually start playing backwards. |
-| **Shift + Left Arrow** | Steps backward in the sequence by the amount defined by **Jump Frame Increment** in the [Playback Options](https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-toolbar-in-unreal-engine?application_version=5.8#playbackoptions) menu. |
+| **Shift + Left Arrow** | Steps backward in the sequence by the amount defined by **Jump Frame Increment** in the [Playback Options](sequencer-cinematic-toolbar-in-unreal-engine.md#playbackoptions) menu. |
 | **Shift + Right Arrow** | Steps forward in the sequence by the amount defined by **Jump Frame Increment** in the Playback Options menu. |
 | **Ctrl + Left Arrow** | Moves a selected keyframe or section backward by a single frame. |
 | **Ctrl + Right Arrow** | Moves a selected keyframe or section forward by a single frame. |
@@ -55,7 +57,7 @@ The following is a list of Sequencer's main hotkeys and their functions.
 | **=** | Zooms out the timeline by 10%. |
 | **V** | Toggles expanding and collapsing selected tracks by a single level. |
 | **Shift + V** | Toggles expanding and collapsing selected tracks and their descendants. |
-| **Ctrl + G** | Groups the selected tracks into a new [folder](https://dev.epicgames.com/documentation/unreal-engine/organize-cinematic-tracks-in-unreal-engine?application_version=5.8). |
+| **Ctrl + G** | Groups the selected tracks into a new [folder](organize-cinematic-tracks-in-unreal-engine.md). |
 | **Shift + G** | Removes the selected tracks from a folder. |
 | **Alt + Left** | Goes back and opens the previously-viewed shot or sequence. |
 | **Alt + Right** | Goes forward and opens the previously-viewed shot or sequence. |
@@ -78,7 +80,7 @@ You can use the following commands for primary keyframe operations.
 
 ### Keyframe Interpolation
 
-You can use the following hotkeys to set [keyframe interpolation](https://dev.epicgames.com/documentation/unreal-engine/creating-animation-keyframes-in-unreal-engine?application_version=5.8#interpolation) modes.
+You can use the following hotkeys to set [keyframe interpolation](creating-animation-keyframes-in-unreal-engine.md#interpolation) modes.
 
 | Command | Description |
 | --- | --- |
@@ -90,7 +92,7 @@ You can use the following hotkeys to set [keyframe interpolation](https://dev.ep
 
 ### Section Editing
 
-You can edit [Sections](https://dev.epicgames.com/documentation/unreal-engine/creating-animation-keyframes-in-unreal-engine?application_version=5.8#sections) with the following commands.
+You can edit [Sections](creating-animation-keyframes-in-unreal-engine.md#sections) with the following commands.
 
 | Command | Description |
 | --- | --- |
@@ -102,7 +104,7 @@ You can edit [Sections](https://dev.epicgames.com/documentation/unreal-engine/cr
 
 ### Transform Track
 
-You can use the following commands to keyframe an Actor's [transform](https://dev.epicgames.com/documentation/unreal-engine/cinematic-transform-and-property-tracks-in-unreal-engine?application_version=5.8#transformtrack).
+You can use the following commands to keyframe an Actor's [transform](cinematic-transform-and-property-tracks-in-unreal-engine.md#transformtrack).
 
 | Command | Description |
 | --- | --- |

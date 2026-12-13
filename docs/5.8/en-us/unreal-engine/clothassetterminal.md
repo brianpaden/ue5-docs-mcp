@@ -1,8 +1,10 @@
 # ClothAssetTerminal
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/ClothAssetTerminal
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/clothassetterminal
 
 > Application Version: 5.8
+
+ClothAssetTerminal (v2) Cloth terminal node to generate a cloth asset from a cloth collection.
 
 ### Description
 

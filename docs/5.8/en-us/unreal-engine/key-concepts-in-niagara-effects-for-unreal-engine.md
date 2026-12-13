@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This page explains the key concepts and design philosophy behind Niagara.
+
 ## Niagara Design Philosophy
 
 ### Why Reinvent Visual Effects for Unreal Engine?
@@ -66,7 +68,9 @@ Within each group, there may be multiple *stages*, which are called at particula
 
 There are also advanced stages, such as **Events** and **Simulation Stages**, that can be added onto the Spawn and Update flow. **Events** are invoked whenever a particle generates a new event and an emitter is set to handle that event. Where possible, the event handler stages occur in the same frame, but after the originating event. **Simulation Stages** are an advanced GPU feature. This feature enables multiple Spawn and Update stages to happen in sequence, and is useful for constructing complex structures like fluid simulations.
 
-**A module is an item, but an item is not a module**. *Modules* are editable assets a user can create. *Items* refer to parts of a system or emitter that the user cannot create. Examples of items are system properties, emitter properties, and renderers.
+> [!NOTE]
+>
+> **A module is an item, but an item is not a module**. *Modules* are editable assets a user can create. *Items* refer to parts of a system or emitter that the user cannot create. Examples of items are system properties, emitter properties, and renderers.
 
 ## Stages, Groups, Namespaces and Data Encapsulation
 

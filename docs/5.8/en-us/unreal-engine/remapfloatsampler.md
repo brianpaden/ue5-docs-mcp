@@ -1,8 +1,10 @@
 # Remap Float Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/RemapFloatSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/remapfloatsampler
 
 > Application Version: 5.8
+
+Remap Float Sampler (v1) Output an Remap float sampler
 
 ### Description
 

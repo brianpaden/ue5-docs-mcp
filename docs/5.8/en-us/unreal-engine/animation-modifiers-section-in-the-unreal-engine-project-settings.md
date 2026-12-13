@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the Animation Modifiers section of the Unreal Engine Project Settings.
+
 ## Animation Modifiers
 
 ### Modifiers

@@ -1,6 +1,6 @@
 # Run Once
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/RunOnce
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/runonce
 
 > Application Version: 5.8
 

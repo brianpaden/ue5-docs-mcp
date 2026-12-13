@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Core game systems such as game mode, player state, controllers, pawns, cameras, and so on.
+
 **Unreal Engine's Gameplay Framework** is a collection of classes that provides you with a modular foundation upon which to build your gameplay experience. You can pick and choose which elements are right for your game knowing that these classes are designed to work with and complement one another.
 
 ## Overview
@@ -22,24 +24,8 @@ The game mode spawns players when they join the game. A player primarily consist
 
 As a non-physical actor class, the controller class and its derived classes do not have a physical manifestation in the game world. The *pawn* class consists of the physical manifestation of the player in the game world. The pawn class is as important to creating a player as the controller class. Controllers possess pawns and direct the pawn to perform actions in the game. Pawns, as actor-derived classes, consist of several actor components such as collision component, static mesh component, and movement component. The character class is a pawn-derived subclass that builds upon the default pawn class with more feature rich components, including: character movement component, skeletal mesh component, and capsule component.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The <a href=\"https://dev.epicgames.com/community/learning/tutorials/l21z/unreal-engine-begin-play-gameplay\">Begin Play</a> Epic Developer Community learning tutorial presents a video of a comprehensive overview of the gameplay framework in Unreal Engine.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> The [Begin Play](https://dev.epicgames.com/community/learning/tutorials/l21z/unreal-engine-begin-play-gameplay) Epic Developer Community learning tutorial presents a video of a comprehensive overview of the gameplay framework in Unreal Engine.
 
 ## Gameplay Framework Classes
 
@@ -47,41 +33,34 @@ The following table provides an overview of important classes contained within t
 
 | Class | Description | Derived Classes |
 | --- | --- | --- |
-| [Actor](https://dev.epicgames.com/documentation/unreal-engine/actors-in-unreal-engine?application_version=5.8) | An Actor is any object that can be placed into a level, such as a Camera, static mesh, or player start location. Actors support transformations such as translation, rotation, and scaling. They can be spawned and destroyed through gameplay code. Actors are also containers that hold special types of objects called actor components. Different types of components are used to control how actors move, how they are rendered, etc. The other main function of actors is the replication of properties and function calls across the network during play. | Pawn, Controller, Game Mode, Game State, Player State, HUD, Camera, and many more. |
-| [Actor Component](https://dev.epicgames.com/documentation/unreal-engine/components-in-unreal-engine?application_version=5.8) | Actor components are the building blocks of actors. Different actor components control different pieces of an actor, such as how the actor moves, how it is rendered, where it exists in the world, how it is viewed by the player, and so on. | Scene Component, Audio Component, Particle System Component, Primitive Component, Camera Component, Spring Arm Component, Skeletal Mesh Component, Static Mesh Component, and many more. |
-| [Pawn](https://dev.epicgames.com/documentation/unreal-engine/pawn-in-unreal-engine?application_version=5.8) | Pawn is the base class for any actor that can be controlled by a player or AI. | Default Pawn, Spectator Pawn, Character |
-| [Character](https://dev.epicgames.com/documentation/unreal-engine/characters-in-unreal-engine?application_version=5.8) | A character is a special type of pawn designed for a vertically-oriented player representation that can walk, run, jump, fly, and swim through the world. |   |
-| [Controller](https://dev.epicgames.com/documentation/unreal-engine/controllers-in-unreal-engine?application_version=5.8) | Controllers are non-physical actors that can possess a pawn to control its actions. A player controller is used by human players to control pawns, while an AI controller implements artificial intelligence to dictate a pawn's actions. | [Player Controller](https://dev.epicgames.com/documentation/unreal-engine/player-controllers-in-unreal-engine?application_version=5.8), [AI Controller](making-interactive-experiences/interactive-framework/Controller/AIController) |
+| [Actor](actors-in-unreal-engine.md) | An Actor is any object that can be placed into a level, such as a Camera, static mesh, or player start location. Actors support transformations such as translation, rotation, and scaling. They can be spawned and destroyed through gameplay code. Actors are also containers that hold special types of objects called actor components. Different types of components are used to control how actors move, how they are rendered, etc. The other main function of actors is the replication of properties and function calls across the network during play. | Pawn, Controller, Game Mode, Game State, Player State, HUD, Camera, and many more. |
+| [Actor Component](components-in-unreal-engine.md) | Actor components are the building blocks of actors. Different actor components control different pieces of an actor, such as how the actor moves, how it is rendered, where it exists in the world, how it is viewed by the player, and so on. | Scene Component, Audio Component, Particle System Component, Primitive Component, Camera Component, Spring Arm Component, Skeletal Mesh Component, Static Mesh Component, and many more. |
+| [Pawn](pawn-in-unreal-engine.md) | Pawn is the base class for any actor that can be controlled by a player or AI. | Default Pawn, Spectator Pawn, Character |
+| [Character](characters-in-unreal-engine.md) | A character is a special type of pawn designed for a vertically-oriented player representation that can walk, run, jump, fly, and swim through the world. |   |
+| [Controller](controllers-in-unreal-engine.md) | Controllers are non-physical actors that can possess a pawn to control its actions. A player controller is used by human players to control pawns, while an AI controller implements artificial intelligence to dictate a pawn's actions. | [Player Controller](player-controllers-in-unreal-engine.md), [AI Controller](making-interactive-experiences/interactive-framework/Controller/AIController) |
 | World | World is the top-level object representing a map in which Actors and Components will exist and be rendered. Contains the persistent level and many other objects like gamestate, gamemode, and lists like Pawns and Controllers currently on the map. |   |
-| [Game Mode](https://dev.epicgames.com/documentation/unreal-engine/game-mode-and-game-state-in-unreal-engine?application_version=5.8) | Game mode is the primary class that specifies which other classes to use in the gameplay framework and is commonly used to specify game rules for modes, such as capture the flag. |   |
+| [Game Mode](game-mode-and-game-state-in-unreal-engine.md) | Game mode is the primary class that specifies which other classes to use in the gameplay framework and is commonly used to specify game rules for modes, such as capture the flag. |   |
 | Game Instance | The game instance class persists throughout the lifetime of the game. Traveling between maps and menus maintain the same instance of this class. This class is used to manage information and systems that need to exist throughout the lifetime of the game between levels and maps. You can also use the Game Instance class to organize different game instance subsystems. |   |
 | Game Instance Subsystem | Game instance subsystems are used to organize systems and functionality that should exist for the lifetime of the game. An example is subsystems that control online services functionality in games that include online experiences. |   |
-| [Game State](https://dev.epicgames.com/documentation/unreal-engine/game-mode-and-game-state-in-unreal-engine?application_version=5.8) | Game state contains data and logic relevant to all players in a game, such as team scores, objectives, and a list of all players and their associated player states |   |
+| [Game State](game-mode-and-game-state-in-unreal-engine.md) | Game state contains data and logic relevant to all players in a game, such as team scores, objectives, and a list of all players and their associated player states |   |
 | Player State | Player state handles data and logic relevant to its associated player, such as health, ammo count, and inventory. |   |
 | Gameplay Statics | Static class to handle common game-related functionality like playing sounds, spawning particle effects, spawning Actors, applying damage to Actors, getting player pawn, player controller, and so on. |   |
-| [User Interface](https://dev.epicgames.com/documentation/unreal-engine/creating-user-interfaces-with-umg-and-slate-in-unreal-engine?application_version=5.8) | User Interfaces (UI) consist of game menus, heads-up displays (HUD), and other elements drawn over the game screen. They provide users with information and help players interact with the game. |   |
-| [HUD](https://dev.epicgames.com/documentation/unreal-engine/user-interfaces-and-huds-in-unreal-engine?application_version=5.8) | The HUD is the base object for displaying elements overlaid on the screen. Every human-controlled player in the game has their own instance which draws to their individual viewport. |   |
-| [Camera](https://dev.epicgames.com/documentation/unreal-engine/cameras-in-unreal-engine?application_version=5.8) | The camera represents the player's point of view or how the player sees the world. For this reason, cameras only have relevance to human-controlled players. |   |
+| [User Interface](creating-user-interfaces-with-umg-and-slate-in-unreal-engine.md) | User Interfaces (UI) consist of game menus, heads-up displays (HUD), and other elements drawn over the game screen. They provide users with information and help players interact with the game. |   |
+| [HUD](user-interfaces-and-huds-in-unreal-engine.md) | The HUD is the base object for displaying elements overlaid on the screen. Every human-controlled player in the game has their own instance which draws to their individual viewport. |   |
+| [Camera](cameras-in-unreal-engine.md) | The camera represents the player's point of view or how the player sees the world. For this reason, cameras only have relevance to human-controlled players. |   |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can customize and use most of the classes in UE's gameplay framework in either C++, Blueprint, or, the most common, a combination of both.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You can customize and use most of the classes in UE's gameplay framework in either C++, Blueprint, or, the most common, a combination of both.
 
 ## Directory
 
-- [Related Document](en-us/unreal-engine/gameplay-framework-in-unreal-engine.md)
+- [Actors](actors-in-unreal-engine.md) — The basic gameplay elements, Actors and Objects
+- [Camera](cameras-in-unreal-engine.md) — An overview of cameras
+- [Components](components-in-unreal-engine.md) — An overview of Components
+- [Controllers](controllers-in-unreal-engine.md) — An overview of Controllers
+- [Game Features and Modular Gameplay](game-features-and-modular-gameplay-in-unreal-engine.md) — Build standalone features that you can quickly activate or deactivate.
+- [Game Mode and Game State](game-mode-and-game-state-in-unreal-engine.md) — Overview of the Game Mode and Game State
+- [Pawn](pawn-in-unreal-engine.md) — Overview of Pawns
+- [Gameplay Framework Quick Reference](gameplay-framework-quick-reference-in-unreal-engine.md) — A quick guide to commonly used gameplay framework classes
+- [Gameplay Timers](gameplay-timers-in-unreal-engine.md) — Timer construct for performing delayed or repeated actions
+- [User Interfaces and HUDs](user-interfaces-and-huds-in-unreal-engine.md) — Guides and information for artists and programmers creating user interfaces such as menus and HUDs

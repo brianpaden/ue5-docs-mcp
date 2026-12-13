@@ -4,28 +4,14 @@
 
 > Application Version: 5.8
 
+A reference for the Blueprint Nodes and Functions used with Geometry Scripting.
+
 The Geometry Scripting library contains a very broad range of functionality, from low-level mesh construction and queries, such as building a mesh triangle-by-triangle or counting its vertices, to high-level operations like mesh booleans and intersection tests.
 
-For more information on using the Geometry Scripting library, see [Geometry Scripting Users Guide](https://dev.epicgames.com/documentation/unreal-engine/geometry-scripting-users-guide-in-unreal-engine?application_version=5.8).
+For more information on using the Geometry Scripting library, see [Geometry Scripting Users Guide](geometry-scripting-users-guide-in-unreal-engine.md).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Most functions are available while working in the editor and at runtime. However, some are only available while working in the editor and have been noted in the tables below.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Most functions are available while working in the editor and at runtime. However, some are only available while working in the editor and have been noted in the tables below.
 
 For more information on the various functions, see the [Blueprint](https://dev.epicgames.com/documentation/en-us/unreal-engine/BlueprintAPI/GeometryScript) and [Python](https://docs.unrealengine.com/en-US/PythonAPI/) APIs.
 
@@ -38,15 +24,15 @@ You can use these functions to read and write dynamic mesh instances, such as re
 | **Copy Mesh From Static Mesh** | Extracts a Dynamic Mesh from a Static Mesh Asset. |
 | **Copy Mesh To Static Mesh** | Updates a Static Mesh Asset with new geometry converted from a Dynamic Mesh. |
 | **Copy Mesh From Component** | Extracts a Dynamic Mesh Actor from any supported Component type, in World or Local space. |
-| **Create New Volume From Mesh** | Creates a new Volume Actor, such as a Blocking Volume, from a Dynamic Mesh Actor. |
-| **Create New Static Mesh Asset From Mesh** | Creates a new Static Mesh Asset from a Dynamic Mesh Actor. |
+| **Create New Volume From Mesh** | Creates a new Volume Actor, such as a Blocking Volume, from a Dynamic Mesh Actor. > [!NOTE] > This node only works in the Editor. |
+| **Create New Static Mesh Asset From Mesh** | Creates a new Static Mesh Asset from a Dynamic Mesh Actor. > [!NOTE] > This node only works in the Editor. |
 | **Set Static Mesh Collision From Mesh** | Generates Simple Collision shapes for a Static Mesh Asset based on the input Mesh. |
 | **Set Dynamic Mesh Collision From Mesh** | Generate Simple Collision shapes for a Dynamic Mesh Component based on the input Mesh. |
 | **Copy Collision Meshes From Object** | Extracts the Collision Geometry from From Object and copies it with meshes stored in To Dynamic Mesh. For Simple Collision, From Object can be a Static Mesh Asset or any Primitive Component. For Complex Collision, From Object can be a Static Mesh Asset, Static Mesh Component, or Dynamic Mesh Component. |
 | **Reset Dynamic Mesh Collision** | Clears Simple Collisions from the Dynamic Mesh Component. |
 | **Copy Mesh From Skeletal Mesh** | Copies the Skeletal Mesh into the target Dynamic Mesh. |
 | **Copy Mesh To Skeletal Mesh** | Copies the given Dynamic Mesh to the Skeletal Mesh. |
-| **Create New Skeletal Mesh Asset From Mesh** | Create a new Skeletal Mesh Asset from the Target Mesh. |
+| **Create New Skeletal Mesh Asset From Mesh** | Create a new Skeletal Mesh Asset from the Target Mesh. > [!NOTE] > This node only works in the Editor. |
 | **Check Static Mesh Has Available LOD** | Checks if a Static Mesh Asset has the RequestedLOD available. That is if Copy Mesh From Static Mesh will be able to succeed for the given LODType and LODIndex. |
 | **Get Num Static Mesh LODs Of Type** | Determines the number of available LODs of the requested LODType in a static mesh asset. |
 | **Determine Mesh Occlusion** | Determines which meshes are entirely hidden by other meshes in the set, when viewed from outside. |
@@ -137,7 +123,7 @@ You can use these functions to combine meshes together, or split them apart.
 | **Append Mesh** | Adds the geometry from one mesh to another, with optional Transform. |
 | **Append Mesh Repeated** | Adds the geometry from one mesh to another based on the number of times it should repeat, accumulating a transform each time. This operation is useful for making patterns. |
 | **Split Mesh By Vertex Overlap** | Creates a new mesh for each vertex-connected or vertex-overlapping part of Target Mesh. |
-| **Sort Meshes By Volume** | Sorts meshes by their volume. |
+| **Sort Meshes By Volume** | Sorts meshes by their volume. > [!NOTE] > For meshes with open boundary, volume is computed with respect to the average vertex position. |
 | **Sort Meshes By Area** | Sorts meshes by their surface area. |
 | **Sort Meshes By Bounds Volume** | Sorts meshes by their axis-aligned bounding box volume. |
 | **Sort Meshes By Custom Values** | Sorts meshes according to the values in a second array, which must have the same length as the Meshes array. For example, if the values array is [3, 2, 1], with Ascending Sort Order, the Meshes array would be reversed. |
@@ -171,7 +157,7 @@ These functions identify regions of a mesh to different tools so they can operat
 | --- | --- |
 | **Invert Mesh Selection** | Invert the selection on the Target Mesh. |
 | **Create Select All Mesh Selection** | Creates a selection of the given selection type containing all the elements of the Target Mesh |
-| **Convert Mesh Selection** | Converts a mesh selection to a different type. By default, vertices map to triangles within a [one-ring](https://dev.epicgames.com/documentation/unreal-engine/geometry-scripting-reference-in-unreal-engine?application_version=5.5#glossary) neighborhood, and triangles to all contained vertices. |
+| **Convert Mesh Selection** | Converts a mesh selection to a different type. By default, vertices map to triangles within a [one-ring](geometry-scripting-reference-in-unreal-engine.md#glossary) neighborhood, and triangles to all contained vertices. |
 | **Combine Mesh Selections** | Combines two mesh selections into a new mesh selection. The two inputs, Selection A and Selection B must have the same type. |
 | **Convert Index Array To Mesh Selection** | Creates a mesh selection from the Index Array. |
 | **Convert Index Set To Mesh Selection** | Creates a mesh selection from the Index Set. |
@@ -186,10 +172,10 @@ These functions identify regions of a mesh to different tools so they can operat
 | **Select Mesh Elements Inside Mesh** | Creates a new mesh selection of the Selection Type for the Target Mesh by finding all elements inside a second Selection Mesh. |
 | **Expand Mesh Selection To Connected** | Expands the Selection on the Target Mesh to connected regions and returns the New Selection. |
 | **Get Mesh Selection Bounding Box** | Gets the 3D Bounding Box of a mesh selection. |
-| **Get Mesh Selection Boundary Loops** | Computes the set of Vertex Loops bordering a mesh selection. Both the 3D polylines and lists of vertex indices are returned for each Loop. |
+| **Get Mesh Selection Boundary Loops** | Computes the set of Vertex Loops bordering a mesh selection. Both the 3D polylines and lists of vertex indices are returned for each Loop. > [!NOTE] > For a Vertex selection, this function returns the border loops around the one-ring neighborhood of the vertex selection. |
 | **Get Mesh Selection Info** | Queries information about a mesh selection. |
 | **Debug Print Mesh Selection** | Prints information about the mesh selection to the Output Log. |
-| **Expand Contract Mesh Selection** | Grow or shrink the Selection on the Target Mesh to connected neighbors. |
+| **Expand Contract Mesh Selection** | Grow or shrink the Selection on the Target Mesh to connected neighbors. > [!NOTE] > *For vertex selections, Expand includes vertices in one-ring of selected vertices, and Contract removes any vertices with a one-ring neighbor that is not selected.* For triangle selections, add or remove triangles connected to selected triangles. > \* For PolyGroup selections, add or remove PolyGroups connected to selected PolyGroups. |
 | **Get Mesh Unique Selection Info** | Queries information about a Mesh Selection, and get a count of unique selected elements |
 | **Select Mesh Elements By Material ID** | Creates a Selection of the Selection Type that contains all mesh elements referencing triangles with the given Material ID. |
 | **Select Mesh Elements By Polygroup** | Creates a Selection of the SelectionType that contains all mesh elements referencing triangles with the given PolyGroup ID in the given GroupLayer. |
@@ -239,8 +225,8 @@ These functions apply various mesh subdivision strategies to a Dynamic Mesh.
 
 | Node Name | Description |
 | --- | --- |
-| **Apply PolyGroup Catmull Clark SubD** | Apply Catmull Clark Subdivision to the PolyGroup Topology of the mesh (discards input triangulation). |
-| **Apply Triangle Loop SubD** | Apply Loop Subdivision to the input mesh. |
+| **Apply PolyGroup Catmull Clark SubD** | Apply Catmull Clark Subdivision to the PolyGroup Topology of the mesh (discards input triangulation). > [!NOTE] > This node only works in the Editor. |
+| **Apply Triangle Loop SubD** | Apply Loop Subdivision to the input mesh. > [!NOTE] > This node only works in the Editor. |
 | **Apply Selective Tessellation** | Tessellate the specified mesh selection using the indicated Pattern Type. |
 | **Apply PN Tessellation** | Apply point-normal tessellation to the input mesh. |
 | **Apply Uniform Tessellation** | Apply a uniform tessellation to the input mesh. |
@@ -254,7 +240,7 @@ These functions simplify a mesh using various strategies.
 | **Apply Simplify To Triangle Count** | Simplifies the mesh until a target triangle count is reached. |
 | **Apply Simplify To Vertex Count** | Simplifies the mesh until a target vertex count is reached. |
 | **Apply Simplify To Tolerance** | Simplifies the mesh to a target geometric tolerance. For example, any further simplification would result in a deviation from the input mesh larger than the tolerance. |
-| **Apply Simplify To Planar** | Simplifies planar areas of the mesh that have more triangles than necessary. |
+| **Apply Simplify To Planar** | Simplifies planar areas of the mesh that have more triangles than necessary. > [!NOTE] > This does not change the 3D shape of the mesh. |
 | **Apply Simplify To PolyGroup Topology** | Simplifies the mesh down to the PolyGroup Topology. For example, the high-level faces of the mesh PolyGroups. Another example would be on a default Box-Sphere where simplifying to PolyGroup topology produces a box. |
 | Apply Editor Simplify To Triangle Count | Simplifies the mesh until a target triangle count is reached, using the UE Editor's standard mesh simplifier. Editor only. |
 | Apply Editor Simplify To Vertex Count | Simplifies the mesh until a target vertex count is reached, using the UE Editor's standard mesh simplifier. Editor only. |
@@ -266,7 +252,7 @@ Utility functions for computing basic math functions for box objects.
 | Node | Description |
 | --- | --- |
 | **Make Box From Center Size** | Create a box from a center point, and X, Y, and Z dimensions. |
-| **Make Box From Center Extents** | Create a box from a center point and X, Y, and Z [extents](https://dev.epicgames.com/documentation/unreal-engine/geometry-scripting-reference-in-unreal-engine?application_version=5.5#glossary). Extents are half-dimensions. |
+| **Make Box From Center Extents** | Create a box from a center point and X, Y, and Z [extents](geometry-scripting-reference-in-unreal-engine.md#glossary). Extents are half-dimensions. |
 | **Get Box Center Size** | Get the center point, and X, Y, and Z dimensions of a box. |
 | **Get Box Corner** | Get the position of a corner of the box. Corners are indexed from 0 to 7, using an ordering where: 0 is the Min corner 1/2/3 are +Z/+Y/+X from the Min corner 7 is the Max corner 4/5/6 are -Z/-Y/-X from the Max corner |
 | **Get Box Face Center** | Get the position of the center of a face of a box. Faces are indexed from 0 to 5, using an ordering where: 0 and 1 are the MinZ and MaxZ faces 2 and 3 are MinY and MaxY 4 and 5 are MinX and MaxX |
@@ -320,31 +306,15 @@ You can use these functions to fix issues in a mesh, or to apply other standard 
 | **Resolve Mesh TJunctions** | Attempts to resolve t-junction in the Target Mesh. |
 | **Split Mesh Bowties** | Splits vertices in the Target Mesh that otherwise produce a bowtie where only a single vertex connects regions of the mesh. |
 | **Repair Mesh Degenerate Geometry** | Modifies the Target Mesh by deleting small triangles or merging triangles until all edges are greater than a specified minimum length. |
-| **Remove Unused Vertices** | Remove vertices that are not used by any triangles. |
+| **Remove Unused Vertices** | Remove vertices that are not used by any triangles. > [!NOTE] > Does not update the IDs of any remaining vertices. Use Compact Mesh to do so. |
 | **Snap Mesh Open Boundaries** | Snap vertices on open edges to the closest compatible open boundary, if found within the tolerance distance. |
 
 ## Low-Level Mesh Queries
 
 These functions provide low-level information about the elements of a mesh. In this context, **VertexID** and **TriangleID** are integers.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "In a Dynamic Mesh, there may be gaps in VertexID or TriangleID range — after vertices/triangles are deleted — and some operations (like Simplification) may return a mesh with gaps present. Gaps in the ID ranges are cleaned up using the Compact Mesh function.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> In a Dynamic Mesh, there may be gaps in VertexID or TriangleID range — after vertices/triangles are deleted — and some operations (like Simplification) may return a mesh with gaps present. Gaps in the ID ranges are cleaned up using the Compact Mesh function.
 
 | Node Name | Description |
 | --- | --- |
@@ -389,24 +359,8 @@ These functions provide low-level information about the elements of a mesh. In t
 
 These functions construct a mesh triangle-by-triangle and perform other low-level mesh editing operations.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Using these functions in situations that involve looping over the elements of meshes with many thousands of triangles can be quite slow in Blueprint or Python scripting.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Using these functions in situations that involve looping over the elements of meshes with many thousands of triangles can be quite slow in Blueprint or Python scripting.
 
 | Node Name | Description |
 | --- | --- |
@@ -428,8 +382,8 @@ These functions construct a mesh triangle-by-triangle and perform other low-leve
 | **Append Mesh With Materials** | Apply Append Transform to Append Mesh and then add its geometry to the Target Mesh. Also combines materials lists of the Target and Append meshes, and updates the output mesh materials to reference the combined list. |
 | **Append Mesh Transformed With Materials** | For each transform in AppendTransforms, apply the transform to AppendMesh and then add its geometry to the TargetMesh Also combines materials lists of the Target and Append meshes, and updates the output mesh materials to reference the combined list. |
 | **Append Mesh Repeated With Materials** | Repeatedly apply AppendTransform to the AppendMesh, each time adding the geometry to TargetMesh. Also combines materials lists of the Target and Append meshes, and updates the output mesh materials to reference the combined list. |
-| **Merge Mesh Vertex Pair** | Attempts to merge together two vertices, and report whether they were merged. |
-| **Merge Mesh Vertices In Selections** | Attempts to merge together vertices in one selection to their closest vertices in the second selection, within a distance threshold. |
+| **Merge Mesh Vertex Pair** | Attempts to merge together two vertices, and report whether they were merged. > [!NOTE] > Some merges may be prevented because they would create non-manifold edges in the mesh, which are not supported. |
+| **Merge Mesh Vertices In Selections** | Attempts to merge together vertices in one selection to their closest vertices in the second selection, within a distance threshold. > [!NOTE] > Merges may be prevented because they would create non-manifold edges in the mesh, which are not supported. |
 
 ## Low-Level List Management
 
@@ -606,7 +560,7 @@ Functions for creating, editing, and maniputing collision shapes.
 | **Compute Negative Space** | Compute the negative space of an input mesh surface that should be protected when merging simple collision shapes. |
 | **Sphere Covering To Array Of Spheres** | Return an array of the spheres in the given Sphere Covering. |
 | **Array Of Spheres To Sphere Covering** | Return a sphere covering containing the spheres in the given Spheres array. |
-| **Set Static Mesh Custom Complex Collision** | Sets a static mesh as the custom collision for another static mesh to use. |
+| **Set Static Mesh Custom Complex Collision** | Sets a static mesh as the custom collision for another static mesh to use. > [!NOTE] > Note: Only works if editor-only data is available. |
 | **Reset Simple Collision** | Clears the Simple Collision shapes. |
 | **Generate Collision From Mesh** | Generates Simple Collision shapes for an input Dynamic Mesh shape. |
 | **Combine Simple Collision Array** | Combines the SimpleCollisionArray collision shapes into a single SimpleCollision. |
@@ -620,36 +574,20 @@ Functions to approximate a mesh with convex hull.
 | --- | --- |
 | **Compute Mesh Convex Hull** | Computes the Convex Hull of a given Target Mesh, or part of the mesh if an optional Selection is provided, and puts the result in Hull Mesh. |
 | **Compute Mesh Swept Hull** | Computes the Swept Hull of a given Target Mesh for a given 3D Plane defined by ProjectionFrame, and puts the result in Hull Mesh. The Swept Hull is a linear sweep of the 2D convex hull of the mesh vertices projected onto the plane (the sweep precisely contains the mesh extents along the plane normal) |
-| **Compute Mesh Convex Decomposition** | Compute a Convex Hull Decomposition of the given TargetMesh. Assuming more than one hull is requested, multiple hulls will be returned that attempt to approximate the mesh. |
+| **Compute Mesh Convex Decomposition** | Compute a Convex Hull Decomposition of the given TargetMesh. Assuming more than one hull is requested, multiple hulls will be returned that attempt to approximate the mesh. > [!NOTE] > If simplification settings are enabled,there is no guarantee that the entire mesh is contained in the hulls. |
 
 ## Vertex Values
 
 You use these functions to get and manipulate mesh values stored at vertices, including **Vertex Colors**
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Multiple values, such as Normals, can be stored at a given vertex but these methods will only return one.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Multiple values, such as Normals, can be stored at a given vertex but these methods will only return one.
 
 | Node Name | Description |
 | --- | --- |
 | **Set Mesh Constant Vertex Color** | Sets all vertex colors to a specific color. |
 | **Set Mesh Per Vertex Colors** | Sets the color for every vertex using a Color List. |
-| **Get Mesh Per Vertex Colors** | Gets a list of single vertex colors for each mesh vertex in the Target Mesh, derived from the Vertex Color [Overlay](https://dev.epicgames.com/documentation/unreal-engine/geometry-scripting-reference-in-unreal-engine?application_version=5.5#glossary). |
+| **Get Mesh Per Vertex Colors** | Gets a list of single vertex colors for each mesh vertex in the Target Mesh, derived from the Vertex Color [Overlay](geometry-scripting-reference-in-unreal-engine.md#glossary). |
 | **Set Mesh Selection Vertex Color** | Sets the colors in the Target Mesh's Vertex Color Overlay, identified by the Selection, to a constant value. For a Vertex Selection, each existing Vertex Color Overlay Element for the vertex is updated. For a Triangle or PolyGroup Selection, all Overlay elements in the identified Triangles are updated. |
 | **Convert Mesh Vertex Colors SRGB To Linear** | Apply an SRGB to Linear color transformation on all vertex colors. |
 | **Convert Mesh Vertex Colors Linear To SRGB** | Apply a Linear to SRGB color transformation on all vertex colors. |
@@ -687,7 +625,7 @@ You use these functions to manipulate the [UVs](working-with-content/modeling-an
 
 | Node Name | Description |
 | --- | --- |
-| **Get Num UV Channels** | Gets the number of UV [Channels](https://dev.epicgames.com/documentation/unreal-engine/geometry-scripting-reference-in-unreal-engine?application_version=5.5#glossary) on a mesh. |
+| **Get Num UV Channels** | Gets the number of UV [Channels](geometry-scripting-reference-in-unreal-engine.md#glossary) on a mesh. |
 | **Set Num UV Channels** | Sets the number of UV Channels on a mesh. |
 | **Get UV Set Bounding Box** | Gets the 2D bounding box of all UVs in a UV Channel. |
 | **Copy UV Channel** | Replaces target UV Channel with values from source UV Channel. |
@@ -714,7 +652,7 @@ You use these functions to manipulate the [UVs](working-with-content/modeling-an
 | **Set UV Seams Along Selected Edges** | Converts Selection to an Edge selection, and set or remove UV seams along all of the selected edges. |
 | **Apply Texel Density UV Scaling** | Rescales UVs in the UV Channel for a Mesh to match a specified texel density, described by the options passed in. Supports processing on a subset of UVs via a non-empty Selection. |
 | **Layout Mesh UVs** | Packs the existing UV islands in the specified UV Channel into standard UV space based on the Repack Options. |
-| **Transfer Mesh UVs By Projection** | Copies UVs from one mesh to another, by projecting along the requested direction. |
+| **Transfer Mesh UVs By Projection** | Copies UVs from one mesh to another, by projecting along the requested direction. > [!NOTE] > This does not transfer UV seams, it assigns a single UV coordinate per vertex in the target mesh selection. |
 | **Intersects UV Box 2D** | Tests two Box2D bounds for intersection, with optional support for working in a wrapped space. |
 
 ## PolyGroup
@@ -725,7 +663,7 @@ Functions for manipulating PolyGroups of a mesh. PolyGroups are per-triangle int
 | --- | --- |
 | **Get Has PolyGroups** | Returns true if the mesh has a standard PolyGroup Layer. |
 | **Enable PolyGroups** | Enables standard PolyGroup Layer on a Mesh. |
-| **Get Num Extended PolyGroup Layers** | Returns the count of extended PolyGroup Layers. |
+| **Get Num Extended PolyGroup Layers** | Returns the count of extended PolyGroup Layers. > [!NOTE] > Extended PolyGroup Layers are not yet fully supported by all operations or modeling tools. |
 | **Set Num Extended PolyGroup Layers** | Sets the number of extended PolyGroup Layers on a Mesh. |
 | **Clear PolyGroups** | Resets the triangle PolyGroup assignments to a constant value for a given PolyGroup Layer. |
 | **Copy PolyGroups Layer** | Copies PolyGroups from one layer to another. |
@@ -789,8 +727,8 @@ These functions compute the shortest given path on a mesh surface.
 | Node | Description |
 | --- | --- |
 | **Get Shortest Vertex Path** | Computes a vertex list that represents the shortest path constrained to travel along mesh triangle edges between the prescribed start and end vertex. This can fail if the Start and End points are within separate connected components of the mesh. |
-| **Get Shortest Surface Path** | Computes a polypath that represents the shortest mesh surface path between two prescribed points on the provided mesh.This can fail if the Start and End points are within separate connected components of the mesh. |
-| **Create Surface Path** | Computes a polypath that represents a "straight" surface path starting at the prescribed point on the mesh, and continuing in the indicated direction until reaching the requested path length or encountering a mesh boundary, whichever comes first. |
+| **Get Shortest Surface Path** | Computes a polypath that represents the shortest mesh surface path between two prescribed points on the provided mesh.This can fail if the Start and End points are within separate connected components of the mesh. > [!NOTE] > - Barycentric coordinates are of the form (a,b,c) where each entry is positive and `a + b + c = 1`. > - If the provided coordinates are invalid, the value (1/3, 1/3, 1/3) is used. |
+| **Create Surface Path** | Computes a polypath that represents a "straight" surface path starting at the prescribed point on the mesh, and continuing in the indicated direction until reaching the requested path length or encountering a mesh boundary, whichever comes first. > [!NOTE] > - Barycentric coordinates are of the form (a,b,c) where each entry is positive and `a + b + c = 1`. > - If the provided coordinate is invalid, the value (1/3, 1/3, 1/3) is used. > - Also, if the direction vector is nearly zero, the up-vector is used. |
 
 ## Mesh Pool
 
@@ -872,7 +810,7 @@ These functions perform poly path manipulations. A poly path is a path defined b
 | **Convert Poly Path To Array Of Vector 2D** | Creates an array of 2D Vectors with the poly path vertex locations projected onto the XY plane. |
 | **Convert Array Of Vector 2D To Poly Path** | Creates a poly path from an array of 2D position vectors. The Z-coordinate of the corresponding Poly Path vertices is zero. |
 | **Create Circle Path 3D** | Creates a closed circle around the origin on the XY plane, then is repositioned by the Transform input. |
-| **Create Circle Path 2D** | Creates a closed circle on the XY plane around the given Center. |
+| **Create Circle Path 2D** | Creates a closed circle on the XY plane around the given Center. > [!NOTE] > For closed paths, the end vertex is not a duplicate of the start vertex. |
 | **Create Arc Path 3D** | Creates an open arc around the origin on the XY plane, then is repositioned by the Transform input. |
 | **Create Arc Path 2D** | Creates an open arc on the XY plane around the given Center. |
 
@@ -906,7 +844,7 @@ These helper functions are useful in Geometry Script mesh processing and procedu
 | Node Name | Description |
 | --- | --- |
 | **Create Dynamic Mesh Pool** | Creates a new dynamic mesh pool object. |
-| **Create Unique New Asset Path Name** | Create a new unique asset name given a base path and base asset name, which is useful with functions such as **Create New Static Mesh Asset From Mesh**. |
+| **Create Unique New Asset Path Name** | Create a new unique asset name given a base path and base asset name, which is useful with functions such as **Create New Static Mesh Asset From Mesh**. > [!NOTE] > This node only works in the Editor. |
 | **Get Mesh Info String** | Returns a debug string that contains mesh statistics and other information. |
 | **Sample Spline To Transforms** | Sample a [USplineComponent](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/Components/USplineComponent?application_version=5.5) into a list of [FTransforms](https://docs.unrealengine.com/en-US/API/Runtime/Core/Math/FTransform/), based on the given Sampling Options. |
 
@@ -916,7 +854,7 @@ These helper functions are useful in Geometry Script mesh processing and procedu
 | --- | --- |
 | **Overlay** | A data structure representing a type of vertex data applied to a mesh.These types include: vertex color, normal, tangent, and UV. Multiple values of the specified type can be stored at a single vertex. In such cases, depending on the type, one of the following occurs: the last value is used, the values are averaged, or an arbitrary value is used. |
 | **One-ring** | The neighboring vertices of the selected vertex, connected by an edge. ![One-ring Triangles](https://dev.epicgames.com/community/api/documentation/image/9f5ba8db-9284-42db-807d-41cd7f2b2834) *The one-ring of vertex M.* |
-| **UV Set** | Contains the UV coordinates of a mesh, also referred to as the [UV Channel](https://dev.epicgames.com/documentation/unreal-engine/using-uv-channels-with-static-meshes-in-unreal-engine?application_version=5.8). You can use multiple UV Channels to represent different [UV maps](working-with-content/modeling-and-geometry-scripting/modeling-tools/uvs-category#UVMap). |
+| **UV Set** | Contains the UV coordinates of a mesh, also referred to as the [UV Channel](using-uv-channels-with-static-meshes-in-unreal-engine.md). You can use multiple UV Channels to represent different [UV maps](working-with-content/modeling-and-geometry-scripting/modeling-tools/uvs-category#UVMap). |
 | **Extents** | The half-dimensions of a box, measured along the three axes. They are used to determine how much to extend from a center point. A center point, C, and Extent, E, results in a box with a bottom-left-near corner at `C - E` and a top-right-far corner at `C + E`. |
 
 **h PolyGroup Boundary Edges**

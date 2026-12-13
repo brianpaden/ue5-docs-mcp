@@ -1,6 +1,6 @@
 # Set Multiple Controls Bool
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetMultipleControlsBool
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setmultiplecontrolsbool
 
 > Application Version: 5.8
 

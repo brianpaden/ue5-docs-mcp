@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn how to get started and use the VR Template as a starting point for your VR projects.
+
 The **VR Template** is designed to be a starting point for all of your virtual reality (VR) projects in **Unreal Engine**. It includes encapsulated logic for teleport locomotion, an example VR spectator Blueprint and common input actions, such as grabbing and attaching items to your hand.
 
 ![User stacking cubes in VR with their motion controllers](https://dev.epicgames.com/community/api/documentation/image/9a4d4bc9-d09c-4a7b-924f-3ec8979a6cec)
@@ -18,47 +20,15 @@ The VR Template is compatible with the following devices:
 - Oculus PC Rift S Quest with Oculus Link
 - Steam VR Valve Index HTC Vive Android XR Samsung Galaxy XR
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Before you can use the VR Template, your device will need to be set up for development in Unreal Engine. See the documentation in <a data-document-id=\"3235598\" href=\"https://dev.epicgames.com/documentation/unreal-engine/developing-for-xr-experiences-in-unreal-engine?application_version=5.8\">XR Development</a> for your device to ensure it's set up correctly.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Before you can use the VR Template, your device will need to be set up for development in Unreal Engine. See the documentation in [XR Development](developing-for-xr-experiences-in-unreal-engine.md) for your device to ensure it's set up correctly.
 
 ## OpenXR
 
-The VR Template uses the [OpenXR](https://dev.epicgames.com/documentation/unreal-engine/developing-for-headmounted-experiences-with-openxr-in-unreal-engine?application_version=5.8) framework, the multi-company standard for VR and AR development. With the OpenXR plugin in Unreal Engine, the template's logic works on multiple platforms and devices without any platform-specific checks or calls.
+The VR Template uses the [OpenXR](developing-for-headmounted-experiences-with-openxr-in-unreal-engine.md) framework, the multi-company standard for VR and AR development. With the OpenXR plugin in Unreal Engine, the template's logic works on multiple platforms and devices without any platform-specific checks or calls.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The OpenXR plugin in Unreal Engine supports extension plugins. You can find extension plugins in the Marketplace or create your own to add functionality to OpenXR that isn't currently in the engine by default.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The OpenXR plugin in Unreal Engine supports extension plugins. You can find extension plugins in the Marketplace or create your own to add functionality to OpenXR that isn't currently in the engine by default.
 
 ## Pawn, Game Mode, and Player Start
 
@@ -66,13 +36,13 @@ The following objects determine the rules of the VR Template experience and how 
 
 | UE Object | Name of Object in VR Template | Location | Description |
 | --- | --- | --- | --- |
-| [Pawn](https://dev.epicgames.com/documentation/unreal-engine/player-controllers-in-unreal-engine?application_version=5.8) | VRPawn | Content > VRTemplate > Blueprints | In Unreal Engine, a Pawn is the physical representation of the user and defines how the user interacts with the virtual world. In the VR Template, the Pawn contains the logic for input events from the motion controllers. |
-| [Game Mode](https://dev.epicgames.com/documentation/unreal-engine/game-mode-and-game-state-in-unreal-engine?application_version=5.8) | VRGameMode | Content > VRTemplate > Blueprints | The Game Mode object defines the rules of the experience, such as which Pawn object to use. The Game Mode is set in **Project Settings**, in the **Maps & Modes** section. |
-| [Player Start](https://dev.epicgames.com/documentation/unreal-engine/player-start-actor-in-unreal-engine?application_version=5.8) | Player Start | World Outliner | The Player Start Actor defines where the Pawn is spawned in the virtual world. For VR experiences, the Player Start's origin is the tracking origin in the virtual world. Since the VR Template is designed for standing experiences in VR, the Player Start is located at floor level. |
+| [Pawn](player-controllers-in-unreal-engine.md) | VRPawn | Content > VRTemplate > Blueprints | In Unreal Engine, a Pawn is the physical representation of the user and defines how the user interacts with the virtual world. In the VR Template, the Pawn contains the logic for input events from the motion controllers. |
+| [Game Mode](game-mode-and-game-state-in-unreal-engine.md) | VRGameMode | Content > VRTemplate > Blueprints | The Game Mode object defines the rules of the experience, such as which Pawn object to use. The Game Mode is set in **Project Settings**, in the **Maps & Modes** section. |
+| [Player Start](player-start-actor-in-unreal-engine.md) | Player Start | World Outliner | The Player Start Actor defines where the Pawn is spawned in the virtual world. For VR experiences, the Player Start's origin is the tracking origin in the virtual world. Since the VR Template is designed for standing experiences in VR, the Player Start is located at floor level. |
 
 ## Input
 
-Input in the VRTemplate is based on the [Action and Axis Mappings Input System](https://dev.epicgames.com/documentation/unreal-engine/input-in-unreal-engine?application_version=5.8) in Unreal Engine. See [Input with OpenXR](https://dev.epicgames.com/documentation/unreal-engine/making-interactive-xr-experiences-in-unreal-engine?application_version=5.8) for more information on how to set up input with OpenXR.
+Input in the VRTemplate is based on the [Action and Axis Mappings Input System](input-in-unreal-engine.md) in Unreal Engine. See [Input with OpenXR](making-interactive-xr-experiences-in-unreal-engine.md) for more information on how to set up input with OpenXR.
 
 ![Input action and axis mappings](https://dev.epicgames.com/community/api/documentation/image/8336510b-bf18-4d91-ba82-e06220690614)
 
@@ -103,47 +73,10 @@ The Level uses a [Navigation Mesh](samples-and-tutorials/content-examples) to ma
 
 *The teleport visualizer disappears when it's in the NavModifier\_NoTeleport volume.*
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Press the P key on your keyboard to toggle the visualization of navigable areas.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26355116,
-      "caption": "",
-      "alt_text": "Visualization of the navigable areas in the level",
-      "image": {
-        "id": 26355116,
-        "file_name": "image_7.png",
-        "file_size": 1255811,
-        "content_type": "image/png",
-        "created_at": "2025-12-19T03:19:23.585+00:00",
-        "height": 1070,
-        "width": 1095,
-        "storage_key": "a9083945-6798-4279-8856-e5bd825929b7",
-        "context": "documentation"
-      },
-      "storage_key": "a9083945-6798-4279-8856-e5bd825929b7",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Press the P key on your keyboard to toggle the visualization of navigable areas.
+>
+> ![Visualization of the navigable areas in the level](https://dev.epicgames.com/community/api/documentation/image/a9083945-6798-4279-8856-e5bd825929b7)
 
 ## Grab
 
@@ -152,34 +85,13 @@ The VR Template shows a couple different ways to pick up objects and attach them
 To grab an object in the level:
 
 - Reach out to a grabbable object, then press and hold the **Grip** button on your Motion Controller.
-- This creates a [Sphere Trace](https://dev.epicgames.com/documentation/unreal-engine/traces-in-unreal-engine---overview?application_version=5.8) around the position of your Motion Controller's GripLocation. If there's an Actor with a **GrabComponent** in that sphere, it becomes attached to the hand that pressed the **Grip** button.
+- This creates a [Sphere Trace](traces-in-unreal-engine-overview.md) around the position of your Motion Controller's GripLocation. If there's an Actor with a **GrabComponent** in that sphere, it becomes attached to the hand that pressed the **Grip** button.
 - Release the **Grip** button on the same Motion Controller to detach the object from your hand.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To enable grabbing on an actor, add the GrabComponent blueprint to the actor and select the Grab Type in the Details window.  On BeginPlay, the collision profile of the component's parent is set to PhysicsActor, which is the trace channel used for the Sphere Trace in VRPawn.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "You can open the GrabComponent Blueprint class to see how the grab system is implemented in the VR template.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> To enable grabbing on an actor, add the GrabComponent blueprint to the actor and select the Grab Type in the Details window. On BeginPlay, the collision profile of the component's parent is set to PhysicsActor, which is the trace channel used for the Sphere Trace in VRPawn.
+>
+> You can open the GrabComponent Blueprint class to see how the grab system is implemented in the VR template.
 
 ### GrabType
 
@@ -191,47 +103,15 @@ The following grab types are defined in the **GrabType Enum** asset:
 - **Snap**: The Actor has a specific position and orientation relative to the Motion Controller. See the pistols as an example. ![User picking up the pistols which snap to the motion controllers](https://dev.epicgames.com/community/api/documentation/image/4068fe3b-90fd-4680-9bd3-09707fe48ffe)
 - **Custom:** With this option, you can add your own logic for the grab action, using the **OnGrabbed** and **OnDropped** events. You can also utilize other exposed variables, such as the **bIsHeld** boolean variable, which is a flag that specifies whether an object is currently held by the user. Examples of other types of custom grab actions that can be created include two-handed grabs, dials, levers, and other complex behaviors, such as Actors that don't overlap geometry when held.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can define a haptic effect that occurs when grabbing an object by setting the OnGrabHaptic Effect variable in the GrabComponent for the object. An example of a haptic effect includes Motion Controller vibrations.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> You can define a haptic effect that occurs when grabbing an object by setting the OnGrabHaptic Effect variable in the GrabComponent for the object. An example of a haptic effect includes Motion Controller vibrations.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Important functions used in GrabComponent are abstracted into a common interface using the Blueprint Interface asset VRInteraction BPI. With this Blueprint Interface asset, the VRPawn can simplify its logic and avoid using multiple checks for each kind of object. For more on Blueprint Interface and their benefits, see <a data-document-id=\"3227986\" href=\"https://dev.epicgames.com/documentation/unreal-engine/blueprint-interface-in-unreal-engine?application_version=5.8\">Blueprint Interface</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Important functions used in GrabComponent are abstracted into a common interface using the Blueprint Interface asset VRInteraction BPI. With this Blueprint Interface asset, the VRPawn can simplify its logic and avoid using multiple checks for each kind of object. For more on Blueprint Interface and their benefits, see [Blueprint Interface](blueprint-interface-in-unreal-engine.md).
 
 ## Menu
 
-Pressing the menu button on your motion controller opens the VR Template's menu. The menu is built with Unreal Motion Graphics (UMG). See [UMG UI Designer](https://dev.epicgames.com/documentation/unreal-engine/umg-editor-reference-for-unreal-engine?application_version=5.8) for more information on how to use this tool.
+Pressing the menu button on your motion controller opens the VR Template's menu. The menu is built with Unreal Motion Graphics (UMG). See [UMG UI Designer](umg-editor-reference-for-unreal-engine.md) for more information on how to use this tool.
 
 ![User interacting with the VR menu with two options: restart and real life](https://dev.epicgames.com/community/api/documentation/image/debf8229-a07f-4f4d-b7a3-bf8990f43490)
 
@@ -239,31 +119,15 @@ In the **Content Browser**, **Content > VRTemplate > Blueprints > WidgetMenu** i
 
 ## VR Spectator
 
-With [Spectator Screen Mode](https://dev.epicgames.com/documentation/unreal-engine/virtual-reality-spectator-screen-in-unreal-engine?application_version=5.8), others can view the VR experience while someone uses the head-mounted display (HMD). The VR Template implements an example of Spectator Screen Mode using the **VR Spectator** Blueprint.
+With [Spectator Screen Mode](virtual-reality-spectator-screen-in-unreal-engine.md), others can view the VR experience while someone uses the head-mounted display (HMD). The VR Template implements an example of Spectator Screen Mode using the **VR Spectator** Blueprint.
 
 There are two ways to enable Spectator Mode in the VR Template:
 
 - Press **Tab** to toggle Spectator Mode during the session.
 - Set **VRSpectator bSpectatorEnabled** to **true**.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "VR Spectator is not compatible with Mobile VR devices, such as Oculus Quest..",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> VR Spectator is not compatible with Mobile VR devices, such as Oculus Quest..
 
 You can control the VR Spectator to view the user with the HMD in the virtual world, with your mouse and keyboard or a gamepad using the following inputs:
 
@@ -283,21 +147,5 @@ You can control the VR Spectator to view the user with the HMD in the virtual wo
 | **Toggle Fade In and Out** | F | Top Face button |
 | **Reset Rotation** | R | N/A |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can use the VR Spectator as a starting point for implementing multiplayer experiences on the same PC.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> You can use the VR Spectator as a starting point for implementing multiplayer experiences on the same PC.

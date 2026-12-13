@@ -1,6 +1,6 @@
 # Is Additive
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/IsAdditive
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/isadditive
 
 > Application Version: 5.8
 

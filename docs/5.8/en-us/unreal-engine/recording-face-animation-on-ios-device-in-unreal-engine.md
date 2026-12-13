@@ -4,21 +4,25 @@
 
 > Application Version: 5.8
 
+Use the Live Link Face app, ARKit, and Live Link to capture facial animations and apply them to characters in Unreal Engine.
+
 Recent models of the Apple iPhone and iPad offer sophisticated facial recognition and motion tracking capabilities that distinguish the position, topology, and movements of over 50 specific muscles in a user's face. If your iOS device contains a depth camera and ARKit capabilities, you can use the free **Live Link Face** app from Epic Games to drive complex facial animations on 3D characters inside Unreal Engine, recording them live on your phone and in the engine.
 
 This page explains how to use the Live Link Face app to apply live performances on to the face of a 3D character, and how to make the resulting facial capture system work in the context of a full-scale production shoot.
 
-Live Link Face relies on the same ARKit features used by the **Face AR Sample** that you'll find on the **Learn** tab of the Epic Games Launcher. However, the Face AR Sample needs to be compiled for iOS, which requires a Mac and an Apple developer account. With the Live Link Face app, you can immediately get started applying facial animation to any properly set up character in any Unreal Engine Project.
+> [!TIP]
+>
+> Live Link Face relies on the same ARKit features used by the **Face AR Sample** that you'll find on the **Learn** tab of the Epic Games Launcher. However, the Face AR Sample needs to be compiled for iOS, which requires a Mac and an Apple developer account. With the Live Link Face app, you can immediately get started applying facial animation to any properly set up character in any Unreal Engine Project.
 
-
-
-**Prerequisites:**
-
-* The material on this page refers to several different tools and functional areas of Unreal Engine. You'll have best results if you're already familiar with the following material:
-  + [Live Link Plugin](https://dev.epicgames.com/documentation/unreal-engine/live-link-in-unreal-engine?application_version=5.8)
-  + [Animation Blueprints](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8)
-  + [Sequencer](https://dev.epicgames.com/documentation/unreal-engine/cinematics-and-movie-making-in-unreal-engine?application_version=5.8) and [Take Recorder](https://dev.epicgames.com/documentation/unreal-engine/take-recorder-in-unreal-engine?application_version=5.8)
-* You'll need to have an iOS device that supports ARKit and depth API.
+> [!NOTE]
+>
+> **Prerequisites:**
+>
+> * The material on this page refers to several different tools and functional areas of Unreal Engine. You'll have best results if you're already familiar with the following material:
+>   + [Live Link Plugin](live-link-in-unreal-engine.md)
+>   + [Animation Blueprints](animation-blueprints-in-unreal-engine.md)
+>   + [Sequencer](cinematics-and-movie-making-in-unreal-engine.md) and [Take Recorder](take-recorder-in-unreal-engine.md)
+> * You'll need to have an iOS device that supports ARKit and depth API.
 
 ## Getting Started
 
@@ -33,11 +37,13 @@ Follow the instructions in this section to set up your Unreal Engine Project, co
 
    For a list of the blend shapes your character will need to support, see [the Apple ARKit documentation](https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation).
 
-   If you don't have a character of your own ready, you can use the boy that you'll find in the **Face AR Sample** on the **Learn** tab of the Epic Games Launcher.
+   > [!TIP]
+   >
+   > If you don't have a character of your own ready, you can use the boy that you'll find in the **Face AR Sample** on the **Learn** tab of the Epic Games Launcher.
 
-
-
-   Your character's blend shapes don't have to use exactly the same names as the ARKit blend shapes. You can create a custom Blueprint function in a **LiveLinkRemap** Asset to translate the ARKit blend shape names into the ones used by your character. For instructions, see the [Face AR Sample documentation](https://dev.epicgames.com/documentation/unreal-engine/face-ar-sample-in-unreal-engine?application_version=5.8). However, for best results, you should make sure that your character's facial blend shapes cover the same facial areas as the ARKit blend shapes.
+   > [!TIP]
+   >
+   > Your character's blend shapes don't have to use exactly the same names as the ARKit blend shapes. You can create a custom Blueprint function in a **LiveLinkRemap** Asset to translate the ARKit blend shape names into the ones used by your character. For instructions, see the [Face AR Sample documentation](face-ar-sample-in-unreal-engine.md). However, for best results, you should make sure that your character's facial blend shapes cover the same facial areas as the ARKit blend shapes.
 3. Set up your character in Unreal Engine with an animation Blueprint that includes a **Live Link Pose** node. For example, in the animation Blueprint for the boy in the Face AR Sample:
 
    ![Live Link Pose node in an Animation Blueprint](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5bdb0c12-f737-423a-83fb-20ac2d879b0b/livelinkpose.png "Live Link Pose node in an Animation Blueprint")
@@ -47,26 +53,38 @@ Follow the instructions in this section to set up your Unreal Engine Project, co
 
    You can typically find the IP address in your computer's control panel or settings. Alternatively, on most Windows platforms you can use the **ipconfig** command-line utility.
 
-   * If your computer is connected to the Internet, you may have both a local IP address that is visible only within your network and a public IP address that identifies you on the open Internet. If so, choose the local IP address. Local IP addresses typically start with either `10.` or `192.168.`.
-   * Your computer may also have multiple IP addresses configured for different adapters. For example, you may have a wired Ethernet adapter and a wireless adapter, each with its own address. Make sure you choose the IP address of whichever adapter your computer is using to connect to the same network as your device.
+   > [!TIP]
+   >
+   > * If your computer is connected to the Internet, you may have both a local IP address that is visible only within your network and a public IP address that identifies you on the open Internet. If so, choose the local IP address. Local IP addresses typically start with either `10.` or `192.168.`.
+   > * Your computer may also have multiple IP addresses configured for different adapters. For example, you may have a wired Ethernet adapter and a wireless adapter, each with its own address. Make sure you choose the IP address of whichever adapter your computer is using to connect to the same network as your device.
 5. Find the free **Live Link Face** app from Epic Games on the Apple App Store, and install it on your phone.
 
    ![Live Link Face icon](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cab7c1bf-0394-4784-8b9c-ead58fe7d080/faceapp-store-icon.png "Live Link Face icon")
 6. Connect your phone to the same wireless network as your computer, or use an Ethernet cable to connect the phone directly to the computer using a Lightning Ethernet adapter.
 
-   Live Link requires a network data source, so it's not enough to connect the phone to your computer by USB.
+   > [!NOTE]
+   >
+   > Live Link requires a network data source, so it's not enough to connect the phone to your computer by USB.
 7. Run the Live Link Face app on the device. You'll start on the home screen, where you can initiate new recordings.
+
+   ![Live Link Face with overlaid mesh](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/af8bed44-3a53-4eb2-9a27-40f40c3abbca/faceapp-mesh.png)
 
    Click for full image.
 
-   When you first get started, you'll see the camera picture overlaid by the triangular mesh generated by the ARKit facial recognition system. You can disable the overlay to see just your face, as shown in the image above, by turning off the **Preview Mesh** setting. See the [Live Link Face App Controls](https://dev.epicgames.com/documentation/unreal-engine/recording-face-animation-on-ios-device-in-unreal-engine?application_version=5.8#livelinkfaceappcontrols) section below.
+   > [!TIP]
+   >
+   > When you first get started, you'll see the camera picture overlaid by the triangular mesh generated by the ARKit facial recognition system. You can disable the overlay to see just your face, as shown in the image above, by turning off the **Preview Mesh** setting. See the [Live Link Face App Controls](recording-face-animation-on-ios-device-in-unreal-engine.md#livelinkfaceappcontrols) section below.
 8. Tap the icon at the top left to open the app settings. At a minimum, you'll need to go into the **LiveLink** settings to be able to connect to your computer.
+
+   ![LiveLink settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5fc52230-6e89-416a-a5c1-91a3ae2dc2b7/livelinksettings.png)
 
    Click for full image.
 
    On the LiveLink settings page, tap **Add Target** and enter your computer's IP address.
 
-   If you need to broadcast your animations to multiple Unreal Editor instances, you can enter multiple IP addresses here. See also the [Working with Multiple Users](https://dev.epicgames.com/documentation/unreal-engine/recording-face-animation-on-ios-device-in-unreal-engine?application_version=5.8#workingwithmultipleusers) section below.
+   > [!TIP]
+   >
+   > If you need to broadcast your animations to multiple Unreal Editor instances, you can enter multiple IP addresses here. See also the [Working with Multiple Users](recording-face-animation-on-ios-device-in-unreal-engine.md#workingwithmultipleusers) section below.
 
    For details on all the other settings available for the Live Link Face app, see the sections below.
 9. In the Unreal Editor, open the **Live Link** panel by selecting **Window > Live Link** from the main menu. You should now see your device listed as a subject.
@@ -94,6 +112,8 @@ To apply head rotation to the Actor using data from the Live Link Face App, you 
 
 This Blueprint is placed in the Event Graph of your character's Anim Blueprint. It takes in yaw, roll, and pitch data from your Live Link performance and applies it to the appropriate bones in your character's rig.
 
+![Add this to the Anim Blueprint Event Graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2aa42eb1-2517-4dc3-b9b7-c9d010620abc/ll_headroteventgraph.png)
+
 Click for full image.
 
 1. Right click in the Blueprint and add an **Event Blueprint Update Animation** node. This ensures the head position updates each frame there is movement.
@@ -108,6 +128,8 @@ Click for full image.
 ### Head Rotation Blueprint - Anim Graph
 
 With the head and neck rotation data coming in from the app, it can now be applied to the character's rig in the Anim Graph:
+
+![Add this to the Anim Blueprint Anim Graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a381da12-7084-4a9c-bc54-c26d4014c869/ll_headrotanimgraph.png)
 
 Click for full image.
 
@@ -129,13 +151,17 @@ The section shown above is added to the end of the Anim Graph, right before the 
 14. Finish the sequence by creating a **Live Link Pose** node and setting **Live Link Subject Name** to your device. Drag off from the output and create a **Local to Component** node.
 15. Connect its output to the Component Pose input on the first of the Transform (Modify) Bone nodes.
 
-The yaw, pitch, and roll connections may need to be adjusted to achieve the correct rotation. The best way to check your rotations is with a live test once the sequence is complete. Your character should move with you. If you tilt your head to the left, your character should do the same to their left.
+> [!NOTE]
+>
+> The yaw, pitch, and roll connections may need to be adjusted to achieve the correct rotation. The best way to check your rotations is with a live test once the sequence is complete. Your character should move with you. If you tilt your head to the left, your character should do the same to their left.
 
 Press Play in Editor and test your head rotation setup. Your character's head should now rotate to match what is being recorded by the Live Link app.
 
 ## Live Link Face App Controls
 
 The home screen of the Live Link Face app offers the following controls.
+
+![Live Link Face UI](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6faf7355-46d5-49bd-90c9-c2c064a1a845/faceapp-ui.png)
 
 Click for full image.
 
@@ -156,15 +182,15 @@ Tap the icon at the top left of the home screen to enter the Settings page, wher
 | Setting | Description |
 | --- | --- |
 | LiveLink | Configures the app to connect to computers running Unreal Engine, so that it can send animation data and control recordings through Live Link. |
-| Timecode | Configures the timecode source for the Live Link Face app. For details, see [Timecode Sources](https://dev.epicgames.com/documentation/unreal-engine/recording-face-animation-on-ios-device-in-unreal-engine?application_version=5.8#timecodesources) below. |
-| OSC | Configures connections between the Live Link Face app and external OSC controllers and devices. For details, see [Controlling Live Link Face through OSC](https://dev.epicgames.com/documentation/unreal-engine/recording-face-animation-on-ios-device-in-unreal-engine?application_version=5.8#controllinglivelinkfacethroughosc) below. |
-| Calibration | Opens the [Calibration](https://dev.epicgames.com/documentation/unreal-engine/recording-face-animation-on-ios-device-in-unreal-engine?application_version=5.8#calibration) menu. |
+| Timecode | Configures the timecode source for the Live Link Face app. For details, see [Timecode Sources](recording-face-animation-on-ios-device-in-unreal-engine.md#timecodesources) below. |
+| OSC | Configures connections between the Live Link Face app and external OSC controllers and devices. For details, see [Controlling Live Link Face through OSC](recording-face-animation-on-ios-device-in-unreal-engine.md#controllinglivelinkfacethroughosc) below. |
+| Calibration | Opens the [Calibration](recording-face-animation-on-ios-device-in-unreal-engine.md#calibration) menu. |
 | Stream Head Rotation | Determines whether the app sends head rotation (yaw/pitch/roll) data from ARKit through the Live Link connection.  This option can be useful if you set up your phone on a static tripod stand, and you want to use the Live Link Face app to drive the movements of a virtual head as you move your head up and down and side to side relative to the phone.  If you use the Live Link Face app in conjunction with a body motion capture setup, you probably will not need this setting. Instead, you would typically mount your device to your head using a custom helmet so that it is always directly in front of your face, and let the body motion capture system record the up and down and side-to-side movements of your head. |
 | Preview mesh | Determines whether the home screen overlays the camera picture with the triangular mesh generated by the ARKit facial recognition system. |
-| Record button | Determines whether the red Record button is visible on the home screen.  You may want to disable this option if you are toggling recordings from an external OSC device, to avoid the possibility of actors accidentally hitting the button on the phone. |
+| Record button | Determines whether the red Record button is visible on the home screen.  [!TIP]  You may want to disable this option if you are toggling recordings from an external OSC device, to avoid the possibility of actors accidentally hitting the button on the phone. |
 | Blendshape data | Determines whether the home screen shows the data values being produced by the ARKit facial recognition system for all facial blend shapes. This information is typically useful only for debugging purposes. |
 | Take Recorder | Determines whether the home screen should show the current slate name and take number, or the filename that will be used for the current recording. |
-| Overlay | Determines whether the main screen of the Live Link Face app remains visible at all times, or whether it fades out until you interact with the touchscreen.  Fading out the overlay may prevent actors being distracted by seeing the captured video during their performances. |
+| Overlay | Determines whether the main screen of the Live Link Face app remains visible at all times, or whether it fades out until you interact with the touchscreen.  [!TIP]  Fading out the overlay may prevent actors being distracted by seeing the captured video during their performances. |
 | Video Quality | Determines the quality of the JPEG compression used to encode the reference video. Higher quality produces sharper images, but takes correspondingly more storage space on your device. |
 | Storage | Shows the amount of free space on your device, and the amount of space being used by Live Link Face. You can also use this screen to delete takes that you've recorded previously. |
 | Reset | Allows you to reset the Live Link Face app to its factory settings, undoing any changes you made to the settings above since you installed the app. |
@@ -197,7 +223,9 @@ There are two methods for extracting raw Live Link facial recordings from an iOS
 
    ![Share options](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c34755da-e692-4236-890e-b4b2a93afc92/share-takes.png)
 
-AirDrop is the most reliable option to share Live Link takes from the device. Extracting a large number of takes, or long takes, may cause issues with third party services like Google Drive. The iOS share functionality is frequently buggy with integrated non-Apple services.
+> [!TIP]
+>
+> AirDrop is the most reliable option to share Live Link takes from the device. Extracting a large number of takes, or long takes, may cause issues with third party services like Google Drive. The iOS share functionality is frequently buggy with integrated non-Apple services.
 
 #### iOS Files App
 
@@ -209,13 +237,15 @@ The Live Link App stores raw facial recordings in a folder called **Live Link Fa
 
 Open **Live Link Face** > **takes**, then tap the folder of the take you want to share. The raw `.csv` file is found inside that folder.
 
+![Sharing Live Link Takes](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bf011bb9-d603-4468-9550-bfd4f755e215/sharing-takes-manually.png)
+
 Click for full image.
 
 You can share the `.csv` file by tapping it and selecting one of the Share options in the context menu.
 
 ### Using .CSV Facial Recordings in Unreal Engine
 
-This process requires all three Plugins listed in the [Getting Started](https://dev.epicgames.com/documentation/unreal-engine/recording-face-animation-on-ios-device-in-unreal-engine?application_version=5.8#gettingstarted) section at the top of this document, plus the **LiveLinkFaceImporter** Beta Plugin.
+This process requires all three Plugins listed in the [Getting Started](recording-face-animation-on-ios-device-in-unreal-engine.md#gettingstarted) section at the top of this document, plus the **LiveLinkFaceImporter** Beta Plugin.
 
 1. Go to **Edit** > **Plugins** to open the Plugins Browser. Search for **LiveLinkFaceImporter** and enable the plugin. Restart the Editor before you proceed.
 
@@ -227,6 +257,8 @@ This process requires all three Plugins listed in the [Getting Started](https://
 
    ![Live Link Level Sequence](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0db5b425-1871-4d70-bb41-81460f95553d/level-sequence.png)
 4. Double-click this asset to open the Level Sequence in **Sequencer**. If you click the dropdown caret next to the name of the Track you will see keyframe data from all the different facial blendshapes.
+
+   ![CSV Level Sequence](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/61d26d93-d10c-4913-ade0-31aecc6075a1/csv-in-sequencer.png)
 
    Click for full image.
 
@@ -241,9 +273,13 @@ To use the Level Sequence with a character, open it in Sequencer and then set it
 
 These settings are also accessible from the Event Graph of the MetaHuman Blueprint.
 
+![MetaHuman Event Graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/69d235c5-7e96-4900-95c3-0343dcdedd97/metahuman-event-graph.png)
+
 Click for full image.
 
 Now when you play the Level Sequence in Sequencer, the facial animation is bound to your MetaHuman character.
+
+[Video: 1\_1hldbzbk](https://dev.epicgames.com/community/api/cms/videos/1_1hldbzbk/embed.html)
 
 ## Calibration
 
@@ -252,9 +288,9 @@ In order to improve facial tracking quality, you can calibrate the Live Link Fac
 To enable calibration, open the **Settings** icon in the top left when Live Link Face app is open, then tap on **Calibration**. You should now see the calibration menu where you can enable the feature by tapping the **Enable** button.
 
 ![face app calibrate](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0e03dee1-c0ca-4f6e-a72f-1c7a815ae169/enablecalibration.png)
-
-
-You can optionally enable the **Countdown** property too, which enables a three-second timer when initiating the calibration image.
+> [!NOTE]
+>
+> You can optionally enable the **Countdown** property too, which enables a three-second timer when initiating the calibration image.
 
 Now when you return to the main Live Link Face screen, a new **Calibrate (+)** button will appear at the bottom right of the screen. Tapping this will enable a special "calibration mode", which converts the **Record** button function into the calibration capture.
 
@@ -274,7 +310,7 @@ If you are connected through Live Link to one or more instances of Unreal Engine
 
 ## Working with Multiple Users
 
-In the context of more complex, real-world productions, you may have multiple operators working in Unreal Engine at the same time, using [Multi-User Editing](https://dev.epicgames.com/documentation/unreal-engine/multi-user-editing-in-unreal-engine?application_version=5.8) to collaborate live in the same virtual world. In this case, we recommend that you configure the Live Link Face app to connect to *all* Unreal Engine instances run by all operators. The app will multicast the performance capture to all engine instances. This ensures that all operators see the incoming animation data in context with a minimum of latency.
+In the context of more complex, real-world productions, you may have multiple operators working in Unreal Engine at the same time, using [Multi-User Editing](multi-user-editing-in-unreal-engine.md) to collaborate live in the same virtual world. In this case, we recommend that you configure the Live Link Face app to connect to *all* Unreal Engine instances run by all operators. The app will multicast the performance capture to all engine instances. This ensures that all operators see the incoming animation data in context with a minimum of latency.
 
 ## Timecode Sources
 

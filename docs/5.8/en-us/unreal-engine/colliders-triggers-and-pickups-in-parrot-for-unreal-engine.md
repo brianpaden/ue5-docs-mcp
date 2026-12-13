@@ -4,19 +4,21 @@
 
 > Application Version: 5.8
 
+Collisions and triggers in Project Parrot.
+
 ## Collision Types
 
 Collision in Unreal Engine is similar to Unity but has some differences that are covered here. If you have used Unity’s layer-based collision detection, the project collision settings should look similar to the collision matrix. You can access this by going to **Edit >** **Project Settings > Collision**. If you expand the **Preset** tab, you can see all of the default preset profiles with a description of what they do.
 
-![Image of the options on the Engine Collision landing page with descriptions of presets.](https://dev.epicgames.com/community/api/documentation/image/4886bd6a-5e90-4077-8aa0-d11dd454be7c)
+![Image of the options on the Engine Collision landing page with descriptions of presets.](https://dev.epicgames.com/community/api/documentation/image/5eeda82d-f1f9-4022-a55b-091771a2b0de)
 
-You will notice that Unreal has a few more options when it comes to resolving collisions. These are covered in depth in the [Unreal Engine Collision Overview](https://dev.epicgames.com/documentation/unreal-engine/collision-in-unreal-engine---overview?application_version=5.8). This level of granularity in collision detection is nice to have and can help your game’s performance. It’s important to understand:
+You will notice that Unreal Engine has a few more options when it comes to resolving collisions. These are covered in depth in the [Unreal Engine Collision Overview](collision-in-unreal-engine-overview.md). This level of granularity in collision detection is nice to have and can help your game’s performance. It’s important to understand:
 
 - Channels or individual colliders can be set to Blocking, Overlap, or Ignore.
 - A common mistake is not having the Generate Overlap Events checkbox set correctly on your colliders when you need those events.
 - Static geometry should be blocking and overlapping but not necessarily generate overlap or hit events since it’s not needed for gameplay.
 - Overlap events can be generated even if an object blocks another - particularly when traveling at high speeds. In Unity, this can be a problem if you’re directly modifying the translation instead of a Rigidbody component. Doing so bypasses physics considerations.
-- In Unreal, when you call any function that updates an actor’s transform, there are two boolean parameters that dictate how you’d like the actor to move: **Sweep** sets to true triggers overlaps and stops that actor short of the destination if blocked. **Teleport** determines whether or not the physics velocity is preserved.
+- In the engine, when you call any function that updates an actor’s transform, there are two boolean parameters that dictate how you’d like the actor to move: **Sweep** sets to true triggers overlaps and stops that actor short of the destination if blocked. **Teleport** determines whether or not the physics velocity is preserved.
 
 - Channels can also be used for Traces which are equivalent to Unity’s physics cast (i.e. Raycast, SphereCast etc.). You can pass the channel during your Line Trace function call the same way you would pass the layer mask in a Raycast in Unity.
 
@@ -24,11 +26,11 @@ You will notice that Unreal has a few more options when it comes to resolving co
 
 Parrot has a few custom collision object channels setup: **Player**, **Cannonball**, and **Enemy**.
 
-![Object channel menu options for Player, Cannonball, or Enemy.](https://dev.epicgames.com/community/api/documentation/image/0892f730-306b-4680-9b07-528d0d874edc)
+![Object channel menu options for Player, Cannonball, or Enemy.](https://dev.epicgames.com/community/api/documentation/image/a46538c0-d4fd-4a8d-81df-4da1ca007bcc)
 
 By adding these object types, Parrot can control exactly how these object channels interact with trace channels as collision traces occur in the world. A default response is set for what should generally happen - but this can be customized as desired. Parrot also has a few custom trace channel presets: **Player**, **OverlapAllPlayers**, **BlockAllPlayers**, **Cannonball**, and **Enemy**.
 
-![Image of trace channel presets in Parrot.](https://dev.epicgames.com/community/api/documentation/image/9920dbee-928b-4dc5-825d-a9ce9f563fe9)
+![Image of trace channel presets in Parrot.](https://dev.epicgames.com/community/api/documentation/image/19fd4dbc-bffa-4aa8-8c87-1bbe0597d52a)
 
 These presets are particularly useful for gameplay triggers. For example, `OverlapAllPlayers` can ignore all other collisions and just respond to collision events with player collision object types. If you look at the collision settings for different meshes in the game, you will see these presets used frequently.
 
@@ -38,29 +40,29 @@ Collision settings can also be customized on a per mesh basis if desired.
 
 When creating your levels, something to note is the **World Bounds**. This can be set from **World Settings > World**. You can implement a custom damage type for when an actor interacts with these defined world bounds. Parrot bounds use a combination of the **KillZ** world setting and **Out of Bounds** trigger volumes.
 
-![Image of the KillZ setting.](https://dev.epicgames.com/community/api/documentation/image/4f56c59b-6c19-4d80-be62-8731825a3af8)
+![Image of the KillZ setting.](https://dev.epicgames.com/community/api/documentation/image/f3d819a2-cfb0-4d2b-90d3-b61115f07a06)
 
 ## Trigger Volumes
 
-Unreal Engine has built-in trigger volume actors (see [Trigger Volume Actors in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/trigger-volume-actors-in-unreal-engine?application_version=5.8)) that can be used to trigger events. Examples where developers use these in Parrot are **Out Of Bounds** and **Finish Line** trigger volumes. Trigger volumes are often used in conjunction with the level blueprint (see the developer document [Level Blueprints in Parrot](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-level-blueprints-in-parrot?application_version=5.8)) but do not have to be. Parrot's trigger for Out Of Bounds is a box trigger with a straightforward event graph:
+Unreal Engine has built-in trigger volume actors (see [Trigger Volume Actors in Unreal Engine](trigger-volume-actors-in-unreal-engine.md)) that can be used to trigger events. Examples where developers use these in Parrot are **Out Of Bounds** and **Finish Line** trigger volumes. Trigger volumes are often used in conjunction with the level blueprint (see the developer document [Level Blueprints in Parrot](unreal-engine-level-blueprints-in-parrot.md)) but do not have to be. Parrot's trigger for Out Of Bounds is a box trigger with a straightforward event graph:
 
-![Example of out of bounds trigger with image of coast line in game.](https://dev.epicgames.com/community/api/documentation/image/7e3fc1f3-f08b-4b95-9a9a-aa04272e1f2a)
+![Example of out of bounds trigger with image of coast line in game.](https://dev.epicgames.com/community/api/documentation/image/ab42fbb2-5f7c-4ade-96d9-19b2b0c4caba)
 
-![Image of Blueprints workflow in UE.](https://dev.epicgames.com/community/api/documentation/image/ea50b39c-fd09-413d-9d95-9ca566bc4c88)
+![Image of Blueprints workflow in UE.](https://dev.epicgames.com/community/api/documentation/image/f7e899a3-a9ef-43e7-a661-57bd191e4ef4)
 
 If you look at the actor’s collision settings in the Details panel, you’ll see the collision channel preset does most of the work here.
 
-![Image of the Collision presets options.](https://dev.epicgames.com/community/api/documentation/image/3f7859e8-f236-4499-8639-c8e29e4a86fc)
+![Image of the Collision presets options.](https://dev.epicgames.com/community/api/documentation/image/f93b1353-239a-4667-90de-a90b456b2fd5)
 
 ### Power Pickup
 
 Let’s take a look at a practical example of the collision system with Parrot’s powerup pickup implementation. If you open **BP\_PickupBase under Content** **>** **Blueprints** **> Pickups** and look at the viewport you can see the hierarchy which contains the collision component.
 
-![Image of item in viewport with hierarchy in folders in left nav menu.](https://dev.epicgames.com/community/api/documentation/image/750a9019-bd9d-4e70-bf2e-db3b20fd6988)
+![Image of item in viewport with hierarchy in folders in left nav menu.](https://dev.epicgames.com/community/api/documentation/image/7fc5ec52-84fd-4119-882a-f3863f13f247)
 
 The collision settings and the Out of Bounds have a trigger preset that generates overlap events with players:
 
-![Image of checkbox for Generate Overlap Events option.](https://dev.epicgames.com/community/api/documentation/image/dba6fa04-9642-4fb6-bcea-bd1d8b30a5f6)
+![Image of checkbox for Generate Overlap Events option.](https://dev.epicgames.com/community/api/documentation/image/7f398ae7-22f2-4045-9433-f59004726dd2)
 
 If you look at the Event Graph, you’ll see the `ActorBeginOverlap` event with Other Actor as a parameter. This event works much like `OnCollisionEnter` in Unity. The difference here is that instead of being passed a collider component, you’re given the actor itself.
 
@@ -68,7 +70,7 @@ Parrot casts to check that the actor is a player that has overlapped. Then the 
 
 The developers use the base blueprint to handle having all pickups play a sound and spawn some particle effects. The pickup sound and particle effect variables are instance-editable so that they can be set in the class defaults of the derived classes. **Class Defaults** are located in the Blueprint editor at the top by the compile button:
 
-![Class Defaults option in the menu bar settings.](https://dev.epicgames.com/community/api/documentation/image/4da511f3-2ab3-4d68-b9ab-4cb5f04f01d8)
+![Class Defaults option in the menu bar settings.](https://dev.epicgames.com/community/api/documentation/image/39f7185b-f978-4e72-9c69-253257b2046a)
 
 An example of changed class defaults can be found with the speed pickup, which uses a Niagra system with green particles (versus the heart pickup that uses pink). Similarly, the pickup mesh itself can be set on derived blueprints. The last step in the overlap logic is to destroy the pickup actor since we don’t want it to persist after a player has collected it.
 

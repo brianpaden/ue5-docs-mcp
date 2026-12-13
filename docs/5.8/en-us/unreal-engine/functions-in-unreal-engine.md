@@ -4,12 +4,14 @@
 
 > Application Version: 5.8
 
+Node graphs that can be executed, or called, from another graph.
+
 **Functions** are node graphs belonging to a particular **Blueprint** that can be executed, or called, from another
 graph within the Blueprint. Functions have a single entry point designated by a node with the name of the Function
 containing a single exec output pin. When the Function is called from another graph, the output exec pin is activated
 causing the connected network to execute.
 
-See the [Delegates](https://dev.epicgames.com/documentation/unreal-engine/delegates-and-lambda-functions-in-unreal-engine?application_version=5.8) page for reference and usage information.
+See the [Delegates](delegates-and-lambda-functions-in-unreal-engine.md) page for reference and usage information.
 
 ## Access Specifiers
 
@@ -31,7 +33,7 @@ Functions can either be **Pure** or **Impure**. The main difference is that Pure
 members of the class in any way, while Impure Functions are free to modify state. Pure Functions are generally used for getter
 Functions or operators that just output a data value.
 
-Impure Functions must be explicitly executed by connecting exec wires to [Function Call nodes](https://dev.epicgames.com/documentation/unreal-engine/function-calls-in-unreal-engine?application_version=5.8) in an [EventGraph](https://dev.epicgames.com/documentation/unreal-engine/event-graph-in-unreal-engine?application_version=5.8).
+Impure Functions must be explicitly executed by connecting exec wires to [Function Call nodes](function-calls-in-unreal-engine.md) in an [EventGraph](event-graph-in-unreal-engine.md).
 Impure Functions are designated using one of these methods:
 
 * Specifying the **BlueprintCallable** keyword in the UFUNCTION declaration for UFUNCTIONs defined in code.
@@ -77,7 +79,7 @@ You can also create a Function by **Right-clicking** in the **My Blueprint** tab
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/30dd4077-c319-4d53-8246-968fddcbeb02/interface_function_rtclick.png)
 
-See the [Gameplay Timers](https://dev.epicgames.com/documentation/unreal-engine/gameplay-timers-in-unreal-engine?application_version=5.8) page for reference and usage information.
+See the [Gameplay Timers](gameplay-timers-in-unreal-engine.md) page for reference and usage information.
 
 ## Editing Functions
 
@@ -106,9 +108,9 @@ To add input or output parameters:
 2. Name the new parameter and set its type using the dropdown menu. In this example, there are two vector data inputs named **VectorA** and **VectorB**, and a float data output called **Distance**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/285c04b9-ff68-41c8-b4b3-d38c7ff3aeb3/function_details.png)
-
-
-   Unlike [Blueprint Macros](https://dev.epicgames.com/documentation/unreal-engine/blueprint-macro-library-in-unreal-engine?application_version=5.8), you can only add data inputs and outputs to Functions.
+   > [!NOTE]
+   >
+   > Unlike [Blueprint Macros](blueprint-macro-library-in-unreal-engine.md), you can only add data inputs and outputs to Functions.
 
    The entry and result nodes in the Function graph will automatically update with the correct pins, as will any Function call nodes.
 
@@ -135,6 +137,8 @@ Your Function can be defined by creating a Blueprint graph that connects between
 ```
 
 Converted to a node network in Blueprints...
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/44aa1f02-a5ae-4d33-936f-eeb91305ea89/pythagoreannetwork.png)
 
 *Click image for full view.*
 
@@ -185,6 +189,8 @@ We could then hook up the rest of the script to destroy the projectile after it 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/611491bb-08b0-465f-a928-28b7fe95f7b7/fullprojectilescript.png)
 
 And if we were to play in the editor, we would see something similar to below.
+
+[Video: 0\_cg5mtmsz](https://dev.epicgames.com/community/api/cms/videos/0_cg5mtmsz/embed.html)
 
 We have hooked the **PlayerHealth** variable up to a **PrintString** node so that we can show its current value. By default it's set to 100 and when the player shoots into the wall and it bounces back and hits the player, you can see that the **Take Damage** function is being called and reduces the **PlayerHealth** variable by 10 each time they are hit.
 

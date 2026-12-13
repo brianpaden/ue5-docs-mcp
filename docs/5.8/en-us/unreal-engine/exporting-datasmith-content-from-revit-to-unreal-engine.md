@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Describes how to export a Revit scene into a Datasmith file that you can then import into the Unreal Editor.
+
 Once you've installed the Datasmith Exporter plugin for Revit, you'll have a **Datasmith** ribbon that you can use to export a selected 3D view to a `.udatasmith` file.
 
 ![Datasmith ribbon in Revit](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/75b6237e-ace9-431f-88d9-6192be4efe00/datasmith-ribbon-revit.png)
@@ -14,7 +16,7 @@ Follow the steps below in Revit to export your scene using this file type.
 
    ![Select a 3D View](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/36e56e6a-6fea-4949-8410-754a2c3cd4cb/revit-select-3d-view.png "Select a 3D View")
 
-   The Datasmith Exporter plugin uses the visibility settings defined for the current 3D View to determine what parts of the scene it should export. For details, see [Revit](https://dev.epicgames.com/documentation/unreal-engine/using-datasmith-with-revit-in-unreal-engine?application_version=5.8).
+   The Datasmith Exporter plugin uses the visibility settings defined for the current 3D View to determine what parts of the scene it should export. For details, see [Revit](using-datasmith-with-revit-in-unreal-engine.md).
 2. Open the **Datasmith** ribbon, then click **Export 3D View**.
 
    ![Export 3D View button on the Datasmith toolbar](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/573488f9-d2cc-4c4b-8eaf-5301eee13bda/revit-toolbar.png "Export 3D View button on the Datasmith toolbar")
@@ -25,6 +27,8 @@ Follow the steps below in Revit to export your scene using this file type.
 
 ### End Result
 
-You should now be ready to try importing your new `.udatasmith` file into the Unreal Editor. See [Importing Datasmith Content into Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/importing-datasmith-content-into-unreal-engine?application_version=5.8) and [Reimporting Datasmith Content](https://dev.epicgames.com/documentation/unreal-engine/reimporting-datasmith-content-into-unreal-engine?application_version=5.8).
+You should now be ready to try importing your new `.udatasmith` file into the Unreal Editor. See [Importing Datasmith Content into Unreal Engine](importing-datasmith-content-into-unreal-engine.md) and [Reimporting Datasmith Content](reimporting-datasmith-content-into-unreal-engine.md).
 
-Along with your new `.udatasmith` file, you'll see a folder that has the same name but with the suffix `_Assets`. If you move your `.udatasmith` file to a new location, make sure that you also move this folder to the same location.
+> [!NOTE]
+>
+> Along with your new `.udatasmith` file, you'll see a folder that has the same name but with the suffix `_Assets`. If you move your `.udatasmith` file to a new location, make sure that you also move this folder to the same location.

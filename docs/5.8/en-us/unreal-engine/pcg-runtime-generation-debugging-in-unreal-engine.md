@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of PCG runtime generation debugging tools.
+
 ## Introduction
 
 When you are creating a project using Unreal Engine's (UE) **procedural content generation** (PCG) features, you have access to debugging features and workflows. This page provides an overview of those tools, to help you improve your work.
@@ -24,24 +26,8 @@ To enable the feature, use the following cvar: `pcg.RuntimeGeneration.EnableDebu
 
 The data values shown are unfiltered, to give you clean data for each frame.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Considering most projects run at 30 FPS or higher, we recommend capturing a video to study transient behaviors, so you can use the scroll and pause features to review the data for any given frame during the generation process.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Considering most projects run at 30 FPS or higher, we recommend capturing a video to study transient behaviors, so you can use the scroll and pause features to review the data for any given frame during the generation process.
 
 UE displays the following data fields after you enable this feature.
 
@@ -84,24 +70,8 @@ This visualization serves several tasks and workflows. It helps you to:
 - Diagnose visual pop issues (for correlating visible pops with generating cells).
 - Fine-tune the runtime processing budget pcg.FrameTime (or pcg.EditorFrameTime outside of PIE). To do so, observe whether the generation is happening promptly when the generation radius sphere starts overlapping the cell. If cells generate immediately on overlap, the system is keeping up with the workload. If cells are still generating well within the generation radius, there is a danger of visual pops.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "A <b>visual pop</b> is a sudden, unintended change in what the player sees—such as a jump, flicker, or snapping transition—that breaks the visual continuity of the scene.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> A **visual pop** is a sudden, unintended change in what the player sees—such as a jump, flicker, or snapping transition—that breaks the visual continuity of the scene.
 
 This feature functions in Editor and Development builds. By default it does not function for Test and Shipping builds, but you can enable it by setting `UE_ENABLE_DEBUG_DRAWING` to true in the respective config files.
 
@@ -154,24 +124,8 @@ _GPU debug options_
 | **Print Shader Debug Values** | Enable to allocate an array of floats initialized with a default value of 0, and expose an API for overwriting these values from the HLSL. After the array values are updated from the GPU kernel, they are printed to the log. See `WriteDebugValue` in the Declarations pane of the HLSL Source editor. |
 | **Trigger Render Capture** | Enable to trigger a render capture when this node executes while a debug object is selected in the graph editor. Editor-only. Render captures must be enabled (for example, `-AttachRenderDoc` or `-AttachPIX` ). These tools provide a detailed view of the GPU state and the state of the input/output buffers. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The <code class=\"inline-code\">pcg.GPU.FuzzMemory</code> cvar described above under <a data-anchor-id=\"20649\" data-document-id=\"4778327\" href=\"https://dev.epicgames.com/documentation/unreal-engine/pcg-runtime-generation-debugging-in-unreal-engine?application_version=5.8#other-console-commands-and-variables\">Other Console Commands and Variables</a> is useful for debugging. GPU memory allocated each frame can result in values of 0, or similar random contents every frame, which can obscure bugs when either data is not written or uninitialized data is read. Enabling this option can make such bugs obvious and significantly improve reproducibility.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> The `pcg.GPU.FuzzMemory` cvar described above under [Other Console Commands and Variables](pcg-runtime-generation-debugging-in-unreal-engine.md#other-console-commands-and-variables) is useful for debugging. GPU memory allocated each frame can result in values of 0, or similar random contents every frame, which can obscure bugs when either data is not written or uninitialized data is read. Enabling this option can make such bugs obvious and significantly improve reproducibility.
 
 ## Profiling
 
@@ -181,7 +135,7 @@ This section describes tools for profiling your CPU and GPU activity.
 
 The **Profiling** pane in the PCG Graph Editor window gives a detailed breakdown of CPU time spent in each node. This does not yet cover GPU execution.
 
-For more detailed profiling, [Unreal Insights](https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.8) is the standard tool. A range of PCG functions are instrumented with profile scopes (including `UPCGSubystem::Tick` which is typically the root for much of the work, and which you can plot as a starting point when opening a trace).
+For more detailed profiling, [Unreal Insights](unreal-insights-in-unreal-engine.md) is the standard tool. A range of PCG functions are instrumented with profile scopes (including `UPCGSubystem::Tick` which is typically the root for much of the work, and which you can plot as a starting point when opening a trace).
 
 ### GPU Profiling
 

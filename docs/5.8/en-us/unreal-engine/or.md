@@ -1,6 +1,6 @@
 # Or
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Or
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/or
 
 > Application Version: 5.8
 

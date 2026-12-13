@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the Niagara Editor section of the Unreal Engine Project Settings.
+
 ## Niagara Editor
 
 ### Niagara

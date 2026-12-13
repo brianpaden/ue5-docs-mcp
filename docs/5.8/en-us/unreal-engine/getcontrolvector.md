@@ -1,6 +1,6 @@
 # Get Control Vector
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetControlVector
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getcontrolvector
 
 > Application Version: 5.8
 

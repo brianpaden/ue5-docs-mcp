@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Functions for making adjustments to existing image textures, such as shifting contrast or hue.
+
 The Image Adjustment functions exist as a way to perform basic color correction operations on textures. They are useful in that they allow corrective actions or variations on a texture without having to worry about the overhead of loading a separate version into memory.
 
 ## 3ColorBlend
@@ -34,7 +36,9 @@ The **CheapContrast** function boosts the contrast of an input by remapping the 
 | **In (Scalar)** | The channel or black and white image having its contrast boosted. |
 | **Contrast (Scalar)** | How much to boost contrast. 0 is default, or no change. |
 
-This function takes in a scalar value rather than RGB, meaning it is particularly suited to black and white images or single channels. For contrast boost on full-color images, use *CheapContrast\_RGB*.
+> [!NOTE]
+>
+> This function takes in a scalar value rather than RGB, meaning it is particularly suited to black and white images or single channels. For contrast boost on full-color images, use *CheapContrast\_RGB*.
 
 ![Cheap Contrast](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e0916637-77cb-461a-9745-634d3422aac2/cheap-contrast.png)
 
@@ -83,13 +87,13 @@ The **3PointLevels** function takes in an image and remaps the values of each ch
 | **Invert Interpolation Power** | Set to *true* if you want to invert the power curve (this generally lowers contrast instead of boosting it). |
 
 ![3Point Levels](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/24d3fa9d-fabf-454e-bf3e-ec7aec146fb0/3point-levels.png)
+> [!NOTE]
+>
+> The "-------------" inputs of this node are merely separators in the list of inputs for sake of clarity. They are not intended to receive actual connections.
 
-
-The "-------------" inputs of this node are merely separators in the list of inputs for sake of clarity. They are not intended to receive actual connections.
-
-
-
-Like the CheapContrast function, this node takes in a scalar by default, meaning it is suited for single channels or black and white images.
+> [!NOTE]
+>
+> Like the CheapContrast function, this node takes in a scalar by default, meaning it is suited for single channels or black and white images.
 
 ## HueShift
 

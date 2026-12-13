@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
+A quick guide on getting started with Quartz.
+
 **Quartz** is a Blueprint-exposed scheduling system that solves timing issues between the game, audio logic, and audio rendering threads to provide sample-accurate audio playback.
 
 This guide teaches you how to create a Quartz-powered metronome that triggers audio and gameplay events.
 
 ## Prerequisites
 
-Create a new [Third Person Template](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-templates-reference?application_version=5.8) project.
+Create a new [Third Person Template](unreal-engine-templates-reference.md) project.
 
 ## 1 - Create the MetaSounds
 

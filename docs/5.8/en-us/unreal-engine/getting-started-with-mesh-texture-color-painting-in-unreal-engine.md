@@ -4,15 +4,19 @@
 
 > Application Version: 5.8
 
+A guide to get started using the mesh texture color painting workflow.
+
 The **Texture Color** mode paints color onto a mesh whereby the painting is written to a special texture called a **Mesh Paint Texture**. This texture is stored on the instance of the mesh being painted. This is similar to how the vertex color mode painting is stored on an extra vertex buffer on the instance of the mesh being painted. Painting color to a mesh paint texture instead of a mesh’s vertices has the advantage that the texture size can be chosen independently of the vertex density. This can be good if your meshes don’t need such a high resolution for painting, but may be limiting on some platforms with smaller frame budgets.
 
-Nanite meshes don’t support Vertex Color painting per instance. The only option for them is to use Texture Color painting.
+> [!NOTE]
+>
+> Nanite meshes don’t support Vertex Color painting per instance. The only option for them is to use Texture Color painting.
 
 ## Required Setup for Mesh Texture Color Painting
 
 There are several steps you must take to make certain your project and mesh are able to work with the **Texture Color** mode. You must:
 
-* Enable [Virtual Textures](https://dev.epicgames.com/documentation/unreal-engine/virtual-texturing-in-unreal-engine?application_version=5.8) for the project.
+* Enable [Virtual Textures](virtual-texturing-in-unreal-engine.md) for the project.
 * Use the Texture Color mode to add a mesh paint texture to a selected mesh instance.
 * Set up a material to use the mesh paint texture.
 * Set up the mesh UVs assignment for mesh painting.
@@ -25,7 +29,9 @@ Follow these steps to add a Mesh Paint Texture to you static mesh:
 2. In the Mesh Paint panel, select the **Texture Color** tab.
 3. In the Texture Color toolbar, click on the **Add** tool.
 
-   If the **Add** tool is grayed out, check that Virtual Textures have been enabled for your project.
+   > [!WARNING]
+   >
+   > If the **Add** tool is grayed out, check that Virtual Textures have been enabled for your project.
 
 This creates a blank virtual texture asset which gets assigned to the **Mesh Paint Texture**. You can inspect this texture in the mesh component’s Details panel under the “Mesh Painting” category.
 
@@ -47,7 +53,7 @@ There may be times when you want to have multiple meshes share a material withou
 
 To use this node, the **Default** path is used when no valid mesh paint texture is available on the mesh this material is assigned to. This path can be a simple color or texture node or something with more complexity. The **MeshPaintTexture** path is used when there is a valid mesh paint texture available on the mesh this material is assigned to.
 
-For a guide on setting up and using mesh paint textures, see [Setting up a Material and Mesh for Texture Color Painting](https://dev.epicgames.com/documentation/unreal-engine/setting-up-a-material-and-mesh-for-texture-color-painting-in-unreal-engine?application_version=5.8).
+For a guide on setting up and using mesh paint textures, see [Setting up a Material and Mesh for Texture Color Painting](setting-up-a-material-and-mesh-for-texture-color-painting-in-unreal-engine.md).
 
 ### Static Mesh UVs and Coordinates
 
@@ -69,7 +75,7 @@ If you were to look at each of these mesh’s UV charts and how they are laid ou
 
 While there is benefit to having UV coordinates that overlap for an applied material, this is not ideal for painting color data applied to the mesh itself. If your mesh needs a UV that flattens out all the UV charts with their own unique IDs, you can use the **Generate Lightmap UV** property in the Static Mesh Editor to create one for this mesh.
 
-To learn more about setting up a UV channel with unique UV charts, see [Setting up a Material and Mesh for Texture Color Painting](https://dev.epicgames.com/documentation/unreal-engine/setting-up-a-material-and-mesh-for-texture-color-painting-in-unreal-engine?application_version=5.8).
+To learn more about setting up a UV channel with unique UV charts, see [Setting up a Material and Mesh for Texture Color Painting](setting-up-a-material-and-mesh-for-texture-color-painting-in-unreal-engine.md).
 
 ## Texture Color Painting on a Mesh
 
@@ -92,9 +98,9 @@ You can disable mesh texture painting **per-mesh** from the Static Mesh Editor b
 Alternatively, you can disable painting on a static mesh component **per-instance**. Use the **Details** panel to uncheck the box next to **Enable Texture Color Mesh Painting** located under the “Mesh Painting” category.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e427d055-0098-4ccc-9449-8a70941467f7/mp-gs-enabletexturecolorpainting.png)
-
-
-When Texture Color painting on a mesh asset or mesh instance is disabled, this will not remove existing texture data. It only prevents the creation or modification of the mesh paint texture.
+> [!NOTE]
+>
+> When Texture Color painting on a mesh asset or mesh instance is disabled, this will not remove existing texture data. It only prevents the creation or modification of the mesh paint texture.
 
 ### Mesh Paint Texture Resolution
 
@@ -112,7 +118,9 @@ To set a specific mesh paint texture resolution on a static mesh asset, enter a 
 
 Alternatively, you can override the mesh paint texture resolution per-mesh instance by entering value for **Override Mesh Paint Texture Resolution** in the Details panel of the mesh.
 
-Changing any of the settings affecting mesh paint texture resolution will not affect existing mesh paint textures. These settings are only applied to mesh paint textures created when using the **Add** tool on the selected mesh. But, you can apply these settings using the **Fix** tool to resize and keep your work.
+> [!WARNING]
+>
+> Changing any of the settings affecting mesh paint texture resolution will not affect existing mesh paint textures. These settings are only applied to mesh paint textures created when using the **Add** tool on the selected mesh. But, you can apply these settings using the **Fix** tool to resize and keep your work.
 
 #### Virtual Texture Mesh Paint Project Settings
 
@@ -126,4 +134,4 @@ The virtual texture project settings are located under **Engine - Rendering** in
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/59247c2b-e016-4a26-9827-0f6707de6bde/mp-gs-virtualtexturesettings.png)
 
-To learn more about the other virtual texture mesh paint settings found in the project settings, see [Mesh Paint Mode Tools and Settings](https://dev.epicgames.com/documentation/unreal-engine/mesh-paint-tool-reference-in-unreal-engine?application_version=5.8).
+To learn more about the other virtual texture mesh paint settings found in the project settings, see [Mesh Paint Mode Tools and Settings](mesh-paint-tool-reference-in-unreal-engine.md).

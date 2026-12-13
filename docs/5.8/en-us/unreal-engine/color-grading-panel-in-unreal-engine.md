@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-The **Color Grading** panel is a dedicated interface for manipulating colors in your scenes. It uses actors that can perform [color grading operations](https://dev.epicgames.com/documentation/unreal-engine/color-grading-and-the-filmic-tonemapper-in-unreal-engine?application_version=5.8), such as Post Process Volumes and Color Correction Regions.
+A panel dedicated to manipulating colors in your scene with actors that have color grading properties.
+
+The **Color Grading** panel is a dedicated interface for manipulating colors in your scenes. It uses actors that can perform [color grading operations](color-grading-and-the-filmic-tonemapper-in-unreal-engine.md), such as Post Process Volumes and Color Correction Regions.
 
 You can use this pane to configure color grading properties and settings directly, instead of through any individual actor’s Details panel. This should make the configuration more straightforward for artists.
 
@@ -42,14 +44,16 @@ The **Object Mixer** lists all types of actors within the scene and levels that 
 
 The following types of actors are supported in the Object Mixer list:
 
-* [Post Process Volume](https://dev.epicgames.com/documentation/unreal-engine/post-process-effects-in-unreal-engine?application_version=5.8)
-* [Cine Camera Actor](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8)
-* [Camera Actor](https://dev.epicgames.com/documentation/unreal-engine/camera-actors-in-unreal-engine?application_version=5.8)
-* [nDisplay Root Actor](https://dev.epicgames.com/documentation/unreal-engine/rendering-to-multiple-displays-with-ndisplay-in-unreal-engine?application_version=5.8)
-* [Color Correction Region](https://dev.epicgames.com/documentation/unreal-engine/color-correct-regions-in-unreal-engine?application_version=5.8)
-* [Color Correction Window](https://dev.epicgames.com/documentation/unreal-engine/color-correct-regions-in-unreal-engine?application_version=5.8)
+* [Post Process Volume](post-process-effects-in-unreal-engine.md)
+* [Cine Camera Actor](cinematic-cameras-in-unreal-engine.md)
+* [Camera Actor](camera-actors-in-unreal-engine.md)
+* [nDisplay Root Actor](rendering-to-multiple-displays-with-ndisplay-in-unreal-engine.md)
+* [Color Correction Region](color-correct-regions-in-unreal-engine.md)
+* [Color Correction Window](color-correct-regions-in-unreal-engine.md)
 
-Some actor types only become available when their plugin is enabled for the project. For example, the **nDisplay** plugin must be enabled for the nDisplay Root Actor type to show up in the list. You can enable plugins from the editor’s main menu by selecting **Edit > Plugins**.
+> [!NOTE]
+>
+> Some actor types only become available when their plugin is enabled for the project. For example, the **nDisplay** plugin must be enabled for the nDisplay Root Actor type to show up in the list. You can enable plugins from the editor’s main menu by selecting **Edit > Plugins**.
 
 From this panel, you can view information and perform the following actions:
 
@@ -66,7 +70,7 @@ The primary portion of the Color Grading panel displays the tonal color grading 
 
 |  |  |
 | --- | --- |
-|  |  |
+| Image | Image |
 | Color Grading Panel and additional properties. | Color Grading properties of a Post Process Volume found in the Details panel. |
 
 Click images to view full size.
@@ -100,7 +104,7 @@ To the right of the color wheel and sliders are the general property overrides p
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cfe8b97a-00b7-4b76-8539-e5112f5ff1e1/cg-overrideproperties.png)
 
-For more information on these settings and using color grading in your project, see [Color Grading Settings](https://dev.epicgames.com/documentation/unreal-engine/color-grading-and-the-filmic-tonemapper-in-unreal-engine?application_version=5.8).
+For more information on these settings and using color grading in your project, see [Color Grading Settings](color-grading-and-the-filmic-tonemapper-in-unreal-engine.md).
 
 ## Managing Color Grading Actors
 
@@ -111,9 +115,9 @@ The Color Grading panel is where you can manage and edit all eligible actors in 
 Use the **Search Filter** at the top of the Object Mixer to filter actor types that support color grading.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d4922810-8a26-473b-bfb4-d63559ed1895/cg-searchbar.png)
-
-
-For large scenes with many color grading-capable actors, you might be able to speed up your workflow by filtering them with search
+> [!TIP]
+>
+> For large scenes with many color grading-capable actors, you might be able to speed up your workflow by filtering them with search
 
 ### Add Color Grading-Capable Actors
 
@@ -123,17 +127,21 @@ You can use the **Add (+)** button to add color grading-capable actors to the sc
 
 ### Sync Selection
 
-The **Sync Selection** toggle synchronizes selected actors in the Object Mixer panel with the level [Outliner](https://dev.epicgames.com/documentation/unreal-engine/outliner-in-unreal-engine?application_version=5.8).
+The **Sync Selection** toggle synchronizes selected actors in the Object Mixer panel with the level [Outliner](outliner-in-unreal-engine.md).
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/756e4e4f-5f46-4c15-9c54-1e55fc3cfb49/cg-syncselection.png)
 
 When **enabled**, the Color Grading panel and the Outliner act as one. This means that selected objects that have color grading properties are selected in both of these panels.
 
+[Video: V\_HATDxR](https://dev.epicgames.com/community/api/cms/videos/V_HATDxR/embed.html)
+
 When **disabled**, each panel acts individually of the other by only selecting items within their own panel. Disabling sync selection is useful when you want to keep a color grading-capable actor selected in the Color Grading panel but also want to work within your scene to make other changes separately from color grading.
 
+[Video: V\_p3woC0](https://dev.epicgames.com/community/api/cms/videos/V_p3woC0/embed.html)
 
-
-The Sync Selection toggle has accompanying functionality with the **Alt + Click** hotkey. When enabled, use this hotkey to only select items from the panel in which you are selecting an actor. When disabled, use this hotkey to sync selection in both panels.
+> [!TIP]
+>
+> The Sync Selection toggle has accompanying functionality with the **Alt + Click** hotkey. When enabled, use this hotkey to only select items from the panel in which you are selecting an actor. When disabled, use this hotkey to sync selection in both panels.
 
 ### Organizing the Hierarchy
 
@@ -146,9 +154,9 @@ The **Add Folder** icon in the toolbar creates a new folder for the selected act
 You can parent actors in the list by dragging and dropping them onto one another. The Outliner mirrors any parent-child organization.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3eb6841d-e33f-4424-a1a9-3fedb330124a/cg-folders.gif)
-
-
-When a folder is left empty by moving or reparenting an actor, the folder is removed from the Object Mixer panel but not from the Outliner.
+> [!NOTE]
+>
+> When a folder is left empty by moving or reparenting an actor, the folder is removed from the Object Mixer panel but not from the Outliner.
 
 ### Actor Visibility
 
@@ -181,7 +189,7 @@ The primary features of this menu are:
 
 ## Working with Color Grading Collections
 
-[Collections](https://dev.epicgames.com/documentation/unreal-engine/filters-and-collections-in-unreal-engine?application_version=5.8) serve as a way to organize your assets into groups of user-defined sets. In the Object Mixer panel, you can add similar or frequently edited actors to groups for quicker access to their properties. For editing purposes, you can group Actors in the Object Mixer into individual or multiple collections.
+[Collections](filters-and-collections-in-unreal-engine.md) serve as a way to organize your assets into groups of user-defined sets. In the Object Mixer panel, you can add similar or frequently edited actors to groups for quicker access to their properties. For editing purposes, you can group Actors in the Object Mixer into individual or multiple collections.
 
 All color actors that are eligible for color-grading listed in the Object Mixer belong to a default collection called **All**. This collection category doesn’t appear until a custom one is created, and it cannot be edited or removed.
 
@@ -225,9 +233,9 @@ Actors are not exclusive to a single collection and can be added from any number
 In the toolbar where all the Collections are listed, right-click on any collection to open its context menu. The options to **Delete**, **Duplicate**, or **Rename** the collection appear.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/53cde47f-8364-4cfb-b403-fbd3e167b17a/cg-collectionactions.png)
-
-
-The **All** collection is the only one that cannot be deleted, duplicated, or renamed. Right-clicking it does not show any options.
+> [!NOTE]
+>
+> The **All** collection is the only one that cannot be deleted, duplicated, or renamed. Right-clicking it does not show any options.
 
 ### Reordering Color Grading Collections
 
@@ -237,11 +245,13 @@ You can reorder any listed collection by left-clicking on it and dragging it to 
 
 ## nDisplay with Color Grading
 
-There are additional color grading capabilities for [nDisplay](https://dev.epicgames.com/documentation/unreal-engine/rendering-to-multiple-displays-with-ndisplay-in-unreal-engine?application_version=5.8) content when used with the Color Grading panel.
+There are additional color grading capabilities for [nDisplay](rendering-to-multiple-displays-with-ndisplay-in-unreal-engine.md) content when used with the Color Grading panel.
 
-These options only become available when the **nDisplay** plugin is enabled for the project. You can enable it in the **Plugins** browser. Open it from the editor main menu under **Edit > Plugins**.
-
-Alternatively, if you want to see a project already set up using nDisplay and ICVFX with the Color Grading panel, you can create an **InCameraVFX** template project from the project browser under the **Film / Video & Live Events** tab.
+> [!NOTE]
+>
+> These options only become available when the **nDisplay** plugin is enabled for the project. You can enable it in the **Plugins** browser. Open it from the editor main menu under **Edit > Plugins**.
+>
+> Alternatively, if you want to see a project already set up using nDisplay and ICVFX with the Color Grading panel, you can create an **InCameraVFX** template project from the project browser under the **Film / Video & Live Events** tab.
 
 ### Per-Viewport and Per-Node Color Grading
 
@@ -287,7 +297,7 @@ The properties panel on the right-side of the color grading panel now includes a
 
 ### In-Camera VFX Editor
 
-Since color grading is an integral part of the stage workflow for [In-Camera VFX](https://dev.epicgames.com/documentation/unreal-engine/incamera-vfx-in-unreal-engine?application_version=5.8) (ICVFX) virtual production, the color grading panel is present in the ICVFX Editor as a drawer that can be summoned and dismissed using the hotkey **CTRL + Spacebar** or by clicking the **Color Grading** tab at the bottom of the editor.
+Since color grading is an integral part of the stage workflow for [In-Camera VFX](incamera-vfx-in-unreal-engine.md) (ICVFX) virtual production, the color grading panel is present in the ICVFX Editor as a drawer that can be summoned and dismissed using the hotkey **CTRL + Spacebar** or by clicking the **Color Grading** tab at the bottom of the editor.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b9265956-0c83-443a-814a-3f54fa944377/cg-embeddedpanel.gif)
 

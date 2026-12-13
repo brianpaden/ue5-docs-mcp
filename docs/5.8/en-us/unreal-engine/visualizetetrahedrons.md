@@ -1,6 +1,6 @@
 # VisualizeTetrahedrons
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/VisualizeTetrahedrons
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/visualizetetrahedrons
 
 > Application Version: 5.8
 

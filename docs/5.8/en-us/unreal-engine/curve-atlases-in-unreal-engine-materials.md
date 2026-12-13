@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+Curve Atlases store a combination of Curve assets that enables you to access Curve Linear Color data through your Materials.
+
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/957c2bef-d4d4-4dd7-9ad6-cb3f091412ad/materialgradientcurvesbanner.png "MaterialGradientCurvesBanner.png")
 
-Curve Atlases store a combination of [Curve](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8) assets which enable you to access Curve Linear Color data through your Materials. The Curve Atlas stores any number of Curves in a texture that can be used with [Materials](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-materials?application_version=5.8). When creating [Material Instances](https://dev.epicgames.com/documentation/unreal-engine/instanced-materials-in-unreal-engine?application_version=5.8) and changing [Material Instance Dynamics](https://dev.epicgames.com/documentation/unreal-engine/instanced-materials-in-unreal-engine?application_version=5.8#materialinstancedynamic) (MIDs) through Blueprint, you are able to set a curve as an override, enabling you to quickly iterate and change RGBA curve values without changing your base Material.
+Curve Atlases store a combination of [Curve](animation-curve-editor-in-unreal-engine.md) assets which enable you to access Curve Linear Color data through your Materials. The Curve Atlas stores any number of Curves in a texture that can be used with [Materials](unreal-engine-materials.md). When creating [Material Instances](instanced-materials-in-unreal-engine.md) and changing [Material Instance Dynamics](instanced-materials-in-unreal-engine.md#materialinstancedynamic) (MIDs) through Blueprint, you are able to set a curve as an override, enabling you to quickly iterate and change RGBA curve values without changing your base Material.
 
 ## Curve Linear Color Asset
 
@@ -30,13 +32,17 @@ A new Curve Linear Color asset is added to the Content Browser displaying a prev
 
 When you open the Curve in its Asset Editor, you'll be able to set the individual RGBA curves, adjust color values for the Curve, and preview the Curve Gradient Result.
 
+![Curve Asset Editor interface](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a5ad5e82-4ba7-4f13-a12b-d432d960618f/curve-editor-interface.png)
+
 Click image for full size.
 
 1. The **Curve Gradient Result** shows you the resulting gradient.
 2. The **Curve Graph** is where you add, adjust, and subtract any keys for the individual RGBA curves.
 3. The **Color** panel is where you adjust color values that affect all keys.
 
-To add a key to an individual curve, click the curve with the **Middle Mouse Button**. A key is inserted at the mouse pointer. If you **right-click** in the empty graph and choose **Add Key** from the context menu, you can add a key on all curves at the point on the x-axis where you clicked.
+> [!NOTE]
+>
+> To add a key to an individual curve, click the curve with the **Middle Mouse Button**. A key is inserted at the mouse pointer. If you **right-click** in the empty graph and choose **Add Key** from the context menu, you can add a key on all curves at the point on the x-axis where you clicked.
 
 ## Curve Atlas Asset
 
@@ -53,17 +59,21 @@ You can create a new Curve Atlas by right-clicking in the **Content Browser** an
 
 When you open the Curve Atlas in its Asset Editor, you can set the number of curves it can store, assign your curves, and adjust color values for all assigned curves. This is similar to the functionality of the Texture Editor.
 
+![Curve Atlas Asset Editor Interface](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8e525418-7a30-4c86-8eaf-66b7c235de12/curve-atlas-interface.png)
+
 Click image for full size.
 
 1. The main viewport displays the **Curve Atlas** lookup table, which displays all assigned **Gradient Curves** for the **Texture Size** that is applied.
 2. The **Curves** panel is where you sets the **Texture Size** for the number of **Gradient Curves** you need. The default is 256. The **Gradient Curves** subcategory is where you can add Gradient Curve assets to your asset.
 3. The **Adjustments** panel makes texture adjustments to all **Gradient Curves** assigned to the Curve Atlas.
 
-For maximum texture efficiency, it's best to use a **power of 2** value (such as 32, 64, 128). You can uncheck **Square Resolution** and change the **Texture Height** to eliminate vertical white space.
+> [!NOTE]
+>
+> For maximum texture efficiency, it's best to use a **power of 2** value (such as 32, 64, 128). You can uncheck **Square Resolution** and change the **Texture Height** to eliminate vertical white space.
 
-
-
-The **Texture Size** used can have an impact on the fidelity of your gradients, so it's best not to use a small atlas size for a complex curve. However, you can save texture size by using a small atlas for a set of simple curves.
+> [!WARNING]
+>
+> The **Texture Size** used can have an impact on the fidelity of your gradients, so it's best not to use a small atlas size for a complex curve. However, you can save texture size by using a small atlas for a set of simple curves.
 
 To add a new Gradient Curve to the Curve Atlas, click the **Plus** (**+**) icon to add array elements. You can use the **Trash Can** icon to remove all elements from from the array.
 
@@ -84,9 +94,9 @@ After creating your Curves and applying them to a Curve Atlas, you can create a 
 To sample one of the curves in the atlas, create a new Material and in the graph, right-click and add a **Curve Atlas Row Parameter** node.
 
 ![Curve Atlas Row Parameter](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9bbab36f-0194-4835-8c90-867fca3cb83a/curve-atlas-row-parameter.png)
-
-
-This node is similar to a Scalar Parameter in that it enables you to work with [Material Instance Dynamics](https://dev.epicgames.com/documentation/unreal-engine/instanced-materials-in-unreal-engine?application_version=5.8#materialinstancedynamic) (MIDs). These can then be used through Blueprint for the V-axis of the atlas UVs, but the node will do the sampling for you and return a Vector 3, along with R, G, B, and A, masks.
+> [!NOTE]
+>
+> This node is similar to a Scalar Parameter in that it enables you to work with [Material Instance Dynamics](instanced-materials-in-unreal-engine.md#materialinstancedynamic) (MIDs). These can then be used through Blueprint for the V-axis of the atlas UVs, but the node will do the sampling for you and return a Vector 3, along with R, G, B, and A, masks.
 
 Select the Curve Atlas Row Parameter expression to display its **Details Panel** properties. Here you can assign the **Atlas** and select a **Curve** from that atlas to use with this Material by default.
 
@@ -95,6 +105,8 @@ Select the Curve Atlas Row Parameter expression to display its **Details Panel**
 The Curve Atlas bakes down when it is compiled, which means there is currently no runtime support for changing what is in the atlas or the curve data that is stored in the atlas at runtime. However, you can store a large amount of data in a single Curve Atlas, and use Blueprint to override the curve being sampled from a Material Instance.
 
 As an example, here is a "Rock" Material that samples one of the curves assigned to a Curve Atlas.
+
+![Curve Atlas Rock Example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/06410fbf-7c06-49fe-942a-c80fc7fe82cf/curve-atlas-rock-example.png)
 
 Click image for full size.
 
@@ -109,5 +121,7 @@ The examples here show a Material Instance applied and the Curve that is being r
 ### Accessing Curve Atlases through Blueprint
 
 In Blueprint, you can set the Scalar Parameter value on a Dynamic Material Instance using the **Get Curve Position** node. Get Curve Position takes the Curve Atlas as an input, passes the scalar value to the **Set Scalar Parameter Value**, and returns a Boolean indicating whether the curve was found in the atlas.
+
+![Curve Atlas Blueprint example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/43e67225-9dbf-4bb4-83ef-b823391ed52c/blueprint-example.png)
 
 Click image for full size.

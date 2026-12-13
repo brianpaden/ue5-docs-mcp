@@ -36,7 +36,7 @@ Arrays of each variable type can also be created. Each type is color coded for e
 ## Variables in the My Blueprint Tab
 
 The **My Blueprint** tab allows custom variables to be added to the Blueprint and lists any existing
-variables, including component instance variables added in the [Components List](https://dev.epicgames.com/documentation/unreal-engine/components-window-in-unreal-engine?application_version=5.8)
+variables, including component instance variables added in the [Components List](components-window-in-unreal-engine.md)
 or variables created by promoting a value to a variable in the graph.
 
 ![My BLueprint Pane](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d891edb3-17af-428d-b3ce-53ed05ffc12d/myblueprintpane.png)
@@ -101,7 +101,9 @@ And spawn the Blueprint again and try to access that variable, we cannot.
 
 If you want the value of your variable to be affected by **Sequencer**, select **Expose to Cinematics**.
 
-To learn more about the sequencer, see [Real-Time Compositing with Sequencer](https://dev.epicgames.com/documentation/unreal-engine/real-time-compositing-with-sequencer-in-unreal-engine?application_version=5.8).
+> [!NOTE]
+>
+> To learn more about the sequencer, see [Real-Time Compositing with Sequencer](real-time-compositing-with-sequencer-in-unreal-engine.md).
 
 ## Promoting to Variable
 
@@ -138,7 +140,9 @@ Variable values can be set either as a part of the Blueprint node network or as 
 
    Above, we highlight our Color variable in which we can set its default color.
 
-If you do not see your variable listed in the defaults, make sure to click **Compile**.
+> [!NOTE]
+>
+> If you do not see your variable listed in the defaults, make sure to click **Compile**.
 
 ### Renaming Variables
 
@@ -172,7 +176,7 @@ You can set all the properties for a variable in the **Details** panel. Some var
 | **Transient** | Not serialize and be zero-filled at load. |
 | **SaveGame** | Be serialized for saved games. |
 | **Advanced Display** | Be hidden in Class Defaults windows by default. |
-| **Multi line** | Be capable of displaying multiple lines. To add a new line while editing the variable, press Shift+Enter.  This option applies only to **String** and **Text** variables. |
+| **Multi line** | Be capable of displaying multiple lines. To add a new line while editing the variable, press Shift+Enter.  [!NOTE]  This option applies only to **String** and **Text** variables. |
 | **Deprecated**  **Deprecation Message** | Be deprecated. Any nodes that reference the variable will produce a compiler warning indicating that it should be removed or replaced.  (Optional) You can specify a message to include with the warning. For example: `X is no longer supported. Please use Y instead.` |
 
 ### Getting and Setting Variable Values

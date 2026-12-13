@@ -1,6 +1,6 @@
 # AverageCurves
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/AverageCurves
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/averagecurves
 
 > Application Version: 5.8
 

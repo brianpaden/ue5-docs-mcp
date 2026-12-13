@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A guide to the process of creating and using Material Functions.
+
 ## Creating Material Functions
 
 Use the following steps to create a new Material Function:

@@ -1,6 +1,6 @@
 # Sampler To Image
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SamplerToImage
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/samplertoimage
 
 > Application Version: 5.8
 

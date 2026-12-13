@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+The Game Framework Component Manager is a Game Instance Subsystem in the Modular Gameplay plugin that provides functionality designed to be used with Game Feature Plugins.
+
 The **Game Framework Component Manager** is a **Game Instance Subsystem** in the **Modular Gameplay plugin** that provides functionality designed to be used with **Game Feature Plugins**.
 The functions implemented in this subsystem can be used by **Game Feature Actions** to support extensibility. Game Feature Actions are used by general gameplay code to coordinate communication between different gameplay objects. The manager implements two basic systems, **Extension Handlers**, and **Initialization States**.
 
@@ -15,14 +17,14 @@ The Extension Handler system allows the modification of game objects when game f
 
 To correctly register as a Receiver, an Actor should call the `AddGameFrameworkComponentReceiver` function from the `PreInitializeComponents` method, and the `RemoveGameFrameworkComponentReceiver` function from the `EndPlay` method. This ensures that it registers as a receiver as part of normal component initialization and unregisters when the Actor is removed or disabled.
 
-Receivers can call the `SendGameFrameworkComponentExtensionEvent` function to send an arbitrary event. Unlike the [Initialization State System](https://dev.epicgames.com/documentation/unreal-engine/game-framework-component-manager-in-unreal-engine?application_version=5.8#initializationstatesystem) described below, these extension events are not stateful and will only modify handlers that are currently active.
+Receivers can call the `SendGameFrameworkComponentExtensionEvent` function to send an arbitrary event. Unlike the [Initialization State System](game-framework-component-manager-in-unreal-engine.md#initializationstatesystem) described below, these extension events are not stateful and will only modify handlers that are currently active.
 To correctly register an Extension Handler, classes like `GameFeatureAction_AddComponents` can either call `AddExtensionHandler` to register a manual delegate, or call `AddComponentRequest` to call a wrapper function which will automatically add the desired component.
 
 In both cases, the handles returned by the add functions need to be stored like an array because the delegates only stay registered as long as there are live shared pointer references to the returned handle struct.
 
 ## Lyra Example
 
-For an example of how to use this system, you can look at the implementation in the [Lyra Sample Game](https://dev.epicgames.com/documentation/unreal-engine/lyra-sample-game-in-unreal-engine?application_version=5.8). The `ALyraCharacter` class is used for all characters in the game and inherits from the `AModularCharacter` class that handles registering as a receiver. Additionally, you can observe the **LyraHUD** Actor which calls this function manually to enable UI extensions.
+For an example of how to use this system, you can look at the implementation in the [Lyra Sample Game](lyra-sample-game-in-unreal-engine.md). The `ALyraCharacter` class is used for all characters in the game and inherits from the `AModularCharacter` class that handles registering as a receiver. Additionally, you can observe the **LyraHUD** Actor which calls this function manually to enable UI extensions.
 Game feature plugins in Lyra like `ShooterCore` use the engine-defined `UGameFeatureAction_AddComponents` action to add components to spawned Actors. Lyra uses some game-specific actions like `UGameFeatureAction_AddInputBinding` to handle some game-specific cases.
 
 For the game-specific `UGameFeatureAction_AddInputBinding` action, the `HandlePawnExtension` function is registered as a manual extension handler and responds to several different extension events. Events like `NAME_ExtensionRemoved` and `NAME_ExtensionAdded` are called when the extension handler is first added or removed for all relevant Actors. It responds to a game-specific `NAME_BindInputsNow` event that is emitted by the **LyraHeroComponent**, when it is time for binding feature-specific input events.
@@ -40,7 +42,7 @@ The subsystem keeps track of the **Init State** and Implementer object (often a 
 
 ## Init States
 
-**Init States** are implemented as [Gameplay Tags](https://dev.epicgames.com/documentation/404) and must be registered with the subsystem by calling `RegisterInitState` during GameInstance initialization. These states are registered in order and shared by all Actors in a game. For instance, a game could support a simple 2 state system with `InitState.Spawning` and `InitState.Ready` or a more complex system like the [Lyra example](https://dev.epicgames.com/documentation/unreal-engine/game-framework-component-manager-in-unreal-engine?application_version=5.8#lyraexample) below.
+**Init States** are implemented as [Gameplay Tags](https://dev.epicgames.com/documentation/404) and must be registered with the subsystem by calling `RegisterInitState` during GameInstance initialization. These states are registered in order and shared by all Actors in a game. For instance, a game could support a simple 2 state system with `InitState.Spawning` and `InitState.Ready` or a more complex system like the [Lyra example](game-framework-component-manager-in-unreal-engine.md#lyraexample) below.
 
 ## Reporting and Querying States
 
@@ -73,7 +75,7 @@ For ease of use, `BindOnActorInitStateChanged` and `OnActorInitStateChanged` can
 
 ## Lyra Example
 
-For an example of how to use this system, look at the implementation in the 5.1 or later version of [Lyra Sample Game](https://dev.epicgames.com/documentation/unreal-engine/lyra-sample-game-in-unreal-engine?application_version=5.8). The 5.0 release of Lyra predates the Initialization State system and has multiple race conditions this system was designed to help address. Here are the states used by the Lyra sample, as registered in `ULyraGameInstance::Init`
+For an example of how to use this system, look at the implementation in the 5.1 or later version of [Lyra Sample Game](lyra-sample-game-in-unreal-engine.md). The 5.0 release of Lyra predates the Initialization State system and has multiple race conditions this system was designed to help address. Here are the states used by the Lyra sample, as registered in `ULyraGameInstance::Init`
 
 | Init State | Description |
 | --- | --- |
@@ -87,7 +89,7 @@ The initialization of both components depends on replicated data from multiple s
 
 The full initialization state machine is needed for these two components because they also depend on data replicated by other Actors like `LyraPlayerState` that can be slow to download. The list below displays the overall timeline of initialization for a Lyra character:
 
-1. When a Character is initially spawned on the Client and Server, it attaches and registers all components, including the two init state components and others like the [LyraAbilitySystemComponent](https://dev.epicgames.com/documentation/unreal-engine/abilities-in-lyra-in-unreal-engine?application_version=5.8).
+1. When a Character is initially spawned on the Client and Server, it attaches and registers all components, including the two init state components and others like the [LyraAbilitySystemComponent](abilities-in-lyra-in-unreal-engine.md).
 2. When `BeginPlay` is called on the Character, it tries to call `BeginPlay` on all components. On the server this happens right away, but on the client it will not call `BeginPlay` until all the replicated properties have sent their initial data. This happens at different times for each component depending on how much data they need to replicate.
 3. When `BeginPlay` is called on either the Hero Component or Lyra Pawn Component, those components call `BindOnActorInitStateChanged` to listen for init state changes and then call `CheckDefaultInitialization` to attempt to follow the 4 state initialization chain. At this point both components will reach `InitState.Spawned` and will try to continue initializing.
 4. When the Hero Component tries to transition to `InitState.DataAvailable`, it checks to see if the player state and input component are ready. If that data isn't available, the state machine stalls until something calls `CheckDefaultInitialization`. If the required data is available, it transitions to `DataAvailable` but cannot transition to `DataInitialized` yet.

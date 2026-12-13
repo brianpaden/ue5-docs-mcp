@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Quick start guide of the StateTree Debugger in Unreal Engine.
+
 ## Introduction
 
 The **StateTree Debugger** monitors and records StateTree runtime behavior to help developers understand and diagnose potential problems in their StateTrees.
@@ -12,13 +14,13 @@ The system was built with two main goals in mind - to provide a visual represent
 
 The system offers live debugging for Editor Sessions (e.g. Play in Editor) and Remote Sessions (e.g. Standalone, Client, Server). In addition, users can perform deferred analysis by saving and loading recorded trace files.
 
-The StateTree Debugger uses Unreal Engine’s **TraceServices**, such as [Unreal Insights](https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.8), to produce and analyze traced events. The system is built on top of the Trace Analyzer and Trace Providers, and it gathers the relevant events of one or multiple instances associated with a given StateTree asset.
+The StateTree Debugger uses Unreal Engine’s **TraceServices**, such as [Unreal Insights](unreal-insights-in-unreal-engine.md), to produce and analyze traced events. The system is built on top of the Trace Analyzer and Trace Providers, and it gathers the relevant events of one or multiple instances associated with a given StateTree asset.
 
 This approach enables the system to debug multiple Editor, Client, and Dedicated Server processes at the same time from a single process.
 
 ## Pre-requisites
 
-This guide will use the StateTree created in the [StateTree Quickstart Guide](https://dev.epicgames.com/documentation/unreal-engine/statetree-quick-start-guide?application_version=5.8) to demonstrate the StateTree Debugger. Please complete the Quickstart to follow along with the examples in this document.
+This guide will use the StateTree created in the [StateTree Quickstart Guide](statetree-quick-start-guide.md) to demonstrate the StateTree Debugger. Please complete the Quickstart to follow along with the examples in this document.
 
 Once you complete the Quickstart guide, press **Play** to verify the behavior.
 

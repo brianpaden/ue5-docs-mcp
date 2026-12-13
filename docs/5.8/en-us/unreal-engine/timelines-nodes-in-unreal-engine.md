@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Nodes that are used to handle specific functionality of Blueprint Timelines.
+
 ## Get Play Rate
 
 The **Get Play Rate** node returns the current playback rate of the input Timeline. The number is returned as a float value.

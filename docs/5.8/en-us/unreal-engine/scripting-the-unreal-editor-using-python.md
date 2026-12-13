@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Describes how to use Python in the Unreal Editor to script content production tasks.
+
 This page describes how to get started using Python in the Unreal Editor.
 
 ## Why Python?
@@ -23,29 +25,13 @@ You can use Python in the Unreal Editor to do things like:
 
 Python support in the Unreal Editor is provided by the **Python Editor Script Plugin**. You'll need to enable this plugin for your current Project before you can run Python scripts in the Editor.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Currently, you must enable the plugin separately for each Project.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Currently, you must enable the plugin separately for each Project.
 
 To enable the plugin:
 
 1. Open your Project, and choose **Edit > Plugins** from the main menu.
-2. In the **Plugins** window, go to the **Scripting** section. Find the **Python Editor Script Plugin** in the right-hand panel, and check its **Enabled** box. ![Enable the Python Editor Script Plugin](https://dev.epicgames.com/community/api/documentation/image/c2f7627d-bb5c-4f01-ba92-547de2f9cf92) You'll also want to enable the **Editor Scripting Utilities** plugin, which offers simplified APIs for many common Editor tasks. For details, see [Scripting and Automating the Editor](https://dev.epicgames.com/documentation/unreal-engine/scripting-and-automating-the-unreal-editor?application_version=5.8).
+2. In the **Plugins** window, go to the **Scripting** section. Find the **Python Editor Script Plugin** in the right-hand panel, and check its **Enabled** box. ![Enable the Python Editor Script Plugin](https://dev.epicgames.com/community/api/documentation/image/b8d1a433-ffc8-49c9-bdc8-55131afd2f03) You'll also want to enable the **Editor Scripting Utilities** plugin, which offers simplified APIs for many common Editor tasks. For details, see [Scripting and Automating the Editor](scripting-and-automating-the-unreal-editor.md).
 3. Restart the Editor.
 
 ### Python 3.11.8
@@ -54,53 +40,22 @@ The Python Editor Script Plugin contains an embedded version of Python 3.11.8.
 
 This means that you don't have to install Python separately on your computer.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Unreal uses Python 3.11.8 by default because it is an important part of the current <a href=\"https://www.vfxplatform.com/\">VFX Reference Platform</a>.\nTo use a different version of Python, you can set the <code>UE_PYTHON_DIR</code> environment variable in your operating system to point to the installation you want to embed, then <a data-document-id=\"3228638\" href=\"https://dev.epicgames.com/documentation/unreal-engine/building-unreal-engine-from-source?application_version=5.8\">rebuild the Unreal Engine from source</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Unreal Engine uses Python 3.11.8 by default because it is an important part of the current [VFX Reference Platform](https://www.vfxplatform.com/).
+> To use a different version of Python, you can set the `UE_PYTHON_DIR` environment variable in your operating system to point to the installation you want to embed, then [rebuild the Unreal Engine from source](building-unreal-engine-from-source.md).
 
 ## Ways to Run Python Code in Unreal Editor
 
 There are several different ways that you can run Python scripts in the Unreal Editor, each designed for a slightly different usage scenario. You can choose whichever fits your needs.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Unlike Blueprints, the Python environment is only available <strong>in the Unreal Editor</strong>, not when your Project is running in the Unreal Engine in any mode, including Play In Editor, Standalone Game, cooked executable, etc. That means that you can use Python freely for scripting and automating the Editor or building asset production pipelines, but you cannot currently use it as a gameplay scripting language.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Unlike Blueprints, the Python environment is only available **in the Unreal Editor**, not when your Project is running in the Unreal Engine in any mode, including Play In Editor, Standalone Game, cooked executable, etc. That means that you can use Python freely for scripting and automating the Editor or building asset production pipelines, but you cannot currently use it as a gameplay scripting language.
 
 ### The Python Console in the Output Log
 
-You can switch the Unreal Editor's console input bar to accept Python code instead of Unreal console commands.
+You can switch the Unreal Editor's console input bar to accept Python code instead of console commands.
 
-![The Python console](https://dev.epicgames.com/community/api/documentation/image/7551cfc7-55e7-4658-8514-08e4a710dfd0)
+![The Python console](https://dev.epicgames.com/community/api/documentation/image/18c4d18b-f649-4270-9e57-8d3cdfdd1e21)
 
 You can do this in the **Output Log** panel, as shown above, or when you bring up the console input bar by pressing the `~` key.
 
@@ -110,24 +65,8 @@ When the console is in Python mode:
 - You can run multiple lines of code at a time by using **Shift+Enter** to separate each line, or by pasting in a multi-line block that you copy from a text editor.
 - You can execute Python script files by simply typing the file name into the console. If your Python script requires additional command-line arguments, include them after the name of your script.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Output from the built-in Python <code>print</code> function is also redirected to the <strong>Output Log</strong> panel.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Output from the built-in Python `print` function is also redirected to the **Output Log** panel.
 
 ### The py Console Command
 
@@ -135,40 +74,12 @@ With the console in Cmd mode, you can use the `py` command to run the rest of th
 
 For example, this command runs the specified script file:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "py &quot;C:\\MyScripts\\my_script.py&quot;",
-  "lines_of_code": 1,
-  "id": 233759,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzM3NTksInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0Mzo1NCswMDowMCJ9--7c9bff438a3d8dccd46ae6060dce5f9f28655a8de9ec22b2c9f9e6350dd27611",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+py "C:\MyScripts\my_script.py"
 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "We don't recommend running this command in the value of the <code>ExecCmd</code> command-line parameter when you start the Editor. This can cause your script to run before the Editor environment is ready — for example, before the startup Level is fully loaded. See the sections below for better options.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> We don't recommend running this command in the value of the `ExecCmd` command-line parameter when you start the Editor. This can cause your script to run before the Editor environment is ready — for example, before the startup Level is fully loaded. See the sections below for better options.
 
 ### The File Menu
 
@@ -177,7 +88,7 @@ The **File** menu in the main window of the Unreal Editor offers new options tha
 - Use **Execute Python Script** if you want to browse to a new script file on your computer that you haven't run before.
 - Use the **Recent Python scripts** list to re-run any script that you ran previously. The file is read from disk again, so you changed the script in the meantime, your new version is run.
 
-![Execute Python from the File menu](https://dev.epicgames.com/community/api/documentation/image/ae03cf3b-181e-48af-b582-36d76d3084c3)
+![Execute Python from the File menu](https://dev.epicgames.com/community/api/documentation/image/3abec983-c6c0-478e-950e-5709d07ff841)
 
 ### The Command Line
 
@@ -190,40 +101,12 @@ In this approach, the full Unreal Editor launches, opens your specified Project,
 
 Add the `ExecutePythonScript` argument to the command line, and set its value to the path and filename of the Python script you want to run. For example:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "&gt; UnrealEditor-Cmd.exe &quot;C:\\projects\\MyProject.uproject&quot; -ExecutePythonScript=&quot;c:\\my_script.py&quot;",
-  "lines_of_code": 1,
-  "id": 233760,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzM3NjAsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0Mzo1NCswMDowMCJ9--5e1b56aa140b4770e8e42f6b9dd61488691463b1522afa95ef2303e5e3eb24e6",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+> UnrealEditor-Cmd.exe "C:\projects\MyProject.uproject" -ExecutePythonScript="c:\my_script.py"
 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The approach above requires that you enable the Editor Scripting Utilities plugin for your Project. You must have already enabled the Python Scripting Plugin in the Unreal Engine Project that you specify on the command line.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The approach above requires that you enable the Editor Scripting Utilities plugin for your Project. You must have already enabled the Python Scripting Plugin in the Unreal Engine Project that you specify on the command line.
 
 **Option 2: Commandlet**
 This approach is very fast to execute, and can even run your scripts in headless mode without opening the Editor UI.
@@ -235,76 +118,24 @@ Add the following arguments to the command line for `UnrealEditor-Cmd.exe`: `-ru
 
 For example:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "&gt; UnrealEditor-Cmd.exe &quot;C:\\projects\\MyProject.uproject&quot; -run=pythonscript -script=&quot;c:\\\\my_script.py&quot;",
-  "lines_of_code": 1,
-  "id": 233761,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzM3NjEsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0Mzo1NCswMDowMCJ9--53fd749bd05953add6680f01d280638d539aa4c7cad40b50f9ae1bb5ae09cd16",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+> UnrealEditor-Cmd.exe "C:\projects\MyProject.uproject" -run=pythonscript -script="c:\\my_script.py"
 ```
 
 or:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "&gt; UnrealEditor-Cmd.exe &quot;C:\\projects\\MyProject.uproject&quot; -run=pythonscript -script=&quot;a=5 \\nb=10 \\nc=a+b \\nf=open(&#39;D:\\myfile.txt&#39;,&#39;w+&#39;) \\nf.write(str(c)) \\nf.close()&quot;",
-  "lines_of_code": 1,
-  "id": 233762,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzM3NjIsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0Mzo1NCswMDowMCJ9--3736382e4c074bf6daaf656e0013afa50ee3b8cea19453508e802414c0e0a0ca",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+> UnrealEditor-Cmd.exe "C:\projects\MyProject.uproject" -run=pythonscript -script="a=5 \nb=10 \nc=a+b \nf=open('D:\myfile.txt','w+') \nf.write(str(c)) \nf.close()"
 ```
 
 This commandlet does not automatically load levels, so when writing your script, add the following line as the first thing it does:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).load_level(&quot;/Game/maps/UVlayoutTest.UVlayoutTest&quot;)",
-  "lines_of_code": 1,
-  "id": 233763,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzM3NjMsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0Mzo1NCswMDowMCJ9--c7191c05f762aa3b3a73a95423297209d0f2d5076cabc0e784e1ee39fab8a514",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).load_level("/Game/maps/UVlayoutTest.UVlayoutTest")
 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You must have already enabled the Python Scripting Plugin in the Unreal Engine Project that you specify on the command line.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You must have already enabled the Python Scripting Plugin in the Unreal Engine Project that you specify on the command line.
 
 ### The init\_unreal.py File
 
@@ -318,7 +149,7 @@ In your Project Settings, you can specify any number of Python scripts that you 
 
 Select **Edit > Project Settings...**. Under the **Plugins** list, select **Python**. Then, add your scripts to the **Startup scripts** setting:
 
-![Python startup scripts](https://dev.epicgames.com/community/api/documentation/image/644e7dae-1069-4a1d-aeb1-0c2d73009799)
+![Python startup scripts](https://dev.epicgames.com/community/api/documentation/image/56bc43b8-12b1-4dac-93bf-0353a7ae54af)
 
 Restart the Unreal Editor when done. The next time the Editor loads your Project, it should run your new startup scripts.
 
@@ -326,28 +157,12 @@ Restart the Unreal Editor when done. The next time the Editor loads your Project
 
 The Python Script Plugin exposes new nodes to Blueprint Visual Scripting that you can use to run Python code snippets or files during the evaluation of a Blueprint graph.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Python execution nodes are only available in Editor-only Blueprint classes, such as Editor Utility Widgets and Editor Utility Blueprints. Refer to <a data-document-id=\"3234522\" href=\"https://dev.epicgames.com/documentation/unreal-engine/scripting-the-unreal-editor-using-blueprints?application_version=5.8\">Scripting the Editor using Blueprints</a>. You can't use this method in any Blueprint classes that are available at runtime, such as a class that you derive directly from <strong>Actor</strong>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Python execution nodes are only available in Editor-only Blueprint classes, such as Editor Utility Widgets and Editor Utility Blueprints. Refer to [Scripting the Editor using Blueprints](scripting-the-unreal-editor-using-blueprints.md). You can't use this method in any Blueprint classes that are available at runtime, such as a class that you derive directly from **Actor**.
 
 You can find the following nodes in the **Python > Execution** section of the Blueprint palette.\
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/ae1499df-36a8-4faf-b5fc-10d961594a48)
+![Image](https://dev.epicgames.com/community/api/documentation/image/d3753164-67ec-41a7-b42d-1fede56d2fd2)
 
 The **Execute Python Script** node executes the literal Python code that you pass in to or type in the **Python Command** input. It is the recommended way to call Python from Blueprints, and supersedes creating a new `BlueprintFunctionLibrary(BPFL)` type in Python.
 
@@ -356,11 +171,11 @@ The **Execute Python Script** node executes the literal Python code that you pas
 - **Execute Python Script** can contain multiple lines of Python code, and you can enter new lines by pressing **Shift + Enter**.
 - The **Return Value** output is true if the Python code was executed successfully, or false otherwise. If it is false, you can find the errors in the Output Log. This node cannot run files. It can only execute lines of Python code.
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/9e28ea01-c4e7-4ee3-8281-96da75ec78cc)
+![Image](https://dev.epicgames.com/community/api/documentation/image/235d945c-cc70-4099-9021-8651073acc9f)
 
 The **Execute Python Command** node executes the literal Python code or file that you pass in to or type in the **Python Script** input. The node determines from your input whether it’s literal code or a filename. The **Return Value** output is true if the Python code or file was executed successfully, or false otherwise. If it is false, you can find the errors in the Output Log.
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/eb487c55-eb9c-4693-8fc1-446727c9da2b)
+![Image](https://dev.epicgames.com/community/api/documentation/image/67fcaf81-d4b8-42d4-93c9-7fc506543abb)
 
 The **Execute Python Command (Advanced)** node executes the literal Python code or file that you pass in to or type in the Python Script input. This node is similar to Execute Python Command, but offers some additional inputs and outputs that can be useful in some scenarios.
 
@@ -381,7 +196,7 @@ The Unreal Editor automatically adds several paths to this `sys.path` list:
 
 You can also add your own paths to this list using any of the following approaches:
 
-- In your Project Settings. Select **Edit > Project Settings...**. Under the **Plugins** list, select **Python**. Then, add the paths to the **Additional Paths** setting. Restart the Unreal Editor when done. ![Additional Python paths](https://dev.epicgames.com/community/api/documentation/image/92db9d36-3299-44e3-8e81-cbf0fe331a78)
+- In your Project Settings. Select **Edit > Project Settings...**. Under the **Plugins** list, select **Python**. Then, add the paths to the **Additional Paths** setting. Restart the Unreal Editor when done. ![Additional Python paths](https://dev.epicgames.com/community/api/documentation/image/33231a38-e594-4cb5-9326-4054b5c7b77e)
 - Add the paths to the value of the `UE_PYTHONPATH` (or `PYTHONPATH` if you disabled the Editor isolated interpreter environment option) environment variable in your operating system, then restart the Unreal Editor.
 - Add the paths directly to the `sys.path` list within a Python script, or in the Python console.
 
@@ -391,7 +206,7 @@ By default, Unreal Engine's embedded Python interpreter runs in isolated mode. Y
 
 For more information, refer to see the [Python command line -I option documentation](https://docs.python.org/3/using/cmdline.html)
 
-![Isolate Interpreter Environment](https://dev.epicgames.com/community/api/documentation/image/8cfed46d-ce49-470d-96c1-671d77ae7255)
+![Isolate Interpreter Environment](https://dev.epicgames.com/community/api/documentation/image/5d10cb36-949f-4752-8b1f-6f88882e1adb)
 
 The **UE\_PYTHONPATH** environment variable is always parsed by the engine and its content is added to `sys.path`, regardless of the isolation mode options you select. *UE\_PYTHONPATH* serves the same purpose as the *PYTHONPATH* variable, but it should never be modified by any third-party software.
 
@@ -399,30 +214,18 @@ The **UE\_PYTHONPATH** environment variable is always parsed by the engine and i
 
 The Python Editor Script Plugin exposes a wide range of classes and functions that you can use to interact with the Unreal Editor, the Assets in your Project, and the content in your Levels. This API is all contained in the `unreal` module. To access it, import this module at the beginning of any Python script you run in the Editor's Python environment:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "python",
-  "title": "",
-  "code_preview": "import unreal",
-  "lines_of_code": 1,
-  "id": 233764,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzM3NjQsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0Mzo1NCswMDowMCJ9--e3733a26ee7746a58f4bb4140622e62844fa9c198b937ade06af180cadcfe2e5",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```python
+import unreal
 ```
 
 The `unreal` module exposes nearly everything that is exposed from C++ to Blueprints in your Editor environment. It's not pre-generated; it automatically reflects whatever is available in Blueprints in your Editor. As you enable new plugins in the Unreal Editor, anything those plugins expose to Blueprints also becomes available in Python as well. The same goes for any C++ code that you write in your Project and expose to Blueprints.
 
 The Python API makes every effort to expose native Unreal APIs in a way that is as friendly as possible to Python developers. For example:
 
-- Simple data types are transparently converted back and forth between Python and native types whenever necessary. When you pass in a Python list, set or dict, it is automatically converted to an Unreal array, set, or map. When you retrieve a list, set, or dict returned by an API function, you are actually getting an instance of an Unreal class, but its API is fully consistent with the base Python list, set, or dict type.
+- Simple data types are transparently converted back and forth between Python and native types whenever necessary. When you pass in a Python list, set or dict, it is automatically converted to an array, set, or map. When you retrieve a list, set, or dict returned by an API function, you are actually getting an instance of an Unreal Engine class, but its API is fully consistent with the base Python list, set, or dict type.
 - Python classes maintain the same inheritance hierarchy as the native types they represent. That means, for example, that you can use the built-in Python functions `isinstance()` and `type()` to test whether an object derives from or matches a given class.
-- The API tries to strike a good balance between the naming conventions used in Unreal for C++ and Blueprints on one hand, and Python naming conventions on the other hand. Classes and objects in the Python API have the same names as they do in Blueprints. This is typically the same as their native types, omitting the prefix (e.g. `U` or `T`). Function and property names are automatically exposed as lower-case `snake_case`. So, for example, you typically call functions like `unreal.StaticMeshActor.get_actor_transform()`. Enumeration value names are automatically exposed as upper-case `SNAKE_CASE`.
-- All exposed functions can accept either ordered parameters, or named parameters in any order. For example, the following two function calls are exactly equivalent:
+- The API tries to strike a good balance between the naming conventions used in Unreal Engine for C++ and Blueprints on one hand, and Python naming conventions on the other hand. Classes and objects in the Python API have the same names as they do in Blueprints. This is typically the same as their native types, omitting the prefix (e.g. `U` or `T`). Function and property names are automatically exposed as lower-case `snake_case`. So, for example, you typically call functions like `unreal.StaticMeshActor.get_actor_transform()`. Enumeration value names are automatically exposed as upper-case `SNAKE_CASE`.
+- All exposed functions can accept either ordered parameters, or named parameters in any order. For example, the following two function calls are exactly equivalent: ```python unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem).join_static_mesh_actors(list_of_actors, my_options) unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem).join_static_mesh_actors(join_options=my_options, actors_to_join=list_of_actors) ```
 
 ### API Reference
 
@@ -430,24 +233,8 @@ For details on all of the classes and functions exposed by the Unreal Python API
 
 [Unreal Editor Python API Reference](https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The API Reference is not an exhaustive list of everything that may be exposed to Python by plugins. If you've installed additional plugins that aren't included in the API Reference, and you need to see the way their scripting features are exposed to Python, you can generate your own local version of the API Reference that contains docs for the plugins you need. For instructions, see the readme file under <em>Engine\\Plugins\\Experimental\\PythonScriptPlugin\\SphinxDocs</em> in your Unreal Engine installation folder.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The API Reference is not an exhaustive list of everything that may be exposed to Python by plugins. If you've installed additional plugins that aren't included in the API Reference, and you need to see the way their scripting features are exposed to Python, you can generate your own local version of the API Reference that contains docs for the plugins you need. For instructions, see the readme file under *Engine\Plugins\Experimental\PythonScriptPlugin\SphinxDocs* in your Unreal Engine installation folder.
 
 ## Best Practices for Using the Python API
 
@@ -475,46 +262,38 @@ In the API Reference for each class, you'll find a list of **Editor Properties**
 
 For example, Media Player objects have a **Play on Open** setting:
 
-![Details](https://dev.epicgames.com/community/api/documentation/image/836dbad3-6773-40d3-86db-ff71cf5adc05)
+![Details](https://dev.epicgames.com/community/api/documentation/image/a8baffdf-31b8-4c8c-a0a6-eca753aab53a)
 
 This is exposed in the `unreal.MediaPlayer` class in the `play_on_open` class member:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "python",
-  "title": "",
-  "code_preview": "import unreal\n\t\tobj = unreal.MediaPlayer()\n\t\t# Modifying a property directly can have different results\n\t\t# than changing settings in the Editor UI.\n\t\t# Generally you&#39;ll want to avoid setting these values directly, like this:\n\t\tobj.play_on_open = True\n\t\t# This way of accessing the property will have exactly the same\n\t\t# result as changing the setting in the Editor UI:\n\t\tobj.set_editor_property(&quot;play_on_open&quot;, True)\n\t\t# Both ways of reading the value are equivalent.\n",
-  "lines_of_code": 13,
-  "id": 233766,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzM3NjYsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0Mzo1NCswMDowMCJ9--507e21f5efb69ea4cc089aef09c6fc329cd1b8bd69004cc4d8027a2c3cad9239",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```python
+import unreal
+		obj = unreal.MediaPlayer()
+		# Modifying a property directly can have different results
+		# than changing settings in the Editor UI.
+		# Generally you'll want to avoid setting these values directly, like this:
+		obj.play_on_open = True
+		# This way of accessing the property will have exactly the same
+		# result as changing the setting in the Editor UI:
+		obj.set_editor_property("play_on_open", True)
+		# Both ways of reading the value are equivalent.
 ```
+
+<!-- truncated: 10 of 13 lines --> — see [source](scripting-the-unreal-editor-using-python.md)
 
 ### Use Unreal Types Whenever Possible
 
-Whenever you need utilities that are available in the Unreal Python API, like classes for math operations or manipulating 3D coordinates, we recommend using the Unreal utilities rather than using your own implementations. The Unreal versions are optimized for best performance in the Engine environment.
+Whenever you need utilities that are available in the Unreal Python API, like classes for math operations or manipulating 3D coordinates, we recommend using the Unreal Engine utilities rather than using your own implementations. The Unreal Engine versions are optimized for best performance in the Engine environment.
 
 For example, when you need to manipulate coordinates in 3D space, use the `unreal.Vector` class:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "python",
-  "title": "",
-  "code_preview": "import unreal\n    v1 = unreal.Vector()\n    v1.x = 10\n    v2 = unreal.Vector(10, 20, 30)\n    v3 = (v1 + v2) * 2\n    print(v3)",
-  "lines_of_code": 6,
-  "id": 233767,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzM3NjcsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0Mzo1NCswMDowMCJ9--57b15ce516424b2ba320ccd5e6566874539d0a9875c1493e90fbea5cd7d7add2",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```python
+import unreal
+    v1 = unreal.Vector()
+    v1.x = 10
+    v2 = unreal.Vector(10, 20, 30)
+    v3 = (v1 + v2) * 2
+    print(v3)
 ```
 
 ### Logging and Feedback
@@ -527,7 +306,7 @@ The `unreal` object exposes functions that you can use in your code to send log,
 
 Your messages appear in the **Output Log** panel, along with the messages sent by other subsystems:
 
-![Python log messages](https://dev.epicgames.com/community/api/documentation/image/6c9a7040-4bff-4205-a6ff-ae5c8bd2bdd9)
+![Python log messages](https://dev.epicgames.com/community/api/documentation/image/1ecc9995-d17a-4cff-b98f-9cb862ff66f8)
 
 ### Supporting Undo and Redo
 
@@ -537,25 +316,17 @@ Each *transaction* that you define can contain any number of Python operations. 
 
 To define a transaction, use the `unreal.ScopedEditorTransaction` scope. For example, if you run this code:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "python",
-  "title": "",
-  "code_preview": "import unreal\n\tobj = unreal.MediaPlayer()\n\twith unreal.ScopedEditorTransaction(&quot;My Transaction Test&quot;) as trans:\n\t\tobj.set_editor_property(&quot;play_on_open&quot;, False)\n\t\tobj.set_editor_property(&quot;vertical_field_of_view&quot;, 80)",
-  "lines_of_code": 5,
-  "id": 233768,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzM3NjgsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0Mzo1NCswMDowMCJ9--557c6da04290ade57fe5941f563d344d8b6884212011cbab37039bb26cbc1105",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```python
+import unreal
+	obj = unreal.MediaPlayer()
+	with unreal.ScopedEditorTransaction("My Transaction Test") as trans:
+		obj.set_editor_property("play_on_open", False)
+		obj.set_editor_property("vertical_field_of_view", 80)
 ```
 
 Your Editor's **Undo History** panel now lists that transaction by name:
 
-![Undo History](https://dev.epicgames.com/community/api/documentation/image/8e8af1f4-f960-40a0-be2e-28549cbd43d2)
+![Undo History](https://dev.epicgames.com/community/api/documentation/image/133d484c-e3ec-4c94-9347-382e596fdced)
 
 As a general rule, your scoped transactions can contain any operations that are also undoable in the Editor UI. However, not every Editor operation is undoable. For example, you can't undo importing a model in the Editor UI, so trying to import a model inside an `unreal.ScopedEditorTransaction` will not work as you may be expecting.
 
@@ -565,20 +336,19 @@ If your scripts need to work on many Assets or Actors in the same operation, the
 
 For example:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "python",
-  "title": "",
-  "code_preview": "import unreal\n    total_frames = 100\n    text_label = &quot;Working!&quot;\n    with unreal.ScopedSlowTask(total_frames, text_label) as slow_task:\n        slow_task.make_dialog(True)               # Makes the dialog visible, if it isn&#39;t already\n        for i in range(total_frames):\n            if slow_task.should_cancel():         # True if the user has pressed Cancel in the UI\n                break\n            slow_task.enter_progress_frame(1)     # Advance progress by one frame.\n                                                # You can also update the dialog text in this call, if you want.\n",
-  "lines_of_code": 11,
-  "id": 233769,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzM3NjksInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0Mzo1NCswMDowMCJ9--63643046c50eb849fa07aeda809d380f6a286e95790e3a64a781ea219f9f86c8",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```python
+import unreal
+    total_frames = 100
+    text_label = "Working!"
+    with unreal.ScopedSlowTask(total_frames, text_label) as slow_task:
+        slow_task.make_dialog(True)               # Makes the dialog visible, if it isn't already
+        for i in range(total_frames):
+            if slow_task.should_cancel():         # True if the user has pressed Cancel in the UI
+                break
+            slow_task.enter_progress_frame(1)     # Advance progress by one frame.
+                                                # You can also update the dialog text in this call, if you want.
 ```
 
-![Progress bar for a Scoped Slow Task](https://dev.epicgames.com/community/api/documentation/image/b4f6ae1e-24de-4eaa-a7d5-7a7e645a13d4)
+<!-- truncated: 10 of 11 lines --> — see [source](scripting-the-unreal-editor-using-python.md)
+
+![Progress bar for a Scoped Slow Task](https://dev.epicgames.com/community/api/documentation/image/a5763700-6e66-444f-9414-dc6238458b3e)

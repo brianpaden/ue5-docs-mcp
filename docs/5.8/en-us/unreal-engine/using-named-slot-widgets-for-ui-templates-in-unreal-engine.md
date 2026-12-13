@@ -4,9 +4,13 @@
 
 > Application Version: 5.8
 
+Create easily templated widgets using Named Slots.
+
 When creating a complex user interface, you might need to re-use heavily templated widgets. As an example, you could display a character's status alongside different sets of information depending on which UI or HUD it is used in. One version could need a large character portrait, another version could need a name-only bar for a more compact display, and another may need to show additional information about the character's statistics.
 
 **Named Slot Widgets** are specialized for acting as placeholders in templated UI like the above example. When you add a Named Slot to a widget's hierarchy, it appears in the hierarchy of any child classes of that widget. This makes it possible to easily create multiple versions of a widget with different sub-widgets injected into them.
+
+![Two different widgets derived from the same template using Named Slots](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/55fa200d-534d-4e88-bdcb-c6c122ac44ee/example1.png)
 
 Example of using Named Slots to create multiple derivatives of the same UMG widget.
 
@@ -51,9 +55,11 @@ First, create a simple dialog box widget using two Named Slots. One will hold in
 
    * **Size:** Fill
    * **Vertical Alignment**: Fill Vertically
-   * **Horizontal Alignment**: Fill Horizontally.
+   * **Horizontal Alignment**: Fill Horizontally.![The settings for both Named Slots](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/dd2531b3-6fdd-40f8-9107-faf1dc8e5216/settings_slot_interaction.png)
 
 If you followed the instructions above, your widget should look like this:
+
+![The completed UI_Dialogbox_Template widget and its hierarchy](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b837d2f9-d812-4f3c-9059-19b2979a72ea/ui_dialogbox_template_complete.png)
 
 The UI\_DialogBox\_Template widget as handled in the instructions above. Two Named Slots occupy a vertical box inside a border.
 
@@ -77,17 +83,22 @@ As an example, this type of prompt would be used if the user changed their scree
    * **Vertical Alignment:** Top
    * **Image Size:** 64 x 64
 
-
-
-     The images shown use an icon created for this tutorial as an example. This is not included with the engine, and it is not required to follow along with the essential information in this tutorial, but you can make your own and apply it to `Content_Image`.
+     ![The settings for the Content_Image widget](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a3eddf96-0783-4853-889d-b0538bfe1de6/content_image_settings.png)
+     > [!NOTE]
+     >
+     > The images shown use an icon created for this tutorial as an example. This is not included with the engine, and it is not required to follow along with the essential information in this tutorial, but you can make your own and apply it to `Content_Image`.
 5. Add a **Text** widget named `Content_Text` to `Slot_Content`'s Horizontal Box. Give it the following settings:
    * **Size:** Fill
    * **Horizontal Alignment:** Fill Horizontally
    * **Vertical Alignment:** Fill Vertically
    * **Font > Size:** 18
+
+     ![The settings for the Content_Text widget](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/754d240c-d723-4db3-bcdb-31c76cbdd304/content_text_settings.png)
 6. Set the **Text** field of `Content_Text` to say "Do you want to keep these changes?"
 7. Put a **Spacer** between `Content_Image` and `Content_Text` and give it a width of **10**.
 8. Compile and save your widget. It should appear as follows:
+
+   ![The completed UI_DialogBox_Warning widget](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f65d5fb3-9504-4af7-807e-e8d05536adaf/ui_dialogbox_example_1.png)
 
    The UI\_DialogBox\_Warning with a warning icon and text. Note that the original vertical box from the template is hidden, but the named slots are all visible.
 
@@ -120,12 +131,16 @@ The prompt's buttons consist of two buttons with text labels added to them. The 
      + **Height Override:** 50
 
    This will center both boxes in the middle of the prompt.
+
+   ![The settings for both buttons' size boxes](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f18c36c7-42ce-42e4-85c9-a52f147f23e9/sizebox_settings.png)
 6. Add a **Button Widget** to both Size Boxes. Name the left button **ConfirmButton** and the right button **CancelButton**.
 7. Add a **Text Widget** to both buttons. Give both of them the following settings:
    * **Font Size:** 16
    * **Color:** Black ( 0.0, 0.0, 0.0 )
 8. Set the text for ConfirmButton to say "**Confirm**" and set the text for CancelButton to say "**Cancel**."
 9. Compile and save your widget. It should appear as follows:
+
+   ![The completed UI_BinaryPromptButtons widget and its hierarchy](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/65e58977-80b0-4c2a-8ee3-2d3164e9ed86/binarybuttons_complete.png)
 
 #### 3b. Add the Binary Prompt Buttons Using Pre Construct
 
@@ -137,8 +152,12 @@ The prompt's buttons consist of two buttons with text labels added to them. The 
 6. Create a **Get** node for `Slot_Interaction`. Drag off its pin and create an **Add Child** node.
 7. Connect **PromptButtonWidget** to the **Add Child** node.
 
+   ![Completed Blueprint code using Pre Construct to add a child to a Named Slot](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/87cb160f-65bc-40b8-b309-b0407158c1eb/preconstruct.png)
+
    The full Blueprint code used in the instructions above.
 8. Compile and save your Widget Blueprint, then switch back to the **Designer** tab.
+
+   ![The completed UI_DialogBox_Warning widget](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b92973a0-9faf-41f7-9ee3-4a1f71922559/dialogbox_warning_complete.png)
 
    The completed UI\_DialogBox\_Warning widget.
 
@@ -152,12 +171,20 @@ The **Expose on Instance Only** setting is `false` by default. When you set it t
 
 As an example, in the `UI_DialogBox_Template` widget detailed above, if you set `Slot_Interaction`'s Expose on Instance Only property to `true`, you can still access the Named Slot in the base Widget Blueprint normally. However, in derived classes such as `UI_DialogBox_Warning`, `Slot_Interaction` will not appear in the Hierarchy in the Designer tab.
 
+![The Hierarchy for UI_DialogBox_Warning with Expose on Instance Only](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f12ebb7c-da23-486c-81ae-0cf04904cc34/dialogbox_warning_instanceonly.png)
+
 However, you can still access Slot\_Interaction through code. This can be useful if you want to enforce a specific function, event, or callback for populating the Named Slot.
 
-If you set Expose on Instance Only to True on a Named Slot widget that is already being used in derived classes, the widgets you added will remain where you put them, but the Named Slot will not be visible in the hierarchy.
+> [!NOTE]
+>
+> If you set Expose on Instance Only to True on a Named Slot widget that is already being used in derived classes, the widgets you added will remain where you put them, but the Named Slot will not be visible in the hierarchy.
 
 ## On Your Own
 
 To explore more of the utility of Named Slots, try creating your own widget derived from `UI_DialogBox_Template`. The following screenshot shows an example of a prompt with a message and a single "Continue" button. This provides a way to tell the user that an operation – such as saving their game – is complete.
 
+![Example of an alternate implementation](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/92263929-d283-4c0c-b483-418b5614ba9a/savecompletewidget.png)
+
 Alternatively, you can intentionally leave slots open for child classes to fill later. For example, instead of constructing the warning prompt all at once, you could construct a binary prompt with the Cancel and Confirm buttons in `Slot_Interaction`, but leave the `Slot_Content` slot open. You could then create derivatives that fill `Slot_Content` with different message layouts.
+
+![Example of multiple levels of inheritance using named slots](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/54f4c9ca-cb92-42b1-aa48-5b4be90e9acb/inheritance.png)

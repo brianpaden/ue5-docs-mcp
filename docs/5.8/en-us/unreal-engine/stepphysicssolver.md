@@ -1,6 +1,6 @@
 # Step Physics Solver
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/StepPhysicsSolver
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/stepphysicssolver
 
 > Application Version: 5.8
 

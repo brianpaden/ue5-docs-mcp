@@ -1,6 +1,6 @@
 # Position Constraint
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/PositionConstraint
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/positionconstraint
 
 > Application Version: 5.8
 

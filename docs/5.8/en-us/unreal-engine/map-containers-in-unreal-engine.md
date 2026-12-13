@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-After [TArray](https://dev.epicgames.com/documentation/unreal-engine/array-containers-in-unreal-engine?application_version=5.8), the most commonly used container in **Unreal Engine** is [TMap](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/TMap?application_version=5.5). **TMap** is similar to [TSet](https://dev.epicgames.com/documentation/unreal-engine/set-containers-in-unreal-engine?application_version=5.8) in that its structure is based on hashing keys. However, unlike [TSet](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/TSet?application_version=5.5), TMap stores data as key-value pairs (`TPair<KeyType, ValueType>`), using keys only for storage and retrieval.
+TMaps are defined by two types, a key type and a value type, which are stored as associated pairs in the map.
+
+After [TArray](array-containers-in-unreal-engine.md), the most commonly used container in **Unreal Engine** is [TMap](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/TMap?application_version=5.5). **TMap** is similar to [TSet](set-containers-in-unreal-engine.md) in that its structure is based on hashing keys. However, unlike [TSet](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/TSet?application_version=5.5), TMap stores data as key-value pairs (`TPair<KeyType, ValueType>`), using keys only for storage and retrieval.
 
 ## Types of Maps in Unreal Engine
 
@@ -22,24 +24,8 @@ There are two types of map in Unreal Engine:
 - TMap is a value type, and supports the usual copy, assignment, and destructor operations, as well as strong ownership of its elements, which are destroyed when the map is destroyed. The key and value must also be value types.
 - TMap is a hashing container, which means that the key type must support the [GetTypeHash](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/GenericPlatform/GetTypeHash?application_version=5.5) function and provide an `operator==` for comparing keys for equality
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "TMap and TMultimap (like many Unreal Engine containers) assume that the element type is trivially relocatable, meaning that elements can safely be moved from one location in memory to another by directly copying raw bytes.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> TMap and TMultimap (like many Unreal Engine containers) assume that the element type is trivially relocatable, meaning that elements can safely be moved from one location in memory to another by directly copying raw bytes.
 
 ### Overview of TMultiMap
 
@@ -47,7 +33,7 @@ There are two types of map in Unreal Engine:
 - When adding a new key-value pair to a TMap with a key that matches an existing pair, the new pair will replace the old one.
 - In a TMultiMap, the container stores both the new pair and the old.
 
-TMap can take an optional allocator to control the memory allocation behavior. However, unlike TArray, these are set allocators rather than the standard Unreal allocators like [FHeapAllocator](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/FHeapAllocator?application_version=5.5) and [TInlineAllocator](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/TraceLog/TInlineAllocator?application_version=5.5). **Set Allocators**, ([TSetAllocator](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/TSetAllocator?application_version=5.5)), define how many hash buckets the map should use and which standard UE allocators should be used for hash and element storage.
+TMap can take an optional allocator to control the memory allocation behavior. However, unlike TArray, these are set allocators rather than the standard Unreal Engine allocators like [FHeapAllocator](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/FHeapAllocator?application_version=5.5) and [TInlineAllocator](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/TraceLog/TInlineAllocator?application_version=5.5). **Set Allocators**, ([TSetAllocator](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/TSetAllocator?application_version=5.5)), define how many hash buckets the map should use and which standard UE allocators should be used for hash and element storage.
 
 The final TMap template parameter is `KeyFuncs`, which tells the map how to retrieve the key from the element type, how to compare two keys for equality, and how to hash the key. These have defaults that return a reference to the key, then use `operator==` for equality, and call the non-member [GetTypeHash](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/GenericPlatform/GetTypeHash?application_version=5.5) function for hashing. If your key type supports these functions, you can use it as a map key without supplying a custom `KeyFuncs`.
 
@@ -59,20 +45,8 @@ The base data structure of a map is a sparse array, which is an array that effic
 
 The following code creates a **TMap**:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "TMap&lt;int32, FString&gt; FruitMap;",
-  "lines_of_code": 1,
-  "id": 139581,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMzk1ODEsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMzo1OCswMDowMCJ9--a00b90e5de44276de1c77fbd2aa30e12d207af627157e11ed515212f96d11756",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+TMap<int32, FString> FruitMap;
 ```
 
 `FruitMap` is now an empty TMap of strings that are identified by integer keys. We have specified neither an allocator nor a `KeyFuncs`, so the map performs standard heap allocation and compares the key of type `int32` using `operator==` and hashes the key using [GetTypeHash](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/GenericPlatform/GetTypeHash?application_version=5.5). No memory has been allocated at this point.
@@ -81,97 +55,58 @@ The following code creates a **TMap**:
 
 The standard way to populate a map is to call [Add](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/TMapBase/Add?application_version=5.5) with a key and a value:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "FruitMap.Add(5, TEXT(&quot;Banana&quot;));\nFruitMap.Add(2, TEXT(&quot;Grapefruit&quot;));\nFruitMap.Add(7, TEXT(&quot;Pineapple&quot;));\n// FruitMap == [\n// \t{ Key: 5, Value: &quot;Banana&quot;     },\n// \t{ Key: 2, Value: &quot;Grapefruit&quot; },\n// \t{ Key: 7, Value: &quot;Pineapple&quot;  }\n// ]",
-  "lines_of_code": 8,
-  "id": 139582,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMzk1ODIsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMzo1OCswMDowMCJ9--3354414e79276acf659cddddebbc86177bd75de6d81bb03d778f67616971a04d",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+FruitMap.Add(5, TEXT("Banana"));
+FruitMap.Add(2, TEXT("Grapefruit"));
+FruitMap.Add(7, TEXT("Pineapple"));
+// FruitMap == [
+// 	{ Key: 5, Value: "Banana"     },
+// 	{ Key: 2, Value: "Grapefruit" },
+// 	{ Key: 7, Value: "Pineapple"  }
+// ]
 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "While the elements are listed here in the order of insertion, there is no guarantee of their actual order in memory. For a new map, they are likely to be in order of insertion, but as more insertions and removals happen, it becomes increasingly unlikely that new elements will appear at the end.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> While the elements are listed here in the order of insertion, there is no guarantee of their actual order in memory. For a new map, they are likely to be in order of insertion, but as more insertions and removals happen, it becomes increasingly unlikely that new elements will appear at the end.
 
 This is not a `TMultiMap`; therefore, the keys are guaranteed to be unique. The following is the result of attempting to add a duplicate key:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "FruitMap.Add(2, TEXT(&quot;Pear&quot;));\n// FruitMap == [\n// \t{ Key: 5, Value: &quot;Banana&quot;    },\n// \t{ Key: 2, Value: &quot;Pear&quot;      },\n// \t{ Key: 7, Value: &quot;Pineapple&quot; }\n// ]",
-  "lines_of_code": 6,
-  "id": 139583,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMzk1ODMsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMzo1OCswMDowMCJ9--47fba2c92353f43e2da11aa6626ebec81e83cfdd54d6524da1308c3ec65d478f",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+FruitMap.Add(2, TEXT("Pear"));
+// FruitMap == [
+// 	{ Key: 5, Value: "Banana"    },
+// 	{ Key: 2, Value: "Pear"      },
+// 	{ Key: 7, Value: "Pineapple" }
+// ]
 ```
 
 The map still contains three elements, but the previous Grapefruit value with a key of 2 has been replaced with Pear.
 
 The [Add](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/TMapBase/Add?application_version=5.5) function can accept a key without a value. When this overloaded `Add` is called, the value will be default-constructed:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "FruitMap.Add(4);\n// FruitMap == [\n// \t{ Key: 5, Value: &quot;Banana&quot;    },\n// \t{ Key: 2, Value: &quot;Pear&quot;      },\n// \t{ Key: 7, Value: &quot;Pineapple&quot; },\n// \t{ Key: 4, Value: &quot;&quot;          }\n// ]",
-  "lines_of_code": 7,
-  "id": 139584,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMzk1ODQsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMzo1OCswMDowMCJ9--1c3a3f5439492c6efb42e378763e02e728639bfb31255a08d5d1b53158d117ca",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+FruitMap.Add(4);
+// FruitMap == [
+// 	{ Key: 5, Value: "Banana"    },
+// 	{ Key: 2, Value: "Pear"      },
+// 	{ Key: 7, Value: "Pineapple" },
+// 	{ Key: 4, Value: ""          }
+// ]
 ```
 
 ### Emplace
 
 Like TArray, we can use [Emplace](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/TMapBase/Emplace?application_version=5.5) instead of `Add` to avoid the creation of temporaries when inserting into the map:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "FruitMap.Emplace(3, TEXT(&quot;Orange&quot;));\n// FruitMap == [\n// \t{ Key: 5, Value: &quot;Banana&quot;    },\n// \t{ Key: 2, Value: &quot;Pear&quot;      },\n// \t{ Key: 7, Value: &quot;Pineapple&quot; },\n// \t{ Key: 4, Value: &quot;&quot;          },\n// \t{ Key: 3, Value: &quot;Orange&quot;    }\n// ]",
-  "lines_of_code": 8,
-  "id": 139585,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMzk1ODUsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMzo1OCswMDowMCJ9--d5649059e09c93c8037ee7f135c85ef088def589f87c8cab906c09b6648d29c4",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+FruitMap.Emplace(3, TEXT("Orange"));
+// FruitMap == [
+// 	{ Key: 5, Value: "Banana"    },
+// 	{ Key: 2, Value: "Pear"      },
+// 	{ Key: 7, Value: "Pineapple" },
+// 	{ Key: 4, Value: ""          },
+// 	{ Key: 3, Value: "Orange"    }
+// ]
 ```
 
 Here, the key and value are passed directly to their respective type constructors. While this isn't meaningful for the `int32` key, it does avoid the creation of a temporary `FString` for the value. Unlike TArray, it's only possible to emplace elements into a map with single-argument constructors.
@@ -180,61 +115,48 @@ Here, the key and value are passed directly to their respective type constructor
 
 You can merge two maps with the [Append](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/TMap/Append?application_version=5.5) function, which moves all elements from the argument map into the calling object map:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "TMap&lt;int32, FString&gt; FruitMap2;\nFruitMap2.Emplace(4, TEXT(&quot;Kiwi&quot;));\nFruitMap2.Emplace(9, TEXT(&quot;Melon&quot;));\nFruitMap2.Emplace(5, TEXT(&quot;Mango&quot;));\nFruitMap.Append(FruitMap2);\n// FruitMap == [\n// \t{ Key: 5, Value: &quot;Mango&quot;     },\n// \t{ Key: 2, Value: &quot;Pear&quot;      },\n// \t{ Key: 7, Value: &quot;Pineapple&quot; },\n// \t{ Key: 4, Value: &quot;Kiwi&quot;      },\n",
-  "lines_of_code": 14,
-  "id": 139586,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMzk1ODYsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMzo1OCswMDowMCJ9--7314b602652e1bbf1caaf26b150aa6ad12673b379a001c39846fd4d89080d661",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+TMap<int32, FString> FruitMap2;
+FruitMap2.Emplace(4, TEXT("Kiwi"));
+FruitMap2.Emplace(9, TEXT("Melon"));
+FruitMap2.Emplace(5, TEXT("Mango"));
+FruitMap.Append(FruitMap2);
+// FruitMap == [
+// 	{ Key: 5, Value: "Mango"     },
+// 	{ Key: 2, Value: "Pear"      },
+// 	{ Key: 7, Value: "Pineapple" },
+// 	{ Key: 4, Value: "Kiwi"      },
 ```
+
+<!-- truncated: 10 of 14 lines --> — see [source](map-containers-in-unreal-engine.md)
 
 In the above example, the resulting map is equivalent to using `Add` or `Emplace` to add each element of `FruitMap2` individually, emptying `FruitMap2` when the process is complete. This means that any element from `FruitMap2` that shares its key with an element already in `FruitMap` replaces that element.
 
-If you mark the TMap with the [UPROPERTY](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-uproperties?application_version=5.8) macro and one of the "editable" keywords (`EditAnywhere`, `EditDefaultsOnly`, or `EditInstanceOnly`), you can [add and edit elements in the Editor](https://dev.epicgames.com/documentation/unreal-engine/level-editor-details-panel-in-unreal-engine?application_version=5.8).
+If you mark the TMap with the [UPROPERTY](unreal-engine-uproperties.md) macro and one of the "editable" keywords (`EditAnywhere`, `EditDefaultsOnly`, or `EditInstanceOnly`), you can [add and edit elements in the Editor](level-editor-details-panel-in-unreal-engine.md).
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "UPROPERTY(EditAnywhere, Category = MapsAndSets)\nTMap&lt;int32, FString&gt; FruitMap;",
-  "lines_of_code": 2,
-  "id": 139587,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMzk1ODcsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMzo1OCswMDowMCJ9--c029df697ca19b5b854c0e27e25653153c7ee59322e016902a86017f387a56e2",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+UPROPERTY(EditAnywhere, Category = MapsAndSets)
+TMap<int32, FString> FruitMap;
 ```
 
 ## Iterate
 
 Iteration over TMaps is similar to TArrays. You can use the C++ ranged-for feature, remembering that the element type is a TPair:
 
-```json
+```cpp
+for (auto& Elem : FruitMap)
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "for (auto&amp; Elem : FruitMap)\n{\n\tFPlatformMisc::LocalPrint(\n\t\t*FString::Printf(\n\t\t\tTEXT(&quot;(%d, \\&quot;%s\\&quot;)\\n&quot;),\n\t\t\tElem.Key,\n\t\t\t*Elem.Value\n\t\t)\n\t);\n}\n",
-  "lines_of_code": 18,
-  "id": 139588,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMzk1ODgsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMzo1OCswMDowMCJ9--1f67644ecc8884a365ccd986c71fdeb0d649d1fe14786125f80dccaf84abcf47",
-  "settings": {
-    "is_hidden": false
-  }
+	FPlatformMisc::LocalPrint(
+		*FString::Printf(
+			TEXT("(%d, \"%s\")\n"),
+			Elem.Key,
+			*Elem.Value
+		)
+	);
 }
 ```
+
+<!-- truncated: 10 of 18 lines --> — see [source](map-containers-in-unreal-engine.md)
 
 You can create iterators with the [CreateIterator](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/TMapBase/CreateIterator?application_version=5.5) and [CreateConstIterator](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/TMapBase/CreateConstIterator?application_version=5.5) functions.
 
@@ -245,19 +167,16 @@ You can create iterators with the [CreateIterator](https://dev.epicgames.com/doc
 
 In either case, you can use the `Key` and `Value` functions of these iterators to examine the elements. Printing the contents of our example `FruitMap` using iterators would look like this:
 
-```json
+```cpp
+for (auto It = FruitMap.CreateConstIterator(); It; ++It)
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "for (auto It = FruitMap.CreateConstIterator(); It; ++It)\n{\n\tFPlatformMisc::LocalPrint(\n\t\t*FString::Printf(\n\t\t\tTEXT(&quot;(%d, \\&quot;%s\\&quot;)\\n&quot;),\n\t\t\tIt.Key(),   // same as It-&gt;Key\n\t\t\t*It.Value() // same as *It-&gt;Value\n\t\t)\n\t);\n}",
-  "lines_of_code": 10,
-  "id": 139589,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMzk1ODksInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMzo1OCswMDowMCJ9--faaff88760fb5c2142bc6f0e5651ec625a39088b8b9caa0391271efe620cf3d2",
-  "settings": {
-    "is_hidden": false
-  }
+	FPlatformMisc::LocalPrint(
+		*FString::Printf(
+			TEXT("(%d, \"%s\")\n"),
+			It.Key(),   // same as It->Key
+			*It.Value() // same as *It->Value
+		)
+	);
 }
 ```
 
@@ -265,309 +184,167 @@ In either case, you can use the `Key` and `Value` functions of these iterators t
 
 If you know that your map contains a certain key, you can look up the corresponding value with `operator[]`, using the key as the index. Doing this with a non-const map returns a non-const reference, while a const map returns a const reference.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You should always check that the map contains the key before using <code>operator[]</code>. If the map does not contain the key, it will assert.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> You should always check that the map contains the key before using `operator[]`. If the map does not contain the key, it will assert.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "FString Val7 = FruitMap[7];\n// Val7 == &quot;Pineapple&quot;\nFString Val8 = FruitMap[8];\n// Assert!",
-  "lines_of_code": 4,
-  "id": 139590,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMzk1OTAsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMzo1OCswMDowMCJ9--b481d8f2cbe6db9738c9beeed5fd6d359950a29cff2c7aaed739b173dc619d28",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+FString Val7 = FruitMap[7];
+// Val7 == "Pineapple"
+FString Val8 = FruitMap[8];
+// Assert!
 ```
 
 ## Query
 
 To determine how many elements are currently in a TMap, call the [Num](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/TMapBase/Num?application_version=5.5) function:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "int32 Count = FruitMap.Num();\n// Count == 6",
-  "lines_of_code": 2,
-  "id": 139591,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMzk1OTEsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMzo1OCswMDowMCJ9--1ddd91875bacd970879dd64d365f34239d8d5bd4e7ba60c99009374806b05c9a",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+int32 Count = FruitMap.Num();
+// Count == 6
 ```
 
 To determine whether or not a map contains a specific key, call the `Contains` function:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "bool bHas7 = FruitMap.Contains(7);\nbool bHas8 = FruitMap.Contains(8);\n// bHas7 == true\n// bHas8 == false",
-  "lines_of_code": 4,
-  "id": 139592,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMzk1OTIsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMzo1OCswMDowMCJ9--3f54c05d0a2ab364664b96514360a5c35a2eb4edb6d6212cd36d46753ddf9603",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+bool bHas7 = FruitMap.Contains(7);
+bool bHas8 = FruitMap.Contains(8);
+// bHas7 == true
+// bHas8 == false
 ```
 
 If you are uncertain whether or not your map contains a key, you could check using the [Contains](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/TMapBase/Contains?application_version=5.5) function, and then use `operator[]`. However, this is suboptimal, since a successful retrieval involves two lookups on the same key.
 
 The [Find](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/TMapBase/Find?application_version=5.5) function combines these behaviors with a single lookup. `Find` returns a pointer to the value of the element if the map contains the key, or a null pointer if it does not. Calling `Find` on a const map returns a const pointer.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "FString* Ptr7 = FruitMap.Find(7);\nFString* Ptr8 = FruitMap.Find(8);\n// *Ptr7 == &quot;Pineapple&quot;\n//  Ptr8 == nullptr",
-  "lines_of_code": 4,
-  "id": 139593,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMzk1OTMsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMzo1OCswMDowMCJ9--385727356dee938f980e59aba52a9dcaca8ad774587993691053590b43c4a9e9",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+FString* Ptr7 = FruitMap.Find(7);
+FString* Ptr8 = FruitMap.Find(8);
+// *Ptr7 == "Pineapple"
+//  Ptr8 == nullptr
 ```
 
 Alternatively, to ensure that you receive a valid result from your query, you can use [FindOrAdd](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/TMapBase/FindOrAdd?application_version=5.5) or [FindRef](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/TMapBase/FindRef?application_version=5.5):
 
 | Function | Description |
 | --- | --- |
-| `FindOrAdd` | Return a reference to the value associated with the key you provide. If the key is not in the map, `FindOrAdd` returns a newly-created element, with your key and the default-constructed value, that it will add to the map. |
+| `FindOrAdd` | Return a reference to the value associated with the key you provide. If the key is not in the map, `FindOrAdd` returns a newly-created element, with your key and the default-constructed value, that it will add to the map. > [!NOTE] > `FindOrAdd` is only available for non-const maps. |
 | `FindRef` | Despite its name, returns a copy of the value associated with your key, or a default-constructed value if your key is not found in the map. `FindRef` does not create a new element, and thus is available for use with both const and non-const maps. |
 
 Because `FindOrAdd` and `FindRef` succeed even when the key isn't found in the map, you can safely call them without the usual safety procedures like checking `Contains` in advance, or null-checking the return value.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "FString&amp; Ref7 = FruitMap.FindOrAdd(7);\n// Ref7     == &quot;Pineapple&quot;\n// FruitMap == [\n// \t{ Key: 5, Value: &quot;Mango&quot;     },\n// \t{ Key: 2, Value: &quot;Pear&quot;      },\n// \t{ Key: 7, Value: &quot;Pineapple&quot; },\n// \t{ Key: 4, Value: &quot;Kiwi&quot;      },\n// \t{ Key: 3, Value: &quot;Orange&quot;    },\n// \t{ Key: 9, Value: &quot;Melon&quot;     }\n// ]\n",
-  "lines_of_code": 36,
-  "id": 139594,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMzk1OTQsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMzo1OCswMDowMCJ9--6bf187e569fb6a566627f9cbafffcd6d6bfc3c66b4438848633573e0e82af4c6",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+FString& Ref7 = FruitMap.FindOrAdd(7);
+// Ref7     == "Pineapple"
+// FruitMap == [
+// 	{ Key: 5, Value: "Mango"     },
+// 	{ Key: 2, Value: "Pear"      },
+// 	{ Key: 7, Value: "Pineapple" },
+// 	{ Key: 4, Value: "Kiwi"      },
+// 	{ Key: 3, Value: "Orange"    },
+// 	{ Key: 9, Value: "Melon"     }
+// ]
 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Because <code>FindOrAdd</code> can add new entries to the map, as it does when initializing <code>Ref8</code> in our example, previously-obtained pointers or references could become invalid. This is a result of the addition operation allocating memory and moving existing data if the map's backend storage needs to expand to contain the new element. In the example above, <code>Ref7</code> may be invalidated after <code>Ref8</code> after the call to <code>FindOrAdd(8)</code>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+<!-- truncated: 10 of 36 lines --> — see [source](map-containers-in-unreal-engine.md)
+
+> [!NOTE]
+> Because `FindOrAdd` can add new entries to the map, as it does when initializing `Ref8` in our example, previously-obtained pointers or references could become invalid. This is a result of the addition operation allocating memory and moving existing data if the map's backend storage needs to expand to contain the new element. In the example above, `Ref7` may be invalidated after `Ref8` after the call to `FindOrAdd(8)`.
 
 The [FindKey](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/TMapBase/FindKey?application_version=5.5) function performs a reverse lookup, meaning that a supplied value is matched to a key, and returns a pointer to the first key that's paired to the provided value. Searching for a value that isn't present in the map returns a null pointer.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "const int32* KeyMangoPtr   = FruitMap.FindKey(TEXT(&quot;Mango&quot;));\nconst int32* KeyKumquatPtr = FruitMap.FindKey(TEXT(&quot;Kumquat&quot;));\n// *KeyMangoPtr   == 5\n//  KeyKumquatPtr == nullptr",
-  "lines_of_code": 4,
-  "id": 139595,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMzk1OTUsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMzo1OCswMDowMCJ9--26af8d147a866923b1fcd4ce3bfe521f444878aa9afb704aad46a6ded9b27422",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+const int32* KeyMangoPtr   = FruitMap.FindKey(TEXT("Mango"));
+const int32* KeyKumquatPtr = FruitMap.FindKey(TEXT("Kumquat"));
+// *KeyMangoPtr   == 5
+//  KeyKumquatPtr == nullptr
 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Lookups by value are slower (linear time) than lookups by key. This is because the map is hashed by key, not by value. In addition, if a map has multiple keys with the same value, <code>FindKey</code> may return any of them.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Lookups by value are slower (linear time) than lookups by key. This is because the map is hashed by key, not by value. In addition, if a map has multiple keys with the same value, `FindKey` may return any of them.
 
 The [GenerateKeyArray](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/TMapBase/GenerateKeyArray?application_version=5.5) and [GenerateValueArray](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/TMapBase/GenerateValueArray?application_version=5.5) functions populate a [TArray](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/TraceLog/TArray?application_version=5.5) with a copy of all the keys and values respectively. In both cases, the array being passed is emptied before population, so the resulting number of elements will always equal the number of elements in the map.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "TArray&lt;int32&gt;   FruitKeys;\nTArray&lt;FString&gt; FruitValues;\nFruitKeys.Add(999);\nFruitKeys.Add(123);\nFruitMap.GenerateKeyArray  (FruitKeys);\nFruitMap.GenerateValueArray(FruitValues);\n// FruitKeys   == [ 5,2,7,4,3,9,8 ]\n// FruitValues == [ &quot;Mango&quot;,&quot;Pear&quot;,&quot;Pineapple&quot;,&quot;Kiwi&quot;,&quot;Orange&quot;,\n//                  &quot;Melon&quot;,&quot;&quot; ]",
-  "lines_of_code": 9,
-  "id": 139596,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMzk1OTYsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMzo1OCswMDowMCJ9--50bac113cb1b2024f755e4eb1542e663daeeb2662f7f976f9a79dcd308cd7021",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+TArray<int32>   FruitKeys;
+TArray<FString> FruitValues;
+FruitKeys.Add(999);
+FruitKeys.Add(123);
+FruitMap.GenerateKeyArray  (FruitKeys);
+FruitMap.GenerateValueArray(FruitValues);
+// FruitKeys   == [ 5,2,7,4,3,9,8 ]
+// FruitValues == [ "Mango","Pear","Pineapple","Kiwi","Orange",
+//                  "Melon","" ]
 ```
 
 ## Remove
 
 You can remove elements from a map using the [Remove](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/TMapBase/Remove?application_version=5.5) function and providing the key of the element to remove. The return value is the number of elements that were removed, and can be zero if the map didn't contain any elements matching the key.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "FruitMap.Remove(8);\n// FruitMap == [\n// \t{ Key: 5, Value: &quot;Mango&quot;     },\n// \t{ Key: 2, Value: &quot;Pear&quot;      },\n// \t{ Key: 7, Value: &quot;Pineapple&quot; },\n// \t{ Key: 4, Value: &quot;Kiwi&quot;      },\n// \t{ Key: 3, Value: &quot;Orange&quot;    },\n// \t{ Key: 9, Value: &quot;Melon&quot;     }\n// ]",
-  "lines_of_code": 9,
-  "id": 139597,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMzk1OTcsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMzo1OCswMDowMCJ9--a07d31b36724233353655650629c4c3979082fc9fead71f2eea2b1b22755d7af",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+FruitMap.Remove(8);
+// FruitMap == [
+// 	{ Key: 5, Value: "Mango"     },
+// 	{ Key: 2, Value: "Pear"      },
+// 	{ Key: 7, Value: "Pineapple" },
+// 	{ Key: 4, Value: "Kiwi"      },
+// 	{ Key: 3, Value: "Orange"    },
+// 	{ Key: 9, Value: "Melon"     }
+// ]
 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Removing elements can leave holes in the data structure, which you can see when visualizing the map in Visual Studio's watch window, but they have been omitted here for clarity.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Removing elements can leave holes in the data structure, which you can see when visualizing the map in Visual Studio's watch window, but they have been omitted here for clarity.
 
 The `FindAndRemoveChecked` function can be used to remove an element from the map and return its value. The "checked" part of the name indicates that the map calls check if the key does not exist.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "FString Removed7 = FruitMap.FindAndRemoveChecked(7);\n// Removed7 == &quot;Pineapple&quot;\n// FruitMap == [\n// \t{ Key: 5, Value: &quot;Mango&quot;  },\n// \t{ Key: 2, Value: &quot;Pear&quot;   },\n// \t{ Key: 4, Value: &quot;Kiwi&quot;   },\n// \t{ Key: 3, Value: &quot;Orange&quot; },\n// \t{ Key: 9, Value: &quot;Melon&quot;  }\n// ]\n\n",
-  "lines_of_code": 12,
-  "id": 139598,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMzk1OTgsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMzo1OCswMDowMCJ9--19112b90aade5923294e70f60856d45a2979143be194072d581bd648aff9ec6f",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+FString Removed7 = FruitMap.FindAndRemoveChecked(7);
+// Removed7 == "Pineapple"
+// FruitMap == [
+// 	{ Key: 5, Value: "Mango"  },
+// 	{ Key: 2, Value: "Pear"   },
+// 	{ Key: 4, Value: "Kiwi"   },
+// 	{ Key: 3, Value: "Orange" },
+// 	{ Key: 9, Value: "Melon"  }
+// ]
 ```
+
+<!-- truncated: 9 of 12 lines --> — see [source](map-containers-in-unreal-engine.md)
 
 The [RemoveAndCopyValue](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/TMap/RemoveAndCopyValue?application_version=5.5) function is similar to `Remove`, but copies the value of the removed element out to a reference parameter. If the key you specified is not present in the map, the output parameter will be unchanged and the function returns `false`.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "FString Removed;\nbool bFound2 = FruitMap.RemoveAndCopyValue(2, Removed);\n// bFound2  == true\n// Removed  == &quot;Pear&quot;\n// FruitMap == [\n// \t{ Key: 5, Value: &quot;Mango&quot;  },\n// \t{ Key: 4, Value: &quot;Kiwi&quot;   },\n// \t{ Key: 3, Value: &quot;Orange&quot; },\n// \t{ Key: 9, Value: &quot;Melon&quot;  }\n// ]\n",
-  "lines_of_code": 20,
-  "id": 139599,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMzk1OTksInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMzo1OCswMDowMCJ9--303562bc90e37da195dc00297a6fb9349dfbe86ef2cad6d75366424d4d50e7f0",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+FString Removed;
+bool bFound2 = FruitMap.RemoveAndCopyValue(2, Removed);
+// bFound2  == true
+// Removed  == "Pear"
+// FruitMap == [
+// 	{ Key: 5, Value: "Mango"  },
+// 	{ Key: 4, Value: "Kiwi"   },
+// 	{ Key: 3, Value: "Orange" },
+// 	{ Key: 9, Value: "Melon"  }
+// ]
 ```
+
+<!-- truncated: 10 of 20 lines --> — see [source](map-containers-in-unreal-engine.md)
 
 Finally, you can remove all elements from the map with the [Empty](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/TMapBase/Empty?application_version=5.5) or [Reset](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/TMapBase/Reset?application_version=5.5) functions.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "TMap&lt;int32, FString&gt; FruitMapCopy = FruitMap;\n// FruitMapCopy == [\n// \t{ Key: 5, Value: &quot;Mango&quot;  },\n// \t{ Key: 4, Value: &quot;Kiwi&quot;   },\n// \t{ Key: 3, Value: &quot;Orange&quot; },\n// \t{ Key: 9, Value: &quot;Melon&quot;  }\n// ]\n\nFruitMapCopy.Empty();\t\t// You can also use Reset() here.\n// FruitMapCopy == []",
-  "lines_of_code": 10,
-  "id": 139600,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMzk2MDAsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMzo1OCswMDowMCJ9--12c84dc14f5de80fb5f3d99d4944fa064533743236e92230e4901786e4ed32b2",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+TMap<int32, FString> FruitMapCopy = FruitMap;
+// FruitMapCopy == [
+// 	{ Key: 5, Value: "Mango"  },
+// 	{ Key: 4, Value: "Kiwi"   },
+// 	{ Key: 3, Value: "Orange" },
+// 	{ Key: 9, Value: "Melon"  }
+// ]
+
+FruitMapCopy.Empty();		// You can also use Reset() here.
+// FruitMapCopy == []
 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<code>Empty</code> can take a parameter to indicate how much slack to leave in the map, while <code>Reset</code> always leaves as much slack as possible.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> `Empty` can take a parameter to indicate how much slack to leave in the map, while `Reset` always leaves as much slack as possible.
 
 ## Sort
 
@@ -575,136 +352,108 @@ You can sort a TMap by key or by value. After sorting, iteration over the map pr
 
 You can sort by key or by value using the [KeySort](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/TSortableMapBase/KeySort?application_version=5.5) or [ValueSort](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/TSortableMapBase/ValueSort?application_version=5.5) functions, respectively. Both functions take a binary predicate which specifies the sort order.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "FruitMap.KeySort([](int32 A, int32 B) {\n\treturn A &gt; B; // sort keys in reverse\n});\n// FruitMap == [\n// \t{ Key: 9, Value: &quot;Melon&quot;  },\n// \t{ Key: 5, Value: &quot;Mango&quot;  },\n// \t{ Key: 4, Value: &quot;Kiwi&quot;   },\n// \t{ Key: 3, Value: &quot;Orange&quot; }\n// ]\n\n",
-  "lines_of_code": 19,
-  "id": 139601,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMzk2MDEsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMzo1OCswMDowMCJ9--9d32247264f9e6eb775d58bbf2e38cbf76f608f246aea68d88c73bbb87a40c62",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+FruitMap.KeySort([](int32 A, int32 B) {
+	return A > B; // sort keys in reverse
+});
+// FruitMap == [
+// 	{ Key: 9, Value: "Melon"  },
+// 	{ Key: 5, Value: "Mango"  },
+// 	{ Key: 4, Value: "Kiwi"   },
+// 	{ Key: 3, Value: "Orange" }
+// ]
 ```
+
+<!-- truncated: 9 of 19 lines --> — see [source](map-containers-in-unreal-engine.md)
 
 ## Operators
 
 Like TArray, TMap is a regular value type and can be copied with the standard copy constructor or assignment operator. Maps strictly own their elements, so copying a map is deep; the new map will have its own copy of the elements.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "TMap&lt;int32, FString&gt; NewMap = FruitMap;\nNewMap[5] = &quot;Apple&quot;;\nNewMap.Remove(3);\n// FruitMap == [\n// \t{ Key: 4, Value: &quot;Kiwi&quot;   },\n// \t{ Key: 5, Value: &quot;Mango&quot;  },\n// \t{ Key: 9, Value: &quot;Melon&quot;  },\n// \t{ Key: 3, Value: &quot;Orange&quot; }\n// ]\n// NewMap == [\n",
-  "lines_of_code": 14,
-  "id": 139602,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMzk2MDIsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMzo1OCswMDowMCJ9--ca4446375b60e678932512e1e343ab0652f7e730d482958e5d04a20791fa65c1",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+TMap<int32, FString> NewMap = FruitMap;
+NewMap[5] = "Apple";
+NewMap.Remove(3);
+// FruitMap == [
+// 	{ Key: 4, Value: "Kiwi"   },
+// 	{ Key: 5, Value: "Mango"  },
+// 	{ Key: 9, Value: "Melon"  },
+// 	{ Key: 3, Value: "Orange" }
+// ]
+// NewMap == [
 ```
+
+<!-- truncated: 10 of 14 lines --> — see [source](map-containers-in-unreal-engine.md)
 
 TMap supports move semantics, which can be invoked using the `MoveTemp`function. After a move, the source map is guaranteed to be empty:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "FruitMap = MoveTemp(NewMap);\n// FruitMap == [\n// \t{ Key: 4, Value: &quot;Kiwi&quot;  },\n// \t{ Key: 5, Value: &quot;Apple&quot; },\n// \t{ Key: 9, Value: &quot;Melon&quot; }\n// ]\n// NewMap == []",
-  "lines_of_code": 7,
-  "id": 139603,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMzk2MDMsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMzo1OCswMDowMCJ9--2d35b4cc63e81690ca88bc7f69c42edaf563b1c259ee25d1d2c6a0d61fd03df4",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+FruitMap = MoveTemp(NewMap);
+// FruitMap == [
+// 	{ Key: 4, Value: "Kiwi"  },
+// 	{ Key: 5, Value: "Apple" },
+// 	{ Key: 9, Value: "Melon" }
+// ]
+// NewMap == []
 ```
 
 ## Slack
 
 Slack is allocated memory that doesn't contain an element. You can allocate memory without adding elements by calling [Reserve](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/TMapBase/Reserve?application_version=5.5), and you can remove elements without deallocating the memory they were using by calling [Reset](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/TMapBase/Reset?application_version=5.5) or by calling [Empty](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/TMapBase/Empty?application_version=5.5) with a non-zero slack parameter. Slack optimizes the process of adding new elements to the map by using pre-allocated memory instead of having to allocate new memory. It can also help with element removal since the system does not need to deallocate memory. This is especially efficient when you are emptying a map that you expect to repopulate immediately with the same number of elements or fewer.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "TMap does not provide a way of checking how many elements are preallocated the way the <a><code>Max</code></a> function in TArray does.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> TMap does not provide a way of checking how many elements are preallocated the way the `Max` function in TArray does.
 
 In the code below, the `Reserve` function allocates space for the map to contain up to ten elements:
 
-```json
+```cpp
+FruitMap.Reserve(10);
+for (int32 i = 0; i < 10; ++i)
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "FruitMap.Reserve(10);\nfor (int32 i = 0; i &lt; 10; ++i)\n{\n\tFruitMap.Add(i, FString::Printf(TEXT(&quot;Fruit%d&quot;), i));\n}\n// FruitMap == [\n// \t{ Key: 9, Value: &quot;Fruit9&quot; },\n// \t{ Key: 8, Value: &quot;Fruit8&quot; },\n// \t...\n// \t{ Key: 1, Value: &quot;Fruit1&quot; },\n",
-  "lines_of_code": 12,
-  "id": 139604,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMzk2MDQsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMzo1OCswMDowMCJ9--16010a28d4ec8e259803b08a7d5984f7a5d3316c73e93660ea40103f986f1294",
-  "settings": {
-    "is_hidden": false
-  }
+	FruitMap.Add(i, FString::Printf(TEXT("Fruit%d"), i));
 }
+// FruitMap == [
+// 	{ Key: 9, Value: "Fruit9" },
+// 	{ Key: 8, Value: "Fruit8" },
+// 	...
+// 	{ Key: 1, Value: "Fruit1" },
 ```
+
+<!-- truncated: 10 of 12 lines --> — see [source](map-containers-in-unreal-engine.md)
 
 To remove all slack from a TMap, use the `Collapse` and [Shrink](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/TMapBase/Shrink?application_version=5.5) functions. `Shrink` removes all slack from the end of the container, but leaves any empty elements in the middle or at the start.
 
-```json
+```cpp
+for (int32 i = 0; i < 10; i += 2)
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "for (int32 i = 0; i &lt; 10; i += 2)\n{\n\tFruitMap.Remove(i);\n}\n// FruitMap == [\n// \t{ Key: 9, Value: &quot;Fruit9&quot; },\n// \t&lt;invalid&gt;,\n// \t{ Key: 7, Value: &quot;Fruit7&quot; },\n// \t&lt;invalid&gt;,\n// \t{ Key: 5, Value: &quot;Fruit5&quot; },\n",
-  "lines_of_code": 29,
-  "id": 139605,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMzk2MDUsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMzo1OCswMDowMCJ9--0d0658f9182c49e65c9336617869efef3fc8e4477c876411b7f93593ed896daa",
-  "settings": {
-    "is_hidden": false
-  }
+	FruitMap.Remove(i);
 }
+// FruitMap == [
+// 	{ Key: 9, Value: "Fruit9" },
+// 	<invalid>,
+// 	{ Key: 7, Value: "Fruit7" },
+// 	<invalid>,
+// 	{ Key: 5, Value: "Fruit5" },
 ```
+
+<!-- truncated: 10 of 29 lines --> — see [source](map-containers-in-unreal-engine.md)
 
 `Shrink` only removed one invalid element in the code above because there was only one empty element at the end. To remove all slack, use the [Compact](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/TMapBase/Compact?application_version=5.5) function first so that the empty spaces will be grouped together in preparation for `Shrink`.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "FruitMap.Compact();\n// FruitMap == [\n// \t{ Key: 9, Value: &quot;Fruit9&quot; },\n// \t{ Key: 7, Value: &quot;Fruit7&quot; },\n// \t{ Key: 5, Value: &quot;Fruit5&quot; },\n// \t{ Key: 3, Value: &quot;Fruit3&quot; },\n// \t{ Key: 1, Value: &quot;Fruit1&quot; },\n// \t&lt;invalid&gt;,\n// \t&lt;invalid&gt;,\n// \t&lt;invalid&gt;,\n",
-  "lines_of_code": 21,
-  "id": 139606,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMzk2MDYsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMzo1OCswMDowMCJ9--d3772e2ec5c18c14006a36c76168912fc7403d1a5fe7c1e04925fde5cb9063fb",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+FruitMap.Compact();
+// FruitMap == [
+// 	{ Key: 9, Value: "Fruit9" },
+// 	{ Key: 7, Value: "Fruit7" },
+// 	{ Key: 5, Value: "Fruit5" },
+// 	{ Key: 3, Value: "Fruit3" },
+// 	{ Key: 1, Value: "Fruit1" },
+// 	<invalid>,
+// 	<invalid>,
+// 	<invalid>,
 ```
+
+<!-- truncated: 10 of 21 lines --> — see [source](map-containers-in-unreal-engine.md)
 
 ## KeyFuncs
 
@@ -727,21 +476,20 @@ The following code snippet is an example of a custom KeyFuncs:
 
 MyCustomKeyFuncs.cpp
 
-```json
+```cpp
+struct FMyStruct
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "struct FMyStruct\n{\n\t// String which identifies our key\n\tFString UniqueID;\n\n\t// Some state which doesn&#39;t affect struct identity\n\tfloat SomeFloat;\n\n\texplicit FMyStruct(float InFloat)\n\t\t: UniqueID (FGuid::NewGuid().ToString())\n",
-  "lines_of_code": 49,
-  "id": 139607,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMzk2MDcsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMzo1OCswMDowMCJ9--2dbd57e7fa996c8e9b5439b1f85929355cacc3f838a6dee8ce68efb6234c69ef",
-  "settings": {
-    "is_hidden": false
-  }
-}
+	// String which identifies our key
+	FString UniqueID;
+
+	// Some state which doesn't affect struct identity
+	float SomeFloat;
+
+	explicit FMyStruct(float InFloat)
+		: UniqueID (FGuid::NewGuid().ToString())
 ```
+
+<!-- truncated: 10 of 49 lines --> — see [source](map-containers-in-unreal-engine.md)
 
 `FMyStruct` features a unique identifier, as well as some other data that does not contribute to its identity. `GetTypeHash` and `operator==` would be inappropriate here, because `operator==` should not ignore any of the type's data for general-purpose usage, but would simultaneously need to do so in order to be consistent with the behavior of `GetTypeHash`, which only looks at the *UniqueID* field.
 
@@ -749,26 +497,10 @@ To create a custom `KeyFuncs` for `FMyStruct`, follow these steps:
 
 1. Inherit from `BaseKeyFuncs`, as it defines some helpful types, including `KeyInitType` and `ElementInitType`. `BaseKeyFuncs` takes two template parameters: The element type of the map. As with all maps, the element type is a `TPair`, taking `FMyStruct` as its `KeyType` and the template parameter of `TMyStructMapKeyFuncs` as its `ValueType`. The replacement `KeyFuncs` is a template, so that you can specify `ValueType` on a per-map basis, rather than needing to define a new `KeyFuncs` every time you want to create a TMap keyed on `FMyStruct`. The type of our key. The second `BaseKeyFuncs` argument is the type of the key, not to be confused with the `KeyType` from TPair, the Key field of the element stores. Since this map should use `UniqueID` (from `FMyStruct`) as its key, `FString` is used here.
 2. Define the three required `KeyFuncs` static functions. The first is [GetSetKey](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/DefaultKeyFuncs/GetSetKey?application_version=5.5), which returns the key for a given element type. Our element type is `TPair`, and our key is `UniqueID`, so the function can simply return `UniqueID` directly. The second static function is [Matches](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/DefaultKeyFuncs/Matches?application_version=5.5), which takes the keys of two elements retrieved by `GetSetKey`, and compares them to see if they are equivalent. For `FString`, the standard equivalence test (`operator==`) is case-insensitive; to replace this with a case-sensitive search, use the `Compare()` function with the appropriate case-comparison option. The third static function is `GetKeyHash`, which takes an extracted key and returns a hashed value for it. Because the `Matches` function is case-sensitive, `GetKeyHash` must also be. A case-sensitive [FCrc](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Misc/FCrc?application_version=5.5) function calculates the hash value from the key string.
-3. Now that the structure supports the behaviors that TMap requires, you can create instances of it.
+3. Now that the structure supports the behaviors that TMap requires, you can create instances of it. ```cpp TMap< FMyStruct, int32, FDefaultSetAllocator, TMyStructMapKeyFuncs<int32> > MyMapToInt32; // Add some elements MyMapToInt32.Add(FMyStruct(3.14f), 5); MyMapToInt32.Add(FMyStruct(1.23f), 2); ``` <!-- truncated: 10 of 26 lines --> — see [source](map-containers-in-unreal-engine.md) > [!NOTE] > In this example, the default set allocator is specified. This is because the `KeyFuncs` parameter is last, and this `TMap` type requires it.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When providing your own KeyFuncs, be aware that <code>TMap</code> assumes that two items that compare as equal with <a data-document-id=\"3532485\" href=\"https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/DefaultKeyFuncs/Matches?application_version=5.5\">Matches</a> also return the same value from <code>GetKeyHash</code>. In addition, modifying the key of an existing map element in a way that changes the results from either of these functions is considered an undefined behavior, as this invalidates the map's internal hash. These rules also apply to overloads of <code>operator==</code> and <code>GetKeyHash</code> when using the default <code>KeyFuncs</code>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> When providing your own KeyFuncs, be aware that `TMap` assumes that two items that compare as equal with [Matches](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Containers/DefaultKeyFuncs/Matches?application_version=5.5) also return the same value from `GetKeyHash`. In addition, modifying the key of an existing map element in a way that changes the results from either of these functions is considered an undefined behavior, as this invalidates the map's internal hash. These rules also apply to overloads of `operator==` and `GetKeyHash` when using the default `KeyFuncs`.
 
 ## Miscellaneous
 

@@ -1,6 +1,6 @@
 # Get Transform By Name
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetTransformByName
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/gettransformbyname
 
 > Application Version: 5.8
 

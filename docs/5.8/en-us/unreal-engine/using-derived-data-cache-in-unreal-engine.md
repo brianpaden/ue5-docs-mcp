@@ -4,20 +4,20 @@
 
 > Application Version: 5.8
 
+Learn about caching data to save your team's time and disk space.
+
 Many **Unreal Engine (UE)** Assets require additional **derived data** before you can use them.
 
-For example, suppose you make a [material](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-materials?application_version=5.8) with a shader before UE can render the material. In that case, it must compile the shader for the platform Unreal Editor is running on.
+For example, suppose you make a [material](designing-visuals-rendering-and-graphics\materials) with a shader before UE can render the material. In that case, it must compile the shader for the platform Unreal Editor is running on.
 
 Derived data is large, and UE may need to regenerate it throughout development. Therefore, UE keeps it in a **Derived Data Cache (DDC)** instead of checking it into source control.
 
 This document covers:
 
-* An overview of how DDCs are structured.
-* The types of DDCs that UE supports.
-* Instructions on how to configure, use, and distribute DDCs.
-* FAQs for:
-  + General DDC use.
-  + Switching from a Filesystem to Unreal Zen Storage (ZenServer).
+- An overview of how DDCs are structured.
+- The types of DDCs that UE supports.
+- Instructions on how to configure, use, and distribute DDCs.
+- FAQs for: General DDC use. Switching from a Filesystem to Unreal Zen Storage (ZenServer).
 
 ## How the DDC is Structured
 
@@ -33,28 +33,11 @@ Content stored in the DDC is disposable, and UE can regenerate it anytime using 
 
 UE has multiple storage types available for DDC, and you can use each for different DDC locations. The following list covers the persistent storage types:
 
-* **Zen Storage Server (Default)**
-  + Read/write capable.
-  + Suitable for local disk and LAN use.
-  + Stores data in an [Zen Storage Server](https://dev.epicgames.com/documentation/unreal-engine/zen-storage-server-for-unreal-engine?application_version=5.8) hosted on the local machine or the private local network, which handles disk persistence. This is an unauthenticated service and should be limited to local connections or a trusted network/VPN. Unreal Editor makes asynchronous requests to the server over HTTP. The server manages the cleanup and garbage collection of any unused data. For more information, see [Zen Storage Server as Shared DDC](https://dev.epicgames.com/documentation/unreal-engine/set-up-zen-storage-server-as-shared-ddc-for-unreal-engine?application_version=5.8).
-* **PAK**
-  + Read-only.
-  + Suitable for local disk and LAN use.
-  + Stores data as a single archive file on disk, usually named with a `.ddp` extension. UE expects the archive to be read-only. A periodic process separate from Unreal Editor writes the contents of the archive.
-* **S3**
-  + Read-only.
-  + Suitable for cloud use.
-  + Stores data as a single archive file fetched from a cloud-hosted **simple storage service (S3)** bucket. A periodic process separate from Unreal Editor writes the contents of the archive.
-
-    Using the S3 DDC storage type is no longer recommended, and users should migrate to the Unreal Cloud DDC Client instead.
-* **Unreal Cloud DDC Client**
-  + Read/write capable.
-  + Suitable for cloud use.
-  + Data is stored in [Unreal Cloud DDC server](https://dev.epicgames.com/documentation/unreal-engine/how-to-set-up-a-cloud-type-derived-data-cache-for-unreal-engine?application_version=5.8), which handles how it persists in cloud storage (for example, AWS, Azure, or others) and how it replicates between different regions. You can deploy this authenticated service on the public internet if combined with an authentication service and appropriate security policies. The server handles cleanup and garbage collection of unused data instead of Unreal Editor.
-* **Filesystem**
-  + Read/write capable.
-  + Suitable for local disk and LAN use.
-  + Stores data as many files within a root folder, either on your local machine or a file share on the private local network. Unreal Editor directly handles the file read, write, and delete operations, including cleanup or garbage collection of unused data.
+- **Zen Storage Server (Default)** Read/write capable. Suitable for local disk and LAN use. Stores data in an [Zen Storage Server](setting-up-your-production-pipeline\zen-storage-server) hosted on the local machine or the private local network, which handles disk persistence. This is an unauthenticated service and should be limited to local connections or a trusted network/VPN. Unreal Editor makes asynchronous requests to the server over HTTP. The server manages the cleanup and garbage collection of any unused data. For more information, see [Zen Storage Server as Shared DDC](set-up-zen-storage-server-as-shared-ddc-for-unreal-engine.md).
+- **PAK** Read-only. Suitable for local disk and LAN use. Stores data as a single archive file on disk, usually named with a `.ddp` extension. UE expects the archive to be read-only. A periodic process separate from Unreal Editor writes the contents of the archive.
+- **S3** Read-only. Suitable for cloud use. Stores data as a single archive file fetched from a cloud-hosted **simple storage service (S3)** bucket. A periodic process separate from Unreal Editor writes the contents of the archive. > [!NOTE] > Using the S3 DDC storage type is no longer recommended, and users should migrate to the Unreal Cloud DDC Client instead.
+- **Unreal Cloud DDC Client** Read/write capable. Suitable for cloud use. Data is stored in [Unreal Cloud DDC server](how-to-set-up-a-cloud-type-derived-data-cache-for-unreal-engine.md), which handles how it persists in cloud storage (for example, AWS, Azure, or others) and how it replicates between different regions. You can deploy this authenticated service on the public internet if combined with an authentication service and appropriate security policies. The server handles cleanup and garbage collection of unused data instead of Unreal Editor.
+- **Filesystem** Read/write capable. Suitable for local disk and LAN use. Stores data as many files within a root folder, either on your local machine or a file share on the private local network. Unreal Editor directly handles the file read, write, and delete operations, including cleanup or garbage collection of unused data.
 
 UE 5.3 and older default to using a **Filesystem DDC as a Local DDC** to represent derived data for your project. For example, you would find your Local DDC in your UE install directory in the `DerivedDataCache` folder.
 
@@ -66,8 +49,8 @@ If you download UE from the Epic Games Store, it will come with a DDC Pak (`.ddp
 
 You can find the DDC Pak for the:
 
-* Engine at `<YourEngineDir>/DerivedDataCache/Compressed.ddp`
-* Project at `<YourProjectDir>/DerivedDataCache/Compressed.ddp`
+- Engine at `<YourEngineDir>/DerivedDataCache/Compressed.ddp`
+- Project at `<YourProjectDir>/DerivedDataCache/Compressed.ddp`
 
 ### Shared DDC
 
@@ -77,23 +60,23 @@ We strongly recommend that teams in a common location, such as a centralized off
 
 #### Local Zen Storage Server
 
-As an alternative to using a Filesystem-type DDC on a shared network drive, you can host an Unreal [Zen Storage Server](https://dev.epicgames.com/documentation/unreal-engine/zen-storage-server-for-unreal-engine?application_version=5.8) instance on a machine on your local network and use it as a Shared DDC.
+As an alternative to using a Filesystem-type DDC on a shared network drive, you can host an Unreal Engine [Zen Storage Server](setting-up-your-production-pipeline\zen-storage-server) instance on a machine on your local network and use it as a Shared DDC.
 
 If you host it on a Windows machine, you can install the server as a Windows service using the following command line:
 
 Command Line
 
-```
-	zenserver.exe –install
+```cpp
+zenserver.exe –install
 ```
 
 The `zenserver` process can also accept a configuration file using the `–config [path_to_config_file]` argument. The configuration file controls behavior such as:
 
-* The default data directory.
-* Garbage collection parameters.
-* Network configuration.
+- The default data directory.
+- Garbage collection parameters.
+- Network configuration.
 
-For more detailed information, see [Zen Storage Server as Shared DDC](https://dev.epicgames.com/documentation/unreal-engine/set-up-zen-storage-server-as-shared-ddc-for-unreal-engine?application_version=5.8).
+For more detailed information, see [Zen Storage Server as Shared DDC](set-up-zen-storage-server-as-shared-ddc-for-unreal-engine.md).
 
 ### Cloud DDC
 
@@ -109,7 +92,8 @@ Your Shared DDC should be accessible to all users in a particular location. This
 
 Users' systems occasionally stall when they process assets, but the results are stored in the DDC and shared with other users. Even on a small team, sharing asset processing work in this way eliminates most processing time for the team as a whole.
 
-We advise against copying an entire DDC across the internet, creating backups of your DDC, or restoring a DDC from a remote backup, as it takes longer to transfer the amount of data stored in the DDC than it does to generate it from scratch locally. If you have a large project and want to distribute pre-built DDC data, you should generate a DDC Pak.
+> [!WARNING]
+> We advise against copying an entire DDC across the internet, creating backups of your DDC, or restoring a DDC from a remote backup, as it takes longer to transfer the amount of data stored in the DDC than it does to generate it from scratch locally. If you have a large project and want to distribute pre-built DDC data, you should generate a DDC Pak.
 
 ### How to Set Up a Shared DDC
 
@@ -121,14 +105,11 @@ You can enable the Shared DDC in one of three ways, which are listed below in or
 
 DefaultEngine.ini
 
-```
+```cpp
 [DerivedDataBackendGraph] Shared=(Type=FileSystem, ReadOnly=false, Clean=false, Flush=false, DeleteUnused=true, UnusedFileAge=10, FoldersToClean=10, MaxFileChecksPerSec=1, ConsiderSlowAt=70, PromptIfMissing=false, Path=\YourCompanyServer\DDC, EnvPathOverride=UE-SharedDataCachePath, EditorOverrideSetting=SharedDerivedDataCache)
 ```
 
-1. Create an environment variable mapped to the file path of the folder you want to use:
-
-   * **Windows**: `UE-SharedDataCachePath=[path to folder]`
-   * **Mac/Linux**: `UE_SharedDataCahcePath=[path to folder]`
+1. Create an environment variable mapped to the file path of the folder you want to use: **Windows**: `UE-SharedDataCachePath=[path to folder]` **Mac/Linux**: `UE_SharedDataCahcePath=[path to folder]`
 2. Open Editor Preferences, navigate to **General > Global > Derived Data Cache**, then set the **Global Shared DDC Path**.
 
 ### How to Disable a Shared DDC
@@ -137,18 +118,15 @@ Developers working from remote locations may experience poor performance because
 
 To temporarily disable a shared DCC, use one of the methods below:
 
-* For Filesystem or Unreal Zen Storage DDCs, use a `DeactivateAt` configuration parameter in your `DefaultEngine.ini` to set a threshold (in milliseconds) at which the DDC storage layer will disable itself due to poor performance.
-* Pass `-ddc=noshared` on the command line.
-* Set the environment variable to a local drive hard drive:
-
-  + **Windows:** `UE-SharedDataCachePath=None`
-  + **Mac/Linux:** `UE_SharedDataCachePath=None`
+- For Filesystem or Unreal Zen Storage DDCs, use a `DeactivateAt` configuration parameter in your `DefaultEngine.ini` to set a threshold (in milliseconds) at which the DDC storage layer will disable itself due to poor performance.
+- Pass `-ddc=noshared` on the command line.
+- Set the environment variable to a local drive hard drive: **Windows:** `UE-SharedDataCachePath=None` **Mac/Linux:** `UE_SharedDataCachePath=None`
 
 ## How to Use a Cloud DDC
 
 If your team works from different locations, a Cloud DDC ensures you can share your DDC data efficiently.
 
-To use a Cloud DDC, you need to set up its services on a cloud service provider. You can learn more about this on the [Cloud DDC Setup Guide](https://dev.epicgames.com/documentation/unreal-engine/how-to-set-up-a-cloud-type-derived-data-cache-for-unreal-engine?application_version=5.8). Once this service is in place, you can configure the DDC client as described below.
+To use a Cloud DDC, you need to set up its services on a cloud service provider. You can learn more about this on the [Cloud DDC Setup Guide](how-to-set-up-a-cloud-type-derived-data-cache-for-unreal-engine.md). Once this service is in place, you can configure the DDC client as described below.
 
 ### How to Set Up a Cloud DDC
 
@@ -158,18 +136,18 @@ You can enable the Cloud DDC by adding an override in your project's `DefaultEng
 
 DefaultEngine.ini
 
-```
+```cpp
 [StorageServers]
 Cloud=(Host="https://cloud-ddc.example.com", Namespace="myproject.sddc", OAuthProviderIdentifier=MyOrg-MyService, OAuthProvider="https://domain.oauthprovider.com/oauthuripath", OAuthClientId="ClientIdString")
 ```
 
 This override includes:
 
-* A path to a valid host.
-* A namespace.
-* Authentication information for your team.
+- A path to a valid host.
+- A namespace.
+- Authentication information for your team.
 
-For more information on how to set up interactive login for your identity provider, see the [Oidc Token page](https://dev.epicgames.com/documentation/unreal-engine/creating-oidc-tokens-for-unreal-engine?application_version=5.8).
+For more information on how to set up interactive login for your identity provider, see the [Oidc Token page](setting-up-your-production-pipeline/derived-data-cache/oidc-token).
 
 ### Non-Interactive Login to Cloud DDC for Automated Jobs
 
@@ -191,11 +169,12 @@ You can fill your DDCs at any time by running the following command in your UE i
 
 Command Line
 
-```
+```cpp
 Engine\Binaries\Win64\UnrealEditor.exe ProjectName -run=DerivedDataCache -fill
 ```
 
-Epic Games does this nightly to ensure that the DDC is always primed, but it is unnecessary, as the general automatic caching feature should suffice.
+> [!TIP]
+> Epic Games does this nightly to ensure that the DDC is always primed, but it is unnecessary, as the general automatic caching feature should suffice.
 
 ## How to Package and Distribute a DDC
 
@@ -203,8 +182,7 @@ Cooking is the preferred method for packaging games since cooked builds do not n
 
 To package a DDC:
 
-1. Run `UnrealEditor.exe` from your UE installation's `Engine/Binaries/Win64` directory, passing the arguments shown below:
-   UnrealEditor.exe ProjectName -run=DerivedDataCache -fill -DDC=CreatePak
+1. Run `UnrealEditor.exe` from your UE installation's `Engine/Binaries/Win64` directory, passing the arguments shown below: UnrealEditor.exe ProjectName -run=DerivedDataCache -fill -DDC=CreatePak
 2. This creates a `DDC.ddp` file in the `Project\DerivedDataCache` directory.
 3. UE automatically detects and uses the `.ddp` file.
 
@@ -212,8 +190,8 @@ To package a DDC:
 
 You can configure the DDC settings under the `[DerivedDataBackendGraph]` section in the following `.ini` files:
 
-* Project Settings: `<YourProjectDirectory>/Config/DefaultEngine.ini`
-* Engine Defaults: `<YourUEDirectory>/Config/BaseEngine.ini`
+- Project Settings: `<YourProjectDirectory>/Config/DefaultEngine.ini`
+- Engine Defaults: `<YourUEDirectory>/Config/BaseEngine.ini`
 
 Unreal Zen Store-type and Unreal Cloud-type DDCs can use a `ServerID` parameter to reference a shared server configuration stored in the `[StorageServers]` section of the `.ini` files. This makes it possible to specify a collection of parameters (such as a hostname and namespace) once instead of using multiple DDC graph sections.
 
@@ -250,9 +228,9 @@ You can use this to avoid duplicating data when you have limited space on your p
 
 Yes, there are three options:
 
-* (preferred, automatic) Open your `DefaultEngine.ini` and add the parameter `DeactivateAt=40` to your Shared DDC configuration. The Shared DDC deactivates itself if the latency to the Shared DDC is greater than 40 milliseconds. Substitute the value of 40 for any other value that is more appropriate for your use case. This is available for Filesystem-type or Unreal Zen Store-type Shared DDCs.
-* Setting the environment variable for a DDC to `None` disables the DDC. In this case, you would set `UE-SharedDataCachePath=None`.
-* Launch Unreal Editor with `-ddc=noshared`.
+- (preferred, automatic) Open your `DefaultEngine.ini` and add the parameter `DeactivateAt=40` to your Shared DDC configuration. The Shared DDC deactivates itself if the latency to the Shared DDC is greater than 40 milliseconds. Substitute the value of 40 for any other value that is more appropriate for your use case. This is available for Filesystem-type or Unreal Zen Store-type Shared DDCs.
+- Setting the environment variable for a DDC to `None` disables the DDC. In this case, you would set `UE-SharedDataCachePath=None`.
+- Launch Unreal Editor with `-ddc=noshared`.
 
 #### Q: Can I change the Shared DDC path?
 
@@ -260,7 +238,8 @@ Yes, you can change it by setting the `UE-SharedDataCachePath` mentioned above.
 
 However, you should never set `UE-SharedDataCachePath` to a local path. Doing this means you would have both Local and Shared caches on your machine—twice the disk space for zero gain!
 
-If using an Unreal Zen Storage type DDC, you can change the host (not path) with the `UE-ZenSharedDataCacheHost=hostname` environment variable (or `UE_ZenSharedDataCacheHost=hostname` environment variable on Mac).
+> [!NOTE]
+> If using an Unreal Zen Storage type DDC, you can change the host (not path) with the `UE-ZenSharedDataCacheHost=hostname` environment variable (or `UE_ZenSharedDataCacheHost=hostname` environment variable on Mac).
 
 #### Q: How can I diagnose DDC issues?
 
@@ -268,7 +247,7 @@ If you think your Unreal Editor is not correctly reading DDC data, search your l
 
 Log File
 
-```
+```cpp
 LogDerivedDataCache: Display: Max Cache Size: 512 MB
 LogDerivedDataCache: FDerivedDataBackendGraph:  Pak pak cache file ../../../EngineTest/DerivedDataCache/DDC.ddp **not** found, will **not** **use** a pak cache.
 LogDerivedDataCache: Unable to find inner node Pak **for** hierarchical cache Hierarchy.
@@ -281,11 +260,12 @@ LogDerivedDataCache: Using Shared data cache path \\epicgames.net\root\DDC-Globa
 
 In this example, you can see:
 
-* There's no project or Engine Pak cache. This build was compiled from Perforce, so this is expected.
-* The local data cache path is writable and mapped to `D:\DDC`.
-* It is using Epic's writable shared cache.
+- There's no project or Engine Pak cache. This build was compiled from Perforce, so this is expected.
+- The local data cache path is writable and mapped to `D:\DDC`.
+- It is using Epic's writable shared cache.
 
-To turn on verbose logging, run with `-logcmds="LogDerivedDataCache Verbose"`.
+> [!TIP]
+> To turn on verbose logging, run with `-logcmds="LogDerivedDataCache Verbose"`.
 
 #### Q: How do I create a DDC Pak?
 
@@ -319,15 +299,16 @@ No, Unreal Zen Storage uses the existing configuration settings, and the guidanc
 
 Unreal Zen Storage respects your existing Local DDC configuration if it has a path set outside your UE workspace root directory and one of the following:
 
-* A Global Local DDC Path set in Unreal Editor DDC settings.
-* A Local DDC Path override via an environment variable.
-* A Local DDC Path override via a command line argument.
+- A Global Local DDC Path set in Unreal Editor DDC settings.
+- A Local DDC Path override via an environment variable.
+- A Local DDC Path override via a command line argument.
 
 If so, Unreal Zen Storage will store its data in a Zen subfolder in the specified path.
 
 If not, Unreal Zen Storage uses a default path different from the previous Filesystem DCC used. The default path on Windows is: `C:\ProgramData\Epic\Zen\Data\`.
 
-We default to the system drive to support the common use case where a user's system drives are faster than their other drives. If you'd like to use another location, you can use one of the configuration options above to specify an alternative path.
+> [!NOTE]
+> We default to the system drive to support the common use case where a user's system drives are faster than their other drives. If you'd like to use another location, you can use one of the configuration options above to specify an alternative path.
 
 #### Q: Will Unreal Zen Storage running interfere with my ability to sync using any tooling?
 
@@ -335,4 +316,5 @@ No, your tooling syncs the ZenServer executable, but it is not run from its sync
 
 Unreal Editor automatically detects when a new version of ZenServer is synced into your workspace and will copy the new executable into the install location before starting it.
 
-We designed ZenServer to be backward compatible, so if you have multiple workspaces with different versions of ZenServer, Unreal Editor will only use the newest version among them.
+> [!NOTE]
+> We designed ZenServer to be backward compatible, so if you have multiple workspaces with different versions of ZenServer, Unreal Editor will only use the newest version among them.

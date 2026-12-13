@@ -1,6 +1,6 @@
 # Distance From Sphere Float Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/DistanceFromSphereFloatSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/distancefromspherefloatsampler
 
 > Application Version: 5.8
 

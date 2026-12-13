@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of the runtime virtual texturing method.
+
 A **Runtime Virtual Texture** (RVT) creates its texel data on demand using the GPU at runtime, and works similarly to traditional texture mapping. The RVT caches shading data over large areas, making them a good fit for Landscape shading that uses decal-like materials and splines that are well suited to conform to the terrain.
 
 ## Workflow
@@ -16,24 +18,8 @@ Use the following high-level steps to set up and use runtime virtual texturing i
 4. Configure Materials to **sample from** the RVT Asset.
 5. Set up one or more Primitive Components or Landscape Actors to render to the RVT Asset.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For a step-by-step guide to setting up RVT, see the <a data-document-id=\"3226016\" href=\"https://dev.epicgames.com/documentation/unreal-engine/runtimevirtual-texturing-quick-start-in-unreal-engine?application_version=5.8\">Runtime Virtual Texturing Quick Start</a>. In this guide, you'll set up a Landscape material and additional scene components to work with runtime virtual texturing.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For a step-by-step guide to setting up RVT, see the [Runtime Virtual Texturing Quick Start](runtimevirtual-texturing-quick-start-in-unreal-engine.md). In this guide, you'll set up a Landscape material and additional scene components to work with runtime virtual texturing.
 
 ## Runtime Virtual Texturing Components
 
@@ -61,24 +47,8 @@ Double-click the Asset to open and configure its settings in its own Editor wind
 
 Use this window to define the size, tile size, and type of Material Attributes supported by the runtime virtual texture.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For details and usage of these settings, see <a data-document-id=\"3226012\" href=\"https://dev.epicgames.com/documentation/unreal-engine/virtual-texturing-settings-and-properties-in-unreal-engine?application_version=5.8\">Virtual Texture Settings</a> page.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For details and usage of these settings, see [Virtual Texture Settings](virtual-texturing-settings-and-properties-in-unreal-engine.md) page.
 
 #### Asset Actions
 
@@ -103,24 +73,8 @@ When setting up your RVT Material, there are several options to choose from:
 | **Displacement** | Stores a displacement value between 0 and 1. When compression is enabled the value is stored in a BC4 texture. | BC4 |
 | **Mask4** | Stores a 4 channel mask with each channel holding a value between 0 and 1. When compression is enabled the value is stored in a BC3 texture. | BC3 |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The <strong>Base Color, Normal</strong> material type available in Unreal Engine 4.23 has been removed. Assets using it are automatically converted to use the <strong>Base Color, Normal, Roughness, Specular</strong> material type in 4.24.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The **Base Color, Normal** material type available in Unreal Engine 4.23 has been removed. Assets using it are automatically converted to use the **Base Color, Normal, Roughness, Specular** material type in 4.24.
 
 #### Runtime Virtual Texture Base Color Storage
 
@@ -128,43 +82,13 @@ The **YCoCg Base Color, Normal, Roughness, Specular** material type enables a di
 
 By default, the Base Color is stored as RGB and compressed to BC1. This type of encoding can lead to color shifts and banding in the stored data. This is most apparent with Base Color data that has smooth gradients. The YCoCg material type helps reduce these types of artifacts. However, using it comes at the cost of 25% extra memory and some additional performance sampling and decoding of the virtual texture data.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26326451,
-  "caption_left": "Default Base Color Encoding",
-  "image_right_id": 26326452,
-  "caption_right": "YCoCg Base Color Encoding",
-  "image_left": {
-    "id": 26326451,
-    "file_name": "BaseColorStorage_0.png",
-    "file_size": 130394,
-    "content_type": "image/png",
-    "created_at": "2025-12-05T20:37:50.528+00:00",
-    "height": 424,
-    "width": 600,
-    "storage_key": "9c7e5a29-9f65-4652-8e12-0787cc15ea15",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26326452,
-    "file_name": "BaseColorStorage_1.png",
-    "file_size": 142613,
-    "content_type": "image/png",
-    "created_at": "2025-12-05T20:37:50.637+00:00",
-    "height": 424,
-    "width": 600,
-    "storage_key": "5ef7623a-08c9-441a-bb7a-9221a74b425c",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "9c7e5a29-9f65-4652-8e12-0787cc15ea15",
-  "image_right_storage_key": "5ef7623a-08c9-441a-bb7a-9221a74b425c",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Default Base Color Encoding](https://dev.epicgames.com/community/api/documentation/image/9c7e5a29-9f65-4652-8e12-0787cc15ea15)
+
+_Default Base Color Encoding_
+
+![YCoCg Base Color Encoding](https://dev.epicgames.com/community/api/documentation/image/5ef7623a-08c9-441a-bb7a-9221a74b425c)
+
+_YCoCg Base Color Encoding_
 
 #### Runtime Virtual Texture Normal Storage
 
@@ -189,24 +113,8 @@ Any primitives sampling from, or writing to, the runtime virtual texture should 
 3. Use the **Set Bounds** button to quickly position, scale, and rotate the volume.
 4. Later when other components have been set to write to this RVT, **Set Bounds** will also scale the volume so that the volume bounds include all the relevant component bounds.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Objects that render to the RVT are rendered using an Orthographic projection in the Negative-Z direction of the RVT Volume.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Objects that render to the RVT are rendered using an Orthographic projection in the Negative-Z direction of the RVT Volume.
 
 ### Runtime Virtual Texture Material Expressions
 
@@ -218,7 +126,7 @@ To write to and sample from an RVT in your scene, you must first setup some RVT 
 
 - The **Runtime Virtual Texture Output** expression is used to define a single material that both writes to and samples the virtual texture. Existing material logic should be plugged into this node. ![Image](https://dev.epicgames.com/community/api/documentation/image/059cb3e7-b40b-4c08-a52d-f7c7f6b2362b)
 - The **Runtime Virtual Texture Sample** expression takes in the assigned RVT Asset to sample and outputs that for this material. ![Image](https://dev.epicgames.com/community/api/documentation/image/4aaa8917-7fee-40df-9629-97aa23853a74)
-- The **Runtime Virtual Texture Sample Parameter** expression works like the Runtime Virtual Texture Sample node but exposes the RVT Asset being sampled as a parameter for Material Instances to override. ![Image](https://dev.epicgames.com/community/api/documentation/image/c012fb38-25a6-47ec-9597-1dcc00f7949b)
+- The **Runtime Virtual Texture Sample Parameter** expression works like the Runtime Virtual Texture Sample node but exposes the RVT Asset being sampled as a parameter for Material Instances to override. ![Image](https://dev.epicgames.com/community/api/documentation/image/c012fb38-25a6-47ec-9597-1dcc00f7949b) > [!TIP] > Like other parameters, you can create this node directly or by right-clicking a Runtime Virtual Texture Sample node and selecting **Convert to Parameter** from the context menu. > [!WARNING] > When using a Material Instance to override the RVT Asset, the RVT Asset assigned must match the Material Type set in the Runtime Virtual Texture Sample Param expression's Details panel.
 
 This is an example Landscape material that writes to and samples the bound RVT Asset. It also uses logic to fall back to traditional landscape rendering when a platform doesn't support Virtual Texturing:
 
@@ -255,45 +163,13 @@ Any component placed in the scene can render to an RVT. The following component 
 | --- | --- |
 | Landscape and Landscape Splines Static Meshes and Instanced Static Meshes Foliage Instances (for decal scattering)\* | Skeletal Meshes Movable Static Meshes Animated Meshes |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Because RVT content is effectively a shading cache, it isn't fully updated on every frame, meaning that the objects rendered to it are expected to have their mobility be <strong>Static</strong>. Skinned and animated primitives are not good candidates for rendering to an RVT.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Because RVT content is effectively a shading cache, it isn't fully updated on every frame, meaning that the objects rendered to it are expected to have their mobility be **Static**. Skinned and animated primitives are not good candidates for rendering to an RVT.
 
 Use the **Render to Virtual Textures** array in the component **Details** panel to specify which RVT Assets it can render to in the scene. A component can be assigned to multiple RVTs. Rendering to an RVT only happens when the RVT Asset has been assigned to a placed RVT Volume in the scene and once the component's Materials have been set up correctly.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "See the <a data-document-id=\"3226016\" href=\"https://dev.epicgames.com/documentation/unreal-engine/runtimevirtual-texturing-quick-start-in-unreal-engine?application_version=5.8\">Runtime Virtual Texturing Quick Start</a> for an example. Also see the <a data-document-id=\"3226012\" href=\"https://dev.epicgames.com/documentation/unreal-engine/virtual-texturing-settings-and-properties-in-unreal-engine?application_version=5.8\">Virtual Texture Setting Reference</a>",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> See the [Runtime Virtual Texturing Quick Start](runtimevirtual-texturing-quick-start-in-unreal-engine.md) for an example. Also see the [Virtual Texture Setting Reference](virtual-texturing-settings-and-properties-in-unreal-engine.md)
 
 Use the sections that follow to further component behavior when rendering to an RVT in the scene.
 
@@ -301,47 +177,10 @@ Use the sections that follow to further component behavior when rendering to an 
 
 The **Draw in Main Pass** options enable you to control the main pass rendering for objects that are set to render to an RVT:
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "These options enable you to control object rendering to an RVT:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26326440,
-      "caption": "",
-      "alt_text": "",
-      "image": {
-        "id": 26326440,
-        "file_name": "RVT_Actor_RVTAsset_PassType.png",
-        "file_size": 16881,
-        "content_type": "image/png",
-        "created_at": "2025-12-05T20:37:49.577+00:00",
-        "height": 170,
-        "width": 490,
-        "storage_key": "932ece05-5adf-43f5-8b80-067b624dca94",
-        "context": "documentation"
-      },
-      "storage_key": "932ece05-5adf-43f5-8b80-067b624dca94",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> These options enable you to control object rendering to an RVT:
+>
+> ![Image](https://dev.epicgames.com/community/api/documentation/image/932ece05-5adf-43f5-8b80-067b624dca94)
 
 | Selection | Description |
 | --- | --- |
@@ -349,24 +188,8 @@ The **Draw in Main Pass** options enable you to control the main pass rendering 
 | **From Virtual Texture** | Renders the component to either the RVT or the Main Pass, depending on virtual texture support and settings. The component will not render to the main pass if all of the following are true: The support for virtual texturing is enabled. One of the RVT assets referenced by the component is placed in the scene with an RVT volume. One of the relevant RVT volumes are set to "Hide Primitives." For example, a Landscape spline rendering a road mesh and material should write to the RVT to apply its material along the spline. However, if there is no valid RVT in the scene or there is no feature level support for virtual texturing, the spline road mesh will still be visible on the Landscape. |
 | **Always** | Renders the component to the RVT and in the Main Pass regardless of virtual texture support. This is ideal for objects (such as a Landscape) that need to both write to and sample from the RVT. For example, a Landscape material that is set up to both write data to the RVT and render the final RVT should always be visible. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "It's recommended to disable collision for primitives that are only being rendered to an RVT. This is not automatically disabled.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> It's recommended to disable collision for primitives that are only being rendered to an RVT. This is not automatically disabled.
 
 ### Setting LOD and Mips
 
@@ -401,143 +224,39 @@ Use the level **Details** panel for any selected component in the scene to set i
 
 All components have a default value of **0**. Smaller values always render first (or on the bottom layer) and larger ones render last (or on top).
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26326453,
-  "caption_left": "Translucency Sort Priority | Spline: 1 | Decal: 0",
-  "image_right_id": 26326454,
-  "caption_right": "Translucency Sort Priority | Spline: 1 | Decal: 2",
-  "image_left": {
-    "id": 26326453,
-    "file_name": "RVT_Actor_TranslucencySortPriority_0.png",
-    "file_size": 1474777,
-    "content_type": "image/png",
-    "created_at": "2025-12-05T20:37:50.744+00:00",
-    "height": 667,
-    "width": 1159,
-    "storage_key": "e00f8cfc-b042-4865-a0ab-44b68b04d57d",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26326454,
-    "file_name": "RVT_Actor_TranslucencySortPriority_1.png",
-    "file_size": 1476243,
-    "content_type": "image/png",
-    "created_at": "2025-12-05T20:37:50.983+00:00",
-    "height": 667,
-    "width": 1159,
-    "storage_key": "6b15b4c4-2ccc-4a39-8b51-fa18cfae4ec7",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "e00f8cfc-b042-4865-a0ab-44b68b04d57d",
-  "image_right_storage_key": "6b15b4c4-2ccc-4a39-8b51-fa18cfae4ec7",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Translucency Sort Priority | Spline: 1 | Decal: 0](https://dev.epicgames.com/community/api/documentation/image/e00f8cfc-b042-4865-a0ab-44b68b04d57d)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The render order of components with the same value is <em>undefined</em>. If a component r is missing from the RVT in your scene, check the <strong>Translucency Sort Priority</strong> first.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+_Translucency Sort Priority | Spline: 1 | Decal: 0_
+
+![Translucency Sort Priority | Spline: 1 | Decal: 2](https://dev.epicgames.com/community/api/documentation/image/6b15b4c4-2ccc-4a39-8b51-fa18cfae4ec7)
+
+_Translucency Sort Priority | Spline: 1 | Decal: 2_
+
+> [!NOTE]
+> The render order of components with the same value is *undefined*. If a component r is missing from the RVT in your scene, check the **Translucency Sort Priority** first.
 
 ## Streaming Virtual Texture Build
 
 When an RVT covers a large world with many components, rendering to the low resolution mips of the RVT can be a slow operation. Also, in this scenario, world Actors need to be permanently resident to be available to render to low mips that represent distant parts of the world. Just keep in mind that this can be expensive for memory.
 
-In this situation, it's more efficient to bake and stream the low resolution mips of an RVT. The higher resolution mips can still be rendered at runtime. In this way, a single virtual texture can make the best use of both [Streaming Virtual Textures](https://dev.epicgames.com/documentation/unreal-engine/streaming-virtual-texturing-in-unreal-engine?application_version=5.8) and Runtime Virtual Texturing approaches.
+In this situation, it's more efficient to bake and stream the low resolution mips of an RVT. The higher resolution mips can still be rendered at runtime. In this way, a single virtual texture can make the best use of both [Streaming Virtual Textures](streaming-virtual-texturing-in-unreal-engine.md) and Runtime Virtual Texturing approaches.
 
 ### Enabling SVT with RVT
 
 1. To add streaming virtual texture support to an RVT, set the number of low mips that you would like to stream.
-2. In the RVT Volume set the number of Streaming Levels that you would like to stream. ![Click image for full size.](https://dev.epicgames.com/community/api/documentation/image/10fbdcd7-9ea0-49ba-9ee9-40d54a1dbfce)
+2. In the RVT Volume set the number of Streaming Levels that you would like to stream. ![Click image for full size.](https://dev.epicgames.com/community/api/documentation/image/10fbdcd7-9ea0-49ba-9ee9-40d54a1dbfce) > [!NOTE] > A higher number low mip value generates a larger streaming virtual texture that will be used at a closer distance to the camera.
 3. Next you will need to create the streaming virtual texture asset. In the RVT Volume component click the **Build** below the **Streaming Levels** property. On first use this will create a new **Virtual Texture Builder** asset which holds the streaming virtual texture. ![Click image for full size.](https://dev.epicgames.com/community/api/documentation/image/d4964200-63f0-4e8a-b68e-099020882487)
 4. After editing you'll need to update the streaming virtual texture. This can be achieved in two ways: Using the **Build** menu in the Editor Toolbar and selecting the **Build Virtual Textures**. This option builds all virtual textures in the currently opened Level. ![Click image for full size.](https://dev.epicgames.com/community/api/documentation/image/72768ebc-972e-4d60-8c71-fca6a03690d0) Using the RVT Volume component and clicking the **Build** next to the **Use Streaming Low Mips in Editor** property. This option builds only the streaming virtual texture assigned to the selected RVT Volume. This option builds only the streaming virtual texture assigned to the selected RVT Volume.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "By default, the Editor always renders with runtime generated RVT data and doesn't render with the streaming virtual texture data. This avoids the need to update the streaming virtual texture after each relevant edit.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "To render with the streaming virtual texture in the RVT low mips, select the <strong>Use Streaming Low Mips in Editor</strong> property in the RVT Volume <strong>Details</strong> panel.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> By default, the Editor always renders with runtime generated RVT data and doesn't render with the streaming virtual texture data. This avoids the need to update the streaming virtual texture after each relevant edit.
+>
+> To render with the streaming virtual texture in the RVT low mips, select the **Use Streaming Low Mips in Editor** property in the RVT Volume **Details** panel.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When some RVT asset settings change then any associated SVT asset will no longer match and will be disabled. This could lead to performance problems in game. The RVT volume UI shows when this is the case with a warning icon next to the Build button. The condition is also flagged during Map Check.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26326447,
-      "caption": "",
-      "alt_text": "",
-      "image": {
-        "id": 26326447,
-        "file_name": "RVT_Actor_StreamingLevelsNote.png",
-        "file_size": 15762,
-        "content_type": "image/png",
-        "created_at": "2025-12-05T20:37:50.149+00:00",
-        "height": 166,
-        "width": 490,
-        "storage_key": "761d88b4-d379-4ea9-8234-62e5f0e4690e",
-        "context": "documentation"
-      },
-      "storage_key": "761d88b4-d379-4ea9-8234-62e5f0e4690e",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> When some RVT asset settings change then any associated SVT asset will no longer match and will be disabled. This could lead to performance problems in game. The RVT volume UI shows when this is the case with a warning icon next to the Build button. The condition is also flagged during Map Check.
+>
+> ![Image](https://dev.epicgames.com/community/api/documentation/image/761d88b4-d379-4ea9-8234-62e5f0e4690e)
 
 ## Optimizations, Statistics, and Debugging
 

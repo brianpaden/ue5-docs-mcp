@@ -4,8 +4,12 @@
 
 > Application Version: 5.8
 
+Describes how to take quick notes at runtime in the Collab Viewer Template.
+
 Annotations are handy for taking quick notes as you and other participants fly or walk around your collaborative view.
 You can write or draw on any vertical or horizontal plane.
+
+[Video: 1\_8pwvd3ep](https://dev.epicgames.com/community/api/cms/videos/1_8pwvd3ep/embed.html)
 
 ## Annotating in Desktop Mode
 
@@ -16,11 +20,17 @@ To use your laser pointer to paint brush strokes:
 1. Begin or join your team's collaborative view and move to a position next to the area you want to annotate.
 2. Press **Spacebar** to open the Interaction Menu. Highlight **Annotation**, then select **Paint Stroke**.
 
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ba6afb2a-67f6-44b6-9f55-91b1d4c76d92/interaction-menu-annotation-paint.png)
+
    Click for full image.
 3. Face the area you want to paint and use the left mouse button to paint. When you start painting, the edges of the surface you're painting on are highlighted.
 
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d9a11549-d102-4f7a-bdae-8c70b799acca/annotating-vertical.png)
+
    Click for full image.
 4. Each time you click and release the button, you create a new brush stroke.
+
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/65b41da2-e9a4-4b2b-976b-5d6bdab36345/annotating-horizontal.png)
 
    Click for full image.
 
@@ -91,6 +101,8 @@ To delete a paint stroke:
 1. Open the Interaction Menu.
 2. Highlight **Annotation**, then select **Delete Stroke**.
 3. Point your laser at the brush stroke, then select it to delete it.
+
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e182ef36-fcd7-49d8-a059-c7bcf3159ec2/annotation-delete.png)
 
    Click for full image.
 

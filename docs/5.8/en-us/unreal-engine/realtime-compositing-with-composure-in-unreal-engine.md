@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+In Composure, a graphics utility plugin available with Unreal Engine, we've added a new set of tools to make compositing a lot easier.
+
 ![Image](https://dev.epicgames.com/community/api/documentation/image/f65164a8-2366-42c3-a8cc-eeeed54492a8)
 
 Composure is a graphics utility plugin for Unreal Engine that includes a set of tools for compositing. Compositing is the act of combining visual elements from different sources into a single image.
@@ -14,4 +16,4 @@ Composure runs both in-editor and in-game.
 
 ## Getting Started
 
-- [Related Document](en-us/unreal-engine/composure.md)
+- [Composure](composure.md) — The new Composure plugin renews support for real‑time compositing pipelines in Unreal Engine, and intends to replace the Legacy Composure plugin.

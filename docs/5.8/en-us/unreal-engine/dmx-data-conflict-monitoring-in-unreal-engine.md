@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Information about the DMX Conflict Monitor, which checks for potential data collisions between DMX tools in Unreal Engine.
+
 The DMX Conflict Monitor checks for potential DMX data collisions on all enabled Universes and Patch ranges when sending DMX data from the engine to an external device. Conflicts can occur between the different DMX tools in Unreal Engine (such as Control Console, Pixel Mappers, and Blueprints) if they are writing DMX data to the same address.
 
 To open the Conflict Monitor, click **DMX** > **Conflict Monitor** in the **Main Toolbar**.

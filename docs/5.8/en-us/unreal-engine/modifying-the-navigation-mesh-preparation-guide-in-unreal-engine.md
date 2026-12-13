@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This guide covers the preliminary steps needed to learn about modifying the Navigation Mesh.
+
 ## Overview
 
 This document will guide you through the preliminary steps of creating a Level and AI Agent to demonstrate the different ways you can modify the Navigation Mesh.
@@ -48,7 +50,9 @@ You have created a new Third Person project and are now ready to build a basic L
    ![Drag the Nav Mesh Bounds Volume to the Level](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/df695cd9-0a70-4ffc-8697-a08664691ae6/mod-level-nav-bounds-drag.png)
 6. With the **NavMeshBoundsVolume** selected, go to the **Details Panel** and set the **Scale** to X = 20, Y = 20, Z = 5 to cover the entire floor area. Unreal Engine will automatically generate navigation inside the navigation bounds by default. A Navmesh Actor **RecastNavMesh-Default** should have also been added to the Level. Press the **P** key to visualize the Navigation Mesh in the Level.
 
-   If no navigation is generated, go to Project Settings > Navigation System and enable the Auto Create Navigation Data checkbox.
+   > [!NOTE]
+   >
+   > If no navigation is generated, go to Project Settings > Navigation System and enable the Auto Create Navigation Data checkbox.
 
    ![Set the Scale to X = 20, Y = 20, Z = 5](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/08b85a46-3ea6-425a-bc9a-2e5fbd3dbeca/mod-level-nav-bounds-scale.png)
    ![The Navigation Mesh now covers the entire floor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/06d14fbc-0f4f-4811-a0c0-9cb3cb2e89a5/mod-level-nav-bounds-p.png)
@@ -174,4 +178,4 @@ In this section, you will create an AI Agent that will move between a list of ta
 
 ### Section Results
 
-In this section, you created an Agent that roams between a list of target Actors. You can now move on to learning about [Modifying the Navigation System](https://dev.epicgames.com/documentation/unreal-engine/overview-of-how-to-modify-the-navigation-mesh-in-unreal-engine?application_version=5.8).
+In this section, you created an Agent that roams between a list of target Actors. You can now move on to learning about [Modifying the Navigation System](overview-of-how-to-modify-the-navigation-mesh-in-unreal-engine.md).

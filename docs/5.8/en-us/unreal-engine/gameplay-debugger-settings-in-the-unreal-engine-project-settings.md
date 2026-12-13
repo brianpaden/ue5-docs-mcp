@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the Gameplay Debugger section of the Unreal Engine Project Settings.
+
 ## Gameplay Debugger
 
 | **Section** | **Description** |

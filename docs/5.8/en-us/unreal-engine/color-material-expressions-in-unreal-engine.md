@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Material expressions that perform actions on color inputs.
+
 ## Desaturation
 
 The **Desaturation** expression desaturates its input, or converts the colors of its input into shades of gray, based a certain percentage.
@@ -17,21 +19,5 @@ The **Desaturation** expression desaturates its input, or converts the colors of
 
 ![Desaturation Material Expression](https://dev.epicgames.com/community/api/documentation/image/3b9919a3-1446-4572-b62d-157256fa00f6)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<strong>Programmers:</strong> Define desaturated color <code>D</code>, input color <code>I</code> and luminance factor <code>L</code>.  The output will be <code>O = (1 - Percent)*( D.dot( I )) + Percent * I</code>",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> **Programmers:** Define desaturated color `D`, input color `I` and luminance factor `L`. The output will be `O = (1 - Percent)*( D.dot( I )) + Percent * I`

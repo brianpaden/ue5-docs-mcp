@@ -4,14 +4,16 @@
 
 > Application Version: 5.8
 
+Background information and tutorials about decals.
+
 Background information and tutorials about decal Materials.
 
 ## Overview
 
-- [Related Document](en-us/unreal-engine/decal-actors-in-unreal-engine.md)
+- [Decal Actors](decal-actors-in-unreal-engine.md) — A guide to using the Deferred Decal actor.
 
-- [Related Document](en-us/unreal-engine/decal-materials-in-unreal-engine.md)
+- [Decal Materials](decal-materials-in-unreal-engine.md) — An overview of decal materials and how to use them in your projects.
 
 ## Tutorials
 
-- [Related Document](en-us/unreal-engine/using-mesh-decals-in-unreal-engine.md)
+- [Mesh Decals](using-mesh-decals-in-unreal-engine.md) — A guide to working with and using mesh decals in your projects.

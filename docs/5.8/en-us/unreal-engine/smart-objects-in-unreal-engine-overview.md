@@ -1,6 +1,6 @@
 # Smart Objects Overview
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/smart-objects-in-unreal-engine---overview
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/smart-objects-in-unreal-engine-overview
 
 > Application Version: 5.8
 
@@ -74,6 +74,7 @@ A Smart Object Definition contains a list of Default Behavior Definitions that w
 2. The Smart Object subsystem finds all Smart Objects within the search area that match the all provided filters.
 3. The Smart Object subsystem returns the Smart Object Results to the Agent. The Smart Object Results are a Struct array containing all matching Smart Object handles and their free Slots.
 
+   ![Searching for a Smart Object](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3500297e-48f0-42de-a68d-01961e4b86f1/so-ov-diagram-search.png)
    ![Smart Object with two free Slots](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/22846087-aa4b-4fdb-a201-dd0c84fdee99/so-ov-search-so.png)
 
    In the image above you can see a vehicle Smart Object with one free Slot, denoted by the green-colored ring.
@@ -86,9 +87,11 @@ A Smart Object Definition contains a list of Default Behavior Definitions that w
 4. Smart Object subsystem returns a **Claim Handle** to the Agent.
 5. The Agent checks if the Claim Handle is valid. If it is valid, the claim attempt was successful and it can proceed to the next step. However, if the Claim Handle is invalid, the Agent may attempt to claim another Smart Object Slot from the Smart Object Results.
 
-   The claimed Slot may not be claimed by another Agent until it is released by the Agent that claimed it.
+   > [!NOTE]
+   >
+   > The claimed Slot may not be claimed by another Agent until it is released by the Agent that claimed it.
 
-
+   ![Claiming the Smart Object](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/63285acd-38d9-4495-ba3f-18f0a6c8068f/so-ov-diagram-claim.png)
    ![Smart Object with two claimed Slots](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ff29e493-ee36-4302-8310-db2e890b65bc/so-ov-claim-so.png)
 
    In the image above, Slot 0 has been claimed by the Agent.
@@ -112,6 +115,7 @@ A Smart Object Definition contains a list of Default Behavior Definitions that w
 5. The Use method triggers a state change for the claimed Slot. The Slot's state is changed from **Claimed** to **Occupied**.
 6. The Smart Object subsystem returns the **Behavior Definition** struct to the Agent. The Behavior Definition contains all the required data for the Agent to perform its desired behavior at the Slot location.
 
+   ![Claiming the Smart Object](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c59ea000-178e-435c-94d6-e9af77dd2f27/so-ov-diagram-approach.png)
    ![Smart Object with an Occupied Slot and a Claimed Slot](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/24f53cf7-b515-497c-83c3-85aae7c9861f/so-ov-approach-so.png)
 
    In the image above, the Agent arrives at the Slot and begins performing its desired behavior. The Slot is now Occupied, denoted by the red-color ring.
@@ -123,9 +127,10 @@ A Smart Object Definition contains a list of Default Behavior Definitions that w
 3. The Smart Object Subsystem changes the Slot state from **Occupied** to **Free**.
 4. The Agent is now free to perform other tasks or search for another Smart Object.
 
-
-
-   Agents are responsible for releasing their claimed Slots. This can happen once their behavior is completed or interrupted.
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5a53f7ff-ee0c-4977-ad9a-b0558255afb4/so-ov-diagram-release.png)
+   > [!NOTE]
+   >
+   > Agents are responsible for releasing their claimed Slots. This can happen once their behavior is completed or interrupted.
 
 ### Aborting the Process
 

@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-The **Quick Find** widget is used to search and filter events displayed in the [Timing panel](https://dev.epicgames.com/documentation/unreal-engine/using-the-timing-panel-in-unreal-insights-for-unreal-engine?application_version=5.8). The widget can be opened from the Timing panel context menu by right-clicking on a **Timing event** or by using the **CTRL** + **F** shortcut when the Timing view has focus.
+Quickly search for events in the Timing Panel.
+
+The **Quick Find** widget is used to search and filter events displayed in the [Timing panel](using-the-timing-panel-in-unreal-insights-for-unreal-engine.md). The widget can be opened from the Timing panel context menu by right-clicking on a **Timing event** or by using the **CTRL** + **F** shortcut when the Timing view has focus.
 
 ![The Quick Find Widget is displayed with several filters.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4b39d606-eab3-41ba-b87d-f7281a0c9874/main-image.png)
 
@@ -78,9 +80,9 @@ As an example, you can create a metadata filter with the key "AssetPath" with St
 The second example below shows a combination of a metadata filter with other types of filters. It searches for all timer name events with the name "FRDGBufferPool\_CreateBuffer" that have a metadata field with the key "SizeInBytes" of a type Int, and a value greater than 6500.
 
 ![Example of filters according to the above description.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0aaa49bd-a401-40de-aba9-df350a72c6a1/filters-2.png)
-
-
-You can use the special string `*` to display all events that have attached metadata, regardless of key, type, or value.
+> [!NOTE]
+>
+> You can use the special string `*` to display all events that have attached metadata, regardless of key, type, or value.
 
 ## Controls
 
@@ -96,4 +98,6 @@ The controls at the bottom of the Quick Find panel are as follows:
 | **Apply Filter** | Highlights all timing events that pass the filter logic from the tracks. |
 | **Clear filters** | Stops highlighting events based on the filter's logic. |
 
-If you make changes to the filter's logic, you must click **Apply Filter** again to highlight events based on the new logic.
+> [!NOTE]
+>
+> If you make changes to the filter's logic, you must click **Apply Filter** again to highlight events based on the new logic.

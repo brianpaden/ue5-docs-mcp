@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Hardware and software requirements for building and running Wine-enabled container images.
+
 ## Requirements for Linux Containers
 
 You can build and run the Wine-enabled container images for Unreal Engine on Windows, macOS, or Linux. To build or run the container images, your computer will need to meet the following hardware requirements:
@@ -14,9 +16,9 @@ You can build and run the Wine-enabled container images for Unreal Engine on Win
 
 Your computer will also need to meet the following software requirements:
 
-* Windows: A 64-bit Windows 10 Home, Pro, Enterprise, or Education, version 1903 or newer with Docker Desktop for Windows installed. See the [Installing Docker](https://dev.epicgames.com/documentation/unreal-engine/hardware-and-software-requirements-for-wine-containers-for-unreal-engine?application_version=5.8#installingdocker) section below for instructions on how to install Docker Desktop for Windows.
-* macOS: macOS version 10.14 or newer with Docker Desktop for Mac installed. See the [Installing Docker](https://dev.epicgames.com/documentation/unreal-engine/hardware-and-software-requirements-for-wine-containers-for-unreal-engine?application_version=5.8#installingdocker) section below for instructions on how to install Docker Desktop for Mac.
-* Linux: A 64-bit version of CentOS 8 or newer, Debian 10 or newer, Fedora 32 or newer, Ubuntu 16.04 or newer, or any Linux distribution that meets [Docker's prerequisites](https://docs.docker.com/engine/install/binaries/#prerequisites) with Docker Engine installed. See the [Installing Docker](https://dev.epicgames.com/documentation/unreal-engine/hardware-and-software-requirements-for-wine-containers-for-unreal-engine?application_version=5.8#installingdocker) section below for instructions on how to install Docker Engine.
+* Windows: A 64-bit Windows 10 Home, Pro, Enterprise, or Education, version 1903 or newer with Docker Desktop for Windows installed. See the [Installing Docker](hardware-and-software-requirements-for-wine-containers-for-unreal-engine.md#installingdocker) section below for instructions on how to install Docker Desktop for Windows.
+* macOS: macOS version 10.14 or newer with Docker Desktop for Mac installed. See the [Installing Docker](hardware-and-software-requirements-for-wine-containers-for-unreal-engine.md#installingdocker) section below for instructions on how to install Docker Desktop for Mac.
+* Linux: A 64-bit version of CentOS 8 or newer, Debian 10 or newer, Fedora 32 or newer, Ubuntu 16.04 or newer, or any Linux distribution that meets [Docker's prerequisites](https://docs.docker.com/engine/install/binaries/#prerequisites) with Docker Engine installed. See the [Installing Docker](hardware-and-software-requirements-for-wine-containers-for-unreal-engine.md#installingdocker) section below for instructions on how to install Docker Engine.
 
 ## Installing Docker
 

@@ -1,6 +1,6 @@
 # Rotation Order
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/RotationOrder
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/rotationorder
 
 > Application Version: 5.8
 

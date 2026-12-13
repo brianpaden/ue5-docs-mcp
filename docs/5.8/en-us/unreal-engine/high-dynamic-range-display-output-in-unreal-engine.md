@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of HDR display output options available for your projects.
+
 You can output to High Dynamic Range (HDR) displays to take advantage of features such as higher contrast and a wider color gamut! The goal here is to give the displayed images characteristics that are more like natural light conditions experienced in the "real world". This is part of the move to the **Academy Color Encoding System** (ACES) standard wiich is a pipeline to ensure the consistent color is preserved across multiple formats and displays, and also as a way to *future-proof* the source material used without having to adjust it for another medium.
 
 ![Low Dynamic Range (LDR) ](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/80f8f93b-2d90-4534-b365-353eac4197df/ue5_1-low-dynamic-range.png)
@@ -25,7 +27,9 @@ The ACES Viewing Transform works in the following order in the viewing pipeline:
 * **Reference Rendering Transform (RRT)** - Then, this part takes the scene-referred color values and converts them to display-referred. In this process, it enables the rendered images to not rely on a specific display and, instead, can ensure a larger gamut and dynamic range that is correct for the specific display it's being output to, including ones that have yet to be created.
 * **Output Device Transform (ODT)** - Finally, this takes the HDR Data output of the RRT to then match it with the different devices and color spaces they can display. Because of this, each target requires its own ODT to be matched against (eg Rec709, Rec2020, DCI-P3, etc.).
 
-For additional information on the ACES Viewing Transform, you can download the PDF documentation from the [ACES GitHub](https://github.com/ampas/aces-dev/tree/master/documents) page or follow the links in the Reference Material section of this page.
+> [!NOTE]
+>
+> For additional information on the ACES Viewing Transform, you can download the PDF documentation from the [ACES GitHub](https://github.com/ampas/aces-dev/tree/master/documents) page or follow the links in the Reference Material section of this page.
 
 ## Enabling HDR Output
 
@@ -44,11 +48,15 @@ The Game User Settings controls will automatically clamp to the closest availabl
 
 Once you've set up the Blueprint or C++ call for GameUserSettings, you can run any cooked project, use the command line argument `-game mode`, use Standalone game mode, or Play-in-Editor (PIE) in a new window using exclusive fullscreen (press **Alt** + **Enter** or use the command `fullscreen` from the console window).
 
-Using borderless window or windowed mode will not currently work for HDR output.
+> [!NOTE]
+>
+> Using borderless window or windowed mode will not currently work for HDR output.
 
 ### Low Dynamic Range (LDR) UI support in HDR
 
-This particular feature is experimental and may change in a future release.
+> [!WARNING]
+>
+> This particular feature is experimental and may change in a future release.
 
 When HDR output has been enabled your User Interface (UI) may not look correct. We've added experimental support for LDR UI composition for this reason. It attempts to match the LDR look as closely as possible, although, it's recommended to boost the UI slightly to avoid looking washed out next to the vibrancy of the main scene.
 
@@ -70,6 +78,8 @@ HDR output to work properly. The following are some things to consider when you'
 * With some consoles, like the PS4, you may need to disable the system setting for **Enable HDCP** for HDR output to work properly.
 * For some displays, you may need to adjust display settings to get the correct output.
   + With NVIDIA GPUs, use the NVIDIA Control Panel and adjust the display resolution Output Color Format to use **RGB** and the Output Color Depth to use **10-bit** or **12-bit**. Depending on your hardware you may only have certain options available. Refer to your display's manual if you're unsure.
+
+    ![HDR Hardware and Setup Considerations](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8acdbb02-0c9a-4f3c-80fc-b0961fbe9a88/ue5_1-nvidia-control-panel.png)
 
     Click the image for a full-size view.
 

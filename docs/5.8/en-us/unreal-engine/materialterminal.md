@@ -1,8 +1,10 @@
 # MaterialTerminal
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/MaterialTerminal
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/materialterminal
 
 > Application Version: 5.8
+
+MaterialTerminal (v1) Experimental Make a material instance from another material
 
 ### Description
 

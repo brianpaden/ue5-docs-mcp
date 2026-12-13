@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn the basics of the Modeling editor mode.
+
 The **Modeling** editor mode, also known as **Modeling Mode**, provides a toolset for creating, sculpting, and editing 3D geometry directly in Unreal Engine (UE). These tools offer workflows for topology edits, UV creation, multiple material assignments, collision editing, and texture baking.
 
 This overview outlines:
@@ -12,27 +14,29 @@ This overview outlines:
 * The core concepts behind the tools and their workflow
 * The basics of working with the tools
 
-Before using Modeling Mode, we recommend understanding the following topics:
-
-* [Asset](https://dev.epicgames.com/documentation/unreal-engine/assets-and-content-packs-in-unreal-engine?application_version=5.8)
-* [Actor](https://dev.epicgames.com/documentation/unreal-engine/actors-and-geometry-in-unreal-engine?application_version=5.8)
-* [Component](https://dev.epicgames.com/documentation/unreal-engine/basic-components-in-unreal-engine?application_version=5.8)
-* [Level Editor](https://dev.epicgames.com/documentation/unreal-engine/level-editor-in-unreal-engine?application_version=5.8)
+> [!NOTE]
+>
+> Before using Modeling Mode, we recommend understanding the following topics:
+>
+> * [Asset](assets-and-content-packs-in-unreal-engine.md)
+> * [Actor](actors-and-geometry-in-unreal-engine.md)
+> * [Component](basic-components-in-unreal-engine.md)
+> * [Level Editor](level-editor-in-unreal-engine.md)
 
 ## Accessing Modeling Mode
 
-To access Modeling Mode, click the **Select Mode** dropdown and then click **Modeling**. Alternatively, press **SHIFT+5** to switch to this mode immediately. To learn more about the various modes, see [Level Editor Mode](https://dev.epicgames.com/documentation/unreal-engine/level-editor-modes-in-unreal-engine?application_version=5.8).
+To access Modeling Mode, click the **Select Mode** dropdown and then click **Modeling**. Alternatively, press **SHIFT+5** to switch to this mode immediately. To learn more about the various modes, see [Level Editor Mode](level-editor-modes-in-unreal-engine.md).
 
 ![Accessing Modeling Mode](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4e4b5d1a-c62a-4a90-bcf6-679a35a5f7b1/modeling-mode-dropdown.png)
-
-
-If **Modeling** does not appear in the mode dropdown, ensure the editor is enabled in your Plugins.
-
-**Edit** > **Plugins** > **Modeling Tools Editor Mode**
-
-To learn more, see [Working with Plugins](https://dev.epicgames.com/documentation/unreal-engine/working-with-plugins-in-unreal-engine?application_version=5.8).
-
-![Modeling Editor Plugin](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5863bd49-99b8-4247-9f7d-e8c4e14a5e3a/ue-5-2-modeling-plugin.png)
+> [!NOTE]
+>
+> If **Modeling** does not appear in the mode dropdown, ensure the editor is enabled in your Plugins.
+>
+> **Edit** > **Plugins** > **Modeling Tools Editor Mode**
+>
+> To learn more, see [Working with Plugins](working-with-plugins-in-unreal-engine.md).
+>
+> ![Modeling Editor Plugin](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5863bd49-99b8-4247-9f7d-e8c4e14a5e3a/ue-5-2-modeling-plugin.png)
 
 When you click the mode, Modeling Mode's user interface (UI) appears with multiple panels to help streamline your workflow.
 
@@ -40,14 +44,16 @@ When you click the mode, Modeling Mode's user interface (UI) appears with multip
 
 | Number | **Panel** | **Description** |
 | --- | --- | --- |
-| 1 | **Tool Category** | Categories organize a grouping of related tools. See [Tool Categories](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8#toolcategories) for more information. |
-| 2 | **Tool Palette** | Consists of tools of the selected category. To learn more about all the available tools, see [Modeling Tools](https://dev.epicgames.com/documentation/unreal-engine/modeling-tools-in-unreal-engine?application_version=5.8). |
+| 1 | **Tool Category** | Categories organize a grouping of related tools. See [Tool Categories](modeling-mode-in-unreal-engine.md#toolcategories) for more information. |
+| 2 | **Tool Palette** | Consists of tools of the selected category. To learn more about all the available tools, see [Modeling Tools](modeling-tools-in-unreal-engine.md). |
 | 3 | **Tool Properties** | Settings related to the selected tool. |
 | 4 | **Modeling Mode Quick Settings** | Access to common settings such as path location for assets, gizmo, element section, and new mesh objects. |
 
 ### Help Line
 
-An additional panel with tooltips, such as hotkey commands, is available in the [Bottom Toolbar](https://dev.epicgames.com/documentation/unreal-engine/level-editor-toolbar-in-unreal-engine?application_version=5.8) of the **Level Editor** when using Modeling Mode.
+An additional panel with tooltips, such as hotkey commands, is available in the [Bottom Toolbar](level-editor-toolbar-in-unreal-engine.md) of the **Level Editor** when using Modeling Mode.
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ab86279f-ba54-41f3-80d7-c63fa680789f/ue-5-2-tip-bar.png)
 
 Click image to expand.
 
@@ -67,7 +73,7 @@ Unreal Engine renders all models as triangulated meshes. In other words, when yo
 * UE's rendering is portable across all platforms, as all graphics drivers universally recognize triangles.
 * UE does not need to spend time and resources resolving quadrilateral (quad) polygons and n-gons (polygons with more than 4 sides) into triangles at runtime.
 
-In Modeling Mode, you can edit the triangles of your mesh using the **Triangle Edit** tool. This tool is one of the most low-level topology editing tools, based entirely on direct selection and editing of tris and vertices. Although Unreal Engine does not natively recognize quads or n-gons, it does support **PolyGroups**, which can mimic those features. PolyGroups are arbitrary collections of triangles that various tools in Modeling Mode can define. You can then manipulate these groupings for traditional box modeling with the [PolyGroup Edit](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-in-unreal-engine?application_version=5.8) tool, create UVs with the [UV tools](https://dev.epicgames.com/documentation/unreal-engine/uvs-category-in-unreal-engine?application_version=5.8), and more.
+In Modeling Mode, you can edit the triangles of your mesh using the **Triangle Edit** tool. This tool is one of the most low-level topology editing tools, based entirely on direct selection and editing of tris and vertices. Although Unreal Engine does not natively recognize quads or n-gons, it does support **PolyGroups**, which can mimic those features. PolyGroups are arbitrary collections of triangles that various tools in Modeling Mode can define. You can then manipulate these groupings for traditional box modeling with the [PolyGroup Edit](polygroup-edit-tool-in-unreal-engine.md) tool, create UVs with the [UV tools](uvs-category-in-unreal-engine.md), and more.
 
 When creating a mesh using one of the primitive shapes in the **Create** category, you can configure the PolyGroups of your new mesh using the **PolyGroup Mode** setting.
 
@@ -79,9 +85,11 @@ Additionally, you can assign PolyGroups with the following tools:
 * **Generate PolyGroups**
 * **Paint PolyGroups**
 
+![Creating PolyGroups](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e9dcbd7f-ad56-402e-b123-d7fcb47b741e/ue5-3-paint-polygroup-tool.png)
+
 Click image to expand.
 
-To learn more about creating and using PolyGroups, see [Understanding PolyGroups](https://dev.epicgames.com/documentation/unreal-engine/understanding-polygroups-in-unreal-engine?application_version=5.8).
+To learn more about creating and using PolyGroups, see [Understanding PolyGroups](understanding-polygroups-in-unreal-engine.md).
 
 ### Tools, Undo History, and Accepting Changes
 
@@ -101,9 +109,9 @@ The type of actor you choose to represent your mesh determines how Modeling Mode
 * **Dynamic Mesh:** Represents your model and is saved in the level only.
 * **Volume:** Represents an area that triggers a behavior and is saved in the level only.
 
-These types have various use cases and benefits. You can change the actor type of the current mesh using tools such as **Convert** and **Transfer**. Use the [Project Settings](https://dev.epicgames.com/documentation/unreal-engine/working-with-meshes-in-unreal-engine?application_version=5.8#modelingmodeprojectsettings) to configure the creation and selection of meshes and the saving of assets.
+These types have various use cases and benefits. You can change the actor type of the current mesh using tools such as **Convert** and **Transfer**. Use the [Project Settings](working-with-meshes-in-unreal-engine.md#modelingmodeprojectsettings) to configure the creation and selection of meshes and the saving of assets.
 
-To continue learning about how output types are handled and how to adjust settings for your workflow, see the [Working with Meshes](https://dev.epicgames.com/documentation/unreal-engine/working-with-meshes-in-unreal-engine?application_version=5.8) documentation.
+To continue learning about how output types are handled and how to adjust settings for your workflow, see the [Working with Meshes](working-with-meshes-in-unreal-engine.md) documentation.
 
 ## Using Modeling Mode
 
@@ -117,11 +125,15 @@ To create a new mesh, follow these steps:
 
 The editor creates the shape using the parameters you configured in the **Tool Properties** panel.
 
+[Video: V\_Y218Sk](https://dev.epicgames.com/community/api/cms/videos/V_Y218Sk/embed.html)
+
 You can also create custom meshes using tools in the Create category. For example, you can use the **Extrude Polygon** tool to draw an outline for a mesh and then extrude it to create a 3D shape.
 
+[Video: V\_wvEJoS](https://dev.epicgames.com/community/api/cms/videos/V_wvEJoS/embed.html)
 
-
-Several tools, such as **Extrude Polygon** and **Extrude Path**, use a grid to draw shapes. To control the position of the grid, **Ctrl + Click** your desired location.
+> [!TIP]
+>
+> Several tools, such as **Extrude Polygon** and **Extrude Path**, use a grid to draw shapes. To control the position of the grid, **Ctrl + Click** your desired location.
 
 ### Editing a Mesh
 
@@ -129,9 +141,13 @@ Most of the other tools in Modeling Mode are built around editing an existing me
 
 Individual operations in the **Triangle Edit** and **PolyGroup Edit** tools, such as **Extrude**, **Push Pull**, or **Cut Faces**, appear in the Tool Properties panel. After you make your edits, click the **Accept** button to finalize your changes or click **Cancel** to discard them.
 
+[Video: V\_6avZmp](https://dev.epicgames.com/community/api/cms/videos/V_6avZmp/embed.html)
+
 You can select any mesh in your world and edit it using these tools, including meshes that were not created in Modeling Mode. For example, you can use the [Lattice](https://dev.epicgames.com/documentation/unreal-engine/lattice-tool-in-unreal-engine?application_version=5.8) tool on a high-resolution mesh to quickly reshape it.
 
-If you plan to edit a high-resolution model, we highly recommend duplicating the asset using the **Duplicate** tool to preserve the original mesh.
+> [!WARNING]
+>
+> If you plan to edit a high-resolution model, we highly recommend duplicating the asset using the **Duplicate** tool to preserve the original mesh.
 
 ### Gizmo
 
@@ -143,6 +159,8 @@ To use an individual modeling gizmo consistent with the Level Editor's standard 
 
 1. Click the settings icon in **Modeling Mode Quick Settings**.
 2. Disable **Combined Gizmo**.
+
+![Gizmo Settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/943e5f39-e4cc-4410-ac5c-fb6069454aac/ue-5-2-gizmo-settings.png)
 
 Click image to expand.
 
@@ -179,6 +197,8 @@ To enable the tool, follow these steps:
 
 Additionally, when the setting is enabled, a **Select** category with tools for editing mesh selections becomes available.
 
+[Video: V\_7Tj5Es](https://dev.epicgames.com/community/api/cms/videos/V_7Tj5Es/embed.html)
+
 ### Custom Tool Presets
 
 As you use the various tools in Modeling Mode, you may establish workflows that involve repetitive settings for specific tools. Instead of repeatedly entering these settings, you can use the **Presets** option when selecting a tool. With custom presets, you can save current tool settings, reload these settings in the future, and manage which collections of presets are active and enabled for a project or user.
@@ -203,4 +223,4 @@ As you use the various tools in Modeling Mode, you may establish workflows that 
 | **Attributes** | Inspect and adjust the secondary properties of a mesh. |
 | **Misc** | Additional utility tools such as managing LODs and volume conversion. |
 
-To learn more about these categories and their specific tools, see [Modeling Tools](https://dev.epicgames.com/documentation/unreal-engine/modeling-tools-in-unreal-engine?application_version=5.8).
+To learn more about these categories and their specific tools, see [Modeling Tools](modeling-tools-in-unreal-engine.md).

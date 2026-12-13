@@ -4,7 +4,11 @@
 
 > Application Version: 5.8
 
-The latest version of this guide can be found in your local installation of Unreal Engine under the following directory: `Engine\Source\Runtime\NavigationSystem\DevDocs\How To Optimize Navmesh Generation.md`
+A How-To guide on how to optimize the Navigation Mesh generation speed.
+
+> [!NOTE]
+>
+> The latest version of this guide can be found in your local installation of Unreal Engine under the following directory: `Engine\Source\Runtime\NavigationSystem\DevDocs\How To Optimize Navmesh Generation.md`
 
 ## Overview
 

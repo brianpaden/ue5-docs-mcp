@@ -4,17 +4,27 @@
 
 > Application Version: 5.8
 
+How to customize the web page that plays back streamed video and audio, and how to exchange events between the page and the UE5 application.
+
 Information about customizing the frontend has been moved to the [Pixel Streaming Infrastructure](https://github.com/EpicGamesExt/PixelStreamingInfrastructure/tree/master/Frontend)
 
 ## The Frontend
 
 The frontend refers to the HTML, CSS, images, and JavaScript / TypeScript code that runs in web browsers and allows them to connect to Unreal Engine Pixel Streaming applications and interact with them. The frontend library is the foundation that developers can modify and extend to suit the needs of their Pixel Streaming experience.
 
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/554a6afb-e097-4d14-aa3e-eee672805d4d/frontendblank.jpg)
+
 Default frontend.
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/53736526-7351-4217-b8da-d7fc231eef70/frontendsettings.jpg)
 
 Frontend settings panel.
 
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/09e10450-8495-4be1-8296-70b42f9d3a85/frontendlight.jpg)
+
 Frontend lightmode with settings panel.
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/dc76497e-f1ae-499d-979d-9b10bcbccbce/frontendconnected.jpg)
 
 Frontend with an active stream connection.
 
@@ -22,6 +32,8 @@ Frontend with an active stream connection.
 
 Our new Pixel Streaming Infrastructure repository contains all of the up to date information regarding the frontend elements of Pixel Streaming.
 If you want to customise the Pixel Streaming frontend, head to [Customizing the Player Web Page](https://github.com/EpicGamesExt/PixelStreamingInfrastructure/tree/master/Frontend)
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/58ac2319-16c9-4b72-b3be-43c63b43225c/infragit.jpg)
 
 ## Why
 

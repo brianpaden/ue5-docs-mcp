@@ -4,7 +4,11 @@
 
 > Application Version: 5.8
 
-You can find similar information in video format in the Epic Developer Community site by watching the [Fracture and Clustering](https://dev.epicgames.com/community/learning/tutorials/k84m/chaos-destruction-fracture-and-clustering) tutorials.
+Overview of the various methods of fracturing Geometry Collections.
+
+> [!NOTE]
+>
+> You can find similar information in video format in the Epic Developer Community site by watching the [Fracture and Clustering](https://dev.epicgames.com/community/learning/tutorials/k84m/chaos-destruction-fracture-and-clustering) tutorials.
 
 The **Fracture Mode** is an editor mode that contains a wide variety of tools for creating, fracturing, and manipulating **Geometry Collections**. Geometry Collections are the asset type used by Chaos Destruction for simulating real-time fracturing in Unreal Engine.
 
@@ -14,7 +18,9 @@ Each fracture tool uses a different method, or algorithm, to generate different 
 
 In this guide you will learn to use the various fracturing tools available in the Fracture Mode.
 
-Before learning about the Fracture Mode, you should know how to create Geometry Collections from Actors in the Level. If you are not familiar with the process, refer to the [Geometry Collections User Guide](https://dev.epicgames.com/documentation/unreal-engine/chaos-destruction-key-concepts-in-unreal-engine?application_version=5.8).
+> [!NOTE]
+>
+> Before learning about the Fracture Mode, you should know how to create Geometry Collections from Actors in the Level. If you are not familiar with the process, refer to the [Geometry Collections User Guide](chaos-destruction-key-concepts-in-unreal-engine.md).
 
 ## Fracture the Geometry Collection
 
@@ -24,9 +30,13 @@ Before using the fracturing tools, create a Geometry Collection from a Static Me
 
 You can now access the available fracture tools under the **Fracture** section of the **Fracture Mode** panels. Each tool can be applied to the Geometry Collection as a whole, or to selected fractured pieces (individual bones) after fracturing.
 
+![Fracture methods included with the Fracture Mode](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3ec023ee-0c34-457e-9a77-4f9f920c8b7c/destruction-fracture-7.png)
+
 Click the image for full size.
 
 When applying a fracture method to the Geometry Collection, a new fracture level is created. This is reflected in the Geometry Collection's **Fracture Hierarchy** window.
+
+![The Fracture Hierarchy window](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6727f324-756d-4d79-bd4f-2c7acffabcd6/destruction-fracture-6b.png)
 
 Click the image for full size.
 
@@ -38,7 +48,7 @@ The levels in the fracture hierarchy represent the structure of the tree, with f
 
 You can use different fracturing tools each time you fracture the Geometry Collection, creating different fracture patterns per level in the Fracture Hierarchy.
 
-You can select multiple bones (fractured pieces) in the Geometry Collection by holding **CTRL** and selecting them directly in the viewport. You can also use the provided [selection tools](https://dev.epicgames.com/documentation/unreal-engine/fracture-mode-selection-tools-user-guide?application_version=5.8) to quickly select a set of bones directly.
+You can select multiple bones (fractured pieces) in the Geometry Collection by holding **CTRL** and selecting them directly in the viewport. You can also use the provided [selection tools](fracture-mode-selection-tools-user-guide.md) to quickly select a set of bones directly.
 
 ### Reset the Geometry Collection
 
@@ -58,6 +68,8 @@ The **View Settings** help you visualize what the Geometry Collection looks like
 | **Explode Amount** | Displays what the Geometry Collection will look like when it fractures during gameplay. A value of 1 will separate all bones and will show what a completely fractured Geometry Collection looks like. |
 | **Hide UnSelected** | Hides the bones that are not currently selected in the Geometry Collection. This helps you focus on specific bones while applying a fracture method. |
 | **Fracture Level** | Defines which fracture level to visualize. Selecting All will display the bones for all fracture levels. |
+
+![Explode Amount set to 1 to show Geometry Collection fully fractured](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b0f0465f-d4c8-4149-be44-4f211deb226a/destruction-fracture-9.png)
 
 Click the image for full size.
 
@@ -228,7 +240,9 @@ The Radial fracture tool comes with the following options:
 
 The **Planar** fracture tool is used to create a planar cut in the Geometry Collection. As cuts are created in the Geometry Collection, the gizmo resets to the centroid of your current selection. This is helpful if you are trying to make deliberate cuts as you select different Bones in the Viewport.
 
-You can disable the gizmo resetting to the center of your current selection by disabling **Center on Selection** under the **Placement Controls** section.
+> [!TIP]
+>
+> You can disable the gizmo resetting to the center of your current selection by disabling **Center on Selection** under the **Placement Controls** section.
 
 ![Disable the Center on Selection checkbox under the Placement Controls section](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d8b2a28d-2999-49d9-b205-7d0466209e82/destruction-fracture-32.png)
 
@@ -280,7 +294,9 @@ In the example below you can see the difference between setting the **Random Off
 
 ### Brick Fracture
 
-The Brick fracture tool is considered experimental and may receive significant changes in future versions of the engine.
+> [!NOTE]
+>
+> The Brick fracture tool is considered experimental and may receive significant changes in future versions of the engine.
 
 The **Brick** fracture tool generates a customizable brick pattern. You can specify how the bricks are arranged and their size for when the pattern is applied to the Geometry Collection.
 

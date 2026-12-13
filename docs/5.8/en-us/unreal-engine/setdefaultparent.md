@@ -1,6 +1,6 @@
 # Set Default Parent
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetDefaultParent
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setdefaultparent
 
 > Application Version: 5.8
 

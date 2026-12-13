@@ -1,6 +1,6 @@
 # Get Shape Settings
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetShapeSettings
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getshapesettings
 
 > Application Version: 5.8
 

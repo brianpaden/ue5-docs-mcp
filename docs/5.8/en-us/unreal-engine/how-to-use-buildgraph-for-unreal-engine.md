@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This page provides sample BuildGraph Script usage.
+
 **\*BuildGraph** is an **Unreal Automation Tool** script for creating extensible build processes in Unreal Engine which can be run locally or in parallel across a build farm.
 
 ## Run From the Command-line
@@ -54,7 +56,7 @@ You can see how control flow operates by executing the `Properties.xml` BuildGra
 ./RunUAT.bat BuildGraph -Script=Engine/Build/Graph/Examples/Properties.xml -Target="Property Examples" -Clean
 ```
 
-This script executes the conditionals that evaluate to true and outputs their corresponding messages. It also exhibits the behavior of several control flow statements that are described as part of the [BuildGraph Script Anatomy](https://dev.epicgames.com/documentation/unreal-engine/buildgraph-script-anatomy-for-unreal-engine?application_version=5.8).
+This script executes the conditionals that evaluate to true and outputs their corresponding messages. It also exhibits the behavior of several control flow statements that are described as part of the [BuildGraph Script Anatomy](buildgraph-script-anatomy-for-unreal-engine.md).
 
 ### Create an Installed Build of Unreal Engine
 

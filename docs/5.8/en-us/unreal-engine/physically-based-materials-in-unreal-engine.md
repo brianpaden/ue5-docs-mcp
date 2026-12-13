@@ -4,30 +4,34 @@
 
 > Application Version: 5.8
 
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c327e06a-0458-4fab-b450-5a0a8f027786/physmatheader.png)
+An overview of the primary physically based Material inputs and how best to use them.
 
-This document is designed to provide guidelines and best practices for working within Unreal Engine's **physically based Materials** system. It assumes that you have some familiarity with the Material creation process in Unreal. If you are completely new to Materials in Unreal, you may prefer to start with the [Essential Material Concepts](https://dev.epicgames.com/documentation/unreal-engine/essential-unreal-engine-material-concepts?application_version=5.8) page.
+![Image](https://dev.epicgames.com/community/api/documentation/image/10bb90ba-9ace-4c5b-84d2-0eefc634e024)
 
-This page focuses only on the Material attributes that are directly related to the physically based shading workflow. For a complete breakdown of all inputs on the Main Material node, see the [Material Inputs](https://dev.epicgames.com/documentation/unreal-engine/material-inputs-in-unreal-engine?application_version=5.8) page.
+This document is designed to provide guidelines and best practices for working within Unreal Engine's **physically based Materials** system. It assumes that you have some familiarity with the Material creation process in Unreal Engine. If you are completely new to Materials in Unreal Engine, you may prefer to start with the [Essential Material Concepts](designing-visuals-rendering-and-graphics/materials/essential-concepts) page.
+
+This page focuses only on the Material attributes that are directly related to the physically based shading workflow. For a complete breakdown of all inputs on the Main Material node, see the [Material Inputs](material-inputs-in-unreal-engine.md) page.
 
 ## What Does Physically Based Mean?
 
 **Physically based rendering** (PBR) means that surfaces approximate the way light behaves in the real world, as opposed to the way we intuitively think it should. Materials that adhere to PBR principles are more accurate and typically more natural looking than a shading workflow that relies fully on artist intuition to set parameters.
 
-Physically based Materials work equally well in all lighting environments. In addition, Material values can be less complex and interdependent, resulting in a more user-friendly Material creation workflow. These benefits are applicable even for non-photorealistic rendering, as evident in films from Pixar [[4]](https://dev.epicgames.com/documentation/unreal-engine/physically-based-materials-in-unreal-engine?application_version=5.8#smits) and Disney [[3]](https://dev.epicgames.com/documentation/unreal-engine/physically-based-materials-in-unreal-engine?application_version=5.8#burley).
+Physically based Materials work equally well in all lighting environments. In addition, Material values can be less complex and interdependent, resulting in a more user-friendly Material creation workflow. These benefits are applicable even for non-photorealistic rendering, as evident in films from Pixar [[4]](physically-based-materials-in-unreal-engine.md) and Disney [[3]](physically-based-materials-in-unreal-engine.md).
 
-For an in depth technical look at Unreal Engine's physically based Material and shading model, refer to this SIGGRAPH presentation [2](https://dev.epicgames.com/documentation/unreal-engine/physically-based-materials-in-unreal-engine?application_version=5.8#karis).
+> [!NOTE]
+> For an in depth technical look at Unreal Engine's physically based Material and shading model, refer to this SIGGRAPH presentation [2](physically-based-materials-in-unreal-engine.md).
 
 ## PBR Material Attributes
 
 These are the Material attributes that are directly related to the physically based aspect of Unreal Materials.
 
-* [Base Color](https://dev.epicgames.com/documentation/unreal-engine/physically-based-materials-in-unreal-engine?application_version=5.8#basecolor)
-* [Roughness](https://dev.epicgames.com/documentation/unreal-engine/physically-based-materials-in-unreal-engine?application_version=5.8#roughness)
-* [Metallic](https://dev.epicgames.com/documentation/unreal-engine/physically-based-materials-in-unreal-engine?application_version=5.8#metallic)
-* [Specular](https://dev.epicgames.com/documentation/unreal-engine/physically-based-materials-in-unreal-engine?application_version=5.8#specular)
+- [Base Color](physically-based-materials-in-unreal-engine.md#base-color)
+- [Roughness](physically-based-materials-in-unreal-engine.md#roughness)
+- [Metallic](physically-based-materials-in-unreal-engine.md#metallic)
+- [Specular](physically-based-materials-in-unreal-engine.md#specular)
 
-All of these inputs are designed to accept values between 0 and 1. In the case of Base Color this means a color or texture sample with RGB values that fall between 0 and 1.
+> [!NOTE]
+> All of these inputs are designed to accept values between 0 and 1. In the case of Base Color this means a color or texture sample with RGB values that fall between 0 and 1.
 
 Physically based values can be measured from real world Materials. Some examples are given below.
 
@@ -35,7 +39,7 @@ Physically based values can be measured from real world Materials. Some examples
 
 Base Color defines the overall color of the Material. The Base Color input accepts a **Vector3 (RGB)** value where each channel is automatically clamped between 0 and 1.
 
-![Base Color](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5c4dc23f-b578-4eec-9060-1cfb75fbf2c4/base-color.png)
+![Base Color](https://dev.epicgames.com/community/api/documentation/image/86266568-04a5-434d-a68b-d46f68aa1e74)
 
 If taken from the real world, this is the color when photographed using a polarizing filter (polarization removes the specular of nonmetals when aligned).
 
@@ -74,43 +78,42 @@ The Roughness input controls how rough or smooth a Material's surface is. In the
 
 Rough Materials scatter reflected light in more directions than smooth Materials, which results in diffuse, sometimes subtle reflections. Smooth surfaces reflect light more uniformly, resulting in clear, focused reflections or specular highlights.
 
-* A Roughness of 0 (smooth) results in a mirror reflection.
-* A Roughness of 1 (rough) results in a diffuse or matte surface.
+- A Roughness of 0 (smooth) results in a mirror reflection.
+- A Roughness of 1 (rough) results in a diffuse or matte surface.
 
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/214b071e-334f-4d92-99f3-bead35cc2ef1/roughness_nonmetal.png)
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/83e75954-9364-4c72-a2de-7c872ab5d431/roughness_metal.png)
+*Roughness values from 0 to 1. Nonmetal top, metal bottom.*
 
-Roughness values from 0 to 1. Nonmetal top, metal bottom.
+_Roughness values from 0 to 1._
 
-![Roughness value 0](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a26b60de-6af0-421b-a243-8c1915a3b08f/roughness-slider-00.png)
-![Roughness value 0](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/beb9fcfd-945d-4e3e-8d90-eda1f376ed1b/roughness-slider-01.png)
-![Roughness value 0](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/128aaa0c-8f8e-4585-aa08-c465eeee0cd5/roughness-slider-02.png)
-![Roughness value 0](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ec1f5040-515d-4e29-a711-7d113b2eae10/roughness-slider-03.png)
-![Roughness value 0](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9d2f4c13-9884-4f1c-9da6-39785a3eabc5/roughness-slider-04.png)
-![Roughness value 0](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/73df6818-770b-434d-912b-91478d10beba/roughness-slider-05.png)
-![Roughness value 0](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1956dab5-8343-4e61-b6df-a6fc98d89752/roughness-slider-06.png)
-![Roughness value 0](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/269dc105-ffeb-4160-8960-18969d1b5ec3/roughness-slider-07.png)
-![Roughness value 0](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c8088029-f72e-43a3-9a19-668f28c2212c/roughness-slider-08.png)
-![Roughness value 0](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1d0bb797-4c40-46ec-b9f8-7d2552ed4dc7/roughness-slider-09.png)
-![Roughness value 0](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8b34497f-1966-43a6-9e45-017cbcbfd5fa/roughness-slider-10.png)
-![Roughness value 0](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/360754bd-878f-4ac4-9453-04d4aa9e7a6a/roughness-slider-11.png)
-![Roughness value 0](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/25b84917-afa1-41b0-87f3-4ae862fd4c04/roughness-slider-12.png)
-![Roughness value 0](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c498b499-40f8-4a51-b0a8-e2842df208c9/roughness-slider-13.png)
-![Roughness value 0](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/79a7f477-3e47-4114-9a6a-7962154bddaf/roughness-slider-14.png)
-![Roughness value 0](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/055e0ac1-edef-4b20-93e9-6fc2aa956d1a/roughness-slider-15.png)
-![Roughness value 0](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9e9389d3-6286-449b-bcd0-e8cd5a42adf4/roughness-slider-16.png)
-![Roughness value 0](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4ab69bd7-1f6a-4344-9af2-0150b5740f53/roughness-slider-17.png)
-![Roughness value 0](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/76375c7c-aa25-47a0-ab1c-dab965bbfbec/roughness-slider-18.png)
-![Roughness value 0](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/93f6cc74-3f88-4f11-9bc2-e92f9cc11653/roughness-slider-19.png)
-![Roughness value 0](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1432aebc-b944-4f4a-8518-29a32a85b5ea/roughness-slider-20.png)
-
-**Roughness values from 0 to 1.**
+1. ![Step 1](https://dev.epicgames.com/community/api/documentation/image/6dffe6c6-f77a-47c6-b644-10cda1827c08)
+2. ![Step 2](https://dev.epicgames.com/community/api/documentation/image/af382db0-9377-4065-bfeb-4fe17d602337)
+3. ![Step 3](https://dev.epicgames.com/community/api/documentation/image/ab80f983-c156-482c-b347-19fc718d0b26)
+4. ![Step 4](https://dev.epicgames.com/community/api/documentation/image/dc72716d-9b41-4a86-90ff-59d4a28271fa)
+5. ![Step 5](https://dev.epicgames.com/community/api/documentation/image/2dde6c28-6bad-443f-ab0e-d45ef3d772f1)
+6. ![Step 6](https://dev.epicgames.com/community/api/documentation/image/ba9f641a-3e44-43b5-be1e-26bbbb02ba71)
+7. ![Step 7](https://dev.epicgames.com/community/api/documentation/image/0dc4f2a9-6223-4cea-833d-eca528f188e0)
+8. ![Step 8](https://dev.epicgames.com/community/api/documentation/image/111000fa-a2b1-421d-9253-1ec72dae4e1d)
+9. ![Step 9](https://dev.epicgames.com/community/api/documentation/image/7b4be3c5-c90e-4e01-82aa-0a2d7edcc0a8)
+10. ![Step 10](https://dev.epicgames.com/community/api/documentation/image/4ed53b6f-6f57-4837-9441-502ee7b1a393)
+11. ![Step 11](https://dev.epicgames.com/community/api/documentation/image/8a60ff2e-f7ab-45ab-9931-13c956a744f4)
+12. ![Step 12](https://dev.epicgames.com/community/api/documentation/image/393fff0c-4911-445e-abc8-6c719099137f)
+13. ![Step 13](https://dev.epicgames.com/community/api/documentation/image/6d1d2e35-49f0-454d-9827-86a8b23a3fa4)
+14. ![Step 14](https://dev.epicgames.com/community/api/documentation/image/334203e2-e328-44bf-8e42-25401056ff1f)
+15. ![Step 15](https://dev.epicgames.com/community/api/documentation/image/fa9b241b-7f93-4e1f-8cc4-14ee11f0a3f3)
+16. ![Step 16](https://dev.epicgames.com/community/api/documentation/image/6f41e644-f4b8-4d41-bd63-dafd6d002727)
+17. ![Step 17](https://dev.epicgames.com/community/api/documentation/image/9ac3fc65-868e-49bf-a12f-1d54ad2e1dff)
+18. ![Step 18](https://dev.epicgames.com/community/api/documentation/image/8792bf06-16db-48e1-a992-b4901941d900)
+19. ![Step 19](https://dev.epicgames.com/community/api/documentation/image/7210cd92-d3a3-4576-bacb-366eb7c73e30)
+20. ![Step 20](https://dev.epicgames.com/community/api/documentation/image/ebaf03c4-ff7f-49bc-a90d-ac125c90cc22)
+21. ![Step 21](https://dev.epicgames.com/community/api/documentation/image/f2a56b35-e566-4aab-a622-16094b850040)
 
 #### Mapping Roughness
 
 Roughness is frequently mapped on objects using a grayscale texture to add physical variation to a surface. Dark areas on a roughness map appear mirrorlike on the Material, while light areas are rough and appear less reflective.
 
 The video below shows the Roughness value increasing from 0 to 1, with a perlin texture controlling the distribution of **light (rough)** and **dark (smooth)** values. At 0, the Material preview is completely mirrorlike. At 1, the Material is perfectly matte. In-between values are more interesting, as parts of the surface appear smooth and parts appear rough.
+
+[Video: 1_4goroask](https://dev.epicgames.com/community/api/cms/videos/1_4goroask/embed.html)
 
 Roughness maps are frequently used to add scruffs, smudges, or other imperfections to Materials like plastic and metal.
 
@@ -126,30 +129,31 @@ The Metallic input accepts a value between 0 and 1, and defines whether your Mat
 
 In most cases, you should treat Metallic as a binary property in Unreal Engine. For pure surfaces, such as pure metal, pure stone, pure plastic, and so on, you should set Metallic to **either 0 or 1**, not anything in between. When creating hybrid surfaces like corroded, dusty, or rusty metals, you may find that you need some value between 0 and 1.
 
-* **Nonmetals** have a Metallic value of 0. This is the default value.
-* **Metals** have a Metallic value of 1.
+- **Nonmetals** have a Metallic value of 0. This is the default value.
+- **Metals** have a Metallic value of 1.
 
-![Metallic values](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2c9ce65a-a57b-4d94-869a-a7ce986e0a80/metallic.png)
+![Metallic values](https://dev.epicgames.com/community/api/documentation/image/0bcb0dbf-a86f-47a5-994d-af27b67e05c9)
 
-Metallic values 0 to 1.
+*Metallic values 0 to 1.*
 
-You may be reluctant at first to make any Material completely metallic. Resist the impulse to use partial values unless you have a good reason.
+> [!TIP]
+> You may be reluctant at first to make any Material completely metallic. Resist the impulse to use partial values unless you have a good reason.
 
 This example shows how a surface changes when Metallic is increased from 0 to 1 on a Material with relatively low Roughness.
 
-![Metallic value 0](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/daa404d9-6fce-4ed1-a225-b814d118f8ea/metallic-slider-00.png)
-![Metallic value .1](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3685ab77-d15b-4e6f-9c01-ccd1947d8017/metallic-slider-01.png)
-![Metallic value .2](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1328181e-27e9-4a48-9191-a6dc0fa9b644/metallic-slider-02.png)
-![Metallic value .3](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/524f6c68-5d79-4bae-b5a4-41d5d18aea16/metallic-slider-03.png)
-![Metallic value .4](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e37c9c43-c5d6-4b15-8921-1544550a4e19/metallic-slider-04.png)
-![Metallic value .5](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9bcc9d8c-03a0-4d83-a683-34a3df6ba423/metallic-slider-05.png)
-![Metallic value .6](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/dfafb4da-85dd-4dd9-8538-71f8ddd6b399/metallic-slider-06.png)
-![Metallic value .7](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3941756a-8889-47df-bf39-ef5f567d03ad/metallic-slider-07.png)
-![Metallic value .8](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2620161c-c3e8-40f1-87bf-2ff4c498b678/metallic-slider-08.png)
-![Metallic value .9](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/31f07482-ef43-42ca-8a6e-c29a1ddfe0b7/metallic-slider-09.png)
-![Metallic value 1](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a7398d2a-9051-4be5-b0a0-54ca3a10cb7a/metallic-slider-10.png)
+_Metallic values from 0 to 1._
 
-**Metallic values from 0 to 1.**
+1. ![Step 1](https://dev.epicgames.com/community/api/documentation/image/7ab3950e-c132-4ae3-aaa0-ab635b10a85c)
+2. ![Step 2](https://dev.epicgames.com/community/api/documentation/image/df0c7c6a-6c1a-4313-a94a-13a8b8f769e4)
+3. ![Step 3](https://dev.epicgames.com/community/api/documentation/image/b91e1121-2413-4271-accc-f290e6c71245)
+4. ![Step 4](https://dev.epicgames.com/community/api/documentation/image/c65f307b-6e2d-4b78-bbb5-6e8889acef0f)
+5. ![Step 5](https://dev.epicgames.com/community/api/documentation/image/3da145a8-d69a-419b-a4fe-8f4b34754025)
+6. ![Step 6](https://dev.epicgames.com/community/api/documentation/image/f9487e45-0281-4bd5-be06-ee13a3e4671f)
+7. ![Step 7](https://dev.epicgames.com/community/api/documentation/image/9ef493a1-455f-41fa-9e53-95185ad751eb)
+8. ![Step 8](https://dev.epicgames.com/community/api/documentation/image/c7775933-d7a5-4adb-be5a-3eabb0f468e7)
+9. ![Step 9](https://dev.epicgames.com/community/api/documentation/image/c2bb7901-c8c9-479e-aa04-e443afeb98e6)
+10. ![Step 10](https://dev.epicgames.com/community/api/documentation/image/516e2aa6-1dc4-4341-8445-1fe7a416c017)
+11. ![Step 11](https://dev.epicgames.com/community/api/documentation/image/503452d1-cd4d-4175-a466-b6515449911b)
 
 #### Mapping Metallic
 
@@ -163,12 +167,13 @@ This should be handled with a black and white mask passed into the Metallic inpu
 
 The Specular input takes a value between 0 and 1, and controls how much specular light the surface reflects.
 
-* A Specular value of 0 is fully non-reflective.
-* A Specular value of 1 is fully reflective.
+- A Specular value of 0 is fully non-reflective.
+- A Specular value of 1 is fully reflective.
 
 Unreal Engine uses a **default Specular of 0.5**, which represents approximately 4% specular reflection. This value is accurate for a vast majority of materials.
 
-For very diffuse Materials, you may be inclined to set this to zero. Resist! All Materials have specular, see this post for examples [[5]](https://dev.epicgames.com/documentation/unreal-engine/physically-based-materials-in-unreal-engine?application_version=5.8#hable).. The correct way to make very diffuse Materials is to use a high Roughness value.
+> [!TIP]
+> For very diffuse Materials, you may be inclined to set this to zero. Resist! All Materials have specular, see this post for examples [[5]](physically-based-materials-in-unreal-engine.md).. The correct way to make very diffuse Materials is to use a high Roughness value.
 
 ### Cavity Maps
 
@@ -193,23 +198,23 @@ For advanced use, this can be used to control the index of refraction (IOR). We 
 | Milk | 0.277 |
 | Skin | 0.35 |
 
-![Specular value 0](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c2a47053-1c26-425e-9cfc-906c948b6756/spec-slider-00.png)
-![Specular value .1](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fe83b14e-3ee1-45c6-ad03-8ce0789b8552/spec-slider-01.png)
-![Specular value .2](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cd912a0b-e801-4c93-905d-d18e338a857d/spec-slider-02.png)
-![Specular value .3](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/71d8fdde-6f9c-4ac9-b99a-6a5ebd368695/spec-slider-03.png)
-![Specular value .4](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5d3ecd19-ce2d-4862-886e-ae707641e80c/spec-slider-04.png)
-![Specular value .5](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2cd14e0b-1642-4664-acd3-52bccf5b23f0/spec-slider-05.png)
-![Specular value .6](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4777a6e1-3564-4670-a5b4-22c5e060f429/spec-slider-06.png)
-![Specular value .7](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9f08c3be-d444-4e8c-80cd-a568b2e1e75d/spec-slider-07.png)
-![Specular value .8](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2023bc51-a9b7-4ed8-b08e-26cc01241774/spec-slider-08.png)
-![Specular value .9](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/221379f8-65a2-4305-924d-f1f0ec98faed/spec-slider-09.png)
-![Specular value 1](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fbcecdb6-bd08-47cb-919e-e1abeab827d3/spec-slider-10.png)
+_Specular values from 0 to 1_
 
-**Specular values from 0 to 1**
+1. ![Step 1](https://dev.epicgames.com/community/api/documentation/image/709cf3ac-39f3-4fab-9c39-b503c2c52706)
+2. ![Step 2](https://dev.epicgames.com/community/api/documentation/image/fa0107fe-2d0c-4cea-b887-eb0532220bf3)
+3. ![Step 3](https://dev.epicgames.com/community/api/documentation/image/0d9b4db3-16ae-43db-be4b-840adb1bf66b)
+4. ![Step 4](https://dev.epicgames.com/community/api/documentation/image/26556a7a-0ee0-45b5-ae74-5c54e5d484b7)
+5. ![Step 5](https://dev.epicgames.com/community/api/documentation/image/f351dc31-ce24-4a3c-acd1-c88794aee58a)
+6. ![Step 6](https://dev.epicgames.com/community/api/documentation/image/1d52da21-5a5f-4109-9399-754121349de6)
+7. ![Step 7](https://dev.epicgames.com/community/api/documentation/image/8f2783c8-1dbc-45d6-b4f5-dc974fd561d1)
+8. ![Step 8](https://dev.epicgames.com/community/api/documentation/image/25c00bd3-da4b-4a04-bb51-71ec582607b1)
+9. ![Step 9](https://dev.epicgames.com/community/api/documentation/image/2809936a-f801-42d5-8426-57002d4207b5)
+10. ![Step 10](https://dev.epicgames.com/community/api/documentation/image/8fb3526b-08e6-4741-b180-132cb28c94e0)
+11. ![Step 11](https://dev.epicgames.com/community/api/documentation/image/27d44459-3607-4a86-b2f9-7d0acdf82fc6)
 
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/58ca76ab-10cd-410f-8b05-aeb754c190a3/measured_materials.png)
+![Image](https://dev.epicgames.com/community/api/documentation/image/e307d0fc-894a-45a4-b5ac-8105505077cd)
 
-Example measured Materials. Top: Charcoal, fresh concrete, worn asphalt. Bottom: Copper, iron, gold, aluminum, silver, nickel, titanium
+*Example measured Materials. Top: Charcoal, fresh concrete, worn asphalt. Bottom: Copper, iron, gold, aluminum, silver, nickel, titanium*
 
 ## References
 

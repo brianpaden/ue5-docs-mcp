@@ -1,10 +1,12 @@
 # Physics Asset Editor - Tools and Profiles
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/physics-asset-editor-in-unreal-engine---tools-and-profiles
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/physics-asset-editor-in-unreal-engine-tools-and-profiles
 
 > Application Version: 5.8
 
-The **Tools** and **Profiles** tabs enable you to choose how [Bodies](https://dev.epicgames.com/documentation/unreal-engine/physics-bodies-in-unreal-engine?application_version=5.8) are generated and allow for custom profiles for default properties of assigned
+User guide for the Tools and Profiles properties inside the Physics Asset Editor.
+
+The **Tools** and **Profiles** tabs enable you to choose how [Bodies](physics-bodies-in-unreal-engine.md) are generated and allow for custom profiles for default properties of assigned
 bodies and constraints.
 
 ![The Tools and Profiles tabs enable you to choose how Bodies are generated and allow for custom profiles for default properties of assigned bodies and constraints](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9ccaed45-6781-4752-a6c8-c79f1b779215/tools-and-profiles.png)
@@ -12,7 +14,7 @@ bodies and constraints.
 ## Tools Tab
 
 The **Tools** tab enables you to perform batch edits of your Physics Asset. It includes being able to add, generate or re-generate bodies for the entire skeleton or selected bodies
-in the [Skeleton Tree](https://dev.epicgames.com/documentation/unreal-engine/physics-asset-editor-in-unreal-engine---skeleton-tree?application_version=5.8).
+in the [Skeleton Tree](physics-asset-editor-in-unreal-engine-skeleton-tree.md).
 
 ![The Tools tab enables you to perform batch edits of your Physics Asset](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5b76dbfb-2671-4ebe-800c-0929eb7c3988/tools.png)
 
@@ -63,12 +65,12 @@ bodies.
 ## Profiles Tab
 
 The Physics Asset **Profiles** tab enables you to view, select, and edit a collection of settings for **Physical Animations** and **Constraints** that can be saved to profiles which can then be assigned
-to the selected bodies or constraints in the [Skeleton Tree](https://dev.epicgames.com/documentation/unreal-engine/physics-asset-editor-in-unreal-engine---skeleton-tree?application_version=5.8).
+to the selected bodies or constraints in the [Skeleton Tree](physics-asset-editor-in-unreal-engine-skeleton-tree.md).
 
 ![Profiles Tab](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8041d822-6ccb-420a-8be1-cf215bc82ab4/profiles.png)
-
-
-For additional information, see the [Using Profiles for Bodies and Constraints](https://dev.epicgames.com/documentation/unreal-engine/using-profiles-for-bodies-and-constraints-in-unreal-engine?application_version=5.8) page.
+> [!NOTE]
+>
+> For additional information, see the [Using Profiles for Bodies and Constraints](using-profiles-for-bodies-and-constraints-in-unreal-engine.md) page.
 
 ### Current Profile
 
@@ -98,7 +100,7 @@ Some options are available for the Current Profile by clicking the **arrow** dro
 When bodies or constraints are assigned a profile, there are a couple of places where you can check the status of the assignment:
 
 * From the Details panel
-* From the [Graph](https://dev.epicgames.com/documentation/unreal-engine/physics-asset-editor-in-unreal-engine---constraints-graph?application_version=5.8)
+* From the [Graph](physics-asset-editor-in-unreal-engine-constraints-graph.md)
 
 In the **Details** panel, the **Current Profile** being used for the selected body will be listed. When there isn't a profile assigned, it will be listed as **None**.
 
@@ -109,7 +111,7 @@ In the **Details** panel, the **Current Profile** being used for the selected bo
 | Unassigned Profile | Assigned Profile |
 | Unassigned Profile | Assigned Profile |
 
-In the [Graph](https://dev.epicgames.com/documentation/unreal-engine/physics-asset-editor-in-unreal-engine---constraints-graph?application_version=5.8), the selected bodies and their constraints will be displayed. The shading of the bodies and constraints will be based on which
+In the [Graph](physics-asset-editor-in-unreal-engine-constraints-graph.md), the selected bodies and their constraints will be displayed. The shading of the bodies and constraints will be based on which
 the profile is selected as the **Current Profile**.
 
 ![The shading of the bodies and constraints will be based on which profile is selected as the Current Profile](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/91bbc6af-7ee5-45e9-899f-8bb60f6a4158/profile-assignment.png)
@@ -118,7 +120,9 @@ For example, the Graph is showing the selected body and constraints, while the P
 is assigned to two of the four bodies in the Graph. When the Current Profile selected is assigned to a node, it will have an unshaded fill color, and when the node is not assigned that profile,
 it will appear shaded. The constraints displayed all appear with their fill color since the Current Profile for Constraints is set to **None**.
 
-For additional information about the nodes in the Graph, see the [Constraints Graph](https://dev.epicgames.com/documentation/unreal-engine/physics-asset-editor-in-unreal-engine---constraints-graph?application_version=5.8) page.
+> [!NOTE]
+>
+> For additional information about the nodes in the Graph, see the [Constraints Graph](physics-asset-editor-in-unreal-engine-constraints-graph.md) page.
 
 #### Physical Animation Profiles
 
@@ -140,9 +144,13 @@ When Bodies are selected and assigned a Physical Animation profile, the followin
 
 When Constraints are selected and assigned a Constraints Profile, the following options will become available:
 
+![Constraint Profiles](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d0afc7a1-2a0b-4f0e-9216-7f1ecb7eb6df/constraint-settings.png)
+
 Click the image to view the full size.
 
-For additional information, visit the [Constraints Reference](https://dev.epicgames.com/documentation/unreal-engine/physics-constraint-reference-in-unreal-engine?application_version=5.8) page.
+> [!NOTE]
+>
+> For additional information, visit the [Constraints Reference](physics-constraint-reference-in-unreal-engine.md) page.
 
 ### Thumbnail
 

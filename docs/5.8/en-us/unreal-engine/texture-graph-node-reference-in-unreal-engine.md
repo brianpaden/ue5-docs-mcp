@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Texture Graph node reference for procedurally creating and editing textures.
+
 ## Adjustment Nodes
 
 ### BrightnessContrast

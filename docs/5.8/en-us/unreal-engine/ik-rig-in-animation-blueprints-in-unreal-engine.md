@@ -4,15 +4,17 @@
 
 > Application Version: 5.8
 
-Once your **IK Rig** is created, you can reference it within [Animation Blueprints](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8) to use its IK behavior in gameplay.
+Use IK Rig in Animation Blueprints to create procedural IK adjustment of your character in gameplay.
+
+Once your **IK Rig** is created, you can reference it within [Animation Blueprints](animation-blueprints-in-unreal-engine.md) to use its IK behavior in gameplay.
 
 This document provides an overview of this process, and the various features available to you.
 
 #### Prerequisites
 
-* You have created an IK Rig for a **Skeletal Mesh**. Refer to the [IK Rig Editor](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-in-unreal-engine?application_version=5.8) page for example setup instructions.
+* You have created an IK Rig for a **Skeletal Mesh**. Refer to the [IK Rig Editor](ik-rig-in-unreal-engine.md) page for example setup instructions.
 * Your Skeletal Mesh has an **Animation Blueprint**, which the [Third Person Template](https://dev.epicgames.com/documentation/404) project provides if you do not have one.
-* You have a basic understanding of using [Animation Blueprints](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8).
+* You have a basic understanding of using [Animation Blueprints](animation-blueprints-in-unreal-engine.md).
 
 ## Setup
 

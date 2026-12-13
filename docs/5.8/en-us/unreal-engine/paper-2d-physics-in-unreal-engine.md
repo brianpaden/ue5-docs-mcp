@@ -4,11 +4,17 @@
 
 > Application Version: 5.8
 
+Examples of implementing physics for 2D games.
+
 This page provides an example of applying physics to sprites in 2D games.
 
-*For this example we are using a 2D Side Scroller Game, however you can apply the same concepts to any 2D game.*
+> [!NOTE]
+>
+> *For this example we are using a 2D Side Scroller Game, however you can apply the same concepts to any 2D game.*
 
 When using physics in any 2D style game, typically you'll want to apply some constraints to your sprite when physics are applied to prevent the sprite from moving or rotating in such a way that the card becomes visible to the player, or even worse, falls out of your game world as seen in the example below.
+
+[Video: 0\_2oubl3hw](https://dev.epicgames.com/community/api/cms/videos/0_2oubl3hw/embed.html)
 
 Above, we have applied physics to a sprite but have not applied any constraints to those physics so our object that falls and applies physics actually tumbles outside of our game world and off screen which is not what we want. We want our physics object to react to the world and player interaction, however we want to keep it inside our level and prevent it from rotating on certain axis so that the sprite is always fully visible.
 
@@ -22,12 +28,16 @@ For our sprite, we can apply constraints from the **Details** panel in addition 
 
    While this will apply physics and lock it to only the Y axis, there are additional issues that may occur with just this setting.
 
+   [Video: https://www.youtube.com/watch?v=pfEhG2MOBo0](https://www.youtube.com/watch?v=pfEhG2MOBo0)
+
    Our sprite is now locked to the Y axis, however you can see that it can still rotate freely which may not be what we want.
 4. Also in the *Constraints* section, choose a **Lock Rotation** (typically to the **X** axis for side scrolling games).
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f6577944-079a-4a8f-a710-c7fa2a38b1c5/constraints3.png)
 
    Now when physics is applied to the sprite its position is locked to the Y and its rotation is locked at the X.
+
+   [Video: https://www.youtube.com/watch?v=CRVDaw0VxEs](https://www.youtube.com/watch?v=CRVDaw0VxEs)
 
    You can also use the **Mode** option to constrain movement along a specified axis (in this case **XZPlane** to achieve the same effect).
 

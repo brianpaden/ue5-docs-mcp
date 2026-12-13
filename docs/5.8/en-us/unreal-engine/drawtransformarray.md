@@ -1,6 +1,6 @@
 # Draw Transform Array
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/DrawTransformArray
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/drawtransformarray
 
 > Application Version: 5.8
 

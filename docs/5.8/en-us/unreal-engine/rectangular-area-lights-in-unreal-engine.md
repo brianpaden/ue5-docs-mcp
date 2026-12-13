@@ -4,30 +4,16 @@
 
 > Application Version: 5.8
 
+The basics of understanding rectangular area lights.
+
 The **Rect Light** emits light into the scene from a rectangular plane with a defined width and height. You can use them to simulate any kind of light sources that have rectangular areas, such as televisions or monitor screens, overhead lighting fixtures, or wall sconces.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "RectLights do not behave like true area lights in all situations. See the discussion on mobility settings below.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> RectLights do not behave like true area lights in all situations. See the discussion on mobility settings below.
 
 Each Rect Light has two key settings, **Source Width** and **Source Height**, which determine the size of its rectangle along its local Y and Z axes:
 
-![Source Width and Source Height](https://dev.epicgames.com/community/api/documentation/image/f3a7e644-e4e5-4ae4-9c18-cf4038205157)
+![Source Width and Source Height](https://dev.epicgames.com/community/api/documentation/image/e1784f0e-9864-419a-afce-6732aef0872e)
 
 The Rect Light has a spherical attenuation radius, like a Point Light or a Spot Light. As shown in the image above, the Rect Light emits light within its sphere of attenuation only in the positive direction of its local X axis, similar to a Spot Light with its cone set to 180 degrees. However, specular highlights for Rect Lights show the width and height of the light's rectangular area.
 
@@ -37,18 +23,18 @@ Like other types of light sources, Rect Lights have three Mobility settings:
 - **Stationary:** With this setting, only the indirect illumination from the light is baked into lightmaps when you build lighting for your level. The direct lighting cast by the light is calculated dynamically every frame in the game. This setting preserves the high-quality soft shadowing and global illumination pre-computed by Lightmass, but it also permits you to change the color and intensity of the light in the game at runtime.
 - **Movable:** With this setting, the light is totally dynamic. None of its direct or indirect illumination is baked by Lightmass at all. This allows your light to cast correct shadows from moving objects in the game at runtime every frame. However, this setting is typically the slowest to render.
 
-![Rect Light Example](https://dev.epicgames.com/community/api/documentation/image/81bc0380-c468-4ce8-ae71-f8dcd7f49779)
+![Rect Light Example](https://dev.epicgames.com/community/api/documentation/image/b63167c9-fe25-4721-b5e1-5371ca548557)
 
 The mobility setting you choose also has a significant effect on the way the Rect Light casts light into the scene:
 
-- If your Rect Light is set to **Static** or **Stationary**, Lightmass takes the width and height of the light into account when it computes the illumination cast from the light source. For example, in the image on the left above, the light from the left and right extents of the rectangle reaches under the model and illuminates most of the floor. In this case, the light emitted from the RectLight is sampled from multiple points across its rectangular surface. Each sampled light emits a fraction of the overall light intensity, so you can think of the RectLight as a simulation of many weak point lights distributed across the rectangular surface. The number of samples increases with the quality of your light build. Preview builds use few samples, so their shadows can look quite blocky. However, raising the quality setting eventually converges toward smoother results, as shown above.
+- If your Rect Light is set to **Static** or **Stationary**, Lightmass takes the width and height of the light into account when it computes the illumination cast from the light source. For example, in the image on the left above, the light from the left and right extents of the rectangle reaches under the model and illuminates most of the floor. In this case, the light emitted from the RectLight is sampled from multiple points across its rectangular surface. Each sampled light emits a fraction of the overall light intensity, so you can think of the RectLight as a simulation of many weak point lights distributed across the rectangular surface. The number of samples increases with the quality of your light build. Preview builds use few samples, so their shadows can look quite blocky. However, raising the quality setting eventually converges toward smoother results, as shown above. > [!TIP] > If you set your Rect Light to **Stationary** Mobility, you may be able to achieve better quality shadows by also enabling the **Use Area Shadows for Stationary Light** setting.
 - If your Rect Light is set to **Movable**, its diffuse and specular lighting are both calculated across the full width and height of the rectangle every frame. How soft its shadows look depends on the shadowing method. For example, ray traced shadows sample the whole rectangle.
 
 Rect Lights that are set to **Stationary** or **Movable** are typically much more expensive to render than a Point Light or Spot Light with the same mobility. The exact cost scaling depends on the platform, but in general, Movable lights cost more than Stationary lights. The cost is also due in part to shadow casting, so you may be able to minimize the extra cost by turning off the **Cast Shadows** option. If your project uses MegaLights, many Movable Rect Lights can cast soft area shadows at a much lower cost. Alternatively, you could opt to set the mobility of the light to **Static**, which has no effect on runtime rendering performance at all.
 
 ## Rect Light Properties
 
-The properties of a **Rect Light** are broken up into the following categories: [Light](https://dev.epicgames.com/documentation/unreal-engine/rectangular-area-lights-in-unreal-engine?application_version=5.8#light), [Lightmass](https://dev.epicgames.com/documentation/unreal-engine/rectangular-area-lights-in-unreal-engine?application_version=5.8#lightmass), [Light Function](https://dev.epicgames.com/documentation/unreal-engine/rectangular-area-lights-in-unreal-engine?application_version=5.8), [Light Profiles](https://dev.epicgames.com/documentation/unreal-engine/rectangular-area-lights-in-unreal-engine?application_version=5.8), Performance, and Distance Field Shadows.
+The properties of a **Rect Light** are broken up into the following categories: [Light](rectangular-area-lights-in-unreal-engine.md#light), [Lightmass](rectangular-area-lights-in-unreal-engine.md#lightmass), [Light Function](rectangular-area-lights-in-unreal-engine.md), [Light Profiles](rectangular-area-lights-in-unreal-engine.md), Performance, and Distance Field Shadows.
 
 ### Light
 
@@ -105,7 +91,7 @@ The properties of a **Rect Light** are broken up into the following categories: 
 
 ### Lightmass
 
-The settings in this section are specific to the way this light is treated by the [Lightmass](https://dev.epicgames.com/documentation/unreal-engine/global-illumination-in-unreal-engine?application_version=5.8) global illumination system. They affect only the precomputed lighting from Static and Stationary lights.
+The settings in this section are specific to the way this light is treated by the [Lightmass](global-illumination-in-unreal-engine.md) global illumination system. They affect only the precomputed lighting from Static and Stationary lights.
 
 | Property | Description |
 | --- | --- |
@@ -115,7 +101,7 @@ The settings in this section are specific to the way this light is treated by th
 
 ### Light Functions
 
-Use the settings in this section to set up a [Light Function](https://dev.epicgames.com/documentation/unreal-engine/using-light-functions-in-unreal-engine?application_version=5.8) for this light. Light functions aren't available on Static lights, and a Rect Light's light function isn't applied in volumetric fog.
+Use the settings in this section to set up a [Light Function](using-light-functions-in-unreal-engine.md) for this light. Light functions aren't available on Static lights, and a Rect Light's light function isn't applied in volumetric fog.
 
 | Property | Description |
 | --- | --- |
@@ -127,30 +113,14 @@ Use the settings in this section to set up a [Light Function](https://dev.epicga
 
 ### Light Profiles
 
-Use the settings in this section to set up an [IES profile](https://dev.epicgames.com/documentation/unreal-engine/using-ies-light-profiles-in-unreal-engine?application_version=5.8) for this light.
+Use the settings in this section to set up an [IES profile](using-ies-light-profiles-in-unreal-engine.md) for this light.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Note that Rect Lights project their IES profiles from the center of the light, not along the edges of the light's rectangular area. This may produce unexpected results.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Note that Rect Lights project their IES profiles from the center of the light, not along the edges of the light's rectangular area. This may produce unexpected results.
 
 | Property | Description |
 | --- | --- |
-| **IES Texture** | The IES Texture Asset assigned to the light's profile. Note that IES files are ASCII files, not image files, even though Unreal represents them as textures. |
+| **IES Texture** | The IES Texture Asset assigned to the light's profile. Note that IES files are ASCII files, not image files, even though Unreal Engine represents them as textures. |
 | **Use IES Intensity** | Determines the source of the light's brightness. Available only when an **IES Texture** is set. When this option is enabled, the light uses brightness set in the IES profile, in Lumens. When this option is disabled, the light uses its Intensity setting. |
 | **IES Intensity Scale** | Scales the brightness contribution when Use IES Intensity is enabled, to avoid the light overwhelming the scene. |
 

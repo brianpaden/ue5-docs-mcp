@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Describes how to create and configure a new project in Unreal Engine.
+
 When you launch **Unreal Engine**, the **Unreal Project Browser** opens automatically. This is where you can:
 
 * Create a new project.
@@ -28,20 +30,24 @@ To create a new project, follow these steps:
    * Automotive, Product Design, and Manufacturing (APM)
 2. Select a **template** (2) for your project. The templates you can choose from are based on the category you selected in step 1.
 
-   Unreal Engine contains a number of **project templates** you can use as a starting point for your own projects. To learn more about the different project templates available, refer to the [Templates Reference](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-templates-reference?application_version=5.8) page.
+   > [!TIP]
+   >
+   > Unreal Engine contains a number of **project templates** you can use as a starting point for your own projects. To learn more about the different project templates available, refer to the [Templates Reference](unreal-engine-templates-reference.md) page.
 3. Configure the **Project Defaults** (3). In this section, you can select your target platform (that is, the hardware where your game or application will run, like a computer or a mobile device), configure quality and ray tracing settings, and more.
 
-   Some of the settings below may not be available for certain templates. For example, the Handheld AR template can only use Blueprint implementation.
+   > [!NOTE]
+   >
+   > Some of the settings below may not be available for certain templates. For example, the Handheld AR template can only use Blueprint implementation.
 
    You can configure the following settings:
 
    | Setting | Description |
    | --- | --- |
-   | **Implementation** | Select how you want to implement your project's logic, such as character movement, level transitions, and so on.  You can choose from the following options:  * **Blueprint**, if you want to build your project in the Unreal Editor, and use the Blueprint Visual Scripting system to create interactions and behavior. * **C++**, if you want to build your project by programming with C++ in Visual Studio. For more information about these implementation methods, refer to the following pages:  * [Blueprint Visual Scripting](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8) * [Programming with C++](https://dev.epicgames.com/documentation/unreal-engine/programming-with-cpp-in-unreal-engine?application_version=5.8) |
+   | **Implementation** | Select how you want to implement your project's logic, such as character movement, level transitions, and so on.  You can choose from the following options:  * **Blueprint**, if you want to build your project in the Unreal Editor, and use the Blueprint Visual Scripting system to create interactions and behavior. * **C++**, if you want to build your project by programming with C++ in Visual Studio. [!TIP]  For more information about these implementation methods, refer to the following pages:  * [Blueprint Visual Scripting](blueprints-visual-scripting-in-unreal-engine.md) * [Programming with C++](programming-with-cpp-in-unreal-engine.md) |
    | **Target Platform** | Select the kind of platform your project is intended for:  * **Desktop** * **Mobile** |
    | **Quality Preset** | Select the maximum quality level, based on which platform your project targets. We recommend that you choose:  * **Maximum**, if you are developing your project for a computer or game console. * **Scalable**, if you are developing your project for mobile devices. |
    | **Starter Content** | Select whether you want your new project to include **starter content**. Starter content includes some simple Static Meshes with basic textures and Materials. It is useful if you want to start learning and experimenting straight away, without worrying about sourcing and importing custom content. |
-   | **Ray Tracing** | Select whether to enable or disable **ray tracing** for your project.  For more information about ray tracing in Unreal Engine, refer to the  page. |
+   | **Ray Tracing** | Select whether to enable or disable **ray tracing** for your project.  [!TIP]  For more information about ray tracing in Unreal Engine, refer to the  page. |
 4. Select where you want to store your project, and give your project a name (4).
 5. Click **Create** (5) to finish creating your new project.
 

@@ -1,6 +1,6 @@
 # Draw Line
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/DrawLine
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/drawline
 
 > Application Version: 5.8
 

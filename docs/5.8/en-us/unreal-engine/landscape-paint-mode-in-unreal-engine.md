@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Guide to the Landscape Paint mode tools and how to use them.
+
 The **Landscape Paint Mode** tools adjust layer weights to selectively apply materials and modify the appearance of your landscape.
 
 ![Grassy Field Example by Quixel](https://dev.epicgames.com/community/api/documentation/image/5ff8065b-3e8b-498d-a2b8-ee883273a225)
@@ -29,47 +31,10 @@ Each landscape layer that is declared in the Landscape Material can populate the
 
 _Select your active layer from the Target Layers list in the Landscape Mode panel_
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Landscape thumbnails remain an approximation and can be turned off if they’re not deemed representative enough of the final look. Deselect the checkbox for <b>Display Target Layer Thumbnails</b> in the Landscape project Settings.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26364185,
-      "caption": "",
-      "alt_text": "Display-target-thumbnails-checkbox",
-      "image": {
-        "id": 26364185,
-        "file_name": "Display-target-layer-thumbnails.png",
-        "file_size": 10806,
-        "content_type": "image/png",
-        "created_at": "2026-01-06T22:20:15.133+00:00",
-        "height": 128,
-        "width": 498,
-        "storage_key": "e02c21d8-6e70-487c-851c-edd9e2df136b",
-        "context": "documentation"
-      },
-      "storage_key": "e02c21d8-6e70-487c-851c-edd9e2df136b",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Landscape thumbnails remain an approximation and can be turned off if they’re not deemed representative enough of the final look. Deselect the checkbox for **Display Target Layer Thumbnails** in the Landscape project Settings.
+>
+> ![Display-target-thumbnails-checkbox](https://dev.epicgames.com/community/api/documentation/image/e02c21d8-6e70-487c-851c-edd9e2df136b)
 
 The highlighted layer is applied to the landscape according to the tool’s options and [brush](building-virtual-worlds/landscape-outdoor-terrain/editing-landscapes/landscape-brushes) settings.
 
@@ -77,24 +42,8 @@ The highlighted layer is applied to the landscape according to the tool’s opti
 
 _Moutain Landscape with multiple paint layers_
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Paint tools manipulate the weightmap of the landscape similar to how the Sculpting tools manipulate heightmaps.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The Paint tools manipulate the weightmap of the landscape similar to how the Sculpting tools manipulate heightmaps.
 
 Layers are created in the Landscape Material. For more information about layers and Landscape Materials, see [Landscape Material Layer Blending](building-virtual-worlds\landscape-outdoor-terrain\landscape-material-layer-blending).
 
@@ -102,53 +51,10 @@ Layers are created in the Landscape Material. For more information about layers 
 
 A **L****ayer Info Object** is an asset that contains the weightmap and other information about a particular Landscape layer. Every Landscape layer must have a layer info object assigned to it. You can create layer info objects in the Landscape Mode panel.
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 2711,
-  "excerpt_assignment_id": 2616,
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "There are two kinds of layer info object, Weight-Blended and Non Weight-Blended:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "<strong>Weight-Blended</strong> - Painting a weight-blended layer will decrease the weight of all other weight-blended layers. For example, painting mud will remove grass, and painting grass will remove mud. This is the most commonly used type of layer info object.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "<strong>Non Weight-Blended</strong> - Layers that are independent of each other. Painting a non weight-blended layer does not affect the weights of the other layers. These are used for more advanced effects, such as blending snow onto other layers: instead of having grass, mud, rock <em>or</em> snow, you would use a non weight-blended snow layer to blend between \"grass, mud, or rock\" and \"snowy grass, snowy mud, or snowy rock.\"",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "n3E2",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+There are two kinds of layer info object, Weight-Blended and Non Weight-Blended:
+
+- **Weight-Blended** - Painting a weight-blended layer will decrease the weight of all other weight-blended layers. For example, painting mud will remove grass, and painting grass will remove mud. This is the most commonly used type of layer info object.
+- **Non Weight-Blended** - Layers that are independent of each other. Painting a non weight-blended layer does not affect the weights of the other layers. These are used for more advanced effects, such as blending snow onto other layers: instead of having grass, mud, rock *or* snow, you would use a non weight-blended snow layer to blend between "grass, mud, or rock" and "snowy grass, snowy mud, or snowy rock."
 
 You can either create a layer info object from the layer itself, or reuse an existing layer info object from another Landscape.
 
@@ -167,24 +73,8 @@ Layer Info Objects exist as assets in the **Content Browser** after creation, an
 1. Find and select the layer info object in the **Content Browser**.
 2. In the **Target Layers** section, click the **Assign** icon to the right of the layer you want to use as the layer info object. ![Icon-with-circle-and-arrow](https://dev.epicgames.com/community/api/documentation/image/02930971-b42b-4225-b7c8-1a1bc8ac6f16)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Layer info objects can only be used if their layer name matches the layer they were originally created for.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Layer info objects can only be used if their layer name matches the layer they were originally created for.
 
 The primary purpose of layer info objects is to store the weightmap data for a painted layer.
 
@@ -220,11 +110,11 @@ By default the Auto-Fill Target Layer feature will leave target layers empty if 
 | Option | Description |
 | --- | --- |
 | **Layer Name** | Displays the name of the layer |
-| **Phys Material** | The [Physical Material](https://dev.epicgames.com/documentation/en-us/unreal-engine/physical-materials-in-unreal-engine) (if any) assigned to areas of Landscape where this layer is dominant. |
-| **Hardness** | The value used by the [Erosion](https://dev.epicgames.com/documentation/en-us/unreal-engine/landscape-erosion-tool-in-unreal-engine) tool. |
+| **Phys Material** | The [Physical Material](physical-materials-in-unreal-engine.md) (if any) assigned to areas of Landscape where this layer is dominant. |
+| **Hardness** | The value used by the [Erosion](landscape-erosion-tool-in-unreal-engine.md) tool. |
 | **Minimum Collision Relevance Weight** | Determines the minimum required weight needed to be considered the dominant layer. |
-| **Weight Blending Method** | Described in the [Weight Blending](https://dev.epicgames.com/documentation/unreal-engine/landscape-paint-mode-in-unreal-engine?application_version=5.8#weight-blending) section. |
-| **Weight Blend Group** | Described in the [Weight Blending](https://dev.epicgames.com/documentation/unreal-engine/landscape-paint-mode-in-unreal-engine?application_version=5.8#weight-blending) section. |
+| **Weight Blending Method** | Described in the [Weight Blending](landscape-paint-mode-in-unreal-engine.md#weight-blending) section. |
+| **Weight Blend Group** | Described in the [Weight Blending](landscape-paint-mode-in-unreal-engine.md#weight-blending) section. |
 | **Layer Usage Debug Color** | Determines the color used when debugging layers. |
 | **Spline Falloff Modulation** | Settings for controlling Spline Falloff Modulation. |
 
@@ -250,7 +140,7 @@ _Click the X to delete the orphaned layer_
 
 ### Weight Editing
 
-At each vertex in your landscape, each target layer has a weight specifying how much influence that layer has on the Landscape. Layers have no particular blending order. It is up to the material to decide what to do with the layer’s weight value, and how it should influence the final shading properties via a variety of [landscape material](https://dev.epicgames.com/documentation/unreal-engine/landscape-materials-in-unreal-engine?application_version=5.8) nodes. That means that the “weight blending” behavior is entirely controlled at the landscape material level. However, the landscape editor mode offers a way to manipulate the weights of target layers at edit-time, which achieves a form of “weight-blending” that can take into account other target layers (and/or edit layers). This ensures that the weights of a certain set of target layers end up normalized (i.e. their sum is equal or inferior to 255).
+At each vertex in your landscape, each target layer has a weight specifying how much influence that layer has on the Landscape. Layers have no particular blending order. It is up to the material to decide what to do with the layer’s weight value, and how it should influence the final shading properties via a variety of [landscape material](landscape-materials-in-unreal-engine.md) nodes. That means that the “weight blending” behavior is entirely controlled at the landscape material level. However, the landscape editor mode offers a way to manipulate the weights of target layers at edit-time, which achieves a form of “weight-blending” that can take into account other target layers (and/or edit layers). This ensures that the weights of a certain set of target layers end up normalized (i.e. their sum is equal or inferior to 255).
 
 ### Weight Blending
 
@@ -280,7 +170,7 @@ The tools use the following controls:
 | **Ctrl+Z** | Undo last stroke. |
 | **Ctrl+Y** | Redo last undone stroke. |
 
-Though each tool has specific options, they all use the brush options described [here](https://dev.epicgames.com/documentation/en-us/unreal-engine/landscape-brushes-in-unreal-engine) and share this setting:
+Though each tool has specific options, they all use the brush options described [here](landscape-brushes-in-unreal-engine.md) and share this setting:
 
 | Common Option | Description |
 | --- | --- |
@@ -308,43 +198,13 @@ The Smooth tool averages the layer weights across the area on which the tool is 
 
 **Layer Smoothing**
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26364159,
-  "caption_left": "Landscape Smooth Layer Before",
-  "image_right_id": 26364160,
-  "caption_right": "Landscape Smooth Layer After",
-  "image_left": {
-    "id": 26364159,
-    "file_name": "03-layer-smoothing-before.png",
-    "file_size": 1042441,
-    "content_type": "image/png",
-    "created_at": "2026-01-06T21:55:27.143+00:00",
-    "height": 500,
-    "width": 900,
-    "storage_key": "23100aca-d1b7-400c-b5a8-676dc946d4bb",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26364160,
-    "file_name": "04-layer-smoothing-after.png",
-    "file_size": 987337,
-    "content_type": "image/png",
-    "created_at": "2026-01-06T21:55:27.321+00:00",
-    "height": 500,
-    "width": 900,
-    "storage_key": "c4d53d9a-42d8-45aa-8485-9385c88fdd72",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "23100aca-d1b7-400c-b5a8-676dc946d4bb",
-  "image_right_storage_key": "c4d53d9a-42d8-45aa-8485-9385c88fdd72",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Landscape Smooth Layer Before](https://dev.epicgames.com/community/api/documentation/image/23100aca-d1b7-400c-b5a8-676dc946d4bb)
+
+_Landscape Smooth Layer Before_
+
+![Landscape Smooth Layer After](https://dev.epicgames.com/community/api/documentation/image/c4d53d9a-42d8-45aa-8485-9385c88fdd72)
+
+_Landscape Smooth Layer After_
 
 | Option | Description |
 | --- | --- |

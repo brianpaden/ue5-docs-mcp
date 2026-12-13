@@ -1,8 +1,10 @@
 # PlaneFalloffField
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/PlaneFalloffField
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/planefallofffield
 
 > Application Version: 5.8
+
+PlaneFalloffField (v1) PlaneFalloff Field Dataflow node
 
 ### Description
 

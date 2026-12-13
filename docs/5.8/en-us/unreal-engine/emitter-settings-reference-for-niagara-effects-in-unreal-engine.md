@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This page contains reference information for the Emitter Settings group in a Niagara emitter.
+
 ## Emitter Properties Item
 
 ![Emitter Properties](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/148b0331-5037-466c-ac4a-45c543f1d110/01-emitter-properties-item.png)
@@ -22,7 +24,7 @@ By default, the **Emitter Properties** item is included in every created emitter
 | **Requires Persistent ID** | When this is enabled, all particles emitted will be assigned a persistent ID. |
 | **Combine Event Spawn** | This setting allows event based spawning to be combined into a single spawn. |
 | Scalability |  |
-| Scalability Settings For Scalability, there are five general settings: **Low**, **Medium**, **High**, **Epic**, and **Cinematic**. You can click to enable or disable a category for a particular emitter. Each category also has a dropdown menu listing various platforms that can display graphics at a particular level. You can include or exclude specific platforms in a category, instead of just enabling or disabling that category. Consoles and some mobile platforms will not be displayed unless you set up the appropriate configuration and device profiles. |  |
+| Scalability Settings For Scalability, there are five general settings: **Low**, **Medium**, **High**, **Epic**, and **Cinematic**. You can click to enable or disable a category for a particular emitter. Each category also has a dropdown menu listing various platforms that can display graphics at a particular level. You can include or exclude specific platforms in a category, instead of just enabling or disabling that category.  [!NOTE] Consoles and some mobile platforms will not be displayed unless you set up the appropriate configuration and device profiles. |  |
 | **Setting** | **Platforms to Include or Exclude** |
 | **Low** | * Windows * Mac * Linux * Android |
 | **Medium** | * Windows * iOS * Mac * Linux * Android |

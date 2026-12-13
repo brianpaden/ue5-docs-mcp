@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to use Movie Render Queue in a distributed build to create movies on end-users' devices
+
 In addition to rendering using the **Movie Render Queue** user interface, you can also execute renders using **Blueprints** on runtime distributed builds. This makes it so that renders can be created on end-user devices.
 
 This document provides an overview of how to create renders using Blueprints, and the functions available to you to configure various settings.
@@ -11,11 +13,11 @@ This document provides an overview of how to create renders using Blueprints, an
 #### Prerequisites
 
 * You have completed the prerequisite steps from the Movie Render Queue section of the  page.
-* You have an understanding of using [Blueprints](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8) in Unreal Engine.
+* You have an understanding of using [Blueprints](blueprints-visual-scripting-in-unreal-engine.md) in Unreal Engine.
 
 ## Movie Pipeline Subsystem
 
-Movie Render Queue in Blueprints is accessed using the **Movie Pipeline Runtime Subsystem** node. This subsystem features a **Queue** which contains a list of rendering **jobs**. Each job can contain one or more **shots**, and each job also has its own **configuration**, which contains the [render settings](https://dev.epicgames.com/documentation/unreal-engine/cinematic-render-settings-and-formats-in-unreal-engine?application_version=5.8) used to render its shots. To render a video, you need to build a list of jobs, allocate them to the queue, then call the Movie Render Queue subsystem's **Executor** to process the queue.
+Movie Render Queue in Blueprints is accessed using the **Movie Pipeline Runtime Subsystem** node. This subsystem features a **Queue** which contains a list of rendering **jobs**. Each job can contain one or more **shots**, and each job also has its own **configuration**, which contains the [render settings](cinematic-render-settings-and-formats-in-unreal-engine.md) used to render its shots. To render a video, you need to build a list of jobs, allocate them to the queue, then call the Movie Render Queue subsystem's **Executor** to process the queue.
 
 To add this, right-click in the **Event Graph** and select **Engine Subsystems > Get MoviePipelineQueueEngineSubsystem**.
 
@@ -26,7 +28,7 @@ To add this, right-click in the **Event Graph** and select **Engine Subsystems >
 From the **Movie Pipeline Runtime Subsystem** node, there are three main functions and steps required for successfully rendering using Blueprints.
 
 1. **Allocate Job**, which is a function used to assign a **Level Sequence** to the render job.
-2. **Set Configuration**, which is used to assign a [render configuration](https://dev.epicgames.com/documentation/unreal-engine/cinematic-render-settings-and-formats-in-unreal-engine?application_version=5.8).
+2. **Set Configuration**, which is used to assign a [render configuration](cinematic-render-settings-and-formats-in-unreal-engine.md).
 3. **Render Job**, which renders the job using the provided sequence and configuration.
 
 ### Allocate Job
@@ -45,7 +47,7 @@ Next, drag off the **Allocate Job** node's **Return Value** pin and create a **S
 
 ![set configuration](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7eab50e8-f0a6-405d-8426-6a45206e135c/basic4.png)
 
-Assuming you already saved a custom render configuration as a [Preset](https://dev.epicgames.com/documentation/unreal-engine/cinematic-render-settings-and-formats-in-unreal-engine?application_version=5.8#preset), assign it in the **In Preset** pin.
+Assuming you already saved a custom render configuration as a [Preset](cinematic-render-settings-and-formats-in-unreal-engine.md#preset), assign it in the **In Preset** pin.
 
 ![assign render configuration to set configuration](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b54ee001-1eb3-4491-97fd-743881c80565/basic5.png)
 
@@ -67,16 +69,16 @@ If you want to edit or create new render settings for a job, you can connect **G
 
 ![customize settings using get configuration and find or add settings by class](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f7e195d4-03d9-45c2-9605-f9f7f28de19d/additional1.png)
 
-Next, set the specific [export format](https://dev.epicgames.com/documentation/unreal-engine/cinematic-rendering-export-formats-in-unreal-engine?application_version=5.8), [image setting](https://dev.epicgames.com/documentation/unreal-engine/cinematic-rendering-image-quality-settings-in-unreal-engine?application_version=5.8), or [render pass](https://dev.epicgames.com/documentation/unreal-engine/cinematic-render-passes-in-unreal-engine?application_version=5.8) in the **In Class** pin.
+Next, set the specific [export format](cinematic-rendering-export-formats-in-unreal-engine.md), [image setting](cinematic-rendering-image-quality-settings-in-unreal-engine.md), or [render pass](cinematic-render-passes-in-unreal-engine.md) in the **In Class** pin.
 
 ![class settings menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/da052d5d-683e-4575-a152-523fba9b85fd/additional2.png)
 
 After you choose a setting, you can now drag from the **Return Value** pin to **get** or **set** property variables related to that setting class.
 
 ![settings variables](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/64d035d1-a55a-4154-a9fc-c407d90f6351/additional3.png)
-
-
-If you are building custom render configurations without setting a base configuration, you are required to add a base render pass and output format. Typically this means adding **Deferred Pass** and an output such as **PNG** or **JPG**. Unlike the editor, these settings will not be added by default.
+> [!NOTE]
+>
+> If you are building custom render configurations without setting a base configuration, you are required to add a base render pass and output format. Typically this means adding **Deferred Pass** and an output such as **PNG** or **JPG**. Unlike the editor, these settings will not be added by default.
 
 ### Canceling Jobs
 

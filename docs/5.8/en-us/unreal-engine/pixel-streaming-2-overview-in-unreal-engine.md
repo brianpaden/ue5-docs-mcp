@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn about the next-generation of Pixel Streaming.
+
 ## Why Pixel Streaming 2?
 
 From UE 5.5 onwards, we introduced a layer that makes it easier for Epic to maintain WebRTC internally since it is used in many parts of the engine and its peripherals. As the original Pixel Streaming plugin used WebRTC directly, the transition to use this new layer meant many parts of the plugin had to be adapted or rewritten.
@@ -32,9 +34,11 @@ The following list includes some of the high-level changes you should be aware o
 * We significantly changed the C++ API. Several files and members have been added, removed, or renamed.
 * The Pixel Streaming settings have changed. We added some new options, changed default values for some existing options, and deprecated legacy options.
   + You can now set the Pixel Streaming settings from `.ini`, console, or command line. The setting priority order is `.ini` is overridden by command line, which is overridden by console.
-* Pixel Streaming Player functionality is included with Pixel Streaming 2, rather than requiring an additional plugin. See the [Setting Up a Pixel Streaming Player](https://dev.epicgames.com/documentation/unreal-engine/pixel-streaming-2-overview-in-unreal-engine?application_version=5.8#settingupapixelstreamingplayer) section below for more information.
+* Pixel Streaming Player functionality is included with Pixel Streaming 2, rather than requiring an additional plugin. See the [Setting Up a Pixel Streaming Player](pixel-streaming-2-overview-in-unreal-engine.md#settingupapixelstreamingplayer) section below for more information.
 
-For an in-depth look at the low-level changes, including C++ public API, functionality, and flag changes, see the full document on the Pixel Streaming Infrastructure [here](https://github.com/EpicGamesExt/PixelStreamingInfrastructure/tree/master/Docs/pixel-streaming-2-migration-guide.md).
+> [!NOTE]
+>
+> For an in-depth look at the low-level changes, including C++ public API, functionality, and flag changes, see the full document on the Pixel Streaming Infrastructure [here](https://github.com/EpicGamesExt/PixelStreamingInfrastructure/tree/master/Docs/pixel-streaming-2-migration-guide.md).
 
 ### Setting Up a Pixel Streaming Player
 
@@ -62,5 +66,7 @@ The Blueprint implementation for setting up a PixelStreamingPlayer component has
 18. Drag your **Pixel Streaming Media Texture** from the **Content Browser** onto the **Plane** in the level. This automatically creates a Material and applies it to the object.
 19. Start a local Pixel Stream external to this project. Start the Signalling server and run the application with relevant Pixel Streaming arguments.
 20. Play your level. You should now see your external Pixel Stream displayed on the **Plane** in your scene.
+
+    ![Pixel Streaming Player - Blueprint](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d495e123-eaf9-4048-82e2-c9cd86c0db2c/player-blueprint.png)
 
     Click for full size.

@@ -1,8 +1,10 @@
 # SkeletalMeshBone
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SkeletalMeshBone
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/skeletalmeshbone
 
 > Application Version: 5.8
+
+SkeletalMeshBone (v1) Skeletal Mesh Bone Dataflow Node
 
 ### Description
 

@@ -4,9 +4,13 @@
 
 > Application Version: 5.8
 
+This page describes the user interface (UI) of the Niagara Script Editor.
+
 ## Overview
 
 You can use the **Niagara Script Editor** to create new modules, dynamic inputs, or other scripts to use in Niagara systems and emitters. You can open the Script Editor by double-clicking in the header of any module. This document describes the user interface (UI) of the Script Editor, broken down into the following parts.
+
+![Script Editor Fullscreen](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3986b328-98df-499f-a9aa-5718c2b67f68/01-script-editor-fullscreen.png)
 
 Click image for full size.
 
@@ -22,9 +26,9 @@ Click image for full size.
 ## Menu Bar
 
 ![Menu Bar](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ae9ef042-7097-4fe2-8ec1-8ba82b4e3ba5/02-menu-bar.png "Menu Bar")
-
-
-The tables below only describe commands that apply to the Niagara Editor itself; there may be additional commands displayed in those menus that open asset editors or other parts of the Unreal Editor.
+> [!NOTE]
+>
+> The tables below only describe commands that apply to the Niagara Editor itself; there may be additional commands displayed in those menus that open asset editors or other parts of the Unreal Editor.
 
 ### File
 
@@ -82,6 +86,8 @@ The tables below only describe commands that apply to the Niagara Editor itself;
 
 ## Script Details Panel
 
+![Script Details Panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/80a5d693-9294-48d6-89c8-f4f594b92399/10-script-details-panel.png)
+
 Click image for full size.
 
 | Setting | Description |
@@ -106,6 +112,8 @@ Click image for full size.
 
 ## Parameters Panel
 
+![Parameters Panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0f665db3-c165-4cac-9103-4fca4323b758/11-parameters-panel.png)
+
 This panel lists all the parameters that are used by the module you are editing. When you are building your script, you can drag and drop parameters from this panel into the Node Graph. The following table lists the categories, along with a description of that category. You can click the **Plus sign** (**+**) icon to display a menu of parameters to add to that category. You can also drag and drop parameters from this panel into the Graph while you are building a script.
 
 | Parameter Category | Description |
@@ -125,6 +133,8 @@ This panel lists all the parameters that are used by the module you are editing.
 
 ## Node Graph
 
+![Node Graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/38e16b2d-0a44-4f3d-b9d4-3358089f9e49/13-node-graph-panel.png)
+
 Similar to other types of Node Graphs used in UE4, this is a visual representation of the HLSL script you are building. You can right-click anywhere in the Graph to open a menu of nodes to choose from. You can also drag off an input or output on one of the existing nodes to open the same menu.
 
 ## Niagara Message Log Panel
@@ -135,6 +145,10 @@ If there are any warnings or errors that occur when you compile your script, the
 
 ## Selected Details Panel
 
+![Selected Details Panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7ca3031a-bf2a-4af9-92af-ea9cf408a413/15-selected-details-panel.png)
+
 This panel displays details about a specific node that you have selected in the Node Graph.
 
-Not all selected nodes will have information displayed in this panel.
+> [!NOTE]
+>
+> Not all selected nodes will have information displayed in this panel.

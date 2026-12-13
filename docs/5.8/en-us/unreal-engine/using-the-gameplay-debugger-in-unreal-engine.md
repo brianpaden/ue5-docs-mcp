@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Tool that enables analyzing realtime gameplay data at runtime.
+
 The **Gameplay Debugger Tool (GDT)** is useful for watching real-time data at runtime, even on clients in networked games using replication. It works in **Play In Editor (PIE)**, **Simulate In Editor (SIE)**, and standalone game sessions, and all of the data is displayed as an overlay on the game viewport. The system provides a framework that can be extended to enable debugging of game-specific data.
 
 **Unreal Engine** implementation can show:

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn how to use the PCG framework with the PCG Biome Core and Sample Plugins.
+
 ## Reference
 
 ### Core Graphs Overview
@@ -101,7 +103,7 @@ In addition to the layering performed during the priority-based difference, both
 
 The Density filter is based on density set from generator, transform or filter graphs on the points’ `$Density` property, so you can use any computation that writes to `$Density`. The Height filter uses the points' `$Position.z` property.
 
-The filtering steps for root and child points in the Biome Core use the dynamic graph feature. The graph being executed can then be parameterized with an array of dynamic subgraphs. For information on how to define the filters array, create filter graphs, and customize filter options structure, see [Filters](https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-pcg-biome-core-and-sample-plugins-reference-guide-in-unreal-engine?application_version=5.8#filters).
+The filtering steps for root and child points in the Biome Core use the dynamic graph feature. The graph being executed can then be parameterized with an array of dynamic subgraphs. For information on how to define the filters array, create filter graphs, and customize filter options structure, see [Filters](procedural-content-generation-pcg-biome-core-and-sample-plugins-reference-guide-in-unreal-engine.md#filters).
 
 The Biome Sample example is set up with extra texture projection filters and custom Filter Options. The two provided textures, Flow and Sun Exposure, are both 2D texture arrays, which are projected per-tile and then filtered from their respective minimum and maximum values.
 
@@ -143,24 +145,8 @@ To place all child assets in a hierarchy, use the recursive subgraph feature of
 
 To control the performance of the recursive generation, there is a limit to the number of parent points allowed to emit child points. This limit is controlled by the **Child Input Points Rate Multiplier** property of the local Biome Core graph in each biome actor.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "An asset can emit multiple child assets at the same level of recursion. When sharing the same parent, child assets distribution is weighted using the weight property of each child asset.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> An asset can emit multiple child assets at the same level of recursion. When sharing the same parent, child assets distribution is weighted using the weight property of each child asset.
 
 #### Priority-Based Difference (Global Biome Core)
 
@@ -216,9 +202,9 @@ The Biome Core runtime has the following main features:
 - Using global Biome Core points as influences to attract or repulse runtime-generated points
 - Layering, blending and weighting runtime assets
 
-The runtime generation of detailed assets using this data is described in the [Biome Core Runtime](https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-pcg-biome-core-and-sample-plugins-reference-guide-in-unreal-engine?application_version=5.8#biome-core-runtime) section.
+The runtime generation of detailed assets using this data is described in the [Biome Core Runtime](procedural-content-generation-pcg-biome-core-and-sample-plugins-reference-guide-in-unreal-engine.md#biome-core-runtime) section.
 
-For more information on the runtime hierarchical generation feature of the PCG Framework, see [Using Runtime Generation](https://dev.epicgames.com/documentation/unreal-engine/using-pcg-generation-modes-in-unreal-engine?application_version=5.8#using-runtime-generation).
+For more information on the runtime hierarchical generation feature of the PCG Framework, see [Using Runtime Generation](using-pcg-generation-modes-in-unreal-engine.md#using-runtime-generation).
 
 #### Injected Data
 
@@ -467,7 +453,7 @@ Controls the maximum level of recursion to reach when spawning child assets.
 - A value of 0 will disable child assets spawning entirely.
 - Can be used to trade off between performance and detail when iterating on biome placement, or for producing optimized content for different platforms.
 - Child assets can refer to themselves, potentially creating infinite recursion. The **Max Child Asset Depth** parameter prevents this situation from happening.
-- More details in the [Recursion and Transform](https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-pcg-biome-core-and-sample-plugins-reference-guide-in-unreal-engine?application_version=5.8) section.
+- More details in the [Recursion and Transform](procedural-content-generation-pcg-biome-core-and-sample-plugins-reference-guide-in-unreal-engine.md) section.
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/87df475e-4750-4343-87d6-991c542b7f27)
 
@@ -503,7 +489,7 @@ Spawns meshes and actors on self instead of serializing the generated points int
 
 #### Bypass Filters
 
-Skips the point filtering step. For more information, see the [Filters](https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-pcg-biome-core-and-sample-plugins-reference-guide-in-unreal-engine?application_version=5.8#filters) section of this document.
+Skips the point filtering step. For more information, see the [Filters](procedural-content-generation-pcg-biome-core-and-sample-plugins-reference-guide-in-unreal-engine.md#filters) section of this document.
 
 #### Debug Display Local Biome Cache
 
@@ -525,7 +511,7 @@ _The debug display for the global biome cache._
 
 Enables serialization of Biome Core graph output data to the global Biome Core PCG component, for use by the biome core runtime PCG Graph. Also enables sampling of asset meshes used by the biome core runtime.
 
-For more information, see the [Spawning](https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-pcg-biome-core-and-sample-plugins-reference-guide-in-unreal-engine?application_version=5.8#spawning) section of this document.
+For more information, see the [Spawning](procedural-content-generation-pcg-biome-core-and-sample-plugins-reference-guide-in-unreal-engine.md#spawning) section of this document.
 
 ### Generator Subtypes
 
@@ -629,7 +615,7 @@ The following properties are exposed as graph parameters on the Biome Core runti
 
 ### Graph Overview
 
-This section includes an overview of the Biome Core runtime graph. The description of the data exported by Biome Core and used as inputs by Biome Core runtime is located in the [Output to Biome Core Runtime](https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-pcg-biome-core-and-sample-plugins-reference-guide-in-unreal-engine?application_version=5.8#output-to-biome-core-runtime) section of this document.
+This section includes an overview of the Biome Core runtime graph. The description of the data exported by Biome Core and used as inputs by Biome Core runtime is located in the [Output to Biome Core Runtime](procedural-content-generation-pcg-biome-core-and-sample-plugins-reference-guide-in-unreal-engine.md#output-to-biome-core-runtime) section of this document.
 
 The Biome Core runtime graph is located at the following path: 
 `/Script/PCG.PCGGraph'/PCGBiomeCore/Runtime/BiomeCoreRuntime_Graph.BiomeCoreRuntime_Graph'`

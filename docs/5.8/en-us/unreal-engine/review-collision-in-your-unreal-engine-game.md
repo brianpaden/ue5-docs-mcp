@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Content guide to creating and setting up collision geometry.
+
 Here are a couple of console commands you can use while in game to give you information on the collision in your game.
 
 1. Run your game.

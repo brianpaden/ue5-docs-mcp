@@ -1,6 +1,6 @@
 # ConvertBoolArrayTypes
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/ConvertBoolArrayTypes
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/convertboolarraytypes
 
 > Application Version: 5.8
 

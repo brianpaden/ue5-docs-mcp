@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Setting up your project to use the Slate UI Framework
+
 In order to use the Slate User Interface (UI) Framework, your project must be set up properly so that it is aware of the
 framework. This allows you to include the Slate.h header and reference the various elements of the
 framework necessary for building a UI with slate.
@@ -31,7 +33,9 @@ The modules your project needs access to are:
    		
    ```
 
-   The InputCore module is set as a public dependency by default when code projects are created.
+   > [!NOTE]
+   >
+   > The InputCore module is set as a public dependency by default when code projects are created.
 3. Add Slate and SlateCore private dependencies. A line exists in the \*.build.cs file for adding private dependencies:
 
    ```
@@ -45,11 +49,13 @@ The modules your project needs access to are:
         PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore" });
    ```
 
-   Depending on when you created your project, and with what version of the engine, it may already have the Slate
-   dependencies set up in the \*.build.cs files but commented out. You can uncomment the appropriate lines
-   to set up the dependencies.
-
-   ```
-        // Uncomment if you are using Slate UI
-        // PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore" });
-   ```
+   > [!TIP]
+   >
+   > Depending on when you created your project, and with what version of the engine, it may already have the Slate
+   > dependencies set up in the \*.build.cs files but commented out. You can uncomment the appropriate lines
+   > to set up the dependencies.
+   >
+   > ```
+   >      // Uncomment if you are using Slate UI
+   >      // PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore" });
+   > ```

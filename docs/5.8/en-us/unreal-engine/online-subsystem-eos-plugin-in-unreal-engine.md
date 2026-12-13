@@ -4,35 +4,10 @@
 
 > Application Version: 5.8
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 61,
-  "excerpt_assignment_id": 38,
-  "blocks": [
-    {
-      "type": "callout",
-      "callout_type": "note",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "content": "Google has informed developers of a vulnerability in versions (earlier than M102) of WebRTC. Impacts, workarounds, and updates can be found <a href=\"https://eoshelp.epicgames.com/s/news/eos-news-article-MCVDBTZSVM7VAJHF4ZGJVXZM52I4?language=en_US\">here</a>.",
-          "settings": {
-            "is_hidden": false
-          }
-        }
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "WYq",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+An Overview of the Epic Online Services Plugin.
+
+> [!NOTE]
+> Google has informed developers of a vulnerability in versions (earlier than M102) of WebRTC. Impacts, workarounds, and updates can be found [here](https://eoshelp.epicgames.com/s/news/eos-news-article-MCVDBTZSVM7VAJHF4ZGJVXZM52I4?language=en_US).
 
 **Epic Online Services (EOS)** is an engine-agnostic system that provides a range of cross-platform online features, including:
 
@@ -42,34 +17,18 @@
 
 You can use EOS in your Unreal Engine project with the Online Subsystem Epic Online Services (OSS EOS) plugin. The **Online Subsystem Epic Online Services** plugin helps you interact with Epic Online Services in your game without writing code for interacting with the EOS SDK directly. To use this feature, you must register and configure your product or products with the **EOS Developer Portal**, then enable and configure a few plugins to expose EOS functionality through the OSS interface.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For more information about Epic Online Services including information about registering and configuring your products, see the <a href=\"https://dev.epicgames.com/docs/services/index.html\">Epic Online Services Developer Documentation</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For more information about Epic Online Services including information about registering and configuring your products, see the [Epic Online Services Developer Documentation](https://dev.epicgames.com/docs/services/index.html).
 
 ## Overview of EOS Plugins
 
-The OSS EOS plugin builds upon the **Online Subsystem (OSS)** plugin. The [Online Subsystem plugin](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-in-unreal-engine?application_version=5.8) is a general-purpose plugin that provides a common interface to access a variety of online services. The OSS EOS plugin extends the OSS plugin by implementing specific functionality available through Epic Online Services by integrating communication with the EOS SDK into the plugin. This page discusses the following features of the OSS EOS plugin:
+The OSS EOS plugin builds upon the **Online Subsystem (OSS)** plugin. The [Online Subsystem plugin](online-subsystem-in-unreal-engine.md) is a general-purpose plugin that provides a common interface to access a variety of online services. The OSS EOS plugin extends the OSS plugin by implementing specific functionality available through Epic Online Services by integrating communication with the EOS SDK into the plugin. This page discusses the following features of the OSS EOS plugin:
 
-- [Product Registration](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-eos-plugin-in-unreal-engine?application_version=5.8)
-- [Enabling the Plugin](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-eos-plugin-in-unreal-engine?application_version=5.8)
-- [Configuration](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-eos-plugin-in-unreal-engine?application_version=5.8)
-- [Login](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-eos-plugin-in-unreal-engine?application_version=5.8#login)
-- [Supported Interfaces](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-eos-plugin-in-unreal-engine?application_version=5.8)
+- [Product Registration](online-subsystem-eos-plugin-in-unreal-engine.md)
+- [Enabling the Plugin](online-subsystem-eos-plugin-in-unreal-engine.md)
+- [Configuration](online-subsystem-eos-plugin-in-unreal-engine.md)
+- [Login](online-subsystem-eos-plugin-in-unreal-engine.md#login)
+- [Supported Interfaces](online-subsystem-eos-plugin-in-unreal-engine.md)
 
 Optionally, you can extend the OSS EOS plugin with the **OSS EOS Plus** plugin. EOS Plus stands for "EOS + Base Platform," which combines EOS and another platform (such as Steam, console platform, etc.). Combining EOS with another platform provides additional features, such as automatic session mirroring. You can use EOS Plus with or without [Epic Account Services (EAS)](https://dev.epicgames.com/docs/epic-account-services).
 
@@ -77,24 +36,8 @@ Optionally, you can extend the OSS EOS plugin with the **OSS EOS Plus** plugin. 
 
 If you ship your game on the Epic Games Store, you want to use the OSS EOS plugin; additionally, there is no need to use EOS Plus. If you ship your game on another platform, use the OSS EOS Plus plugin in addition to the OSS EOS plugin. There might be exceptions to this guidance. Continue reading this page to determine the best combination of plugins for your project.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Online Subsystem EOS Plus is a temporary solution to implement certain platform mirroring functionality while that functionality does not exist in the EOS SDK. EOS Plus functionality will be replaced with native EOS SDK support as it becomes available. EOS Plus is a Beta feature with limited feature coverage.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Online Subsystem EOS Plus is a temporary solution to implement certain platform mirroring functionality while that functionality does not exist in the EOS SDK. EOS Plus functionality will be replaced with native EOS SDK support as it becomes available. EOS Plus is a Beta feature with limited feature coverage.
 
 ### How to Use OSS EOS
 
@@ -106,26 +49,10 @@ The [OSS EOS Plugin Course](https://dev.epicgames.com/community/learning/courses
 
 The [Epic Developer Resources Documentation](https://dev.epicgames.com/docs) provides you with resources for the Epic Games Store (EGS), Epic Online Services, Kids Web Services (KWS), and their associated tools. To take advantage of the OSS EOS plugin, you must first have a product registered with Epic Online Services. To register your product with EOS, navigate to the [Epic Developer Portal](https://dev.epicgames.com/portal/) and follow the steps to [Get Started](https://dev.epicgames.com/docs/services/GameServices/QuickStart/index.html). In particular, this guide outlines product registration in [Step 1 of the Get Started Steps](https://dev.epicgames.com/docs/epic-online-services/eos-get-started/services-quick-start#step-1---set-up-an-epic-games-account-and-organization). The information provided when you register your product is required later to configure the OSS EOS plugin within Unreal Engine.
 
-Unreal Engine is distributed with a copy of the EOS SDK, so you do not need to download the EOS SDK separately if you want to use the EOS SDK version included with Unreal Engine. To use a different version of the EOS SDK, download your desired version of the EOS SDK by following the instructions in [Step 2 of the Get Started Steps](https://dev.epicgames.com/docs/epic-online-services/eos-get-started/services-quick-start#step-2---download-the-eos-sdk). After you download your desired version of the EOS SDK, follow the instructions on our [Upgrading the EOS SDK](https://dev.epicgames.com/documentation/unreal-engine/upgrading-the-eos-sdk-in-unreal-engine?application_version=5.8) documentation for more information about how to upgrade the EOS SDK used by Unreal Engine.
+Unreal Engine is distributed with a copy of the EOS SDK, so you do not need to download the EOS SDK separately if you want to use the EOS SDK version included with Unreal Engine. To use a different version of the EOS SDK, download your desired version of the EOS SDK by following the instructions in [Step 2 of the Get Started Steps](https://dev.epicgames.com/docs/epic-online-services/eos-get-started/services-quick-start#step-2---download-the-eos-sdk). After you download your desired version of the EOS SDK, follow the instructions on our [Upgrading the EOS SDK](upgrading-the-eos-sdk-in-unreal-engine.md) documentation for more information about how to upgrade the EOS SDK used by Unreal Engine.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you upgrade the EOS SDK, we recommend you consult the <a href=\"https://dev.epicgames.com/docs/epic-online-services/release-notes\">EOS SDK Release Notes</a> for any necessary updates your upgrade requires.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> If you upgrade the EOS SDK, we recommend you consult the [EOS SDK Release Notes](https://dev.epicgames.com/docs/epic-online-services/release-notes) for any necessary updates your upgrade requires.
 
 ### Enable the OSS EOS Plugins
 
@@ -146,8 +73,8 @@ After enabling your desired plugins, you need to configure them for use in your 
 
 In order to proceed, ensure that you have:
 
-1. [Registered your product with Epic Online Services](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-eos-plugin-in-unreal-engine?application_version=5.8).
-2. [Enabled the OSS EOS plugins](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-eos-plugin-in-unreal-engine?application_version=5.8).
+1. [Registered your product with Epic Online Services](online-subsystem-eos-plugin-in-unreal-engine.md).
+2. [Enabled the OSS EOS plugins](online-subsystem-eos-plugin-in-unreal-engine.md).
 
 To configure the OSS EOS plugins, follow these steps:
 
@@ -174,7 +101,7 @@ These settings relate to EOS' platform-specific configuration. For more informat
 | Enable Editor Overlay | Use this to enable or disable overlays while in the Unreal Editor. |
 | Title Storage Tags | Use when querying multiple files in title data storage. For more information, see the Epic Online Services documentation about [Querying Multiple Files By Tag](https://dev.epicgames.com/docs/game-services/title-storage#querying-multiple-files-by-tag) in the [Title Storage Interface](https://dev.epicgames.com/docs/game-services/title-storage). |
 | Title Storage Read Chunk Length | Set the maximum amount of data (bytes) to read in a single callback of [EOS\_TitleStorage\_OnReadFileDataCallback](https://dev.epicgames.com/docs/en-US/api-ref/callbacks/eos-title-storage-on-read-file-data-callback). For more information, see the Epic Online Services documentation about [Accessing Files](https://dev.epicgames.com/docs/game-services/title-storage#accessing-files) in the [Title Storage Interface](https://dev.epicgames.com/docs/game-services/title-storage). |
-| Artifacts | The Epic Games Store supports multiple artifacts for a single product. For example, your product can have separate internal artifacts for development, testing, and the released version your customers use. This array contains settings for each named artifact. There must be at least one artifact in the array, and the **Default Artifact Name** value must match the name of one of the array elements. See [Artifact Settings](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-eos-plugin-in-unreal-engine?application_version=5.8) section below for more information about these settings. |
+| Artifacts | The Epic Games Store supports multiple artifacts for a single product. For example, your product can have separate internal artifacts for development, testing, and the released version your customers use. This array contains settings for each named artifact. There must be at least one artifact in the array, and the **Default Artifact Name** value must match the name of one of the array elements. See [Artifact Settings](online-subsystem-eos-plugin-in-unreal-engine.md) section below for more information about these settings. |
 
 ##### Artifact Settings
 
@@ -193,9 +120,9 @@ The following table describes the available Artifact settings:
 | Client ID | The Client Id for your product. This Id starts with `xyz` as the first 3 characters. |
 | Client Secret | The client secret used to verify your **Client ID**. |
 | Product ID | The EOS SDK uses this ID to identify your product. |
-| Sandbox ID | The artifact belongs to the sandbox with this ID value. |
+| Sandbox ID | The artifact belongs to the sandbox with this ID value. > [!NOTE] > Your product has only one sandbox if you are not publishing on the Epic Games Store. If you are using multiple sandboxes, you can add multiple lines with duplicate `ArtifactName` (the `-epicapp` command-line argument), but different `SandboxId` (the `-epicsandboxid` command-line argument). |
 | Deployment ID | The Deployment ID you are targeting. Deployment IDs differ for each artifact. For example, if you have `MyGameStaging` and `MyGameRelease` artifacts, they will each have their own Deployment IDs. By default, you have one deployment per sandbox. |
-| Client Encryption Key | A 64-byte hexadecimal string that encrypts data when uploaded to an EOS service. Unlike other settings, EOS does not manage this encryption key and it is not stored in your product settings. The key is unique to your game and not known to Epic Games to protect users' data privacy. It is used to encrypt data for Player and Title data storage. |
+| Client Encryption Key | A 64-byte hexadecimal string that encrypts data when uploaded to an EOS service. Unlike other settings, EOS does not manage this encryption key and it is not stored in your product settings. The key is unique to your game and not known to Epic Games to protect users' data privacy. It is used to encrypt data for Player and Title data storage. > [!NOTE] > If you *are not* using Player or Title data storage, you can use the following as the default encryption key (64 ones): `1111111111111111111111111111111111111111111111111111111111111111`. If you *are* using Player or Title data storage, choose your own key different from this default key and keep it private. |
 
 #### EOS Plus Settings
 
@@ -231,28 +158,27 @@ Once you have set up your product on the Developer Portal and configured the plu
 
 Add the following configuration settings to your project's `DefaultEngine.ini` file:
 
-1. Check that the Online Subsystem EOS plugin is enabled for use in your project.
-2. Set EOS as the default platform for your project's online services.
-3. Specify the net drivers.
-4. Use EOS' peer-to-peer socket functionality for player hosted matches. This setting is optional.
+1. Check that the Online Subsystem EOS plugin is enabled for use in your project. ```cpp [OnlineSubsystemEOS] bEnabled=true ```
+2. Set EOS as the default platform for your project's online services. ```cpp [OnlineSubsystem] DefaultPlatformService=EOS ```
+3. Specify the net drivers. ```cpp [/Script/Engine.Engine] !NetDriverDefinitions=ClearArray +NetDriverDefinitions=(DefName="GameNetDriver",DriverClassName="/Script/SocketSubsystemEOS.NetDriverEOSBase",DriverClassNameFallback="/Script/OnlineSubsystemUtils.IpNetDriver") +NetDriverDefinitions=(DefName="DemoNetDriver",DriverClassName="/Script/Engine.DemoNetDriver",DriverClassNameFallback="/Script/Engine.DemoNetDriver") ```
+4. Use EOS' peer-to-peer socket functionality for player hosted matches. This setting is optional. ```cpp [/Script/SocketSubsystemEOS.NetDriverEOSBase] bIsUsingP2PSockets=true ```
 
 The following is all the configuration settings described above for OSS EOS:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "[OnlineSubsystemEOS]\n\tbEnabled=true\n\n\t[OnlineSubsystem]\n\tDefaultPlatformService=EOS\n\n\t[/Script/Engine.Engine]\n\t!NetDriverDefinitions=ClearArray\n\t+NetDriverDefinitions=(DefName=&quot;GameNetDriver&quot;,DriverClassName=&quot;/Script/SocketSubsystemEOS.NetDriverEOSBase&quot;,DriverClassNameFallback=&quot;/Script/OnlineSubsystemUtils.IpNetDriver&quot;)\n\t+NetDriverDefinitions=(DefName=&quot;DemoNetDriver&quot;,DriverClassName=&quot;/Script/Engine.DemoNetDriver&quot;,DriverClassNameFallback=&quot;/Script/Engine.DemoNetDriver&quot;)\n",
-  "lines_of_code": 13,
-  "id": 35001,
-  "url_signature": "eyJzbmlwcGV0X2lkIjozNTAwMSwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjM2OjQ1KzAwOjAwIn0=--39c8d352c0887cd96bb0ba0da39d9a78bac0540b13b8e6516144fc63dec542df",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+[OnlineSubsystemEOS]
+	bEnabled=true
+
+	[OnlineSubsystem]
+	DefaultPlatformService=EOS
+
+	[/Script/Engine.Engine]
+	!NetDriverDefinitions=ClearArray
+	+NetDriverDefinitions=(DefName="GameNetDriver",DriverClassName="/Script/SocketSubsystemEOS.NetDriverEOSBase",DriverClassNameFallback="/Script/OnlineSubsystemUtils.IpNetDriver")
+	+NetDriverDefinitions=(DefName="DemoNetDriver",DriverClassName="/Script/Engine.DemoNetDriver",DriverClassNameFallback="/Script/Engine.DemoNetDriver")
 ```
+
+<!-- truncated: 10 of 13 lines --> — see [source](online-subsystem-eos-plugin-in-unreal-engine.md)
 
 ###### Launching a Title from the Epic Games Launcher
 
@@ -264,28 +190,27 @@ When you ship a title on EGS, the Default Artifact Name is ignored. EGS always p
 
 If you want to configure your project to implement crossplay between EOS and another online platform, add the following configuration settings to your project's `DefaultEngine.ini` file:
 
-1. Check that the Online Subsystem EOS Plus plugin is enabled for use in your project. Recall that the EOS Plus plugin lets you use EOS in conjunction with a different online service.
-2. Change your default platform online services to EOS Plus. This tells the engine that you are using EOS in conjunction with a different platform service. Also, add the additional native platform online services you want to use. In this example, it is set to Steam, but it can be any online service, including console online services.
-3. Communicate what Net ID types are compatible with the default OSS. This only needs to be set when EOS/EOS Plus is the default OSS.
-4. Support communication between both EOS and EOS Plus clients. For example, consider the scenario where you have an EOS Plus player logged in with another online platform, such as Steam, hosting an EOS Session and an EOS (not EOS Plus) client joins the former's EOS Session. The pure EOS client needs this mapping so that EOS Plus Net Ids are correctly routed to EOS and deserialized as EOS Net Ids. This `MappedUniqueNetIdTypes` configuration is added to the same configuration section as the configuration from the previous step.
+1. Check that the Online Subsystem EOS Plus plugin is enabled for use in your project. Recall that the EOS Plus plugin lets you use EOS in conjunction with a different online service. ```cpp [OnlineSubsystemEOSPlus] bEnabled=true ```
+2. Change your default platform online services to EOS Plus. This tells the engine that you are using EOS in conjunction with a different platform service. Also, add the additional native platform online services you want to use. In this example, it is set to Steam, but it can be any online service, including console online services. ```cpp [OnlineSubsystem] DefaultPlatformService=EOSPlus ; Add your additional platform online services below NativePlatformService=Steam ```
+3. Communicate what Net ID types are compatible with the default OSS. This only needs to be set when EOS/EOS Plus is the default OSS. ```cpp [/Script/OnlineSubsystemUtils.OnlineEngineInterfaceImpl] +CompatibleUniqueNetIdTypes=EOS +CompatibleUniqueNetIdTypes=EOSPlus ```
+4. Support communication between both EOS and EOS Plus clients. For example, consider the scenario where you have an EOS Plus player logged in with another online platform, such as Steam, hosting an EOS Session and an EOS (not EOS Plus) client joins the former's EOS Session. The pure EOS client needs this mapping so that EOS Plus Net Ids are correctly routed to EOS and deserialized as EOS Net Ids. This `MappedUniqueNetIdTypes` configuration is added to the same configuration section as the configuration from the previous step. ```cpp [/Script/OnlineSubsystemUtils.OnlineEngineInterfaceImpl] MappedUniqueNetIdTypes=(("EOSPlus","EOS")) ```
 
 The following is all the configuration settings described above for EOS Plus:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "[OnlineSubsystemEOSPlus]\n\tbEnabled=true\n\n\t[OnlineSubsystem]\n\tDefaultPlatformService=EOSPlus\n\tNativePlatformService=Steam\n\n\t[/Script/OnlineSubsystemUtils.OnlineEngineInterfaceImpl]\n\t+CompatibleUniqueNetIdTypes=EOS\n\t+CompatibleUniqueNetIdTypes=EOSPlus\n",
-  "lines_of_code": 11,
-  "id": 35006,
-  "url_signature": "eyJzbmlwcGV0X2lkIjozNTAwNiwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjM2OjQ1KzAwOjAwIn0=--204e9df156c27fb9e614bd7670ed36bbab0c63ce6ff8871977a936def4195c5d",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+[OnlineSubsystemEOSPlus]
+	bEnabled=true
+
+	[OnlineSubsystem]
+	DefaultPlatformService=EOSPlus
+	NativePlatformService=Steam
+
+	[/Script/OnlineSubsystemUtils.OnlineEngineInterfaceImpl]
+	+CompatibleUniqueNetIdTypes=EOS
+	+CompatibleUniqueNetIdTypes=EOSPlus
 ```
+
+<!-- truncated: 10 of 11 lines --> — see [source](online-subsystem-eos-plugin-in-unreal-engine.md)
 
 ## How OSS EOS Finds Artifacts
 
@@ -387,38 +312,14 @@ This section contains examples of the parameters needed for all three login meth
 
 ##### Account Portal
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "-AUTH_TYPE=&quot;accountportal&quot;",
-  "lines_of_code": 1,
-  "id": 35007,
-  "url_signature": "eyJzbmlwcGV0X2lkIjozNTAwNywidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjM2OjQ1KzAwOjAwIn0=--3ac345fdff18be5b6878de31f64a7e0670a5f3e8aab25008de408e86e5495085",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+-AUTH_TYPE="accountportal"
 ```
 
 ##### Developer
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "-AUTH_TYPE=&quot;developer&quot; -AUTH_LOGIN=&quot;localhost:&lt;PORT&gt;&quot; -AUTH_PASSWORD=&quot;&lt;NAME_IN_DEV_AUTH_TOOL&gt;&quot;",
-  "lines_of_code": 1,
-  "id": 35008,
-  "url_signature": "eyJzbmlwcGV0X2lkIjozNTAwOCwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjM2OjQ1KzAwOjAwIn0=--a5e881e573ea68ce78ea7b06f449dffa43367c88098b325fb365fcb3d6e9eb88",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+-AUTH_TYPE="developer" -AUTH_LOGIN="localhost:<PORT>" -AUTH_PASSWORD="<NAME_IN_DEV_AUTH_TOOL>"
 ```
 
 The arguments in this command are:
@@ -428,20 +329,8 @@ The arguments in this command are:
 
 ##### Exchange Code
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "-AUTH_TYPE=&quot;exchangecode&quot; -AUTH_PASSWORD=&quot;&lt;EXCHANGE_CODE_FROM_LAUNCHER&gt;&quot;",
-  "lines_of_code": 1,
-  "id": 35009,
-  "url_signature": "eyJzbmlwcGV0X2lkIjozNTAwOSwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjM2OjQ1KzAwOjAwIn0=--0622a58ba8a1ed53597c49efbb3704837178a16c713c7ae10bc451784a0b76d4",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+-AUTH_TYPE="exchangecode" -AUTH_PASSWORD="<EXCHANGE_CODE_FROM_LAUNCHER>"
 ```
 
 The arguments in this command are::
@@ -454,47 +343,15 @@ This section describes the login flow for OSS EOS with an external account. You 
 
 If Epic Account Services and the Connect Interface (`EOS_Connect`) are both enabled, `EOS_Auth_Login` is called with the external account credentials for the non-EOS platform, such as Steam. If this login fails with an invalid user error (`EOS_InvalidUser`), `EOS_Auth_LinkAccount` is called. This call prompts the user to log in to their Epic Games account through a web browser or user interface overlay. This login links the user's Epic Games account to their external, non-EOS account.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "See <a data-document-id=\"3228276\" href=\"https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-eos-plugin-in-unreal-engine?application_version=5.8\">Known Issues</a> below for more information about the account linking process.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> See [Known Issues](online-subsystem-eos-plugin-in-unreal-engine.md) below for more information about the account linking process.
 
 If Epic Account Services is not enabled, but the Connect Interface is enabled, `EOS_Connect_Login` is called with the external account credentials.
 
 Identity Provider configuration is required for both the Auth Interface (`EOS_Auth`) and Connect Interface. To use your desired external platform, add it to the Identity Providers list in the EOS Project Developer Portal. If you have properly configured your platforms in the Identity Provider, EOS authentication should complete successfully and unlock access to all EOS game features. For more information, see the Epic Developer Resources documentation about [Identity Provider Management](https://dev.epicgames.com/docs/dev-portal/identity-provider-management).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "EOS Plus must be enabled in order to use external account login.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> EOS Plus must be enabled in order to use external account login.
 
 #### Using Epic Account Services
 
@@ -508,17 +365,17 @@ This section provides additional information about the interfaces implemented in
 
 | OSS EOS Interface | EOS SDK Interface | Description |
 | --- | --- | --- |
-| [Achievements](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-achievements-interface-in-unreal-engine?application_version=5.8) | [Achievements](https://dev.epicgames.com/docs/game-services/achievements) | Unlock and check the status of user achievements. |
-| [Store](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-store-interface-in-unreal-engine?application_version=5.5), [Purchase](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-purchase-interface-in-unreal-engine?application_version=5.8) | [Ecom](https://dev.epicgames.com/docs/epic-games-store/services/ecom/ecom-overview) | Purchase items and verify ownership of those items. |
-| [External UI](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-external-ui-interface-in-unreal-engine?application_version=5.8) | [UI](https://dev.epicgames.com/docs/epic-account-services/eosui-interface) | Display user interface overlay. |
-| [Identity](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-identity-interface-in-unreal-engine?application_version=5.5) | [Auth](https://dev.epicgames.com/docs/epic-account-services/auth/auth-interface) | Verify user accounts, including login and logout. |
-| [Leaderboards](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-leaderboard-interface-in-unreal-engine?application_version=5.8) | [Leaderboards](https://dev.epicgames.com/docs/game-services/leaderboards) | Create and retrieve leaderboards. |
-| [Presence](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-presence-interface-in-unreal-engine?application_version=5.8) | [Presence](https://dev.epicgames.com/docs/epic-account-services/eos-presence-interface) | Inform friends of current activities. |
-| [Sessions](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-session-interface-in-unreal-engine?application_version=5.8) | [Sessions](https://dev.epicgames.com/docs/game-services/sessions) | Manage session-based matchmaking. |
-| [Friends](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-friends-interface-in-unreal-engine?application_version=5.5) | [Friends](https://dev.epicgames.com/docs/epic-account-services/eos-friends-interface) | Add or remove players from friends list. Retrieve friends list. |
+| [Achievements](online-subsystem-achievements-interface-in-unreal-engine.md) | [Achievements](https://dev.epicgames.com/docs/game-services/achievements) | Unlock and check the status of user achievements. |
+| [Store](online-subsystem-store-interface-in-unreal-engine.md), [Purchase](online-subsystem-purchase-interface-in-unreal-engine.md) | [Ecom](https://dev.epicgames.com/docs/epic-games-store/services/ecom/ecom-overview) | Purchase items and verify ownership of those items. |
+| [External UI](online-subsystem-external-ui-interface-in-unreal-engine.md) | [UI](https://dev.epicgames.com/docs/epic-account-services/eosui-interface) | Display user interface overlay. |
+| [Identity](online-subsystem-identity-interface-in-unreal-engine.md) | [Auth](https://dev.epicgames.com/docs/epic-account-services/auth/auth-interface) | Verify user accounts, including login and logout. |
+| [Leaderboards](online-subsystem-leaderboard-interface-in-unreal-engine.md) | [Leaderboards](https://dev.epicgames.com/docs/game-services/leaderboards) | Create and retrieve leaderboards. |
+| [Presence](online-subsystem-presence-interface-in-unreal-engine.md) | [Presence](https://dev.epicgames.com/docs/epic-account-services/eos-presence-interface) | Inform friends of current activities. |
+| [Sessions](online-subsystem-session-interface-in-unreal-engine.md) | [Sessions](https://dev.epicgames.com/docs/game-services/sessions) | Manage session-based matchmaking. |
+| [Friends](online-subsystem-friends-interface-in-unreal-engine.md) | [Friends](https://dev.epicgames.com/docs/epic-account-services/eos-friends-interface) | Add or remove players from friends list. Retrieve friends list. |
 | Stats | [Stats](https://dev.epicgames.com/docs/game-services/eos-stats-interface) | Ingest and query user stats. |
 | Title File | [Title Storage](https://dev.epicgames.com/docs/game-services/title-storage) | Download encrypted title data from the cloud. |
-| [User Cloud](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-user-interface-in-unreal-engine?application_version=5.8) | [User Info](https://dev.epicgames.com/docs/epic-account-services/eos-user-info-interface) | Access user display information. |
+| [User Cloud](online-subsystem-user-interface-in-unreal-engine.md) | [User Info](https://dev.epicgames.com/docs/epic-account-services/eos-user-info-interface) | Access user display information. |
 
 #### Sessions
 
@@ -528,20 +385,8 @@ In OSS EOS Sessions, `BucketId` is top-level, game-specific filtering informatio
 
 `BucketId` can be set to anything your project needs by using a custom attribute added to `FOnlineSessionSettings::Settings`. To do this, add the following to your project code:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "SessionSettings.Settings.Add(OSSEOS_BUCKET_ID_ATTRIBUTE_KEY, FOnlineSessionSetting(FString(TEXT(&quot;BUCKET_ID_PLACEHOLDER&quot;)), EOnlineDataAdvertisementType::ViaOnlineService));",
-  "lines_of_code": 1,
-  "id": 35010,
-  "url_signature": "eyJzbmlwcGV0X2lkIjozNTAxMCwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjM2OjQ1KzAwOjAwIn0=--c279992f3b75328ba13f1ecf07ccd73ef7fc0152f01c9e47eba25b1f15c6e8ca",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+SessionSettings.Settings.Add(OSSEOS_BUCKET_ID_ATTRIBUTE_KEY, FOnlineSessionSetting(FString(TEXT("BUCKET_ID_PLACEHOLDER")), EOnlineDataAdvertisementType::ViaOnlineService));
 ```
 
 where:
@@ -562,40 +407,16 @@ OSS EOS converts all stat names to uppercase before passing them to EOS. When yo
 
 At the moment, account linking during the login process is only available in the Steam platform, and attempting login on any other platform results in the following authentication error appearing in the log:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "LogEOSSDK: Warning: LogEOS: Error response received from backend. ServiceName=[OAuth], OperationName=[TokenGrant], Url=[&lt;Redacted&gt;], HttpStatus=[400], ErrorCode=[errors.com.epicgames.account.oauth.authorization_pending], NumericErrorCode=[1012], ErrorMessage=[The authorization server request is still pending as the end user has yet to visit and enter the verification code.], CorrId=[...]",
-  "lines_of_code": 1,
-  "id": 35011,
-  "url_signature": "eyJzbmlwcGV0X2lkIjozNTAxMSwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjM2OjQ1KzAwOjAwIn0=--f9d2b2350ceda6fde0b4dd230b1687b5345a397f8d3e738f625f16af84e24f23",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+LogEOSSDK: Warning: LogEOS: Error response received from backend. ServiceName=[OAuth], OperationName=[TokenGrant], Url=[<Redacted>], HttpStatus=[400], ErrorCode=[errors.com.epicgames.account.oauth.authorization_pending], NumericErrorCode=[1012], ErrorMessage=[The authorization server request is still pending as the end user has yet to visit and enter the verification code.], CorrId=[...]
 ```
 
 This functionality will be available in other platforms in future releases. In the meantime, manual account linking can be done via the Accounts tab in the Connections section of the Epic Games [Account Settings.](https://www.epicgames.com/account/connections)
 
-The Epic account used in the linking process needs to accept the application access scopes (as described in the section [Login with OSS EOS](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-eos-plugin-in-unreal-engine?application_version=5.8)), or this other error appears in the log:
+The Epic account used in the linking process needs to accept the application access scopes (as described in the section [Login with OSS EOS](online-subsystem-eos-plugin-in-unreal-engine.md)), or this other error appears in the log:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "LogEOSSDK: Warning: LogEOS: Error response received from backend. ServiceName=[OAuth], OperationName=[TokenGrant], Url=[&lt;Redacted&gt;], HttpStatus=[400], ErrorCode=[errors.com.epicgames.oauth.scope_consent_required], NumericErrorCode=[58005], ErrorMessage=[The user has not consented to required scopes.], CorrId=[...]",
-  "lines_of_code": 1,
-  "id": 35012,
-  "url_signature": "eyJzbmlwcGV0X2lkIjozNTAxMiwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjM2OjQ1KzAwOjAwIn0=--6021fcfda05ae4ca535f37bb540db360229f1393416c63afe3d35c0d1a2d0431",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+LogEOSSDK: Warning: LogEOS: Error response received from backend. ServiceName=[OAuth], OperationName=[TokenGrant], Url=[<Redacted>], HttpStatus=[400], ErrorCode=[errors.com.epicgames.oauth.scope_consent_required], NumericErrorCode=[58005], ErrorMessage=[The user has not consented to required scopes.], CorrId=[...]
 ```
 
 Once the account is linked, the access scopes are accepted, and, if the EOS authentication configuration is correct, login will complete successfully and the application will be able to use all of EAS' additional features.

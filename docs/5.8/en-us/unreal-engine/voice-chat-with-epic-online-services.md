@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of the EOS Voice Chat Plugin.
+
 With the **EOS Voice Chat** plugin, developers can leverage the **Epic Online Services** (EOS) Voice Interface to add voice communication to their products, including using the familiar IVoiceChat and IVoiceChatUser interfaces from the engine's **Online Subsystem** (OSS). In addition, developers who were previously using VivoxVoiceChat can easily migrate to the EOS backend.
 
 ## Setup
@@ -14,7 +16,9 @@ The EOS Voice Chat plugin implements the IVoiceChat and IVoiceChatUser interface
 
 Once you have enabled the plugin in your project, you can integrate it through the **Lobbies** method, or the **Trusted Server** method. These methods are not mutually exclusive; you can mix them together to gain the benefits and capabilities of each method.
 
-Although both methods are based on the way that EOS works, you will not need to program with the EOS SDK directly. However, you can read the [EOS Voice Interface](https://dev.epicgames.com/docs/services/en-US/Interfaces/Voice/index.html) documentation if you want to gain a better understanding of how it works. While reading, bear in mind that IVoiceChat **Channels** are equivalent to EOS **Rooms**, and the two terms should be considered interchangeable.
+> [!NOTE]
+>
+> Although both methods are based on the way that EOS works, you will not need to program with the EOS SDK directly. However, you can read the [EOS Voice Interface](https://dev.epicgames.com/docs/services/en-US/Interfaces/Voice/index.html) documentation if you want to gain a better understanding of how it works. While reading, bear in mind that IVoiceChat **Channels** are equivalent to EOS **Rooms**, and the two terms should be considered interchangeable.
 
 ## Integrating with the EOS Voice Interface
 
@@ -42,7 +46,9 @@ For situations that favor manual channel management, you will need to use the Tr
 
 #### Trusted Server Engine Configuration
 
-If you are reusing an IVoiceChatUser interface instance from a Lobbies integration, then you can skip this section.
+> [!NOTE]
+>
+> If you are reusing an IVoiceChatUser interface instance from a Lobbies integration, then you can skip this section.
 
 If you are not using a Lobbies integration, or if you want to use a separate IVoiceChatUser interface instance, then you will need to add the following section to your `Engine.ini` file and populate with information about your product:
 
@@ -59,11 +65,13 @@ Fill out each line with the appropriate value for your product. You can find the
 
 #### Code Flow
 
-If you are working with the Trusted Server integration method, observe the same [code flow](https://dev.epicgames.com/documentation/unreal-engine/voice-chat-interface-in-unreal-engine?application_version=5.8#codeflow) as described in the [Voice Chat Interface](https://dev.epicgames.com/documentation/unreal-engine/voice-chat-interface-in-unreal-engine?application_version=5.8) documentation. If your project uses both integration methods, and you are reusing one or more IVoiceChatUser instances from OSS EOS for trusted server channels, these requirements do not apply; the Lobbies integration handles most of the IVoiceChat flow (including instance lifespan management) automatically, and provides a logged in IVoiceChatUser instance.
+If you are working with the Trusted Server integration method, observe the same [code flow](voice-chat-interface-in-unreal-engine.md#codeflow) as described in the [Voice Chat Interface](voice-chat-interface-in-unreal-engine.md) documentation. If your project uses both integration methods, and you are reusing one or more IVoiceChatUser instances from OSS EOS for trusted server channels, these requirements do not apply; the Lobbies integration handles most of the IVoiceChat flow (including instance lifespan management) automatically, and provides a logged in IVoiceChatUser instance.
 
 ##### Joining a Channel
 
-Although your code does not need to interface with the EOS SDK, the process of joining a channel will ultimately go through the EOS Voice Interface. If you would like to gain a greater understanding of that system, we recommend reading the [documentation](https://dev.epicgames.com/docs/services/en-US/Interfaces/Voice/index.html#voiceflowwithatrustedserver) for it on the EOS documentation site.
+> [!TIP]
+>
+> Although your code does not need to interface with the EOS SDK, the process of joining a channel will ultimately go through the EOS Voice Interface. If you would like to gain a greater understanding of that system, we recommend reading the [documentation](https://dev.epicgames.com/docs/services/en-US/Interfaces/Voice/index.html#voiceflowwithatrustedserver) for it on the EOS documentation site.
 
 Joining a channel requires a client base URL and a participant token from your trusted server. Provide this information to EOS Voice Chat by filling in an `FEOSVoiceChatChannelCredentials` struct and serializing it to JSON, similar to the sample below:
 

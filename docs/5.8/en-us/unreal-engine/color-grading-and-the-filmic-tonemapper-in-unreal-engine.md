@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-Within the Unreal Engine, the term **Color Grading** covers the Tone Mapping function (HDR to LDR transformation) that is used with [High Dynamic Range (HDR) display output](https://dev.epicgames.com/documentation/unreal-engine/high-dynamic-range-display-output-in-unreal-engine?application_version=5.8) and further the color correction (LDR color to screen color transformation) processing of the image.
+Tonemapping and color correction effects for adjusting scene colors.
+
+Within the Unreal Engine, the term **Color Grading** covers the Tone Mapping function (HDR to LDR transformation) that is used with [High Dynamic Range (HDR) display output](high-dynamic-range-display-output-in-unreal-engine.md) and further the color correction (LDR color to screen color transformation) processing of the image.
 
 ## Tone Mapping
 
@@ -46,7 +48,9 @@ As the exposure level is increased, the difference between the filmic and the le
 
 In the **Film** section of the Post Process Volume enables you to tonemap your scene using properties that match the ACES standardized film stock. You can adjust these controls to emulate other types of film stock for your project.
 
-It is recommended that changes to these properties be used project-wide for a specific look and not changed dynamically or on a shot-by-shot basis. Instead, you should use the [Color Grading](https://dev.epicgames.com/documentation/unreal-engine/color-grading-and-the-filmic-tonemapper-in-unreal-engine?application_version=5.8#colorcorrectionproperties) properties for any artistic adjustments.
+> [!NOTE]
+>
+> It is recommended that changes to these properties be used project-wide for a specific look and not changed dynamically or on a shot-by-shot basis. Instead, you should use the [Color Grading](color-grading-and-the-filmic-tonemapper-in-unreal-engine.md#colorcorrectionproperties) properties for any artistic adjustments.
 
 ![Filmic tonemapper properties](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/912196c2-fcce-488c-9d83-6371cd99f237/5_1_tone-mappper-properties.png)
 
@@ -96,15 +100,19 @@ It is recommended that changes to these properties be used project-wide for a sp
 
   ![White Clip: 0.2](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4c8d988b-0be0-46bc-8cd4-b8e2923f3ffd/whitecliptonemap.png)
 
-If you'd like to test different tonemapper values in a real-time graph like the ones above, you can use the default [UE4 Tonemapper example](https://www.desmos.com/calculator/h8rbdpawxj) here.
+> [!NOTE]
+>
+> If you'd like to test different tonemapper values in a real-time graph like the ones above, you can use the default [UE4 Tonemapper example](https://www.desmos.com/calculator/h8rbdpawxj) here.
 
 ## Color Correction
 
 Color correction, or color grading, is used to alter or enhance the overall color of light in your scene. With the advent of HDR displays, the need to preserve color before it's processed is very important. It ensures that the color will be properly displayed.
 
-In the past, the color correction would have been implemented through [Lookup Tables (LUTs)](https://dev.epicgames.com/documentation/unreal-engine/using-lookup-tables-for-color-grading-in-unreal-engine?application_version=5.8), which happens in LDR and on the final color that was output to the monitor in sRGB color space. This presents a problem when working with HDR displays because the LUT is just a snapshot in time of the currently supported display it is being adjusted for and cannot be used to the same effect on an HDR display. To solve these types of issues, the [color correction controls](https://dev.epicgames.com/documentation/unreal-engine/color-grading-and-the-filmic-tonemapper-in-unreal-engine?application_version=5.8#colorcorrectionproperties) do their work in Scene Referred Linear Space, which means all colors are captured before they are tone mapped. This makes it possible to only adjust your colors on one HDR display for any color correction to look correct on all displays the image is being outputted to, whether they are HDR or LDR.
+In the past, the color correction would have been implemented through [Lookup Tables (LUTs)](using-lookup-tables-for-color-grading-in-unreal-engine.md), which happens in LDR and on the final color that was output to the monitor in sRGB color space. This presents a problem when working with HDR displays because the LUT is just a snapshot in time of the currently supported display it is being adjusted for and cannot be used to the same effect on an HDR display. To solve these types of issues, the [color correction controls](color-grading-and-the-filmic-tonemapper-in-unreal-engine.md#colorcorrectionproperties) do their work in Scene Referred Linear Space, which means all colors are captured before they are tone mapped. This makes it possible to only adjust your colors on one HDR display for any color correction to look correct on all displays the image is being outputted to, whether they are HDR or LDR.
 
-You can learn more about the HDR pipeline and how this works for the benefit of your content in the [High Dynamic Range Display Output](https://dev.epicgames.com/documentation/unreal-engine/high-dynamic-range-display-output-in-unreal-engine?application_version=5.8) page.
+> [!NOTE]
+>
+> You can learn more about the HDR pipeline and how this works for the benefit of your content in the [High Dynamic Range Display Output](high-dynamic-range-display-output-in-unreal-engine.md) page.
 
 ### Color Correction Properties
 
@@ -122,7 +130,9 @@ Under each section, you can use the color wheel to select and drag the color val
 * RGB - This will adjust the Red, Green, Blue values.
 * HSV - This will adjust the Hue and Saturation values.
 
-For more precise control over the slider values, you can hold the **Shift** key while dragging them.
+> [!TIP]
+>
+> For more precise control over the slider values, you can hold the **Shift** key while dragging them.
 
 ![Color Grading properties](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2fd5d27f-c8a4-417e-8813-60c78f2719f8/5_1_color-grading-properties.png)
 
@@ -164,23 +174,25 @@ For more precise control over the slider values, you can hold the **Shift** key 
 | **Tone Curve Amount** | Allows effects of Tone Curve to be reduced. Set Tone Curve Amount and Expand Gamut to 0 to full disable tone curve. |
 | **Scene Color Tint** | This is a multiplier for color that is a filter color applied to the HDR scene color. |
 | **Color Grading LUT Intensity** | A scaling factor that controls the effect of the color correction. |
-| **Color Grading LUT** | The LUT texture to use as a lookup table for color correction. [See below for examples.](https://dev.epicgames.com/documentation/unreal-engine/color-grading-and-the-filmic-tonemapper-in-unreal-engine?application_version=5.8#colorgradinglut) |
+| **Color Grading LUT** | The LUT texture to use as a lookup table for color correction. [See below for examples.](color-grading-and-the-filmic-tonemapper-in-unreal-engine.md#colorgradinglut) |
 
 ##### Color Grading LUT
 
 |  |  |  |
 | --- | --- | --- |
-| Click image for full size. | Click image for full size. | Click image for full size. |
+| Natural Scene Click image for full size. | Greenish Scene Click image for full size. | Reddish Scene Click image for full size. |
 | Neutral LUT | Greenish LUT | Reddish LUT |
 
 ### Workflow for Good Color Correction
 
 These are some good habits that should be used when working with the color grading tools in your Post Process Volume.
 
-* The **Film** controls should be set for a project-wide look. Ideally, these properties should not be adjusted and certainly should not be adjusted dynamically or on a shot-by-shot basis. Use the [Color Grading](https://dev.epicgames.com/documentation/unreal-engine/color-grading-and-the-filmic-tonemapper-in-unreal-engine?application_version=5.8#colorcorrectionproperties) properties for this.
+* The **Film** controls should be set for a project-wide look. Ideally, these properties should not be adjusted and certainly should not be adjusted dynamically or on a shot-by-shot basis. Use the [Color Grading](color-grading-and-the-filmic-tonemapper-in-unreal-engine.md#colorcorrectionproperties) properties for this.
 * Start by using the **Global** color correction properties and doing an initial pass on your scene before touching any of the other properties. The majority of your color grading changes should be done with these properties.
 * You should not try to use the **Gain** property to adjust exposure for your scene. This should be used for fine tweaks for different colors. Instead use the **Exposure Bias** in the **Lens** > **Auto-Exposure** section.
 * Use **Offset** in minor amounts to make your shadowed or darkened areas a little lighter. If you want things to look a little hazy or have more bloom, then you can set a higher value, conversely if your scene is overly hazy or has too much bloom you can lower the value to subtract color from the scene.
-* Instead of using a [Lookup Table (LUT)](https://dev.epicgames.com/documentation/unreal-engine/using-lookup-tables-for-color-grading-in-unreal-engine?application_version=5.8) for coloring the scene, since that happens after tone mapping, you should use the Color Grading properties to get the look you want so that it's consistent on all displays you output to (LDR and HDR). However, it can be a good practice to quickly get a look to set the tone with a LUT and then adjust the color correction to get a similar look.
+* Instead of using a [Lookup Table (LUT)](using-lookup-tables-for-color-grading-in-unreal-engine.md) for coloring the scene, since that happens after tone mapping, you should use the Color Grading properties to get the look you want so that it's consistent on all displays you output to (LDR and HDR). However, it can be a good practice to quickly get a look to set the tone with a LUT and then adjust the color correction to get a similar look.
 
 ## Training Streams
+
+[Video: https://www.youtube.com/watch?v=A-wectYNfRQ](https://www.youtube.com/watch?v=A-wectYNfRQ)

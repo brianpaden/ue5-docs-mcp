@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This page explains how to use transparency in your Materials.
+
 When creating certain surface types such as water or glass, you need the ability to make the surface not only see through, but also give the surface a sense of depth and color.
 In the real world, these properties are referred to as **Transparency** or **Opacity** and the two often used interchangeably to describe the same thing. In Unreal Engine, **Transparency** and **Opacity** have two distinct meanings.
 
@@ -38,8 +40,10 @@ You can also define opacity with a greyscale texture. The image below demonstrat
 
 You can set up transparent Materials using the following steps:
 
-This tutorial uses assets from the Unreal Engine **Starter Content**. If you did not include the Starter Content in your project, read the [Migrating](https://dev.epicgames.com/documentation/unreal-engine/migrating-assets-in-unreal-engine?application_version=5.8)
-content page for information about how to move content between projects. This way you can add the Starter Content to your current project and not have to make a new one.
+> [!NOTE]
+>
+> This tutorial uses assets from the Unreal Engine **Starter Content**. If you did not include the Starter Content in your project, read the [Migrating](migrating-assets-in-unreal-engine.md)
+> content page for information about how to move content between projects. This way you can add the Starter Content to your current project and not have to make a new one.
 
 1. First **Right-Click** in the **Content Browser** and then select **Material** from the **Create Basic Asset** section of the context menu.
 
@@ -69,6 +73,8 @@ content page for information about how to move content between projects. This wa
 
     ![Apply Material to object](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a91edbab-4d1a-4573-a173-137c9e91bfff/apply-transparent-material.png)
 11. Open the Material Instance by **Double-Clicking** on it in the **Content Browser**. In the Material Instance Editor, override the **OpacityAmount** parameter by checking the box next to the parameter name. Once enabled you can adjust the value of **OpacityAmount** to change how transparent the object will be.
+
+    [Video: 1\_ynwe8cvq](https://dev.epicgames.com/community/api/cms/videos/1_ynwe8cvq/embed.html)
 
 ## Transparency & Reflections
 
@@ -104,6 +110,8 @@ With the **Thin Transparent** Shading Model and Material expression, you can acc
 
 An example of a Thin Translucent Material Graph is shown below.
 
+![Thin translucent Material example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0020115d-1124-443e-ab9d-c3b8374ddbd4/thin-translucent-graph.png)
+
 Click to enlarge image.
 
 Configure the Material with the following properties in the **Details** panel:
@@ -119,11 +127,11 @@ Add a **Thin Translucent Material** expression to the graph and connect a Consta
 Translucent Materials are able to cast colored shadows with light transmission in some cases. The amount of light that passes through the Material is determined by its opacity values and how much light is being cast onto the Material.
 
 ![Translucent colored shadows](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e5ee3474-7c91-461e-82fa-65083e84b500/colored-translucent-shadows.png)
-
-
-Translucent colored shadows is currently only achievable with [Static Lighting](https://dev.epicgames.com/documentation/404) and [Lightmass](https://dev.epicgames.com/documentation/404).
-
-For additional information and usage, see [Using Colored Translucent Shadows](https://dev.epicgames.com/documentation/unreal-engine/using-colored-translucent-shadows-in-unreal-engine?application_version=5.8).
+> [!NOTE]
+>
+> Translucent colored shadows is currently only achievable with [Static Lighting](https://dev.epicgames.com/documentation/404) and [Lightmass](https://dev.epicgames.com/documentation/404).
+>
+> For additional information and usage, see [Using Colored Translucent Shadows](using-colored-translucent-shadows-in-unreal-engine.md).
 
 ## Transparency & Performance
 
@@ -141,11 +149,15 @@ To help you better identify whether this issue is happening and where, Unreal En
    ![Toggle shader complexity](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4dbafdc8-58d4-440b-943a-33545e9fdebb/shader-complexity-toggle.png)
 3. After activating the **Shader Complexity** view mode, the level viewport should look like the video below.
 
+   [Video: 1\_lwdvrj0o](https://dev.epicgames.com/community/api/cms/videos/1_lwdvrj0o/embed.html)
+
 Overdraw is demonstrated very clearly in the video as the camera rotates around the transparent spheres in the level. When the spheres are all displayed side by side, there is no overdraw and the viewport is mostly green. When all six spheres are all in the same line of sight, the areas with the most overlap turn bright red to indicate overdraw. While it is not 100 percent possible or advisable to get rid of all overdraw, this view mode can make it very helpful when trying to figure out exactly where your performance issues could be coming from.
 
 ## Translucency Sort Priority
 
 When there are multiple transparent objects in a scene close together, you may notice that the engine sometimes has issues determining which object to render in front or behind the other transparent objects. The following example demonstrates this happeing using the Materials from above and the lit steam VFX from the Starter Content.
+
+[Video: 1\_5ir8v11s](https://dev.epicgames.com/community/api/cms/videos/1_5ir8v11s/embed.html)
 
 Notice how the steam initially renders in front of the meshes and then suddenly pops behind each sphere. To prevent this from happening, the **Translucency Sort Priority** needs to be set so that the VFX of the smoke will always render on top of other translucency in the scene. To change the **Translucency Sort Priority** on the VFX, do the following.
 
@@ -158,11 +170,15 @@ Notice how the steam initially renders in front of the meshes and then suddenly 
 3. From the new list of options, look for **Translucency Sort Priority** and then input a value of **100**.
 
    ![Translucency sort priority settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/711bdbce-ec6c-40c3-a054-a8f6ad9c9669/translucency-sort-priority-settings.png)
-
-
-   By default, everything that is added to a level has a **Translucency Sort Priority** of 0. If you want something that is transparent to always draw over the top of everything else that is transparent, use positive numbers. If you want something that is transparent to always draw behind everything else that is transparent, use negative numbers.
+   > [!NOTE]
+   >
+   > By default, everything that is added to a level has a **Translucency Sort Priority** of 0. If you want something that is transparent to always draw over the top of everything else that is transparent, use positive numbers. If you want something that is transparent to always draw behind everything else that is transparent, use negative numbers.
 4. Now check out the steam VFX in the scene. With a **Translucency Sort Priority** set to 100, the steam will always draw on top of the other translucent objects.
+
+   [Video: 1\_sw25ihry](https://dev.epicgames.com/community/api/cms/videos/1_sw25ihry/embed.html)
 5. Setting the **Translucency Sort Priority** to -100 makes it so that the steam always draws behind other translucent objects.
+
+   [Video: 1\_56uus854](https://dev.epicgames.com/community/api/cms/videos/1_56uus854/embed.html)
 
 While adjusting the **Translucency Sort Priority** can fix sorting issue in the level, it could introduce new sorting issues when spawning effects or objects during game play. Because of this, it is a good idea to define what **Translucency Sort Priority** number to use and where. For example, you could say that all spawned effects will have a **Translucency Sort Priority** of 100. So, if there are some sorting issues in the level, you can adjust the objects in the levels **Translucency Sort Priority** to be any number up to 99. This way, the spawned game effects will always render on top of everything else no matter what **Translucency Sort Priority** objects in the level have.
 

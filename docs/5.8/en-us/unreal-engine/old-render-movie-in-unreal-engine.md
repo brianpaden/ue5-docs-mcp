@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Describes the options available to you when rendering out your cinematic sequences.
+
 Sequencer gives you the option to render out your cinematic in either video or image format. You can render out your scene to an AVI video format to share with others, or render out images in BMP, EXR, JPG, or PNG file formats. You can also perform Custom Render Passes to render out things like Base Color, Scene Depth, Subsurface Color and more.
 
 When rendering out your cinematic, there are several **Render Movie Settings** that you can use to define how your content is rendered. This page covers how to access the Render Movie Settings and the options that are available to you during the process.
@@ -24,24 +26,8 @@ Clicking the **Capture Movie** button will start the render process with your de
 
 You will see the **Capturing** status message in the lower-right corner of the Editor, and a **Movie Render - Preview** that will scrub through your content as it renders. When the render is complete, you will see the **Capture Finished** status message in the lower-right corner of the Editor. Click the **Open Capture Folder** option in the status message to open the file location that you define as the save location for your renders.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For a step-by-step example of rendering out a movie, see <a data-document-id=\"3231924\" href=\"https://dev.epicgames.com/documentation/unreal-engine/rendering-out-cinematic-movies-in-unreal-engine?application_version=5.8\">Render Movies</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For a step-by-step example of rendering out a movie, see [Render Movies](rendering-out-cinematic-movies-in-unreal-engine.md).
 
 ## Capture Settings
 
@@ -55,50 +41,18 @@ The **Capture Settings** section is where you define the Image and Audio Output 
 | **Audio Output Format** | The type of capture protocol to use for audio data. |
 | **Frame Rate** | The frame rate to perform the capture at. |
 | **Resolution** | The resolution to perform the capture at. |
-| **Use Burn In** | Whether to [apply Burn In](https://dev.epicgames.com/documentation/unreal-engine/applying-burn-ins-to-your-movie-in-unreal-engine?application_version=5.8) content to the capture (for example, scene data, time code, and take number). |
-| **Enable Texture Streaming** | Whether Texture Streaming should be enabled while capturing. |
+| **Use Burn In** | Whether to [apply Burn In](applying-burn-ins-to-your-movie-in-unreal-engine.md) content to the capture (for example, scene data, time code, and take number). |
+| **Enable Texture Streaming** | Whether Texture Streaming should be enabled while capturing. > [!NOTE] > Turning off Texture Streaming may cause much more memory to be used, but also reduces the chance of blurry textures in your captured video. |
 
 ### Audio Output Format
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Exporting audio as part of the render process is currently experimental as it relies on the experimental Audio Mixer feature.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Exporting audio as part of the render process is currently experimental as it relies on the experimental Audio Mixer feature.
 
 The **Audio Output Format** uses an experimental audio capture implementation which captures the final output from the Master Submix. This requires the new Audio Mixer (launched with the command line argument `-audiomixer`) and requires that your Sequence can be played back in real-time (when rendering is disabled). If the Sequence evaluation hitches, the audio will become desynchronized due to more time passing in real-time (platform time) than in the Sequence itself.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When electing to render out a cinematic with the experimental audio bake down feature, a separate pass will be performed to specifically capture the audio. No video will appear in the preview window while the audio is being captured.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> When electing to render out a cinematic with the experimental audio bake down feature, a separate pass will be performed to specifically capture the audio. No video will appear in the preview window while the audio is being captured.
 
 ## Video Settings
 
@@ -123,9 +77,9 @@ The following options are available when performing **Custom Render Passes** as 
 | **Include Render Passes** | A list of render passes to include in the capture. Leave this field empty to export all available passes. |
 | **Capture Frames in HDR** | Whether to capture the frames as HDR textures (\*.exr format). |
 | **HDRCompression Quality** | Compression Quality for HDR Frames (0 for no compression, 1 for default compression which can be slow) when **Capture Frames in HDR** is enabled. |
-| **Capture Gamut** | The color gamut to use when storing HDR captured data and **Capture Frames in HDR** is enabled. |
-| **Post Processing Material** | Whether to use a custom [Post Processing Material](https://dev.epicgames.com/documentation/unreal-engine/post-process-materials-in-unreal-engine?application_version=5.8) for rendering. |
-| **Disable Screen Percentage** | Whether to disable [Screen Percentage](https://dev.epicgames.com/documentation/unreal-engine/screen-percentage-with-temporal-upscale-in-unreal-engine?application_version=5.8) during rendering. |
+| **Capture Gamut** | The color gamut to use when storing HDR captured data and **Capture Frames in HDR** is enabled. > [!NOTE] > The gamut depends on whether **HDRCompression Quality** is enabled. |
+| **Post Processing Material** | Whether to use a custom [Post Processing Material](post-process-materials-in-unreal-engine.md) for rendering. |
+| **Disable Screen Percentage** | Whether to disable [Screen Percentage](screen-percentage-with-temporal-upscale-in-unreal-engine.md) during rendering. |
 
 ### Including Render Passes
 
@@ -175,9 +129,9 @@ The following options are available under the **General** section regardless of 
 | **Use Relative Frame Numbers** | If frame numbers in the output files should be relative to zero, rather than the actual frame numbers in the originating animation content. |
 | **Zero Pad Frame Numbers** | How much to zero-pad frame numbers on filenames (4 results in 0000 followed by the file name). |
 | **Use Separate Process** | Whether to capture the movie in a separate process where a standalone version of the Editor will open to process capturing. |
-| **Close Editor when Capture Starts** | When enabled, the Editor will shutdown when the capture starts. |
-| **Additional Command Line Arguments** | Additional command line arguments to pass to the external process when capturing. |
-| **Inherited Command Line Arguments** | The command line arguments that are inherited from this process. |
+| **Close Editor when Capture Starts** | When enabled, the Editor will shutdown when the capture starts. > [!NOTE] > Use **Separate Process** must be enabled for this option. |
+| **Additional Command Line Arguments** | Additional command line arguments to pass to the external process when capturing. > [!NOTE] > Use **Separate Process** must be enabled for this option. |
+| **Inherited Command Line Arguments** | The command line arguments that are inherited from this process. > [!NOTE] > Use **Separate Process** must be enabled for this option. |
 
 ### Filename Format Tokens
 
@@ -203,7 +157,7 @@ The **Sequence** section provides the following options as part of the render pr
 
 | Property | Description |
 | --- | --- |
-| **Write Edit Decision List** | Whether to write Edit Decision Lists (EDLs) if the Sequence contains Shots. |
+| **Write Edit Decision List** | Whether to write Edit Decision Lists (EDLs) if the Sequence contains Shots. > [!NOTE] > See the Importing & Exporting Edit Decision Lists page for more information. |
 | **Write Final Cut Pro XML** | Whether to write Final Cut Pro XML files (XMLs) if the Sequence contains Shots. |
 | **Handle Frames** | The number of Frame Handles to include for each Shot. These extra frames pad each Shot and are cut into and out of by the EDL (or XML) files, which can be used in your external video editing package to adjust the cuts between Shots. |
 
@@ -217,10 +171,10 @@ The following settings can be used to define how your cinematic plays during cap
 | --- | --- |
 | **Cinematic Engine Scalability** | Whether to enable the Cinematic Engine Scalability Settings. |
 | **Cinematic Mode** | Whether to enable Cinematic Mode while capturing. |
-| **Allow Movement** | Whether to allow Player movement while capturing. |
-| **Allow Turning** | Whether to allow Player rotation while capturing. |
-| **Show Player** | Whether to show the local Player while capturing. |
-| **Show HUD** | Whether to show the in-game HUD while capturing. This setting does not apply to UMG based HUD elements and refers to the HUD class based Blueprints. |
+| **Allow Movement** | Whether to allow Player movement while capturing. > [!NOTE] > Requires **Cinematic Mode** to be enabled. |
+| **Allow Turning** | Whether to allow Player rotation while capturing. > [!NOTE] > Requires **Cinematic Mode** to be enabled. |
+| **Show Player** | Whether to show the local Player while capturing. > [!NOTE] > Requires **Cinematic Mode** to be enabled. |
+| **Show HUD** | Whether to show the in-game HUD while capturing. This setting does not apply to UMG based HUD elements and refers to the HUD class based Blueprints. > [!NOTE] > Requires **Cinematic Mode** to be enabled. |
 
 ## Animation Settings
 
@@ -231,9 +185,9 @@ The following options define the **Animation** settings used during capture:
 | Property | Description |
 | --- | --- |
 | **Use Custom Start Frame** | When enabled, the Start Frame setting will override the default starting Frame Number. |
-| **Start Frame** | Time field which takes timecode, frame and seconds formats. |
+| **Start Frame** | Time field which takes timecode, frame and seconds formats. > [!NOTE] > This value is used when **Use Custom Start Frame** is enabled. |
 | **Use Custom End Frame** | When enabled, the End Frame setting will override the default ending Frame Number. |
-| **End Frame** | Time field which takes timecode, frame and seconds formats. |
+| **End Frame** | Time field which takes timecode, frame and seconds formats. > [!NOTE] > This value is used when **Use Custom End Frame** is enabled. |
 | **Warm Up Frame Count** | The number of extra frames to play before the Sequence's Start Frame, to "warm up" the animation. This is useful if your animation contains particles or other run-time effects that are spawned into the scene earlier than your capture Start Frame. |
-| **Delay Before Warm Up** | The number of seconds to wait (in real-time) before we start playing back the warm up frames. |
-| **Delay Before Shot Warm Up** | The number of seconds to wait (in real-time) at Shot boundaries. |
+| **Delay Before Warm Up** | The number of seconds to wait (in real-time) before we start playing back the warm up frames. > [!NOTE] > This is useful for enabling Post Processing effects to settle down before capturing the animation. |
+| **Delay Before Shot Warm Up** | The number of seconds to wait (in real-time) at Shot boundaries. > [!NOTE] > This is useful for enabling Post Processing effects to settle down before capturing the animation. |

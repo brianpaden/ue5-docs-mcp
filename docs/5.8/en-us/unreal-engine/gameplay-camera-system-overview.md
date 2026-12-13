@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of the Gameplay Camera System in Unreal Engine.
+
 ## Introduction
 
 The **Gameplay Camera System** provides an intuitive way for developers and designers to create complex camera behaviors in the editor.

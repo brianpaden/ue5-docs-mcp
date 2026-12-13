@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of GPU memory allocation with the virtual textures physical memory pool.
+
 The Virtual Texture system has two main types of GPU memory allocation: Page Table Memory and a Physical Memory Pool.
 
 * **Page Table Memory** provides indirection from texture coordinates to the texture data, and is allocated on demand. It can grow over time and generally is not released from memory unless all of its contents are released. There are no user controls for this memory type.
@@ -36,7 +38,9 @@ You can further set up any Virtual Texture Memory Pool containing DXT1 textures 
 
 Formats that don’t have any corresponding entry in the configuration use the pool size from **Default Size in Megabyte**.
 
-Alternatively, a default pool size can be expressed by defining an entry in **Fixed Pools** that doesn’t have a texture format assigned.
+> [!NOTE]
+>
+> Alternatively, a default pool size can be expressed by defining an entry in **Fixed Pools** that doesn’t have a texture format assigned.
 
 Some pools contain multiple layers, with each having its own format. This is true for most Runtime Virtual Texture setups. In this case, the pool description should have the **Format** array correctly specified. For example, a Runtime VIrtual Texture that uses the **Base Color, Normal, Roughness, Specular** type in a material uses two DXT5 textures to store the data. It would be setup as follows:
 
@@ -53,11 +57,13 @@ Fixed Pools configuration entries also have the following settings:
 
 Pool sizes increase to accommodate the highest pool residency when the setting **Pool Auto Grow in Editor** is enabled. When a pool is detected to be at 100% residency, its size is increased and a notification pop-up informs you of this change in the editor. The detected changes in settings for the automatically increased pool size are stored in the **Transient Pool** array configuration.
 
-These settings are not persistent to the project settings between editor sessions and will be lost. This means if your project has oversubscribed pools and **Pool Auto Grow in Editor** is enabled, you may see the pools growing every time you start the editor. You can circumvent this by copying and pasting the entries between the **Transient Pool** settings and **Fixed Pools** settings to have them persist between editor sessions.
+> [!WARNING]
+>
+> These settings are not persistent to the project settings between editor sessions and will be lost. This means if your project has oversubscribed pools and **Pool Auto Grow in Editor** is enabled, you may see the pools growing every time you start the editor. You can circumvent this by copying and pasting the entries between the **Transient Pool** settings and **Fixed Pools** settings to have them persist between editor sessions.
 
-
-
-The setting **Pool Auto Grow in Editor** has no effect in a cooked build, but you can set `r.VT.PoolAutoGrow` to tune pool sizes in a cooked build.
+> [!NOTE]
+>
+> The setting **Pool Auto Grow in Editor** has no effect in a cooked build, but you can set `r.VT.PoolAutoGrow` to tune pool sizes in a cooked build.
 
 ## Residency of Physical Memory Pools
 
@@ -68,19 +74,21 @@ At a residency of 100%, a pool is oversubscribed and will drop data for visible 
 You can enable an on-screen notification to be shown when the memory pool is oversubscribed. Enable the notification with the console command `r.VT.Residency.Notify 1`.
 
 ![virtual texture pool oversubscribed notification](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2d6fc199-f0c7-4293-95d9-013b068069d6/oversubscribed-notification.png)
-
-
-This warning indicates you should either increase your memory pool sizes in the configuration file, or change your virtual texture or Material. See the section below for tips on resolving these types of issuesnote
+> [!NOTE]
+>
+> This warning indicates you should either increase your memory pool sizes in the configuration file, or change your virtual texture or Material. See the section below for tips on resolving these types of issuesnote
 
 ### Residency MipMap Bias
 
 If a pool has been configured with the `bEnableResidencyMipMapBias` setting enabled, a mipmap bias is set to reduce residency when it is oversubscribed. This prevents unwanted IO and screen flickering at the cost of rendering virtual textures with a reduced resolution.
 
-This setting is useful if residency is very rarely oversubscribed and you don't want to allocate memory for the rare chance this could happen. The on-screen message for oversubscription includes any mipmap bias that is being applied.
+> [!TIP]
+>
+> This setting is useful if residency is very rarely oversubscribed and you don't want to allocate memory for the rare chance this could happen. The on-screen message for oversubscription includes any mipmap bias that is being applied.
 
-
-
-The mipmap bias that comes from residency is global. The maximum current bias from all of the physical memory pools is applied to *all* virtual texture sampling.
+> [!NOTE]
+>
+> The mipmap bias that comes from residency is global. The maximum current bias from all of the physical memory pools is applied to *all* virtual texture sampling.
 
 ## Physical Memory Pool Heads-Up Display
 
@@ -114,8 +122,8 @@ When it comes to virtual texture pool sizes, you'll want to check the following:
 * When rendering a higher output resolution, pool sizes should be larger.
 * A higher resolution output generally requests more higher resolution mip tiles.
 * Larger tile sizes may require a bigger pool size.
-* The default tile size for [Streaming Virtual Textures](https://dev.epicgames.com/documentation/unreal-engine/streaming-virtual-texturing-in-unreal-engine?application_version=5.8) is 128 texels. However, that can be overridden.
-* The tile size of [Runtime Virtual Textures](https://dev.epicgames.com/documentation/unreal-engine/runtime-virtual-texturing-in-unreal-engine?application_version=5.8) can be up to 1024 texels. Larger tile sizes often incur wasted space in the pool.
+* The default tile size for [Streaming Virtual Textures](streaming-virtual-texturing-in-unreal-engine.md) is 128 texels. However, that can be overridden.
+* The tile size of [Runtime Virtual Textures](runtime-virtual-texturing-in-unreal-engine.md) can be up to 1024 texels. Larger tile sizes often incur wasted space in the pool.
 
 ### Oversubscription
 

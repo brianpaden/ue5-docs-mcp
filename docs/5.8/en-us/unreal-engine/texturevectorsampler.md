@@ -1,6 +1,6 @@
 # Texture Vector Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/TextureVectorSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/texturevectorsampler
 
 > Application Version: 5.8
 

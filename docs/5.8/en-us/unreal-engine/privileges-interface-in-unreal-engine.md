@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Access player privileges including online and crossplay as well as voice and text chat.
+
 The **Online Services Privileges Interface** manages a player's online privileges. Privileges refer to a player's ability to:
 
 - Play online.
@@ -19,7 +21,7 @@ The following table provides a high-level overview of the function provided by t
 
 | Function | Description |
 | --- | --- |
-| [QueryUserPrivilege](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/OnlineServicesInterface/Online/IPrivileges/QueryUserPrivilege?application_version=5.5) | Query a given [privilege](https://dev.epicgames.com/documentation/unreal-engine/privileges-interface-in-unreal-engine?application_version=5.5) for the provided user. |
+| [QueryUserPrivilege](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/OnlineServicesInterface/Online/IPrivileges/QueryUserPrivilege?application_version=5.5) | Query a given [privilege](privileges-interface-in-unreal-engine.md) for the provided user. |
 
 ### Enumerated Classes
 
@@ -63,24 +65,8 @@ Call `QueryUserPrivilege` to determine whether a user is permitted to use a part
 
 It is possible there are multiple reasons why a user is not permitted to use a privilege. Consequently, the structure of the result is a cumulative bitwise OR of `EPrivilegeResults` values that represent the reasons why this user is not permitted to use the provided privilege. If the user is permitted to use this privilege, then the query returns `EPrivilegeResults::NoFailures`, which indicates there is nothing preventing the user from using the desired privilege.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Certain privileges can change when the game is suspended. It is important to re-query user privileges each time the game returns to an active state as certain game options could no longer be available.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Certain privileges can change when the game is suspended. It is important to re-query user privileges each time the game returns to an active state as certain game options could no longer be available.
 
 ## More Information
 
@@ -88,24 +74,12 @@ It is possible there are multiple reasons why a user is not permitted to use a p
 
 Consult the `Privileges.h` header file directly for more information as needed. The Privileges Interface header file `Privileges.h` is located in the directory:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "Engine\\Plugins\\Online\\OnlineServices\\Source\\OnlineServicesInterface\\Public\\Online",
-  "lines_of_code": 1,
-  "id": 150480,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTA0ODAsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNjozOSswMDowMCJ9--d0a994ba7c1dd470bd6cc18b653ce0387c8541253add6c9213c7c41d77fa1e25",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+Engine\Plugins\Online\OnlineServices\Source\OnlineServicesInterface\Public\Online
 ```
 
-For instructions on how to obtain the UE source code, see our documentation on [Downloading Unreal Engine Source Code](https://dev.epicgames.com/documentation/unreal-engine/downloading-source-code-in-unreal-engine?application_version=5.8).
+For instructions on how to obtain the UE source code, see our documentation on [Downloading Unreal Engine Source Code](downloading-source-code-in-unreal-engine.md).
 
 ### Function Parameters and Return Types
 
-See the [Functions](https://dev.epicgames.com/documentation/unreal-engine/overview-of-online-services-in-unreal-engine?application_version=5.5#functions) section of the Online Services Overview page for an explanation of function parameters and return types, including how to pass parameters and how to process the results when functions return.
+See the [Functions](overview-of-online-services-in-unreal-engine.md#functions) section of the Online Services Overview page for an explanation of function parameters and return types, including how to pass parameters and how to process the results when functions return.

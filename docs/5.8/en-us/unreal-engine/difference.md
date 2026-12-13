@@ -1,6 +1,6 @@
 # Difference
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Difference
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/difference
 
 > Application Version: 5.8
 

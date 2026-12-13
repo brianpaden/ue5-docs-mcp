@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Setting up splash screens when loading levels on VR
+
 Skill\_family: Tutorial Level 1
 Version: 5.0
 Parent: sharing-and-releasing-projects/xr-development/supported-xr-platforms/developing-for-oculus/OculusHowTo
@@ -19,7 +21,9 @@ Whenever you are changing levels in your UE VR project, the user could experienc
 
 ## Steps
 
-\* For this How - To you will need to download, unzip and import the two files contained in the following zip file, **[Oculus Splash Screen Source Files](https://d1iv7db44yhgxn.cloudfront.net/documentation/attachments/9d51a798-a51d-4935-b567-ed49a72cdb1f/oclussplashscreensourcecontent.zip)**
+> [!NOTE]
+>
+> \* For this How - To you will need to download, unzip and import the two files contained in the following zip file, **[Oculus Splash Screen Source Files](https://d1iv7db44yhgxn.cloudfront.net/documentation/attachments/9d51a798-a51d-4935-b567-ed49a72cdb1f/oclussplashscreensourcecontent.zip)**
 
 1. Open up your VRPawn and go to the **Event Graph**. Right-click inside the Event Graph and search for and add the following Blueprint nodes:
 
@@ -29,33 +33,51 @@ Whenever you are changing levels in your UE VR project, the user could experienc
    * Add Loading Splash Screen
    * Hide Splash Screen
 
+     ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e6d26719-f7e5-4a53-8fb8-314b50d14b5c/htsplashscreen_00.png)
+
      Click for full image.
 2. Since we want the Splash screen to be called each time a level is loaded, we will want first to make sure that we enable the autoloading of Splash screen and then set what we want to use as the Splash screen. Finally, we will want to hide the Splash Screen so that we can call it when we need it later. Now set up the nodes in your VRPawn Event Graph to match the following image:
 
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/03df692d-fd73-4b5b-af5d-8c608d257b72/htsplashscreen_01.png)
+
    Click for full image.
 
-   Make sure that you check the **Auto Show Enabled** property on the **Enable Auto Loading Splash Screen** so that the Splash screen will be automatically called each time a level is loaded.
+   > [!NOTE]
+   >
+   > Make sure that you check the **Auto Show Enabled** property on the **Enable Auto Loading Splash Screen** so that the Splash screen will be automatically called each time a level is loaded.
 3. In the **Add Loading Splash Screen** node, there is a **Texture** input which controls what Texture or Movie will be displayed when this is node is called. Set the Texture used to be the **T\_UE4\_Logo\_00** or any other Texture of your choosing.
 
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/911d7af7-5a01-4215-82d6-e9b0ed389483/htsplashscreen_02.png)
+
    Click for full image.
 
-   When selecting a Texture to be used as a Splash image, it is best to set the Texture compression setting to **UserInterface2D** and also to enable the **Never Stream** option to make sure you will see the highest quality version of your Splash screen.
+   > [!NOTE]
+   >
+   > When selecting a Texture to be used as a Splash image, it is best to set the Texture compression setting to **UserInterface2D** and also to enable the **Never Stream** option to make sure you will see the highest quality version of your Splash screen.
 4. Now connect the following three nodes to the VRPawn Event graph so that we can show and hide the Splash screen. When completed your setup should match the following image:
 
    * Motion Controller (L)Trigger
    * Show Loading Splash Screen
    * Hide Loading Splash Screen
 
+     ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3693cc7a-4789-4597-a6c2-55cfd00b7014/htsplashscreen_03.png)
+
      Click for full image.
 
-     While you can display Splash screen in this manner, you will want to add this functionality a level Blueprint so that when the level is loaded, the Splash screen will be displayed until the level is done with loading.
+     > [!NOTE]
+     >
+     > While you can display Splash screen in this manner, you will want to add this functionality a level Blueprint so that when the level is loaded, the Splash screen will be displayed until the level is done with loading.
 5. After that has been completed and you VRPawn Blueprint looks like the following image, put on your HMD grab your Touch controllers and stand in the middle of your VR interaction area.
+
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7b09833f-c916-453d-b5de-bcc3ae3363cf/htsplashscreen_04.png)
 
    Click for full image.
 
 ## End Result
 
 Now when you squeeze the left trigger on the Touch, your scene should go black, and the Texture of the UE logo or the image you selected will be displayed. Releasing the left trigger on the Touch will bring you back the level back into view like in the following video.
+
+[Video: 0\_lyd35wqy](https://dev.epicgames.com/community/api/cms/videos/0_lyd35wqy/embed.html)
 
 ## UE Project Downloads
 

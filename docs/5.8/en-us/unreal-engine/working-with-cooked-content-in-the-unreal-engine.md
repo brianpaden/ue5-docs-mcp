@@ -4,9 +4,13 @@
 
 > Application Version: 5.8
 
+An overview of using cooked content in the Editor.
+
 You can use **cooked content** in the your **Project**, but there are additional requirements and limitations when working with cooked content in the **Unreal Editor**.
 
-This document currently only applies to content for the Windows platform.
+> [!NOTE]
+>
+> This document currently only applies to content for the Windows platform.
 
 ## Required Configuration
 

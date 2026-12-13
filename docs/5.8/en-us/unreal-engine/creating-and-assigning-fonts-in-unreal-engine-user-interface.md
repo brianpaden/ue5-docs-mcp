@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Explains how to create Font assets that can be used with the UMG UI designer tools.
+
 In this guide, you'll learn how to create an empty Font asset to which you can then assign a Font Face asset or import a new TTF or OTF font file directly using the Font Editor.
 
 ![Banner Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9bad4b56-e29f-43b0-bb47-f5d94e07db3a/ue5_1-creating-fonts-banner.png)
@@ -12,7 +14,9 @@ In this guide, you'll learn how to create an empty Font asset to which you can t
 
 Follow the steps below to create your own Font asset and then learn how to assign one of your Font Face assets using the Font Editor.
 
-For this how-to guide, we are using the **Blank Template** project, using no **Starter Content**, with default **Target Hardware** and **Project Settings**.
+> [!NOTE]
+>
+> For this how-to guide, we are using the **Blank Template** project, using no **Starter Content**, with default **Target Hardware** and **Project Settings**.
 
 ### Creating a Font Asset
 
@@ -40,9 +44,9 @@ For this how-to guide, we are using the **Blank Template** project, using no **S
 4. Now, use the dropdown selection under the Font Name to select an existing Font Face asset that was already imported into your project.
 
    ![Use the dropdown selection to select an existing Font Face asset](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/99e36c9f-ed89-4300-bcc6-ece52aaec470/ue5_1-07-assign-font-face.png "Use the dropdown selection to select an existing Font Face asset")
-
-
-   If you do not have any Font Face assets, you can use the Folder icon next to the dropdown selection box to navigate and import your own TrueType Font (TTF) or OpenType Font (OTF) font file.
+   > [!NOTE]
+   >
+   > If you do not have any Font Face assets, you can use the Folder icon next to the dropdown selection box to navigate and import your own TrueType Font (TTF) or OpenType Font (OTF) font file.
 
 ## End Result
 

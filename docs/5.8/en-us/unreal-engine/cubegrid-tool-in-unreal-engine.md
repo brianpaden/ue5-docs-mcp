@@ -4,13 +4,17 @@
 
 > Application Version: 5.8
 
+Overview of the CubeGrid modeling tool for creating blockout meshes.
+
 The **CubeGrid** tool creates blockout meshes using a repositionable grid. You can use CubeGrid to create a new mesh or edit the selected mesh.
 
 The **Push** and **Pull** actions are helpful in quickly building level prototypes.
 
+[Video: V\_lkLnqb](https://dev.epicgames.com/community/api/cms/videos/V_lkLnqb/embed.html)
+
 ## Accessing the Tool
 
-CubeGrid is located in the **Create** category of **Modeling Mode**. To learn more about Modeling Mode and how to access it, see [Modeling Mode Overview](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8).
+CubeGrid is located in the **Create** category of **Modeling Mode**. To learn more about Modeling Mode and how to access it, see [Modeling Mode Overview](modeling-mode-in-unreal-engine.md).
 
 ## Using CubeGrid
 
@@ -35,7 +39,7 @@ Once your grid is selected, you can use the **Actions** buttons or the following
 | **Q** | Push from the selected grid. |
 | **Z** | Enters **Corner Mode**, where you can select corners of your selected grid that are pushed or pulled by **Ctrl + Drag** or **E/Q**. Press **Z** again to apply the change. |
 
-You can reposition the grid using the grid gizmo (toggled with the **R** key) or by **Ctrl + Middle-Click**, which will move the gizmo to the corner of the nearest cell. You can also set specific position and orientation in the **[Tool Properties](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8#accessingmodelingmode)** panel or reinitialize from the transform of a created mesh.
+You can reposition the grid using the grid gizmo (toggled with the **R** key) or by **Ctrl + Middle-Click**, which will move the gizmo to the corner of the nearest cell. You can also set specific position and orientation in the **[Tool Properties](modeling-mode-in-unreal-engine.md#accessingmodelingmode)** panel or reinitialize from the transform of a created mesh.
 
 See **Shortcut Info** in the **Tool Properties** panel to learn more about the various hotkeys for the tool.
 
@@ -47,6 +51,6 @@ After you finish editing the mesh, you can choose the following **Output Types**
 * Dynamic mesh
 * Volume
 
-Once you are done using the tool, accept or cancel the changes in the [Tool Confirmation](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8#toolsundohistoryandacceptingchanges) panel.
+Once you are done using the tool, accept or cancel the changes in the [Tool Confirmation](modeling-mode-in-unreal-engine.md#toolsundohistoryandacceptingchanges) panel.
 
-To learn more about the Output Types and their use cases, see [Working with Meshes](https://dev.epicgames.com/documentation/unreal-engine/working-with-meshes-in-unreal-engine?application_version=5.8). For a concept breakdown of blockouts and when to use it, see [Blockouts and Stand-in Meshes](https://dev.epicgames.com/community/learning/tutorials/bXd/unreal-engine-blockouts-and-stand-in-meshes).
+To learn more about the Output Types and their use cases, see [Working with Meshes](working-with-meshes-in-unreal-engine.md). For a concept breakdown of blockouts and when to use it, see [Blockouts and Stand-in Meshes](https://dev.epicgames.com/community/learning/tutorials/bXd/unreal-engine-blockouts-and-stand-in-meshes).

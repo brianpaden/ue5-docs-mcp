@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of how to install the Launcher and Unreal Engine in academic environments.
+
 As universities, colleges, and trade schools continue to offer **Unreal Engine (UE)** to students and faculty, one of the most frequently asked questions we get from these users is how to distribute UE on school computers without exposing the academic account being used to access the engine. If you are installing UE in an academic environment, this document describes how deployment automation can be used to distibute academic installations of UE.
 
 ## Installing UE and Content
@@ -14,7 +16,9 @@ Perform the following steps to install UE in an academic environment:
 
 ### Using the Launcher
 
-If your school's network is behind a proxy server, it is a best practice to use the [UE on GitHub](https://www.unrealengine.com/en-US/ue4-on-github) build because the **Launcher** will not run behind the server. If, however, you prefer to use the Launcher version behind the proxy server, contact your IT department to have them open port 7777 or 7778. Keep in mind, though, that opening these ports does not always enable the Launcher to open or update behind a proxy server.
+> [!NOTE]
+>
+> If your school's network is behind a proxy server, it is a best practice to use the [UE on GitHub](https://www.unrealengine.com/en-US/ue4-on-github) build because the **Launcher** will not run behind the server. If, however, you prefer to use the Launcher version behind the proxy server, contact your IT department to have them open port 7777 or 7778. Keep in mind, though, that opening these ports does not always enable the Launcher to open or update behind a proxy server.
 
 1. Download the latest installers using the following links:
 
@@ -23,6 +27,8 @@ If your school's network is behind a proxy server, it is a best practice to use 
 2. [Run the installer](https://dev.epicgames.com/documentation/404) on the machine you want to make an image from.
 3. After the installer finishes its routine, the Launcher automatically runs, enabling you to log in with your Epic Games credentials.
 4. To download and install the latest version of UE, begin by selecting the **Unreal Engine** sidebar option.
+
+   ![The Unreal Engine sidebar in the Epic Games Launcher](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8098f7cb-65fe-41b4-bbff-ec17e8c508d3/epic-launcher-ue-sidebar.png)
 
    Click for full image.
 
@@ -38,15 +44,21 @@ If your school's network is behind a proxy server, it is a best practice to use 
    4. Finally, click the **Install** button and follow the Installer's prompts to get Unreal Engine 5.0.1 onto your machine.
 
       ![Click this button to install Unreal Engine 5](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/86a6b336-13a3-4eea-93e1-bf63eeef570f/ue-5-install-button.png)
-5. Some instructors use our learning samples in their curricula, and suppose an instructor teaching game design wants to use our **Lyra Starter Game** sample as a teaching tool. To download Lyra, they will need to select the **Samples** tab (1), then click on the [Lyra Starter Game](https://dev.epicgames.com/documentation/unreal-engine/lyra-sample-game-in-unreal-engine?application_version=5.8) (2).
+5. Some instructors use our learning samples in their curricula, and suppose an instructor teaching game design wants to use our **Lyra Starter Game** sample as a teaching tool. To download Lyra, they will need to select the **Samples** tab (1), then click on the [Lyra Starter Game](lyra-sample-game-in-unreal-engine.md) (2).
+
+   ![Finding the Lyra Starter Game in the Samples tab](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/081b54ae-91e1-426f-844e-042a5ded6bed/select-lyra-game.png)
 
    Click for full image.
 
    1. From the Lyra Starter Game's **Content Detail** menu, first click the **Free** button to gain access to the content. The EULA window appears.
 
+      ![The Lyra Starter Game content details](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0a027669-0719-44bf-9432-e75762a94fb5/lyra-content-detail-1.png)
+
       Click for full image.
 
-      Before downloading a learning sample, refer to the **Supported Platforms** and **Supported Engine Version** sections of the **Content Detail** menu, which we update when deploying new releases.
+      > [!NOTE]
+      >
+      > Before downloading a learning sample, refer to the **Supported Platforms** and **Supported Engine Version** sections of the **Content Detail** menu, which we update when deploying new releases.
    2. Accept the EULA, and the button changes to **Create Project**, click it to start setting up the project.
 
       ![The Lyra Starter Game Create Project button](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fadd4ba2-58d9-481e-b6b4-6d86008593e2/lyra-content-detail-2.png)
@@ -58,7 +70,9 @@ If your school's network is behind a proxy server, it is a best practice to use 
       ![The Lyra Starter Game project showing in My Projects](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8908846d-43d5-4952-809c-c72b48bf3949/lyra-my-projects.png)
 6. If you see any automatically created projects in the **Library > My Projects** menu, delete them.
 
-   If you do not delete projects that the Launcher automatically creates for you, it may cause problems for users on share-machines using the same projects. This includes the Lyra Starter Game project created in the previous example, you will still have it available in the Vault.
+   > [!WARNING]
+   >
+   > If you do not delete projects that the Launcher automatically creates for you, it may cause problems for users on share-machines using the same projects. This includes the Lyra Starter Game project created in the previous example, you will still have it available in the Vault.
 7. After removing all of the automatically-created projects, you can mirror this machine's setup to the rest of your class's computers. Alternatively, you can save this machines image so that you can distribute it out to your lab's computers.
 
 ### From GitHub
@@ -66,8 +80,8 @@ If your school's network is behind a proxy server, it is a best practice to use 
 Visit the following pages (in order) to learn how to download, install, and update UE from GitHub:
 
 1. [Accessing Unreal Engine on GitHub](https://www.unrealengine.com/en-US/ue4-on-github)
-2. [Downloading Unreal Engine Source Code](https://dev.epicgames.com/documentation/unreal-engine/downloading-source-code-in-unreal-engine?application_version=5.8)
-3. [Updating to the Latest Changes from Epic](https://dev.epicgames.com/documentation/unreal-engine/building-unreal-engine-from-source?application_version=5.8)
+2. [Downloading Unreal Engine Source Code](downloading-source-code-in-unreal-engine.md)
+3. [Updating to the Latest Changes from Epic](building-unreal-engine-from-source.md)
 
 ## Performing Updates
 
@@ -81,7 +95,9 @@ Read through the following sections to learn how to update UE and engine content
 2. Click the **Engine Versions (+)** button.
 3. After the Launcher downloads the latest version of UE, you can update the mirror.
 
-If you do not want to perform updates using the Launcher, read through the following section to learn how to copy updates to lab machines with UE.
+> [!TIP]
+>
+> If you do not want to perform updates using the Launcher, read through the following section to learn how to copy updates to lab machines with UE.
 
 ### Copying UE and Content
 
@@ -90,17 +106,23 @@ If you do not want to perform updates using the Launcher, read through the follo
    * `(Local Directory)\Epic Games\Launcher\VaultCache`
    * `[Local Directory]\Epic Games\(Engine Version)`
 
-     + In some cases, it is possible to install the Launcher in the `C:\Program Files (x86)` folder.
-     + If you are copying a specific version, for example, version 5.0, you can copy `C:\Program Files (x86)\Epic Games\(Engine Version)`, otherwise, you can use the wildcard character (`*`) to automate the copy operation for all engine versions, which looks like `C:\Program Files (x86)\Epic Games\*`.
+     > [!NOTE]
+     >
+     > + In some cases, it is possible to install the Launcher in the `C:\Program Files (x86)` folder.
+     > + If you are copying a specific version, for example, version 5.0, you can copy `C:\Program Files (x86)\Epic Games\(Engine Version)`, otherwise, you can use the wildcard character (`*`) to automate the copy operation for all engine versions, which looks like `C:\Program Files (x86)\Epic Games\*`.
 2. Make the following directory on every machine that you want to update, `[Local Drive Letter]\ProgramData\Epic\EpicGamesLauncher\Data\Manifests`.
 3. Assuming you recently downloaded the engine, copy the most recently downloaded `.item` file from `[Local Drive Letter]\ProgramData\Epic\EpicGamesLauncher\Data\Manifests` to the machine's local manifest directory (from the previous step).
 
-   As an example, the item file might look something like, `~\Manifests\6CB2FA12345680D212345678B525AE86.item` .
+   > [!NOTE]
+   >
+   > As an example, the item file might look something like, `~\Manifests\6CB2FA12345680D212345678B525AE86.item` .
 4. To verify you have a copy of the most recently downloaded item file, open the file in a text editor and search for `"AppName"`.
 
 After following these steps, the Launcher automatically detects updates when a user runs the Launcher. This is true for new engine versions and downloaded content from the Marketplace.
 
-If you want to disable the Launcher from automatically detecting updates, read through the following section.
+> [!TIP]
+>
+> If you want to disable the Launcher from automatically detecting updates, read through the following section.
 
 ## Disabling Automatic Updates
 
@@ -110,7 +132,9 @@ By default, the Launcher automatically checks for updates during its launch rout
 2. Select the **Properties** to open the file's **Properties** window.
 3. Locate the **Target:** property in the **Shortcut** tab and add the `-noselfupdate` command to the end of the target line.
 
-Do not forget to re-enable Launcher updates when class is not in session.
+> [!TIP]
+>
+> Do not forget to re-enable Launcher updates when class is not in session.
 
 ## Best Practices for Students
 
@@ -119,6 +143,8 @@ There are scenarios that might impact your students' ability to access UE (or d
 ### During Network Outages
 
 Students can run the Launcher during network outages by selecting the **Continue in Offline Mode** option during sign-in.
+
+![Signing-in in offline mode.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c2216271-5994-4c7c-b6e1-3991c7db45fa/launcher-offline-sign-in.png)
 
 Click for full image.
 
@@ -135,4 +161,6 @@ If your school has a policy of wiping computer (or drive) memory on a regular sc
 
    ![Installing the Lyra Starter Game to a sandbox drive where it will not be wiped when the computer is re-imaged.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9ca7d5a8-6ebb-4aa2-85fa-564f7219822b/lyra-install-2.png)
 
-As long as your school's policy allows it, students typically download additional content using the Launcher, however, if the downloaded content is not saved off the mirrored drive, the content will most likely be wiped during re-imaging.
+> [!NOTE]
+>
+> As long as your school's policy allows it, students typically download additional content using the Launcher, however, if the downloaded content is not saved off the mirrored drive, the content will most likely be wiped during re-imaging.

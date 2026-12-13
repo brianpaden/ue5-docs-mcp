@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A reference and user guide for the managing attributes and editing Groom Assets.
+
 The **Groom** system is designed to handle hair strands from imported groom Alembic `.abc` files. However, for scalability purposes, it also supports alternative geometry representations using cards and meshes. All of these geometric representations are managed within a single asset and component for ease of setup. The **Groom Asset Editor** manages most of the aspects of your groom, enabling you to modify various parts of the groom for how it's rendered, how it handles physics simulation, creating and managing levels of detail (LODs), and much more.
 
 ## Opening the Groom Asset Editor
@@ -16,11 +18,13 @@ The Groom Asset Editor is opened from the Content Browser by **double-clicking a
 
 The Groom Asset Editor is comprised of these regions:
 
+![Groom Asset Editor Interface](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c2736245-3af1-48c7-982e-45362d6f5a8a/02-groom-asset-editor-interface.png)
+
 Click image for full size.
 
-1. [Viewport Display Options](https://dev.epicgames.com/documentation/unreal-engine/groom-asset-editor-user-guide-in-unreal-engine?application_version=5.8#viewportdisplayoptions): Includes viewport options, view perspectives, view modes, debug views, and level of detail visualization.
-2. [Viewport](https://dev.epicgames.com/documentation/unreal-engine/groom-asset-editor-user-guide-in-unreal-engine?application_version=5.8#viewport): Displays the groom asset with its assigned materials, level of details, and physics representation.
-3. [Details Panels](https://dev.epicgames.com/documentation/unreal-engine/groom-asset-editor-user-guide-in-unreal-engine?application_version=5.8#detailspanels): Includes
+1. [Viewport Display Options](groom-asset-editor-user-guide-in-unreal-engine.md#viewportdisplayoptions): Includes viewport options, view perspectives, view modes, debug views, and level of detail visualization.
+2. [Viewport](groom-asset-editor-user-guide-in-unreal-engine.md#viewport): Displays the groom asset with its assigned materials, level of details, and physics representation.
+3. [Details Panels](groom-asset-editor-user-guide-in-unreal-engine.md#detailspanels): Includes
 
 ## Viewport Display Options
 
@@ -85,7 +89,7 @@ The LODs dropdown enables you to visualize levels of detail within the viewport 
 
 ![The LODs Dropdown](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3c3974c2-81b4-493c-82a4-35951cbd229d/12-lods-dropdown.png)
 
-Switch between LODs automatically based on the options specified in the [Level of Detail](https://dev.epicgames.com/documentation/unreal-engine/groom-asset-editor-user-guide-in-unreal-engine?application_version=5.8#levelofdetail) panel when using the LODs Auto option. This option automatically switches LODs based on their screen size in the viewport. Alternatively, use the dropdown to select from the available levels of detail that have already been generated to see them represented regardless of screen size.
+Switch between LODs automatically based on the options specified in the [Level of Detail](groom-asset-editor-user-guide-in-unreal-engine.md#levelofdetail) panel when using the LODs Auto option. This option automatically switches LODs based on their screen size in the viewport. Alternatively, use the dropdown to select from the available levels of detail that have already been generated to see them represented regardless of screen size.
 
 ## Viewport
 
@@ -101,10 +105,10 @@ Explore the pages below to learn more about each of these Details panels:
 
 | Details Panel | Description |
 | --- | --- |
-| [Level of Detail](https://dev.epicgames.com/documentation/unreal-engine/setting-up-level-of-detail-for-grooms-in-unreal-engine?application_version=5.8) | Use this panel to configure the number of LODs your groom has and each of their properties. |
-| [Interpolation](https://dev.epicgames.com/documentation/unreal-engine/groom-interpolation-in-unreal-engine?application_version=5.8) | Use this panel to define how the groom's curves should move with respect to skinning and physics simulation. |
-| [Strands](https://dev.epicgames.com/documentation/unreal-engine/groom-strands-in-unreal-engine?application_version=5.8) | Use this panel to configure properties of your groom's strand geometry. |
-| [Cards](https://dev.epicgames.com/documentation/unreal-engine/setting-up-cards-and-meshes-for-grooms-in-unreal-engine?application_version=5.8) | Use this panel to configure and generate card geometry for your groom's LODs. These cards are generated and assigned per-LOD. |
-| [Meshes](https://dev.epicgames.com/documentation/unreal-engine/setting-up-cards-and-meshes-for-grooms-in-unreal-engine?application_version=5.8) | Use this panel to configure and generate mesh geometry for your groom's LODs. These can be generated and assigned per-LOD. |
-| [Materials](https://dev.epicgames.com/documentation/unreal-engine/groom-materials-in-unreal-engine?application_version=5.8) | Use this panel to assign materials to your groom. |
-| [Physics](https://dev.epicgames.com/documentation/unreal-engine/enabling-physics-simulation-on-grooms-in-unreal-engine?application_version=5.8) | Use this panel to set up your groom's physics simulation. |
+| [Level of Detail](setting-up-level-of-detail-for-grooms-in-unreal-engine.md) | Use this panel to configure the number of LODs your groom has and each of their properties. |
+| [Interpolation](groom-interpolation-in-unreal-engine.md) | Use this panel to define how the groom's curves should move with respect to skinning and physics simulation. |
+| [Strands](groom-strands-in-unreal-engine.md) | Use this panel to configure properties of your groom's strand geometry. |
+| [Cards](setting-up-cards-and-meshes-for-grooms-in-unreal-engine.md) | Use this panel to configure and generate card geometry for your groom's LODs. These cards are generated and assigned per-LOD. |
+| [Meshes](setting-up-cards-and-meshes-for-grooms-in-unreal-engine.md) | Use this panel to configure and generate mesh geometry for your groom's LODs. These can be generated and assigned per-LOD. |
+| [Materials](groom-materials-in-unreal-engine.md) | Use this panel to assign materials to your groom. |
+| [Physics](enabling-physics-simulation-on-grooms-in-unreal-engine.md) | Use this panel to set up your groom's physics simulation. |

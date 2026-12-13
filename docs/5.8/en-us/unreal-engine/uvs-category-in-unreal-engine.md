@@ -4,30 +4,16 @@
 
 > Application Version: 5.8
 
+Overview of level-based UV editing tools.
+
 A valuable step after modeling is creating UVs for accurate Texture placement on your mesh. The **UVs** category in **Modeling Mode** provides tools for **Level** based UV editing. UV editing in your Level helps contextualize your model's UVs in comparison to its environment.
 
 ![Tools in the Uvs of Modeling Mode](https://dev.epicgames.com/community/api/documentation/image/670ba0ae-8450-410f-9901-8c9d6fe67b93)
 
 _Click image to expand._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "There are limits to this workflow, and you may find using the <a data-anchor-id=\"10084\" data-document-id=\"3224155\" href=\"https://dev.epicgames.com/documentation/unreal-engine/uvs-category-in-unreal-engine?application_version=5.8#uv-editor\">UV Editor</a> more appropriate to achieve your desired UV map.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> There are limits to this workflow, and you may find using the [UV Editor](uvs-category-in-unreal-engine.md#uv-editor) more appropriate to achieve your desired UV map.
 
 ## Understanding Key Concepts
 
@@ -41,42 +27,7 @@ UVs are a parameterization (U,V) of a 3D surface mesh into a normalized (0-1) 2D
 
 The 2D space is represented horizontally as U and vertically as V, thus the name UV coordinates (also referred to as 2D or texture coordinates).
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 110,
-  "excerpt_assignment_id": 316,
-  "blocks": [
-    {
-      "type": "image",
-      "image_id": 24433441,
-      "caption": "",
-      "alt_text": "UV Space",
-      "image": {
-        "id": 24433441,
-        "file_name": "uv-grid.png",
-        "file_size": 1858730,
-        "content_type": "image/png",
-        "created_at": "2025-03-28T22:13:30.799+00:00",
-        "height": 1037,
-        "width": 2396,
-        "storage_key": "9bbda4cf-f315-4be6-a4f7-89fc3305da93",
-        "context": "documentation"
-      },
-      "storage_key": "9bbda4cf-f315-4be6-a4f7-89fc3305da93",
-      "context": "documentation",
-      "width": 700,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "Z95",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![UV Space](https://dev.epicgames.com/community/api/documentation/image/9bbda4cf-f315-4be6-a4f7-89fc3305da93)
 
 *Click image to expand.*
 
@@ -100,7 +51,7 @@ _Click image to expand._
 
 ### UDIM
 
-A traditional UV map is created in the 0-1 [unit square](https://dev.epicgames.com/documentation/unreal-engine/uv-editor-in-unreal-engine?application_version=5.8). This limitation in texture space can make creating efficient textures difficult.
+A traditional UV map is created in the 0-1 [unit square](uv-editor-in-unreal-engine.md). This limitation in texture space can make creating efficient textures difficult.
 
 ![UV Unit Square in 2D Space](https://dev.epicgames.com/community/api/documentation/image/4cbc67f5-4280-4b8d-a270-92a8fe4f298d)
 
@@ -114,24 +65,8 @@ UDIMs is short for U-Dimension – the direction in which a set number of unit s
 
 _Click image to expand._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For UDIM creation and management you need to use the UV Editor.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For UDIM creation and management you need to use the UV Editor.
 
 ## Common Functionality
 
@@ -149,32 +84,16 @@ UV Channels provide the ability to layer Textures on your mesh and store data su
 
 [Video: 1_hedk5q6g](https://dev.epicgames.com/community/api/cms/videos/1_hedk5q6g/embed.html)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The UV Editor provides functionality to add, delete, and copy channels.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The UV Editor provides functionality to add, delete, and copy channels.
 
-To learn more about UV Channels, refer to the [Using UV Channels With Static Meshes](https://dev.epicgames.com/documentation/unreal-engine/using-uv-channels-with-static-meshes-in-unreal-engine?application_version=5.8) documentation.
+To learn more about UV Channels, refer to the [Using UV Channels With Static Meshes](using-uv-channels-with-static-meshes-in-unreal-engine.md) documentation.
 
 ### Poly Group Layer
 
 You can decide to constrain the arrangement of UVs based on your geometry's **PolyGroups**.
 
-You can create and manage PolyGroups through tools such as [GrpGen](https://dev.epicgames.com/documentation/unreal-engine/understanding-polygroups-in-unreal-engine?application_version=5.8) and [GrpPnt](https://dev.epicgames.com/documentation/unreal-engine/understanding-polygroups-in-unreal-engine?application_version=5.8). To learn more about PolyGroups, refer to the [Understanding PolyGroups](https://dev.epicgames.com/documentation/unreal-engine/understanding-polygroups-in-unreal-engine?application_version=5.8) documentation.
+You can create and manage PolyGroups through tools such as [GrpGen](understanding-polygroups-in-unreal-engine.md) and [GrpPnt](understanding-polygroups-in-unreal-engine.md). To learn more about PolyGroups, refer to the [Understanding PolyGroups](understanding-polygroups-in-unreal-engine.md) documentation.
 
 ### Preview Material
 
@@ -211,7 +130,7 @@ _Click image to expand._
 
 ## UV Tools
 
-When creating new UVs, you can use the AutoUV or [Project](https://dev.epicgames.com/documentation/unreal-engine/uvs-category-in-unreal-engine?application_version=5.8#project) tool to get started. You can use the remaining tools after to work out the details. Use the [SeamEd](https://dev.epicgames.com/documentation/unreal-engine/uvs-category-in-unreal-engine?application_version=5.8#seam-ed) tool for a manual start.
+When creating new UVs, you can use the AutoUV or [Project](uvs-category-in-unreal-engine.md#project) tool to get started. You can use the remaining tools after to work out the details. Use the [SeamEd](uvs-category-in-unreal-engine.md#seam-ed) tool for a manual start.
 
 You can adjust Texture resolution using the **Layout**, **AutoUV**, and **Unwrap** tools.
 
@@ -226,7 +145,7 @@ There are three methods for control: **UVAtlas**, **XAtlas**, and **PatchBuilder
 | Method | Description |
 | --- | --- |
 | **Patch Builder** | Supports large models, such as Nanite. Default option built in-engine. |
-| **UV Atlas** | More valuable for organic objects, minimizing stretching. To learn more on UV Atlas, refer to [Using UVAtlas](https://learn.microsoft.com/en-us/windows/win32/direct3d9/using-uvatlas). |
+| **UV Atlas** | More valuable for organic objects, minimizing stretching. To learn more on UV Atlas, refer to [Using UVAtlas](https://learn.microsoft.com/en-us/windows/win32/direct3d9/using-uvatlas). > [!NOTE] > Does not work on Linux. |
 | **XAtlas** | Designed for light maps and mechanical meshes. To learn more about XAtlas, refer to [XAtlas Github](https://github.com/jpcy/xatlas). |
 
 In Patch Builder mode you can layout UVs based on predefined PolyGroups.
@@ -239,24 +158,8 @@ The **Unwrap** tool flattens your 3D object out into 2D space to compute UV coor
 
 In the video, using the Unwrap tool to recompute the UVs removes the high-distortion area around the seam, resulting in more proportional UVs.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can use the UV Editor to perform the operation on a selected UV island(s).",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> You can use the UV Editor to perform the operation on a selected UV island(s).
 
 You can decide if you want to UV unwrap based on **Existing UVs** or **PolyGroups**. How your UVs automatically unwrap is determined by the **Unwrap Type**.
 
@@ -267,26 +170,10 @@ You can decide if you want to UV unwrap based on **Existing UVs** or **PolyGroup
 | **SpectralConformal** | Compared to the Conformal method reduces the distortion further but is more expensive to compute. Additionally has the option Preserve Irregularity to remove unnatural distortion due to mesh irregularity. |
 | **Island Merging** | UV islands are merged into larger islands if it does not increase distortion beyond defined limits. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you are texturing a simple geometry such as a flat plane, then all unwrap types will give you approximately the same result. If you are working with a mesh that is not uniformly tessellated and has a complex shape, Spectral Conformal is the best option. It provides the least distortion; however, it computes slower.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If you are texturing a simple geometry such as a flat plane, then all unwrap types will give you approximately the same result. If you are working with a mesh that is not uniformly tessellated and has a complex shape, Spectral Conformal is the best option. It provides the least distortion; however, it computes slower.
 
-You also have the option to choose a [Layout Type](https://dev.epicgames.com/documentation/unreal-engine/uvs-category-in-unreal-engine?application_version=5.8#layout) and preserve UDIMs.
+You also have the option to choose a [Layout Type](uvs-category-in-unreal-engine.md#layout) and preserve UDIMs.
 
 ### Project
 
@@ -316,7 +203,7 @@ You can adjust the dimension of each shape for a better fit around your mesh. To
 | --- | --- |
 | **Default** | Projection to bounding box center. |
 | **Use Previous** | Projection based on previous usage of the Projection tool. |
-| **Auto Fit** | Automatically fits the UV Projection Dimensions to your geometry based on the current projection orientation. |
+| **Auto Fit** | Automatically fits the UV Projection Dimensions to your geometry based on the current projection orientation. > [!NOTE] > This method will appear the same as Default unless the orientation of the projection shape is altered. |
 | **Autofit Align** | Automatically orients the projection, then automatically fits the UV Projection Dimension to your model. |
 
 You can change the Initialization type after opening the **Project** tool. However, as soon as you alter the projection type, dimension, or position, Initialization deactivates.
@@ -328,24 +215,8 @@ To reactivate Initialization, set the desired type and then either:
 
 The Actions options also let you initiate Auto Fit and Auto Fit Align at any point needed.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If Uniform Dimension is enabled, you may not see the projection shape change when using Initialization or Actions.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If Uniform Dimension is enabled, you may not see the projection shape change when using Initialization or Actions.
 
 Finally, using the **UV Transformation** settings, you can adjust the rotation, scale, and translation of the projected UVs.
 
@@ -353,47 +224,15 @@ Finally, using the **UV Transformation** settings, you can adjust the rotation, 
 
 You can interactively separate edges to create seams in the Viewport. Click a vertex and drag to a neighboring vertex to create a seam. You can make multiple seams before clicking Accept or pressing the **Enter** key.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "It is not necessary to select directly onto a vertex to highlight it; clicking near the vertex on the geometry will do. This selection option will help you avoid choosing other Actors in the scene.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> It is not necessary to select directly onto a vertex to highlight it; clicking near the vertex on the geometry will do. This selection option will help you avoid choosing other Actors in the scene.
 
 [Video: 1_fy8zdgel](https://dev.epicgames.com/community/api/cms/videos/1_fy8zdgel/embed.html)
 
 You typically want seams invisible to your audience unless it is the desired aesthetic. Knowing what parts of your asset are visible in the experience is essential in understanding where to create seams.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To merge seams together, you will need to use the <a data-document-id=\"3224278\" href=\"https://dev.epicgames.com/documentation/unreal-engine/uv-editor-in-unreal-engine?application_version=5.8\">Sew tool</a> in the UV Editor. In addition, the tool doesn't support multiple UV Channels.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> To merge seams together, you will need to use the [Sew tool](uv-editor-in-unreal-engine.md) in the UV Editor. In addition, the tool doesn't support multiple UV Channels.
 
 ### XFormUV
 
@@ -417,24 +256,8 @@ The process of laying out UVs into a UV space is called UV packing. There are th
 
 [Video: 1_2da09njn](https://dev.epicgames.com/community/api/cms/videos/1_2da09njn/embed.html)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Using the UV Editor, you can organize your UV islands within their originating UDIM when <strong>Preserve UDIMs</strong> is enabled.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Using the UV Editor, you can organize your UV islands within their originating UDIM when **Preserve UDIMs** is enabled.
 
 ### UV Editor
 
@@ -445,7 +268,7 @@ Although the UV tools provide editing capabilities, there are limits such as:
 - Multi-asset workflow
 - Manual precision control of islands, vertices, and triangles
 
-The UV Editor picks up these limitations by providing a toolset and Viewports for such capabilities. Refer to the [UV Editor](https://dev.epicgames.com/documentation/unreal-engine/uv-editor-in-unreal-engine?application_version=5.8) documentation to learn how to use this Editor.
+The UV Editor picks up these limitations by providing a toolset and Viewports for such capabilities. Refer to the [UV Editor](uv-editor-in-unreal-engine.md) documentation to learn how to use this Editor.
 
 ![UV Editor in Unreal Engine](https://dev.epicgames.com/community/api/documentation/image/cceb398b-9491-4e78-8eba-94c3a5bc48c7)
 

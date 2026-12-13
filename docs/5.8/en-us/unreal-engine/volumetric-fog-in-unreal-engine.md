@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-**Volumetric Fog** is an optional part of the [Exponential Height Fog](https://dev.epicgames.com/documentation/unreal-engine/exponential-height-fog-in-unreal-engine?application_version=5.8) Component. Volumetric Fog computes participating media density and lighting at every point in the camera frustum to support varying densities and any number of lights that affect the fog.
+An overview of the volumetric fog and lighting options available with the Exponential Height Fog Component.
+
+**Volumetric Fog** is an optional part of the [Exponential Height Fog](exponential-height-fog-in-unreal-engine.md) Component. Volumetric Fog computes participating media density and lighting at every point in the camera frustum to support varying densities and any number of lights that affect the fog.
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/8d61869b-2fb1-4b79-b845-d06aa6f804f4)
 
@@ -48,43 +50,13 @@ Each Light's contribution amount to the scene (and whether it shadows the fog) c
 | **Volumetric Scattering Intensity** | Controls how much this light will contribute to the Volumetric Fog. When set to 0, there is no contribution. |
 | **Cast Volumetric Shadow** | Toggles whether or not to cast a volumetric shadow for lights contributing to Volumetric Fog. When shadow casting is enabled, Point and Spot Lights are approximately three times more expensive because they contribute to the volume textures shadowing, whereas non-shadow casting lights only contribute to the fog but do not shadow. |
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27100603,
-  "caption_left": "Volumetric Scattering Intensity: 1 (Default)",
-  "image_right_id": 27100604,
-  "caption_right": "Volumetric Scattering Intensity: 0",
-  "image_left": {
-    "id": 27100603,
-    "file_name": "VolumetricFogEnabled.png",
-    "file_size": 1803324,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T16:56:30.178+00:00",
-    "height": 911,
-    "width": 1512,
-    "storage_key": "66fccc45-9963-4487-adef-38480f629702",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27100604,
-    "file_name": "VolumetricFogDisabled.png",
-    "file_size": 1811904,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T16:56:30.259+00:00",
-    "height": 911,
-    "width": 1512,
-    "storage_key": "d2e5822a-a15b-4248-90f9-1948b99f53c9",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "66fccc45-9963-4487-adef-38480f629702",
-  "image_right_storage_key": "d2e5822a-a15b-4248-90f9-1948b99f53c9",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Volumetric Scattering Intensity: 1 (Default)](https://dev.epicgames.com/community/api/documentation/image/66fccc45-9963-4487-adef-38480f629702)
+
+_Volumetric Scattering Intensity: 1 (Default)_
+
+![Volumetric Scattering Intensity: 0](https://dev.epicgames.com/community/api/documentation/image/d2e5822a-a15b-4248-90f9-1948b99f53c9)
+
+_Volumetric Scattering Intensity: 0_
 
 In this example, the Spot Light's contribution to the Volumetric Fog has been disabled by setting the **Volumetric Scattering Intensity** to 0.
 
@@ -99,24 +71,8 @@ any value greater than 0.
 
 _This is an example of the simplest Volume Material for a Particle System._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Volume materials work on particles and on meshes. On particles, only positions inside the particle radius are valid, which is usually handled by a SphereMask.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Volume materials work on particles and on meshes. On particles, only positions inside the particle radius are valid, which is usually handled by a SphereMask.
 
 Placing a single Particle System with the material causes a sphere of density to be added to the Volumetric Fog. The effect is fully three dimensional (3D) with no billboards involved.
 
@@ -135,152 +91,37 @@ per frame to smooth out the aliasing. As a side-effect, fast-changing lights, li
 
 ## Precomputed Lighting on Volumetric Fog
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 185,
-  "excerpt_assignment_id": 4363,
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Volumetric Lightmaps support static lighting application for Volumetric fog by having each fog voxel interpolate precomputed lighting to its position in space.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "comparison_slider",
-      "image_left_id": 24487614,
-      "caption_left": "Spot Light with | No Indirect Light Bounce",
-      "image_right_id": 24487615,
-      "caption_right": "Spot Light with | Indirect Light Bounce",
-      "image_left": {
-        "id": 24487614,
-        "file_name": "16-volumetric-lightmaps-sl-no-bounce.png",
-        "file_size": 1152489,
-        "content_type": "image/png",
-        "created_at": "2025-04-10T20:02:11.919+00:00",
-        "height": 1093,
-        "width": 1913,
-        "storage_key": "32df3761-b84a-4af5-a2c1-9020a8fa8c86",
-        "context": "documentation"
-      },
-      "image_right": {
-        "id": 24487615,
-        "file_name": "17-volumetric-lightmaps-sl-indirect-bounce.png",
-        "file_size": 1118785,
-        "content_type": "image/png",
-        "created_at": "2025-04-10T20:02:12.286+00:00",
-        "height": 1093,
-        "width": 1913,
-        "storage_key": "636ffe6b-8cf5-4f57-ab33-eb31c18f054e",
-        "context": "documentation"
-      },
-      "image_left_storage_key": "32df3761-b84a-4af5-a2c1-9020a8fa8c86",
-      "image_right_storage_key": "636ffe6b-8cf5-4f57-ab33-eb31c18f054e",
-      "context": "documentation",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Stationary Lights have their indirect lighting stored in lightmaps, which now affects fog.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "comparison_slider",
-      "image_left_id": 24487616,
-      "caption_left": "Sky Light with Emissive Color",
-      "image_right_id": 24487617,
-      "caption_right": "Sky Light Volumetric Lightmap",
-      "image_left": {
-        "id": 24487616,
-        "file_name": "18-volumetric-lightmaps-skylight-emissive.png",
-        "file_size": 2962702,
-        "content_type": "image/png",
-        "created_at": "2025-04-10T20:02:12.788+00:00",
-        "height": 1093,
-        "width": 1913,
-        "storage_key": "993eb1e8-9e0f-4f25-90c0-4e79efae35c2",
-        "context": "documentation"
-      },
-      "image_right": {
-        "id": 24487617,
-        "file_name": "19-volumetric-lightmaps-skylight-vlm.png",
-        "file_size": 3210470,
-        "content_type": "image/png",
-        "created_at": "2025-04-10T20:02:13.160+00:00",
-        "height": 1093,
-        "width": 1913,
-        "storage_key": "dd619e55-78bc-4038-b8ed-d62b2e136529",
-        "context": "documentation"
-      },
-      "image_left_storage_key": "993eb1e8-9e0f-4f25-90c0-4e79efae35c2",
-      "image_right_storage_key": "dd619e55-78bc-4038-b8ed-d62b2e136529",
-      "context": "documentation",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Skylights are shadowed properly, preventing indoor areas from becoming over-fogged.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "comparison_slider",
-      "image_left_id": 24487619,
-      "caption_left": "Indirect Lighting Cache: | Static and Emissive for Static Lighting | (Old Method)",
-      "image_right_id": 24487621,
-      "caption_right": "Volumetric Lightmap: | Static and Emissive for Static Lighting | (New Method)",
-      "image_left": {
-        "id": 24487619,
-        "file_name": "20-volumetric-lightmaps-static-ilc.png",
-        "file_size": 1563378,
-        "content_type": "image/png",
-        "created_at": "2025-04-10T20:02:13.532+00:00",
-        "height": 923,
-        "width": 1510,
-        "storage_key": "c5977085-71a5-4188-a43c-919c71b607d0",
-        "context": "documentation"
-      },
-      "image_right": {
-        "id": 24487621,
-        "file_name": "21-volumetric-lightmaps-static-vlm.png",
-        "file_size": 1562024,
-        "content_type": "image/png",
-        "created_at": "2025-04-10T20:02:13.752+00:00",
-        "height": 923,
-        "width": 1510,
-        "storage_key": "26cf8090-ba13-4f19-883a-be8b3038870b",
-        "context": "documentation"
-      },
-      "image_left_storage_key": "c5977085-71a5-4188-a43c-919c71b607d0",
-      "image_right_storage_key": "26cf8090-ba13-4f19-883a-be8b3038870b",
-      "context": "documentation",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Static and Emissive for Static lights affect fog without costing anything since they're all merged into the Volumetric Lightmap.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "xzZ",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+Volumetric Lightmaps support static lighting application for Volumetric fog by having each fog voxel interpolate precomputed lighting to its position in space.
+
+![Spot Light with | No Indirect Light Bounce](https://dev.epicgames.com/community/api/documentation/image/32df3761-b84a-4af5-a2c1-9020a8fa8c86)
+
+_Spot Light with | No Indirect Light Bounce_
+
+![Spot Light with | Indirect Light Bounce](https://dev.epicgames.com/community/api/documentation/image/636ffe6b-8cf5-4f57-ab33-eb31c18f054e)
+
+_Spot Light with | Indirect Light Bounce_
+
+Stationary Lights have their indirect lighting stored in lightmaps, which now affects fog.
+
+![Sky Light with Emissive Color](https://dev.epicgames.com/community/api/documentation/image/993eb1e8-9e0f-4f25-90c0-4e79efae35c2)
+
+_Sky Light with Emissive Color_
+
+![Sky Light Volumetric Lightmap](https://dev.epicgames.com/community/api/documentation/image/dd619e55-78bc-4038-b8ed-d62b2e136529)
+
+_Sky Light Volumetric Lightmap_
+
+Skylights are shadowed properly, preventing indoor areas from becoming over-fogged.
+
+![Indirect Lighting Cache: | Static and Emissive for Static Lighting | (Old Method)](https://dev.epicgames.com/community/api/documentation/image/c5977085-71a5-4188-a43c-919c71b607d0)
+
+_Indirect Lighting Cache: | Static and Emissive for Static Lighting | (Old Method)_
+
+![Volumetric Lightmap: | Static and Emissive for Static Lighting | (New Method)](https://dev.epicgames.com/community/api/documentation/image/26cf8090-ba13-4f19-883a-be8b3038870b)
+
+_Volumetric Lightmap: | Static and Emissive for Static Lighting | (New Method)_
+
+Static and Emissive for Static lights affect fog without costing anything since they're all merged into the Volumetric Lightmap.
 
 ## Performance
 

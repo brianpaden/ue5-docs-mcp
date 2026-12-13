@@ -1,6 +1,6 @@
 # Timer
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Timer
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/timer
 
 > Application Version: 5.8
 

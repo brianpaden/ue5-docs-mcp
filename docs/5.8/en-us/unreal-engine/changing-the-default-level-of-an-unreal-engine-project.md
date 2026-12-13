@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-In the [Project Settings](https://dev.epicgames.com/documentation/unreal-engine/project-settings-in-unreal-engine?application_version=5.8) of the **Unreal Editor**, you can change a number of settings specific to your project. That includes being able to set the **Level** by adjusting option **Game Default Map**, that your project's players
+How to set the default editor and game Levels for your project
+
+In the [Project Settings](project-settings-in-unreal-engine.md) of the **Unreal Editor**, you can change a number of settings specific to your project. That includes being able to set the **Level** by adjusting option **Game Default Map**, that your project's players
 will load into. In addition to the Game Default Map, you can set an **Editor Startup Map** to speed up your workflow by immediately loading into a Level you work on frequently.
 
 1. Click on the **Edit** menu to open it and select **Project Settings**.
@@ -23,6 +25,8 @@ will load into. In addition to the Game Default Map, you can set an **Editor Sta
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d3f0ebe5-7855-40bd-8c48-53ef09081480/05_seteditorstartmap.png)
 
-In the advanced section of **Default Maps**, you can set **Local Map Options**, a **Transition Map**, and a **Server Default Map**.
-
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ff33247b-4f99-4fd9-9b46-98fa440998e3/06_advancesettings.png)
+> [!TIP]
+>
+> In the advanced section of **Default Maps**, you can set **Local Map Options**, a **Transition Map**, and a **Server Default Map**.
+>
+> ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ff33247b-4f99-4fd9-9b46-98fa440998e3/06_advancesettings.png)

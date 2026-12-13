@@ -1,6 +1,6 @@
 # Set Shape Library from User Data
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetShapeLibraryfromUserData
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setshapelibraryfromuserdata
 
 > Application Version: 5.8
 

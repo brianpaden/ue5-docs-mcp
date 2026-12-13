@@ -1,8 +1,10 @@
 # Uniform Float Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/UniformFloatSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/uniformfloatsampler
 
 > Application Version: 5.8
+
+Uniform Float Sampler (v1) Output a uniform float sampler
 
 ### Description
 

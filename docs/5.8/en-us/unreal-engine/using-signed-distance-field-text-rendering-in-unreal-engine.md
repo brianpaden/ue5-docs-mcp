@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use signed distance field text rendering to make resolution-independent text.
+
 In Unreal Engine (UE) 5.5 and newer, you can use **signed distance field-based text rendering** for any UI (user interface) text. This includes **conventional signed distance fields** and **multi-channel signed distance fields (MSDF)**, which preserve sharp corners.
 
 A signed distance field is a resolution-independent approximate representation of individual font glyphs stored in texture memory, which can be shaded to output the anti-aliased alpha mask of a glyph. Additionally, it can provide the signed distance to a material shader, which it can use for graphical effects. A signed distance is the distance to the closest edge point, with the sign specifying whether the origin point is inside (positive) or outside (negative).
@@ -44,7 +46,7 @@ When you enable this rendering mode, you can set the single-channel and multi-ch
 
 You are able to preview the rendering output for all of the resolutions and both distance field types, as well as the "reference" appearance rasterized directly from vector geometry. Make sure that all quality levels are of acceptable quality for all relevant glyphs. Make sure to check potentially problematic glyphs which may contain thin or small features. As a rule of thumb, the distance field resolution should be high enough that at least one whole distance field pixel fits into each such small feature.
 
-The distance field type (multi-channel, single-channel, and approximate) and used quality level is dictated by [device profiles](https://dev.epicgames.com/documentation/unreal-engine/setting-up-device-profiles-in-unreal-engine?application_version=5.8), where it can be specified per-device. Set the following CVars in the device profile to customize which rasterization mode and quality level is used.
+The distance field type (multi-channel, single-channel, and approximate) and used quality level is dictated by [device profiles](setting-up-device-profiles-in-unreal-engine.md), where it can be specified per-device. Set the following CVars in the device profile to customize which rasterization mode and quality level is used.
 
 | CVar | Description |
 | --- | --- |
@@ -77,24 +79,8 @@ Currently, the node has no inputs, and samples the text's signed distance at the
 | **Pixel Distance Factor** | Value that can be used to convert the above signed distances from "em"s to screen pixels by multiplying them together. This can be typically used for anti-aliasing, by smoothly transitioning between two colors between `threshold distance - 0.5 px` and `threshold distance + 0.5 px`. |
 | **Implicit Opacity** | The implicit opacity of the text when the signed distance is interpreted the same way as when rendering without a material. This can be used as a basis before additional effects are added. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The distance fields only provide a limited range of signed distances in and around the font glyphs. If your material effect requires distances further away from the glyph, you can force a distance field with a wider distance range by setting an outline for the text with a width similar to that of your effect.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The distance fields only provide a limited range of signed distances in and around the font glyphs. If your material effect requires distances further away from the glyph, you can force a distance field with a wider distance range by setting an outline for the text with a width similar to that of your effect.
 
 By default, only the interior area of text is filled by the material. If your effect needs to draw around the text (for example, a glow effect), you should enable the new option **Material Is Stencil** in the text. When you enable the option, entire glyph quads are filled with the material, and your material needs to correctly set the opacity to stencil the glyph shapes. You can use the **Implicit Opacity** as described above, or you can do it in a custom way using the signed distances.
 

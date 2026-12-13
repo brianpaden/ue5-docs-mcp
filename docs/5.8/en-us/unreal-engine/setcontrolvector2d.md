@@ -1,6 +1,6 @@
 # Set Control Vector2D
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetControlVector2D
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setcontrolvector2d
 
 > Application Version: 5.8
 

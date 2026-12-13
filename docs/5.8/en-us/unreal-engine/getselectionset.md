@@ -1,6 +1,6 @@
 # GetSelectionSet
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/GetSelectionSet
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getselectionset
 
 > Application Version: 5.8
 

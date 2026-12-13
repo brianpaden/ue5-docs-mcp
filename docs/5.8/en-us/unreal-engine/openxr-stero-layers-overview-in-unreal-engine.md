@@ -4,11 +4,15 @@
 
 > Application Version: 5.8
 
+Send textures to the HMD in a separate rendering pass from the rest of the project, to display without any post-processing effects.
+
 OpenXR Stereo Layers send a separate texture to the head-mounted display (HMD) and re-project the texture in a separate rendering pass than the rest of the project. This can be useful for user interface (UI) elements that you want attached to the HMD without additional effects applied to them, such as post-processing or anti-aliasing.
 
-Stereo Layers are rendered to the HMD, but they do not appear in the **VR Preview** window on your desktop.
+> [!NOTE]
+>
+> Stereo Layers are rendered to the HMD, but they do not appear in the **VR Preview** window on your desktop.
 
-This page is an overview of the OpenXR Stereo Layers feature. To learn how to add Stereo Layers to your OpenXR app, see the [OpenXR Stereo Layers Quick Start](https://dev.epicgames.com/documentation/unreal-engine/openxr-stereo-layers-quick-start-in-unreal-engine?application_version=5.8).
+This page is an overview of the OpenXR Stereo Layers feature. To learn how to add Stereo Layers to your OpenXR app, see the [OpenXR Stereo Layers Quick Start](openxr-stereo-layers-quick-start-in-unreal-engine.md).
 
 ## Stereo Layer Types
 
@@ -24,7 +28,9 @@ You can set which space the Stereo Layer's position and rotation are relative to
 
   ![Texture is relative to the virtual object in the scene](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a27e0c11-4cee-4abc-b5ee-2030219f10b5/image_3.gif)
 
-Mixing Face-Locked layer priorities with World-Locked and Tracker-Locked layers by setting the `vr.StereoLayers.bMixLayerPriorities` console variable is not supported.
+> [!NOTE]
+>
+> Mixing Face-Locked layer priorities with World-Locked and Tracker-Locked layers by setting the `vr.StereoLayers.bMixLayerPriorities` console variable is not supported.
 
 ## Stereo Layer Shape
 
@@ -36,9 +42,9 @@ Stereo Layers support the following shapes:
 * Quad
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/35faedef-e109-41d6-b633-949a4c1b03cb/stereo_layer_shapes.png)
-
-
-Note: The Quad Layer Shape is supported on all OpenXR runtimes. Other Stereo Layer Shapes may not be supported depending on the OpenXr Runtime you are using.
+> [!NOTE]
+>
+> Note: The Quad Layer Shape is supported on all OpenXR runtimes. Other Stereo Layer Shapes may not be supported depending on the OpenXr Runtime you are using.
 
 ## Layer Draw Order
 

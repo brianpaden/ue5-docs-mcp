@@ -1,6 +1,6 @@
 # SetPivot
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SetPivot
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setpivot
 
 > Application Version: 5.8
 

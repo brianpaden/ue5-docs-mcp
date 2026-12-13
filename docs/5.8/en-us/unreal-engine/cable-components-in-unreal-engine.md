@@ -4,21 +4,29 @@
 
 > Application Version: 5.8
 
+A guide on how to use Cable Components to create cables, ropes, or chains.
+
 Having the ability to cheaply add cables, ropes, or chains that can sway back and forth as if being gently blown by the wind can add a nice bit of life to your Unreal Engine projects. In the following document, we will look at how you can use the **Cable Component** plugin to create, set up, and control how the cables look, react and even collide with objects in your levels.
 
 ## Simulation and Rendering
 
 To perform the actual cable simulation, a technique called **Verlet Integration**, which is well known in game development. The idea is to represent the cable as a series of particles, with **distance constraints** between them. The particles at the ends are **fixed**, moving with whatever they are attached to. The ones in the middle are **free**, falling with gravity. For each step, you update the velocity and position of each particle, and then move them to satisfy the constraints. The **stiffness** of the cable is controlled by the number of times we iterate to enforce the constraints (each step).
 
+![Verlet Integration technique](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5a643456-ee54-4948-ac30-fde7cc09d46d/cc_particlerope.png)
+
 Click image for full size.
 
 Now that there is a nice chain of connected particles bouncing around, they need to be rendered. To render a cable, a class called **FCableSceneProxy** was created to represent the render of the cable. Each end of the Sim particles' positions (done on the main thread, inside of TickComponent) is then passed to this proxy via the **SendRenderDynamicData\_Concurrent** function. Next, update is locked on the render thread, and then the index and vertex buffers are updated, making a **tube** mesh. For each vertex on this tube mesh, we need to calculate a position, a Texture UV, and three Tangent Basis vectors. When doing this, **X** will point along the cable, **Z** will point straight out from the cable (the normal) and **Y** is perpendicular to **X** and **Z**. These properties have been exposed to the components, giving you the ability to control the number of sides, the radius of the tube, and how many times the UVs can tile along the cable.
+
+![Representing the render of the Cable](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f9e7fe35-c574-4064-b67d-81f57d949e1b/cc_renderinggeo.png)
 
 Click image for full size.
 
 ## Enabling the Plugin
 
 By default, the Cable Component plugin should be enabled. However, if it is not, you can enable it by first going to the main toolbar and selecting **Edit** > **Plugins**. Then, from the plugins list, go to **Rendering** and make sure the **Cable Component** has a checkmark in the box next to **Enabled**.
+
+![Enabling the Cable Component plugin](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/20bc12a3-e6fb-496e-ae03-ea4bd1132ae3/03-enebling-cable-component-plugin.png)
 
 Click image for full size.
 
@@ -35,8 +43,12 @@ To use the Cable Component from the Place Actors Panel, do the following:
    ![Access Place Actors Panel from the Create button](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0c62b747-679d-44c3-8469-5fdc5dba8e9a/04-adding-place-actors-panel.png)
 2. In the search box, type `Cable`. Then drag **Cable Actor** into your level.
 
+   ![Drag a cable actor into your level](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ead683c0-bc2f-4462-94c6-90c87c5abae2/05-dragging-cable-actor-into-the-level.png)
+
    Click image for full size.
 3. You can now position, rotate, and scale the Cable Actor so that it fits the needs of your level.
+
+   [Video: 1\_7pcg7fgj](https://dev.epicgames.com/community/api/cms/videos/1_7pcg7fgj/embed.html)
 
 ### Using Cable Components in Blueprints
 
@@ -56,7 +68,9 @@ To use the Cable Component in your Blueprints, create new Blueprint Class.
    ![Adding Cable component to the Blueprint](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/44810765-7f9c-460b-884e-802f48c1d299/10-adding-cable-component-to-blueprint.png)
 5. With the Cable Component now added, select it in the components list so that you can adjust its properties through the **Details** panel. For now, leave everything as the default, and make sure to **Compile** and **Save** your Blueprint before closing the editor.
 
-   To make either side of the cable fall, disable the **Attach Start** or **Attach End** option from the Details panel. This can also be toggled while the game is running to go along with effects.
+   > [!NOTE]
+   >
+   > To make either side of the cable fall, disable the **Attach Start** or **Attach End** option from the Details panel. This can also be toggled while the game is running to go along with effects.
 
    ![Disabling Attach Start and Attach End](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b36cfb9c-89b4-47f0-8537-e63c2a89e179/11-cable-properties-details-panel.png)
 6. In the Content Drawer, locate the **BP\_Cable** and drag it into your level. Move and rotate it as needed.
@@ -72,6 +86,8 @@ You can also attach objects to either end of the cable so that the objects will 
    ![Dragging the Cube Actor into the Level](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1c60b906-8a52-463d-96f9-20f62bda5102/13-drag-cube-actor-into-the-level.png)
 2. Make sure that the Cube has its **Mobility** set to **Movable**.
 
+   ![Set cube's mobility to movable](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/54f3f710-151c-4e8c-a5ae-fee3aae75dc3/14-set-mobility-to-movable.png)
+
    Click image for full size.
 3. Locate the Cube you want to attach to the end of the Cable Actor in the **World Outliner**. Then drag the Cube on top of the Cable Actor. After doing this, the following dialogue window will open.
    ![Drag the cube over the cable actor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1c11bc05-7153-465d-b70f-39e271b8b6dd/15-drag-the-cube-over-cable.png)
@@ -83,26 +99,36 @@ You can also attach objects to either end of the cable so that the objects will 
 5. Now, select the Cable Actor in the level viewport. Then, in the **Details** panel under the **Cable** section, disable the **Attach End** option.  
    ![Disabling the Attach End option](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fe31934f-9eb7-4da1-b9b7-09950405d96b/16-disabling-attach-end.png)
 
-   You do not have to only use the **Attach Start** and **Attach End** options to attach cables to Actors. You can also specify a Socket that can be used as the attachment point.
+   > [!NOTE]
+   >
+   > You do not have to only use the **Attach Start** and **Attach End** options to attach cables to Actors. You can also specify a Socket that can be used as the attachment point.
 6. After disabling **Attach End**, your cable should swing freely in the viewport.
 
+   [Video: 1\_1ht6ifqz](https://dev.epicgames.com/community/api/cms/videos/1_1ht6ifqz/embed.html)
 
-
-   You can dynamically enable or disable the **Attach Start** and **Attach End** options at run time, which can make for some interesting effects.
+   > [!NOTE]
+   >
+   > You can dynamically enable or disable the **Attach Start** and **Attach End** options at run time, which can make for some interesting effects.
 
 ## Collision and Stiffness
 
-Enabling Collision and Stiffness will greatly increase the cost of the Cable Actor. Only enable these features if the cable has to collide with something in the world or if the cable needs some stiffness to help make the effect look better. If none of that is needed, it is best to keep these options disabled to save performance.
+> [!WARNING]
+>
+> Enabling Collision and Stiffness will greatly increase the cost of the Cable Actor. Only enable these features if the cable has to collide with something in the world or if the cable needs some stiffness to help make the effect look better. If none of that is needed, it is best to keep these options disabled to save performance.
 
 The Cable Component does have the option to have the cable collide with the world, controlling how stiff the cable is. To enable this functionality, perform the following steps:
 
 1. In the Blueprint Editor, go to the Details panel of the Cable Component. Locate the **Cable** section and expand its **Advanced** options.
+
+   ![Expand advanced cable details](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5e3c1a19-6b3e-4b9e-9a45-d92e526f6d21/18-expanding-the-advanced-section.png)
 
    Click image for full size.
 2. Enable both the **Enable Stiffness** and **Enable Collision** options.
 
    ![Enabling Stiffness and Collision](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8e6cda95-cd5e-42c1-97f0-f8651bf7b9a5/19-enabling-stiffness-and-collision.png)
 3. Now, when you move the Cable Actor around, or if an object collides with the Cable Actor, it should collide with the object it comes in contact with.
+
+   [Video: 1\_img5xqet](https://dev.epicgames.com/community/api/cms/videos/1_img5xqet/embed.html)
 
 ## Cable Component Properties Reference
 
@@ -126,7 +152,7 @@ This section contains reference information for each of the properties of the Ca
 | **Substep Time** | Controls the simulation substep time for the cable. |
 | **Use Substepping** | When false, will still wait for **Substep Time** to elapse before updating, but will only run the cable simulation once using all of the accumulated simulation time. |
 | **Enable Stiffness** | Add stiffness constraints to cable. |
-| **Enable Collision** | Perform sweeps for each cable particle at each substep to avoid collisions with the world. Uses the Collision Preset on the component to determine what is collided with. This greatly increases the cost of the cable simulation.  This is currently Experimental. |
+| **Enable Collision** | Perform sweeps for each cable particle at each substep to avoid collisions with the world. Uses the Collision Preset on the component to determine what is collided with. This greatly increases the cost of the cable simulation.  [!NOTE]  This is currently Experimental. |
 | **Collision Friction** | If **Collision** is enabled, this option controls how much sliding friction is applied when the cable is in contact. |
 
 ### Cable Forces

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Guide to the brushes available for modifying Landscapes.
+
 The **Landscape** tool's **Brush** defines the size and shape of the area of the Landscape that will be affected by either sculpting or painting. Brushes can have different shapes, sizes, and falloffs. Brushes should be a familiar concept to anyone who has experience using Photoshop or a similar image-editing application.
 
 You can set the brush type and falloff in either the **Sculpt** or **Paint** tab of the Landscape toolbar. Settings can also be adjusted in the Landscape panel.
@@ -117,24 +119,8 @@ The **Component** brush is used for operating on individual components. The curs
 
 ![Component Brush selection](https://dev.epicgames.com/community/api/documentation/image/0116514c-cdbe-4a39-a70f-db8fc9e4faab)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Component brush is the only brush available when you are using tools that operate on the individual component level.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The Component brush is the only brush available when you are using tools that operate on the individual component level.
 
 ### Component Brush Settings
 
@@ -149,23 +135,7 @@ The **Component** brush is used for operating on individual components. The curs
 
 The **Gizmo** brush is used for modifying your Landscape with **Landscape Gizmos**, which are tools that you use to perform actions to a specific localized area of the Landscape.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Gizmo brush is available only when you are using the Copy/Paste tool in Sculpt mode.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The Gizmo brush is available only when you are using the Copy/Paste tool in Sculpt mode.
 
-For more information about Gizmos, see [Landscape Copy Tool](https://dev.epicgames.com/documentation/unreal-engine/landscape-copy-tool-in-unreal-engine?application_version=5.8).
+For more information about Gizmos, see [Landscape Copy Tool](landscape-copy-tool-in-unreal-engine.md).

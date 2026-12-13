@@ -8,13 +8,15 @@ This page outlines the interface elements and options contained within the Remot
 
 ## Remote Control Panel Interface
 
+![Remote Control panel interface](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/72f28c92-910a-4f17-b9ca-ec4789b083a5/rm-con-p.png)
+
 Click image to expand
 
-1. [Menu](https://dev.epicgames.com/documentation/unreal-engine/remote-control-panel-reference-for-unreal-engine?application_version=5.8#menu)
-2. [Exposed Properties](https://dev.epicgames.com/documentation/unreal-engine/remote-control-panel-reference-for-unreal-engine?application_version=5.8#exposedproperties)
-3. [Remote Control Entity](https://dev.epicgames.com/documentation/unreal-engine/remote-control-panel-reference-for-unreal-engine?application_version=5.8#remotecontrolentity)
-4. [Remote Control Plugins for DMX, MIDI, and OSC](https://dev.epicgames.com/documentation/unreal-engine/remote-control-panel-reference-for-unreal-engine?application_version=5.8#remotecontrolplugins)
-5. [Protocol Log](https://dev.epicgames.com/documentation/unreal-engine/remote-control-panel-reference-for-unreal-engine?application_version=5.8#protocollog)
+1. [Menu](remote-control-panel-reference-for-unreal-engine.md#menu)
+2. [Exposed Properties](remote-control-panel-reference-for-unreal-engine.md#exposedproperties)
+3. [Remote Control Entity](remote-control-panel-reference-for-unreal-engine.md#remotecontrolentity)
+4. [Remote Control Plugins for DMX, MIDI, and OSC](remote-control-panel-reference-for-unreal-engine.md#remotecontrolplugins)
+5. [Protocol Log](remote-control-panel-reference-for-unreal-engine.md#protocollog)
 
 ## Menu
 
@@ -26,9 +28,9 @@ The following table describes each element as it appears in the Menu, from left 
 | --- | --- |
 | **Create Group** | Create multiple groups to organize similar properties and functions together. |
 | **Expose** | Add other items to the panel where you want to expose functionality that is not merely a property. The following options are available to expose to the Remote Control API:   * Blueprint Library Function * Subsystem Function * Actor Function * Actor * Actors by Class |
-| **Open Web App** | Launches the [Remote Control Web Application](https://dev.epicgames.com/documentation/unreal-engine/remote-control-web-application-for-unreal-engine?application_version=5.8) in your browser. |
+| **Open Web App** | Launches the [Remote Control Web Application](remote-control-web-application-for-unreal-engine.md) in your browser. |
 | **Edit Mode** | When enabled, you can expose properties from the Editor, add functions to the Preset, and modify the groups and positions of the properties and functions. |
-| **Enable Log** | Shows the Protocol Log. See [the Protocol Log section](https://dev.epicgames.com/documentation/unreal-engine/remote-control-panel-reference-for-unreal-engine?application_version=5.8#protocollog) for more details. |
+| **Enable Log** | Shows the Protocol Log. See [the Protocol Log section](remote-control-panel-reference-for-unreal-engine.md#protocollog) for more details. |
 | **Remote Control Preset Name** | Displays the name of the Remote Control Preset Asset that's currently open. |
 
 ## Exposed Properties
@@ -62,7 +64,7 @@ This section appears when you select an exposed property. The following table de
 
 ## Remote Control Protocols for DMX, MIDI, and OSC
 
-In the Remote Control Panel, you can map exposed properties to an external device through [DMX](https://dev.epicgames.com/documentation/unreal-engine/dmx-in-unreal-engine?application_version=5.8), MIDI, and [OSC](https://dev.epicgames.com/documentation/unreal-engine/osc-plugin-overview-for-unreal-engine?application_version=5.8). The table below describes the UI for adding and viewing Protocol Mappings.
+In the Remote Control Panel, you can map exposed properties to an external device through [DMX](dmx-in-unreal-engine.md), MIDI, and [OSC](osc-plugin-overview-for-unreal-engine.md). The table below describes the UI for adding and viewing Protocol Mappings.
 
 ![Remote Control protocol mapping user interface](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ac2288f7-3c36-4a74-9f66-6774d83ebfbe/protocol-mapping-ui.png)
 
@@ -74,15 +76,17 @@ In the Remote Control Panel, you can map exposed properties to an external devic
 
 Each Protocol Mapping also has its own **Mapping** and **Ranges** sections to define which external device and input to connect to. The sections below explain the differences between mappings for Protocol types, and the functionality of ranges shared between the Protocol types.
 
-Use the autobinding button to capture the latest input for the current protocol and apply it to the mapping. This provides a convenient and faster alternative to specifying the properties manually.
-
-For example, in either an existing or newly created MIDI binding, you can toggle autobinding, press a note on the device, and the mapping properties will be populated accordingly. To complete the autobinding and stop recording to any new input, toggle the autobinding button again so that it's no longer red.
-
-The following are the available states for autobinding:
- ***Grey**: Not listening for input* **Red**: Listening for input
-\* **Green**: With a bound input
-
-![OSC autobinding settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4e7fa4d8-05b7-4cff-95b8-bc23d5a37bee/osc-enable-disable.gif)
+> [!TIP]
+>
+> Use the autobinding button to capture the latest input for the current protocol and apply it to the mapping. This provides a convenient and faster alternative to specifying the properties manually.
+>
+> For example, in either an existing or newly created MIDI binding, you can toggle autobinding, press a note on the device, and the mapping properties will be populated accordingly. To complete the autobinding and stop recording to any new input, toggle the autobinding button again so that it's no longer red.
+>
+> The following are the available states for autobinding:
+>  ***Grey**: Not listening for input* **Red**: Listening for input
+> \* **Green**: With a bound input
+>
+> ![OSC autobinding settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4e7fa4d8-05b7-4cff-95b8-bc23d5a37bee/osc-enable-disable.gif)
 
 ### DMX Protocol Mapping
 
@@ -94,7 +98,7 @@ The following table describes the options for connecting to a specific input on 
 | --- | --- |
 | **Universe** | DMX Universe Mapping |
 | **Use LSB** | When enabled, uses the least significant bit to swap the byte order, if the order is not standard when using 16-bit DMX values. Typically, the most significant bit is used. |
-| **Data Type** | Specifies the precision and max value of the incoming data. Input will be clamped to the bounds of this type. Available types are:   * 8 bit * 16 bit * 24 bit * 32 bit   Currently, the 24 bit option is stored internally and represented as a 32-bit integer. |
+| **Data Type** | Specifies the precision and max value of the incoming data. Input will be clamped to the bounds of this type. Available types are:   * 8 bit * 16 bit * 24 bit * 32 bit   [!NOTE]  Currently, the 24 bit option is stored internally and represented as a 32-bit integer. |
 | **Starting Channel** | The first channel of DMX to which you are binding the property. Currently, only one channel is allowed to be bound to a parameter. |
 
 ### MIDI Protocol Mapping
@@ -110,18 +114,21 @@ The following table describes the options for connecting to a specific input on 
 | **Channel** | Input MIDI channel. Expected range of values are 0-16. |
 | **Device** | Selects which device to map. Default is to use what's set in Project Settings. You can also override the device per protocol binding by setting the device by its Name or ID. |
 
-To specify the MIDI device in the **Project Settings**:
+> [!NOTE]
+>
+> To specify the MIDI device in the **Project Settings**:
+>
+> 1. In the Editor, go to the main menu and select **Project Settings** to open the Project Settings window.
+> 2. In the **Project Settings** window, navigate to **Plugins > Remote Control MIDI Protocol**.
+> 3. Select the device by its **Name** or **ID**. The dropdown next to either field shows a list of available devices, or you can specify your device if it isn't currently connected.
+>
+> ![Remote Control MIDI plugin](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ce1c0306-62fa-43fe-aeb2-147f67542f18/remote-control-midi-plugin.png)
 
-1. In the Editor, go to the main menu and select **Project Settings** to open the Project Settings window.
-2. In the **Project Settings** window, navigate to **Plugins > Remote Control MIDI Protocol**.
-3. Select the device by its **Name** or **ID**. The dropdown next to either field shows a list of available devices, or you can specify your device if it isn't currently connected.
-
-![Remote Control MIDI plugin](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ce1c0306-62fa-43fe-aeb2-147f67542f18/remote-control-midi-plugin.png)
-
-
-If you plug a device in while the Editor is open, you can refresh the device list by clicking the **Refresh** button.
-
-![MIDI device Refresh button](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3ced9af9-945b-4983-8ef0-10ef3c039491/refresh-midi-device.png)
+> [!TIP]
+>
+> If you plug a device in while the Editor is open, you can refresh the device list by clicking the **Refresh** button.
+>
+> ![MIDI device Refresh button](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3ced9af9-945b-4983-8ef0-10ef3c039491/refresh-midi-device.png)
 
 ### OSC Protocol Mapping
 
@@ -133,13 +140,15 @@ The following table describes the options for connecting to a specific input on 
 | --- | --- |
 | **Path Name** | Specify the server address and path for the OSC device. |
 
-By default, the server is `127.0.0.1:8001`. You can change or add more options in Project Settings:
-
-1. In the Editor, go to the main menu and select **Project Settings** to open the Project Settings window.
-2. In the **Project Settings** window, navigate to **Plugins > Remote Control OSC Protocol**.
-3. Add a new **Server Settings** array element or modify an existing one, and set its **Server Address** to match your device.
-
-![Remote Control OSC plugin](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1c30b08b-de0e-47af-8efa-402d93c1e322/remote-control-osc-plugin.png)
+> [!NOTE]
+>
+> By default, the server is `127.0.0.1:8001`. You can change or add more options in Project Settings:
+>
+> 1. In the Editor, go to the main menu and select **Project Settings** to open the Project Settings window.
+> 2. In the **Project Settings** window, navigate to **Plugins > Remote Control OSC Protocol**.
+> 3. Add a new **Server Settings** array element or modify an existing one, and set its **Server Address** to match your device.
+>
+> ![Remote Control OSC plugin](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1c30b08b-de0e-47af-8efa-402d93c1e322/remote-control-osc-plugin.png)
 
 ### Protocol Ranges
 
@@ -158,7 +167,9 @@ The following table describes how to set property values for the ranges.
 | **Use Current Property Value** | Captures the current value of the property in the level. |
 | **Remove Input** | Removes the range point. |
 
-A warning icon appears when you have more than one mapping for the same input on an external device.
+> [!NOTE]
+>
+> A warning icon appears when you have more than one mapping for the same input on an external device.
 
 ## Protocol Log
 

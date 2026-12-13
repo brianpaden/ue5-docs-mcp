@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Functions to handle opacity values within a Material network.
+
 Opacity Material Functions exist to speed up the handling of complex opacity calculations.
 
 ## SoftOpacity

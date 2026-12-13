@@ -1,6 +1,6 @@
 # Post Construction
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/PostConstruction
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/postconstruction
 
 > Application Version: 5.8
 

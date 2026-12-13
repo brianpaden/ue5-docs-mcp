@@ -1,6 +1,6 @@
 # Set Physics Body Movement Mode
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetPhysicsBodyMovementMode
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setphysicsbodymovementmode
 
 > Application Version: 5.8
 

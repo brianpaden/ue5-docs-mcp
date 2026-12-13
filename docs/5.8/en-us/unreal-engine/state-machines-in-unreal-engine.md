@@ -4,27 +4,29 @@
 
 > Application Version: 5.8
 
+Create logic-based branching animation by using State Machines.
+
 **State Machines** are modular systems you can build in **Animation Blueprints** in order to define certain animations that can play, and when they are allowed to play. Primarily, this type of system is used to correlate animations to movement states on your characters, such as idling, walking, running, and jumping. With State Machines, you will be able to create **states**, define animations to play in those states, and create various types of **transitions** to control when to switch to other states. This makes it easier to create complex animation blending without having to use an overly complicated Anim Graph.
 
 This document provides an overview of how to create and use State Machines, states, and transitions in Animation Blueprints.
 
 #### Prerequisites
 
-* State Machines are created within [Animation Blueprints](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8), therefore you should have an understanding of how to use Animation Blueprints and their [interface](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-editor-in-unreal-engine?application_version=5.8).
+* State Machines are created within [Animation Blueprints](animation-blueprints-in-unreal-engine.md), therefore you should have an understanding of how to use Animation Blueprints and their [interface](animation-blueprint-editor-in-unreal-engine.md).
 * Your project contains a character with a movement component so that you can build states that react to input. The [Third Person Template](https://dev.epicgames.com/documentation/404) can be used if you do not have one.
 
 ## Creation and Setup
 
-State Machines are created within the [Anim Graph](https://dev.epicgames.com/documentation/unreal-engine/graphing-in-animation-blueprints-in-unreal-engine?application_version=5.8#animgraph). To create one, right-click in the **Anim Graph** and select **State Machines > Add New State Machine.** Connect it to the **Output Pose**.
+State Machines are created within the [Anim Graph](graphing-in-animation-blueprints-in-unreal-engine.md#animgraph). To create one, right-click in the **Anim Graph** and select **State Machines > Add New State Machine.** Connect it to the **Output Pose**.
 
 ![add new state machine](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ddbd59bf-8e71-405b-8b5d-a7bbc3284178/create1.png)
 
 State Machines are subgraphs within the Anim Graph, therefore you can see the State Machine graph within the **My Blueprint** panel. Double-click it to open the State Machine.
 
 ![new state machine](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9236cc22-6ff0-44af-9ab6-7b942c63a7a7/create2.png)
-
-
-You can also double-click the State Machine node in the Anim Graph to open it.
+> [!NOTE]
+>
+> You can also double-click the State Machine node in the Anim Graph to open it.
 
 ### Entry Point
 
@@ -45,7 +47,7 @@ States can be created in the following ways:
 * Right-click in the State Machine graph and select **Add State**.
 
   ![add state](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/806171ce-c486-4230-aea9-7e922030e4e1/state1.png)
-* Click and drag off of the border of a state (or entry output), then release the mouse and select **Add State**. This will also connect it to the previous state with a [transition](https://dev.epicgames.com/documentation/unreal-engine/state-machines-in-unreal-engine?application_version=5.8#transitions).
+* Click and drag off of the border of a state (or entry output), then release the mouse and select **Add State**. This will also connect it to the previous state with a [transition](state-machines-in-unreal-engine.md#transitions).
 
   ![drag add state](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/85ec3324-7fcd-4767-8d6a-e075928e5301/state2.png)
 * Drag an **Animation Asset** into the State Machine graph from the **Content Browser** or **Asset Browser**. This also adds the animation to the state and connects it to its **Output Pose**.
@@ -75,7 +77,7 @@ When a state is selected, you can view and edit the following properties in the 
 | Name | Description |
 | --- | --- |
 | **Name** | The name of the selected state. |
-| **Entered State Event (Custom Blueprint Event)** | Creates a [Skeleton Notify](https://dev.epicgames.com/documentation/unreal-engine/animation-notifies-in-unreal-engine?application_version=5.8#skeletonnotify) with the name used in the **Custom Blueprint Event** field. This notify will execute when the state becomes active and starts to transition. As with normal Skeleton Notifies, you can access the event by creating it in the Animation Blueprint's **Event Graph**. entered state custom blueprint event |
+| **Entered State Event (Custom Blueprint Event)** | Creates a [Skeleton Notify](animation-notifies-in-unreal-engine.md#skeletonnotify) with the name used in the **Custom Blueprint Event** field. This notify will execute when the state becomes active and starts to transition. As with normal Skeleton Notifies, you can access the event by creating it in the Animation Blueprint's **Event Graph**. entered state custom blueprint event |
 | **Left State Event (Custom Blueprint Event)** | Creates a Skeleton Notify with the name used in the **Custom Blueprint Event field**. This notify will execute when starting to blend to another state. |
 | **Fully Blended State Event (Custom Blueprint Event)** | Creates a Skeleton Notify with the name used in the **Custom Blueprint Event field**. This notify will execute when this state is fully blended to. |
 | **Always Reset on Entry** | **Enabling** this will cause all animations within this state to re-initialize to their default values. In most cases, this means the following:   * Sequence players will restart at the animation start time. * Properties will initialize at their default values.   If **disabled**, then all animations and their properties will maintain their previous playback state and other properties upon leaving and then returning to this state. In other words, the animations will "pick up where they left off". |
@@ -94,7 +96,9 @@ You can also rebind existing transition logic by selecting a transition node and
 
 ![create transition](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/34a2203c-dbe0-443b-96a5-b8895ea34917/trans3.gif)
 
-To learn more about **transitions** and **transition rules**, refer to the [Transitions](https://dev.epicgames.com/documentation/unreal-engine/transition-rules-in-unreal-engine?application_version=5.8) page.
+To learn more about **transitions** and **transition rules**, refer to the [Transitions](transition-rules-in-unreal-engine.md) page.
+
+- [Transition Rules](transition-rules-in-unreal-engine.md) — Blend between states in your State Machine using Transitions.
 
 ## Conduits
 
@@ -104,18 +108,18 @@ To create a conduit, right-click in the State Machine graph and select **Add Con
 
 ![add conduit](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/dd62a748-00ab-4879-aec5-84cf54454265/conduit1.png)
 
-There are several ways you can use conduits. One example might be to use them to diverge your State Machine's entry point. You can then use transitions from the conduit to select which state should start as the default. This example can be useful when re-initializing a State Machine if you were overwriting it with another animation, such as an [Animation Montage](https://dev.epicgames.com/documentation/unreal-engine/animation-montage-in-unreal-engine?application_version=5.8).
+There are several ways you can use conduits. One example might be to use them to diverge your State Machine's entry point. You can then use transitions from the conduit to select which state should start as the default. This example can be useful when re-initializing a State Machine if you were overwriting it with another animation, such as an [Animation Montage](animation-montage-in-unreal-engine.md).
 
 ![conduit connections](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/42b3d2a3-36e1-42b5-91f3-e15c81ed746a/conduit2.png)
+> [!NOTE]
+>
+> The above example requires **Allow Conduit Entry States** to be enabled in the [State Machine Details panel](state-machines-in-unreal-engine.md#statemachineproperties).
 
-
-The above example requires **Allow Conduit Entry States** to be enabled in the [State Machine Details panel](https://dev.epicgames.com/documentation/unreal-engine/state-machines-in-unreal-engine?application_version=5.8#statemachineproperties).
-
-Conduits contain their own [transition rules](https://dev.epicgames.com/documentation/unreal-engine/transition-rules-in-unreal-engine?application_version=5.8#transitionrules), which can be located by double-clicking on the conduit node, or by opening the conduit graph from the My Blueprint panel. By default, conduit transitions rules will return false. In most cases you may just want to enable **Can Enter Transition**, and create transition rule logic on the individual transitions in and out of the conduit.
+Conduits contain their own [transition rules](transition-rules-in-unreal-engine.md#transitionrules), which can be located by double-clicking on the conduit node, or by opening the conduit graph from the My Blueprint panel. By default, conduit transitions rules will return false. In most cases you may just want to enable **Can Enter Transition**, and create transition rule logic on the individual transitions in and out of the conduit.
 
 ![allow conduit passthrough](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/95150b41-9e7b-4dd4-8c1b-27c1ac6a17b4/conduit3.png)
 
-Refer to the [Transition Rules](https://dev.epicgames.com/documentation/unreal-engine/transition-rules-in-unreal-engine?application_version=5.8) page for more information on transitions and transition rules.
+Refer to the [Transition Rules](transition-rules-in-unreal-engine.md) page for more information on transitions and transition rules.
 
 ## State Alias
 
@@ -135,7 +139,9 @@ State aliases work by defining which states can transition into it, then connect
 * Each state within your State Machine is listed as a property. If you enable that state, it causes that state to adopt the transitions and rules that you make from the alias to other states. In other words, this is where you define which states are "coming into" the alias.
 * Enabling **Global Alias** makes all states come into the alias. Although you can enable all listed states which causes the same behavior, enabling Global Alias will also include any new states created later.
 
-  Global Alias is best used in a limited way with single-frame input and finite-duration states, such as interaction, attacks, or other similar animations. Using Global Alias for states with indefinite lengths may require additional complicated logic between all other state transitions to ensure your other states are not always transitioning to it.
+  > [!NOTE]
+  >
+  > Global Alias is best used in a limited way with single-frame input and finite-duration states, such as interaction, attacks, or other similar animations. Using Global Alias for states with indefinite lengths may require additional complicated logic between all other state transitions to ensure your other states are not always transitioning to it.
 
 ![alias properties](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2d17cc99-9029-43ed-a3b2-3a74aee78384/alias2.png)
 
@@ -151,9 +157,9 @@ State aliases can be used to clean up this graph. To achieve the same effect, yo
 * Select the state alias and enable **locomotion** and **land**.
 
 ![after alias example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/125ae541-1887-4c94-a5e8-20cb8a16fbaf/alias4.png)
-
-
-Because state aliases consolidate transitions from all enabled states, using state aliases means that these states share the same transition rules and properties. If you want certain transitions to have different rules, blend durations, or other properties, then you should create unique transitions for those states instead.
+> [!NOTE]
+>
+> Because state aliases consolidate transitions from all enabled states, using state aliases means that these states share the same transition rules and properties. If you want certain transitions to have different rules, blend durations, or other properties, then you should create unique transitions for those states instead.
 
 ## State Machine Properties
 
@@ -165,7 +171,7 @@ State Machines contain the following properties in the **Details** panel.
 | --- | --- |
 | **Name** | The name of the selected State Machine. |
 | **Max Transitions Per Frame** | This number defines how many transitions or **decisions** can occur in a single frame or tick. If your state machine has many states and transitions where more than one transition can be true at a given time, you may want to set this number to **1**. This makes it so that only one decision can be made at a time, preventing competing decisions and transitions. |
-| **Skip First Update Transition** | When a State Machine becomes [relevant](https://dev.epicgames.com/documentation/unreal-engine/graphing-in-animation-blueprints-in-unreal-engine?application_version=5.8#nodefunctions), it initializes into the default state connected to the **Entry** point. At that point, normal State Machine processes begin and any valid transitions are taken.   * If this property is enabled, then any non-default states that are valid transition targets upon initialization will be immediately transitioned to. * If disabled, then any valid transition targets will blend normally.   This is to allow for any non-default states to behave as if they were the default state, if that is desired behavior. For example, if you have a simple idle and run State Machine, where **idle** is the default state and can transition to **run**. If **Skip First Update Transition** is enabled, and if the run transition rule is **true** at the time of the State Machine's initialization, then run will be initialized and blended to 100% immediately. |
+| **Skip First Update Transition** | When a State Machine becomes [relevant](graphing-in-animation-blueprints-in-unreal-engine.md#nodefunctions), it initializes into the default state connected to the **Entry** point. At that point, normal State Machine processes begin and any valid transitions are taken.   * If this property is enabled, then any non-default states that are valid transition targets upon initialization will be immediately transitioned to. * If disabled, then any valid transition targets will blend normally.   This is to allow for any non-default states to behave as if they were the default state, if that is desired behavior. For example, if you have a simple idle and run State Machine, where **idle** is the default state and can transition to **run**. If **Skip First Update Transition** is enabled, and if the run transition rule is **true** at the time of the State Machine's initialization, then run will be initialized and blended to 100% immediately. |
 | **Reinitialize on Becoming Relevant** | Enabling this reinitializes the first entered state when the State Machine becomes relevant. This setting operates similarly to the per-state property **Always Reset on Entry**, but only resets the first initialized state entered. |
-| **Create Notify Meta Data** | When using [Animation Notify Functions](https://dev.epicgames.com/documentation/unreal-engine/animation-notifies-in-unreal-engine?application_version=5.8#animationnotifyfunctions) in your transition rules, enabling this allows for all relevant data to be sent to these notify functions. If this is disabled, then none of the notify functions will work. |
-| **Allow Conduit Entry States** | Enabling this allows [conduits](https://dev.epicgames.com/documentation/unreal-engine/state-machines-in-unreal-engine?application_version=5.8#conduits) to be used as entry states, allowing for variable default states depending on the conduit's transition rules. |
+| **Create Notify Meta Data** | When using [Animation Notify Functions](animation-notifies-in-unreal-engine.md#animationnotifyfunctions) in your transition rules, enabling this allows for all relevant data to be sent to these notify functions. If this is disabled, then none of the notify functions will work. |
+| **Allow Conduit Entry States** | Enabling this allows [conduits](state-machines-in-unreal-engine.md#conduits) to be used as entry states, allowing for variable default states depending on the conduit's transition rules. |

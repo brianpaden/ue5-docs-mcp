@@ -1,6 +1,6 @@
 # To Lowercase
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/ToLowercase
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/tolowercase
 
 > Application Version: 5.8
 

@@ -1,6 +1,6 @@
 # TransferLinearSkinWeights
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/TransferLinearSkinWeights
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/transferlinearskinweights
 
 > Application Version: 5.8
 

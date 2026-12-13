@@ -4,22 +4,24 @@
 
 > Application Version: 5.8
 
+StateTree is a general-purpose hierarchical state machine that combines the Selectors from behavior trees with States and Transitions from state machines.
+
 **StateTree** is a general-purpose hierarchical state machine that combines the **Selectors** from behavior trees with **States** and **Transitions** from state machines. With StateTree, you can create highly performant logic that stays flexible and organized.
 
 Learn more about StateTree by going through the guides below.
 
 ## Getting Started:
 
-- [Related Document](en-us/unreal-engine/overview-of-state-tree-in-unreal-engine.md)
+- [StateTree Overview](overview-of-state-tree-in-unreal-engine.md) — Overview of the StateTree system.
 
-- [Related Document](en-us/unreal-engine/statetree-quick-start-guide.md)
+- [StateTree Quick Start Guide](statetree-quick-start-guide.md) — Quickstart guide on using the StateTree system in Unreal Engine.
 
 ## StateTree Features:
 
-- [Related Document](en-us/unreal-engine/external-statetree-quick-start-guide.md)
+- [External StateTree Quick Start Guide](external-statetree-quick-start-guide.md) — Quick Start guide for External State Trees in Unreal Engine.
 
-- [Related Document](en-us/unreal-engine/statetree-debugger-quick-start-guide.md)
+- [StateTree Debugger Quick Start Guide](statetree-debugger-quick-start-guide.md) — Quick start guide of the StateTree Debugger in Unreal Engine.
 
 %making-interactive-experiences\artificial-intelligence\state-tree\state-tree-selectors-overview:Topic%
 
-- [Related Document](en-us/unreal-engine/statetree-selectors-overview.md)
+- [StateTree Selectors Overview](statetree-selectors-overview.md) — Overview of the state selectors available in StateTree for Unreal Engine.

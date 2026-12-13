@@ -1,6 +1,6 @@
 # Item
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Item
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/item
 
 > Application Version: 5.8
 

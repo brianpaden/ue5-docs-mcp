@@ -1,6 +1,6 @@
 # MakeIntArrayFromList
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/MakeIntArrayFromList
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/makeintarrayfromlist
 
 > Application Version: 5.8
 

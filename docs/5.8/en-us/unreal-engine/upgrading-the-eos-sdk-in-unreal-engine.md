@@ -4,21 +4,23 @@
 
 > Application Version: 5.8
 
+Learn how to upgrade the EOS SDK for use in Unreal Engine.
+
 ## Overview
 
 The **Epic Online Services (EOS)** **Software Development Kit (SDK)** is a suite of tools that allow you to access EOS in your game. Multiple **Unreal Engine (UE)** **Plugins** depend on the EOS SDK to function, including:
 
-* [Online Subsystem EOS Plugin](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-eos-plugin-in-unreal-engine?application_version=5.8) (OSS EOS)
+* [Online Subsystem EOS Plugin](online-subsystem-eos-plugin-in-unreal-engine.md) (OSS EOS)
 * Online Services EOS Plugin (OSSv2 EOS)
-* [EOS Voice Chat Plugin](https://dev.epicgames.com/documentation/unreal-engine/voice-chat-interface-in-unreal-engine?application_version=5.8)
+* [EOS Voice Chat Plugin](voice-chat-interface-in-unreal-engine.md)
 
 This page explains how to:
 
-* [Locate the EOS SDK files in the UE directory structure](https://dev.epicgames.com/documentation/unreal-engine/upgrading-the-eos-sdk-in-unreal-engine?application_version=5.8#locationofeossdk).
-* [Upgrade the EOS SDK](https://dev.epicgames.com/documentation/unreal-engine/upgrading-the-eos-sdk-in-unreal-engine?application_version=5.8#upgradetheeossdk).
-* [Find additional resources about the EOS SDK](https://dev.epicgames.com/documentation/unreal-engine/upgrading-the-eos-sdk-in-unreal-engine?application_version=5.8#additionalresources).
+* [Locate the EOS SDK files in the UE directory structure](upgrading-the-eos-sdk-in-unreal-engine.md#locationofeossdk).
+* [Upgrade the EOS SDK](upgrading-the-eos-sdk-in-unreal-engine.md#upgradetheeossdk).
+* [Find additional resources about the EOS SDK](upgrading-the-eos-sdk-in-unreal-engine.md#additionalresources).
 
-For more information about Epic Online Services, see the [Additional Resources](https://dev.epicgames.com/documentation/unreal-engine/upgrading-the-eos-sdk-in-unreal-engine?application_version=5.8#additionalresources) section of this page.
+For more information about Epic Online Services, see the [Additional Resources](upgrading-the-eos-sdk-in-unreal-engine.md#additionalresources) section of this page.
 
 ## Location of the EOS SDK
 
@@ -50,9 +52,9 @@ There are three methods for upgrading the EOS SDK:
 
 | **Method** | **Description** |
 | --- | --- |
-| [Full Upgrade of Libraries and Headers](https://dev.epicgames.com/documentation/unreal-engine/upgrading-the-eos-sdk-in-unreal-engine?application_version=5.8#fullupgradeoflibrariesandheaders) | Choose this method if you wish to take advantage of new APIs and bug fixes in more recent SDK versions. |
-| [Libraries-only Upgrade](https://dev.epicgames.com/documentation/unreal-engine/upgrading-the-eos-sdk-in-unreal-engine?application_version=5.8#libraries-onlyupgrade) | Choose this method if you wish to take advantage of bug fixes in more recent SDK versions, but not new APIs. |
-| [Project Override Upgrade](https://dev.epicgames.com/documentation/unreal-engine/upgrading-the-eos-sdk-in-unreal-engine?application_version=5.8#projectoverride) | Choose this method if you wish to compile project modules against a different version of the EOS SDK than the one you compile engine modules against. |
+| [Full Upgrade of Libraries and Headers](upgrading-the-eos-sdk-in-unreal-engine.md#fullupgradeoflibrariesandheaders) | Choose this method if you wish to take advantage of new APIs and bug fixes in more recent SDK versions. |
+| [Libraries-only Upgrade](upgrading-the-eos-sdk-in-unreal-engine.md#libraries-onlyupgrade) | Choose this method if you wish to take advantage of bug fixes in more recent SDK versions, but not new APIs. |
+| [Project Override Upgrade](upgrading-the-eos-sdk-in-unreal-engine.md#projectoverride) | Choose this method if you wish to compile project modules against a different version of the EOS SDK than the one you compile engine modules against. |
 
 ### Full Upgrade of Libraries and Headers
 
@@ -72,7 +74,9 @@ To perform a full upgrade of the EOS SDK:
    * **For other platforms:** extract the `.zip` files into their respective platform extensions in their respective directories `Engine/Platforms/<PLATFORM>/Source/ThirdParty/EOSSDK/`.
 5. Move the file `Engine/Source/ThirdParty/EOSSDK/SDK/Bin/libEOSSDK-Mac-Shipping.dylib` to the following location `Engine/Binaries/ThirdParty/EOSSDK/Mac/libEOSSDK-Mac-Shipping.dylib`.
 
-EOS SDK updates might include breaking or mandatory code changes. We advise you to consult the [EOS SDK Release Notes](https://dev.epicgames.com/docs/epic-online-services/release-notes) for more information about required code changes.
+> [!WARNING]
+>
+> EOS SDK updates might include breaking or mandatory code changes. We advise you to consult the [EOS SDK Release Notes](https://dev.epicgames.com/docs/epic-online-services/release-notes) for more information about required code changes.
 
 #### API Version in EOS Engine Plugins
 

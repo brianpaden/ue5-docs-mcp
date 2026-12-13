@@ -151,6 +151,18 @@ def _add_scrape_parser(sub: SubParsers) -> None:
         default=True,
         help="Save the hierarchical ToC tree to toc-tree.json (default: True)",
     )
+    p.add_argument(
+        "--save-raw",
+        action="store_true",
+        default=False,
+        help="Also save raw document.json payloads under <out-dir>/raw/",
+    )
+    p.add_argument(
+        "--raw-only",
+        action="store_true",
+        default=False,
+        help="Fetch and cache raw JSON under <out-dir>/raw/ without writing Markdown",
+    )
 
 
 def _add_guide_parser(sub: SubParsers) -> None:
@@ -183,6 +195,113 @@ def _add_guide_parser(sub: SubParsers) -> None:
     )
 
 
+def _add_audit_parser(sub: SubParsers) -> None:
+    p = sub.add_parser(
+        "audit",
+        parents=[_COMMON],
+        help="Audit scraped Markdown fidelity against raw JSON and optional live browser pages",
+    )
+    target = p.add_mutually_exclusive_group()
+    target.add_argument("--docs-dir", type=Path, default=None, help="Explicit docs directory")
+    target.add_argument(
+        "--version", default="", help="UE version to audit (defaults to highest discovered)"
+    )
+    p.add_argument(
+        "--live-sample",
+        type=int,
+        default=0,
+        help="Also inspect N live pages with Playwright (requires the 'browser' extra)",
+    )
+    p.add_argument(
+        "--out-dir",
+        type=Path,
+        default=Path("reports"),
+        help="Directory to write audit reports (default: reports)",
+    )
+    p.add_argument("--seed", type=int, default=42, help="Random seed for live sample selection")
+
+
+def _add_eval_parser(sub: SubParsers) -> None:
+    ep = sub.add_parser(
+        "eval", parents=[_COMMON], help="Generate query sets and evaluate RAG/MCP accuracy & speed"
+    )
+    esub = ep.add_subparsers(dest="eval_command", metavar="<eval-command>")
+
+    gen = esub.add_parser(
+        "generate", parents=[_COMMON], help="Generate known-item eval queries from corpus Markdown"
+    )
+    g_target = gen.add_mutually_exclusive_group()
+    g_target.add_argument("--docs-dir", type=Path, default=None, help="Explicit docs directory")
+    g_target.add_argument(
+        "--version", default="", help="UE version (defaults to highest discovered)"
+    )
+    gen.add_argument(
+        "--out",
+        type=Path,
+        default=None,
+        help="Output JSONL path (default: evals/<version>/known_items.jsonl)",
+    )
+    gen.add_argument("--seed", type=int, default=42, help="Deterministic sampling seed")
+
+    run_p = esub.add_parser(
+        "run", parents=[_COMMON], help="Run RAG accuracy, noise, latency, and MCP stdio benchmarks"
+    )
+    r_target = run_p.add_mutually_exclusive_group()
+    r_target.add_argument("--docs-dir", type=Path, default=None, help="Explicit docs directory")
+    r_target.add_argument(
+        "--version", default="", help="UE version (defaults to highest discovered)"
+    )
+    run_p.add_argument(
+        "--db",
+        type=Path,
+        default=None,
+        help="Override rag-index.db path for in-process A/B comparison",
+    )
+    run_p.add_argument(
+        "--modes",
+        default="hybrid,semantic,keyword",
+        help="Comma-separated retrieval modes (default: hybrid,semantic,keyword)",
+    )
+    run_p.add_argument(
+        "--skip-mcp",
+        action="store_true",
+        default=False,
+        help="Skip spawning the MCP stdio server benchmark",
+    )
+    run_p.add_argument(
+        "--out-dir",
+        type=Path,
+        default=Path("reports"),
+        help="Directory to write eval reports (default: reports)",
+    )
+
+    cmp_p = esub.add_parser(
+        "compare", parents=[_COMMON], help="Compare two eval JSON reports side by side"
+    )
+    cmp_p.add_argument("report_a", type=Path, help="Baseline eval JSON report")
+    cmp_p.add_argument("report_b", type=Path, help="Candidate eval JSON report")
+    cmp_p.add_argument("--out", type=Path, default=None, help="Optional Markdown output path")
+
+
+def _add_render_parser(sub: SubParsers) -> None:
+    p = sub.add_parser(
+        "render",
+        parents=[_COMMON],
+        help="Re-render Markdown files offline from cached <docs-dir>/raw/*.json",
+    )
+    target = p.add_mutually_exclusive_group()
+    target.add_argument("--docs-dir", type=Path, default=None, help="Explicit docs directory")
+    target.add_argument(
+        "--version", default="", help="UE version to re-render (defaults to highest discovered)"
+    )
+    p.add_argument(
+        "--slug",
+        action="append",
+        default=[],
+        help="Optional slug(s) to re-render (repeatable; defaults to all cached raw JSONs)",
+    )
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="ue5-docs",
@@ -200,6 +319,9 @@ def build_parser() -> argparse.ArgumentParser:
     _add_index_parser(sub)
     _add_scrape_parser(sub)
     _add_guide_parser(sub)
+    _add_render_parser(sub)
+    _add_audit_parser(sub)
+    _add_eval_parser(sub)
     sub.add_parser(
         "versions", parents=[_COMMON], help="List discovered UE doc versions and RAG index status"
     )
@@ -314,6 +436,8 @@ def _cmd_scrape(args: argparse.Namespace) -> int:
             skip_existing=args.skip_existing and not args.force,
             workers=args.workers,
             save_toc=args.save_toc,
+            save_raw=args.save_raw,
+            raw_only=args.raw_only,
         )
     )
     return 0
@@ -346,11 +470,108 @@ def _cmd_versions(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_audit(args: argparse.Namespace) -> int:
+    from ue5_docs_mcp.quality.fidelity import run_audit
+    from ue5_docs_mcp.versions import detect_version_for_dir
+
+    docs_dir = _resolve_single_docs_dir(args.docs_root, args.docs_dir, args.version)
+    if docs_dir is None:
+        return 1
+
+    ver = args.version or detect_version_for_dir(docs_dir)
+    try:
+        json_path, md_path = run_audit(
+            docs_dir=docs_dir,
+            out_dir=args.out_dir,
+            live_sample=args.live_sample,
+            version=ver,
+            seed=args.seed,
+        )
+    except RuntimeError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+
+    print(f"Audit report written:\n  JSON: {json_path}\n  Markdown: {md_path}")
+    return 0
+
+
+def _cmd_eval(args: argparse.Namespace) -> int:
+    subcmd = getattr(args, "eval_command", None)
+    if not subcmd:
+        print("error: specify an eval subcommand: generate, run, or compare", file=sys.stderr)
+        return 1
+
+    if subcmd == "generate":
+        from ue5_docs_mcp.paths import source_checkout_root
+        from ue5_docs_mcp.quality.queries import generate_known_items
+        from ue5_docs_mcp.versions import detect_version_for_dir
+
+        docs_dir = _resolve_single_docs_dir(args.docs_root, args.docs_dir, args.version)
+        if docs_dir is None:
+            return 1
+        ver = args.version or detect_version_for_dir(docs_dir)
+        base = source_checkout_root() or Path.cwd()
+        out_path = args.out or (base / "evals" / ver / "known_items.jsonl")
+        count = generate_known_items(docs_dir, out_path, seed=args.seed)
+        print(f"Generated {count} known-item queries -> {out_path}")
+        return 0
+
+    if subcmd == "run":
+        from ue5_docs_mcp.quality.evaluate import run_eval
+        from ue5_docs_mcp.versions import detect_version_for_dir
+
+        docs_dir = _resolve_single_docs_dir(args.docs_root, args.docs_dir, args.version)
+        if docs_dir is None:
+            return 1
+        ver = args.version or detect_version_for_dir(docs_dir)
+        modes = [m.strip() for m in args.modes.split(",") if m.strip()]
+        json_path, md_path = run_eval(
+            docs_dir=docs_dir,
+            version=ver,
+            out_dir=args.out_dir,
+            db_path=args.db,
+            modes=modes,
+            skip_mcp=args.skip_mcp,
+        )
+        print(f"Eval report written:\n  JSON: {json_path}\n  Markdown: {md_path}")
+        return 0
+
+    if subcmd == "compare":
+        from ue5_docs_mcp.quality.evaluate import compare_evals
+
+        md = compare_evals(args.report_a, args.report_b, out_path=args.out)
+        print(md)
+        return 0
+
+    return 1
+
+
+def _cmd_render(args: argparse.Namespace) -> int:
+    from ue5_docs_mcp.scraper.deps import MissingScrapeDependencies, require_scrape_deps
+
+    try:
+        require_scrape_deps()
+    except MissingScrapeDependencies as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+
+    from ue5_docs_mcp.scraper.scrape import render_from_raw
+
+    docs_dir = _resolve_single_docs_dir(args.docs_root, args.docs_dir, args.version)
+    if docs_dir is None:
+        return 1
+    render_from_raw(docs_dir, slugs=args.slug or None)
+    return 0
+
+
 _HANDLERS = {
     "serve": _cmd_serve,
     "index": _cmd_index,
     "scrape": _cmd_scrape,
     "guide": _cmd_guide,
+    "render": _cmd_render,
+    "audit": _cmd_audit,
+    "eval": _cmd_eval,
     "versions": _cmd_versions,
 }
 

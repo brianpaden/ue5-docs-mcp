@@ -1,6 +1,6 @@
 # Start Profiling Timer
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/StartProfilingTimer
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/startprofilingtimer
 
 > Application Version: 5.8
 

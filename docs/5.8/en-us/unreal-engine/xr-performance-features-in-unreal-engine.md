@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Information on different performance optmizations for XR.
+
 Due to the demanding rendering requirements XR requires a number of performance optimizations and new rendering modes that are specific to XR have been introduced to Unreal Engine (UE). In the following document we will take a look at these features and how to use them in your UE XR projects.
 
 ## Variable Rate Shading and Fixed Foveated Rendering
@@ -69,88 +71,21 @@ Certain (supported) mobile devices can now support VR Multiview. Mobile Multivie
 2. Then, go to **Engine** > **Rendering** > **VR**, and look for the **Mobile Multi-View** option.
 3. Enable the Mobile Multi-View option, and restart Unreal Engine for the changes to take effect. ![Enable mobile multi-view in the VR settings](https://dev.epicgames.com/community/api/documentation/image/c8e4e2d6-c1c9-4277-90ef-9a0ca8f4372b)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "Mobile Multiview only works with modern Mali-based GPU's.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "This feature is diabled at runtime if you package this project but do not have a compatible GPU.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> - Mobile Multiview only works with modern Mali-based GPU's.
+> - This feature is diabled at runtime if you package this project but do not have a compatible GPU.
 
 ## Forward Rendering
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/93e5db2d-03d3-4c12-a0fc-c426f951c1bf)
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 1561,
-  "excerpt_assignment_id": 1345,
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "By default, Unreal Engine uses a Deferred Renderer as it provides the most versatility and grants access to more rendering features.\nHowever, there are some trade-offs in using the Deferred Renderer that might not be right for all VR experiences.\n<strong>Forward Rendering</strong> provides a faster baseline, with faster rendering passes, which may lead to better performance on VR platforms.\nNot only is Forward Rendering faster, it also provides better anti-aliasing options than the Deferred Renderer, which may lead to better visuals.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "W5V",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+By default, Unreal Engine uses a Deferred Renderer as it provides the most versatility and grants access to more rendering features.
+However, there are some trade-offs in using the Deferred Renderer that might not be right for all VR experiences.
+**Forward Rendering** provides a faster baseline, with faster rendering passes, which may lead to better performance on VR platforms.
+Not only is Forward Rendering faster, it also provides better anti-aliasing options than the Deferred Renderer, which may lead to better visuals.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Please see the <a data-document-id=\"3225873\" href=\"https://dev.epicgames.com/documentation/unreal-engine/forward-shading-renderer-in-unreal-engine?application_version=5.8\">Forward Shading Renderer</a> documentation for more information on this feature.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Please see the [Forward Shading Renderer](forward-shading-renderer-in-unreal-engine.md) documentation for more information on this feature.
 
 ## Performance Profiling
 
@@ -173,21 +108,5 @@ from performance problems. To accomplish this in your project, you will need to 
 
 ![Lens flare intensity is enabled and set to zero](https://dev.epicgames.com/community/api/documentation/image/2a78f7d7-f5f1-4674-99db-1d37c3894add)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When doing this, you won't need to hit every section and set all of the properties to 0. Instead, first disable the really heavy hitting features like Lens Flares, Screen Space reflections, Temporal AA, SSAO, Bloom and anything else that might have an impact on performance.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> When doing this, you won't need to hit every section and set all of the properties to 0. Instead, first disable the really heavy hitting features like Lens Flares, Screen Space reflections, Temporal AA, SSAO, Bloom and anything else that might have an impact on performance.

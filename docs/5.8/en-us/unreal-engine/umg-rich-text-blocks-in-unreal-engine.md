@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn how to use rich text blocks in UMG.
+
 The Text Block, provided in Unreal Motion Graphics (UMG), offers a variety of style options and customization. However, you might need a more flexible text block option that supports markup for things like style changes, inline images, hyperlinks, and so on.
 
 The UMG **RichTextBlock** provides a more flexible text block. It supports markup for things like style changes, inline images, hyperlinks, and so on. UMG RichTextBlock accepts decorator classes, which you can write to define the markup behavior you need in your project. Also, page shows the detailed information about properties, you can set to the RichTextBlock Widget and the Data Table Asset with the Rich Image Row and Rich Text Style Row data types.
@@ -23,13 +25,15 @@ Create a Data Table Asset like any other asset: click **Add New** in the **Conte
 Select either **Rich Image Row** or **Rich Text Style Row** in **Pick Row Structure** window.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0e0a4c7f-6224-4338-826c-d79fe1a6808d/02_createdta_pickstructure.png)
-
-
-The Rich Image Row uses a custom decorator class, which you can find more details about in the Decorator Classes [Decorator Classes](https://dev.epicgames.com/documentation/unreal-engine/umg-rich-text-blocks-in-unreal-engine?application_version=5.8#decoratorclasses) section.
+> [!NOTE]
+>
+> The Rich Image Row uses a custom decorator class, which you can find more details about in the Decorator Classes [Decorator Classes](umg-rich-text-blocks-in-unreal-engine.md#decoratorclasses) section.
 
 ### Rich Image Row Data Type
 
 As an example, the page shows the Rich Image Row data type, which is a custom decorator class. Store images and set up it with different customization options, using the Data Table Asset with the Rich Image Row data type. Due to this, you can use this data as inline images in the text via the RichTextBlock.
+
+![03_Exmp_DTA_ImageRowDT.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/56f4b428-2821-428d-8c17-284c6faaab20/03_exmp_dta_imagerowdt.png)
 
 Follow the steps below to create and use the Rich Image Row data type of the Data Table Asset.
 
@@ -42,11 +46,15 @@ Follow the steps below to create and use the Rich Image Row data type of the Dat
 5. Set the properties you need for these images under **Appearance**.
 6. When you have done adding rows, click **Save** and close the Data Table Asset.
 
-See [Properties of the Data Table Asset with Rich Image Row Data Type](https://dev.epicgames.com/documentation/unreal-engine/umg-rich-text-blocks-in-unreal-engine?application_version=5.8#propertiesofthedatatableassetwithrichimagerowdatatype) for more information about these settings.
+> [!NOTE]
+>
+> See [Properties of the Data Table Asset with Rich Image Row Data Type](umg-rich-text-blocks-in-unreal-engine.md#propertiesofthedatatableassetwithrichimagerowdatatype) for more information about these settings.
 
 ### Rich Text Style Row Data Type
 
 The Rich Text Style Row data type is the default decorator class. With the help of this, you can set text styles, that can be applied to the text via the RichTextBlock.
+
+![05_Exmp_DTA_TextStyleRowDT.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/40eb029e-9505-4d87-adf8-b94363b315b1/05_exmp_dta_textstylerowdt.png)
 
 Follow the steps below to create and use the Rich Text Style Row data type of the Data Table Asset.
 
@@ -57,15 +65,21 @@ Follow the steps below to create and use the Rich Text Style Row data type of th
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/64e2b3ef-a2c7-42ce-b2ee-bc72ffe9eee2/06_addrows_dta_textstylerowdt.png)
 4. You can change the name of each row in the text field of the Row Name section. It is allowed to use prefixes, camel case, and so on.
 
-   It is recommended to rename the first row of the Data Table Asset to "Default". Due to this, you have defined style of this row as the default style for text in the assigned RichTextBlock.
+   > [!NOTE]
+   >
+   > It is recommended to rename the first row of the Data Table Asset to "Default". Due to this, you have defined style of this row as the default style for text in the assigned RichTextBlock.
 5. Set the properties you need for these styles under Appearance.
 6. When you have done adding rows, click Save and close the Data Table Asset.
 
-See [Properties of the Data Table Asset with Rich Text Style Row Data Type](https://dev.epicgames.com/documentation/unreal-engine/umg-rich-text-blocks-in-unreal-engine?application_version=5.8#propertiesofthedatatableassetwithrichtextstylerowdatatype) for more information about these settings.
+> [!NOTE]
+>
+> See [Properties of the Data Table Asset with Rich Text Style Row Data Type](umg-rich-text-blocks-in-unreal-engine.md#propertiesofthedatatableassetwithrichtextstylerowdatatype) for more information about these settings.
 
-
-
-For correct display of the text, it is necessary to set the font in the Data Table Asset for each Rich Text Style Row. Open Data Table Editor. You should select the text row you want to customize, then go on **Appearance > Text Style > Font** section of the Row Editor. In new window you need click **Gear** and enable **Show Engine Content**. With the help of this you will be able to choose **Roboto** font or another one you want.
+> [!NOTE]
+>
+> For correct display of the text, it is necessary to set the font in the Data Table Asset for each Rich Text Style Row. Open Data Table Editor. You should select the text row you want to customize, then go on **Appearance > Text Style > Font** section of the Row Editor. In new window you need click **Gear** and enable **Show Engine Content**. With the help of this you will be able to choose **Roboto** font or another one you want.
+>
+> ![07_FontSetUp_DTA.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d5c123a7-3f47-4cde-a157-ea01b39a9867/07_fontsetup_dta.png)
 
 ## Using Rich Text Block Widgets in UMG UI Designer
 
@@ -80,9 +94,9 @@ Create a Widget Blueprint: click **Add New** in the Content Browser, then select
 You should find a **Canvas Panel** in the **Palette** panel on the left side. Drag the Canvas Panel into the Designer Viewport. Find a **RichTextBlock** in the Palette panel, drag this widget into the Canvas Panel box of the Designer Viewport. You can scale or resize the RichTextBlock box for your needs.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f6ef906f-fd66-4310-b2a1-c62286dde975/09_addrichtextblocktowb.png)
-
-
-The text box does not scale automatically to fit the text size. If you do not resize the box to fit your text size, some of your text may be clipped and not display properly. Also, you can enable the checkbox of the section **Set to Content** in the Details panel for automatic resizing text box to content.
+> [!NOTE]
+>
+> The text box does not scale automatically to fit the text size. If you do not resize the box to fit your text size, some of your text may be clipped and not display properly. Also, you can enable the checkbox of the section **Set to Content** in the Details panel for automatic resizing text box to content.
 
 ### Assign a Data Table Asset to a Rich Text Block
 
@@ -102,30 +116,34 @@ You should assign the Data Table Asset to the RichTextBlock as described before.
 
 The display text has a style from the row of the Data Table Asset with name "Default". For example, if you typed to the text field "This is some rich text!", it would display with the style you customized in "Default" row of the Data Table Asset.
 
-
-
-You can change default text style for the RichTextBlock you defined in the Data Table Asset. Enable the checkbox of the section **Override Default Style** in the Details panel. Due to this you will be able to customize new default text style in **Default Text Style Override** section.
+![11_Exmp_RTBDefTextStyle.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6be4b8c9-4d65-4da3-b7d0-4cd59028e155/11_exmp_rtbdeftextstyle.png)
+> [!NOTE]
+>
+> You can change default text style for the RichTextBlock you defined in the Data Table Asset. Enable the checkbox of the section **Override Default Style** in the Details panel. Due to this you will be able to customize new default text style in **Default Text Style Override** section.
 
 In case you need another style from your Data Table Asset, type the name of the style row in enclosed brackets, using the markup `<TextStyleRowName>text</>` (where *"TextStyleRowName"* is the text style Row Name of the Data Table Asset you assigned, *"text"* – part of text you want to have style from specified row). For example: `This is some <RichText.Emphasis>rich</> text!` You can apply different styles for different parts of your text.
 
-
-
-T I P: The row name tag in the RichTextBlock is case insensitive to the Data Table Asset rows name.
+![12_Exmp_RTBTextStyle.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2e9b314b-1157-433f-a36b-434bc79ec265/12_exmp_rtbtextstyle.png)
+> [!TIP]
+>
+> T I P: The row name tag in the RichTextBlock is case insensitive to the Data Table Asset rows name.
 
 ## Decorator Classes
 
-You can include something other than style to your text by using the **Decorator Classes**. When you create a Decorator Class, you can set up your own markup tags. With the help of this, you will be able to use [Slate](https://dev.epicgames.com/documentation/unreal-engine/slate-user-interface-programming-framework-for-unreal-engine?application_version=5.8). It allows you to render other elements seamlessly within your text.
+You can include something other than style to your text by using the **Decorator Classes**. When you create a Decorator Class, you can set up your own markup tags. With the help of this, you will be able to use [Slate](slate-user-interface-programming-framework-for-unreal-engine.md). It allows you to render other elements seamlessly within your text.
 
 ### Using Decorators
 
 As an example, the page shows how to include inline images into the text via **RichTextBlockImageRowDecorator** class. This example helps you to get start using custom decorator classes.
 
-You need to have the created Data Table Asset with Rich Image Row data type (see [Creating and Assigning a Data Table Asset](https://dev.epicgames.com/documentation/unreal-engine/umg-rich-text-blocks-in-unreal-engine?application_version=5.8#creatingandassigningadatatableasset) section above), and subclass **Blueprint Class** with RichTextBlockImageRowDecorator **Parent Class** as a blueprint to configure the instance. Follow the steps below to do this:
+You need to have the created Data Table Asset with Rich Image Row data type (see [Creating and Assigning a Data Table Asset](umg-rich-text-blocks-in-unreal-engine.md#creatingandassigningadatatableasset) section above), and subclass **Blueprint Class** with RichTextBlockImageRowDecorator **Parent Class** as a blueprint to configure the instance. Follow the steps below to do this:
 
 1. Create a new Blueprint class: click **Add New** in the Content Browser, then select **Blueprint Class**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ee68f1dc-fd6f-4b14-901d-08f1e391e605/13_createblueprintclass.png)
 2. Choose **RichTextBlockImageRowDecorator** in the **Pick Parent Class** window and click **Select**.
+
+   ![14_PickParentClass.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3add125e-adac-4572-ac1a-d93e184f5019/14_pickparentclass.png)
 3. Double-click the created Blueprint Class in the Content Browser to open it in the **Blueprint Editor**.
 4. Assign this Blueprint Class to the Data Table Asset with Rich Image Row data type via the **Image Set** with the help of the Details panel on the right side.
 
@@ -141,6 +159,8 @@ Having done everything listed above, you are able to add the Decorator Class to 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7291231a-483e-4904-96cb-6febe9870544/16_adddecoratorclass_to_rtb.png)
 
 For inserting inline images from the Data Table Asset, you should use the markup `<img id="ImageRowName"/>` (where *"ImageNameFromTable"* is the Row Name of Data Table Asset you assigned) in the Content section of Details panel. For example, if you typed to the text field `With <img id="RichText.Logo"/> inline images!` and click **Compile**, it would display text with inline images you customized in the Data Table Asset at the row with the name "RichText.Logo".
+
+![17_Exmp_InlineImageRTB.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9c19ffe6-92fb-45e5-a36b-a808e24e8434/17_exmp_inlineimagertb.png)
 
 ### Adding New Decorators
 
@@ -176,7 +196,7 @@ This reference section shows the detailed information about properties, you can 
 | **Margin** | This sets the amount of blank space, left around the edges of the text area. |
 | **Line Height Percentage** | This sets the amount each line height is scaled by. |
 | Clipping |  |
-| **Clipping** | Controls how the clipping behavior of this widget works. Normally, content, that overflows the bounds of the widget, continues rendering. Enabling clipping prevents that overflowing content from being seen.   * **Inherit** - Selected widget does not clip children, it and all children inherit the clipping area of the last clipped widget. * **Clip to Bounds** - Selected widget clips content the bounds of this widget. It intersects those bounds with any previous clipping area.   Elements in different clipping spaces can not be batched together, so there is performance costs when clipping is applied. Do not enable clipping, unless a panel actually needs to prevent content from showing up outside its bounds. |
+| **Clipping** | Controls how the clipping behavior of this widget works. Normally, content, that overflows the bounds of the widget, continues rendering. Enabling clipping prevents that overflowing content from being seen.   * **Inherit** - Selected widget does not clip children, it and all children inherit the clipping area of the last clipped widget. * **Clip to Bounds** - Selected widget clips content the bounds of this widget. It intersects those bounds with any previous clipping area.   [!NOTE]  Elements in different clipping spaces can not be batched together, so there is performance costs when clipping is applied. Do not enable clipping, unless a panel actually needs to prevent content from showing up outside its bounds. |
 | **Overflow Policy** | Sets what happens to text, that is clipped and does not fit within the clip rect for this widget.   * **Clip** - Overflowing text will be clipped. * **Ellipsis**\*\* - Overflowing text will be replaced with an ellipsis. |
 | Wrapping |  |
 | **Auto Wrap Text** | If sets true, it wraps the text automatically, based on the computed horizontal space for this widget. |

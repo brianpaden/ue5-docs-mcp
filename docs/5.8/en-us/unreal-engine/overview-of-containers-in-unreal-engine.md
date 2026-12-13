@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of container support in Unreal Engine.
+
 Support for **containers** expands **Unreal Engine's** capabilities to support new cloud-based development workflows and deployment strategies. Unreal Engine containers can be used to enhance production pipelines, develop next-generation cloud applications, deploy enterprise solutions at unprecedented scale, and much more.
 
 Although official support for containers in Unreal Engine is still a Beta feature, it is built upon the pre-existing open source infrastructure developed by [TensorWorks](https://tensorworks.com.au/) and the [Unreal Containers](https://unrealcontainers.com/) community initiative, which is already in production use by developers around the world today.
@@ -23,7 +25,7 @@ If you would like to learn more about containers, take a look at some of the res
 
 There are two types of container images that are included in Unreal Engine: **development images** and **runtime images**.
 
-**Development images** contain the Unreal Editor and build tools. They are used for tasks that require the editor, such as building and packaging Unreal Engine projects and plugins, rendering cinematics created using [Sequencer](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-sequencer-movie-tool-overview?application_version=5.8), or running commandlets. Distribution of development images is governed by the terms of the [Unreal Engine EULA](https://www.unrealengine.com/en-US/eula/publishing).
+**Development images** contain the Unreal Editor and build tools. They are used for tasks that require the editor, such as building and packaging Unreal Engine projects and plugins, rendering cinematics created using [Sequencer](unreal-engine-sequencer-movie-tool-overview.md), or running commandlets. Distribution of development images is governed by the terms of the [Unreal Engine EULA](https://www.unrealengine.com/en-US/eula/publishing).
 
 **Runtime images** contain only the dependencies required to run packaged Unreal Engine projects. Developers extend runtime images by adding files for their packaged Unreal Engine projects, and creating new container images that can be deployed to cloud environments. Since runtime images do not contain the editor or build tools, their distribution is less restricted than development images.
 
@@ -44,9 +46,9 @@ The following runtime images are provided:
 
 | Runtime Image Type | Description |
 | --- | --- |
-| **runtime** | This is the streamlined Linux runtime image for running packaged Unreal Engine applications inside containers, with or without GPU acceleration. To minimize the image's size, this image does not include support for audio output.  This container image currently only supports GPU acceleration on machines using NVIDIA GPUs. |
-| **runtime-pixel-streaming** | This image extends the streamlined Linux runtime image to add the dependencies required for Pixel Streaming applications, including support for audio output. As a result, this image is noticeably larger than the default runtime image, although it is still far smaller than the Windows runtime image.  This container image currently only supports GPU acceleration with NVIDIA GPUs. |
-| **runtime-windows** | This is the Windows runtime image for running packaged Unreal Engine applications inside containers, with or without GPU acceleration. Since Windows container images are already significantly larger than their Linux counterparts, and the dependencies required for Pixel Streaming applications are relatively small compared to the size of the Windows operating system itself, this image includes those dependencies as well.  Support for running Pixel Streaming applications inside GPU accelerated Windows containers is experimental and is not recommended for production use. |
+| **runtime** | This is the streamlined Linux runtime image for running packaged Unreal Engine applications inside containers, with or without GPU acceleration. To minimize the image's size, this image does not include support for audio output.  [!NOTE]  This container image currently only supports GPU acceleration on machines using NVIDIA GPUs. |
+| **runtime-pixel-streaming** | This image extends the streamlined Linux runtime image to add the dependencies required for Pixel Streaming applications, including support for audio output. As a result, this image is noticeably larger than the default runtime image, although it is still far smaller than the Windows runtime image.  [!NOTE]  This container image currently only supports GPU acceleration with NVIDIA GPUs. |
+| **runtime-windows** | This is the Windows runtime image for running packaged Unreal Engine applications inside containers, with or without GPU acceleration. Since Windows container images are already significantly larger than their Linux counterparts, and the dependencies required for Pixel Streaming applications are relatively small compared to the size of the Windows operating system itself, this image includes those dependencies as well.  [!WARNING]  Support for running Pixel Streaming applications inside GPU accelerated Windows containers is experimental and is not recommended for production use. |
 
 In addition to the development and runtime images, the following images are provided for specific use cases such as Pixel Streaming:
 
@@ -57,7 +59,7 @@ In addition to the development and runtime images, the following images are prov
 
 ## Limitations
 
-Official support for containers in Unreal Engine is still in Beta and is subject to a number of limitations. See the [Known Limitations](https://dev.epicgames.com/documentation/unreal-engine/known-limitations-of-containers-in-unreal-engine?application_version=5.8) page for details.
+Official support for containers in Unreal Engine is still in Beta and is subject to a number of limitations. See the [Known Limitations](known-limitations-of-containers-in-unreal-engine.md) page for details.
 
 ## Available Resources
 

@@ -1,6 +1,6 @@
 # Apply Active Poses
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/ApplyActivePoses
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/applyactiveposes
 
 > Application Version: 5.8
 

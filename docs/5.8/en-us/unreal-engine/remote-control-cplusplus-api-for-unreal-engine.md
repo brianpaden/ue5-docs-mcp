@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn how to control the engine remotely using the Remote Control C++ API.
+
 With the Remote Control C++ API, you can access different parts of the Remote Control Plugin. You can build custom integration and Remote Control adapters with Unreal Engine, and use custom transports to access the Remote Control entities.
 
 This page introduces the Remote Control C++ API, with links to the Unreal Engine C++ API Reference for further details.
@@ -18,7 +20,7 @@ This page introduces the Remote Control C++ API, with links to the Unreal Engine
 
 The following classes make up the core functionality of the Remote Control C++ API:
 
-* : Access functionality available at the [Module](https://dev.epicgames.com/documentation/unreal-engine/module-properties-in-unreal-engine?application_version=5.8) scope, such as getting and resolving Remote Control Presets.
+* : Access functionality available at the [Module](module-properties-in-unreal-engine.md) scope, such as getting and resolving Remote Control Presets.
 * : Includes access to:
 
   + Targets that contain exposed functions, properties, and Actors.
@@ -31,7 +33,9 @@ The following classes make up the core functionality of the Remote Control C++ A
 * : Access to the pointer for an exposed Actor.
 * : Access to getters and setters to modify the values of exposed properties, and access child properties for complex types.
 
-  You can get and set the value for a simple property type directly. Simple property types include int, float, double, string, vector, and rotator.
-
-  You cannot get and set a property value directly for complex types such as TArray, TMap, TSet, and Structs. Instead, you must access a child property handle, and if the child property is a simple property type you can get and set its value.
+  > [!NOTE]
+  >
+  > You can get and set the value for a simple property type directly. Simple property types include int, float, double, string, vector, and rotator.
+  >
+  > You cannot get and set a property value directly for complex types such as TArray, TMap, TSet, and Structs. Instead, you must access a child property handle, and if the child property is a simple property type you can get and set its value.
 * [DisplayClusterRemoteControlInterceptor](https://dev.epicgames.com/documentation/404): Use this to set any property values replicable through nDisplay.

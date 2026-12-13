@@ -1,6 +1,6 @@
 # Not Equals
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/NotEquals
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/notequals
 
 > Application Version: 5.8
 

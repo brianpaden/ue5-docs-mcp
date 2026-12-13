@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Haloing to produce glow effects for bright objects such as lights.
+
 **Bloom** is a real world light phenomena that can greatly add to the perceived realism of a rendered image at a moderate render performance cost. Bloom can be seen by the naked eye when looking at very bright objects that are on a much darker background. Even brighter objects also cause other effects (streaks, lens flares), but those are not covered by the classic bloom effect. Because our displays (TV, TFT, etc.) usually do not support HDR (high dynamic range), we cannot really render very bright objects. Instead we simulate the effects that happen in the eye (retina subsurface scattering), when light hits the film (film subsurface scattering), or in front of the camera (milky glass filter). The effect might not always be physically correct but it can help to hint the relative brightness of objects or add realism to the LDR (low dynamic range) image that is shown on the screen.
 
 ![Bloom Effect](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6341888d-0b4c-4761-b121-c89809b49f38/bloom.png)
@@ -16,10 +18,10 @@ use of the low resolution blurs (large number).
 
 | Property | Description |
 | --- | --- |
-| **Intensity** | Scales the color of the whole bloom effect (linear). Possible uses: fade in or out over time, darken. See the [examples below](https://dev.epicgames.com/documentation/unreal-engine/bloom-in-unreal-engine?application_version=5.8#intensity). |
-| **Threshold** | Defines how many luminance units a color needs to have to affect bloom. In addition to the threshold, there is a linear part (one unit wide) where the color only partly affects the bloom. To have all scene colors contributing to the bloom, a volume of -1 needs to be used. Possible uses: tweak for some not real HDR content, dream sequence. See the [examples below](https://dev.epicgames.com/documentation/unreal-engine/bloom-in-unreal-engine?application_version=5.8#threshold). |
+| **Intensity** | Scales the color of the whole bloom effect (linear). Possible uses: fade in or out over time, darken. See the [examples below](bloom-in-unreal-engine.md#intensity). |
+| **Threshold** | Defines how many luminance units a color needs to have to affect bloom. In addition to the threshold, there is a linear part (one unit wide) where the color only partly affects the bloom. To have all scene colors contributing to the bloom, a volume of -1 needs to be used. Possible uses: tweak for some not real HDR content, dream sequence. See the [examples below](bloom-in-unreal-engine.md#threshold). |
 | **#1#2#3#4#5 Tint** | Modifies the brightness and color of each bloom. Using a black color will not make this pass faster but that can be done. |
-| **#1#2#3#4#5 Size** | The size in percent of the screen width. Is clamped by some number. If you need a larger number, use the next lower resolution blur instead (higher number). See the [examples below](https://dev.epicgames.com/documentation/unreal-engine/bloom-in-unreal-engine?application_version=5.8#size). |
+| **#1#2#3#4#5 Size** | The size in percent of the screen width. Is clamped by some number. If you need a larger number, use the next lower resolution blur instead (higher number). See the [examples below](bloom-in-unreal-engine.md#size). |
 
 #### Intensity
 
@@ -56,9 +58,11 @@ The kernel represents the response of the optical device to a single point sourc
 to neighbors as prescribed by the kernel image. The brighter the source pixel the more visible the bloom it produces. Under the hood this energy conserving scatter is formulated
 as a convolution operations and accelerated by use of a Fast Fourier Transform (FFT).
 
-Bloom Convolution is designed for use with with in-game or offline cinematics or on high-end hardware, while the ***Standard* bloom should be used for most game applications**.
-In assessing the trade off, the *Standard* bloom has a significant performance advantage but it is not conservative (it can result in an overall brightening of the image)
-and it lacks the visual complexity of the Bloom Convolution.
+> [!WARNING]
+>
+> Bloom Convolution is designed for use with with in-game or offline cinematics or on high-end hardware, while the ***Standard* bloom should be used for most game applications**.
+> In assessing the trade off, the *Standard* bloom has a significant performance advantage but it is not conservative (it can result in an overall brightening of the image)
+> and it lacks the visual complexity of the Bloom Convolution.
 
 To enable Bloom Convolution, navigate to the **Lens** section of the Post Process Volume and next to **Method** use the selection box to choose **Convolution**.
 
@@ -126,6 +130,8 @@ When creating your Dirt Mask textures and setting them up for use with Bloom Dir
 * This Post Process property cannot be blended with other Post Process Volumes in your level.
 * When constructing your Dirt Mask Texture, keep the following in mind:
 
+  ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c3b7a8fb-7ce1-4510-aab1-02b3e1f7daa7/dirtmasktextureexample.png)
+
   Example Dirt Mask Texture used in Vehicle Game.
 
   + It is recommended to use a non-power of two image size. This avoids Mip creation and streaming, so these should be set automatically, however, if you use a power of two texture size, you'll need to set these in the Texture Editor properties.
@@ -134,3 +140,5 @@ When creating your Dirt Mask textures and setting them up for use with Bloom Dir
   + Use chromatic aberration (color fringe), in the texture, to help improve the look of the dirt mask.
 
 ## Training Streams
+
+[Video: https://www.youtube.com/watch?v=SkJgopq-JQA](https://www.youtube.com/watch?v=SkJgopq-JQA)

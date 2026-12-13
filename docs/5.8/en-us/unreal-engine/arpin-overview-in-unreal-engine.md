@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+With ARPin, you can mark a fixed real-world location in AR to which you can attach virtual content within Unreal Engine
+
 **ARPins** are a fixed real-world location in augmented reality (AR) to which you can attach virtual content within Unreal Engine. The ARPin API is the same across all platforms, but each platform has its own implementation for the ARPin data. If the underlying platform supports tracking real world locations or real world geometry, this functionality improves the stability of the ARPin locations so they stay locked to the corresponding real world position or geometry.
 
 ![example of adding and removing pins in AR environment](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5044e725-ad13-4f09-ba3f-6b8b4337675d/image_0.gif)
@@ -22,7 +24,7 @@ The following table describes which AR platforms support storing ARPin data loca
 
 ### Storing ARPins Locally
 
-By storing the data locally on the AR device, content can persist between app sessions. For details on how to add ARPin functionality to your project, see the [ARPin Quick Start](https://dev.epicgames.com/documentation/unreal-engine/arpin-local-storage-quick-start-in-unreal-engine?application_version=5.8).
+By storing the data locally on the AR device, content can persist between app sessions. For details on how to add ARPin functionality to your project, see the [ARPin Quick Start](arpin-local-storage-quick-start-in-unreal-engine.md).
 
 ## Storing ARPins in the Cloud
 
@@ -35,9 +37,13 @@ Storing data in the cloud means the virtual content and real-world locations can
 * Android devices that support ARCore
 * iOS devices that support ARKit
 
-Azure Spatial Anchors requires an [Azure](https://azure.microsoft.com/en-us/) account to use.
+> [!NOTE]
+>
+> Azure Spatial Anchors requires an [Azure](https://azure.microsoft.com/en-us/) account to use.
 
 In order to use Azure Spatial Anchors in your project, enable the **Azure Spatial Anchors** plugin and the Azure Spatial Anchors plugin specific to your platform.
+
+![Azure Spatial Anchors plugin](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ccc5d2a7-6c14-4add-a860-a0af3159411a/01-azure-spatial-anchors_ue5.png)
 
 Click image to expand.
 

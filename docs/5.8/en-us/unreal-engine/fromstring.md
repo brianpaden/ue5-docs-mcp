@@ -1,6 +1,6 @@
 # From String
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/FromString
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/fromstring
 
 > Application Version: 5.8
 

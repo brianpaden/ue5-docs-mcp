@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+Material Expressions that perform operations on vector input values.
+
 ## AppendVector
 
-The **AppendVector** expression enables you to combine data channels together to create a vector with more channels than the original. For example, you can take two individual [Constant](https://dev.epicgames.com/documentation/unreal-engine/constant-material-expressions-in-unreal-engine?application_version=5.8#constant) values and append them to make a two-channel [Constant2Vector](https://dev.epicgames.com/documentation/unreal-engine/constant-material-expressions-in-unreal-engine?application_version=5.8#constant2vector) value. AppendVector is also useful for reordering the channels within a single texture or for combining multiple grayscale textures into one RGB color texture.
+The **AppendVector** expression enables you to combine data channels together to create a vector with more channels than the original. For example, you can take two individual [Constant](constant-material-expressions-in-unreal-engine.md#constant) values and append them to make a two-channel [Constant2Vector](constant-material-expressions-in-unreal-engine.md#constant2vector) value. AppendVector is also useful for reordering the channels within a single texture or for combining multiple grayscale textures into one RGB color texture.
 
 | Input | Description |
 | --- | --- |
@@ -18,7 +20,6 @@ The **AppendVector** expression enables you to combine data channels together to
 AppendVector works in order of input, meaning the data in input B is appended to the end of the data in input A. In the example below there are two separate append operations. First **0.2** and **0.4** are appended together, resulting in a two-channel vector **(0.2, 0.4)**. In the second Append node, a constant value of 1 is appended to the end of (0.2, 0.4). The final result is a three-channel vector **(0.2, 0.4, 1)**. In this example it is used as an RGB value to define the base color of the Material.
 
 ![AppendVector Example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d715de85-127e-466e-b52e-c6b2cd696b1a/append-example.png)
-
 
 ## ComponentMask
 
@@ -87,9 +88,9 @@ The **Normalize** expression calculates and outputs the normalized value of its 
 
 ![Non-Normalized Input Vector](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6b592d1a-e274-4883-a552-394e7e50b2e9/normalizeexample2.png)
 
-
-
-It is not necessary to normalize an expression that plugs into the Normal material output.
+> [!NOTE]
+>
+> It is not necessary to normalize an expression that plugs into the Normal material output.
 
 ## Transform
 
@@ -108,6 +109,8 @@ The Transform node accounts for mirrored UVs, thus allowing, for example, highli
 
 The Transform node is useful for generating world space normals for sampling a cubemap. A normal map can be transformed to world space. Below is an example of transforming normals from **tangent space** to **world space** in order to sample a cubemap.
 
+![Transform Material Expression](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/43eb4ae3-a53d-4cc0-b801-b3349ae96b95/transform-example.png)
+
 Click image for full size.
 
 Transforming normals to view space is useful for creating edge-on effects. This can be achieved by using mesh normals to generate texture coordinates (commonly referred to as "Sphere Mapping"). With this method, normals facing directly at the camera will map to the center of the texture coordinates, and normals facing perpendicular to the camera will map at the edge of the texture coordinates. For example, you could use the Transform expression to map a bullseye texture so that it always faces the camera.
@@ -120,13 +123,15 @@ A Constant3vector with a value of (0,0,1) is fed into the Transform node set to 
 
 When orbiting around the static mesh, the bullseye always remains centered in view space. By changing the **Destination** property in the Transform node to **World Space** instead of View Space, you can project the texture along the Z-axis instead.
 
+[Video: 1\_4j1lo6fc](https://dev.epicgames.com/community/api/cms/videos/1_4j1lo6fc/embed.html)
 
+> [!WARNING]
+>
+> **VertexColor is mutually exclusive with the Transform node due to limited interpolators.** If you use both a Transform node and VertexColor, then VertexColor will come out all white.
 
-**VertexColor is mutually exclusive with the Transform node due to limited interpolators.** If you use both a Transform node and VertexColor, then VertexColor will come out all white.
-
-
-
-**The transform node currently does not handle non-uniform scaling correctly.**
+> [!WARNING]
+>
+> **The transform node currently does not handle non-uniform scaling correctly.**
 
 ## TransformPosition
 

@@ -4,11 +4,15 @@
 
 > Application Version: 5.8
 
+Techniques and guidelines for setting up lightmap UVs for Static Meshes.
+
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b94b889c-bd5c-49b1-869c-ea17aa344294/uvunwraps_fb.png "UVUnwraps_FB.png")
 
 When creating assets for your game, you will often go through the process of setting up a UV that is laid out for your textures. If your project intends to use any form of baked lighting (static or stationary), you will also need to set up a UV channel that stores lighting information. This UV is called a **Lightmap UV**, which is similar to a texture UV in that it consists of laid-out UV charts (or UV islands) that are unique to each static mesh except this particular UV is used to store baked lighting and shadow information. The process of lightmapping is one of the more challenging areas of environment art creation because, unlike texture UVs, each face of the model needs to have its own unique space on the lightmap with no overlapping faces, and UV charts need to ensure that there is enough padding (or spacing) between them to avoid artifacts.
 
-Lightmaps are only required when a static mesh will be lit using any form of baked (or precomputed) lighting. If your game or project only uses dynamic lighting, there is no need to set up lightmaps for each static mesh.
+> [!NOTE]
+>
+> Lightmaps are only required when a static mesh will be lit using any form of baked (or precomputed) lighting. If your game or project only uses dynamic lighting, there is no need to set up lightmaps for each static mesh.
 
 ## Creating a Lightmap
 
@@ -33,11 +37,13 @@ Once a lightmap UV has been generated for a static mesh, it can be adjusted in t
 
 These settings can be used at any time to generate a lightmap UV or repack existing ones. The tool uses a repacking algorithm to generate the lightmap based on a **Source Lightmap Index** (or UV channel) and then stores it in a new specified by the **Destination Lightmap Index**. The algorithm repacks the UV charts from the specified source lightmap index but does not cut or split them in the process. Keep this in mind when creating lightmap UVs and by doing a little bit of upfront work in your modeling software or UV editing software, you can get a good result by splitting the UV charts before import into UE4.
 
-For additional information, see [Generating Lightmap UVs](https://dev.epicgames.com/documentation/unreal-engine/generating-lightmap-uvs-in-unreal-engine?application_version=5.8).
+> [!NOTE]
+>
+> For additional information, see [Generating Lightmap UVs](generating-lightmap-uvs-in-unreal-engine.md).
 
 ### Custom Lightmap UVs
 
-For the majority of static meshes that you import into UE4, you'll be able to use an [auto-generated lightmap UV](https://dev.epicgames.com/documentation/unreal-engine/generating-lightmap-uvs-in-unreal-engine?application_version=5.8) because a good result can be achieved with minimal effort. However, for those times when it's not possible to adequately use an auto-generated UV, you'll want to create a custom lightmap unwrap in your modeling software or UV editing tool.
+For the majority of static meshes that you import into UE4, you'll be able to use an [auto-generated lightmap UV](generating-lightmap-uvs-in-unreal-engine.md) because a good result can be achieved with minimal effort. However, for those times when it's not possible to adequately use an auto-generated UV, you'll want to create a custom lightmap unwrap in your modeling software or UV editing tool.
 
 Depending on the capabilities of your UV editing tools and the type of asset you're creating, you may find that a custom lightmap is the ideal choice since it may require more attention to detail than other assets. A lot of UV editing tools, like the one pictured below from Autodesk 3ds Max have a range of features that enable you to easily flatten, reshape, connect, and break apart UV charts in ways that make sense. These are options that are not available with UE4's lightmap generation.
 
@@ -45,7 +51,7 @@ Depending on the capabilities of your UV editing tools and the type of asset you
 
 Autodesk 3ds Max UV Editing Tools.
 
-Later parts of this page will cover the basics unwrapping UVs to get specific results and this is a process that can be combined with auto-generate lightmaps. If you'd like to jump ahead, you can see the [Contiguous UVs and Padding](https://dev.epicgames.com/documentation/unreal-engine/understanding-lightmapping-in-unreal-engine?application_version=5.8#contiguousuvsandpadding) section of this page.
+Later parts of this page will cover the basics unwrapping UVs to get specific results and this is a process that can be combined with auto-generate lightmaps. If you'd like to jump ahead, you can see the [Contiguous UVs and Padding](understanding-lightmapping-in-unreal-engine.md#contiguousuvsandpadding) section of this page.
 
 ## Texture UV versus Lightmap UV
 
@@ -87,7 +93,9 @@ Example of the formula above using a resolution of **64**:
 	1 / 62 = 0.0161290323
 ```
 
-UE4 uses a pixel for padding meaning that we need to subtract one from each side when trying to find out snapping grid to manually snap UV charts to the grid. Using the auto-generated lightmap UVs will pack them with the appropriate padding.
+> [!NOTE]
+>
+> UE4 uses a pixel for padding meaning that we need to subtract one from each side when trying to find out snapping grid to manually snap UV charts to the grid. Using the auto-generated lightmap UVs will pack them with the appropriate padding.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/251c25cb-63cd-4bb5-8f29-be198bfc0a9e/lightmapuv_padding_1.jpg "LightmapUV_Padding_1.jpg")
 
@@ -122,13 +130,19 @@ Lightmap UV Layout
 
 Using contiguous faces make it much easier to maximize coverage in the UV space for better light bakes at lower lightmap resolutions with a nearly perfect lightmap. Notice that there are no seams and no subtle dark lines caused by split UV charts.
 
+![UVLayout_Simple_Result.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/def7c1b8-b2bd-4e9a-b01d-b4dd61f20eb9/uvlayout_simple_result.png)
+
 Click image for full size.
 
 #### Complex Object
 
 For designs that do not adhere to any of the rules of thumb for contiguous UVs, like ones that have a lot of geometry or negative space with few elements, you will need to split the UV charts and add much more padding to prevent artifacts.
 
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c577eefc-5a7c-4752-aee4-bc32dfa88b68/image19-1.jpg)
+
 Static mesh and lightmap UV layout
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3444cea3-20a4-422c-b95a-ba5f0d1d1224/uvlayout_complex_result1.png)
 
 Light bake result
 
@@ -138,25 +152,37 @@ The interiors of the circular pieces on the railing have been split for the fron
 
 Sometimes, you may have complex geometry that works against what works best for a Lightmap UV. In addition to the medium-sized asset, this one has a lot of negative space, which only adds to its complexity.
 
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cdb4173f-ba85-4cde-95f3-00f5d4f51a79/image16.jpg)
+
 Static mesh and lightmap UV layout
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d1f0b08e-0093-4f2a-b966-163385934cb3/image25.jpg)
 
 Light bake result
 
 When there are so many separate elements, there is a potential for a lot of wasted UV space due to padding. In this instance, there is no choice but to use a higher lightmap resolution to ensure that quality is maintained. By using a little forethought, this example planned to use a higher lightmap resolution by combining UV charts that made sense and also knowing that it would still not look perfect. There will be some bleed but not so much that it would ruin the lighting result.
 
-Depending on your memory budget, you could use a higher lightmap resolution to reduce some artifacts, but it's always better to use as low a resolution as possible for performance and optimization. Also, keep in mind that a good material with an interesting diffuse and normal texture can hide some lightmap issues.
+> [!TIP]
+>
+> Depending on your memory budget, you could use a higher lightmap resolution to reduce some artifacts, but it's always better to use as low a resolution as possible for performance and optimization. Also, keep in mind that a good material with an interesting diffuse and normal texture can hide some lightmap issues.
 
 #### Organic Object
 
 For geometry that has a lot of rounded shapes or that is more organic in design, it's better to project the surface flat and relax the UVs as needed.
 
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1168bee0-04a9-4d26-92c1-7ebdb75f2ad3/image17.jpg)
+
 Static mesh lightmap UV layout
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/91f970c9-d5b2-4eba-82b3-d11927660a74/uvlayout_organic_result1.png)
 
 Baked Lighting Result
 
 For organic shapes, look at how the geometry can be broken apart in a way that makes sense, like splitting UV charts at places that would naturally work. The biggest concern when doing this is that any edge split will break the smoothness of the lighting result. So, in the case of this fountain, breaking the top of the fountain into its top and bottom halves, the center being its own, and the bottom base as its own island make the most sense to reduce visible seams in the light bake. A good rule-of-thumb is to split your lightmap UVs at sections where there are deep recesses or crevices.
 
-The UV chart for the center column doesn't look like its mesh, instead, it's been straightened out to use the UV space more efficiently. For a lightmap UV, this is perfectly acceptable to enable a nice, smooth lighting result.
+> [!TIP]
+>
+> The UV chart for the center column doesn't look like its mesh, instead, it's been straightened out to use the UV space more efficiently. For a lightmap UV, this is perfectly acceptable to enable a nice, smooth lighting result.
 
 ## The Importance of Lightmap Resolution
 
@@ -164,13 +190,15 @@ An effective lightmap will fill the majority of the UV space as efficiently as p
 
 If your project is built for desktop platforms, they can typically afford to use higher resolutions since they have a larger memory budget to pull from. However, for consoles and mobile platforms, memory budgets need to be tightly controlled. It's common to sacrifice some lightmap resolution quality to stay within budget.
 
-Depending on the geometry and its complexity, it may be helpful to break the mesh into smaller pieces so that each can have a unique lightmap with good coverage and use a lower lightmap resolution while doing so.
+> [!TIP]
+>
+> Depending on the geometry and its complexity, it may be helpful to break the mesh into smaller pieces so that each can have a unique lightmap with good coverage and use a lower lightmap resolution while doing so.
 
 ## Inspecting Lightmaps and Settings
 
 ### Static Mesh Editor
 
-The Static Mesh Editor enables you to inspect any UVs attached to your Static Mesh, [generate your own Lightmap UVs](https://dev.epicgames.com/documentation/unreal-engine/generating-lightmap-uvs-in-unreal-engine?application_version=5.8), set the resolution of the lightmap texture for this mesh, and more.
+The Static Mesh Editor enables you to inspect any UVs attached to your Static Mesh, [generate your own Lightmap UVs](generating-lightmap-uvs-in-unreal-engine.md), set the resolution of the lightmap texture for this mesh, and more.
 
 #### Enabling the UV Overlay
 
@@ -193,9 +221,9 @@ The **Lightmap Coordinate Index** specifies which UV channel should be used for
 In the Static Mesh Editor **General** **Settings** section, locate the **Lightmap Coordinate Index**.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/aa21e33f-7565-442c-86fe-cab33300744a/smeditor_lightmapcoordinateindex.png "SMEditor_LightmapCoordinateIndex.png")
-
-
-UE4 will attempt to assign the proper UV channel where possible when importing a static mesh that currently has a lightmap channel (UV Channel 1) or if a lightmap is generated during import. However, if you generate a lightmap UV after import for a static mesh that did not already have one, you'll need to manually assign the correct UV Channel to the Lightmap Coordinate Index.
+> [!WARNING]
+>
+> UE4 will attempt to assign the proper UV channel where possible when importing a static mesh that currently has a lightmap channel (UV Channel 1) or if a lightmap is generated during import. However, if you generate a lightmap UV after import for a static mesh that did not already have one, you'll need to manually assign the correct UV Channel to the Lightmap Coordinate Index.
 
 #### Setting the Lightmap Resolution
 
@@ -208,9 +236,9 @@ In the Static Mesh Editor **General** **Settings** section, locate the **Ligh
 You can also override a static mesh's lightmap resolution in any level by enabling **Overridden Light Map Res** and plugging in a resolution size. This setting overrides this particular instance of the Static Mesh.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cc8d8eba-a742-4e1b-b0f5-0f820a1ba33f/staticmeshdetails_overridelm.png "StaticMeshDetails_OverrideLM.png")
-
-
-Setting **Light Map Resolution** or **Overridden Light Map Res** lower than the **Min Lightmap Resolution** used for a [generated Lightmap UV](https://dev.epicgames.com/documentation/unreal-engine/generating-lightmap-uvs-in-unreal-engine?application_version=5.8) will cause seams and potential light leaks once lighting is built. The **Min Lightmap Resolution** should be the lowest resolution you ever intend to set for this Static Mesh to ensure that enough padding is maintained between UV Charts.
+> [!WARNING]
+>
+> Setting **Light Map Resolution** or **Overridden Light Map Res** lower than the **Min Lightmap Resolution** used for a [generated Lightmap UV](generating-lightmap-uvs-in-unreal-engine.md) will cause seams and potential light leaks once lighting is built. The **Min Lightmap Resolution** should be the lowest resolution you ever intend to set for this Static Mesh to ensure that enough padding is maintained between UV Charts.
 
 ### Level Viewport
 
@@ -237,7 +265,9 @@ The following density colors indicate how the ideal lightmap resolution for the 
 |  |  |  |
 | Less than ideal texel density | Ideal texel density | Max or greater than ideal texel density |
 
-Note that any Static Mesh with its mobility set to **Movable** will display Brown in the **Lightmap Density** view mode since it doesn't require a lightmap UV or need to be optimized within this regard.
+> [!NOTE]
+>
+> Note that any Static Mesh with its mobility set to **Movable** will display Brown in the **Lightmap Density** view mode since it doesn't require a lightmap UV or need to be optimized within this regard.
 
 The default density is an average one to get you started. Depending on your game's texture budget, you may need to adjust the color ranges to be more strict or loose to make this view mode useful to your project. Use the **Lightmap Density Rendering Options** found in the main toolbar under the **Build > Lighting Info** to set them.
 
@@ -256,9 +286,9 @@ The default density is an average one to get you started. Depending on your game
 The **Lighting Only** view mode is useful to inspect lighting in your scene without material texture information. This is extremely useful when looking at the light build result.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/672241e4-119f-44b9-a174-a6da92303c43/viewmode_lightingonly.png "ViewMode_LightingOnly.png")
-
-
-Use this view mode with [Error Coloring](https://dev.epicgames.com/documentation/unreal-engine/understanding-lightmapping-in-unreal-engine?application_version=5.8#errorcoloring) to visualize lightmap errors in your scene resulting from overlapping or wrapping UVs.
+> [!TIP]
+>
+> Use this view mode with [Error Coloring](understanding-lightmapping-in-unreal-engine.md#errorcoloring) to visualize lightmap errors in your scene resulting from overlapping or wrapping UVs.
 
 ### World Settings
 
@@ -270,7 +300,9 @@ The **World Settings** panel contains settings specific to the level currently l
 
 By default, UE4 already compresses generated lightmap textures for optimization. When the **Compress Lightmaps** checkbox is unchecked, the packed lightmap texture atlas will not use compression. It will increase memory usage significantly (by four times) when doing so, but it can reduce artifacts caused by compression algorithms.
 
-For surfaces that do not use a normal map, compression artifacts can be visible for smaller lightmaps packed into the texture atlas. By using good textures and normal maps, the baked lighting result is improved. For some problematic lightmap UVs where you're increasing lightmap resolution, keep in mind that re-working the UV charts to have additional coverage within the UV space can improve these types of compression artifacts.
+> [!TIP]
+>
+> For surfaces that do not use a normal map, compression artifacts can be visible for smaller lightmaps packed into the texture atlas. By using good textures and normal maps, the baked lighting result is improved. For some problematic lightmap UVs where you're increasing lightmap resolution, keep in mind that re-working the UV charts to have additional coverage within the UV space can improve these types of compression artifacts.
 
 ##### Directly Lit Areas
 
@@ -317,13 +349,15 @@ The number of Static Mesh Actors used in a level and their lightmap resolution w
 When **Use Error Coloring** is enabled, the **Lighting Quality** must be set to **Medium** or **Preview** to visualize the results.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/eaa2f6e4-d240-4998-bdf0-9a7e9f599a61/errorcoloring_lightingqualitysettings.png "ErrorColoring_LightingQualitySettings.png")
-
-
-Using the **Lighting Only** view mode can make it easier to look for and find these types of issues.
+> [!TIP]
+>
+> Using the **Lighting Only** view mode can make it easier to look for and find these types of issues.
 
 #### Overlapping Lightmap UVs
 
 An Overlapping Lightmap UV warning indicates that the UV charts are overlapping another part of the geometry within the UV space of the lightmap. All UVs must have their own space in the UV when being used for a Lightmap. The error coloring overlays Orange for any of these UV charts. Note that Texture UVs do not have to adhere to this.
+
+![ErrorColoring_OverlappingUVs.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b3620175-21f3-404e-bba5-86feefa4d426/errorcoloring_overlappinguvs.png)
 
 Click image for full size.
 
@@ -334,6 +368,8 @@ Click image for full size.
 #### Wrapping UVs
 
 A **Wrapping UV** warning indicates that the UV charts are outside of the 0-1 UV space. The error coloring overlays Green for any of these UV charts.
+
+![ErrorColoring_WrappingUVs.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c8e51a31-0798-4cca-ab51-086f87809301/errorcoloring_wrappinguvs.png)
 
 Click image for full size.
 
@@ -347,6 +383,8 @@ The **Statistics** window contains a lot of useful data for lighting, textures, 
 
 To open the Statistics window, use the file menu to select **Edit > Statistics**.
 
+![StatisticsWindow.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/77e32c07-74a1-4217-939f-8cbcbd9d1cbe/statisticswindow.png)
+
 Click image for full size.
 
 Use the dropdown menu in the upper left to select the type of data you want displayed.
@@ -357,10 +395,14 @@ Use the dropdown menu in the upper left to select the type of data you want disp
 
 The **Lighting Build Info** shows a sorted list of Actors in the currently loaded level(s) and how it took to compute lighting for each of them. This list can help you to track down problematic meshes that may be taking a long time to compute lighting for. For example, a high lightmap resolution or number of lights in the scene interacting with an Actor can contribute to the time it takes to compute lighting for it.
 
+![StatisticsWindow_1.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/100d8a4e-dfd7-4ea8-83eb-b362fdfb61de/statisticswindow_1.png)
+
 Click image for full size.
 
 #### Static Mesh Lighting Info
 
 The **Static Mesh Lighting info** shows a sorted list of Actors in your currently loaded level(s) and information about its lightmap. This list can help you quickly identify the lightmap resolutions of Actors and the texture memory they'll use.
+
+![StatisticsWindow_2.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/722182d6-f562-4f2c-abc1-242bb562de78/statisticswindow_2.png)
 
 Click image for full size.

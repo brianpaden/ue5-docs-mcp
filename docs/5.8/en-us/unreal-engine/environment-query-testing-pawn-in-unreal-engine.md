@@ -4,33 +4,19 @@
 
 > Application Version: 5.8
 
-In addition to the [AI Debugging](https://dev.epicgames.com/documentation/unreal-engine/ai-debugging-in-unreal-engine?application_version=5.8) tools, the Environment Query System has a specialized type of **Pawn** class called the **Environment Query System Testing Pawn** (**EQSTestingPawn**) that enables you to check out what your Environment Queries are doing. The exact makeup of your Environment Query will define the size and shape of what is created, but it will always be represented as colored spheres. Spheres that are on the color scale from green to red, indicate some level of the match for the various tests your Environment Query ran. Blue spheres indicate a failure or a boolean-type test that returned false, such as the Trace test.
+Outlines how you can use the EQS Testing Pawn to debug and view what your EQS Queries are doing.
+
+In addition to the [AI Debugging](ai-debugging-in-unreal-engine.md) tools, the Environment Query System has a specialized type of **Pawn** class called the **Environment Query System Testing Pawn** (**EQSTestingPawn**) that enables you to check out what your Environment Queries are doing. The exact makeup of your Environment Query will define the size and shape of what is created, but it will always be represented as colored spheres. Spheres that are on the color scale from green to red, indicate some level of the match for the various tests your Environment Query ran. Blue spheres indicate a failure or a boolean-type test that returned false, such as the Trace test.
 
 ## Working with the EQS Testing Pawn
 
-After [enabling EQS](https://dev.epicgames.com/documentation/unreal-engine/environment-query-system-user-guide-in-unreal-engine?application_version=5.8#enabling-eqs) and creating an [EQS Query](https://dev.epicgames.com/documentation/unreal-engine/environment-query-system-user-guide-in-unreal-engine?application_version=5.8#creating-an-eqs-query) you can test the data while in the Editor using the EQS Testing Pawn.
+After [enabling EQS](environment-query-system-user-guide-in-unreal-engine.md#enabling-eqs) and creating an [EQS Query](environment-query-system-user-guide-in-unreal-engine.md#creating-an-eqs-query) you can test the data while in the Editor using the EQS Testing Pawn.
 
 1. In the **Content Brawer**, create a new **Blueprint** of the **EQSTestingPawn** class and give it any name. ![Create a new Blueprint of the EQSTestingPawn class and give it any name in the Content Browser](https://dev.epicgames.com/community/api/documentation/image/cd4be2f9-7cc2-401e-8dc9-102115c28811)
 2. Place the **EQSTestingPawn** in the Level, then in the **Details** panel, assign the **EQS Query Template** to test. ![Place the EQSTestingPawn in the Level, then in the Details panel and assign the EQS Query Template to test](https://dev.epicgames.com/community/api/documentation/image/d1d96f8f-ce86-41b5-8803-5d4b9c926ac0)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Given the experimental nature of the Environment Query System, the EQSTestingPawn can be very processor intensive, and making changes to its active Query Template can cause your system to hang for extremely long times. It's best to clear the Query Template property while making edits to your Environment Query.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Given the experimental nature of the Environment Query System, the EQSTestingPawn can be very processor intensive, and making changes to its active Query Template can cause your system to hang for extremely long times. It's best to clear the Query Template property while making edits to your Environment Query.
 
 Depending upon the content of your query, when you have the EQSTestingPawn selected in the Level, debug spheres will appear in the Level that indicates the value of a match based on your conditions. Below we use the EQSTestingPawn and test a query that yields the best possible position in the Level that provides a line of sight to the Player Character. As we move the EQSTestingPawn around, the spheres update in color and value to indicate the new best match based on the position of the Player and EQSTestingPawn.
 
@@ -56,7 +42,7 @@ With an EQSTestingPawn selected in the Level, the following properties are avail
 | --- | --- |
 | **Query Template** | The Environment Query that the EQSTestingPawn should use. |
 | **Query Config** | Enables you to pass named values into the Environment Query to quickly adjust its settings. |
-| **Time Limit Per Step** | If this value is set to anything greater than 0.0, it will cause the EQSTestingPawn to stop calculating a step at the time this property is set to. Helps to mitigate making adjustments to the Environment Query while using the EQSTestingPawn. |
+| **Time Limit Per Step** | If this value is set to anything greater than 0.0, it will cause the EQSTestingPawn to stop calculating a step at the time this property is set to. Helps to mitigate making adjustments to the Environment Query while using the EQSTestingPawn. > [!NOTE] > Note: This will not reduce the time it takes to calculate the locations for the **Generator**, such as using a large **Simple Grid** with a tight **Density** |
 | **Step to Debug Draw** | Shows a single debug step. May not map to the order your steps appear in the Environment Query. |
 | **Highlight Mode** | Determines if all spheres should be shown at the same size or if the best `5%` or `25%` of spheres should be shown (other spheres will be reduced in size). |
 | **Draw Labels** | Enables drawing the weight or reason for failure on the debug spheres in the Viewport. |

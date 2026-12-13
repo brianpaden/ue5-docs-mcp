@@ -1,6 +1,6 @@
 # Get Physics Joint Exists
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetPhysicsJointExists
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getphysicsjointexists
 
 > Application Version: 5.8
 

@@ -4,25 +4,33 @@
 
 > Application Version: 5.8
 
+An overview of cameras
+
 The **Camera** represents the player's point of view, such as how the player sees the world. For this reason,
-cameras only have relevance to human-controlled players. The [PlayerController](https://dev.epicgames.com/documentation/unreal-engine/player-controllers-in-unreal-engine?application_version=5.8) specifies a camera class
+cameras only have relevance to human-controlled players. The [PlayerController](player-controllers-in-unreal-engine.md) specifies a camera class
 and instantiates a Camera Actor (`ACameraActor`) which is used to calculate the position and orientation the player views
 the world from.
 
-For basic examples on how to work with Cameras, refer to [Using Cameras](https://dev.epicgames.com/documentation/unreal-engine/using-cameras-in-unreal-engine?application_version=5.8). For an example of how to layer animations onto cameras, refer to the [CameraAnim feature](https://dev.epicgames.com/documentation/unreal-engine/camera-animation-in-unreal-engine?application_version=5.8) documentation.
+> [!NOTE]
+>
+> For basic examples on how to work with Cameras, refer to [Using Cameras](using-cameras-in-unreal-engine.md). For an example of how to layer animations onto cameras, refer to the [CameraAnim feature](camera-animation-in-unreal-engine.md) documentation.
 
 ## CameraActor
 
-All of the camera's behavior and properties are set up in the [Camera Component](https://dev.epicgames.com/documentation/unreal-engine/basic-components-in-unreal-engine?application_version=5.8). The `CameraActor` class primarily acts as a wrapper for the Camera Component, so that the camera can be placed directly in the level rather than within another class. When using a Camera Component in the Editor, You can navigate to **Details > Camera Settings** to set whether the camera is in **Perspective** or **Orthographic** mode.
+All of the camera's behavior and properties are set up in the [Camera Component](basic-components-in-unreal-engine.md). The `CameraActor` class primarily acts as a wrapper for the Camera Component, so that the camera can be placed directly in the level rather than within another class. When using a Camera Component in the Editor, You can navigate to **Details > Camera Settings** to set whether the camera is in **Perspective** or **Orthographic** mode.
 
 ![camera-orthographic-perspective](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bd112390-f0af-43e6-beb9-4e39a8e17fb4/camerasettings.png)
 
 The vertical field of view (FOV) can be set for perspective mode, and the width in world units can be set for orthographic mode. For both modes, the aspect ratio can be designated and preset aspect ratios for common devices and display types are provided.
 
-You can add [Post process effects](https://dev.epicgames.com/documentation/unreal-engine/post-process-effects-in-unreal-engine?application_version=5.8) to the camera, and it is possible to scale the strength of the post process effects.
+> [!NOTE]
+>
+> You can add [Post process effects](post-process-effects-in-unreal-engine.md) to the camera, and it is possible to scale the strength of the post process effects.
 
 Two components are added to the CameraComponent to assist with visual placement in the Editor, although they will not be visible during gameplay. A **FrustumComponent** shows where the
 camera field of view is located. This does not show by default, but can be turned on by selecting **Show > Advanced > Camera Frustums** in the **Viewport**.
+
+![advanced-camera-frustums-in-viewport](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/056675fa-2195-4524-b465-bae92bb9aabd/camerafrustums.png)
 
 ## CameraComponent
 
@@ -31,7 +39,7 @@ set to *true*. A related property that can be set for any Pawn is `bTakeCameraCo
 
 ## Actors and PlayerControllers
 
-**PlayerControllers** and [Actors](https://dev.epicgames.com/documentation/unreal-engine/actors-in-unreal-engine?application_version=5.8) contain a `CalcCamera` function. An Actor's `CalcCamera` function returns the camera view of the first CameraComponent in the Actor, if `bFindCameraComponentWhenViewTarget` is *true* and a CameraComponent is present, otherwise it gets the Actor's location and rotation. In the PlayerController class, the CalcCamera function behaves similarly, returning the location of the possessed Pawn if it exists, and the
+**PlayerControllers** and [Actors](actors-in-unreal-engine.md) contain a `CalcCamera` function. An Actor's `CalcCamera` function returns the camera view of the first CameraComponent in the Actor, if `bFindCameraComponentWhenViewTarget` is *true* and a CameraComponent is present, otherwise it gets the Actor's location and rotation. In the PlayerController class, the CalcCamera function behaves similarly, returning the location of the possessed Pawn if it exists, and the
 control rotation of the PlayerController.
 
 ## PlayerCameraManager
@@ -44,9 +52,11 @@ By default, a PlayerCameraManager mantains a view target, which is the primary a
 
 If you need to inherit from the PlayerCameraManager, and you are creating a parent class Blueprint instead of C++, then the PlayerCameraManager contains the `BlueprintUpdateCamera` function to provide your own custom camera implementations.
 
-When using this function, return *true* to use the returned values, or return *false* to ignore them.
+> [!NOTE]
+>
+> When using this function, return *true* to use the returned values, or return *false* to ignore them.
 
-
+![overriding-blueprint-update-camera-manager](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/66e0a9c9-66f2-4696-bb61-42671fdbcfa6/blueprintupdatecamera.png)
 
 The **UpdateViewTarget** function in PlayerCameraManager queries the ViewTarget and returns that ViewTarget's Point Of View. This function is what calls the BlueprintUpdateCamera function if you have
 subclassed APlayerCameraManager and are not looking through a CameraComponent.
@@ -54,7 +64,7 @@ subclassed APlayerCameraManager and are not looking through a CameraComponent.
 ## ViewTarget
 
 The **ViewTarget** struct, defined in PlayerCameraManager, is responsible for providing the PlayerCameraManager with an ideal Point of View (POV). ViewTarget contains information on the target Actor, the Controller
-of the target Actor (for non-locally controlled Pawns), and the PlayerState, which is used to follow the same player through [Pawn](https://dev.epicgames.com/documentation/unreal-engine/pawn-in-unreal-engine?application_version=5.8) transitions and other changes while spectating.
+of the target Actor (for non-locally controlled Pawns), and the PlayerState, which is used to follow the same player through [Pawn](pawn-in-unreal-engine.md) transitions and other changes while spectating.
 
 The camera information passed to PlayerCameraManager through the POV property is in the form of a `FMinimalViewInfo` struct. This struct contains the basic camera information from a CameraComponent, including the **Location**, **Rotation**,
 **Projection Mode** (Perspective or Orthographic), **FOV**, **Orthographic Width**, **Aspect Ratio**, and **Post Process Effects**. Providing the PlayerCameraManager with access to these values allows the PlayerCameraManager to
@@ -62,6 +72,12 @@ blend between two camera modes during its camera management.
 
 ## Camera Responsibility Chain
 
-Game-specific camera behavior can be provided at any point along the camera "responsibility chain", which flows from top to bottom through the following classes before passing to `ALocalPlayer` and ending with [Rendering](https://dev.epicgames.com/documentation/unreal-engine/designing-visuals-rendering-and-graphics-with-unreal-engine?application_version=5.8), **Scene View** (`FSceneView`), and other related systems.
+Game-specific camera behavior can be provided at any point along the camera "responsibility chain", which flows from top to bottom through the following classes before passing to `ALocalPlayer` and ending with [Rendering](designing-visuals-rendering-and-graphics-with-unreal-engine.md), **Scene View** (`FSceneView`), and other related systems.
 
 ## Camera Topics
+
+- [Camera Animations](camera-animation-in-unreal-engine.md) — An overview of camera animation
+
+- [Orthographic Camera](orthographic-camera-in-unreal-engine.md) — An overview of setting up a camera with Orthographic projection.
+
+- [Using Cameras](using-cameras-in-unreal-engine.md) — A How To Guide for Finding Actors in your Scenes in Unreal Engine.

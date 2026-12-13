@@ -1,6 +1,6 @@
 # DataflowSelectionToolNode
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/DataflowSelectionToolNode
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/dataflowselectiontoolnode
 
 > Application Version: 5.8
 

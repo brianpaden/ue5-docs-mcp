@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn how to use the Mass Debugger tool in Unreal Engine.
+
 ## Overview
 
 The **Mass Debugger** tool has been significantly improved with many new features including: real-time inspection of entity fragment data, entity-specific fragment access breakpoints, **Gameplay Debugger** integration, and improved processor inspection.
@@ -23,24 +25,9 @@ To view Processor data access overlaps:
 5. Click the **Show Fragment Access** button on processor entry.
 6. Click a fragment from the **Queries** list on the expanded processor entry.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The color of the processors will change based on the access of each processor. \n\nGreen indicates read (const) access and red indicates write (mutable) access.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The color of the processors will change based on the access of each processor. 
+> Green indicates read (const) access and red indicates write (mutable) access.
 
 ![Image of the screen to view Processor data access overlaps.](https://dev.epicgames.com/community/api/documentation/image/e3ebe57b-c5cd-41af-a0ce-f2454cc0cf8b)
 

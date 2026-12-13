@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+An overview of Blueprint Namespaces.
+
 ## Blueprint Namespaces
 
-**Blueprint Namespaces** optimize the time it takes to open a Blueprint Asset in the editor by preventing unnecessary Assets from loading. This behavior is useful for large projects because the Engine performs initialization tasks by loading all [Blueprint Function Libraries](https://dev.epicgames.com/documentation/unreal-engine/blueprint-function-libraries-in-unreal-engine?application_version=5.8) and [Macro Library](https://dev.epicgames.com/documentation/unreal-engine/blueprint-macro-library-in-unreal-engine?application_version=5.8) assets regardless of whether the Blueprint you were opening was referencing those Libraries.
+**Blueprint Namespaces** optimize the time it takes to open a Blueprint Asset in the editor by preventing unnecessary Assets from loading. This behavior is useful for large projects because the Engine performs initialization tasks by loading all [Blueprint Function Libraries](blueprint-function-libraries-in-unreal-engine.md) and [Macro Library](blueprint-macro-library-in-unreal-engine.md) assets regardless of whether the Blueprint you were opening was referencing those Libraries.
 
 By grouping Assets into Blueprint Namespaces, you can defer loading the Asset until its is needed. This provides an additional benefit when working inside the Blueprint Editor, as any actions that a Blueprint Asset can take from its context menu will be filtered into its Blueprint Namespace.
 
@@ -26,7 +28,9 @@ To see a working example of this feature, follow the steps below:
 
    In our sample we named the Blueprint Namespace "BlueprintNamespaces.StarterContent"
 
-   When entering your namespace into the Blueprint Namespace text field, the editor will validate the string to ensure it does not contain any incompatible characters such as "#" or ",".
+   > [!NOTE]
+   >
+   > When entering your namespace into the Blueprint Namespace text field, the editor will validate the string to ensure it does not contain any incompatible characters such as "#" or ",".
 4. Click **Compile** and **Save** the **Blueprint**.
 
    ![image alt text](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d78c015b-ad7b-48a3-a9c5-fa9639289978/image_3.png)
@@ -36,7 +40,9 @@ To see a working example of this feature, follow the steps below:
 
    After launching the editor, you can see which library assets have already been assigned a namespace by searching for "BlueprintNamespace=StarterContent" in the Content Browser.
 
-   When you open a Blueprint asset that contains a reference to one of your newly-created assets, it is loaded as a package import dependency of the referencing Blueprint. The same behavior occurs if you base a new Blueprint on a parent Blueprint class that already references one of these assets.
+   > [!NOTE]
+   >
+   > When you open a Blueprint asset that contains a reference to one of your newly-created assets, it is loaded as a package import dependency of the referencing Blueprint. The same behavior occurs if you base a new Blueprint on a parent Blueprint class that already references one of these assets.
 
 ## Importing Namespaces
 
@@ -55,15 +61,17 @@ You can add the Blueprint Namespace to the namespace group you want to have acce
 3. From the **Toolbar**, click **Compile** and **Save**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5f7fee6d-ad8c-4b86-ab4d-f5891b90beb8/image_3.png)
-
-
-   When you open your Blueprint, any shared library assets set to the same namespace are automatically imported when the Blueprint editor initializes.
+   > [!NOTE]
+   >
+   > When you open your Blueprint, any shared library assets set to the same namespace are automatically imported when the Blueprint editor initializes.
 
 ### Modifying the Editor Preferences or Project Settings
 
 If you prefer a workflow where your shared library assets are automatically imported for all Blueprint assets, you can modify the **Editor Preferences** or **Project Settings** to ensure your specified subset of shared library assets is imported by the Editor, regardless of whether the Blueprint opened will belong to or import that namespace.
 
-Editing the Editor Preferences will affect the local instance per user while editing the Project Settings will apply to the scope of your entire project. This will affect all users who are sharing source control on your project.\*
+> [!NOTE]
+>
+> Editing the Editor Preferences will affect the local instance per user while editing the Project Settings will apply to the scope of your entire project. This will affect all users who are sharing source control on your project.\*
 
 To set up a default import set for your local editor instance:
 
@@ -89,7 +97,9 @@ To customize your project for all users to ensure a certain subset of shared lib
 
 You can implicitly import a namespace by selecting a non-imported type or action item in the context menu. When you select an unloaded type picker, then that type's package is loaded on the selection of a strong reference type.
 
-This may seem to compromise the auto-import behavior, however, selecting a non-imported type takes the additional step of implicitly adding that type's namespace into the Blueprint's explicit import set described in the method above.
+> [!NOTE]
+>
+> This may seem to compromise the auto-import behavior, however, selecting a non-imported type takes the additional step of implicitly adding that type's namespace into the Blueprint's explicit import set described in the method above.
 
 To see this feature working:
 
@@ -104,9 +114,9 @@ To see this feature working:
 3. Click the **Content Drawer**, then navigate to **Content** > **StarterContent** > **Blueprints** and double click **Blueprint\_CeilingLight** to open its **Class Defaults**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4a6c3337-29a1-43f1-a55c-561e7ba7cc29/image_11.png)
-
-
-   You can open any of your existing Blueprints, or create a new one. In our example, we chose to use the existing Blueprint\_CeilingLight.
+   > [!NOTE]
+   >
+   > You can open any of your existing Blueprints, or create a new one. In our example, we chose to use the existing Blueprint\_CeilingLight.
 4. From the **Class Defaults**, navigate to **My Blueprint** > **Variables** and click **Add**(**+**) to create a new variable named **TestTypeVar**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/076ec105-c590-43b4-ab4d-c1695de87144/image_12.png)

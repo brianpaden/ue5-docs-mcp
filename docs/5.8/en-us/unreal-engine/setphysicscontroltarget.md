@@ -1,6 +1,6 @@
 # Set Physics Control Target
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetPhysicsControlTarget
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setphysicscontroltarget
 
 > Application Version: 5.8
 

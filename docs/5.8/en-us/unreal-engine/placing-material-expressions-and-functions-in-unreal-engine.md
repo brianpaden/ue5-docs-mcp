@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Guide for placing Material Expressions and Functions inside the Material graph.
+
 **Material Expressions** and **Material Functions** are the building blocks used to create fully functional Materials in Unreal Engine. Each Expression or Function is a self-contained node in the Material graph. These nodes run small snippets of HLSL code on their inputs and output the results.
 
 This page demonstrates the various ways to insert Material Expressions and Functions into your Material graph.
@@ -14,49 +16,10 @@ Each **Material Expression** node contains a small set of HLSL instructions to p
 
 For example, if you want to change the scale of a texture on your mesh, you can use a **Multiply** node. By multiplying a **Constant** value by the **Texture Coordinates** of a Material, you can manipulate the scale of the texture.
 
-```json
-{
-  "type": "sequence_slider",
-  "caption": "When the multiplication value is changed from 1 to 3, the texture is tiled three times across the surface instead of once.",
-  "images": [
-    {
-      "image_id": 24516128,
-      "storage_key": "f044e94d-6e75-4d1c-a7c3-15fa8a2afb3e",
-      "context": "documentation",
-      "image": {
-        "id": 24516128,
-        "file_name": "scale-example-01.png",
-        "file_size": 250728,
-        "content_type": "image/png",
-        "created_at": "2025-04-17T16:50:04.999+00:00",
-        "height": 339,
-        "width": 800,
-        "storage_key": "f044e94d-6e75-4d1c-a7c3-15fa8a2afb3e",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 24516129,
-      "storage_key": "6ab3de07-ee66-4b8b-af3a-377d13290425",
-      "context": "documentation",
-      "image": {
-        "id": 24516129,
-        "file_name": "scale-example-02.png",
-        "file_size": 249355,
-        "content_type": "image/png",
-        "created_at": "2025-04-17T16:50:05.189+00:00",
-        "height": 339,
-        "width": 800,
-        "storage_key": "6ab3de07-ee66-4b8b-af3a-377d13290425",
-        "context": "documentation"
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+_When the multiplication value is changed from 1 to 3, the texture is tiled three times across the surface instead of once._
+
+1. ![Step 1](https://dev.epicgames.com/community/api/documentation/image/f044e94d-6e75-4d1c-a7c3-15fa8a2afb3e)
+2. ![Step 2](https://dev.epicgames.com/community/api/documentation/image/6ab3de07-ee66-4b8b-af3a-377d13290425)
 
 This is a simple, but versatile piece of **Material logic**. When small node networks like this are combined you can ultimately create very sophisticated surface effects.
 
@@ -77,7 +40,7 @@ Material Expressions are static pieces of code that can only do what they are pr
 
 #### Material Functions
 
-Material Functions are more dynamic because you can configure them to perform any type of calculation you want. You can [create and edit Material Functions](https://dev.epicgames.com/documentation/unreal-engine/creating-and-using-material-functions-in-unreal-engine?application_version=5.8) without having to make source code changes.
+Material Functions are more dynamic because you can configure them to perform any type of calculation you want. You can [create and edit Material Functions](creating-and-using-material-functions-in-unreal-engine.md) without having to make source code changes.
 
 If you double-click a Material Function node, the **Material Function Editor** opens. Within a Material Function you will find a self-contained node graph made up of Material Expressions.
 
@@ -91,10 +54,10 @@ Material Functions are one way to condense complicated Material logic into a sin
 
 There are four ways to insert Material Expressions into the Material graph.
 
-1. [Drag and drop from the Palette](https://dev.epicgames.com/documentation/unreal-engine/placing-material-expressions-and-functions-in-unreal-engine?application_version=5.8#drag-and-drop-from-the-palette)
-2. [Right-click context menu](https://dev.epicgames.com/documentation/unreal-engine/placing-material-expressions-and-functions-in-unreal-engine?application_version=5.8#right-click-context-menu)
-3. [Drag from an input or output pin](https://dev.epicgames.com/documentation/unreal-engine/placing-material-expressions-and-functions-in-unreal-engine?application_version=5.8#drag-from-an-input-or-output-pin)
-4. [Keyboard shortcuts](https://dev.epicgames.com/documentation/unreal-engine/placing-material-expressions-and-functions-in-unreal-engine?application_version=5.8#keyboard-shortcuts)
+1. [Drag and drop from the Palette](placing-material-expressions-and-functions-in-unreal-engine.md#drag-and-drop-from-the-palette)
+2. [Right-click context menu](placing-material-expressions-and-functions-in-unreal-engine.md#right-click-context-menu)
+3. [Drag from an input or output pin](placing-material-expressions-and-functions-in-unreal-engine.md#drag-from-an-input-or-output-pin)
+4. [Keyboard shortcuts](placing-material-expressions-and-functions-in-unreal-engine.md#keyboard-shortcuts)
 
 ### Drag and Drop from the Palette
 
@@ -141,24 +104,8 @@ You can also add Material nodes to your graph from the **right-click menu**. Lik
 2. Browse the categories, or type a query into the search bar to find an Expression or Function.
 3. **Left-click** the name of a Material Expression or Function to place it in your graph. ![Blend Overlay function](https://dev.epicgames.com/community/api/documentation/image/5aa94c74-8681-4a26-a777-b520db240f17)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can also press the <strong>Enter</strong> key to insert whichever Material Expression is currently highlighted in blue.  Use the up and down arrows to select from the list, or refine your search terms.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> You can also press the **Enter** key to insert whichever Material Expression is currently highlighted in blue. Use the up and down arrows to select from the list, or refine your search terms.
 
 ### Drag From An Input or Output Pin
 
@@ -238,16 +185,16 @@ You can move an existing wire from one pin to another. **Ctrl+Click** the connec
 
 ## Conclusion
 
-Material Expressions and Functions are the primary building blocks of UE5 Materials. The engine includes hundreds of Material nodes, each designed to hold a specific type of data or execute a set of HLSL instructions. You will most likely find yourself using a small number of nodes very frequently. For example, the Material Expressions with [keyboard shortcuts documented above](https://dev.epicgames.com/documentation/unreal-engine/placing-material-expressions-and-functions-in-unreal-engine?application_version=5.8#keyboard-shortcuts) are all fundamental to Material creation in UE5.
+Material Expressions and Functions are the primary building blocks of UE5 Materials. The engine includes hundreds of Material nodes, each designed to hold a specific type of data or execute a set of HLSL instructions. You will most likely find yourself using a small number of nodes very frequently. For example, the Material Expressions with [keyboard shortcuts documented above](placing-material-expressions-and-functions-in-unreal-engine.md#keyboard-shortcuts) are all fundamental to Material creation in UE5.
 
 Material Expressions and Functions usually have tooltips to summarize their purpose, and most are documented on the Materials reference pages.
 
-- [Material Expressions Reference](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-expressions-reference?application_version=5.8)
-- [Material Functions Reference](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-functions-reference?application_version=5.8)
+- [Material Expressions Reference](unreal-engine-material-expressions-reference.md)
+- [Material Functions Reference](unreal-engine-material-functions-reference.md)
 
 Since Material Expressions are often pure HLSL code, you can also read the official [Microsoft HLSL documentatio](https://docs.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl)n for technical background information.
 
 ### Continue Reading
 
-- [Using the Main Material Node](https://dev.epicgames.com/documentation/unreal-engine/using-the-main-material-node-in-unreal-engine?application_version=5.8)
-- [Previewing and Applying your Materials](https://dev.epicgames.com/documentation/unreal-engine/previewing-and-applying-your-materials-in-unreal-engine?application_version=5.8)
+- [Using the Main Material Node](using-the-main-material-node-in-unreal-engine.md)
+- [Previewing and Applying your Materials](previewing-and-applying-your-materials-in-unreal-engine.md)

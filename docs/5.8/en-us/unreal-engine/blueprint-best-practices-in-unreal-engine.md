@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Tips and tricks to help you make decisions about when to use Blueprints and how best to set them up.
+
 You can do many things with **Blueprints**. Everything from making a small game or procedural content tools, to prototyping new functionality, to tweaking and polishing things made by programmers, is possible with the Blueprint visual scripting system.
 
 However, there are certain things that will impact your performance more if they are done in Blueprints. If you have a Blueprint that's doing a lot of operations and complex math every tick, you might want to consider using native C++ code. Blueprints are best suited to making event-driven functionality, such as handling damage taking, controls, and other things that don't get called every frame.
@@ -22,12 +24,12 @@ If you do start out in the Level Blueprint, and then decide to move behavior int
 
 **Read More:**
 
-* [Level Blueprint](https://dev.epicgames.com/documentation/unreal-engine/level-blueprint-in-unreal-engine?application_version=5.8)
-* [Blueprint Class](https://dev.epicgames.com/documentation/unreal-engine/blueprint-class-assets-in-unreal-engine?application_version=5.8)
+* [Level Blueprint](level-blueprint-in-unreal-engine.md)
+* [Blueprint Class](blueprint-class-assets-in-unreal-engine.md)
 
 ## Class Variables vs. Local Variables
 
-When you're working in your Blueprint, you have the ability to add [variables](https://dev.epicgames.com/documentation/unreal-engine/blueprint-variables-in-unreal-engine?application_version=5.8) using the [Blueprint Editor My Blueprint Panel](https://dev.epicgames.com/documentation/unreal-engine/my-blueprint-panel-in-the-blueprints-visual-scripting-editor-for-unreal-engine?application_version=5.8) tab. When you're inside a function though, you'll see an additional section of the **My Blueprint** tab for **Local Variables**.
+When you're working in your Blueprint, you have the ability to add [variables](blueprint-variables-in-unreal-engine.md) using the [Blueprint Editor My Blueprint Panel](my-blueprint-panel-in-the-blueprints-visual-scripting-editor-for-unreal-engine.md) tab. When you're inside a function though, you'll see an additional section of the **My Blueprint** tab for **Local Variables**.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d90cd840-2711-4cfd-807e-39ef1ac58ef8/variableslocal.png)
 
@@ -60,12 +62,12 @@ In general, a good rule of thumb might be to use a macro if there's a quick bit 
 
 **Read More:**
 
-* [Functions](https://dev.epicgames.com/documentation/unreal-engine/functions-in-unreal-engine?application_version=5.8)
-* [Macros](https://dev.epicgames.com/documentation/unreal-engine/macros-in-unreal-engine?application_version=5.8)
+* [Functions](functions-in-unreal-engine.md)
+* [Macros](macros-in-unreal-engine.md)
 
 ## Blueprint Communication Types
 
-There are several different methods for communicating between two Blueprints. While the most common use case is direct Blueprint communication, sometimes the functionality you are going for means that you will use Event Dispatchers or Blueprint Interfaces instead. For an overview of each type of communication, some example use cases, and tutorials to help you get started, see [Blueprint Communication Usage](https://dev.epicgames.com/documentation/unreal-engine/blueprint-communication-usage-in-unreal-engine?application_version=5.8).
+There are several different methods for communicating between two Blueprints. While the most common use case is direct Blueprint communication, sometimes the functionality you are going for means that you will use Event Dispatchers or Blueprint Interfaces instead. For an overview of each type of communication, some example use cases, and tutorials to help you get started, see [Blueprint Communication Usage](blueprint-communication-usage-in-unreal-engine.md).
 
 ## General Tips
 
@@ -93,4 +95,4 @@ While everyone has their own graph setup preferences, here are a few tips that c
   can stack those two nodes one on top of the other, and think of them as a single block.
 
   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0f1add15-6a90-4c68-b30a-11ba20692417/stackednodes.png)
-* Use [comments](https://dev.epicgames.com/documentation/unreal-engine/comments-in-unreal-engine?application_version=5.8) often! Also, don't forget that you can change the color of comment boxes, for extra help identifying sections of your graph.
+* Use [comments](comments-in-unreal-engine.md) often! Also, don't forget that you can change the color of comment boxes, for extra help identifying sections of your graph.

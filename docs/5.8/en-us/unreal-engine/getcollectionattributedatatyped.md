@@ -1,6 +1,6 @@
 # GetCollectionAttributeDataTyped
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/GetCollectionAttributeDataTyped
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getcollectionattributedatatyped
 
 > Application Version: 5.8
 

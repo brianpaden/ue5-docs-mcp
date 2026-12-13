@@ -4,19 +4,21 @@
 
 > Application Version: 5.8
 
+Setup guide for Unreal Zen Storage Server as a shared storage server for Derived Data Cache (DDC).
+
 Before taking steps to use Zenserver as a shared DDC, it is important to be clear on the appropriate environment for it. Zenserver is an **unauthenticated** storage server.
 
 While authentication might be added in the future, it is currently targeted for use in a trusted environment like an office LAN or VPN, where every user who is able to reach Zenserver is permitted full read/write/delete access to its contents.
 
 Use of Zenserver in public (for example, the Internet) or on untrusted network environments is not advised, and could lead to data leaks, data corruption or poisoning, or data loss for DDC or other data stored within Zenserver.
 
-If you are seeking a storage server for use in public internet or untrusted network environments, see the [Unreal Cloud DDC](https://dev.epicgames.com/documentation/unreal-engine/how-to-set-up-a-cloud-type-derived-data-cache-for-unreal-engine?application_version=5.8) technology, which is appropriate for that use case, and can be combined in a DDC graph along with Zenserver-shared DDC instance(s).
+If you are seeking a storage server for use in public internet or untrusted network environments, see the [Unreal Cloud DDC](how-to-set-up-a-cloud-type-derived-data-cache-for-unreal-engine.md) technology, which is appropriate for that use case, and can be combined in a DDC graph along with Zenserver-shared DDC instance(s).
 
 Historically, shared DDCs have been implemented in offices, studios, or VPNs using a network fileshare hosted within the LAN, or on a nearby cloud host that is only accessible from the LAN. Commonly, this would be a CIFS/SMB fileshare hosted either natively on a Windows server, or via a Samba or equivalent technology on a Linux server. This type of DDC storage is appropriate to replace Zenserver as a shared DDC.
 
 ## How Zenserver-shared DDC Fits a DDC Graph and Network
 
-The [Derived Data Cache (DDC)](https://dev.epicgames.com/documentation/unreal-engine/using-derived-data-cache-in-unreal-engine?application_version=5.8) document provides an overview of the DDC technology and introduces required prerequisite knowledge. In thinking about how Zenserver-shared DDC fits into the DDC graph for your organization or project, consider three main layers in the DDC graph:
+The [Derived Data Cache (DDC)](using-derived-data-cache-in-unreal-engine.md) document provides an overview of the DDC technology and introduces required prerequisite knowledge. In thinking about how Zenserver-shared DDC fits into the DDC graph for your organization or project, consider three main layers in the DDC graph:
 
 1. Cloud
 2. Shared
@@ -41,6 +43,8 @@ If you are a large organization with teams at multiple regions, you should have 
 1. **Cloud** - UE cloud DDC setup on a cloud hosting provider available on public internet with instances in US-East and US-West and bidirectional replication between the two.
 2. **Shared** - A single host (physical machine or virtual machine) in each of the three regional offices (Montreal, Seattle, and Denver) for Zenserver-shared DDC, without any replication happening between them, and one Zenserver-shared DDC instance hosted privately in the same cloud host and region as your cloud-hosted buildfarm
 3. **Local** - Zen Local DDC being used by default on each user's workstation.
+
+![Example DDC setup](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/acbafe37-f494-41ab-8596-711c4906e0b3/image_0.jpg)
 
 Example Cloud DDC servers (with bi-directional replication):
 
@@ -80,7 +84,9 @@ For a buildfarm environment, we disable the local DDC entirely and rely more on 
 * 12 TB SSD separate from system drive, biased toward high IOPS and throughput if virtual disk
 * 100 Gbps LAN link available within the cloud zone
 
-The specifications above are not minimum requirements but are recommended configurations based on Epic Games' internal needs. Zenserver will run on much lower hardware specifications that are appropriate for smaller teams.
+> [!NOTE]
+>
+> The specifications above are not minimum requirements but are recommended configurations based on Epic Games' internal needs. Zenserver will run on much lower hardware specifications that are appropriate for smaller teams.
 
 We recommended keeping the Zenserver data on a separate drive from the operating system to:
 
@@ -108,7 +114,9 @@ Zenserver is developed and released in an isolated environment from Unreal Engin
 
 Accessing the Zenserver repository requires access to the Epic repository which can be obtained [here](https://www.unrealengine.com/en-US/ue-on-github). Releases are published to the zen repository. If users want to evaluate a newer revision of Zenserver on their shared DDC, they can obtain newer releases in the GitHub repository, as they will be backward compatible with their current Unreal Engine release.
 
-Running newer releases of Zenserver from the GitHub repository should not be done in production. Always evaluate newer releases on non-production shared DDC instances only.
+> [!NOTE]
+>
+> Running newer releases of Zenserver from the GitHub repository should not be done in production. Always evaluate newer releases on non-production shared DDC instances only.
 
 Zenserver uses its own version numbering scheme that can differ from engine version numbering. When taking releases of Zenserver, always inspect the version number on the executable you have and compare it with the version of the release you’re obtaining. You should always go forward in version numbers, not backward.
 
@@ -286,7 +294,7 @@ To setup/update a machine as a Zenserver-shared DDC:
 
 ### Understanding and Selecting Namespaces
 
-Namespaces are a feature of both Zenserver-shared DDC and UE cloud DDC. They are used to separate DDC data for projects into separate logical spaces that can have [separate access permissions in UE Cloud DDC](https://dev.epicgames.com/documentation/unreal-engine/how-to-set-up-a-cloud-type-derived-data-cache-for-unreal-engine?application_version=5.8#namespaceaccess).
+Namespaces are a feature of both Zenserver-shared DDC and UE cloud DDC. They are used to separate DDC data for projects into separate logical spaces that can have [separate access permissions in UE Cloud DDC](how-to-set-up-a-cloud-type-derived-data-cache-for-unreal-engine.md#namespaceaccess).
 
 Zenserver does not currently enforce the access controls for namespaces (all users can access all data regardless of what namespace it is in). However, it does keep the data in one namespace semi-distinct from the data in another namespace.
 
@@ -419,7 +427,11 @@ Montreal: `\\montreal-fileshare.domain.com\ddc\ddc.ini` contains configuration t
 
 Once you have set up the Zenserver-shared DDC on the server side and configured it for use on the Unreal Engine or client side, you should validate that the latency to the Zenserver-shared DDC is matching expectations. This can be done by clicking the Derived Data widget in the bottom right corner of the main Unreal Editor window and selecting View Cache Statistics.
 
+![View Cache Statistics command.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a273f387-64b4-43dc-bf7f-52bebba734e4/image_1.png)
+
 This will display the Cache Statistics panel. Within this panel, you should be able to observe the active layers of your DDC hierarchy. As discussed before, you should see:
+
+![The Cacehe Statistics panel.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/64d496d3-ba9b-4c51-b517-918da7df595b/image_2.png)
 
 1. The local DDC - Cache Type = Zen, Location = Local
 2. The newly established Zen Shared DDC - Cache Type = Zen, Location = Remote
@@ -432,5 +444,5 @@ If you still have the fileshare DDC in your graph, you should see it listed as w
 * [Zen Public GitHub Repository](https://github.com/EpicGames/zen)
 * [Zen Development Readme](https://github.com/EpicGames/zen/blob/main/README.md)
 * [Epic Zen Configuration Template](https://github.com/EpicGames/zen/blob/main/upstream-config-templates/zen_config.lua.j2)
-* [DDC User Guide](https://dev.epicgames.com/documentation/unreal-engine/using-derived-data-cache-in-unreal-engine?application_version=5.8)
-* [UE Cloud DDC Set Up Guide](https://dev.epicgames.com/documentation/unreal-engine/how-to-set-up-a-cloud-type-derived-data-cache-for-unreal-engine?application_version=5.8)
+* [DDC User Guide](using-derived-data-cache-in-unreal-engine.md)
+* [UE Cloud DDC Set Up Guide](how-to-set-up-a-cloud-type-derived-data-cache-for-unreal-engine.md)

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Fully dynamic lights capable of changing all its properties during runtime.
+
 Lights that have their Mobility set to **Movable** are lights that can be moved or changed dynamically in any way during runtime — these are sometimes called dynamic lights. Their performance cost is higher than those lights that are Static or Stationary and depend on the number of meshes affected by the light along with the triangle count of those meshes. For example, a shadow-casting dynamic light with a large radius has a higher performance cost than one with a smaller radius.
 
 Movable lights support dynamic indirect lighting when used with [Lumen Global Illumination and Reflections](building-virtual-worlds\lighting-and-shadows\global-illumination\lumen), which new projects use by default.
@@ -16,7 +18,7 @@ Movable lights support a lot more dynamic lighting and shadowing methods than St
 
 - **Shadow Maps** provide whole scene dynamic shadows. They work across most platforms for all light types, and are used when Virtual Shadow Maps are disabled or not supported. Shadow maps do not provide soft area shadowing, like many of the other shadowing methods in this list.
 - [Virtual Shadow Maps](building-virtual-worlds\lighting-and-shadows\shadows\virtual-shadow-maps) are the default for new projects. They provide consistent, high resolution shadow maps that works well with film-quality assets and large dynamically lit open worlds. They provide soft area shadowing and work well with [Nanite](designing-visuals-rendering-and-graphics\rendering-optimization\nanite), [Lumen Global Illumination and Reflections](building-virtual-worlds\lighting-and-shadows\global-illumination\lumen), and [World Partition](building-virtual-worlds\world-partition) to deliver the highest quality at a reasonable performance cost. Virtual Shadow Maps are supported on the same platforms as Nanite.
-- [Ray Tracing Shadows](https://dev.epicgames.com/documentation/unreal-engine/hardware-ray-tracing-in-unreal-engine?application_version=5.8) simulate soft area lighting effects for the highest shadowing quality at reasonable performance. They require a platform and GPU that support hardware ray tracing.
+- [Ray Tracing Shadows](hardware-ray-tracing-in-unreal-engine.md) simulate soft area lighting effects for the highest shadowing quality at reasonable performance. They require a platform and GPU that support hardware ray tracing.
 - Mesh Distance Field Shadows provide lighting effects and soft area shadowing from meshes based on a distance field representation of the mesh. This method requires the distance field meshes for the project, which is needed for software ray tracing in [Lumen Global Illumination and Reflections](building-virtual-worlds\lighting-and-shadows\global-illumination\lumen), and [Distance Field Ambient Occlusion](https://dev.epicgames.com/documentation/unreal-engine/distance-field-ambient-occlusion-in-unreal-engine?application_version=5.8).
 
 When MegaLights is enabled, lights with **Allow MegaLights** enabled are lit and shadowed by MegaLights instead, using ray tracing or Virtual Shadow Maps as set by the light's **MegaLights Shadow Method**. This keeps the cost stable even with many shadow-casting Movable lights in view.
@@ -27,102 +29,26 @@ The default shadow mapping techniques in Unreal Engine work across all platforms
 
 Shadow biasing is a per-light set of properties that help reduce these types of artifacts while improving accuracy of self-shadowing and contact hardening from these light sources. These biasing settings work by finding a trade-off between balancing accuracy in one area while reducing self-shadowing artifacts in another.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27101319,
-  "caption_left": "Shadow Bias (Constant and Slope): Default",
-  "image_right_id": 27101320,
-  "caption_right": "Shadow Bias (Constant and Slope): Adjusted",
-  "image_left": {
-    "id": 27101319,
-    "file_name": "ShadowBias_Actor_0.png",
-    "file_size": 238609,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T17:40:47.315+00:00",
-    "height": 489,
-    "width": 500,
-    "storage_key": "8894e1af-0bab-4492-8cab-08d2fb7e5768",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27101320,
-    "file_name": "ShadowBias_Actor_1.png",
-    "file_size": 235144,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T17:40:47.383+00:00",
-    "height": 489,
-    "width": 500,
-    "storage_key": "0fa7e425-3386-4fe0-a456-817ce94b590c",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "8894e1af-0bab-4492-8cab-08d2fb7e5768",
-  "image_right_storage_key": "0fa7e425-3386-4fe0-a456-817ce94b590c",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Shadow Bias (Constant and Slope): Default](https://dev.epicgames.com/community/api/documentation/image/8894e1af-0bab-4492-8cab-08d2fb7e5768)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Adjusting the <strong>Shadow Slope Bias</strong> reduces self-shadowing artifacts at the loss of shadow accuracy, which can cause a peter-panning (or floating) effect for grounded objects in the scene. Slope bias adjustments won't solve <em>all</em> your self-shadowing issues with dynamic lighting, but it can solve most of them. It's up to you to decide the <em>right</em> balance for your project.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+_Shadow Bias (Constant and Slope): Default_
+
+![Shadow Bias (Constant and Slope): Adjusted](https://dev.epicgames.com/community/api/documentation/image/0fa7e425-3386-4fe0-a456-817ce94b590c)
+
+_Shadow Bias (Constant and Slope): Adjusted_
+
+> [!NOTE]
+> Adjusting the **Shadow Slope Bias** reduces self-shadowing artifacts at the loss of shadow accuracy, which can cause a peter-panning (or floating) effect for grounded objects in the scene. Slope bias adjustments won't solve *all* your self-shadowing issues with dynamic lighting, but it can solve most of them. It's up to you to decide the *right* balance for your project.
 
 Directional Lights have an extra depth bias property that controls the bias strength across the Cascaded Shadow Maps (CSM). It reduces discontinuities of shadow artifacts at cascade transition points.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27101321,
-  "caption_left": "Shadow Bias (Constant and Slope): Default",
-  "image_right_id": 27101322,
-  "caption_right": "Shadow Bias (Constant and Slope): Adjusted",
-  "image_left": {
-    "id": 27101321,
-    "file_name": "ShadowBias_Landscape_0.png",
-    "file_size": 649748,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T17:40:47.470+00:00",
-    "height": 620,
-    "width": 1000,
-    "storage_key": "e01c04ed-0714-4eee-ad26-45de1d837fdb",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27101322,
-    "file_name": "ShadowBias_Landscape_1.png",
-    "file_size": 650698,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T17:40:47.564+00:00",
-    "height": 620,
-    "width": 1000,
-    "storage_key": "393cec96-c119-4f5a-a77c-d6f40f7d96d1",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "e01c04ed-0714-4eee-ad26-45de1d837fdb",
-  "image_right_storage_key": "393cec96-c119-4f5a-a77c-d6f40f7d96d1",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Shadow Bias (Constant and Slope): Default](https://dev.epicgames.com/community/api/documentation/image/e01c04ed-0714-4eee-ad26-45de1d837fdb)
+
+_Shadow Bias (Constant and Slope): Default_
+
+![Shadow Bias (Constant and Slope): Adjusted](https://dev.epicgames.com/community/api/documentation/image/393cec96-c119-4f5a-a77c-d6f40f7d96d1)
+
+_Shadow Bias (Constant and Slope): Adjusted_
 
 The following properties are available on Lights to adjust shadow biasing:
 
@@ -133,51 +59,19 @@ The following properties are available on Lights to adjust shadow biasing:
 | **Shadow Slope Bias** | This works in addition to Shadow Bias to control the accuracy of self-shadowing of whole scene shadows from the selected light. This property increases the amount of bias depending on the slope of a given surface. At 0, shadows start at their caster surface but will have many self-shadowing artifacts. Larger values will start shadows farther from their caster and there won't be any self-shadowing artifacts but objects might appear to float above a surface. |
 | **Shadow Filter Sharpen** | Adjusts the sharpness of direct shadowing from Stationary or Movable lights. It can reduce the soft shadowing effect of shadow mapping. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "These biasing settings apply to conventional shadow maps. Lights that use Virtual Shadow Maps don't use them.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> These biasing settings apply to conventional shadow maps. Lights that use Virtual Shadow Maps don't use them.
 
 ## Shadow Map Caching
 
-Shadow map caching is a feature of Movable lights that makes shadow casting from Point and Spot Lights much more affordable in games. In Levels where you have assets that don't need to move, their shadow calculation is costing performance each frame. Shadow map caching looks at these assets that have their Mobility set to **Static** or **Stationary** and doesn't need to recalculate them each frame unless something changes with them or the light. This section describes caching for conventional shadow maps. Virtual Shadow Maps have their own caching, which is covered on the [Virtual Shadow Maps](https://dev.epicgames.com/documentation/unreal-engine/virtual-shadow-maps-in-unreal-engine?application_version=5.8) page.
+Shadow map caching is a feature of Movable lights that makes shadow casting from Point and Spot Lights much more affordable in games. In Levels where you have assets that don't need to move, their shadow calculation is costing performance each frame. Shadow map caching looks at these assets that have their Mobility set to **Static** or **Stationary** and doesn't need to recalculate them each frame unless something changes with them or the light. This section describes caching for conventional shadow maps. Virtual Shadow Maps have their own caching, which is covered on the [Virtual Shadow Maps](virtual-shadow-maps-in-unreal-engine.md) page.
 
 Shadow map caching has a significant impact on performance, especially in levels where there are a lot of assets affected by a lights.
 
 For instance, in a moderately sized scene with three shadow-casting Movable Point lights, they could take upwards of 14 milliseconds to render shadow depths. With cached shadows enabled, those same three lights may take around 1 millisecond to render shadow depths.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Shadow map caching require memory to store the cached shadows, and for large enough scenes, you may need to adjust the amount of memory alloted to them with the console command <code>r.Shadow.WholeSceneShadowCacheMb</code>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Shadow map caching require memory to store the cached shadows, and for large enough scenes, you may need to adjust the amount of memory alloted to them with the console command `r.Shadow.WholeSceneShadowCacheMb`.
 
 ### Shadow Map Caching Performance
 

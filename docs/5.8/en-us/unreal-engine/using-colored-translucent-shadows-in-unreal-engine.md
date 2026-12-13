@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Guide for setting up and using Colored Translucent Shadows
+
 This tutorial explains how to configure an Unreal Engine Material to cast colored translucent shadows. There are many applications where this feature is useful, but a common example is the colored light transmitted through stained glass windows.
 
 ![Stained Glass example image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/700089f5-3634-48d6-bbcc-7b0c1f899566/translucent_t.jpg)
@@ -64,9 +66,9 @@ The most important consideration with regard to lighting is that you can only ca
 All examples on this page use a Directional Light in the Unreal Engine **Time of Day** Level template. Select the **Directional Light** in the Outliner, and change the **Mobility** to **Static** in the Details Panel.
 
 ![Static light Mobility](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/41d95298-c4e4-4518-ae53-b0e0d27bb6f5/light-mobility-static.png)
-
-
-Indirect lighting can wash out colored shadows, making them appear less saturated than the Base Color of the Material. If you are having trouble seeing colored translucent shadows in your Level, consider reducing the **Indirect Lighting Intensity** of your light source, or try using a dimmer environment.
+> [!NOTE]
+>
+> Indirect lighting can wash out colored shadows, making them appear less saturated than the Base Color of the Material. If you are having trouble seeing colored translucent shadows in your Level, consider reducing the **Indirect Lighting Intensity** of your light source, or try using a dimmer environment.
 
 ## Material Setup
 
@@ -77,7 +79,9 @@ You can use any of the Blend Modes and Shading Models listed below to cast color
 * **Blend Mode:** Translucent, Additive, AlphaComposite, or Modulate
 * **Shading Model:** Default Lit, Unlit, or Thin Translucent
 
-Using the **Modulate** Blend Mode will require you to disable **Mobile Separate Translucency** in the Details Panel properties.
+> [!WARNING]
+>
+> Using the **Modulate** Blend Mode will require you to disable **Mobile Separate Translucency** in the Details Panel properties.
 
 #### Two Sided
 
@@ -85,7 +89,7 @@ Enabling the **Two Sided** property is optional, but it is necessary if you inte
 
 ### Creating a Lit Translucent Material
 
-1. Create a new **Material** asset and open it in the [Material Editor](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-editor-user-guide?application_version=5.8). Click anywhere in the Material Graph to display the [Material Properties](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-properties?application_version=5.8) in the Details Panel.
+1. Create a new **Material** asset and open it in the [Material Editor](unreal-engine-material-editor-user-guide.md). Click anywhere in the Material Graph to display the [Material Properties](unreal-engine-material-properties.md) in the Details Panel.
 2. In the Details Panel, change the **Blend Mode** to **Translucent**.
 
    ![Change Blend Mode to Translucent](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b0dce96f-c37b-438e-8b59-5af5b737daf9/translucent-blend-mode.png)
@@ -95,7 +99,7 @@ Enabling the **Two Sided** property is optional, but it is necessary if you inte
 4. Scroll down and expand the **Translucency** section. Set the **Lighting Model** to **Surface Translucency Volume**.
 
    ![Translucency Lighting Mode drop-down](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d69888da-6e11-412e-8f8c-8a8ec0d620b7/translucency-lighting-mode.png)
-5. Add a **Texture Sample** to the Material Graph. This example uses a colorful geometric pattern to simulate a stained glass window, but any colorful texture will work. Images with highly saturated colors will produce more vibrant shadows than images with low saturation. Connect the **RGB** Output of the Texture Sample to the **Base Color** input on the [Main Material Node](https://dev.epicgames.com/documentation/unreal-engine/using-the-main-material-node-in-unreal-engine?application_version=5.8).
+5. Add a **Texture Sample** to the Material Graph. This example uses a colorful geometric pattern to simulate a stained glass window, but any colorful texture will work. Images with highly saturated colors will produce more vibrant shadows than images with low saturation. Connect the **RGB** Output of the Texture Sample to the **Base Color** input on the [Main Material Node](using-the-main-material-node-in-unreal-engine.md).
 
    ![Stained Glass Texture Sample](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b796c77a-41b0-442d-83c2-e8c3070b9f8c/stained-glass-texture.png)
 6. Create a **Scalar Parameter** and rename it **Opacity**. Select the Scalar Parameter and set the **Default Value** to a value between 0 and 1 in the Details Panel. You can also set the **Slider Max** value to **1** to limit the value range of the Opacity slider.
@@ -151,7 +155,7 @@ The Opacity value of the Material will affect the saturation and intensity of th
 
 ### Masked Opacity
 
-Opacity masks work as expected when casting colored translucent shadows. You can use the alpha channel of a texture, or plug a black and white texture into the **Opacity** input to control which parts of the Material are visible and cast shadows. If you are unfamiliar with the process, read more about [texture masking here](https://dev.epicgames.com/documentation/unreal-engine/using-texture-masks-in-unreal-engine?application_version=5.8).
+Opacity masks work as expected when casting colored translucent shadows. You can use the alpha channel of a texture, or plug a black and white texture into the **Opacity** input to control which parts of the Material are visible and cast shadows. If you are unfamiliar with the process, read more about [texture masking here](using-texture-masks-in-unreal-engine.md).
 
 The example below shows a masked Material casting colored translucent shadows. None of the Material properties were changed, but the Material graph was modified as shown below.
 
@@ -165,7 +169,9 @@ This is the result after the lighting is rebuilt.
 
 ## Colored Shadows with the Path Tracer
 
-The Path Tracer is Beta feature and requires several settings to be enabled in Project Settings. Read about enabling the Path Tracer [on this page](https://dev.epicgames.com/documentation/404).
+> [!NOTE]
+>
+> The Path Tracer is Beta feature and requires several settings to be enabled in Project Settings. Read about enabling the Path Tracer [on this page](https://dev.epicgames.com/documentation/404).
 
 Dynamic colored shadows are supported by the Path Tracer, but only when the Material uses the **Thin Translucent** Shading Model. Follow the steps below to modify the above Material so it can cast colored translucent shadows with the Path Tracer.
 
@@ -185,3 +191,5 @@ Dynamic colored shadows are supported by the Path Tracer, but only when the Mate
 6. Compile the Material and apply it to a mesh in your Level.
 
 The video below shows the results of the Thin Translucent stained glass Material when the Path Tracer is enabled. The colored shadows are fully dynamic in Path Tracing mode and update immediately if the plane or light source are rotated. The video also demonstrates what happens when changes are made to the Opacity of the Material and Source Angle of the Directional Light.
+
+[Video: 1\_z4lnuhon](https://dev.epicgames.com/community/api/cms/videos/1_z4lnuhon/embed.html)

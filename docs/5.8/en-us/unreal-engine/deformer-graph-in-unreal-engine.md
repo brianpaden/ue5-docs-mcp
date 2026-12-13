@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+Use Deformer Graphs to create and edit custom mesh deformations for skinned characters and objects.
+
 Using **Unreal Engine**'s **Deformer Graph** plugin, you can create and edit Deformer Graph assets to perform and customize mesh deformations for any skinned mesh in Unreal Engine. Using Deformation Graphs, you can create and modify logic that adjusts the geometry of the mesh to fine tune mesh deformation behaviors, or create entirely new deformations within Unreal Engine. Most often Deformer Graphs are used to fine-tune realistic skin and fabric behaviors in motion for characters, or for one-off animations that are easier to create using deformation logic than hand-authored animations.
 
 ![deformer graph demo](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7d8b4c28-4ad8-4d90-93ce-3d36b788b7aa/dgdemo.gif)
 
-Mesh Deformers come in many forms, such as [Morph Targets](https://dev.epicgames.com/documentation/unreal-engine/morph-target-previewer?application_version=5.8), [Cloth simulation](https://dev.epicgames.com/documentation/unreal-engine/cloth-simulation-in-unreal-engine?application_version=5.8), and even generated models created in external DCC (Digital Content Creation) software such as the [Machine Learning (ML) Deformer](https://dev.epicgames.com/documentation/unreal-engine/how-to-use-the-machine-learning-deformer-in-unreal-engine?application_version=5.8).
+Mesh Deformers come in many forms, such as [Morph Targets](morph-target-previewer.md), [Cloth simulation](cloth-simulation-in-unreal-engine.md), and even generated models created in external DCC (Digital Content Creation) software such as the [Machine Learning (ML) Deformer](how-to-use-the-machine-learning-deformer-in-unreal-engine.md).
 
 This document provides an overview of the Deformer Graph system in Unreal Engine.
 
@@ -18,22 +20,22 @@ Here you can read about how to set up and begin using the Deformer Graph in Unre
 
 #### Prerequisites
 
-* Enable the **Deformer Graph** [plugin](https://dev.epicgames.com/documentation/unreal-engine/working-with-plugins-in-unreal-engine?application_version=5.8). Navigate in the **Menu Bar** to **Edit > Plugins** and locate the **Deformer Graph** in the **Animation** section, or using the **Search Bar**. Enable the plugin and restart the editor.
+* Enable the **Deformer Graph** [plugin](working-with-plugins-in-unreal-engine.md). Navigate in the **Menu Bar** to **Edit > Plugins** and locate the **Deformer Graph** in the **Animation** section, or using the **Search Bar**. Enable the plugin and restart the editor.
 
 ![enable the deformer graph plugin and restart the editor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/87fa5d53-0e4c-462e-ba54-83649ad2e2dd/plugin.png)
 
-* Your project contains a skinned mesh, which could be a [Skeletal Mesh](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-assets-in-unreal-engine?application_version=5.8) character, or a [Static Mesh](https://dev.epicgames.com/documentation/unreal-engine/static-meshes?application_version=5.8) object.
+* Your project contains a skinned mesh, which could be a [Skeletal Mesh](skeletal-mesh-assets-in-unreal-engine.md) character, or a [Static Mesh](static-meshes.md) object.
 
 ## Creating a Deformer Graph Asset
 
 Create a **Deformer Graph** asset by **right-clicking** in the **Content Browser** and navigating to **Animation > Deformers > Deformer Graph**.
 
 ![to create a new asset right click in the content browser and navigate to animation deformers and select deformer graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9a9d448b-b4ad-4353-9a9f-6a7e32b6aa92/contentbrowser.png)
-
-
-With a Mesh selected in the Viewport, you can also navigate in the **Details** panel to the **Mesh Deformer** property, and after **enabling** the Mesh Deformer property, you can create a new Deformer Graph by selecting the **Deformer Graph** option from the selection menu.
-
-![enable the mesh deformer property in the characters details panel and select create new deformer graph from the drop down selection menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/00b8308f-5426-4505-970e-9876214df9aa/createdeformergraph.png)
+> [!NOTE]
+>
+> With a Mesh selected in the Viewport, you can also navigate in the **Details** panel to the **Mesh Deformer** property, and after **enabling** the Mesh Deformer property, you can create a new Deformer Graph by selecting the **Deformer Graph** option from the selection menu.
+>
+> ![enable the mesh deformer property in the characters details panel and select create new deformer graph from the drop down selection menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/00b8308f-5426-4505-970e-9876214df9aa/createdeformergraph.png)
 
 The following default Deformer Graph Assets are packaged alongside the Deformer Graph Plugin and are available for you to use or customize when creating custom mesh deformer logic for your characters and objects. These Deformer Graphs can be accessed in the Content Browser by navigating to **Engine > PlugIns > Deformer Graph Content > Deformers**.
 
@@ -42,15 +44,17 @@ The following default Deformer Graph Assets are packaged alongside the Deformer 
 | Asset | Description |
 | --- | --- |
 | **DG\_LinearBlendSkin** | This graph applies the standard linear blend skinning pipeline. All skinning features are supported using this graph. |
-| **DG\_LinearBlendSkin\_Morph** | This graph applies the standard linear blend skinning and [Morph Target](https://dev.epicgames.com/documentation/unreal-engine/morph-target-previewer?application_version=5.8) pipelines. All features of those pipelines are supported using this graph. |
-| **DG\_LinearBlendSkin\_Morph\_Cloth** | This graph applies the standard linear blend skinning, [Morph Target](https://dev.epicgames.com/documentation/unreal-engine/morph-target-previewer?application_version=5.8) and [Cloth simulation](https://dev.epicgames.com/documentation/unreal-engine/cloth-simulation-in-unreal-engine?application_version=5.8) pipelines. All features of those pipelines are supported using this graph. This is a superset of the **DG\_LinearBlendSkin and DG\_LinearBlendSkin\_Morph** Deformer Graph, and can be used instead of those without any performance penalty. The simpler Deformer Graph assets, **DG\_LinearBlendSkin** and **DG\_LinearBlendSkin\_Morph**, exist individually as reference for those who want to build their own implementations. |
-| **DG\_LinearBlendSkin\_Morph\_Cloth\_RecomputeNormals** | This graph applies the standard linear blend skinning, [Morph Target](https://dev.epicgames.com/documentation/unreal-engine/morph-target-previewer?application_version=5.8), and [Cloth simulation](https://dev.epicgames.com/documentation/unreal-engine/cloth-simulation-in-unreal-engine?application_version=5.8) pipelines. It also applies additional passes to recompute vertex normals. This emulates the existing behavior of the GPU Skin Cache with Recompute Tangents settings. |
+| **DG\_LinearBlendSkin\_Morph** | This graph applies the standard linear blend skinning and [Morph Target](morph-target-previewer.md) pipelines. All features of those pipelines are supported using this graph. |
+| **DG\_LinearBlendSkin\_Morph\_Cloth** | This graph applies the standard linear blend skinning, [Morph Target](morph-target-previewer.md) and [Cloth simulation](cloth-simulation-in-unreal-engine.md) pipelines. All features of those pipelines are supported using this graph. This is a superset of the **DG\_LinearBlendSkin and DG\_LinearBlendSkin\_Morph** Deformer Graph, and can be used instead of those without any performance penalty. The simpler Deformer Graph assets, **DG\_LinearBlendSkin** and **DG\_LinearBlendSkin\_Morph**, exist individually as reference for those who want to build their own implementations. |
+| **DG\_LinearBlendSkin\_Morph\_Cloth\_RecomputeNormals** | This graph applies the standard linear blend skinning, [Morph Target](morph-target-previewer.md), and [Cloth simulation](cloth-simulation-in-unreal-engine.md) pipelines. It also applies additional passes to recompute vertex normals. This emulates the existing behavior of the GPU Skin Cache with Recompute Tangents settings. |
 
-If you do not see the **Engine** folder, or the default Deformer Graphs as available options when selecting a Deformer Graph in a mesh's Details panel, ensure you have **Plugin Content** enabled in the **View Settings** of the **Content Browser**.
+> [!NOTE]
+>
+> If you do not see the **Engine** folder, or the default Deformer Graphs as available options when selecting a Deformer Graph in a mesh's Details panel, ensure you have **Plugin Content** enabled in the **View Settings** of the **Content Browser**.
+>
+> ![enable show plug in content in the content browser settings menu to show the plug in content](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2b0fd88c-b36b-428d-8ecd-d850f2ff1a00/plugincontent.png)
 
-![enable show plug in content in the content browser settings menu to show the plug in content](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2b0fd88c-b36b-428d-8ecd-d850f2ff1a00/plugincontent.png)
-
-For more information about creating and using Deformer Graph assets, refer to the [How to create a custom Deformer Graph](https://dev.epicgames.com/documentation/unreal-engine/how-to-create-a-custom-deformer-graph-in-unreal-engine?application_version=5.8) guide.
+For more information about creating and using Deformer Graph assets, refer to the [How to create a custom Deformer Graph](how-to-create-a-custom-deformer-graph-in-unreal-engine.md) guide.
 
 ## Opening The Deformer Graph
 
@@ -67,13 +71,13 @@ Here is a reference for the Deformer Graph interface you can use when creating a
 | Interface | Description |
 | --- | --- |
 | 1. **Compile** | Compiles the Deformer Graph. |
-| 2. [Viewport](https://dev.epicgames.com/documentation/unreal-engine/editor-viewports-in-unreal-engine?application_version=5.8) | See the effect of the Deformer Graph logic on the mesh. |
-| 3. [Palette](https://dev.epicgames.com/documentation/unreal-engine/deformer-graph-in-unreal-engine?application_version=5.8#palettepanel) | A toolbox of unique Deformer Graph Blueprint nodes. |
-| 4. [Explorer](https://dev.epicgames.com/documentation/unreal-engine/deformer-graph-in-unreal-engine?application_version=5.8#deformergraphsubgraphs) | Add and manage Deformer Graph [Subgraphs](https://dev.epicgames.com/documentation/unreal-engine/deformer-graph-in-unreal-engine?application_version=5.8#deformergraphsubgraphs), [Component Bindings](https://dev.epicgames.com/documentation/unreal-engine/deformer-graph-in-unreal-engine?application_version=5.8#componentbindings), [Variables](https://dev.epicgames.com/documentation/unreal-engine/deformer-graph-in-unreal-engine?application_version=5.8#variables), and [resources](https://dev.epicgames.com/documentation/unreal-engine/deformer-graph-in-unreal-engine?application_version=5.8#resources). |
-| 5. [Graph Editor](https://dev.epicgames.com/documentation/unreal-engine/user-interface-reference-for-the-blueprints-visual-scripting-editor-in-unreal-engine?application_version=5.8) | Similar to other **Blueprint Editors**, manage and edit Deformer Graph logic using a series of unique [Deformer Graph nodes](https://dev.epicgames.com/documentation/unreal-engine/deformer-graph-in-unreal-engine?application_version=5.8#palettecomponentreference). |
+| 2. [Viewport](editor-viewports-in-unreal-engine.md) | See the effect of the Deformer Graph logic on the mesh. |
+| 3. [Palette](deformer-graph-in-unreal-engine.md#palettepanel) | A toolbox of unique Deformer Graph Blueprint nodes. |
+| 4. [Explorer](deformer-graph-in-unreal-engine.md#deformergraphsubgraphs) | Add and manage Deformer Graph [Subgraphs](deformer-graph-in-unreal-engine.md#deformergraphsubgraphs), [Component Bindings](deformer-graph-in-unreal-engine.md#componentbindings), [Variables](deformer-graph-in-unreal-engine.md#variables), and [resources](deformer-graph-in-unreal-engine.md#resources). |
+| 5. [Graph Editor](user-interface-reference-for-the-blueprints-visual-scripting-editor-in-unreal-engine.md) | Similar to other **Blueprint Editors**, manage and edit Deformer Graph logic using a series of unique [Deformer Graph nodes](deformer-graph-in-unreal-engine.md#palettecomponentreference). |
 | 6. **Compile Output** | Review compiler logs and information, after successful and unsuccessful compiles of the Deformer Graph. |
-| 6. [Details](https://dev.epicgames.com/documentation/unreal-engine/deformer-graph-in-unreal-engine?application_version=5.8#detailspanel) | Access component and node specific information and properties. |
-| 7. [Shader Text Editor](https://dev.epicgames.com/documentation/unreal-engine/deformer-graph-in-unreal-engine?application_version=5.8#shadertexteditor) | A text editor used to modify **Custom Compute Kernel** node programming using **HLSL** (**High-Level Shader Language**). |
+| 6. [Details](deformer-graph-in-unreal-engine.md#detailspanel) | Access component and node specific information and properties. |
+| 7. [Shader Text Editor](deformer-graph-in-unreal-engine.md#shadertexteditor) | A text editor used to modify **Custom Compute Kernel** node programming using **HLSL** (**High-Level Shader Language**). |
 
 ### Palette Panel
 
@@ -81,7 +85,7 @@ Using the Deformer Graph **Palette**, you can drag and drop custom Deformer Grap
 
 ![palette pallet panel demo](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f2c71da6-d646-4b4a-9422-21b3cbe3e2e8/palettedemo.gif)
 
-For a comprehensive list and description of the available components in the Palette panel, refer to the [Palette Component Reference](https://dev.epicgames.com/documentation/unreal-engine/deformer-graph-in-unreal-engine?application_version=5.8#palettecomponentreference) list at the bottom of this document.
+For a comprehensive list and description of the available components in the Palette panel, refer to the [Palette Component Reference](deformer-graph-in-unreal-engine.md#palettecomponentreference) list at the bottom of this document.
 
 ### Deformer Graph Subgraphs
 
@@ -98,9 +102,9 @@ Additionally, you can create and use **Trigger Graphs,** which can be executed b
 You can add a Subgraph to the Deformer Graph by clicking **Add** (**+**), adjacent to the **Graphs** section of the Explorer panel, or by clicking the green (**+**) **Add New** button at the top of the Explorer panel. After clicking either, you can then choose to create either a **Setup Graph** or a **Trigger Graph** from the drop down menu.
 
 ![create a graph using the green add new button or the plus button in the explorer panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fd486f30-6d85-4c3e-b1cf-d57f4fdc5f78/createnewsubgraph.png)
-
-
-No additional Update Graphs, and only one Setup Graph, can be added to a Deformer Graph. You can add as many Trigger Graphs as your project needs. Trigger Graphs can then be renamed, by **double-clicking** the name of the desired Trigger Graph in the **Explorer** panel or by selecting the Trigger Graph and pressing the **F2** key.
+> [!NOTE]
+>
+> No additional Update Graphs, and only one Setup Graph, can be added to a Deformer Graph. You can add as many Trigger Graphs as your project needs. Trigger Graphs can then be renamed, by **double-clicking** the name of the desired Trigger Graph in the **Explorer** panel or by selecting the Trigger Graph and pressing the **F2** key.
 
 ### Component Bindings
 
@@ -117,7 +121,7 @@ The following are some examples of Component Bindings that you can use when crea
 | Component Binding | Descriptions |
 | --- | --- |
 | **Skeletal Mesh Component** | Add a reference to the owning object's **Skeletal Mesh** component. Using the Skeletal Mesh, many properties and components can be referenced, such as the **Mesh Vertices** and **Triangles**, and **Scene Time**. |
-| **Scene Component** | A **Scene** component draws data and information from the **scene** the character or subject the Deformer Graph is occupying. Game time and other useful information can be drawn from scene components.  Scene information can also be gathered from a Skeletal Mesh or Skinned Mesh component binding, but there may be a context where using a separate Scene component binding is useful for control or organizational purposes. |
+| **Scene Component** | A **Scene** component draws data and information from the **scene** the character or subject the Deformer Graph is occupying. Game time and other useful information can be drawn from scene components.  [!NOTE]  Scene information can also be gathered from a Skeletal Mesh or Skinned Mesh component binding, but there may be a context where using a separate Scene component binding is useful for control or organizational purposes. |
 | **Skinned Mesh Component** | A Skinned Mesh component can be representative of any kind of skinned mesh. This can be an auxiliary object attached to the character, or this can represent a character or object without bones. |
 
 ### Variables
@@ -138,7 +142,7 @@ In the Details panel, you can name the variable using the **Variable Name** prop
 
 ### Resources
 
-Similar to [Variables](https://dev.epicgames.com/documentation/unreal-engine/deformer-graph-in-unreal-engine?application_version=5.8#variables), you can create and manage **Shader Resources** in the **Resources** section of the Explorer panel. Resources are internal references to values and components that other nodes in the Deformer Graph can reference to perform mesh deformation functions.
+Similar to [Variables](deformer-graph-in-unreal-engine.md#variables), you can create and manage **Shader Resources** in the **Resources** section of the Explorer panel. Resources are internal references to values and components that other nodes in the Deformer Graph can reference to perform mesh deformation functions.
 
 ![select a resource from the resources menu in the deformer graph explorer panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cc1c58aa-940a-4def-b9e0-1830694b318b/resources.png)
 
@@ -157,7 +161,7 @@ You can adjust the following resource parameters:
 | **Resource Name** | Name the resource in the provided field. |
 | **Data Type** | Set the type of data the resource can store. |
 | **Component Binding** | Set the component binding the resource is bound to. |
-| **Data Domain** | Set the data domain for the resource.  In the first drop down menu you can select the dimension. You can select from the following dimensions:   * **Triangle**: Select all triangles. * **Vertex**: Select all vertices. * **Vertex > Bone**: Select groups of vertices by bone. * **Vertex > Index0**: Select groups of vertices within Index 0. * **Vertex > UVChannel**: Select groups of Vertices by UVChannel. * **Expression…**: Input a custom data type using the provided field.   When the dimension is set to Triangle or Vertex, you can additionally specify how many data values should be stored per entry. Beginning at **x1**, for one data point per entry, you can also select from **x3**, **x4**, or **x8**.  Data points must match, not only in their dimension but also in the amount of data values present for each entry. If you are experiencing input/output pin incompatibility, or unresponsive resources in the Defromer Graph logic, ensure your **Data Domain** properties are set to compatible values. |
+| **Data Domain** | Set the data domain for the resource.  In the first drop down menu you can select the dimension. You can select from the following dimensions:   * **Triangle**: Select all triangles. * **Vertex**: Select all vertices. * **Vertex > Bone**: Select groups of vertices by bone. * **Vertex > Index0**: Select groups of vertices within Index 0. * **Vertex > UVChannel**: Select groups of Vertices by UVChannel. * **Expression…**: Input a custom data type using the provided field.   When the dimension is set to Triangle or Vertex, you can additionally specify how many data values should be stored per entry. Beginning at **x1**, for one data point per entry, you can also select from **x3**, **x4**, or **x8**.  [!WARNING]  Data points must match, not only in their dimension but also in the amount of data values present for each entry. If you are experiencing input/output pin incompatibility, or unresponsive resources in the Defromer Graph logic, ensure your **Data Domain** properties are set to compatible values. |
 
 Unlike variables, you can **set**, as well **reference** resource values and components within the Deformer Graph. After creating a resource, you can **drag-and-drop** the resource into the Deformer Graph Editor, and choose from a **Get** instance, used for referencing the existing value contained in the resource, a **Set** instance, used for setting or defining the resource for use later, or a **Get/Set** instance, that can be used to both set and reference the stored value.
 
@@ -184,7 +188,9 @@ The **Deformer Graph Details** panel shows information and settings regarding ea
 
 When selecting Kernel Nodes, **Input** and **Output** bindings can be added and modified.
 
-To achieve functional results, Input and Output bindings must match the exact data type they are connected to. Please ensure any Kernel Input or Output binding is set to match the desired connected or extracted value.
+> [!WARNING]
+>
+> To achieve functional results, Input and Output bindings must match the exact data type they are connected to. Please ensure any Kernel Input or Output binding is set to match the desired connected or extracted value.
 
 ### Shader Text Editor
 
@@ -208,7 +214,7 @@ You can also access the node's **Shader Text** where you can write custom HLSL c
 
 For more information about the HLSL coding standard, refer to the [Microsoft High Level Shader Language reference documentation and programming guide](https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl).
 
-For an example workflow of using the Shader Text Editor, refer to the [How to Create a Deformer Graph](https://dev.epicgames.com/documentation/unreal-engine/how-to-create-a-custom-deformer-graph-in-unreal-engine?application_version=5.8) guide.
+For an example workflow of using the Shader Text Editor, refer to the [How to Create a Deformer Graph](how-to-create-a-custom-deformer-graph-in-unreal-engine.md) guide.
 
 ## Palette Component Reference
 
@@ -218,15 +224,15 @@ Here you can reference a list of the available components found in the Deformer 
 
 | Palette Component | Node | Description |
 | --- | --- | --- |
-| **Animation Attributes** | alt text | Add references to [Animation Attributes](https://dev.epicgames.com/documentation/unreal-engine/fbx-attributes-in-unreal-engine?application_version=5.8) that you can use to trigger or activate Deformer logic. |
-| **Cloth** | alt text | Add and attach references to [Cloth simulation](https://dev.epicgames.com/documentation/unreal-engine/cloth-simulation-in-unreal-engine?application_version=5.8) models associated with the skeletal mesh. Refer to [Cloth Simulation Models](https://dev.epicgames.com/documentation/unreal-engine/cloth-simulation-in-unreal-engine?application_version=5.8) for more information. |
+| **Animation Attributes** | alt text | Add references to [Animation Attributes](fbx-attributes-in-unreal-engine.md) that you can use to trigger or activate Deformer logic. |
+| **Cloth** | alt text | Add and attach references to [Cloth simulation](cloth-simulation-in-unreal-engine.md) models associated with the skeletal mesh. Refer to [Cloth Simulation Models](cloth-simulation-in-unreal-engine.md) for more information. |
 | **Connectivity** | alt text | Connect Skinned Mesh components to an existing vertex or vertice data set. |
 | **Debug Draw** | alt text | Uses a connected Skinned Mesh component binding to draw a debug view of the mesh in the Viewport. Debug data is extracted as a **string** and is accessible using the nodes **output** pin in the Graph.  Options in the Details panel include:   * **Force Enable**: Forces the debug draw to occur in the Viewport. * **Max Line count**: Set the maximum amount of lines between vertices the debug drawing can display. * **Max triangle Count**: Set the maximum amount of geometry triangles the debug drawing can display. * **Max Character Count**: Set the maximum number of characters the debug drawing can display. * **Font Size**: Set the font size for the debug drawing overlay. |
-| **Morph Target** | alt text | Using a Skinned Mesh component, the [Morph Target](https://dev.epicgames.com/documentation/unreal-engine/morph-target-previewer?application_version=5.8) node can isolate the **Delta** Position **and** Delta Normal **as** Vector 3\*\* values. |
+| **Morph Target** | alt text | Using a Skinned Mesh component, the [Morph Target](morph-target-previewer.md) node can isolate the **Delta** Position **and** Delta Normal **as** Vector 3\*\* values. |
 | **Scene Data** | alt text | Extract scene data you can use to control or trigger Deformer Graph logic. A **Scene component binding** can be created, but you can also use a **Skeletal Mesh component binding** to reference the current scene the skeletal mesh occupies at runtime. |
 | **Skeleton** | alt text | Extract Skeleton data from a Skeletal Mesh component binding. The available outputs include:   * **Num Bones**: Output value is a **UInt** and represents the number of bones in the skinned mesh's skeleton. * **Bone Matrix**: Output value is a 3x4 matrix of bone positions. * **Bone Weight**: Output value is the **alpha** weight of bones, in the form of a float. * **Weighted Bone Matrix**: Output value is a 3x4 matrix of weighted bone positions. |
 | **Skinned Mesh** | alt text | Extract mesh data from any **Skinned Mesh** component binding. The available outputs include:   * **Num Vertices**: Output the number of vertices contained in the mesh as an integer. * **Position**: Output the position of the Vertices in a **Vector 3**. * **Tangent X**: Output the **tangent** on the **X** axis as a **Vector 2**. * **Tangent Z**: Output the **tangent** on the **Z** axis as a **Vector 2**. * **Num UV Channels**: Output the number of UVChannels the mesh possesses as an integer. * **UV**: Output the mesh vertices by a set UVChannel as a Vector 2 value. * **Color**: Output the **R**, **G**, **B**, and **W** values of the meshes color as a **Vector 4**. * **Num Triangles**: Output the number of triangles that comprise the mesh's geometry as an integer. * **Index Buffer**: Output and isolate the mesh's index buffer coordinates from its mesh vertice coordinates, as an array. |
-| **Custom Compute Kernel** | alt text | Create a **Custom Compute Kernel** that can be programmed using **HLSL** (**High-Level Shader Language**), to perform custom mesh deformations. For more information on creating and using Custom Compute Kernels, refer to the [How to Create a Custom Deformer Graph](https://dev.epicgames.com/documentation/unreal-engine/how-to-create-a-custom-deformer-graph-in-unreal-engine?application_version=5.8) documentation. |
+| **Custom Compute Kernel** | alt text | Create a **Custom Compute Kernel** that can be programmed using **HLSL** (**High-Level Shader Language**), to perform custom mesh deformations. For more information on creating and using Custom Compute Kernels, refer to the [How to Create a Custom Deformer Graph](how-to-create-a-custom-deformer-graph-in-unreal-engine.md) documentation. |
 | **Execute Skinned Mesh** | alt text | Using a **Skinned Mesh** component as an input, you can execute mesh data threads for use in a **Kernel**. In the Details panel you can set the **Domain** of the function to either run the Kernel with one thread per **vertex**, or one thread per **triangle**.  The **Execute Skinned Mesh** node outputs an **IntVector 3** value that can be connected and used with a **Custom Compute Kernel**. To isolate the output data on only the **X**, **Y**, or **Z** axis, expand the **output** pin using the **triangle** next to the output pin. Each axis has a separate **Integer** output pin. |
 | **Write Skinned Mesh** | alt text | The **Write Skinned Mesh** output node is the final operation of a Deformer Graph, writing any modifications performed to the mesh's **vertices or** triangles\*\*.  The **Skinned Mesh** input pin connects to the initial mesh **component binding**. Then, using the Vector 3 **Position** input pin, and the Vector 4 **Tangent X**, **Tangent Z**, and **Color** input pins, the new mesh properties can be written to the mesh. |
 | **Bool Constant** | alt text | Set a constant **boolean** value. The node can accept a bool variable value, or you can manually toggle the boolean in the graph or in the node's **Details** panel using the **Value** property. |

@@ -1,8 +1,10 @@
 # Find
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Find
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/find
 
 > Application Version: 5.8
+
+2 nodes with name Find
 
 ## Find (FRigVMFunction\_StringFind)
 

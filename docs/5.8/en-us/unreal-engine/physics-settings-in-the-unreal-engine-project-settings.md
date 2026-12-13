@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Physics Settings section of the Unreal Engine Project Settings.
+
 ## Physics
 
 ### Replication
@@ -38,7 +40,7 @@ This is the error collection data for replicating simulated physics (rigid bodie
 | **Friction Combine Mode** | Controls how friction is computed for multiple materials.  You can choose from the following options:   * **Average** * **Min** * **Multiply** * **Max** |
 | **Restitution Combine Mode** | Restitution combine mode. Controls how restitution is computed for multiple materials.  You can choose from the following options:   * **Average** * **Min** * **Multiply** * **Max** |
 | **Max Angular Velocity** | Maximum angular velocity that a simulated object can achieve. |
-| **Max Depenetration Velocity** | Maximum velocity which may be used to depenetrate simulated physics objects.  This is the maximum velocity at which the Chaos physics system will correct object penetration (overlap) when a collision is detected: if a collision is detected and there is overlap, Chaos will correct the colliding object's position to be outside the object it collided with.  A value of 0 means there is no set maximum.  Large penetrations can result in instability due to the size of the force that needs to be applied to correct object penetration. Setting the **Maximum Depenetration Velocity** to a value different than 0 means the velocity will never exceed this number, which results in more stability at the cost of objects still penetrating. |
+| **Max Depenetration Velocity** | Maximum velocity which may be used to depenetrate simulated physics objects.  This is the maximum velocity at which the Chaos physics system will correct object penetration (overlap) when a collision is detected: if a collision is detected and there is overlap, Chaos will correct the colliding object's position to be outside the object it collided with.  A value of 0 means there is no set maximum.  [!TIP]  Large penetrations can result in instability due to the size of the force that needs to be applied to correct object penetration. Setting the **Maximum Depenetration Velocity** to a value different than 0 means the velocity will never exceed this number, which results in more stability at the cost of objects still penetrating. |
 | **Contact Offset Multiplier** | When creating a physics shape, the engine looks at its bounding volume and multiplies its minimum value by this multiplier.  A bigger number will generate contact points earlier, which results in higher stability at the cost of performance. |
 | **Min Contact Offset** | Minimum contact offset. |
 | **Max Contact Offset** | Maximum contact offset. |
@@ -47,7 +49,7 @@ This is the error collection data for replicating simulated physics (rigid bodie
 | **Enable Shape Sharing** | Enables shape sharing between sync and async scenes for static rigid Actors. |
 | **Enable PCM** | Enables persistent contact manifolds.  This will generate fewer contact points, but with more accuracy.  Reduces stability of stacking, but can help energy conservation. |
 | **Enable Stabilization** | Enables stabilization of contacts for slow moving bodies.  This will help improve the stability of stacking. |
-| **Warn Missing Locks** | Defines whether to warn when physics locks are used incorrectly.  Disabling this is not recommended and should only be done by very advanced users. |
+| **Warn Missing Locks** | Defines whether to warn when physics locks are used incorrectly.  [!WARNING]  Disabling this is not recommended and should only be done by very advanced users. |
 
 ### Optimization
 
@@ -66,10 +68,10 @@ This is the error collection data for replicating simulated physics (rigid bodie
 | **Anim Physics Min Delta Time** | Minimum delta time below which anim dynamics and rigidbody nodes will not simulate. |
 | **Min Physics Delta Time** | The physics simulation will not run if the delta time is below this value. |
 | **Max Physics Delta Time** | This is the maximum time step that a simulation can take.  If this is smaller than the tick of the engine, physics will move artificially slow in order to increase stability. |
-| **Substepping** | Defines whether to substep the physics simulation.  This feature is still experimental. Certain functionality might not work correctly. |
-| **Substepping Async** | Defines whether to substep the async physics simulation.  This feature is still experimental. Certain functionality might not work correctly. |
-| **Tick Physics Async** | Defines whether to tick physics simulation on an async thread.  This feature is still experimental. Certain functionality might not work correctly. |
-| **Async Fixed Time Step Size** | If using async, the time step size to tick at.  This feature is still experimental. Certain functionality might not work correctly. |
+| **Substepping** | Defines whether to substep the physics simulation.  [!WARNING]  This feature is still experimental. Certain functionality might not work correctly. |
+| **Substepping Async** | Defines whether to substep the async physics simulation.  [!WARNING]  This feature is still experimental. Certain functionality might not work correctly. |
+| **Tick Physics Async** | Defines whether to tick physics simulation on an async thread.  [!WARNING]  This feature is still experimental. Certain functionality might not work correctly. |
+| **Async Fixed Time Step Size** | If using async, the time step size to tick at.  [!WARNING]  This feature is still experimental. Certain functionality might not work correctly. |
 | **Max Substep Delta Time** | Maximum delta time (in seconds) for an individual simulation substep. |
 | **Max Substeps** | Maximum number of substeps for physics simulation. |
 | **Sync Scene Smoothing Factor** | Physics delta time smoothing factor for sync scene. |

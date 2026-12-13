@@ -1,6 +1,6 @@
 # Set Default Match
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetDefaultMatch
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setdefaultmatch
 
 > Application Version: 5.8
 

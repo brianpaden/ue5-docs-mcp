@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Examples of how to set up and use Retargeted Animations for multiple characters.
+
 **Animation Retargeting** is the process of repurposing existing animations for use between multiple characters, eliminating the need to create entirely new animations as you can instead share your animation assets between characters.
 
 There are two forms of Animation Retargeting, one in which the Skeleton of the character you wish to share animations with is using the **Same Skeleton** as the character that the animations were originally created for.
@@ -37,7 +39,9 @@ This section will show you how to set up a **Skeleton** to use retargeted animat
 
    By using **Animation** as the Bone Translation Retargeting Mode, the bone's translation comes from the animation data itself and is unchanged.
 
-   You may have to experiment with the different methods for different bones to produce your desired results.
+   > [!NOTE]
+   >
+   > You may have to experiment with the different methods for different bones to produce your desired results.
 6. Click the **Scene Setup** button in the Viewport and select a different **Preview Mesh**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/29f0014b-caef-4a3f-bfb2-3542cbdd9e28/howto5.png)
@@ -63,14 +67,16 @@ Shown in beige above is the original Skeleton along with the current, retargeted
 In this section, we will go through the process of retargeting animations from one character to another who both use different Skeleton assets.
 We are also going to use two asset packs that are available for free via the **Marketplace** that have additional skeletons and animations in it that we can use to retarget. If you have two Skeleton assets ready to use, you can skip the note below and use your assets. If you do not, you can follow along with the steps by adding the two packs outlined in the note below.
 
-In this example, we are using the following assets which are available for download for free from the **Marketplace**.
-
-* The Source Skeleton we are using is the **UE4\_Mannequin\_Skeleton** that is included in the **Animation Starter Pack**.
-* The Target Skeleton we are using is the **SK\_Mannequin\_Skeleton** that is included in the **Infinity Blade: Warriors** pack.
-
-Once you have installed the packs above, you can add them to a project via the **Add to project** button in the Unreal Launcher.
-
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/265a847c-358e-4fd8-a1d0-4ee58a8ebe31/animstarterpack.png) ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/342cbeff-868f-49b0-b99e-c0ffc7a8d736/infinitybladewarriors.png)
+> [!NOTE]
+>
+> In this example, we are using the following assets which are available for download for free from the **Marketplace**.
+>
+> * The Source Skeleton we are using is the **UE4\_Mannequin\_Skeleton** that is included in the **Animation Starter Pack**.
+> * The Target Skeleton we are using is the **SK\_Mannequin\_Skeleton** that is included in the **Infinity Blade: Warriors** pack.
+>
+> Once you have installed the packs above, you can add them to a project via the **Add to project** button in the Unreal Launcher.
+>
+> ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/265a847c-358e-4fd8-a1d0-4ee58a8ebe31/animstarterpack.png) ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/342cbeff-868f-49b0-b99e-c0ffc7a8d736/infinitybladewarriors.png)
 
 ### Steps
 
@@ -98,15 +104,19 @@ Once you have installed the packs above, you can add them to a project via the *
 
    In this case, you will need to use the **Auto Mapping** feature or manually assign each Bone from the Skeleton that best matches the Node on the Rig.
 
-   When using the **Auto Mapping** feature, it is a good idea to double check which Bones were assigned to which Nodes on the Rig.
-   Auto Mapping will try to get the best match based on Bone position and (or) Bone Naming Conventions and assign those to ones on the Rig, but they may not the ideal Bone to use in each case.
+   > [!TIP]
+   >
+   > When using the **Auto Mapping** feature, it is a good idea to double check which Bones were assigned to which Nodes on the Rig.
+   > Auto Mapping will try to get the best match based on Bone position and (or) Bone Naming Conventions and assign those to ones on the Rig, but they may not the ideal Bone to use in each case.
 6. Click the **Show Advanced** button to toggle between Advanced/Base configuration.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c88eeecc-2028-4848-9c69-f2d56c3b2c04/advancedconfig.png)
 
    In this section, you can assign Bones from the Skeleton that corresponds to Nodes on the Rig for digits of fingers, IK Bones or Twist/Roll Bones.
 
-   Similar to the Base configuration, the Bones within Advanced may be set to "none" depending on your Skeleton which you will have to set.
+   > [!NOTE]
+   >
+   > Similar to the Base configuration, the Bones within Advanced may be set to "none" depending on your Skeleton which you will have to set.
 7. In the **Content Browser**, under **Content/AnimStarterPack**, select an animation that you want to retarget to the new Skeleton.
 8. **Right-click** on the animation and choose **Retarget Anim Assets -> Duplicate Anim Assets and Retarget**.
 
@@ -117,12 +127,16 @@ Once you have installed the packs above, you can add them to a project via the *
 
    This will copy the animation to the specified folder location. You can assign a New Asset Name in this window as well.
 
-   The **Target** Skeleton should have a similar Base pose as the Source to generate the best possible retargeted animation.
-   Above, both Skeletons are in an A-Pose, however, you may have a character that is an A-Pose and one that is in a T-Pose.
-   You can use a [Retargted Base Pose](https://dev.epicgames.com/documentation/unreal-engine/retarget-manager-in-unreal-engine?application_version=5.8) to fix this prior to retargeting animations.
+   > [!NOTE]
+   >
+   > The **Target** Skeleton should have a similar Base pose as the Source to generate the best possible retargeted animation.
+   > Above, both Skeletons are in an A-Pose, however, you may have a character that is an A-Pose and one that is in a T-Pose.
+   > You can use a [Retargted Base Pose](retarget-manager-in-unreal-engine.md) to fix this prior to retargeting animations.
 
 ### End Result
 
 The new retargeted animation will be available to any Skeletal Meshes that use the Skeleton asset the animation was retargeted for.
+
+[Video: 0\_nqrfqxkk](https://dev.epicgames.com/community/api/cms/videos/0_nqrfqxkk/embed.html)
 
 While this example illustrates how to retarget an animation, the same **Right-click** method can be used on any animation asset and retargeting can be applied.

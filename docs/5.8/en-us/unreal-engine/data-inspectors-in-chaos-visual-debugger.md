@@ -4,14 +4,16 @@
 
 > Application Version: 5.8
 
-The **[Chaos Visual Debugger](https://dev.epicgames.com/documentation/unreal-engine/chaos-visual-debugger-in-unreal-engine?application_version=5.8)** (**CVD**) displays data in both the **Details** panel and **Data Inspector** tabs located in the bottom-right corner of CVD’s interface.
+Understand data inspectors in Chaos Visual Debugger.
+
+The **[Chaos Visual Debugger](chaos-visual-debugger-in-unreal-engine.md)** (**CVD**) displays data in both the **Details** panel and **Data Inspector** tabs located in the bottom-right corner of CVD’s interface.
 
 Each data category has a dedicated Data Inspector:
 
-- [Particle Data (Details Panel)](https://dev.epicgames.com/documentation/unreal-engine/data-inspectors-in-chaos-visual-debugger?application_version=5.8#particle-data-details-panel)
-- [Collision Data](https://dev.epicgames.com/documentation/unreal-engine/data-inspectors-in-chaos-visual-debugger?application_version=5.8#collision-data-inspector)
-- [Scene Queries](https://dev.epicgames.com/documentation/unreal-engine/data-inspectors-in-chaos-visual-debugger?application_version=5.8#scene-query-inspector)
-- [Joint Constraint Data](https://dev.epicgames.com/documentation/unreal-engine/data-inspectors-in-chaos-visual-debugger?application_version=5.8#joint-constraint-data-inspector)
+- [Particle Data (Details Panel)](data-inspectors-in-chaos-visual-debugger.md#particle-data-details-panel)
+- [Collision Data](data-inspectors-in-chaos-visual-debugger.md#collision-data-inspector)
+- [Scene Queries](data-inspectors-in-chaos-visual-debugger.md#scene-query-inspector)
+- [Joint Constraint Data](data-inspectors-in-chaos-visual-debugger.md#joint-constraint-data-inspector)
 
 ![Data Inspectors](https://dev.epicgames.com/community/api/documentation/image/027a30d4-ccf5-46f9-b211-7ceef779d9e5)
 
@@ -21,24 +23,8 @@ The **Details** panel acts as a data inspector for particle data. In the context
 
 When you select a particle in the viewport or in the **Outliner**, this panel populates with all data recorded for that particle. Unlike collision contacts or scene queries, data for selected particles persists in the inspector when you use CVD’s playback controls.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If a selected particle contains collision data, a <b>Show Collision Data Inspector</b> contextual button appears at the bottom of the Details panel. This populates the Collision Data Inspector with the selected particle’s data.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> If a selected particle contains collision data, a **Show Collision Data Inspector** contextual button appears at the bottom of the Details panel. This populates the Collision Data Inspector with the selected particle’s data.
 
 | ![Static Particle Data](https://dev.epicgames.com/community/api/documentation/image/3929c004-ed36-4d57-b4ec-13057d963c61) | ![Dynamic Particle Data](https://dev.epicgames.com/community/api/documentation/image/0c14c107-3902-4e35-a08d-b00553f5af1c) |
 | --- | --- |
@@ -89,10 +75,10 @@ The **Scene Query Browser** is an all-in-one browser for inspecting scene querie
 
 ## Joint Constraint Data Inspector
 
-The Joint Constraint Data Inspector displays [joint state and joint setting](https://dev.epicgames.com/documentation/unreal-engine/constraints-user-guide-in-unreal-engine?application_version=5.8) data for joints that are selected in the viewport. Data in this inspector updates as you n through CVD’s playback controls.
+The Joint Constraint Data Inspector displays [joint state and joint setting](constraints-user-guide-in-unreal-engine.md) data for joints that are selected in the viewport. Data in this inspector updates as you n through CVD’s playback controls.
 
 ![Joint Constraint Inspector](https://dev.epicgames.com/community/api/documentation/image/ad3a4e94-d186-4a20-9b51-67477fa530e0)
 
 ## Next Up
 
-- [Related Document](en-us/unreal-engine/capturing-data-with-chaos-visual-debugger.md)
+- [Capturing Data with Chaos Visual Debugger](capturing-data-with-chaos-visual-debugger.md) — Capture and play back recordings with Chaos Visual Debugger.

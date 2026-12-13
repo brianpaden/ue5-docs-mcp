@@ -1,6 +1,6 @@
 # Transform from SRT
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/TransformfromSRT
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/transformfromsrt
 
 > Application Version: 5.8
 

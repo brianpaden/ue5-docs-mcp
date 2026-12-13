@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Unreal Insights reference covering input shortcuts, macros, and command-line options
+
 ## Trace Channels
 
 Trace is capable of emitting large amounts of data. Channels provide you with control of the data rate when tracing. Each event type is tied to one or more channels, if the required channels are not enabled then the event will not be emitted to the trace stream.
@@ -12,24 +14,8 @@ Channel presets groups many channels and provides scenario-based entry points. U
 
 Available trace channels are included in the table below. You can observe a list of channels that include details on each Channel's **File Path**, **Supported Platforms** and **Notes**:
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The plural forms of the name are automatically deduced, \"bookmark\" and \"bookmarks\" are treated identically.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The plural forms of the name are automatically deduced, "bookmark" and "bookmarks" are treated identically.
 
 | Channel | Notes | Supported Platforms | File Path |
 | --- | --- | --- | --- |
@@ -37,12 +23,12 @@ Available trace channels are included in the table below. You can observe a list
 | **AssetLoadTime** | Named CPU timers for `UObject::Serialize`. Also toggles on Blueprint names. Requires CPU channel and `-statnamedevents`. | All platforms. | `Runtime\Core\Private\Serialization\LoadTimeTrace.cpp` `Runtime\CoreUObject\Private\UObject\LinkerLoad.cpp` |
 | **Asset Metadata** | Asset Names and Class Names as metadata for memory allocations. Requires Metadata channel. Used by the MemAlloc channel. | Win64 XB1/XSX PS4/PS5 Switch Linux | `Engine\Source\Runtime\Core\Public\ProfilingDebugging\MetadataTrace.h` |
 | **BookMark** | Low frequency markers signifying important transitions, providing a quick overview for users. Such as level loading or engine boot phases. |   | `Runtime\Core\Private\ProfilingDebugging\MiscTrace.cpp` |
-| **Callstack** | Callstack descriptions. Allows allocations to be associated with callstacks. | Win64 XBox PS4/PS5 Switch | `Runtime\Core\Private\ProfilingDebugging\CallstackTrace.cpp` |
+| **Callstack** | Callstack descriptions. Allows allocations to be associated with callstacks. > [!NOTE] > Requires Module channel to be enabled for symbol resolution to be possible. | Win64 XBox PS4/PS5 Switch | `Runtime\Core\Private\ProfilingDebugging\CallstackTrace.cpp` |
 | **Concert** | Concert plugin. |   | `Plugins\Developer\Concert\ConcertMain\Source\ConcertTransport\Private\ConcertLogGlobal.cpp` |
 | **ContextSwitch** | Trace context switch events. On Windows, game/editor runtime should be "run as administrator". | Win64 XBox PS4/PS5 | `Runtime\Core\Private\ProfilingDebugging\PlatformEvents.cpp` |
 | **Cook** | Displays named CPU timers specific to cooking. This requires the CPU channel. It will add the "CookByTheBook" and "SaveCookedPackage" cpu timing events (with metadata). |   | `Editor\UnrealEd\Private\Cooker\CookProfiling.h/.cpp` |
 | **Counter** | Generic counters. Allows tracing of values (float, integer) over time. Counters Trace API. It also enables the CSV Profiler Trace. |   | `Runtime\Core\Private\ProfilingDebugging\CountersTrace.cpp` |
-| **CPU** | Named cpu timers. |   | `Runtime\Core\Private\ProfilingDebugging\CpuProfilerTrace.cpp` |
+| **CPU** | Named cpu timers. > [!NOTE] > Additional timers can be added using `-statnamedevents` command line argument. |   | `Runtime\Core\Private\ProfilingDebugging\CpuProfilerTrace.cpp` |
 | **File** | File I/O trace channel (Open, ReOpen, Read, Write, Close events). | Win64 Mac, XBox PS4. | `Runtime\Core\Private\ProfilingDebugging\PlatformFileTrace.cpp` |
 | **Frame** | Game and Rendering frames. |   | `Runtime\Core\Private\ProfilingDebugging\MiscTrace.cpp` |
 | **GPU** | Named gpu timers. Based on GpuProfiler data. |   | `Runtime\RHI\Private\GpuProfilerTrace.cpp` |
@@ -147,7 +133,7 @@ You can reference the table below to determine which macros you may want to adju
 | `CPUPROFILERTRACE_ENABLED` | On | `Engine/Source/Runtime/Core/Public/ProfilingDebugging/CpuProfilerTrace.h` | Controls tracing for CPU timers and timing events. `-trace=cpu` |
 | `LOADTIMEPROFILERTRACE_ENABLED` | On | `Engine/Source/Runtime/CoreUObject/Public/Serialization/LoadTimeTrace.h` | Controls tracing for events related to load assets. `-trace=loadtime` |
 | `STATSTRACE_ENABLED` | On | `Engine/Source/Runtime/Core/Public/Stats/StatsTrace.h` | Controls tracing for stats counters. `-trace=stats` |
-| `PLATFORMFILETRACE_ENABLED` | On | `Engine/Source/Runtime/Core/Public/ProfilingDebugging/PlatformFileTrace.h` | Controls tracing for file activity, such as opening, closing, reading, and writing files. -trace=file |
+| `PLATFORMFILETRACE_ENABLED` | On | > [!NOTE] > The default enabled behavior only applies for Windows, Mac, and PS4 platforms. `Engine/Source/Runtime/Core/Public/ProfilingDebugging/PlatformFileTrace.h` | Controls tracing for file activity, such as opening, closing, reading, and writing files. -trace=file |
 | `PLATFORM_SUPPORTS_PLATFORM_EVENTS` | On | `Engine/Source/Runtime/Core/Private/ProfilingDebugging/PlatformEvents.h` | On for platforms with support for platform events (context switch events). `-trace=ContextSwitch` |
 | `GPUPROFILERTRACE_ENABLED` | On | `Engine/Source/Runtime/RHI/Public/GpuProfilerTrace.h` | Controls GPU timers and timing events. `-trace=gpu` |
 | `UE_NET_TRACE_ENABLED` | On | `Engine/Source/Runtime/Net/Core/Public/Net/Core/Trace/NetTrace.h` `Engine/Source/Runtime/Net/Core/Public/Net/Core/Trace/Config.h` | Controls tracing of network packet content. `-trace=net` |
@@ -160,8 +146,8 @@ When combined with macros, the following command-line options enable trace data:
 
 | Command-Line Option | Description |
 | --- | --- |
-| `-trace` `-trace=<channel1>` | Provides you the capability to manage how much trace data to generate by categorizing events into named groups. Trace data for enabled channels is cached in the "Always on" buffers. |
-| `-tracehost=<ip>` | Sends a trace to the specified IP address. Will default to a local host address. |
+| `-trace` `-trace=<channel1>` | Provides you the capability to manage how much trace data to generate by categorizing events into named groups. > [!NOTE] > For example, `-trace=cpu,frame,bookmark` enables CPU profiler events, frame markers, and bookmarks. Trace data for enabled channels is cached in the "Always on" buffers. |
+| `-tracehost=<ip>` | Sends a trace to the specified IP address. Will default to a local host address. > [!NOTE] > To learn about `-tracehost`, refer to the [Unreal Insights](testing-and-optimizing-your-content\unreal-insights/trace-in-unreal-engine). |
 | `-tracefile, -tracefile =<filename>` | Performs a "WriteTo" file trace control command. This will run the trace default command. |
 | `-tracefiletrunc` |   |
 | `-tracetailmb= N` | N specifies the size of the trace tail buffer in MiB. The default size of the trace tail buffer is 4 MiB. |
@@ -192,30 +178,14 @@ When combined with macros, the following command-line options enable trace data:
 | --- | --- | --- |
 | `-OpenTraceId` | `-OpenTraceId=id` | Forces Unreal Insights to start analyzing the specified ID in "Viewer mode" |
 | `-OpenTraceFile` | `-OpenTraceFile=file.utrace` | Forces Unreal Insights to start analyzing the specified file in "Viewer mode" |
-| `-Store` | `-Store=<ip>:port` | Connects Browser with specified trace store |
-| `-TraceAutoStart` | `-TraceAutoStart=[0|1]` | Start tracing to the local trace server automatically at start if Unreal Insights is running or wait to initiate via console command. Default is on. |
+| `-Store` | `-Store=<ip>:port` | Connects Browser with specified trace store > [!TIP] > `-StoreHost=address` and `-StorePort=port` are also available. |
+| `-TraceAutoStart` | `-TraceAutoStart=[0\|1]` | Start tracing to the local trace server automatically at start if Unreal Insights is running or wait to initiate via console command. Default is on. |
 | `-NoTraceThreading` | `-NoTraceThreading` | Disable the trace worker thread. |
 
 ## Keyboard Input Shortcuts
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "All input operations and control references are limited and subject to change.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> All input operations and control references are limited and subject to change.
 
 ### Timing Insights Window
 
@@ -225,7 +195,7 @@ The following mouse and keyboard commands help you navigate Timing Insights more
 
 | Keyboard Input Shortcut | Function |
 | --- | --- |
-| **Left mouse click** | Select a frame |
+| **Left mouse click** | Select a frame > [!NOTE] > The timing view centers on the selected frame. |
 | **Right mouse click** | Open context menu |
 | **Left/right mouse drag** | Horizontal zoom |
 | **Mouse wheel** | Horizontal zoom |
@@ -241,13 +211,13 @@ The following mouse and keyboard commands help you navigate Timing Insights more
 | **Mouse wheel** | Zoom |
 | **Ctrl + mouse wheel** | Horizontal scroll |
 | **Shift + mouse wheel** | Vertical scroll |
-| **Right mouse click** | Open context menu |
+| **Right mouse click** | Open context menu > [!NOTE] > Options available for Graph track. |
 | **Left mouse click on Timing Event** | Select the timing event |
 | **Left mouse click on empty space** | Clear selection |
-| **Ctrl + double left mouse click** | Select time range of selected timing event |
-| **Left/right mouse drag over Time Ruler** | Select time region |
+| **Ctrl + double left mouse click** | Select time range of selected timing event > [!NOTE] > Pressing ENTER performs the same function. |
+| **Left/right mouse drag over Time Ruler** | Select time region > [!NOTE] > Aggregated states automatically update in Timers and Counters views. |
 | **Ctrl+F** | Toggles the Quick Find menu. |
-| **F** | Frame the last selection and then alternate between framing the time range or the timing event |
+| **F** | Frame the last selection and then alternate between framing the time range or the timing event > [!NOTE] > The last selection can be a time range or a timing event. |
 | **G** | Toggle Graph track visibility, showing Game and Rendering frames, including a placeholder for Counter series |
 | **Y** | Toggle GPU Timing track visibility |
 | **U** | Toggle CPU Timing track visibility |
@@ -255,14 +225,14 @@ The following mouse and keyboard commands help you navigate Timing Insights more
 | **O** | Toggle visibility of background events for file activities in the I/O Activity track |
 | **L** | Toggle Asset Loading track visibility |
 | **C** | Switch between normal and compact mode, affecting how timing events are visualized |
-| **V** | Auto hide empty timelines |
+| **V** | Auto hide empty timelines > [!NOTE] > Empty timelines are ones without timing events. |
 | **X** | Chooses the next event depth limit: Single Lane, 4 Lanes, Unlimited. |
-| **B** | Toggle visibility of bookmarks |
-| **M** | Toggle visibility of time markers (all trace logs instead of just bookmarks) |
+| **B** | Toggle visibility of bookmarks > [!NOTE] > Bookmarks display by default. |
+| **M** | Toggle visibility of time markers (all trace logs instead of just bookmarks) > [!NOTE] > Time markers do not display by default. |
 | \*\*-/+ | Zoom |
 | **Ctrl + left/right/Up/Down arrows** | Horizontal and vertical pan |
 | **Left/right/Up/Down arrows** | Select timing event that is its previous or next sibling/parent/largest child |
-| **Enter** | Select time range of selected timing event |
+| **Enter** | Select time range of selected timing event > [!NOTE] > Pressing Ctrl + Double Left Mouse Click performs the same function. |
 
 ### Networking Insights Window
 

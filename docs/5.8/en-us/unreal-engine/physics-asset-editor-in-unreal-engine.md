@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+The editor used to set up physics bodies and constraints for physical simulation and collision for Skeletal Meshes.
+
 ![The Physics Asset Editoris specifically designed to manipulate Physics Assets for Skeletal Meshes.](https://dev.epicgames.com/community/api/documentation/image/a96cdd69-d962-4621-a9b5-10b2104129ff)
 
-The **Physics Asset Editor** is an integrated editor that is part of the [Animation Editors](https://dev.epicgames.com/documentation/unreal-engine/animation-editors-in-unreal-engine?application_version=5.8) in Unreal Engine. It is specifically designed to manipulate
+The **Physics Asset Editor** is an integrated editor that is part of the [Animation Editors](animation-editors-in-unreal-engine.md) in Unreal Engine. It is specifically designed to manipulate
 **Physics Assets** for **Skeletal Meshes**.
 
 ![A Physics Asset is used to define the physics and collision used by a Skeletal Mesh](https://dev.epicgames.com/community/api/documentation/image/2150e1b4-7ff7-4441-86ff-d238f5ad82bf)
@@ -34,14 +36,14 @@ The **Physics Asset Editor** can be opened in several different ways:
 
 - By double-clicking the **Physics Asset** in the **Content Drawer**. ![By double-clicking the Physics Asset in the Content Drawer](https://dev.epicgames.com/community/api/documentation/image/19c7f4c4-9093-4882-a544-566cbbf1c5de)
 - By using the right-click context menu and selecting **Edit...**. ![By using the right-click context menu and selecting Edit](https://dev.epicgames.com/community/api/documentation/image/7ab55578-2f1a-4fa5-ad5e-834f505940ef)
-- By selecting the **Physics** tab in the [Animation Editors](https://dev.epicgames.com/documentation/unreal-engine/animation-editors-in-unreal-engine?application_version=5.8) selection tabs. ![By selecting the Physics tab in the Animation Editors selection tabs](https://dev.epicgames.com/community/api/documentation/image/1d334f3f-5360-47a2-b090-883530325097) The dropdown menu next to the **Physics** tab can be used to select any Physics Asset located in the **Content Drawer** that is using the currently opened Skeletal Mesh. ![The dropdown menu can be used to select any Physics Asset](https://dev.epicgames.com/community/api/documentation/image/fde6e522-b13e-4e35-b865-9731dd567542)
+- By selecting the **Physics** tab in the [Animation Editors](animation-editors-in-unreal-engine.md) selection tabs. ![By selecting the Physics tab in the Animation Editors selection tabs](https://dev.epicgames.com/community/api/documentation/image/1d334f3f-5360-47a2-b090-883530325097) The dropdown menu next to the **Physics** tab can be used to select any Physics Asset located in the **Content Drawer** that is using the currently opened Skeletal Mesh. ![The dropdown menu can be used to select any Physics Asset](https://dev.epicgames.com/community/api/documentation/image/fde6e522-b13e-4e35-b865-9731dd567542)
 
 ## Essentials
 
-- [Related Document](en-us/unreal-engine/physics-bodies-in-unreal-engine.md)
+- [Physics Bodies](physics-bodies-in-unreal-engine.md) — Describes how to use Physics Bodies (Body Instance) for physics simulation.
 
-- [Related Document](en-us/unreal-engine/physics-constraints-in-unreal-engine.md)
+- [Physics Constraints](physics-constraints-in-unreal-engine.md) — Constraining physics objects together and to the world.
 
 ## Tutorials
 
-- [Related Document](en-us/unreal-engine/physics-asset-editor-tutorial-directory-for-unreal-engine.md)
+- [Physics Asset Editor Tutorials](physics-asset-editor-tutorial-directory-for-unreal-engine.md) — Landing page for the Physics Asset Tool how-to section.

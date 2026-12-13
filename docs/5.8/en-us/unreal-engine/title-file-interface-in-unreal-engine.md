@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+Read title files from the backend online services.
+
 The **Online Services Title File Interface** provides support for your game to read files from your platform's backend online services at runtime.
 
 Your game might require reading files not packaged with your title. The title file interface provides you with tools to read files that you have uploaded to backend online services. Examples of such information might include configuration files or a message of the day. This interface helps you to access and download these files for use at runtime.
 
-For player-specific file storage, see the [User File Interface](https://dev.epicgames.com/documentation/unreal-engine/user-file-interface-in-unreal-engine?application_version=5.5).
+For player-specific file storage, see the [User File Interface](user-file-interface-in-unreal-engine.md).
 
 ## API Overview
 
@@ -36,24 +38,12 @@ To read a file from the backend online services with the Title File Interface, f
 
 Consult the `TitleFile.h` header file directly for more information as needed. The Title File Interface header file `TitleFile.h` is located in the directory:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "Engine\\Plugins\\Online\\OnlineServices\\Source\\OnlineServicesInterface\\Public\\Online",
-  "lines_of_code": 1,
-  "id": 150535,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTA1MzUsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNjo0MyswMDowMCJ9--7f20385e6475b320c94d1e09fc69e04d6965082d11b3e491e3e1a6a3b5a4c595",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+Engine\Plugins\Online\OnlineServices\Source\OnlineServicesInterface\Public\Online
 ```
 
-For instructions on how to obtain the UE source code, see our documentation on [Downloading Unreal Engine Source Code](https://dev.epicgames.com/documentation/unreal-engine/downloading-source-code-in-unreal-engine?application_version=5.8).
+For instructions on how to obtain the UE source code, see our documentation on [Downloading Unreal Engine Source Code](downloading-source-code-in-unreal-engine.md).
 
 ### Function Parameters and Return Types
 
-See the [Functions](https://dev.epicgames.com/documentation/unreal-engine/overview-of-online-services-in-unreal-engine?application_version=5.5#functions) section of the Online Services Overview page for an explanation of function parameters and return types, including how to pass parameters and processing the results when functions return.
+See the [Functions](overview-of-online-services-in-unreal-engine.md#functions) section of the Online Services Overview page for an explanation of function parameters and return types, including how to pass parameters and processing the results when functions return.

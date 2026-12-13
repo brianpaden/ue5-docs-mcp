@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to use Source Control software inside UE.
+
 No matter which Source Control software you end up using, the manner in which you interface with that software from inside of UE is the same. The following guide will detail everything
 you need to know about using Source Control inside of UE.
 
@@ -66,14 +68,18 @@ You can then enter a description of your changes and then click **OK** and you w
 
 If you want to get changes that other people have made, you can **Right-click** on files or folders in the **Content Browser** and select the **Sync** option. Alternatively, you can **Sync** using an external program such as Perforce (P4V). However, it is recommended that you shut the Editor down if you do this as it may lock some files for editing while open.
 
-When a file is **Out of Sync** (i.e. a newer version exists on the Source Control server to the one you have locally), the following icon, ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bad96186-4194-42fb-9179-e5fb59c0c70a/sc_ue4_checkout_new_version.png),
-will be displayed by the asset in the **Content Browser**.
+> [!NOTE]
+>
+> When a file is **Out of Sync** (i.e. a newer version exists on the Source Control server to the one you have locally), the following icon, ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bad96186-4194-42fb-9179-e5fb59c0c70a/sc_ue4_checkout_new_version.png),
+> will be displayed by the asset in the **Content Browser**.
 
 ### Adding Files
 
 Similar to the Check-Out workflow, you can auto-add new files to source control using the **Add New Files When Modified** option in the preferences.
 
-Files that are added appear with a ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c016e6ad-9d3a-460c-804c-e4b5ea18373a/sc_ue4_checkout_add.png) symbol on them in the **Content Browser** and can also be checked in, in the same manner that files are checked out.
+> [!NOTE]
+>
+> Files that are added appear with a ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c016e6ad-9d3a-460c-804c-e4b5ea18373a/sc_ue4_checkout_add.png) symbol on them in the **Content Browser** and can also be checked in, in the same manner that files are checked out.
 
 ### Deleting Files
 
@@ -90,7 +96,7 @@ If you select a file in the **Content Browser** and press **Delete** (or select 
 | 4 | **Force Delete** | Here you can force delete an asset. However be very careful doing this as it can have a very negative impact on your project. You should only use this option as a last resort if nothing else works. |
 | 5 | **Cancel** | This will cancel the delete operation. |
 
-Once you have chosen how to handle the deletion, the file will generally be replaced by a hidden **Asset** known as a [Redirector](https://dev.epicgames.com/documentation/unreal-engine/asset-redirectors-in-unreal-engine?application_version=5.8). If you want to clean up the Redirector that is created when deleting assets, you can **Right-click** on a **folder** in the **Content Browser** and select the **Fix Up Redirectors in Folders**. This will fix up the references in your project and permanently delete the redirectors, marking the files for delete in source control. Presently, to commit these deletions, you need to use an external tool such as P4V or TortoiseSVN.
+Once you have chosen how to handle the deletion, the file will generally be replaced by a hidden **Asset** known as a [Redirector](asset-redirectors-in-unreal-engine.md). If you want to clean up the Redirector that is created when deleting assets, you can **Right-click** on a **folder** in the **Content Browser** and select the **Fix Up Redirectors in Folders**. This will fix up the references in your project and permanently delete the redirectors, marking the files for delete in source control. Presently, to commit these deletions, you need to use an external tool such as P4V or TortoiseSVN.
 
 ### Level Files
 

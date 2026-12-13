@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Animation nodes that blend multiple animations together based on a set of criteria.
+
 In the **AnimGraph** of a character's **Animation Blueprint** you can use **blend nodes** to blend multiple source animation poses together to create new animation poses.
 
 ![animation pose blending example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c3841815-bda9-4767-a17a-6c438343944f/blenddemo.gif)
@@ -36,7 +38,7 @@ Both the **Apply Additive** and the **Apply Mesh Space Additive** nodes add an a
 
 Using the nodes input pins, you can connect a **base** pose and an **additive** pose with which to apply.
 
-**Apply Additive** nodes are also affected by the [LOD](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-lods-in-unreal-engine?application_version=5.8) Threshold system. You can adjust the LOD level threshold that the blend occurs in the **Apply Additive** and **Apply Mesh Space Additive**'s **Details** panel.
+**Apply Additive** nodes are also affected by the [LOD](skeletal-mesh-lods-in-unreal-engine.md) Threshold system. You can adjust the LOD level threshold that the blend occurs in the **Apply Additive** and **Apply Mesh Space Additive**'s **Details** panel.
 
 In addition, you can use a **Make Dynamic Additive** node, to negatively blend additive animation poses. With this node, you can subtract the additive pose from the base pose to create an output pose.
 
@@ -80,7 +82,7 @@ The **Blend Poses by bool** node performs a time-based blend between two poses u
 
 ![blend poses by bool animation blend node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/82a7200a-38d7-4465-80af-bf29367d43fb/blendposesbool.png)
 
-In the **Details** panel, you can toggle the **Blend Time** pins to be visible in the AnimGraph as well as set the [Transition Type](https://dev.epicgames.com/documentation/unreal-engine/transition-rules-in-unreal-engine?application_version=5.8).
+In the **Details** panel, you can toggle the **Blend Time** pins to be visible in the AnimGraph as well as set the [Transition Type](transition-rules-in-unreal-engine.md).
 
 ### Blend Poses by int
 
@@ -88,7 +90,7 @@ The **Blend Poses by int** node performs a time-based blend between any number o
 
 ![blend poses by int integer animation blend node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/53cf67f4-e3ab-4449-b8cb-9bfbe5cb3bc0/blendposesint.png)
 
-In the **Details** panel, you can toggle the **Blend Time** pins to be visible in the AnimGraph as well as set the [Transition Type](https://dev.epicgames.com/documentation/unreal-engine/transition-rules-in-unreal-engine?application_version=5.8).
+In the **Details** panel, you can toggle the **Blend Time** pins to be visible in the AnimGraph as well as set the [Transition Type](transition-rules-in-unreal-engine.md).
 
 ### Blend Poses by Enumeration (Enum)
 
@@ -96,7 +98,7 @@ The **Blend Poses by Enum** node performs a time-based blend between poses using
 
 ![blend poses by enum enumeration animation blend node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6501cfa5-9a31-47ae-90b8-df5c78ad95e7/enum.png)
 
-In the **Details** panel, you can toggle the **Blend Time** pins to be visible in the AnimGraph as well as set the [Transition Type](https://dev.epicgames.com/documentation/unreal-engine/transition-rules-in-unreal-engine?application_version=5.8).
+In the **Details** panel, you can toggle the **Blend Time** pins to be visible in the AnimGraph as well as set the [Transition Type](transition-rules-in-unreal-engine.md).
 
 ### Layered blend per bone
 
@@ -124,7 +126,7 @@ With the **Curve Blend Options** property you can set the curve blend behaviors 
 | **Use Min Value** | Selects the **highest** curve value from all connected poses and uses it to blend. |
 | **Use Max Value** | Selects the **lowest** curve value from all connected poses and uses it to blend. |
 
-You can also enable the **Blend Root Motion Based on Root Bone** property to incorporate the per-bond blend weight of the **root bone** when lending [Root Motion](https://dev.epicgames.com/documentation/unreal-engine/root-motion-in-unreal-engine?application_version=5.8).
+You can also enable the **Blend Root Motion Based on Root Bone** property to incorporate the per-bond blend weight of the **root bone** when lending [Root Motion](root-motion-in-unreal-engine.md).
 
 #### Branch Filter
 
@@ -142,7 +144,7 @@ After adding an element to the **Branch Filters** property, you can input a bone
 
 #### Blend Mask
 
-With the **Blend Mask** option, you can define the character's [Blend Masks](https://dev.epicgames.com/documentation/unreal-engine/blend-masks-and-blend-profiles-in-unreal-engine?application_version=5.8) as reference points to control the blending between the **Base Pose** and the **Blend Poses**.
+With the **Blend Mask** option, you can define the character's [Blend Masks](blend-masks-and-blend-profiles-in-unreal-engine.md) as reference points to control the blending between the **Base Pose** and the **Blend Poses**.
 
 ![blend masks in layered blend per bone animation blend node details panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4be10b78-709c-433b-81c7-bc922c8d4bf2/blendmask.png)
 
@@ -156,13 +158,13 @@ To use inertial blending, you can add an **Inertialization** or **Dead Blending*
 
 ![inertialization nodes animation blueprint node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7b9d99e4-af51-49fe-abf8-2cfa8fc00501/inertialnodes.png)
 
-Both the Inertialization and Dead Blending node tracks the animation pose motion and changes within **Animation Curves**, so that the motion can continue moving toward the target animation when an inertial blend is activated. These nodes are activated by any **inertial blend requests** connected to its **Source** input pose pin. [State Machine Transitions](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-blend-nodes-in-unreal-engine?application_version=5.8#requestfromstatemachinetransitions), [Blend Nodes](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-blend-nodes-in-unreal-engine?application_version=5.8#requestfromblendnodes), [Linked Anim Graphs and Linked Anim Layers](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-blend-nodes-in-unreal-engine?application_version=5.8#requestfromlinkedandlayeredanimgraphs), can all trigger inertial blends.
+Both the Inertialization and Dead Blending node tracks the animation pose motion and changes within **Animation Curves**, so that the motion can continue moving toward the target animation when an inertial blend is activated. These nodes are activated by any **inertial blend requests** connected to its **Source** input pose pin. [State Machine Transitions](animation-blueprint-blend-nodes-in-unreal-engine.md#requestfromstatemachinetransitions), [Blend Nodes](animation-blueprint-blend-nodes-in-unreal-engine.md#requestfromblendnodes), [Linked Anim Graphs and Linked Anim Layers](animation-blueprint-blend-nodes-in-unreal-engine.md#requestfromlinkedandlayeredanimgraphs), can all trigger inertial blends.
 The Inertialization or Dead Blending node must be connected after the source of the inertial blend request, but does not have to be immediately adjacent. Deferring an Inertialization or Dead Blending node closer to the **Output Pose** node can help reduce or eliminate standard blends from your graph and improve your animation system's performance. A single Inertialization or Dead Blending node can handle many inertial blend requests. When processing multiple inertial blend requests, the **minimum requested blend duration** will be used.
 
 ![Inertialization overview example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/664b0c21-c770-469e-921a-e794faf1be0a/inertializationoverview.png)
-
-
-If your AnimGraph contains a Inertialization request but is missing an Inertialization or Dead Blending node, a runtime error will be logged in the **Message Log** panel.
+> [!NOTE]
+>
+> If your AnimGraph contains a Inertialization request but is missing an Inertialization or Dead Blending node, a runtime error will be logged in the **Message Log** panel.
 
 When authoring animations and graphs with inertial blending in mind, it's best to begin transitions while the outgoing animation is still in motion. There is no need to return to a neutral pose, as inertial blending will handle smooth and natural easing to a rest position. Short blends work best since inertial blending is a **post-process** for easing motion toward a target animation. Inertial blends can be interrupted with other inertial blends, but try to avoid scenarios that could cause continuous interruptions because animation quality can degrade.
 
@@ -174,7 +176,9 @@ You can place multiple Inertialization or Dead Blending nodes in your graph as n
 
 You can also use inertial blending with additive poses by inserting an Inertialization or Dead Blending node before applying to the base pose. For final pose fixups, you will generally apply an inertial blend before any IK, which effectively does inertial blending in IK space.
 
-A Source pose stops being evaluated once inertial blending begins. As a result, [Animation Notifies](https://dev.epicgames.com/documentation/unreal-engine/animation-notifies-in-unreal-engine?application_version=5.8) from the source animation [Sequence](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8) will no longer trigger after inertial blending begins. You may need to refactor existing game logic and Anim Notifies to be compatible with Inertialization.
+> [!WARNING]
+>
+> A Source pose stops being evaluated once inertial blending begins. As a result, [Animation Notifies](animation-notifies-in-unreal-engine.md) from the source animation [Sequence](animation-sequences-in-unreal-engine.md) will no longer trigger after inertial blending begins. You may need to refactor existing game logic and Anim Notifies to be compatible with Inertialization.
 
 ### Inertialization Node vs Dead Blending
 
@@ -183,7 +187,7 @@ There are two kinds of inertial blend nodes available in Unreal Engine; the Iner
 | Inertialization Node | Dead Blending Node |
 | --- | --- |
 | inertilization animation blueprint node | dead blending aniamtion blueprint node |
-| The Inertialization node records the offset between the incoming and outgoing animations and fades this out to prevent the pose from popping. | The Dead Blending node tries to predict future poses of the outgoing animation and blends these with the incoming animation.  This node is an experimental node, and therefore we do not recommend shipping projects that rely on its functionality. |
+| The Inertialization node records the offset between the incoming and outgoing animations and fades this out to prevent the pose from popping. | The Dead Blending node tries to predict future poses of the outgoing animation and blends these with the incoming animation.  [!WARNING]  This node is an experimental node, and therefore we do not recommend shipping projects that rely on its functionality. |
 
 In general the Dead Blending node tends to perform better, in particular when transitioning between animations with large pose differences, but it can sometimes produce more stiff movements. It also takes into account transition blend curves, which are ignored by the Inertialization node.
 
@@ -202,7 +206,9 @@ Here you can reference a list of the Inertializtion nodes properties and a descr
 
 Here you can reference a list of the Dead Blend nodes properties and a description of their function.
 
-This node is an experimental node, and therefore we do not recommend shipping projects that rely on its functionality.
+> [!WARNING]
+>
+> This node is an experimental node, and therefore we do not recommend shipping projects that rely on its functionality.
 
 ![dead blending node settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/751d7157-5ff8-46c1-8c0f-00dcd04eba68/deadblendingsettings.png)
 
@@ -235,12 +241,12 @@ In the **Details** panel of any inertialization compatible node, you can set the
 
 ### Request from State Machine Transitions
 
-A Inertial Blend request can be made by a [State Machine](https://dev.epicgames.com/documentation/unreal-engine/state-machines-in-unreal-engine?application_version=5.8)'s transition logic. In the **Details** panel of a [Transition Rule](https://dev.epicgames.com/documentation/unreal-engine/transition-rules-in-unreal-engine?application_version=5.8), you can set the **Blend Logic** property to **Inertialization**, to activate an inertial blend request.
+A Inertial Blend request can be made by a [State Machine](state-machines-in-unreal-engine.md)'s transition logic. In the **Details** panel of a [Transition Rule](transition-rules-in-unreal-engine.md), you can set the **Blend Logic** property to **Inertialization**, to activate an inertial blend request.
 
 ![inertial blend request from state machine transition rule](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b4170412-42a7-4bca-8f85-7e947c39c566/statemachine.png)
 
 ### Request from Linked and Layered AnimGraphs
 
-Inertialization properties can also be defined in an [Animation Layers](https://dev.epicgames.com/documentation/unreal-engine/editing-animation-layers?application_version=5.8) or from a [Linked Anim Graph](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-linking-in-unreal-engine?application_version=5.8). After selecting a Graph from the **My Blueprints** panel you can find the **Graph Blending** section of properties in the **Details** panel. An Animation Layer can blend **in** or **out**, but only via **inertial blending**. An **Inertialization** or **Dead Blending** node must be placed anywhere after the **Linked Anim Layer** node that links this Animation Blueprint. A negative value means the blend time will be determined by the other incoming or outgoing Animation Layer.
+Inertialization properties can also be defined in an [Animation Layers](editing-animation-layers.md) or from a [Linked Anim Graph](animation-blueprint-linking-in-unreal-engine.md). After selecting a Graph from the **My Blueprints** panel you can find the **Graph Blending** section of properties in the **Details** panel. An Animation Layer can blend **in** or **out**, but only via **inertial blending**. An **Inertialization** or **Dead Blending** node must be placed anywhere after the **Linked Anim Layer** node that links this Animation Blueprint. A negative value means the blend time will be determined by the other incoming or outgoing Animation Layer.
 
 ![inertial blend request from anim layer blend linked anim graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/78caa876-d4d8-44f8-91a7-13adf0c5e2a2/animlayerblend.png)

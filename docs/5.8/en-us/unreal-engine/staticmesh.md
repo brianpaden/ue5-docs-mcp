@@ -1,8 +1,10 @@
 # StaticMesh
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/StaticMesh
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/staticmesh
 
 > Application Version: 5.8
+
+StaticMesh (v2) Get a existing static mesh asset
 
 ### Description
 

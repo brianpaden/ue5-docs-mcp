@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of how to use the Electra Media Player.
+
 ![Media streaming inside Unreal Engine using the Electra Media Player](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/952c4b09-05a2-4a78-86cb-0aaac8d6be7c/player_image.png)
 
 Electra Media Player is a media player plugin for Unreal Engine, designed primarily for streamed media hosted on the Internet.
@@ -60,7 +62,7 @@ Electra Media Player supports media files and streams encoded with the following
 
 ## Additional Codecs
 
-Additional plugins for Electra are available in the Plugin Manager. To learn about installing plugins, see [Working with Plugins](https://dev.epicgames.com/documentation/unreal-engine/working-with-plugins-in-unreal-engine?application_version=5.8).
+Additional plugins for Electra are available in the Plugin Manager. To learn about installing plugins, see [Working with Plugins](working-with-plugins-in-unreal-engine.md).
 
 ## Supported Media Formats
 

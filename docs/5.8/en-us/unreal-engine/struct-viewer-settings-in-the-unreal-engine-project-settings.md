@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the Struct Viewer section of the Unreal Engine Project Settings.
+
 ## Struct Viewer
 
 ### Struct Visibility Management

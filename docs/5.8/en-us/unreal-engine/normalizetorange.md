@@ -1,8 +1,10 @@
 # NormalizeToRange
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/NormalizeToRange
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/normalizetorange
 
 > Application Version: 5.8
+
+NormalizeToRange (v1) Returns Float normalized to the given range
 
 ### Description
 

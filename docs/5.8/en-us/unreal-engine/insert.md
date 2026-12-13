@@ -1,8 +1,10 @@
 # Insert
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Insert
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/insert
 
 > Application Version: 5.8
+
+Inserts an element into an array at a given index. Modifies the input array.
 
 ### Description
 

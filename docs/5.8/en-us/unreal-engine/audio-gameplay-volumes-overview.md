@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of the Audio Gameplay Volumes system.
+
 ![Audio Gameplay Volume](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/329e838e-a5ff-4c14-b9f6-f25ccff105d9/audio_gameplay_volume.png)
 
 ## Audio Gameplay Volumes
@@ -12,7 +14,7 @@ The **Audio Gameplay Volumes** system is the next-generation approach to area-ba
 
 For example, you can add reverb while the listener is inside a specific room to simulate sound waves bouncing within the space, or apply a low pass filter to sounds outside of a room to simulate the wall's muffling effect.
 
-The legacy [Audio Volume](https://dev.epicgames.com/documentation/unreal-engine/audio-volumes-in-unreal-engine?application_version=5.8) system can present challenges to audio designers, as each Audio Volume's functionality is fixed at runtime and cannot be extended without modifying engine code. Furthermore, all of the possible settings are provided on each Audio Volume and that can be cumbersome when often only a subset of the options available are needed. This system can also present a workflow challenge as each Audio Volume requires a separate **Actor** in the **Level**, which makes the system harder to integrate.
+The legacy [Audio Volume](audio-volumes-in-unreal-engine.md) system can present challenges to audio designers, as each Audio Volume's functionality is fixed at runtime and cannot be extended without modifying engine code. Furthermore, all of the possible settings are provided on each Audio Volume and that can be cumbersome when often only a subset of the options available are needed. This system can also present a workflow challenge as each Audio Volume requires a separate **Actor** in the **Level**, which makes the system harder to integrate.
 
 Designed as a replacement for the legacy system, this new approach leverages a plugin and component-based architecture to address many of the challenges of the legacy approach, while providing more flexibility to developers.
 

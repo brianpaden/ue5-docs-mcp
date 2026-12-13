@@ -1,6 +1,6 @@
 # Rotation From X Vector
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/RotationFromXVector
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/rotationfromxvector
 
 > Application Version: 5.8
 

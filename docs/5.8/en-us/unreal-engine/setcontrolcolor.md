@@ -1,6 +1,6 @@
 # Set Control Color
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetControlColor
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setcontrolcolor
 
 > Application Version: 5.8
 

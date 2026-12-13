@@ -1,6 +1,6 @@
 # SamplerToAttribute
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SamplerToAttribute
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/samplertoattribute
 
 > Application Version: 5.8
 

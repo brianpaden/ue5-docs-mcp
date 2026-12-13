@@ -4,7 +4,11 @@
 
 > Application Version: 5.8
 
+Stage Monitor reports events from multiple instances of Unreal Engine
+
 When operating a stage in a live environment, multiple machines running instances of **Unreal Engine** (UE) work in tandem and rely on each other. Operators may use some instances to render on a LED wall, some could be used to modify the scene in the Editor, and others may be used for compositing. With Stage Monitor, you can receive reports of different events from all these instances of UE and be able to troubleshoot any issues in the setup.
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d4fe7cb3-3c7f-4f0e-9c50-ef10fa664deb/00-stage-monitor_ue5.png)
 
 Click image to expand.
 
@@ -27,6 +31,8 @@ Follow these steps to enable the plugins for your project:
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ead09376-9e2c-4c2e-9c6c-cde98c4b0e98/01-edit-plugins_ue5.png)
 2. In the **Plugins** window, find the **Stage monitor** plugin and check **Enable**.
 
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/942339fa-92ec-4ce9-bfd1-14824c65ff3b/02-enable-stage-monitor_ue5.png)
+
    Click image to expand.
 3. When prompted, select **Yes**.
 
@@ -36,11 +42,13 @@ Follow these steps to enable the plugins for your project:
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/06bb1c54-fb93-4b5f-8810-a3063da92d2c/04-restart-engine_ue5.png)
 5. Repeat the above process to enable the **Virtual Production Utilities** and **Switchboard** plugins.
 
-These plugins may already be enabled by default, depending on the version of UE that you are working in. It's best to double-check that they're enabled while in the Plugins menu.
+> [!NOTE]
+>
+> These plugins may already be enabled by default, depending on the version of UE that you are working in. It's best to double-check that they're enabled while in the Plugins menu.
 
 ## Setting up Timecode
 
-Each instance of Unreal Engine generates its own timecode. With multiple machines communicating together, events can appear to be out of order in Stage Monitor if they're not synchronized. To effectively monitor UE instances, enable Timecode on all instances you want to monitor and use the same timecode provider. See [Timecode and Genlock](https://dev.epicgames.com/documentation/unreal-engine/timecode-and-genlock-in-unreal-engine?application_version=5.8) for more information on synchronizing timecode across machines.
+Each instance of Unreal Engine generates its own timecode. With multiple machines communicating together, events can appear to be out of order in Stage Monitor if they're not synchronized. To effectively monitor UE instances, enable Timecode on all instances you want to monitor and use the same timecode provider. See [Timecode and Genlock](timecode-and-genlock-in-unreal-engine.md) for more information on synchronizing timecode across machines.
 
 ## Assigning Machine Roles
 
@@ -58,6 +66,8 @@ GameplayTagList=(Tag="Compositor", DevComment="")
 ```
 
 In Switchboard, you can adjust the roles for each instance in the settings.
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6405bfb3-6c6a-4c4e-b6d6-f8e1f2866c4c/05-swithchboard-roles_ue5.png)
 
 Click image to expand.
 
@@ -79,8 +89,12 @@ Follow these steps to launch Stage Monitor:
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/25041e12-b449-45f3-88bf-c7fe3082e29f/07-monitor-status_ue5.png)
 3. Once activated, you should be able to view connected instances in the upper menu.
 
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d66e3e16-b508-442b-9bdb-b4af1eaf04d3/08-connected-instances_ue5.png)
+
    Click image to expand.
 4. Additionally, once activated you should see a steady stream of stage events populating the lower window.
+
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2d098855-01bf-4b11-882c-0cadf835601e/09-filters-events_ue5.png)
 
    Click image to expand.
 
@@ -90,7 +104,7 @@ Once the information starts flowing into Stage Monitor, it can be a lot to proce
 
 ### Critical State
 
-[Take Recorder](https://dev.epicgames.com/documentation/unreal-engine/record-gameplay-in-unreal-engine?application_version=5.8) uses the event type Critical State to designate when the scene is being recorded. While you're recording, any event could impact the result. This means that when a take has started, the stage enters Critical State, and when you stop the take, the stage exits Critical State. Since Critical State is an event type, you can set your own Critical States for any scenario.
+[Take Recorder](record-gameplay-in-unreal-engine.md) uses the event type Critical State to designate when the scene is being recorded. While you're recording, any event could impact the result. This means that when a take has started, the stage enters Critical State, and when you stop the take, the stage exits Critical State. Since Critical State is an event type, you can set your own Critical States for any scenario.
 
 To see Stage Monitor enter Critical State with TakeRecorder follow these steps.
 
@@ -112,6 +126,8 @@ To see Stage Monitor enter Critical State with TakeRecorder follow these steps.
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c165b690-d64e-4c10-9ec6-dad501772e6e/14-stop-take-button_ue5.png)
 
 The video below shows this process in action.
+
+[Video: 1\_aa9uv1b4](https://dev.epicgames.com/community/api/cms/videos/1_aa9uv1b4/embed.html)
 
 ### Filtering
 
@@ -163,7 +179,9 @@ Once a session is done, it is possible to export all events and providers to a J
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3d08bbee-356d-4e76-b2e2-27fd66a38a27/27-folder-icon_ue5.png)
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b080a1e2-aab8-40ba-bb5a-1cc85a16b931/28-open-saved-sessions_ue5.png)
 
-Once a file has been opened, you can use the same filters to isolate specific events.
+> [!NOTE]
+>
+> Once a file has been opened, you can use the same filters to isolate specific events.
 
 ## Stage Monitor Event Types
 
@@ -220,7 +238,9 @@ Follow these steps to add custom Stage Monitor event types.
                 IStageDataProvider::SendMessage<FMyStageEvent>(EStageMessageFlags::Reliable, DataToSend);
    ```
 
-Since UE sends messages using UDP, a message could be lost or dropped and never received. Using the flag `EStageMessageFlags::Reliable` ensures that the Stage Monitor will receive the message.
+> [!NOTE]
+>
+> Since UE sends messages using UDP, a message could be lost or dropped and never received. Using the flag `EStageMessageFlags::Reliable` ensures that the Stage Monitor will receive the message.
 
 If you are sending a periodic message, you can use `EStageMessageFlags::None` instead of the Reliable flag.
 

@@ -4,28 +4,11 @@
 
 > Application Version: 5.8
 
+Settings for configuring general editor behavior for controls, viewports, source control, and much more.
+
 ![Editor Preferences Dialog](https://dev.epicgames.com/community/api/documentation/image/e506c769-81de-40cd-b406-bd73e6308582)
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 2919,
-  "excerpt_assignment_id": 3787,
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The <strong>Editor Preferences</strong> window is used to modify settings that control the behavior of Unreal Editor with respect to controls, viewports, source control, auto-saving, and more.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "lY8B",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+The **Editor Preferences** window is used to modify settings that control the behavior of Unreal Editor with respect to controls, viewports, source control, auto-saving, and more.
 
 To open the **Editor Preferences** window, click **Edit > Editor Preferences**.
 
@@ -50,24 +33,13 @@ To open the **Editor Preferences** window, click **Edit > Editor Preferences**.
 | --- | --- |
 | **Highlight Objects Under Mouse Cursor** | If enabled, objects will be highlighted using a transparent overlay in viewports while hovering over them with the mouse cursor. |
 
-```json
-{
-  "type": "external_video",
-  "url": "https://www.youtube-nocookie.com/embed/yvwZUtmW12I?feature=oembed",
-  "original_url": "https://www.youtube.com/watch?v=yvwZUtmW12I",
-  "caption": "selection hover",
-  "autoplay": false,
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+[Video: selection hover](https://www.youtube.com/watch?v=yvwZUtmW12I)
 
 ### Editor Look and Feel
 
 | Option | Description |
 | --- | --- |
-| **Use Small Tool Bar Icons** | If enabled, toolbar icons across the whole editor will be smaller and without labels. [See below for details.](https://dev.epicgames.com/documentation/unreal-engine/unreal-editor-preferences?application_version=5.8) |
+| **Use Small Tool Bar Icons** | If enabled, toolbar icons across the whole editor will be smaller and without labels. [See below for details.](unreal-editor-preferences.md) |
 
 #### Small Tool Bar Icons
 
@@ -144,24 +116,8 @@ If you are concerned about privacy and want to opt out of usage data collection,
 2. Click **Usage Data**. In the right pane, under **Options**, the default setting is **Send Usage Data**. ![Usage Data Default Setting](https://dev.epicgames.com/community/api/documentation/image/7d752e13-3fa7-4fdf-a68e-9f9abff46ad2)
 3. If you do not want usage data sent to Epic, click **Don't Send**. ![Usage Data Opt-Out Setting](https://dev.epicgames.com/community/api/documentation/image/a9779bf6-d1ef-4c2a-be21-08c1679b2733)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To learn more about Epic's general privacy practices, see Epic's <a href=\"https://www.epicgames.com/site/en-US/privacypolicy\">Privacy Policy</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> To learn more about Epic's general privacy practices, see Epic's [Privacy Policy](https://www.epicgames.com/site/en-US/privacypolicy).
 
 ### Auto Save
 

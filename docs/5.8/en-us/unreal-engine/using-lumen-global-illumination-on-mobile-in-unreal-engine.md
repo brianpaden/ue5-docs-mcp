@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Compatibility information and instructions for using Lumen on Mobile devices.
+
 Experimental support for [Lumen](building-virtual-worlds/lighting-and-shadows/global-illumination/lumen) is available for Unreal Engine 5.4 and newer on high-end Android mobile devices. This page provides:
 
 - Compatibility information for Lumen on mobile devices and renderers.
@@ -30,7 +32,7 @@ Lumen currently does not work on iOS/tvOS/iPadOS devices.
 
 To enable Lumen on mobile devices, follow these steps:
 
-1. Enable the desktop renderer and SM5 support for mobile. See the Desktop Renderer section in [Feature Levels and Rendering Modes](https://dev.epicgames.com/documentation/unreal-engine/mobile-feature-levels-and-rendering-modes-in-unreal-engine?application_version=5.8) for detailed instructions.
+1. Enable the desktop renderer and SM5 support for mobile. See the Desktop Renderer section in [Feature Levels and Rendering Modes](mobile-feature-levels-and-rendering-modes-in-unreal-engine.md) for detailed instructions.
 2. Enable Lumen as you would in a desktop application. See [Lumen Global Illumination](building-virtual-worlds\lighting-and-shadows\global-illumination\lumen) for detailed instructions.
 
 This enables the `Android_Vulkan_SM5` device profiles, which automatically apply to the device types listed in the Compatibility section above. If your device falls under one of these profiles, you do not need to follow any additional steps after you enable Lumen. If you need to add support to a device or device family that doesn't normally have it enabled, see the sections below.
@@ -43,20 +45,10 @@ The following example is the `MatchProfile` line that applies the `Android_Adren
 
 Engine/Config/BaseDeviceProfiles.ini
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "; Enable SM5 on Adreno 7xx when SM5 is enabled\n\n+MatchProfile=(Profile=&quot;Android_Adreno_Vulkan_SM5&quot;,Match=((SourceType=SRC_GpuFamily,CompareType=CMP_Regex,MatchString=&quot;Adreno \\\\(TM\\\\) 7[0-9][0-9]&quot;),(SourceType=SRC_AndroidVersion, CompareType=CMP_Regex,MatchString=&quot;([0-9]+).*&quot;),(SourceType=SRC_PreviousRegexMatch,CompareType=CMP_GreaterEqual,MatchString=&quot;10&quot;),(SourceType=SRC_SM5Available,CompareType=CMP_Equal,MatchString=&quot;true&quot;)))",
-  "lines_of_code": 3,
-  "id": 185496,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODU0OTYsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNzo1NyswMDowMCJ9--dc93f6d709d2e0b4725a0efdadbd18307fd629b8b496c1b83de675dbab8bd25b",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+; Enable SM5 on Adreno 7xx when SM5 is enabled
+
++MatchProfile=(Profile="Android_Adreno_Vulkan_SM5",Match=((SourceType=SRC_GpuFamily,CompareType=CMP_Regex,MatchString="Adreno \\(TM\\) 7[0-9][0-9]"),(SourceType=SRC_AndroidVersion, CompareType=CMP_Regex,MatchString="([0-9]+).*"),(SourceType=SRC_PreviousRegexMatch,CompareType=CMP_GreaterEqual,MatchString="10"),(SourceType=SRC_SM5Available,CompareType=CMP_Equal,MatchString="true")))
 ```
 
 See [Customizing Android Device Profiles](sharing-and-releasing-projects\android\packaging-and-publishing\CustomizingDeviceProfiles) for more information on matching device profiles.
@@ -71,21 +63,20 @@ The following is the `Android_Vulkan_SM5` device profile:
 
 Engine/Config/BaseDeviceProfiles.ini
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "[Android_Vulkan_SM5 DeviceProfile]\n\tDeviceType=Android\n\tBaseProfileName=Android\n\t+CVars=sg.ViewDistanceQuality=2\n\t+CVars=sg.AntiAliasingQuality=1\n\t+CVars=sg.ShadowQuality=2\n\t+CVars=sg.GlobalIlluminationQuality=2\n\t+CVars=sg.ReflectionQuality=2\n\t+CVars=sg.PostProcessQuality=2\n\t+CVars=sg.TextureQuality=2\n",
-  "lines_of_code": 37,
-  "id": 185497,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODU0OTcsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNzo1NyswMDowMCJ9--ca7db83576420e808b16ebc8bf2d1e04695d00776bdd9be9f0e836a40ea36e20",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+[Android_Vulkan_SM5 DeviceProfile]
+	DeviceType=Android
+	BaseProfileName=Android
+	+CVars=sg.ViewDistanceQuality=2
+	+CVars=sg.AntiAliasingQuality=1
+	+CVars=sg.ShadowQuality=2
+	+CVars=sg.GlobalIlluminationQuality=2
+	+CVars=sg.ReflectionQuality=2
+	+CVars=sg.PostProcessQuality=2
+	+CVars=sg.TextureQuality=2
 ```
+
+<!-- truncated: 10 of 37 lines --> — see [source](using-lumen-global-illumination-on-mobile-in-unreal-engine.md)
 
 The most important parameters from this profile are as follows:
 

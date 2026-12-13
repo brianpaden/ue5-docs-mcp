@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn how to run automation tests.
+
 ## Running Tests from Editor Interface
 
 1. Open your project.
@@ -23,11 +25,13 @@ Before connecting, the additional instances must be running. You can do this by 
 
 Once running, you can select the instance from the Session Frontend in the left panel under **My Sessions**. The test list will update with compatible tests for the instance.
 
-You can set a test to be Client-only and make it unavailable on Editor instances.
+> [!TIP]
+>
+> You can set a test to be Client-only and make it unavailable on Editor instances.
 
 ## Running Tests from Unreal Frontend
 
-You can launch Client tests as a standalone application from the [Unreal Frontend (UFE)](https://dev.epicgames.com/documentation/unreal-engine/using-the-unreal-frontend-tool?application_version=5.8). This is useful if you want to build, package, and deploy on a remote console without the Editor.
+You can launch Client tests as a standalone application from the [Unreal Frontend (UFE)](using-the-unreal-frontend-tool.md). This is useful if you want to build, package, and deploy on a remote console without the Editor.
 
 The interface in the **Automation** tab is the same as the Editor.
 
@@ -37,6 +41,6 @@ You can run automated tests from the command line by using arguments with the Ed
 
 * `-ExecCmds="Automation RunTest Test1+Test2;Quit"` - Runs `Test1` and `Test2` and then closes the executable.
 * `-ExecCmds="Automation RunTest MySet.MySubSet;Quit"` - Runs all tests under `MySet.MySubSet` section.
-* `-ExecCmds="Automation RunTest Group:MyGroup;Quit"` - Run all tests filtered in the group `MyGroup`. See [Configure Automation Tests](https://dev.epicgames.com/documentation/unreal-engine/configure-automation-tests-in-unreal-engine?application_version=5.8) for more information on test groups.
-* `-ReportExportPath="<output path>"` - Stores results in a JSON format with related HTML files. See [Setting Up an Automation Test Report Server](https://dev.epicgames.com/documentation/unreal-engine/setting-up-an-automation-test-report-server?application_version=5.8) for more information on HTML reports.
+* `-ExecCmds="Automation RunTest Group:MyGroup;Quit"` - Run all tests filtered in the group `MyGroup`. See [Configure Automation Tests](configure-automation-tests-in-unreal-engine.md) for more information on test groups.
+* `-ReportExportPath="<output path>"` - Stores results in a JSON format with related HTML files. See [Setting Up an Automation Test Report Server](setting-up-an-automation-test-report-server.md) for more information on HTML reports.
 * `-ResumeRunTest` - When used with `-ReportExportPath`, reads the JSON file and resumes the test from the first test marked as not-run. In-progress tests will be marked as a failure. This is useful to resume testing on critical failure.

@@ -1,6 +1,6 @@
 # MergeUVIslands
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/MergeUVIslands
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/mergeuvislands
 
 > Application Version: 5.8
 

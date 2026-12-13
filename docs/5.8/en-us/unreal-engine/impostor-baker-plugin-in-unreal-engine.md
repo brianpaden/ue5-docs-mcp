@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A tool to bake out simplified representations of complex geometry for use in far-distance rendering as level of detail meshes.
+
 The Impostor Baker plugin provides a way to bake out simplified representations of complex geometry for use in far-distance rendering as level of detail (LOD) meshes. There are three main types of impostors that you can generate using the Imposter Baker:
 
 - **Full Sphere Impostor** to capture and render views for all angles around the object.
@@ -18,24 +20,8 @@ Imposters provide a smoother and more realistic simulation of 3D geometry by alw
 
 *Left: Impostor; Right: Billboards.*
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "In Fortnite Battle Royale (FNBR), we use Upper Hemisphere Imposters for all of our trees when <a href=\"designing-visuals-rendering-and-graphics\\rendering-optimization\\nanite\">Nanite</a> is disabled.This provides better quality for our trees spread over the island that are viewed from far away.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> In Fortnite Battle Royale (FNBR), we use Upper Hemisphere Imposters for all of our trees when [Nanite](designing-visuals-rendering-and-graphics\rendering-optimization\nanite) is disabled.This provides better quality for our trees spread over the island that are viewed from far away.
 
 ## Comparing Imposters to Billboards
 
@@ -43,24 +29,8 @@ The difference between an Imposters and Billboards is that Imposters use a sprit
 
 Impostors are generally much faster to render than billboards because they contain fewer vertices, even though the pixel shader is more expensive for imposters due to blending the three nearest frames — impostor rendering for mobile falls back to a single frame sample. Billboards still have worse overdraws for their masked materials. The main advantage for using billboards is you can get more resolution in the texture because only nine views are captured (in a 3x3 grid).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For distance foliages, we use a value of 12 for the imposter's XY frame distribution. We do this for most assets in Fortnite Battle Royale. This results in 12 frames by 12 frames for a total of 144 frames used.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> For distance foliages, we use a value of 12 for the imposter's XY frame distribution. We do this for most assets in Fortnite Battle Royale. This results in 12 frames by 12 frames for a total of 144 frames used.
 
 ### Enabling the Imposter Baker Plugin
 
@@ -111,44 +81,18 @@ You can change your current **Settings Preset** using the buttons above it, as f
 - **Apply to DataAsset:** Applies the current Impostor Editor settings to the DataAsset.
 - **New DataAsset:** Creates a new DataAsset in the path specified under **Asset Saving**.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can specify which DataAsset to use by default when launching the Impostor Editor or Preset Renderer in your project's <code>DefaultEditor.ini</code> (located at <code>\\(Your Project Root)\\config\\DefaultEditor.ini</code>). Include the following information in the <code>.ini</code> file:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "code_snippet",
-      "description": "",
-      "snippet_type": "cpp_programming",
-      "title": "",
-      "code_preview": "[/ImpostorBaker/BP/EUW_Impostor_Editor.EUW_Impostor_Editor_C]\nDefaultSettingsAssetPath=/Game/ImpostorPresets\n\n[/ImpostorBaker/BP/EUW_Generate_Impostor_using_Preset.EUW_Generate_Impostor_using_Preset_C]\nDefaultSettingsAssetPath=/Game/ImpostorPresets",
-      "lines_of_code": 5,
-      "id": 38713,
-      "url_signature": "eyJzbmlwcGV0X2lkIjozODcxMywidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAxOjMxOjIzKzAwOjAwIn0=--41b49a8d189ed6265b08ce375c82578c6d2c491ad583343af9b296501dc04d8e",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Then change the <strong>DefaultSettingsAssetPath</strong> to point to a data asset you have created in your project (or the default installed with the plugin).",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> You can specify which DataAsset to use by default when launching the Impostor Editor or Preset Renderer in your project's `DefaultEditor.ini` (located at `\(Your Project Root)\config\DefaultEditor.ini`). Include the following information in the `.ini` file:
+>
+> ```cpp
+> [/ImpostorBaker/BP/EUW_Impostor_Editor.EUW_Impostor_Editor_C]
+> DefaultSettingsAssetPath=/Game/ImpostorPresets
+>
+> [/ImpostorBaker/BP/EUW_Generate_Impostor_using_Preset.EUW_Generate_Impostor_using_Preset_C]
+> DefaultSettingsAssetPath=/Game/ImpostorPresets
+> ```
+>
+> Then change the **DefaultSettingsAssetPath** to point to a data asset you have created in your project (or the default installed with the plugin).
 
 ### Bake Settings
 
@@ -163,7 +107,7 @@ The **Bake settings** section contains the main settings that affect impostor ge
 | **Color Maps to Render** | Determines which full color maps the impostor baker will render for your impostor. The majority of impostors only require BaseColor and Normal. The full list of color map output options is as follows: BaseColor Normal Emissive Subsurface Tangent CustomLighting Lit ![Image](https://dev.epicgames.com/community/api/documentation/image/7ad6899c-834c-4595-a9f8-38884190d31d) |
 | **Channel Packed Masks** | Provides for rendering of custom Scalar maps and packing the results together into different color channels in a single texture. The options are: Specular Roughness Metallic Opacity Opacity Mask Depth, Anisotropy Clear Coat Clear Coat Roughness None (leaves channel blank) If None is specified for the Alpha channel, the resulting texture will have no alpha and use DXT1 compression instead of DXT5. ![Image](https://dev.epicgames.com/community/api/documentation/image/9b1abaa1-a9c6-424f-80fd-1d2d496a84cd) |
 | **Impostor Type** | Determines the type of impostor to render. The options are: **Full Sphere Impostor:** Capture and render views for all angles around the object. **Upper Hemisphere Impostor:** Only capture and render views from above the terrain. **Traditional Billboards:** Uses the older technique of capturing images around fixed horizontal angles and a single image from above to represent the top view. |
-| **Resolution** | The texture resolution to use for the resulting textures. |
+| **Resolution** | The texture resolution to use for the resulting textures. > [!NOTE] > Epic Games uses a resolution of 2048 for its projects, such as Fortnite Battle Royal. |
 
 ### Material Settings
 
@@ -173,7 +117,7 @@ The **Material settings** section contains the settings for which material your 
 
 | Material Settings | Description |
 | --- | --- |
-| **Hemisphere Material** | Determines which parent material to use for your impostor. It is usually unnecessary for you to change this. The setting shows the correct default for each type based on the selected impostor type in the [Bake](https://dev.epicgames.com/documentation/unreal-engine/impostor-baker-plugin-in-unreal-engine?application_version=5.8) settings. |
+| **Hemisphere Material** | Determines which parent material to use for your impostor. It is usually unnecessary for you to change this. The setting shows the correct default for each type based on the selected impostor type in the [Bake](impostor-baker-plugin-in-unreal-engine.md) settings. |
 | **Sharing Model Override** | Provides a way for you to change the current sharing model to any available shading model. |
 | **Parallax Mode** | Toggles between three modes: No Parallax Single Sample Parallax: This is similar to Bump Offset, whereby this provides some illusion of depth in the material without adding additional triangles. Iterative Parallax: The most expensive option, but useful while tweaking settings to rule out other differences, as a control. |
 | **Constant Specular** | Sets the value to use for specular when there is no Specular map being rendered in the Channel Packed masks array. This option is hidden when a Specular map is rendered. |
@@ -186,7 +130,7 @@ The **Material settings** section contains the settings for which material your 
 
 ### Billboard Settings
 
-The **Billboard Settings** are only shown when the **Impostor Type** (located under the [Bake settings](https://dev.epicgames.com/documentation/unreal-engine/impostor-baker-plugin-in-unreal-engine?application_version=5.8))is set to **Traditional Billboards**. Imposter Type provides some settings to specifically adjust billboards.
+The **Billboard Settings** are only shown when the **Impostor Type** (located under the [Bake settings](impostor-baker-plugin-in-unreal-engine.md))is set to **Traditional Billboards**. Imposter Type provides some settings to specifically adjust billboards.
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/3e9e2985-6998-4698-b1ed-c78f5d02e103)
 
@@ -197,24 +141,8 @@ The **Billboard Settings** are only shown when the **Impostor Type** (located un
 | **Reference Plane Sides** | This setting functions similarly to Reference Plane Top, but instead shifts the side planes along their normal. Usually there is no reason to adjust this setting, unless you are capturing a very dense object that occupies most of the bounds everywhere, and you have enabled parallax options. |
 | **Use Sprite Vertex Shader** | This setting should only be enabled when enabling Parallax options. It causes the UVs to offset beyond the geometry’s bounds, which will show clipping. The example below demonstrates an extreme case where you can see clipping around the bottom of the mesh. Use this setting sparingly because its effects worsens masked overdraw. ![Demonstrating the effects of the Sprite Vertex Shader setting.](https://dev.epicgames.com/community/api/documentation/image/19c0ee3f-a2be-4651-8615-21cd586f8164) |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "There are additional billboard material instance values which control additional settings that are not exposed to the Blueprint, but these settings can still be adjusted in more advanced cases. The main categories are <strong>Dithering</strong> settings which define how much to dither the transition and <strong>Vertex Shader</strong> settings which define the threshold to remove cards as they begin to face away from the camera.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> There are additional billboard material instance values which control additional settings that are not exposed to the Blueprint, but these settings can still be adjusted in more advanced cases. The main categories are **Dithering** settings which define how much to dither the transition and **Vertex Shader** settings which define the threshold to remove cards as they begin to face away from the camera.
 
 ### Asset Saving Settings
 
@@ -226,7 +154,7 @@ The **Asset Saving settings** define where assets get saved to.
 | --- | --- |
 | **New Asset Path** | The folder location for textures and materials. By default, the path is relative to the static mesh. When the path is relative, you can begin the path with `../` to move up a folder level (or use `../../` to move up two folder levels, and so on). |
 | **New Asset Texture Prefix** | This is the prefix prepended to the name of new Texture assets. |
-| **New Asset MIC Prefix** | This is the prefix prepended to the name of the new [Material Instance Constant](https://dev.epicgames.com/documentation/unreal-engine/instanced-materials-in-unreal-engine?application_version=5.8) assets. |
+| **New Asset MIC Prefix** | This is the prefix prepended to the name of the new [Material Instance Constant](instanced-materials-in-unreal-engine.md) assets. |
 | **Use Relative Path** | Sets the path relative to the source mesh. When this is false, the path should begin with `/Game/` to place assets in the project content folder, or the name of a plugin (for example, ` /ImpostorBaker/` would place assets in the folder for this plugin). The engine warns you if you try to use an invalid path. |
 
 The name of the static mesh asset will always be appended to the specified prefix, followed by the name of each map. For example, if you have a static mesh named `S_Tree_01`, the resulting BaseColor would be `T_Impostor_S_Tree_01_BaseColor` based on the values shown in the image above.
@@ -239,7 +167,7 @@ The **Advanced** settings contain values that you do not often need to edit.
 
 | Advanced Settings | Description |
 | --- | --- |
-| **Capture Using GBuffer** | When enabled, the GBuffer will be used to capture the impostor data. This works for all opaque and masked materials but does not work with translucency. If the source mesh contains any translucent materials, the Impostor Editor will warn you with red text in the viewport. |
+| **Capture Using GBuffer** | When enabled, the GBuffer will be used to capture the impostor data. This works for all opaque and masked materials but does not work with translucency. If the source mesh contains any translucent materials, the Impostor Editor will warn you with red text in the viewport. > [!NOTE] > Previous versions of this plugin required you to place the material function "Impostor Capture Switch" into each material first. This is no longer required but may still be desirable in some cases. An example use case would be how we use this in Fortnite Battle Royale to modify a material to remove certain world-based coloration effects so that the imposter material can be dynamically colored after generation. |
 | **Orthographic** | When true, the capturing is done using orthographic rendering. This setting should almost never be changed. Perspective rendering is almost never needed, because the material with parallax recreates accurate perspective later. However, there are certain material effects such as fresnel that cannot be captured properly using orthographic rendering, so this setting can be disabled for those cases. |
 | **Camera Distance** | **Only used when Orthographic is disabled.** Sets the distance of the capture. |
 | **Scene Capture Resolution** | The resolution to capture each sub-frame at. The value of this setting automatically rounds to the nearest power of 2 because certain parts of the process require a mip-map chain of the scene capture textures (specifically, generating the sprite geometry cutouts at the end). Set this value to at least twice the resolution of each subframe in the final texture, so the result is super-sampled. For example, if the final texture is 4096 with 16 XY frames, each sub-frame will be 256x256. The default Scene Capture Resolution of 512 means the sub-frames will be rendered at 200% screen percentage, which will produce better anti-aliased results. |
@@ -309,38 +237,12 @@ For capturing translucency or for special cases where you need to disable certai
 
 If you disable **Capture using GBuffer** but do not include the **ImposterCaptureSwitch** material function, the captured imposter will render incorrectly with many artifacts. This is because the material will interpret base color and lighting as depth, which will then apply parallax to the output and produce many rendering errors.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For context about the severity of this problem, consider that the direct quote from the dev reads as follows:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "<em>\"If you uncheck Capture using GBuffer but do NOT include the above function in the materials, the captured impostor will basically look like a steaming ball of artifacty sadness, because the material will interpret base color and lighting as depth and will proceed to parallax it into a pixel-soup of busted oblivion.</em>",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "<em>Sad Impostor has a bad case of impostor syndrome today; its settings are not even valid.\"</em>",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For context about the severity of this problem, consider that the direct quote from the dev reads as follows:
+>
+> *"If you uncheck Capture using GBuffer but do NOT include the above function in the materials, the captured impostor will basically look like a steaming ball of artifacty sadness, because the material will interpret base color and lighting as depth and will proceed to parallax it into a pixel-soup of busted oblivion.*
+>
+> *Sad Impostor has a bad case of impostor syndrome today; its settings are not even valid."*
 
 ## Generating Multiple Impostors Using the Presets
 

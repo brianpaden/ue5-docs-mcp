@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A reference for Horde deployment settings.
+
 ## Server Settings
 
 ### Server.json
@@ -12,7 +14,7 @@ All Horde-specific settings are stored in a root object called `Horde`. Other .N
 
 | Name | Description |
 | --- | --- |
-| `runModes` | [RunMode](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#runmode-enum)`[]` Modes that the server should run in. Runmodes can be used in a multi-server deployment to limit the operations that a particular instance will try to perform. |
+| `runModes` | [RunMode](horde-settings-for-unreal-engine.md#runmode-enum)`[]` Modes that the server should run in. Runmodes can be used in a multi-server deployment to limit the operations that a particular instance will try to perform. |
 | `dataDir` | `string` Override the data directory used by Horde. Defaults to C:\ProgramData\HordeServer on Windows, {AppDir}/Data on other platforms. |
 | `installed` | `boolean` Whether the server is running in 'installed' mode. In this mode, on Windows, the default data directory will use the common application data folder (C:\ProgramData\Epic\Horde), and configuration data will be read from here and the registry. This setting is overridden to false for local builds from appsettings.Local.json. |
 | `httpPort` | `integer` Main port for serving HTTP. |
@@ -28,7 +30,7 @@ All Horde-specific settings are stored in a root object called `Horde`. Other .N
 | `databaseReadOnlyMode` | `boolean` |
 | `shutdownMemoryThreshold` | `integer` Shutdown the current server process if memory usage reaches this threshold (specified in MB) Usually set to 80-90% of available memory to avoid CLR heap using all of it. If a memory leak was to occur, it's usually better to restart the process rather than to let the GC work harder and harder trying to recoup memory. Should only be used when multiple server processes are running behind a load balancer and one can be safely restarted automatically by the underlying process handler (Docker, Kubernetes, AWS ECS, Supervisor etc). The shutdown behaves similar to receiving a SIGTERM and will wait for outstanding requests to finish. |
 | `serverPrivateCert` | `string` Optional PFX certificate to use for encrypting agent SSL traffic. This can be a self-signed certificate, as long as it's trusted by agents. |
-| `authMethod` | [AuthMethod](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#authmethod-enum) Type of authentication (e.g anonymous, OIDC, built-in Horde accounts) If "Horde" auth mode is used, be sure to configure "ServerUrl" as well. |
+| `authMethod` | [AuthMethod](horde-settings-for-unreal-engine.md#authmethod-enum) Type of authentication (e.g anonymous, OIDC, built-in Horde accounts) If "Horde" auth mode is used, be sure to configure "ServerUrl" as well. |
 | `oidcProfileName` | `string` Optional profile name to report through the /api/v1/server/auth endpoint. Allows sharing auth tokens between providers configured through the same profile name in OidcToken.exe config files. |
 | `oidcAuthority` | `string` OpenID Connect (OIDC) authority URL (required when OIDC is enabled) |
 | `oidcAudience` | `string` Audience for validating externally issued tokens (required when OIDC is enabled) |
@@ -70,9 +72,9 @@ All Horde-specific settings are stored in a root object called `Horde`. Other .N
 | `configPath` | `string` Path to the root config file. Relative to the server.json file by default. |
 | `forceConfigUpdateOnStartup` | `boolean` Forces configuration data to be read and updated as part of appplication startup, rather than on a schedule. Useful when running locally. |
 | `openBrowser` | `boolean` Whether to open a browser on startup |
-| `featureFlags` | [FeatureFlagSettings](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#featureflagsettings) Experimental features to enable on the server. |
-| `openTelemetry` | [OpenTelemetrySettings](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#opentelemetrysettings) Options for OpenTelemetry |
-| `plugins` | [ServerPluginsConfig](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#serverpluginsconfig) Configuration for plugins |
+| `featureFlags` | [FeatureFlagSettings](horde-settings-for-unreal-engine.md#featureflagsettings) Experimental features to enable on the server. |
+| `openTelemetry` | [OpenTelemetrySettings](horde-settings-for-unreal-engine.md#opentelemetrysettings) Options for OpenTelemetry |
+| `plugins` | [ServerPluginsConfig](horde-settings-for-unreal-engine.md#serverpluginsconfig) Configuration for plugins |
 
 #### RunMode (Enum)
 
@@ -113,7 +115,7 @@ OpenTelemetry configuration for collection and sending of traces and metrics.
 | `enableDatadogCompatibility` | `boolean` Whether to enrich and format telemetry to fit presentation in Datadog |
 | `attributes` | `string` `->` `string` Extra attributes to set |
 | `enableConsoleExporter` | `boolean` Whether to enable the console exporter (for debugging purposes) |
-| `protocolExporters` | `string` `->` [OpenTelemetryProtocolExporterSettings](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#opentelemetryprotocolexportersettings) Protocol exporters (key is a unique and arbitrary name) |
+| `protocolExporters` | `string` `->` [OpenTelemetryProtocolExporterSettings](horde-settings-for-unreal-engine.md#opentelemetryprotocolexportersettings) Protocol exporters (key is a unique and arbitrary name) |
 
 #### OpenTelemetryProtocolExporterSettings
 
@@ -128,14 +130,14 @@ Configuration for an OpenTelemetry exporter
 
 | Name | Description |
 | --- | --- |
-| `compute` | [ComputeServerConfig](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#computeserverconfig) Configuration for the compute plugin |
-| `secrets` | [PluginServerConfig](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#pluginserverconfig) Configuration for the secrets plugin |
-| `analytics` | [AnalyticsServerConfig](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#analyticsserverconfig) Configuration for the analytics plugin |
-| `build` | [BuildServerConfig](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#buildserverconfig) Configuration for the build plugin |
-| `storage` | [StorageServerConfig](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#storageserverconfig) Configuration for the storage plugin |
-| `symbols` | [PluginServerConfig](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#pluginserverconfig) Configuration for the symbols plugin |
-| `tools` | [ToolsServerConfig](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#toolsserverconfig) Configuration for the tools plugin |
-| `ddc` | [PluginServerConfig](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#pluginserverconfig) Configuration for the ddc plugin |
+| `compute` | [ComputeServerConfig](horde-settings-for-unreal-engine.md#computeserverconfig) Configuration for the compute plugin |
+| `secrets` | [PluginServerConfig](horde-settings-for-unreal-engine.md#pluginserverconfig) Configuration for the secrets plugin |
+| `analytics` | [AnalyticsServerConfig](horde-settings-for-unreal-engine.md#analyticsserverconfig) Configuration for the analytics plugin |
+| `build` | [BuildServerConfig](horde-settings-for-unreal-engine.md#buildserverconfig) Configuration for the build plugin |
+| `storage` | [StorageServerConfig](horde-settings-for-unreal-engine.md#storageserverconfig) Configuration for the storage plugin |
+| `symbols` | [PluginServerConfig](horde-settings-for-unreal-engine.md#pluginserverconfig) Configuration for the symbols plugin |
+| `tools` | [ToolsServerConfig](horde-settings-for-unreal-engine.md#toolsserverconfig) Configuration for the tools plugin |
+| `ddc` | [PluginServerConfig](horde-settings-for-unreal-engine.md#pluginserverconfig) Configuration for the ddc plugin |
 
 #### ComputeServerConfig
 
@@ -147,10 +149,10 @@ Static configuration for the compute plugin
 | `withAws` | `boolean` Whether to enable Amazon Web Services (AWS) specific features |
 | `awsRegions` | `string[]` List of AWS regions for Horde to be aware of (e.g. us-east-1 or eu-central-1) Right now, this is only used for replicating CloudWatch metrics to multiple regions |
 | `awsAutoScalingQueueUrls` | `string[]` AWS SQS queue URLs where lifecycle events from EC2 auto-scaling are received |
-| `fleetManagerV2` | [FleetManagerType](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#fleetmanagertype-enum) Default fleet manager to use (when not specified by pool) |
+| `fleetManagerV2` | [FleetManagerType](horde-settings-for-unreal-engine.md#fleetmanagertype-enum) Default fleet manager to use (when not specified by pool) |
 | `fleetManagerV2Config` | `object` Config for the fleet manager (serialized JSON) |
 | `autoEnrollAgents` | `boolean` Whether to automatically enroll agents in the farm |
-| `defaultAgentPoolSizeStrategy` | [PoolSizeStrategy](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#poolsizestrategy-enum) Default agent pool sizing strategy for pools that doesn't have one explicitly configured |
+| `defaultAgentPoolSizeStrategy` | [PoolSizeStrategy](horde-settings-for-unreal-engine.md#poolsizestrategy-enum) Default agent pool sizing strategy for pools that doesn't have one explicitly configured |
 | `agentPoolScaleOutCooldownSeconds` | `integer` Scale-out cooldown for auto-scaling agent pools (in seconds). Can be overridden by per-pool settings. |
 | `agentPoolScaleInCooldownSeconds` | `integer` Scale-in cooldown for auto-scaling agent pools (in seconds). Can be overridden by per-pool settings. |
 | `computeTunnelPort` | `integer` Port to listen on for tunneling compute sockets to agents |
@@ -196,7 +198,7 @@ Server configuration for the analytics system
 
 | Name | Description |
 | --- | --- |
-| `sinks` | [TelemetrySinkConfig](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#telemetrysinkconfig) Settings for the various telemetry sinks |
+| `sinks` | [TelemetrySinkConfig](horde-settings-for-unreal-engine.md#telemetrysinkconfig) Settings for the various telemetry sinks |
 | `enabled` | `boolean` Whether the plugin should be enabled or not |
 
 #### TelemetrySinkConfig
@@ -205,8 +207,8 @@ Telemetry sinks
 
 | Name | Description |
 | --- | --- |
-| `epic` | [EpicTelemetryConfig](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#epictelemetryconfig) Settings for the Epic telemetry sink |
-| `mongo` | [MongoTelemetryConfig](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#mongotelemetryconfig) Settings for the MongoDB telemetry sink |
+| `epic` | [EpicTelemetryConfig](horde-settings-for-unreal-engine.md#epictelemetryconfig) Settings for the Epic telemetry sink |
+| `mongo` | [MongoTelemetryConfig](horde-settings-for-unreal-engine.md#mongotelemetryconfig) Settings for the MongoDB telemetry sink |
 
 #### EpicTelemetryConfig
 
@@ -233,7 +235,7 @@ Static configuration for the build plugin
 
 | Name | Description |
 | --- | --- |
-| `perforce` | [PerforceConnectionSettings](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#perforceconnectionsettings)`[]` Perforce connections for use by the Horde server (not agents) |
+| `perforce` | [PerforceConnectionSettings](horde-settings-for-unreal-engine.md#perforceconnectionsettings)`[]` Perforce connections for use by the Horde server (not agents) |
 | `useLocalPerforceEnv` | `boolean` Whether to use the local Perforce environment |
 | `perforceConnectionPoolSize` | `integer` Number of pooled perforce connections to keep |
 | `enableConformTasks` | `boolean` Whether to enable the conform task source. |
@@ -259,7 +261,7 @@ Static configuration for the build plugin
 | `blockCacheDir` | `string` Directory to store the fine-grained block cache. This caches individual exports embedded in bundles. |
 | `blockCacheSize` | `string` Maximum size of the block cache. Accepts standard binary suffixes. Currently only allocates in multiples of 1024mb. |
 | `blockCacheSizeBytes` | `integer` Accessor for the block cache size in bytes |
-| `commits` | [CommitSettings](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#commitsettings) Options for the commit service |
+| `commits` | [CommitSettings](horde-settings-for-unreal-engine.md#commitsettings) Options for the commit service |
 | `enabled` | `boolean` Whether the plugin should be enabled or not |
 
 #### PerforceConnectionSettings
@@ -270,7 +272,7 @@ Perforce connection information for use by the Horde server (for reading config 
 | --- | --- |
 | `id` | `string` Identifier for this server |
 | `serverAndPort` | `string` Server and port |
-| `credentials` | [PerforceCredentials](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#perforcecredentials) Credentials for the server |
+| `credentials` | [PerforceCredentials](horde-settings-for-unreal-engine.md#perforcecredentials) Credentials for the server |
 
 #### PerforceCredentials
 
@@ -290,8 +292,8 @@ Options for the commit service
 | --- | --- |
 | `replicateMetadata` | `boolean` Whether to mirror commit metadata to the database |
 | `replicateContent` | `boolean` Whether to mirror commit data to storage |
-| `bundle` | [BundleOptions](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#bundleoptions) Options for how objects are packed together |
-| `chunking` | [ChunkingOptions](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#chunkingoptions) Options for how objects are sliced |
+| `bundle` | [BundleOptions](horde-settings-for-unreal-engine.md#bundleoptions) Options for how objects are packed together |
+| `chunking` | [ChunkingOptions](horde-settings-for-unreal-engine.md#chunkingoptions) Options for how objects are sliced |
 
 #### BundleOptions
 
@@ -299,9 +301,9 @@ Options for configuring a bundle serializer
 
 | Name | Description |
 | --- | --- |
-| `maxVersion` | [BundleVersion](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#bundleversion-enum) Maximum version number of bundles to write |
+| `maxVersion` | [BundleVersion](horde-settings-for-unreal-engine.md#bundleversion-enum) Maximum version number of bundles to write |
 | `maxBlobSize` | `integer` Maximum payload size fo a blob |
-| `compressionFormat` | [BundleCompressionFormat](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#bundlecompressionformat-enum) Compression format to use |
+| `compressionFormat` | [BundleCompressionFormat](horde-settings-for-unreal-engine.md#bundlecompressionformat-enum) Compression format to use |
 | `minCompressionPacketSize` | `integer` Minimum size of a block to be compressed |
 | `maxWriteQueueLength` | `integer` Maximum amount of data to store in memory. This includes any background writes as well as bundles being built. |
 
@@ -341,8 +343,8 @@ Options for creating file nodes
 
 | Name | Description |
 | --- | --- |
-| `leafOptions` | [LeafChunkedDataNodeOptions](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#leafchunkeddatanodeoptions) Options for creating leaf nodes |
-| `interiorOptions` | [InteriorChunkedDataNodeOptions](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#interiorchunkeddatanodeoptions) Options for creating interior nodes |
+| `leafOptions` | [LeafChunkedDataNodeOptions](horde-settings-for-unreal-engine.md#leafchunkeddatanodeoptions) Options for creating leaf nodes |
+| `interiorOptions` | [InteriorChunkedDataNodeOptions](horde-settings-for-unreal-engine.md#interiorchunkeddatanodeoptions) Options for creating interior nodes |
 
 #### LeafChunkedDataNodeOptions
 
@@ -374,7 +376,7 @@ Static settings for the storage system
 | `bundleCacheDir` | `string` Directory to use for the coarse-grained backend cache. This caches full bundles downloaded from the upstream object store. |
 | `bundleCacheSize` | `string` Maximum size of the storage cache on disk. Accepts standard binary suffixes (kb, mb, gb, tb, etc...) |
 | `bundleCacheSizeBytes` | `integer` Accessor for the bundle cache size in bytes |
-| `backends` | [BackendConfig](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#backendconfig)`[]` Overridden settings for storage backends. Useful for running against a production server with custom backends. |
+| `backends` | [BackendConfig](horde-settings-for-unreal-engine.md#backendconfig)`[]` Overridden settings for storage backends. Useful for running against a production server with custom backends. |
 | `enabled` | `boolean` Whether the plugin should be enabled or not |
 
 #### BackendConfig
@@ -386,11 +388,11 @@ Common settings object for different providers
 | `id` | `string` The storage backend ID |
 | `base` | `string` Base backend to copy default settings from |
 | `secondary` | `string` Specifies another backend to read from if an object is not found in this one. Can be used when migrating data from one backend to another. |
-| `type` | [StorageBackendType](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#storagebackendtype-enum) |
+| `type` | [StorageBackendType](horde-settings-for-unreal-engine.md#storagebackendtype-enum) |
 | `baseDir` | `string` |
 | `awsBucketName` | `string` Name of the bucket to use |
 | `awsBucketPath` | `string` Base path within the bucket |
-| `awsCredentials` | [AwsCredentialsType](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#awscredentialstype-enum) Type of credentials to use |
+| `awsCredentials` | [AwsCredentialsType](horde-settings-for-unreal-engine.md#awscredentialstype-enum) Type of credentials to use |
 | `awsRole` | `string` ARN of a role to assume |
 | `awsProfile` | `string` The AWS profile to read credentials form |
 | `awsRegion` | `string` Region to connect to |
@@ -430,7 +432,7 @@ Server configuration for bundled tools
 
 | Name | Description |
 | --- | --- |
-| `bundledTools` | [BundledToolConfig](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#bundledtoolconfig)`[]` Tools bundled along with the server. Data for each tool can be produced using the 'bundle create' command, and should be stored in the Tools directory. |
+| `bundledTools` | [BundledToolConfig](horde-settings-for-unreal-engine.md#bundledtoolconfig)`[]` Tools bundled along with the server. Data for each tool can be produced using the 'bundle create' command, and should be stored in the Tools directory. |
 | `enabled` | `boolean` Whether the plugin should be enabled or not |
 
 #### BundledToolConfig
@@ -454,7 +456,7 @@ Configuration for a tool bundled alongsize the server
 | `showInToolbox` | `boolean` Whether to show this tool for download in Unreal Toolbox |
 | `metadata` | `string` `->` `string` Metadata for this tool |
 | `namespaceId` | `string` Default namespace for new deployments of this tool |
-| `acl` | [AclConfig](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#aclconfig) Permissions for the tool |
+| `acl` | [AclConfig](horde-settings-for-unreal-engine.md#aclconfig) Permissions for the tool |
 
 #### AclConfig
 
@@ -462,8 +464,8 @@ Parameters to update an ACL
 
 | Name | Description |
 | --- | --- |
-| `entries` | [AclEntryConfig](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#aclentryconfig)`[]` Entries to replace the existing ACL |
-| `profiles` | [AclProfileConfig](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#aclprofileconfig)`[]` Defines profiles which allow grouping sets of actions into named collections |
+| `entries` | [AclEntryConfig](horde-settings-for-unreal-engine.md#aclentryconfig)`[]` Entries to replace the existing ACL |
+| `profiles` | [AclProfileConfig](horde-settings-for-unreal-engine.md#aclprofileconfig)`[]` Defines profiles which allow grouping sets of actions into named collections |
 | `inherit` | `boolean` Whether to inherit permissions from the parent ACL |
 | `exceptions` | `string[]` List of exceptions to the inherited setting |
 
@@ -473,7 +475,7 @@ Individual entry in an ACL
 
 | Name | Description |
 | --- | --- |
-| `claim` | [AclClaimConfig](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#aclclaimconfig) Name of the user or group |
+| `claim` | [AclClaimConfig](horde-settings-for-unreal-engine.md#aclclaimconfig) Name of the user or group |
 | `actions` | `string[]` Array of actions to allow |
 | `profiles` | `string[]` List of profiles to grant |
 
@@ -505,15 +507,15 @@ All Horde-specific settings are stored in a root object called `Horde`. Other .N
 
 | Name | Description |
 | --- | --- |
-| `serverProfiles` | `string` `->` [ServerProfile](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#serverprofile) Known servers to connect to |
+| `serverProfiles` | `string` `->` [ServerProfile](horde-settings-for-unreal-engine.md#serverprofile) Known servers to connect to |
 | `server` | `string` The default server, unless overridden from the command line |
 | `name` | `string` Name of agent to report as when connecting to server. By default, the computer's hostname will be used. |
 | `installed` | `boolean` Whether the server is running in 'installed' mode. In this mode, on Windows, the default data directory will use the common application data folder (C:\ProgramData\Epic\Horde), and configuration data will be read from here and the registry. This setting is overridden to false for local builds from appsettings.Local.json. |
 | `ephemeral` | `boolean` Whether agent should register as being ephemeral. Doing so will not persist any long-lived data on the server and once disconnected it's assumed to have been deleted permanently. Ideal for short-lived agents, such as spot instances on AWS EC2. |
-| `workingDir` | [DirectoryReference](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#directoryreference) Working directory for leases and jobs (i.e where files from Perforce will be checked out) |
-| `logsDir` | [DirectoryReference](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#directoryreference) Directory where agent and lease logs are written |
+| `workingDir` | [DirectoryReference](horde-settings-for-unreal-engine.md#directoryreference) Working directory for leases and jobs (i.e where files from Perforce will be checked out) |
+| `logsDir` | [DirectoryReference](horde-settings-for-unreal-engine.md#directoryreference) Directory where agent and lease logs are written |
 | `shareMountingEnabled` | `boolean` Whether to mount the specified list of network shares |
-| `shares` | [MountNetworkShare](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#mountnetworkshare)`[]` List of network shares to mount |
+| `shares` | [MountNetworkShare](horde-settings-for-unreal-engine.md#mountnetworkshare)`[]` List of network shares to mount |
 | `wineExecutablePath` | `string` Path to Wine executable. If null, execution under Wine is disabled |
 | `containerEngineExecutablePath` | `string` Path to container engine executable, such as /usr/bin/podman. If null, execution of compute workloads inside a container is disabled |
 | `writeStepOutputToLogger` | `boolean` Whether to write step output to the logging device |
@@ -521,7 +523,7 @@ All Horde-specific settings are stored in a root object called `Horde`. Other .N
 | `useLocalStorageClient` | `boolean` Option to use a local storage client rather than connecting through the server. Primarily for convenience when debugging / iterating locally. |
 | `computeIp` | `string` Incoming IP for listening for compute work. If not set, it will be automatically resolved. |
 | `computePort` | `integer` Incoming port for listening for compute work. Needs to be tied with a lease. Set port to 0 to disable incoming compute requests. |
-| `openTelemetry` | [OpenTelemetrySettings](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#opentelemetrysettings) Options for OpenTelemetry |
+| `openTelemetry` | [OpenTelemetrySettings](horde-settings-for-unreal-engine.md#opentelemetrysettings) Options for OpenTelemetry |
 | `enableTelemetry` | `boolean` Whether to send telemetry back to Horde server |
 | `telemetryReportInterval` | `integer` How often to report telemetry events to server in milliseconds |
 | `bundleCacheSize` | `integer` Maximum size of the bundle cache, in megabytes. |
@@ -548,7 +550,7 @@ Representation of an absolute directory path. Allows fast hashing and comparison
 
 | Name | Description |
 | --- | --- |
-| `parentDirectory` | [DirectoryReference](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#directoryreference) Gets the directory containing this object |
+| `parentDirectory` | [DirectoryReference](horde-settings-for-unreal-engine.md#directoryreference) Gets the directory containing this object |
 | `fullName` | `string` The path to this object. Stored as an absolute path, with O/S preferred separator characters, and no trailing slash for directories. |
 
 #### MountNetworkShare
@@ -573,7 +575,7 @@ OpenTelemetry configuration for collection and sending of traces and metrics.
 | `enableDatadogCompatibility` | `boolean` Whether to enrich and format telemetry to fit presentation in Datadog |
 | `attributes` | `string` `->` `string` Extra attributes to set |
 | `enableConsoleExporter` | `boolean` Whether to enable the console exporter (for debugging purposes) |
-| `protocolExporters` | `string` `->` [OpenTelemetryProtocolExporterSettings](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#opentelemetryprotocolexportersettings) Protocol exporters (key is a unique and arbitrary name) |
+| `protocolExporters` | `string` `->` [OpenTelemetryProtocolExporterSettings](horde-settings-for-unreal-engine.md#opentelemetryprotocolexportersettings) Protocol exporters (key is a unique and arbitrary name) |
 
 #### OpenTelemetryProtocolExporterSettings
 

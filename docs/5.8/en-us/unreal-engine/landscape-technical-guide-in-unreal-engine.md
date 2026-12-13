@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Understanding the construction and dimensions of Landscape Outdoor Terrain.
+
 Striking the balance between beauty and performance when creating a Landscape in Unreal Engine can be a challenge. When building a Landscape, it is important to understand how the Landscape Actor is constructed and what dimensions provide the best performance. Valid dimensions for Landscape heightmaps are not always obvious when getting started. Being able to determine which heightmap dimensions are valid and which are optimal requires a thorough understanding of the underlying architecture of the Landscape, which are covered on this page.
 
 ## Landscape Components
@@ -13,6 +15,8 @@ Landscapes are divided into multiple Landscape Components, which are Unreal Engi
 Each Landscape Component's height data is stored in a single texture. Because of this, the texture's size must be a power-of-two number of vertices. The shared row of vertices along the edge of two neighboring Landscape Components is duplicated and stored in each one. For this reason, it makes sense to think about the number of 4-sided polygons (quads) in each Landscape Component.
 
 The illustration below shows a very simple Landscape (outlined in green) that contains four Landscape Components. Each is made up of a single quad and one has been separated to show how the vertices where the Landscape Components meet are duplicated.
+
+![Landscape Components](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c37e72a2-d7d2-4d7b-ae83-2dad2e328d85/landscape-tech-components.jpg)
 
 A Landscape made of four Landscape Components
 
@@ -26,11 +30,15 @@ The size of each section (in number of vertices) must be a power of two value (w
 
 The illustration below shows an individual Landscape Component (outlined in green) that contains four sections. Each section is made up of 9 (3x3) quads. Again, you can see that the vertices where the sections meet are duplicated.
 
+![Landscape Components With Subsections](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/efefb730-6601-483b-b28b-1bc86c084f77/landscape-tech-component-sections.jpg)
+
 A Landscape Component containing four subsections.
 
 ## Landscape Component UI
 
 A Landscape Actor is color-coded to make it easier to identify each type of Landscape Component. The edges of the Landscape are highlighted in yellow, the edge of each component is in light green, section edges (if set to 2x2 sections) are in medium green, and the individual Landscape quads are in dark green.
+
+![Landscape UI Wireframe](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b7f01c66-3174-4c06-a968-1a3e31a91b9b/landscape-tech-wireframe.png)
 
 A new Landscape being created in the Viewport showing the UI colors.
 
@@ -67,11 +75,15 @@ If you start with a Landscape Component consisting of a single subsection that c
 
 If you have a Landscape Component divided into 4 subsections, each of which is made up of 64x64 vertices, that leads to 63x63 quads per section and 126x126 quads per Landscape Component. If you have 32x32 of these components, you get 126 \* 32 = 4032 quads total in each direction. Therefore, the total Landscape will be 4033x4033 vertices.
 
-These examples focus on square Landscapes. However, you can create Landscapes that are not square. Assuming 63 quads per Component, you could have any Landscape of AxB Components with a total size in vertices of (A*63+1 , B*63+1).
+> [!TIP]
+>
+> These examples focus on square Landscapes. However, you can create Landscapes that are not square. Assuming 63 quads per Component, you could have any Landscape of AxB Components with a total size in vertices of (A*63+1 , B*63+1).
 
 ## Calculating Heightmap Z Scale
 
 Unreal Engine calculates your heightmap's height by using values between -256 and 255.992, stored with 16-bit precision. The calculated height is then multiplied by the Z scale value that you input when you import the heightmap data. For example, a Z scale value of 1 results in a maximum height of roughly 256 cm and a maximum depth of -256 cm. Therefore, at the default Z scale value of 100, your height values will be between 256 m and -256 m.
+
+![Importing A Landscape](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3b72c338-edbd-41b0-9643-641d6c2a9e51/landscape-tech-import.png)
 
 Adjusting the Z scale during the import process.
 
@@ -87,7 +99,9 @@ To represent Mauna Kea, the highest peak in Hawaii at 4207m, in an Unreal Engine
 2. Next, multiply this new value by the ratio: 420,700 multiplied by 0.001953125 equals 821.6796875‬.
 3. This gives you a Z scale value of 821.6796875‬ and results in a heightmap that will go from -210,350 cm to 210,350 cm.
 
-This process will give you the exact height of the mountain with no room for values below sea level. If you would like some additional space in your Landscape's height, adjust your initial height accordingly. To use the same example, Mauna Kea also extends 5761 m below sea level. This would give a total height to start with of 9968 m.
+> [!NOTE]
+>
+> This process will give you the exact height of the mountain with no room for values below sea level. If you would like some additional space in your Landscape's height, adjust your initial height accordingly. To use the same example, Mauna Kea also extends 5761 m below sea level. This would give a total height to start with of 9968 m.
 
 ## Recommended Landscape Sizes
 
@@ -136,18 +150,24 @@ To import a .raw heightmap file, use the process below:
    		
    ```
 
-In the above example, the script tells the engine that the heightmap with the same name is 1024 x 1024 and has a bit depth of 8. For more information on importing heightmaps, see [Importing and Exporting Landscape Heightmaps](https://dev.epicgames.com/documentation/unreal-engine/importing-and-exporting-landscape-heightmaps-in-unreal-engine?application_version=5.8).
+In the above example, the script tells the engine that the heightmap with the same name is 1024 x 1024 and has a bit depth of 8. For more information on importing heightmaps, see [Importing and Exporting Landscape Heightmaps](importing-and-exporting-landscape-heightmaps-in-unreal-engine.md).
 
 ## Layer Debug Mode
 
 Enabling Layer Debug mode toggles the visibility of specific layer weights on the Landscape in the viewport. Toggle the Layer Debug mode from the viewport menu: go to **View > Landscape Visualizers**.
 
+![Landscape Visualizers](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ee0592a3-cbf9-4c4f-beca-f4570dff1e75/landscape-tech-visualizers.png)
+
 Enabling the Landscape Debug visualizer
 
 When Layer Debug Visualizer is enabled, you can select individual color channels for each of the target layers in the list.
 
+![Landscape Color Channels in Landscape Debug Visualizer](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f6041805-fa7a-4708-84de-5f0224f3991c/landscape-tech-channels.png)
+
 Using the Landscape Debug Visualizer to visualize your Landscape's Paint Layers.
 
 Selecting a channel will apply a shader to the Landscape which shows the area of the selected target layer that is covered by that channel.
+
+![Landscape Debug Visualizer](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/16bfb86a-8017-44a6-b6bf-6aa0a0c5c5f6/landscape-tech-debug.png)
 
 Landscape Debug Visualizer applied to a Landscape.

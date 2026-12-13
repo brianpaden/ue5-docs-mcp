@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+Describes how to send events to your nDisplay cluster, and how to respond to those events in Blueprints.
+
 Cluster Events are a way for you to make all the nodes in your nDisplay cluster respond to events simultaneously.
 
-1. You generate a Cluster Event either from a node in the cluster or by sending it to the primary node from an external application. See [Emitting Cluster Events from Blueprints](https://dev.epicgames.com/documentation/unreal-engine/using-cluster-events-with-ndisplay-in-unreal-engine?application_version=5.5) or [Emitting Cluster Events from External Applications](https://dev.epicgames.com/documentation/unreal-engine/using-cluster-events-with-ndisplay-in-unreal-engine?application_version=5.5).
+1. You generate a Cluster Event either from a node in the cluster or by sending it to the primary node from an external application. See [Emitting Cluster Events from Blueprints](using-cluster-events-with-ndisplay-in-unreal-engine.md) or [Emitting Cluster Events from External Applications](using-cluster-events-with-ndisplay-in-unreal-engine.md).
 2. When the primary node of your cluster receives a Cluster Event, it propagates that event to each node in the cluster so that the event happens on each node in exactly the same frame.
-3. Within the Blueprint or C++ logic of your Unreal Engine application, you set up listeners to detect these Cluster Events and respond to them with whatever gameplay logic you need for your Project. See [Responding to Cluster Events in Blueprints](https://dev.epicgames.com/documentation/unreal-engine/using-cluster-events-with-ndisplay-in-unreal-engine?application_version=5.5).
+3. Within the Blueprint or C++ logic of your Unreal Engine application, you set up listeners to detect these Cluster Events and respond to them with whatever gameplay logic you need for your Project. See [Responding to Cluster Events in Blueprints](using-cluster-events-with-ndisplay-in-unreal-engine.md).
 
 ## Cluster Event Format
 
@@ -60,13 +62,13 @@ The following example shows how to emit JSON Cluster Events from a Blueprint cla
 
 To emit a JSON Cluster Event from a Blueprint class in your Project:
 
-1. Get the **DisplayCluster Module API** (see [Blueprint API](https://dev.epicgames.com/documentation/unreal-engine/ndisplay-overview-for-unreal-engine?application_version=5.8)), and call its **Cluster >** **Emit JSON cluster event** function. This node fires the Cluster Event out to the primary node, labeled the master node in the API, which propagates it back to all the nodes in the cluster. ![Emits cluster event](https://dev.epicgames.com/community/api/documentation/image/d130d2ad-7584-4670-94f5-28f3e09a9558)
+1. Get the **DisplayCluster Module API** (see [Blueprint API](ndisplay-overview-for-unreal-engine.md)), and call its **Cluster >** **Emit JSON cluster event** function. This node fires the Cluster Event out to the primary node, labeled the master node in the API, which propagates it back to all the nodes in the cluster. ![Emits cluster event](https://dev.epicgames.com/community/api/documentation/image/d130d2ad-7584-4670-94f5-28f3e09a9558)
 2. By default, every instance of your Unreal Engine application that evaluates this Blueprint node in its gameplay logic will fire this Cluster Event. If this Blueprint graph gets evaluated on many different nodes in your cluster, this can cause multiple copies of the event to happen. To avoid triggering multiple copies of the Cluster Event, you can set the **Primary Only** Boolean value on the **Emit JSON cluster event** node. If you check this box, only the primary node will emit this Cluster Event. If any other non-primary cluster node evaluates the same Blueprint graph, those nodes will not emit the event. ![Primary Only](https://dev.epicgames.com/community/api/documentation/image/12876717-d190-46bd-afa6-273585c01c31)
 3. Drag left from the **Event** port on the **Emit JSON cluster event** node, and choose **Make DisplayClusterClusterEventJson**. ![Make DisplayClusterClusterEvent](https://dev.epicgames.com/community/api/documentation/image/6c5066e6-cf5b-4ad4-9ff9-ab1efd8daa33)
 4. Use the settings in the **Make DisplayClusterClusterEventJson** node to set set up your Cluster Event with string values for its **Name**, **Type**, and **Category**. If you need to pass arbitrary key-value data along with your cluster event, you can also pass a map of those keys and values to the **Parameters** input. ![Creating and emitting a Cluster Event](https://dev.epicgames.com/community/api/documentation/image/57cf4ee2-e55e-4173-8ea2-f31f67973b82)
 5. **Compile** and **Save** your Blueprint.
 
-The next time you repackage your Project and relaunch your nDisplay cluster, this Blueprint code will fire the JSON Cluster Event you've set up. To respond to this event elsewhere in your Blueprint code, see [Responding to Cluster Events in Blueprints](https://dev.epicgames.com/documentation/unreal-engine/using-cluster-events-with-ndisplay-in-unreal-engine?application_version=5.5).
+The next time you repackage your Project and relaunch your nDisplay cluster, this Blueprint code will fire the JSON Cluster Event you've set up. To respond to this event elsewhere in your Blueprint code, see [Responding to Cluster Events in Blueprints](using-cluster-events-with-ndisplay-in-unreal-engine.md).
 
 ## Emitting Cluster Events from External Applications
 
@@ -79,47 +81,15 @@ For each Cluster Node you want to emit, your message must follow this convention
 
 For example, to emit a JSON Cluster Event with the name "quit" and the type "command", you would need to:
 
-1. Construct a JSON string that contains the values for your Cluster Node. In this case:
+1. Construct a JSON string that contains the values for your Cluster Node. In this case: ```cpp {"Name":"quit","Type":"command","Category":"","Parameters":{}} ``` > [!TIP] > The **Name**, **Type**, and **Category** fields are mandatory, but you may omit the Parameters field. Although some of the fields are mandatory, you can assign empty values to any of the fields because the events with empty fields will be grouped together. It's recommended to provide names and IDs for readability.
 2. Get the length of the JSON string — in this case, 62 characters — and send that length to the nDisplay primary node in binary format with 4 bytes. In this example, it would be `0x00111110`.
 3. Send the JSON string itself to the nDisplay primary node.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "By default, the primary node listens for Cluster Events on port 41003 and Binary Cluster Events on port 41004. You can change this default in your nDisplay configuration file. See <a data-document-id=\"3233659\" href=\"https://dev.epicgames.com/documentation/unreal-engine/changing-ndisplay-communication-ports-in-unreal-engine?application_version=5.8\">Changing nDisplay Communication Ports</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> By default, the primary node listens for Cluster Events on port 41003 and Binary Cluster Events on port 41004. You can change this default in your nDisplay configuration file. See [Changing nDisplay Communication Ports](changing-ndisplay-communication-ports-in-unreal-engine.md).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To respond to these Cluster Events in your Project's Blueprint code, see <a data-document-id=\"3233662\" href=\"https://dev.epicgames.com/documentation/unreal-engine/using-cluster-events-with-ndisplay-in-unreal-engine?application_version=5.5\">Responding to Cluster Events in Blueprints</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> To respond to these Cluster Events in your Project's Blueprint code, see [Responding to Cluster Events in Blueprints](using-cluster-events-with-ndisplay-in-unreal-engine.md).
 
 ## Responding to Cluster Events in Blueprints
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Material Functions which perform preconfigured mathematical operations such as the calculation of pi, addition of vector components, and others.
+
 Math functions perform basic math equations on the values of pixels within a Material network.
 
 ## Add Components
@@ -22,9 +24,9 @@ The **AddComponents** function takes in a Vector2, a Vector3, or a Vector4, comb
 | **f4 (Vector4)** | Outputs the combined value of the components from the *f4* input. |
 
 ![Add Components](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/70823f81-3266-497e-89fb-4842c2fd509c/add-components.png)
-
-
-Since each input is calculated individually for its corresponding output, you may use all three inputs on a single node, so long as you also use an output for each one. For instance, you may use one AddComponents function node to combine the components of a Vector2, utilizing the *f2* output, and use the same node to combine the components of a Vector3, utilizing the *f3* output.
+> [!NOTE]
+>
+> Since each input is calculated individually for its corresponding output, you may use all three inputs on a single node, so long as you also use an output for each one. For instance, you may use one AddComponents function node to combine the components of a Vector2, utilizing the *f2* output, and use the same node to combine the components of a Vector3, utilizing the *f3* output.
 
 ## Pi
 
@@ -51,6 +53,8 @@ The **LinearSine** function takes in a scalar value and outputs the linear sine 
 | **Linear Sine** | This outputs a linear sine wave. |
 | **Rounded Linear Sine** | Outputs a linear sine with rounded edges. |
 | **Direction** | Outputs 0 or 1, depending on whether the sine wave is traveling downward (0) or upward (1). |
+
+[Video: 1\_4bnvcndg](https://dev.epicgames.com/community/api/cms/videos/1_4bnvcndg/embed.html)
 
 ## VectorToRadialValue
 

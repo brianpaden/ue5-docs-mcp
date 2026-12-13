@@ -4,12 +4,14 @@
 
 > Application Version: 5.8
 
+Reuse animation data created in sequencer with Template Sequences.
+
 Template Sequences enable the reuse of animation data created in Sequencer for Actors of a compatible class (same or inherited). Similar to how animation sequences can be played on any compatible Skeletal Mesh, Template Sequence animation can be played on any compatible Actor.
 
 #### Prerequisites
 
-* You have an understanding of **[Sequencer](https://dev.epicgames.com/documentation/unreal-engine/how-to-make-movies-in-unreal-engine?application_version=5.8)** and its **[Interface](https://dev.epicgames.com/documentation/404)**.
-* You have an understanding of **[Blueprints Visual Scripting](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8)**.
+* You have an understanding of **[Sequencer](how-to-make-movies-in-unreal-engine.md)** and its **[Interface](https://dev.epicgames.com/documentation/404)**.
+* You have an understanding of **[Blueprints Visual Scripting](blueprints-visual-scripting-in-unreal-engine.md)**.
 
 ## Template Sequence Asset
 
@@ -37,7 +39,7 @@ A new **Bind Actor Class** button is added to the toolbar, which allows for rebi
 
 Template Sequences are commonly used for creating template camera animation. You can easily create a Template Sequence with a default binding to a camera by right-clicking the **Content Browser** and selecting **Animation > Camera Animation Sequence**.
 
-Upon opening this Template Sequence, you will see a **[Cine Camera Actor](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8)** added to the sequence. The **Bind Actor Class** button's behaviour has also changed to swap between the **Cine Camera Actor** and the **[Legacy Camera Actor](https://dev.epicgames.com/documentation/unreal-engine/camera-actors-in-unreal-engine?application_version=5.8)**
+Upon opening this Template Sequence, you will see a **[Cine Camera Actor](cinematic-cameras-in-unreal-engine.md)** added to the sequence. The **Bind Actor Class** button's behaviour has also changed to swap between the **Cine Camera Actor** and the **[Legacy Camera Actor](camera-actors-in-unreal-engine.md)**
 
 ![camera animation sequence](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/01bec604-abb4-40f4-9209-45dde42c2c3d/cameraanimseq.png)
 
@@ -47,12 +49,12 @@ This section describes how to bind and rebind Actors to Template Sequences and a
 
 ### Binding Actors
 
-Template Sequences require you bind your Actors as **[Spawnables](https://dev.epicgames.com/documentation/404)** in order to animate. Therefore, you can bind or rebind Actors to your Template Sequence by dragging them from either the Content Browser or the **[Place Actors](https://dev.epicgames.com/documentation/unreal-engine/placing-actors-in-unreal-engine?application_version=5.8)** panel.
+Template Sequences require you bind your Actors as **[Spawnables](https://dev.epicgames.com/documentation/404)** in order to animate. Therefore, you can bind or rebind Actors to your Template Sequence by dragging them from either the Content Browser or the **[Place Actors](placing-actors-in-unreal-engine.md)** panel.
 
 ![template sequence drag drop](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1ca7215a-68e3-4811-8f84-d46db6ba5e41/dragdropadd.png)
-
-
-Only a single Actor can be added to a Template Sequence, as adding another Actor from a different class will change the current binding.
+> [!NOTE]
+>
+> Only a single Actor can be added to a Template Sequence, as adding another Actor from a different class will change the current binding.
 
 ### Content Setup
 
@@ -80,7 +82,7 @@ You can apply your Template Sequence animation to any Actor of the same class. I
 
 ### Property Multipliers
 
-Property Multipliers can be used on the Template Sequence instance as a way to modify the intensity of properties and transforms for each template instance. The multipliers available to add to a Template Sequence is based on the **[Property Tracks](https://dev.epicgames.com/documentation/unreal-engine/cinematic-transform-and-property-tracks-in-unreal-engine?application_version=5.8)** that you have added to the Actor class in the Template Sequence.
+Property Multipliers can be used on the Template Sequence instance as a way to modify the intensity of properties and transforms for each template instance. The multipliers available to add to a Template Sequence is based on the **[Property Tracks](cinematic-transform-and-property-tracks-in-unreal-engine.md)** that you have added to the Actor class in the Template Sequence.
 
 To add a Property Multiplier, right-click the Template Sequence section and select your property from the **Property Multipliers** menu.
 

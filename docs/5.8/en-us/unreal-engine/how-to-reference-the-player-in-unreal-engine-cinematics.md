@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
-When making cinematic content in Sequencer, it may not be clear how to add and animate the player character in the same way you [add other objects or actors](https://dev.epicgames.com/documentation/unreal-engine/cinematic-actor-tracks-in-unreal-engine?application_version=5.8) in the scene. This document provides the recommended workflow for referencing the player character as a proxy, then binding it to the actual player at runtime.
+Reference the player in Sequencer by using a proxy substitute, then changing the binding at runtime.
+
+When making cinematic content in Sequencer, it may not be clear how to add and animate the player character in the same way you [add other objects or actors](cinematic-actor-tracks-in-unreal-engine.md) in the scene. This document provides the recommended workflow for referencing the player character as a proxy, then binding it to the actual player at runtime.
 
 #### Prerequisites
 
 * You have a controllable player character in your project. For this document, the [Third Person Template](https://dev.epicgames.com/documentation/404) is used as an example.
-* You are familiar with [animating skeletal meshes in Sequencer](https://dev.epicgames.com/documentation/unreal-engine/how-to-add-cinematic-animation-to-a-character-in-unreal-engine?application_version=5.8).
-* You are familiar with using [Blueprints](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8).
+* You are familiar with [animating skeletal meshes in Sequencer](how-to-add-cinematic-animation-to-a-character-in-unreal-engine.md).
+* You are familiar with using [Blueprints](blueprints-visual-scripting-in-unreal-engine.md).
 
 ## Reference a Proxy Player
 
@@ -36,7 +38,7 @@ Once your content is ready, the proxy character must be replaced with the actual
 
 ### Create Player Tag
 
-To make finding the proxy character to replace easier, assign a [Tag](https://dev.epicgames.com/documentation/unreal-engine/cinematic-tags-and-groups-in-unreal-engine?application_version=5.8) to the character track. To do this, right-click the track and select **Tags**, then type a tag name in the **Add Tag** menu and press **Enter**. This creates a tag on the character track.
+To make finding the proxy character to replace easier, assign a [Tag](cinematic-tags-and-groups-in-unreal-engine.md) to the character track. To do this, right-click the track and select **Tags**, then type a tag name in the **Add Tag** menu and press **Enter**. This creates a tag on the character track.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8a5b44cf-f1f8-4474-baca-cef9521a6edc/rebind1.png)
 

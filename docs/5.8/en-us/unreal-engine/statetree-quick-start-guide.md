@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+Quickstart guide on using the StateTree system in Unreal Engine.
+
 ## Overview
 
 **StateTree** is a general-purpose hierarchical state machine that combines the **Selectors** from behavior trees with **States** and **Transitions** from state machines. Users can create highly performant logic that stays flexible and organized.
 
-You can learn more about State Trees by reading the [State Tree Overview](https://dev.epicgames.com/documentation/unreal-engine/overview-of-state-tree-in-unreal-engine?application_version=5.8) documentation.
+You can learn more about State Trees by reading the [State Tree Overview](overview-of-state-tree-in-unreal-engine.md) documentation.
 
 ## Goals
 
@@ -50,7 +52,7 @@ In this section, you will create the Blueprint for the target Actor that will mo
 1. In the **Content Browser**, right click and select **Blueprint Class** from the **Create Basic Asset** section. In the **Pick Parent Class** window, click the **Actor** button to create a new Actor Blueprint. Name the Blueprint **BP\_ShootingTarget**. ![Select Blueprint Class from the Create Basic Asset section](https://dev.epicgames.com/community/api/documentation/image/7e4e1199-74ce-4640-8537-ee482019e9ec) ![Click the Actor button to create a new Actor Blueprint](https://dev.epicgames.com/community/api/documentation/image/d177df7a-c992-4070-9d5d-a2ed59df5f61) ![Name the Blueprint BP_ShootingTarget](https://dev.epicgames.com/community/api/documentation/image/f24b8b4e-a65d-42c8-9fb1-2e1c930562bd)
 2. Open **BP\_ShootingTarget** and go to the **Components** window. Click **+Add** and select **Static Mesh**. Go to the **Details** panel and scroll down to the **Static Mesh** section. Click the **Static Mesh** dropdown and select **1M\_Cube**. ![Click +Add and select Static Mesh](https://dev.epicgames.com/community/api/documentation/image/18645769-a973-4747-b7a0-55e1d950ea36) ![Click the Static Mesh dropdown and select 1M_Cube](https://dev.epicgames.com/community/api/documentation/image/4aee00c6-fd92-472b-aca5-ab7a5fd82071)
 3. Set the **Scale** of the **Static Mesh** to **X = 0.2**, **Y = 2.0**, **Z = 2.0**. ![Set the Scale of the Static Mesh to X = 0.2, Y = 2.0, Z = 2.0](https://dev.epicgames.com/community/api/documentation/image/42986b50-93df-4217-9576-0ef85f45725a)
-4. In the **Components** window, click **+Add** and select **StateTree**. Go to the **Details** panel and scroll down to the **AI** section. Click the **State Tree** dropdown and select **ST\_ShootingTarget**. ![Click +Add and select StateTree](https://dev.epicgames.com/community/api/documentation/image/93b92e68-4edf-4bb2-918e-f481d36a3a94) ![Click the State Tree dropdown and select ST Shooting Target](https://dev.epicgames.com/community/api/documentation/image/403b413d-58a2-4ff3-a5a5-85e88bd0ff8d)
+4. In the **Components** window, click **+Add** and select **StateTree**. Go to the **Details** panel and scroll down to the **AI** section. Click the **State Tree** dropdown and select **ST\_ShootingTarget**. ![Click +Add and select StateTree](https://dev.epicgames.com/community/api/documentation/image/93b92e68-4edf-4bb2-918e-f481d36a3a94) ![Click the State Tree dropdown and select ST Shooting Target](https://dev.epicgames.com/community/api/documentation/image/403b413d-58a2-4ff3-a5a5-85e88bd0ff8d) > [!NOTE] > If the State Tree does not appear in the dropdown, it means that the incorrect schema was selected. Make sure to select the **StateTreeComponentSchema** to use in the State Tree component.
 5. Right-click the **Static Mesh** component and select **Add Event > Add OnComponentHit**. ![Right click the Static Mesh component and select Add Event then Add OnComponentHit](https://dev.epicgames.com/community/api/documentation/image/8d4534e9-a869-48e0-89d2-a9b5662e1283)
 6. Create a new variable and name it **HitCount**. Go to the **Details** panel and set the **Variable Type** to **Integer**. ![Create a new variable and name it HitCount](https://dev.epicgames.com/community/api/documentation/image/21d79083-12ea-4f09-be29-d31ff4abdc5a) ![Set the Variable Type to Integer](https://dev.epicgames.com/community/api/documentation/image/b49719fa-fcbd-4188-a26a-0067031281a6)
 7. Drag the **HitCount** variable to the **Event Graph** and select **Get HitCount**. Drag from the **HitCount** node and search for and select **Increment Int**. Connect the **On Component Hit** node to the **Increment Int** node. ![Connect the On Component Hit node to the Increment Int node](https://dev.epicgames.com/community/api/documentation/image/d4199f2b-94c2-4895-9625-7d44808bcae4)

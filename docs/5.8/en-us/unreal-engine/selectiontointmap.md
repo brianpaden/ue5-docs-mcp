@@ -1,6 +1,6 @@
 # SelectionToIntMap
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SelectionToIntMap
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/selectiontointmap
 
 > Application Version: 5.8
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of Components
+
 **Components** are a special type of **Object** that **Actors** can attach to themselves as sub-objects. Components are useful for sharing common behaviors, such as the ability to display a visual representation, play sounds. They can also represent project-specific concepts, such as the way a vehicle interprets input and changes its own velocity and orientation. For example, a project with user-controllable cars, aircraft, and boats could implement the differences in vehicle control and movement by changing which Component a vehicle Actor uses.
 
 ## Actor Components
@@ -20,7 +22,9 @@ There are a few major classes to understand when creating your own Components: *
 
 In order for Actor Components to update each frame and affect the scene, the Engine must **register** them. This happens automatically for Components created as sub-objects of an Actor during that Actor's spawning process. However, manual registration is available for Components created during play. The `RegisterComponent` function provides this functionality, with the requirement that the Component is associated with an Actor.
 
-Registering a Component during play can impact performance, so you should do so only in cases where it is necessary.
+> [!NOTE]
+>
+> Registering a Component during play can impact performance, so you should do so only in cases where it is necessary.
 
 #### Register Events
 
@@ -29,8 +33,8 @@ In the process of registering a Component, the Engine associates the Component w
 | Function | Description |
 | --- | --- |
 | `OnRegister` | This function can be overridden to add code when registering a Component. |
-| `CreateRenderState` | Initializes the [render state](https://dev.epicgames.com/documentation/unreal-engine/components-in-unreal-engine?application_version=5.8#sceneproxy) for the Component. |
-| `OnCreatePhysicsState` | Initializes the [physics state](https://dev.epicgames.com/documentation/unreal-engine/components-in-unreal-engine?application_version=5.8#physicsstate) for the Component. |
+| `CreateRenderState` | Initializes the [render state](components-in-unreal-engine.md#sceneproxy) for the Component. |
+| `OnCreatePhysicsState` | Initializes the [physics state](components-in-unreal-engine.md#physicsstate) for the Component. |
 
 ### Unregistering Components
 
@@ -60,7 +64,9 @@ In order to render, an Actor Component must create a render state. This render s
 
 To interact with the Engine's physics simulation system, an Actor Component needs a physics state. Physics states update immediately when changes occur, preventing issues like "frame-behind" artifacts and removing the need for a "dirty" marker. By default, Actor Components and Scene Components do not have physics states, but Primitive Components do. Override the `ShouldCreatePhysicsState` function to determine whether or not instances of your Component class need physics states.
 
-If your class uses physics, simply returning `true` is not advised. See the `UPrimitiveComponent` version of the function to get an idea of some of the situations in which you should not create a physics state, such as during the Component's destruction. You can also return `Super::ShouldCreatePhysicsState` in cases where you would normally return `true`.
+> [!NOTE]
+>
+> If your class uses physics, simply returning `true` is not advised. See the `UPrimitiveComponent` version of the function to get an idea of some of the situations in which you should not create a physics state, such as during the Component's destruction. You can also return `Super::ShouldCreatePhysicsState` in cases where you would normally return `true`.
 
 ### Visualization Components
 
@@ -118,4 +124,4 @@ Only Scene Components (`USceneComponent` and its child classes) can attach to on
 
 The **Scene Proxy** (class `FPrimitiveSceneProxy`) of a Primitive Component encapsulates scene data that the Engine uses to render the Component in parallel to the game thread. Each type of primitive has its own Scene Proxy child class to hold the specific render data it needs.
 
-See [Rendering System Overview](https://dev.epicgames.com/documentation/unreal-engine/designing-visuals-rendering-and-graphics-with-unreal-engine?application_version=5.8) for more details on primitives and rendering geometry.
+See [Rendering System Overview](designing-visuals-rendering-and-graphics-with-unreal-engine.md) for more details on primitives and rendering geometry.

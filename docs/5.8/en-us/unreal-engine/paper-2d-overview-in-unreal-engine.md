@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+Paper 2D is a sprite-based system for creating 2D and 2D/3D hybrid games in Unreal Engine.
+
 **Paper 2D** is **Unreal Engine**'s gameplay and animation system that you can use to create 2D and 2D/3D hybrid projects. In this document you can read about the components of the Paper 2D system that you can use to create 2D and 2D/3D hybrid games in Unreal Engine.
 
 #### Prerequisites
 
-* Enable the Paper 2D [Plugin](https://dev.epicgames.com/documentation/unreal-engine/working-with-plugins-in-unreal-engine?application_version=5.8). Navigate in the **Menu Bar** to **Edit > Plugins** and locate the **Paper 2D** plugin in the **2D** section, or by using the **Search Bar**. **Enable** the plugin and restart the editor.
+* Enable the Paper 2D [Plugin](working-with-plugins-in-unreal-engine.md). Navigate in the **Menu Bar** to **Edit > Plugins** and locate the **Paper 2D** plugin in the **2D** section, or by using the **Search Bar**. **Enable** the plugin and restart the editor.
 
 ![paper 2d plugin](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/098d0c9f-d8bf-4620-919c-963fe3b13198/image79.png)
 
@@ -22,9 +24,11 @@ Sprites often come in the form of a **Sprite Sheet**, or a single image file tha
 
 ![manny running sprite sheet example with every frame of animation](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/24026930-810a-4eb6-a07b-3fefddf4102c/spritesheet.png)
 
-By playing the static sprites from a sprite sheet sequentially, using a [Flipbook](https://dev.epicgames.com/documentation/unreal-engine/paper-2d-overview-in-unreal-engine?application_version=5.8#flipbook), you can animate Sprite based characters and objects.
+By playing the static sprites from a sprite sheet sequentially, using a [Flipbook](paper-2d-overview-in-unreal-engine.md#flipbook), you can animate Sprite based characters and objects.
 
 For more information about importing and editing sprites with the Sprite Editor, please see the Paper 2D Sprites documentation.
+
+- [Paper 2D Sprites](how-to-import-and-use-paper-2d-sprites-in-unreal-engine.md) — How to import and use Paper 2D Sprites in Unreal Engine.
 
 ### Tiles
 
@@ -40,7 +44,7 @@ You can then use TileSets to build a **TileMap** asset, to create a 2D level or 
 
 ![tile map being built](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/47a62f5c-7fb0-42a2-934c-0fa97d775626/tilemap-1.png)
 
-For more information about importing Tiles and creating TileSets see the [Tiles](https://dev.epicgames.com/documentation/unreal-engine/paper-2d-tile-sets-and-tile-maps-in-unreal-engine?application_version=5.8) documentation.
+For more information about importing Tiles and creating TileSets see the [Tiles](paper-2d-tile-sets-and-tile-maps-in-unreal-engine.md) documentation.
 
 ## Flipbooks
 
@@ -52,6 +56,10 @@ After importing a sprite sheet, you can combine the extracted sprites to create 
 
 For more information about editing and using FlipBooks see the Flipbook documentation.
 
+- [Paper 2D Flipbooks](paper-2d-flipbooks-in-unreal-engine.md) — Description of Paper 2D Flipbooks and how to create them.
+
 ## Workflow Guides
 
 Here you can find workflow guides that you can reference when creating Paper2D projects in Unreal Engine.
+
+- [Paper 2D - How To..](how-to-use-paper-2d-in-unreal-engine.md) — The Paper 2D How To pages provides several short step-by-step guides for working with Paper 2D.

@@ -4,14 +4,16 @@
 
 > Application Version: 5.8
 
+Customize your controls using different control shapes from the Control Shape Library.
+
 When creating controls for your Control Rigs, you may need to differentiate them visually from each other, or use a better-suited shape for a control. Using the **Control Shape** properties, you can affect a control's transform, color, and shape. You can also create and edit **Control Shape Libraries** to add or change the control shapes available to you.
 
 This document provides an overview of these tools and features.
 
 #### Prerequisites
 
-* You have an understanding of the **[Control Rig Editor](https://dev.epicgames.com/documentation/unreal-engine/rigging-with-control-rig-in-unreal-engine?application_version=5.8)**.
-* **[Controls](https://dev.epicgames.com/documentation/unreal-engine/controls-bones-and-nulls-in-control-rig-in-unreal-engine?application_version=5.8)** are added to your Control Rig.
+* You have an understanding of the **[Control Rig Editor](rigging-with-control-rig-in-unreal-engine.md)**.
+* **[Controls](controls-bones-and-nulls-in-control-rig-in-unreal-engine.md)** are added to your Control Rig.
 
 ## Control Shapes
 
@@ -34,9 +36,9 @@ You can also change the color of a shape by clicking the **Color** property, whi
 If you want to add to or change the list of shapes available, you can do so using the **Control Shape Library**. Each Control Rig asset contains a reference to the library, and you can view it by clicking **Class Settings** in the Control Rig Editor, then locating the **Gizmo Library** property in the **Details** tab.
 
 ![class settings library](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/25e51eec-4eea-49b8-80ba-2fa80792750f/library1.png)
-
-
-You can choose to use the existing library, or assign a different **ControlRigGizmoLibrary** to the control rig class.
+> [!NOTE]
+>
+> You can choose to use the existing library, or assign a different **ControlRigGizmoLibrary** to the control rig class.
 
 You can open the library by either double-clicking the asset from the **Details** tab, or by navigating manually to it in the **Content Browser**. It is located in the **Engine > Plugins > Control Rig Content > Controls** folder. Because it is located within the **Engine > Plugins** folder, you must enable **Show Engine Content** and **Show Plugin Content** from the Content Browser **Settings**.
 
@@ -53,24 +55,24 @@ Once opened, the library is populated with the following properties:
 | **Gizmo Name** | The name of the initial Control Shape when adding a new control. |
 | **Static Mesh** | The mesh to use for the initial Control Shape when adding a new control. |
 | **Transform** | The location, rotation, and scale to use for the initial Control Shape when adding a new control. |
-| **Default Material** | The **[Material](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-materials?application_version=5.8)** to use for all controls. |
-| **Material Color Parameter** | The Vector 3 **[Material Parameter](https://dev.epicgames.com/documentation/unreal-engine/instanced-materials-in-unreal-engine?application_version=5.8#materialparameterization)** from the **Default Material** to affect when you change the **Color** property on the Control Shape. |
+| **Default Material** | The **[Material](unreal-engine-materials.md)** to use for all controls. |
+| **Material Color Parameter** | The Vector 3 **[Material Parameter](instanced-materials-in-unreal-engine.md#materialparameterization)** from the **Default Material** to affect when you change the **Color** property on the Control Shape. |
 | **Gizmos** | The array that populates the **Shape** drop-down menu of the control. Here you can specify each shape's **Name**, **Static Mesh**, and **Transform**. New shapes can be added using the **Add Element** button. Shapes can be removed by clicking the drop-down button and selecting **Delete**. |
 
 ### Adding New Shapes
 
-Control Shapes are represented using **[Static Meshes](https://dev.epicgames.com/documentation/unreal-engine/static-meshes?application_version=5.8)**, which you can view in the same folder as the Control Rig Library asset.
+Control Shapes are represented using **[Static Meshes](static-meshes.md)**, which you can view in the same folder as the Control Rig Library asset.
 
 ![control shape static mesh](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/17437ff2-b933-4b72-8f17-b440f24a85a6/meshes.png)
 
 You can import your own `.fbx` static meshes to expand your library with custom shapes. To do this, assuming you have a `.fbx` model file already exported, import it into Unreal Engine by clicking **Import** in the Content Browser, selecting your `.fbx` file, and clicking **Import**.
 
 ![import new control shape](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/eff9d188-5fc1-4511-9dd8-4365ab3bc534/import1.png)
-
-
-When importing new meshes for use as a control shape, it is not necessary to import any textures or create materials for them. Therefore, ensure that **Import Textures** is **Disabled** and **Material Import Method** is set to **Do Not Create Material** in the **FBX Import Options** menu.
-
-![control shape import settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/48fcf8e3-3992-4467-b276-cb3bad684de3/import2.png)
+> [!NOTE]
+>
+> When importing new meshes for use as a control shape, it is not necessary to import any textures or create materials for them. Therefore, ensure that **Import Textures** is **Disabled** and **Material Import Method** is set to **Do Not Create Material** in the **FBX Import Options** menu.
+>
+> ![control shape import settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/48fcf8e3-3992-4467-b276-cb3bad684de3/import2.png)
 
 After your static mesh is imported, add a new shape entry into the array by clicking the **Add Element** button on the **Gizmos** property. Expand the array list and navigate to the newly created entry at the bottom, where you can fill in the **Gizmo Name**, **Static Mesh**, and **Transform** properties.
 

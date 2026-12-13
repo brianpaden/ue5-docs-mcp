@@ -4,30 +4,16 @@
 
 > Application Version: 5.8
 
+Modules are the building blocks of Unreal Engine's software architecture. You can organize your code into modules to create more efficient and maintainable projects.
+
 **Modules** are the basic building block of **Unreal Engine's (UE)** software architecture. These encapsulate specific editor tools, runtime features, libraries, or other functionality in standalone units of code.
 
 All projects and plugins have their own **primary module** by default, however, you can define other modules outside of these to organize your code.
 
 This page provides an overview of how modules are structured and how they can benefit your Unreal Engine projects.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Unreal Engine modules are not related to C++ 20 modules.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Unreal Engine modules are not related to C++ 20 modules.
 
 ## Benefits of Using Modules
 
@@ -35,7 +21,7 @@ Organizing your project with modules provides the following benefits:
 
 - Modules enforce good code separation, providing a means to encapsulate functionality and hide internal parts of the code.
 - Modules are compiled as separate compilation units. This means only modules that have changed will need to compile, and build times for larger projects will be significantly faster.
-- Modules are linked together in a dependency graph and limit header includes to code that is actually used, per the [Include What You Use (IWYU)](https://dev.epicgames.com/documentation/unreal-engine/include-what-you-use-iwyu-for-unreal-engine-programming?application_version=5.8) standard. This means modules that are not used in your project will be safely excluded from compilation.
+- Modules are linked together in a dependency graph and limit header includes to code that is actually used, per the [Include What You Use (IWYU)](include-what-you-use-iwyu-for-unreal-engine-programming.md) standard. This means modules that are not used in your project will be safely excluded from compilation.
 - You can control when specific modules are loaded and unloaded at runtime. This provides a way to optimize the performance of your project by managing which systems are available and active.
 - Modules can be included or excluded from your project based on certain conditions, such as which platform the project is being compiled for.
 
@@ -45,15 +31,15 @@ In summary, if you observe best practices with modules, your project's code will
 
 The following is an overview of how to build and implement a module from scratch. If you follow these steps, you will create a gameplay module separate from the primary module that your project includes by default.
 
-1. Create a directory for your module at the top level of your project's **Source** folder. This directory should have the same name as your module.
-2. Create a `[ModuleName].Build.cs` file inside your module's root directory and use it to define dependencies with other modules. This makes it possible for the Unreal build system to discover your module.
+1. Create a directory for your module at the top level of your project's **Source** folder. This directory should have the same name as your module. > [!TIP] > You can place modules in any subdirectory within your Source folder, at any number of levels deep. This makes it possible to use subdirectories to group modules.
+2. Create a `[ModuleName].Build.cs` file inside your module's root directory and use it to define dependencies with other modules. This makes it possible for the Unreal Engine build system to discover your module.
 3. Create **Private** and **Public** subfolders inside your module's root directory.
 4. Create a `[ModuleName]Module.cpp` file in the Private subfolder for your module. Use this to provide methods for starting up and shutting down your module, as well as other common functions that Unreal Engine uses to manage modules.
 5. To control how and when your module loads, add configuration information for your module in your `.uproject` or `.uplugin file`. This includes the name, type, compatible platforms, and loading phase of the module.
 6. List your module as a dependency in the `Build.cs` file for any module that will need to use it. This may include the `Build.cs` file for your project's primary module.
 7. Generate the solution files for your IDE any time you modify your `[ModuleName].Build.cs` file or move source files between folders. You can use any of the following methods to do this: Run `GenerateProjectFiles.bat`. Right-click the `.uproject` file for your project, then click **Generate Project Files**. In the Unreal Editor, click **File** > **Refresh** **Visual Studio** **Project**.
 
-For more details on these components and how to configure them, continue reading this page. For a more detailed walkthrough of setting up a module, refer to [Creating a Gameplay Module](https://dev.epicgames.com/documentation/unreal-engine/how-to-make-a-gameplay-module-in-unreal-engine?application_version=5.8).
+For more details on these components and how to configure them, continue reading this page. For a more detailed walkthrough of setting up a module, refer to [Creating a Gameplay Module](how-to-make-a-gameplay-module-in-unreal-engine.md).
 
 ## Understanding the Structure of a Module
 
@@ -67,31 +53,29 @@ The following is an example of the recommended folder structure for a module:
 
 ### Configuring Dependencies in the Build.cs File
 
-The Unreal build system builds projects according to `Target.cs` files in your projects and the `Build.cs` files in your modules, not according to the solution files for your IDE.
+The Unreal Engine build system builds projects according to `Target.cs` files in your projects and the `Build.cs` files in your modules, not according to the solution files for your IDE.
 
 The IDE solution is generated automatically when editing code, but the Unreal Build Tool (UBT) will ignore it when compiling projects.
 
-All modules require a `[ModuleName].Build.cs` file placed in the module's root directory for the Unreal build system to recognize them.
+All modules require a `[ModuleName].Build.cs` file placed in the module's root directory for the Unreal Engine build system to recognize them.
 
 Inside your `[ModuleName].Build.cs` file, you need to define your module as a class inherited from the ModuleRules class. Below is an example of a simple `Build.cs` file:
 
 Sample ModuleTest.Build.cs File
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "using UnrealBuildTool;\n\n\tpublic class ModuleTest: ModuleRules\n\n\t{\n\n\tpublic ModuleTest(ReadOnlyTargetRules Target) : base(Target)\n\n\t{\n\n",
-  "lines_of_code": 15,
-  "id": 163116,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNjMxMTYsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjowNDo0MiswMDowMCJ9--cbc795dc57487d41c7ab5152743b4cf97b115e0ba0db87e826dd3e9f80709cb3",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+using UnrealBuildTool;
+
+	public class ModuleTest: ModuleRules
+
+	{
+
+	public ModuleTest(ReadOnlyTargetRules Target) : base(Target)
+
+	{
 ```
+
+<!-- truncated: 9 of 15 lines --> — see [source](unreal-engine-modules.md)
 
 When configuring your `Build.cs` files, you will mainly use the `PrivateDependencyModuleNames` and `PublicDependencyModuleNames` lists. Adding module names to these lists will set the modules that are available to your module's code.
 
@@ -103,24 +87,8 @@ You should use the `PublicDependencyModuleNames` list if you use the classes fro
 
 You should put a module's name in the `PrivateDependencyModuleNames` list if they are only used privately, such as in `.cpp` files. Private dependencies are preferred wherever possible, as they can reduce your project's compile times.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can make many dependencies private instead of public by using forward declarations in your header files.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> You can make many dependencies private instead of public by using forward declarations in your header files.
 
 ### Using the Private and Public Folders
 
@@ -130,7 +98,7 @@ These do not have any relation to the `Private`, `Public`, or `Protected` access
 
 If you place a header file in the Private folder, its contents will not be exposed to any modules outside its owning module. Classes, structs, and enums in this folder will be accessible to other classes inside the same module, but they will not be available to classes in other modules.
 
-If you place a header in the Public folder, the Unreal build system will expose its contents to any other module that has a dependency on the current module. Classes in outside modules will be able to extend classes contained in the Public folder, and you will be able to create variables and references using classes, structs, and enums in the Public folder as well. The `Private`, `Public`, and `Protected` specifiers will take effect as normal for functions and variables.
+If you place a header in the Public folder, the Unreal Engine build system will expose its contents to any other module that has a dependency on the current module. Classes in outside modules will be able to extend classes contained in the Public folder, and you will be able to create variables and references using classes, structs, and enums in the Public folder as well. The `Private`, `Public`, and `Protected` specifiers will take effect as normal for functions and variables.
 
 If you are working on a module that will not be made a dependency for others, you do not need to use the `Private` and `Public` folders. Any code outside of these folders will behave as if it were Private. A typical example of this would be your game's primary module, which will likely be at the end of the dependency chain.
 
@@ -146,20 +114,10 @@ For the simplest implementation, you can create a `.cpp` file in the module's Pr
 
 ModuleTestModule.cpp
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "#include &quot;Modules/ModuleManager.h&quot;\n\n\tIMPLEMENT_MODULE(FDefaultModuleImpl, ModuleTest);",
-  "lines_of_code": 3,
-  "id": 163117,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNjMxMTcsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjowNDo0MiswMDowMCJ9--715f8a377c7907a33b9e727b8eceb8d48cfccf5699b796873451a3764299a15a",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+#include "Modules/ModuleManager.h"
+
+	IMPLEMENT_MODULE(FDefaultModuleImpl, ModuleTest);
 ```
 
 `FDefaultModuleImpl` is an empty class that extends `IModuleInterface`. For a more detailed implementation, you can write your own class to implement in this `.cpp` file.
@@ -180,21 +138,19 @@ Your `.uproject` and `.uplugin` files contain a `Modules` list defining which mo
 
 When you regenerate your project files, entries for your modules will be added to this list automatically if they are not already present, provided that you have included them in the dependency chain. Entries in this list will look similar to the following:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "&quot;Modules&quot;: [\n\n\t\t{\n\n\t\t\t&quot;Name&quot;: &quot;ModuleTest&quot;,\n\n\t\t\t&quot;Type&quot;: &quot;Runtime&quot;,\n\n\t&quot;LoadingPhase&quot;: &quot;Default&quot;,\n\n",
-  "lines_of_code": 21,
-  "id": 163118,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNjMxMTgsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjowNDo0MiswMDowMCJ9--d7e382b37cc539febb3bf765ad47542c185fb45ff79aa8d40419f29025f91fda",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+"Modules": [
+
+		{
+
+			"Name": "ModuleTest",
+
+			"Type": "Runtime",
+
+	"LoadingPhase": "Default",
 ```
+
+<!-- truncated: 9 of 21 lines --> — see [source](unreal-engine-modules.md)
 
 Most gameplay modules will simply list their **Name**, while their **Type** will be set to `Runtime`. If their **LoadingPhase** is not defined it will be set to `Default`. There are a variety of other module types, loading phases, and additional parameters that control which platforms a module will and won't load on.
 
@@ -204,24 +160,8 @@ The most common module types are `Runtime` and `Editor`, which are used for in-g
 
 For more information about loading phases, refer to the API documentation for [ELoadingPhase::Type](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Projects/ELoadingPhase__Type?application_version=5.5).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "While the <code>Default</code> loading phase is suitable for most gameplay modules in your project, plugins sometimes need to load earlier. If you frequently see errors from Unreal Editor trying to find C++ classes in a plugin, try setting them to <code>PreDefault</code>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> While the `Default` loading phase is suitable for most gameplay modules in your project, plugins sometimes need to load earlier. If you frequently see errors from Unreal Editor trying to find C++ classes in a plugin, try setting them to `PreDefault`.
 
 The other parameters used by this list include the following:
 

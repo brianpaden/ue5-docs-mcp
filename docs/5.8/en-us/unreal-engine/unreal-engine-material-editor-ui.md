@@ -4,7 +4,11 @@
 
 > Application Version: 5.8
 
+A breakdown of the Material Editor user interface.
+
 The Material Editor UI consists of a menu bar, a toolbar, and the five main regions shown below.
+
+![Material Editor User Interface](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0b6b9fe2-944e-47d3-9bc5-45a2ec0b0ff9/material-editor-ui-full.png)
 
 | **Number** | **Description** |
 | --- | --- |
@@ -16,8 +20,10 @@ The Material Editor UI consists of a menu bar, a toolbar, and the five main regi
 | 6 | Stats Panel |
 | 7 | Palette Panel |
 
-* You can close any panel by clicking the small "X" in the upper-right corner of the tab. You can also hide any panel by right-clicking on the tab, and then clicking **Hide Tab** in the context menu that appears. To once again display a panel that you have closed, click that panel's name in the **Window** menu.
-* Pressing **F1** displays the Unreal Engine Materials documentation.
+> [!TIP]
+>
+> * You can close any panel by clicking the small "X" in the upper-right corner of the tab. You can also hide any panel by right-clicking on the tab, and then clicking **Hide Tab** in the context menu that appears. To once again display a panel that you have closed, click that panel's name in the **Window** menu.
+> * Pressing **F1** displays the Unreal Engine Materials documentation.
 
 ## Menu Bar
 
@@ -123,6 +129,8 @@ The Material Editor UI consists of a menu bar, a toolbar, and the five main regi
 
 ## Toolbar
 
+![Material Editor toolbar](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/78b88648-bb8f-4aff-baa2-a996967c7048/materials-toolbar.png)
+
 The following table lists the options in the Toolbar and what they do.
 
 | **Icon** | **Description** |
@@ -131,7 +139,7 @@ The following table lists the options in the Toolbar and what they do.
 | Browse icon | Finds and selects the current asset in the Content Browser. |
 | Apply Icon | Applies any changes made in the Material Editor to the original Material and any uses of that Material in the world. |
 | Search icon | Finds expressions and comments in the current Material. |
-| Home Icon | Centers the [Main Material node](https://dev.epicgames.com/documentation/unreal-engine/using-the-main-material-node-in-unreal-engine?application_version=5.8) in the **Material Graph** panel. |
+| Home Icon | Centers the [Main Material node](using-the-main-material-node-in-unreal-engine.md) in the **Material Graph** panel. |
 | Hierarchy icon | Displays a list of all Material Instances using the current Material as a parent. |
 | Live Update options | Toggle which elements in the Material Editor UI will update in realtime. |
 | Clean Graph icon | Deletes any Material nodes that are not connected to the Material. |
@@ -173,7 +181,7 @@ This table details the options available in the Material Editor preview viewport
 
 This panel contains a property window for all currently selected Material expression and function nodes. If no nodes are selected, the base properties of the Material are displayed.
 
-See [Material Properties](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-properties?application_version=5.8) for descriptions of all Material properties.
+See [Material Properties](unreal-engine-material-properties.md) for descriptions of all Material properties.
 
 ## Material Graph Panel
 
@@ -183,7 +191,7 @@ This panel contains a graph of all Material expressions that belong to this Mate
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e2b0b66c-ecb6-4b1e-8aaf-c625df3681de/materialeditor_materialnode.png "MaterialEditor_MaterialNode.png")
 
-See [Material Inputs](https://dev.epicgames.com/documentation/unreal-engine/material-inputs-in-unreal-engine?application_version=5.8) for descriptions of the various inputs on the Main Material node.
+See [Material Inputs](material-inputs-in-unreal-engine.md) for descriptions of the various inputs on the Main Material node.
 
 ## Palette Panel
 
@@ -194,11 +202,11 @@ The **Palette** panel contains a categorized list of all the Material nodes you 
 The Palette is hidden by default. Click the **Palette** tab in the upper-right corner of the Material Editor to display the Palette. Click the **Pin** icon if you want the Palette to remain visible while you work.
 
 ![Open Material Palette](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/af7d4aab-f5e4-487d-9184-8a64d6686232/palette-open.png)
+> [!TIP]
+>
+> You can filter the Material nodes listed in the **Palette** panel by choosing either **Expressions** or **Functions** in the **Category** drop-down list.
 
-
-You can filter the Material nodes listed in the **Palette** panel by choosing either **Expressions** or **Functions** in the **Category** drop-down list.
-
-For more information about Material functions, see [Material Functions](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-functions-overview?application_version=5.8).
+For more information about Material functions, see [Material Functions](unreal-engine-material-functions-overview.md).
 
 ### Stats Panel
 
@@ -212,7 +220,9 @@ The number of shader instructions used in the Material as well as any Compiler E
 
 This panel shows the **High Level Shader Language** (HLSL) code that is generated by the current Material. Be aware that this is not an editor; you will not be able to change the HLSL code. Rather, this is merely a viewer to allow you to visualize the code defined by your Material network.
 
-By default the **Code View** panel is not visible. To display the **Code View** panel, open the **Window** menu and click on **HLSL Code**.
+> [!NOTE]
+>
+> By default the **Code View** panel is not visible. To display the **Code View** panel, open the **Window** menu and click on **HLSL Code**.
 
 ### Platform Stats
 
@@ -240,7 +250,9 @@ In order to see stats for **Android** you will need to first install **Mali Offl
 
    ![Android platform stats](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f1d511e0-2221-4ba9-a0b2-f15692210bb7/platform-stats-android.png)
 
-You cannot see the Android Platform stats without installing the Mali Offline Compiler.
+> [!NOTE]
+>
+> You cannot see the Android Platform stats without installing the Mali Offline Compiler.
 
 ## Graph Controls
 

@@ -1,8 +1,10 @@
 # MakeStairMesh
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/MakeStairMesh
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/makestairmesh
 
 > Application Version: 5.8
+
+MakeStairMesh (v2) Make a stair mesh Output(s): Mesh - Output mesh
 
 ### Description
 

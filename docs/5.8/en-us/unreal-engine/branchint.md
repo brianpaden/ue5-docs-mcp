@@ -1,6 +1,6 @@
 # BranchInt
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/BranchInt
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/branchint
 
 > Application Version: 5.8
 

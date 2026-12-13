@@ -4,15 +4,19 @@
 
 > Application Version: 5.8
 
+How to integrate Horde with Perforce and Slack for use with Unreal Engine.
+
 ## Perforce
 
 ### General
 
-Horde uses Perforce primarily for CI functionality but also supports reading configuration data directly from a Perforce server (see [Configuration > Orientation](https://dev.epicgames.com/documentation/unreal-engine/horde-orientation-for-unreal-engine?application_version=5.8)).
+Horde uses Perforce primarily for CI functionality but also supports reading configuration data directly from a Perforce server (see [Configuration > Orientation](horde-orientation-for-unreal-engine.md)).
 
-The Perforce connection to use for reading configuration files is configured alongside the server deployment via the `perforce` property in the server [Server.json](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#serversettings) file.
+The Perforce connection to use for reading configuration files is configured alongside the server deployment via the `perforce` property in the server [Server.json](horde-settings-for-unreal-engine.md#serversettings) file.
 
-Support for other version control systems may be added in the future.
+> [!NOTE]
+>
+> Support for other version control systems may be added in the future.
 
 ### Clusters
 
@@ -20,7 +24,7 @@ Epic's Perforce deployment is quite elaborate, and the desire to scale our CI bu
 
 Horde supports the use of multiple independent Perforce installations and load balancing across multiple mirrors within each installation. A collection of Perforce servers that mirror the same data is called a cluster. If desired, you can configure each stream in the CI system to use a different cluster.
 
-Clusters are configured through the `perforceClusters` property in the [globals.json](https://dev.epicgames.com/documentation/unreal-engine/horde-schema-for-unreal-engine?application_version=5.8#globals) config file.
+Clusters are configured through the `perforceClusters` property in the [globals.json](horde-schema-for-unreal-engine.md#globals) config file.
 
 There are several configurables for each cluster:
 
@@ -29,7 +33,7 @@ There are several configurables for each cluster:
   + `ServerAndPort`: The server part may be a DNS entry with multiple records, in which case it will be actively load balanced.
   + `ResolveDns`: If true, the given DNS name is resolved to find a concrete list of servers to be used. This allows IT/infrastructure teams to add and remove servers to a cluster without reconfiguring Horde.
   + `Properties`: Specifies properties that the agent must have to select this server.
-  + `HealthCheck`: If true, the Horde server will periodically poll the server for its health on a well-known endpoint. See [Health Checks](https://dev.epicgames.com/documentation/unreal-engine/horde-integrations-for-unreal-engine?application_version=5.8#health-checks) for more information.
+  + `HealthCheck`: If true, the Horde server will periodically poll the server for its health on a well-known endpoint. See [Health Checks](horde-integrations-for-unreal-engine.md#health-checks) for more information.
 * `Credentials`: A list of usernames/passwords/tickets for different accounts on this server. CI jobs can request these credentials.
 * `ServiceAccount`: Sets the account username that Horde should use for internal operations, such as querying commits from a stream, submitting on behalf of another user, and so on.
 * `CanImpersonate`: Indicates whether Horde should attempt to impersonate other users when submitting changes after a successful preflight-and-submit operation. Typically requires an administrator account.
@@ -128,11 +132,11 @@ The Horde Slack app can be configured using the following manifest. Note the `{{
 
 You can find a suitable application icon in the source tree under `Horde/Horde.Server/Slack`, along with icons that you can use for build health notification prompts.
 
-Horde requires two tokens to be configured in the server's [Server.json](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#serversettings) file to operate fully:
+Horde requires two tokens to be configured in the server's [Server.json](horde-settings-for-unreal-engine.md#serversettings) file to operate fully:
 
 * `SlackToken`: Bot token used to post messages to channels (has an `xoxb-` prefix). The Horde bot user must also be explicitly invited to any channels where it needs to post.
 * `SlackSocketToken`: Token used to open a WebSocket connection to Slack and provide interactive functionality (has an `xapp-` prefix), responding to button presses, and so on.
 
 ### User Mapping
 
-Horde users are mapped to Slack users by correlating the email address in the user's [OIDC profile](https://dev.epicgames.com/documentation/unreal-engine/horde-server-for-unreal-engine?application_version=5.8) with their Slack user profile. Horde will use avatars configured through Slack in the dashboard for any successfully mapped email address.
+Horde users are mapped to Slack users by correlating the email address in the user's [OIDC profile](horde-server-for-unreal-engine.md) with their Slack user profile. Horde will use avatars configured through Slack in the dashboard for any successfully mapped email address.

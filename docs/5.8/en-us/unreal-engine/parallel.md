@@ -1,6 +1,6 @@
 # Parallel
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Parallel
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/parallel
 
 > Application Version: 5.8
 

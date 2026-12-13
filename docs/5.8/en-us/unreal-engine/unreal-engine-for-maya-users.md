@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Resources for Maya users learning Unreal Engine.
+
 If you're looking to extend or transition your Maya pipeline into Unreal Engine, this section provides a helpful starting point to:
 
 - Outline similarities and differences between Maya and Unreal Engine.
@@ -15,25 +17,9 @@ If you're looking to extend or transition your Maya pipeline into Unreal Engine,
 
 ## Topics
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you're never used Unreal Engine before, start by reading the <a data-document-id=\"3952336\" href=\"https://dev.epicgames.com/documentation/unreal-engine/unreal-editor-and-features-overview-for-maya-users?application_version=5.8\">Unreal Editor and Features Overview for Maya Users</a> page, which maps key Maya terms, concepts, and workflows to those of Unreal Engine.   ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If you're never used Unreal Engine before, start by reading the [Unreal Editor and Features Overview for Maya Users](unreal-editor-and-features-overview-for-maya-users.md) page, which maps key Maya terms, concepts, and workflows to those of Unreal Engine.
 
-- [Related Document](en-us/unreal-engine/unreal-editor-and-features-overview-for-maya-users.md)
+- [Unreal Editor and Features Overview for Maya Users](unreal-editor-and-features-overview-for-maya-users.md) — A guided overview of Unreal Engine's core features for Maya users.
 
-- [Related Document](en-us/unreal-engine/getting-started-animating-and-rendering-in-unreal-engine-for-maya-users.md)
+- [Getting Started Animating in Unreal Engine for Maya Users](getting-started-animating-and-rendering-in-unreal-engine-for-maya-users.md) — A guide for Maya users new to Unreal Engine to learn how to get set up by creating a project, animating some objects, and getting final renders.

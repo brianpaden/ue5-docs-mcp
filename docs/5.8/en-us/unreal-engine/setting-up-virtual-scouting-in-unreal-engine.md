@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-This guide covers how to set up your headset to use the Virtual Scouting tools. For an overview of Virtual Scouting, refer to [Virtual Scouting](https://dev.epicgames.com/documentation/unreal-engine/virtual-scouting-in-unreal-engine?application_version=5.8).
+An overview of the new Virtual Scouting tools and the prerequisites for using them.
+
+This guide covers how to set up your headset to use the Virtual Scouting tools. For an overview of Virtual Scouting, refer to [Virtual Scouting](virtual-scouting-in-unreal-engine.md).
 
 To use Virtual Scouting, you must set up a compatible VR headset, as well as the OpenXR runtime provider. Then, you can create an Unreal Engine project and enable the Virtual Scouting plugin.
 
@@ -121,7 +123,7 @@ To remove VR Game Input Mappings, follow these steps:
 
 ##### Rendering Considerations
 
-Instance culling is not supported in VR. If your project has instance culling enabled (as it is in the [City Sample](https://www.fab.com/listings/4898e707-7855-404b-af0e-a505ee690e68) project), then you must disable it with the console variable `r.InstanceCulling.OcclusionCull=0`. To learn more about culling, see [Visibility and Occlusion Culling Reference](https://dev.epicgames.com/documentation/unreal-engine/visibility-and-occlusion-culling-reference-in-unreal-engine?application_version=5.8).
+Instance culling is not supported in VR. If your project has instance culling enabled (as it is in the [City Sample](https://www.fab.com/listings/4898e707-7855-404b-af0e-a505ee690e68) project), then you must disable it with the console variable `r.InstanceCulling.OcclusionCull=0`. To learn more about culling, see [Visibility and Occlusion Culling Reference](visibility-and-occlusion-culling-reference-in-unreal-engine.md).
 
 **Lumen** and **Nanite** work in VR but, as of Unreal Engine 5.4, there is a significant performance demand when using Lumen. You may need to lower your project’s scalability settings to improve performance. You can lower screen percentage to improve performance but this will be at the expense of rendering artifacts, especially on text elements such as the VR Palette Menu.
 
@@ -131,7 +133,7 @@ To launch Virtual Scouting, you must disable alpha channel support for post-proc
 
 ##### Outline Stencil Support
 
-The Virtual Scouting tools use stencil materials to draw outlines on objects (see [Content Placement Tool](https://dev.epicgames.com/documentation/unreal-engine/using-the-virtual-scouting-tools-in-unreal-engine?application_version=5.8#contentplacementtool)). To enable outline stencils, go to **Project Settings** > **Engine** > **Rendering** and set **Custom Depth-Stencil Pass** to **Enabled with Stencil**.
+The Virtual Scouting tools use stencil materials to draw outlines on objects (see [Content Placement Tool](using-the-virtual-scouting-tools-in-unreal-engine.md#contentplacementtool)). To enable outline stencils, go to **Project Settings** > **Engine** > **Rendering** and set **Custom Depth-Stencil Pass** to **Enabled with Stencil**.
 
 ### Project and User Settings
 
@@ -169,7 +171,7 @@ To set the VR mode for Virtual Scouting, on the main toolbar, next to the VREdit
 
 ![VREditor Button and Mode selection drop down](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3257eb26-1dfe-4ae0-89ec-f0efe9682c66/vreditor-mode.png)
 
-Ensure the Scouting Default mode is selected. To learn more about the customization of VREditor modes, see [Create a New XR Creative Mode and Toolset](https://dev.epicgames.com/documentation/unreal-engine/customizing-virtual-scouting-in-unreal-engine?application_version=5.8).
+Ensure the Scouting Default mode is selected. To learn more about the customization of VREditor modes, see [Create a New XR Creative Mode and Toolset](customizing-virtual-scouting-in-unreal-engine.md).
 
 ### Launch Into VR
 
@@ -177,4 +179,4 @@ To start the Virtual Scouting toolset and view your level in VR, click the VREdi
 
 ![VREditor Button on Main Toolbar](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0cbfb72e-19f8-4e8b-af36-3298094f0c12/vreditor-launch.png)
 
-To learn more about using the Virtual Scouting toolset, see [Using the VR Tools](https://dev.epicgames.com/documentation/unreal-engine/using-the-virtual-scouting-tools-in-unreal-engine?application_version=5.8).
+To learn more about using the Virtual Scouting toolset, see [Using the VR Tools](using-the-virtual-scouting-tools-in-unreal-engine.md).

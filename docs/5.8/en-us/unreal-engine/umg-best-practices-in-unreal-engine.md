@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+Tips and Tricks for working with Unreal Motion Graphics.
+
 As you start to experiment with and create UI elements with **Unreal Motion Graphics (UMG)** you might ask yourself if you are doing things the most efficient way possible.
 While that largely depends on the scope of your project, this page will outline some of the things you may want to consider when setting up your UI.
 
-For example, if you are creating a simplistic UI screen that has a handful of variables that are going to change frequently, you might consider using [Property Bindings](https://dev.epicgames.com/documentation/unreal-engine/property-binding-for-umg-in-unreal-engine?application_version=5.8) to drive those changes.
-However, if you have a more complex UI screen with several properties that are going to change at specific times, it might be better to use [Event Based](https://dev.epicgames.com/documentation/unreal-engine/driving-ui-updates-with-events-in-unreal-engine?application_version=5.8) logic to perform those changes rather than checking them every frame to see if they should change.
+For example, if you are creating a simplistic UI screen that has a handful of variables that are going to change frequently, you might consider using [Property Bindings](property-binding-for-umg-in-unreal-engine.md) to drive those changes.
+However, if you have a more complex UI screen with several properties that are going to change at specific times, it might be better to use [Event Based](driving-ui-updates-with-events-in-unreal-engine.md) logic to perform those changes rather than checking them every frame to see if they should change.
 
 Keep in mind that there are no "right" or "wrong" answers when it comes to creating content with UMG and you should go with what works best for you in your given situation.
 With that said, the topics covered on this page are things that you can consider when creating your content and then decide whether or not to implement them.
@@ -21,7 +23,7 @@ For example if your target is 1080x1920, author each of your Widget Blueprints u
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e77b8bb7-9984-4a9f-adda-40d0d8776164/screensizeoption.png)
 
 Previewing what it will look like on other screen sizes is fine, but try to avoid building your screens on different screen sizes as that may lead to some things appearing to scale and some not appearing to scale.
-Speaking of scale, whenever you are creating content inside of UMG, try to create that content at a [DPI Scale](https://dev.epicgames.com/documentation/unreal-engine/dpi-scaling-in-unreal-engine?application_version=5.8) of 1.0.
+Speaking of scale, whenever you are creating content inside of UMG, try to create that content at a [DPI Scale](dpi-scaling-in-unreal-engine.md) of 1.0.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4a203d4d-d276-48ce-aef1-6b17f293b846/onescale.png)
 
@@ -55,9 +57,9 @@ Ideally, the corners and wood panel would be their own textures so that you can 
 Inside UMG you can set the texture **Draw As** option to different settings, this would have been a good chance to use the **Border** mode which supports tiling.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e4989d36-a7a4-463c-8b7c-35e99441664e/bordertile.png)
-
-
-Please see the [Mobile Rendering Features](https://dev.epicgames.com/documentation/unreal-engine/mobile-rendering-features-in-unreal-engine?application_version=5.8) for more information on creating textures for mobile devices.
+> [!NOTE]
+>
+> Please see the [Mobile Rendering Features](mobile-rendering-features-in-unreal-engine.md) for more information on creating textures for mobile devices.
 
 ## Tips and Tricks
 
@@ -65,7 +67,7 @@ This section highlights some tips and tricks you can use when working with UMG o
 
 ### Formatting Tip
 
-When working with panels like Vertical or Horizontal Boxes, whether to use **Fill** or **Auto** for the Size of a [Slot](https://dev.epicgames.com/documentation/unreal-engine/umg-slots-in-unreal-engine?application_version=5.8) comes into play.
+When working with panels like Vertical or Horizontal Boxes, whether to use **Fill** or **Auto** for the Size of a [Slot](umg-slots-in-unreal-engine.md) comes into play.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f077d865-782f-43cb-bb38-8a01da1be355/auto1.png)
 
@@ -139,6 +141,6 @@ Use this to your advantage when constructing your screens and content. If you ha
 Some optimizations you can consider when authoring your UI Screens include:
 
 * Use **Textures** instead of **Materials** for your art whenever possible.
-* Use [Events to Drive UI](https://dev.epicgames.com/documentation/unreal-engine/driving-ui-updates-with-events-in-unreal-engine?application_version=5.8) updates whenever possible instead of Bindings or Tick events.
+* Use [Events to Drive UI](driving-ui-updates-with-events-in-unreal-engine.md) updates whenever possible instead of Bindings or Tick events.
 * Use the  to cache Widgets that do not change very often.
 * Use the **Widget Reflector** (**Ctrl+Shift+W**) to get information and statistics about your Widgets.

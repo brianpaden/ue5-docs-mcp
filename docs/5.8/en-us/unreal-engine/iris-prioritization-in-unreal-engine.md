@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Prioritize objects for replication with Iris.
+
 The **Iris Prioritization System** prioritizes actors for replication. Not every replicated object or property is updated each frame due to limited bandwidth. To determine what objects are most important to replicate each frame, the prioritization system ranks objects and actors by assigning them a floating point *replication priority*. The higher the priority relative to other objects, the more likely it is for an object to be replicated. Different priority ranges have different impacts on whether an object is considered for replication:
 
 * 0.0 up to, but not including 1.0: Object is not considered for replication this frame.
@@ -13,8 +15,8 @@ Replication priority accumulates across network ticks until an object is replica
 
 Iris provides two types of prioritization:
 
-* [Static](https://dev.epicgames.com/documentation/unreal-engine/iris-prioritization-in-unreal-engine?application_version=5.8#staticprioritizers)
-* [Dynamic](https://dev.epicgames.com/documentation/unreal-engine/iris-prioritization-in-unreal-engine?application_version=5.8#dynamicprioritizers)
+* [Static](iris-prioritization-in-unreal-engine.md#staticprioritizers)
+* [Dynamic](iris-prioritization-in-unreal-engine.md#dynamicprioritizers)
 
 ## Static Prioritizers
 
@@ -57,7 +59,7 @@ Dynamic prioritizers assign a variable priority number to an object or actor dep
 * `SphereWithOwnerBoostNetObjectPrioritizer`
 * `NetObjectCountLimiter`
 
-You can either choose a built-in dynamic prioritizer or create your own. For more information on how to create your own dynamic prioritizer, see [Create a Custom Dynamic Prioritizer](https://dev.epicgames.com/documentation/unreal-engine/iris-prioritization-in-unreal-engine?application_version=5.8#createacustomdynamicprioritizer).
+You can either choose a built-in dynamic prioritizer or create your own. For more information on how to create your own dynamic prioritizer, see [Create a Custom Dynamic Prioritizer](iris-prioritization-in-unreal-engine.md#createacustomdynamicprioritizer).
 
 ### Specify a Dynamic Prioritizer
 
@@ -90,7 +92,9 @@ To assign a dynamic prioritizer for a replicated object, follow these steps:
             FNetObjectPrioritizerHandle PrioritizerHandle = ReplicationSystem->GetPrioritizerHandle(FName("SphereNetObjectPrioritizer"));
    ```
 
-   If you intend to use a custom dynamic prioritizer, ensure that your prioritizer is configured in your `DefaultEngine.ini` file. For more information, see [Configure a Custom Dynamic Prioritizer](https://dev.epicgames.com/documentation/unreal-engine/iris-prioritization-in-unreal-engine?application_version=5.8#configureacustomdynamicprioritizer) section.
+   > [!NOTE]
+   >
+   > If you intend to use a custom dynamic prioritizer, ensure that your prioritizer is configured in your `DefaultEngine.ini` file. For more information, see [Configure a Custom Dynamic Prioritizer](iris-prioritization-in-unreal-engine.md#configureacustomdynamicprioritizer) section.
 4. Assign your object to use the dynamic prioritizer.
 
    ```
@@ -157,7 +161,7 @@ For example, the default configuration settings are:
 
 #### Sphere With Owner Boost Prioritizer
 
-The `SphereWithOwnerBoostNetObjectPrioritizer` is the same as the [Sphere Prioritizer](https://dev.epicgames.com/documentation/unreal-engine/iris-prioritization-in-unreal-engine?application_version=5.8#sphereprioritizer), but provides a priority boost for the owning connection. In these cases, the prioritizer adds the value of `OwnerPriorityBoost` to the priority that is normally calculated by the sphere prioritizer.
+The `SphereWithOwnerBoostNetObjectPrioritizer` is the same as the [Sphere Prioritizer](iris-prioritization-in-unreal-engine.md#sphereprioritizer), but provides a priority boost for the owning connection. In these cases, the prioritizer adds the value of `OwnerPriorityBoost` to the priority that is normally calculated by the sphere prioritizer.
 
 ##### Configure Sphere With Owner Boost Prioritizer
 
@@ -221,8 +225,10 @@ where:
 * `CONFIG_MODULE_NAME` is the name of the module where your prioritizer’s associated configuration is defined.
 * `PRIORITZER_CONFIG_NAME` is the name of the custom prioritizer’s configuration class.
 
-There is a special `DefaultPrioritizer` that, if set, is automatically used for all objects with a valid `WorldLocation`.
+> [!NOTE]
+>
+> There is a special `DefaultPrioritizer` that, if set, is automatically used for all objects with a valid `WorldLocation`.
 
 #### Use a Custom Dynamic Prioritizer
 
-To use your custom dynamic prioritizer for a replicated object, follow the steps in [Specify a Dynamic Prioritizer](https://dev.epicgames.com/documentation/unreal-engine/iris-prioritization-in-unreal-engine?application_version=5.8#specifyadynamicprioritizer) and use the name of your prioritizer in the call to `GetPrioritizerHandle` in Step 3.
+To use your custom dynamic prioritizer for a replicated object, follow the steps in [Specify a Dynamic Prioritizer](iris-prioritization-in-unreal-engine.md#specifyadynamicprioritizer) and use the name of your prioritizer in the call to `GetPrioritizerHandle` in Step 3.

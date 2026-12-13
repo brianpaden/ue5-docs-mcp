@@ -1,6 +1,6 @@
 # Interpolate
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Interpolate
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/interpolate
 
 > Application Version: 5.8
 

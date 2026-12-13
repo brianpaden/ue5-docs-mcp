@@ -4,12 +4,16 @@
 
 > Application Version: 5.8
 
-When animating **Skeletal Meshes**, there may be instances when you want to let physics take control of the mesh (such as a character entering a rag-doll state).
-After physics has been applied, using the **Animation Pose Snapshot** feature, you can capture a Skeletal Mesh pose (storing all the Bone Transform data) within a [Blueprint](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8).
-You can then retrieve that informaiton inside an [Animation Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8) and use the saved pose as a source to blend from (as seen in the example video below).
+Animation Pose Snapshots can capture a runtime Skeletal Mesh Pose inside a Blueprint and can be used for blending in or out of additional poses within an Animation Blueprint.
 
-Above, our character enters a rag-doll state when we press the R key and we use the **Pose Snapshot** node in our [Character Blueprint](https://dev.epicgames.com/documentation/unreal-engine/blueprint-class-assets-in-unreal-engine?application_version=5.8) to save off the pose of our Skeletal Mesh.
-When we press the R key again, our character blends from that snapshot into and plays a "get up" [Animation Montage](https://dev.epicgames.com/documentation/unreal-engine/animation-montage-in-unreal-engine?application_version=5.8) before resuming the normal locomotion state.
+When animating **Skeletal Meshes**, there may be instances when you want to let physics take control of the mesh (such as a character entering a rag-doll state).
+After physics has been applied, using the **Animation Pose Snapshot** feature, you can capture a Skeletal Mesh pose (storing all the Bone Transform data) within a [Blueprint](blueprints-visual-scripting-in-unreal-engine.md).
+You can then retrieve that informaiton inside an [Animation Blueprint](animation-blueprints-in-unreal-engine.md) and use the saved pose as a source to blend from (as seen in the example video below).
+
+[Video: 0\_znkgy6p0](https://dev.epicgames.com/community/api/cms/videos/0_znkgy6p0/embed.html)
+
+Above, our character enters a rag-doll state when we press the R key and we use the **Pose Snapshot** node in our [Character Blueprint](blueprint-class-assets-in-unreal-engine.md) to save off the pose of our Skeletal Mesh.
+When we press the R key again, our character blends from that snapshot into and plays a "get up" [Animation Montage](animation-montage-in-unreal-engine.md) before resuming the normal locomotion state.
 This grants us the ability to take whatever pose the character ends up in as a result of physics and generate a smooth blend from that pose into an animation of the character getting back to their feet.
 
 ## Save Pose Snapshot
@@ -19,10 +23,10 @@ After getting the Skeletal Mesh and Anim Instance, you can call the **Save Pose 
 You can manually enter a name into the **Snapshot Name** field or create a variable to store the name.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ca6c5424-6bce-4d63-84cd-1b96b90ce16e/posesnapshotblueprint.png)
-
-
-The name you provide as the **Snapshot Name** must also be used when attempting to retrieve the Pose Snapshot inside your **Animation Blueprint**.
-Additionally, when calling Save Pose Snapshot, the snapshot is taken at the current LOD. For example, if you took the snapshot at LOD1 and then used it at LOD0, any bones not in LOD1 will use the mesh's reference pose.
+> [!WARNING]
+>
+> The name you provide as the **Snapshot Name** must also be used when attempting to retrieve the Pose Snapshot inside your **Animation Blueprint**.
+> Additionally, when calling Save Pose Snapshot, the snapshot is taken at the current LOD. For example, if you took the snapshot at LOD1 and then used it at LOD0, any bones not in LOD1 will use the mesh's reference pose.
 
 ## Retrieve Pose Snapshot
 
@@ -34,8 +38,8 @@ Below is the graph used for the example of a character getting up from a rag-dol
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cb3ab88c-7eab-499e-9d1b-cdcad36047f3/posesnapshotanimbp.png)
 
-Above, we have a [State Machine](https://dev.epicgames.com/documentation/unreal-engine/state-machines-in-unreal-engine?application_version=5.8) called **Default** that drives our character's locomotion and uses a **Slot** node called **MySlot** that plays an Animation Montage of our character getting up.
-We use the [Blend Poses by bool](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-blend-nodes-in-unreal-engine?application_version=5.8#blendposesbybool) node to determine if our character has stopped moving, where if **True** we switch over to our Pose Snapshot.
+Above, we have a [State Machine](state-machines-in-unreal-engine.md) called **Default** that drives our character's locomotion and uses a **Slot** node called **MySlot** that plays an Animation Montage of our character getting up.
+We use the [Blend Poses by bool](animation-blueprint-blend-nodes-in-unreal-engine.md#blendposesbybool) node to determine if our character has stopped moving, where if **True** we switch over to our Pose Snapshot.
 If **False**, we blend from the Pose Snapshot into our slotted Animation Montage before continuing on with our normal Default State Machine.
 
 ## Snapshot Pose Function
@@ -57,3 +61,5 @@ This will expose a Pose Snapshot input pin on the node where you can pass in you
 ## Additional Resource
 
 Additional information about this feature can be seen in the following Live Training Stream.
+
+[Video: V\_uWLPUw](https://dev.epicgames.com/community/api/cms/videos/V_uWLPUw/embed.html)

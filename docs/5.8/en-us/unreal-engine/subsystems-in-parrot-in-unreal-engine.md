@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-Parrot uses [subsystems](https://dev.epicgames.com/documentation/unreal-engine/programming-subsystems-in-unreal-engine?application_version=5.8) in Unreal Engine. Subsystems provide engine-managed lifetimes and add extension points for common functions. If you’ve used a [Singleton Pattern](https://en.wikipedia.org/wiki/Singleton_pattern) in Unity, subsystems fill a similar need. Subsystems are tied directly to the following scopes in the engine:
+Learn about how Parrot uses subsystems.
+
+Parrot uses [subsystems](programming-subsystems-in-unreal-engine.md) in Unreal Engine. Subsystems provide engine-managed lifetimes and add extension points for common functions. If you’ve used a [Singleton Pattern](https://en.wikipedia.org/wiki/Singleton_pattern) in Unity, subsystems fill a similar need. Subsystems are tied directly to the following scopes in the engine:
 
 - Engine
 - Editor
@@ -18,7 +20,7 @@ A common reason to use subsystems is when you need to expose common C++ function
 
 ## Audio Subsystem Example
 
-Parrot uses an [audio subsystem](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-audio-implementation-in-parrot?application_version=5.8) for the following reasons:
+Parrot uses an [audio subsystem](unreal-engine-audio-implementation-in-parrot.md) for the following reasons:
 
 - The subsystem is tied to the Game Instance’s lifetime without being on the Game Instance itself.
 - The subsystem is accessible in C++ and Blueprint.

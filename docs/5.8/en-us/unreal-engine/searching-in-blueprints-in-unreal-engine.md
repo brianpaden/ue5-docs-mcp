@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+Getting the most out of searching in Blueprints, from indexing all Blueprints to advanced search syntax
+
 ## Searching Blueprints
 
-When in the Blueprint Editor, you can click on **Search** in the **Toolbar** or use **Ctrl+F** to bring up the [Find Results](https://dev.epicgames.com/documentation/unreal-engine/find-result-panel-in-the-blueprints-visual-scripting-editor-for-unreal-engine?application_version=5.8) window.
+When in the Blueprint Editor, you can click on **Search** in the **Toolbar** or use **Ctrl+F** to bring up the [Find Results](find-result-panel-in-the-blueprints-visual-scripting-editor-for-unreal-engine.md) window.
 Here, you can search your Blueprints for nodes, pins, pin values, graphs, variables, and variable values that match your search query. You are also able to search animation graphs.
 
 Right-clicking on a node in a Blueprint or an element in the **My Blueprint** window and clicking on **Find References** will also open the **Find Results** window, with the search
@@ -17,6 +19,8 @@ Searching is an asynchronous process, meaning it will not prevent you from using
 It leverages the Asset Registry for the searchable data, so the most recently indexed data is always with the asset file.
 
 By default, this tool searches your current Blueprint, but by unchecking the **Find in Current Blueprint Only** checkbox, you can search all Blueprints in the project. When Blueprints are not indexed in the system, it will inform you, as in the below image:
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5c7af14d-bfce-44e7-bb12-f804c979109b/indexingprompt.png)
 
 Clicking **Index All** results in an extremely slow process that will stall the editor, as it loads all un-indexed Blueprints and re-saves them to cache searchable data. If you do not
 wish to re-save the content, or the content is protected by source control and cannot be checked out, it will simply load all Blueprint assets to cache the latest searchable data in memory.
@@ -43,9 +47,9 @@ An example search string is `Nodes(Name=Coin)`, which will find all nodes in the
 | * Pins * Variables/Properties * Components | * Name * DefaultValue * IsArray (Explicit) * IsReference (Explicit) * IsSCSComponent (Explicit) * PinCategory (Explicit) * ObjectClass (Explicit) |  |
 
   
-
-
-PinCategory is the type of pin, "bool", "string", "Actor", "MyBlueprint". ObjectClass is the struct or object represented by the pin/variable/component.
+> [!TIP]
+>
+> PinCategory is the type of pin, "bool", "string", "Actor", "MyBlueprint". ObjectClass is the struct or object represented by the pin/variable/component.
 
 ### The All Subfilter
 

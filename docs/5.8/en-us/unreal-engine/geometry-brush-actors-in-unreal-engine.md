@@ -4,11 +4,15 @@
 
 > Application Version: 5.8
 
+Guide to using BSP brushes to create level geometry in Unreal Engine.
+
 Geometry Brushes, also known as Binary Space Partitioning (BSP) brushes, is Unreal Engine's tool for level construction. Conceptually, it is best to think of a Geometry Brush as filling in and carving out volumes of space in your level. You can use the brushes to create basic shapes for your level design process, either as permanent fixtures or as something temporary to test while your artists create the final meshes.
 
-Previously, Geometry Brushes were used as the primary building block in level design. However, that role has been passed on to [Static Meshes](https://dev.epicgames.com/documentation/unreal-engine/static-meshes?application_version=5.8) and in-engine [modeling tools](https://dev.epicgames.com/documentation/unreal-engine/getting-started-with-modeling-mode?application_version=5.8), which are far more efficient. However, Geometry Brushes can still be helpful in the early stages of a product for rapid prototyping of levels and objects. This document goes over the use of Geometry Brushes and how to use them for your level.
+Previously, Geometry Brushes were used as the primary building block in level design. However, that role has been passed on to [Static Meshes](static-meshes.md) and in-engine [modeling tools](getting-started-with-modeling-mode.md), which are far more efficient. However, Geometry Brushes can still be helpful in the early stages of a product for rapid prototyping of levels and objects. This document goes over the use of Geometry Brushes and how to use them for your level.
 
- Geometry Brushes are not recommended as a final method of level design. It is not required, but can be useful at the early stages of creation. 
+> [!WARNING]
+>
+> Geometry Brushes are not recommended as a final method of level design. It is not required, but can be useful at the early stages of creation.
 
 ## Uses for Geometry Brushes
 
@@ -52,8 +56,8 @@ Create a brush using the **Geometry** tab in the **Place Actors** panel:
 3. Drag one of the primitive types from the list into a **Viewport**.
 
    ![Placing geometry brush in Level](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/775881e7-e3d8-4e05-9552-e6828d8ec566/place-geometry-in-level-ue-5-1.png)
-4. Choose the [Brush Type](https://dev.epicgames.com/documentation/unreal-engine/geometry-brush-actors-in-unreal-engine?application_version=5.8#brushtypes) (additive or subtractive) in the **Details** panel.
-5. Modify your Brush using the **Brush Settings** in the Details panel, the transform widget, or activate the **Brush Editing Mode**. See [Modifying Brushes](https://dev.epicgames.com/documentation/unreal-engine/geometry-brush-actors-in-unreal-engine?application_version=5.8#modifyingbrushes) for more details.
+4. Choose the [Brush Type](geometry-brush-actors-in-unreal-engine.md#brushtypes) (additive or subtractive) in the **Details** panel.
+5. Modify your Brush using the **Brush Settings** in the Details panel, the transform widget, or activate the **Brush Editing Mode**. See [Modifying Brushes](geometry-brush-actors-in-unreal-engine.md#modifyingbrushes) for more details.
 
 ## Brush Primitives
 
@@ -76,13 +80,13 @@ You can modify Brushes using several methods, each suited to particular situatio
 The best way to change a Brush's actual shape is to use the **Brush Editing Mode**. This editor mode allows the direct manipulation of the Brush's vertices, edges, and faces. It is very similar to working in a very simplified 3D modeling application.
 
 ![BSP Brush Editing Mode](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/dd4974a2-adc9-44b0-a2de-3b9f5a1c28a1/brush-editing-mode-ue-5-1.png)
+> [!TIP]
+>
+> You can have the Brush Editing and Place Actors panels open simultaneously for workflow efficiency.
+>
+> ![BSP Panels](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/193a586e-df56-4d03-b808-a2699055dffe/brush-panels-side-by-side-ue-5-1.png)
 
-
-You can have the Brush Editing and Place Actors panels open simultaneously for workflow efficiency.
-
-![BSP Panels](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/193a586e-df56-4d03-b808-a2699055dffe/brush-panels-side-by-side-ue-5-1.png)
-
-For more information about **Brush Editing Mode** and how to use it to modify Brushes, see the [Level Editor Modes](https://dev.epicgames.com/documentation/unreal-engine/level-editor-modes-in-unreal-engine?application_version=5.8) page.
+For more information about **Brush Editing Mode** and how to use it to modify Brushes, see the [Level Editor Modes](level-editor-modes-in-unreal-engine.md) page.
 
 ### Transform Widgets
 
@@ -113,13 +117,13 @@ Each Brush Type is particularly suited to specific situations.
 
 **Additive** Brushes are solid, filled-in spaces. The Additive Brush is the type you use for any Brush geometry you wish to add to the level. A good way to visualize an additive Brush is to imagine the four walls, the floor, and the ceiling of a room. Each would be a separate box-like Additive Brush in your map, with corners matching up to form an enclosed space.
 
-
+[Video: 1\_xt207hrp](https://dev.epicgames.com/community/api/cms/videos/1_xt207hrp/embed.html)
 
 #### Subtractive
 
 A **Subtractive** Brush is a hollow, carved-out space. This is the type of Brush you would use to remove solid space to create doors, windows, and so on, from previously created additive Brushes. Subtractive space is the only area that players can freely move around in.
 
-
+[Video: 1\_xjik6ruq](https://dev.epicgames.com/community/api/cms/videos/1_xjik6ruq/embed.html)
 
 ### Advanced Properties
 
@@ -142,7 +146,7 @@ The **Polygons** dropdown offers the following options:
 
 The **Solidity** dropdown includes the following:
 
-Be sure to read the [Brush Solidity section](https://dev.epicgames.com/documentation/unreal-engine/geometry-brush-actors-in-unreal-engine?application_version=5.8#brushsolidity) for more details.
+Be sure to read the [Brush Solidity section](geometry-brush-actors-in-unreal-engine.md#brushsolidity) for more details.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/64c495c2-4ee0-4efc-a92f-2cbf86c6086c/soliditydropdown.png)
 
@@ -156,7 +160,7 @@ Be sure to read the [Brush Solidity section](https://dev.epicgames.com/documenta
 
 The **Order** dropdown includes the following:
 
-Be sure to read the [Brush Order](https://dev.epicgames.com/documentation/unreal-engine/geometry-brush-actors-in-unreal-engine?application_version=5.8#brushorder) section for more details:
+Be sure to read the [Brush Order](geometry-brush-actors-in-unreal-engine.md#brushorder) section for more details:
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9efcb20e-3218-4611-98f5-0a35d5263a7a/oderdropdown.png)
 
@@ -184,7 +188,7 @@ The order in which Brushes are placed is critical, as the addition and subtracti
 
 If you subtract from empty space and add on top, the subtractive Brush is essentially ignored, as you cannot subtract from anything. However, if you place those same Brushes in the opposite order, you add to empty space, then subtract from the addition, carving space out of it.
 
-Sometimes you may place Brushes out of order or want to add a new Brush that needs to be calculated before an existing Brush. The Brushes' order can be modified, as seen in the [Brush Properties](https://dev.epicgames.com/documentation/unreal-engine/geometry-brush-actors-in-unreal-engine?application_version=5.8#brushproperties) section.
+Sometimes you may place Brushes out of order or want to add a new Brush that needs to be calculated before an existing Brush. The Brushes' order can be modified, as seen in the [Brush Properties](geometry-brush-actors-in-unreal-engine.md#brushproperties) section.
 
 ## Brush Surfaces
 
@@ -265,4 +269,4 @@ The three types of solidity are explained below.
 
 ## Next Steps
 
-After learning the essentials of Geometry Brushes, you can familiarize yourself with the geometry tools in [Modeling Mode](https://dev.epicgames.com/documentation/unreal-engine/getting-started-with-modeling-mode?application_version=5.8) to further develop your level. To use the Modeling Mode tools on your current Geometry Brushes, you must convert them using **Create Static Mesh** in the **Advanced** tab.
+After learning the essentials of Geometry Brushes, you can familiarize yourself with the geometry tools in [Modeling Mode](getting-started-with-modeling-mode.md) to further develop your level. To use the Modeling Mode tools on your current Geometry Brushes, you must convert them using **Create Static Mesh** in the **Advanced** tab.

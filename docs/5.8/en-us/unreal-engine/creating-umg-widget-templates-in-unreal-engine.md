@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An example of how to create, display and remove UI elements from the screen during gameplay.
+
 Every **Widget Blueprint** that you create with UMG is considered a **User Widget** that can be reused and placed within other Widget Blueprints.
 Both visual and scripted functionality will be carried over into the Blueprint.
 
@@ -15,14 +17,16 @@ Lastly, we will customize what happens when the Button is clicked on a per-insta
 
 First, we need to create a Button and set up the script for what happens when we click the Button.
 
-For this how-to, we are using the **Blueprint Third Person Template** with **Starter Content** enabled.
+> [!NOTE]
+>
+> For this how-to, we are using the **Blueprint Third Person Template** with **Starter Content** enabled.
 
 1. Click the **Add** in the **Content Browser**, then select **User Interface > Widget Blueprint**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/68589b82-5a71-4198-9c5f-27b27a711bbe/01_newwidgetblueprint.png)
-
-
-   You can also add a Widget Blueprint by right-clicking into **Content Browser**, then **User Interface > Widget Blueprint**.
+   > [!NOTE]
+   >
+   > You can also add a Widget Blueprint by right-clicking into **Content Browser**, then **User Interface > Widget Blueprint**.
 2. You should create two **Widget Blueprints** with names **CustomButton** and **HUD**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/77a06ca2-9ba3-406f-9caf-159d1caae289/02_widgetsyouneed.png)
@@ -100,3 +104,5 @@ With our Button widget created and scripted, we can now add the Button to the HU
 ## End Result
 
 When playing in the editor, each Button is automatically styled based on the defined **ButtonStyle** variable, and they execute a different portion of the script as the **Event Dispatcher** is called and the corresponding **ButtonClicked** Event is called. Since our **ButtonStyle** variable is exposed and editable on spawn, we can override the style of the button in whatever Widget Blueprint we place it in. This is useful if you have some kind of animation or other complex scripted logic that you don't want to re-create in each Blueprint. By creating your button as a User Widget, you can reuse it in any other Widget Blueprints without additional work.
+
+[Video: 1\_g8mf6ct5](https://dev.epicgames.com/community/api/cms/videos/1_g8mf6ct5/embed.html)

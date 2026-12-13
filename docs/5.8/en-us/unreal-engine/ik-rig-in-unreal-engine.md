@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
+Create your custom IK Rig using goals, solvers, and settings.
+
 The **IK Rig editor** is where you set up IK Rigs and retargeting for characters. With it, you can create different Solvers, adjust Bone settings, and preview your results.
 
 This page provides an overview of this editor and how to create IK Rig Assets.
 
 #### Prerequisites
 
-- IK Rigs require a [Skeletal Mesh](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-actors-in-unreal-engine?application_version=5.8) in your project.
+- IK Rigs require a [Skeletal Mesh](skeletal-mesh-actors-in-unreal-engine.md) in your project.
 
 ## Create IK Rig
 
@@ -26,17 +28,17 @@ The IK Rig editor contains the following tools and options:
 
 ![ik rig editor](https://dev.epicgames.com/community/api/documentation/image/2f94f875-7643-4bc5-b06d-85f23401ba7d)
 
-1. The **Reset** button, which resets [IK Goals](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-in-unreal-engine?application_version=5.8#ik-goals) to their default position.
+1. The **Reset** button, which resets [IK Goals](ik-rig-in-unreal-engine.md#ik-goals) to their default position.
 2. **Hierarchy**, which displays your Bones, IK Goals, and settings.
-3. **Solver Stack**, which displays the [IK Solvers](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-solvers-in-unreal-engine?application_version=5.8) being used on this Skeletal Mesh.
+3. **Solver Stack**, which displays the [IK Solvers](ik-rig-solvers-in-unreal-engine.md) being used on this Skeletal Mesh.
 4. **Viewport**, where you can select your Bones and manipulate IK Goals to preview the IK behavior.
 5. **IK Rig Output Log**, which displays debug information about your IK Rig. It displays warnings and errors indicating the current status of the rig.
 6. The **Details** panel displays properties for your selected item. **Preview Scene Settings** is where you can change the ambient viewport environment, such as lighting and background.
-7. The **Asset Browser** displays a list of [Animation Sequences](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8) that you can preview along with your IK behavior to test its effects. **IK Retargeting** is where you specify Bone chains for use with an IK Retargeter asset if you are [retargeting](animating-characters-and-objects/SkeletalMeshAnimation/AssetsFeatures/IKRig/IKRetargeting) this character using IK Rig.
+7. The **Asset Browser** displays a list of [Animation Sequences](animation-sequences-in-unreal-engine.md) that you can preview along with your IK behavior to test its effects. **IK Retargeting** is where you specify Bone chains for use with an IK Retargeter asset if you are [retargeting](animating-characters-and-objects/SkeletalMeshAnimation/AssetsFeatures/IKRig/IKRetargeting) this character using IK Rig.
 
 ### IK Goals
 
-IK Goals are the manipulation and effector points for your IK chains, which you create in the IK Rig Editor. IK Goals are used in conjunction with [Solvers](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-solvers-in-unreal-engine?application_version=5.8) to modify an incoming pose to reach the goal locations.
+IK Goals are the manipulation and effector points for your IK chains, which you create in the IK Rig Editor. IK Goals are used in conjunction with [Solvers](ik-rig-solvers-in-unreal-engine.md) to modify an incoming pose to reach the goal locations.
 
 To create IK Goals, first select the ending Bones in the IK chain you want to create. Typically, these would be the hand or foot Bones if you are creating IK along the arms or legs.
 
@@ -46,47 +48,10 @@ Next, click **Add (+)** in the Hierarchy panel and select **New IK Goal**. If yo
 
 ![new ik goal](https://dev.epicgames.com/community/api/documentation/image/8f07900e-b150-496d-b9a4-928855bba758)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can also right-click Bones in the Hierarchy panel to access the <strong>Add (+)</strong> menu.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26838069,
-      "caption": "",
-      "alt_text": "",
-      "image": {
-        "id": 26838069,
-        "file_name": "Goal2b.png",
-        "file_size": 50547,
-        "content_type": "image/png",
-        "created_at": "2026-04-13T16:28:12.624+00:00",
-        "height": 267,
-        "width": 455,
-        "storage_key": "cca508a7-736d-4118-b791-03f39ddabe29",
-        "context": "documentation"
-      },
-      "storage_key": "cca508a7-736d-4118-b791-03f39ddabe29",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You can also right-click Bones in the Hierarchy panel to access the **Add (+)** menu.
+>
+> ![Image](https://dev.epicgames.com/community/api/documentation/image/cca508a7-736d-4118-b791-03f39ddabe29)
 
 The goal and Solver-specific settings will now be created and be visible in the Viewport and Hierarchy.
 
@@ -104,18 +69,18 @@ When you select an IK Goal, you will see the following properties in the **Detai
 | **Bone Name** | The name of the end Bone that the IK Goal is acting as the effector for. |
 | **Position Alpha** | Blends the final location of the IK Goal from the position of the Goal bone in the input pose (**0**) to the Goal's own position (**1**). ![position alpha](https://dev.epicgames.com/community/api/documentation/image/b3f9c821-c34a-49e3-99f1-ff50ca9ee72f) |
 | **Rotation Alpha** | Blends the final rotation of the IK Goal from the rotation of the Goal bone in the input pose (**0**) to the Goal's own rotation (**1**). ![rotation alpha](https://dev.epicgames.com/community/api/documentation/image/2056943c-3b51-4114-b54e-586c492b9b47) |
-| **Preview Mode** | Previews (in editor only) the goal in either **Additive** or **Absolute** modes. **Additive** is used when you want to ensure the IK behavior is relative to any incoming animation, whereas **Absolute** overwrites any incoming animation along the chain. Additive goal behavior can be achieved at runtime by setting your goals to **Manual Input** and **Additive** on the [IK Rig Anim Graph node](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-in-animation-blueprints-in-unreal-engine?application_version=5.8). ![preview mode](https://dev.epicgames.com/community/api/documentation/image/0a4708ca-7b19-4133-9361-d8ad5728098f) |
+| **Preview Mode** | Previews (in editor only) the goal in either **Additive** or **Absolute** modes. **Additive** is used when you want to ensure the IK behavior is relative to any incoming animation, whereas **Absolute** overwrites any incoming animation along the chain. Additive goal behavior can be achieved at runtime by setting your goals to **Manual Input** and **Additive** on the [IK Rig Anim Graph node](ik-rig-in-animation-blueprints-in-unreal-engine.md). ![preview mode](https://dev.epicgames.com/community/api/documentation/image/0a4708ca-7b19-4133-9361-d8ad5728098f) |
 | **Transforms** | Contains the current transform information for the selected IK Goal. |
-| **Size Multiplier** | Multiplies the size of the IK Goal relative to its base size from the [viewport settings](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-in-unreal-engine?application_version=5.8#viewport-settings). Increase this if you have larger, non-human characters. ![size multiplier](https://dev.epicgames.com/community/api/documentation/image/9f9dc775-46c2-4764-9c03-4b80d7853233) |
-| **Thickness Multiplier** | Multiplies the line thickness of the IK Goal relative to its base thickness from the [viewport settings](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-in-unreal-engine?application_version=5.8#viewport-settings) You may want to increase this if you have increased the **Size Multiplier**. ![thickness multiplier](https://dev.epicgames.com/community/api/documentation/image/91025c77-8a69-4d24-8147-b9b92ef2a77f) |
-| **Expose Position** | Exposes position pins on the [IK Rig Animation Blueprint Node](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-in-animation-blueprints-in-unreal-engine?application_version=5.8) in order to affect the position of the IK Goal in [Animation Blueprints](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8). |
-| **Expose Rotation** | Exposes rotation pins on the [IK Rig Animation Blueprint Node](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-in-animation-blueprints-in-unreal-engine?application_version=5.8) in order to affect the rotation of the IK Goal in [Animation Blueprints](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8). |
+| **Size Multiplier** | Multiplies the size of the IK Goal relative to its base size from the [viewport settings](ik-rig-in-unreal-engine.md#viewport-settings). Increase this if you have larger, non-human characters. ![size multiplier](https://dev.epicgames.com/community/api/documentation/image/9f9dc775-46c2-4764-9c03-4b80d7853233) |
+| **Thickness Multiplier** | Multiplies the line thickness of the IK Goal relative to its base thickness from the [viewport settings](ik-rig-in-unreal-engine.md#viewport-settings) You may want to increase this if you have increased the **Size Multiplier**. ![thickness multiplier](https://dev.epicgames.com/community/api/documentation/image/91025c77-8a69-4d24-8147-b9b92ef2a77f) |
+| **Expose Position** | Exposes position pins on the [IK Rig Animation Blueprint Node](ik-rig-in-animation-blueprints-in-unreal-engine.md) in order to affect the position of the IK Goal in [Animation Blueprints](animation-blueprints-in-unreal-engine.md). |
+| **Expose Rotation** | Exposes rotation pins on the [IK Rig Animation Blueprint Node](ik-rig-in-animation-blueprints-in-unreal-engine.md) in order to affect the rotation of the IK Goal in [Animation Blueprints](animation-blueprints-in-unreal-engine.md). |
 
 ### Solvers
 
 Different IK behaviors can be added to your IK Rig, which are called **Solvers**. Using Solvers, you can create a wide variety of IK effects, from simple three-bone chains to full-body multi-limb IK systems.
 
-Visit the [Solvers](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-solvers-in-unreal-engine?application_version=5.8) page to learn more about the different Solvers you can add, and how to use them in your IK Rigs.
+Visit the [Solvers](ik-rig-solvers-in-unreal-engine.md) page to learn more about the different Solvers you can add, and how to use them in your IK Rigs.
 
 %animating-characters-and-objects/SkeletalMeshAnimation/AssetsFeatures/IKRig/IKEditor/IKSolvers:Role%
 
@@ -128,7 +93,7 @@ When nothing is selected in the IK Rig editor, the **Details** panel will displa
 | Name | Description |
 | --- | --- |
 | **Preview Skeletal Mesh** | The Skeletal Mesh to run the IK solve on. You can change the assigned Skeletal Mesh here and the IK Rig system will attempt to run on the replacement. If the new Skeletal Mesh contains incompatible bone names or hierarchies, then the IK Rig will not function. You can reference the **IK Rig Output Log** for more information on any incompatibilities. |
-| **Draw Goals** | Shows or hides [IK Goals](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-in-unreal-engine?application_version=5.8#ik-goals) in the viewport. |
+| **Draw Goals** | Shows or hides [IK Goals](ik-rig-in-unreal-engine.md#ik-goals) in the viewport. |
 | **Goal Size** | The base size of IK Goals. |
 | **Goal Thickness** | The base thickness of IK Goals. |
 
@@ -148,96 +113,21 @@ Start by creating a new Solver. To do this, click **Add New Solver** in the Solv
 
 The order in which you add the Solvers matters, because Solvers execute in sequence according to the number displayed next to their name. For this IK system, Limb IK should evaluate last.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can drag Solvers within the Solver stack to change their order if needed.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26838079,
-      "caption": "",
-      "alt_text": "change solver order",
-      "image": {
-        "id": 26838079,
-        "file_name": "Tut2.gif",
-        "file_size": 136927,
-        "content_type": "image/gif",
-        "created_at": "2026-04-13T16:28:14.710+00:00",
-        "height": 155,
-        "width": 315,
-        "storage_key": "86f3279f-7427-4de0-a532-d214b1266df5",
-        "context": "documentation"
-      },
-      "storage_key": "86f3279f-7427-4de0-a532-d214b1266df5",
-      "context": "documentation",
-      "width": null,
-      "autoplay": true,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You can drag Solvers within the Solver stack to change their order if needed.
+>
+> ![change solver order](https://dev.epicgames.com/community/api/documentation/image/86f3279f-7427-4de0-a532-d214b1266df5)
 
 ### Create Goals
 
-Due to the Solver types being used for this IK system, you will need to create [IK Goals](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-in-unreal-engine?application_version=5.8#ik-goals) for each Solver. To do this, select the pelvis and feet bones, right-click them, and select **New IK Goal**. Goals will be created at the location of each of these bones.
+Due to the Solver types being used for this IK system, you will need to create [IK Goals](ik-rig-in-unreal-engine.md#ik-goals) for each Solver. To do this, select the pelvis and feet bones, right-click them, and select **New IK Goal**. Goals will be created at the location of each of these bones.
 
 ![create ik goal](https://dev.epicgames.com/community/api/documentation/image/c0faa8d8-a4f1-4db9-99cf-38b88b9adbcf)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can optionally adjust the goals so they appear more prominently in the viewport by selecting them and editing their <strong>Size </strong>and <strong>Thickness Multiplier</strong> properties.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26838081,
-      "caption": "",
-      "alt_text": "ik goal size",
-      "image": {
-        "id": 26838081,
-        "file_name": "Tut4.png",
-        "file_size": 104203,
-        "content_type": "image/png",
-        "created_at": "2026-04-13T16:28:15.252+00:00",
-        "height": 213,
-        "width": 558,
-        "storage_key": "a66108ed-4c0d-4fe4-ba2a-9b2dcf6a7c53",
-        "context": "documentation"
-      },
-      "storage_key": "a66108ed-4c0d-4fe4-ba2a-9b2dcf6a7c53",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You can optionally adjust the goals so they appear more prominently in the viewport by selecting them and editing their **Size** and **Thickness Multiplier** properties.
+>
+> ![ik goal size](https://dev.epicgames.com/community/api/documentation/image/a66108ed-4c0d-4fe4-ba2a-9b2dcf6a7c53)
 
 ### Connect Goals to Solvers
 

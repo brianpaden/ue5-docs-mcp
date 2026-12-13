@@ -1,26 +1,50 @@
 """Hybrid RAG + MCP server exposing versioned Unreal Engine documentation to LLMs.
 
 Tools:
-  search_docs   - hybrid (FTS5 BM25 + sqlite-vec semantic) chunk search
-  get_doc       - retrieve a page, a specific heading section, or a paginated slice
-  list_sections - browse the real toc-tree.json hierarchy
-  list_versions - list available local Unreal Engine doc versions & index status
+  search_docs          - hybrid (FTS5 BM25 + sqlite-vec semantic) chunk search
+  get_doc              - retrieve a page, a specific heading section, or a paginated slice
+  list_sections        - browse the real toc-tree.json hierarchy
+  list_versions        - list available local Unreal Engine doc versions & index status
+  compare_doc_versions - unified diff of a documentation page across two UE versions
+
+Resources:
+  ue5://versions             - available local UE versions & index status
+  ue5://toc/{version}        - top-level Table of Contents for a UE version
+  ue5://docs/{version}/{slug} - full Markdown page content
+
+Prompts:
+  explain_ue_topic     - research and explain an Unreal Engine topic with citations
+  compare_ue_versions  - compare how a topic or page changed between UE releases
+  ue_cpp_api_lookup    - inspect C++ class/API usage from UE docs
 """
 
 from __future__ import annotations
 
+import difflib
+import re
 import sys
 from pathlib import Path
 from typing import Any, Literal
 
 from mcp.server.mcpserver import MCPServer
+from mcp.types import ToolAnnotations
 
+from ue5_docs_mcp import __version__
 from ue5_docs_mcp.rag.chunker import extract_headings, extract_section
 from ue5_docs_mcp.server.state import ServerState
 
 Transport = Literal["stdio", "streamable-http", "sse"]
 
 STATE = ServerState()
+
+_READ_ONLY = ToolAnnotations(
+    read_only_hint=True,
+    destructive_hint=False,
+    idempotent_hint=True,
+    open_world_hint=False,
+)
+
+_VOLATILE_META_RE = re.compile(r"^>\s*(?:Source|Application Version):", re.IGNORECASE)
 
 
 def configure(
@@ -85,11 +109,13 @@ def _find_toc_node(nodes: list[dict[str, Any]], parent_query: str) -> dict[str, 
 
 mcp = MCPServer(
     "ue5-docs",
+    version=__version__,
     instructions=(
         "Unreal Engine documentation server with hybrid semantic + keyword RAG search. "
         "Use search_docs() to find relevant documentation chunks, get_doc() to read a full "
         "page or jump to a specific heading, list_sections() to browse the official ToC "
-        "hierarchy, and list_versions() to see available UE versions."
+        "hierarchy, list_versions() to see available UE versions, and compare_doc_versions() "
+        "to diff a page across two UE releases."
     ),
 )
 
@@ -123,7 +149,7 @@ def _title_fallback_search(
     return results
 
 
-@mcp.tool()
+@mcp.tool(annotations=_READ_ONLY)
 def search_docs(
     query: str,
     max_results: int = 8,
@@ -221,7 +247,7 @@ def search_docs(
     return "\n".join(lines)
 
 
-@mcp.tool()
+@mcp.tool(annotations=_READ_ONLY)
 def get_doc(
     slug: str,
     section: str = "",
@@ -297,7 +323,7 @@ def get_doc(
     return sliced
 
 
-@mcp.tool()
+@mcp.tool(annotations=_READ_ONLY)
 def list_sections(parent: str = "", depth: int = 2, version: str = "") -> str:
     """
     Browse the Unreal Engine documentation Table of Contents hierarchy from toc-tree.json.
@@ -370,7 +396,7 @@ def list_sections(parent: str = "", depth: int = 2, version: str = "") -> str:
     return "\n".join(lines)
 
 
-@mcp.tool()
+@mcp.tool(annotations=_READ_ONLY)
 def list_versions() -> str:
     """
     List all locally available Unreal Engine documentation versions and their RAG index status.
@@ -406,6 +432,162 @@ def list_versions() -> str:
         "\nPass `version='5.8'` (or another version) to any tool to query a specific release."
     )
     return "\n".join(lines)
+
+
+@mcp.tool(annotations=_READ_ONLY)
+def compare_doc_versions(
+    slug: str,
+    version_a: str,
+    version_b: str,
+    max_lines: int = 120,
+) -> str:
+    """
+    Compare an Unreal Engine documentation page across two local UE versions (unified diff).
+
+    Args:
+        slug: Page identifier (from search_docs or list_sections).
+        version_a: Base UE version (e.g. "5.7").
+        version_b: Target UE version (e.g. "5.8").
+        max_lines: Maximum diff lines to return (default 120, max 400).
+    """
+    slug = slug.strip().strip("/")
+    if not slug:
+        return "Please provide a document slug to compare."
+
+    info_a, err_a = STATE.resolve_version(version_a)
+    if err_a or info_a is None:
+        return err_a or f"Version '{version_a}' unavailable."
+
+    info_b, err_b = STATE.resolve_version(version_b)
+    if err_b or info_b is None:
+        return err_b or f"Version '{version_b}' unavailable."
+
+    path_a = STATE.find_doc(info_a, slug)
+    path_b = STATE.find_doc(info_b, slug)
+
+    if path_a is None and path_b is None:
+        return f'Page "{slug}" was not found in UE {info_a.version} or UE {info_b.version}.'
+    if path_a is None:
+        return f'Page "{slug}" is new in UE {info_b.version} (not present in UE {info_a.version}).'
+    if path_b is None:
+        return (
+            f'Page "{slug}" exists in UE {info_a.version} but was removed or renamed in '
+            f"UE {info_b.version}."
+        )
+
+    def _clean_lines(path: Path) -> list[str]:
+        return [
+            line
+            for line in path.read_text(encoding="utf-8").splitlines()
+            if not _VOLATILE_META_RE.match(line)
+        ]
+
+    lines_a = _clean_lines(path_a)
+    lines_b = _clean_lines(path_b)
+    diff = list(
+        difflib.unified_diff(
+            lines_a,
+            lines_b,
+            fromfile=f"UE {info_a.version}/{path_a.stem}.md",
+            tofile=f"UE {info_b.version}/{path_b.stem}.md",
+            n=2,
+            lineterm="",
+        )
+    )
+    if not diff:
+        return (
+            f"No content differences between UE {info_a.version} and UE {info_b.version} "
+            f"for `{path_a.stem}`."
+        )
+
+    max_lines = min(max(20, max_lines), 400)
+    truncated = max(0, len(diff) - max_lines)
+    shown = "\n".join(diff[:max_lines])
+    out = (
+        f"### Diff for `{path_a.stem}`: UE {info_a.version} → UE {info_b.version}\n\n"
+        f"```diff\n{shown}\n```"
+    )
+    if truncated > 0:
+        out += (
+            f"\n\n[… {truncated:,} diff line(s) truncated. "
+            f"Pass `max_lines={min(400, max_lines + 120)}` or read each version via `get_doc()`.]"
+        )
+    return out
+
+
+# ---------------------------------------------------------------------------
+# MCP resources & prompts
+# ---------------------------------------------------------------------------
+
+
+@mcp.resource(
+    "ue5://versions",
+    name="ue5_versions",
+    description="Available local Unreal Engine documentation versions and RAG index status",
+    mime_type="text/markdown",
+)
+def resource_versions() -> str:
+    return list_versions()
+
+
+@mcp.resource(
+    "ue5://toc/{version}",
+    name="ue5_toc",
+    description="Top-level Unreal Engine documentation Table of Contents for a version",
+    mime_type="text/markdown",
+)
+def resource_toc(version: str) -> str:
+    return list_sections(depth=2, version=version)
+
+
+@mcp.resource(
+    "ue5://docs/{version}/{slug}",
+    name="ue5_doc",
+    description="Full Markdown content of an Unreal Engine documentation page",
+    mime_type="text/markdown",
+)
+def resource_doc(version: str, slug: str) -> str:
+    return get_doc(slug=slug, max_chars=40000, version=version)
+
+
+@mcp.prompt()
+def explain_ue_topic(topic: str, version: str = "") -> str:
+    """Guide the assistant to research and explain an Unreal Engine topic with doc citations."""
+    ver_note = f" in Unreal Engine {version}" if version.strip() else ""
+    ver_arg = f", version='{version.strip()}'" if version.strip() else ""
+    return (
+        f"Research and explain **{topic}**{ver_note} using the `ue5-docs` MCP server:\n"
+        f"1. Run `search_docs(query={topic!r}{ver_arg})` to find the most relevant sections.\n"
+        f"2. Read the primary page(s) with `get_doc(slug, section=...{ver_arg})`.\n"
+        f"3. Summarize how it works, list key C++ classes or Blueprint nodes, and cite the "
+        f"`> Source:` URLs from the documentation."
+    )
+
+
+@mcp.prompt()
+def compare_ue_versions(topic_or_slug: str, version_a: str = "5.7", version_b: str = "5.8") -> str:
+    """Compare how an Unreal Engine feature or doc page changed between two versions."""
+    return (
+        f"Compare **{topic_or_slug}** between Unreal Engine {version_a} and {version_b}:\n"
+        f"1. If `{topic_or_slug}` is not already a slug, call "
+        f"`search_docs(query={topic_or_slug!r}, version={version_b!r})` to find the exact slug.\n"
+        f"2. Call `compare_doc_versions(slug=..., version_a={version_a!r}, "
+        f"version_b={version_b!r})` to inspect what was added, changed, or removed.\n"
+        f"3. Highlight breaking changes, new APIs/settings, and migration notes."
+    )
+
+
+@mcp.prompt()
+def ue_cpp_api_lookup(symbol: str, version: str = "") -> str:
+    """Look up exact C++ class, macro, or function documentation in Unreal Engine."""
+    ver_arg = f", version='{version.strip()}'" if version.strip() else ""
+    return (
+        f"Look up the Unreal Engine C++ API `{symbol}` using exact keyword + hybrid search:\n"
+        f"1. Call `search_docs(query={symbol!r}, mode='keyword'{ver_arg})` first for exact "
+        f"identifier matches, then `mode='hybrid'` if broader context is needed.\n"
+        f"2. Open matching pages with `get_doc(slug, section=...{ver_arg})` to verify header, "
+        f"specifiers, signatures, and usage notes."
+    )
 
 
 # ---------------------------------------------------------------------------

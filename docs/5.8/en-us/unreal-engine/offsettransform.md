@@ -1,6 +1,6 @@
 # Offset Transform
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/OffsetTransform
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/offsettransform
 
 > Application Version: 5.8
 

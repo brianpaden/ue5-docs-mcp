@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-You can set up physics simulations for your grooms by enabling settings within the [Groom Asset Editor](https://dev.epicgames.com/documentation/unreal-engine/groom-asset-editor-user-guide-in-unreal-engine?application_version=5.8) and the Groom component.
+Learn how to enable and configure physics on grooms.
+
+You can set up physics simulations for your grooms by enabling settings within the [Groom Asset Editor](groom-asset-editor-user-guide-in-unreal-engine.md) and the Groom component.
 
 ## Enabling Physics Simulation on a Groom
 
@@ -13,6 +15,8 @@ To enable Physics simulation for a groom go to the **Groom Asset Editor > Physic
 ![Enable Physics Simulation setting in the Groom Asset Editor.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f67a8367-cbbc-4bbe-bfaf-a49226c0fc4c/groom-enable-physics-setting.png)
 
 Once enabled, the groom should now simulate physics. Below is an example of the groom simulation while a character is walking.
+
+[Video: 1\_3rcdz8p6](https://dev.epicgames.com/community/api/cms/videos/1_3rcdz8p6/embed.html)
 
 ## Physics Simulation Properties
 
@@ -80,7 +84,9 @@ The following settings are found in the **LOD** panel:
 
 The following properties are available on a Groom component to override simulation settings set in the Groom Asset Editor.
 
-Before a groom simulation can be overridden with a Groom component, the groom asset must first have **Enable Simulation** enabled in the Groom Asset Editor.
+> [!NOTE]
+>
+> Before a groom simulation can be overridden with a Groom component, the groom asset must first have **Enable Simulation** enabled in the Groom Asset Editor.
 
 ![Groom Component Properties](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c7f6ecee-2554-4b02-995d-6c5f990aaf5b/groom-component-properties.png)
 

@@ -1,6 +1,6 @@
 # Visual Log Arrow
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/VisualLogArrow
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/visuallogarrow
 
 > Application Version: 5.8
 

@@ -4,26 +4,24 @@
 
 > Application Version: 5.8
 
+An overview of Unreal Build Tool Modules, including property descriptions.
+
 **Modules** are the building blocks of **Unreal Engine (UE)**. The engine is implemented as a large collection of modules, and games supply their own modules to augment them. Each module encapsulates a set of functionality, and can provide a public interface and compile environment (with macros, include paths, and so on) for use by other modules.
 
 Modules are declared through C# source files with a `.build.cs` extension, and are stored under your project's `Source` directory. The C++ source code belonging to a module is stored next to to the `.build.cs` file, or in subdirectories of it. Each `.build.cs` file declares a class deriving from the `ModuleRules` base class, and sets properties controlling how it should be built from its constructor. These `.build.cs` files are compiled by **Unreal Build Tool (UBT)** and constructed to determine the overall compile environment.
 
 The typical structure for a `.build.cs` file is as follows.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "using UnrealBuildTool;\n\tusing System.Collections.Generic;\n\tpublic class MyModule : ModuleRules\n\t{\n\t\tpublic MyModule(ReadOnlyTargetRules Target) : base(Target)\n\t\t{\n\t\t\t// Properties and settings go here\n\t\t}\n\t}",
-  "lines_of_code": 9,
-  "id": 43150,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0MzE1MCwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjQzOjEyKzAwOjAwIn0=--4d2e569e0c188fc5cbb4f7486e2e0d72842754a09478e90640c4ce8e76cd8490",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+using UnrealBuildTool;
+	using System.Collections.Generic;
+	public class MyModule : ModuleRules
+	{
+		public MyModule(ReadOnlyTargetRules Target) : base(Target)
+		{
+			// Properties and settings go here
+		}
+	}
 ```
 
 ### Read-Only Properties

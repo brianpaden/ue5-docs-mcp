@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Collapsed networks of nodes that can be executed, or called, from another graph.
+
 **Blueprint Macros**, or **Macros**, are essentially the same as collapsed graphs of nodes. They have an entry point and exit point designated by
 tunnel nodes. Each tunnel can have any number of execution or data pins which are visible on the macro node when used in other
 Blueprints and graphs.

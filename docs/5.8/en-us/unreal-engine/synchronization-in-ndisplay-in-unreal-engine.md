@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of how synchronization works across multiple displays
+
 *Synchronization* is a vital part of displaying multiple sections of real-time content over a large display. All systems within the render/display ecosystem must adhere to strict timing, measured in milliseconds, to produce the illusion of a seamless display.
 
 Multi-display setups often require syncing capabilities at both software and hardware levels. Not only should the generated content be ready at the same time on all PCs, using the same timing information for simulation, but the display swap (the changing out of the current image for the next image in the video card buffer) needs to also happen at the correct time to prevent tearing artifacts in the display.
@@ -27,18 +29,24 @@ For example, in broadcast applications, it is common to synchronize many devices
 
 Typically, the setup is composed of a hardware generator that sends the clock to the hardware that requires synchronization. In the case of PCs used for real-time rendering, professional graphics cards such as those in the NVIDIA Quadro line support this technology alongside the NVIDIA Quadro Sync II card, which will lock to the received timing signal or pulse.
 
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3b08e99d-85de-4fc2-9549-eeb07317ab43/viewsystemtopology.png)
+
 System Topology
 
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1c5c5183-7e0d-45e4-a1b8-f1671dfa2f80/primarynode.png)
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/115b561f-bf26-4a24-a616-45d3bba17f5d/primarynode.png)![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1c5c5183-7e0d-45e4-a1b8-f1671dfa2f80/primarynode.png)
 
 Primary Node (house clock generator)
 
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2d8dca25-fe2a-4433-9327-77c901b1082b/clusternodes.png)
+
 Cluster Nodes (receiving clock from primary node GPU)
 
-When using Quadro Sync:
-
-* Use "Production Branch/Studio" drivers preferentially because they tend to be more stable than "New Feature Branch" drivers.
-* Trigger sync pulses using "falling edges", because they tend to be more reliable than "leading edges" in detecting the correct signal rate.
+> [!TIP]
+>
+> When using Quadro Sync:
+>
+> * Use "Production Branch/Studio" drivers preferentially because they tend to be more stable than "New Feature Branch" drivers.
+> * Trigger sync pulses using "falling edges", because they tend to be more reliable than "leading edges" in detecting the correct signal rate.
 
 ## Display Synchronisation Demystified
 
@@ -49,7 +57,9 @@ When using Quadro Sync:
 
   This approach allows synchronization of VSync; however, NVIDIA barriers are not available via NVIDIA API. Technically, all cluster PCs are framelocked to the received clock. However, this approach has not proven to be 100% reliable because there is no accurate control over frame presentation on the application level.
 
-  This is the method used before, and why we had to implement an "advanced" sync policy that would reduce the probability of unsync/glitches.
+  > [!NOTE]
+  >
+  > This is the method used before, and why we had to implement an "advanced" sync policy that would reduce the probability of unsync/glitches.
 * **Genlock + framelock: This approach is the most desirable for virtual production.** All stage devices are connected to a master clock, including the primary nDisplay PC GPU. In-cluster synchronization is accomplished using daisy-chain connections between the primary PC and the render node PCs.
 
   This approach provides for the use of the NVIDIA API, and therefore utilizes NVIDIA barriers, which gives UE control over frame presentation on the application level. This provides the most reliable method of synchronizing displays, together with a provided external clock (genlock).
@@ -70,7 +80,9 @@ To synchronize displays that are driven by multiple PCs or GPUs using daisy-chai
 
 For more information, see [Mosaic Technology for Multiple Displays | NVIDIA](https://www.nvidia.com/en-gb/design-visualization/solutions/nvidia-mosaic-technology/) and [Multi-Display Eyefinity Technology](https://www.amd.com/en/technologies/eyefinity).
 
-Although it is possible to have a MOSAIC virtual display spawn across multiple GPUs within one PC, currently, it would be slow to have an application window over that canvas. (Future work may possibly enable this.) Today, this approach would not be recommended for virtual production or in-camera VFX.
+> [!NOTE]
+>
+> Although it is possible to have a MOSAIC virtual display spawn across multiple GPUs within one PC, currently, it would be slow to have an application window over that canvas. (Future work may possibly enable this.) Today, this approach would not be recommended for virtual production or in-camera VFX.
 
 ## Other Aspects of Display Sync
 
@@ -83,7 +95,7 @@ The game and render threads are always synchronized by what are called thread ba
 
 ## Render Sync Policies
 
-Render Sync Policies define how to synchronize the rendering output. This parameter can be set in the Cluster's Details panel in the [nDisplay 3D Config Editor](https://dev.epicgames.com/documentation/unreal-engine/ndisplay-3d-config-editor-in-unreal-engine?application_version=5.8).
+Render Sync Policies define how to synchronize the rendering output. This parameter can be set in the Cluster's Details panel in the [nDisplay 3D Config Editor](ndisplay-3d-config-editor-in-unreal-engine.md).
 
 The following table describes the available options for **Render Sync Policy**.
 

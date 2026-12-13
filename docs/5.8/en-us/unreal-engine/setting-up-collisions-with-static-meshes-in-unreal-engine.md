@@ -4,25 +4,35 @@
 
 > Application Version: 5.8
 
+How To Set Up Collision
+
 In **Unreal Engine**, you can have **Static Meshes** do many things, such as change its **Texture** or **Material** during gameplay, or move throughout your **Level** using **Sequencer**. It is likely, whatever you have your Static Mesh do in your Level, you do not want to have the player be able to walk or shoot through the mesh. That is where setting up collision on your Static Mesh is useful.
 
 ## Set Up
 
-To start, create a new project using the **First Person Game** template and enable **Starter Content.** For more information on creating new projects in Unreal Engine, refer to [Creating a New Project.](https://dev.epicgames.com/documentation/unreal-engine/creating-a-new-project-in-unreal-engine?application_version=5.8)
+To start, create a new project using the **First Person Game** template and enable **Starter Content.** For more information on creating new projects in Unreal Engine, refer to [Creating a New Project.](creating-a-new-project-in-unreal-engine.md)
 
-You may already have a level and Static Meshes of your own to work with. If you do, you can skip this step. However, with the template, you can fire projectiles to demonstrate a point later discussed, so using this template may help you follow along.
+> [!NOTE]
+>
+> You may already have a level and Static Meshes of your own to work with. If you do, you can skip this step. However, with the template, you can fire projectiles to demonstrate a point later discussed, so using this template may help you follow along.
 
-
+![New Project With Starter Content](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bc823b69-ad6c-49ac-b9bc-19bdce0c27e7/01-new-project-with-starter-content.png)
 
 Click image for full size.
 
 Once the project is open, in the **Content Browser** you can use the search bar or navigate to **Content > Starter Content > Props** to open the **Static Mesh** named **SM\_Door**.
 
-Click image for full size.
+![Content Browser With Starter Content](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f1256e87-3c85-4a76-9840-c037853a5fc2/02-content-browser-with-starter-content.png)
 
 Click image for full size.
 
-**SM** in **SM\_Door** stands for Static Mesh and follows the standard naming convention recommended by Unreal Engine. Following a consistent naming convention helps maintain an organized project. To learn more about naming files in Unreal Engine, refer to [Recommended Asset Naming Conventions](https://dev.epicgames.com/documentation/unreal-engine/recommended-asset-naming-conventions-in-unreal-engine-projects?application_version=5.8).
+![Door In Content Browser](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b282d69b-2a80-455c-9b75-030601c9195f/03-door-in-content-browser.png)
+
+Click image for full size.
+
+> [!TIP]
+>
+> **SM** in **SM\_Door** stands for Static Mesh and follows the standard naming convention recommended by Unreal Engine. Following a consistent naming convention helps maintain an organized project. To learn more about naming files in Unreal Engine, refer to [Recommended Asset Naming Conventions](recommended-asset-naming-conventions-in-unreal-engine-projects.md).
 
   
 
@@ -32,6 +42,8 @@ Once you have found **SM\_Door**, go ahead and open up the **Static Mesh Editor*
 * **Right-clicking** on the asset and selecting **Edit** from the context menu.
 
 When the editor opens, you will see something similar to what is shown below:
+
+![Default Door](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f40f1df8-410d-4152-ad90-6c697fdb6b21/04-default-door.png)
 
 Click image for full size.
 
@@ -45,11 +57,15 @@ You can test this by placing the door into your Level before setting up collisio
 
 Also, if you want the door to blow away when you shoot it or fall to the ground when placed in the sky, you will need to set **Simulate Physics** to *true* from the **Details** panel. However, this option is not available by default if the Static Mesh does not have a collision.
 
+![Physics Details Panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5372a1b8-3acc-4b47-8817-9017490311f9/simulate-physics-details-panel-not-active.png)
+
 Click image for full size.
 
 These effects are undesirable in most cases, so go ahead and set up collision for this Static Mesh.
 
-In the menu bar at the top of the Static Mesh Editor, there is a **Collision** dropdown menu. Click it to see the options for adding collision to your mesh. You can also access these options by clicking the **Collision** dropdown menu in the toolbar (![Collision Button](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7afee584-df86-4839-b28a-cec5ff7f4440/13-collision-button.png "Collision Button")) . To learn more about the layout of the Static Mesh Editor, refer to [Static Mesh Editor UI](https://dev.epicgames.com/documentation/unreal-engine/static-mesh-editor-ui-in-unreal-engine?application_version=5.8).
+In the menu bar at the top of the Static Mesh Editor, there is a **Collision** dropdown menu. Click it to see the options for adding collision to your mesh. You can also access these options by clicking the **Collision** dropdown menu in the toolbar (![Collision Button](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7afee584-df86-4839-b28a-cec5ff7f4440/13-collision-button.png "Collision Button")) . To learn more about the layout of the Static Mesh Editor, refer to [Static Mesh Editor UI](static-mesh-editor-ui-in-unreal-engine.md).
+
+![Collision Menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7f223a11-4ed8-478f-9f60-7c263ee827b7/collision_menu.png)
 
 Click image for full size.
 
@@ -63,9 +79,13 @@ The top three options in the **Collision** menu surround your Static Mesh with a
 | Sphere 2 | Capsule 2 | Box 2 |
 | Sphere Simplified Collision | Capsule Simplified Collision | Box Simplified Collision |
 
-If you already have a Simplified Collision on a mesh and you add another, the new collision does not replace the other collision, but adds to it.
+> [!NOTE]
+>
+> If you already have a Simplified Collision on a mesh and you add another, the new collision does not replace the other collision, but adds to it.
 
 Adding all three of the Simplified Collisions from above gives you something that looks like the image below.
+
+![All Collision](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b69348bd-329d-49b9-8f36-89600f5bb81c/14-all-collision.png)
 
 Click image for full size.
 
@@ -74,6 +94,8 @@ To solve this, you can do one of the following:
 * Select one of the collisions and press the **delete** key.
 * Select **Delete Selected Collision** from the **Collision** dropdown menu to remove them one by one.
 * In the **Collision** menu, select **Remove Collision** to remove all collisions on the Static Mesh.
+
+![Remove Collision](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/716c4d28-c4d4-4648-9ab0-21bc8eb49b78/15-remove-collision.png)
 
 Click image for full size.
 
@@ -92,11 +114,15 @@ Back in the **Props** folder, within the **Starter Content**, browse to the Stat
 
 As you can see, this mesh already has collision on it, and looks similar to what is shown below:
 
+![Chair Default Collision](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c21b2373-49c1-4019-8ce9-89ed6e07482a/16-chair-default-collision.png)
+
 Click image for full size.
 
 Let's assume you want the player to be able to sit on the cushion of the chair. The default collision mesh of the chair has an invisible barrier that would prevent the player from sitting.
 
-When the player is playing the game, they only see the Static Mesh itself, not the collision mesh. The player would try to sit on the chair and not know why something is blocking their way.
+> [!NOTE]
+>
+> When the player is playing the game, they only see the Static Mesh itself, not the collision mesh. The player would try to sit on the chair and not know why something is blocking their way.
 
 Remove the collision mesh by selecting **Remove Collision** from the **Collision** dropdown menu. You can try to use the primitive shapes you used in the previous section, but as you can see in the images below, none look quite right.
 
@@ -115,6 +141,8 @@ In the Static Mesh Editor K can be:
 * **18** - Box with all edges beveled.
 * **26** - Box with all edges and corners beveled.
 
+![K-DOP Options](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b9f8cf26-0194-48c0-a0c3-d8f6713f5a3e/20-k-dop-options.png)
+
 Click image for full size.
 
 Here is what your chair mesh looks like with 10-DOP, 18-DOP, and 26-DOP respectively.
@@ -128,9 +156,13 @@ These collision options are closer to the precision needed, but there is still a
 
 Select **Remove Collision** one more time. Next, select **Auto Convex Collision** from the **Collision** dropdown menu.
 
+![Auto Convex Collision](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8011e58c-20e9-46f3-9adf-361d6c6e0236/24-auto-convex-collision.png)
+
 Click image for full size.
 
 The **Convex Decomposition** panel, pictured below, will then appear in the **Details** panel.
+
+![Convex Decomposition](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ba40e4a3-0d7f-4c1c-8af7-21123f5968c2/25-convex-decomposition.png)
 
 Click image for full size.
 
@@ -161,19 +193,27 @@ With the collision mesh still selected, duplicate the collision mesh by either s
 
 Next, move this collision mesh so that it fits along the other arm of the chair.
 
+![Custom Box Collision](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e21c2e9b-00ec-4eef-8a59-9f2cfebd7c8c/custom-collison-mesh-arm.png)
+
 Click image for full size.
 
 Duplicate the collision mesh again. With this new mesh selected, move, scale, and rotate the mesh to fit along the bottom of the chair.
 
+![Custom Box Collision](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6a422e60-488a-4adf-ad55-9ab3df570ccc/custom-collison-mesh-bottom-chair.png)
+
 Click image for full size.
 
 Duplicate that collision mesh and move it up, so it fits along the chair's seat.
+
+![Custom Box Collision](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f4cc1cfd-1933-4a56-97fb-c304045b94a5/custom-collison-mesh-seat.png)
 
 Click image for full size.
 
 Duplicate the collision mesh one more time and rotate it, so it fits along the back of the chair.
 
 When you are done, you will have something that looks similar to this:
+
+![Composite Box Collision](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/264a8c31-d639-462e-8974-1d355f2e7baa/28-composite-box-collision.png)
 
 Click image for full size.
 
@@ -187,9 +227,11 @@ Next find **SM\_Chair** inside your **Content Browser** and drag it into the lev
 
 In the **Physics** section of the **Details** panel, the **Simulate Physics** option is now available and will be *false* by default. If you play the Level now with Simulate Physics set to *false*, walking into the chair or shooting projectiles at it has no effect. However, your character can not walk through the chair as it now has a collision.
 
-To shoot projectiles at the chair using the First Person Shooter template, you need to walk your character into the weapon to collect it, then **Click** to shoot.
+> [!NOTE]
+>
+> To shoot projectiles at the chair using the First Person Shooter template, you need to walk your character into the weapon to collect it, then **Click** to shoot.
 
-
+![Physics Details Panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/abbc2259-c37e-4195-a9ec-b682bfd96cc1/simulate-physics-false.png)
 
 Click image for full size.
 
@@ -201,16 +243,22 @@ This is not only because the Static Mesh is simulating physics, but also because
 
 Go back to the **Details** panel for the chair and in the **Collision** section, there is a dropdown menu labeled **Collision Presets**. The way this instance of the Static Mesh reacts to other objects in the world depends on what its **Collision Presets** are. Take a look at the options you have, which are shown below.
 
+![Collision Presets](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b4dd64da-ac90-4729-979d-558fefee699b/collision-preset-physics-actor.png)
+
 Click image for full size.
 
 If you switch it to **Overlap All**, as soon as play begins, you see the Static Mesh fall right through the level. There is also a custom preset, which allows you to manually set how the mesh responds to different objects in your level.
 
 You may want it to block Pawns, but overlap Projectiles, and ignore everything else. In the custom preset, you can tell the Static Mesh to do that.
 
-When selecting a **Static Mesh Actor** in the level editor, or any **Static Mesh Component** such as those in the Blueprint Editor, the **Details Panel > Collision Category > Collision Presets** will show **Default**. This indicates there has been no change to the Collision Preset from what it was initially set to. If something else is listed here, such as **BlockAll**, that indicates the selected Static Mesh Actor / Component has had its Collision Preset overridden.
-
-Click image for full size.
+> [!TIP]
+>
+> When selecting a **Static Mesh Actor** in the level editor, or any **Static Mesh Component** such as those in the Blueprint Editor, the **Details Panel > Collision Category > Collision Presets** will show **Default**. This indicates there has been no change to the Collision Preset from what it was initially set to. If something else is listed here, such as **BlockAll**, that indicates the selected Static Mesh Actor / Component has had its Collision Preset overridden.
+>
+> ![Default Collision](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/29fef2f9-0f0a-4ff3-a07f-092f2dfdcc2c/31-default-collision.png)
+>
+> Click image for full size.
 
 Now that you have collision set up on your mesh, you are ready to place it in your Level and use its collision to set up how it affects and can be affected by other objects.
 
-To continue learning about collisions in Unreal Engine, refer to the [Collision](https://dev.epicgames.com/documentation/unreal-engine/collision-in-unreal-engine?application_version=5.8) documentation.
+To continue learning about collisions in Unreal Engine, refer to the [Collision](collision-in-unreal-engine.md) documentation.

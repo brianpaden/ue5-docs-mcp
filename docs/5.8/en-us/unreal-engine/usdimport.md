@@ -1,8 +1,10 @@
 # USDImport
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/USDImport
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/usdimport
 
 > Application Version: 5.8
+
+USDImport (v3) Import a USD file from a third party garment construction software.
 
 ### Description
 

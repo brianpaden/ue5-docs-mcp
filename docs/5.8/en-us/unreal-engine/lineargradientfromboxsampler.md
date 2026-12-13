@@ -1,8 +1,10 @@
 # Linear Gradient From Box Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/LinearGradientFromBoxSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/lineargradientfromboxsampler
 
 > Application Version: 5.8
+
+Linear Gradient From Box Sampler (v1) Output a linear gradient sampler
 
 ### Description
 

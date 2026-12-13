@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-Mobile storefronts limit the amount of data that can be sent to a device, especially when delivering games over cellular data. Many stores impose mandatory limits on the size of APKs and OBBs. Because of this, it is a best practice to reduce the size of mobile applications as much as possible. Content delivery systems like [Google Play Asset Delivery](sharing-and-releasing-projects/android/packaging-and-publishing/GooglePlayAssetDeliveryReference) and [ChunkDownloader](https://dev.epicgames.com/documentation/unreal-engine/using-chunkdownloader-for-patching-unreal-engine-games?application_version=5.8) can reduce the size of your core executable significantly by separating assets from binaries, but it is helpful to optimize your binary size as well.
+Learn about options for decreasing the size of your project's binary files on Android.
+
+Mobile storefronts limit the amount of data that can be sent to a device, especially when delivering games over cellular data. Many stores impose mandatory limits on the size of APKs and OBBs. Because of this, it is a best practice to reduce the size of mobile applications as much as possible. Content delivery systems like [Google Play Asset Delivery](sharing-and-releasing-projects/android/packaging-and-publishing/GooglePlayAssetDeliveryReference) and [ChunkDownloader](using-chunkdownloader-for-patching-unreal-engine-games.md) can reduce the size of your core executable significantly by separating assets from binaries, but it is helpful to optimize your binary size as well.
 
 This page provides a guide for the **Unreal Engine (UE)** tools that you can use to optimize your Android projects' binaries.
 
@@ -16,38 +18,18 @@ UE5 ships with updated compiler and linker flags that enable dead code eliminati
 
 Other, more advanced binary optimizations are only available with specific Android SDK versions and must be manually activated. You can change your minimum SDK version in **Project Settings** > **Platforms** > **Android**, or you can change it in your `*Engine.ini` file:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "[/Script/AndroidRuntimeSettings.AndroidRuntimeSettings]\n\n\tMinSDKVersion=23",
-  "lines_of_code": 3,
-  "id": 185508,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODU1MDgsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNzozNyswMDowMCJ9--04ff678efe84d3b1a5bca6f21763ce6c8d54056ea1a64c375c4017c4fdff7d68",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+[/Script/AndroidRuntimeSettings.AndroidRuntimeSettings]
+
+	MinSDKVersion=23
 ```
 
 To enable advanced optimizations, add the following setting to your `*AndroidEngine.ini` file:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "[/Script/AndroidRuntimeSettings.AndroidRuntimeSettings]\n\n\tbEnableAdvancedBinaryCompression = true",
-  "lines_of_code": 3,
-  "id": 185509,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODU1MDksInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNzozNyswMDowMCJ9--4a0933dd3f23a45d45ce6a928fe5e324a07ed8c6cb39d8aca0a52fe16e99ebdc",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+[/Script/AndroidRuntimeSettings.AndroidRuntimeSettings]
+
+	bEnableAdvancedBinaryCompression = true
 ```
 
 After that, the optimizations available for your SDK version will be applied when packaging your project. These optimizations are summarized below.
@@ -70,20 +52,10 @@ If you set your minimum SDK version to 23 or higher, Android OS can load `.so` b
 
 Unreal Engine enforces APK compression by default, but you can disable it with the following config variable in your `*Engine.ini` file:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "[/Script/AndroidRuntimeSettings.AndroidRuntimeSettings]\n\n\tbExtractNativeLibs = false",
-  "lines_of_code": 3,
-  "id": 185510,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODU1MTAsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNzozNyswMDowMCJ9--ddce22ca5d5ba9a94c2c545baf766d3c9c20a70bfa3ae9c680c8b5581b7603ee",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+[/Script/AndroidRuntimeSettings.AndroidRuntimeSettings]
+
+	bExtractNativeLibs = false
 ```
 
 If you set `bExtractNativeLibs` to false, your application will load `.so` binaries directly and avoid compression. However, if your APK is under the Google Play Store's 150 MB cellular data limit, we recommend disabling this setting because Google Play Store's on-the-fly compression provides smaller file sizes than the zip compression in an APK and reduces cellular traffic caused by your application.

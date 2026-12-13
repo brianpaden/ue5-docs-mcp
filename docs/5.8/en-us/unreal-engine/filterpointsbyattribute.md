@@ -1,6 +1,6 @@
 # FilterPointsByAttribute
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/FilterPointsByAttribute
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/filterpointsbyattribute
 
 > Application Version: 5.8
 

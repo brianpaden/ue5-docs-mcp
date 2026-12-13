@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This is an overview of the Erosion painting tool.
+
 The **Erosion** tool uses a thermal erosion simulation to adjust the height of the Landscape heightmap. This simulates the transfer of soil from higher elevations to lower elevations by natural forces. The
 larger the difference in elevation, the more erosion will occur. This tool also applies a noise effect on top of the erosion, if desired, to provide a more natural random appearance.
 
@@ -20,43 +22,13 @@ Use the following controls to sculpt with Erosion for your Landscape heightmap:
 | --- | --- |
 | **Left Mouse Button** | Applies erosion values that raises, lowers, or does both to the heightmap. |
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26444394,
-  "caption_left": "Before",
-  "image_right_id": 26444395,
-  "caption_right": "After",
-  "image_left": {
-    "id": 26444394,
-    "file_name": "erosion-before.png",
-    "file_size": 3378866,
-    "content_type": "image/png",
-    "created_at": "2026-02-11T20:57:42.315+00:00",
-    "height": 1324,
-    "width": 1920,
-    "storage_key": "658faee4-9676-4976-b02b-62b7c4738d22",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26444395,
-    "file_name": "erosion-after.png",
-    "file_size": 3613182,
-    "content_type": "image/png",
-    "created_at": "2026-02-11T20:57:47.553+00:00",
-    "height": 1324,
-    "width": 1920,
-    "storage_key": "a71396dd-95f0-4b89-a117-b9e988a59720",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "658faee4-9676-4976-b02b-62b7c4738d22",
-  "image_right_storage_key": "a71396dd-95f0-4b89-a117-b9e988a59720",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Before](https://dev.epicgames.com/community/api/documentation/image/658faee4-9676-4976-b02b-62b7c4738d22)
+
+_Before_
+
+![After](https://dev.epicgames.com/community/api/documentation/image/a71396dd-95f0-4b89-a117-b9e988a59720)
+
+_After_
 
 In the example above, Erosion is used to smooth out the more jagged regions of a hill that is being sculpted using the Sculpt tool and an alpha brush. Erosion uses noise painted onto the hillside to raise or lower the surface giving it variations in different heights based on the strength and various property values that are used.
 

@@ -1,6 +1,6 @@
 # Set Physics Joint Linear Constraint Limit
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetPhysicsJointLinearConstraintLimit
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setphysicsjointlinearconstraintlimit
 
 > Application Version: 5.8
 

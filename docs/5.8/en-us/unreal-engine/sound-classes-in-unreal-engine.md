@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of Sound Classes in Unreal Engine.
+
 A **Sound Class** is an asset type for the audio engine within **Unreal Engine** that a user can use to group multiple sounds together, then alter the parameters of all relevant Sound Waves at once.
 
 By using **Sound Class Mixes**, many Sound Class parameters can be adjusted during gameplay.
@@ -38,7 +40,7 @@ A Sound Class can have other classes set as its **Child Classes**.
 
 To add a Child Class, either click the **plus (+)** icon in line with **Child Classes** and select it from the dropdown, or drag the Sound Class onto the graph and connect the **Children** output pin from the Parent Class node to the input pin of the Child Class node.
 
-When a Sound Class is set as a child, if set to **Inherited** (see [Loading](https://dev.epicgames.com/documentation/unreal-engine/sound-classes-in-unreal-engine?application_version=5.8#loading)), it will inherit features like Pitch, Volume, and Loading behavior from the Parent Class. In this way, the user can alter the settings of both the parent and any of its child classes at the same time.
+When a Sound Class is set as a child, if set to **Inherited** (see [Loading](sound-classes-in-unreal-engine.md#loading)), it will inherit features like Pitch, Volume, and Loading behavior from the Parent Class. In this way, the user can alter the settings of both the parent and any of its child classes at the same time.
 
 ### Passive Sound Mix Modifiers
 
@@ -68,7 +70,7 @@ These settings control how the Sound Class audio is routed through directional c
 
 ## Legacy
 
-This tab contains settings that were created before the [Audio Mixer](https://dev.epicgames.com/documentation/unreal-engine/audio-mixer-overview-in-unreal-engine?application_version=5.8) feature was added to the Unreal Audio Engine.
+This tab contains settings that were created before the [Audio Mixer](audio-mixer-overview-in-unreal-engine.md) feature was added to the Unreal Audio Engine.
 
 ![Legacy Tab Settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/388c1fb4-b79b-430b-a109-ad116ffd1f8a/06-legacy-tab.png "Legacy Tab Settings")
 
@@ -98,7 +100,7 @@ Sounds within a Sound Class can be sent to a **Submix**, which allows multiple s
 
 ## Modulation
 
-If the [Audio Modulation plugin](https://dev.epicgames.com/documentation/unreal-engine/audio-modulation-in-unreal-engine?application_version=5.8) is installed, it is possible to add an array of Modulations Settings to all sounds within a Sound Class.
+If the [Audio Modulation plugin](audio-modulation-in-unreal-engine.md) is installed, it is possible to add an array of Modulations Settings to all sounds within a Sound Class.
 
 ![Modulations Settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/908a54dd-eef1-493b-856a-21e4f7c1df76/08-modulation-tab.png "Modulations Settings")
 

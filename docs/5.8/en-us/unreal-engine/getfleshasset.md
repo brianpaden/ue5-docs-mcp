@@ -1,8 +1,10 @@
 # GetFleshAsset
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/GetFleshAsset
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getfleshasset
 
 > Application Version: 5.8
+
+GetFleshAsset (v1) Get Flesh Asset Dataflow Node
 
 ### Description
 

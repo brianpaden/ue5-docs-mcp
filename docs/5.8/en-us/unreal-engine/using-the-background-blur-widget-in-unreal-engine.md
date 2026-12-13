@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Describes how to use the Background Blur Widget to blur objects beneath a single child widget.
+
 **Background Blur** is a widget you can add to the UI layout.
 Use this widget to provide an opportunity to surround its content with adjustable padding and apply a post-process Gaussian blur to background.
 Background Blur Widget can contain one child widget.
@@ -35,7 +37,11 @@ The ability to set other appearance settings (such as Horizontal and Vertical Al
 
 The following example shows how to use the Background Blur Widget to highlight a menu when the game is paused, blurring out the background.
 
+[Video: 1\_6rfenwjk](https://dev.epicgames.com/community/api/cms/videos/1_6rfenwjk/embed.html)
+
 For achieving this result, add the Blur Widget with simplified menu, using the **Blur Strength** value to determine the strength of background blur being applied.
+
+![Widget Designer](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0b92b666-a841-4b47-881d-280213826d9c/ue5_1-03-widget-designer.png)
 
 Create a script in the Menu Widget Blueprint's Graph to handle how menu reacts to button clicks.
 

@@ -1,6 +1,6 @@
 # Get Pose Cache Items
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetPoseCacheItems
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getposecacheitems
 
 > Application Version: 5.8
 

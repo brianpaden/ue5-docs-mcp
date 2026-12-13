@@ -1,8 +1,10 @@
 # GetStringOverrideFromAsset
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/GetStringOverrideFromAsset
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getstringoverridefromasset
 
 > Application Version: 5.8
+
+GetStringOverrideFromAsset (v1) Get String Override from Asset Dataflow Node
 
 ### Description
 

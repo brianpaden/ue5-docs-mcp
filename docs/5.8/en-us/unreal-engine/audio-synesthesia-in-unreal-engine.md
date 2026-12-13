@@ -4,11 +4,15 @@
 
 > Application Version: 5.8
 
+An overview of how the Audio Synesthesia plugin produces audio metadata that can be used in Blueprint scripting.
+
 The **Audio Synesthesia** plugin exposes automatically extracted audio metadata for use in gameplay scripting with Blueprint. This feature helps designers drive animations, effects and other elements that are tightly coupled to sounds.
 
 ## Getting Started
 
-The **Audio Synesthesia** plugin must be activated to use this feature. Go to **Edit > Plugins > Audio**, then check **Audio Synesthesia** to enable. Restart the engine when prompted.
+> [!NOTE]
+>
+> The **Audio Synesthesia** plugin must be activated to use this feature. Go to **Edit > Plugins > Audio**, then check **Audio Synesthesia** to enable. Restart the engine when prompted.
 
 If you add a new Audio Synesthesia asset, Unreal Engine will automatically create an **Audio Analyzer** for it. You can add three types of asset:
 
@@ -43,6 +47,8 @@ Analysis is performed whenever a setting is updated, or when the sound property 
 3. **Optional:** Add an **AudioSynesthesiaNRTSettings** Object from **Audio > Analysis > AudioSynesthesiaNRTSettings** by selecting **LoudnessNRTSettings** from the dropdown.
 4. Update the LoudnessNRT Sound property with an imported sound.
 
+![Loudness Analyzer Details](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/733b5fad-baf4-45a1-b975-f5846923176c/03-loudness-analyzer-details.png)
+
 A LoudnessNRT Settings property updated with previously created LoudnessNRTSettings.
 
 #### Utilize LoudnessNRT within a Blueprint
@@ -62,6 +68,8 @@ There are many ways to use LoudnessNRT within a Blueprint. Here is an example wh
    * Set the sound of the audio component to be the sound used in the Loudness Analyzer.
    * Store the overall duration of the sound.
 
+![Get sound from loudness analyzer in the construction script](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b5e64342-4ff1-4460-8065-39a384ca67d4/07-get-sound-from-loudness-analyzer.png)
+
 Click for full image.
 
 1. In the event script:
@@ -70,6 +78,8 @@ Click for full image.
    * Get the playback in seconds by multiplying the sound duration by the playback percent.
    * Retrieve the normalized loudness values from the analyzer at the current playback time in seconds.
    * Set the scale of the sphere based upon the loudness value.
+
+![Create event nodes in the event script](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/03571b6d-c11f-4efc-a115-30b1cb90615d/08-create-event-nodes.png)
 
 Click for full image.
 

@@ -1,6 +1,6 @@
 # Shift Box
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/ShiftBox
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/shiftbox
 
 > Application Version: 5.8
 

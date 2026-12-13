@@ -1,8 +1,10 @@
 # SetVertexVertexPositionTargetBinding
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SetVertexVertexPositionTargetBinding
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setvertexvertexpositiontargetbinding
 
 > Application Version: 5.8
+
+SetVertexVertexPositionTargetBinding (v1) Set Vertex Vertex Position Target Binding Dataflow Node
 
 ### Description
 

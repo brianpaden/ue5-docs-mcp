@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to generate more efficient proxy results by adding a little geometry.
+
 Surprisingly, there are times when adding a little geometry will actually result in more efficient proxy results.  This is due to the fact that the underlying spatially sampling and remeshing steps in the proxy lod pipeline are built around concepts that remove inaccessible geometry.  In the following How-To we will take a look at how to address issues like this in your Unreal Engine 4 (UE4) projects.
 
 ## Steps

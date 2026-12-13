@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
-With **Animation Composites (Composites)** you can combine several [Animation Sequences](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8) into a single asset that can be played back as one sequence. However, be aware that a Composite only stitches animation sequences for combining playback and does not provide any additional ability, such as blending. For a more advanced asset type that can be used to combine sequences and add additional functionality, please refer to [Animation Montages](https://dev.epicgames.com/documentation/unreal-engine/animation-montage-in-unreal-engine?application_version=5.8) for more information.
+Animation Composites serve as a way to combine multiple animations together and treat them as a single unit.
+
+With **Animation Composites (Composites)** you can combine several [Animation Sequences](animation-sequences-in-unreal-engine.md) into a single asset that can be played back as one sequence. However, be aware that a Composite only stitches animation sequences for combining playback and does not provide any additional ability, such as blending. For a more advanced asset type that can be used to combine sequences and add additional functionality, please refer to [Animation Montages](animation-montage-in-unreal-engine.md) for more information.
 
 ![demonstration of animation composite playback with multiple sequences](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/51562f4c-dc5c-4922-aa7b-50bd931e1cac/compositedemo.gif)
 
-Like Animation Sequences, Animation Composites can also have [Notifies](https://dev.epicgames.com/documentation/unreal-engine/animation-notifies-in-unreal-engine?application_version=5.8) and [Curves](https://dev.epicgames.com/documentation/unreal-engine/animation-curves-in-unreal-engine?application_version=5.8).
+Like Animation Sequences, Animation Composites can also have [Notifies](animation-notifies-in-unreal-engine.md) and [Curves](animation-curves-in-unreal-engine.md).
 
 ## Creating a Composite
 
@@ -16,19 +18,21 @@ You can create a new Composite inside the Content Browser by **Right-Clicking** 
 
 ![create a new animation composite in the content browser](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e3eee353-d9af-4786-bb9f-a9ca7903c523/createcomposite.png)
 
-After creating the new Composite, you will need to specify the [Skeleton](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8) asset with which to associate your new Animation Composite.
+After creating the new Composite, you will need to specify the [Skeleton](skeletons-in-unreal-engine.md) asset with which to associate your new Animation Composite.
 
-You can also create a Composite from an existing [Animation Sequence](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8) by **Right-Clicking** the Sequence in the **Content Browser** and selecting **Create > Create AnimComposite**.
+You can also create a Composite from an existing [Animation Sequence](animation-sequences-in-unreal-engine.md) by **Right-Clicking** the Sequence in the **Content Browser** and selecting **Create > Create AnimComposite**.
 
-When creating a Composite from an Animation Sequence any present Notifies or Curves will not be copied by default. You can manually copy these assets by selecting them and using the hotkey **CTRL** + **C** and selecting the Notifies track in the new Composite asset and using the hotkey **CTRL** + **V**.
-
-![copy notifies from source animation sequence to a new animation composite](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c418442c-56a4-4d95-bccb-4b27c935af8a/copynotifies.gif)
+> [!NOTE]
+>
+> When creating a Composite from an Animation Sequence any present Notifies or Curves will not be copied by default. You can manually copy these assets by selecting them and using the hotkey **CTRL** + **C** and selecting the Notifies track in the new Composite asset and using the hotkey **CTRL** + **V**.
+>
+> ![copy notifies from source animation sequence to a new animation composite](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c418442c-56a4-4d95-bccb-4b27c935af8a/copynotifies.gif)
 
 The Composite will now be accessible and indicated by a lighter shade of green to distinguish it from Animation Sequences.
 
 ## Editing a Composite
 
-**Double-clicking** a Composite will open [Animation Sequence Editor](https://dev.epicgames.com/documentation/unreal-engine/animation-sequence-editor-in-unreal-engine?application_version=5.8) and populate the editor with relevant properties and features.
+**Double-clicking** a Composite will open [Animation Sequence Editor](animation-sequence-editor-in-unreal-engine.md) and populate the editor with relevant properties and features.
 
 In the **Timeline,** you can add Sequences from the **Asset Browser**, to the Composite track.
 
@@ -44,7 +48,7 @@ Once assembled, an Animation Composite is used in the same way as an Animation S
 
 ![use animation composites in animation blueprints in the anim graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ec40d64b-5074-48b4-a28f-58f553365e50/animbp.png)
 
-You can also add an Animation Composite to another Animation Composite or to an [Animation Montage](https://dev.epicgames.com/documentation/unreal-engine/animation-montage-in-unreal-engine?application_version=5.8) in the same fashion as a singular Animation Sequence using the Asset Browser.
+You can also add an Animation Composite to another Animation Composite or to an [Animation Montage](animation-montage-in-unreal-engine.md) in the same fashion as a singular Animation Sequence using the Asset Browser.
 
 ## Anim Asset Details
 
@@ -54,5 +58,5 @@ When opening your Animation Composite in the Animation Sequence Editor, there ar
 
 | Property | Description |
 | --- | --- |
-| **Preview Base Pose** | Here you can assign and reference the base pose for an **Additive BlendSpace**. For more information about Blend Spaces please see [Blend Spaces](https://dev.epicgames.com/documentation/unreal-engine/blend-spaces-in-unreal-engine?application_version=5.8). |
+| **Preview Base Pose** | Here you can assign and reference the base pose for an **Additive BlendSpace**. For more information about Blend Spaces please see [Blend Spaces](blend-spaces-in-unreal-engine.md). |
 | **Sequence Length** | Length (in seconds) of the selected AnimSequence playback, assuming a playback speed factor of 1.0. |

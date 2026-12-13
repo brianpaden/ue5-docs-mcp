@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-**Android File Server (AFS)** is an **Unreal Engine (UE)** plugin that embeds a file server with your Android application when you package a **Development, Debug**, or **Test** project (or optionally a **Shipping project**, [see below](https://dev.epicgames.com/documentation/unreal-engine/android-file-server-for-unreal-engine?application_version=5.8#using-afs-in-shipping-builds)) build. As long as the file server is running, you can use the **UnrealAndroidFileTool** to manage, push, and view files. In builds that include AFS, Unreal Engine uses it for deploying Quick Launches. Together, AFS and UnrealAndroidFileTool are an alternative to using **Android Debug Bridge (ADB)**, providing many of the same capabilities tailored to Unreal Engine's workflow.
+Use Android File Server as a substitute for ADB for pushing and editing files for Unreal Engine projects.
+
+**Android File Server (AFS)** is an **Unreal Engine (UE)** plugin that embeds a file server with your Android application when you package a **Development, Debug**, or **Test** project (or optionally a **Shipping project**, [see below](android-file-server-for-unreal-engine.md#using-afs-in-shipping-builds)) build. As long as the file server is running, you can use the **UnrealAndroidFileTool** to manage, push, and view files. In builds that include AFS, Unreal Engine uses it for deploying Quick Launches. Together, AFS and UnrealAndroidFileTool are an alternative to using **Android Debug Bridge (ADB)**, providing many of the same capabilities tailored to Unreal Engine's workflow.
 
 Instead of using the device's SD card external storage for handling Quick Launches, AFS uses the package sandbox storage. This makes it possible to use file operations without requiring storage permissions or scoped access, which can be cumbersome to continually re-enable as you develop a project and deploy builds. AFS can also operate over WiFi connections, USB connections, or both for faster deployment.
 
@@ -21,7 +23,7 @@ The **Packaging** section contains settings configuring what type of builds will
 | Parameter | Description |
 | --- | --- |
 | **Use AndroidFileServer** | If enabled, your project will include the embedded file server for packaged and Quick Launch builds. If disabled, AFS will not be used in your project, and Unreal Engine falls back to using ADB. |
-| **Allow Network Connection** | If enabled, AFS allows WiFi connections and connections through USB. Refer to [Connection Settings](https://dev.epicgames.com/documentation/unreal-engine/android-file-server-for-unreal-engine?application_version=5.8#connection-settings) for more details. |
+| **Allow Network Connection** | If enabled, AFS allows WiFi connections and connections through USB. Refer to [Connection Settings](android-file-server-for-unreal-engine.md#connection-settings) for more details. |
 | **Security Token** | A unique string you can use to secure AFS and prevent it from being started remotely by anyone without the token. Refer to Using Security Tokens for more details. |
 | **Include in Shipping** | If enabled, AFS will be included in Shipping builds. Refer to Using AFS in Shipping Builds for more details. |
 | **Allow External Start in Shipping** | Paired with Include in Shipping, this allows external requests to start the file server with UnrealAndroidFileTool or for Quick Launch. |
@@ -33,53 +35,21 @@ Shipping builds do not normally include AFS, but you can enable **Include in Shi
 
 #### Starting and Stopping AFS
 
-When using non-Shipping builds, or with External Start enabled for Shipping builds, a receiver is registered to allow remote start and stop of the file server. You can then use the [UnrealAndroidFileTool](https://dev.epicgames.com/documentation/unreal-engine/android-file-server-for-unreal-engine?application_version=5.8#unreal-android-file-tool) to connect to your device's file server and manage files. Otherwise, with AFS enabled, you need to start the file server manually from inside your Unreal Engine application. Refer to [Manually Starting and Stopping AFS with Blueprints](https://dev.epicgames.com/documentation/unreal-engine/android-file-server-for-unreal-engine?application_version=5.8#manually-starting-and-stopping-afs-with-blueprints) for more information.
+When using non-Shipping builds, or with External Start enabled for Shipping builds, a receiver is registered to allow remote start and stop of the file server. You can then use the [UnrealAndroidFileTool](android-file-server-for-unreal-engine.md#unreal-android-file-tool) to connect to your device's file server and manage files. Otherwise, with AFS enabled, you need to start the file server manually from inside your Unreal Engine application. Refer to [Manually Starting and Stopping AFS with Blueprints](android-file-server-for-unreal-engine.md#manually-starting-and-stopping-afs-with-blueprints) for more information.
 
 #### Using Security Tokens
 
 If you fill in the **Security Token** field, your file server will require any incoming connection requests from UnrealAndroidFileTool to provide a matching Security Token. Refer to the UnrealAndroidFileTool reference for more information.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Security Token offers only basic security, and is not encrypted in any way. You can use the <a data-anchor-id=\"24124\" data-document-id=\"3235550\" href=\"https://dev.epicgames.com/documentation/unreal-engine/android-file-server-for-unreal-engine?application_version=5.8#manually-starting-and-stopping-afs-with-blueprints\">Android File Server Blueprint library</a> to provide more robust security of your own in Shipping builds. When using the Security Token, make sure not to give the token to anyone outside of your organization.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> The Security Token offers only basic security, and is not encrypted in any way. You can use the [Android File Server Blueprint library](android-file-server-for-unreal-engine.md#manually-starting-and-stopping-afs-with-blueprints) to provide more robust security of your own in Shipping builds. When using the Security Token, make sure not to give the token to anyone outside of your organization.
 
 #### Compiling AFSProject and Installing AFS Manually
 
 If **Compile AFSProject** is enabled, a standalone APK containing the file server will be packaged which matches your project's configuration and key signing. You may install this APK to the device to manage new or existing files with the `adb install -r` option. Afterwards, you may reinstall your actual APK with the same option without affecting the internal or external data files. This is especially useful if you need to manage files on a Shipping build that doesn't have the server built-in.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Shipping builds compile AFSProject regardless of whether Compile AFSProject is enabled.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Shipping builds compile AFSProject regardless of whether Compile AFSProject is enabled.
 
 ### Deployment Settings (Logging and Compression)
 
@@ -104,38 +74,17 @@ If USB and Network are both enabled, the AFS log will show a prefix denoting wha
 
 For example, the following line indicates that a map file was sent through USB:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "1&gt; TestGameEntry.umap",
-  "lines_of_code": 1,
-  "id": 185503,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODU1MDMsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNzozMiswMDowMCJ9--9bbd9c3f2d0b9d4fcf443d6977c4a4067390e4bee5a61c1f7d98ba7338917943",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+1> TestGameEntry.umap
 ```
 
 If you are using both USB and WiFi, one connection will take over while the other is busy.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "1&gt; TestGameEntry.umap\n\t2&gt; TestTexture.uasset\n\t2&gt; TestMaterial.uasset\n\t1&gt; TestPawn.uasset",
-  "lines_of_code": 4,
-  "id": 185504,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODU1MDQsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNzozMiswMDowMCJ9--502133c422082e53ffd1aeb155ce61b94e39878d0e3603500b597376c39163a6",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+1> TestGameEntry.umap
+	2> TestTexture.uasset
+	2> TestMaterial.uasset
+	1> TestPawn.uasset
 ```
 
 ### Connection Settings
@@ -158,24 +107,8 @@ The **Connection Type** dropdown selects what kind of connection to use to push 
 | **WiFi Network** | Pushes files over a WiFi connection to an Android device on the same local area WiFi network as your computer. This requires the **Allow Network Connection** setting to be enabled. |
 | **USB and Network Combined** | Simultaneously uses a USB connection and a WiFi connection to push files. Whenever one connection is occupied transferring a file or a batch of files, the other will take over for the next file in the queue. This results in faster file transfers. This is integrated as part of the deployment process. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Unless you override it, the default port for AFS is 57099.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Unless you override it, the default port for AFS is 57099.
 
 #### Using a Manual IP Address
 
@@ -201,105 +134,21 @@ UnrealAndroidFileTool is a command-line tool that can connect with the file serv
 
 ![The directories containing the UnrealAndroidFileTool executable](https://dev.epicgames.com/community/api/documentation/image/ce38cead-a4d3-49f7-b26f-626d8ae68930)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you need versions of UnrealAndroidFileTool executable for all three operating systems, open  <strong>Project Settings</strong> &gt; <strong>Platforms </strong>&gt; <strong>Android </strong>and enable <strong>Generate Install Files</strong> for all platforms. If this setting is not enabled, Unreal Engine will only provide the executable that matches the editor host type in the packaged target directory.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26945173,
-      "caption": "",
-      "alt_text": "The Generate Install Files setting is located in the Android project settings, under APK packagng",
-      "image": {
-        "id": 26945173,
-        "file_name": "AFSGenerateInstallFiles.png",
-        "file_size": 80776,
-        "content_type": "image/png",
-        "created_at": "2026-06-12T19:14:49.174+00:00",
-        "height": 643,
-        "width": 1124,
-        "storage_key": "34bd6a51-2178-4594-8795-15bf094ac9dc",
-        "context": "documentation"
-      },
-      "storage_key": "34bd6a51-2178-4594-8795-15bf094ac9dc",
-      "context": "documentation",
-      "width": 250,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If you need versions of UnrealAndroidFileTool executable for all three operating systems, open **Project Settings** > **Platforms** > **Android** and enable **Generate Install Files** for all platforms. If this setting is not enabled, Unreal Engine will only provide the executable that matches the editor host type in the packaged target directory.
+>
+> ![The Generate Install Files setting is located in the Android project settings, under APK packagng](https://dev.epicgames.com/community/api/documentation/image/34bd6a51-2178-4594-8795-15bf094ac9dc)
 
 When you run this executable through a command line, it will show a menu with all of its available functions. You can run the executable with any of these commands appended in your command line.
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 2899,
-  "excerpt_assignment_id": 3248,
-  "blocks": [
-    {
-      "type": "image",
-      "image_id": 26945166,
-      "caption": "",
-      "alt_text": "The AFS command line showing available options",
-      "image": {
-        "id": 26945166,
-        "file_name": "AFSCommandPrompt.png",
-        "file_size": 49972,
-        "content_type": "image/png",
-        "created_at": "2026-06-12T19:14:48.196+00:00",
-        "height": 586,
-        "width": 672,
-        "storage_key": "098b1622-6070-4886-b819-dcba26bdf94d",
-        "context": "documentation"
-      },
-      "storage_key": "098b1622-6070-4886-b819-dcba26bdf94d",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "n3A4",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![The AFS command line showing available options](https://dev.epicgames.com/community/api/documentation/image/098b1622-6070-4886-b819-dcba26bdf94d)
 
 ### Command Reference
 
 Commands for UnrealAndroidFileTool consist of a set of **parameters** telling the tool what to establish a connection with, followed by a **command** to send to the file server. For example, the following would run the shell command on a device with a specific serial number and look at the files for a specific project:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "UnrealAndroidFileTool.exe -s AB187923123CD123 -p com.OrganizationName.ProjectName shell",
-  "lines_of_code": 1,
-  "id": 185505,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODU1MDUsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNzozMiswMDowMCJ9--798e26d2683e34b651e33676186361506c4796199aff4389269749057a896283",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+UnrealAndroidFileTool.exe -s AB187923123CD123 -p com.OrganizationName.ProjectName shell
 ```
 
 #### Formatting Paths
@@ -308,7 +157,7 @@ Paths in AFS use the normal conventions for command line paths, but they also su
 
 | Text | Description |
 | --- | --- |
-| `^^` | Refers to the current base directory you set with the `cd` command. Refer to [Query and Navigation Commands](https://dev.epicgames.com/documentation/unreal-engine/android-file-server-for-unreal-engine?application_version=5.8#query-and-navigation-commands) for more information. |
+| `^^` | Refers to the current base directory you set with the `cd` command. Refer to [Query and Navigation Commands](android-file-server-for-unreal-engine.md#query-and-navigation-commands) for more information. |
 | `^-n` | Move up a specified number of directories, where `n` is the desired number. For example, `^-3` would move up three directories. This makes it easier to handle relative paths without using multiple instances of `/..` |
 | `^[key]` | Used at the start of a filepath to either act as a shortcut or query a given key, where `[key]` is replaced with the key's text. For instance, `^ext/` is the external package directory, and `^commandfile` is a shortcut to the `UECommandLine.txt` file. See the table below for a list of useful shortcuts. |
 
@@ -347,7 +196,7 @@ The following parameters can be placed before a file server command to configure
 | `-ip [IP address]` | Connects to a device with the given IP address. |
 | `-t [port]` | Overrides the port used to connect to the device. If not otherwise specified, the default port will be `57099`. |
 | `-p [package name]` | The reverse-domain package name for the application you want to connect with. For example: `com.OrganizationName.ProjectName`. Package names are case-sensitive and must exactly match the string given in your project settings. |
-| `-k [security token]` | Provides the security token needed to connect to the file server, as described under [Using Security Tokens](https://dev.epicgames.com/documentation/unreal-engine/android-file-server-for-unreal-engine?application_version=5.8#using-security-tokens). |
+| `-k [security token]` | Provides the security token needed to connect to the file server, as described under [Using Security Tokens](android-file-server-for-unreal-engine.md#using-security-tokens). |
 
 #### Device Management Commands
 
@@ -361,24 +210,8 @@ The following table is a reference for the commands you can use to get informati
 | `stop-all [-w]` | Send a stop request to all packages with receivers. If you add `-w`, UnrealAndroidFileTool will wait for all listen binds to terminate before you can interact with it again. |
 | `terminate` | Stops the designated remote server. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Any command that interacts with a file server, such as <code>push</code>, <code>pull</code>, or <code>shell</code>, implicitly requests for it to start, so there are no commands for starting a server.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Any command that interacts with a file server, such as `push`, `pull`, or `shell`, implicitly requests for it to start, so there are no commands for starting a server.
 
 #### Interactive Mode Commands
 

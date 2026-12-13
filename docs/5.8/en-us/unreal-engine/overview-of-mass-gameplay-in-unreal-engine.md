@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of Unreal Engine's MassGameplay system.
+
 ## Overview
 
 **Mass Entity** is a framework for data-oriented calculations available in Unreal Engine. This framework is divided into several plugins responsible for specific functionality within the system.
@@ -27,24 +29,8 @@ For each representation LOD value, the subsystem provides a choice between four 
 
 The ISM is the cheapest way of representing the Actor and it can be moved and animated using vertex animation. To learn more about how the ISM Actors are animated, you can download the [City Sample](https://www.fab.com/listings/4898e707-7855-404b-af0e-a505ee690e68) from Fab.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Instanced Static Mesh animation is considered experimental in MassGameplay, as it is not yet fully supported in all use cases.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Instanced Static Mesh animation is considered experimental in MassGameplay, as it is not yet fully supported in all use cases.
 
 The subsystem handles the transitions between each representation type and it works directly with the MassActorSpawner subsystem and MassLOD subsystems. In addition, this subsystem can recycle and pool spawned Actors automatically.
 

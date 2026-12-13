@@ -4,34 +4,20 @@
 
 > Application Version: 5.8
 
-Lights that have their Mobility set to **Static** are lights that cannot be changed or moved in any way during runtime. They are precomputed using [Lightmass](https://dev.epicgames.com/documentation/unreal-engine/global-illumination-in-unreal-engine?application_version=5.8) when a lighting build is performed. Static Lights store their data in textures called Lightmaps that are applied to geometry in the Level. Once the lighting build is complete, these lights have no further impact on performance.
+Precomputed lighting baked into textures that cannot change and has no lighting cost during runtime.
 
-Static Meshes with their Mobility set to Movable and Skeletal Meshes do not integrate (or blend) fully with Static Lighting. However, when a light build takes place, lighting data is stored in [Volumetric Lightmaps](https://dev.epicgames.com/documentation/unreal-engine/volumetric-lightmaps-in-unreal-engine?application_version=5.8) or the [Indirect Lighting Cache](https://dev.epicgames.com/documentation/unreal-engine/indirect-lighting-cache-in-unreal-engine?application_version=5.8) to assist in lighting and grounding these movable objects within a statically lit area.
+Lights that have their Mobility set to **Static** are lights that cannot be changed or moved in any way during runtime. They are precomputed using [Lightmass](global-illumination-in-unreal-engine.md) when a lighting build is performed. Static Lights store their data in textures called Lightmaps that are applied to geometry in the Level. Once the lighting build is complete, these lights have no further impact on performance.
+
+Static Meshes with their Mobility set to Movable and Skeletal Meshes do not integrate (or blend) fully with Static Lighting. However, when a light build takes place, lighting data is stored in [Volumetric Lightmaps](volumetric-lightmaps-in-unreal-engine.md) or the [Indirect Lighting Cache](indirect-lighting-cache-in-unreal-engine.md) to assist in lighting and grounding these movable objects within a statically lit area.
 
 Of the three light mobilities, Static Lights tend to have medium quality, lowest mutability, and the lowest performance cost.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Static lighting requires the <strong>Allow Static Lighting</strong> project setting to be enabled. Also, when Lumen Global Illumination is enabled, lighting from lightmaps isn't used, so Static lights don't contribute any lighting to the scene.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Static lighting requires the **Allow Static Lighting** project setting to be enabled. Also, when Lumen Global Illumination is enabled, lighting from lightmaps isn't used, so Static lights don't contribute any lighting to the scene.
 
 ## Lightmap Resolution
 
-Static Lights generate their lighting data with [Lightmass](https://dev.epicgames.com/documentation/unreal-engine/global-illumination-in-unreal-engine?application_version=5.8) and store it in lightmaps that are stored per-Level and applied to the geometry within that Level after a lighting build takes place.
+Static Lights generate their lighting data with [Lightmass](global-illumination-in-unreal-engine.md) and store it in lightmaps that are stored per-Level and applied to the geometry within that Level after a lighting build takes place.
 
 Because lightmaps store their lighting data in textures applied to geometry, it's important to set a good lightmap resolution for individual actors to capture good shadow detail on its surfaces. You can use one of the following ways to set the lightmap resolution for an object in the scene:
 
@@ -85,14 +71,14 @@ For each **Level**, use the **World Settings > Lightmass Settings** to configure
 | **Static Lighting Level Scale** | Scale of the level relative to real world scale (1 Unreal Unit is equal to 1 centimeter). All scale-dependent Lightmass setting defaults have been made to work well with real world scale. Any Levels with a different scale should use this scale to compensate, such as large worlds where it can significantly reduce build times when set to a higher value, like 2 or 4. Lower values will drastically increase build times. |
 | **Num Indirect Lighting Bounces** | The number of light bounces to simulate for point, spot, and directional lights, starting from the light source. 0 produces direct lighting only. The first bounce takes the most time to calculate and contributes the most to visual quality, followed by the second bounce of light. Successive bounces don't really affect light build times, but have much lower visual impact, unless the material diffuse colors are close to 1. |
 | **Num Sky Light Bounces** | The number of skylight and emissive bounces of light to simulate. Lightmass uses a non-distributable radiosity method for skylight bounces whose cost is proportional to the number of bounces. |
-| **Indirect Lighting Quality** | This setting can be used to increase the global illumination solver sample counts in order to get higher quality for Levels that need it. It can be useful to reduce **Indirect Lighting Smoothness** somewhat (approximately 0.75) when increasing quality to get defined indirect shadows. |
+| **Indirect Lighting Quality** | This setting can be used to increase the global illumination solver sample counts in order to get higher quality for Levels that need it. It can be useful to reduce **Indirect Lighting Smoothness** somewhat (approximately 0.75) when increasing quality to get defined indirect shadows. > [!WARNING] > This setting does not affect compression artifacts, UV seams or other texture based artifacts that can happen during a light build. |
 | **Indirect Lighting Smoothness** | This setting is useful in some lighting conditions when Lightmass cannot resolve accurate indirect lighting. 1 is the default smoothness that is set up to work well for a variety of lighting situations. Higher values like 3 will smooth out the indirect lighting more but at the cost of indirect shadows losing detail. |
 | **Environment Color** | Represents a constant color light surrounding the upper hemisphere of the Level, like a sky. The light source currently does not get bounced as indirect lighting and causes reflection capture brightness to be incorrect. Instead, it's recommended to use a Static Sky Light instead. |
 | **Environment Intensity** | Scales **Environment Color**, so you can control its color and brightness separately. |
 | **Diffuse Boost** | Scales the diffuse contribution of all materials in the scene. |
 | **Volume Lighting Method** | Technique to use for providing precomputed lighting at all positions inside the Lightmass Importance Volume. **Volumetric Lightmap:** Lighting samples are computed in an adaptive grid which covers the entire Lightmass Importance Volume. Higher density grids are used near geometry. The Volumetric Lightmap is interpolated efficiently on the GPU per-pixel, allowing accurate indirect lighting for dynamic objects and volumetric fog. On mobile, interpolation is done on the VPU at the center of each object's bounds. **Sparse Volume Lighting Samples:** Lighting samples are placed on top of Static surfaces at medium density, and everywhere else in the Lightmass Importance Volume at low density. Positions outside of the Importance Volume will have no indirect lighting. This method requires CPU interpolation so the Indirect Lighting Cache is used to interpolate results for each dynamic object, adding Rendering Thread overhead. Volumetric Fog cannot be affected by precomputed lighting with this method. |
 | **Use Ambient Occlusion** | When enabled, Ambient Occlusion will be baked into the lightmaps. |
-| **Generate Ambient Occlusion Material Mask** | Whether to generate textures storing the ambient occlusion computed by Lightmass. These can be accessed through the PrecomputedAOMask material node, which is useful for blending between different material layers on environment assets. |
+| **Generate Ambient Occlusion Material Mask** | Whether to generate textures storing the ambient occlusion computed by Lightmass. These can be accessed through the PrecomputedAOMask material node, which is useful for blending between different material layers on environment assets. > [!NOTE] > Be sure to set Direct Illumination Occlusion Fraction and Indirect Illumination Occlusion Fraction to 0 if you only want the PrecomputedAOMask. |
 | **Visualize Material Diffuse** | When true, overrides the normal direct and indirect lighting with just the exported diffuse term. |
 | **Visualize Ambient Occlusion** | when true, override normal direct and indirect lighting with just the ambient occlusion term. |
 | **Compress Lightmaps** | Whether to compress lightmap textures. Disabling lightmap texture compression will reduce artifacts but increase memory and disk size used by a significant amount. |
@@ -109,5 +95,5 @@ For each **Level**, use the **World Settings > Lightmass Settings** to configure
 | **Max Occlusion Distance** | Maximum distance for an object to cause occlusion on another object. |
 | Advanced Properties |   |
 | **Lightmaps** | The computed lightmap textures save for the Level. |
-| **Force No Precomputed Lighting** | Whether to force lightmaps and other precomputed lighting to not be created, even when the engine thinks they are needed. This is useful for improving iteration in Levels with fully dynamic lighting and shadowing. |
+| **Force No Precomputed Lighting** | Whether to force lightmaps and other precomputed lighting to not be created, even when the engine thinks they are needed. This is useful for improving iteration in Levels with fully dynamic lighting and shadowing. > [!NOTE] > Any lighting and shadowing interactions that are usually precomputed are lost if this setting is enabled. |
 | **Packed Light and Shadow Map Texture Size** | The maximum size of textures for packed light and shadow maps. |

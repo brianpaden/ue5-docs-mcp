@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-In-app purchases enable you to offer additional content and features to users. You can use this as a means to monetize a free application or to provide additional paid content for your application. This page provides iOS-specific information, but you must be familiar with the general in-app purchases information described in the [Using In-App Purchases](https://dev.epicgames.com/documentation/unreal-engine/using-inapp-purchases-in-unreal-engine-projects-for-mobile-devices?application_version=5.8) documentation.
+Using in-app purchases to offer additional paid content for your iOS game.
+
+In-app purchases enable you to offer additional content and features to users. You can use this as a means to monetize a free application or to provide additional paid content for your application. This page provides iOS-specific information, but you must be familiar with the general in-app purchases information described in the [Using In-App Purchases](using-inapp-purchases-in-unreal-engine-projects-for-mobile-devices.md) documentation.
 
 ## Apple App Store Details
 
@@ -16,24 +18,8 @@ In-app products are identified by the string based product ID you configure for 
 
 StoreKit handles initiating a purchase for an in-app product or subscription the same way. Before you can initiate a purchase for a given product, you need to query its updated information at some point since some internal objects from this query are used to trigger the purchase flow. You can query for product information using the **Read In App Purchase Information2** blueprint node or `IOnlineStore::QueryOffersById` in C++.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If the methods described in this document don't function due to changes in the API, you can  check the <a href=\"https://developer.apple.com/documentation/appstoreserverapi\">App Store Server APIs</a> to find the proper API for server validation, you can check subscriptions state server-side, and/or you can use the <a href=\"https://developer.apple.com/documentation/appstoreservernotifications\">App Store Server Notifications</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If the methods described in this document don't function due to changes in the API, you can  check the [App Store Server APIs](https://developer.apple.com/documentation/appstoreserverapi) to find the proper API for server validation, you can check subscriptions state server-side, and/or you can use the [App Store Server Notifications](https://developer.apple.com/documentation/appstoreservernotifications).
 
 ## Validation
 
@@ -83,9 +69,9 @@ Receipts marked as Restored do not need to be finalized.
 
 1. Set up your in-app purchase in iTunes Connect:Google Play requires the id to be all lowercase, and it's best to have the ID for iOS and Android match as much as possible for ease of Blueprint setup. ![Sample product for testing](https://dev.epicgames.com/community/api/documentation/image/a51637ad-0d47-44a5-8745-5fee29bee66c)
 2. Make a note of the ID you use, as well as if the item is consumable or non-consumable or subscription Product IDs for subscriptions can be used directly on iOS implementation while GooglePlay implementation has some specific details
-3. If you have a code project and have not already set up your project to use online subsystems, add the following block to your project's `Build.cs` file:
-4. Edit `[ProjectName]/Config/IOS/IOSEngine.ini`:
-5. Blueprint nodes need the `OnlineIdentity` to be properly enabled. To use GameCenter edit `[ProjectName]/Config/DefaultEngine.ini`:
+3. If you have a code project and have not already set up your project to use online subsystems, add the following block to your project's `Build.cs` file: ```csharp if (Target.Platform == UnrealTargetPlatform.IOS) { PrivateDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "OnlineSubsystem" }); DynamicallyLoadedModuleNames.Add("OnlineSubsystemIOS"); } ```
+4. Edit `[ProjectName]/Config/IOS/IOSEngine.ini`: ```ini [OnlineSubsystem] DefaultPlatformService=IOS [OnlineSubsystemIOS.Store] bSupportsInAppPurchasing=True ```
+5. Blueprint nodes need the `OnlineIdentity` to be properly enabled. To use GameCenter edit `[ProjectName]/Config/DefaultEngine.ini`: ```ini [/Script/IOSRuntimeSettings.IOSRuntimeSettings] bEnableGameCenterSupport=True ```
 6. Your provisioning profile AppID must match your App Store application bundle ID and must have the In-App Purchases entitlement. In-app purchases will not work using a wildcard provisioning profile.
 
-If you are having difficulty configuring your in-app purchases, refer to the [Troubleshoot section](https://dev.epicgames.com/documentation/unreal-engine/using-inapp-purchases-in-unreal-engine-projects-for-mobile-devices?application_version=5.8#troubleshoot) of the main in app purchases documentation.
+If you are having difficulty configuring your in-app purchases, refer to the [Troubleshoot section](using-inapp-purchases-in-unreal-engine-projects-for-mobile-devices.md#troubleshoot) of the main in app purchases documentation.

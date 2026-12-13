@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+A reference guide for the function nodes in MetaSounds.
+
 MetaSound **Function** nodes come in many types and provide the functionality required to play audio files, mix sounds, apply filters and effects, and more. This document contains a list of function nodes with detailed information on each.
 
-For more detailed information on the features available in MetaSounds, see [MetaSounds Reference Guide](https://dev.epicgames.com/documentation/unreal-engine/metasounds-reference-guide-in-unreal-engine?application_version=5.8).
+For more detailed information on the features available in MetaSounds, see [MetaSounds Reference Guide](metasounds-reference-guide-in-unreal-engine.md).
 
 ## General
 
@@ -164,7 +166,9 @@ The **Wave Player** node is used to play a Sound Wave asset. There are multiple 
 | **Playback Location** | The current location in the audio wave file as a fraction of the total length of the audio wave file. |
 | **Out X** | The X channel output of the input Sound Wave asset. |
 
-In the case of mono file playback, the audio in the right and left channels are up-mixed using mono-channel duplication.
+> [!NOTE]
+>
+> In the case of mono file playback, the audio in the right and left channels are up-mixed using mono-channel duplication.
 
 ### WaveShaper
 
@@ -217,7 +221,9 @@ The **Concatenate** node concatenates two arrays on a given trigger.
 
 The **Get** node retrieves an element from an array at the given index.
 
-You can use the **Get Last Index** node instead to access the last index of an array.
+> [!NOTE]
+>
+> You can use the **Get Last Index** node instead to access the last index of an array.
 
 #### Get Inputs
 
@@ -466,7 +472,9 @@ The **Grain Delay** node performs delayed audio granulation on a given audio buf
 | **Max Grain Count** | The maximum number of grains to render at a time (between 1 and 100). |
 | **Feedback Amount** | The amount of feedback of each grain. If feedback is applied, the grain delay will feed its audio output back into itself. |
 
-The **Max Grain Count** input is CPU intensive, so setting it to high values can reduce performance and introduce clipping.
+> [!WARNING]
+>
+> The **Max Grain Count** input is CPU intensive, so setting it to high values can reduce performance and introduce clipping.
 
 #### Grain Delay Outputs
 
@@ -592,7 +600,9 @@ The **Linear Gain to Decibels** node converts a linear gain value to a logarithm
 
 MetaSounds provide **Envelope** nodes so audio designers can change aspects of their sounds over time. With the exception of the **WaveTable Envelope** and **Evaluate WaveTable** nodes, each type of Envelope node has two different versions to support Audio (audio-rate) and Float (block-rate) data types.
 
-Audio designers can customize their curve values using the various curve values contained within the nodes. For attack-time values, a curve value of less than 1.0 is a logarithmic curve (which rises quickly at first and slower near the end), and a value greater than 1.0 is an exponential curve (rises slower at first and more quickly near the end). Decay and release curves have the opposite behavior. Values of 1.0 for these curves are linear curves.
+> [!NOTE]
+>
+> Audio designers can customize their curve values using the various curve values contained within the nodes. For attack-time values, a curve value of less than 1.0 is a logarithmic curve (which rises quickly at first and slower near the end), and a value greater than 1.0 is an exponential curve (rises slower at first and more quickly near the end). Decay and release curves have the opposite behavior. Values of 1.0 for these curves are linear curves.
 
 ### AD Envelope
 
@@ -600,7 +610,9 @@ Audio designers can customize their curve values using the various curve values 
 
 The **AD Envelope** node generates an attack-decay envelope value output when triggered.
 
-This node provides an additional option for looping the Attack-Decay curve similarly to a Low Frequency Oscillator (LFO) or Wave Generator. When paired with a **Map Range** node, this can be used to great effect in a variety of applications.
+> [!TIP]
+>
+> This node provides an additional option for looping the Attack-Decay curve similarly to a Low Frequency Oscillator (LFO) or Wave Generator. When paired with a **Map Range** node, this can be used to great effect in a variety of applications.
 
 #### AD Envelope Inputs
 
@@ -742,7 +754,9 @@ The **Audio Bus Reader** node outputs audio data from an Audio Bus asset. There 
 
 The **Wave Writer** node writes audio signals to disk. There are multiple versions of this node to support different channel amounts (between 1 and 8).
 
-The file is rendered at 48,000 Hz and is saved to the **Saved > AudioCaptures** folder.
+> [!NOTE]
+>
+> The file is rendered at 48,000 Hz and is saved to the **Saved > AudioCaptures** folder.
 
 #### Wave Writer Inputs
 
@@ -975,7 +989,9 @@ The **Stereo Band Splitter** node splits incoming audio into separate frequency 
 
 MetaSounds have several audio-rate generators which provide options for frequency modulation.
 
-With the exception of the **Noise** node, all of these nodes support sync triggering which resets their phase. When combined with an audio-rate trigger repeat or a threshold trigger, this can create many unique synthesis effects.
+> [!TIP]
+>
+> With the exception of the **Noise** node, all of these nodes support sync triggering which resets their phase. When combined with an audio-rate trigger repeat or a threshold trigger, this can create many unique synthesis effects.
 
 ### Additive Synth
 
@@ -1273,7 +1289,9 @@ The **WaveTable Player** node reads through a WaveTable Bank entry at a given in
 
 MetaSounds come with a variety of nodes that perform basic math operations on the given inputs.
 
-Operations on Audio data types are executed at a per-sample level.
+> [!NOTE]
+>
+> Operations on Audio data types are executed at a per-sample level.
 
 ### Abs
 
@@ -1350,7 +1368,9 @@ The **Log** node calculates the float-base logarithm of another float.
 
 The **Map Range** node maps an input value in a given input range to a given output range. The results can also be clamped. This node has different versions which support several common data types, including: Audio, Float, and Int32. These nodes are analogous to the **Blueprint Map** Range nodes.
 
-The Audio version of this node does a per-sample mapping. This is useful when mapping audio-rate signals to audio-rate modulation parameters, such as Frequency Modulator in FM synthesis.
+> [!TIP]
+>
+> The Audio version of this node does a per-sample mapping. This is useful when mapping audio-rate signals to audio-rate modulation parameters, such as Frequency Modulator in FM synthesis.
 
 #### Map Range Inputs
 
@@ -1415,7 +1435,9 @@ The **Modulo** node returns the remainder of a division operation of two given I
 
 The **Multiply** node performs multiplication operations on provided inputs. This node has different versions which support several common data types, including: Audio by Float, Audio, Float, Int32, and Time by Float.
 
-This node can be used to provide ring-modulation type effects and audio-rate amplitude modulation.
+> [!TIP]
+>
+> This node can be used to provide ring-modulation type effects and audio-rate amplitude modulation.
 
 ### Power
 
@@ -1433,11 +1455,13 @@ The **Subtract** node performs subtraction operations on provided inputs. This n
 
 MetaSounds provide two node types to create audio mixes, the **Mono Mixer** node and the **Stereo Mixer** node. These nodes have different versions which support between 2 and 8 input audio buffers, which are combined into a single buffer by using the input channel's corresponding gain values and summing them together.
 
-The gain values are not clamped so they can be used for attenuating and inverting the audio signal.
+> [!NOTE]
+>
+> The gain values are not clamped so they can be used for attenuating and inverting the audio signal.
 
-
-
-These nodes are useful for mapping audio-rate buffers to different ranges for modulating various audio-rate-capable parameters.
+> [!TIP]
+>
+> These nodes are useful for mapping audio-rate buffers to different ranges for modulating various audio-rate-capable parameters.
 
 ### Mono Mixer
 
@@ -1493,7 +1517,9 @@ The **MIDI Note Quantizer** node quantizes a MIDI note to the nearest note that 
 
 The **Frequency to MIDI** node converts a standard MIDI scale note value (where middle C is 60) to a frequency value (in Hz). This node has two different versions which support Float and Int32 data types respectively.
 
-You can use this node to musically control generators that take frequencies (in Hz) as an input. Additionally, the Float version can take fractional MIDI note values, which can be useful for microtonality and custom tuning.
+> [!TIP]
+>
+> You can use this node to musically control generators that take frequencies (in Hz) as an input. Additionally, the Float version can take fractional MIDI note values, which can be useful for microtonality and custom tuning.
 
 #### MIDI To Frequency Inputs
 
@@ -1513,7 +1539,9 @@ You can use this node to musically control generators that take frequencies (in 
 
 The **Scale to Note Array** node returns an array of floating-point numbers representing notes of the selected scale.
 
-This node can be useful when creating procedural music by using the **Chord Tones Only** toggle to switch between full scale and chord tones.
+> [!TIP]
+>
+> This node can be useful when creating procedural music by using the **Chord Tones Only** toggle to switch between full scale and chord tones.
 
 #### Scale to Note Array Inputs
 
@@ -1534,7 +1562,9 @@ This node can be useful when creating procedural music by using the **Chord Tone
 
 MetaSounds provide several **Random** nodes categorized by their output value type, including Bool, Float, Int, and Time. These nodes output a random value from their input type and a seed.
 
-Using the Reset trigger with an identical seed will produce the same results. This is useful to get randomized repetition.
+> [!TIP]
+>
+> Using the Reset trigger with an identical seed will produce the same results. This is useful to get randomized repetition.
 
 #### Random Inputs
 
@@ -1644,7 +1674,9 @@ The **Stereo Panner** node pans an input audio signal to left and right outputs.
 
 The **Trigger Accumulate** node triggers once all connected input triggers have been triggered at least once. There are multiple versions of this node in order to support different input counts (between 1 and 8).
 
-This node is can be useful to detect when multiple **Wave Player** nodes to finish before triggering the On Finished Output trigger.
+> [!TIP]
+>
+> This node is can be useful to detect when multiple **Wave Player** nodes to finish before triggering the On Finished Output trigger.
 
 #### Trigger Accumulate Inputs
 
@@ -1665,7 +1697,9 @@ This node is can be useful to detect when multiple **Wave Player** nodes to fini
 
 The **Trigger Any** node triggers once any of the connected input triggers activate. This node has different versions which support different input counts (between 2 and 8).
 
-This is a useful node when you want to have many different trigger sources execute another node's input.
+> [!TIP]
+>
+> This is a useful node when you want to have many different trigger sources execute another node's input.
 
 #### Trigger Any Inputs
 
@@ -1727,7 +1761,9 @@ The **Trigger Control** node provides controls to allow or block trigger signals
 
 The **Trigger Counter** node counts the connected input trigger activations.
 
-This node is useful for sequencing array inputs and a large number of other procedural use cases.
+> [!TIP]
+>
+> This node is useful for sequencing array inputs and a large number of other procedural use cases.
 
 #### Trigger Counter Inputs
 
@@ -1754,7 +1790,9 @@ This node is useful for sequencing array inputs and a large number of other proc
 
 The **Trigger Delay** node executes a trigger after a given delay time from the most recent execution of the input trigger.
 
-This node is similar to the **Trigger Pipe** node, but differs by only considering the most recent trigger execution. This means that additional triggers that happen within the delay time will reset the timer and cause the output trigger to be delayed again.
+> [!NOTE]
+>
+> This node is similar to the **Trigger Pipe** node, but differs by only considering the most recent trigger execution. This means that additional triggers that happen within the delay time will reset the timer and cause the output trigger to be delayed again.
 
 #### Trigger Delay Inputs
 
@@ -1797,7 +1835,9 @@ The **Trigger Filter** node responds to a trigger by randomly activating one of 
 
 The **Trigger On Threshold** node operates as an edge detector and triggers when the input audio crosses a given threshold value while moving in the specified direction. This node has different versions which support several common data types, including: Audio, Float, and Int32.
 
-If set to Rising Edge, a trigger is output when the signal crosses the threshold with a positive slope. This is useful when paired with a generator node and connected to another generator's sync trigger input.
+> [!TIP]
+>
+> If set to Rising Edge, a trigger is output when the signal crosses the threshold with a positive slope. This is useful when paired with a generator node and connected to another generator's sync trigger input.
 
 #### Trigger On Threshold Inputs
 
@@ -1857,7 +1897,9 @@ The **Trigger Once** node triggers the first time an input trigger is activated 
 
 The **Trigger Pipe** node delays execution of all input trigger signals by the given delay.
 
-This node is similar to the **Trigger Delay** node, but does not reset the timer upon receiving additional triggers.
+> [!NOTE]
+>
+> This node is similar to the **Trigger Delay** node, but does not reset the timer upon receiving additional triggers.
 
 #### Trigger Pipe Inputs
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of Unreal Engine's MassEntity system.
+
 ## Basic Concepts
 
 **MassEntity** is a framework for data-oriented calculations available in Unreal Engine 5.

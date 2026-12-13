@@ -4,11 +4,15 @@
 
 > Application Version: 5.8
 
-As of Unreal Engine 5.0, Renderer Movie is deprecated. Instead, please use .
+Shows you can render out your cinematic sequences to a saved movie file on your computer.
+
+> [!WARNING]
+>
+> As of Unreal Engine 5.0, Renderer Movie is deprecated. Instead, please use .
 
 Once you have created your cinematic (or even during your production process as part of daily reviews), you may want to render it out as a movie file that you can share with others. The **Render Movie** option in Sequencer enables you to share your movie with others as an AVI file that will play with most media players.
 
-In addition to rendering as a movie file, you can render your cinematic as an Image Sequence or render out [Custom Render Passes](https://dev.epicgames.com/documentation/404) that you can use in an external application to finalize your scene. Selecting the Render Movie button will display the [Render Movie Settings](https://dev.epicgames.com/documentation/unreal-engine/cinematic-render-settings-and-formats-in-unreal-engine?application_version=5.8) window, which you can use to define how your scene will be rendered.
+In addition to rendering as a movie file, you can render your cinematic as an Image Sequence or render out [Custom Render Passes](https://dev.epicgames.com/documentation/404) that you can use in an external application to finalize your scene. Selecting the Render Movie button will display the [Render Movie Settings](cinematic-render-settings-and-formats-in-unreal-engine.md) window, which you can use to define how your scene will be rendered.
 
 In the following example, we render out a sample scene and present some of the options available as part of the rendering process.
 
@@ -16,7 +20,9 @@ In the following example, we render out a sample scene and present some of t
 
 ## Steps
 
-For this guide, we are using the **Blueprint Third Person Template** with **Starter Content** enabled.
+> [!NOTE]
+>
+> For this guide, we are using the **Blueprint Third Person Template** with **Starter Content** enabled.
 
 1. Inside your project, from the **Main Toolbar**, click the **Cinematics** button then select **Add Level Sequence**.
 
@@ -54,15 +60,17 @@ For this guide, we are using the **Blueprint Third Person Template** with **Star
    A preview window will appear while the rendering process occurs.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4015ddff-7162-4fc0-afb8-1478a7684668/rendermovie_10.png)
-
-
-   If prompted to **Save**, click **Save** or **Don't Save** to continue as selecting **Cancel** will abort the rendering process.
+   > [!NOTE]
+   >
+   > If prompted to **Save**, click **Save** or **Don't Save** to continue as selecting **Cancel** will abort the rendering process.
 
 ## End Result
 
 After the capture process, you will have a video file of your cinematic sequence (below is our rendered-out cinematic).
 
-There are additional options available when rendering out video sequences. One that may be useful during production is the ability to add [Burn Ins](https://dev.epicgames.com/documentation/unreal-engine/applying-burn-ins-to-your-movie-in-unreal-engine?application_version=5.8) to your video. Burn ins are overlays that are embedded with your video, generally to provide internal information about the frame being shown.
+[Video: 0\_04hgyjor](https://dev.epicgames.com/community/api/cms/videos/0_04hgyjor/embed.html)
+
+There are additional options available when rendering out video sequences. One that may be useful during production is the ability to add [Burn Ins](applying-burn-ins-to-your-movie-in-unreal-engine.md) to your video. Burn ins are overlays that are embedded with your video, generally to provide internal information about the frame being shown.
 
 You can add the default burn ins to your video, or [custom burn ins](animating-characters-and-objects/Sequencer/HowTo/BurnIns) that you create, by enabling the **Use Burn In** option.
 

@@ -1,6 +1,6 @@
 # SmoothStep Float Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SmoothStepFloatSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/smoothstepfloatsampler
 
 > Application Version: 5.8
 

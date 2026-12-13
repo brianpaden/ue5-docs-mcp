@@ -4,9 +4,9 @@
 
 > Application Version: 5.8
 
+Hierarchical breakdown of the nodes within a Blueprint.
+
 The **My Blueprint** tab displays a tree list of the graphs, scripts, functions, macros, etc. contained within the Blueprint. This is essentially an outline of the Blueprint that lets you easily view existing elements of the Blueprint, as well as create new ones.
-
-
 
 Different types of Blueprints will have different types of items shown in the **My Blueprint** tab tree list.
 

@@ -1,8 +1,10 @@
 # FleshAssetTerminal
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/FleshAssetTerminal
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/fleshassetterminal
 
 > Application Version: 5.8
+
+FleshAssetTerminal (v1) Flesh Asset Terminal Dataflow Node
 
 ### Description
 

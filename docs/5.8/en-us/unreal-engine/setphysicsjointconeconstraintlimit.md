@@ -1,6 +1,6 @@
 # Set Physics Joint Cone Constraint Limit
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetPhysicsJointConeConstraintLimit
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setphysicsjointconeconstraintlimit
 
 > Application Version: 5.8
 

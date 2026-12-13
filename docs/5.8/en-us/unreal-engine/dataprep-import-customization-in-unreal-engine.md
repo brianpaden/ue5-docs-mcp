@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-When Datasmith imports a scene into Unreal Engine, it does its best to preserve the geometry, materials, and scene hierarchy that you created in your source application. However, when you build 3D models in specialized applications for purposes other than real-time rendering, the scenes are often not prepared in a way that makes sense for a real-time rendering engine like Unreal. For example, this is often the case for models you create in applications like Rhino for the primary purpose of manufacturing or extruding physical parts, scenes you create in Revit or an IFC-compliant application for the primary purpose of documenting a construction project, scenes you create with procedurally generated elements in Cinema 4D, and so on.
+Make reusable recipes that import assets and prepare them for real-time rendering.
+
+When Datasmith imports a scene into Unreal Engine, it does its best to preserve the geometry, materials, and scene hierarchy that you created in your source application. However, when you build 3D models in specialized applications for purposes other than real-time rendering, the scenes are often not prepared in a way that makes sense for a real-time rendering engine like Unreal Engine. For example, this is often the case for models you create in applications like Rhino for the primary purpose of manufacturing or extruding physical parts, scenes you create in Revit or an IFC-compliant application for the primary purpose of documenting a construction project, scenes you create with procedurally generated elements in Cinema 4D, and so on.
 
 You can always import the raw scene data, then make use of the tools offered by Unreal Editor to adjust your Assets and Actors after the import is complete. However, this has some limitations. For example, you may need to repeat these steps when you reimport the scene to pick up changes made in the source application or when you reimport a different scene with the same settings.
 
@@ -12,18 +14,25 @@ You can use the Visual Dataprep system to create reusable import "recipes" that 
 
 With the Visual Dataprep system, you can build common data preparation tasks like these into the import process:
 
-* Replacing Materials used in your source scene with high-quality Materials made specifically for real-time visualization.
-* Identifying unnecessary geometry and removing it from the scene.
-* Merging geometry together to reduce the number of separate objects in the scene.
-* Creating Levels of Detail to render complex geometry more efficiently.
-* Creating collisions for Objects that need collision meshes to work in your runtime experience, such as floors and walls.
+- Replacing Materials used in your source scene with high-quality Materials made specifically for real-time visualization.
+- Identifying unnecessary geometry and removing it from the scene.
+- Merging geometry together to reduce the number of separate objects in the scene.
+- Creating Levels of Detail to render complex geometry more efficiently.
+- Creating collisions for Objects that need collision meshes to work in your runtime experience, such as floors and walls.
 
 As you get started with Visual Dataprep, you will discover some other operations that you can use to prepare reusable dataprep recipes for real-time scenes.
 
 ## Get Started
 
+- [Dataprep Overview](dataprep-overview-in-unreal-engine.md) — Overview of the Dataprep system and how it works.
+
 ## Tutorials
 
-
+- [Working With Dataprep Instances](working-with-dataprep-instances-in-unreal-engine.md) — How to create parent Dataprep recipes that expose limited customization parameters to Dataprep Instances.
+- [Creating Custom Dataprep Blocks](creating-custom-dataprep-blocks-in-unreal-engine.md) — How to create your own custom filters and operators for the Dataprep system in Blueprint.
 
 ## Reference
+
+- [Dataprep Selection Reference](dataprep-selection-reference-in-unreal-engine.md) — Details on the ways you can filter and select scene elements in Dataprep steps.
+- [Dataprep Operation Reference](dataprep-operation-reference-in-unreal-engine.md) — Details on the operations you can apply to selected scene elements in the Dataprep system.
+- [Dataprep Selection Transform Reference](dataprep-selection-transform-reference-in-unreal-engine.md) — Details on ways you can transform the list of objects you want to modify in the Dataprep system.

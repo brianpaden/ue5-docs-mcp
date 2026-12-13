@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of Horde Devices.
+
 The Horde device manager administers mobile and console development kit resources. The service is used extensively at Epic Games and is quite mature. It features:
 
 * Configurable device platforms and pools
@@ -25,11 +27,11 @@ It is also possible to set up automation jobs targeting the checked-out devices 
 
 The device manager supports automation job device reservations, which can be constrained by pool, platform, and model.
 
-We recommend that you use the [Gauntlet integration](https://dev.epicgames.com/documentation/unreal-engine/horde-devices-for-unreal-engine?application_version=5.8#gauntlet-integration) with the reservation system. However, you can also drive custom solutions using the same REST API.
+We recommend that you use the [Gauntlet integration](horde-devices-for-unreal-engine.md#gauntlet-integration) with the reservation system. However, you can also drive custom solutions using the same REST API.
 
 ## Platform and Pool Configuration
 
-Device platform hardware is partitioned into pools for use by automated tests and users. Device platforms and pools are configured using the `Devices` section of the globals.json file (see [DeviceConfig](https://dev.epicgames.com/documentation/unreal-engine/horde-schema-for-unreal-engine?application_version=5.8#deviceconfig)).
+Device platform hardware is partitioned into pools for use by automated tests and users. Device platforms and pools are configured using the `Devices` section of the globals.json file (see [DeviceConfig](horde-schema-for-unreal-engine.md#deviceconfig)).
 
 ### Configuration Example
 
@@ -81,11 +83,11 @@ This includes support for:
 
 ## Gauntlet Integration
 
-[Gauntlet](https://dev.epicgames.com/documentation/unreal-engine/gauntlet-automation-framework-in-unreal-engine?application_version=5.8) tests can reserve hardware from the Horde device manager. This integration includes features such as reporting problems with devices and recovery with new devices. It also supports reservation blocks, which can be used to reuse a device with an installed build across a series of automation tests.
+[Gauntlet](gauntlet-automation-framework-in-unreal-engine.md) tests can reserve hardware from the Horde device manager. This integration includes features such as reporting problems with devices and recovery with new devices. It also supports reservation blocks, which can be used to reuse a device with an installed build across a series of automation tests.
 
 ### Gauntlet Integration Example
 
-The following [**BuildGraph**](https://dev.epicgames.com/documentation/unreal-engine/buildgraph-for-unreal-engine?application_version=5.8) fragment declares:
+The following [**BuildGraph**](buildgraph-for-unreal-engine.md) fragment declares:
 
 * `HordeDeviceManager` and `HordeDevicePool` properties that specify your Horde server and which pool to use.
 * Adds a `BootTest Android` node, which will reserve an Android Pixel 8 for the test

@@ -1,6 +1,6 @@
 # GetCurveAttributes
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/GetCurveAttributes
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getcurveattributes
 
 > Application Version: 5.8
 

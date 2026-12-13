@@ -1,6 +1,6 @@
 # BranchCollection
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/BranchCollection
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/branchcollection
 
 > Application Version: 5.8
 

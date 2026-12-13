@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Workflows for projects using both Nanite and Non-Nanite content.
+
 The following sections highlight workflows you can use in your Nanite-enabled projects that need to also support non-Nanite features and platforms without duplicating assets.
 
 ## Importing a High-Resolution Mesh for Nanite
@@ -43,24 +45,8 @@ The Nanite Override Material slot is available on materials and material instanc
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/b17c6758-c9a9-4f31-906d-04888de07e9c)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "In material instances, the Nanite Override Material slot is forcibly defaulted to None so that setting the override in a parent material will not cause it to automatically be inherited in any of the child instances of that material.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> In material instances, the Nanite Override Material slot is forcibly defaulted to None so that setting the override in a parent material will not cause it to automatically be inherited in any of the child instances of that material.
 
 In the example below, the static mesh asset for the statue has Nanite enabled and it has a material instance applied. The material instance has its Nanite override material set with some simple color changes for demonstration purposes. The static mesh actor on the left displays the Nanite override material since the mesh is being rendered with Nanite. The static mesh actor on the right displays the same material until Disallow Nanite is set on the actor, disabling the Nanite override material to show the non-Nanite base material of the material instance.
 
@@ -80,7 +66,7 @@ The example below shows a single Nanite-enabled static mesh asset where the left
 
 You can enable Nanite on landscape actors. Nanite landscape meshes are rebuilt in the background to not disrupt user workflow while in the editor. Nanite landscape does not improve landscape resolution but does provide the user the leverage of Nanite runtime features such as GPU culling, automatic geometry streaming, and LODs. It generally boosts runtime performance, especially for demanding features such as VSM.
 
-To learn how to enable and use Nanite with your landscape, see [Using Nanite with Landscapes](https://dev.epicgames.com/documentation/unreal-engine/using-nanite-with-landscapes-in-unreal-engine?application_version=5.8).
+To learn how to enable and use Nanite with your landscape, see [Using Nanite with Landscapes](using-nanite-with-landscapes-in-unreal-engine.md).
 
 ## Performance of Typical Content
 
@@ -92,21 +78,5 @@ For comparison purposes, the following GPU timings were taken from the Unreal En
 
 When considering these GPU times together, it's approximately 4.5ms combined for what would be equivalent to Unreal Engine 4's depth prepass plus the base pass. This makes Nanite well-suited for game projects targeting 60 FPS.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Numbers like these should be expected from content that doesn't suffer from the aforementioned performance pitfalls in previous sections. Very high instance counts and large numbers of unique materials can also cause increased costs and is an area of Nanite development that we are actively working on.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Numbers like these should be expected from content that doesn't suffer from the aforementioned performance pitfalls in previous sections. Very high instance counts and large numbers of unique materials can also cause increased costs and is an area of Nanite development that we are actively working on.

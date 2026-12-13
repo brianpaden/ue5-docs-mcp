@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Setting up the Rift Guardian System for room scale VR.
+
 Skill\_family: Tutorial Level 1
 Version: 5.0
 Parent: sharing-and-releasing-projects/xr-development/supported-xr-platforms/developing-for-oculus/OculusHowTo
@@ -17,11 +19,13 @@ prereq:sharing-and-releasing-projects/xr-development/making-interactive-xr-exper
 
 The Oculus Guardian system is used to display the boundaries of the VR interaction area. As a tracked device approaches the boundaries, the Oculus Runtime automatically provides visual cues notifying the user of this. In the following tutorial we will take a look at adding the Oculus Guardian system to your UE projects player Pawn.
 
-For the Guardian system to work, you will need to make sure you have set it up using the Oculus App. For more information on how to do this, please see the official [Oculus Guardian System](https://developer.oculus.com/documentation/pcsdk/latest/concepts/dg-guardian-system/) Setup pages.
+> [!NOTE]
+>
+> For the Guardian system to work, you will need to make sure you have set it up using the Oculus App. For more information on how to do this, please see the official [Oculus Guardian System](https://developer.oculus.com/documentation/pcsdk/latest/concepts/dg-guardian-system/) Setup pages.
 
-
-
-It is **NOT** possible nor advisable to disable the Guardian system from inside UE. You can, however, adjust how UE will react to the user getting close to the boundaries.
+> [!WARNING]
+>
+> It is **NOT** possible nor advisable to disable the Guardian system from inside UE. You can, however, adjust how UE will react to the user getting close to the boundaries.
 
 ## Steps
 
@@ -38,6 +42,8 @@ To add the Oculus Rift Guardian system to your UE player pawn, you will need to 
 ## End Result
 
 Now, launch your project in VR and put on your Rift HMD and when you approach the bounds of your VR interaction area, you should see something similar to the following video.
+
+[Video: 0\_4yh735c2](https://dev.epicgames.com/community/api/cms/videos/0_4yh735c2/embed.html)
 
 ## UE Project Downloads
 

@@ -1,6 +1,6 @@
 # VectorSquaredLength
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/VectorSquaredLength
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/vectorsquaredlength
 
 > Application Version: 5.8
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Previewing your games inside of Unreal Engine based on the selected Mobile Platforms.
+
 In Unreal Engine (UE), you can use the **Preview Platform** feature to preview what your scene will look like on different platforms directly in the Editor's Viewport. Enabling a given Preview Platform recompiles your scene's materials to emulate the selected renderer and loads the platform's scalability settings — device profiles, default scalability group levels, and platform-specific console variables — so the viewport reflects how your project will look at runtime on the target platform. You can switch between rendering levels, without having to restart the editor.
 
 ![Example of Rendering Level](https://dev.epicgames.com/community/api/documentation/image/b7c6d887-fcca-4c4b-b52e-f9767a911906)
@@ -16,30 +18,14 @@ Preview Platform lets you quickly change between different renderers for your cu
 
 To learn how to change to a different renderer preview, follow these steps:
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "While you do not need to restart the editor for the new preview rendering level to take effect, the first time you change to a preview rendering level, it will take time to recompile the shaders. Subsequent changes to previously used rendering levels do not require recompiling.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> While you do not need to restart the editor for the new preview rendering level to take effect, the first time you change to a preview rendering level, it will take time to recompile the shaders. Subsequent changes to previously used rendering levels do not require recompiling.
 
 1. Click the **Performance and Scalability button** in the editor viewport toolbar and open the **Preview Platform** sub-menu.
 2. Select the platform and graphics API that you want to use for the editor preview. ![Previewing the selected platform and graphics API](https://dev.epicgames.com/community/api/documentation/image/dfc1e246-5e9e-4c04-b003-498c57260ae4) You will see the **Changing Preview Platform** progress indicating that shaders are recompiling. ![Recompiling the shaders to the selected platform and graphics API](https://dev.epicgames.com/community/api/documentation/image/a342ef27-f9c9-4a85-842b-9d84ef4556e5)
-3. Once a rendering level has been compiled, the materials in the viewport will automatically update to reflect the new rendering method using the Material Qualities enabled or disabled for that target platform. (See the [Platform Material Quality Settings](https://dev.epicgames.com/documentation/unreal-engine/using-preview-platform-in-unreal-engine?application_version=5.8#platform-material-quality-settings) section of this page for more details on how to adjust these further.)
+3. Once a rendering level has been compiled, the materials in the viewport will automatically update to reflect the new rendering method using the Material Qualities enabled or disabled for that target platform. (See the [Platform Material Quality Settings](using-preview-platform-in-unreal-engine.md#platform-material-quality-settings) section of this page for more details on how to adjust these further.) ![droid Vulkan Preview](https://dev.epicgames.com/community/api/documentation/image/8fc6087c-44aa-4058-b2ad-0946c2166d27) _droid Vulkan Preview_ ![Desktop Shader Model 5 (SM5) Preview](https://dev.epicgames.com/community/api/documentation/image/35532a0e-66d1-4e0a-a4b3-f8ffacf8a0ba) _Desktop Shader Model 5 (SM5) Preview_
 
-Additionally, the scalability settings for the selected platform are loaded and applied to the viewport after a Preview Platform is selected. This includes the platform's device profiles, the default scalability group levels (Shadows, View Distance, Effects, Post Processing, Anti-Aliasing, and so on), and any platform-specific console variables that affect rendering quality. The viewport then reflects how your project's scalability will resolve at runtime on the  target platform, rather than the editor's default desktop quality. Switching back to a desktop preview restores your editor's original scalability state. While a Preview Platform is active, you can further adjust its scalability without affecting the editor's normal quality settings or any other Preview Platform's scalability; click the Default button in the Scalability Group menu to reset back to that platform's runtime defaults. See the [Scalability Reference](https://dev.epicgames.com/documentation/unreal-engine/scalability-reference-for-unreal-engine?application_version=5.8) page for more details.
+Additionally, the scalability settings for the selected platform are loaded and applied to the viewport after a Preview Platform is selected. This includes the platform's device profiles, the default scalability group levels (Shadows, View Distance, Effects, Post Processing, Anti-Aliasing, and so on), and any platform-specific console variables that affect rendering quality. The viewport then reflects how your project's scalability will resolve at runtime on the  target platform, rather than the editor's default desktop quality. Switching back to a desktop preview restores your editor's original scalability state. While a Preview Platform is active, you can further adjust its scalability without affecting the editor's normal quality settings or any other Preview Platform's scalability; click the Default button in the Scalability Group menu to reset back to that platform's runtime defaults. See the [Scalability Reference](scalability-reference-for-unreal-engine.md) page for more details.
 
 The Preview Platform button shows the icon for the selected preview mode. Clicking it toggles the Platform Preview on and off.
 
@@ -49,24 +35,8 @@ _The Preview Platform icon displays the current selected preview mode._
 
 Preview Platform is intended to match a platform’s visual output as closely as possible but it may not always be indicative of what your project is going to look like on the target device.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Always fully test your project on your target device. Platform Preview is for preview purposes only.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Always fully test your project on your target device. Platform Preview is for preview purposes only.
 
 ### Platform Material Quality Settings
 
@@ -88,24 +58,8 @@ When you select your Preview Rendering Level, you will be able to select from th
 | **Android Vulkan** | Provides a preview emulation of supported Android Vulkan quality settings. The Material Quality settings can be set in the **Project Settings > Android Material Quality - Vulkan** section. |
 | **iOS Metal** | Provides a preview emulation of supported iOS Metal quality settings. The Material Quality settings can be set in the **Project Settings > iOS Material Quality - Metal** section. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Some of the available Preview Rendering Levels are not visible until you've toggled them as a target platform via the Project Settings, specifically Android OpenGLES 3.1 and Android Vulkan. iOS Metal is available by default, but will be removed if its target platform is disabled.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Some of the available Preview Rendering Levels are not visible until you've toggled them as a target platform via the Project Settings, specifically Android OpenGLES 3.1 and Android Vulkan. iOS Metal is available by default, but will be removed if its target platform is disabled.
 
 ## Copying a Physical Device's Configuration using Platform Preview
 
@@ -119,9 +73,9 @@ When you select your Preview Rendering Level, you will have a few options to sel
 
 To copy a physical device's configuration, you need to set up your project for Android or iOS development and connect a device to your computer with the necessary development settings.
 
-For Android, refer to the [Android Quick Start](https://dev.epicgames.com/documentation/unreal-engine/android-quick-start?application_version=5.8) and [Setting Up Your Android Device For Development](https://dev.epicgames.com/documentation/unreal-engine/setting-up-your-android-device-for-developing-applications-in-unreal-engine?application_version=5.8).
+For Android, refer to the [Android Quick Start](android-quick-start.md) and [Setting Up Your Android Device For Development](setting-up-your-android-device-for-developing-applications-in-unreal-engine.md).
 
-For iOS, refer to the [iOS, iPadOS, tvOS Quick Start Guide](https://dev.epicgames.com/documentation/unreal-engine/ios-ipados-tvos-quick-start-guide-for-unreal-engine?application_version=5.8) and [Setting Up Your iOS/iPadOS/tvOS Device For Development](https://dev.epicgames.com/documentation/unreal-engine/set-up-ios-ipados-and-tvos-devices-for-development-in-unreal-engine?application_version=5.8).
+For iOS, refer to the [iOS, iPadOS, tvOS Quick Start Guide](ios-ipados-tvos-quick-start-guide-for-unreal-engine.md) and [Setting Up Your iOS/iPadOS/tvOS Device For Development](set-up-ios-ipados-and-tvos-devices-for-development-in-unreal-engine.md).
 
 ### Saving Device Data to a Json file
 
@@ -141,9 +95,9 @@ To load your device's data in Unreal Editor's Platform Preview menu, follow thes
 
 ### Further Reading
 
-For more information about Vulkan compatibility with Android devices, see the [Vulkan Mobile Renderer](https://dev.epicgames.com/documentation/unreal-engine/using-the-android-vulkan-mobile-renderer-in-unreal-engine?application_version=5.8) page.
+For more information about Vulkan compatibility with Android devices, see the [Vulkan Mobile Renderer](using-the-android-vulkan-mobile-renderer-in-unreal-engine.md) page.
 
 For more information about device profiles, see the following pages:
 
-- [Device Profiles](https://dev.epicgames.com/documentation/unreal-engine/setting-up-device-profiles-in-unreal-engine?application_version=5.8)
-- [Customizing Android Device Profiles](https://dev.epicgames.com/documentation/unreal-engine/customizing-device-profiles-and-scalability-in-unreal-engine-projects-for-android?application_version=5.8)
+- [Device Profiles](setting-up-device-profiles-in-unreal-engine.md)
+- [Customizing Android Device Profiles](customizing-device-profiles-and-scalability-in-unreal-engine-projects-for-android.md)

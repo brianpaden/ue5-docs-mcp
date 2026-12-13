@@ -4,7 +4,11 @@
 
 > Application Version: 5.8
 
+Tool for organizing Actors in the level into layers for quick selection and controlling visibility.
+
 The **Layers** panel allows you to organize Actors in your Level.
+
+![Layer Infra](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c0cfee11-caf1-44cd-b455-496a3952574b/01-layer-infra.png)
 
 Click image for full size.
 
@@ -63,9 +67,11 @@ By default, new layers are given a name using a *Layer[number]* naming scheme. T
 for each new layer. It is best to make sure you name your layers with descriptive names, and never leave
 the default naming. For instance, a layer that contains small items scattered on the floor might be named
 *Ground Clutter*. This not only makes it easy to quickly see what each layer contains, but also makes it
-possible to filter the layers using the [search](https://dev.epicgames.com/documentation/unreal-engine/layers-panel-in-unreal-engine?application_version=5.8#searchinglayers) feature.
+possible to filter the layers using the [search](layers-panel-in-unreal-engine.md#searchinglayers) feature.
 
-Layer names can contain any alphanumeric characters and can also include spaces, hyphens, and underscores.
+> [!TIP]
+>
+> Layer names can contain any alphanumeric characters and can also include spaces, hyphens, and underscores.
 
 **To rename a layer:**
 
@@ -99,10 +105,14 @@ name of the layer, a list of all Actors contained in the layer, and information 
 To enter the layer contents view, press the **See Contents** button at the bottom of the
 **Layers** panel with the layer you want to view selected.
 
+![Layer Contents view](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a16d32b0-dcbe-43fc-9426-ab3942a071cc/15-layer-contents-view.png)
+
 Click image for full size.
 
 The name of the layer is displayed at the top along with a collection of buttons showing the various types
 and numbers of Actors contained within the layer.
+
+![Layer Contents View Title Bar](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9a2188b9-1716-4723-8faa-934b130ed074/16-layer-contents-view-title-bar.png)
 
 Click image for full size.
 
@@ -110,7 +120,9 @@ The various buttons to the right of the layer's name show how many of each indiv
 within the layer. For instance, the button in the bottom right of the Layers panel informs the user that
 there are 139 StaticMeshActors contained within the layer.
 
-These buttons can also be used to perform [type-specific selections](https://dev.epicgames.com/documentation/unreal-engine/layers-panel-in-unreal-engine?application_version=5.8#type-specificselection).
+> [!TIP]
+>
+> These buttons can also be used to perform [type-specific selections](layers-panel-in-unreal-engine.md#type-specificselection).
 
 To return to the layer list, press the ![Back button](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e3fd98f4-5d32-4666-8b90-f9ce99d15d82/17-back-button.png "Back button") button.
 
@@ -132,15 +144,17 @@ Actors can be added to one or more layers as a selection or by dragging and drop
 1. Select the Actor(s) to add to the layer.
 2. Drag the Actor(s) from the **World Outliner** on to a layer in the **Layers** panel.
 
-   You can also drag to the contents bar at the bottom of the **Layers** panel to assign the Actors
-   to the selected layer.
+   > [!TIP]
+   >
+   > You can also drag to the contents bar at the bottom of the **Layers** panel to assign the Actors
+   > to the selected layer.
 
    ![Layers drag and drop](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6241784e-8ab7-4d36-b704-5bc4caebe89c/20-layers-drag-and-drop.png "Layers drag and drop")
-
-
-   The layers the Actors are already assigned to are grayed out when dragging and dropping.
-   Additionally, if the Actors being dragged are already assigned to the target layer, a message
-   will inform you of this: ![All Actors already Assigned to Layer](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c75bd8e8-1b5e-450d-ba2b-2052fec430fa/21-all-actors-already-assigned-to-layer.png "All Actors already Assigned to Layer")
+   > [!NOTE]
+   >
+   > The layers the Actors are already assigned to are grayed out when dragging and dropping.
+   > Additionally, if the Actors being dragged are already assigned to the target layer, a message
+   > will inform you of this: ![All Actors already Assigned to Layer](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c75bd8e8-1b5e-450d-ba2b-2052fec430fa/21-all-actors-already-assigned-to-layer.png "All Actors already Assigned to Layer")
 3. The Actors are added to the layer.
 
 ### Removing Actors
@@ -244,8 +258,8 @@ Pressing the instances button selects all of the StaticMeshActors in the layer.
 The **Layers** category displays which layers the selected Actor(s) belong to using a tag cloud style layout.
 
 ![Layer cloud](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f42b8bfe-78d9-4d6d-84a3-cc7c28118b39/43-layer-cloud.png "Layer cloud")
-
-
-Only the layers common to all selected Actors will be displayed.
+> [!NOTE]
+>
+> Only the layers common to all selected Actors will be displayed.
 
 Clicking the ![Remove](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f85d9196-8c2a-4963-a52e-445f0cb5b6e1/44-remove.png "Remove") button for a particular layer will remove all selected Actors from that layer.

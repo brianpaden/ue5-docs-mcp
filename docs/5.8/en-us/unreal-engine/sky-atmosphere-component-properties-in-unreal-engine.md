@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Settings and property reference for the Sky Atmosphere Component.
+
 This page includes reference information for the Sky Atmosphere system. It includes information about Project Settings, component properties, console commands and the SkyAtmosphere Material Expressions.
 
 ## Project Settings
@@ -69,26 +71,10 @@ To explore a working example using these expressions within a material that are 
 
 *Click image for full size.*
 
-Also, for additional details, see the "Rendering a Skydome Mesh" section of the [Sky Atmosphere](https://dev.epicgames.com/documentation/unreal-engine/sky-atmosphere-component-in-unreal-engine?application_version=5.8) page.
+Also, for additional details, see the "Rendering a Skydome Mesh" section of the [Sky Atmosphere](sky-atmosphere-component-in-unreal-engine.md) page.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The shape of the skydome mesh is important when using some of these expressions since they will drive evaluation of those values. For example, if you use the functions to evaluate lighting on clouds, you can assume the skydome pixel world position represents the cloud world position in the atmosphere.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> The shape of the skydome mesh is important when using some of these expressions since they will drive evaluation of those values. For example, if you use the functions to evaluate lighting on clouds, you can assume the skydome pixel world position represents the cloud world position in the atmosphere.
 
 ### SkyAtmosphereViewLuminance
 
@@ -102,24 +88,8 @@ The **SkyAtmosphereAerialPerspective** expression outputs RGBA-colored in-scatte
 
 ![The SkyAtmosphereAerialPerspective expression](https://dev.epicgames.com/community/api/documentation/image/fbdba1f4-058c-4e7b-919f-13327460ede3)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The shape of the skydome mesh is important because it drives the evaluation of these values. For instance, if you use these functions to evaluate the lighting on clouds, you can assume that the skydome pixel world position represents the cloud world position in the atmosphere. However, there is an override to provide the sampled position.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The shape of the skydome mesh is important because it drives the evaluation of these values. For instance, if you use these functions to evaluate the lighting on clouds, you can assume that the skydome pixel world position represents the cloud world position in the atmosphere. However, there is an override to provide the sampled position.
 
 ### SkyAtmosphereLightDirection
 
@@ -137,24 +107,8 @@ The **SkyAtmosphereLightIlluminance** expression takes in the Atmospheric Light 
 
 In the **Details** panel, set the **Light Index** for the Directional Light being referenced. This should match the Directional Light's **Atmosphere Sun Light Index** property.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The shape of the skydome mesh is important because it drives the evaluation of these values. For instance, if you use these functions to evaluate the lighting on clouds, you can assume that the skydome pixel world position represents the cloud world position in the atmosphere. However, there is an override to provide the sampled position.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The shape of the skydome mesh is important because it drives the evaluation of these values. For instance, if you use these functions to evaluate the lighting on clouds, you can assume that the skydome pixel world position represents the cloud world position in the atmosphere. However, there is an override to provide the sampled position.
 
 ### SkyAtmosphereLightIlluminanceOnGround
 
@@ -178,24 +132,8 @@ In the **Details** panel, set the **Light Index** for the Directional Light bein
 
 The following console commands enable you to control the performance and visual quality of your atmosphere.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For additional details, see the \"Sky Rendering Options\" section of the <a data-document-id=\"4987146\" href=\"https://dev.epicgames.com/documentation/unreal-engine/sky-atmosphere-component-in-unreal-engine?application_version=5.8\">Sky Atmosphere</a> page.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For additional details, see the "Sky Rendering Options" section of the [Sky Atmosphere](sky-atmosphere-component-in-unreal-engine.md) page.
 
 | Console Variable | Description |
 | --- | --- |

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Frequently asked questions about Horde for use with Unreal Engine.
+
 ### Why are all these use cases being muddled together?
 
 Most of our target use cases are traditionally handled as distinct components, but bringing them all together lets us take a lot of shortcuts and optimize for common use cases. For example:

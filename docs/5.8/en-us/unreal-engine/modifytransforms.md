@@ -1,6 +1,6 @@
 # Modify Transforms
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/ModifyTransforms
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/modifytransforms
 
 > Application Version: 5.8
 

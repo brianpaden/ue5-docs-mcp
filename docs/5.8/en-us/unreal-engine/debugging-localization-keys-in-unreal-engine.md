@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-The **localization key debug culture** is a special [localization culture](https://dev.epicgames.com/documentation/unreal-engine/managing-the-active-culture-at-runtime?application_version=5.8) that helps you debug localized text. If you set the culture for your application to a value of `keys`, any localized text in your UI displays its localization key rather than the display text. This includes both text that is localized using [string tables](https://dev.epicgames.com/documentation/unreal-engine/using-string-tables-for-text-in-unreal-engine?application_version=5.8) as well as text localized through the `LOCTEXT` macro in C++. This makes it easier to determine localized text that may have problems, especially for complex UI, as you can observe the keys directly in the context of the displayed text and match them to the table quickly.
+Use a special debugging culture to display localization keys in your UI.
+
+The **localization key debug culture** is a special [localization culture](managing-the-active-culture-at-runtime.md) that helps you debug localized text. If you set the culture for your application to a value of `keys`, any localized text in your UI displays its localization key rather than the display text. This includes both text that is localized using [string tables](using-string-tables-for-text-in-unreal-engine.md) as well as text localized through the `LOCTEXT` macro in C++. This makes it easier to determine localized text that may have problems, especially for complex UI, as you can observe the keys directly in the context of the displayed text and match them to the table quickly.
 
 To use the Localization Key debug culture, follow these steps:
 
@@ -13,7 +15,9 @@ To use the Localization Key debug culture, follow these steps:
 * Run a **Development** or **Debug** build of your application. See the [Packaging] section for more details.
 * Run your application in **Unreal Editor** using **Play In Editor**.
 
-  Changing the localization culture in the console in Unreal Editor will change the language used for the editor's text as well as text inside your preview. We recommend using a Development or Debug build rather than in Unreal Editor to keep your environment clean and avoid confusion.
+  > [!TIP]
+  >
+  > Changing the localization culture in the console in Unreal Editor will change the language used for the editor's text as well as text inside your preview. We recommend using a Development or Debug build rather than in Unreal Editor to keep your environment clean and avoid confusion.
 
 1. Tap the tilde (**~**) key to bring up the **console**.
 2. Type the following command and press Enter:

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn how to automatically generate Navigation Links in Unreal Engine.
+
 ## Navigation Links in Unreal Engine
 
 **Navigation Links** are a way to connect two navigable areas in the level that do not have a direct connection. Some examples include an elevated platform and the ground, or two platforms without a direct connection.
@@ -12,7 +14,7 @@ Developers can manually add Navigation Links by placing **NavLink Proxy actors**
 
 ![Manually placed NavLink Proxy Actor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a060a3ac-4a76-4917-bd37-e6293d81d50c/nav-auto-links-1.png)
 
-You can learn more about **NavLink Proxy actors** by reading the How to [Modify the Navigation Mesh](https://dev.epicgames.com/documentation/unreal-engine/modifying-the-navigation-mesh-in-unreal-engine?application_version=5.8) documentation.
+You can learn more about **NavLink Proxy actors** by reading the How to [Modify the Navigation Mesh](modifying-the-navigation-mesh-in-unreal-engine.md) documentation.
 
 ## Automatic Navigation Link Generation
 
@@ -111,7 +113,9 @@ Follow these steps to add the **ability to jump** to the Navigation Links:
 
 To test your custom behavior, you will create an AI Agent that will go to random destination by using the Navigation Links.
 
-This guide will show you the setup, but will not explain it step by step. To learn more about creating an AI Agent, read the [Artificial Intelligence](https://dev.epicgames.com/documentation/unreal-engine/artificial-intelligence-in-unreal-engine?application_version=5.8) documentation.
+> [!NOTE]
+>
+> This guide will show you the setup, but will not explain it step by step. To learn more about creating an AI Agent, read the [Artificial Intelligence](artificial-intelligence-in-unreal-engine.md) documentation.
 
 Follow these steps to create your AI Agent:
 
@@ -121,13 +125,17 @@ Follow these steps to create your AI Agent:
 2. Duplicate the **BP\_ThirdPersonCharacter** Blueprint that comes with the Unreal Engine third person template and name it **BP\_NPC**.
 
    ![Duplicate the BP_ThirdPersonCharacter and name it BP_NPC](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a2b4c521-a95c-40f1-bd2d-65084c48c535/nav-auto-links-16.png)
-
-
-   Alternatively, you can click on **Add+ > Add Feature or Content Pack** and select the **Third Person** template to add it to your project.
+   > [!NOTE]
+   >
+   > Alternatively, you can click on **Add+ > Add Feature or Content Pack** and select the **Third Person** template to add it to your project.
 3. Remove all the existing code from the **Event Graph** and add the code from the image below.
    * **Compile** and **Save**.![AI Agent Blueprint code](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8e2d85e0-ba9f-4851-8683-ace5caba2099/nav-auto-links-17.png)
 4. Place your **AI Agent** and several **BP\_Target** actors to your level.
 
    ![Place your AI Agent and several BP_Target actors to your level](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/64910edd-0243-451f-931f-8d3d3729c5ee/nav-auto-links-19.png)
 5. Press **Simulate** to see the AI Agent go between destinations.
+
+   [Video: V\_3Aengd](https://dev.epicgames.com/community/api/cms/videos/V_3Aengd/embed.html)
 6. The example below shows multiple AI Agents going to random destinations.
+
+[Video: V\_eECQ0u](https://dev.epicgames.com/community/api/cms/videos/V_eECQ0u/embed.html)

@@ -1,6 +1,6 @@
 # MeshMedialSkeletonSampling
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/MeshMedialSkeletonSampling
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/meshmedialskeletonsampling
 
 > Application Version: 5.8
 

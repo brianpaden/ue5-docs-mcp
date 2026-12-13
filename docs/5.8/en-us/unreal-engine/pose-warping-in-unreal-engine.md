@@ -4,22 +4,24 @@
 
 > Application Version: 5.8
 
+Pose Warping dynamically warps a character's animated pose to align with capsule movement.
+
 Pose Warping lets you dynamically adjust a character's animated pose to align with Capsule Movement. This document will describe the Pose Warping features as well as demonstrate an implementation of Pose Warping in your Character's Animation Blueprint.
 
 #### Prerequisites
 
-* Enable the **Animation Warping** plugin. For more information regarding **Plugins** and how to Install them, refer to [Working With Plugins](https://dev.epicgames.com/documentation/unreal-engine/working-with-plugins-in-unreal-engine?application_version=5.8).
+* Enable the **Animation Warping** plugin. For more information regarding **Plugins** and how to Install them, refer to [Working With Plugins](working-with-plugins-in-unreal-engine.md).
 
 ![animation warping plugin](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cdb91364-c4e6-40e1-aae3-5aadbf248519/animationwarpingplugin.png)
 
-* **Pose Warping** uses [Animation Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8) workflows, so you need to understand this feature.
-* In addition, a [Root Motion](https://dev.epicgames.com/documentation/unreal-engine/root-motion-in-unreal-engine?application_version=5.8) enabled animation, an Implemented [IK Rig](https://dev.epicgames.com/documentation/unreal-engine/fabrik-animation-blueprint-in-unreal-engine?application_version=5.8), and a Direction Variable driven by Root Motion, must be accessible in the project where you want to create gameplay examples.
+* **Pose Warping** uses [Animation Blueprint](animation-blueprints-in-unreal-engine.md) workflows, so you need to understand this feature.
+* In addition, a [Root Motion](root-motion-in-unreal-engine.md) enabled animation, an Implemented [IK Rig](fabrik-animation-blueprint-in-unreal-engine.md), and a Direction Variable driven by Root Motion, must be accessible in the project where you want to create gameplay examples.
 
 ## Pose Warping Overview
 
-The Pose Warping set of Animation Blueprint nodes perform dynamic adjustments to [Animation Sequence Poses](https://dev.epicgames.com/documentation/unreal-engine/animation-pose-assets-in-unreal-engine?application_version=5.8) through warping, to create more cohesive animation interactions within the game world.
+The Pose Warping set of Animation Blueprint nodes perform dynamic adjustments to [Animation Sequence Poses](animation-pose-assets-in-unreal-engine.md) through warping, to create more cohesive animation interactions within the game world.
 
-Pose Warping can be broken down into three [nodes](https://dev.epicgames.com/documentation/unreal-engine/nodes-in-unreal-engine?application_version=5.8). Each of these nodes performs a specific-use warping implementation to adjust animations to match Root Motion in unique ways.
+Pose Warping can be broken down into three [nodes](nodes-in-unreal-engine.md). Each of these nodes performs a specific-use warping implementation to adjust animations to match Root Motion in unique ways.
 
 ![pose warping demog](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0e306b0f-37bc-4286-8992-fc0d458a4295/posewarpdemo.gif)
 
@@ -99,9 +101,9 @@ Below you will find the **Advanced** properties found in the parameters of the S
 Slope Warping assists in warping feet locations to match the floor normals, to create smoother transitions of locomotion animations on inclines and stairs.
 
 ![slope warping node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/459ab372-b8c5-4111-8a0e-917f871c0962/slopewarpnode.png)
-
-
-This node is still in development, don't trust a project to its functionality, but implementation is encouraged in testing environments.
+> [!WARNING]
+>
+> This node is still in development, don't trust a project to its functionality, but implementation is encouraged in testing environments.
 
 Below is a list of properties associated with the Slope Warping node.
 
@@ -133,7 +135,7 @@ This demonstration uses a simple state machine with a transition between an idle
 
 ![animation state machine](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0c5d4f4a-f6b6-4731-b56e-e91f6d7e5250/animstatemach.png)
 
-By dragging off of the **Output Pin** of the **State Machine**, create a **Local To Component** [space conversion node](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-component-space-conversion-in-unreal-engine?application_version=5.8). This node is required to convert the animation poses that make up the animation sequence to the component space.
+By dragging off of the **Output Pin** of the **State Machine**, create a **Local To Component** [space conversion node](animation-blueprint-component-space-conversion-in-unreal-engine.md). This node is required to convert the animation poses that make up the animation sequence to the component space.
 
 ![add local to component transition node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1d103e69-942f-4ce7-9010-684c14ff0c09/addlocaltocompnode.png)
 
@@ -158,9 +160,9 @@ With all of the necessary nodes in place, compiling will return errors related t
 Clicking the Orientation Warping node in the AnimGraph viewport will open the Details panel. Under the Settings header, you can assign the instances of the IK foot root and the individual IK feet for the skeleton. Additionally you will need to **Add (+)** and specify at least one spine bone for the node to displace the twist in order to retain the facing angle of the character. One bone will operate like a pivot point for the entire lower body. Adding more spine variables will taper the warp across the spine bones to appear more natural.
 
 ![define orientation warping bones](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/63c16811-f6ef-4a05-b45b-30753158bc31/orienwarpbones.png)
-
-
-It is a good idea to populate as many spine bones as are present in the skeleton of your model.
+> [!NOTE]
+>
+> It is a good idea to populate as many spine bones as are present in the skeleton of your model.
 
 Now the Orientation Warping angle must be defined. This angle can be defined manually with extensive parameterization, or a dynamic value, such as a directional variable driven by the angle of Root Motion, can provide this angle automatically.
 
@@ -177,9 +179,9 @@ Lastly, you need definitions for the IK bones with their FK bone counterparts wi
 In the **IK Rig Details** panel, create a **Leg Definition** array for each leg present in the model using **Add (+)**. Define the IKFoot Bone and the FKFoot Bone in the array.
 
 ![define ik rig node bones](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/847bfdff-10c9-4bfd-89cc-176c220cd3a8/ikrigbones.png)
-
-
-The **Num Bones In Limb** property, found in the Leg Definition array, describes the number of bones found in the leg structure that are associated with each foot. This value, not including the foot bones themselves, must account for every bone that makes up the remaining structure that should be warped. In the case of this example, from the foot we have a calf and a thigh bone before reaching the pelvis bone. Since the pelvis is not a part of the leg structure, we declare 2 bones to associate with the already defined foot bone. This is a typical structure but your skeletal mesh may differ.
+> [!NOTE]
+>
+> The **Num Bones In Limb** property, found in the Leg Definition array, describes the number of bones found in the leg structure that are associated with each foot. This value, not including the foot bones themselves, must account for every bone that makes up the remaining structure that should be warped. In the case of this example, from the foot we have a calf and a thigh bone before reaching the pelvis bone. Since the pelvis is not a part of the leg structure, we declare 2 bones to associate with the already defined foot bone. This is a typical structure but your skeletal mesh may differ.
 
 ### Results
 

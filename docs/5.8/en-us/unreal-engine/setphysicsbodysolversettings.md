@@ -1,6 +1,6 @@
 # Set Physics Body Solver Settings
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetPhysicsBodySolverSettings
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setphysicsbodysolversettings
 
 > Application Version: 5.8
 

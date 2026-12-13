@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Explore the Electric Dreams Environment featuring the Procedural Content Generation framework, Substrate, and the latest physics developments.
+
 In the **Electric Dreams Environment** sample project, you can explore the environment demonstrated during the State of Unreal keynote at the 2023 Game Developers Conference. This demo offered a first look at several new, experimental features available in Unreal Engine 5.2, including:
 
 - [Procedural Content Generation framework](building-virtual-worlds\procedural-generation) (PCG)
@@ -14,9 +16,9 @@ In the **Electric Dreams Environment** sample project, you can explore the envir
 
 This demo also showcases several existing Unreal Engine 5 features, such as:
 
-- [Lumen](https://dev.epicgames.com/documentation/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine?application_version=5.5)
-- [Nanite](https://dev.epicgames.com/documentation/unreal-engine/nanite-virtualized-geometry-in-unreal-engine?application_version=5.5)
-- [Soundscape](https://dev.epicgames.com/documentation/unreal-engine/soundscape-in-unreal-engine?application_version=5.8)
+- [Lumen](lumen-global-illumination-and-reflections-in-unreal-engine.md)
+- [Nanite](nanite-virtualized-geometry-in-unreal-engine.md)
+- [Soundscape](soundscape-in-unreal-engine.md)
 
 This environment sample is a learning resource to help you understand how the Electric Dreams world was built by incorporating both traditional and procedural workflows directly within Unreal Engine using the Procedural Content Generation framework. You can also explore other Unreal Engine features such as Substrate through the Opal Material example, Audio, Fluid Simulation Content, and more.
 
@@ -25,14 +27,14 @@ This environment sample is a learning resource to help you understand how the El
 To install the Electric Dreams Environment sample project, follow these steps:
 
 1. Access the [Electric Dreams Environment sample](https://fab.com/s/7ee8c5704aaa) from **Fab** and click **Add to My Library** for the project file to show in the **Epic Games Launcher**. Alternatively, you can search for the sample project using Fab in Launcher, or the Fab plugin for UE.
-2. From the **Epic Games Launcher**, go to **Unreal Engine > Library > Fab Library** to access the project.
+2. From the **Epic Games Launcher**, go to **Unreal Engine > Library > Fab Library** to access the project. > [!NOTE] > Sample projects only appear in **Fab Library** when you install the compatible engine version.
 3. Click **Create Project** and follow the on-screen instructions to download the sample and start a new project.
 
-To learn more about accessing sample content from Fab, see [Samples and Tutorials](https://dev.epicgames.com/documentation/unreal-engine/samples-and-tutorials-for-unreal-engine?application_version=5.8).
+To learn more about accessing sample content from Fab, see [Samples and Tutorials](samples-and-tutorials-for-unreal-engine.md).
 
 ## Recommended System Specs
 
-The Electric Dreams Environment sample is a graphically intensive project that requires a powerful video card to run at a stable framerate. We recommend that you install this project on a solid-state drive (SSD). [Nanite](https://dev.epicgames.com/documentation/unreal-engine/nanite-virtualized-geometry-in-unreal-engine?application_version=5.5) and [Virtual Textures](https://dev.epicgames.com/documentation/unreal-engine/virtual-texturing-in-unreal-engine?application_version=5.8) depend on fast read speeds for the best possible performance.
+The Electric Dreams Environment sample is a graphically intensive project that requires a powerful video card to run at a stable framerate. We recommend that you install this project on a solid-state drive (SSD). [Nanite](nanite-virtualized-geometry-in-unreal-engine.md) and [Virtual Textures](virtual-texturing-in-unreal-engine.md) depend on fast read speeds for the best possible performance.
 
 The recommended hardware specifications are as follows:
 
@@ -40,24 +42,8 @@ The recommended hardware specifications are as follows:
 | --- | --- |
 | 12-core CPU at 3.4 GHz 64 GB of system RAM GeForce RTX 3080 (equivalent or higher) At least 10 GB VRAM | 8-core CPU at 3.6 GHz 32 GB of system RAM GeForce RTX 2080 (equivalent or higher) At least 8 GB VRAM |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Electric Dreams Environment sample requires DirectX 12 support and up-to-date graphics drivers.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The Electric Dreams Environment sample requires DirectX 12 support and up-to-date graphics drivers.
 
 On lower spec systems, you can adjust the resolution and the viewport screen percentage setting to get better performance. On the minimum spec, we recommend a resolution of 1080p with 50% screen percentage for the larger environments. You can set this in the **Viewport Options Menu** located in the upper-left corner of your editor viewport using the **Screen Percentage** slider.
 
@@ -128,4 +114,4 @@ The Electric Dreams GDC demo sequences are available when exploring the Electric
 
 Learn more about how the Electric Dreams Environment sample project incorporates traditional and procedural workflows together in Unreal Engine.
 
-- [Related Document](en-us/unreal-engine/procedural-content-generation-in-electric-dreams.md)
+- [Procedural Content Generation in Electric Dreams](procedural-content-generation-in-electric-dreams.md) — Learn how Electric Dreams incorporates traditional and procedural workflows in Unreal Engine.

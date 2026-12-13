@@ -4,37 +4,23 @@
 
 > Application Version: 5.8
 
+An overview of the World Partition system and how to use it in your projects.
+
 Building large maps used to require developers to manually divide maps into sublevels, then use the level streaming system to load and unload them as the player traversed the landscape. This method often created issues sharing files between multiple users, and viewing the whole world in context became a difficult task.
 
 ![Fortnite island map divided into World Partition grid cells](https://dev.epicgames.com/community/api/documentation/image/1acae20c-16c8-4cf0-b844-66d0580b4530)
 
 World Partition is an automatic data management and distance-based level streaming system that provides a complete solution for teams looking for a large world management solution. The system removes the previous need to divide large levels into sublevels by storing your world in a single persistent level separated into grid cells, and provides you with an automatic streaming system to load and unload those cells based on distance from a streaming source.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Adding World Partition to small levels where level streaming is not needed may add additional performance costs.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Adding World Partition to small levels where level streaming is not needed may add additional performance costs.
 
 World Partition works closely with the following features:
 
-- [One File Per Actor](https://dev.epicgames.com/documentation/unreal-engine/one-file-per-actor-in-unreal-engine?application_version=5.8)
-- [World Partition - Data Layers](https://dev.epicgames.com/documentation/unreal-engine/world-partition-data-layers-in-unreal-engine?application_version=5.8)
-- [Level Instancing](https://dev.epicgames.com/documentation/unreal-engine/level-instancing-in-unreal-engine?application_version=5.8)
-- [World Partition - Hierarchical Levels of Detail](https://dev.epicgames.com/documentation/unreal-engine/world-partition-hierarchical-level-of-detail-in-unreal-engine?application_version=5.8)
+- [One File Per Actor](one-file-per-actor-in-unreal-engine.md)
+- [World Partition - Data Layers](world-partition-data-layers-in-unreal-engine.md)
+- [Level Instancing](level-instancing-in-unreal-engine.md)
+- [World Partition - Hierarchical Levels of Detail](world-partition-hierarchical-level-of-detail-in-unreal-engine.md)
 
 ## Enabling World Partition
 
@@ -94,20 +80,8 @@ You can convert an existing level to World Partition in the editor with **Tools 
 
 To run the commandlet from the command line, use the following form:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "UnrealEditor.exe Project -run=WorldPartitionConvertCommandlet Map.umap -AllowCommandletRendering",
-  "lines_of_code": 1,
-  "id": 235103,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzUxMDMsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyMTo1MiswMDowMCJ9--7e31cda1f4e05b67c707d0c4f011468c89292b8c4eb259ef776e2df1ca282ad7",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+UnrealEditor.exe Project -run=WorldPartitionConvertCommandlet Map.umap -AllowCommandletRendering
 ```
 
 The builder requires the following arguments:
@@ -151,7 +125,7 @@ Project-wide defaults for new maps are in **Edit > Project Settings > Engine > W
 | --- | --- |
 | **New Maps Enable World Partition** | Whether new maps created in the Content Browser use World Partition. Disabled by default. |
 | **New Maps Enable World Partition Streaming** | Whether new World Partition maps created in the Content Browser have streaming enabled. Enabled by default. |
-| **New Maps Data Layers Logic Operator** | The default logic operator for Data Layer activation on new maps. **Or** by default. For more information, see [World Partition - Data Layers](https://dev.epicgames.com/documentation/unreal-engine/world-partition-data-layers-in-unreal-engine?application_version=5.8). |
+| **New Maps Data Layers Logic Operator** | The default logic operator for Data Layer activation on new maps. **Or** by default. For more information, see [World Partition - Data Layers](world-partition-data-layers-in-unreal-engine.md). |
 | **Runtime Hash Default Class** | The runtime hash class for new maps. **World Partition Runtime Hash Set** by default. For more information, see Runtime Grid Settings below. |
 
 ## Using World Partition
@@ -169,7 +143,7 @@ The Loaded state is used to stage content and pay its performance costs early, m
 The state of a World Partition cell is determined by nearby streaming sources. However, two options are available that can override this:
 
 - **Is Spatially Loaded**: This option is available on most actors and causes it to ignore streaming sources if disabled.
-- **Data Layers**: The state of a data layer can override the state of a streaming cell. For example, an actor that is in a cell that is activated by a streaming source but is part of a data layer that is currently set to Unloaded will not be loaded. For more information about Data Layers, see [World Partition - Data Layers](https://dev.epicgames.com/documentation/unreal-engine/world-partition-data-layers-in-unreal-engine?application_version=5.8).
+- **Data Layers**: The state of a data layer can override the state of a streaming cell. For example, an actor that is in a cell that is activated by a streaming source but is part of a data layer that is currently set to Unloaded will not be loaded. For more information about Data Layers, see [World Partition - Data Layers](world-partition-data-layers-in-unreal-engine.md).
 
 ### Streaming Sources
 
@@ -186,24 +160,8 @@ Streaming sources are components that define a position in the world and trigger
 
 For example, a streaming source component can be activated at the location that a player teleports to, so it can load the cells there. Once the grid cells are loaded, the player teleports to the location and the streaming source component is deactivated. Since there is no longer a streaming source at the player's previous location, those grid cells are unloaded.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Streaming-source loading ranges are subject to an optional editor-only Play In Editor (PIE) scale. For more information, see <a data-document-id=\"4986634\" href=\"https://dev.epicgames.com/documentation/unreal-engine/dynamic-loading-range-scaling-in-unreal-engine?application_version=5.8\">Dynamic Loading Range Scaling</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Streaming-source loading ranges are subject to an optional editor-only Play In Editor (PIE) scale. For more information, see [Dynamic Loading Range Scaling](dynamic-loading-range-scaling-in-unreal-engine.md).
 
 ### Using the Player as a Streaming Source
 
@@ -233,7 +191,7 @@ This component has the following options:
 | Option | Description |
 | --- | --- |
 | **Default Visualizer Loading Range** | Determines the size of the debug visualizer grid when the visualizer is enabled. |
-| **Target Grids** | An optional list of runtime partitions affected by this source. Leave the list empty to affect every partition. You can also name HLOD partitions here. For more information on using HLODs with World Partition, see [World Partition - Hierarchical Level of Detail](https://dev.epicgames.com/documentation/unreal-engine/world-partition-hierarchical-level-of-detail-in-unreal-engine?application_version=5.8). |
+| **Target Grids** | An optional list of runtime partitions affected by this source. Leave the list empty to affect every partition. You can also name HLOD partitions here. For more information on using HLODs with World Partition, see [World Partition - Hierarchical Level of Detail](world-partition-hierarchical-level-of-detail-in-unreal-engine.md). |
 | **Target Behavior** | Whether the partitions listed in **Target Grids** are the only ones affected by this source (**Include**) or the only ones excluded (**Exclude**). |
 | **Debug Color** | Determines the color used for debugging. |
 | **Shapes** | The shape list used to build a custom shape for this streaming source. If empty, the source uses a sphere with a radius equal to the loading range of the partition. |
@@ -257,7 +215,7 @@ The second factor that determines whether a grid cell is loaded or unloaded at r
 | --- | --- |
 | **Name** | The name of the runtime partition. Actors target a partition by this name through their **Runtime Grid** setting. |
 | **Main Partition** | The partition object and its type. The default type is **Loose Hierarchical Grid**, whose settings are listed below. |
-| **HLOD Partitions** | One entry per HLOD Layer in the hierarchy. Each entry has a name, the **HLOD Layers To Include**, and its own partition settings. For more information, see [World Partition - Hierarchical Level of Detail](https://dev.epicgames.com/documentation/unreal-engine/world-partition-hierarchical-level-of-detail-in-unreal-engine?application_version=5.8). |
+| **HLOD Partitions** | One entry per HLOD Layer in the hierarchy. Each entry has a name, the **HLOD Layers To Include**, and its own partition settings. For more information, see [World Partition - Hierarchical Level of Detail](world-partition-hierarchical-level-of-detail-in-unreal-engine.md). |
 | **Cell Size** | The size of the smallest grid cells used to generate the streaming levels. 12,800 cm by default. |
 | **Loading Range** | The range from a streaming source within which cells are loaded. 25,600 cm by default. |
 | **Is 2D** | When enabled, cells are placed in two dimensions and extend over the full height of the world. Enabled by default. Disable it for worlds that need 3D cell placement. |
@@ -275,66 +233,18 @@ The World Partition Runtime Hash Set also supports both 2D and 3D grids. Turning
 
 Each partition can also have HLOD partitions.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The legacy <b>World Partition Runtime Spatial Hash</b> remains available through the <b>Runtime Hash Class</b> dropdown menu.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The legacy **World Partition Runtime Spatial Hash** remains available through the **Runtime Hash Class** dropdown menu.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Start with a single partition; using more than one partition can negatively impact performance.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Start with a single partition; using more than one partition can negatively impact performance.
 
 When World Partition generates streaming for a PIE session or during the cook process, every spatially loaded actor is assigned to one cell of its runtime partition. The system places an actor on the lowest level whose cell size is at least the largest dimension of the actor's bounds and then in the cell on that level that contains the center of those bounds. When the **Is 2D** option is enabled, only the X and Y dimensions of the actor are used.
 
 Because the hierarchical grid places an actor using its center rather than the full bounding box, an actor can extend past the edges of its cell by up to half the cell’s size. This is what makes the grid loose. An actor that spills out of the lower level's cell by less than a quarter of the Cell Size stays on the lower level. The **Use Content** **Bounds Method** streams each cell based on the bounds of the actors it holds.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Actors that reference each other are placed together using their combined bounds, so a single far-away reference can push a whole group to a high level, where cells are large and stay loaded over a wide area.Use the <code class=\"inline-code\">wp.Runtime.HashSet.ShowDebugDisplayLevel</code> console command to view which level a cell belongs to.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Actors that reference each other are placed together using their combined bounds, so a single far-away reference can push a whole group to a high level, where cells are large and stay loaded over a wide area.Use the `wp.Runtime.HashSet.ShowDebugDisplayLevel` console command to view which level a cell belongs to.
 
 For an example of a working Runtime Grid setup, see the Big City map in the [City Sample](https://www.fab.com/listings/4898e707-7855-404b-af0e-a505ee690e68) project. This level uses a single Loose Hierarchical Grid partition with a 12,800 cm cell size and a 12,800 cm loading range.
 
@@ -359,9 +269,9 @@ The following World Partition settings in an actor's **Details** panel determine
 | --- | --- |
 | **Runtime Grid** | Determines the runtime partition that this actor is placed in. If **None**, the partition system chooses the partition. On a Runtime Hash Set world you can name a partition (`PartitionName`) or one of its HLOD partitions (`PartitionName:HLODLayerName`). |
 | **Is Spatially Loaded** | Determines if the actor is spatially loaded: • If enabled, the actor is loaded when it is in range of a streaming source and either belongs to no Data Layers or belongs to at least one Data Layer that is enabled. • If disabled, the actor is loaded when it either belongs to no Data Layers or belongs to at least one Data Layer that is enabled, regardless of streaming sources. |
-| **HLOD Layer** | The HLOD Layer that this actor contributes to. For more information, see [World Partition - Hierarchical Level of Detail](https://dev.epicgames.com/documentation/unreal-engine/world-partition-hierarchical-level-of-detail-in-unreal-engine?application_version=5.8). |
+| **HLOD Layer** | The HLOD Layer that this actor contributes to. For more information, see [World Partition - Hierarchical Level of Detail](world-partition-hierarchical-level-of-detail-in-unreal-engine.md). |
 | **Include Actor in HLOD** | Whether this actor is considered during HLOD generation. |
-| **Data Layer Assets** | The Data Layers that this actor belongs to. For more information, see [World Partition - Data Layers](https://dev.epicgames.com/documentation/unreal-engine/world-partition-data-layers-in-unreal-engine?application_version=5.8). |
+| **Data Layer Assets** | The Data Layers that this actor belongs to. For more information, see [World Partition - Data Layers](world-partition-data-layers-in-unreal-engine.md). |
 | **External Data Layer** | The External Data Layer that this actor belongs to. This value is read-only in the Details panel; assign it from the Data Layers Outliner. |
 | **Is Main World Only** | If enabled, this actor is only loaded in a main world (the persistent level). It is not loaded through Level Instances. |
 
@@ -369,24 +279,8 @@ Since actors are saved to their own individual files using the One File Per Acto
 
 For more information on the One File Per Actor system and Unreal Engine's integrated source control, see the One File Per Actor documentation.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Actors that reference other actors in the level are bundled together and loaded at the same time. Referenced actors are also excluded from the Runtime Cell Transformers (see Runtime Cell Transformers below), so a hard reference costs both streaming granularity and transformer eligibility. Prefer soft references to nearby actors.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Actors that reference other actors in the level are bundled together and loaded at the same time. Referenced actors are also excluded from the Runtime Cell Transformers (see Runtime Cell Transformers below), so a hard reference costs both streaming granularity and transformer eligibility. Prefer soft references to nearby actors.
 
 ### Loading and Unloading Regions in the Editor
 
@@ -440,7 +334,7 @@ A World Bookmark asset stores your editor state for a level, including the loade
 
 ### Dynamic Loading Range Scaling
 
-You can use [dynamic loading range scaling](https://dev.epicgames.com/documentation/unreal-engine/dynamic-loading-range-scaling-in-unreal-engine?application_version=5.8) to improve PIE session performance, to improve iteration time when working on large World Partition maps.
+You can use [dynamic loading range scaling](dynamic-loading-range-scaling-in-unreal-engine.md) to improve PIE session performance, to improve iteration time when working on large World Partition maps.
 
 ### Generating a Minimap for the World Partition Window
 
@@ -448,42 +342,14 @@ You can generate a minimap to make navigating in the World Partition window easi
 
 ![Build menu with Build World Partition Editor Minimap highlighted](https://dev.epicgames.com/community/api/documentation/image/00684847-187d-4683-902a-80f4006d9780)
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "UnrealEditor.exe &lt;Project&gt; &lt;Map&gt; -run=WorldPartitionBuilderCommandlet -Builder=WorldPartitionMiniMapBuilder -AllowCommandletRendering",
-  "lines_of_code": 1,
-  "id": 235104,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzUxMDQsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyMTo1MiswMDowMCJ9--928111d3e0e9640d1f8b4d21df52f09d96076d92a73cbdde3cc92908b75ea5c1",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+UnrealEditor.exe <Project> <Map> -run=WorldPartitionBuilderCommandlet -Builder=WorldPartitionMiniMapBuilder -AllowCommandletRendering
 ```
 
 Running this commandlet creates a minimap image of your World Partition world and places it in the World Partition window. For more information, see World Partition Builder Commandlet Reference.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you build your minimap and it does not appear in the World Partition window, enable virtual texture support in your project. From the main menu, go to <b>Edit &gt; Project Settings</b>, then enable <b>Enable virtual texture support</b>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> If you build your minimap and it does not appear in the World Partition window, enable virtual texture support in your project. From the main menu, go to **Edit > Project Settings**, then enable **Enable virtual texture support**.
 
 ### Shortcuts and Options in the World Partition Window
 
@@ -511,20 +377,8 @@ To cook a World Partition map, run the Cook commandlet from the command line. Fo
 
 ![Cook commandlet command line with the executable, project name, task, and arguments labeled](https://dev.epicgames.com/community/api/documentation/image/9b55b5e1-7b97-46e2-b494-7c0e79496122)
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "UnrealEditor.exe QAGame -run=cook -targetplatform=Windows -Unversioned -map=Playground",
-  "lines_of_code": 1,
-  "id": 235105,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzUxMDUsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyMTo1MiswMDowMCJ9--bb1093cf69d3c12a1264417e8f172547c607c58d1442ced6dc7a7dd04f33d093",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+UnrealEditor.exe QAGame -run=cook -targetplatform=Windows -Unversioned -map=Playground
 ```
 
 The command uses the following arguments:
@@ -535,7 +389,7 @@ The command uses the following arguments:
 
 Streaming generation, including the Runtime Cells Transformer Stack, runs as part of the cook.
 
-For more information on using the Cook commandlet, see [Content Cooking](https://dev.epicgames.com/documentation/unreal-engine/cooking-content-in-unreal-engine?application_version=5.8).
+For more information on using the Cook commandlet, see [Content Cooking](cooking-content-in-unreal-engine.md).
 
 ### Using World Partition with Blueprint
 

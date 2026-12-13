@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+An overview of Ambient Sound Actors and using them to create ambient and localized sounds.
+
 Unreal Engine streamlines the process by which you can produce or modify ambient sounds through the use of the **Ambient Sound Actor**. When a **Sound Wave** or **Sound Cue** asset is placed in a level, an Ambient Sound Actor with that sound asset is created. The Ambient Sound Actor has several properties which are covered on this page that will allow you to modify how players receive the sound.
 
-For more information on importing files as [Sound Waves](https://dev.epicgames.com/documentation/unreal-engine/importing-audio-files?application_version=5.8) or modifying files through [Sound Cues](https://dev.epicgames.com/documentation/unreal-engine/sound-cue-editor-in-unreal-engine?application_version=5.8), refer to their respective pages for additional documentation.
+For more information on importing files as [Sound Waves](importing-audio-files.md) or modifying files through [Sound Cues](sound-cue-editor-in-unreal-engine.md), refer to their respective pages for additional documentation.
 
 ## Ambient Sound Actor
 
@@ -42,12 +44,16 @@ You can add an Ambient Sound Actor to your level in several ways:
 An Ambient Sound Actor has no function without an associated sound asset.
 You can assign a sound asset from the **Details** panel by selecting an asset from the **Sound** setting's drop-down menu or by highlighting a sound asset in the **Content Browser** and clicking the ![Arrow Button](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6ce67607-8d16-4aa0-a6f7-ba205690e97e/05-sound-actor-arrow.png) button.
 
+![Assign a Sound Asset to the Sound Actor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4368dfb5-bd7b-4585-b846-305664e881c7/06-assign-sound-asset.png)
+
 Click image for full size.
 
 Once a Sound Cue asset has been assigned as the associated sound, the **Edit** option will become available so that you can open the Sound Cue asset up for editing inside the **Sound Cue Editor**.
 Optionally, instead of assigning a sound asset, you can select the **New** option which will create a new Sound Cue asset and will open it in the **Sound Cue Editor** for editing.
 
 The **Play** and **Stop** options allow you to preview the assigned sound inside the editor and will play and stop playing the sound respectively.
+
+![Sound Section Properties](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0b8085b9-8861-442f-ab0a-72cf3095631f/07-sound-section-properties.png)
 
 Click image for full size.
 
@@ -70,9 +76,11 @@ Attenuation is the ability of a sound to decrease in volume as the player moves 
 As you move from the sound's origin through the MinRadius, the volume of the sound is at 100%. As you move within the space between the MinRadius and the MaxRadius, the volume level is adjusted based on the **Distance Algorithm**.
 Outside of the MaxRadius, the volume of the sound is at 0%.
 
-It is advisable to use **Sound Attenuation** objects whenever possible, if for no other reason than to give broad control over the settings for many Actors.
+> [!TIP]
+>
+> It is advisable to use **Sound Attenuation** objects whenever possible, if for no other reason than to give broad control over the settings for many Actors.
 
-For additional information on Attenuation, please refer to the [Attenuation Overview](https://dev.epicgames.com/documentation/unreal-engine/sound-attenuation-in-unreal-engine?application_version=5.8) page.
+For additional information on Attenuation, please refer to the [Attenuation Overview](sound-attenuation-in-unreal-engine.md) page.
 
 ![Sound Actor Attenuation Properties](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e52bb40c-3520-4072-a778-f0da05e12e3a/08-sound-actor-attenuation-properties.png "Sound Actor Attenuation Properties")
 
@@ -107,7 +115,7 @@ The **Modulation** settings define what settings to use for **Volume**, **Pitch*
 * **Inherit**: The Audio Component inherits modulation settings from its parent Sound.
 * **Override**: Ignores inherited settings and allows you to set the base value, enable or disable modulation and set the modulation source for each parameter.
 
-For additional information on Modulation, please refer to the [Overview of Audio Modulation in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/audio-modulation-in-unreal-engine?application_version=5.8) page.
+For additional information on Modulation, please refer to the [Overview of Audio Modulation in Unreal Engine](audio-modulation-in-unreal-engine.md) page.
 
 ## Adding Audio Components To Blueprints
 
@@ -123,6 +131,8 @@ The **Audio** component does have a unique event which can be used. This **OnAud
 
 ## Audio Volumes
 
-For an added level of control, you can include **Audio Volumes** in conjunction with **Ambient Sound Actors**. For more information on how to use an Audio Volume, refer to the [Audio Volumes](https://dev.epicgames.com/documentation/unreal-engine/audio-volumes-in-unreal-engine?application_version=5.8) page.
+For an added level of control, you can include **Audio Volumes** in conjunction with **Ambient Sound Actors**. For more information on how to use an Audio Volume, refer to the [Audio Volumes](audio-volumes-in-unreal-engine.md) page.
 
-Making changes to an Audio Volume will not work in real time inside the editor. You will need to rebuild the geometry of the level that contains the edited volume in order for your changes to take effect.
+> [!TIP]
+>
+> Making changes to an Audio Volume will not work in real time inside the editor. You will need to rebuild the geometry of the level that contains the edited volume in order for your changes to take effect.

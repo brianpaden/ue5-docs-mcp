@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Set up the Unreal Editor for testing multiplayer games.
+
 This page shows you how you can change some of the settings for the editor for testing different multiplayer scenarios.
 
 ## Multiplayer Play Options
@@ -12,7 +14,11 @@ This page shows you how you can change some of the settings for the editor for t
 
 Click the more options button next to the **Play** button and enter a value for **Number of Players**.
 
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/484578d0-627b-4ac7-8be1-68aa326d53fe/play-options.png)
+
 By default, the server uses the **Selected Viewport** as the play window and new windows will be created for each client that is added:
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/48581031-89d1-4f79-af11-6c332e0b7ed7/multiplayer-preview.png)
 
 ### Adjusting Play Windows
 
@@ -22,9 +28,13 @@ While it is perfectly okay to use the Editor's Viewport as a play window, for cl
 
 If you have set up the **Play** method to use new editor windows, you may want to adjust the size of the editor windows. Click the more options button next to the **Play** button then select **Advanced Settings**. Set the desired window sizes under the **Multiplayer Viewport Size (in pixels)** section. The **Multiplayer Viewport Size (in pixels)** size option allows you to set the size of windows that are created. You can choose from a number of preset window sizes or manually enter a window size (we specified `640x480` in our example). Once you have entered a window size, when you play in the editor, each new window will be of the same size.
 
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bef90bd1-fc17-440f-990b-eb88fe3e683f/new-editor-window.png)
+
 When playing in the editor using new windows for each play session, you will notice at the top of each window it will display if the player is a server or client. Also while in **Play** mode, when you move windows around, their locations will be remembered for your next **Play** in editor session (so you will not have to keep moving them around which makes testing easier).
 
 ### Multiplayer Options
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/51473be4-4eef-4cdf-b2d7-ede77facc26a/multiplayer-editor-preferences.png)
 
 Also inside **Advanced Settings**, there is a section for setting up additional multiplayer options:
 
@@ -56,4 +66,4 @@ By default, the server type is set to a Listen Server when playing in the editor
 
 ### Run a Dedicated Server
 
-Click the more options button next to the **Play** button then check the **Run Dedicated Server** checkbox. For more information about setting up a dedicated server for your project, see our [Setting Up Dedicated Servers](https://dev.epicgames.com/documentation/unreal-engine/setting-up-dedicated-servers-in-unreal-engine?application_version=5.8) documentation.
+Click the more options button next to the **Play** button then check the **Run Dedicated Server** checkbox. For more information about setting up a dedicated server for your project, see our [Setting Up Dedicated Servers](setting-up-dedicated-servers-in-unreal-engine.md) documentation.

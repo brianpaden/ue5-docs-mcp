@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Using the AdMob in-game advertisement system on Android.
+
 ![Banner Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/37832a37-0925-4f9f-96e7-08d10249ffaf/ads-banner.png "Banner Image")
 
 ## Configuration
@@ -15,16 +17,22 @@ To configure your project to use the AdMob in-game advertisement system on Andro
    ![Open Project Settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e7b48b3e-e651-4c48-bf2d-db7bb9334a80/ue5_1-01-open-project-settings.png "Open Project Settings")
 2. On the left, Select the **Platforms: Android** tab. Navigate to the **Google Play Services** section and configure project for Google Play services platform.
 
+   ![Configure project for Google Play services](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ea167d4a-8a8f-46c7-bc9f-a027dd795740/ue5_1-02-configure-project-for-google-play.png)
+
    Click to full view
 3. In the **Google Play Services** section, check the **Enable Google Play Support** option.
 4. Enter the App ID for your game in the **Games App ID** field.
 5. Add an element to the **Ad Mob Ad Unit IDs** array for each AdMob ID you want to associate and enter the ID in the text box.
 6. Enter your Google Play License Key in the **Google Play License Key** field.
 
+   ![Set other options in the Google Play Services section](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/01495f23-8e45-4b39-b700-d2b57c102700/ue5_1-03-set-options-for-google-play.png)
+
    Click to full view
 
    All of these values are available in the Google Play Developer Console for your App and Game Services, or in the Google Ad Mob interface.
 7. Finally, you'll need to add **com.android.vending.BILLING** to the **Extra Permissions** array in the **Advanced APKPackaging** section of the **Android** settings:
+
+   ![Set Extra Permission array](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0854e817-8a40-4e50-ba4e-c1fe29073383/ue5_1-04-set-advanced-apk-packaging.png)
 
    Click to full view
 

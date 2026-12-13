@@ -4,24 +4,26 @@
 
 > Application Version: 5.8
 
-Custom node attributes can be imported in your FBX [Animation Sequences](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8) for creating varied animation data-driven setups. Unlike other animation data, such as [Curves](https://dev.epicgames.com/documentation/unreal-engine/animation-curves-in-unreal-engine?application_version=5.8), attributes are stored per-sequence and support various property types.
+Import and use custom animated FBX attributes in your Animation Sequences.
+
+Custom node attributes can be imported in your FBX [Animation Sequences](animation-sequences-in-unreal-engine.md) for creating varied animation data-driven setups. Unlike other animation data, such as [Curves](animation-curves-in-unreal-engine.md), attributes are stored per-sequence and support various property types.
 
 This document provides an overview of how to import and reference animation attributes in Unreal Engine.
 
 #### Prerequisites
 
 * You are familiar with [creating custom attributes](https://knowledge.autodesk.com/support/maya/learn-explore/caas/CloudHelp/cloudhelp/2019/ENU/Maya-Basics/files/GUID-C7385EC4-74E1-4F6E-8C9D-60F5CCDA7994-htm.html) on nodes in Autodesk Maya.
-* Your project contains a [Skeletal Mesh](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-assets-in-unreal-engine?application_version=5.8).
-* You are familiar with importing [Animation Sequences](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8).
+* Your project contains a [Skeletal Mesh](skeletal-mesh-assets-in-unreal-engine.md).
+* You are familiar with importing [Animation Sequences](animation-sequences-in-unreal-engine.md).
 
 ## Importing Attributes
 
 To start importing animation attributes in your Animation Sequence, you must ensure that a Bone contains an attribute with animation. Typically, this is done in DCC software, such as Autodesk Maya. In this example, the **root Bone** has a custom float attribute.
 
 ![custom attribute in maya](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/aacb5c8d-8c32-4420-83df-9b5623369b67/import1.png)
-
-
-The currently supported attribute data types for importing are **Floats**, **Integers**, **Strings**, and **Transforms**.
+> [!NOTE]
+>
+> The currently supported attribute data types for importing are **Floats**, **Integers**, **Strings**, and **Transforms**.
 
 ### Project Settings Setup
 
@@ -31,12 +33,12 @@ In order for attributes to import correctly, you will need to ensure they are de
 
 | Name | Description |
 | --- | --- |
-| **Bone Timecode Custom Attribute Name Settings** | A list of timecode-related properties and their default mappings to custom attributes. You can change these settings to map to different timecode attributes if your project is using different attribute names.   * **Hour Attribute Name** is an **Integer** attribute and is set by default to **TCHour**. * **Minute Attribute Name** is an **Integer** attribute and is set by default to **TCMinute**. * **Second Attribute Name** is an **Integer** attribute and is set by default to **TCSecond**. * **Frame Attribute Name** is an **Integer** attribute and is set by default to **TCFrame** * **Subframe Attribute Name** is a **Float** attribute and is set by default to **TCSubframe** * **Rate Attribute Name** is an **Integer** attribute and is set by default to **TCRate**. * **Takename Attribute Name** is a **String** attribute and is set by default to **Takename**.  timecode custom attributes  These will be included in the list of attribute names to import and will act as if they were added to the Bone Custom Attributes Names array. |
+| **Bone Timecode Custom Attribute Name Settings** | A list of timecode-related properties and their default mappings to custom attributes. You can change these settings to map to different timecode attributes if your project is using different attribute names.   * **Hour Attribute Name** is an **Integer** attribute and is set by default to **TCHour**. * **Minute Attribute Name** is an **Integer** attribute and is set by default to **TCMinute**. * **Second Attribute Name** is an **Integer** attribute and is set by default to **TCSecond**. * **Frame Attribute Name** is an **Integer** attribute and is set by default to **TCFrame** * **Subframe Attribute Name** is a **Float** attribute and is set by default to **TCSubframe** * **Rate Attribute Name** is an **Integer** attribute and is set by default to **TCRate**. * **Takename Attribute Name** is a **String** attribute and is set by default to **Takename**.  timecode custom attributes [!NOTE]  These will be included in the list of attribute names to import and will act as if they were added to the Bone Custom Attributes Names array. |
 | **Bone Custom Attributes Names** | An array where you define your custom attribute names to search for when importing animation. Defining an attribute name on this list will search all Bones in your skeleton for the attribute.  Click **Add (+)** to add an attribute to the list, then fill in the following properties:   * **Name**, which is the name matching your custom animation attribute. * **Meaning**, which is an optional field where you can define additional context for this attribute.  bone custom attribute names |
 | **Bone Names with Custom Attributes** | An array where you can define a list of Bones to filter for custom attributes when importing animation. Defining a Bone on this list will cause all custom attributes to import from that Bone when importing animation.  Click **Add (+)** to add an item to the list, then define a Bone name. bones names with custom attributes |
 | **Attribute Blend Modes** | An array where you define how certain attributes behave during blends. This overwrites the global **Default Attribute Blend Mode** per attribute.  Click **Add (+)** to add an item to the list, define an attribute name, then set the blend mode:   * **Override** will overwrite the custom attribute value based on the highest weight during the blend. * **Blend** will set the average value of the custom attribute between the animations according to their weight.  attribute blend modes |
 | **Default Attribute Blend Mode** | The default blend mode to use for all custom attributes. Similar to **Attribute Blend Modes**, you can select from **Override** or **Blend**. |
-| **Transform Attribute Names** | The transform node name to search for when importing [transform attributes](https://dev.epicgames.com/documentation/unreal-engine/fbx-attributes-in-unreal-engine?application_version=5.8#transformattributes). |
+| **Transform Attribute Names** | The transform node name to search for when importing [transform attributes](fbx-attributes-in-unreal-engine.md#transformattributes). |
 
 Depending on how you want to import custom attributes, you may want to set values on either **Bone Custom Attribute Names** or **Bone Names with Custom Attributes**. For example, if you wanted to import two custom attributes created on the **root Bone**, you could either:
 
@@ -47,24 +49,24 @@ Depending on how you want to import custom attributes, you may want to set value
 
   ![bone names with custom attributes example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0dc7827a-1cfa-495d-bc2d-812494c91ba7/projectsettings8.png)
 
-After you set up your custom attribute project settings, you can [import your Animation Sequence](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8) containing the custom attributes. When importing the FBX, ensure that **Import Custom Attribute** is enabled.
+After you set up your custom attribute project settings, you can [import your Animation Sequence](animation-sequences-in-unreal-engine.md) containing the custom attributes. When importing the FBX, ensure that **Import Custom Attribute** is enabled.
 
 ![import custom attribute](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6f160421-105f-4e45-b002-aeb4749e75b9/import2.png)
 
 ### Animation Sequence
 
-After you import your Animation Sequence containing the custom attributes, you can view the attributes in the [Animation Sequence Editor](https://dev.epicgames.com/documentation/unreal-engine/animation-sequence-editor-in-unreal-engine?application_version=5.8). Attributes are located as tracks within the [timeline](https://dev.epicgames.com/documentation/unreal-engine/animation-sequence-editor-in-unreal-engine?application_version=5.8#asseteditor) under the convention **Attributes > Bone > Attribute Name**.
+After you import your Animation Sequence containing the custom attributes, you can view the attributes in the [Animation Sequence Editor](animation-sequence-editor-in-unreal-engine.md). Attributes are located as tracks within the [timeline](animation-sequence-editor-in-unreal-engine.md#asseteditor) under the convention **Attributes > Bone > Attribute Name**.
 
 ![attributes in animation sequence](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fed99b0b-7008-4f5e-a629-76af006be4b8/animseq1.png)
-
-
-Hovering your cursor over an attribute will provide you with details about the attribute, including its type and number of keyframes.
-
-![attribute information](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/41315ebf-f2b7-4982-b237-13ae0282f2b0/animseq2.png)
+> [!NOTE]
+>
+> Hovering your cursor over an attribute will provide you with details about the attribute, including its type and number of keyframes.
+>
+> ![attribute information](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/41315ebf-f2b7-4982-b237-13ae0282f2b0/animseq2.png)
 
 ## Transform Attributes
 
-You can also import custom **transform attributes**, which require a different workflow for importing. Transform attributes are useful for providing auxiliary transform information within an Animation Sequence without adding extra [Sockets](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-sockets-in-unreal-engine?application_version=5.8) or Bones.
+You can also import custom **transform attributes**, which require a different workflow for importing. Transform attributes are useful for providing auxiliary transform information within an Animation Sequence without adding extra [Sockets](skeletal-mesh-sockets-in-unreal-engine.md) or Bones.
 
 ![transform attribute](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ddc576b1-ff3d-4cef-8359-94cf39ce6d02/trans1.png)
 
@@ -78,11 +80,11 @@ In this example, a **locator** named "MyTransformAttribute" is parented to a **h
 
 ### Settings and Import
 
-Next, you need to define the name of the transform attribute in the [Custom Attributes Project Settings](https://dev.epicgames.com/documentation/unreal-engine/fbx-attributes-in-unreal-engine?application_version=5.8#projectsettingssetup). Locate **Transform Attribute Names**, click **Add (+)** to create an item, and then add the name of the transform attribute node.
+Next, you need to define the name of the transform attribute in the [Custom Attributes Project Settings](fbx-attributes-in-unreal-engine.md#projectsettingssetup). Locate **Transform Attribute Names**, click **Add (+)** to create an item, and then add the name of the transform attribute node.
 
 ![transform attribute names](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3f516726-49c3-4a40-8f15-8ad5f8d42573/trans3.png)
 
-You can now [import your Animation Sequence](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8) containing the custom transform attributes. Once imported, the transform attribute will be visible as a track within the [timeline](https://dev.epicgames.com/documentation/unreal-engine/animation-sequence-editor-in-unreal-engine?application_version=5.8#asseteditor) under the convention **Attributes > Bone > Attribute Name**.
+You can now [import your Animation Sequence](animation-sequences-in-unreal-engine.md) containing the custom transform attributes. Once imported, the transform attribute will be visible as a track within the [timeline](animation-sequence-editor-in-unreal-engine.md#asseteditor) under the convention **Attributes > Bone > Attribute Name**.
 
 ![transform attributes in animation sequence](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bef74561-32d3-49c2-8f85-57308d9af1cd/trans4.png)
 
@@ -92,7 +94,7 @@ You can visualize custom transform attributes in the Animation Sequence Viewport
 
 ## Referencing Attributes
 
-Attributes can be referenced and read in [Blueprints](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8) by using **Get Attribute** functions targeting a **Skeletal Mesh Component**. You can use the following functions:
+Attributes can be referenced and read in [Blueprints](blueprints-visual-scripting-in-unreal-engine.md) by using **Get Attribute** functions targeting a **Skeletal Mesh Component**. You can use the following functions:
 
 * Get Float Attribute
 * Get String Attribute

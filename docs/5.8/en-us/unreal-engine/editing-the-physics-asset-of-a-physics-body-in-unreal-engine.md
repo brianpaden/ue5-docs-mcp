@@ -4,11 +4,15 @@
 
 > Application Version: 5.8
 
+This tutorial covers the procedures for editing the Physics Bodies of a Physics Asset.
+
 Below are several common procedures and steps associated with editing **Physics Bodies** in the **Physics Asset Editor**.
 
-If it is difficult to see the Physics Body you want to edit, in the **Viewport** select **Character > Mesh > Wireframe/None** to adjust the visibility of the **Skeletal Mesh**.
-
-![Character Mesh options in the Viewport](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/87086ba3-707b-40a1-9303-a5aa6df22a5f/mesh-none.png)
+> [!NOTE]
+>
+> If it is difficult to see the Physics Body you want to edit, in the **Viewport** select **Character > Mesh > Wireframe/None** to adjust the visibility of the **Skeletal Mesh**.
+>
+> ![Character Mesh options in the Viewport](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/87086ba3-707b-40a1-9303-a5aa6df22a5f/mesh-none.png)
 
 ## Editing a Physics Body
 
@@ -21,10 +25,10 @@ If it is difficult to see the Physics Body you want to edit, in the **Viewport**
 5. Use the **Enable Collision** and **Disable Collision** tools in the toolbar to edit Collisions between the current Physics Bodies and others in the Physics Asset. Any Physics Bodies that can collide with the currently selected Physics Body will be blue; if they cannot collide, they will be gray.
 
    ![Enable Collision and Disable Collision tools](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4c673caf-68dc-4d42-a812-d3f99179e2d7/enable-disable-collision.png)
-6. If a series of bodies should act as one, such as with the twist joints that form a wrist, use the [Weld](https://dev.epicgames.com/documentation/unreal-engine/welding-physics-bodies-in-unreal-engine-by-using-the-physics-asset-editor?application_version=5.8) tool to prevent undesired physics simulation behavior. Welded Physics Bodies will be yellow.
+6. If a series of bodies should act as one, such as with the twist joints that form a wrist, use the [Weld](welding-physics-bodies-in-unreal-engine-by-using-the-physics-asset-editor.md) tool to prevent undesired physics simulation behavior. Welded Physics Bodies will be yellow.
 7. **Save** often.
 
-See the [Physics Bodies Reference](https://dev.epicgames.com/documentation/unreal-engine/physics-bodies-reference-for-unreal-engine?application_version=5.8) for more information on the Physics Bodies properties in the Physics Asset Editor.
+See the [Physics Bodies Reference](physics-bodies-reference-for-unreal-engine.md) for more information on the Physics Bodies properties in the Physics Asset Editor.
 
 ## Copying Physics Bodies
 

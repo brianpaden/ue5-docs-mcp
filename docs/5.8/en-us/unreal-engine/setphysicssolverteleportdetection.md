@@ -1,6 +1,6 @@
 # Set Physics Solver Teleport Detection
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetPhysicsSolverTeleportDetection
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setphysicssolverteleportdetection
 
 > Application Version: 5.8
 

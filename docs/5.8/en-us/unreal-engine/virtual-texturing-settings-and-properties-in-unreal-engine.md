@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+Reference information for project settings, console commands, and Actor settings for virtual textures.
+
 This page contains information about requirements, settings, and console commands for the Virtual Texturing system.
 
 ## Streaming Virtual Texture Settings
 
-The following settings and properties are used in setting up and working with [Streaming Virtual Texturing](https://dev.epicgames.com/documentation/unreal-engine/streaming-virtual-texturing-in-unreal-engine?application_version=5.8).
+The following settings and properties are used in setting up and working with [Streaming Virtual Texturing](streaming-virtual-texturing-in-unreal-engine.md).
 
 ### Project Settings
 
@@ -24,7 +26,7 @@ The available rendering settings are located under the **Engine** > **Rendering*
 | --- | --- |
 | **Enable virtual texture support** | When enabled, Textures can be streamed using the Virtual Texture system. Changing this setting requires restarting the editor. |
 | **Enable virtual texture on texture import** | When enabled, new textures are automatically imported as virtual textures if their size is greater than or equal to the **Auto Virtual Texturing Size** in the texture import settings. |
-| **Enable virtual texture lightmaps** | Lightmaps will be baked to Virtual Textures. This means lightmaps will have all the advantages (and disadvantages) of [Streaming Virtual Textures](https://dev.epicgames.com/documentation/unreal-engine/streaming-virtual-texturing-in-unreal-engine?application_version=5.8). Compared to traditional lightmap textures atlas sheets, VT enables all lighting for a level to fit into a single texture, increasing batching efficiency. Lighting must be rebuilt for the project for this change to take effect. Changing this setting requires restarting the editor. |
+| **Enable virtual texture lightmaps** | Lightmaps will be baked to Virtual Textures. This means lightmaps will have all the advantages (and disadvantages) of [Streaming Virtual Textures](streaming-virtual-texturing-in-unreal-engine.md). Compared to traditional lightmap textures atlas sheets, VT enables all lighting for a level to fit into a single texture, increasing batching efficiency. Lighting must be rebuilt for the project for this change to take effect. Changing this setting requires restarting the editor. |
 | **Enable virtual texture anisotropic filtering** | When enabled, virtual textures will use anisotropic filtering. This adds a cost to all shaders using virtual textures. Changing this setting requires restarting the editor. |
 | **Enable virtual textures for Opacity Mask** | When enabled, the restrictions are relaxed to where virtual textures cannot coontribute to Opacity Mask material output. While this is safe to enable, it's not that robust. In the worst case, the virtual texture might not stream to the desired resolution, or cached shadow maps may contain low resolution edges. |
 | **Tile size** | The size in pixels for Virtual Texture Tiles. All values not a power of 2 will be rounded to the next power of 2 value. Changing this setting requires restarting the editor. |
@@ -43,6 +45,8 @@ The available Editor settings are located under the **Editor** > **Texture Impor
 
 Use the Texture Editor to set and control lossy compression amounts and whether a Texture supports SVT.
 
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/57c64343-db17-4309-b5d8-6d9184ff37c1/ue5-lossy-compression-setting.png)
+
 Click image for full size.
 
 | Properties | Description |
@@ -54,7 +58,7 @@ Click image for full size.
 
 ## Runtime Virtual Texture Settings
 
-Use the following settings and properties to set up and work with [Runtime Virtual Texturing](https://dev.epicgames.com/documentation/unreal-engine/runtime-virtual-texturing-in-unreal-engine?application_version=5.8) in your project.
+Use the following settings and properties to set up and work with [Runtime Virtual Texturing](runtime-virtual-texturing-in-unreal-engine.md) in your project.
 
 ### Runtime Virtual Texture Asset
 
@@ -72,7 +76,7 @@ When opening a **Runtime Virtual Texture** Asset, use this window to set paramet
 | **Size of each virtual texture tile** | The tile size used by this RVT. Virtual texture data is rendered and stored in tiles. Using a smaller tile size means that each tile is cheaper to generate, but more tiles need to be generated. |
 | **Border padding for each virtual texture tile** | The number of padding texels used for each tile. A higher number has a small impact on memory and performance. A value of 0 will cause shading seams from bilinear sampling artifacts at tile edges. A value of 2 should fix this, and higher values are needed to enable anisotropic sampling. |
 | Layout |  |
-| **Virtual texture content** | Choose what Material Attributes will be stored in this RVT:   * **Base Color:** Stores only the base color. When compression is enabled, it is stored in BC1 format. * **Base Color, Normal:** Stores base color and normal. When compression is enabled, the base color is stored in BC1 format and the normal is stored as BC5. * **Base Color, Normal, Roughness, Specular:** Stores base color, normal, roughness, and specular. When compression is enabled, the base color is stored in BC1 format, and the other attributes are packed into BC3. * **Base Color, Normal, Roughness, Specular, Mask:** This is the same as above but with an additional generic 8-bit mask channel. * **World Height:** Stores a 16-bit height value. The value is stored normalized in the range of the minimum and maximum z coordinate from the RVT volume.   This setting needs to match settings in the associated Material Assets for the RVT to work correctly. |
+| **Virtual texture content** | Choose what Material Attributes will be stored in this RVT:   * **Base Color:** Stores only the base color. When compression is enabled, it is stored in BC1 format. * **Base Color, Normal:** Stores base color and normal. When compression is enabled, the base color is stored in BC1 format and the normal is stored as BC5. * **Base Color, Normal, Roughness, Specular:** Stores base color, normal, roughness, and specular. When compression is enabled, the base color is stored in BC1 format, and the other attributes are packed into BC3. * **Base Color, Normal, Roughness, Specular, Mask:** This is the same as above but with an additional generic 8-bit mask channel. * **World Height:** Stores a 16-bit height value. The value is stored normalized in the range of the minimum and maximum z coordinate from the RVT volume.   [!WARNING]  This setting needs to match settings in the associated Material Assets for the RVT to work correctly. |
 | **Enable BC texture compression** | Enables texture compression of the data stored in the RVT. This reduces memory cost by a factor of four to eight times, and improves sampling performance. Using uncompressed is only recommended for debugging and quality comparisons. |
 | **Enable clear before render** | When this is set each tile is cleared before rendering to it. Disabling this can be an optimization if you know that the texture will always be fully covered by rendering. |
 | **Enable packed page table** | When this is set the RVT uses an optimized page table setup. This reduces page table memory and update cost but can reduce the ability to share physical memory with other virtual textures. |
@@ -94,7 +98,7 @@ The following properties are available on some of the Runtime Virtual Texture Ma
 | **Enable packed page table** | Enable page table channel packing. Note that the bound Virtual Texture Asset should have the same setting for sampling to work correctly. |
 | **Enable adaptive page table** | Enable sparse adaptive page table sampling. Note that the bound Virtual Texture Asset should have the same setting for sampling to work correctly. |
 | Texture Sample |  |
-| **Mip Value Mode** | Defines how the Mip Value property on a Runtime Virtual Texture expression is applied to the virtual texture lookup.   * **None (use computed mip level):** Uses hardware computed sample's mip level with automatic anisotropic filtering support. * **MipLevel (absolute, 0 is full resolution):** Explicitly computes the sample's mip level. It disables anisotropic filtering. * **MipBias (relative to the computed mip):** Bias the hardware computed sample's mip level. It disables anisotropic filtering.   Extreme settings here can have an impact on performance. For example, a large negative MipBias or forcing a MipLevel of 0 will require that more virtual texture pages need to be resident. This can cause thrashing of the physical pool |
+| **Mip Value Mode** | Defines how the Mip Value property on a Runtime Virtual Texture expression is applied to the virtual texture lookup.   * **None (use computed mip level):** Uses hardware computed sample's mip level with automatic anisotropic filtering support. * **MipLevel (absolute, 0 is full resolution):** Explicitly computes the sample's mip level. It disables anisotropic filtering. * **MipBias (relative to the computed mip):** Bias the hardware computed sample's mip level. It disables anisotropic filtering.   [!NOTE]  Extreme settings here can have an impact on performance. For example, a large negative MipBias or forcing a MipLevel of 0 will require that more virtual texture pages need to be resident. This can cause thrashing of the physical pool |
 
 ### Runtime Virtual Texture Volume
 

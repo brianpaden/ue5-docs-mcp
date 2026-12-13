@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of the Replay system for recording and playback of gameplay
+
 **Unreal Engine (UE)** features a **Replay** system which can record gameplay for later viewing. This feature is available in all games, from live, multiplayer games played on dedicated servers, to single-player games, and even including Play-In-Editor sessions. At a high level, the Replay system works by using a `DemoNetDriver` to read data drawn from the built-in replication system, similar to how a `NetDriver` operates in a live, networked gameplay environment. Even if a project doesn't have a multiplayer mode, any project set up to replicate data is compatible with the Replay System without the need for further modification.
 
 The way this works involves the `DemoNetDriver` passing network data to a Replay Streamer, which handles the process of filtering and storing the data. When viewing a replay, a `DemoNetDriver` will have access to all of the replicated information that was available during live play (as well as special data fields designated as relevant only to replays) so that it can reconstruct the events of the game from this data.
@@ -24,7 +26,7 @@ The basic functions of the replay system are to start or stop recording a demo, 
 
 ## DemoNetDriver and Streamers
 
-The `DemoNetDriver` is a specialized network driver that passes replicated data to **Streamers**, which record the information for later playback. For details on the features of the `DemoNetDriver` and the Streamers included with the Engine, please see the [DemoNetDriver and Streamers](https://dev.epicgames.com/documentation/unreal-engine/demonetdriver-and-streamers-in-unreal-engine?application_version=5.8) page.
+The `DemoNetDriver` is a specialized network driver that passes replicated data to **Streamers**, which record the information for later playback. For details on the features of the `DemoNetDriver` and the Streamers included with the Engine, please see the [DemoNetDriver and Streamers](demonetdriver-and-streamers-in-unreal-engine.md) page.
 
 ## Backward Compatibility
 

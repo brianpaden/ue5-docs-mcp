@@ -1,8 +1,10 @@
 # SimulationSolverConfig
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SimulationSolverConfig
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/simulationsolverconfig
 
 > Application Version: 5.8
+
+SimulationSolverConfig (v1) Solver properties configuration node.
 
 ### Description
 

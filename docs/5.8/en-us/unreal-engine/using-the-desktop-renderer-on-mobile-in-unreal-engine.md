@@ -4,26 +4,12 @@
 
 > Application Version: 5.8
 
+An overview of the Desktop Renderer for Mobile devices.
+
 Unreal Engine (UE) provides support for both the forward and deferred desktop renderers for iOS devices and Android devices using Vulkan. This uses the same rendering path as PC and console platforms.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The iOS implementation of the desktop renderer is considered Beta in terms of feature readiness. The Android Vulkan implementation is considered experimental.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The iOS implementation of the desktop renderer is considered Beta in terms of feature readiness. The Android Vulkan implementation is considered experimental.
 
 ## How to Enable the Desktop Renderer on Mobile
 

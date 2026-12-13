@@ -4,14 +4,16 @@
 
 > Application Version: 5.8
 
+Quickly edit animation without needing Control Rig Assets using FK Control Rig.
+
 **FK Control Rigs** are procedurally-generated Control Rigs that can be added to any **Skeletal Mesh** in **Sequencer**, regardless of whether that actor has a Control Rig asset or not. These rigs can be used to make additive adjustments to bones without requiring you to create an entire Control Rig asset. Additionally, you can bake any Animation Sequence to an FK Control Rig to perform overriding adjustments.
 
-This document provides an overview of how to create and use FK Control Rigs in [Sequencer](https://dev.epicgames.com/documentation/unreal-engine/cinematics-and-movie-making-in-unreal-engine?application_version=5.8).
+This document provides an overview of how to create and use FK Control Rigs in [Sequencer](cinematics-and-movie-making-in-unreal-engine.md).
 
 #### Prerequisites
 
-* You have added a Skeletal Mesh character to Sequencer. See the [Apply Animation to a Character](https://dev.epicgames.com/documentation/unreal-engine/how-to-add-cinematic-animation-to-a-character-in-unreal-engine?application_version=5.8) page for information on how to do this.
-* You are familiar with [Keyframing](https://dev.epicgames.com/documentation/unreal-engine/creating-animation-keyframes-in-unreal-engine?application_version=5.8) in Sequencer.
+* You have added a Skeletal Mesh character to Sequencer. See the [Apply Animation to a Character](how-to-add-cinematic-animation-to-a-character-in-unreal-engine.md) page for information on how to do this.
+* You are familiar with [Keyframing](creating-animation-keyframes-in-unreal-engine.md) in Sequencer.
 
 ## Creation and Overview
 
@@ -23,7 +25,7 @@ The FK Control Rig track is now visible, and bones are shown on the Skeletal Mes
 
 ![fk control rig sequencer track](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e66ab1b1-3e11-49f0-b01a-990a4dc3025e/addfk2.png)
 
-Expanding the FK Control Rig track reveals the list of bones. You can select bones here, which also selects them in the viewport, or select bones directly in the viewport, which also selects the track. Once a bone is selected, it can be manipulated and [keyframed](https://dev.epicgames.com/documentation/unreal-engine/creating-animation-keyframes-in-unreal-engine?application_version=5.8) just like any other object in Sequencer.
+Expanding the FK Control Rig track reveals the list of bones. You can select bones here, which also selects them in the viewport, or select bones directly in the viewport, which also selects the track. Once a bone is selected, it can be manipulated and [keyframed](creating-animation-keyframes-in-unreal-engine.md) just like any other object in Sequencer.
 
 ![fk control rig select bone](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f20bf2b7-e58b-45a4-a83d-7dbfc7ae3f2e/fkoverview1.gif)
 
@@ -63,7 +65,7 @@ To do this, right-click on the **Skeletal Mesh track** in Sequencer and select *
 | **Evaluate All Skeletal Mesh Components** | Evaluates all skeletal mesh components when baking. Typically you may want to enable this if you are using a Blueprint with other Skeletal Mesh Components. |
 | **Warm Up Frames** | The amount of frames to evaluate before the baking process occurs. This is useful if there are post-process Animation Blueprint effects that require additional time to settle before evaluation. |
 | **Delay Before Start** | The amount of Display Rate frames to delay before the baking process occurs. This is useful if there are post-process Animation Blueprint effects you need to run repeatedly before evaluation. |
-| **Reduce Keys** | Enable this to run a [Simplify](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8#simplify) process after the baking process occurs, which removes redundant keyframes based on a tolerance amount. |
+| **Reduce Keys** | Enable this to run a [Simplify](animation-curve-editor-in-unreal-engine.md#simplify) process after the baking process occurs, which removes redundant keyframes based on a tolerance amount. |
 | **Tolerance** | The higher the **Tolerance** value, the more the filtered curve is allowed to deviate from the original, which causes more keyframes to be removed if **Reduce Keys** is enabled. |
 
 Pressing **Create** completes the bake operation, which creates a FK Control Rig track with keyframes according to the baked animation.

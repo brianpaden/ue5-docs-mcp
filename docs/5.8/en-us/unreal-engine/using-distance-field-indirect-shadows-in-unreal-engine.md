@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
-When your game relies on precomputed lighting with indirectly lit areas, it can be a challenge to blend movable objects because they will not have soft area shadowing. Sometimes you would need to fake this type of effect to blend dynamic objects with the rest of the scene by using complex material setups or even decals. **Distance Field Indirect Shadows** (DFIS) enables you to generate a [Mesh Distance Fields](https://dev.epicgames.com/documentation/unreal-engine/mesh-distance-fields-in-unreal-engine?application_version=5.8) for single Static Meshes for area shadowing in these indirectly lit areas where traditional shadow mapping techniques wouldn't work well.
+How to setup and use Distance Field Indirect Shadows.
 
-Distance Field Indirect Shadowing works similarly to [Capsule Shadows](https://dev.epicgames.com/documentation/unreal-engine/capsule-shadows-in-unreal-engine?application_version=5.8) for Skeletal Meshes by using precomputed lighting samples generated during a lighting build. The lighting samples use [Volumetric Lightmaps](https://dev.epicgames.com/documentation/unreal-engine/volumetric-lightmaps-in-unreal-engine?application_version=5.8) to determine the directionality and intensity of the indirect lighting.
+When your game relies on precomputed lighting with indirectly lit areas, it can be a challenge to blend movable objects because they will not have soft area shadowing. Sometimes you would need to fake this type of effect to blend dynamic objects with the rest of the scene by using complex material setups or even decals. **Distance Field Indirect Shadows** (DFIS) enables you to generate a [Mesh Distance Fields](mesh-distance-fields-in-unreal-engine.md) for single Static Meshes for area shadowing in these indirectly lit areas where traditional shadow mapping techniques wouldn't work well.
+
+Distance Field Indirect Shadowing works similarly to [Capsule Shadows](capsule-shadows-in-unreal-engine.md) for Skeletal Meshes by using precomputed lighting samples generated during a lighting build. The lighting samples use [Volumetric Lightmaps](volumetric-lightmaps-in-unreal-engine.md) to determine the directionality and intensity of the indirect lighting.
 
 In this guide, you'll learn how to enable Distance Fields for individual meshes that can then be used in your levels for area shadowing in areas lit with static indirect lighting so that you see results similar to this:
 
@@ -14,24 +16,8 @@ In this guide, you'll learn how to enable Distance Fields for individual meshes 
 
 ## Steps
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Unlike other <a data-document-id=\"4987116\" href=\"https://dev.epicgames.com/documentation/unreal-engine/mesh-distance-fields-in-unreal-engine?application_version=5.8\">Mesh Distance Fields</a> features, DFIS does not require <strong>Generate Mesh Distance Fields</strong> to be enabled for the entire project. It can be enabled per-mesh, as explained in the steps below.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Unlike other [Mesh Distance Fields](mesh-distance-fields-in-unreal-engine.md) features, DFIS does not require **Generate Mesh Distance Fields** to be enabled for the entire project. It can be enabled per-mesh, as explained in the steps below.
 
 1. In the **Content Browser**, start by selecting any **Static Mesh** asset and double-clicking to open the **Static Mesh Editor**. ![Open Static Mesh asset in the Static Mesh Editor](https://dev.epicgames.com/community/api/documentation/image/d36223e0-a5f0-432d-9178-373b9bc5bc85)
 2. In the Static Mesh Editor, navigate to the **Details** panel. In the **General Settings** section, set **Generate Mesh Distance Field** to enabled. After enabling this, you can **save** and **close** the Static Mesh Editor. ![Enable generating of the Mesh Distance Field](https://dev.epicgames.com/community/api/documentation/image/54b51cfe-f1e9-4604-9d2f-b411fc09233d) *Click for full image.*
@@ -50,4 +36,4 @@ Keep in mind that indirect shadows will be practically non-existent in areas tha
 
 ## Additional Settings
 
-Use the [Distance Fields Reference](https://dev.epicgames.com/documentation/unreal-engine/mesh-distance-fields-properties-in-unreal-engine?application_version=5.8#actor-components) to learn about settings specific to Distance Field Indirect Shadows for Static Mesh Actors.
+Use the [Distance Fields Reference](mesh-distance-fields-properties-in-unreal-engine.md#actor-components) to learn about settings specific to Distance Field Indirect Shadows for Static Mesh Actors.

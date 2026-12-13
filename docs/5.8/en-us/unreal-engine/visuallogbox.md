@@ -1,6 +1,6 @@
 # Visual Log Box
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/VisualLogBox
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/visuallogbox
 
 > Application Version: 5.8
 

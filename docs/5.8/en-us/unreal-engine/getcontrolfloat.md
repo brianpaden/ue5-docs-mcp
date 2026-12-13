@@ -1,6 +1,6 @@
 # Get Control Float
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetControlFloat
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getcontrolfloat
 
 > Application Version: 5.8
 

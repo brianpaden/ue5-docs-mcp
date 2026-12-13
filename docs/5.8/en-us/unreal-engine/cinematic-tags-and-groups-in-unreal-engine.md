@@ -4,28 +4,30 @@
 
 > Application Version: 5.8
 
+Reference your Sequencer Actors using Tags for Blueprint scripting, and organize your tracks with Groups.
+
 Sequencer provides the ability to tag tracks with metadata in order to support additional functions and behavior. Actors can have **Tags** assigned to them, and those tags can be referenced in Blueprints, which enables referencing Actors and tracks more generically. Tracks can also be placed into **Groups**, in order to manage their display and selection.
 
 This page provides an overview of the Tags and Groups features in Sequencer.
 
 #### Prerequisites
 
-* You have an understanding of **[Sequencer](https://dev.epicgames.com/documentation/unreal-engine/how-to-make-movies-in-unreal-engine?application_version=5.8)**, its **[Interface](https://dev.epicgames.com/documentation/404)**, and how to add .
-* You have an understanding of **[Blueprints Visual Scripting](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8)**.
+* You have an understanding of **[Sequencer](how-to-make-movies-in-unreal-engine.md)**, its **[Interface](https://dev.epicgames.com/documentation/404)**, and how to add .
+* You have an understanding of **[Blueprints Visual Scripting](blueprints-visual-scripting-in-unreal-engine.md)**.
 
 ## Tags
 
-Tags are metadata markers that you can assign to the **[Object Binding Track](https://dev.epicgames.com/documentation/unreal-engine/cinematic-actor-tracks-in-unreal-engine?application_version=5.8)** in Sequencer, and can be referenced by tag-based Blueprint nodes.
+Tags are metadata markers that you can assign to the **[Object Binding Track](cinematic-actor-tracks-in-unreal-engine.md)** in Sequencer, and can be referenced by tag-based Blueprint nodes.
 
 ![sequencer tag blueprint](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/49bd9d5a-9374-435d-a971-16b3c4a857ce/tagoverview.png)
 
 The quickest way to add a tag to a track is by right-clicking it, navigating to the **Tags** menu, and typing a name in the **Add Tag** field. Once done you can either press **Enter** or the **Add (+)** button to create the tag.
 
 ![create sequencer tag](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5304fed7-73be-410e-9599-dbee39fbe94a/createtag.png)
-
-
-You can have more than one tag assigned to an Actor.
-![multiple tags](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f4061d76-509f-48bb-af3b-858fa0d34015/twotags.png)
+> [!NOTE]
+>
+> You can have more than one tag assigned to an Actor.
+> ![multiple tags](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f4061d76-509f-48bb-af3b-858fa0d34015/twotags.png)
 
 Once a tag is assigned, the **Tags** context menu will now show the list of tags added to the track. They can be toggled on and off by clicking them.
 
@@ -33,7 +35,7 @@ Once a tag is assigned, the **Tags** context menu will now show the list of tags
 
 ### Binding Tag Manager
 
-To view and manage your tags in Sequencer, you can open the Binding Tag Manager by clicking **Open Binding Tag Manager** in the Tags context menu. You can also open it from the toolbar's [**Actions**](https://dev.epicgames.com/documentation/unreal-engine/cinematic-tags-and-groups-in-unreal-engine?application_version=5.8#actions) menu.
+To view and manage your tags in Sequencer, you can open the Binding Tag Manager by clicking **Open Binding Tag Manager** in the Tags context menu. You can also open it from the toolbar's [**Actions**](cinematic-tags-and-groups-in-unreal-engine.md#actions) menu.
 
 ![sequencer binding tag manager](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/430d477a-02af-4ce8-848f-c86e050dd1b3/opentagmanager.png)
 
@@ -82,13 +84,13 @@ You can also drag tracks from Sequencer's outliner into the Sequencer Group Mana
 
 ### Group Manager
 
-The Sequencer Group Manager is where you manage your groups and tracks that are assigned to them. If you are not creating a new group, you can open it by clicking **Open Sequencer Group Manager** in the toolbar's [**Actions**](https://dev.epicgames.com/documentation/unreal-engine/cinematic-tags-and-groups-in-unreal-engine?application_version=5.8#actions) menu.
+The Sequencer Group Manager is where you manage your groups and tracks that are assigned to them. If you are not creating a new group, you can open it by clicking **Open Sequencer Group Manager** in the toolbar's [**Actions**](cinematic-tags-and-groups-in-unreal-engine.md#actions) menu.
 
 ![open sequencer group manager](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/98f933ca-767e-4a60-80a0-94819b649039/opengroup.png)
 
 #### Management
 
-Right-clicking in the Group Manager window will show the context menu, where you can create new groups, rename your group, delete groups, or [**Filter Groups**](https://dev.epicgames.com/documentation/unreal-engine/cinematic-tags-and-groups-in-unreal-engine?application_version=5.8#filtering).
+Right-clicking in the Group Manager window will show the context menu, where you can create new groups, rename your group, delete groups, or [**Filter Groups**](cinematic-tags-and-groups-in-unreal-engine.md#filtering).
 
 ![group manager context menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c79f3b68-7e81-4f19-b791-4ece92480c81/groupcontext.png)
 

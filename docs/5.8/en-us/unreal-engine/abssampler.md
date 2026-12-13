@@ -1,8 +1,10 @@
 # Abs Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/AbsSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/abssampler
 
 > Application Version: 5.8
+
+Abs Sampler (v1) Output an abs float sampler
 
 ### Description
 

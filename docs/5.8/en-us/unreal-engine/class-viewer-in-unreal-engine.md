@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Tool for examining Unreal Engine classes and creating child classes.
+
 The **Class Viewer** in Unreal Engine is used to:
 
 * Examine a hierarchical list of classes that the Editor uses.
@@ -34,15 +36,17 @@ If a class has children, click the drop-down arrow to the left of the class name
 
 Click the drop-down arrow to the right of a class name (2) or right-click the class name to open a context menu with the options below.
 
-The actions you can perform on a class are different based on class type (Blueprint or C++).
+> [!NOTE]
+>
+> The actions you can perform on a class are different based on class type (Blueprint or C++).
 
 | **Option** | **Blueprint Class** | **C++ Class** |
 | --- | --- | --- |
 | **Create Blueprint** | Creates a new Blueprint parented to the selected Blueprint. | Creates a new Blueprint parented to the selected Blueprint. |
-| **Edit Blueprint** | Opens the selected Blueprint in the [Blueprint Editor](https://dev.epicgames.com/documentation/unreal-engine/user-interface-reference-for-the-blueprints-visual-scripting-editor-in-unreal-engine?application_version=5.8). | N/A |
+| **Edit Blueprint** | Opens the selected Blueprint in the [Blueprint Editor](user-interface-reference-for-the-blueprints-visual-scripting-editor-in-unreal-engine.md). | N/A |
 | **Find in Content Browser** | Finds the Blueprint Actor in the [Content Browser](https://dev.epicgames.com/documentation/404). | N/A |
 | **Open Source Code** | N/A | Opens the class header file in Visual Studio. |
-| **Create New C++ Class** | N/A | Opens the [C++ Class Wizard](https://dev.epicgames.com/documentation/unreal-engine/using-the-cplusplus-class-wizard-in-unreal-engine?application_version=5.8) to create a new class with the selected class as the Parent class. |
+| **Create New C++ Class** | N/A | Opens the [C++ Class Wizard](using-the-cplusplus-class-wizard-in-unreal-engine.md) to create a new class with the selected class as the Parent class. |
 
 ### Dragging and Dropping Classes
 
@@ -50,16 +54,20 @@ Click and drag a Blueprint class from the Class Viewer into the viewport to add 
 
 You can also drag any class from the Class Viewer to a combo box in the Details panel or World Settings window, if the class is a child of the class associated with the combo box. For example, you can drag any `GameMode` child class into the GameMode Override combo box in World Settings.
 
-When dragging classes into a combo box, note that:
-
-* Classes that haven't been loaded will not appear in the combo box.
-* Dropping a class into the combo box will force-load the class.
+> [!NOTE]
+>
+> When dragging classes into a combo box, note that:
+>
+> * Classes that haven't been loaded will not appear in the combo box.
+> * Dropping a class into the combo box will force-load the class.
 
 ## Using the Class Picker
 
 You can switch the Class Viewer to **Class Picker** mode using only code. The Class Picker displays a list of available classes, such as for converting Static Meshes or selecting a parent for a new Blueprint.
 
-Using the Class Picker requires knowledge of how to use C++ in Unreal Engine.
+> [!NOTE]
+>
+> Using the Class Picker requires knowledge of how to use C++ in Unreal Engine.
 
 ### Configuring the Class Picker
 

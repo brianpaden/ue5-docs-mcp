@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of the Blueprints Class Defaults tab
+
 The **Class Defaults** tab contains information about the Blueprint's default settings and properties, and about any variables the Blueprint contains. You can modify these settings to suit your needs.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6973643d-d3cd-4568-8cfa-2c9b36c7f3be/bp_defaultstab.png)
@@ -18,7 +20,9 @@ The **Class Defaults** tab contains the following sections:
 | **Input** | Contains information about how Actors based on this Blueprint respond to input. |
 | **Actor** | Contains information about Actors based on this Blueprint, such as whether they can be damaged. Note that for Level Blueprints, only the **Tags** properties are relevant in this section. |
 
-If you create custom categories for variables, the **Class Defaults** tab will display those categories too, after the Blueprint is compiled.
+> [!NOTE]
+>
+> If you create custom categories for variables, the **Class Defaults** tab will display those categories too, after the Blueprint is compiled.
 
 ## Get Class Defaults
 

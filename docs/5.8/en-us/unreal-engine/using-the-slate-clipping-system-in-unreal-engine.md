@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+An overview of the Clipping System for Slate in Unreal Engine.
+
 **Unreal Engine (UE)** uses Slate's clipping system to restrict graphics or text to a region of your screen. This is done by creating a clipping rectangle (or clipping rect) around the objects and panels that are created. This system is used throughout the Editor and the UMG UI Designer tools. Slate enables users to move panels and resize them as needed in the Editor, and the clipping system enables the text and graphics to be confined to their clipping rect. With UMG, this enables better render transforms that clip appropriately for your UI.
 
 ## Clipping Overhaul
 
-Unreal Engine 4.17 overhauled the clipping system to be much more flexible than it has in previous versions. This created a potential to add more rendering effects for tool systems like [UMG](https://dev.epicgames.com/documentation/unreal-engine/specialized-blueprint-visual-scripting-node-groups-in-unreal-engine?application_version=5.8) to use for your project's UI. The clipping system used in prior versions was limited and only axis-aligned for layout-space which lead to noticeable difficulties with render transforms, generally around edges, like in the example below:
+Unreal Engine 4.17 overhauled the clipping system to be much more flexible than it has in previous versions. This created a potential to add more rendering effects for tool systems like [UMG](specialized-blueprint-visual-scripting-node-groups-in-unreal-engine.md) to use for your project's UI. The clipping system used in prior versions was limited and only axis-aligned for layout-space which lead to noticeable difficulties with render transforms, generally around edges, like in the example below:
 
 |  |  |
 | --- | --- |
@@ -57,7 +59,7 @@ For all your UMG Widgets, you can adjust the **Clipping** property located in th
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f37161ab-bbd7-4e70-8851-70866ea719c6/umgclippingproperty.png)
 
-You can learn more about [Clipping with UMG UI Designer](https://dev.epicgames.com/documentation/unreal-engine/clipping-for-umg-widgets-in-unreal-engine?application_version=5.8) here.
+You can learn more about [Clipping with UMG UI Designer](clipping-for-umg-widgets-in-unreal-engine.md) here.
 
 To enable clipping in your code, you'll set the clipping property for `EWidgetClipping` to one of the following states:
 
@@ -111,7 +113,9 @@ If you also need your custom clipping to affect Hit Testing, you will need to pu
 	Args.GetGrid().PopClip();
 ```
 
-The clipping rect for the Hit Test Grid is using cached geometry, instead of the AllotedGeometry. In `OnPaint`, `AllotedGeometry` is in window space, while the Hit Test Grid is in desktop space, so you have to use geometry that you'd get in Tick.
+> [!NOTE]
+>
+> The clipping rect for the Hit Test Grid is using cached geometry, instead of the AllotedGeometry. In `OnPaint`, `AllotedGeometry` is in window space, while the Hit Test Grid is in desktop space, so you have to use geometry that you'd get in Tick.
 
 ### Wrapped Clipping States
 
@@ -135,7 +139,9 @@ Although clipping is performed in render space, the engine still performs cullin
 	}
 ```
 
-Any place where you're taking in `MyClippingRect` in your OnPaint call should be renamed to `MyCullingRect`.
+> [!WARNING]
+>
+> Any place where you're taking in `MyClippingRect` in your OnPaint call should be renamed to `MyCullingRect`.
 
 Even with the changes to the clipping system, Slate's culling approach hasn't changed. In the example below, you'll need to keep in mind that if the parent widget (blue) is culled when outside the clipping zone (green), the child widget (yellow) will also be culled, even if it has a transform that allows it to render entirely outside of the bounds of the parent. This is true even when the clipping property **Clip to Bounds - Without Intersecting** is enabled since the flag would only be checked by the direct parent widget.
 
@@ -157,6 +163,6 @@ Below are the available console variables that can be used to debug clipping and
 
 | Console Variable | Description |
 | --- | --- |
-| **Slate.ShowClipping** | When enabled, this shows yellow outlines for all axis-aligned clipping rects (Scissor Rects) and red outlines for all stencil clipping quads.  Click image for full size view. |
+| **Slate.ShowClipping** | When enabled, this shows yellow outlines for all axis-aligned clipping rects (Scissor Rects) and red outlines for all stencil clipping quads. Image Click image for full size view. |
 | **Slate.DebugCulling** | When enabled, this helps you to better understand how the culling in a panel is working or why it isn't working correctly. It disables clipping on the GPU, but everything continues as normal, so it enables you to see all the things rendering outside the bounds of clip zones and see if they are being culled when you expect them to be. |
 | **Slate.EnableDrawEvents** | When enabled, draw events will be enabled so that when you're debugging with RenderDoc or something similar that it's easier to understand the batches or clipping state transitions. This is enabled by default when using a Debug build. |

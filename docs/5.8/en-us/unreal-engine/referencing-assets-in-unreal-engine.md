@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Control how an asset is referenced and loaded into memory.
+
 **Unreal Engine (UE)** provides a number of mechanisms to control how an asset is referenced and by extension loaded into memory. You can think of references in two ways: a hard reference where object A refers to object B and causes object B to be loaded when object A is loaded; and a soft reference where object A refers to object B via an indirect mechanism such as the string form of the path to the object. The first two sections following cover hard references with the remaining sections exploring soft references.
 
 ## Direct Property Reference
@@ -51,7 +53,7 @@ The declaration of the UPROPERTY appears the same as the previous hard reference
 
 ## Indirect Property Reference
 
-One easy way to control when an asset is loaded is to use a `TSoftObjectPtr`. To the designer, they can work with it just like the direct property reference. However, instead of a direct pointer reference, the property is stored as a string with template code to enable safe checking of whether the asset has been loaded yet or not. Use the `IsPending()` method to check if the asset is ready to be accessed or not. Note that using TSoftObjectPtr requires you to manually load the asset when you want to use it. You can use the templated `LoadObject<>()` method, `StaticLoadObject()`, or the `FStreamingManager` to load your object (see [Asynchronous Asset Loading](https://dev.epicgames.com/documentation/unreal-engine/asynchronous-asset-loading-in-unreal-engine?application_version=5.8) for more information). The first two methods load the asset synchronously which can cause frame rate spikes, so should only be used if you know it will not affect the gameplay.
+One easy way to control when an asset is loaded is to use a `TSoftObjectPtr`. To the designer, they can work with it just like the direct property reference. However, instead of a direct pointer reference, the property is stored as a string with template code to enable safe checking of whether the asset has been loaded yet or not. Use the `IsPending()` method to check if the asset is ready to be accessed or not. Note that using TSoftObjectPtr requires you to manually load the asset when you want to use it. You can use the templated `LoadObject<>()` method, `StaticLoadObject()`, or the `FStreamingManager` to load your object (see [Asynchronous Asset Loading](asynchronous-asset-loading-in-unreal-engine.md) for more information). The first two methods load the asset synchronously which can cause frame rate spikes, so should only be used if you know it will not affect the gameplay.
 
 ```
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category=Building)

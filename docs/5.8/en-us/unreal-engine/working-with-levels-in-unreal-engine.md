@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to create, save, and open level assets.
+
 Like many other kinds of Unreal Engine data, **Levels** are stored in individual Asset files. You can perform many of the common Asset operations on Level Assets. However, there are some special considerations that you need to keep in mind. These will be detailed below.
 
 This page covers the following workflows:
@@ -33,7 +35,9 @@ The **New Level** window displays all the Level templates available. You can cho
 
 Select the level you want to use from this window, then click **Create**. The new Level will open automatically.
 
-When connected to source control, new Levels that you create and save will be automatically added to source control.
+> [!TIP]
+>
+> When connected to source control, new Levels that you create and save will be automatically added to source control.
 
 ## Saving Levels
 

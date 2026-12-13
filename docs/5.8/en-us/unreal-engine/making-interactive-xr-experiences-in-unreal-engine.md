@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Add user input to your AR and VR projects in Unreal Engine
+
 There are many different kinds of input for XR, such as hand tracking, motion controllers, and eye tracking. This page contains links to documentation about how to add input to your XR projects.
 
 ## Input in OpenXR for Head-Mounted Experiences
@@ -16,7 +18,8 @@ Motion Controllers represent the controller or hands used for input with XR devi
 
 These pages show how to set up motion controllers in your project.
 
-- [Related Document](en-us/unreal-engine/making-interactive-xr-experiences-in-unreal-engine.md)
+- [Using Motion Controllers](using-motion-controllers-in-unreal-engine.md) — Showing you how to pick up and drop objects using Motion Controllers.
+- [Motion Controller Component Setup](motion-controller-component-setup-in-unreal-engine.md) — Information on how to setup Motion Controllers for VR interaction.
 
 ## Hand Tracking
 
@@ -44,8 +47,8 @@ Watch these training streams to learn how to add input to your XR projects.
 
 After setting up input in your XR project, follow these guides to add more functionality to your project and to improve its performance.
 
-- [Related Document](en-us/unreal-engine/design-user-interfaces-for-xr-experiences-in-unreal-engine.md)
+- [Creating UI for XR Experiences](design-user-interfaces-for-xr-experiences-in-unreal-engine.md) — Design user interfaces for XR experiences in Unreal Engine
 
-- [Related Document](en-us/unreal-engine/sharing-xr-experiences-in-unreal-engine.md)
+- [Sharing XR Experiences](sharing-xr-experiences-in-unreal-engine.md) — Create an immersive experience for multiple users in Unreal Engine
 
-- [Related Document](en-us/unreal-engine/xr-performance-and-profiling-in-unreal-engine.md)
+- [XR Performance and Profiling](xr-performance-and-profiling-in-unreal-engine.md) — Tools and strategies for profiling your XR projects in Unreal Engine

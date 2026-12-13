@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+A reference guide for organizing your In-Camera VFX project's environment files in the Content Browser.
+
 ![The recommended Envs folder structure in the Content Browser](https://dev.epicgames.com/community/api/documentation/image/c83f8cbf-3f62-4070-9b8b-fb625ddb892a)
 
 The **Envs** folder contains all the assets specifically for your environments (envs).
 
-Since source control only lets you exclusively check out binary assets, such as `.umap` files, each artist working on an environment at the same time must work on their own level. The solution to this is to divide an environment up into multiple [sublevels](https://dev.epicgames.com/documentation/unreal-engine/managing-multiple-levels-in-unreal-engine?application_version=5.8) based on the type of Actors in each.
+Since source control only lets you exclusively check out binary assets, such as `.umap` files, each artist working on an environment at the same time must work on their own level. The solution to this is to divide an environment up into multiple [sublevels](managing-multiple-levels-in-unreal-engine.md) based on the type of Actors in each.
 
 For example, a lighting artist would work in the lighting sublevel, and an FX artist in the FX sublevel. It is also common to have multiple GEO levels that divide the environment up into regions, each being worked on by a different artist. The number and types of sublevels used should be dependent on the needs of the production.
 

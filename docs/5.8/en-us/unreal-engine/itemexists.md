@@ -1,6 +1,6 @@
 # Item Exists
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/ItemExists
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/itemexists
 
 > Application Version: 5.8
 

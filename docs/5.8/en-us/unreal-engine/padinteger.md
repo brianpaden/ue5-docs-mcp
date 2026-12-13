@@ -1,6 +1,6 @@
 # Pad Integer
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/PadInteger
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/padinteger
 
 > Application Version: 5.8
 

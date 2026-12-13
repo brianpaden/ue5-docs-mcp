@@ -1,6 +1,6 @@
 # Sqrt
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Sqrt
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/sqrt
 
 > Application Version: 5.8
 

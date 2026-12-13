@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Containers that can be used to group related nodes and provide descriptions about their functionality.
+
 **Comments** can be added directly to single Blueprint nodes, or they can be added as comment boxes to group related nodes and provide descriptions about their functionality. These can be used solely for organizational purposes to make the **Graphs** more readable, but they can also be used for informational purposes as they allow for textual descriptions to be added just like adding comments to code.
 
 ## Node Comments
@@ -35,18 +37,18 @@ Creating a comment box is easy:
 2. **Right-click** and choose **Create Comment from Selection** (or **Add Comment...** if no nodes are selected). A new comment box will appear.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c52cafc6-3f98-4fc8-87cf-e80ed2657284/create_comment_from_selection.png)
-
-
-   You can also press **C** to create a comment.
+   > [!TIP]
+   >
+   > You can also press **C** to create a comment.
 3. Enter your comment into the header of the comment box that appears.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7621530a-3db6-4ff0-a470-016301d97f1f/type_box_comment.png)
 4. The comment box can be resized by dragging the lower right corner. Note that if trying to move the comment box, any nodes that are within the boundaries of the box will move along with it. This serves as a very useful way to rearrange coordinated groups of nodes. This behavior can be changed per-comment in the **Details** tab for the comment box.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a029bb52-4cf1-4113-b4aa-41dc7da10f15/finished_comment_box.png)
-
-
-   The text of comment boxes will scale as the graph is zoomed, so these can be very helpful for at-a-glance overviews of a zoomed-out graph's functionality.
+   > [!NOTE]
+   >
+   > The text of comment boxes will scale as the graph is zoomed, so these can be very helpful for at-a-glance overviews of a zoomed-out graph's functionality.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/47925e2a-f492-40e6-bf81-afecb22f407c/zoomed_many_boxes.png)
 

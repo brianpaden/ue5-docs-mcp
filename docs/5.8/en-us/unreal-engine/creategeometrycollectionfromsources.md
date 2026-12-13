@@ -1,6 +1,6 @@
 # CreateGeometryCollectionFromSources
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/CreateGeometryCollectionFromSources
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/creategeometrycollectionfromsources
 
 > Application Version: 5.8
 

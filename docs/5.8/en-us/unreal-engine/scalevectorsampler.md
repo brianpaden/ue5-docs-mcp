@@ -1,8 +1,10 @@
 # Scale Vector Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/ScaleVectorSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/scalevectorsampler
 
 > Application Version: 5.8
+
+Scale Vector Sampler (v1) Output a scale vector sampler
 
 ### Description
 

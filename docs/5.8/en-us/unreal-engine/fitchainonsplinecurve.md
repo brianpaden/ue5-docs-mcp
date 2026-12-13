@@ -1,6 +1,6 @@
 # Fit Chain on Spline Curve
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/FitChainonSplineCurve
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/fitchainonsplinecurve
 
 > Application Version: 5.8
 

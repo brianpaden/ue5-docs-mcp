@@ -4,30 +4,16 @@
 
 > Application Version: 5.8
 
+Determine how much control this game instance has over an actor.
+
 In networked gameplay, an actor's **role** and **remote role** determine which machine has the authority to change the actor's state and perform remote procedure calls. These properties help you answer the following questions about an actor in your multiplayer game:
 
 - Is this actor replicated or not?
 - Who has authority over this actor?
 - What is the replication role for this actor?
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Actor role and remote role are not the same as ownership! For more information, see <a data-document-id=\"3230438\" href=\"https://dev.epicgames.com/documentation/unreal-engine/actor-owner-and-owning-connection-in-unreal-engine?application_version=5.5\">Actors and their Owning Connections</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Actor role and remote role are not the same as ownership! For more information, see [Actors and their Owning Connections](actor-owner-and-owning-connection-in-unreal-engine.md).
 
 ## View an Actor's Role and Remote Role
 
@@ -43,40 +29,26 @@ An actor's role and remote role can also be obtained in C++ or Blueprints.
 
 To determine how much control the local machine has over this actor, call [AActor::GetLocalRole](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/AActor/GetLocalRole?application_version=5.5):
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "AMyActor* MyActor;\n...\n// Once you have a valid Actor pointer...\nconst ENetRole LocalRole = MyActor-&gt;GetLocalRole();\n// LocalRole contains the Actor&#39;s Role\n...",
-  "lines_of_code": 6,
-  "id": 150670,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTA2NzAsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNzowMCswMDowMCJ9--03063f9b2454aee43a5fbe6650b2093e1688548dba2982a8bb05670baeb723df",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+AMyActor* MyActor;
+...
+// Once you have a valid Actor pointer...
+const ENetRole LocalRole = MyActor->GetLocalRole();
+// LocalRole contains the Actor's Role
+...
 ```
 
 ### Get Actor's Remote Role
 
 To determine how much control a remote machine has over this actor, call [AActor::GetRemoteRole](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/AActor/GetRemoteRole?application_version=5.5):
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "AMyActor* MyActor;\n...\n// Once you have a valid Actor pointer...\nconst ENetRole RemoteRole = MyActor-&gt;GetRemoteRole();\n// RemoteRole contains the Actor&#39;s RemoteRole\n...",
-  "lines_of_code": 6,
-  "id": 150671,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTA2NzEsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNzowMCswMDowMCJ9--f1e8d5af89c63f9f5cf9c88725106077cf8fa6a554b99736ce79153d555a8284",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+AMyActor* MyActor;
+...
+// Once you have a valid Actor pointer...
+const ENetRole RemoteRole = MyActor->GetRemoteRole();
+// RemoteRole contains the Actor's RemoteRole
+...
 ```
 
 ## Actor Role States
@@ -100,14 +72,14 @@ The following table provides a matrix of local role and remote role, whether a s
 | --- | --- | --- | --- |
 | `ROLE_Authority` | `ROLE_AutonomousProxy` | Server | This actor pawn is controlled by one of the connected clients. |
 | `ROLE_AutonomousProxy` | `ROLE_Authority` | Client | This actor pawn is controlled by this connected client. |
-| `ROLE_SimulatedProxy` | `ROLE_Authority` | Client | This actor pawn is controlled by one of the other connected clients. |
+| `ROLE_SimulatedProxy` | `ROLE_Authority` | Client | This actor pawn is controlled by one of the other connected clients. > [!NOTE] > Replicated actors that are not controlled by any client can also have this role combination. |
 | `ROLE_Authority` | `ROLE_None` | Client | This is a non-replicated actor. |
 
 ## Actor Replication Simulation
 
 Servers do not replicate all actors every update because that would take too much bandwidth and CPU resources. Instead, the server replicates actors at the frequency specified on the [AActor::NetUpdateFrequency](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/AActor?application_version=5.5) property. This means that some time passes on the client between actor updates. This could result in actors with a character movement component looking choppy and sporadic. To compensate for this, the client simulates character movement between updates.
 
-For more information about replication simulation and character movement, see [Networked Movement in the Character Movement Component](https://dev.epicgames.com/documentation/unreal-engine/understanding-networked-movement-in-the-character-movement-component-for-unreal-engine?application_version=5.5) documentation.
+For more information about replication simulation and character movement, see [Networked Movement in the Character Movement Component](understanding-networked-movement-in-the-character-movement-component-for-unreal-engine.md) documentation.
 
 ## Role and Remote Role Reference
 
@@ -124,7 +96,7 @@ For more information about replication simulation and character movement, see [N
 | [PostNetReceiveRole](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/AActor/PostNetReceiveRole?application_version=5.5) | Called immediately after a new role is received from the remote machine. |
 | [SetRemoteRoleForBackwardsCompat](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/AActor/SetRemoteRoleForBackwardsCompat?application_version=5.5) | Used in the constructor of classes that must set the remote role for backwards compatibility purposes. |
 | [SetRole](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/AActor/SetRole?application_version=5.5) | Set the value of role without causing other side effects to this instance. |
-| [SwapRoles](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/AActor/SwapRoles?application_version=5.5) | Swap the role and remote role for this actor. |
+| [SwapRoles](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/AActor/SwapRoles?application_version=5.5) | Swap the role and remote role for this actor. > [!WARNING] > Use caution and only call this function if you understand the side effects. |
 
 ### Properties
 

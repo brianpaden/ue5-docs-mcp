@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use the Remote Iteration tools to test your game on a remote PC or Xbox console.
+
 Remote Windows Deployment supports building, cooking, deploying, and launching game builds on a separate Windows PC (including Windows on ARM64 hardware) directly from the Unreal Editor or from the command line using `RunUAT`. The feature is backed by Microsoft's **[Xbox PC Remote Tools](https://learn.microsoft.com/en-us/gaming/gdk/docs/gdk-dev/pc-dev/overviews/remote-gamedev-tools?view=gdk-2604)** which is currently still in preview.
 
 ## Prerequisites
@@ -24,20 +26,10 @@ Once devices are paired, register them in Unreal Engine by adding their machine 
 
 File: `%LOCALAPPDATA%\Unreal Engine\Engine\Config\UserEngine.ini`
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "config",
-  "title": "",
-  "code_preview": "[RemoteWin]\n+DeviceNames=MyARM64Laptop\n+DeviceNames=MyOtherTestPC\n",
-  "lines_of_code": 3,
-  "id": 186067,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODYwNjcsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo1Mjo0NCswMDowMCJ9--38e591ea0b00f3caedc9623edf7c66e7c26da7fab5f7408c32ad50bfbdc2a0e0",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```ini
+[RemoteWin]
++DeviceNames=MyARM64Laptop
++DeviceNames=MyOtherTestPC
 ```
 
 Add one `+DeviceNames=` entry per remote device. After saving the file, registered devices appear in **Project Launcher** and the editor's **Launch On** menu (the device icon in the main toolbar).
@@ -54,38 +46,25 @@ To deploy and run on a remote device from the command line, add `-deploy -run -d
 
 ### Example: Deploy an x64 build to a remote x64 PC
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "config",
-  "title": "",
-  "code_preview": "Engine\\Build\\BatchFiles\\RunUAT.bat BuildCookRun\n  -project=MyGame\\MyGame.uproject\n  -platform=Win64\n  -build -cook -stage -pak\n  -deploy -run\n  -device=MyOtherTestPC\n",
-  "lines_of_code": 6,
-  "id": 186068,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODYwNjgsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo1Mjo0NCswMDowMCJ9--1a1c6fa17d74cf429aff56c2b48db3f7b128ad143eae73448bcfb688cf0ad4c5",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```ini
+Engine\Build\BatchFiles\RunUAT.bat BuildCookRun
+  -project=MyGame\MyGame.uproject
+  -platform=Win64
+  -build -cook -stage -pak
+  -deploy -run
+  -device=MyOtherTestPC
 ```
 
 ### Example: Deploy an arm64+x64 build to a remote ARM64 PC
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "config",
-  "title": "",
-  "code_preview": "Engine\\Build\\BatchFiles\\RunUAT.bat BuildCookRun\n  -project=MyGame\\MyGame.uproject\n  -platform=Win64\n  -clientarchitecture=arm64+x64\n  -build -cook -stage -pak\n  -deploy -run\n  -device=MyARM64Laptop",
-  "lines_of_code": 7,
-  "id": 186069,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODYwNjksInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo1Mjo0NCswMDowMCJ9--61c8f9c47b677fcf8d6b15f84b85a8cefbcd851e7239526362f12782449131b7",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```ini
+Engine\Build\BatchFiles\RunUAT.bat BuildCookRun
+  -project=MyGame\MyGame.uproject
+  -platform=Win64
+  -clientarchitecture=arm64+x64
+  -build -cook -stage -pak
+  -deploy -run
+  -device=MyARM64Laptop
 ```
 
 ## Visual Studio Remote Debugging
@@ -98,59 +77,28 @@ You can specify the default remote device to deploy & attach to for each process
 
 For example: `%APPDATA%\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml:`
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "config",
-  "title": "",
-  "code_preview": "&lt;Configuration&gt;\n   &lt;WindowsPlatform&gt;\n     &lt;RemoteDebugMachineArm64&gt;MyARM64Laptop&lt;/RemoteDebugMachineArm64&gt;\n     &lt;RemoteDebugMachineX64&gt;MyOtherTestPC&lt;/RemoteDebugMachineX64&gt;\n  &lt;/WindowsPlatform&gt;\n&lt;/Configuration&gt;",
-  "lines_of_code": 6,
-  "id": 186070,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODYwNzAsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo1Mjo0NCswMDowMCJ9--7822e650e8c4fe5c0d0339f10d43313328d2da9cc9510e7b3d2c56a3e4de0636",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```ini
+<Configuration>
+   <WindowsPlatform>
+     <RemoteDebugMachineArm64>MyARM64Laptop</RemoteDebugMachineArm64>
+     <RemoteDebugMachineX64>MyOtherTestPC</RemoteDebugMachineX64>
+  </WindowsPlatform>
+</Configuration>
 ```
 
 Once configured, you can then choose the Remote Windows Debugger in Visual Studio and press F5 to deploy and launch on the remote device.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This only deploys the updated executable and dependencies. It will not deploy the game content. The staged build must first be deployed via the editor or <code class=\"inline-code\">RunUAT</code>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This only deploys the updated executable and dependencies. It will not deploy the game content. The staged build must first be deployed via the editor or `RunUAT`.
 
 By default, the remote debugger is configured with no authentication. If you prefer to have authentication, add the following to BuildConfiguration.xml - it may depend on your IT policies whether this works:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "config",
-  "title": "",
-  "code_preview": "&lt;Configuration&gt;\n   &lt;WindowsPlatform&gt;\n     &lt;bRemoteDebuggerAuthentication&gt;true&lt;/bRemoteDebuggerAuthentication&gt;\n  &lt;/WindowsPlatform&gt;\n&lt;/Configuration&gt;",
-  "lines_of_code": 5,
-  "id": 186071,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODYwNzEsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo1Mjo0NCswMDowMCJ9--18e3ffd87ffcac13f4444aa9b95a42dea807bc42a31ca52bbc3427e2cbbe93c4",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```ini
+<Configuration>
+   <WindowsPlatform>
+     <bRemoteDebuggerAuthentication>true</bRemoteDebuggerAuthentication>
+  </WindowsPlatform>
+</Configuration>
 ```
 
 ## Known Limitations

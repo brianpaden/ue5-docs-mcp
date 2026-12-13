@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-[Unreal Insights](https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.8) is a profiling tool that can record and review performance data for your **Unreal Engine (UE)** applications, including builds deployed on target devices. To record trace sessions, you need to run applications with Unreal Insights command line arguments. To provide these arguments on an Android device, you will need to follow some extra steps, detailed in this guide.
+Step-by-step guide for attaching the Unreal Insights profiler to an Android application running on a test device.
+
+[Unreal Insights](unreal-insights-in-unreal-engine.md) is a profiling tool that can record and review performance data for your **Unreal Engine (UE)** applications, including builds deployed on target devices. To record trace sessions, you need to run applications with Unreal Insights command line arguments. To provide these arguments on an Android device, you will need to follow some extra steps, detailed in this guide.
 
 In this quickstart guide, you will:
 
@@ -26,7 +28,7 @@ To follow this guide, you will need:
 
 * A version of the Android SDK compatible with your version of Unreal Engine. See the [Android SDK setup guide](https://dev.epicgames.com/documentation/404).
 * Android support enabled for your project. See the [Android Quickstart](https://dev.epicgames.com/documentation/404) guide.
-* An Android device set up for USB or WiFi debugging with your computer. [See Setting Up Your Android Device for Development](https://dev.epicgames.com/documentation/unreal-engine/setting-up-your-android-device-for-developing-applications-in-unreal-engine?application_version=5.8).
+* An Android device set up for USB or WiFi debugging with your computer. [See Setting Up Your Android Device for Development](setting-up-your-android-device-for-developing-applications-in-unreal-engine.md).
 
 ## Compile Unreal Insights
 
@@ -46,19 +48,21 @@ In a later step, you will need to push a command line file to your Android devic
 2. Enable the `Use AndroidFileServer` setting in **Project Settings** > **Plugins** > **AndroidFileServer**. This will make it possible to connect to the **UnrealAndroidFileTool (UAFT)** and manage files in a later section.
 3. Configure your other settings as needed for your organization's security and network needs.
 
-For more information about configuring AFS and UAFT, see [their documentation](https://dev.epicgames.com/documentation/unreal-engine/android-file-server-for-unreal-engine?application_version=5.8).
+For more information about configuring AFS and UAFT, see [their documentation](android-file-server-for-unreal-engine.md).
 
-This walkthrough uses a device's serial number to connect with UAFT, but you can also use the **Security Token** in the **Plugins** > **AndroidFileServer** settings.
+> [!TIP]
+>
+> This walkthrough uses a device's serial number to connect with UAFT, but you can also use the **Security Token** in the **Plugins** > **AndroidFileServer** settings.
 
 ## Package your UE Android Project
 
 Package your UE project and push it to your Android device. See [Packaging Android Projects](https://dev.epicgames.com/documentation/unreal-engine/packaging-android-projects-in-unreal-engine?application_version=5.8) for detailed instructions. If you have already set up your test device, you can use the **Quick Launch** option at the top of the **Platforms** dropdown in Unreal Editor to build your project and push it directly to your device.
 
-For more information about packaging your project, see the [Build Operations](https://dev.epicgames.com/documentation/unreal-engine/cooking-content-in-unreal-engine?application_version=5.8) guide.
+For more information about packaging your project, see the [Build Operations](cooking-content-in-unreal-engine.md) guide.
 
 ## Connect to Your Android Device in the Device Manager
 
-To view a live trace on your device, you need to set it up for USB or wifi debugging and make sure it's available in your **Device Manager**. See [Setting Up Your Android Device for Development](https://dev.epicgames.com/documentation/unreal-engine/setting-up-your-android-device-for-developing-applications-in-unreal-engine?application_version=5.8) for more information about setting up your Android device to connect with UE, and see the [Device Manager](https://dev.epicgames.com/documentation/unreal-engine/connecting-to-and-managing-devices-in-unreal-engine?application_version=5.8) page for more info about using the Device Manager.
+To view a live trace on your device, you need to set it up for USB or wifi debugging and make sure it's available in your **Device Manager**. See [Setting Up Your Android Device for Development](setting-up-your-android-device-for-developing-applications-in-unreal-engine.md) for more information about setting up your Android device to connect with UE, and see the [Device Manager](connecting-to-and-managing-devices-in-unreal-engine.md) page for more info about using the Device Manager.
 
 ## Add UECommandline.txt to Your Android Device With Trace Enabled
 
@@ -104,7 +108,7 @@ Your application must run with a set of command line arguments to enable trace s
         quit
    ```
 
-If you browse your device using your file system, you will see a `UECommandline.txt` file on your device in the `UEGame/[ProjectName]` directory. When you launch your application, it will now record trace data for Unreal Insights. You can configure what trace channels and features are active with more command lines, see [Unreal Insights](https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.8) for more information.
+If you browse your device using your file system, you will see a `UECommandline.txt` file on your device in the `UEGame/[ProjectName]` directory. When you launch your application, it will now record trace data for Unreal Insights. You can configure what trace channels and features are active with more command lines, see [Unreal Insights](unreal-insights-in-unreal-engine.md) for more information.
 
 ## Launch Timing Insights With a Live Trace Session
 
@@ -139,13 +143,15 @@ Unreal Insights trace sessions are recorded so that you can pass them between de
 
    The trace file that you designate with the first file path will appear in the directory you specify on your local machine with the second file path.
 
-   If you aren't sure what the name or filepath for your trace file is, use the `ls` command and the `-R` argument to get a list of the files in your project's directory. The `^project` shortcut will give you a quick way to access it from the top level.
-
-   Command Line
-
-   ```
-        ls -R ^unreal
-   ```
+   > [!TIP]
+   >
+   > If you aren't sure what the name or filepath for your trace file is, use the `ls` command and the `-R` argument to get a list of the files in your project's directory. The `^project` shortcut will give you a quick way to access it from the top level.
+   >
+   > Command Line
+   >
+   > ```
+   >      ls -R ^unreal
+   > ```
 3. Close UAFT by running the `quit` or `exit` command.
 
    Command Line
@@ -157,6 +163,6 @@ Unreal Insights trace sessions are recorded so that you can pass them between de
 
 ## Further Reading
 
-For more information about how to use Unreal Insights’ suite of profiling tools, see the [Unreal Insights documentation](https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.8).
+For more information about how to use Unreal Insights’ suite of profiling tools, see the [Unreal Insights documentation](unreal-insights-in-unreal-engine.md).
 
-For more information about Android File Server and UAFT, see the [Android File Server documentation](https://dev.epicgames.com/documentation/unreal-engine/android-file-server-for-unreal-engine?application_version=5.8).
+For more information about Android File Server and UAFT, see the [Android File Server documentation](android-file-server-for-unreal-engine.md).

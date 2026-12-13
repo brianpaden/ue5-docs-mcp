@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of the Chaos Modular Vehicle system in Unreal Engine.
+
 ## Introduction
 
 ![Modular Vehicles](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/201b8b42-6fe3-4293-be04-9e8ef45b0a12/lego-vehicles.gif)
@@ -12,13 +14,13 @@ The **Chaos Modular Vehicle System** is a vehicle simulation plugin that support
 
 An assembled vehicle can be broken up by manually detaching components with code, or by using the physics simulation to break off certain pieces during physics collisions.
 
-This system was designed from the ground up to support the [resimulation network physics model](https://dev.epicgames.com/documentation/unreal-engine/networked-physics-overview?application_version=5.8) and to be more flexible than the vehicle system, but with certain limitations. For this reason, both systems exist in tandem and can be used in the same project.
+This system was designed from the ground up to support the [resimulation network physics model](networked-physics-overview.md) and to be more flexible than the vehicle system, but with certain limitations. For this reason, both systems exist in tandem and can be used in the same project.
 
 ## Vehicle System vs. Modular Vehicle System
 
 ### Vehicle Composition
 
-Vehicles created with the vehicle system are based on a skeletal mesh, and as a result have a fixed topology once the asset is created. These vehicles set up their collision with the [Physics Asset Editor](https://dev.epicgames.com/documentation/unreal-engine/physics-asset-editor-in-unreal-engine?application_version=5.8) and can be animated using skeletal mesh animation.
+Vehicles created with the vehicle system are based on a skeletal mesh, and as a result have a fixed topology once the asset is created. These vehicles set up their collision with the [Physics Asset Editor](physics-asset-editor-in-unreal-engine.md) and can be animated using skeletal mesh animation.
 
 In contrast, vehicles created with the Modular Vehicle system are built by creating a hierarchy of Geometry Collection components connected under a Cluster Union vehicle component. In addition, each Geometry Collection component can have its own simulation component to drive its behavior at runtime.
 

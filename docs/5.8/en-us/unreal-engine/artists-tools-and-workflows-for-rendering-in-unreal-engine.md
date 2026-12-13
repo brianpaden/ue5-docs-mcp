@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A collection of tools and workflows artists can use to create content, such as texture-animated objects, in-editor texture creation tools, compositing materials, and more.
+
 Unreal Engine contains some in-editor tools and provides some for DCC applications to aid in content creation. Generally, these tools have been developed with specific intention and by technical artists with specific purposes in mind.
 
 The tools and workflows listed in this page will help with creating content or achieving some goal for your own projects.
@@ -12,10 +14,10 @@ The tools and workflows listed in this page will help with creating content or a
 
 The tools in this section are useful for those creating content from within the Unreal Editor and for those using specified DCC Applications.
 
-- [Related Document](en-us/unreal-engine/impostor-baker-plugin-in-unreal-engine.md)
+- [Impostor Baker Plugin](impostor-baker-plugin-in-unreal-engine.md) — A tool to bake out simplified representations of complex geometry for use in far-distance rendering as level of detail meshes.
 
-- [Related Document](en-us/unreal-engine/pivot-painter-tool-in-unreal-engine.md)
+- [Pivot Painter Tool](pivot-painter-tool-in-unreal-engine.md) — A landing page for the Pivot Painter Tool
 
-- [Related Document](en-us/unreal-engine/pivot-painter-tool-2.0-in-unreal-engine.md)
+- [Pivot Painter Tool 2.0](https://dev.epicgames.com/documentation/unreal-engine/pivot-painter-tool-2-0-in-unreal-engine?application_version=5.8) — Guide to the Pivot Painter 2.0 MAXScript, which stores model pivot and rotation data within vertices for interactive animation.
 
-- Related Document
+- [Doodle](https://dev.epicgames.com/documentation/unreal-engine/doodle-in-unreal-engine?application_version=5.9) — Draw 2D notes over editor viewports and save or share them with Doodle.

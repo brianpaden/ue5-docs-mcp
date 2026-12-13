@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use the Trace Control tab to start and control traces for running sessions of a project.
+
 The **Trace Control** tab provides the means for users to start and control tracing for running sessions of an Unreal Engine (UE) project. Users can also set up their own trace channel filters for easy control over what trace data is captured for a session.
 
 ## How to Find the Trace Control Tab
@@ -18,7 +20,9 @@ To open the tab, launch **Insights**, click the **Session Frontend** tab, and th
 
 To select an Unreal Editor session, click one of the running sessions in the left-hand column of the **Session Frontend** tab. Expand the group headings as necessary.
 
-It may take a few seconds for the Trace Control tab to update after selecting a session.
+> [!NOTE]
+>
+> It may take a few seconds for the Trace Control tab to update after selecting a session.
 
 Sessions appear for:
 
@@ -47,14 +51,14 @@ The following table provides a full breakdown of all the available options.
 
 | **Element** | **Name** | **Description** |
 | --- | --- | --- |
-| **1** | **Trace target** | Configures where trace data for the session is written. Choose between:   * **Server**: To write trace data to a file in the trace server's managed store directory. * **File**: To write trace data directly to a file.   This setting cannot be changed while tracing is already running (see element 2). |
+| **1** | **Trace target** | Configures where trace data for the session is written. Choose between:   * **Server**: To write trace data to a file in the trace server's managed store directory. * **File**: To write trace data directly to a file.   [!NOTE]  This setting cannot be changed while tracing is already running (see element 2). |
 | **2** | **Start / Stop trace** | Starts and stops gathering trace data for the selected channels.  As soon as you start tracing, an entry appears in the Trace Store tab labeled with the **LIVE** status. You can then open that session for analysis in Insights. |
 | **3** | **Save a snapshot** | Takes a trace snapshot for the session. This appears in the Trace Store tab where it can then be opened for analysis. |
 | **4** | **Pause / Resume trace channels** | Disables all the selected trace channels. Clicking this button again will resume, re-enabling all of the previously selected channels. |
 | **5** | **Trace a bookmark** | If tracing is running, emit a `TRACE_BOOKMARK` event in the trace data. The event will be named based on the timestamp of when it was created. |
 | **6** | **Take a screenshot** | If tracing is running, take a picture of the running session and include it in the trace data. The screenshot is named based on the timestamp of when it was created. |
 | **7** | **Enable / Disable stat named events** | Enables or disables tracing of stat named events. These events provide additional profiling metrics at the cost of additional overhead. |
-| **8** | **Filter presets** | Enables or disables groups of channels. To learn more, see the [How to Set Up Preset Channel Filters](https://dev.epicgames.com/documentation/unreal-engine/using-the-trace-control-tab-in-unreal-insights-for-unreal-engine?application_version=5.8#howtosetuppresetchannelfilters) section of the page. |
+| **8** | **Filter presets** | Enables or disables groups of channels. To learn more, see the [How to Set Up Preset Channel Filters](using-the-trace-control-tab-in-unreal-insights-for-unreal-engine.md#howtosetuppresetchannelfilters) section of the page. |
 | **9** | **Search channels** | Searches the trace channels shown in (element 11). |
 | **10** | **Toggle filter presets** | All selected filter presets will appear here and can be individually toggled on and off to enable/disable groups of channels. |
 | **11** | **Trace channels** | Enables or disables the individual trace channels you would like to capture data for.  Any grayed out channels are only supported for sessions launched with tracing enabled, and they cannot be enabled in this view. The most notable of these channels is memory tracing. |
@@ -68,12 +72,12 @@ Preset channel filters are a convenient way of enabling and disabling groups of 
 
 | **Element** | **Name** | **Description** |
 | --- | --- | --- |
-| **1** | **Reset presets** | Clears the currently selected preset filters (see element 10 in the [configure tracing](https://dev.epicgames.com/documentation/unreal-engine/using-the-trace-control-tab-in-unreal-insights-for-unreal-engine?application_version=5.8#howtoconfigureandcontroltracing) section). |
+| **1** | **Reset presets** | Clears the currently selected preset filters (see element 10 in the [configure tracing](using-the-trace-control-tab-in-unreal-insights-for-unreal-engine.md#howtoconfigureandcontroltracing) section). |
 | **2** | **Save as user preset** | Saves the currently selected channels as a new preset filter. |
 | **3** | **Engine presets** | Selects filter presets based on common areas a user may want to profile.  These Engine presets are defined in:   * `BaseEngine.ini` under the `[Trace.ChannelPresets]` section (Engine\Config\_\BaseEngine.ini). * Within code using the `FTraceAuxiliary::FChannelPreset` struct. |
 | **4** | **User presets** | Selects user defined filter presets.  These are saved to the local `Engine.ini` file for Insights (Engine\Programs\UnrealInsights\Saved\Config\WindowsEditor\Engine.ini). |
 | **5** | **Rename user preset** | Renames this user filter. |
-| **6** | **Make shared preset** | Shares the filter preset with others.  Shared user presets are saved to the default Engine.ini file for Insights (Engine\Programs\UnrealInsights\Config\DefaultEngine.ini).  The config file must be writable or checked out. |
+| **6** | **Make shared preset** | Shares the filter preset with others.  Shared user presets are saved to the default Engine.ini file for Insights (Engine\Programs\UnrealInsights\Config\DefaultEngine.ini).  [!NOTE]  The config file must be writable or checked out. |
 | **7** | **Save preset** | Saves the currently selected channels under this user filter. If the preset is shared make sure the `Engine.ini` file is writable or checked out first. |
 | **8** | **Delete preset** | Removes the user filter from the filter presets menu. |
 

@@ -1,6 +1,6 @@
 # Set Physics Joint Properties
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetPhysicsJointProperties
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setphysicsjointproperties
 
 > Application Version: 5.8
 

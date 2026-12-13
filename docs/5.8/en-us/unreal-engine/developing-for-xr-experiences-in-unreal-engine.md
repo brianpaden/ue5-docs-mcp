@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Develop for augmented reality, virtual reality, and mixed reality devices in Unreal Engine.
+
 XR refers to the collection of the following experiences:
 
 - **Augmented reality:** Where sensory information overlays the user's view of the real world through a handheld or wearable device.
@@ -18,60 +20,60 @@ Unreal Engine supports both developing for XR platforms and using XR devices in 
 
 This section describes how OpenXR works in Unreal Engine.
 
-- [Related Document](en-us/unreal-engine/developing-for-headmounted-experiences-with-openxr-in-unreal-engine.md)
+- [Developing for Head-Mounted Experiences with OpenXR](developing-for-headmounted-experiences-with-openxr-in-unreal-engine.md) — Develop on head-mounted AR and VR devices with OpenXR in Unreal Engine.
 
 ## Developing for Handheld Augmented Reality Experiences
 
 Handheld AR experiences are fundamentally different from head-mounted XR experiences. This section explains how to get started with handheld AR and how to use the unique features included on these platforms.
 
-- [Related Document](en-us/unreal-engine/developing-for-handheld-augmented-reality-experiences-in-unreal-engine.md)
+- [Developing for Handheld Augmented Reality Experiences](developing-for-handheld-augmented-reality-experiences-in-unreal-engine.md) — Develop on handheld AR devices in Unreal Engine
 
 ## Getting Started with XR
 
 This section explains the basics of creating XR applications in Unreal Engine.
 
-- [Related Document](en-us/unreal-engine/getting-started-with-xr-development-in-unreal-engine.md)
+- [Getting Started with XR Development](getting-started-with-xr-development-in-unreal-engine.md) — Set up your project and apply best practices for AR and VR devices with Unreal Engine.
 
 ## Making Interactive XR Experiences
 
 There are many different kinds of input for XR, such as hand tracking, motion controllers, and eye tracking. This section describes how to add input to your XR applications in Unreal Engine.
 
-- [Related Document](en-us/unreal-engine/making-interactive-xr-experiences-in-unreal-engine.md)
+- [Making Interactive XR Experiences](making-interactive-xr-experiences-in-unreal-engine.md) — Add user input to your AR and VR projects in Unreal Engine
 
 ## Creating UI for XR Experiences
 
 For XR experiences, the user interface (UI) must be 3D so you can interact with it in the virtual environment. This section guides you through how to create UI for XR applications in Unreal Engine.
 
-- [Related Document](en-us/unreal-engine/design-user-interfaces-for-xr-experiences-in-unreal-engine.md)
+- [Creating UI for XR Experiences](design-user-interfaces-for-xr-experiences-in-unreal-engine.md) — Design user interfaces for XR experiences in Unreal Engine
 
 ## Shared Experiences in XR
 
 This section describes how to create content that can be shared across multiple XR devices.
 
-- [Related Document](en-us/unreal-engine/sharing-xr-experiences-in-unreal-engine.md)
+- [Sharing XR Experiences](sharing-xr-experiences-in-unreal-engine.md) — Create an immersive experience for multiple users in Unreal Engine
 
 ## Supported XR Devices in Unreal Engine
 
 This page provides information on the XR devices supported in Unreal Engine and how to set them up.
 
-- [Related Document](en-us/unreal-engine/supported-xr-devices-in-unreal-engine.md)
+- [Supported XR Devices](supported-xr-devices-in-unreal-engine.md) — Set up your augmented reality and virtual reality devices for development with Unreal Engine
 
 ## Performance and Profiling with XR
 
 This section guides you through how to profile your XR applications and what to consider when you need to improve performance.
 
-- [Related Document](en-us/unreal-engine/xr-performance-and-profiling-in-unreal-engine.md)
+- [XR Performance and Profiling](xr-performance-and-profiling-in-unreal-engine.md) — Tools and strategies for profiling your XR projects in Unreal Engine
 
 ## Using XR for Content Creation
 
 Unreal Engine also supports using XR in your content creation pipeline, such as building environments in virtual reality and streaming tracking data from devices into the engine for animation. These pages show how to use your XR devices with Unreal Engine for more than developing on them.
 
-- [Related Document](en-us/unreal-engine/virtual-scouting-in-unreal-engine.md)
+- [Virtual Scouting](virtual-scouting-in-unreal-engine.md) — An overview of the new Virtual Scouting tools and the prerequisites for using them.
 
-- [Related Document](en-us/unreal-engine/building-virtual-worlds-in-unreal-engine.md)
+- [Related Document](building-virtual-worlds-in-unreal-engine.md)
 
-- [Related Document](en-us/unreal-engine/livelinkxr-in-unreal-engine.md)
+- [LiveLinkXR](livelinkxr-in-unreal-engine.md) — Use LiveLink with XR devices through the LiveLinkXR plugin
 
-- [Related Document](en-us/unreal-engine/live-link-vrpn-in-unreal-engine.md)
+- [Live Link VRPN](live-link-vrpn-in-unreal-engine.md) — Add tracking and input data from VR peripherals with the Live Link VRPN plugin.
 
-- [Related Document](en-us/unreal-engine/recording-face-animation-on-ios-device-in-unreal-engine.md)
+- [Recording Facial Animation from an iOS Device](recording-face-animation-on-ios-device-in-unreal-engine.md) — Use the Live Link Face app, ARKit, and Live Link to capture facial animations and apply them to characters in Unreal Engine.

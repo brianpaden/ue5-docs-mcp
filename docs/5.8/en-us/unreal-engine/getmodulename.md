@@ -1,6 +1,6 @@
 # Get Module Name
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetModuleName
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getmodulename
 
 > Application Version: 5.8
 

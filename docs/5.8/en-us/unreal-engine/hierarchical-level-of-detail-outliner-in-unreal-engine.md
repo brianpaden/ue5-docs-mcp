@@ -4,13 +4,21 @@
 
 > Application Version: 5.8
 
+A reference page for the interface elements and properties found in the Hierarchical LOD Outliner.
+
 There are several options that are available within the **Hierarchical LOD (Level of Detail) Outliner** that you can use to define how your HLOD meshes are set up. Once enabling the HLOD system, you can access the HLOD Outliner from the window menu option under **Level Editor**.
 
+![Window menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ef062967-b8a6-40bb-919e-eb71eefbdb9a/01-window-menu.png)
+
 Click image for full size.
+
+![HLOD Outliner Window option](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/967c985a-634a-41bc-b2f5-bfce4c4af16c/02-hlod-outliner-window-option.png)
 
 Click image for full size.
 
 This page breaks down the available properties within the **HLOD Outliner**, refer to each section for more information.
+
+![HLOD Outliner Breakdown](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4d6441ec-d3f3-4612-a096-a967192018e1/03-hlod-outliner-breakdown.png)
 
 Click image for full size.
 
@@ -20,24 +28,30 @@ Click image for full size.
 
 ## Property and Interface Reference
 
+![HLOD Outliner](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f89c42e3-397d-4c18-b33f-598032c0acfb/04-hlod-outliner-actions.png)
+
 Click image for full size.
 
 ## HLOD Actions
 
 Across the top of the **HLOD Outliner**, you will find the available options:
 
+![HLOD Outliner Actions](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d0d142e4-ee31-45e3-be35-0abb92e43fed/05-hlod-outliner-actions.png)
+
 Click image for full size.
 
 |  |  |
 | --- | --- |
-| **Generate Proxy Meshes** | This option becomes available after you have **Generated Clusters** that you wish to Generate Proxy Meshes from. When you generate Proxy Meshes, this will use the clustered LODs and merge these **Actors** together into a single asset. You can define how Proxy Meshes are clustered with the **Cluster Generation Settings** and ultimately how your Proxy Meshes are generated using the **Mesh Generation Settings**. This option also only affects the generated meshes, not the entire Level.  Be aware that this process can take a very long time depending on your scene complexity and settings you've chosen for your HLOD levels. |
-| **Build (Rebuild) All** | This option can be used to build both the clusters and Proxy Meshes from those clusters in one step. Typically, you will want to generate clusters and ensure that you are content with the desired results before generating the Proxy Meshes (this option will automatically build the Proxy Meshes). Once you have generated clusters, the option **Rebuild All** is available which will re-generate clusters and build Proxy Meshes from those clusters.  Unlike **Generate Proxy Meshes**, this option will dirty the Level and may take a significant amount of time depending on your scene complexity and settings. |
+| **Generate Proxy Meshes** | This option becomes available after you have **Generated Clusters** that you wish to Generate Proxy Meshes from. When you generate Proxy Meshes, this will use the clustered LODs and merge these **Actors** together into a single asset. You can define how Proxy Meshes are clustered with the **Cluster Generation Settings** and ultimately how your Proxy Meshes are generated using the **Mesh Generation Settings**. This option also only affects the generated meshes, not the entire Level.  [!NOTE]  Be aware that this process can take a very long time depending on your scene complexity and settings you've chosen for your HLOD levels. |
+| **Build (Rebuild) All** | This option can be used to build both the clusters and Proxy Meshes from those clusters in one step. Typically, you will want to generate clusters and ensure that you are content with the desired results before generating the Proxy Meshes (this option will automatically build the Proxy Meshes). Once you have generated clusters, the option **Rebuild All** is available which will re-generate clusters and build Proxy Meshes from those clusters.  [!NOTE]  Unlike **Generate Proxy Meshes**, this option will dirty the Level and may take a significant amount of time depending on your scene complexity and settings. |
 | **Save All** | This option enables you to save all external HLOD data, this includes Meshes, Materials, and Textures. |
 | **LOD View** | This option enables you to choose the LOD level to view inside the Editor or to assign a **Forced Viewing Level** inside the Editor. This is helpful for debugging any LOD issues you may have. |
 
 ## HLOD Scene Actors
 
 The **HLOD Scene Actors**panel enables you to **Generate Clusters** (but not the Proxy Meshes) for Meshes in the Level or **Delete Clusters** (which will delete all clusters in the Level). This panel also displays all the LODActors for a given LOD Level along with information about the Actor such as their original triangle count, the reduced number of triangles in an LOD mesh, the percentage of triangle reduction retained by an LOD mesh, and what Level the LOD Mesh resides in.
+
+![HLOD Outliner Scene Actor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3a67f680-b4ab-446e-bc8b-c76dd0b7950b/06-hlod-outliner-scene-actor-window.png)
 
 Click image for full size.
 
@@ -47,13 +61,15 @@ Additional actions can be accessed by right-clicking on an LOD Actor or Static M
 
 Right-click any LOD Actor listed under the **Scene Actor Name** column to bring up the menu below and available options.
 
+![HLOD Outliner LODActor Menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/21478029-d6c5-421c-841c-a274c8c4e32c/07-hlod-outliner-lod-actor-menu.png)
+
 Click image for full size.
 
 | Option | Description |
 | --- | --- |
 | **Select LOD Actor** | Selects the LOD Actor in the viewport (same effect as left-clicking the cluster). |
 | **Select Contained Actors** | Selects all the Actors contained in the LOD Cluster. |
-| **ForceView** | Toggles the LOD view of the HLOD Actor in the viewport.  This option is available for LODActors that have been built into Proxy Meshes. |
+| **ForceView** | Toggles the LOD view of the HLOD Actor in the viewport.  [!NOTE]  This option is available for LODActors that have been built into Proxy Meshes. |
 | **Rebuild Proxy Mesh** | Forces the right-clicked cluster to rebuild its Proxy Mesh. |
 | **Create Containing Hierarchical Volume** | Creates a Hierarchical Volume around the Actors contained in the Cluster that can then be modified to encompass greater or fewer Actors. |
 | **Delete Cluster** | Deletes the right-clicked Cluster. |
@@ -61,6 +77,8 @@ Click image for full size.
 ### Actor Context Menu
 
 Expanding an LODActor exposes the scene Actors included in the generated HLOD cluster. Right-click a Scene Actor for the following options:
+
+![HLOD Outliner SM Context](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f1bfa24a-985e-47ad-af61-4e8726aba161/08-hlod-outliner-smcontext.png)
 
 Click image for full size.
 
@@ -77,6 +95,8 @@ Below, broken out by major section, are the properties that can be found in a **
 
 The **Cluster Generation** settings enable you to control how HLOD clusters will be generated to include Actors from your levels by setting the desired bounds of your clusters, how full the cluster should be, and the minimum number of Actors that must be used to generate a cluster.
 
+![HLOD Outliner Cluster Settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4fa2242f-a02a-4947-a524-a0e79b6da5b2/09-hlod-outliner-cluster-settings.png)
+
 Click image for full size.
 
 | Property | Description |
@@ -90,6 +110,8 @@ Click image for full size.
 ### Mesh Generation Settings
 
 The **Mesh Generation** settings enable you to control specific properties that will be used when HLOD cluster Actors are merged, like generating lightmaps, combining Materials, transition size, and more.
+
+![HLOD Outliner Mesh Generation](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bc70163c-4103-4cbc-8aa4-33033362d16b/10-hlod-outliner-mesh-generation.png)
 
 Click image for full size.
 
@@ -105,7 +127,7 @@ Click image for full size.
 | **Pivot Point at Zero** | When the merged mesh should have a pivot located a the World Origin (coordinate 0,0,0), or if the pivot should be located at the first Actor listed when generating the HLOD cluster. |
 | **Merge Physics Data** | When enabled, the collision primitives will be merged for the combined Actors. |
 | **Merge Materials** | With this enabled the system will bake down the materials assigned to all contained meshes and combine them into a single material. This allows for reducing the draw call complexity of the merged mesh, this is only used when you merge the meshes rather than generating a proxy mesh. In case you are simplifying a mesh we will always bake the materials, and apply it to the proxy mesh. |
-| **Material Settings** | See the [Material Settings](https://dev.epicgames.com/documentation/unreal-engine/hierarchical-level-of-detail-outliner-in-unreal-engine?application_version=5.8#materialsettings) table. |
+| **Material Settings** | See the [Material Settings](hierarchical-level-of-detail-outliner-in-unreal-engine.md#materialsettings) table. |
 | **Gutter Size** | Sets the space, in pixels, between UV islands at the original texture resolution for the baked material. The space helps prevent the colors of your islands from overlapping. Otherwise, artifacts can appear on the mesh as downsampling of the texture occurs at render. The reduced texture sizes are known as mipmaps. |
 | **Bake Vertex Data to Mesh** | When enabled, vertex data (such as vertex colors) will be baked into the resulting Proxy Mesh. |
 | **Output UVs** | When enabled, any vertex colors that have been painted on the selected meshes will be incorporated into the generated HLOD Actor and Material that is created. |
@@ -114,9 +136,9 @@ Click image for full size.
 | **Use Vertex Data for Baking Material** | When enabled, vertex data will be used when baking out Materials. |
 | **Use Texture Binning** | This will calculate the varying output texture sizes according to their importance when packing the final atlas texture. |
 | **Reuse Mesh Lightmap UVs** | Whether to attempt to re-use the source mesh's lightmap UVs when baking the Material or always generate a new set. |
-| **Merge Equivalent Materials** | Whenever you either generate a merged mesh or a proxy mesh we need to determine which materials to bake down. Whenever this value is set, we will also merge any material instances. Say you have dynamic material instances that get generated for any of your placed props. They will essentially be the same material under the hood, but might had instance specific properties. This means when you merge them it will only use one instance for all of the meshes, this means that the final look of the HLOD mesh might be different than the original.  This can cause artifacts in the merged mesh if world position/actor position is used to determine output color. |
+| **Merge Equivalent Materials** | Whenever you either generate a merged mesh or a proxy mesh we need to determine which materials to bake down. Whenever this value is set, we will also merge any material instances. Say you have dynamic material instances that get generated for any of your placed props. They will essentially be the same material under the hood, but might had instance specific properties. This means when you merge them it will only use one instance for all of the meshes, this means that the final look of the HLOD mesh might be different than the original.  [!NOTE]  This can cause artifacts in the merged mesh if world position/actor position is used to determine output color. |
 | **Use Landscape Culling** | When enabled, landscape geometry can be used to cull away (or remove) any triangle sections of the mesh that are not visible. |
-| **Allow Distance Field** | Whether to allow distance field to be computed for this mesh.  Disable this to save memory if the merged mesh will only be rendered in the distance. |
+| **Allow Distance Field** | Whether to allow distance field to be computed for this mesh.  [!TIP]  Disable this to save memory if the merged mesh will only be rendered in the distance. |
 
 #### Material Settings
 
@@ -134,10 +156,10 @@ The settings here enable you to control how your Materials are packed and combin
 | **Specular Map** | Whether to generate a Specular map. |
 | **Specular Constant** | Enables to you set a specular constant value in place of a texture map. |
 | **Emissive Map** | Whether to generate an Emissive map. |
-| **Opacity Map** | If enabled, an Opacity map will be baked out for the resulting merged Actor. This nullifies the Opacity Constant property.  Must also use the **Blend Mode** of **Translucent** to show correctly in the generated instances. |
+| **Opacity Map** | If enabled, an Opacity map will be baked out for the resulting merged Actor. This nullifies the Opacity Constant property.  [!NOTE]  Must also use the **Blend Mode** of **Translucent** to show correctly in the generated instances. |
 | **Opacity Constant** | Only enabled if Opacity Map is disabled, this sets a constant value for the Opacity property of the resulting merged Actor's Material. |
-| **Opacity Mask Map** | If enabled, an Opacity Mask map will be baked out for the resulting merged Actor. This nullifies the Opacity Mask Constant property.  Must also use the **Blend Mode** of **Masked** to show correctly in the generated instances. |
+| **Opacity Mask Map** | If enabled, an Opacity Mask map will be baked out for the resulting merged Actor. This nullifies the Opacity Mask Constant property.  [!NOTE]  Must also use the **Blend Mode** of **Masked** to show correctly in the generated instances. |
 | **Opacity Mask Constant** | Only enabled if Opacity Mask Map is disabled, this sets a constant value for the Opacity Mask property of the resulting merged Actor's Material. |
 | **Ambient Occlusion Map** | Whether to generate an Ambient Occlusion map. |
 | **Ambient Occlusion Constant** | Enables you to set an ambient occlusion constant value in place of a texture map. |
-| **Blend Mode** | Enables you to define the [Blend Mode](https://dev.epicgames.com/documentation/unreal-engine/material-blend-modes-in-unreal-engine?application_version=5.8) for Proxy Materials. |
+| **Blend Mode** | Enables you to define the [Blend Mode](material-blend-modes-in-unreal-engine.md) for Proxy Materials. |

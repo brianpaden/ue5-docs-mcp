@@ -1,6 +1,6 @@
 # TriangleMeshSimulationProperties
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/TriangleMeshSimulationProperties
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/trianglemeshsimulationproperties
 
 > Application Version: 5.8
 

@@ -4,30 +4,16 @@
 
 > Application Version: 5.8
 
+An overview of Motion Design Scene State.
+
 ## What is Motion Design Scene State?
 
 **Motion Design Scene State** is a state machine plugin designed for broadcast graphics to have behavior encapsulated in states. The main goal of this plugin is to provide a way to isolate different behaviors within a graphic while also defining a relationship between these behaviors and states so that it results in an easier, more maintainable way to build logic.
 
 The plugin itself is built to be usable outside of Motion Design levels. A second plugin, **Motion Design Scene State Integration**, exists to integrate scene state into Motion Design levels, and offer Motion Design-specific tasks.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you are familiar with state machines in Animation Blueprints, a lot of the elements in Motion Design Scene State will be familiar to you. However, keep in mind that these two systems are completely different and are designed to solve different problems.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> If you are familiar with state machines in Animation Blueprints, a lot of the elements in Motion Design Scene State will be familiar to you. However, keep in mind that these two systems are completely different and are designed to solve different problems.
 
 ## Overview
 
@@ -63,7 +49,7 @@ A **state machine** is the base starting point of execution in a scene state sys
 
 Due to the underlying scene state architecture, the same state machine can be executed multiple times simultaneously, each execution managing its own instance data separately.
 
-State Machines also contain parameters. For more information, see [State Machine Parameters](https://dev.epicgames.com/documentation/unreal-engine/scene-state-for-unreal-engine?application_version=5.8#state-machine-parameters).
+State Machines also contain parameters. For more information, see [State Machine Parameters](scene-state-for-unreal-engine.md#state-machine-parameters).
 
 ### Entry
 
@@ -103,7 +89,7 @@ A transition has a **Wait for tasks to finish** option. If enabled, the state’
 
 ![State machine transition to an event](https://dev.epicgames.com/community/api/documentation/image/b79745f8-296d-451c-bf7c-da11ee71947e)
 
-If a transition is to a target state that requires first pushing or broadcasting certain events, the transition also checks that these events are present in the stream. If they are not, the transition is not considered in that evaluation pass. In the above example, the transition from State A to On Event X can only occur if Event X is present in the event stream. For more information about events, see [Event](https://dev.epicgames.com/documentation/unreal-engine/scene-state-for-unreal-engine?application_version=5.8#event).
+If a transition is to a target state that requires first pushing or broadcasting certain events, the transition also checks that these events are present in the stream. If they are not, the transition is not considered in that evaluation pass. In the above example, the transition from State A to On Event X can only occur if Event X is present in the event stream. For more information about events, see [Event](scene-state-for-unreal-engine.md#event).
 
 #### Transition Graph
 
@@ -113,7 +99,7 @@ If a transition is to a target state that requires first pushing or broadcasting
 
 In addition, transition graphs with **Can Transition** set to true explicitly get compiled to have no Blueprint overhead. Transition graphs with Can Transition set to false explicitly do not get compiled at all so the transition link does not exist at all in the compiled data.
 
-Transitions have parameters you can use with the transition graphs. For more information, see [Transition Parameters](https://dev.epicgames.com/documentation/unreal-engine/scene-state-for-unreal-engine?application_version=5.8#transition-parameters).
+Transitions have parameters you can use with the transition graphs. For more information, see [Transition Parameters](scene-state-for-unreal-engine.md#transition-parameters).
 
 ### Conduit
 
@@ -154,7 +140,7 @@ These event nodes automatically create pins matching the payload struct of the e
 
 Event handlers are composed of a unique ID, and a handle to an event schema, so that any event created with that event schema is prone to be captured by the event handler.
 
-As mentioned above, you can set states to have event handlers. When a state is activated, it signals to all its event handlers to capture their matching events. The data these captured events hold is then forwarded to tasks in the system by the property binding system. For more information about this binding mechanism, see [Property Binding System](https://dev.epicgames.com/documentation/unreal-engine/scene-state-for-unreal-engine?application_version=5.8#property-binding-system).
+As mentioned above, you can set states to have event handlers. When a state is activated, it signals to all its event handlers to capture their matching events. The data these captured events hold is then forwarded to tasks in the system by the property binding system. For more information about this binding mechanism, see [Property Binding System](scene-state-for-unreal-engine.md#property-binding-system).
 
 ![State machine event handler](https://dev.epicgames.com/community/api/documentation/image/59316443-e815-45bb-a0d9-5f47dfb366c8)
 
@@ -184,24 +170,8 @@ As mentioned in the Event Handler section, if a state has event handlers, it mea
 
 **Property references** give the binding system a way to handle a property by reference rather than by copy. This means the tasks can not only save on copy operations for large structs, but tasks can also write back to properties.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "At the moment, property references are limited to being usable in C++ tasks only, but support for Blueprint Tasks is planned.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> At the moment, property references are limited to being usable in C++ tasks only, but support for Blueprint Tasks is planned.
 
 ![State machine print Hello World!](https://dev.epicgames.com/community/api/documentation/image/4dbd6766-0c0f-4d24-b1e4-7f48d715d13d)
 
@@ -219,24 +189,8 @@ Direct binding to properties works well if the source data type is compatible an
 
 **Property functions** are a layer of logic that execute prior to applying property bindings. The functions mediate between the source data and the target data.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Currently, property functions are only implementable in C++.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Currently, property functions are only implementable in C++.
 
 For example, a property function like Integer to String gives you a way to feed a source data of type integer into a task’s string parameter. These functions can be found in the same property binding menu, and their availability/visibility depend on the target property type:
 

@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-**Data Layers** is a system within [World Partition](https://dev.epicgames.com/documentation/unreal-engine/world-partition-in-unreal-engine?application_version=5.8) you can use to organize your Actors both in the Editor and at runtime.
+An introduction to Data Layers and how they can be used in your projects.
+
+**Data Layers** is a system within [World Partition](world-partition-in-unreal-engine.md) you can use to organize your Actors both in the Editor and at runtime.
 
 ![Sample Level with Data Layers](https://dev.epicgames.com/community/api/documentation/image/ec7cedbe-a859-4d45-a680-9965fbe6cbf1)
 
@@ -20,24 +22,8 @@ At runtime, you can change the state of Runtime Data Layers from Blueprints or C
 
 Data Layers are split into two types of assets: Data Layer Assets and Data Layer Instances. Data Layer Assets contain cross-world data and are created in the **Data Layers Outliner** or in the **Content Browser**. Data Layer Instances contain world-specific data and are created in the Data Layers Outliner. A third type, External Data Layers, lets a Game Feature Plugin inject content into a World Partition Level. For more information, see External Data Layers.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Data Layers system requires you to enable <strong>World Partition</strong> in your map. A map can be converted to World Partition by using <strong>Tools &gt; Convert Level</strong> or by using the commandlet. For more information on converting existing levels to World Partition, see <a href=\"building-virtual-worlds/world-partition\">World Partition</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> The Data Layers system requires you to enable **World Partition** in your map. A map can be converted to World Partition by using **Tools > Convert Level** or by using the commandlet. For more information on converting existing levels to World Partition, see [World Partition](building-virtual-worlds/world-partition).
 
 ### Data Layer Assets
 
@@ -55,89 +41,27 @@ Data Layer Assets are set to one of two different types, **Editor** or **Runtime
 
 You can use **Editor Data Layers** to keep your assets organized within your project. You can load and unload Editor Data Layers from memory, and toggle visibility using the Data Layers Outliner. Editor Data Layers are not available in Play In Editor or in cooked builds. Use them to isolate working sets such as a cinematic or a gameplay sequence, or to separate procedural and typed content such as buildings, roads, and forests.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Outliner folders and Editor Data Layers overlap as organization tools and become hard to manage in dense worlds. Define your scene structure early and enforce it with Level templates, assign a technical owner for project-wide Data Layers, and pre-define Data Layer Assets that match your project structure, such as missions, events, progression, and work types.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Outliner folders and Editor Data Layers overlap as organization tools and become hard to manage in dense worlds. Define your scene structure early and enforce it with Level templates, assign a technical owner for project-wide Data Layers, and pre-define Data Layer Assets that match your project structure, such as missions, events, progression, and work types.
 
 ![Data Layer Asset Options](https://dev.epicgames.com/community/api/documentation/image/54c29e0f-6191-46d4-b221-76117b9e6b2c)
 
 _Setting the options for a Data Layer Asset._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Editor and Runtime Data Layer Assets show the same properties in the Content Browser, but <strong>Load Filter</strong> only takes effect on Runtime Data Layers.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Editor and Runtime Data Layer Assets show the same properties in the Content Browser, but **Load Filter** only takes effect on Runtime Data Layers.
 
 **Runtime Data Layers** are similar to Editor Data Layers, but you can also change their state at runtime using Blueprints or C++. In-game events can load, activate, or unload the Actors assigned to them, which opens up options for complex gameplay, level transitions, per-sequence content, and per-platform optimizations.
 
 For example, the [Valley of the Ancient](samples-and-tutorials/sample-games/valley-of-the-ancient) sample uses a single Runtime Data Layer to switch the entire world between the Light World and the Dark World shown below. The Matrix Awakens demo uses Runtime Data Layers to stream sequence and gameplay content, to remove content under highways during specific sequences, and to activate rooftops only in drone mode. Large live games use dozens of Runtime Data Layers for seasonal and event changes, per-shot cinematic changes, and layered test configurations.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27113954,
-  "caption_left": "The Light World",
-  "image_right_id": 27113955,
-  "caption_right": "The Dark World",
-  "image_left": {
-    "id": 27113954,
-    "file_name": "light-world.png",
-    "file_size": 3532191,
-    "content_type": "image/png",
-    "created_at": "2026-11-19T20:01:13.245+00:00",
-    "height": 970,
-    "width": 1920,
-    "storage_key": "2ce00d76-83cf-46c3-bc97-040fba060ffd",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27113955,
-    "file_name": "dark-world.png",
-    "file_size": 3318034,
-    "content_type": "image/png",
-    "created_at": "2026-11-19T20:01:13.419+00:00",
-    "height": 970,
-    "width": 1920,
-    "storage_key": "7e191df3-37b8-45e4-872a-7a15d1acab35",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "2ce00d76-83cf-46c3-bc97-040fba060ffd",
-  "image_right_storage_key": "7e191df3-37b8-45e4-872a-7a15d1acab35",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![The Light World](https://dev.epicgames.com/community/api/documentation/image/2ce00d76-83cf-46c3-bc97-040fba060ffd)
+
+_The Light World_
+
+![The Dark World](https://dev.epicgames.com/community/api/documentation/image/7e191df3-37b8-45e4-872a-7a15d1acab35)
+
+_The Dark World_
 
 ### Data Layer States
 
@@ -155,24 +79,8 @@ When an Actor belongs to several Runtime Data Layers, the **Data Layers Logic Op
 
 You can set the default for new maps in **Project Settings > World Partition** (NewMapsDataLayersLogicOperator) and override it per world in **World Settings > World Partition Setup > Advanced > Data Layers Logic Operator**.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Editor Data Layers are not affected by the operator. To customize their editor loading, set a <code class=\"inline-code\">DataLayerLoadingPolicyClass</code> under <code class=\"inline-code\">[/Script/Engine.DataLayerManager]</code> in your project's <code class=\"inline-code\">DefaultEngine.ini</code>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Editor Data Layers are not affected by the operator. To customize their editor loading, set a `DataLayerLoadingPolicyClass` under `[/Script/Engine.DataLayerManager]` in your project's `DefaultEngine.ini`.
 
 #### Hierarchy
 
@@ -214,7 +122,7 @@ To add the External Data Layer to a world:
 1. Open the partitioned map that the plugin should inject content into.
 2. Drag the External Data Layer asset into the **Data Layers Outliner**. Alternatively, you can right-click in the Outliner, select **Create New Data Layer With Asset**, and pick the External Data Layer asset.
 
-You can then assign, move, and remove Actors on the External Data Layer like any other Data Layer. A commandlet is available to convert existing Content Bundles to External Data Layers. For more information, see the [World Partition Builder Commandlet Reference](https://dev.epicgames.com/documentation/unreal-engine/world-partition-builder-commandlet-reference?application_version=5.8).
+You can then assign, move, and remove Actors on the External Data Layer like any other Data Layer. A commandlet is available to convert existing Content Bundles to External Data Layers. For more information, see the [World Partition Builder Commandlet Reference](world-partition-builder-commandlet-reference.md).
 
 ### Data Layers Outliner
 
@@ -319,20 +227,8 @@ Follow the steps below to use the commandlet:
 
 The command will look like this:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "UnrealEditor.exe CitySample -run=DataLayerToAssetCommandlet Small_CITY_LVL -DestinationFolder=/Game/DataLayerConversion",
-  "lines_of_code": 1,
-  "id": 234625,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzQ2MjUsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyMDo1MiswMDowMCJ9--37673b7a0bbb7bf25b3a0cba9dcab9d3007049ab1d15a7c27656c3eca8ea05df",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+UnrealEditor.exe CitySample -run=DataLayerToAssetCommandlet Small_CITY_LVL -DestinationFolder=/Game/DataLayerConversion
 ```
 
 All previous Data Layers are converted to Data Layer Instances and Data Layer Assets. All Actors that were referencing Data Layers previously now reference Data Layer Assets.
@@ -359,24 +255,8 @@ _Creating a Data Layer Asset._
 2. In the **Data Layers Outliner**, right-click and select **Create New Data Layer With Asset**, then pick your Data Layer Asset. This creates a Data Layer Instance labeled with the name of the asset.
 3. If the world has no WorldDataLayers Actor yet, the menu shows **Create New Data Layer** instead. This creates an empty Data Layer Instance named **Unknown**. Assign your Data Layer Asset to it by opening the **Data Layer Asset** drop-down menu in the instance's **Details** panel and selecting your Data Layer Asset.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Alternatively, dragging and dropping a Data Layer Asset into the Data Layers Outliner creates a new Data Layer Instance with the selected Data Layer Asset assigned. Doing this on an existing Data Layer Instance creates a new child Data Layer Instance with the selected Data Layer Asset assigned.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Alternatively, dragging and dropping a Data Layer Asset into the Data Layers Outliner creates a new Data Layer Instance with the selected Data Layer Asset assigned. Doing this on an existing Data Layer Instance creates a new child Data Layer Instance with the selected Data Layer Asset assigned.
 
 ### Assigning Actors to Data Layers
 
@@ -410,43 +290,11 @@ To add assets to a Data Layer Instance using the Details panel:
 2. Navigate to the **Data Layers** section of the **Details** panel and expand **Data Layer Assets**.
 3. Click the drop-down menu for the **Index** you want to change and select the Data Layers Asset you want to assign. This will assign it to the instance of that Data Layers asset.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This method only works when an instance of the selected Data Layer Asset exists in the world. If the Actor's Level has its own WorldDataLayers Actor, an instance is created there automatically.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> This method only works when an instance of the selected Data Layer Asset exists in the world. If the Actor's Level has its own WorldDataLayers Actor, an instance is created there automatically.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Using Actor Editor Context in the level editor, you can set any number of Data Layer Instances as Current. All Actors added with this context active are automatically assigned to the Data Layer Instances set as Current. To apply the current Data Layers to Actors that already exist, select them and use <strong>Data Layer &gt; Apply Actor Editor Context</strong> in the Actor context menu. Partitioned Actors such as Foliage and Landscape receive Data Layers only through the Actor Editor Context that is active when they are created. For more information on Actor Editor Context, see <a data-document-id=\"3225579\" href=\"https://dev.epicgames.com/documentation/unreal-engine/actor-editor-context-in-unreal-engine?application_version=5.8\">Actor Editor Context</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Using Actor Editor Context in the level editor, you can set any number of Data Layer Instances as Current. All Actors added with this context active are automatically assigned to the Data Layer Instances set as Current. To apply the current Data Layers to Actors that already exist, select them and use **Data Layer > Apply Actor Editor Context** in the Actor context menu. Partitioned Actors such as Foliage and Landscape receive Data Layers only through the Actor Editor Context that is active when they are created. For more information on Actor Editor Context, see [Actor Editor Context](actor-editor-context-in-unreal-engine.md).
 
 ### Performance Considerations
 
@@ -473,63 +321,32 @@ The above Blueprint works by doing the following:
 3. The second **Set Data Layer Runtime State** node changes the state of the **DL\_RuntimeTest** Data Layer Instance to **Activated**. This makes it loaded and visible.
 4. Releasing the **F** key reverses the process and sets the Data Layer back to its original states.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27113956,
-  "caption_left": "Sample Level grey box",
-  "image_right_id": 27113957,
-  "caption_right": "Sample Level with content",
-  "image_left": {
-    "id": 27113956,
-    "file_name": "data-layer-sample-greybox.png",
-    "file_size": 2281051,
-    "content_type": "image/png",
-    "created_at": "2026-11-19T20:01:13.566+00:00",
-    "height": 1129,
-    "width": 1920,
-    "storage_key": "b6dce7cd-5752-45ef-929a-9899ac3422cb",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27113957,
-    "file_name": "data-layer-sample-finished.png",
-    "file_size": 4097819,
-    "content_type": "image/png",
-    "created_at": "2026-11-19T20:01:13.742+00:00",
-    "height": 1127,
-    "width": 1920,
-    "storage_key": "782e1735-414a-4b29-b175-d3259d0bf682",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "b6dce7cd-5752-45ef-929a-9899ac3422cb",
-  "image_right_storage_key": "782e1735-414a-4b29-b175-d3259d0bf682",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Sample Level grey box](https://dev.epicgames.com/community/api/documentation/image/b6dce7cd-5752-45ef-929a-9899ac3422cb)
+
+_Sample Level grey box_
+
+![Sample Level with content](https://dev.epicgames.com/community/api/documentation/image/782e1735-414a-4b29-b175-d3259d0bf682)
+
+_Sample Level with content_
 
 ### Using Data Layers with C++
 
 Similar to the Blueprint example above, you can access your project's Data Layers using C++ through UDataLayerManager. The example code shown below creates an Actor named **ADataLayerActivator**.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "UCLASS()\n\tclass ENGINE_API ADataLayerActivator : public AActor\n\t{\n\t\tGENERATED_BODY()\n\tpublic:\n\tvirtual void BeginPlay() override\n\t{\n\t\t// In client/server only the server can activate a DataLayer\n\t\tif (HasAuthority())\n\t\t{\n",
-  "lines_of_code": 20,
-  "id": 234619,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzQ2MTksInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyMDo1MiswMDowMCJ9--3b72dd15fcb41899ba7e6e4fdba575fc4c595c8e90cbb46e945fb19758d180d1",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+UCLASS()
+	class ENGINE_API ADataLayerActivator : public AActor
+	{
+		GENERATED_BODY()
+	public:
+	virtual void BeginPlay() override
+	{
+		// In client/server only the server can activate a DataLayer
+		if (HasAuthority())
+		{
 ```
+
+<!-- truncated: 10 of 20 lines --> — see [source](world-partition-data-layers-in-unreal-engine.md)
 
 When **ADataLayerActivator** calls **BeginPlay**, it references a specific Data Layer Asset and sets its runtime state to **Activated**. Only the server changes replicated Data Layers. The Data Layer Manager functions are not restricted to authority, but a call made on a client for a replicated layer is ignored and logged at Verbose. Layers with a **Client Only** or **Server Only** Load Filter are local to that side, are not replicated, and cannot be part of a hierarchy.
 
@@ -559,7 +376,7 @@ Keeping with the World Partition system's goal of minimizing file overlap betwee
 
 Each Data Layer has a display label and a unique identifier. Unreal Engine stores this information in a list of Data Layers in the WorldDataLayer file which provides the following benefits:
 
-- Assigning Data Layers to an Actor only affects that Actor's file In a World Partition world using [One File Per Actor](https://dev.epicgames.com/documentation/unreal-engine/one-file-per-actor-in-unreal-engine?application_version=5.8).
+- Assigning Data Layers to an Actor only affects that Actor's file In a World Partition world using [One File Per Actor](one-file-per-actor-in-unreal-engine.md).
 - Renaming a Data Layer only affects its associated label. There is no need to update any Actors associated with the layer.
 - Deleting a Data Layer only affects the WorldDataLayer file. Actors previously associated with the deleted Data Layer are automatically cleaned up with no need to modify or save the Actor.
 

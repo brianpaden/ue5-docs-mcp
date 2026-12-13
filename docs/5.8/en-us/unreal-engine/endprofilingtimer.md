@@ -1,6 +1,6 @@
 # End Profiling Timer
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/EndProfilingTimer
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/endprofilingtimer
 
 > Application Version: 5.8
 

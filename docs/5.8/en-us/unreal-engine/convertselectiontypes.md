@@ -1,6 +1,6 @@
 # ConvertSelectionTypes
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/ConvertSelectionTypes
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/convertselectiontypes
 
 > Application Version: 5.8
 

@@ -4,14 +4,16 @@
 
 > Application Version: 5.8
 
-You can add [Sound Waves](https://dev.epicgames.com/documentation/unreal-engine/sound-waves?application_version=5.8) and [Sound Cues](https://dev.epicgames.com/documentation/unreal-engine/sound-cues-in-unreal-engine?application_version=5.8) using Seqeuncer's **Audio Track** to add sounds to your cinematics in Unreal Engine. Similar to other film editing software, the Audio Track provides controls for adjusting the volume, pitch, and crossfading sounds together.
+An overview of the animation blending tools for non-linear animation.
+
+You can add [Sound Waves](sound-waves.md) and [Sound Cues](sound-cues-in-unreal-engine.md) using Seqeuncer's **Audio Track** to add sounds to your cinematics in Unreal Engine. Similar to other film editing software, the Audio Track provides controls for adjusting the volume, pitch, and crossfading sounds together.
 
 This document provides an overview of the creation and usage of the audio track.
 
 #### Prerequisites
 
-* You have an understanding of [Sequencer](https://dev.epicgames.com/documentation/unreal-engine/how-to-make-movies-in-unreal-engine?application_version=5.8) and its [Interface](https://dev.epicgames.com/documentation/404).
-* You have a basic understanding of [How to Import Audio Files](https://dev.epicgames.com/documentation/unreal-engine/importing-audio-files?application_version=5.8) or your project already contains audio files.
+* You have an understanding of [Sequencer](how-to-make-movies-in-unreal-engine.md) and its [Interface](https://dev.epicgames.com/documentation/404).
+* You have a basic understanding of [How to Import Audio Files](importing-audio-files.md) or your project already contains audio files.
 
 ## Create an Audio Track
 
@@ -19,7 +21,7 @@ To create a new Audio Track, open a **Level Sequence** in the [Sequencer Editor]
 
 ![add new audio track](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ac798ac7-6af5-4087-824f-0d6ebd1c8595/addnewaudiotrack.png)
 
-After creating an Audio Track in your Level Sequence you can add an audio section to the track at the location of your [Playhead](https://dev.epicgames.com/documentation/404), by clicking the **Audio** (**+**) dropdown on the track and selecting a [Sound Waves](https://dev.epicgames.com/documentation/unreal-engine/sound-waves?application_version=5.8) and [Sound Cues](https://dev.epicgames.com/documentation/unreal-engine/sound-cues-in-unreal-engine?application_version=5.8) asset.
+After creating an Audio Track in your Level Sequence you can add an audio section to the track at the location of your [Playhead](https://dev.epicgames.com/documentation/404), by clicking the **Audio** (**+**) dropdown on the track and selecting a [Sound Waves](sound-waves.md) and [Sound Cues](sound-cues-in-unreal-engine.md) asset.
 
 ![add audio asset](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/66ae3c81-6241-4ce2-9dda-f9e5036dab20/addaudioasset.png)
 
@@ -33,21 +35,21 @@ Additional audio clip sections can be added to the same audio track for linear p
 
 ## Working With Audio Sections
 
-Similar to most [Sequencer Sections](https://dev.epicgames.com/documentation/unreal-engine/creating-animation-keyframes-in-unreal-engine?application_version=5.8#sections), **Audio Sections** can be edited by trimming, looping, and moving sections within the Sequencer Editor. Audio Sections can also be attached to other [Skeletal Meshes](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-assets-in-unreal-engine?application_version=5.8), and [Object Actors](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-actors-reference?application_version=5.8), in order to create dynamic [sound sources](https://dev.epicgames.com/documentation/unreal-engine/sound-sources-in-unreal-engine?application_version=5.8) and [spatial sounds](https://dev.epicgames.com/documentation/unreal-engine/spatialization-overview-in-unreal-engine?application_version=5.8).
+Similar to most [Sequencer Sections](creating-animation-keyframes-in-unreal-engine.md#sections), **Audio Sections** can be edited by trimming, looping, and moving sections within the Sequencer Editor. Audio Sections can also be attached to other [Skeletal Meshes](skeletal-mesh-assets-in-unreal-engine.md), and [Object Actors](unreal-engine-actors-reference.md), in order to create dynamic [sound sources](sound-sources-in-unreal-engine.md) and [spatial sounds](spatialization-overview-in-unreal-engine.md).
 
 ### Editing Audio Sections
 
-Like most sections in Sequencer, audio sections [can be edited](https://dev.epicgames.com/documentation/unreal-engine/creating-animation-keyframes-in-unreal-engine?application_version=5.8#interactionanddisplay) in the following ways:
+Like most sections in Sequencer, audio sections [can be edited](creating-animation-keyframes-in-unreal-engine.md#interactionanddisplay) in the following ways:
 
 * Dragging the left and right edges of an audio section will trim the **Start** and **End** times.
 * Dragging the end time past the duration of the clip will cause the sound to **Loop** for the trimmed duration.
 
 ![trimming audio assets](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0c90507d-3e4b-4d11-a762-d3ca2ae944a7/audiotrimming.gif)
-
-
-Audio sections that have been trimmed or edited from their default lengths may not play correctly due to the **Platform Specific** codec settings. To fix this, you must ensure that **Sound Asset Compression Type** is set either to **Bink Audio** or **PCM**. This property is found within the Sound Wave Asset.
-
-![codec settings compression audio](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8e06783c-9a37-40a5-b155-bf568975e94a/codecsettings.png)
+> [!NOTE]
+>
+> Audio sections that have been trimmed or edited from their default lengths may not play correctly due to the **Platform Specific** codec settings. To fix this, you must ensure that **Sound Asset Compression Type** is set either to **Bink Audio** or **PCM**. This property is found within the Sound Wave Asset.
+>
+> ![codec settings compression audio](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8e06783c-9a37-40a5-b155-bf568975e94a/codecsettings.png)
 
 ### Blending Audio Sections
 
@@ -58,40 +60,42 @@ Dragging the upper corner edges of an audio section will cause the volume to ble
 Intersecting two or more sound sections will cause them to crossfade for the duration of the overlap. You can adjust the crossfade between the clips by clicking and dragging the fade handles on each clip independently.
 
 ![blandning audio assets](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2da74bea-57d6-4848-bdb4-a400c8bb7ff6/audioblending.gif)
-
-
-For more information about blending techniques and properties you can use on audio sections, see the [Keyframe Blending](https://dev.epicgames.com/documentation/unreal-engine/creating-animation-keyframes-in-unreal-engine?application_version=5.8#blending) documentation.
+> [!NOTE]
+>
+> For more information about blending techniques and properties you can use on audio sections, see the [Keyframe Blending](creating-animation-keyframes-in-unreal-engine.md#blending) documentation.
 
 ### Attaching Sounds
 
 You can create spatial audio effects for more immersive and dynamic cinematic audio, such as 3D sound and distance falloff, by attaching Audio Tracks to characters and objects within the Level Sequence. To attach an audio track to a source within your level sequence, expand the Audio Track in the Sequence Editor's outline and select a source from the **Attach** property's drop-down menu.
 
 ![attach audio tracks to objects](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/010d8f09-4a2b-4793-b14a-682be6251bb0/attachobject.png)
+> [!NOTE]
+>
+> You can only attach Audio Tracks to Actors that are currently referenced in your Level Sequence.
 
+After attaching an Audio Track, you must specify an [Attenuation Mode](sound-attenuation-in-unreal-engine.md) for each audio clip in the track to drive its 3D audio behavior. To specify an Attenuation mode, right-click an audio section and navigate to the **Properties** section. Then select a mode from the **Attenuation** mode property's drop-down menu or **Create New Asset**.
 
-You can only attach Audio Tracks to Actors that are currently referenced in your Level Sequence.
-
-After attaching an Audio Track, you must specify an [Attenuation Mode](https://dev.epicgames.com/documentation/unreal-engine/sound-attenuation-in-unreal-engine?application_version=5.8) for each audio clip in the track to drive its 3D audio behavior. To specify an Attenuation mode, right-click an audio section and navigate to the **Properties** section. Then select a mode from the **Attenuation** mode property's drop-down menu or **Create New Asset**.
-
-If your Sound Wave or Cue asset already has a Sound Attenuation specified, then you do not need to specify a Sound Attenuation asset for the audio section.
+> [!NOTE]
+>
+> If your Sound Wave or Cue asset already has a Sound Attenuation specified, then you do not need to specify a Sound Attenuation asset for the audio section.
 
 ![sound attenuation](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/05284c0a-55a2-4788-bb6a-9d156759337f/soundattenuation.png)
+> [!NOTE]
+>
+> If you are unfamiliar with **Sound Attenuation** assets, the [Meerkat Seqeuncer Demo](meerkat-sample-project-for-unreal-engine.md) contains a Sound Attenuation asset for you to reference and use. Additionally you can reference the [Sound Attenuation](sound-attenuation-in-unreal-engine.md) page to learn more about it.
 
-
-If you are unfamiliar with **Sound Attenuation** assets, the [Meerkat Seqeuncer Demo](https://dev.epicgames.com/documentation/unreal-engine/meerkat-sample-project-for-unreal-engine?application_version=5.8) contains a Sound Attenuation asset for you to reference and use. Additionally you can reference the [Sound Attenuation](https://dev.epicgames.com/documentation/unreal-engine/sound-attenuation-in-unreal-engine?application_version=5.8) page to learn more about it.
-
-The Audio Track's Attach track can also be [keyframed](https://dev.epicgames.com/documentation/unreal-engine/creating-animation-keyframes-in-unreal-engine?application_version=5.8), so the audio source attachment can be changed at any point during playback. When you attach an Audio Track to multiple sources, selecting the **Attach** track will display a sound icon on all the attached sources. The sound icon will be highlighted **green** during playback or scrubbing when the audio is attached to that source.
+The Audio Track's Attach track can also be [keyframed](creating-animation-keyframes-in-unreal-engine.md), so the audio source attachment can be changed at any point during playback. When you attach an Audio Track to multiple sources, selecting the **Attach** track will display a sound icon on all the attached sources. The sound icon will be highlighted **green** during playback or scrubbing when the audio is attached to that source.
 
 ![use keyframes to attach audio assets](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ff0c2346-7bd9-427f-8308-ee5440e2d9a6/audioattachkeyframe.gif)
 
 You can also create a dedicated Audio Track under any Actor added to Sequencer by clicking the Actor's **Track (+)** dropdown and selecting an audio asset from the **Audio** menu. This automatically attaches the sound source to that Actor.
 
 ![dedicated audio track for actors](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f8244406-4c31-4031-8309-2a11ca38ead4/dedicatedaudiotrack.png)
-
-
-When creating a dedicated Audio Track for an Actor is Sequencer, the Audio Tracks attachment cannot be changed to any other Actor, which is denoted by the lack of an **Attach** track.
-
-![no attach track](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8346eb18-6b7b-4671-883d-0f844df58220/noattach.png)
+> [!NOTE]
+>
+> When creating a dedicated Audio Track for an Actor is Sequencer, the Audio Tracks attachment cannot be changed to any other Actor, which is denoted by the lack of an **Attach** track.
+>
+> ![no attach track](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8346eb18-6b7b-4671-883d-0f844df58220/noattach.png)
 
 ### Attaching Sounds to Bones
 
@@ -107,7 +111,7 @@ Once a sound asset is added to the Audio Track, it can be expanded to reveal the
 
 | Name | Description |
 | --- | --- |
-| **Attach** | Set an actor within the Level Sequence to [attach the sound to](https://dev.epicgames.com/documentation/unreal-engine/cinematic-audio-track-in-unreal-engine?application_version=5.8#attachingsounds) for the purposes of spatial audio. |
+| **Attach** | Set an actor within the Level Sequence to [attach the sound to](cinematic-audio-track-in-unreal-engine.md#attachingsounds) for the purposes of spatial audio. |
 | **Pitch** | Set the Pitch value for the audio clip. Higher values increase the pitch, and lower values decrease the pitch. A value of `1` is the default pitch. |
 | **Volume** | Set the Volume of the audio clip. Higher values increase the volume, and lower values decrease the volume. A value of `1` is the default volume. |
 
@@ -119,9 +123,9 @@ Right-clicking an audio section and navigating to the **Properties** menu will r
 
 | Name | Description |
 | --- | --- |
-| **Sound** | Set the [Sound Wave](https://dev.epicgames.com/documentation/unreal-engine/sound-waves?application_version=5.8) or [Sound Cue](https://dev.epicgames.com/documentation/unreal-engine/sound-cues-in-unreal-engine?application_version=5.8) asset for the Audio section. |
+| **Sound** | Set the [Sound Wave](sound-waves.md) or [Sound Cue](sound-cues-in-unreal-engine.md) asset for the Audio section. |
 | **Start Frame Offset** | Set the number of frames to offset the start time of this audio section by. This value provides a similar effect to [Slip Editing](https://support.apple.com/en-ca/guide/final-cut-pro/ver1632d8e4/mac), as it is used to adjust the playable region of a sound without affecting the duration.  Holding the **Shift** key and dragging on the clip provides a shortcut to changing this property using your mouse. |
 | **Looping** | Toggle if the audio section is able to loop or not. |
 | **Suppress Subtitles** | When enabled, the display of subtitles will be suppressed, if subtitles are being used on the asset. |
 | **Override Attenuation** | When enabled, the Sound Wave attenuation asset will be overridden with the attenuation specified in **Attenuation Settings**. |
-| **Attenuation Settings** | Set a [Sound Attenuation](https://dev.epicgames.com/documentation/unreal-engine/sound-attenuation-in-unreal-engine?application_version=5.8) asset to drive the 3D audio behavior for the audio section. |
+| **Attenuation Settings** | Set a [Sound Attenuation](sound-attenuation-in-unreal-engine.md) asset to drive the 3D audio behavior for the audio section. |

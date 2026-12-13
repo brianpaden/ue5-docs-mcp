@@ -4,12 +4,16 @@
 
 > Application Version: 5.8
 
+This page discusses and demonstrates the plugin to convert Cascade particle systems to Niagara particle systems.
+
 ## Cascade To Niagara Converter Plugin
 
 The **Cascade to Niagara Converter** plugin is a utility designed to convert any of your existing **Cascade Particle Systems** assets.
 The plugin includes a Blueprint function library to generate both Niagara Emitter and Niagara System assets programmatically, as well as a Python scripting layer to translate Cascade Systems into the new Niagara Systems.
 
-This plugin is ideal for those looking to convert existing content from Cascade to Niagara. It is meant as a starting point for upgrading to the latest tools used by Unreal Engine, and will continue to be updated until Cascade is deprecated and removed in a future release of the engine.
+> [!NOTE]
+>
+> This plugin is ideal for those looking to convert existing content from Cascade to Niagara. It is meant as a starting point for upgrading to the latest tools used by Unreal Engine, and will continue to be updated until Cascade is deprecated and removed in a future release of the engine.
 
 ## Enabling The Cascade To Niagara Converter Plugin
 
@@ -18,8 +22,12 @@ To enable the Cascade to Niagara Converter plugin for your project, perform the 
 1. Navigate to **Edit >Plugins** in the main menu to open the **Plugins Browser tab**.
 2. From the **Built-In** category side menu, navigate to **FX >Cascade To Niagara Converter** plugin, and enable the Plugin.
 
+   ![Cascade To Niagara Converter plugin](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3aa81b49-ef53-44b2-8fbf-7219961802a1/niagaraconverter.png)
+
    Click image for full size.
 3. When prompted, click **Restart Now** for your changes to take effect.
+
+   ![Click Restart Now](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/02e799fd-3912-4aa2-8569-e8aa49e429e1/restarteditor.png)
 
    Click image for full size.
 
@@ -28,16 +36,22 @@ To enable the Cascade to Niagara Converter plugin for your project, perform the 
 Convert your desired **Cascade Particle Systems** to a **Niagara System** by right-clicking on a
 Cascade Particle in the **Content Browser** and selecting **Convert to Niagara System** from the context menu.
 
+![Convert to Niagara System](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/48b64d27-361d-43dc-affc-da0487ca48fb/convertasset.png)
+
 Click image for full size.
 
 In the example above, we have used the Cascade Particle System P\_Steam\_Lit"from the Starter Content Folder.
 
 A new Niagara System is created in the same directory as the source Cascade System with the suffix `_Converted`.
 
+![Convert Suffix](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0f69cc54-72c9-45c6-8dd9-7ca63512e04a/convertsuffix.png)
+
 Click image for full size.
 
 Your newly generated Niagara System creates a conversion report which can be viewed by opening the new Niagara System and observing the **Niagara Log** window.
 We recommend reviewing the converted Niagara Systems by opening the asset in the editor and resolving any warnings or errors that may be contained in the conversion report.
+
+![Niagara Log window](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/04639777-a717-481f-8ef7-4c454a970436/niagaralog.png)
 
 Click image for full size.
 
@@ -50,6 +64,8 @@ Hovering your mouse cursor over any of these symbols will display a brief descri
 
 * ![Error](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/22d1a26f-da86-4ce8-826a-f63586e9e4b9/error.png "Error") – Icon to indicate a **Error**.
 * ![Warning](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/55412e15-e24b-44c4-b0eb-10e2750b737e/warning.png "Warning") – Icon to indicate a **Warning**.
+
+![Converted Errors](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/351247e9-b84c-49e0-b9af-066b2f0c7966/convertederrors.png)
 
 Click image for full size.
 
@@ -85,6 +101,8 @@ The Cascade To Niagara Converter supports converting general representations of 
 
 If a Cascade Particle System with unsupported modules or renderers is converted,
 the generated Niagara System will log the skipped module or renderer conversion in its Niagara Log Window.
+
+![Log Conversion](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e42ef823-f20d-4768-bdab-24b64e23a833/logconversion.png)
 
 Click image for full size.
 

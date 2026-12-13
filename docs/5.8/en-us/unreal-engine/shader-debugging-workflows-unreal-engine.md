@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-The primary route to debugging shaders is to enable the console variable `r.Shaders.Symbols`. This will trigger the engine to prepare shaders for debugging by platform-specific programs like [RenderDoc](https://dev.epicgames.com/documentation/unreal-engine/using-renderdoc-with-unreal-engine?application_version=5.8) and PIX.
+A workflow and properties reference for shader debugging.
+
+The primary route to debugging shaders is to enable the console variable `r.Shaders.Symbols`. This will trigger the engine to prepare shaders for debugging by platform-specific programs like [RenderDoc](using-renderdoc-with-unreal-engine.md) and PIX.
 
 You can override this console variable, along with the others listed below, on a per-platform basis. This is important to keep extra shader compilation under control.
 
@@ -93,4 +95,6 @@ In Unreal Engine 5, the console variables used for debugging shaders have change
 | `r.Shaders.AllowUniqueDebugInfo` | `r.Shaders.AllowUniqueSymbols` | Generates symbol associations based on shader source (off by default). |
 | `r.Shaders.ExportDebugInfo.Zip` | `.Shaders.WriteSymbols.Zip` | Enables writing all symbols to disk as a single `.zip` file. |
 
-`r.Shaders.KeepDebugInfo` was split into `r.Shaders.Symbols` and `r.Shaders.ExtraData` to remove the changes to runtime shader data when only symbols are required. This is particularly useful for platforms that support exported debug info since this allows you to generate symbols for shipping builds without changing the final shader data.
+> [!NOTE]
+>
+> `r.Shaders.KeepDebugInfo` was split into `r.Shaders.Symbols` and `r.Shaders.ExtraData` to remove the changes to runtime shader data when only symbols are required. This is particularly useful for platforms that support exported debug info since this allows you to generate symbols for shipping builds without changing the final shader data.

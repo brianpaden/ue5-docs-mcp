@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use the sample Virtual Camera Actor, driven by Live Link, to control a Cine Camera Actor.
+
 The **Virtual Camera** Actor is a camera placed in your Unreal Engine scene that you can use to stream data from a Live Link-connected device. The Live Link-connected device can be used to view and move around the scene and to set up and record shots. This user guide will show you how to use virtual cameras in your project and the different parts of the Unreal VCam app.
 
 ## Required Setup
@@ -15,27 +17,11 @@ To use Virtual Cameras, you must set up and configure your Unreal Engine project
 Enable the following plugins from the **Plugins** browser found in the **Edit** menu:
 
 - **VirtualCamera** This plugin enables controlling and viewing of cameras with physical devices.
-- **Live Link** This plugin enables streaming of animated data into Unreal Engine. For more information, see [Live Link](https://dev.epicgames.com/documentation/unreal-engine/live-link-in-unreal-engine?application_version=5.8).
-- **Take Recorder** This is a suite of tools and interfaces designed for recording, reviewing and playing back takes in a virtual production environment. For more information, see [Take Recorder](https://dev.epicgames.com/documentation/unreal-engine/take-recorder-in-unreal-engine?application_version=5.8) and [Using Take Recorder](https://dev.epicgames.com/documentation/unreal-engine/record-gameplay-in-unreal-engine?application_version=5.8).
+- **Live Link** This plugin enables streaming of animated data into Unreal Engine. For more information, see [Live Link](live-link-in-unreal-engine.md).
+- **Take Recorder** This is a suite of tools and interfaces designed for recording, reviewing and playing back takes in a virtual production environment. For more information, see [Take Recorder](take-recorder-in-unreal-engine.md) and [Using Take Recorder](record-gameplay-in-unreal-engine.md).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Features such as Live Link and Take Recorder with Sequencer are larger topics than this page covers. We suggest spending time familiarizing yourself with these features and their use cases. See their linked documentation above.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Features such as Live Link and Take Recorder with Sequencer are larger topics than this page covers. We suggest spending time familiarizing yourself with these features and their use cases. See their linked documentation above.
 
 ### Device Setup
 
@@ -70,7 +56,7 @@ To prepare your project to use a virtual camera setup, you must first prepare yo
 
 To set up your Unreal Engine scene:
 
-1. Navigate to the **Place Actors** panel, and enter "**VCAM**" into the search field, or select the **Virtual Production** icon.
+1. Navigate to the **Place Actors** panel, and enter "**VCAM**" into the search field, or select the **Virtual Production** icon. > [!TIP] > For newly created projects, the **Place Actors** panel is not displayed by default in Unreal Engine. If you do not see one, navigate to the **Windows** menu and click on **Place Actors** to open one.
 2. Click and drag a **VCam Actor** into the scene.
 
 Immediately upon dragging a VCam Actor into the scene, the viewport changes to automatically pilot the virtual camera. Your viewport should look like the image below.
@@ -88,26 +74,10 @@ To set up your device:
 3. On your device, open the **Unreal VCam** app. Using the IP address that matches your shared network, enter the IP address into the text field in the app.
 4. Click **Connect**.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You may see two Pixel Streaming dropdowns, depending on your current configuration. Virtual Camera does not currently support Pixel Streaming 2. Only refer to the “Pixel Streaming” dropdown and not the “Pixel Streaming 2” dropdown when working with Virtual Camera.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> You may see two Pixel Streaming dropdowns, depending on your current configuration. Virtual Camera does not currently support Pixel Streaming 2. Only refer to the “Pixel Streaming” dropdown and not the “Pixel Streaming 2” dropdown when working with Virtual Camera.
 
-If your scene has a single virtual camera, your mobile device automatically connects to that VCam Actor. However, if you have multiple virtual cameras in the scene, you must select one to connect to. See [Using Multiple Virtual Cameras](https://dev.epicgames.com/documentation/unreal-engine/using-multiple-virtual-cameras-in-unreal-engine?application_version=5.8) for more information on setting up and using multiple cameras in your project.
+If your scene has a single virtual camera, your mobile device automatically connects to that VCam Actor. However, if you have multiple virtual cameras in the scene, you must select one to connect to. See [Using Multiple Virtual Cameras](using-multiple-virtual-cameras-in-unreal-engine.md) for more information on setting up and using multiple cameras in your project.
 
 Your mobile device should now be connected to a virtual camera placed in your Unreal Editor scene. You should also have control of the virtual camera from your mobile device, and be able to move around to change the view. You should also have access to the Unreal VCam interface on your mobile device and from the Unreal Editor viewport. The VCam interface contains many controls for managing the look and behavior of virtual cameras in the scene.
 
@@ -122,7 +92,7 @@ You can add and configure mapped inputs in two ways:
 - In the **Project Settings** under the **VCam Input Settings**
 - From the **Details Panel** of the VCam Component under the **Input Profile** section.
 
-For more information on setting up and using Enhanced Inputs, see [Controlling Inputs to Virtual Camera Controls](https://dev.epicgames.com/documentation/unreal-engine/controlling-inputs-to-virtual-camera-controls-in-unreal-engine?application_version=5.8).
+For more information on setting up and using Enhanced Inputs, see [Controlling Inputs to Virtual Camera Controls](controlling-inputs-to-virtual-camera-controls-in-unreal-engine.md).
 
 ## Virtual Camera Interface
 
@@ -157,13 +127,13 @@ With an ARKit-enabled device, you can move freely within a space, and that movem
 
 Motion tracked through Live Link happens automatically, and syncs with your 3D camera in Unreal Engine. This means you can set up shots using the app, including previs shots before a shoot, capturing real takes during principal photography, and creating a new shot in post production.
 
-The Unreal VCam app includes settings to scale how movement translates to the 3D scene with motion tracking. To learn about how you can adjust these settings, see [Unreal VCam Virtual Camera Settings](https://dev.epicgames.com/documentation/unreal-engine/unreal-vcam-virtual-camera-settings?application_version=5.8).
+The Unreal VCam app includes settings to scale how movement translates to the 3D scene with motion tracking. To learn about how you can adjust these settings, see [Unreal VCam Virtual Camera Settings](unreal-vcam-virtual-camera-settings.md).
 
 ### Moving With Touch Screen Joysticks
 
 You can manually move the Virtual Camera actors in the scene using touch screen joysticks on your Live Link-connected device. You can use the joysticks for directional movement, vertical-only movement, and panning of the camera.
 
-The Unreal VCam app includes settings to adjust the sensitivity and scale of movement in the Live Link-connected device. To learn about how you can adjust these settings, see [Unreal VCam Virtual Camera Settings](https://dev.epicgames.com/documentation/unreal-engine/unreal-vcam-virtual-camera-settings?application_version=5.8).
+The Unreal VCam app includes settings to adjust the sensitivity and scale of movement in the Live Link-connected device. To learn about how you can adjust these settings, see [Unreal VCam Virtual Camera Settings](unreal-vcam-virtual-camera-settings.md).
 
 ## Camera Information
 

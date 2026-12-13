@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use the Reference Viewer tool to find and organize Asset references.
+
 This page defines Asset references and how to view them in Unreal Engine. It also gives an overview of the Unreal Engine tools for identifying Asset references, as well as their settings and other functionality.
 
 ## What Are Asset References?
@@ -32,6 +34,8 @@ If you selected:
 * One Asset, the **Reference Viewer** displays that Asset's references.
 * Multiple Assets, you only see the references that your selected Assets have in common.
 * A folder, you see a graph of references for all Assets in that folder.
+
+![Reference Viewer window](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c4d70938-af5f-46e8-ae40-b53ba20f377a/ue5_1-reference-viewer-window.png)
 
 Click the image for full size.
 
@@ -64,8 +68,8 @@ Right-click any Asset in the graph to open a context menu with the following opt
 | **Make Collection With** | Create a new **Collection** with the selected Asset's referencers or dependencies. |
 | **Copy Referenced Objects List, Copy Referencing Objects List** | Copies a list of referenced or referencing Assets for the selected Assets to the clipboard, in text format. The list uses relative Asset paths.  Example:   ``` 	[/Game/Foliage/Foliage_TallGrass - Dependencies] 	[HARD] 		/Game/Foliage/M_Lit_Foliage.M_Lit_Foliage ``` |
 | **Show Referenced Objects List, Show Referencing Objects List** | Shows a list of referenced or referencing Assets for the selected Assets, in text format. The list uses relative Asset paths.  Example:   ``` 	[/Game/Foliage/Foliage_TallGrass - Dependencies] 	[HARD] 		/Game/Foliage/M_Lit_Foliage.M_Lit_Foliage ``` |
-| **Show Reference Tree** | Opens the **Reference Tree** tool.  The Reference Tree lists reference chains for a specific Asset. A reference chain is a list of references in which each object in the list references the objects below it in the list.  Right-click any Asset in the Reference Tree, then click **Select Actor** to select that Asset's Actor in the Level Viewport (if it exists).  To display script objects that reference the selected Asset, from the Reference Tree menu, enable the **Options > Show Script Objects** option. These references are not displayed by default. |
-| **Size Map** | Shows a **size map** representing a visual breakdown of Asset and dependencies size (on disk or in memory). This helps with performance profiling.  You can also open a size map for an Asset and its references from the Content Browser by right-clicking the Asset and selecting **Size Map** from the content menu. |
+| **Show Reference Tree** | Opens the **Reference Tree** tool.  The Reference Tree lists reference chains for a specific Asset. A reference chain is a list of references in which each object in the list references the objects below it in the list.  Right-click any Asset in the Reference Tree, then click **Select Actor** to select that Asset's Actor in the Level Viewport (if it exists).  [!NOTE]  To display script objects that reference the selected Asset, from the Reference Tree menu, enable the **Options > Show Script Objects** option. These references are not displayed by default. |
+| **Size Map** | Shows a **size map** representing a visual breakdown of Asset and dependencies size (on disk or in memory). This helps with performance profiling.  [!TIP]  You can also open a size map for an Asset and its references from the Content Browser by right-clicking the Asset and selecting **Size Map** from the content menu. |
 | **Audit Assets** | Opens the **Asset Audit** tool, which shows detailed information about the selected Assets. You can export this information to a `.csv`file from the **Settings** menu (gear icon) in the upper right corner of the Asset Audit window. |
 
 ### Reference Viewer Toolbar
@@ -79,7 +83,7 @@ Located at the top of the Reference Viewer window, the **Reference Viewer toolba
 | 1 | **Refresh**, **Back**, and **Forward** buttons | These buttons behave in the same way as the Refresh, Back, and Forward buttons in a web browser. Use them to refresh the view and navigate to a previous view. |
 | 2 | **View** menu | Contains options that offer granular control over what information displays in the Reference Viewer graph and how that information displays. |
 | 3 | **Toggle Duplicate References** button | Toggles the display of duplicate references in the visual graph. |
-| 4 | **Asset Filters** controls | The **Asset Type Filters** button (left) toggles filtering the Reference Viewer by the Asset type filters set in the **Search Panel** (see the next section).  The **Auto-Populate Asset Type Filters** button (right) automatically selects filters that correspond to all Assets visible in the reference graph. While this button is active, every time you select a new root Asset or change the graph parameters, the filters list in the Search Panel automatically populates with all of the Asset types that are in your graph  Use the **A** keyboard shortcut to toggle between filtered and unfiltered versions of the graph. |
+| 4 | **Asset Filters** controls | The **Asset Type Filters** button (left) toggles filtering the Reference Viewer by the Asset type filters set in the **Search Panel** (see the next section).  The **Auto-Populate Asset Type Filters** button (right) automatically selects filters that correspond to all Assets visible in the reference graph. While this button is active, every time you select a new root Asset or change the graph parameters, the filters list in the Search Panel automatically populates with all of the Asset types that are in your graph  [!TIP]  Use the **A** keyboard shortcut to toggle between filtered and unfiltered versions of the graph. |
 | 5 | n/a | Relative path of the Asset whose dependencies are displayed in the graph. |
 
 ### Search Panel
@@ -98,8 +102,8 @@ The screenshot above illustrates the main areas of the Search Panel.
 | **Number** | **Name** | **Description** |
 | --- | --- | --- |
 | 1 | Search box | Search for references by Asset name. |
-| 2 | Filters | Filter references by Asset type. These filters behave in the same way as [filters in the Content Browser](https://dev.epicgames.com/documentation/unreal-engine/filters-and-collections-in-unreal-engine?application_version=5.8). |
-| 3 | Search options | Use the following options to further configure which Assets appear in the Reference Viewer graph:  **Search References Depth:** The depth to which the engine searches for Assets that reference your selected Asset. For example, a value of 2 means that the graph displays not only the assets related to the selected asset, but also the assets that are related to those related assets. **Search Dependencies Depth:** The depth to which the engine searches for dependencies (Assets that your selected Asset(s) reference). For example, a value of 2 means that the graph displays not only the assets related to the selected asset, but also the assets that are related to those related assets. **Search Breadth Limit:** The number of references listed in a given column (reference or referenced by). For example, if an asset references 20 assets, but the value of the Search Breadth Limit is set to 10, only 10 assets display in that column. **Collection Filter:** Restrict your search to a single [Collection](https://dev.epicgames.com/documentation/unreal-engine/filters-and-collections-in-unreal-engine?application_version=5.8). |
+| 2 | Filters | Filter references by Asset type. These filters behave in the same way as [filters in the Content Browser](filters-and-collections-in-unreal-engine.md). |
+| 3 | Search options | Use the following options to further configure which Assets appear in the Reference Viewer graph:  **Search References Depth:** The depth to which the engine searches for Assets that reference your selected Asset. For example, a value of 2 means that the graph displays not only the assets related to the selected asset, but also the assets that are related to those related assets. **Search Dependencies Depth:** The depth to which the engine searches for dependencies (Assets that your selected Asset(s) reference). For example, a value of 2 means that the graph displays not only the assets related to the selected asset, but also the assets that are related to those related assets. **Search Breadth Limit:** The number of references listed in a given column (reference or referenced by). For example, if an asset references 20 assets, but the value of the Search Breadth Limit is set to 10, only 10 assets display in that column. **Collection Filter:** Restrict your search to a single [Collection](filters-and-collections-in-unreal-engine.md). |
 
 ### Asset Nodes in the Reference Viewer
 

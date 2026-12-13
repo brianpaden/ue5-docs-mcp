@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Record multi-track audio with Take Recorder.
+
 Multi-Track Audio Capture for Take Recorder
 **Take Recorder** provides options for recording audio. You can create multiple (up to 8) **Microphone Audio** sources in Take Recorder to record audio from multi-channel audio devices.
 
@@ -11,4 +13,4 @@ Multi-Track Audio Capture for Take Recorder
 
 Each **Microphone Audio** source has an associated **Audio Input Device Channel** that designates the input channel on the selected audio device. Up to 8 channels are supported via the **Windows Audio Session API**. It is important to note that the audio device must have **Windows WDM multi-channel support** in order to have 8 channels available. There are third-party audio device manufacturers that offer Windows WDM multi-channel support.
 
-See [Microphone Audio Recorder](https://dev.epicgames.com/documentation/unreal-engine/take-recorder-in-unreal-engine?application_version=5.8#microphoneaudiorecorder) and [Audio Input Device](https://dev.epicgames.com/documentation/unreal-engine/take-recorder-in-unreal-engine?application_version=5.8#audioinputdevice) sections for more information about these audio settings.
+See [Microphone Audio Recorder](take-recorder-in-unreal-engine.md#microphoneaudiorecorder) and [Audio Input Device](take-recorder-in-unreal-engine.md#audioinputdevice) sections for more information about these audio settings.

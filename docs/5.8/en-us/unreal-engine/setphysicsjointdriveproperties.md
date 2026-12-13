@@ -1,6 +1,6 @@
 # Set Physics Joint Drive Properties
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetPhysicsJointDriveProperties
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setphysicsjointdriveproperties
 
 > Application Version: 5.8
 

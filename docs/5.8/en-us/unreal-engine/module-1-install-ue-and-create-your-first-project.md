@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn to install Unreal Engine, create your project, and navigate the viewport to prepare for future development.
+
 Install Unreal Engine, create your project, and navigate the viewport to prepare for future development.
 
 [Video: V_hRKYHb](https://dev.epicgames.com/community/api/cms/videos/V_hRKYHb/embed.html)

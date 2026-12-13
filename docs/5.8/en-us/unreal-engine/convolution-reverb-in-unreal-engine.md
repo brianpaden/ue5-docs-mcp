@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview on using audio samples from physical spaces to simulate reverberation.
+
 **Convolution reverb** is an exciting technology that sound designers can use to capture the **impulse responses (IRs)** of any physical location (such as caves, churches, offices, or hallways) and process audio in real time as though it were being played at that location. In effect, the IRs are *capturing* the reverberations of real locations, thereby allowing a new level of realism and immersion in environmental audio processing.
 
 In addition to capturing real-life reverberations, IRs can be derived from any other sound source: algorithmic reverb output, foley, VO (such as huffs or breaths), contact mics, and so on. IRs can be edited and processed like any other sound — they can be filtered, attenuated, reversed, chopped-up, edited, and more. In this way, the Convolution Reverb feature introduces a whole new dimension of experimentation.
@@ -40,14 +42,16 @@ Enable the **Synthesis and DSP Effects** plugin (**Edit > Plugins > Audio > Synt
 
 With the plugin enabled, right-click any imported sound wave in the Content Browser and select **Create Impulse Response**.
 
+![Create Impulse Response](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a93f2e35-b218-4dcf-8f58-387a6120b991/02-select-create-impulse-response.png)
+
 Click image for full size.
 
 This creates an impulse response from the selected sound wave. In this way, any sound wave could become the IR for the convolution reverb algorithm (you can convolve with any sound). This will create a new asset with a name appended by **\_IR**.
 
 ![Impulse Response Asset](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fc2f1668-d4b8-45ac-8580-eaf8a2b957fd/03-impulse-response-asset.png)
-
-
-Import an IR with the same process you would use to import any sound wave.
+> [!NOTE]
+>
+> Import an IR with the same process you would use to import any sound wave.
 
 This asset contains some data that will be used by the convolution reverb effect, as well as a normalization value that can be set for each impulse response. To set the volume normalization value for an individual Audio Impulse Response asset, open the **Details** panel.
 
@@ -62,6 +66,8 @@ To use the convolution reverb effect, create a **Submix Effect Preset** by right
 [![Pick Submix Effect Class](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8f13d50a-ba43-4603-b717-8df72040277a/06-pick-convolution-reverb-preset.png)
 
 To open the **Details** panel for a Convolution Reverb Effect, double-click it in the Content Browser and set up the impulse response asset as the one to use.
+
+![Details panel of the Convolution Reverb Effect](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/578bbc8b-bd2a-488d-aadb-4fb7711ec704/07-convolution-reverb-effect-parameters.png)
 
 Click image for full size.
 
@@ -80,6 +86,8 @@ The advanced parameters include:
 * **Enable Hardware Acceleration:** Enables hardware acceleration if it exists on the target platform.
 
 To use this on a submix effect, add it to any submix as a submix effect in a submix effect chain.
+
+![Set the Submix Effect Chain](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/158924e8-0500-49f5-8781-a7de347f0119/08-add-effect-to-sound-submix.png)
 
 Click image for full size.
 

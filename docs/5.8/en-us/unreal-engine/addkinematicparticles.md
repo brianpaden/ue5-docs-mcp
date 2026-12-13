@@ -1,8 +1,10 @@
 # AddKinematicParticles
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/AddKinematicParticles
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/addkinematicparticles
 
 > Application Version: 5.8
+
+AddKinematicParticles (v1) Add Kinematic Particles Dataflow Node
 
 ### Description
 

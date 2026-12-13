@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-**Animation Node Functions** are [function graphs](https://dev.epicgames.com/documentation/unreal-engine/functions-in-unreal-engine?application_version=5.8) that you can bind to specific [Animation Blueprint nodes](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-nodes-in-unreal-engine?application_version=5.8), at set points in your graph's **update**cycle, to perform relevant logic. You can use Animation Node Functions to set reference variables, determine a dynamic value, set animation states, and organize complex graphs. Additionally, by using Animation Node Functions, logic is only run at set points in the graph's evaluation, which can significantly increase your animation system's performance.
+Using Animation Node Functions.
+
+**Animation Node Functions** are [function graphs](functions-in-unreal-engine.md) that you can bind to specific [Animation Blueprint nodes](animation-blueprint-nodes-in-unreal-engine.md), at set points in your graph's **update**cycle, to perform relevant logic. You can use Animation Node Functions to set reference variables, determine a dynamic value, set animation states, and organize complex graphs. Additionally, by using Animation Node Functions, logic is only run at set points in the graph's evaluation, which can significantly increase your animation system's performance.
 
 You can use this document to learn more about how to use Animation Node Functions in Unreal Engine.
 
@@ -20,13 +22,15 @@ You can choose to create a new function on any of the available bindings, depend
 | --- | --- |
 | **On Initial Update** | The engine calls logic bound to this function's graph before updating the Animation Blueprint Node for the first time. You can use this function to set constants for the node that will not change, such as component references or static values. |
 | **On Become Relevant** | The engine calls logic bound to this function's graph every time the node becomes relevant in the graph. You can use this function to set dynamic values the node requires, but will not update while the node is evaluating. |
-| **On Update** | The engine calls logic bound to this function's graph every tick when it updates the node. You can use this function to set dynamic values the node requires during its update. For an example workflow using the **On Update** function binding, see the [Distance Matching](https://dev.epicgames.com/documentation/unreal-engine/distance-matching-in-unreal-engine?application_version=5.8) documentation. |
+| **On Update** | The engine calls logic bound to this function's graph every tick when it updates the node. You can use this function to set dynamic values the node requires during its update. For an example workflow using the **On Update** function binding, see the [Distance Matching](distance-matching-in-unreal-engine.md) documentation. |
 
-The concept of **relevance** in the **AnimGraph** refers to whether or not the engine is evaluating a node. In cases when nodes are not being evaluated, such as when using [Blend nodes](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-blend-nodes-in-unreal-engine?application_version=5.8) or [State Machines](https://dev.epicgames.com/documentation/unreal-engine/state-machines-in-unreal-engine?application_version=5.8), some nodes may be completely inactive. When this occurs, the node is not relevant. Only nodes currently contributing to the **Output Pose** are considered relevant.
-
-In this example, the Aim Offset node is not relevant because the Blend node is blended completely to input A.
-
-![node relevancy in graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/712045ef-f186-4243-a1a9-d0aae857aa36/relevancy.png)
+> [!NOTE]
+>
+> The concept of **relevance** in the **AnimGraph** refers to whether or not the engine is evaluating a node. In cases when nodes are not being evaluated, such as when using [Blend nodes](animation-blueprint-blend-nodes-in-unreal-engine.md) or [State Machines](state-machines-in-unreal-engine.md), some nodes may be completely inactive. When this occurs, the node is not relevant. Only nodes currently contributing to the **Output Pose** are considered relevant.
+>
+> In this example, the Aim Offset node is not relevant because the Blend node is blended completely to input A.
+>
+> ![node relevancy in graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/712045ef-f186-4243-a1a9-d0aae857aa36/relevancy.png)
 
 After selecting when to bind a new function to a node's evaluation cycle, use the (**+**) **Create New Binding** option from the binding's drop-down menu to create a new function graph. The function graph will then appear in the **My Blueprints** panel, where you can name and open the function.
 
@@ -41,27 +45,29 @@ New Animation Node Functions will automatically create **Input** pins on the **F
 | **Context** | Allows the node to pass data through that is relevant to the node, such as Delta Time, or Inertialization requests. |
 | **Node** | Allows the node to pass itself through this pin. Typically you will want to convert this pin to a specific node type using a Convert function. |
 
-You can also bind an existing function to an Animation Blueprint node, as long as it meets the following requirements:
-
-* The function's [**Thread Safe**](https://dev.epicgames.com/documentation/unreal-engine/animation-optimization-in-unreal-engine?application_version=5.8#usingmulti-threadedanimationupdates) property is enabled.
-* The function must contain two **Inputs**. The first being an **Anim Update Context Reference** type, and the second being an **Anim Node Reference** type. Each of these inputs must also have their **Pass-by-Reference** property enabled.
-
-![create a custom function](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d6ec8535-0ed0-4f4d-bc38-b26c82dd642f/customfunction.png)
+> [!NOTE]
+>
+> You can also bind an existing function to an Animation Blueprint node, as long as it meets the following requirements:
+>
+> * The function's [**Thread Safe**](animation-optimization-in-unreal-engine.md#usingmulti-threadedanimationupdates) property is enabled.
+> * The function must contain two **Inputs**. The first being an **Anim Update Context Reference** type, and the second being an **Anim Node Reference** type. Each of these inputs must also have their **Pass-by-Reference** property enabled.
+>
+> ![create a custom function](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d6ec8535-0ed0-4f4d-bc38-b26c82dd642f/customfunction.png)
 
 After creating or binding a new function to the Animation Blueprint node, the function will appear on the node in the AnimGraph.
 
 In this example, the Aim Offset logic, for getting a character's rotation and setting the pitch and yaw values, is all contained within the function. The engine only executes this logic while updating the Aim Offset node in the AnimGraph, rather than every tick in the Event Graph, significantly reducing performance costs.
 
 ![aim offset example node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a6c970c8-b97c-498d-bfdc-db3edd8f8363/nodefunctions4.png)
-
-
-You can open an Animation Node Function directly from the associated Animation Blueprint node using the **Magnifying Glass** icon next to the function in the graph.
+> [!TIP]
+>
+> You can open an Animation Node Function directly from the associated Animation Blueprint node using the **Magnifying Glass** icon next to the function in the graph.
 
 ## Graphing in Animation Node Functions
 
 Graphing logic in Animation Node Functions is similar to any other function graph in Unreal Engine.
 
-If you want to further increase your project's performance you can implement [Animation Optimzation](https://dev.epicgames.com/documentation/unreal-engine/animation-optimization-in-unreal-engine?application_version=5.8) techniques, such as [Property Access](https://dev.epicgames.com/documentation/unreal-engine/property-access-in-unreal-engine?application_version=5.8), to ensure the engine offloads the Animation Node Function onto the Worker Thread the animation update is executing on.
+If you want to further increase your project's performance you can implement [Animation Optimzation](animation-optimization-in-unreal-engine.md) techniques, such as [Property Access](property-access-in-unreal-engine.md), to ensure the engine offloads the Animation Node Function onto the Worker Thread the animation update is executing on.
 
 ### Sequence Player Nodes
 
@@ -86,15 +92,15 @@ You can use Convert nodes to pass through data from the context Sequence Player 
 After adding a Sequence Player node to your Animation Node Function graph, add a Convert node from the Function node's Node pin, and connect the output to the Player node's **Sequence Player** or **Sequence Evaluator** input.
 
 ![convert node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0bae2edc-1ea4-4b5d-8091-716e72b1cbcf/convertnode.png)
-
-
-When building an Animation Node Function directly on a Sequence Evaluator or Player node, you can use the pure function Convert nodes (green).
-
-![convert function pure](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f8f47731-a547-4e19-b4a9-584469e45d2c/green.png)
-
-When creating an Animation Node Function on different node types, for example a state machine, you must use the function convert nodes (blue) to properly convert the node to a Sequence Player or Evaluator.
-
-![convert function](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4f30543e-0a25-449d-8901-b8fe997c79df/blue.png)
+> [!NOTE]
+>
+> When building an Animation Node Function directly on a Sequence Evaluator or Player node, you can use the pure function Convert nodes (green).
+>
+> ![convert function pure](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f8f47731-a547-4e19-b4a9-584469e45d2c/green.png)
+>
+> When creating an Animation Node Function on different node types, for example a state machine, you must use the function convert nodes (blue) to properly convert the node to a Sequence Player or Evaluator.
+>
+> ![convert function](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4f30543e-0a25-449d-8901-b8fe997c79df/blue.png)
 
 ### State Machines
 
@@ -109,7 +115,7 @@ You can use Set State nodes to directly set an animation state using an Animatio
 | Property | Description |
 | --- | --- |
 | Update Context | Connect the Function node's Context pin to provide the Set State node with the requisite context for its operation, such as the delta time, and the current place in AnimGraph. |
-| Node | Set the node reference for the Set State node to use as a binding, the playrate, and the current playback time.  Ensure this node is connected to a Convert to Animation State Machine node to properly set the State Machine from the function graph.  When the function is bound directly to a State Machine node, you can use the pure Convert to Animation State Machine node (green). convert state function pure When the node is not connected directly to a state machine node, you must use the Convert to Animation State Machine function node (blue). conver state function |
+| Node | Set the node reference for the Set State node to use as a binding, the playrate, and the current playback time.  [!NOTE]  Ensure this node is connected to a Convert to Animation State Machine node to properly set the State Machine from the function graph.  When the function is bound directly to a State Machine node, you can use the pure Convert to Animation State Machine node (green). convert state function pure When the node is not connected directly to a state machine node, you must use the Convert to Animation State Machine function node (blue). conver state function |
 | Target State | Set the State the engine plays when this node becomes active. You can bind this pin using a dynamic value, or input a State's name using the field on the node. |
 | Duration | Set the duration of the transition blend from the Current State to the Target State. A value of `0.0` will result in an immediate transition, while larger values will result in slower transitions. |
 | Blend Type | Set the type of blend the node will use to transition the animations between states.  You can select from the following options:   * **Standard Blend**: Performs a linear blend. * **Inertialization**: Performs an Inertialized blend. |
@@ -155,4 +161,8 @@ You can also bind Animation Node Functions directly to Animation states. However
 
 For more information about using Animation Node Functions please see the Lyra example project.
 
+- [Animation In Lyra](animation-in-lyra-sample-game-in-unreal-engine.md) — An overview of the Animation System in Lyra
+
 To reference an example workflow of setting up an Animation Node Function, see the Distance Matching documentation.
+
+- [Distance Matching](distance-matching-in-unreal-engine.md) — An in depth look at Distance Matching in Unreal Engine with an example workflow implementation.

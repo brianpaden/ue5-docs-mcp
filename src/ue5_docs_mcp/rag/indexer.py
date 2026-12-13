@@ -240,6 +240,7 @@ def build_index_for_dir(
                 f"+{total_chunks_added} chunks embedded ({time.monotonic() - t0:.1f}s)"
             )
 
+        build_seconds = round(time.monotonic() - t0, 2)
         with conn:
             conn.executemany(
                 "INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)",
@@ -249,6 +250,7 @@ def build_index_for_dir(
                     ("embedding_dim", str(embedding_dim)),
                     ("ue_version", ue_version),
                     ("built_at", now_iso),
+                    ("build_seconds", str(build_seconds)),
                 ],
             )
 

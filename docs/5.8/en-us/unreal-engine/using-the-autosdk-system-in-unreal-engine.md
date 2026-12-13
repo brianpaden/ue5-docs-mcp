@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+The AutoSDK system enables users to distribute target platform SDKs while configuring them for Unreal Engine on demand.
+
 The **AutoSDK** system provides a mechanism for distributing target platform SDKs and configuring them for use by the engine on demand. It was designed for build machines to serve multiple branches with different SDK requirements without needing to manually manage installed packages, but may also be used by developers that do not require a full SDK install. Typically, only a minimal toolset is available by default (for example, a compiler or deployment software).
 
-[UnrealBuildTool](https://dev.epicgames.com/documentation/unreal-engine/unreal-build-tool-in-unreal-engine?application_version=5.8), [AutomationTool](https://dev.epicgames.com/documentation/unreal-engine/unreal-automation-tool-for-unreal-engine?application_version=5.8), and the Unreal Editor are all designed to work seamlessly with AutoSDK, and the switch between SDKs is handled by UnrealBuildTool (UBT), which is invoked by the other tools.
+[UnrealBuildTool](unreal-build-tool-in-unreal-engine.md), [AutomationTool](unreal-automation-tool-for-unreal-engine.md), and the Unreal Editor are all designed to work seamlessly with AutoSDK, and the switch between SDKs is handled by UnrealBuildTool (UBT), which is invoked by the other tools.
 
 For any engine verison, UnrealBuildTool has a preferred SDK version that it will attempt to use. These versions are typically defined by classes derived from `UEBuildPlatform` in the UBT source code.
 
@@ -14,7 +16,9 @@ For any engine verison, UnrealBuildTool has a preferred SDK version that it will
 
 Epic is not able to distribute SDKs for legal reasons, so this directory tree serves a template showing how to structure it. We recommend you start with an empty AutoSDK folder and copy files from here as you add a particular SDK version.
 
-Do not configure the AutoSDK system to use this folder. It is just a template, and the system will not work without adding additional files.
+> [!WARNING]
+>
+> Do not configure the AutoSDK system to use this folder. It is just a template, and the system will not work without adding additional files.
 
 So that multiple branches on a single machine can share it, the AutoSDK folder should be submitted to source control separately to the game or engine code.
 
@@ -34,7 +38,9 @@ The AutoSDK directory structure is loosely defined and generally left to the dis
 
 When run, Setup.bat will output a text file to the same directory called `OutputEnvVars.txt`, containing a list of environment variables to set in the form of `NAME=VALUE` as well as special directives to modify the `PATH` environment variable, such as `ADDPATH=Foo` and `STRIPPATH=Foo`.
 
-Setup scripts written by Epic for supported SDK versions are included under this directory.
+> [!TIP]
+>
+> Setup scripts written by Epic for supported SDK versions are included under this directory.
 
 ## Platforms
 

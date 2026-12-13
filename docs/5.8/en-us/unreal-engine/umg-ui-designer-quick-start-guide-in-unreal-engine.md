@@ -4,13 +4,17 @@
 
 > Application Version: 5.8
 
+Getting started with using Unreal Motion Graphics.
+
 This **Quick Start Guide** shows you how to implement some basic in-game HUD elements using **Unreal Motion Graphics UI Designer (UMG)**. Get familiar with example of the process of creating dynamic elements: health bar, energy bar, and counter of ammo. Also learn how to add them to the **Viewport**.
 
-All actions are described step by step and in detail. However, if you have never worked with **Unreal Engine**, then it is recommended that you first familiarize yourself with the [Level Designer Quick Start](https://dev.epicgames.com/documentation/unreal-engine/level-designer-quick-start-in-unreal-engine?application_version=5.8). Here you will find basic knowledge and terminology for working with UE. Also, this course contains links to more detailed information. Check them out if necessary.
+All actions are described step by step and in detail. However, if you have never worked with **Unreal Engine**, then it is recommended that you first familiarize yourself with the [Level Designer Quick Start](level-designer-quick-start-in-unreal-engine.md). Here you will find basic knowledge and terminology for working with UE. Also, this course contains links to more detailed information. Check them out if necessary.
 
 ## 1 - Required Project Setup
 
-For this tutorial, use the **Blueprint First Person** template with **Starter Content** enabled.
+> [!NOTE]
+>
+> For this tutorial, use the **Blueprint First Person** template with **Starter Content** enabled.
 
 Character appears unarmed at the start of game process. Ammo indication should appear in case Character take a weapon. For this reason, use two Widgets: HUD and HUD\_AmmoCount. You should adjust HUD Widget to display health and energy of the Character from the start of game process, and HUD\_AmmoCount Widget to display ammo in case taking a weapon.
 
@@ -20,7 +24,9 @@ Character appears unarmed at the start of game process. Ammo indication should a
 
    Use a Widget Blueprint to create and set up UI elements (HUD, Menus, and so on). With the help of this, you can visually layout UI elements and provide scripted functionality for it.
 
-   For more information on Widget Blueprints see [Widget Blueprints in UMG](https://dev.epicgames.com/documentation/unreal-engine/level-designer-quick-start-in-unreal-engine?application_version=5.8).
+   > [!NOTE]
+   >
+   > For more information on Widget Blueprints see [Widget Blueprints in UMG](level-designer-quick-start-in-unreal-engine.md).
 2. Create three more Widget Blueprints, name it **HUD\_AmmoCount**, **MainMenu**, **PauseMenu**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9537bf4e-5ee1-4eeb-8920-5a1119850e26/01-02_widgetsyouneed.png)
@@ -51,7 +57,9 @@ Character appears unarmed at the start of game process. Ammo indication should a
 
    You will use this variable for adjusting Energy Bar of the character in the the HUD Widget.
 
-   You should compile Blueprint by clicking the **Compile** button from the Tool Bar before input a Default Value.
+   > [!NOTE]
+   >
+   > You should compile Blueprint by clicking the **Compile** button from the Tool Bar before input a Default Value.
 5. Create another variable with **Integer** type and name it **Ammo**. Set the **Default Value** to **25**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b75d4f52-e976-48ed-afb1-cf9a764e41d6/01-15_ammodetail.png)
@@ -73,7 +81,7 @@ Character appears unarmed at the start of game process. Ammo indication should a
 
 ### Adjusting BP\_Rifle Blueprint
 
-The process of adjusting BP\_Rifle Blueprint is similar to adjusting BP\_FirstPersonCharacter Blueprint. In case you need more detail see section above [Adjusting BP\_FirstPersonCharacter Blueprint](https://dev.epicgames.com/documentation/unreal-engine/umg-ui-designer-quick-start-guide-in-unreal-engine?application_version=5.8#adjustingbp_firstpersoncharacterblueprint).
+The process of adjusting BP\_Rifle Blueprint is similar to adjusting BP\_FirstPersonCharacter Blueprint. In case you need more detail see section above [Adjusting BP\_FirstPersonCharacter Blueprint](umg-ui-designer-quick-start-guide-in-unreal-engine.md#adjustingbp_firstpersoncharacterblueprint).
 
 1. In the **Content Browser**, open the **BP\_Rifle** Blueprint located under the **Content/FirstPerson/Blueprints** folder.
 
@@ -110,9 +118,11 @@ In this chapter you can find information about the adjusting declaired variables
    With the help of this script, you will be able to test if Health is reduced by 0.25 from current value, every time you press **F**.
 4. **Compile** and **Save** the **BP\_FirstPersonCharacter** Blueprint and close it.
 
-   To add the ability to reload ammo do the following. Add the **R Key Event**. Hold **Alt** and drag the **Ammo** variable. Hold **Ctrl** and drag the **Max Ammo** variable. Connect it as shown in the image below.
-
-   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/46b4b10b-c3d6-402e-9926-0beecb2d8e25/01-46_reloadammo.png)
+   > [!TIP]
+   >
+   > To add the ability to reload ammo do the following. Add the **R Key Event**. Hold **Alt** and drag the **Ammo** variable. Hold **Ctrl** and drag the **Max Ammo** variable. Connect it as shown in the image below.
+   >
+   > ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/46b4b10b-c3d6-402e-9926-0beecb2d8e25/01-46_reloadammo.png)
 
 ### Adjusting Character Variables in BP\_Rifle Blueprint
 
@@ -148,9 +158,10 @@ To set up the visualization of HUD Widget do the following.
 
 1. Open **HUD** Widget Blueprint to access the **Widget Blueprint Editor**. With the help of this, you can create the visual layout and scripted functionality of HUD Widget.
 
-
-
-   For more information on the different facets of the Widget Blueprint Editor, see [Widget Blueprints in UMG](https://dev.epicgames.com/documentation/unreal-engine/widget-blueprints-in-umg-for-unreal-engine?application_version=5.8).
+   ![02-01_WidgetBPEditor.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2472d7dc-d6aa-4f4d-8cbf-2bfc78720bf1/02-01_widgetbpeditor.png)
+   > [!NOTE]
+   >
+   > For more information on the different facets of the Widget Blueprint Editor, see [Widget Blueprints in UMG](widget-blueprints-in-umg-for-unreal-engine.md).
 2. Find the **Horizontal Box** in the **Palette** panel under **Panel** and drag it onto the **Canvas Panel** in the **Hierarchy** panel.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3e12ed45-1181-4d6e-b4f5-ebea7b1f6938/02-02_horboxwidget1.png)
@@ -180,15 +191,15 @@ To set up the visualization of HUD Widget do the following.
 10. Do the same for the other **Text** widget, but enter **Energy:**. It should look as following.
 
     ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7b053d9e-8528-4145-be9c-c97c8947ae00/02-10_healthenergybar.png)
-
-
-    By default, UMG text widgets use a font from Unreal Engine. It allows you get started work in Unreal Engine quickly. However, this built-in font has some limitations. For example, it only supports a small set of languages. In most cases, it is necessary import custom fonts into Assets. For more details about setting up text widgets to use custom fonts see [Creating and Assigning Fonts in Unreal Engine User Interface](https://dev.epicgames.com/documentation/unreal-engine/creating-and-assigning-fonts-in-unreal-engine-user-interface?application_version=5.8).
+    > [!NOTE]
+    >
+    > By default, UMG text widgets use a font from Unreal Engine. It allows you get started work in Unreal Engine quickly. However, this built-in font has some limitations. For example, it only supports a small set of languages. In most cases, it is necessary import custom fonts into Assets. For more details about setting up text widgets to use custom fonts see [Creating and Assigning Fonts in Unreal Engine User Interface](creating-and-assigning-fonts-in-unreal-engine-user-interface.md).
 11. Select the **Progress Bar** next to **Health**, then in the **Details** panel set the **Fill Color and Opacity** to green color.
 
     ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/289c2fcf-f766-443b-a016-4ccf3fb96c51/02-11_healthcolor.png)
-
-
-    Progress Bar does not change color when assigning a color. This is because the **Percent** value to fill the bar is set to 0.0. You can change this to test out different colors. Later you will link this to the Health variable value of the Character.
+    > [!NOTE]
+    >
+    > Progress Bar does not change color when assigning a color. This is because the **Percent** value to fill the bar is set to 0.0. You can change this to test out different colors. Later you will link this to the Health variable value of the Character.
 12. Also set a Fill Color and Opacity for the **Energy** bar (For example, an orange color).
 13. Your HUD Widget layout should look as following.
 
@@ -216,7 +227,9 @@ To set up the visualization of HUD\_AmmoCount Widget do the following.
 
    You fix the Horizontal Box position regardless of screen size, due to the Anchors settings. The Widget stays the same distance from the Anchor Medallion when the screen is resized.
 
-   You can test different screen sizes by clicking and changing the **Preview Size** option inside the graph.
+   > [!NOTE]
+   >
+   > You can test different screen sizes by clicking and changing the **Preview Size** option inside the graph.
 5. **Compile** and **Save** the **HUD\_AmmoCount** Widget Blueprint and close it.
 
 ### Script: Health and Energy
@@ -259,7 +272,7 @@ The next step is provide functionality for the **HUD** Widget elements.
 
 ### Script: Ammo and AmmoMax
 
-Procedure of setting up Ammo variable is similar to setting Health and Energy variables. For more detailed information see section above [Script: Health and Energy](https://dev.epicgames.com/documentation/unreal-engine/umg-ui-designer-quick-start-guide-in-unreal-engine?application_version=5.8#script:healthandenergy).
+Procedure of setting up Ammo variable is similar to setting Health and Energy variables. For more detailed information see section above [Script: Health and Energy](umg-ui-designer-quick-start-guide-in-unreal-engine.md#script:healthandenergy).
 
 1. Open **HUD\_AmmoCount** Widget Blueprint and go to **Graph** tab.
 2. Create script for connection **HUD\_AmmoCount** Widget Blueprint to **BP\_FirstPersonCharacter** Blueprint as described before. This should look as following.
@@ -272,18 +285,20 @@ Procedure of setting up Ammo variable is similar to setting Health and Energy va
 5. In opened window, hold **Ctrl** and drag the copy of **MyCharacter** variable into the **Graph**. Drag the pin **MyCharacter** and select **Get Ammo**. Connect the **Ammo** pin to the **Return Value** of the **Return Node**. It should look as following.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c5cedbf0-bcad-4815-8d20-ac86c19829de/02-26_ammoscript.png)
-
-
-   A conversion node **To Text** will be created automatically after connecting **Ammo** node to the **Returned Node**.
+   > [!NOTE]
+   >
+   > A conversion node **To Text** will be created automatically after connecting **Ammo** node to the **Returned Node**.
 6. Repeat the process above for other **25** text and creating a binding for the "AmmoMax" text.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4852c529-5daf-4b87-8b06-1cba3fd3065a/02-27_ammomaxscript.png)
-
-
-   It is not necessary to do this if your max ammo is constant. However, with the help of this **AmmoMax** variable setting, you will be able to change it by creating a script in **BP\_FirstPersonCharacter**.
+   > [!NOTE]
+   >
+   > It is not necessary to do this if your max ammo is constant. However, with the help of this **AmmoMax** variable setting, you will be able to change it by creating a script in **BP\_FirstPersonCharacter**.
 7. Click **Compile** and **Save**, then click the **Play** button to play in the Editor.
 
 With the help of this quide, you have adjusted displaying Health and Energy Bars via HUD Widget, and displaying Ammo via HUD\_AmmoCount Widget. All these Widgets display current values from your Character Blueprint. In game process, the pressing **Space** cause the jump Character, reducing Energy; pressing **F** cause the reducing of the Health; the pressing **Left Mouse Button** cause fire the weapon, reducing Ammo.
+
+[Video: 1\_mmxiuhfm](https://dev.epicgames.com/community/api/cms/videos/1_mmxiuhfm/embed.html)
 
 In the next section, you will find the information on creating a Main Menu, which you can use to load into game you set up. Also, there is additional information on working with **Unreal Motion Graphics** and **Blueprints**.
 
@@ -291,5 +306,5 @@ In the next section, you will find the information on creating a Main Menu, whic
 
 Further reading related to the topics in this guide:
 
-* For more information on Unreal Motion Graphics, see: [UMG UI Designer](https://dev.epicgames.com/documentation/unreal-engine/umg-editor-reference-for-unreal-engine?application_version=5.8).
-* For more information on Blueprints, see: [Blueprints Visual Scripting](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8).
+* For more information on Unreal Motion Graphics, see: [UMG UI Designer](umg-editor-reference-for-unreal-engine.md).
+* For more information on Blueprints, see: [Blueprints Visual Scripting](blueprints-visual-scripting-in-unreal-engine.md).

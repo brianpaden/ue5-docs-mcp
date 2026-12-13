@@ -4,11 +4,17 @@
 
 > Application Version: 5.8
 
+Learn to activate and switch between different view perspectives.
+
 This tutorial will show you how to activate a camera, and change your active camera from one to another.
+
+[Video: 1\_oxp57bg5](https://dev.epicgames.com/community/api/cms/videos/1_oxp57bg5/embed.html)
 
 ## 1 - Place Cameras in the World
 
-If you are new to **Unreal Engine**, you might want to read our [Programming Quick Start](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-cpp-quick-start?application_version=5.8) first. For this tutorial, we will assume you are familiar with creating a project, adding C++ code to it, compiling your code, and adding **Components** to **Actors** in Unreal Engine.
+> [!TIP]
+>
+> If you are new to **Unreal Engine**, you might want to read our [Programming Quick Start](unreal-engine-cpp-quick-start.md) first. For this tutorial, we will assume you are familiar with creating a project, adding C++ code to it, compiling your code, and adding **Components** to **Actors** in Unreal Engine.
 
 1. We will begin by creating a new Basic Code project, with starter content, named "HowTo\_AutoCamera". The first thing we'll need to do is create two cameras in our world. Since there are multiple ways to set up cameras, we'll go with the two most common ways here. For our first camera, go to the **Place Actors** panel and select the **All Classes** tab, you'll find a **Camera** actor. Drag this into the **Level Editor** and position it so that it has a good view of our scene.
 
@@ -20,9 +26,9 @@ If you are new to **Unreal Engine**, you might want to read our [Programming Qui
 2. For our second camera, we'll use a method that goes a little more in-depth and gives us a little more control. Start by clicking the **Basic** tab in the **Place Actors** panel, then drag a **Cube** into the **Level Editor** window.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f0a434af-438d-403f-bf49-a7bea5373097/placecube.png)
-
-
-   We can use almost any actor class for this step. The MyActor class we created in the Quick Start tutorial might be interesting to substitute for the Cube.
+   > [!NOTE]
+   >
+   > We can use almost any actor class for this step. The MyActor class we created in the Quick Start tutorial might be interesting to substitute for the Cube.
 3. When our **Cube** actor is placed, add a **CameraComponent** by clicking the **+ Add Component** button in the **Details** panel for the **Cube**. You can now set the position and rotation of that **CameraComponent** to give us a different view of the scene than the **CameraActor** we placed earlier.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/245e60e5-355e-42f3-8fed-06fa292a95bc/cameratwoplacement.png)
@@ -50,7 +56,9 @@ With our world set up, we're now ready to create the class that will control our
    		
    ```
 
-   The **UPROPERTY** macro makes our variables visible to **Unreal Engine**. This way, values set in these variables will not be reset when we launch the game or reload our level or project in a future work session. We have also added the **EditAnywhere** keyword, which will allow us to set CameraOne and CameraTwo in the **Unreal Editor**.
+   > [!NOTE]
+   >
+   > The **UPROPERTY** macro makes our variables visible to **Unreal Engine**. This way, values set in these variables will not be reset when we launch the game or reload our level or project in a future work session. We have also added the **EditAnywhere** keyword, which will allow us to set CameraOne and CameraTwo in the **Unreal Editor**.
 3. In CameraDirector.cpp, add the following line of code to the top of the file, right underneath the other #include lines:
 
    ```
@@ -308,10 +316,10 @@ We now have a system that moves the player's camera based purely on game logic. 
 Using what you have learned, try to do the following:
 
 * Attach a Camera to a moving Actor to create a crane or dolly shot.
-* Use a single [Array](https://dev.epicgames.com/documentation/unreal-engine/array-containers-in-unreal-engine?application_version=5.8) variable to store your cameras, instead of CameraOne and CameraTwo, so you can go through a sequence of any number of cameras, instead of just two.
-* Instead of using [Actor](https://dev.epicgames.com/documentation/unreal-engine/actors-in-unreal-engine?application_version=5.8) pointers to store your cameras, create a [Structure](https://dev.epicgames.com/documentation/404) that holds the pointer, as well as time before changing the view, and blend time to the new view.
+* Use a single [Array](array-containers-in-unreal-engine.md) variable to store your cameras, instead of CameraOne and CameraTwo, so you can go through a sequence of any number of cameras, instead of just two.
+* Instead of using [Actor](actors-in-unreal-engine.md) pointers to store your cameras, create a [Structure](https://dev.epicgames.com/documentation/404) that holds the pointer, as well as time before changing the view, and blend time to the new view.
 
 As for the specifics covered in this tutorial:
 
-* For more information on Cameras and ways to control them, see the [Camera](https://dev.epicgames.com/documentation/unreal-engine/cameras-in-unreal-engine?application_version=5.8) framework page, or try the [Player-Controlled Cameras](https://dev.epicgames.com/documentation/unreal-engine/quick-start-guide-to-player-controlled-cameras-in-unreal-engine-cpp?application_version=5.8) tutorial.
-* For further tutorials, see the [C++ Programming Tutorials](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-cpp-programming-tutorials?application_version=5.8) page.
+* For more information on Cameras and ways to control them, see the [Camera](cameras-in-unreal-engine.md) framework page, or try the [Player-Controlled Cameras](https://dev.epicgames.com/documentation/unreal-engine/quick-start-guide-to-playercontrolled-cameras-in-unreal-engine-cpp?application_version=5.8) tutorial.
+* For further tutorials, see the [C++ Programming Tutorials](unreal-engine-cpp-programming-tutorials.md) page.

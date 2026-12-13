@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of Horde logs for use with Unreal Engine.
+
 Historically, working with large log files in CI systems has been difficult. Across several previous incarnations of our build infrastructure, we became used to plain-text logs, browser crashes when opening large cook logs, poor search performance, and so on.
 
 Logs are one of the things we wanted to get right in Horde from day one. At the top of our list of requirements were the abilities to:

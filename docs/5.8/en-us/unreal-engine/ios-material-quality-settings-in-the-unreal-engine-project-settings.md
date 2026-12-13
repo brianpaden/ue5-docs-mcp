@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the iOS Material Quality section of the Unreal Engine Project Settings.
+
 ## iOS Material Quality
 
 ### Forward Rendering Overrides

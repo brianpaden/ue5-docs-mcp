@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How To Import a Static Mesh into Unreal Engine.
+
 Many tools within **Unreal Engine** can help you create assets for your **Levels**. However, there may come a time when you have to create an asset in an exterior application and import it into Unreal Engine. In this tutorial, you will learn the basics of importing a Static Mesh, made in another 3D application, into the engine for placement in your Levels.
 
 ## Set Up
@@ -14,28 +16,12 @@ To make sure the transition from your 3D modeling software, whether it be Maya, 
 - Your mesh is exported as an FBX, the recommended file format for 3D objects.
 - Any textures and materials applied to your static mesh are supported file types.
 
-To learn more about supported file types, refer to [FBX Content Pipeline](https://dev.epicgames.com/documentation/unreal-engine/fbx-content-pipeline?application_version=5.8) and [Textures](https://dev.epicgames.com/documentation/unreal-engine/textures-in-unreal-engine?application_version=5.8) documentation.
+To learn more about supported file types, refer to [FBX Content Pipeline](fbx-content-pipeline.md) and [Textures](textures-in-unreal-engine.md) documentation.
 
-You can skip this step if you have a project you are already working on. However, if you need a project to work with, open the launcher and create a new project. For more information on creating projects in Unreal Engine, see  [Creating a New Project](https://dev.epicgames.com/documentation/unreal-engine/creating-a-new-project-in-unreal-engine?application_version=5.8).
+You can skip this step if you have a project you are already working on. However, if you need a project to work with, open the launcher and create a new project. For more information on creating projects in Unreal Engine, see  [Creating a New Project](creating-a-new-project-in-unreal-engine.md).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The project category and template you choose and whether or not you have included <strong>Starter Content</strong> will not matter for this tutorial.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The project category and template you choose and whether or not you have included **Starter Content** will not matter for this tutorial.
 
 ## Exporting
 
@@ -66,7 +52,7 @@ After you have selected the mesh to import, the **FBX Import Options** menu will
 
 _Click image for full size._
 
-However, there are many other options that you can play with when importing your mesh. To learn more about these options, refer to  [FBX Import Options Reference](https://dev.epicgames.com/documentation/unreal-engine/fbx-import-options-reference-in-unreal-engine?application_version=5.8).
+However, there are many other options that you can play with when importing your mesh. To learn more about these options, refer to  [FBX Import Options Reference](fbx-import-options-reference-in-unreal-engine.md).
 
 ![Import Options Expanded](https://dev.epicgames.com/community/api/documentation/image/52a6cf93-4903-4284-9cd0-2281a9239a01)
 
@@ -74,24 +60,8 @@ _Click image for full size._
 
 For this example, all of the defaults are fine and you can import the mesh the way it is.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The process is very similar if you have a mesh that you want to import as a <strong>Skeletal Mesh</strong>. You need to select the first checkbox,<em> Skeletal Mesh</em>, in the Mesh section.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The process is very similar if you have a mesh that you want to import as a **Skeletal Mesh**. You need to select the first checkbox, *Skeletal Mesh*, in the Mesh section.
 
 To finish the process, you can do one of the following:
 
@@ -114,23 +84,7 @@ After checking all your Assets have been properly imported, you need to save the
 
 The asterisks on your Asset icon are now gone, indicating a successful save.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Unreal Engine will save your imported Assets as .uasset in your project folder.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Unreal Engine will save your imported Assets as .uasset in your project folder.
 
-With your mesh imported into Unreal Engine and saved, you can now use it in your Level. To implement your mesh into your Level, refer to [Placing Actors](https://dev.epicgames.com/documentation/unreal-engine/placing-actors-in-unreal-engine?application_version=5.8).
+With your mesh imported into Unreal Engine and saved, you can now use it in your Level. To implement your mesh into your Level, refer to [Placing Actors](placing-actors-in-unreal-engine.md).

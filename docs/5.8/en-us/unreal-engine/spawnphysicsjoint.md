@@ -1,6 +1,6 @@
 # Spawn Physics Joint
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SpawnPhysicsJoint
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/spawnphysicsjoint
 
 > Application Version: 5.8
 

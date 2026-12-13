@@ -1,6 +1,6 @@
 # Draw Arc
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/DrawArc
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/drawarc
 
 > Application Version: 5.8
 

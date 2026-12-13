@@ -4,17 +4,21 @@
 
 > Application Version: 5.8
 
+Timer construct for performing delayed or repeated actions
+
 **Timers** schedule actions to be performed after a delay, or over a period of time. For example, you may want to make the player invulnerable after obtaining a power-up item, then restore vulnerability after 10 seconds. Or you may want to apply damage once per second while the player moves through a room filled with toxic gas. Such actions can be achieved through the use of timers.
 
 ## Timer Management
 
 Timers are managed in a global **Timer Manager** (of type `FTimerManager`). A global Timer Manager exists on the **Game Instance** Object, as well as on each **World**. Two main functions are used to set up timers with a Timer Manager: `SetTimer`, and `SetTimerForNextTick`, each with several overloads. Each one can be attached to any type of Object or function delegate, and `SetTimer` can be made to repeat at regular intervals, if desired. See the [Timer Manager API page](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/FTimerManager?application_version=5.8) for more detail on these functions.
 
-Timers will be canceled automatically if the Object that they are going to be called on, such as an Actor, is destroyed before the time is up. In this case, the timer handle will become invalid and the function will not be called.
+> [!NOTE]
+>
+> Timers will be canceled automatically if the Object that they are going to be called on, such as an Actor, is destroyed before the time is up. In this case, the timer handle will become invalid and the function will not be called.
 
 Accessing the Timer Manager can be done through the `AActor` function called `GetWorldTimerManager`, which calls up to the `GetTimerManager` function in `UWorld`. To access the global Timer Manager, use the `UGameInstance` function, `GetTimerManager'. This is also the fallback used if a World doesn't have its own Timer Manager for any reason, and can be used for function calls that aren't relevant to, or should not depend on, the existence of any specific World.
 
-Timers can be used with the standard C++ function pointers [`TFunction` Objects](https://dev.epicgames.com/documentation/404) or [Delegates](https://dev.epicgames.com/documentation/unreal-engine/delegates-and-lambda-functions-in-unreal-engine?application_version=5.8).
+Timers can be used with the standard C++ function pointers [`TFunction` Objects](https://dev.epicgames.com/documentation/404) or [Delegates](delegates-and-lambda-functions-in-unreal-engine.md).
 
 ### Setting and Clearing Timers
 
@@ -48,7 +52,9 @@ Example:
 	}
 ```
 
-Calling `SetTimer` with a rate less than or equal to zero is identical to calling `ClearTimer`.
+> [!TIP]
+>
+> Calling `SetTimer` with a rate less than or equal to zero is identical to calling `ClearTimer`.
 
 ### Pausing and Resuming Timers
 
@@ -91,7 +97,9 @@ Example:
 	GetWorldTimerManager().GetTimerElapsed(this, &AUTWeapon::RefireCheckTimer);
 ```
 
-The sum of the elapsed and remaining time for a timer should be equal to the rate of the timer.
+> [!NOTE]
+>
+> The sum of the elapsed and remaining time for a timer should be equal to the rate of the timer.
 
 ## Known Issues
 

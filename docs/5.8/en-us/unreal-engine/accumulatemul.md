@@ -1,8 +1,10 @@
 # AccumulateMul
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/AccumulateMul
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/accumulatemul
 
 > Application Version: 5.8
+
+2 nodes with name AccumulateMul
 
 ## AccumulateMul ()
 

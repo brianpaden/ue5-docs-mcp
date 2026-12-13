@@ -4,17 +4,19 @@
 
 > Application Version: 5.8
 
+Create attachment points within your Skeletal Mesh using Sockets.
+
 When attaching objects to Bones on your Skeletal Mesh, it may be necessary to offset this attachment. Instead of using math operations to estimate the offset transform, you can create **Sockets**. Sockets are dedicated attach points within the hierarchy of your Skeleton, which can be transformed relative to the Bone it is parented to. Once set up, you can attach your objects, weapons, and other actors to the Socket.
 
 This document provides an overview of how to create and use Sockets.
 
 #### Prerequisites
 
-* Your project has a [Skeletal Mesh](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-assets-in-unreal-engine?application_version=5.8).
+* Your project has a [Skeletal Mesh](skeletal-mesh-assets-in-unreal-engine.md).
 
 ## Creating Sockets
 
-Sockets are created from the **Skeleton Tree**, which can be accessed from any of the main [Animation Editors](https://dev.epicgames.com/documentation/unreal-engine/animation-editors-in-unreal-engine?application_version=5.8). Right-click on a Bone in the **Skeleton Tree** and select **Add Socket.**
+Sockets are created from the **Skeleton Tree**, which can be accessed from any of the main [Animation Editors](animation-editors-in-unreal-engine.md). Right-click on a Bone in the **Skeleton Tree** and select **Add Socket.**
 
 ![add socket](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3a39642c-cbfb-4202-91c3-e498446c6257/create1.png)
 
@@ -25,9 +27,9 @@ Your new Socket will now be displayed in the Skeleton Tree, parented to the Bone
 Sockets can be deleted by right-clicking on them and selecting **Delete** or by pressing **Delete** on your keyboard.
 
 ![delete socket](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a9bcfbcd-0fec-47b9-a064-6c3ea85b8731/create3.png)
-
-
-By default, when creating and manipulating Sockets, this will edit the [Skeleton Asset](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8) of your Skeletal Mesh. Therefore, you must save it when making Socket changes.
+> [!NOTE]
+>
+> By default, when creating and manipulating Sockets, this will edit the [Skeleton Asset](skeletons-in-unreal-engine.md) of your Skeletal Mesh. Therefore, you must save it when making Socket changes.
 
 ## Managing and Editing Sockets
 
@@ -35,7 +37,7 @@ Once you have created a Socket, you can interact with them in the following ways
 
 ### Socket Visibility
 
-By default, Sockets are not visible in the [Animation Editor Viewport](https://dev.epicgames.com/documentation/unreal-engine/animation-editors-in-unreal-engine?application_version=5.8#viewport), you can make them visible by navigating in the Viewport menu to **Character > Bones**, and enabling **Sockets**.
+By default, Sockets are not visible in the [Animation Editor Viewport](animation-editors-in-unreal-engine.md#viewport), you can make them visible by navigating in the Viewport menu to **Character > Bones**, and enabling **Sockets**.
 
 ![show sockets in viewport](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a617ad6f-a69a-462b-a99c-fd276546ae16/visibility.png)
 
@@ -64,16 +66,16 @@ Next, you can choose to either:
 
 ### Mesh Sockets
 
-When [sharing Skeletons](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8#sharingskeletons) between different Skeletal Meshes, it may be necessary to create Sockets that are exclusive for one of the Skeletal Meshes. This can be done by using **Mesh Sockets**, which will make a Socket exist on the **Skeletal Mesh**, instead of the **Skeleton**.
+When [sharing Skeletons](skeletons-in-unreal-engine.md#sharingskeletons) between different Skeletal Meshes, it may be necessary to create Sockets that are exclusive for one of the Skeletal Meshes. This can be done by using **Mesh Sockets**, which will make a Socket exist on the **Skeletal Mesh**, instead of the **Skeleton**.
 
 ![mesh socket compare](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7d14dca9-9701-4dbf-900e-ba132caf68d7/meshsocket1.png)
 
-To make a Mesh Socket, right-click an existing Socket and select **Create Mesh Socket**. This will convert the Socket into a Mesh Socket. Ensure that you are currently using the [Skeletal Mesh Editor](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-editor-in-unreal-engine?application_version=5.8) for the Skeletal Mesh you want to create this for.
+To make a Mesh Socket, right-click an existing Socket and select **Create Mesh Socket**. This will convert the Socket into a Mesh Socket. Ensure that you are currently using the [Skeletal Mesh Editor](skeletal-mesh-editor-in-unreal-engine.md) for the Skeletal Mesh you want to create this for.
 
 ![create mesh socket](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1a99f8a4-bc92-4e80-af54-53e701e8c7f0/meshsocket2.png)
-
-
-As with Sockets existing on the Skeleton Asset, Mesh Sockets will instead exist on the Skeletal Mesh, requiring you to save that asset if you create or modify Mesh Sockets.
+> [!NOTE]
+>
+> As with Sockets existing on the Skeleton Asset, Mesh Sockets will instead exist on the Skeletal Mesh, requiring you to save that asset if you create or modify Mesh Sockets.
 
 ### Socket Details
 
@@ -103,11 +105,11 @@ You can set up a basic attachment within a Level, where an object will be attach
 In the Level Outliner, drag the object onto your Skeletal Mesh Actor. A window will appear after where you can select any Bone or Socket to attach to. Select your Socket and the attachment process will complete.
 
 ![drag and drop socket attach](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1680a36a-c874-4936-b05f-a200bb6f9253/basic2.gif)
-
-
-When attaching in the Level, the object will retain its world transform from before, which can be useful if you are creating unique offsets for different objects. If you want the object to match the Socket's transform, then set the transform values of the object to default.
-
-![zero transform](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a03856ea-47d3-4d5c-9623-89f7eca480de/basic3.png)
+> [!NOTE]
+>
+> When attaching in the Level, the object will retain its world transform from before, which can be useful if you are creating unique offsets for different objects. If you want the object to match the Socket's transform, then set the transform values of the object to default.
+>
+> ![zero transform](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a03856ea-47d3-4d5c-9623-89f7eca480de/basic3.png)
 
 #### Context Menu
 
@@ -127,7 +129,7 @@ Next, you can quickly attach an object to any visible Socket by selecting the ob
 
 ### Basic Blueprint Attachment
 
-You can also set up a basic default attachment to a **Skeletal Mesh Component** in [Blueprints](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8).
+You can also set up a basic default attachment to a **Skeletal Mesh Component** in [Blueprints](blueprints-visual-scripting-in-unreal-engine.md).
 
 First, parent the object to the Skeletal Mesh Component by dragging the object on the Skeletal Mesh in the **Components** panel.
 
@@ -157,7 +159,7 @@ Attaching functions contain the following properties:
 | **Parent** | The parent actor or component that the **Target** is being attached to. |
 | **Socket** | The Socket to use when attaching |
 | **Location / Rotation / Scale Rule** | Transform rules that control where the **Target** should end up after being attached. You can select from the following options:   * **Keep Relative**, which maintains the current transform numerical values. This will likely cause the Target to pop into a new position and is useful to maintain the same offset coordinates when attaching. * **Keep World**, which will maintain the current visual transform of the Target. This will not cause a pop when attaching as a calculation will occur to maintain the same visual transform before and after the attachment. * **Snap to Target**, which will teleport the Target to the coordinates of the Parent or Socket. |
-| **Weld Simulated Bodies** | Whether or not to [weld](https://dev.epicgames.com/documentation/unreal-engine/welding-physics-bodies-in-unreal-engine-by-using-the-physics-asset-editor?application_version=5.8) the Target to the Parent. |
+| **Weld Simulated Bodies** | Whether or not to [weld](welding-physics-bodies-in-unreal-engine-by-using-the-physics-asset-editor.md) the Target to the Parent. |
 
 For detaching, you can use the following functions:
 

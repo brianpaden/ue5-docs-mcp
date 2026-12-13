@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview for interactively grouping triangles to create PolyGroups with the Paint PolyGroup modeling tool.
+
 The **Paint PolyGroups** tool provides the means for interactively painting PolyGroups on a mesh. A PolyGroup is a set of grouped triangles. You can use PolyGroups for various operations, such as:
 
 - Modeling and deformation
@@ -18,12 +20,12 @@ To learn more, see [Understanding PolyGroups](working-with-content/modeling-and-
 
 You can access the Paint PolyGroups tool from the following:
 
-- The **Attributes** category in **Modeling Mode**. To learn more about Modeling Mode and how to access it, see [Modeling Mode Overview](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8).
+- The **Attributes** category in **Modeling Mode**. To learn more about Modeling Mode and how to access it, see [Modeling Mode Overview](modeling-mode-in-unreal-engine.md).
 - The **Editing Tools** tab in the **Skeleton Editor**. To learn more, see [Skeleton Editing](animating-characters-and-objects/SkeletalMeshAnimation/AssetsFeatures/Skeleton/skeleton-creation).
 
 ## Using Paint PolyGroup
 
-The Paint PolyGroups tool carries over preexisting groupings when opening the tool. Choose the PolyGroup layer you want to edit from the **Active PolyGroup** property. To create new layers, use the [Edit Attributes](https://dev.epicgames.com/documentation/unreal-engine/edit-attributes-tool-in-unreal-engine?application_version=5.8) or [Generate PolyGroup](https://dev.epicgames.com/documentation/unreal-engine/generate-polygroups-tool-in-unreal-engine?application_version=5.8) tools.
+The Paint PolyGroups tool carries over preexisting groupings when opening the tool. Choose the PolyGroup layer you want to edit from the **Active PolyGroup** property. To create new layers, use the [Edit Attributes](edit-attributes-tool-in-unreal-engine.md) or [Generate PolyGroup](generate-polygroups-tool-in-unreal-engine.md) tools.
 
 Use the **Action** setting to choose any of the following selection modes for painting PolyGroups:
 
@@ -38,7 +40,7 @@ To create a different PolyGroup, add a value in the **Set Group** property. The 
 
 To help control group selection, use the quick action buttons in the **Freezing** and **Operations** sections.
 
-Once you are done using the tool, accept or cancel the changes in the [Tools Confirmation](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8) panel.
+Once you are done using the tool, accept or cancel the changes in the [Tools Confirmation](modeling-mode-in-unreal-engine.md) panel.
 
 ### Hotkeys
 

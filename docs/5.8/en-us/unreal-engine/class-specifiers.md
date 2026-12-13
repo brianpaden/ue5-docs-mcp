@@ -4,12 +4,14 @@
 
 > Application Version: 5.8
 
+Keywords used when declaring UClasses to specify how the class behaves with various aspects of the Engine and Editor.
+
 When declaring classes, **Class Specifiers** can be added to the declaration to control how the class behaves with various aspects of the Engine and Editor.
 
 | Class Specifier | Effect |
 | --- | --- |
 | `Abstract` | The **Abstract** Specifier declares the class as an "abstract base class", preventing the user from adding Actors of this class to Levels. This is useful for classes which are not meaningful on their own. For example, the `ATriggerBase` base class is abstract, while the `ATriggerBox` subclass is not abstract and can be placed in a Level. |
-| `AdvancedClassDisplay` | The **AdvancedClassDisplay** Specifier forces all properties of the class to show only in the advanced sections of any [details panel](https://dev.epicgames.com/documentation/unreal-engine/level-editor-details-panel-in-unreal-engine?application_version=5.8) where they appear. To override this on an individual property, use the `SimpleDisplay` specifier on that property. |
+| `AdvancedClassDisplay` | The **AdvancedClassDisplay** Specifier forces all properties of the class to show only in the advanced sections of any [details panel](level-editor-details-panel-in-unreal-engine.md) where they appear. To override this on an individual property, use the `SimpleDisplay` specifier on that property. |
 | `AutoCollapseCategories=(Category1, Category2, ...)` | The `AutoCollapseCategories` Specifier negates the effects, for the listed categories, of the **AutoExpandCategories** Specifier on a parent class. |
 | `AutoExpandCategories=(Category1, Category2, ...)` | Specifies one or more categories that should be automatically expanded in the Unreal Editor Property window for Objects of this class. To auto-expand variables declared with no category, use the name of the class which declares the variable. |
 | `Blueprintable` | Exposes this class as an acceptable base class for creating Blueprints. The default is `NotBlueprintable`, unless inherited otherwise. This Specifier is inherited by subclasses. |
@@ -48,7 +50,9 @@ When declaring classes, **Class Specifiers** can be added to the declaration to 
 
 When declaring classes, interfaces, structs, enums, enum values, functions, or properties, you can add **Metadata Specifiers** to control how they interact with various aspects of the engine and editor. Each type of data structure or member has its own list of Metadata Specifiers.
 
-Metadata only exists in the editor; do not write game logic that accesses metadata.
+> [!WARNING]
+>
+> Metadata only exists in the editor; do not write game logic that accesses metadata.
 
 Classes can use the following Metatag Specifiers:
 

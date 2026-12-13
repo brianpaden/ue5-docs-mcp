@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-**Animation Insights** is a [Plugin](https://dev.epicgames.com/documentation/unreal-engine/working-with-plugins-in-unreal-engine?application_version=5.8) for **Unreal Engine** that you can use to profile and observe your project's gameplay and animation systems' performance in real time, using visually rendered trace data. By recording trace information during **PIE** (**Play in Editor**) simulation, you can monitor your project's performance bottlenecks, in relation to frame rate targets, in order to find optimization opportunities.
+Use the Animation Insights to observe and profile your project's gameplay and animation performance during runtime.
+
+**Animation Insights** is a [Plugin](working-with-plugins-in-unreal-engine.md) for **Unreal Engine** that you can use to profile and observe your project's gameplay and animation systems' performance in real time, using visually rendered trace data. By recording trace information during **PIE** (**Play in Editor**) simulation, you can monitor your project's performance bottlenecks, in relation to frame rate targets, in order to find optimization opportunities.
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/772ce27c-0a2d-4b7e-b259-ca1f51eee23b/insights.png)
 
@@ -12,13 +14,13 @@ The Animation Insights plugin contains a performance graph that you can use to o
 
 You can enable trace recording, to observe changes in your project's data, for the following data types:
 
-* Animation **Poses**, [Curves](https://dev.epicgames.com/documentation/unreal-engine/animation-curves-in-unreal-engine?application_version=5.8), **Blend Weights**, [Montages](https://dev.epicgames.com/documentation/unreal-engine/animation-montage-in-unreal-engine?application_version=5.8), [Anim Notifies](https://dev.epicgames.com/documentation/unreal-engine/animation-notifies-in-unreal-engine?application_version=5.8) as well as a schematic [Anim Graph](https://dev.epicgames.com/documentation/unreal-engine/graphing-in-animation-blueprints-in-unreal-engine?application_version=5.8) view with a live update that replaces the `showdebug animation` system.
+* Animation **Poses**, [Curves](animation-curves-in-unreal-engine.md), **Blend Weights**, [Montages](animation-montage-in-unreal-engine.md), [Anim Notifies](animation-notifies-in-unreal-engine.md) as well as a schematic [Anim Graph](graphing-in-animation-blueprints-in-unreal-engine.md) view with a live update that replaces the `showdebug animation` system.
 
-Using [Trace Data Filtering](https://dev.epicgames.com/documentation/unreal-engine/animation-insights-in-unreal-engine?application_version=5.8#tracedatafiltering) you can select the specific trace data types written out to the recorded data set. You can also select the individual gameplay objects that output trace data using [Source Filtering](https://dev.epicgames.com/documentation/unreal-engine/animation-insights-in-unreal-engine?application_version=5.8#tracesourcefiltering).
+Using [Trace Data Filtering](animation-insights-in-unreal-engine.md#tracedatafiltering) you can select the specific trace data types written out to the recorded data set. You can also select the individual gameplay objects that output trace data using [Source Filtering](animation-insights-in-unreal-engine.md#tracesourcefiltering).
 
 #### Prerequisites
 
-* Enable the following [Plugins](https://dev.epicgames.com/documentation/unreal-engine/working-with-plugins-in-unreal-engine?application_version=5.8). Navigate in the **Menu Bar** to **Edit > Plugins** and locate the **Animation Insights**, **Insights Data Source Filters**, and **Trace Data Filtering** plugins, listed under the **Insights** section**,** or by using the **Search Bar**. Enable the Plugin and restart the editor.
+* Enable the following [Plugins](working-with-plugins-in-unreal-engine.md). Navigate in the **Menu Bar** to **Edit > Plugins** and locate the **Animation Insights**, **Insights Data Source Filters**, and **Trace Data Filtering** plugins, listed under the **Insights** section**,** or by using the **Search Bar**. Enable the Plugin and restart the editor.
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cf9b6800-b012-404c-99df-efae7830b435/plugins.png)
 
@@ -32,15 +34,19 @@ You can enable **Trace Channel Filters** in the **Trace Data Filtering** panel, 
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/17a95ec2-ce4d-4e9c-8c87-db87f5b6995c/toggletrace.png)
 
-Animation Insights stores this data in `.utrace` files in your computer's application data, you can access these trace files using the [Unreal Insights Application](https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.8), which you can launch alongside your editor by navigating in the **Menu Bar** to **Tools** > **Launch Unreal Insights**.
+Animation Insights stores this data in `.utrace` files in your computer's application data, you can access these trace files using the [Unreal Insights Application](unreal-insights-in-unreal-engine.md), which you can launch alongside your editor by navigating in the **Menu Bar** to **Tools** > **Launch Unreal Insights**.
 
-It is important to ensure animation traces are not left enabled beyond your debugging or optimization needs as the .utrace files can become very large.
+> [!NOTE]
+>
+> It is important to ensure animation traces are not left enabled beyond your debugging or optimization needs as the .utrace files can become very large.
 
 ### Trace Data Filtering
 
 After opening the Trace Data Filtering panel, you can toggle Trace Channel states individually to record or ignore select data types in real time. These selections are then tracked and recorded in the Animation Insights panel during and outside of PIE and rendered as a graph that you can use to observe changes in data over time.
 
-It is important to be selective about the amount of channels you enable, and how long they are left enabled. Selective channel filtering will limit the amount of performance overhead for your project, and the size of the stored `.utrace` files to save your computer's disk space.
+> [!TIP]
+>
+> It is important to be selective about the amount of channels you enable, and how long they are left enabled. Selective channel filtering will limit the amount of performance overhead for your project, and the size of the stored `.utrace` files to save your computer's disk space.
 
 After making Trace Channel selections, you can save the combination of selection as a Filter Preset, by selecting the **Filter Preset** drop down menu, and selecting **Save User Preset**.
 
@@ -54,7 +60,7 @@ By default there is a pre-set **Animation** filter that enables the most relevan
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3f5db140-5c2c-4ff3-9bbf-47e029b31fee/animpreset.png)
 
-For more information about tracing data types for debugging and optimization workflows, see the [Unreal Insights](https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.8) documentation.
+For more information about tracing data types for debugging and optimization workflows, see the [Unreal Insights](unreal-insights-in-unreal-engine.md) documentation.
 
 %testing-and-optimizing-your-content/unreal-insights:topic%
 
@@ -109,7 +115,7 @@ You can also control the trace recording that occurs during network operations f
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/273c1125-cf65-43d5-824f-9a48e3a95643/networldfilters.png)
 
-For more information about Trace Recording World Filters in Unreal Engine, see the [Channel Filtering](https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.8#memoryinsightswindow) documentation.
+For more information about Trace Recording World Filters in Unreal Engine, see the [Channel Filtering](unreal-insights-in-unreal-engine.md#memoryinsightswindow) documentation.
 
 ## Using Animation Insights
 

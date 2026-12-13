@@ -4,14 +4,16 @@
 
 > Application Version: 5.8
 
-Unreal Engine provides flexible tools for retargeting animation from one character to another. One of the ways you can do this is by using [IK Rigs](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-in-unreal-engine?application_version=5.8) in conjunction with the [IK Retargeter](https://dev.epicgames.com/documentation/404), which make it possible to retarget characters with vastly different skeleton hierarchies and proportions. Retargeting animations is a way to share animation data between multiple different skeletons without needing to create and manage new animations outside of Unreal Engine.
+Learn how to retarget two different bipedal characters using Unreal Engine's IK Rig and Retargeting features.
+
+Unreal Engine provides flexible tools for retargeting animation from one character to another. One of the ways you can do this is by using [IK Rigs](ik-rig-in-unreal-engine.md) in conjunction with the [IK Retargeter](https://dev.epicgames.com/documentation/404), which make it possible to retarget characters with vastly different skeleton hierarchies and proportions. Retargeting animations is a way to share animation data between multiple different skeletons without needing to create and manage new animations outside of Unreal Engine.
 
 This document provides an overview of how to use these tools to retarget animation between two different bipedal characters.
 
 #### Prerequisites
 
 * Your project contains at least two different bipedal characters. This example uses the Unreal Engine Mannequin available from the [Third Person Template](https://dev.epicgames.com/documentation/404) and the [Stack O Bot](https://www.fab.com/listings/b4dfff49-0e7d-4c4b-a6c5-8a0315831c9c).
-* Both characters should have different Skeleton Assets and bone hierarchies so you can maximize the rationale for retargeting this way. Otherwise, it may be better to use [Compatible Skeletons](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8#compatibleskeletons) if your characters have similar proportions and hierarchies.
+* Both characters should have different Skeleton Assets and bone hierarchies so you can maximize the rationale for retargeting this way. Otherwise, it may be better to use [Compatible Skeletons](skeletons-in-unreal-engine.md#compatibleskeletons) if your characters have similar proportions and hierarchies.
 
 ## Source and Target IK Rig Setup
 
@@ -56,16 +58,16 @@ To create a chain, follow these steps:
 1. Select the first bone of the chain in the **Hierarchy** panel, then select all bones down the hierarchy until you reach the last bone of the chain.
 2. Right-click these bones and select **New Retarget Chain from Selected Bones**.
 3. In the **Add New Retarget Chain** dialog window, make sure the **Chain Name** is set correctly, then click **OK**. In most cases, IK Rig will automatically assign this value from its list of [common chain names](https://dev.epicgames.com/documentation/404).
-4. In the **Add Goal to New Chain** dialog window, select **No Goal**. Typically, you do not need to add [IK Goals](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-in-unreal-engine?application_version=5.8#ikgoals) unless your retargeting requires additional IK adjustments, such as [Speed Planting](https://dev.epicgames.com/documentation/unreal-engine/fix-foot-sliding-with-ik-retargeter-in-unreal-engine?application_version=5.8), [Stride Warping](https://dev.epicgames.com/documentation/404), or **Blend to Source**.
+4. In the **Add Goal to New Chain** dialog window, select **No Goal**. Typically, you do not need to add [IK Goals](ik-rig-in-unreal-engine.md#ikgoals) unless your retargeting requires additional IK adjustments, such as [Speed Planting](fix-foot-sliding-with-ik-retargeter-in-unreal-engine.md), [Stride Warping](https://dev.epicgames.com/documentation/404), or **Blend to Source**.
 
 ![create chain](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/785fabc1-462d-4662-859d-0db04197b6ee/iksetup5.gif)
 
 Repeat this step for all major chains in both IK Rig Assets. Once completed, the **IK Retargeting** panel should be populated with several chains.
 
 ![create chains](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c0154ead-913e-45d6-84bf-7ccd843c9262/iksetup6.png)
-
-
-It is valid for a chain to consist of a single bone. This can happen in some cases, such as for shoulders, neck, or head bones. In those cases, you can still right-click a single bone in the **Hierarchy** panel and select **New Retarget Chain from Selected Bones**. The chain entry will have the same bone defined in the **Start Bone** and **End Bone** fields.
+> [!NOTE]
+>
+> It is valid for a chain to consist of a single bone. This can happen in some cases, such as for shoulders, neck, or head bones. In those cases, you can still right-click a single bone in the **Hierarchy** panel and select **New Retarget Chain from Selected Bones**. The chain entry will have the same bone defined in the **Start Bone** and **End Bone** fields.
 
 ## IK Retargeting
 
@@ -107,7 +109,7 @@ In the **Asset Browser** panel, double-click different animations to preview the
 
 ### Export Retargeting Results
 
-Once you are satisfied with your retargeting results on the target character, you can export the animations to [Animation Sequences](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8) that are compatible with that character's Skeleton. To do this, select the animations you want to export in the **Asset Browser** panel, then click **Export Selected Animations**.
+Once you are satisfied with your retargeting results on the target character, you can export the animations to [Animation Sequences](animation-sequences-in-unreal-engine.md) that are compatible with that character's Skeleton. To do this, select the animations you want to export in the **Asset Browser** panel, then click **Export Selected Animations**.
 
 ![export selected animations](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0eedbe80-99f1-4f4e-97f5-c08d2dec63fc/retargeting7.png)
 

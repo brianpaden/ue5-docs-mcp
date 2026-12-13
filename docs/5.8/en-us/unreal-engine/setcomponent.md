@@ -1,6 +1,6 @@
 # Set Component
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetComponent
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setcomponent
 
 > Application Version: 5.8
 

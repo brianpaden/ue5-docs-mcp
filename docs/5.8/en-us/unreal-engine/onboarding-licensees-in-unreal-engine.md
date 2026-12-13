@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Get started with Unreal Engine as a licensee.
+
 ## Term Definitions
 
 Learn the following terms before proceeding.
@@ -32,7 +34,7 @@ If you have Epic Pro Support as part of your licensee agreement with Epic Games,
 
 ### 3. Install Unreal Engine
 
-The next step is to install Unreal Engine. You first need to verify your system meets the [hardware and software requirements](https://dev.epicgames.com/documentation/unreal-engine/hardware-and-software-requirements-for-container-deployments-in-unreal-engine?application_version=5.8). Then, the simplest recommended method is using the Epic Games Launcher, which you can download [here](https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncherInstaller.msi?productName=enterprise). You can also use the UE offline installer provided to all paid licensees. If you intend to customize the source code or want to use distributed installation, you can find out more about your options below.
+The next step is to install Unreal Engine. You first need to verify your system meets the [hardware and software requirements](hardware-and-software-requirements-for-container-deployments-in-unreal-engine.md). Then, the simplest recommended method is using the Epic Games Launcher, which you can download [here](https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncherInstaller.msi?productName=enterprise). You can also use the UE offline installer provided to all paid licensees. If you intend to customize the source code or want to use distributed installation, you can find out more about your options below.
 
 ### 4. Install Datasmith Plugins (Optional)
 
@@ -50,11 +52,11 @@ When you first open Unreal Editor, the **Project Browser** will appear. You can 
 
 There's a wealth of learning resources to help you get up to speed, including our [Online Learning Platform](https://learn.unrealengine.com/). There's also lots of help available from the [Unreal Engine Documentation](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-6-documentation?application_version=5.6).
 
-For a more detailed explanation of installing, launching, and creating with Unreal Engine, see [Installing Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/onboarding-licensees-in-unreal-engine?application_version=5.8#installing-unreal-engine) on this page.
+For a more detailed explanation of installing, launching, and creating with Unreal Engine, see [Installing Unreal Engine](onboarding-licensees-in-unreal-engine.md#installing-unreal-engine) on this page.
 
 ## Accessing and Managing Accounts
 
-The first step toward getting yourself and your staff working with your Unreal Engine license is to set up everyone's access. This section is for technical administrators and provides more details than the information offered in the [Quick Start](https://dev.epicgames.com/documentation/unreal-engine/onboarding-licensees-in-unreal-engine?application_version=5.8#quick-start) guide.
+The first step toward getting yourself and your staff working with your Unreal Engine license is to set up everyone's access. This section is for technical administrators and provides more details than the information offered in the [Quick Start](onboarding-licensees-in-unreal-engine.md#quick-start) guide.
 
 ### Your Epic Games Account
 
@@ -86,1406 +88,137 @@ For your account's security, we require that you enable **two-factor authenticat
 
 ### Unreal Engine Hardware and Software Requirements
 
-Before installing the Unreal Engine, make sure your system can run it. You’ll want to review the requirements of using Unreal Engine for your development needs. The hardware and software specifications are based on the equipment we use for our own development needs, and any additional software that may be required for general usage or specific needs of development. You will find recommended system specifications for Unreal Engine use on Windows, Mac, and Linux below. For more information, see the [Installing Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/install-unreal-engine?application_version=5.8) documentation.
+Before installing the Unreal Engine, make sure your system can run it. You’ll want to review the requirements of using Unreal Engine for your development needs. The hardware and software specifications are based on the equipment we use for our own development needs, and any additional software that may be required for general usage or specific needs of development. You will find recommended system specifications for Unreal Engine use on Windows, Mac, and Linux below. For more information, see the [Installing Unreal Engine](install-unreal-engine.md) documentation.
 
 #### Recommended Hardware
 
 This section describes the recommended hardware for working with Unreal Engine.
 
-```json
-{
-  "type": "switch",
-  "switch_type": "operating_system",
-  "switchable_blocks": {
-    "windows": [
-      {
-        "type": "include",
-        "excerpt_id": 71,
-        "excerpt_assignment_id": 918,
-        "blocks": [
-          {
-            "type": "enhanced_table",
-            "widths": null,
-            "rows": [
-              [
-                [
-                  {
-                    "type": "enhanced_table_header",
-                    "content": "",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "enhanced_table_header",
-                    "content": "",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<b>Operating System</b>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "Windows 10 64-bit version 1909 revision .1350 or higher, or versions 2004 and 20H2 revision .789 or higher.",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  },
-                  {
-                    "type": "callout",
-                    "callout_type": "note",
-                    "blocks": [
-                      {
-                        "type": "paragraph",
-                        "content": "Windows 11 is compatible with UE5 and fits in the recommended specs.",
-                        "settings": {
-                          "is_hidden": false
-                        }
-                      }
-                    ],
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<b>Processor</b>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "Quad-core Intel or AMD, 2.5 GHz or faster",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<b>Memory</b>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "32 GB RAM",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<b>Graphics RAM</b>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "8 GB or more",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<b>Graphics Card</b>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "DirectX 11 or 12 compatible graphics card with the latest drivers.",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ]
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "callout",
-            "callout_type": "tip",
-            "blocks": [
-              {
-                "type": "paragraph",
-                "content": "Although some features have a minimum requirement of DirectX 11, we recommend DirectX 12 for most games. ",
-                "settings": {
-                  "is_hidden": false
-                }
-              },
-              {
-                "type": "paragraph",
-                "content": "DirectX11 is better for older PCs, especially laptops with integrated graphics. However, DirectX12 provides a higher frame rate, multi-core processing support, and parallel and asynchronous computing. ",
-                "settings": {
-                  "is_hidden": false
-                }
-              }
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        "excerpt_hash_id": "j1V",
-        "settings": {
-          "is_hidden": false
-        }
-      }
-    ],
-    "macos": [
-      {
-        "type": "include",
-        "excerpt_id": 77,
-        "excerpt_assignment_id": 919,
-        "blocks": [
-          {
-            "type": "enhanced_table",
-            "widths": null,
-            "rows": [
-              [
-                [
-                  {
-                    "type": "enhanced_table_header",
-                    "content": "",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "enhanced_table_header",
-                    "content": "",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<b>Recommended Operating System</b>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "Latest macOS 13 Ventura ",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<b>Recommended  Processor</b>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "Apple Silicon M3",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<b>Minimum Processor</b>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "M1 or M2 depending on rendering features",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<b>Recommended Memory</b>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "32 GB or more",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<b>Minimum Memory</b>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "16 GB",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<b>Graphics Card</b>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "Metal 1.2 Compatible Graphics Card",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ]
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        "excerpt_hash_id": "17Y",
-        "settings": {
-          "is_hidden": false
-        }
-      }
-    ],
-    "linux": [
-      {
-        "type": "include",
-        "excerpt_id": 82,
-        "excerpt_assignment_id": 920,
-        "blocks": [
-          {
-            "type": "enhanced_table",
-            "widths": null,
-            "rows": [
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<strong>Recommended Operating System</strong>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "Ubuntu 22.04",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<strong>Processor</strong>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "Quad-core Intel or AMD, 2.5 GHz or faster",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<strong>Memory</strong>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "32 GB RAM",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<strong>Graphics Card</strong>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "GeForce 2080",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<strong>Graphics RAM</strong>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "8 GB or more",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<strong>RHI Version</strong>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "Vulkan: AMD (RADV 24.0.9+) and NVIDIA (560+)",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ]
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        "excerpt_hash_id": "6kr",
-        "settings": {
-          "is_hidden": false
-        }
-      }
-    ]
-  },
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+### Windows
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To get the most out of rendering features in Unreal Engine 5, such as Nanite and Lumen, see the Requirements for UE5 Rendering Features section.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+|   |   |
+| --- | --- |
+| **Operating System** | Windows 10 64-bit version 1909 revision .1350 or higher, or versions 2004 and 20H2 revision .789 or higher. > [!NOTE] > Windows 11 is compatible with UE5 and fits in the recommended specs. |
+| **Processor** | Quad-core Intel or AMD, 2.5 GHz or faster |
+| **Memory** | 32 GB RAM |
+| **Graphics RAM** | 8 GB or more |
+| **Graphics Card** | DirectX 11 or 12 compatible graphics card with the latest drivers. |
+
+> [!TIP]
+> Although some features have a minimum requirement of DirectX 11, we recommend DirectX 12 for most games.
+>
+> DirectX11 is better for older PCs, especially laptops with integrated graphics. However, DirectX12 provides a higher frame rate, multi-core processing support, and parallel and asynchronous computing.
+
+### Macos
+
+|   |   |
+| --- | --- |
+| **Recommended Operating System** | Latest macOS 13 Ventura |
+| **Recommended Processor** | Apple Silicon M3 |
+| **Minimum Processor** | M1 or M2 depending on rendering features |
+| **Recommended Memory** | 32 GB or more |
+| **Minimum Memory** | 16 GB |
+| **Graphics Card** | Metal 1.2 Compatible Graphics Card |
+
+### Linux
+
+| **Recommended Operating System** | Ubuntu 22.04 |
+| --- | --- |
+| **Processor** | Quad-core Intel or AMD, 2.5 GHz or faster |
+| **Memory** | 32 GB RAM |
+| **Graphics Card** | GeForce 2080 |
+| **Graphics RAM** | 8 GB or more |
+| **RHI Version** | Vulkan: AMD (RADV 24.0.9+) and NVIDIA (560+) |
+
+> [!NOTE]
+> To get the most out of rendering features in Unreal Engine 5, such as Nanite and Lumen, see the Requirements for UE5 Rendering Features section.
 
 #### Minimum Software Requirements
 
 The minimum requirements for running Unreal Engine and Unreal Editor are listed below.
 
-```json
-{
-  "type": "switch",
-  "switch_type": "operating_system",
-  "switchable_blocks": {
-    "windows": [
-      {
-        "type": "include",
-        "excerpt_id": 72,
-        "excerpt_assignment_id": 921,
-        "blocks": [
-          {
-            "type": "enhanced_table",
-            "widths": null,
-            "rows": [
-              [
-                [
-                  {
-                    "type": "enhanced_table_header",
-                    "content": "Running the Engine",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "enhanced_table_header",
-                    "content": "",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<b>Operating System</b>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "Windows 10 version 1703 (Creators Update)",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<b>DirectX Runtime</b>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<a href=\"https://www.microsoft.com/en-us/download/details.aspx?id=8109\">DirectX End-User Runtimes (June 2010)</a>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ]
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        "excerpt_hash_id": "EgN",
-        "settings": {
-          "is_hidden": false
-        }
-      }
-    ],
-    "macos": [
-      {
-        "type": "include",
-        "excerpt_id": 78,
-        "excerpt_assignment_id": 922,
-        "blocks": [
-          {
-            "type": "enhanced_table",
-            "widths": null,
-            "rows": [
-              [
-                [
-                  {
-                    "type": "enhanced_table_header",
-                    "content": "Running the Engine",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "enhanced_table_header",
-                    "content": "",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<b>Minimum Operating System</b>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "Ventura 13.5",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ]
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        "excerpt_hash_id": "gXz",
-        "settings": {
-          "is_hidden": false
-        }
-      }
-    ],
-    "linux": [
-      {
-        "type": "include",
-        "excerpt_id": 81,
-        "excerpt_assignment_id": 923,
-        "blocks": [
-          {
-            "type": "enhanced_table",
-            "widths": null,
-            "rows": [
-              [
-                [
-                  {
-                    "type": "enhanced_table_header",
-                    "content": "Running the Engine",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "enhanced_table_header",
-                    "content": " ",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<strong>Operating System</strong>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "Rocky Linux 8 / Redhat Linux 8 or newer",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<strong>Linux Kernel Version</strong>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "kernel 4.18 or newer",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<strong>Additional Dependencies</strong>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "glibc 2.28 or newer",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ]
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "callout",
-            "callout_type": "note",
-            "blocks": [
-              {
-                "type": "paragraph",
-                "content": "If either Unreal Editor or installations of UE games take a very long time on startup, check that your <code>glibc</code> is version 2.35 or newer, as earlier versions have a slow implementation of <code>dlopen</code>.",
-                "settings": {
-                  "is_hidden": false
-                }
-              }
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        "excerpt_hash_id": "JgB",
-        "settings": {
-          "is_hidden": false
-        }
-      }
-    ]
-  },
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+### Windows
+
+| Running the Engine |   |
+| --- | --- |
+| **Operating System** | Windows 10 version 1703 (Creators Update) |
+| **DirectX Runtime** | [DirectX End-User Runtimes (June 2010)](https://www.microsoft.com/en-us/download/details.aspx?id=8109) |
+
+### Macos
+
+| Running the Engine |   |
+| --- | --- |
+| **Minimum Operating System** | Ventura 13.5 |
+
+### Linux
+
+| Running the Engine |   |
+| --- | --- |
+| **Operating System** | Rocky Linux 8 / Redhat Linux 8 or newer |
+| **Linux Kernel Version** | kernel 4.18 or newer |
+| **Additional Dependencies** | glibc 2.28 or newer |
+
+> [!NOTE]
+> If either Unreal Editor or installations of UE games take a very long time on startup, check that your `glibc` is version 2.35 or newer, as earlier versions have a slow implementation of `dlopen`.
 
 The requirements for programmers developing with UE are listed below.
 
-```json
-{
-  "type": "switch",
-  "switch_type": "operating_system",
-  "switchable_blocks": {
-    "windows": [
-      {
-        "type": "include",
-        "excerpt_id": 73,
-        "excerpt_assignment_id": 924,
-        "blocks": [
-          {
-            "type": "enhanced_table",
-            "widths": null,
-            "rows": [
-              [
-                [
-                  {
-                    "type": "enhanced_table_header",
-                    "content": "Developing with the engine",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "enhanced_table_header",
-                    "content": "",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "All 'Running the Engine' requirements (automatically installed)",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                []
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "Visual Studio Version",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "Visual Studio 2022",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ]
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "enhanced_table",
-            "widths": null,
-            "rows": [
-              [
-                [
-                  {
-                    "type": "enhanced_table_header",
-                    "content": "iOS App Development",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "enhanced_table_header",
-                    "content": "",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "iTunes Version",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "  <a href=\"http://www.apple.com/itunes\">iTunes 12 or higher</a>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ]
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "callout",
-            "callout_type": "tip",
-            "blocks": [
-              {
-                "type": "paragraph",
-                "content": "Although Visual Studio is recommended for Windows development, Unreal Engine also supports VS Code and Rider.",
-                "settings": {
-                  "is_hidden": false
-                }
-              }
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        "excerpt_hash_id": "0NQ",
-        "settings": {
-          "is_hidden": false
-        }
-      },
-      {
-        "type": "include",
-        "excerpt_id": 74,
-        "excerpt_assignment_id": 925,
-        "blocks": [
-          {
-            "type": "header",
-            "content": "Software Installed by the Prerequisite Installer",
-            "level": 2,
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "paragraph",
-            "content": "Unreal Engine includes a prerequisite installer that installs everything needed to run the editor and engine, including several DirectX components and Visual C++ redistributables. When you install Unreal Engine through the Epic Games Launcher, the Launcher automatically installs these prerequisites for you. However, you may need to run the prerequisite installer yourself if you build Unreal Engine from source, or if you need to prepare a computer with all the Unreal Engine prerequisites for a specific purpose—for example, if you are setting up a fresh computer to act as a <a data-document-id=\"3224924\" href=\"https://dev.epicgames.com/documentation/unreal-engine/unreal-swarm-in-unreal-engine?application_version=5.5\">Swarm Agent</a>.",
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "paragraph",
-            "content": "You can find the installer in the <code class=\"inline-code\">Engine/Extras/Redist/en-us</code> folder under your Unreal Engine installation location.",
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "callout",
-            "callout_type": "note",
-            "blocks": [
-              {
-                "type": "paragraph",
-                "content": "Support for 32-bit platforms was removed in Unreal Engine 5.",
-                "settings": {
-                  "is_hidden": false
-                }
-              }
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "paragraph",
-            "content": "If you use Perforce to get the Unreal Engine source code, you'll also find precompiled binaries in the same <code class=\"inline-code\">Engine/Extras/Redist/en-us</code> folder of the Perforce repository. The source for the installer is under <code class=\"inline-code\">Engine/Source/Programs/PrereqInstaller</code>.",
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "paragraph",
-            "content": "The following table lists the software that is installed by the prerequisite installer.",
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "enhanced_table",
-            "widths": null,
-            "rows": [
-              [
-                [
-                  {
-                    "type": "enhanced_table_header",
-                    "content": "DirectX Components",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "enhanced_table_header",
-                    "content": "Visual C++ Redists",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "XInput 1.3 (April 2007)",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "Visual C++ 2010 CRT",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "X3DAudio 1.7 (February 2010)",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "Visual C++ 2010 OpenMP library",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "XAudio 2.7 (June 2010)",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "Visual C++ 2012 CRT",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "D3D Compiler 4.3 (June 2010)",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "Visual C++ 2013 CRT",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "D3DCSX 4.3 (June 2010)",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "Visual C++ 2015 CRT",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "D3DX9 4.3 (June 2010)",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "Microsoft Visual C++ 2015-2022 Redistributable",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "D3DX10 4.3 (June 2010)",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                []
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "D3DX11 4.3 (June 2010)",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                []
-              ]
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "callout",
-            "callout_type": "note",
-            "blocks": [
-              {
-                "type": "paragraph",
-                "content": "The most important DirectX components from that list are the XInput, X3DAudio, and XAudio dependencies. These aren't included in standard installations of DirectX (and aren't distributed with Windows by default), so they have to be installed manually or distributed with the application.",
-                "settings": {
-                  "is_hidden": false
-                }
-              }
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        "excerpt_hash_id": "onE",
-        "settings": {
-          "is_hidden": false
-        }
-      }
-    ],
-    "macos": [
-      {
-        "type": "include",
-        "excerpt_id": 79,
-        "excerpt_assignment_id": 926,
-        "blocks": [
-          {
-            "type": "enhanced_table",
-            "widths": null,
-            "rows": [
-              [
-                [
-                  {
-                    "type": "enhanced_table_header",
-                    "content": "Developing with the Engine",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "enhanced_table_header",
-                    "content": "",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<b>Recommended Xcode Version</b>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "15.4 or newer",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<b>Minimum Xcode Version</b>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "Xcode 15.2",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ]
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        "excerpt_hash_id": "MgJ",
-        "settings": {
-          "is_hidden": false
-        }
-      }
-    ],
-    "linux": [
-      {
-        "type": "include",
-        "excerpt_id": 83,
-        "excerpt_assignment_id": 927,
-        "blocks": [
-          {
-            "type": "enhanced_table",
-            "widths": null,
-            "rows": [
-              [
-                [
-                  {
-                    "type": "enhanced_table_header",
-                    "content": "Developing with the Engine",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "enhanced_table_header",
-                    "content": " ",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<strong>Operating System</strong>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "Ubuntu 22.04, Rocky Linux 8",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<strong>Compiler</strong>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "clang 18.1.0",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "Optional",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                []
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<strong>IDE</strong>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "Visual Studio Code, Rider",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ]
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        "excerpt_hash_id": "mR4",
-        "settings": {
-          "is_hidden": false
-        }
-      }
-    ]
-  },
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+### Windows
+
+| Developing with the engine |   |
+| --- | --- |
+| All 'Running the Engine' requirements (automatically installed) |   |
+| Visual Studio Version | Visual Studio 2022 |
+
+| iOS App Development |   |
+| --- | --- |
+| iTunes Version | [iTunes 12 or higher](http://www.apple.com/itunes) |
+
+> [!TIP]
+> Although Visual Studio is recommended for Windows development, Unreal Engine also supports VS Code and Rider.
+
+#### Software Installed by the Prerequisite Installer
+
+Unreal Engine includes a prerequisite installer that installs everything needed to run the editor and engine, including several DirectX components and Visual C++ redistributables. When you install Unreal Engine through the Epic Games Launcher, the Launcher automatically installs these prerequisites for you. However, you may need to run the prerequisite installer yourself if you build Unreal Engine from source, or if you need to prepare a computer with all the Unreal Engine prerequisites for a specific purpose—for example, if you are setting up a fresh computer to act as a [Swarm Agent](unreal-swarm-in-unreal-engine.md).
+
+You can find the installer in the `Engine/Extras/Redist/en-us` folder under your Unreal Engine installation location.
+
+> [!NOTE]
+> Support for 32-bit platforms was removed in Unreal Engine 5.
+
+If you use Perforce to get the Unreal Engine source code, you'll also find precompiled binaries in the same `Engine/Extras/Redist/en-us` folder of the Perforce repository. The source for the installer is under `Engine/Source/Programs/PrereqInstaller`.
+
+The following table lists the software that is installed by the prerequisite installer.
+
+| DirectX Components | Visual C++ Redists |
+| --- | --- |
+| XInput 1.3 (April 2007) | Visual C++ 2010 CRT |
+| X3DAudio 1.7 (February 2010) | Visual C++ 2010 OpenMP library |
+| XAudio 2.7 (June 2010) | Visual C++ 2012 CRT |
+| D3D Compiler 4.3 (June 2010) | Visual C++ 2013 CRT |
+| D3DCSX 4.3 (June 2010) | Visual C++ 2015 CRT |
+| D3DX9 4.3 (June 2010) | Microsoft Visual C++ 2015-2022 Redistributable |
+| D3DX10 4.3 (June 2010) |   |
+| D3DX11 4.3 (June 2010) |   |
+
+> [!NOTE]
+> The most important DirectX components from that list are the XInput, X3DAudio, and XAudio dependencies. These aren't included in standard installations of DirectX (and aren't distributed with Windows by default), so they have to be installed manually or distributed with the application.
+
+### Macos
+
+| Developing with the Engine |   |
+| --- | --- |
+| **Recommended Xcode Version** | 15.4 or newer |
+| **Minimum Xcode Version** | Xcode 15.2 |
+
+### Linux
+
+| Developing with the Engine |   |
+| --- | --- |
+| **Operating System** | Ubuntu 22.04, Rocky Linux 8 |
+| **Compiler** | clang 18.1.0 |
+| Optional |   |
+| **IDE** | Visual Studio Code, Rider |
 
 #### Graphics Card Drivers
 
@@ -1495,1003 +228,69 @@ We recommend using the latest stable releases for your graphics card driver.
 - [Download AMD drivers](https://www.amd.com/en/support)
 - [Download Intel drivers](https://download%20intel%20drivers/)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you experience performance issues, <a href=\"https://software.intel.com/en-us/vtune\">VTune</a> can be an extremely useful tool for finding problems; however, it only works on Intel CPUs. One of the most common bottlenecks is disk I/O, so getting a RAID 0 disk array and extra RAM can help.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> If you experience performance issues, [VTune](https://software.intel.com/en-us/vtune) can be an extremely useful tool for finding problems; however, it only works on Intel CPUs. One of the most common bottlenecks is disk I/O, so getting a RAID 0 disk array and extra RAM can help.
 
-```json
-{
-  "type": "switch",
-  "switch_type": "operating_system",
-  "switchable_blocks": {
-    "windows": [
-      {
-        "type": "include",
-        "excerpt_id": 75,
-        "excerpt_assignment_id": 928,
-        "blocks": [
-          {
-            "type": "header",
-            "content": "Performance Notes",
-            "level": 2,
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "paragraph",
-            "content": "The spec below represents a typical system used at Epic Games (a Lenovo P620 Content Creation Workstation, standard version). This provides a reasonable guideline for developing games with Unreal Engine 5:",
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "enhanced_list",
-            "style": "unordered",
-            "items": [
-              [
-                {
-                  "type": "paragraph",
-                  "content": "Operating System: Windows 10 22H2",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ],
-              [
-                {
-                  "type": "paragraph",
-                  "content": "Power Supply: 1000W power supply unit",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ],
-              [
-                {
-                  "type": "paragraph",
-                  "content": "RAM: 128GB DDR4-3200",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ],
-              [
-                {
-                  "type": "paragraph",
-                  "content": "Processor: AMD Ryzen Threadripper Pro 3975WX Processor - 128MB Cache, 3.5 GHz base / 4.2 GHz turbo, 32 Cores / 64 Threads, 280w TDP",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ],
-              [
-                {
-                  "type": "paragraph",
-                  "content": "OS Drive: 1 TB M.2 NVMe3 x4 PCI-e SSD",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ],
-              [
-                {
-                  "type": "paragraph",
-                  "content": "DATA Drive: 4 TB Raid Array - 2 x 2TB NVMe3 x4 PCI-e SSD in Raid 0",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ],
-              [
-                {
-                  "type": "paragraph",
-                  "content": "GPU: Nvidia RTX 3080 - 10GB",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ],
-              [
-                {
-                  "type": "paragraph",
-                  "content": "NIC 1GBPS on-board + Intel X550-T1 10G PCI-e Ethernet adapter",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ],
-              [
-                {
-                  "type": "paragraph",
-                  "content": "TPM Compliant",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ]
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        "excerpt_hash_id": "LX0",
-        "settings": {
-          "is_hidden": false
-        }
-      }
-    ],
-    "linux": [
-      {
-        "type": "include",
-        "excerpt_id": 85,
-        "excerpt_assignment_id": 929,
-        "blocks": [
-          {
-            "type": "header",
-            "content": "Performance Notes",
-            "level": 2,
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "paragraph",
-            "content": "The spec below represents a typical system used at Epic (a Lenovo P620 Content Creation Workstation, standard version). This provides a reasonable guideline for developing games with Unreal Engine 5:",
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "enhanced_list",
-            "style": "unordered",
-            "items": [
-              [
-                {
-                  "type": "paragraph",
-                  "content": "Operating System: Ubuntu 22.04",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ],
-              [
-                {
-                  "type": "paragraph",
-                  "content": "Power Supply: 1000W power supply unit",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ],
-              [
-                {
-                  "type": "paragraph",
-                  "content": "RAM: 128GB DDR4-3200",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ],
-              [
-                {
-                  "type": "paragraph",
-                  "content": "Processor: AMD Ryzen Threadripper Pro 3975WX Processor - 128MB Cache, 3.5 GHz base / 4.2 GHz turbo, 32 Cores / 64 Threads, 280w TDP",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ],
-              [
-                {
-                  "type": "paragraph",
-                  "content": "OS Drive 1 TB M.2 NVMe3 x4 PCI-e SSD",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ],
-              [
-                {
-                  "type": "paragraph",
-                  "content": "DATA Drive 4 TB Raid Array - 2 x 2TB NVMe3 x4 PCI-e SSD in Raid 0",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ],
-              [
-                {
-                  "type": "paragraph",
-                  "content": "GPU: Nvidia RTX 3080 - 10GB",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ],
-              [
-                {
-                  "type": "paragraph",
-                  "content": "NIC 1GBPS on-board + Intel X550-T1 10G PCI-e Ethernet adapter",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ],
-              [
-                {
-                  "type": "paragraph",
-                  "content": "TPM Compliant",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ]
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        "excerpt_hash_id": "xNO",
-        "settings": {
-          "is_hidden": false
-        }
-      }
-    ]
-  },
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+### Windows
+
+#### Performance Notes
+
+The spec below represents a typical system used at Epic Games (a Lenovo P620 Content Creation Workstation, standard version). This provides a reasonable guideline for developing games with Unreal Engine 5:
+
+- Operating System: Windows 10 22H2
+- Power Supply: 1000W power supply unit
+- RAM: 128GB DDR4-3200
+- Processor: AMD Ryzen Threadripper Pro 3975WX Processor - 128MB Cache, 3.5 GHz base / 4.2 GHz turbo, 32 Cores / 64 Threads, 280w TDP
+- OS Drive: 1 TB M.2 NVMe3 x4 PCI-e SSD
+- DATA Drive: 4 TB Raid Array - 2 x 2TB NVMe3 x4 PCI-e SSD in Raid 0
+- GPU: Nvidia RTX 3080 - 10GB
+- NIC 1GBPS on-board + Intel X550-T1 10G PCI-e Ethernet adapter
+- TPM Compliant
+
+### Linux
+
+#### Performance Notes
+
+The spec below represents a typical system used at Epic (a Lenovo P620 Content Creation Workstation, standard version). This provides a reasonable guideline for developing games with Unreal Engine 5:
+
+- Operating System: Ubuntu 22.04
+- Power Supply: 1000W power supply unit
+- RAM: 128GB DDR4-3200
+- Processor: AMD Ryzen Threadripper Pro 3975WX Processor - 128MB Cache, 3.5 GHz base / 4.2 GHz turbo, 32 Cores / 64 Threads, 280w TDP
+- OS Drive 1 TB M.2 NVMe3 x4 PCI-e SSD
+- DATA Drive 4 TB Raid Array - 2 x 2TB NVMe3 x4 PCI-e SSD in Raid 0
+- GPU: Nvidia RTX 3080 - 10GB
+- NIC 1GBPS on-board + Intel X550-T1 10G PCI-e Ethernet adapter
+- TPM Compliant
 
 #### Requirements for UE5 Rendering Features
 
 Some of Unreal Engine's rendering features require more than the minimum specifications.
 
-```json
-{
-  "type": "switch",
-  "switch_type": "operating_system",
-  "switchable_blocks": {
-    "windows": [
-      {
-        "type": "include",
-        "excerpt_id": 76,
-        "excerpt_assignment_id": 930,
-        "blocks": [
-          {
-            "type": "enhanced_table",
-            "widths": null,
-            "rows": [
-              [
-                [
-                  {
-                    "type": "enhanced_table_header",
-                    "content": "UE5 Feature",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "enhanced_table_header",
-                    "content": "System Requirements",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<b>Lumen Global Illumination, Lumen Reflections, and MegaLights</b>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "enhanced_list",
-                    "style": "unordered",
-                    "items": [
-                      [
-                        {
-                          "type": "paragraph",
-                          "content": "Windows 10 build 1909.1350 and newer with DirectX 12 support.",
-                          "settings": {
-                            "is_hidden": false
-                          }
-                        },
-                        {
-                          "type": "enhanced_list",
-                          "style": "unordered",
-                          "items": [
-                            [
-                              {
-                                "type": "paragraph",
-                                "content": "<b>SM6</b> must be enabled in the Project Settings.",
-                                "settings": {
-                                  "is_hidden": false
-                                }
-                              }
-                            ]
-                          ],
-                          "settings": {
-                            "is_hidden": false
-                          }
-                        }
-                      ],
-                      [
-                        {
-                          "type": "paragraph",
-                          "content": "One of the following graphics cards:",
-                          "settings": {
-                            "is_hidden": false
-                          }
-                        },
-                        {
-                          "type": "enhanced_list",
-                          "style": "unordered",
-                          "items": [
-                            [
-                              {
-                                "type": "paragraph",
-                                "content": "AMD RX-6000 series or newer.",
-                                "settings": {
-                                  "is_hidden": false
-                                }
-                              }
-                            ],
-                            [
-                              {
-                                "type": "paragraph",
-                                "content": "Intel® Arc™ A-Series Graphics Cards or newer.",
-                                "settings": {
-                                  "is_hidden": false
-                                }
-                              }
-                            ],
-                            [
-                              {
-                                "type": "paragraph",
-                                "content": "NVIDIA RTX-2000 series or newer.",
-                                "settings": {
-                                  "is_hidden": false
-                                }
-                              }
-                            ]
-                          ],
-                          "settings": {
-                            "is_hidden": false
-                          }
-                        }
-                      ]
-                    ],
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  },
-                  {
-                    "type": "callout",
-                    "callout_type": "note",
-                    "blocks": [
-                      {
-                        "type": "paragraph",
-                        "content": "Lumen Hardware Ray Tracing now requires SM6 to be set in Project Settings.",
-                        "settings": {
-                          "is_hidden": false
-                        }
-                      }
-                    ],
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  },
-                  {
-                    "type": "paragraph",
-                    "content": "To learn more, see <a data-document-id=\"3224921\" href=\"https://dev.epicgames.com/documentation/unreal-engine/lumen-technical-details-in-unreal-engine?application_version=5.5\">Lumen Technical Details</a>.",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<b>Nanite Virtualized Geometry and Virtual Shadow Maps</b>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "enhanced_list",
-                    "style": "unordered",
-                    "items": [
-                      [
-                        {
-                          "type": "paragraph",
-                          "content": "All versions of Windows 10 build 1909.1350 and newer, and Windows 11 with support for<a href=\"https://devblogs.microsoft.com/directx/gettingstarted-dx12agility\"> DirectX 12 Agility SDK</a> are supported.",
-                          "settings": {
-                            "is_hidden": false
-                          }
-                        },
-                        {
-                          "type": "enhanced_list",
-                          "style": "unordered",
-                          "items": [
-                            [
-                              {
-                                "type": "paragraph",
-                                "content": "Windows 10 version 2004 and 20H2 — The revision number should exceed or be equal to .789.",
-                                "settings": {
-                                  "is_hidden": false
-                                }
-                              }
-                            ],
-                            [
-                              {
-                                "type": "paragraph",
-                                "content": "DirectX 12 (with Shader Model 6.6 atomics), or Vulkan (VK_KHR_shader_atomic_int64).",
-                                "settings": {
-                                  "is_hidden": false
-                                }
-                              }
-                            ],
-                            [
-                              {
-                                "type": "paragraph",
-                                "content": "\n<b>SM6</b> must be enabled in the Project Settings. (On by default in new projects.)\n\n<br>",
-                                "settings": {
-                                  "is_hidden": false
-                                }
-                              }
-                            ],
-                            [
-                              {
-                                "type": "paragraph",
-                                "content": "Windows 10 version 1909 — The revision number should exceed or be equal to .1350.",
-                                "settings": {
-                                  "is_hidden": false
-                                }
-                              }
-                            ]
-                          ],
-                          "settings": {
-                            "is_hidden": false
-                          }
-                        }
-                      ],
-                      [
-                        {
-                          "type": "paragraph",
-                          "content": "Latest graphics drivers.",
-                          "settings": {
-                            "is_hidden": false
-                          }
-                        }
-                      ]
-                    ],
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  },
-                  {
-                    "type": "paragraph",
-                    "content": "To learn more, see <a data-document-id=\"3225913\" href=\"https://dev.epicgames.com/documentation/unreal-engine/nanite-virtualized-geometry-in-unreal-engine?application_version=5.5\">Nanite Virtualized Geometry</a> and <a data-document-id=\"3225183\" href=\"https://dev.epicgames.com/documentation/unreal-engine/virtual-shadow-maps-in-unreal-engine?application_version=5.5\">Virtual Shadow Maps</a>.",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<b>Temporal Super Resolution</b>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "Runs on any video card that supports Shader Model 5, but the limit of 8UAVs per shader has performance implications. Temporal Super Resolution shaders compile with 16bit types enabled on D3D12 that supports Shader Model 6.",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  },
-                  {
-                    "type": "paragraph",
-                    "content": "To learn more, see <a data-document-id=\"3225866\" href=\"https://dev.epicgames.com/documentation/unreal-engine/temporal-super-resolution-in-unreal-engine?application_version=5.8\">Temporal Super Resolution</a>.",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ]
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        "excerpt_hash_id": "XAO",
-        "settings": {
-          "is_hidden": false
-        }
-      }
-    ],
-    "macos": [
-      {
-        "type": "include",
-        "excerpt_id": 80,
-        "excerpt_assignment_id": 931,
-        "blocks": [
-          {
-            "type": "enhanced_table",
-            "widths": null,
-            "rows": [
-              [
-                [
-                  {
-                    "type": "enhanced_table_header",
-                    "content": "UE5 Feature",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "enhanced_table_header",
-                    "content": "System Requirements",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<b>Lumen Global Illumination and Reflections with Software Ray Tracing</b>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "Apple computers with an Intel and AMD Based GPU and/or Apple Silicon M1+.",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  },
-                  {
-                    "type": "paragraph",
-                    "content": "To learn more, see <a data-document-id=\"3224921\" href=\"https://dev.epicgames.com/documentation/unreal-engine/lumen-technical-details-in-unreal-engine?application_version=5.5\">Lumen Technical Details</a>.",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<b>Lumen Global Illumination and Reflections with Hardware Ray Tracing and MegaLights</b>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "Not currently supported.",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  },
-                  {
-                    "type": "paragraph",
-                    "content": "\nTo learn more, see <a data-document-id=\"3224921\" href=\"https://dev.epicgames.com/documentation/unreal-engine/lumen-technical-details-in-unreal-engine?application_version=5.5\">Lumen Technical Details</a>.\n\n",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<b>Nanite Virtualized Geometry and Virtual Shadow Maps</b>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "Apple Silicon M2+ (beta support).",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  },
-                  {
-                    "type": "paragraph",
-                    "content": "To learn more, see <a data-document-id=\"3225913\" href=\"https://dev.epicgames.com/documentation/unreal-engine/nanite-virtualized-geometry-in-unreal-engine?application_version=5.5\">Nanite Virtualized Geometry</a>.",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<b>Temporal Super Resolution</b>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "Apple computers with an Intel and AMD Based GPU and/or Apple Silicon M1+.",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  },
-                  {
-                    "type": "paragraph",
-                    "content": "To learn more, see <a data-document-id=\"3225866\" href=\"https://dev.epicgames.com/documentation/unreal-engine/temporal-super-resolution-in-unreal-engine?application_version=5.8\">Temporal Super Resolution</a>.",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ]
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "paragraph",
-            "content": "<br>",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        "excerpt_hash_id": "akJ",
-        "settings": {
-          "is_hidden": false
-        }
-      }
-    ],
-    "linux": [
-      {
-        "type": "include",
-        "excerpt_id": 86,
-        "excerpt_assignment_id": 932,
-        "blocks": [
-          {
-            "type": "enhanced_table",
-            "widths": null,
-            "rows": [
-              [
-                [
-                  {
-                    "type": "enhanced_table_header",
-                    "content": "UE5 Feature",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "enhanced_table_header",
-                    "content": "System Requirements",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<b>Lumen Global Illumination, Lumen Reflections, and MegaLights</b>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "enhanced_list",
-                    "style": "unordered",
-                    "items": [
-                      [
-                        {
-                          "type": "paragraph",
-                          "content": "<strong>SM6</strong> must be enabled in the Project Settings.",
-                          "settings": {
-                            "is_hidden": false
-                          }
-                        }
-                      ],
-                      [
-                        {
-                          "type": "paragraph",
-                          "content": "One of the following graphics cards:",
-                          "settings": {
-                            "is_hidden": false
-                          }
-                        },
-                        {
-                          "type": "enhanced_list",
-                          "style": "unordered",
-                          "items": [
-                            [
-                              {
-                                "type": "paragraph",
-                                "content": "NVIDIA RTX-2000 series or newer.",
-                                "settings": {
-                                  "is_hidden": false
-                                }
-                              }
-                            ],
-                            [
-                              {
-                                "type": "paragraph",
-                                "content": "AMD RX-6000 series or newer.",
-                                "settings": {
-                                  "is_hidden": false
-                                }
-                              }
-                            ],
-                            [
-                              {
-                                "type": "paragraph",
-                                "content": "Intel® Arc™ A-Series Graphics Cards or newer.",
-                                "settings": {
-                                  "is_hidden": false
-                                }
-                              }
-                            ]
-                          ],
-                          "settings": {
-                            "is_hidden": false
-                          }
-                        }
-                      ]
-                    ],
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  },
-                  {
-                    "type": "callout",
-                    "callout_type": "note",
-                    "blocks": [
-                      {
-                        "type": "paragraph",
-                        "content": "Lumen Hardware Ray Tracing now requires SM6 to be set in Project Settings.",
-                        "settings": {
-                          "is_hidden": false
-                        }
-                      }
-                    ],
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  },
-                  {
-                    "type": "paragraph",
-                    "content": "To learn more see, <a data-document-id=\"3224921\" href=\"https://dev.epicgames.com/documentation/unreal-engine/lumen-technical-details-in-unreal-engine?application_version=5.5\">Lumen Technical Details</a>.",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<strong>Path Tracing</strong>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "enhanced_list",
-                    "style": "unordered",
-                    "items": [
-                      [
-                        {
-                          "type": "paragraph",
-                          "content": "<strong>SM6</strong> must be enabled in the Project Settings.",
-                          "settings": {
-                            "is_hidden": false
-                          }
-                        }
-                      ],
-                      [
-                        {
-                          "type": "paragraph",
-                          "content": "One of the following graphics cards:",
-                          "settings": {
-                            "is_hidden": false
-                          }
-                        },
-                        {
-                          "type": "enhanced_list",
-                          "style": "unordered",
-                          "items": [
-                            [
-                              {
-                                "type": "paragraph",
-                                "content": "NVIDIA RTX-2000 series or newer.",
-                                "settings": {
-                                  "is_hidden": false
-                                }
-                              }
-                            ],
-                            [
-                              {
-                                "type": "paragraph",
-                                "content": "AMD RX-6000 series or newer.",
-                                "settings": {
-                                  "is_hidden": false
-                                }
-                              }
-                            ]
-                          ],
-                          "settings": {
-                            "is_hidden": false
-                          }
-                        }
-                      ]
-                    ],
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  },
-                  {
-                    "type": "paragraph",
-                    "content": "To learn more, see <a data-document-id=\"3225088\" href=\"https://dev.epicgames.com/documentation/unreal-engine/path-tracer-in-unreal-engine?application_version=5.5\">Path Tracer</a>.",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<strong>Nanite Virtualized Geometry and Virtual Shadow Maps</strong>",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "enhanced_list",
-                    "style": "unordered",
-                    "items": [
-                      [
-                        {
-                          "type": "paragraph",
-                          "content": "GPU which supports the VK_KHR_shader_atomic_int64 Vulkan extension.",
-                          "settings": {
-                            "is_hidden": false
-                          }
-                        },
-                        {
-                          "type": "enhanced_list",
-                          "style": "unordered",
-                          "items": [
-                            [
-                              {
-                                "type": "paragraph",
-                                "content": "<strong>SM6</strong> must be enabled in the Project Settings. (On by default in new projects.)",
-                                "settings": {
-                                  "is_hidden": false
-                                }
-                              }
-                            ]
-                          ],
-                          "settings": {
-                            "is_hidden": false
-                          }
-                        }
-                      ],
-                      [
-                        {
-                          "type": "paragraph",
-                          "content": "Latest Graphics Drivers.",
-                          "settings": {
-                            "is_hidden": false
-                          }
-                        }
-                      ]
-                    ],
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  },
-                  {
-                    "type": "paragraph",
-                    "content": "To learn more see, <a data-document-id=\"3225913\" href=\"https://dev.epicgames.com/documentation/unreal-engine/nanite-virtualized-geometry-in-unreal-engine?application_version=5.5\">Nanite Virtualized Geometry</a> and <a data-document-id=\"3225183\" href=\"https://dev.epicgames.com/documentation/unreal-engine/virtual-shadow-maps-in-unreal-engine?application_version=5.5\">Virtual Shadow Maps</a>.",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ]
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        "excerpt_hash_id": "BLW",
-        "settings": {
-          "is_hidden": false
-        }
-      }
-    ]
-  },
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+### Windows
+
+| UE5 Feature | System Requirements |
+| --- | --- |
+| **Lumen Global Illumination, Lumen Reflections, and MegaLights** | Windows 10 build 1909.1350 and newer with DirectX 12 support. **SM6** must be enabled in the Project Settings. One of the following graphics cards: AMD RX-6000 series or newer. Intel® Arc™ A-Series Graphics Cards or newer. NVIDIA RTX-2000 series or newer. > [!NOTE] > Lumen Hardware Ray Tracing now requires SM6 to be set in Project Settings. To learn more, see [Lumen Technical Details](lumen-technical-details-in-unreal-engine.md). |
+| **Nanite Virtualized Geometry and Virtual Shadow Maps** | All versions of Windows 10 build 1909.1350 and newer, and Windows 11 with support for [DirectX 12 Agility SDK](https://devblogs.microsoft.com/directx/gettingstarted-dx12agility) are supported. Windows 10 version 2004 and 20H2 — The revision number should exceed or be equal to .789. DirectX 12 (with Shader Model 6.6 atomics), or Vulkan (VK\_KHR\_shader\_atomic\_int64). **SM6** must be enabled in the Project Settings. (On by default in new projects.) Windows 10 version 1909 — The revision number should exceed or be equal to .1350. Latest graphics drivers. To learn more, see [Nanite Virtualized Geometry](nanite-virtualized-geometry-in-unreal-engine.md) and [Virtual Shadow Maps](virtual-shadow-maps-in-unreal-engine.md). |
+| **Temporal Super Resolution** | Runs on any video card that supports Shader Model 5, but the limit of 8UAVs per shader has performance implications. Temporal Super Resolution shaders compile with 16bit types enabled on D3D12 that supports Shader Model 6. To learn more, see [Temporal Super Resolution](temporal-super-resolution-in-unreal-engine.md). |
+
+### Macos
+
+| UE5 Feature | System Requirements |
+| --- | --- |
+| **Lumen Global Illumination and Reflections with Software Ray Tracing** | Apple computers with an Intel and AMD Based GPU and/or Apple Silicon M1+. To learn more, see [Lumen Technical Details](lumen-technical-details-in-unreal-engine.md). |
+| **Lumen Global Illumination and Reflections with Hardware Ray Tracing and MegaLights** | Not currently supported. To learn more, see [Lumen Technical Details](lumen-technical-details-in-unreal-engine.md). |
+| **Nanite Virtualized Geometry and Virtual Shadow Maps** | Apple Silicon M2+ (beta support). To learn more, see [Nanite Virtualized Geometry](nanite-virtualized-geometry-in-unreal-engine.md). |
+| **Temporal Super Resolution** | Apple computers with an Intel and AMD Based GPU and/or Apple Silicon M1+. To learn more, see [Temporal Super Resolution](temporal-super-resolution-in-unreal-engine.md). |
+
+### Linux
+
+| UE5 Feature | System Requirements |
+| --- | --- |
+| **Lumen Global Illumination, Lumen Reflections, and MegaLights** | **SM6** must be enabled in the Project Settings. One of the following graphics cards: NVIDIA RTX-2000 series or newer. AMD RX-6000 series or newer. Intel® Arc™ A-Series Graphics Cards or newer. > [!NOTE] > Lumen Hardware Ray Tracing now requires SM6 to be set in Project Settings. To learn more see, [Lumen Technical Details](lumen-technical-details-in-unreal-engine.md). |
+| **Path Tracing** | **SM6** must be enabled in the Project Settings. One of the following graphics cards: NVIDIA RTX-2000 series or newer. AMD RX-6000 series or newer. To learn more, see [Path Tracer](path-tracer-in-unreal-engine.md). |
+| **Nanite Virtualized Geometry and Virtual Shadow Maps** | GPU which supports the VK\_KHR\_shader\_atomic\_int64 Vulkan extension. **SM6** must be enabled in the Project Settings. (On by default in new projects.) Latest Graphics Drivers. To learn more see, [Nanite Virtualized Geometry](nanite-virtualized-geometry-in-unreal-engine.md) and [Virtual Shadow Maps](virtual-shadow-maps-in-unreal-engine.md). |
 
 ### Acquiring Unreal Engine
 
@@ -2506,32 +305,16 @@ Use the following flow diagram to determine which is right for you, and then rea
 
 ![Choosing Unreal Engine Builds](https://dev.epicgames.com/community/api/documentation/image/155a13f6-a085-4c20-9524-8d237b0c2767)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Developing for consoles requires a source code build of the Unreal Engine and cannot use the pre-compiled version obtained through the Epic Games Launcher.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Developing for consoles requires a source code build of the Unreal Engine and cannot use the pre-compiled version obtained through the Epic Games Launcher.
 
 The following sections describe each way to acquire Unreal Engine in detail:
 
-- [A: Epic Games Launcher](https://dev.epicgames.com/documentation/unreal-engine/onboarding-licensees-in-unreal-engine?application_version=5.8#a-epic-games-launcher)
-- [B: UE5 Offline Installer](https://dev.epicgames.com/documentation/unreal-engine/onboarding-licensees-in-unreal-engine?application_version=5.8#b-ue5-offline-installer)
-- [C: UE5 Distributed Installation](https://dev.epicgames.com/documentation/unreal-engine/onboarding-licensees-in-unreal-engine?application_version=5.8#c-ue5-distributed-installation)
-- [D: GitHub](https://dev.epicgames.com/documentation/unreal-engine/onboarding-licensees-in-unreal-engine?application_version=5.8#d-git-hub)
-- [E: Perforce](https://dev.epicgames.com/documentation/unreal-engine/onboarding-licensees-in-unreal-engine?application_version=5.8#e-perforce)
+- [A: Epic Games Launcher](onboarding-licensees-in-unreal-engine.md#a-epic-games-launcher)
+- [B: UE5 Offline Installer](onboarding-licensees-in-unreal-engine.md#b-ue5-offline-installer)
+- [C: UE5 Distributed Installation](onboarding-licensees-in-unreal-engine.md#c-ue5-distributed-installation)
+- [D: GitHub](onboarding-licensees-in-unreal-engine.md#d-git-hub)
+- [E: Perforce](onboarding-licensees-in-unreal-engine.md#e-perforce)
 
 #### A: Epic Games Launcher
 
@@ -2553,57 +336,25 @@ Major versions receive smaller hotfix updates, represented by a point number, li
 
 When installing Unreal Engine, you can choose where it installs to (this can be important since the file size for the Unreal Engine is multiple gigabytes) and you are provided installation options. The **Options** provide a way for you to configure what you need to download, such as code required to develop for particular platforms.
 
-Once you have installed an engine version, see [Running UE from the Epic Games Launcher](https://dev.epicgames.com/documentation/unreal-engine/onboarding-licensees-in-unreal-engine?application_version=5.8#running-ue-from-the-epic-games-launcher) to open and begin creating with UE.
+Once you have installed an engine version, see [Running UE from the Epic Games Launcher](onboarding-licensees-in-unreal-engine.md#running-ue-from-the-epic-games-launcher) to open and begin creating with UE.
 
-We recommend you get started by learning the basics of Unreal Editor through [Getting Started with Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/onboarding-licensees-in-unreal-engine?application_version=5.8#getting-started-with-unreal-engine).
+We recommend you get started by learning the basics of Unreal Editor through [Getting Started with Unreal Engine](onboarding-licensees-in-unreal-engine.md#getting-started-with-unreal-engine).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "While on the Unreal Engine tab of the Epic Games Launcher, don't forget to explore the <b>News</b>, <b>Samples</b>, <b>Fab</b>, <b>Twinmotion</b>, and <b>RealityScan </b>pages to discover additional resources.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> While on the Unreal Engine tab of the Epic Games Launcher, don't forget to explore the **News**, **Samples**, **Fab**, **Twinmotion**, and **RealityScan**pages to discover additional resources.
 
 #### B: UE5 Offline Installer
 
 For businesses where Unreal Engine is used on computers without an internet connection, we provide an offline solution with a standalone version of Unreal Engine, available to all subscription licensees for download on the Developer Portal. It has an install wizard, and supports remote and silent installation. Documentation on how to use the installer is available as a PDF on the Developer Portal.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Offline installation limits access to the Fab marketplace for asset and plugin acquisition.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Offline installation limits access to the Fab marketplace for asset and plugin acquisition.
 
 #### C: UE5 Distributed Installation
 
 The traditional installation workflow for Unreal Engine is that the end-user directly downloads it, then either installs or compiles the engine on their local computer, depending on the choice of binary or source code. However, we are aware that this workflow is not appropriate for all organizations.
 
-It is possible for you to download the engine to a single computer, then mirror the installation out to other computers. We have prepared a document to provide more information regarding this installation process [here](https://dev.epicgames.com/documentation/unreal-engine/academic-installation-of-unreal-engine?application_version=5.8). The document was written specifically for academic institutions, but the installation information is applicable to other organizations.
+It is possible for you to download the engine to a single computer, then mirror the installation out to other computers. We have prepared a document to provide more information regarding this installation process [here](academic-installation-of-unreal-engine.md). The document was written specifically for academic institutions, but the installation information is applicable to other organizations.
 
 #### D: GitHub
 
@@ -2612,8 +363,8 @@ If you require the ability to modify source code for Unreal Engine, downloading 
 For GitHub access, you need to successfully link your Epic Games account with your GitHub account. Once you have done so, you can access Unreal Engine source code through GitHub. You can find more details below:
 
 1. [Link your GitHub account](https://www.unrealengine.com/ue4-on-github).
-2. [Download Unreal Engine source code](https://dev.epicgames.com/documentation/unreal-engine/downloading-source-code-in-unreal-engine?application_version=5.8).
-3. [Build the Unreal Engine source code](https://dev.epicgames.com/documentation/unreal-engine/building-unreal-engine-from-source?application_version=5.8).
+2. [Download Unreal Engine source code](downloading-source-code-in-unreal-engine.md).
+3. [Build the Unreal Engine source code](building-unreal-engine-from-source.md).
 
 #### E: Perforce
 
@@ -2621,44 +372,18 @@ For businesses that require source code access but whose needs are not met by Gi
 
 If you require Perforce access, contact your Epic Games Business Development representative for a custom licensee agreement that includes access to the Perforce depot. Once this is approved, the login credentials for the Perforce server are provided to your team's technical administrator by Epic Games. Only one set of login credentials is provided to each team.
 
-For more information, see [Accessing Unreal Engine with Perforce](https://dev.epicgames.com/documentation/unreal-engine/accessing-unreal-engine-with-perforce?application_version=5.8).
+For more information, see [Accessing Unreal Engine with Perforce](accessing-unreal-engine-with-perforce.md).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Please note that only one authorized user should log into the Perforce account. <b>Multiple users logging into the same account is a violation of the Perforce terms of service.</b> ",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Epic Games's guidance is for a single user or automation to use the account to sync engine builds to your local Perforce depot, and allow your staff access with their own individual Perforce accounts licensed by your company.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "If you don’t already have a Perforce license for your team, it is<a href=\"https://www.perforce.com/products/helix-core/free-version-control\"> free for up to 5 users</a> or you can<a href=\"https://www.perforce.com/how-buy\"> explore licensing options</a>.\n\n",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Please note that only one authorized user should log into the Perforce account. **Multiple users logging into the same account is a violation of the Perforce terms of service.**
+>
+> Epic Games's guidance is for a single user or automation to use the account to sync engine builds to your local Perforce depot, and allow your staff access with their own individual Perforce accounts licensed by your company.
+>
+> If you don’t already have a Perforce license for your team, it is [free for up to 5 users](https://www.perforce.com/products/helix-core/free-version-control) or you can [explore licensing options](https://www.perforce.com/how-buy).
 
 ### Optional Setup for Datasmith
 
-Datasmith is a core part of Unreal Engine, and is enabled by default when creating a new project from any of the categories of **Film, Television, and Live Events**; **Architecture**, **Engineering**, and **Construction**; or **Automotive, Product Design, and Manufacturing** (see the [Creating a New Project](https://dev.epicgames.com/documentation/unreal-engine/onboarding-licensees-in-unreal-engine?application_version=5.8#creating-a-new-project) section below for more details). If you are working with a project of a different category and want to enable Datasmith, in the Unreal Editor navigate to **Edit > Plugins > Importers**, enable the required Datasmith components, then restart Unreal Engine.
+Datasmith is a core part of Unreal Engine, and is enabled by default when creating a new project from any of the categories of **Film, Television, and Live Events**; **Architecture**, **Engineering**, and **Construction**; or **Automotive, Product Design, and Manufacturing** (see the [Creating a New Project](onboarding-licensees-in-unreal-engine.md#creating-a-new-project) section below for more details). If you are working with a project of a different category and want to enable Datasmith, in the Unreal Editor navigate to **Edit > Plugins > Importers**, enable the required Datasmith components, then restart Unreal Engine.
 
 Some formats, such as 3ds Max, SketchUp Pro, and Revit, also require you to install plug-ins in the source application. If you intend to export your assets from these applications, follow the link to get the [Exporter Plugins](https://www.unrealengine.com/en-US/studio/downloads) and install them.
 
@@ -2666,10 +391,10 @@ Some formats, such as 3ds Max, SketchUp Pro, and Revit, also require you to inst
 
 Unreal Engine offers a wealth of resources to help you and your staff succeed with your projects — everything from learning to use the Unreal Editor to tutorials that teach proficiency with advanced development techniques. This section will guide you through the information you need on that journey, and we recommend you share it with all staff who use Unreal Engine.
 
-- [Launch Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/onboarding-licensees-in-unreal-engine?application_version=5.8#launch-unreal-engine)
-- [Creating a New Project](https://dev.epicgames.com/documentation/unreal-engine/onboarding-licensees-in-unreal-engine?application_version=5.8#creating-a-new-project)
-- [Learning Resources](https://dev.epicgames.com/documentation/unreal-engine/onboarding-licensees-in-unreal-engine?application_version=5.8#learning-resources)
-- [Support Resources](https://dev.epicgames.com/documentation/unreal-engine/onboarding-licensees-in-unreal-engine?application_version=5.8#support-resources)
+- [Launch Unreal Engine](onboarding-licensees-in-unreal-engine.md#launch-unreal-engine)
+- [Creating a New Project](onboarding-licensees-in-unreal-engine.md#creating-a-new-project)
+- [Learning Resources](onboarding-licensees-in-unreal-engine.md#learning-resources)
+- [Support Resources](onboarding-licensees-in-unreal-engine.md#support-resources)
 
 ### Launch Unreal Engine
 
@@ -2681,317 +406,50 @@ If you used the Epic Games Launcher to install Unreal Engine, you can launch UE 
 
 If you installed Unreal Engine using compiled source code or a standalone offline build, navigate to the directory where you installed Unreal Engine, and locate the executable in the following path:
 
-```json
-{
-  "type": "switch",
-  "switch_type": "operating_system",
-  "switchable_blocks": {
-    "windows": [
-      {
-        "type": "paragraph",
-        "content": "<code class=\"inline-code\">\\Engine\\Binaries\\Win64\\UnrealEditor.exe</code>",
-        "settings": {
-          "is_hidden": false
-        }
-      }
-    ],
-    "macos": [
-      {
-        "type": "paragraph",
-        "content": "<code class=\"inline-code\">/Engine/Binaries/Mac/UnrealEditor.app</code>",
-        "settings": {
-          "is_hidden": false
-        }
-      }
-    ],
-    "linux": [
-      {
-        "type": "paragraph",
-        "content": "<code class=\"inline-code\">Engine/Binaries/Linux/UnrealEditor</code>",
-        "settings": {
-          "is_hidden": false
-        }
-      }
-    ]
-  },
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+### Windows
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You may want to create a desktop shortcut for easier access in the future.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+`\Engine\Binaries\Win64\UnrealEditor.exe`
+
+### Macos
+
+`/Engine/Binaries/Mac/UnrealEditor.app`
+
+### Linux
+
+`Engine/Binaries/Linux/UnrealEditor`
+
+> [!TIP]
+> You may want to create a desktop shortcut for easier access in the future.
 
 You have several options for how to launch the Unreal Editor executable.
 
 #### Running UE from the Executable
 
-```json
-{
-  "type": "switch",
-  "switch_type": "operating_system",
-  "switchable_blocks": {
-    "windows": [
-      {
-        "type": "include",
-        "excerpt_id": 107,
-        "excerpt_assignment_id": 933,
-        "blocks": [
-          {
-            "type": "enhanced_list",
-            "style": "ordered",
-            "items": [
-              [
-                {
-                  "type": "paragraph",
-                  "content": "Navigate to your <code class=\"inline-code\">[LauncherInstall][VersionNumber]\\Engine\\Binaries\\Win64</code> directory.",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ],
-              [
-                {
-                  "type": "paragraph",
-                  "content": "Right-click on the <code class=\"inline-code\">UEEditor.exe</code> executable and choose <b>Create shortcut</b>.",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ],
-              [
-                {
-                  "type": "paragraph",
-                  "content": "Rename the shortcut to something like <b>MyProject - Editor.exe</b> as this reflects that this shortcut runs the MyProject game editor.",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ],
-              [
-                {
-                  "type": "paragraph",
-                  "content": "Right-click on the newly created shortcut and choose <b>Properties</b>.",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ],
-              [
-                {
-                  "type": "paragraph",
-                  "content": "Add the name of the game to run as an argument at the end of the <b>Target</b> property:",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                },
-                {
-                  "type": "code_snippet",
-                  "description": "",
-                  "snippet_type": "shell",
-                  "title": "",
-                  "code_preview": "[LauncherInstall][VersionNumber]\\Engine\\Binaries\\Win64\\UEEditor.exe &quot;[ProjectPath][ProjectName].uproject&quot;",
-                  "lines_of_code": 1,
-                  "id": 35079,
-                  "url_signature": "eyJzbmlwcGV0X2lkIjozNTA3OSwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjI1OjM3KzAwOjAwIn0=--9474ac6052399dff8918689ad4c291ca0935a93b2e1357fe5f1d203b87a5ddd9",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ],
-              [
-                {
-                  "type": "paragraph",
-                  "content": "Press <b>OK</b> to save the changes.",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ],
-              [
-                {
-                  "type": "paragraph",
-                  "content": "Double-click the shortcut to launch the editor.",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ]
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        "excerpt_hash_id": "PqN",
-        "settings": {
-          "is_hidden": false
-        }
-      }
-    ],
-    "macos": [
-      {
-        "type": "include",
-        "excerpt_id": 108,
-        "excerpt_assignment_id": 934,
-        "blocks": [
-          {
-            "type": "paragraph",
-            "content": "The editor must be run from the command prompt to load a specific project directly (see above) or with no arguments (see below) to access the Project Browser. <br>",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        "excerpt_hash_id": "QRy",
-        "settings": {
-          "is_hidden": false
-        }
-      }
-    ]
-  },
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+### Windows
+
+1. Navigate to your `[LauncherInstall][VersionNumber]\Engine\Binaries\Win64` directory.
+2. Right-click on the `UEEditor.exe` executable and choose **Create shortcut**.
+3. Rename the shortcut to something like **MyProject - Editor.exe** as this reflects that this shortcut runs the MyProject game editor.
+4. Right-click on the newly created shortcut and choose **Properties**.
+5. Add the name of the game to run as an argument at the end of the **Target** property: ```bash [LauncherInstall][VersionNumber]\Engine\Binaries\Win64\UEEditor.exe "[ProjectPath][ProjectName].uproject" ```
+6. Press **OK** to save the changes.
+7. Double-click the shortcut to launch the editor.
+
+### Macos
+
+The editor must be run from the command prompt to load a specific project directly (see above) or with no arguments (see below) to access the Project Browser.
 
 #### Running UE from the Command Line
 
-```json
-{
-  "type": "switch",
-  "switch_type": "operating_system",
-  "switchable_blocks": {
-    "windows": [
-      {
-        "type": "include",
-        "excerpt_id": 105,
-        "excerpt_assignment_id": 935,
-        "blocks": [
-          {
-            "type": "enhanced_list",
-            "style": "ordered",
-            "items": [
-              [
-                {
-                  "type": "paragraph",
-                  "content": "From a command prompt, navigate to your <code class=\"inline-code\">[LauncherInstall][VersionNumber]\\Engine\\Binaries\\Win64</code> directory.",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ],
-              [
-                {
-                  "type": "paragraph",
-                  "content": "Run the <code class=\"inline-code\">UEEditor.exe</code>, passing it the path to your project.",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                },
-                {
-                  "type": "code_snippet",
-                  "description": "",
-                  "snippet_type": "shell",
-                  "title": "",
-                  "code_preview": "UEEditor.exe &quot;[ProjectPath][ProjectName].uproject&quot;",
-                  "lines_of_code": 1,
-                  "id": 35077,
-                  "url_signature": "eyJzbmlwcGV0X2lkIjozNTA3NywidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjI1OjM3KzAwOjAwIn0=--29fcd4a68f53e28735541f604beef3da5ee01705eee92cfe308ecceda076c9e3",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ]
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        "excerpt_hash_id": "qkE",
-        "settings": {
-          "is_hidden": false
-        }
-      }
-    ],
-    "macos": [
-      {
-        "type": "include",
-        "excerpt_id": 106,
-        "excerpt_assignment_id": 936,
-        "blocks": [
-          {
-            "type": "enhanced_list",
-            "style": "ordered",
-            "items": [
-              [
-                {
-                  "type": "paragraph",
-                  "content": "From a command prompt, navigate to your <code class=\"inline-code\">[LauncherInstall]/[VersionNumber]/Engine/Binaries/Mac</code> directory.",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ],
-              [
-                {
-                  "type": "paragraph",
-                  "content": "Run the <code class=\"inline-code\">UEEditor.app</code> passing it the path to your project:",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                },
-                {
-                  "type": "code_snippet",
-                  "description": "",
-                  "snippet_type": "shell",
-                  "title": "",
-                  "code_preview": "open UEEditor.app --args &quot;[ProjectPath]/[ProjectName].uproject&quot;",
-                  "lines_of_code": 1,
-                  "id": 35078,
-                  "url_signature": "eyJzbmlwcGV0X2lkIjozNTA3OCwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjI1OjM3KzAwOjAwIn0=--5bde636d8ead0d613bb80d5da3bbfe612203b9091a15f919974ef2e725ab9ee5",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ]
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        "excerpt_hash_id": "Ram",
-        "settings": {
-          "is_hidden": false
-        }
-      }
-    ]
-  },
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+### Windows
+
+1. From a command prompt, navigate to your `[LauncherInstall][VersionNumber]\Engine\Binaries\Win64` directory.
+2. Run the `UEEditor.exe`, passing it the path to your project. ```bash UEEditor.exe "[ProjectPath][ProjectName].uproject" ```
+
+### Macos
+
+1. From a command prompt, navigate to your `[LauncherInstall]/[VersionNumber]/Engine/Binaries/Mac` directory.
+2. Run the `UEEditor.app` passing it the path to your project: ```bash open UEEditor.app --args "[ProjectPath]/[ProjectName].uproject" ```
 
 #### Running UE with No Arguments (Stand-alone)
 
@@ -3014,82 +472,25 @@ _Creating a new project in Unreal Engine from the Project Browser window._
 To create a new project, follow these steps:
 
 1. Select the **development category** (1) that best matches your industry and project goals. You can select from the following categories: Games Film, Television, and Live Events Architecture, Engineering, and Construction (AEC) Automotive, Product Design, and Manufacturing (APM)
-2. Select a **template** (2) for your project. The templates you can choose from are based on the category you selected in step 1.
-3. Configure the **Project Defaults** (3). In this section, you can select your target platform (that is, the hardware where your game or application will run, like a computer or a mobile device), configure quality and ray tracing settings, and more.
+2. Select a **template** (2) for your project. The templates you can choose from are based on the category you selected in step 1. > [!TIP] > Unreal Engine contains a number of **project templates** you can use as a starting point for your own projects. To learn more about the different project templates available, refer to the [Templates Reference](unreal-engine-templates-reference.md) page.
+3. Configure the **Project Defaults** (3). In this section, you can select your target platform (that is, the hardware where your game or application will run, like a computer or a mobile device), configure quality and ray tracing settings, and more. > [!NOTE] > Some of the settings below may not be available for certain templates. For example, the Handheld AR template can only use Blueprint implementation. You can configure the following settings: | **Implementation** | Select how you want to implement your project's logic, such as character movement, level transitions, and so on. You can choose from the following options: **Blueprint**, if you want to build your project in the Unreal Editor, and use the Blueprint Visual Scripting system to create interactions and behavior. **C++**, if you want to build your project by programming with C++ in Visual Studio. > [!TIP] > For more information about these implementation methods, refer to the following pages: > > - [Blueprint Visual Scripting](blueprints-visual-scripting-in-unreal-engine.md) > - [Programming with C++](programming-with-cpp-in-unreal-engine.md) | | --- | --- | | **Target Platform** | Select the type of platform your project is intended for: **Desktop** **Mobile** | | **Quality Preset** | Select the maximum quality level, based on which platform your project targets. We recommend that you choose: **Maximum**, if you are developing your project for a computer or game console. **Scalable**, if you are developing your project for mobile devices. | | **Starter Content** | Select whether you want your new project to include **starter content**. Starter content includes some simple static meshes with basic textures and materials. It is useful if you want to start learning and experimenting immediately, without sourcing and importing custom content. Starter content is only intended for early development; when you are ready to replace it with production-quality assets, you can either shop on [Fab](https://www.fab.com/), or import your own assets from other applications. | | **Ray Tracing** | Select whether to enable or disable **ray tracing** for your project. > [!TIP] > For more information about ray tracing in Unreal Engine, refer to the [Hardware Ray Tracing and Path Tracing Features](ray-tracing-and-path-tracing-features-in-unreal-engine.md) page. |
 4. Select where you want to store your project, and give your project a name (4).
 5. Click **Create** (5) to finish creating your new project. Unreal Engine creates a new project with the settings you configured, and then automatically opens the project.
 
 Once you have created your project, you can reload it when launching Unreal Editor either by selecting it on the launcher from the **My Projects** section or by creating a desktop shortcut with the target properties such as:
 
-```json
-{
-  "type": "switch",
-  "switch_type": "operating_system",
-  "switchable_blocks": {
-    "windows": [
-      {
-        "type": "include",
-        "excerpt_id": 946,
-        "excerpt_assignment_id": 625,
-        "blocks": [
-          {
-            "type": "paragraph",
-            "content": "<code class=\"inline-code\">UNREAL_ENGINE_ROOT\\Engine\\Binaries\\Win64\\UnrealEditor.exe \"PROJECT_DIR\\PROJECT_NAME.uproject\"</code>",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        "excerpt_hash_id": "zPB",
-        "settings": {
-          "is_hidden": false
-        }
-      }
-    ],
-    "macos": [
-      {
-        "type": "include",
-        "excerpt_id": 947,
-        "excerpt_assignment_id": 626,
-        "blocks": [
-          {
-            "type": "paragraph",
-            "content": "<code class=\"inline-code\">UNREAL_ENGINE_ROOT/Engine/Binaries/Mac/UnrealEditor.app \"PROJECT_DIR/PROJECT_NAME.uproject\"</code>",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        "excerpt_hash_id": "5b8",
-        "settings": {
-          "is_hidden": false
-        }
-      }
-    ],
-    "linux": [
-      {
-        "type": "callout",
-        "callout_type": "note",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "content": "  Launching projects directly from shortcuts is not available on Linux.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        "settings": {
-          "is_hidden": false
-        }
-      }
-    ]
-  },
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+### Windows
+
+`UNREAL_ENGINE_ROOT\Engine\Binaries\Win64\UnrealEditor.exe "PROJECT_DIR\PROJECT_NAME.uproject"`
+
+### Macos
+
+`UNREAL_ENGINE_ROOT/Engine/Binaries/Mac/UnrealEditor.app "PROJECT_DIR/PROJECT_NAME.uproject"`
+
+### Linux
+
+> [!NOTE]
+> Launching projects directly from shortcuts is not available on Linux.
 
 ### Learning Resources
 
@@ -3109,7 +510,7 @@ The [Unreal Engine Documentation](https://docs.unrealengine.com/) features quick
 
 We recommend you get started by learning the basics of Unreal Editor through Getting Started with Unreal Engine. Once you have a basic familiarity with the engine, you can search for information on the docs site to learn more about specific topics.
 
-For information about using Datasmith, see the [Datasmith](https://dev.epicgames.com/documentation/unreal-engine/datasmith-plugins-for-unreal-engine?application_version=5.5) documentation.
+For information about using Datasmith, see the [Datasmith](datasmith-plugins-for-unreal-engine.md) documentation.
 
 ##### Other Product Documentation
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A guide to stylizing Widget Blueprints in UMG.
+
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/46377112-d3eb-4daa-8efe-d98f8e05ada2/styleheader.png)
 
 When it comes to creating your UI screens through UMG, arranging the layout of your elements is only the beginning. For each of your Buttons, Bars, Text Boxes, etc. there are several Style options that can be assigned directly within UMG from the **Details** panel that can affect the way that they appear.
@@ -53,11 +55,15 @@ Examples of each are provided below:
 
 You can assign Textures as your Image asset, but there are some flags you will want to set in order for the Texture to show up on every device, and to show up crisp and without compression artifacts. Inside the Texture Edtior under Level Of Detail, set **Mip Gen Settings** to **NoMipmaps** and set the **LOD Group** to **UI**. Under Compression, set the **Compression Setting** to **TC Editor Icon**.
 
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b64a9a68-1045-44ef-a1d0-499bc6248544/texturesetup.png)
+
 *Click for full view.*
 
 #### Material Based Images
 
 Materials can also be assigned as the Image asset for your Image States, but you will need to change a few settings. Inside the Material, in the **Details** panel under **Usage**, you will need to check the **Used with UI** checkbox. This enables compiling a different shader specifically for Slate. You also need to only output **Emissive Color**.
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0b91a5db-3f73-4e75-8712-c6fdbd275249/usedwithui.png)
 
 *Click for full view.*
 

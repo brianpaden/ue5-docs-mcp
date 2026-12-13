@@ -1,6 +1,6 @@
 # Has Metadata
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/HasMetadata
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/hasmetadata
 
 > Application Version: 5.8
 

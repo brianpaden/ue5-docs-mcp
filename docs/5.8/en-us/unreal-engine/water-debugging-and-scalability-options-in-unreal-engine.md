@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-The [Water system](https://dev.epicgames.com/documentation/unreal-engine/water-meshing-system-and-surface-rendering-in-unreal-engine?application_version=5.8) contains its own commands useful for displaying relevant information in the Level Viewport for debugging purposes, for providing visualizations, and for setting scalability options for your project.
+A look at how you can debug and scale water to fit your project's needs.
+
+The [Water system](water-meshing-system-and-surface-rendering-in-unreal-engine.md) contains its own commands useful for displaying relevant information in the Level Viewport for debugging purposes, for providing visualizations, and for setting scalability options for your project.
 
 ## Water Level Stats
 
@@ -24,19 +26,21 @@ Use the command `stat water` to toggle display of CPU statistics about the water
 | **WaterBody\_ComputeWaveHeight** | Runs as part of the `WaterBody_ComputeWaterInfo` function to compute data on the water height. |
 | **WaterBody\_ComputeLandscapeDepth** | Runs as part of the `WaterBody_ComputeWaterInfo` function to compute data on the landscape depth. |
 
-The stats for `WaterBody_ComputeWaterDepth`, `WaterBody_ComputeWaterHeight`, and `WaterBody_ComputeLandscapeDepth` do not provide information you can act on. Each of them is part of the `WaterBody_ComputeWaterInfo` stat, and are some of the most expensive parts of its function. Instead, get a better sense of what's happening by using [Unreal Insights](https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.8) to profile your scene.
+> [!NOTE]
+>
+> The stats for `WaterBody_ComputeWaterDepth`, `WaterBody_ComputeWaterHeight`, and `WaterBody_ComputeLandscapeDepth` do not provide information you can act on. Each of them is part of the `WaterBody_ComputeWaterInfo` stat, and are some of the most expensive parts of its function. Instead, get a better sense of what's happening by using [Unreal Insights](unreal-insights-in-unreal-engine.md) to profile your scene.
 
 ### Stat WaterMesh
 
-The command `stat watermesh` displays information about [Water Meshing and Surface Rendering](https://dev.epicgames.com/documentation/unreal-engine/water-meshing-system-and-surface-rendering-in-unreal-engine?application_version=5.8). You can act on the statistics in this display by adjusting some settings and assignments on different parts of the water used in your Level.
+The command `stat watermesh` displays information about [Water Meshing and Surface Rendering](water-meshing-system-and-surface-rendering-in-unreal-engine.md). You can act on the statistics in this display by adjusting some settings and assignments on different parts of the water used in your Level.
 
 ![Statistical data about the water meshes being rendered on screen.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/72c602ed-6710-4316-9723-a1689e9b6fd1/command-stat-water-mesh.png)
 
 | Stat Name | Description |
 | --- | --- |
 | **Vertices Drawn** | Displays the number of vertices drawn for all Water Bodies in the current view. |
-| **Tiles Drawn** | Displays the total number of visible tiles based on the current water mesh's Tile Size, Tile Extents, and how close the camera is to them.  Use `r.Water.WaterMesh.ShowTileBounds 1` in conjunction with this stat to understand how the mesh is divided into tiles and how they relate to this stat. |
-| **Draw Calls** | The total number of draw calls to draw water this frame. The lower the number, the lesser the cost on the CPU.  The tiles with an identical material are usually merged into a single draw call, thus you'll see a lower **Number of Drawn Materials** than those compared to **Tiles Drawn**. |
+| **Tiles Drawn** | Displays the total number of visible tiles based on the current water mesh's Tile Size, Tile Extents, and how close the camera is to them.  [!NOTE]  Use `r.Water.WaterMesh.ShowTileBounds 1` in conjunction with this stat to understand how the mesh is divided into tiles and how they relate to this stat. |
+| **Draw Calls** | The total number of draw calls to draw water this frame. The lower the number, the lesser the cost on the CPU.  [!NOTE]  The tiles with an identical material are usually merged into a single draw call, thus you'll see a lower **Number of Drawn Materials** than those compared to **Tiles Drawn**. |
 | **Number of Drawn Materials** | The number of different water materials drawn in this frame. For example, if you are using various Water Bodies with a different water material on them, there will be more drawn materials per frame. By contrast, if all Water Bodies share the same material, fewer materials are being drawn giving you less draw calls per frame. |
 
 ## Debugging Console Commands
@@ -122,15 +126,19 @@ The Lake Water Body collision components (and water mesh tile generation) is bas
 
 Use the console variable `r.Water.WaterSplineResampleMaxDistance` to adjust the distance. By default 50 centimeters is used. Higher values use fewer vertices which in turn means fewer collision components to match the lake spline's shape. If using a lower value, there will be significantly more vertices generated.
 
-Set `r.Water.WaterMesh.ShowTileGenerationGeometry 1` to view the generated tile geometry.
+> [!TIP]
+>
+> Set `r.Water.WaterMesh.ShowTileGenerationGeometry 1` to view the generated tile geometry.
 
 |  |  |  |
 | --- | --- | --- |
-|  |  |  |
+| Max distance of 50 cm. | Max distance of 400 cm. | Max distance of 10 cm. |
 | Max distance of 50 cm (Default) is a good middle ground. | Max distance of 400 cm has fewer vertices. | Max distance of 10 cm has significantly more vertices. |
 
 Click on an image to enlarge it.
 
 From our experience developing Fortnite and using large worlds with water, we recommend 50 as a good middle ground that approximates most normally-sized lakes correctly. If you lower the distance too low, the physics shape won't match enough, which might cause some water tiles to be missing.
 
-When adjusting this console variable, you must modify something on the water spline, such as moving a spline point slightly) to see the result.
+> [!NOTE]
+>
+> When adjusting this console variable, you must modify something on the water spline, such as moving a spline point slightly) to see the result.

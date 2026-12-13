@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Enabling and customizing frame pacing for mobile devices
+
 **Frame Pacing** is a system that restricts an application to rendering frames at a lower framerate than a device's native refresh rate. This enables the application to prioritize consistency and stability in rendering, providing for a smoother user experience compared with letting the framerate run uncapped. **In Unreal Engine (UE),** frame pacing can be set on a per-device basis using the **Device Profiles** contained in your project's configs.
 
 ## Swappy Frame Pacing for Android

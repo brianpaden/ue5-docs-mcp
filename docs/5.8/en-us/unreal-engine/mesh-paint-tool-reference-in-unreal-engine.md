@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Descriptions and usages for the various paint tools and settings of the Mesh Paint Mode.
+
 This page contains information about the tools and settings available for the various mesh painting modes.
 
 ## Mesh Paint Mode Tools
@@ -47,7 +49,7 @@ The **Resource Usage** category displays information about the data and texture 
 | Setting | Description |
 | --- | --- |
 | **Instanced vertex color size** | For meshes using painted vertex colors, this displays the number of bytes of memory used by the vertex color data. This value reflects the total color data for all instances currently selected. |
-| **Mesh paint texture resource size** | For meshes using painted texture colors, this displays the size of the texture resource in bytes. This value reflects the total texture data for all instances currently selected.  For texture colors, the mesh paint texture resource size isn’t the final size in a staged package because it doesn’t take into account packaging compression that happens for all textures in the project. Also, this is not the size in memory because this mode uses virtual texturing, which has a fixed memory cost overhead defined by shared virtual texture pools. |
+| **Mesh paint texture resource size** | For meshes using painted texture colors, this displays the size of the texture resource in bytes. This value reflects the total texture data for all instances currently selected.  [!NOTE]  For texture colors, the mesh paint texture resource size isn’t the final size in a staged package because it doesn’t take into account packaging compression that happens for all textures in the project. Also, this is not the size in memory because this mode uses virtual texturing, which has a fixed memory cost overhead defined by shared virtual texture pools. |
 
 ### Visualization Settings
 
@@ -86,13 +88,13 @@ The mesh paint methods for **Vertex Color**, **Texture Color**, and **Textures**
 | **Channels** | The color channel check boxes set which color / alpha channels are affected by the paint brush. | Y | Y | Y |
 | **Propagate to Vertex Color** | Whether to copy all texture color painting to vertex colors. | N | Y | N |
 
-The mesh paint method for **Vertex Weights** has properties under the **Weight Painting** category that sets how texture painting should blend between target layers based on the painted weight. This setup requires a [Texture Blended Material](https://dev.epicgames.com/documentation/unreal-engine/setting-up-a-texture-blended-material-for-vertex-weights-painting-in-unreal-engine?application_version=5.8) to be set up for the mesh being painted on.
+The mesh paint method for **Vertex Weights** has properties under the **Weight Painting** category that sets how texture painting should blend between target layers based on the painted weight. This setup requires a [Texture Blended Material](setting-up-a-texture-blended-material-for-vertex-weights-painting-in-unreal-engine.md) to be set up for the mesh being painted on.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4bcce820-e0d3-4b51-850b-ea9bec0b9eb9/mp-settings-weightpainting.png)
 
 | Setting | Description |
 | --- | --- |
-| **Texture Weight Type** | This configures the blend weight “strategy” for this mesh by setting the number of textures you are blending between in the material assigned to the mesh. When you change this option, the choices available for Paint Texture and Erase Texture are updated. Each selectable option requires a different type of material to be in place for this to work properly. You can choose between the following options:   * Alpha (Two Textures) * RGB (Three Textures) * ARGB (Four Textures) * ARGB - 1 (Five Textures)   See the [Painting Texture Weights](https://dev.epicgames.com/documentation/unreal-engine/mesh-paint-tool-reference-in-unreal-engine?application_version=5.8#paintingtextureweights) section below. |
+| **Texture Weight Type** | This configures the blend weight “strategy” for this mesh by setting the number of textures you are blending between in the material assigned to the mesh. When you change this option, the choices available for Paint Texture and Erase Texture are updated. Each selectable option requires a different type of material to be in place for this to work properly. You can choose between the following options:   * Alpha (Two Textures) * RGB (Three Textures) * ARGB (Four Textures) * ARGB - 1 (Five Textures)   See the [Painting Texture Weights](mesh-paint-tool-reference-in-unreal-engine.md#paintingtextureweights) section below. |
 | **Paint Texture Weight Index** | The texture Blend Weight index that will be used when applied during painting.You can only select options based on the texture weight type selected. Others not available with the selection type are grayed out. |
 | **Erase Texture Weight Index** | The texture Blend Weight index that will be used when erased during painting. You can only select options based on the texture weight type selected. Others not available with the selection type are grayed out. |
 
@@ -102,7 +104,7 @@ When painting texture weights, the mesh you’re painting on must have a materia
 
 To use this workflow, you’ll want to:
 
-1. Setup a [Texture Blended Material for Mesh Painting](https://dev.epicgames.com/documentation/unreal-engine/setting-up-a-texture-blended-material-for-vertex-weights-painting-in-unreal-engine?application_version=5.8).
+1. Setup a [Texture Blended Material for Mesh Painting](setting-up-a-texture-blended-material-for-vertex-weights-painting-in-unreal-engine.md).
 2. Choose a **Texture Weight Type** that matches the number of textures being blended with the mesh paint tools.
 3. Use the **Paint Texture Weight Index** and **Erase Texture Weight Index** to paint to a specific layer. This selection is based on the Texture Weight Type for the number of layers available to blend.
 
@@ -127,7 +129,7 @@ The brush settings include the following:
 | --- | --- |
 | **Size** | This sets the size of the brush. The size is in normalized units according to the size of the instance or instances being painted. You can press CTRL + Left Bracket ([) to decrease the brush size, and CTRL + Right Bracket (]) to increase the brush size. |
 | **Strength** | This sets the amount of paint to apply each time you click or move the mouse cursor while painting is enabled. If **Enable Brush Flow** is checked, a percentage (flow amount) of the brush’s strength is applied to the surface. |
-| **Falloff** | This sets how the brush’s strength falls off with distance. A falloff value of 1.0 means that the center of the brush is 100% strong and fades linearly towards the radius of the brush. A falloff value of 0.5 means that the brush is 100% strong halfway towards the radius, then falls off linearly. A falloff value of 0.0 means the brush is 100% strong over the entire radius.  The brush has a depth-based falloff equal to half of its radius — that is always active — regardless of this setting. |
+| **Falloff** | This sets how the brush’s strength falls off with distance. A falloff value of 1.0 means that the center of the brush is 100% strong and fades linearly towards the radius of the brush. A falloff value of 0.5 means that the brush is 100% strong halfway towards the radius, then falls off linearly. A falloff value of 0.0 means the brush is 100% strong over the entire radius.  [!NOTE]  The brush has a depth-based falloff equal to half of its radius — that is always active — regardless of this setting. |
 | **Enable Brush Flow** | When this box is checked, this setting configures the brush to apply paint to every single render frame, even when you are not moving the cursor. It yields results similar to an airbrush. |
 | **Ignore Back-Facing** | When this box is checked, this setting ignores triangles facing away from the camera. These triangles will not be affected by the paint brush. |
 | Advanced |  |
@@ -171,7 +173,9 @@ The Texture Painting categories have the following settings:
 
 The settings below are specific to the **Texture Color** painting mode and its use of mesh paint textures.
 
-To learn more about using texture color data and its mesh paint texture, see [Getting Started with Mesh Texture Color Painting](https://dev.epicgames.com/documentation/unreal-engine/getting-started-with-mesh-texture-color-painting-in-unreal-engine?application_version=5.8).
+> [!NOTE]
+>
+> To learn more about using texture color data and its mesh paint texture, see [Getting Started with Mesh Texture Color Painting](getting-started-with-mesh-texture-color-painting-in-unreal-engine.md).
 
 ### Static Mesh Editor Settings
 

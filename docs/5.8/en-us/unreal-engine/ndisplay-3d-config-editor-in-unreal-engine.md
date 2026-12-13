@@ -4,11 +4,15 @@
 
 > Application Version: 5.8
 
+Configure your system's nDisplay Config Asset using the 3D Config Editor
+
 You define most aspects of the nDisplay system through a single configuration asset, the **nDisplay Config Asset**, through the **nDisplay 3D Config Editor**. This asset defines the computers that make up your cluster network, the characteristics of the windows and viewports you want the Unreal Engine to render on each computer, the display device's topology and configuration, the parts of the virtual world each viewport should render, the types of input devices you want to accept, and more.
 
 This page describes all the settings available in the **nDisplay 3D Config Editor**.
 
-Click image to enlarge
+![nDisplay Configuration Editor layout](https://dev.epicgames.com/community/api/documentation/image/2a2805bd-8e11-4973-9380-fc191ca58a36)
+
+*Click image to enlarge*
 
 1. **Toolbar**, located in the top left of the Editor.
 2. **Components**, located on the left below the Toolbar.
@@ -20,22 +24,23 @@ Click image to enlarge
 
 ## Toolbar
 
-![nDsiplay Configuration Editor Toolbar](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/68064794-22f1-4ac2-909b-5eef64481636/ndisplay-configuration-editor-toolbar.png)
+![nDsiplay Configuration Editor Toolbar](https://dev.epicgames.com/community/api/documentation/image/489a7fb5-1c65-403d-bb53-235f3a1421bf)
 
 The Toolbar in the 3D Config Editor shares most of the buttons with the Toolbar in the Blueprint Editor. The following are the two buttons unique to the nDisplay 3D Config Editor:
 
-* **Import**: Imports an nDisplay configuration file (`.ndisplay`, `.cfg`) from the local computer.
-* **Export**: Exports the nDisplay settings to a configuration file (`.ndisplay`) on the local computer.
+- **Import**: Imports an nDisplay configuration file (`.ndisplay`, `.cfg`) from the local computer.
+- **Export**: Exports the nDisplay settings to a configuration file (`.ndisplay`) on the local computer.
 
-Refer to [Toolbar](https://dev.epicgames.com/documentation/unreal-engine/toolbar-in-the-blueprints-visual-scripting-editor-for-unreal-engine?application_version=5.8) for more details on the other options.
+Refer to [Toolbar](toolbar-in-the-blueprints-visual-scripting-editor-for-unreal-engine.md) for more details on the other options.
 
 ## Components
 
-![nDisplay Components panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/211508bd-0e7e-4523-b2e8-93e8ba3de79c/ndisplay-components-panel.png)
+![nDisplay Components panel](https://dev.epicgames.com/community/api/documentation/image/80d98650-0cfc-4d00-b3c2-16359e8053a5)
 
 The Components panel defines the physical display, tracking, and in-camera setup for the nDisplay cluster. Adding components to the inherited Root Component is the first step in designing an nDisplay network. You can pick from a predefined list of Displays, Transforms, and default Camera Actors, or add any available UE components.
 
-To use nDisplay with real-world tracking systems, add a Live Link Component to the Components panel. Refer to [Live Link](https://dev.epicgames.com/documentation/unreal-engine/live-link-in-unreal-engine?application_version=5.8) for more on how to configure this for your setup.
+> [!TIP]
+> To use nDisplay with real-world tracking systems, add a Live Link Component to the Components panel. Refer to [Live Link](live-link-in-unreal-engine.md) for more on how to configure this for your setup.
 
 The following sections describe the nDisplay-specific components that can be added to your setup.
 
@@ -45,38 +50,38 @@ nDisplay **Screen** Components are meant to conveniently define flat 2D displays
 
 The pivot point of a screen is always in its exact midpoint.
 
-![nDisplay Screen Component](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2ca4627f-4a3c-49d4-8f55-e32282ed48ad/ndisplay-screen-component.png)
+![nDisplay Screen Component](https://dev.epicgames.com/community/api/documentation/image/6127167b-de96-41e1-a325-6f623b50e3d8)
 
 ### Static Mesh
 
 When dealing with non-flat displays such as curved LED walls or displays, you can use the Static Mesh Component instead of the Screen Component. This allows you to fully define the shape of your screen using a Static Mesh. This setup is compatible with most projection policies.
 
-![Static Mesh Component in nDisplay Configuration Editor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/945e3ca3-2b03-4ee3-b267-9621318ffd17/static-mesh-component.png)
+![Static Mesh Component in nDisplay Configuration Editor](https://dev.epicgames.com/community/api/documentation/image/21f2c7e1-6169-494f-bf6b-2057567b4ec8)
 
 ### Xform
 
 By default, the parent of all objects is the Root Component origin: an arbitrary point in 3D world space where the X, Y, and Z axes have their zero point. You can also configure specific named transforms in 3D space, called Xforms, which can act as parents for one or more components. This can help simplify the spatial layout of your screens, cameras, and other components. Xforms include a visualization mesh and the ability to scale the component in the Details panel.
 
-![nDisplay xform component](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c23b27de-ef41-4282-9e42-35e1c3bd7cc3/ndisplay-xform-component.png)
+![nDisplay xform component](https://dev.epicgames.com/community/api/documentation/image/ff5de2ac-66be-4f47-9710-16b77413bab5)
 
-
-You can use UE's standard Scene Components instead of Xforms to act as a parent for one or more components, but they will not have the visualization mesh or the ability to control their size in the Details panel.
+> [!NOTE]
+> You can use UE's standard Scene Components instead of Xforms to act as a parent for one or more components, but they will not have the visualization mesh or the ability to control their size in the Details panel.
 
 ### View Origin
 
-The component for the nDisplay setup that defines the origin for what's rendered in the viewports. Alongside screens or static mesh components defining your displays, they define a view frustum used for rendering 3D content properly. You can have multiple View Origins in your configuration file and bind them to different viewports and displays. The View Origin also contains the settings for [Stereo Rendering](https://dev.epicgames.com/documentation/unreal-engine/stereoscopic-rendering-with-ndisplay-in-unreal-engine?application_version=5.8) with nDisplay.
+The component for the nDisplay setup that defines the origin for what's rendered in the viewports. Alongside screens or static mesh components defining your displays, they define a view frustum used for rendering 3D content properly. You can have multiple View Origins in your configuration file and bind them to different viewports and displays. The View Origin also contains the settings for [Stereo Rendering](stereoscopic-rendering-with-ndisplay-in-unreal-engine.md) with nDisplay.
 
-![nDisplay View Origin](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1979203c-66bc-4e82-acf4-7eee028df1ca/ndisplay-configuration-editor-view-origin.gif)
+![nDisplay View Origin](https://dev.epicgames.com/community/api/documentation/image/f4b9d169-fbc9-4c60-a86e-77266d0a3a5c)
 
 ### ICVFX Camera
 
-This is a Cine Camera Component where you can reference or link to an external camera placed within your level or project. This component creates the inner frustum necessary for [in-camera VFX](https://dev.epicgames.com/documentation/unreal-engine/incamera-vfx-in-unreal-engine?application_version=5.8) projects.
+This is a Cine Camera Component where you can reference or link to an external camera placed within your level or project. This component creates the inner frustum necessary for [in-camera VFX](working-with-media/integrating-media/InCameraVFX) projects.
 
-![nDisplay ICVFX Camera](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/dde911a2-102d-4247-860c-b1901d25cde7/ndisplay-icvfx-camera.gif)
+![nDisplay ICVFX Camera](https://dev.epicgames.com/community/api/documentation/image/5337c37c-232a-427c-9b6a-3abf9451e5d3)
 
 ## Cluster
 
-![nDisplay Cluster panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4cba956b-a347-4a76-8ae7-bb3627b3043a/ndisplay-cluster-panel.png)
+![nDisplay Cluster panel](https://dev.epicgames.com/community/api/documentation/image/c82b436b-2e34-4df4-8522-69fc2cd495f7)
 
 For each different instance of your Unreal Engine application that you'll use in your nDisplay network, you need to define a **Cluster Node**. Each Cluster Node is a representation of an application instance, and defines the hostname or IP address of the computer that will run that application instance. You may set up a different physical computer for each Cluster Node, or you may have multiple Cluster Nodes that run on the same host.
 
@@ -93,39 +98,35 @@ Each Cluster Node contains one or more Viewports. Alongside their associated dis
 
 To access the Cluster settings:
 
-1. Select **Cluster** in the **Cluster** panel to open its **Details** panel.
+1. Select **Cluster** in the **Cluster** panel to open its **Details** panel. ![select cluster in cluster panel](https://dev.epicgames.com/community/api/documentation/image/adacbfac-9296-435c-847f-3e412647f3a3)
+2. In the **Details** panel, expand the **Configuration** section. ![Expand configuration section in cluster details](https://dev.epicgames.com/community/api/documentation/image/25939c21-cea9-466e-8284-ae01b49f5872)
 
-   ![select cluster in cluster panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/dc727b7a-357e-494b-939e-a4d47231929b/select-cluster-in-cluster-panel.png)
-2. In the **Details** panel, expand the **Configuration** section.
-
-   ![Expand configuration section in cluster details](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7e7a2bb3-f6da-4704-b3a9-23edfbf00e48/expand-configuration-section-in-cluster-details.png)
-
-In the Cluster settings, you can set the ports, network, and sync policies for the cluster. For more details on changing the Port, Network, and Synchronization settings, see [Changing nDisplay Communication Ports](https://dev.epicgames.com/documentation/unreal-engine/changing-ndisplay-communication-ports-in-unreal-engine?application_version=5.8) and [Synchronization in nDisplay](https://dev.epicgames.com/documentation/unreal-engine/synchronization-in-ndisplay-in-unreal-engine?application_version=5.8).
+In the Cluster settings, you can set the ports, network, and sync policies for the cluster. For more details on changing the Port, Network, and Synchronization settings, see [Changing nDisplay Communication Ports](changing-ndisplay-communication-ports-in-unreal-engine.md) and [Synchronization in nDisplay](synchronization-in-ndisplay-in-unreal-engine.md).
 
 ## Output Mapping
 
-![nDisplay Output Mapping panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3115104a-b425-4846-8563-22121ae68b04/ndisplay-output-mapping-panel.png)
+![nDisplay Output Mapping panel](https://dev.epicgames.com/community/api/documentation/image/2b635156-cda4-4bdf-b341-a72fc1894896)
 
 The **Output Mapping** panel effectively maps Viewports defined in the Cluster panel to the 2D UE application windows. In the Output Mapping panel, you can:
 
-* View the relationship between the host computer, the Cluster Node (UE application instance), and the viewport.
-* Visualize, edit, and map 2D viewports inside an application instance window.
-* Translate and rotate viewports.
+- View the relationship between the host computer, the Cluster Node (UE application instance), and the viewport.
+- Visualize, edit, and map 2D viewports inside an application instance window.
+- Translate and rotate viewports.
 
 Use the following tools, located in the top left corner of the **Output Mapping** panel in left to right order, to modify the windows and viewports for your nDisplay cluster:
 
-![Tools in the Output Mapping panel of the nDisplay Configuration Editor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/aac2e7d7-1618-49f9-8855-2cab46b6f335/ndisplay-output-mapping-panel-tools.png)
+![Tools in the Output Mapping panel of the nDisplay Configuration Editor](https://dev.epicgames.com/community/api/documentation/image/b1c1f824-e162-4c0c-ab06-e617594253e1)
 
 | Button | Shortcut | Description |
 | --- | --- | --- |
-| Hamburger Menu |  | You can enable or disable the following options:   * Tint Selected Viewports * Overlap and Bounds * Host Arrangement |
+| Hamburger Menu |   | You can enable or disable the following options: Tint Selected Viewports Overlap and Bounds Host Arrangement |
 | Info Bar | W | Enabling this option shows window information, such as the resolution and IP address. |
 | Show Viewports Outside Window | R | Enabling this option shows any viewports that are outside the application window. |
 | Zoom to Fit | Z | Automatically zoom to fit the panel view. |
-| View Scale |  | Set the scale for the windows and viewports. |
-| Transform Operations |  | Options to apply transformations to a viewport::   * Rotate 90 degrees counterclockwise. * Rotate 90 degrees clockwise. * Rotate 180 degrees. * Flip horizontal. * Flip vertical. * Reset transform. |
-| Positioning Settings |  | Settings for how nodes are positioned. You can enable or disable the following options:   * Allow Cluster Item Overlap * Keep Cluster Nodes inside Hosts * Lock Cluster Nodes in place * Lock Viewports in place |
-| Node Snapping |  | Options for how nodes snap together. You can enable or disable the following options:   * Toggle Adjacent Edge Snapping * Adjacent Edge Padding * Toggle Same Edge Snapping * Snap Proximity |
+| View Scale |   | Set the scale for the windows and viewports. |
+| Transform Operations |   | Options to apply transformations to a viewport:: Rotate 90 degrees counterclockwise. Rotate 90 degrees clockwise. Rotate 180 degrees. Flip horizontal. Flip vertical. Reset transform. |
+| Positioning Settings |   | Settings for how nodes are positioned. You can enable or disable the following options: Allow Cluster Item Overlap Keep Cluster Nodes inside Hosts Lock Cluster Nodes in place Lock Viewports in place |
+| Node Snapping |   | Options for how nodes snap together. You can enable or disable the following options: Toggle Adjacent Edge Snapping Adjacent Edge Padding Toggle Same Edge Snapping Snap Proximity |
 
 ### Window Configurations
 
@@ -141,13 +142,15 @@ With Output Remapping, you can specify how Viewports are rendered in terms of po
 
 For example, you can translate, rotate, and scale parts of the output image so that they appear in different regions of the application window.
 
-Click image to enlarge
+![output remapping results](https://dev.epicgames.com/community/api/documentation/image/d0d4c87b-bbd5-42d0-8741-3c12b60bda41)
+
+*Click image to enlarge*
 
 There are three ways to enable this feature:
 
-* Assigning a Static Mesh which contains a planar geometry with a custom UV mapping.
-* Assigning an external .obj file that contains a planar geometry with a custom UV mapping.
-* Select a viewport in the Output Mapping panel and choose a **Transform Operation**.
+- Assigning a Static Mesh which contains a planar geometry with a custom UV mapping.
+- Assigning an external .obj file that contains a planar geometry with a custom UV mapping.
+- Select a viewport in the Output Mapping panel and choose a **Transform Operation**.
 
 ##### Output Remapping with a Static Mesh or External File
 
@@ -155,49 +158,38 @@ To apply output remapping, you can provide either a Static Mesh or an external .
 
 The input mesh can be of unit size and will be applied to the whole application window. This is because nDisplay uses the final render buffer as an input GPU Texture Sampler to a final post process shader applied to the mesh with an arbitrary UV space.
 
-Click image to enlarge
+![nDisplay Output Remapping Mesh](https://dev.epicgames.com/community/api/documentation/image/a7886fb7-8f8b-4a8b-afeb-0fd81458a8b1)
+
+*Click image to enlarge*
 
 When you apply rotation to the nDisplay render with an external file, you must manually resize the Application Window resolution to accommodate for the rotation, otherwise the render will appear stretched.
 
 To enable Output Remap in your Project:
 
 1. In the **Cluster** panel, select a **Node** to open its **Details** panel.
-2. In the **Details** panel, expand the **Output Remapping** section.
-
-   ![Expand output remapping section in a node's details panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cfcd027b-402f-4a80-a8b5-a0e1273f4a7f/expand-output-remapping-section.png)
-3. Enable **Output Remapping**.
-
-   ![enable output remapping](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3b14b48c-5d63-44cb-ad88-c75b1d69a0ad/enable-output-remapping-on-node.png)
-4. Choose which **Data Source** you want to use: **Static Mesh** or **External File**.
-
-   1. **For Static Meshes**: Browse to a **Static Mesh** in your project.![Static mesh output remapping](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7eff89ef-064a-4e97-916e-f392e2c88a0f/static-mesh-output-remapping.png)
-   1. **For External Files**: Enter the path on disk to an .obj file.![External file output remapping](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c6e92203-a361-4b2d-9cdc-25e811eaca76/external-file-output-remapping.png)
+2. In the **Details** panel, expand the **Output Remapping** section. ![Expand output remapping section in a node's details panel](https://dev.epicgames.com/community/api/documentation/image/deb0429a-bdf9-46c1-8e2e-c0d42c8e6069)
+3. Enable **Output Remapping**. ![enable output remapping](https://dev.epicgames.com/community/api/documentation/image/19b6b862-ac22-41c5-916c-cde470f9e962)
+4. Choose which **Data Source** you want to use: **Static Mesh** or **External File**. **For Static Meshes**: Browse to a **Static Mesh** in your project. ![Static mesh output remapping](https://dev.epicgames.com/community/api/documentation/image/fc735650-de95-4fd7-8c66-d0fb6b998ef9) **For External Files**: Enter the path on disk to an .obj file. ![External file output remapping](https://dev.epicgames.com/community/api/documentation/image/930662a8-886a-424c-b0f0-6df50a8657f2)
 
 In order to use a Static Mesh with Output Remapping, **Allow CPUAccess** must be enabled for the Static Mesh. To do this:
 
 1. Double-click the Static Mesh in the **Content Browser** to open it in the **Static Mesh Editor**.
 2. In the **Details** panel, expand **General Settings > Advanced**.
 3. Enable **Allow CPUAccess**.
-4. Save the Static Mesh Asset to keep your changes.
-
-   ![Allow CPU access for static mesh](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/828c903b-1854-4bd3-bcbc-4a09a14aa4d6/allow-cpu-access-for-static-mesh.png)
+4. Save the Static Mesh Asset to keep your changes. ![Allow CPU access for static mesh](https://dev.epicgames.com/community/api/documentation/image/bbc595ad-be31-47bb-9de0-6cbf465cd069)
 
 ##### Output Remapping with Transform Operations
 
 You can transform viewports within the Output Mapping panel to modify how they'll be rendered within the application window.
 
-![Output remapping with transform operations tools](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/eaa198d3-b59a-4ed2-9579-45faf725802a/output-remapping-transform-operations.png)
+![Output remapping with transform operations tools](https://dev.epicgames.com/community/api/documentation/image/099c8377-7513-4440-88cd-980ef125d230)
 
-The left two viewports were rotated 90 degrees clockwise and scaled down to fit the space.
+*The left two viewports were rotated 90 degrees clockwise and scaled down to fit the space.*
 
 To quickly apply either a rotation or flip transform to a viewport in your project:
 
 1. Select the viewport either in the Cluster panel or in the Output Mapping panel.
-2. In the Output Mapping panel, select **Transform** and choose the operation you want to apply.
-
-   Alternatively, right-click on a viewport to open the contextual menu and select the desired **Transform**.
-
-   ![Options for output remapping transform operations](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ca7d04db-e267-4b83-b358-5f957ff50d90/output-remapping-transform-operations-options.png)
+2. In the Output Mapping panel, select **Transform** and choose the operation you want to apply. Alternatively, right-click on a viewport to open the contextual menu and select the desired **Transform**. ![Options for output remapping transform operations](https://dev.epicgames.com/community/api/documentation/image/59a983fa-aa6d-4b73-a3c7-764ddd906beb)
 
 ### Viewport Configurations
 
@@ -207,7 +199,7 @@ In some cases you may need to offset, scale, or rotate the viewport within its p
 
 If you rotate or translate your displays with the OS configuration, you can use the Output Mapping tools to match that arbitrary rotation and location as well.
 
-Each viewport configuration described above refers to a projection policy, which is responsible for defining how the image is rendered within the viewport. Unreal automatically attaches the whole cluster to the current camera's position so that baked or interactive camera animations are made possible. You can disable the camera for your needs.
+Each viewport configuration described above refers to a projection policy, which is responsible for defining how the image is rendered within the viewport. Unreal Engine automatically attaches the whole cluster to the current camera's position so that baked or interactive camera animations are made possible. You can disable the camera for your needs.
 
 In most common 2D situations, you will use the **Simple** projection type, which renders the virtual world with a view frustum defined by the display configuration and the View Origin. Those rendered pixels are effectively stored and defined by the attached viewport.
 
@@ -215,7 +207,7 @@ More complex setups, such as for in-camera VFX or when the displays are curved o
 
 Other industry-specific projection types, such as **EasyBlend**, **VIOSO**, and **DomeProjection**, are targeting display surfaces lit by projectors and use other methods to define or adapt the rendered content for the viewport. They may introduce additional corrections or apply custom rendering techniques before rendering the image to the rectangular viewport. For example, the projection may squash, stretch, or distort the image so that it will look natural when displayed on a curved or an arbitrary shaped surface. They can also apply required color or gamma curve corrections for a continuous rendered image.
 
-For more details on projection types and their configurations, see [Projection Policies in nDisplay](https://dev.epicgames.com/documentation/unreal-engine/projection-policies-in-ndisplay-in-unreal-engine?application_version=5.8).
+For more details on projection types and their configurations, see [Projection Policies in nDisplay](projection-policies-in-ndisplay-in-unreal-engine.md).
 
 #### Texture Share
 
@@ -224,25 +216,23 @@ With TextureShare, you can share the viewport texture with another application, 
 To enable texture sharing for a viewport:
 
 1. In the **3D Config Editor**, select the **viewport** to view its **Details** panel.
-2. In the **Details** panel, enable **Share Viewport**.
-
-   ![Enable share viewport](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a080939b-61e4-49dd-ae90-1a27411f39f3/enable-share-viewport.png)
+2. In the **Details** panel, enable **Share Viewport**. ![Enable share viewport](https://dev.epicgames.com/community/api/documentation/image/2973b492-0f7a-4f83-9c5b-cfc5f391dc89)
 3. You can now use the viewport in your external application to send or receive a texture.
 
-Refer to[Texture Share](https://dev.epicgames.com/documentation/unreal-engine/texture-share-in-unreal-engine?application_version=5.8) for more details on the sync settings and how to set up your external application.
+Refer to[Texture Share](texture-share-in-unreal-engine.md) for more details on the sync settings and how to set up your external application.
 
 ## 3D Viewport
 
-![nDisplay 3D Viewport in the nDisplay Configuration Editor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4c40bd72-c7ef-412e-ba49-acbbeeaa5c19/ndisplay-3d-viewport.gif)
+![nDisplay 3D Viewport in the nDisplay Configuration Editor](https://dev.epicgames.com/community/api/documentation/image/92bc5efb-1358-4bb2-8df8-78bcf565357c)
 
 With the 3D Viewport, you can visualize the display, camera, and tracking setup of your nDisplay cluster. This panel is a 3D editing tool that provides the means for you to visualize and edit the following:
 
-* Display topology and projection policies.
-* The tracked camera location.
-* The tracked user location.
+- Display topology and projection policies.
+- The tracked camera location.
+- The tracked user location.
 
 Use this view to ensure:
 
-* Your displays are properly set up.
-* The preview render looks correct from the camera vantage point.
-* Viewports are properly mapped to the screens.
+- Your displays are properly set up.
+- The preview render looks correct from the camera vantage point.
+- Viewports are properly mapped to the screens.

@@ -1,6 +1,6 @@
 # GridScatterPoints
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/GridScatterPoints
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/gridscatterpoints
 
 > Application Version: 5.8
 

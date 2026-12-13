@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn about the changes to UE's Xcode workflow in UE 5.3 and newer.
+
 **Unreal Engine (UE)** from 5.3 onward updates the Xcode project workflow for Unreal Engine to be more consistent with standard Xcode app projects. The new project setup improves organization and quality of life for Xcode developers and provides access to several tools within Xcode to streamline codesigning and provisioning, including:
 
 - Automatic Code-Signing
@@ -17,7 +19,7 @@ This page overviews the changes for users transitioning to UE 5.3 and newer (5.3
 
 The updated Xcode workflow is available for UE 5.3 and newer, and is enabled by default for new projects. If you need to enable it manually, however, follow these steps:
 
-1. Open your engine's install directory, open `Engine/Config/BaseEngine.ini`, and make sure that you set the following config variable: Engine/Config/BaseEngine.ini
+1. Open your engine's install directory, open `Engine/Config/BaseEngine.ini`, and make sure that you set the following config variable: Engine/Config/BaseEngine.ini ```cpp [/Script/MacTargetPlatform.XcodeProjectSettings] bUseModernXcode=true ```
 2. Regenerate your Xcode project files for both the engine and your project. If you are using a source build of UE, run the `GenerateProjectFiles.command` script in your engine install directory to regenerate the project files for UE's source code. You should see three Xcode workspace files in your project's directory: `UE5 (Mac).xcworkspace` `UE5 (TVOS).xcworkspace` `UE5 (IOS).xcworkspace`
 
 The new Xcode setup is now ready to use. The following sections explain what's new compared to the old project setup.
@@ -56,70 +58,22 @@ Previously, UE bundled all the data needed to run iOS, iPadOS, and tvOS apps int
 
 In UE 5.3+, all Mac platforms use the same workflow, which gathers the needed data into one location and bundles it into a .app that you can run manually or with Xcode. To do this, you need to use the Stage step in the cooking process.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Editor builds are still uncooked and contained in loose folders.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Editor builds are still uncooked and contained in loose folders.
 
 ## Package and Distribute
 
 The packaging processes for macOS and iOS/tvOS/iPadOS are now fully consistent with one another.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "UE no longer generates an .ipa file for iOS automatically, as it is not necessary on macOS and only useful on Windows.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> UE no longer generates an .ipa file for iOS automatically, as it is not necessary on macOS and only useful on Windows.
 
 ### Distribution
 
 Distribution mode no longer codesigns using a Distribution certificate. Instead, it creates a standard Xcode archive (`.xcarchive`), which you can use to distribute the `.app` to various destinations, such as the App Store or your team. When making distribution builds, Xcode also generates a `.dSYM` file to put into the Xcode archive, which is useful for debugging crashes and can be sent to Apple for debugging live crashes. You submit your `.dysm` alongside your app when uploading your app to Apple for submission.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<code>.dSYM</code> generation will take several minutes.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> `.dSYM` generation will take several minutes.
 
 To package normally, click **Platforms** > **Package Project** in Unreal Editor, or add `-package -clientconfig=Shipping` to your BuildCookRun command line.
 
@@ -141,54 +95,12 @@ Use the buttons on the right of the **Archives window** to **Validate** or **Dis
 
 The prompts for distributing or validating your app may require you to choose a Distribution certificate or follow other provisioning steps. Refer to [Apple's documentation](https://developer.apple.com/documentation/xcode/distribution) for more information.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Archiving in Xcode uses Shipping because it is the default configuration for the Archive action in the scheme UE generates. Additionally, <code>-package -distribution</code> will use the <code>archive</code> Xcode action in the background instead of the <code>build</code> action.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 24647704,
-      "caption": "",
-      "alt_text": "Archiving shipping projects",
-      "image": {
-        "id": 24647704,
-        "file_name": "Distribution4.png",
-        "file_size": 102007,
-        "content_type": "image/png",
-        "created_at": "2025-05-30T01:03:03.973+00:00",
-        "height": 450,
-        "width": 1514,
-        "storage_key": "1ecc3a13-2ca2-417d-a1fb-1678a73d2393",
-        "context": "documentation"
-      },
-      "storage_key": "1ecc3a13-2ca2-417d-a1fb-1678a73d2393",
-      "context": "documentation",
-      "width": 600,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "You can change this in the Scheme if needed for testing, but we recommend only distributing Shipping builds.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Archiving in Xcode uses Shipping because it is the default configuration for the Archive action in the scheme UE generates. Additionally, `-package -distribution` will use the `archive` Xcode action in the background instead of the `build` action.
+>
+> ![Archiving shipping projects](https://dev.epicgames.com/community/api/documentation/image/1ecc3a13-2ca2-417d-a1fb-1678a73d2393)
+>
+> You can change this in the Scheme if needed for testing, but we recommend only distributing Shipping builds.
 
 ### Configure Your App's Display Name on MacOS
 
@@ -196,40 +108,13 @@ Your app's **display name** is the name of the Mac `.app` when making an archive
 
 MacEngine.ini
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "[Xcode]\n\tApplicationDisplayName=&quot;Friendly Application Name&quot;",
-  "lines_of_code": 2,
-  "id": 49040,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0OTA0MCwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAxOjU4OjE2KzAwOjAwIn0=--57d6bf842e637baba4bc779e7c88638ceee6d447c0ead4a1c324cea8e546e08e",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+[Xcode]
+	ApplicationDisplayName="Friendly Application Name"
 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The <code>ApplicationDisplayName</code> is not the same as the bundle display name used for iOS, and you need to configure these separately for apps running on both MacOS and iOS.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The `ApplicationDisplayName` is not the same as the bundle display name used for iOS, and you need to configure these separately for apps running on both MacOS and iOS.
 
 ## Content/Blueprint-Only Projects
 
@@ -271,24 +156,8 @@ Every app needs to include an embedded `.plist` file. The final `.plist` file is
 
 The updated Xcode workflow provides high-level control over `.plist` file handling. Additionally, editing of the `.plist` settings in Xcode is now supported
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "By default, you will lose iOS changes if you edit the <code>.plist</code> settings. See the MacOS vs iOS section below for more details.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> By default, you will lose iOS changes if you edit the `.plist` settings. See the MacOS vs iOS section below for more details.
 
 #### Template vs Premade
 
@@ -298,31 +167,10 @@ The `.plist` settings in your Project Settings (the `Mac Target Info.plist` and 
 
 The default locations for the `Template.plist` files are in your project's `Build/IOS` directory. When UE generates Xcode project files for your project, it will look to see if you have a Template `.plist` file in your project, and if it is not present, it will copy a `.plist` from the engine into your project folder.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you edit <code>.plist</code> settings in the Xcode, and it points to a <code>.plist</code> file in your UE install directory (as opposed to your project's directory), then Xcode will mark it writable and modify it, and all UE projects using that installation will be affected. This is why UE copies the engine's <code>.plist</code> file into your project. You may want to compare future engine versions' <code>.plist</code> file to see if we have updated the default settings.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "If this happens, refer to the instructions on how to Restore a .plist to Default below.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> If you edit `.plist` settings in the Xcode, and it points to a `.plist` file in your UE install directory (as opposed to your project's directory), then Xcode will mark it writable and modify it, and all UE projects using that installation will be affected. This is why UE copies the engine's `.plist` file into your project. You may want to compare future engine versions' `.plist` file to see if we have updated the default settings.
+>
+> If this happens, refer to the instructions on how to Restore a .plist to Default below.
 
 The UnrealEditor target has a unique `.plist`, as the `.app` is shared across all projects. This is something most users will not have to deal with.
 
@@ -332,20 +180,10 @@ If you want to use a premade `.plist`, modify your `DefaultEngine.ini` file, and
 
 DefaultEngine.ini
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "[/Script/MacTargetPlatform.XcodeProjectSettings]\n\tPremadeMacPlist=(FilePath=&quot;/Game/Build/Mac/Resources/MyGameMac.plist&quot;)\n\tPremadeIOSPlist=(FilePath=&quot;/Game/Build/IOS/Resources/MyGameIOS.plist&quot;)",
-  "lines_of_code": 3,
-  "id": 49041,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0OTA0MSwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAxOjU4OjE2KzAwOjAwIn0=--354d5d45377fb4beb0825732636fa5e98c11c836be2705d4abfd6f4f9bd89437",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+[/Script/MacTargetPlatform.XcodeProjectSettings]
+	PremadeMacPlist=(FilePath="/Game/Build/Mac/Resources/MyGameMac.plist")
+	PremadeIOSPlist=(FilePath="/Game/Build/IOS/Resources/MyGameIOS.plist")
 ```
 
 #### Restore a .plist to Default
@@ -393,24 +231,8 @@ UE's Xcode project generation treats entitlements similarly to the (Mac) `.plist
 
 If you have different Sandbox restrictions or other differences in what you ship to end users, you can set separate entitlements for Shipping and Development. You should point them at the same file if you don't need separate features.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Currently, only Mac entitlements are exposed in Project Settings.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Currently, only Mac entitlements are exposed in Project Settings.
 
 The following are the default entitlement settings for macOS and iOS:
 
@@ -419,24 +241,8 @@ The following are the default entitlement settings for macOS and iOS:
 | Default Development | Sandboxed, allows client/server network connections. | No special entitlements set. |
 | Default Shipping | Sandboxed, allows client network connections. | No special entitlements set. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Crash Reporter is not compatible with packaged games that enable the sandbox entitlement (default since UE 5.3).",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Crash Reporter is not compatible with packaged games that enable the sandbox entitlement (default since UE 5.3).
 
 ### Frameworks
 

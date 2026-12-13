@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A listing of properties and descriptions for the Open World tools.
+
 ## Overview
 
 This page contains a reference listing of properties you will find while working with the Open World Tools.
@@ -11,6 +13,8 @@ This page contains a reference listing of properties you will find while working
 ## Foliage Type
 
 ### Mesh
+
+![Mesh](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ec0b20cb-45f7-42d9-a52e-97a5c0c25d0b/01-ft-mesh.png)
 
 Click image for full size.
 
@@ -21,6 +25,8 @@ Click image for full size.
 | **Override Materials** | Material overrides for foliage instances. |
 
 ### Placement
+
+![FT Placement](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/df1e415c-cd05-475e-b441-77bea8f4178a/02-ft-placement.png)
 
 Click image for full size.
 
@@ -36,6 +42,8 @@ Click image for full size.
 | **Collision with World** | If checked, an overlap test with existing world geometry is performed before each instance is placed. |
 
 ### Procedural
+
+![FT Procedural](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f937d912-70ca-4836-bf52-2710c25a503d/03-ft-procedural.png)
 
 Click image for full size.
 
@@ -60,6 +68,8 @@ Click image for full size.
 
 ### Instance Settings
 
+![FT Instance Settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/650f71a6-f9fd-4dea-9788-9bb690e2d660/04-ft-instance-settings.png)
+
 Click image for full size.
 
 | Property | Description |
@@ -80,6 +90,8 @@ Click image for full size.
 
 ### Scalability
 
+![FT Scalability Settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/56a2bbfd-d30a-448e-9088-af1be52d3951/05-ft-scalability-settings.png)
+
 Click image for full size.
 
 | Property | Description |
@@ -89,6 +101,8 @@ Click image for full size.
 ## Landscape Grass Type
 
 ### Grass Varieties
+
+![Grass Varieties](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ee767846-223d-42eb-adab-ad40750c9cc2/06-lsg-grass.png)
 
 Click image for full size.
 
@@ -112,6 +126,8 @@ Click image for full size.
 ## Procedural Foliage Spawner
 
 ### Procedural Foliage Simulation
+
+![FT Procedural Foliage Simulation](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ec9da51b-886b-444b-9b1b-52737c754f3d/07-ft-procedural-foliage-simulation.png)
 
 Click image for full size.
 

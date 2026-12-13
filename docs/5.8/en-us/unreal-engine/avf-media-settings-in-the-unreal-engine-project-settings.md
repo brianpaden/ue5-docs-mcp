@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the AVF Media section of the Unreal Engine Project Settings.
+
 ## AVF Media
 
 ### Debug

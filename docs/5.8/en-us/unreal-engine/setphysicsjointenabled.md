@@ -1,6 +1,6 @@
 # Set Physics Joint Enabled
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetPhysicsJointEnabled
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setphysicsjointenabled
 
 > Application Version: 5.8
 

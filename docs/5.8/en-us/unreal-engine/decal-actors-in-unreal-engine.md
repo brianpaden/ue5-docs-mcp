@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A guide to using the Deferred Decal actor.
+
 Deferred decals offer better performance and easier maintenance. Writing to the GBuffer instead of recalculating lighting has several benefits:
 
 * The performance with many lights gets much more predictable because there is no limit on the light count or type as the same code path is used for all of them.
@@ -34,7 +36,9 @@ A deferred decal has only a couple of properties:
 | **Material** | This holds the material that will be used as a decal. |
 | **Sort Order** | This allows the user to set a value to control how multiple decals will sort when stacked. Higher values render on top. |
 
-Be careful when setting sort values. Setting too many sort values on too many different decals prevents those decals from being sorted via state, which can harm performance.
+> [!WARNING]
+>
+> Be careful when setting sort values. Setting too many sort values on too many different decals prevents those decals from being sorted via state, which can harm performance.
 
 ## Material Settings
 

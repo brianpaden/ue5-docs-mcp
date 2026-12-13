@@ -1,8 +1,10 @@
 # Collision Overview
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/collision-in-unreal-engine---overview
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/collision-in-unreal-engine-overview
 
 > Application Version: 5.8
+
+An overview of how Collision and Collision Responses operate in Unreal Engine.
 
 **Collision Responses** and **Trace Responses** form the basis for how Unreal Engine 4 handles collision and ray casting during run time. Every object that can collide gets an **Object Type** and a series of responses that define how it interacts with all other object types. When a collision or overlap event occurs, both (or all) objects involved can be set to affect or be affected by blocking, overlapping, or ignoring each other.
 
@@ -27,7 +29,9 @@ For purposes of testing levels and looking around your worlds:
 
 ## Common Collision Interaction Examples
 
-These interactions assume that all the objects have **Collision Enabled** set to **Collision Enabled** so they are set to fully collide with everything. If collision is disabled, it is as if **ignore** has been set for all **Collision Responses**.
+> [!NOTE]
+>
+> These interactions assume that all the objects have **Collision Enabled** set to **Collision Enabled** so they are set to fully collide with everything. If collision is disabled, it is as if **ignore** has been set for all **Collision Responses**.
 
 For the following section, this will be the setup used to explain what is happening:
 
@@ -85,9 +89,11 @@ Or:
 
 Unlike collisions that can fire every frame, the overlap events are **ReceiveBeginOverlap** and **ReceiveEndOverlap**, which only fire in those specific cases.
 
-For an overlap to occur, both Actors need to enable **Generate Overlap Events**. This is for performance. In the case where both the Sphere and the Box want overlaps when we move either the Sphere or the Box, we do an overlap query to see if we need to fire any events.
-
-If the Box doesn't want overlaps then when it moves we will not do an overlap query. But now we could be overlapping with the Sphere, and so the Sphere would need to tick and check for overlaps each frame in case someone moved into them.
+> [!NOTE]
+>
+> For an overlap to occur, both Actors need to enable **Generate Overlap Events**. This is for performance. In the case where both the Sphere and the Box want overlaps when we move either the Sphere or the Box, we do an overlap query to see if we need to fire any events.
+>
+> If the Box doesn't want overlaps then when it moves we will not do an overlap query. But now we could be overlapping with the Sphere, and so the Sphere would need to tick and check for overlaps each frame in case someone moved into them.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ad3d2476-2cb5-48d9-a548-2380df6f7e78/col_overlapevent.png)
 

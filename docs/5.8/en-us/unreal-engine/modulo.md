@@ -1,6 +1,6 @@
 # Modulo
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Modulo
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/modulo
 
 > Application Version: 5.8
 

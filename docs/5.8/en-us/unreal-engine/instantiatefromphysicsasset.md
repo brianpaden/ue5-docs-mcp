@@ -1,6 +1,6 @@
 # Instantiate From Physics Asset
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/InstantiateFromPhysicsAsset
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/instantiatefromphysicsasset
 
 > Application Version: 5.8
 

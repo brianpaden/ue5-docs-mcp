@@ -1,6 +1,6 @@
 # SetMuscleActivationParameter
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SetMuscleActivationParameter
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setmuscleactivationparameter
 
 > Application Version: 5.8
 

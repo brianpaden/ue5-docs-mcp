@@ -1,6 +1,6 @@
 # Toggled
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Toggled
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/toggled
 
 > Application Version: 5.8
 

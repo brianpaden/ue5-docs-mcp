@@ -1,6 +1,6 @@
 # TextureToAttribute
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/TextureToAttribute
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/texturetoattribute
 
 > Application Version: 5.8
 

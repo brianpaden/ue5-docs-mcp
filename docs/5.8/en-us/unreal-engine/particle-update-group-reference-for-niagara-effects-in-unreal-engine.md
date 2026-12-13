@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This page provides reference information for modules in the Particle Update group.
+
 **Particle Update** modules are called every frame, per particle. Modules in this section should update new values for this frame. Modules are executed in order from the top to the bottom of the stack.
 
 Each of the module types in the Particle Update group has its own section in this document, with tables that list and describe the default options available for that type of module. Keep in mind, you can create custom modules for any part of a Niagara system or emitter. The ones listed here are just the ones that are automatically included with Unreal Engine.
@@ -42,16 +44,16 @@ Each of the module types in the Particle Update group has its own section in thi
 | Module | Description |
 | --- | --- |
 | **Maintain a Set Distance Between Two Points** | This module takes in two different positions: the particle's position, and the target position. The module will project a point in space away from the initial position, to a location on a vector between the two positions. This vector's length is set in **Ideal Distance**. For certain situations, you might want to switch the target position and particle position variables. |
-| **Pendulum Constraint** | This module introduces a non-physically correct pendulum constraint that interacts with forces. Add the **Gravity Force** module to have it interact with gravity; add the **Acceleration Force** module to have it interact with an acceleration force other than gravity; Add the **Drag Force** module to have it interact with viscous friction drag.  You must have the **Pendulum Setup** module in order to use the **Pendulum Constraint** module. |
+| **Pendulum Constraint** | This module introduces a non-physically correct pendulum constraint that interacts with forces. Add the **Gravity Force** module to have it interact with gravity; add the **Acceleration Force** module to have it interact with an acceleration force other than gravity; Add the **Drag Force** module to have it interact with viscous friction drag.  [!NOTE]  You must have the **Pendulum Setup** module in order to use the **Pendulum Constraint** module. |
 | **Pendulum Setup** | This module introduces a non-physically correct pendulum constraint that interacts with forces. Add the **Gravity Force** module to have it interact with gravity; add the **Acceleration Force** module to have it interact with an acceleration force other than gravity; Add the **Drag Force** module to have it interact with viscous friction drag. |
 
 ## Events Modules
 
 | Module | Description |
 | --- | --- |
-| **Generate Collision Event** | This module generates a collision event in the emitter. This can later be used by an [Event Handler](https://dev.epicgames.com/documentation/unreal-engine/events-and-event-handlers-in-niagara-effects-for-unreal-engine?application_version=5.8) in another emitter, to cause actions in the system. |
-| **Generate Death Event** | This module generates a death event in the emitter. This can later be used by an [Event Handler](https://dev.epicgames.com/documentation/unreal-engine/events-and-event-handlers-in-niagara-effects-for-unreal-engine?application_version=5.8) in another emitter, to cause actions in the system. |
-| **Generate Location Event** | This module generates a location event in the emitter. This can later be used by an [Event Handler](https://dev.epicgames.com/documentation/unreal-engine/events-and-event-handlers-in-niagara-effects-for-unreal-engine?application_version=5.8) in another emitter, to cause actions in the system. |
+| **Generate Collision Event** | This module generates a collision event in the emitter. This can later be used by an [Event Handler](events-and-event-handlers-in-niagara-effects-for-unreal-engine.md) in another emitter, to cause actions in the system. |
+| **Generate Death Event** | This module generates a death event in the emitter. This can later be used by an [Event Handler](events-and-event-handlers-in-niagara-effects-for-unreal-engine.md) in another emitter, to cause actions in the system. |
+| **Generate Location Event** | This module generates a location event in the emitter. This can later be used by an [Event Handler](events-and-event-handlers-in-niagara-effects-for-unreal-engine.md) in another emitter, to cause actions in the system. |
 
 ## Forces Modules
 
@@ -183,7 +185,7 @@ Each of the module types in the Particle Update group has its own section in thi
 | Module | Description |
 | --- | --- |
 | **Sample Pseudo Volume Texture** | This module samples the color of a pseudo volume texture, based on UVW coordinates. |
-| **Sample Texture** | This samples a texture at a specific UV location, and returns the color of that part of the texture.  This module is only supported in GPU simulations. |
+| **Sample Texture** | This samples a texture at a specific UV location, and returns the color of that part of the texture.  [!NOTE]  This module is only supported in GPU simulations. |
 | **Sub UV Texture Sample** | This module samples a single texture pixel in a subUV fashion. |
 | **World Aligned Texture Sample** | This module samples a texture's color based on particle position, much like a world-aligned texture does in the Material Editor. |
 
@@ -195,7 +197,7 @@ Each of the module types in the Particle Update group has its own section in thi
 | **Generate Grid Ribbon IDs** | You can use this module to produce the output particle parameters used to produce a 3D grid with 3 ribbon emitters. In the Ribbon Renderer, replace **RibbonID** with **Particles.RibbonID1**, **Particles.RibbonID2**, and **Particles.RibbonID3**. Set the **Ribbon Link Order** to **1**, **2** and **3**. For a 2D grid, do the above, but with only 2 ribbon emitters. |
 | **Increment Over Time** | This module increases a value each frame. The counter variable increments using the tick delta value and multiplying it by a user-specified rate. |
 | **Time Based State Machine** | This module outputs a float parameter (**Particles.Module.OnOffPercentage**) that indicates if the particle is in the On state (1) or Off state (2). |
-| **Update MS Vertex Animation Tools Morph Targets** | This module reads morph target texture data, and outputs positions and normal vectors for a given pixel-per-particle index. Connect the module's world space normal output into the asset's material, with tangent space normals disabled within the material in order to reproduce the mesh's surface.  For more information on generating morph target textures, see [Vertex Animation Tool](https://dev.epicgames.com/documentation/unreal-engine/vertex-animation-tool-in-unreal-engine?application_version=5.8).  This module can directly set a particle's position. If you use it this way, do not use another module that directly sets a particle's position. |
+| **Update MS Vertex Animation Tools Morph Targets** | This module reads morph target texture data, and outputs positions and normal vectors for a given pixel-per-particle index. Connect the module's world space normal output into the asset's material, with tangent space normals disabled within the material in order to reproduce the mesh's surface.  For more information on generating morph target textures, see [Vertex Animation Tool](vertex-animation-tool-in-unreal-engine.md).  [!TIP]  This module can directly set a particle's position. If you use it this way, do not use another module that directly sets a particle's position. |
 
 ## Vector Field Modules
 
@@ -229,7 +231,9 @@ Selecting this item from the **Add**(Plus sign) menu places a **Set Parameter** 
 
 When you select **Add Parameter**, you select from the parameters listed. This adds that parameter to the **Set Parameter** module in the Particle Update group.
 
-Some of these parameters can be set or modified in other modules. Some are only set using a Set Parameter module.
+> [!NOTE]
+>
+> Some of these parameters can be set or modified in other modules. Some are only set using a Set Parameter module.
 
 | Parameter | Description |
 | --- | --- |
@@ -298,10 +302,10 @@ When you select **Create New Parameter**, you select from the parameters listed.
 | **Mesh Tri Coordinate** | **Struct** | This is a simple struct containing a triangle index along with a barycentric coordinate on the face of that triangle. |
 | **Neighbor Grid3D** | **Data Interface** | This is used with simulation stages. It enables the user to read or write to a 3D array of data, and then iterate over each pixel in the volume during a simulation stage. |
 | **Niagara ID** | **Struct** | This is a two-part struct used to track particles. It allows fast access to this particle's data. It is always unique among currently living particles, but will be reused after the particle dies. **AcquireTag** is a unique tag for when this ID was acquired. It allows us to differentiate between particles when one dies and another particle reuses the dead particle's index. |
-| **Occlusion Query** | **Data Interface** | This adds a new Occlusion Query data interface module to the emitter. The data interface is used to read depth buffer occlusion information. This can only be used with GPU emitters. |
+| **Occlusion Query** | **Data Interface** | This adds a new Occlusion Query data interface module to the emitter. The data interface is used to read depth buffer occlusion information.  [!NOTE] This can only be used with GPU emitters. |
 | **Particle Attribute Reader** | **Data Interface** | This adds a new Particle Attribute Reader data interface to the emitter. The data interface can be used to query particle payload values from other emitters, and can sometimes be easier to use than Events. |
 | **Quat** | **Primitive** | This creates a quaternion variable, used to represent rotations. |
-| **Simple Counter** | **Data Interface** | This adds a new Simple Counter data interface module to the emitter. This data interface enables you to increment a thread-safe counter. This can only be used with CPU emitters. |
+| **Simple Counter** | **Data Interface** | This adds a new Simple Counter data interface module to the emitter. This data interface enables you to increment a thread-safe counter.  [!NOTE] This can only be used with CPU emitters. |
 | **Skeletal Mesh** | **Data Interface** | This is a data interface with functions to interact with a skeletal mesh's bones/sockets and skinned geometry. |
 | **Spawn Info** | **Struct** | This is a structure used in spawning to specify the **Count** of particles to create, **InterpStartDt** or offset from the current frame begin time to start spawning, **IntervalDt** defining the time gap between particles being spawned, and **SpawnGroup** allowing spawned particles to belong to different categories. |
 | **Spline** | **Data Interface** | This is a data interface that interacts with a Spline Asset. |

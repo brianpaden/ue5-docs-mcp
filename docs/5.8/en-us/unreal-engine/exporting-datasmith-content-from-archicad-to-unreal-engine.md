@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Export content from Archicad using the Datasmith Exporter plugin.
+
 Once you have installed the Datasmith Exporter for Archicad, a Datasmith toolbar option is added to the **Windows > Palettes** menu.
 
 ![Enabling the toolbar](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/057c6484-e6e5-46fc-8096-8d3ae1cbe7f9/image_18.png)
@@ -20,4 +22,4 @@ Browse for the location where you want to save your exported file, set the File 
 
 ### End Result
 
-Your `.udatasmith` file should now be ready to import into Unreal Engine. See [Importing Datasmith Content into Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/importing-datasmith-content-into-unreal-engine?application_version=5.8) for more information. If your data needs additional cleaning, merging, or other modifications during the import process, see [Dataprep Import Customization](https://dev.epicgames.com/documentation/unreal-engine/dataprep-import-customization-in-unreal-engine?application_version=5.8).
+Your `.udatasmith` file should now be ready to import into Unreal Engine. See [Importing Datasmith Content into Unreal Engine](importing-datasmith-content-into-unreal-engine.md) for more information. If your data needs additional cleaning, merging, or other modifications during the import process, see [Dataprep Import Customization](dataprep-import-customization-in-unreal-engine.md).

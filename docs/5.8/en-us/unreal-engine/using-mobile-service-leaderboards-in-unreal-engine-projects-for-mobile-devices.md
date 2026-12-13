@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Using Mobile Service Leaderboards in your game.
+
 Leaderboards enable you to track and display high scores for players on a per-platform basis. This lets players compete for bragging rights and helps to build community.
 
 ![iOS Game Center](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7ef61503-8472-42d7-a424-2074e9852504/iosleaderboard.png)
@@ -14,7 +16,7 @@ Leaderboards enable you to track and display high scores for players on a per-pl
 
 See the appropriate platform-specific page below for details on configuring leaderboards for each platform:
 
-* [Using Google Play Services Leaderboards](https://dev.epicgames.com/documentation/unreal-engine/using-google-play-services-leaderboards-in-unreal-engine-projects?application_version=5.8)
+* [Using Google Play Services Leaderboards](using-google-play-services-leaderboards-in-unreal-engine-projects.md)
 
 ## Reading from a Leaderboard
 

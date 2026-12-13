@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of Audio Buses in Unreal Engine.
+
 In **Unreal Engine**, **Audio Buses** combine sound sources into a single signal path.
 
 You can use the combined audio signal in two primary ways:
@@ -22,13 +24,15 @@ To create an Audio Bus:
 
 To edit an Audio Bus, you can double-click it in the **Content Browser** or right-click it and select **Edit** from the context menu. Then, in the **Details** panel that appears, set the number of **Audio Bus Channels** you want to use.
 
-If you send audio to an Audio Bus with a different channel configuration, it will be mixed accordingly. For example, sending a mono source to a stereo Audio Bus will upmix to stereo.
+> [!NOTE]
+>
+> If you send audio to an Audio Bus with a different channel configuration, it will be mixed accordingly. For example, sending a mono source to a stereo Audio Bus will upmix to stereo.
 
 ### Sending Audio to Audio Buses
 
 ![Audio Bus Project Settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c7ac4fcd-a48d-47b6-a214-8cb90ef57116/audio_bus_project_settings.png)
 
-You have to start an Audio Bus before it can receive audio. Set the **Default Audio Buses** in the [**Project Settings**](https://dev.epicgames.com/documentation/unreal-engine/audio-settings-in-the-unreal-engine-project-settings?application_version=5.8) to have the specified Audio Buses start automatically.
+You have to start an Audio Bus before it can receive audio. Set the **Default Audio Buses** in the [**Project Settings**](audio-settings-in-the-unreal-engine-project-settings.md) to have the specified Audio Buses start automatically.
 
 You can also start an Audio Bus manually by using the **Start Audio Bus** Blueprint node. Similarly, you can stop an Audio Bus by using the **Stop Audio Bus** Blueprint node.
 
@@ -40,7 +44,9 @@ You can set an Audio Bus to send audio to in the **Details** panel for your sour
 
 Expand the new bus send index to set the **Audio Bus** and the **Send Level**.
 
-You can change the **Source Bus Send Level Control Method** (in combination with the other related properties) to send based on distance or a custom curve.
+> [!TIP]
+>
+> You can change the **Source Bus Send Level Control Method** (in combination with the other related properties) to send based on distance or a custom curve.
 
 ![Source Details Submix](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fc8a6e43-8ca9-4081-9471-3efb9c78e10f/source_details_submix.png)
 
@@ -90,7 +96,9 @@ By default, Audio Buses are not audible. To output Audio Bus audio, you must use
 
 A Source Bus renders the output of an Audio Bus. Source Buses can use sound source features, such as spatialization, attenuation, and concurrency resolution. They can even output audio to other Audio Buses and Source Buses.
 
-Source Buses only support **Mono** or **Stereo**. Use a MetaSound Source to support additional channel configurations.
+> [!TIP]
+>
+> Source Buses only support **Mono** or **Stereo**. Use a MetaSound Source to support additional channel configurations.
 
 To create a Source Bus:
 
@@ -109,7 +117,7 @@ You can also render Audio Bus audio by using a MetaSound Source. On the MetaSoun
 
 In addition to mono and stereo, you can produce quad, 5.1, and 7.1 audio with a MetaSound Source by setting the **Output Format** accordingly.
 
-For more information on MetaSounds, see the [MetaSounds documentation](https://dev.epicgames.com/documentation/unreal-engine/metasounds-in-unreal-engine?application_version=5.8).
+For more information on MetaSounds, see the [MetaSounds documentation](metasounds-in-unreal-engine.md).
 
 ### Audio Buses vs. Submixes
 
@@ -121,4 +129,4 @@ Audio Buses are comparable to **Submixes** but differ in several important ways:
 * They can't have DSP effects applied to them directly.
 * They only use CPU resources when receiving source audio.
 
-See [Submixes Overview](https://dev.epicgames.com/documentation/unreal-engine/overview-of-submixes-in-unreal-engine?application_version=5.8) for more information on Submixes.
+See [Submixes Overview](overview-of-submixes-in-unreal-engine.md) for more information on Submixes.

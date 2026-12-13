@@ -4,58 +4,78 @@
 
 > Application Version: 5.8
 
+Learn how to get started with Unreal Engine.
+
 ## Getting started with Unreal Engine?
 
 Unreal Engine is a powerful tool for creating 3D interactive experiences. There are many different ways to get started, depending on what your project and team needs. In this document, you’ll find all the core starting points for users coming to the engine - whether you're new, a licensee, coming from a different game engine or DCC package, or looking to see if UE is right for your project.
 
 ### New to Unreal Engine
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/f8b18343-343e-4890-a7e9-79bfe0d19291)
+![Image](https://dev.epicgames.com/community/api/documentation/image/55cee505-e0ec-4e89-8593-7c5e94138a64)
 
-Are you new to Unreal Engine? Or, looking to see if UE could be a good fit for your project? Start with the [Unreal Engine for New Users](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-for-new-users?application_version=5.8) documentation where you'll learn how to create a first person adventure game from scratch. You'll set up your character in C++, create interactive elements in your level with Blueprints, import and customize your assets, and create linear content such as cinematics - all in engine!
+Are you new to Unreal Engine? Or, looking to see if UE could be a good fit for your project? Start with the [Unreal Engine for New Users](unreal-engine-for-new-users.md) documentation where you'll learn how to create a first person adventure game from scratch. You'll set up your character in C++, create interactive elements in your level with Blueprints, import and customize your assets, and create linear content such as cinematics - all in engine!
 
-- [Related Document](en-us/unreal-engine/install-unreal-engine.md)
+- [Install Unreal Engine](install-unreal-engine.md) — Download and update Unreal Engine from the Epic Games Launcher.
 
-- [Related Document](en-us/unreal-engine/unreal-engine-for-new-users.md)
+- [Create your First Project in Unreal Engine](create-your-first-project-in-unreal-engine.md) — Learn how to create your first project in Unreal Engine.
+- [Unreal Editor Interface](unreal-editor-interface.md) — Overview of the key elements of the Unreal Editor interface
+- [Viewport Controls](viewport-controls-in-unreal-engine.md) — Learn about the various control schemes for the editor's viewports.
+- [Viewport Toolbar](viewport-toolbar.md) — An reference for the viewport toolbar and its functionality with the Unreal Editor.
+- [Code a First-Person Adventure Game](code-a-firstperson-adventure-game-in-unreal-engine.md) — Learn how to create C++ classes that implement the basic mechanics of a first-person game.
+- [Design a Puzzle Adventure](design-a-puzzle-adventure-game-in-unreal-engine.md) — Learn how to design a full level and gameplay loop in this getting started tutorial!
+- [Art Pass for a Puzzle Adventure Game](art-pass-for-a-puzzle-adventure-game.md) — Learn how you can apply art workflows with materials, sounds, and visual effects to the Puzzle Adventure game.
+- [Packaging Unreal Engine Projects](packaging-your-project.md) — Packaging Unreal game projects for distribution.
 
 ### Unreal Engine for Studios
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/4c7da79c-02bc-46d4-bd6a-a1df5224f7f3)
+![Image](https://dev.epicgames.com/community/api/documentation/image/5db2706d-5e6d-4477-8eb1-68e26d628327)
 
 Are you a game studio looking to get your team up and running with Unreal Engine? The [Onboarding Guide for Game Licensees](https://dev.epicgames.com/documentation/unreal-engine/onboarding-guide-for-unreal-engine-games-licensees?application_version=5.5) and the [Onboarding Guide for Non-Game Licensees](https://dev.epicgames.com/documentation/unreal-engine/onboarding-guide-for-unreal-engine-nongames-licensees?application_version=5.5) documentation have everything you need to know to get started.
 
-- [Related Document](en-us/unreal-engine/onboarding-licensees-in-unreal-engine.md)
+- [Onboarding Licensees](onboarding-licensees-in-unreal-engine.md) — Get started with Unreal Engine as a licensee.
 
 ### Transitioning from Unity to Unreal Engine
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/49e5694c-6eea-40c7-8a1c-d0cdb6292eb0)
+![Image](https://dev.epicgames.com/community/api/documentation/image/072d6580-16f7-4171-925c-a9349f068dd9)
 
-Learn how to transition to Unreal Engine by checking out our dedicated guides for [Unreal Engine for Unity Developers](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-for-unity-developers?application_version=5.8)!
+Learn how to transition to Unreal Engine by checking out our dedicated guides for [Unreal Engine for Unity Developers](unreal-engine-for-unity-developers.md)!
 
-In this section, you'll learn about the high-level differences between engines, how to migrate assets from Unity to Unreal, how to build multi-platforms projects, and much more!
+In this section, you'll learn about the high-level differences between engines, how to migrate assets from Unity to Unreal Engine, how to build multi-platforms projects, and much more!
 
-- [Related Document](en-us/unreal-engine/unreal-engine-for-unity-developers.md)
+- [Unity to Unreal Engine Overview](unity-to-unreal-engine-overview.md) — Guide to the basics of working with Unreal Editor's user interface for those familiar with Unity.
+- [Migrating Assets from Unity to Unreal Engine](migrating-assets-from-unity-to-unreal-engine.md) — Import, Migrate, and Convert game assets from Unity to Unreal Engine.
+- [Introduction to Rendering in Unreal Engine for Unity Developers](introduction-to-rendering-in-unreal-engine-for-unity-developers.md) — Overview of Unreal Engine's rendering pipeline for Unity developers.
+- [2D in Unreal Engine](2d-in-unreal-engine.md) — An overview of creating 2D and 2D/3D projects using the Paper 2D plugin.
+- [Coding in UE: Blueprint vs. C++](coding-in-unreal-engine-blueprint-vs-cplusplus.md) — Learn the differences between Blueprint and C++ and how to combine them in your project.
+- [Game Objects in Unreal Engine](game-objects-in-unreal-engine.md) — Learn about the fundamental gameplay types.
+- [Writing Code in Unreal Engine](writing-code-in-unreal-engine-for-unity-developers.md) — Overview and examples of writing code in Unreal Engine, demonstrating equivalence between C#, C++, and Blueprint.
+- [Creating Gameplay in Unreal Engine](creating-gameplay-in-unreal-engine-for-unity-developers.md) — Complex coding examples in Unreal Engine with side-by-side C#, C++, and Blueprint examples.
+- [Unreal Engine’s Systems and Workflows Overview for Unity Developers](unreal-engines-systems-and-workflows-overview-for-unity-developers.md) — Overview of Unreal Engine equivalents for commonly-used editors, tools, and asset types in Unity.
+- [Frequently Asked Questions](unity-to-unreal-engine-frequently-asked-questions-faq.md) — Frequently Asked Questions (FAQ) for developers moving from Unity to Unreal Engine.
+- [Parrot Game Sample](parrot-game-sample-for-unreal-engine.md) — Learn more about the Parrot Game Sample project.
 
 ### Transitioning from Maya to Unreal Engine
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/009de129-5aca-497e-a030-d44267a18e12)
+![Image](https://dev.epicgames.com/community/api/documentation/image/9135ee29-e0fb-484a-a9d9-b87a93c16e43)
 
-Working on a linear animation project and interested in UE? Check out the [Unreal Engine for Maya Users](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-for-maya-users?application_version=5.8) documentation to learn about Unreal Engine and how it compares to Maya, as well as how to set up Unreal for linear animation.
+Working on a linear animation project and interested in UE? Check out the [Unreal Engine for Maya Users](unreal-engine-for-maya-users.md) documentation to learn about Unreal Engine and how it compares to Maya, as well as how to set up Unreal Engine for linear animation.
 
-- [Related Document](en-us/unreal-engine/unreal-engine-for-maya-users.md)
+- [Unreal Engine for Maya Users](unreal-engine-for-maya-users.md) — Resources for Maya users learning Unreal Engine.
 
-- [Related Document](en-us/unreal-engine/unreal-engine-for-maya-users.md)
+- [Unreal Editor and Features Overview for Maya Users](unreal-editor-and-features-overview-for-maya-users.md) — A guided overview of Unreal Engine's core features for Maya users.
+- [Getting Started Animating in Unreal Engine for Maya Users](getting-started-animating-and-rendering-in-unreal-engine-for-maya-users.md) — A guide for Maya users new to Unreal Engine to learn how to get set up by creating a project, animating some objects, and getting final renders.
 
 ### Additional Resources
 
 Here are some additional resources to get you started with Unreal Engine.
 
-- [Related Document](en-us/unreal-engine/tools-and-editors-in-unreal-engine.md)
+- [Tools and Editors](tools-and-editors-in-unreal-engine.md) — An overview of the different types of Editors contained within Unreal Engine 5.
 
-- [Related Document](en-us/unreal-engine/actors-and-geometry-in-unreal-engine.md)
+- [Actors and Geometry](actors-and-geometry-in-unreal-engine.md) — Defines Actors and describes how to use them in level design. Also includes a rundown of the most common types of Actors.
 
-- [Related Document](en-us/unreal-engine/unreal-engine-terminology.md)
+- [Unreal Engine Terminology](unreal-engine-terminology.md) — Covers the most commonly used terms when working with Unreal Engine.
 
-- [Related Document](en-us/unreal-engine/working-with-projects-and-templates-in-unreal-engine.md)
+- [Projects and Templates](working-with-projects-and-templates-in-unreal-engine.md) — Describes creating and managing Unreal Engine projects, using templates as a starting point, and creating custom templates.
 
-- [Related Document](en-us/unreal-engine/samples-and-tutorials-for-unreal-engine.md)
+- [Samples and Tutorials](samples-and-tutorials-for-unreal-engine.md) — Links to various example scenes, sample games, and tutorials.

@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-The **Output Metering** and **Analyzers**panels contain six real-time visualizations of the engine’s main audio output, some of which are only available in the editor. Where [Routing, Mixing, and Metering in Audio Insights](https://dev.epicgames.com/documentation/unreal-engine/routing-mixing-in-metering-with-audio-insights-in-unreal-engine?application_version=5.8) tracks levels for individual submixes and buses, these six analyzers focus on the final mixed output as a whole.
+Check your final mix against industry loudness standards and inspect its waveform and frequency content.
+
+The **Output Metering** and **Analyzers**panels contain six real-time visualizations of the engine’s main audio output, some of which are only available in the editor. Where [Routing, Mixing, and Metering in Audio Insights](routing-mixing-in-metering-with-audio-insights-in-unreal-engine.md) tracks levels for individual submixes and buses, these six analyzers focus on the final mixed output as a whole.
 
 Select the visualizations from the options menu in the upper-right corner of the panel:
 

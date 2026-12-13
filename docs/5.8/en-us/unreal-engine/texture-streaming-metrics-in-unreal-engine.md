@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use stat commands to report texture streaming metrics.
+
 You can profile texture streaming stats with the `STAT STREAMING` console command. This reports the performance, memory usage, and other metrics used by the texture streamer.
 
 `STAT STREAMING sortby=name maxhistoryframes=1`
@@ -17,7 +19,9 @@ currently used by textures, rather than to expected or future usage. The memory 
 * Streaming
 * Wanted
 
-These pool sizes are indicated on the right of each line in the Memory Counters category.
+> [!NOTE]
+>
+> These pool sizes are indicated on the right of each line in the Memory Counters category.
 
 | Stat | Description |
 | --- | --- |
@@ -26,12 +30,12 @@ These pool sizes are indicated on the right of each line in the Memory Counters 
 | Memory Counters |  |
 | Texture Pool | The total memory availabe for texture resources. This includes non-streaming resources like render targets, GPU particle buffers, cubemaps, UI textures, and non-streamable textures. On some platforms, this memory can be used to store non-texture resources like Static Meshes. **Texture Pool** is approximately equal to **Safety Pool** + **Temporary Pool** + **Streaming Pool** + **NonStreaming Mips** (only the amount of the fluctuation, if any, up to the size of the safety pool) |
 | Safety Pool | This value is set in the `Engine` configuration file, under `[TextureStreaming]`, as `MemoryMargin`. It is memory reserved for unexpected (non-streaming) allocations. If the memory available fluctuates cyclically by an amount under this value, the texture streamer will stabilize its streaming pool to the maximum taken by this fluctuation. If a normal (expected) fluctuation takes more than the safety pool size, then the texture streamer will constantly adapt its budget, possibly creating infinite cycles of streaming textures in and out. |
-| Temporary Pool | This value is controlled by `r.Streaming.MaxTempMemoryAllowed` and specifies how much extra memory the streamer is allowed to use when resizing textures. When changing the mip count of a texture, the engine has to create a new texture, either smaller or larger, which will hold the future mip data. This indirectly controls the amount of inflight requests since the streamer sends to the IO system as many requests as the temporary pool allows.  Note that the temporary pool must be at least as large as the largest resource to stream, but setting it too large will waste memory (as it is reserved for that purpose). On the other hand, setting it too small could slow down the streaming speed (not generating enough work for the IO system, making it idle). Note also that the streamer has very little control on the processing order within the inflight requests. That means using a relatively small temporary pool gives better control of what is loaded first. |
+| Temporary Pool | This value is controlled by `r.Streaming.MaxTempMemoryAllowed` and specifies how much extra memory the streamer is allowed to use when resizing textures. When changing the mip count of a texture, the engine has to create a new texture, either smaller or larger, which will hold the future mip data. This indirectly controls the amount of inflight requests since the streamer sends to the IO system as many requests as the temporary pool allows.  [!NOTE]  Note that the temporary pool must be at least as large as the largest resource to stream, but setting it too large will waste memory (as it is reserved for that purpose). On the other hand, setting it too small could slow down the streaming speed (not generating enough work for the IO system, making it idle). Note also that the streamer has very little control on the processing order within the inflight requests. That means using a relatively small temporary pool gives better control of what is loaded first. |
 | Streaming Pool | The amount of memory available to the texture streamer. The streamer will usually take all its available memory to either stream new mips, or to keep previously streamed mips in memory as long as possible. The Streaming Pool contains Visible Mips, Hidden Mips, Force Mips and Cached Mips. **Streaming Pool** is approximately equal to **Visible Mips\*** + **Hidden Mips** + **Forced Mips** + **Cached Mips** (\*: when fully used, otherwise unused space must be accounted for) |
 | NonStreaming Mips | The amount of memory used by non-streaming allocations. If those allocations regularly fluctuate by more than the safety pool value, this will affect the streaming pool budget, and should be avoided (by either decreasing the allocations or increasing the safety pool). |
 | Required Pool | The amount of mip data the texture streamer needs to load according to its metrics. This can exceed 100% of the texture streaming pool, in which case some compromise will be made and some texture(s) will not be loaded to their required resolution. |
 | Visible Mips | The wanted memory currently taken by visible texture mips. This does not include forced mips. |
-| Hidden Mips | The wanted memory currently taken by non-visible texture mips. This does not include forced mips. To prevent seeing low resolution textures the first time a texture is shown, the streamer prestreams textures in advance, althought usually with one less mip than required (see [`r.Streaming.HiddenPrimitiveScale`](https://dev.epicgames.com/documentation/unreal-engine/texture-streaming-configuration-in-unreal-engine?application_version=5.8)). |
+| Hidden Mips | The wanted memory currently taken by non-visible texture mips. This does not include forced mips. To prevent seeing low resolution textures the first time a texture is shown, the streamer prestreams textures in advance, althought usually with one less mip than required (see [`r.Streaming.HiddenPrimitiveScale`](texture-streaming-configuration-in-unreal-engine.md)). |
 | Forced Mips | The wanted memory currently taken by textures that are forced in. Textures are usually forced in through gameplay mechanisms for a small period of time. This does not include textures that are flagged as non-streamable. |
 | Cached Mips | Memory taken by texture mips that are not needed anymore. They will be kept cached unless their memory is needed by other wanted mips. |
 | Wanted Pool | The part of the required pool that will eventually be streamed in. |
@@ -51,7 +55,9 @@ this processing would happen in the frame the level became visible and could gen
 The amount of work processed each frame is controlled by `r.Streaming.NumStaticComponentsProcessedPerFrame`, which has a default value of 50. Setting **0** for this value will disable the
 incremental work and it will make the system behave as it did prior to 4.15.
 
-It's important to mention that the incremental level processing will only apply to components with their Mobility set to **Static**. Movable components have always been processed incrementally in the engine tick.
+> [!NOTE]
+>
+> It's important to mention that the incremental level processing will only apply to components with their Mobility set to **Static**. Movable components have always been processed incrementally in the engine tick.
 
 Once the incremental processing completes, no more processing will be required before the level becomes visible. If it becomes visible before the incremental processing completes, then all pending work needs to be
 finished immediately and there could be a small hitch when this happens.

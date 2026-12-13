@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-The **Harmonix** plugin provides the features, [MetaSound](https://dev.epicgames.com/documentation/unreal-engine/metasounds-in-unreal-engine?application_version=5.8) nodes, and components we used to make Patchwork and Fortnite Festival. These tools utilize MIDI sequencing, audio analysis, and musical synthesis so you can create your own music-driven experiences.
+An overview of the musical plugin.
+
+The **Harmonix** plugin provides the features, [MetaSound](metasounds-in-unreal-engine.md) nodes, and components we used to make Patchwork and Fortnite Festival. These tools utilize MIDI sequencing, audio analysis, and musical synthesis so you can create your own music-driven experiences.
 
 You can enable the Harmonix plugin by doing the following:
 
@@ -21,7 +23,7 @@ You can import MIDI files into your project by dragging and dropping them into y
 
 ### Fusion Patch Assets
 
-Fusion Patches are assets that map a range of MIDI notes and velocities to Sound Wave assets. They drive the [Fusion Sampler](https://dev.epicgames.com/documentation/unreal-engine/harmonix-plugin-in-unreal-engine?application_version=5.8#fusionsampler) MetaSound node's instrument sampler functionality.
+Fusion Patches are assets that map a range of MIDI notes and velocities to Sound Wave assets. They drive the [Fusion Sampler](harmonix-plugin-in-unreal-engine.md#fusionsampler) MetaSound node's instrument sampler functionality.
 
 To create a Fusion Patch asset, do the following:
 
@@ -31,7 +33,9 @@ To create a Fusion Patch asset, do the following:
 4. In the **New Fusion Patch Options** window, set the desired options.
 5. Click **OK**.
 
-There are example Fusion Sampler Patch assets in `Engine\Plugins\Runtime\Harmonix\Content\Examples\Patches`. You can find these in the Content Browser by enabling **Show Engine Content** and **Show Plugin Content** in the Content Browser's settings.
+> [!TIP]
+>
+> There are example Fusion Sampler Patch assets in `Engine\Plugins\Runtime\Harmonix\Content\Examples\Patches`. You can find these in the Content Browser by enabling **Show Engine Content** and **Show Plugin Content** in the Content Browser's settings.
 
 ### Peak Tamer
 
@@ -54,15 +58,19 @@ Learn more about each node and their pins by hovering over them and viewing thei
 
 The Fusion Sampler node functions as an instrument sampler by rendering an input MIDI stream using a given Fusion Sampler Patch. The patch maps MIDI notes to keyzones so the audio samples are played for the corresponding MIDI notes in the input stream.
 
-The Fusion Sampler node supports multi-threaded rendering. Click the expansion arrow at the bottom of the Fusion Sampler node to find the input pin.
-
-To support multi-threading, you must connect the node's audio and render sync outputs to a Fusion Synchronizer node and reference that node's audio outputs elsewhere in the graph.
+> [!TIP]
+>
+> The Fusion Sampler node supports multi-threaded rendering. Click the expansion arrow at the bottom of the Fusion Sampler node to find the input pin.
+>
+> To support multi-threading, you must connect the node's audio and render sync outputs to a Fusion Synchronizer node and reference that node's audio outputs elsewhere in the graph.
 
 ### Step Sequence Player
 
 The Step Sequence Player node produces a stream of MIDI events by using a MIDI Clock, a Music Transport, and a MIDI Step Sequence asset. A MIDI Step Sequence is a 2D grid of cells where the rows represent a note, and the columns represent a unit of time.
 
-You can modify the MIDI Step Sequence asset while the Step Sequence Player node plays.
+> [!NOTE]
+>
+> You can modify the MIDI Step Sequence asset while the Step Sequence Player node plays.
 
 ### Clock-Synced Delay
 

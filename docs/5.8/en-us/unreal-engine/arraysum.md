@@ -1,6 +1,6 @@
 # ArraySum
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/ArraySum
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/arraysum
 
 > Application Version: 5.8
 

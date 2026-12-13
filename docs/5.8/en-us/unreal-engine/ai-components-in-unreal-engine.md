@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Describes Components related to AI, used for AI Perception and Pawn Sensing.
+
 AI Components are a type of component that enable Pawns receive sensory like data from the environment, such as where noises are coming from or if the Pawn can see something.
 
 ## AI Perception Component

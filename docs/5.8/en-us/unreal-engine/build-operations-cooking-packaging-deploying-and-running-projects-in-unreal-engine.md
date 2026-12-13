@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-As part of the packaging process, the [Automation Tool](https://dev.epicgames.com/documentation/unreal-engine/unreal-automation-tool-for-unreal-engine?application_version=5.8) (sometimes abbreviated as **UAT** for **Unreal Automation Tool**) is used to work through a set of utility scripts for manipulating **Unreal Engine (UE)** projects. For the packaging process, the Automation Tool uses a particular command called **BuildCookRun**. This command can cook content for a platform, package it up into a platform's native format for distribution, deploys it to the device, and automatically runs the project (where applicable). Packaging your project does not solely require the direct use of UAT, though. Use the **Platforms** button of the UE **Toolbar** to select from available platforms or Command Line to cook and package content for a platform.
+An overview of the available Build Operations (cook, package, run, and deploy) for Unreal Engine projects.
+
+As part of the packaging process, the [Automation Tool](unreal-automation-tool-for-unreal-engine.md) (sometimes abbreviated as **UAT** for **Unreal Automation Tool**) is used to work through a set of utility scripts for manipulating **Unreal Engine (UE)** projects. For the packaging process, the Automation Tool uses a particular command called **BuildCookRun**. This command can cook content for a platform, package it up into a platform's native format for distribution, deploys it to the device, and automatically runs the project (where applicable). Packaging your project does not solely require the direct use of UAT, though. Use the **Platforms** button of the UE **Toolbar** to select from available platforms or Command Line to cook and package content for a platform.
 
 As part of the **BuildCookRun** command in UAT, the following stages outline the different stages of the packaging pipeline:
 
@@ -15,14 +17,16 @@ As part of the **BuildCookRun** command in UAT, the following stages outline the
 * **Deploy:** This stage deploys the build to a target device.
 * **Run:** This stage starts the packaged project on the target platform.
 
-For a list of predefined tasks, read the [BuildGraph Script Tasks](https://dev.epicgames.com/documentation/unreal-engine/buildgraph-script-tasks-reference-for-unreal-engine?application_version=5.8) reference page.
+> [!TIP]
+>
+> For a list of predefined tasks, read the [BuildGraph Script Tasks](buildgraph-script-tasks-reference-for-unreal-engine.md) reference page.
 
 ## Packaging Methods
 
 Because you can deploy content in several different ways to a target platform for testing, debugging, or in preparation for release, you can test your packages in multiple different ways:
 
-* Use [UE Toolbar](https://dev.epicgames.com/documentation/unreal-engine/build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine?application_version=5.8#launchon) to quickly test a part of your currently loaded **Level** for testing and debugging.
-* Use the [Project Launcher](https://dev.epicgames.com/documentation/unreal-engine/build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine?application_version=5.8#projectlauncher) to use a default profile or create a custom one to perform actions like profiling or debugging for your project's latest build.
+* Use [UE Toolbar](build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine.md#launchon) to quickly test a part of your currently loaded **Level** for testing and debugging.
+* Use the [Project Launcher](build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine.md#projectlauncher) to use a default profile or create a custom one to perform actions like profiling or debugging for your project's latest build.
 * Take an already packaged game and deploy it to a platform, such as a console or mobile device.
 
 Follow sections below to learn more about these packaging methods and how you can package your games using them.
@@ -41,32 +45,34 @@ From drop-down menu under **Platforms**, you can perform the following actions:
 * Choose the target platform and adjust the **Build Configuration** for it (**Development**, **Shipping**, and so on).
 
   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/90bba8b1-c844-40ef-bdba-8de508fa493c/03_platformstoolbar_buildconfig.png)
-
-
-  In UE 5.4.0, there is a known issue where, if you try to package with the "Use Project Setting" option it will use the configuration set in **Project Settings** > **Packaging** at the time the editor started even if you change it. To remedy this, restart the editor to ensure the new build configuration takes effect, or choose one of the binary configurations from the Platforms menu instead of Use Project Setting. This issue is resolved in UE 5.4.1."
-
-  ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/23dad69e-c06b-4efe-ac9f-56e1fa7bf036/buildconfigissue.png)
+  > [!WARNING]
+  >
+  > In UE 5.4.0, there is a known issue where, if you try to package with the "Use Project Setting" option it will use the configuration set in **Project Settings** > **Packaging** at the time the editor started even if you change it. To remedy this, restart the editor to ensure the new build configuration takes effect, or choose one of the binary configurations from the Platforms menu instead of Use Project Setting. This issue is resolved in UE 5.4.1."
+  >
+  > ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/23dad69e-c06b-4efe-ac9f-56e1fa7bf036/buildconfigissue.png)
 * Access to the **Project Launcher**, **Device Manager**, **Packaging Settings**, and **Supported Platforms**.
 
   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/47d363c6-e445-44d6-9f51-ef18f16ef893/04_platformstoolbaroptandset.png)
 
-If you do not see the platform you want to deploy to or it is grayed out in this menu, here are some things you can check:
-
-* Make sure that you have the correct SDK installed for that platform (if required) and that it is supported by the Engine version you are currently using. Often, this can be checked in the platform's **UEBuild.cs** file located in **Engine/Source/Programmings/UnrealBuiltTools/Platforms**. For example, if you needed to see which SDK is supported for Android, you could look in the **UEBuildAndroid.cs** file.
-* Be sure that any Visual Studio extensions or necessary files are installed.
-* Some platforms (like console) require external tools to connect the device. Make sure this is working properly, and the device is detected.
-* Use the **Device Manager** in the Engine to "claim" any devices as needed, which ensures it can only be used for your local machine.
+> [!NOTE]
+>
+> If you do not see the platform you want to deploy to or it is grayed out in this menu, here are some things you can check:
+>
+> * Make sure that you have the correct SDK installed for that platform (if required) and that it is supported by the Engine version you are currently using. Often, this can be checked in the platform's **UEBuild.cs** file located in **Engine/Source/Programmings/UnrealBuiltTools/Platforms**. For example, if you needed to see which SDK is supported for Android, you could look in the **UEBuildAndroid.cs** file.
+> * Be sure that any Visual Studio extensions or necessary files are installed.
+> * Some platforms (like console) require external tools to connect the device. Make sure this is working properly, and the device is detected.
+> * Use the **Device Manager** in the Engine to "claim" any devices as needed, which ensures it can only be used for your local machine.
 
 ### Project Launcher
 
-The [Project Launcher](https://dev.epicgames.com/documentation/unreal-engine/preparing-unreal-engine-projects-for-release?application_version=5.8) affords you the ability to deploy for different platforms all from one location and even from a single launch profile. For open Project Launcher click **Platforms > Project Launcher**.
+The [Project Launcher](preparing-unreal-engine-projects-for-release.md) affords you the ability to deploy for different platforms all from one location and even from a single launch profile. For open Project Launcher click **Platforms > Project Launcher**.
 
 Each platform that is deployed to has its own default launch profile (listed in the main window). You can also choose to create a custom one that enables you to build a project in a specific way with many advanced settings. These include being able to apply command line arguments, test downloadable content (DLC) and patching releases, and much more.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1dacaa40-81ca-428f-9c4e-ce392383550c/05_projectlauncher.png)
-
-
-For additional information, see the [Project Launcher](https://dev.epicgames.com/documentation/unreal-engine/using-the-project-launcher-in-unreal-engine?application_version=5.8) reference page.
+> [!NOTE]
+>
+> For additional information, see the [Project Launcher](using-the-project-launcher-in-unreal-engine.md) reference page.
 
 #### Custom Launch Profile
 
@@ -82,9 +88,11 @@ After doing so, the Custom Launch Profile is immediately open. Be sure to give i
 
 ### Command Line
 
-The [Automation Tool](https://dev.epicgames.com/documentation/unreal-engine/automation-test-framework-in-unreal-engine?application_version=5.8) enables you to cook and package your game using Command Line, and since all build operations are performed by UAT, it can be run directly on the Command Line with **RunUAT.bat** file when provided with valid arguments.
+The [Automation Tool](automation-test-framework-in-unreal-engine.md) enables you to cook and package your game using Command Line, and since all build operations are performed by UAT, it can be run directly on the Command Line with **RunUAT.bat** file when provided with valid arguments.
 
-The RunUAT files can be found in `Engine/Build/BatchFiles`. For Windows, use the **RunUAT.bat** file and for Mac/Linux use the **RunUAT.sh**.
+> [!NOTE]
+>
+> The RunUAT files can be found in `Engine/Build/BatchFiles`. For Windows, use the **RunUAT.bat** file and for Mac/Linux use the **RunUAT.sh**.
 
 A basic cook can be performed using the following command line arguments following either the **UnrealEditor.exe** or **UnrealEditor-cmd.exe** files:
 
@@ -98,7 +106,7 @@ The commandlet must be specified via **-run=cook** and a platform to cook for mu
 	[UnrealEditor Project]/Saved/Sandboxes/Cooked-[Platform]
 ```
 
-Authoring your command line arguments by hand can be quite involved and has more potential to create accidental errors. Because of this, it is recommended to use a [Custom Launch Profile](https://dev.epicgames.com/documentation/unreal-engine/build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine?application_version=5.8#customlaunchprofile) to accurately generate a Command Line for your build. Any parameters entered in the custom launch profile will automatically generate the Command Line and display it in the **Output Log** window when it is used to cook and build the project. Any text that follows **BuildCookRun** onward can be directly passed as your command line arguments using **RunUAT.bat**.
+Authoring your command line arguments by hand can be quite involved and has more potential to create accidental errors. Because of this, it is recommended to use a [Custom Launch Profile](build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine.md#customlaunchprofile) to accurately generate a Command Line for your build. Any parameters entered in the custom launch profile will automatically generate the Command Line and display it in the **Output Log** window when it is used to cook and build the project. Any text that follows **BuildCookRun** onward can be directly passed as your command line arguments using **RunUAT.bat**.
 
 The following is an example of the generated output from the Project Launcher and the equivalent Command Line that would need to be manually authored to use for **RunUAT.bat**:
 
@@ -115,13 +123,15 @@ The following is an example of the generated output from the Project Launcher an
   		
   ```
 
-For additional information, see the [Content Cooking](https://dev.epicgames.com/documentation/unreal-engine/cooking-content-in-unreal-engine?application_version=5.8) page.
+> [!NOTE]
+>
+> For additional information, see the [Content Cooking](cooking-content-in-unreal-engine.md) page.
 
 ## Content Cooking
 
 In UE, content is stored in particular formats that are supported (PNG for textures data or WAV for audio) for a platform. However, this content may not be in a format that can be used by the platform you are developing for. The process of **Cooking** converts **Assets** used by the UE into ones that can be read on the platforms being deployed to. In some cases, the cooked content is converted to a proprietary format (like with console) that can only be read by by that platform.
 
-Cooking content for different platforms can be done by using [Command Line](https://dev.epicgames.com/documentation/unreal-engine/build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine?application_version=5.8#commandline) or by using the [Project Launcher](https://dev.epicgames.com/documentation/unreal-engine/build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine?application_version=5.8#projectlauncher), and its UE interface. For some platforms, all content must be cooked before it can be used on the device for it to work correctly. You may need to check with the platform you are developing for if this is the case.
+Cooking content for different platforms can be done by using [Command Line](build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine.md#commandline) or by using the [Project Launcher](build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine.md#projectlauncher), and its UE interface. For some platforms, all content must be cooked before it can be used on the device for it to work correctly. You may need to check with the platform you are developing for if this is the case.
 
 There are two ways to cook content for your projects; **By the book** and **On the fly**.
 
@@ -131,7 +141,7 @@ There are two ways to cook content for your projects; **By the book** and **On t
 
 Cook **By the book (CBTB)** performs the entirety of the cook process ahead of time allowing for the build to deploy the cooked Assets all at once rather than as needed while playing the Level (if you were using a cook server). This option is useful for developers who are not iterating on individual Assets or for those who want the game to perform at full-speed without waiting for a server to deliver the necessary cooked content. Typically, performance testing and playtests will want to use this method.
 
-When performing a CBTB, there is no extra setup required for the build. Use the Project Launcher to [create a Custom Launch Profile](https://dev.epicgames.com/documentation/unreal-engine/build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine?application_version=5.8#customlaunchprofile) and in the **Cook** section, use the drop-down selection to choose **By the book**.
+When performing a CBTB, there is no extra setup required for the build. Use the Project Launcher to [create a Custom Launch Profile](build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine.md#customlaunchprofile) and in the **Cook** section, use the drop-down selection to choose **By the book**.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/76f6b1b2-16d3-4ad0-ad79-304750038347/09_cookbythebooksettings.png)
 
@@ -145,7 +155,9 @@ An example would be:
 	-nomcp
 ```
 
-For additional information about this cook method and its available settings, refer to the [Project Launcher](https://dev.epicgames.com/documentation/unreal-engine/using-the-project-launcher-in-unreal-engine?application_version=5.8#bythebook) reference page.
+> [!NOTE]
+>
+> For additional information about this cook method and its available settings, refer to the [Project Launcher](using-the-project-launcher-in-unreal-engine.md#bythebook) reference page.
 
 ### Cook On the Fly
 
@@ -159,7 +171,7 @@ To cook on the fly, you will first need to start a Cook Server on a machine whic
 		UnrealEditor-cmd.exe [FullAbsolutePathToProject.uproject]-run=cook -targetplatform=Windows -cookonthefly
 ```
 
-On the developer's local machine, access a [Custom Launch Profile](https://dev.epicgames.com/documentation/unreal-engine/build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine?application_version=5.8#customlaunchprofile) from the Project Launcher and in the **Deploy** Section, set the method to **File Server**. Optionally, you can use the **Default Deploy Platform** to select a single platform or use the toggles to enable multiple platforms to build and deploy to.
+On the developer's local machine, access a [Custom Launch Profile](build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine.md#customlaunchprofile) from the Project Launcher and in the **Deploy** Section, set the method to **File Server**. Optionally, you can use the **Default Deploy Platform** to select a single platform or use the toggles to enable multiple platforms to build and deploy to.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6c3ce5e7-2aed-4a17-8421-a2ef3da10d31/12_deployfileserver.png)
 
@@ -172,21 +184,21 @@ For the executable to know where to load content from, it needs to be made aware
 The argument can be specified in your custom launch profile under the **Launch** section in the **Additional Command Line Parameters** text box. If the IP address is left unspecified, the build will load from existing local files and not attempt to connect to the Cook Server.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/984de0f9-61ab-41ee-8e0f-aafffd1452a5/13_filehostip.png)
-
-
-For additional information about this cook method and its available settings, refer to the [Project Launcher](https://dev.epicgames.com/documentation/unreal-engine/using-the-project-launcher-in-unreal-engine?application_version=5.8#onthefly) reference page.
+> [!NOTE]
+>
+> For additional information about this cook method and its available settings, refer to the [Project Launcher](using-the-project-launcher-in-unreal-engine.md#onthefly) reference page.
 
 ## Deploying a Build
 
-To deploy a build from the Project Launcher, you must have a project that cooked and packaged. There are a couple of ways you can deploy this type of build to a platform. In your [Custom Launch Profile](https://dev.epicgames.com/documentation/unreal-engine/build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine?application_version=5.8#customlaunchprofile) under the **Deploy** section, set the way you want to deploy the build.
+To deploy a build from the Project Launcher, you must have a project that cooked and packaged. There are a couple of ways you can deploy this type of build to a platform. In your [Custom Launch Profile](build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine.md#customlaunchprofile) under the **Deploy** section, set the way you want to deploy the build.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/62509ccf-d859-4111-a7d8-a994890175d9/14_deploybuildtypes.png)
-
 
 * **File Server** will cook and deploy the content at runtime as it is needed to the device.
 * **Copy to Device** will copy the entire cooked build to the device.
 * **Do Not Deploy** will not deploy the build to any device once the cook and package complete.
 * **Copy Repository** will copy a build from a specified file location to deploy to any device.
 
-
-For additional information about this deployment methods and their available settings, refer to the [Project Launcher](https://dev.epicgames.com/documentation/unreal-engine/using-the-project-launcher-in-unreal-engine?application_version=5.8#deploy) reference page.
+> [!NOTE]
+>
+> For additional information about this deployment methods and their available settings, refer to the [Project Launcher](using-the-project-launcher-in-unreal-engine.md#deploy) reference page.

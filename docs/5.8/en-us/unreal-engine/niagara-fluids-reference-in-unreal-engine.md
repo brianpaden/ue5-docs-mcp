@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference guide for the Niagara Fluids plugin.
+
 **Niagara Fluids** is a plugin that provides you with templates to easily add real-time simulations to your projects. There are several different types of templates available:
 
 * 2D Gas
@@ -18,15 +20,19 @@ This reference guide gives an overview of the **Grid 3D Gas Fire** template as a
 
 ## Create a Niagara Fluids Simulation from a Template
 
-To create a new Niagara Fluids simulation, right-click in the **Content Drawer** and select **Niagara System**, then select **Niagara Fluids > 3D Gas** from the left menu to see all available templates. To learn more about enabling the plugin and creating your first project, see the [Niagara Fluids Quick Start](https://dev.epicgames.com/documentation/unreal-engine/niagara-fluids-quick-start-guide-for-unreal-engine?application_version=5.8).
+To create a new Niagara Fluids simulation, right-click in the **Content Drawer** and select **Niagara System**, then select **Niagara Fluids > 3D Gas** from the left menu to see all available templates. To learn more about enabling the plugin and creating your first project, see the [Niagara Fluids Quick Start](niagara-fluids-quick-start-guide-for-unreal-engine.md).
 
 You will see a variety of different 3D Gas examples to choose from.
+
+![3D Gas examples you can use as a starting point](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5dbe272f-26ca-4591-93bc-77572b032abe/niagara-fluids-reference-1.png)
 
 Click image for full size.
 
 ## Inheritance
 
 Fluid emitters use inheritance to progressively add functionality. For example, see the following diagram that shows the inheritance structure in the 3D Gas emitters.
+
+![Fluid emitter inheritance](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d438d71f-1225-4432-ad8b-5e64715ca1c5/inheritance.png)
 
 Click image for full size.
 
@@ -50,6 +56,8 @@ All the parameters you want to adjust to change the look and behavior of your si
 * Scalability
 * Source
 
+![Fluids Emitter Summary tabs](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cfc293a4-5a78-4379-8d62-0e80fc8bc7cd/fluids-emitter-summary.png)
+
 Click image for full size.
 
 This reference guide describes the parameters available in each of these sections.
@@ -57,6 +65,8 @@ This reference guide describes the parameters available in each of these section
 ### Grid
 
 Gas simulations are represented by a grid that is split into cells. Each cell contains information about the density, temperature, and velocity of the medium at that location. Smaller grid cells will increase the quality of the simulation, however with a cost in performance.
+
+![Grid section of the Fluids Emitter Summary](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/36af8e12-c09b-4718-8c83-538b25bb03ad/fluids-emitter-summary-grid.png)
 
 Click image for full size.
 
@@ -73,9 +83,13 @@ Click image for full size.
 
 The simulation section is broken down into three sub-sections: simulation, collide against, and turbulence. All of these parameters affect how the simulation changes over time based on properties like density, temperature, buoyancy, and more.
 
+![Simulation section of the Fluids Emitter Summary](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f2032327-df6c-49d5-914d-01923d17aad9/fluids-emitter-summary-simulation.png)
+
 Click image for full size.
 
 #### Simulation
+
+![Simulation subsection](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3801fd77-2ea6-42c9-bfdd-67de0e374302/fluids-emitter-summary-simulation-1.png)
 
 Click image for full size.
 
@@ -97,13 +111,17 @@ Click image for full size.
 
 You can have your simulation react to actors in your level. The most common way is to have those actors collide if they come into contact with the simulation. Enabling or disabling the parameters in the **Collide Against** section adds or removes data interfaces for those types of objects.
 
-When Collide Against is enabled, select the simulation in the Level Editor to adjust the Override Parameters and select specific actors. Those actors will then collide with the simulation. See an example of this in the [Niagara Fluids Quick Start](https://dev.epicgames.com/documentation/unreal-engine/niagara-fluids-quick-start-guide-for-unreal-engine?application_version=5.8).
+When Collide Against is enabled, select the simulation in the Level Editor to adjust the Override Parameters and select specific actors. Those actors will then collide with the simulation. See an example of this in the [Niagara Fluids Quick Start](niagara-fluids-quick-start-guide-for-unreal-engine.md).
+
+![Collide Against subsection](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/64146f4e-ab98-4509-90b1-33e8e5992a5e/fluids-emitter-summary-simulation-2.png)
 
 Click image for full size.
 
 #### Turbulence
 
 You can enable three bands of turbulence in the emitter. Seed Turbulence is applied on the initialization frame only. Turbulence 1 and 2 are applied while the simulation runs.
+
+![Turbulence subsection](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/42f53380-f00f-4850-9c3b-ca2125be5020/fluids-emitter-summary-simulation-3.png)
 
 Click image for full size.
 
@@ -128,6 +146,8 @@ Render properties are broken up into two sub-sections: Render and Lights.
 
 #### Render
 
+![Render subsection](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/df64dc1f-f1e2-4609-a7f5-f5fcbc30d5d6/fluids-emitter-summary-render-1.png)
+
 Click image for full size.
 
 | **Parameter** | **Description** |
@@ -150,6 +170,8 @@ Click image for full size.
 
 The **Lights** section contains data interfaces to bring in any directional lights that you set up in your level through **Override Parameters**. If no lights are connected to these data interfaces, then default lighting is applied. To adjust the properties of the default lighting, click the **Show Advanced** button.
 
+![Lights subsection](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/28d20a47-33b1-4f06-af82-c1cf4e11710a/fluids-emitter-summary-render-2.png)
+
 Click image for full size.
 
 | **Parameter** | **Description** |
@@ -163,6 +185,8 @@ Click image for full size.
 ### Debug
 
 Use these options to debug your simulation.
+
+![Debug section of the Fluids Emitter Summary](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a4c87106-a398-4f46-b9ec-735d9946b025/fluids-emitter-summary-debug.png)
 
 Click image for full size.
 
@@ -180,11 +204,15 @@ Use the scalability settings to override the parameters that depend on the **Qua
 
 An example of when you might want to use a scalability override is when you want to render a cinematic sequence with **Movie Render Queue**. There is a setting in Movie Render Queue called **Game Overrides** that automatically changes the quality level to Cinematic when rendering. This way, you can set your Scalability Override quality to Cinematic, but you can work interactively in the scene at a lower quality, but faster, setting. Then, when you press the **Render** button in Movie Render Queue, the high quality settings will take effect.
 
+![Scalability section of the Fluids Emitter Summary](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bf5acb14-ec3e-40e7-9c6d-f653da3d4ab2/fluids-emitter-summary-scalability.png)
+
 Click image for full size.
 
 ### Source
 
 Adjust source parameters to change information based on incoming particles.
+
+![Source section of the Fluids Emitter Summary](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/00c7b92f-8be1-4b5f-a4f0-3676ba82a71f/fluids-emitter-summary-source.png)
 
 Click image for full size.
 
@@ -210,6 +238,8 @@ Click image for full size.
 There is an additional set of parameters in the template for **Grid 3D Gas Explosion Cine**. Select the **Emitter Summary** on the **Grid3D\_Gas\_CONTROLS\_CINE\_Emitter**. Then, select the **All** tab, and locate the **Texture** section.
 
 This emitter includes a simulation stage that advects texture coordinates through the simulation. The included **MI\_RayMarch\_Fire\_Ramps\_Tex** material will use these coordinates to modulate the render with noise.
+
+![Texture subsection](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a7c5b68f-fb77-45a0-80ea-f99f52eb64a3/fluids-emitter-summary-texture.png)
 
 Click image for full size.
 

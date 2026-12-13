@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A guide to working with and using mesh decals in your projects.
+
 Unreal Engine now has support for **Mesh Decals**, enabling you to use the properties of Deferred Decals on separate surface geometry
 for added detail to your Static and Skeletal Meshes. Because Deferred Decals rely on projection, you are limited to mostly planar surface
 details that shear and distort when not aligned with the surface it's projecting onto. Mesh Decals afford you decals that do not follow a
@@ -42,7 +44,6 @@ precision, because geometry will intersect (or not match-up) as intended. Howeve
 your Material to adjust the offset without having to return to your modeling application.
 
 ![Mesh Decal offset](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c78cd3c2-31bf-40ba-b17d-73d6f147dc37/mesh-decal-offset.png)
-
 
 ![ Offset Value: 0 ](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bb88a548-0877-4939-b74f-6a1b3707abb4/2_offset.png)
 

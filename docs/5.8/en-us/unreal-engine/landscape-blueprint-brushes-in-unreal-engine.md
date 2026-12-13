@@ -4,27 +4,29 @@
 
 > Application Version: 5.8
 
+Brushes that enable you to create and manipulate arbitrary terrain regions using shapes defined entirely in Blueprint.
+
 Landscape Blueprint Brushes provde a stack of user-defined sculting brushes that can be manipulated non-destructively, so that any changes to a brush lower in the stack automatically flow through to the brushes above it in the stack. These brushes can be used to layer multiple terrain manipulations on top of one another while maintaining separation of those manipulations, enabling them to be reordered or moved around the terrain as necessary.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5ac9223e-7c15-42dc-93cd-450f190c1932/non_destructive.gif)
-
-
-To use Landscape Blueprint Brushes, you must enable the Landmass plugin in the Plugins Browser and check **Enable Edit Layers** when creating your Landscape.
-
-**To enable the Landmass plugin in the Plugins Browser:**
-
-1. From the main menu, open the Plugins Browser.
-
-   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/aec5d395-a72e-40fe-9d67-2762c243ad7a/pluginsbrowser.png)
-2. Search for *Landmass* and click **Enable**.
-
-   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c2f86840-64f0-4eaa-9c8c-89f0a846faae/landmassplugin_enabled.png)
-
-**To enable Edit Layers when creating your Landscape:**
-
-* Check the **Enable Edit Layers** property in the **New Landscape** section.
-
-  ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/baf883ee-2e8a-467f-b49c-470fadfea33a/enableeditlayers.png)
+> [!NOTE]
+>
+> To use Landscape Blueprint Brushes, you must enable the Landmass plugin in the Plugins Browser and check **Enable Edit Layers** when creating your Landscape.
+>
+> **To enable the Landmass plugin in the Plugins Browser:**
+>
+> 1. From the main menu, open the Plugins Browser.
+>
+>    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/aec5d395-a72e-40fe-9d67-2762c243ad7a/pluginsbrowser.png)
+> 2. Search for *Landmass* and click **Enable**.
+>
+>    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c2f86840-64f0-4eaa-9c8c-89f0a846faae/landmassplugin_enabled.png)
+>
+> **To enable Edit Layers when creating your Landscape:**
+>
+> * Check the **Enable Edit Layers** property in the **New Landscape** section.
+>
+>   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/baf883ee-2e8a-467f-b49c-470fadfea33a/enableeditlayers.png)
 
 ## Adding Landscape Blueprint Brushes to Edit Layers
 
@@ -54,10 +56,10 @@ The Blend Mode determines how the shape is added to, or cut into, the terrain—
 
 | Blend Mode | Description |
 | --- | --- |
-| Alpha Blend | Raises and lowers the terrain by generating both a regular and inverted version of the landmass shape and applying the inverted shape to the portion that is located below the underlying terrain |
-| Min | Lowers the terrain by generating an inverted version of the landmass shape and applying only the portion that is located below the underlying terrain. |
-| Max | Raises the terrain by applying only the portion of the landmass shape that is located above the underlying terrain. |
-| Additive |  |
+| Alpha Blend | Raises and lowers the terrain by generating both a regular and inverted version of the landmass shape and applying the inverted shape to the portion that is located below the underlying terrain Image |
+| Min | Lowers the terrain by generating an inverted version of the landmass shape and applying only the portion that is located below the underlying terrain. Image |
+| Max | Raises the terrain by applying only the portion of the landmass shape that is located above the underlying terrain. Image |
+| Additive | Image |
 
 #### Shape Capping
 
@@ -74,8 +76,8 @@ Falloff determines the slope of the transition from the brush shape to the under
 
 | Property | Description |
 | --- | --- |
-| Angle | [See below](https://dev.epicgames.com/documentation/unreal-engine/landscape-blueprint-brushes-in-unreal-engine?application_version=5.8#angle) |
-| Width | [See below](https://dev.epicgames.com/documentation/unreal-engine/landscape-blueprint-brushes-in-unreal-engine?application_version=5.8#width) |
+| Angle | [See below](landscape-blueprint-brushes-in-unreal-engine.md#angle) |
+| Width | [See below](landscape-blueprint-brushes-in-unreal-engine.md#width) |
 
 ##### Angle
 
@@ -101,8 +103,8 @@ Noise applies up to two octaves of curl noise to the generated landmass shape.
 
 | Property | Description |
 | --- | --- |
-| Curl [1/2] Strength | [See below](https://dev.epicgames.com/documentation/unreal-engine/landscape-blueprint-brushes-in-unreal-engine?application_version=5.8#curlstrength) |
-| Curl [1/2] Tiling | [See below](https://dev.epicgames.com/documentation/unreal-engine/landscape-blueprint-brushes-in-unreal-engine?application_version=5.8#curltiling) |
+| Curl [1/2] Strength | [See below](landscape-blueprint-brushes-in-unreal-engine.md#curlstrength) |
+| Curl [1/2] Tiling | [See below](landscape-blueprint-brushes-in-unreal-engine.md#curltiling) |
 
 ##### Curl Strength
 

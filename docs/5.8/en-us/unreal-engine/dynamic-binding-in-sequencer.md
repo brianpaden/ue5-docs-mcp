@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Create custom binding types using Blueprints or custom classes to bind objects to tracks in Sequencer.
+
 In Sequencer, you can bind actors and objects to tracks using binding types. The default binding types include the following:
 
 - **Possessable**: Possess an existing actor in a level and use it in the sequence both in editing and runtime.
@@ -14,10 +16,10 @@ You can also create **custom binding** types using Blueprints or custom classes 
 
 ## Prerequisites
 
-- You understand [Sequencer](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-sequencer-movie-tool-overview?application_version=5.8) and its [interface](https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-editor-unreal-engine?application_version=5.8).
-- You know how to create and use [tracks](https://dev.epicgames.com/documentation/unreal-engine/sequencer-track-list-in-unreal-engine?application_version=5.8).
-- You understand [spawnables and possessables](https://dev.epicgames.com/documentation/unreal-engine/spawn-temporary-actors-in-unreal-engine-cinematics?application_version=5.8).
-- You understand [Blueprints](https://dev.epicgames.com/documentation/unreal-engine/introduction-to-blueprints-visual-scripting-in-unreal-engine?application_version=5.8).
+- You understand [Sequencer](unreal-engine-sequencer-movie-tool-overview.md) and its [interface](sequencer-cinematic-editor-unreal-engine.md).
+- You know how to create and use [tracks](sequencer-track-list-in-unreal-engine.md).
+- You understand [spawnables and possessables](spawn-temporary-actors-in-unreal-engine-cinematics.md).
+- You understand [Blueprints](introduction-to-blueprints-visual-scripting-in-unreal-engine.md).
 
 ## Create a Custom Binding
 
@@ -83,4 +85,4 @@ Removing the custom binding does not delete any Blueprints created by the custom
 
 ## UMG and Custom Binding
 
-Creating a custom binding endpoint for an [Unreal Motion Graphics UI Designer (UMG)](https://dev.epicgames.com/documentation/unreal-engine/umg-ui-designer-quick-start-guide-in-unreal-engine?application_version=5.8) asset does not open the Level Sequence Blueprint Director. Instead, this process creates a function inside the UMG asset, since there is a UI Blueprint graph already associated with the asset.
+Creating a custom binding endpoint for an [Unreal Motion Graphics UI Designer (UMG)](umg-ui-designer-quick-start-guide-in-unreal-engine.md) asset does not open the Level Sequence Blueprint Director. Instead, this process creates a function inside the UMG asset, since there is a UI Blueprint graph already associated with the asset.

@@ -4,16 +4,18 @@
 
 > Application Version: 5.8
 
+Outlines how to use the Widget Interaction Component to interact with 3D Widgets.
+
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c231e2c5-b25c-4f41-8666-981cb969e42d/widgetinteractionbanner.png)
 
-If you are using a [Widget Component](https://dev.epicgames.com/documentation/unreal-engine/building-your-ui-in-unreal-engine?application_version=5.8) to display UI that exists in 3D in your game world and you want to allow players to interact with that widget, the **Widget Interaction** component provides a way for that interaction to occur.
+If you are using a [Widget Component](building-your-ui-in-unreal-engine.md) to display UI that exists in 3D in your game world and you want to allow players to interact with that widget, the **Widget Interaction** component provides a way for that interaction to occur.
 
-The Widget Interaction component performs a [Raycast](https://dev.epicgames.com/documentation/unreal-engine/traces-tutorials-in-unreal-engine?application_version=5.8) to see if it hits a Widget Component placed in the world and if it hits one, you can set up rules to determine how to interact with it.
+The Widget Interaction component performs a [Raycast](traces-tutorials-in-unreal-engine.md) to see if it hits a Widget Component placed in the world and if it hits one, you can set up rules to determine how to interact with it.
 The interaction is performed by simulating a defined key press, for example if a Button can be clicked on with the Left Mouse Button, you could tell other forms of input to simulate a Left Mouse Button click (controller button press, motion controller trigger press, etc.).
 
 ## Adding a Widget Interaction Component
 
-Typically you will want to add the Widget Interaction component to your player [Pawn](https://dev.epicgames.com/documentation/unreal-engine/pawn-in-unreal-engine?application_version=5.8) or [Characters](https://dev.epicgames.com/documentation/unreal-engine/characters-in-unreal-engine?application_version=5.8) class from the [Components Window](https://dev.epicgames.com/documentation/unreal-engine/components-window-in-unreal-engine?application_version=5.8).
+Typically you will want to add the Widget Interaction component to your player [Pawn](pawn-in-unreal-engine.md) or [Characters](characters-in-unreal-engine.md) class from the [Components Window](components-window-in-unreal-engine.md).
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d1d296dc-9a83-4c11-805e-9908e4cec935/widgetinteractioncomponent.png)
 

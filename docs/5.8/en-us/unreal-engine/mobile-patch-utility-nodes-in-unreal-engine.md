@@ -4,16 +4,22 @@
 
 > Application Version: 5.8
 
+Describes the different kinds of Mobile Patch Utility Blueprint nodes.
+
 After using the  to create a small initial download for your mobile project, you also need to be able to provide the rest of your project in downloadable chunks to the user.
 The new Mobile Patch Utilities Blueprint library contains all the functionality required to allow a mobile game to download and install game content and patches from a cloud website instead of being
 distributed as part of the initial download from the App Store. There is functionality to determine if updated game content is available, initiate the download, track progress, handle any errors, and
 finally install the content paks that are downloaded successfully. Functionality to check for sufficient storage space and WiFi connectivity is also available, so you can warn the user in such cases.
 Both Android and iOS are supported.
 
-To show these functions in context with each other, example setups are presented here.
-If a function or event in the Blueprint graph examples isn't listed in a table below, then it is a custom node you would need to create in your own project as well.
+> [!TIP]
+>
+> To show these functions in context with each other, example setups are presented here.
+> If a function or event in the Blueprint graph examples isn't listed in a table below, then it is a custom node you would need to create in your own project as well.
 
 ## Working with Pending Content
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/05fa2b00-da89-465f-8073-33912e4ff196/patching_1.png)
 
 This is the first stage of the patching process. When patching is initiated, either from a level load or a user action, content needs to be requested from the remote server using the **Request Content** node.
 In this example, the install directory is saved off in a variable, but it could also be passed through as function inputs. The **Content To Install** is also saved into a variable for reuse later.
@@ -24,6 +30,8 @@ The **Check Download Space** function shown here is calling a custom event that 
 | --- | --- |
 | Request Content | Attempts to download a manifest file using the specified manifest URL. On success, it will return an object that represents the remote content. This object can be queried for additional information, like total content size, download size, etc. The user can choose to download and install remote content. |
 
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4ed8c9f8-cf93-49ea-a598-7c6788883323/patching_2.png)
+
 After requesting the remote content succeeds, the next step is to verify that there is enough space for the download using the **Get Required Disk Space** node and comparing the result to the result from **Get Disk Free Space**.
 If the required disk space is less than the disk free space, then a custom event is called to start the download.
 
@@ -32,6 +40,8 @@ If the required disk space is less than the disk free space, then a custom event
 | Get Disk Free Space | Gets the disk free space in megabytes where content is installed (or will be installed). |
 | Get Required Disk Space | Gets the required disk space in megabytes for this content installation. |
 
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1d446364-6172-4478-b48f-0569d7dceb8e/patching_3.png)
+
 Although there is a lot going on in this graph, the only Mobile Patch Utility function is **Start Install**, which attempts to download and install the remote content. Just like **Request Content**, **Start Install** has
 event parameters for success and failure. If the install succeeds, the **Mount Content** custom event is used to trigger the final stage of the patching process. Another custom event, **Display Download State** is fired off here
 with a timer. Using the timer and the **Update Download State** function, the download state can be shown to the user at regular intervals. More on that logic is in the next Blueprint graph.
@@ -39,6 +49,8 @@ with a timer. Using the timer and the **Update Download State** function, the do
 | Node | Description |
 | --- | --- |
 | Start Install | Attempts to download and install remote content. The user can choose to mount the installed content into the game. |
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c3a1c61e-f2e9-4650-854d-bc44a3c8e185/patching_4.png)
 
 While the **Display Download State** custom event is connected to a **Format Text** node here, this could also be the stage of the patching process where you fill a progress bar on the UI (User Interface), or other methods of
 displaying progress to the user. Here, the outputs of **Get Download Size**, **Get Download Speed**, **Get Download Status Text**, **Get Install Progress**, and **Get Total Downloaded Size** nodes are
@@ -53,6 +65,8 @@ combined into a simple text block to present to the user. This script is called 
 | Get Total Downloaded Size | Gets the total downloaded size in megabytes. Valid during installation. |
 
 ## Working with Installed Content
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/483c3944-4992-4167-9c24-1aff87fa1c56/patching_5.png)
 
 The last stage of the patching process is to mount the content. We are using the stored **Install Directory** variable from the first Blueprint graph, but this could again be passed through as a function input.
 The **Get Installed Content** node is used to look up the content from that directory, and then the **Mount** function mounts it into the game. Unlike **Request Content** and **Start Install**, **Mount**

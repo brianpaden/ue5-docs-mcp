@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Describes the options and settings exposed by the AJA Media Framework components.
+
 This page describes the options and settings exposed on AJA Media Framework objects.
 
 ## Supported AJA Cards and Software
@@ -44,24 +46,8 @@ The settings described here are available in the Configuration dropdown menu acc
 
 The settings in the Details panel shown under **AJA** > **Configuration** are always greyed-out, as they are set through the Configuration dropdown menu. The values for these settings are shown as a reference. Depending on the specific Media Source asset, some of the reference fields might not apply.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Media Source Details panel settings are shared for all capture cards, so some of the settings will be nonfunctional. Check carefully what settings are appropriate for your AJA capture card.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The Media Source Details panel settings are shared for all capture cards, so some of the settings will be nonfunctional. Check carefully what settings are appropriate for your AJA capture card.
 
 ![AJA Media Source Details panel](https://dev.epicgames.com/community/api/documentation/image/e6fc09d4-c629-460b-ab8f-2161cc2dac5c)
 
@@ -99,14 +85,14 @@ The settings in the Details panel shown under **AJA** > **Configuration** are al
 | **Override Source Encoding** | Enable this field to override the source encoding. Select the override encoding from the dropdown menu. |
 | **Override Source Color Space** | Enable this field to override the source color space. Select the override color space from the dropdown menu. |
 | Video - Color Conversion Settings |   |
-| **Configuration Source** | Use this property to define your OCIO configuration. See the [OCIO documentation](https://dev.epicgames.com/documentation/unreal-engine/color-management-with-opencolorio-in-unreal-engine?application_version=5.8) for more information. |
-| **Transform Source** | Use this property to define your OCIO transform source. See the [OCIO documentation](https://dev.epicgames.com/documentation/unreal-engine/color-management-with-opencolorio-in-unreal-engine?application_version=5.8) for more information. |
-| **Transform Destination** | Use this property to define your OCIO transform destination. See the [OCIO documentation](https://dev.epicgames.com/documentation/unreal-engine/color-management-with-opencolorio-in-unreal-engine?application_version=5.8) for more information. |
+| **Configuration Source** | Use this property to define your OCIO configuration. See the [OCIO documentation](color-management-with-opencolorio-in-unreal-engine.md) for more information. |
+| **Transform Source** | Use this property to define your OCIO transform source. See the [OCIO documentation](color-management-with-opencolorio-in-unreal-engine.md) for more information. |
+| **Transform Destination** | Use this property to define your OCIO transform destination. See the [OCIO documentation](color-management-with-opencolorio-in-unreal-engine.md) for more information. |
 | Video - Advanced |   |
 | **Max Num Video Frame Buffer** | Sets the maximum number of frames of video data Unreal Engine will store in memory at any given time. If the input video jumps or hitches, you can try raising this value. |
 | Debug |   |
 | **Log Drop Frame** | When enabled, Unreal Engine prints a message to its output log every time it detects a dropped frame in the input feed. |
-| **Burn Frame Timecode** | When enabled, the engine embeds the timecode of each frame into the captured video. You can use this to check that the timecode for each frame of input matches the values you're expecting. See [Timecode Texel Encoding](https://dev.epicgames.com/documentation/unreal-engine/timecode-and-genlock-in-unreal-engine?application_version=5.8). |
+| **Burn Frame Timecode** | When enabled, the engine embeds the timecode of each frame into the captured video. You can use this to check that the timecode for each frame of input matches the values you're expecting. See [Timecode Texel Encoding](timecode-and-genlock-in-unreal-engine.md). |
 | Synchronization |   |
 | **Time Synchronization** | Determines whether users want to synchronize Media based on the engine's timecode. A prerequisite for the Timecode Sample Evaluation Type and Frame Delay setting. |
 | **Frame Delay** | This setting depends on whether time synchronization is enabled or not. It is used to find the right frame based on the engine’s timecode and is calculated based on the player/media source frame rate. For example: If the Player is at frame #2 and you set the value of Frame Delay at 1 Frame, the Media Player will display an older frame (2 - Frame Delay = 1) on the screen, despite frame #2 also being available. |
@@ -141,24 +127,8 @@ The settings described here are available in the Configuration dropdown menu acc
 
 The settings in the Details panel shown under **AJA** > **Configuration** are always greyed-out, as they are set through the Configuration dropdown menu. The values for these settings are shown as a reference. Depending on the specific Media Output asset, some of the reference fields might not apply.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Media Source Details panel settings are shared for all capture cards, so some of the settings will be nonfunctional. Check carefully what settings are appropriate for your AJA capture card.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The Media Source Details panel settings are shared for all capture cards, so some of the settings will be nonfunctional. Check carefully what settings are appropriate for your AJA capture card.
 
 ![AJA Media Output Details panel](https://dev.epicgames.com/community/api/documentation/image/26ead212-bf05-44d8-b20b-a28fa7627527)
 
@@ -185,7 +155,7 @@ The settings in the Details panel shown under **AJA** > **Configuration** are al
 | Output |   |
 | **Output with Auto Circulating** | When enabled, the Unreal Engine buffers its output frames before sending them to the AJA card. This may improve the smoothness of the video signal, at the cost of some latency. Leave this option disabled to minimize latency, at the risk of seeing interruptions in the output signal. |
 | **Timecode Format** | Determines whether Unreal Engine should embed timecode in the output feed, and which timecode format it should use. |
-| **Pixel Format** | Determines the order of the color channels that make up each pixel, and the number of bits in each channel. |
+| **Pixel Format** | Determines the order of the color channels that make up each pixel, and the number of bits in each channel. > [!TIP] > If you want to output the alpha, set the **Output Type**setting to **Fill and Key**, and use the **Key Source**to send the alpha to an output port on your AJA card. |
 | **Output Audio** | Enable to send the engine’s audio alongside the video signal on the output. |
 | **Audio Buffer Size** | The number of samples to buffer before sending them on the wire. |
 | **Num Output Audio Channels** | Determines how many audio channels are output on the card. Must be greater than the number of audio channels used in the engine. |
@@ -206,4 +176,4 @@ The settings in the Details panel shown under **AJA** > **Configuration** are al
 | **Wait for Sync Event** | When this option is disabled, and you don't already have the Unreal Engine genlocked to an input signal, the engine runs at the fastest frame rate it can manage and provides all the frames it generates to the AJA card. Each time the card is ready to output a new frame, it selects one of the frames generated by the Engine. When this option is enabled, the Unreal Engine does not generate any new frames of output until the AJA card is ready to accept the new frame. The effect is similar to genlock, but instead of locking the Unreal Engine's frame rate to an input signal, it locks the Engine's frame rate to the output timing of the AJA card. This option is most useful when you don't already have an input signal that you can lock the Unreal Engine's frame rate to, but you want to ensure that the Engine is producing only one output frame for every frame in the output video feed. Do not enable this option if you already have the Unreal Engine genlocked to an input feed using a custom time step. |
 | Debug |   |
 | **Log Drop Frame** | When enabled, Unreal Engine prints a message to its output log every time it detects a dropped frame in the input feed. |
-| **Burn Frame Timecode** | When enabled, the engine embeds the timecode of each frame in the output signal. See [Timecode Texel Encoding](https://dev.epicgames.com/documentation/unreal-engine/timecode-and-genlock-in-unreal-engine?application_version=5.8). |
+| **Burn Frame Timecode** | When enabled, the engine embeds the timecode of each frame in the output signal. See [Timecode Texel Encoding](timecode-and-genlock-in-unreal-engine.md). |

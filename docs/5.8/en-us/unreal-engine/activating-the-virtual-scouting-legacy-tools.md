@@ -4,12 +4,16 @@
 
 > Application Version: 5.8
 
-The [Virtual Scouting Legacy tools](https://dev.epicgames.com/documentation/unreal-engine/virtual-scouting-legacy-tools?application_version=5.8) described on this page will be sunset and deprecated in a future engine release. We encourage users to move to the [new Virtual Scouting tools](https://dev.epicgames.com/documentation/unreal-engine/virtual-scouting-in-unreal-engine?application_version=5.8). Unused VREditor code and
-modules will be fully deprecated in a future engine release.
+Describes how to enable the Virtual Scouting Legacy tools.
 
+> [!NOTE]
+>
+> The [Virtual Scouting Legacy tools](virtual-scouting-legacy-tools.md) described on this page will be sunset and deprecated in a future engine release. We encourage users to move to the [new Virtual Scouting tools](virtual-scouting-in-unreal-engine.md). Unused VREditor code and
+> modules will be fully deprecated in a future engine release.
 
-
-Virtual Scouting is compatible with the HTC Vive, HTC Vive Pro, Oculus Rift, and Oculus Rift S VR HMDs. See [SteamVR Prerequisites](https://dev.epicgames.com/documentation/unreal-engine/steamvr-prerequisites-in-unreal-engine?application_version=5.8) and [Oculus Prerequisites](https://dev.epicgames.com/documentation/unreal-engine/oculus-prerequisites-in-unreal-engine?application_version=5.8) for connecting your headsets to Unreal Engine.
+> [!NOTE]
+>
+> Virtual Scouting is compatible with the HTC Vive, HTC Vive Pro, Oculus Rift, and Oculus Rift S VR HMDs. See [SteamVR Prerequisites](steamvr-prerequisites-in-unreal-engine.md) and [Oculus Prerequisites](oculus-prerequisites-in-unreal-engine.md) for connecting your headsets to Unreal Engine.
 
 In this how-to guide, you will configure a project to enable access to the Virtual Scouting tools.
 
@@ -26,9 +30,9 @@ In this how-to guide, you will configure a project to enable access to the Virtu
 5. In **Project Settings** > **Plugins** > **Virtual Production Editor** > **Virtual Production**, set the **Virtual Scouting User Interface** to **Virtual Scouting Widget**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b137b7aa-ec9c-406a-8bf0-86db8d8a5b44/virtualscoutingwidget.png)
-
-
-   If the **Virtual Production Utilities** plugin is enabled, but the **Virtual Scouting User Interface** is not set to **VirtualScoutingWidget**, it may affect **VR Editor** behavior. This will be resolved in a future release.
+   > [!WARNING]
+   >
+   > If the **Virtual Production Utilities** plugin is enabled, but the **Virtual Scouting User Interface** is not set to **VirtualScoutingWidget**, it may affect **VR Editor** behavior. This will be resolved in a future release.
 6. Select **Edit** > **Editor Preferences** from the main menu.
 7. In **General** > **VR Mode** > **Motion Controllers**, set the **Interactor Class** to **VirtualScoutingInteractor**.
 
@@ -55,6 +59,6 @@ In this how-to guide, you will configure a project to enable access to the Virtu
 
 ## End Result
 
-Once you are in **VR Mode**, pressing the Menu button on your VR controller will make the Virtual Scouting panel appear, giving you access to the various Virtual Scouting tools. For more information about the individual tools, see the [Virtual Scouting Overview](https://dev.epicgames.com/documentation/unreal-engine/virtual-scouting-legacy-overview?application_version=5.8).
+Once you are in **VR Mode**, pressing the Menu button on your VR controller will make the Virtual Scouting panel appear, giving you access to the various Virtual Scouting tools. For more information about the individual tools, see the [Virtual Scouting Overview](virtual-scouting-legacy-overview.md).
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b64a54cd-0d3f-470c-9a8d-4edae3e11823/menus.png)

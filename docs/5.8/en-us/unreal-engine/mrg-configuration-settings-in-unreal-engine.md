@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Advanced Settings for Movie Render Graph.
+
 ## Screen Traces
 
 Lumen has some screen tracing elements enabled by default. This can interfere with some of the layer visibility settings being invoked by the graph. For example, if you would like your character to be visible to reflections and global illumination but hidden from primary pixels on a given layer, having Screen Traces enabled will cause the character to now show up in the Lumen Scene as desired, so it is recommended that you disable them.
@@ -40,9 +42,9 @@ But if we disable Screen Traces in the Post Process Volume you see the reflectio
 Comparison:
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/326189e2-f62b-48c9-ad5e-bd65d54e370a/image_5.png)
-
-
-Disabling Lumen Screen Traces can change the look of your scene, so it is recommended to set these as you are lighting your level rather than purely as something toggled at render time.
+> [!NOTE]
+>
+> Disabling Lumen Screen Traces can change the look of your scene, so it is recommended to set these as you are lighting your level rather than purely as something toggled at render time.
 
 ## Tone Curve
 

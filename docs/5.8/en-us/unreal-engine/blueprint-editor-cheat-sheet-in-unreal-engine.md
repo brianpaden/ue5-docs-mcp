@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference covering Blueprint shortcuts and useful actions.
+
 The **Blueprint Editor** has a lot of productivity boosting shortcuts built-in, and while many will come naturally as you use the editor, others are a little bit hidden. This page covers the most commonly used actions and the shortcuts that can be used to perform those actions more efficiently. You can also download this list of shortcuts below.
 
 Click to download: [Color Version](https://d1iv7db44yhgxn.cloudfront.net/documentation/attachments/f0b7333a-ee63-4403-9091-b79da40e2696/blueprintcheatsheet-1989117414.pdf) | [Black/White Version](https://d1iv7db44yhgxn.cloudfront.net/documentation/attachments/adab697d-c625-4777-98c3-d96fb060b753/blueprintcheatsheet_blackandwhite-1276559864.pdf)

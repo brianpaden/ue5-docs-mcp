@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-[CommonUI](https://dev.epicgames.com/documentation/unreal-engine/common-ui-plugin-for-advanced-user-interfaces-in-unreal-engine?application_version=5.8) is an extensive addition to [UMG](https://dev.epicgames.com/documentation/unreal-engine/umg-editor-reference-for-unreal-engine?application_version=5.8) with a large variety of systems and tools to understand. This page contains a series of guidelines and frequently asked questions to help you learn the best practices for implementing it.
+Guidelines for integrating CommonUI and using it in your project.
+
+[CommonUI](common-ui-plugin-for-advanced-user-interfaces-in-unreal-engine.md) is an extensive addition to [UMG](umg-editor-reference-for-unreal-engine.md) with a large variety of systems and tools to understand. This page contains a series of guidelines and frequently asked questions to help you learn the best practices for implementing it.
 
 ## Is CommonUI right for your project?
 

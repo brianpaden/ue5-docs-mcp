@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of the stream caching system used by the audio engine.
+
 **Audio stream caching** significantly changes the way audio is loaded and released from memory.
 
 At cook time, almost all compressed audio data is separated from the `USoundWave` asset and placed at the end of the `.pak` file. This makes it possible for audio to be loaded into memory at any point, and released again when it has not been recently used.
@@ -60,6 +62,8 @@ If you expect sounds to play shortly after they are loaded, you can set the Load
 
 You can also set the Sound Class Loading Behavior for a Sound Wave to **Prime on Load**:
 
+![Setting the Sound Class Loading Behavior for a Sound Wave](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/047738ba-80de-42dd-a121-9df3239c081c/05-set-sound-wave-class-loading-behavior-for-sound.png)
+
 Additionally, you can set all Sound Waves to prime on load by setting `au.streamcache.DefaultSoundWaveLoadingBehavior` to **2**.
 
 ## Keeping Sounds In Memory
@@ -69,6 +73,8 @@ If a sound must play with zero latency under any circumstance, it can be useful 
 ### Forcing a Sound Wave to Stay in Memory
 
 When you set the Loading Behavior for a Sound Wave to **Retain on Load**, you set that sound's first chunk of audio to live in the cache forever.
+
+![Forcing a Sound Wave to Stay in Memory](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f5d3af55-9c93-4c4a-9140-d5df4961f401/06-force-sound-wave-to-stay-in-memory.png)
 
 You can set all Sound Waves to retain their first chunk by default by setting `au.streamcache.DefaultSoundWaveLoadingBehavior` to *2*.
 

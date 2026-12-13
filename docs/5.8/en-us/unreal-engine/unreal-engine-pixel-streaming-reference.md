@@ -4,26 +4,12 @@
 
 > Application Version: 5.8
 
+Supported browsers, networking ports, and configuration options for the components of the Pixel Streaming system.
+
 This page describes options, settings, and command-line parameters exposed by the various parts of the Pixel Streaming system.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Many of the settings and parameters below have changed or been removed in the new Pixel Streaming 2 plugin. Please refer to the <a data-document-id=\"3919551\" href=\"https://dev.epicgames.com/documentation/unreal-engine/pixel-streaming-2-overview-in-unreal-engine?application_version=5.8\">Pixel Streaming 2 Overview</a> document for more information.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Many of the settings and parameters below have changed or been removed in the new Pixel Streaming 2 plugin. Please refer to the [Pixel Streaming 2 Overview](pixel-streaming-2-overview-in-unreal-engine.md) document for more information.
 
 ## Supported Graphics Hardware
 
@@ -33,24 +19,8 @@ The computer that runs the Unreal Engine application with the Pixel Streaming pl
 - AMD GPU hardware that supports the [Advanced Media Framework (AMF)](https://gpuopen.com/gaming-product/advanced-media-framework/).
 - Macintosh hardware that supports the use of the VideoToolbox framework.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you receive the error message <strong>No compatible GPU found, or failed to load their respective encoder libraries</strong> when you try to use the Pixel Streaming Plugin, it is very likely that your GPU does not support NVENC, AMF or VideoToolbox.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> If you receive the error message **No compatible GPU found, or failed to load their respective encoder libraries** when you try to use the Pixel Streaming Plugin, it is very likely that your GPU does not support NVENC, AMF or VideoToolbox.
 
 ## Supported Operating Systems
 
@@ -78,24 +48,9 @@ Other browsers such as Microsoft Edge and Opera may require add-ons or plugins, 
 | VP9 | CPU | ~15ms/~50ms | Has highest image quality at lowest bitrates, compared to other encoders. | Good | CPU performance scales linearly with peers. |
 | AV1 | GPU (NVIDIA Ada Lovelace or newer) | ~8.98ms/~15.8ms | Has the highest image quality at the lowest bitrates, compared to other encoders. | Best | One GPU encoding session per peer, up to the GPU's encoding session limit. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "With a 1080p stream, as bitrate increases above 20mbps the quality of all encoders would be similar. The encoding speeds listed here are estimates and were taken on an RTX 3060 and an AMD 3900X, with exception for AV1 which was tested on an NVIDIA RTX 6000 Ada.\nWe recommend using the AV1 codec if your encoding hardware supports it as it achieves higher quality video at lower bitrates.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> With a 1080p stream, as bitrate increases above 20mbps the quality of all encoders would be similar. The encoding speeds listed here are estimates and were taken on an RTX 3060 and an AMD 3900X, with exception for AV1 which was tested on an NVIDIA RTX 6000 Ada.
+> We recommend using the AV1 codec if your encoding hardware supports it as it achieves higher quality video at lower bitrates.
 
 ## Default Network Ports
 
@@ -119,42 +74,18 @@ The following launch arguments must be specified when launching an Unreal Engine
 | --- | --- |
 | `-PixelStreamingIP=<value>` or `<domain>` | Specifies the IP address or domain name of the computer running the Signalling and Web Server. |
 | `-PixelStreamingPort=<value>` | Specifies the port that the Signalling and Web Server is listening on for incoming communications from the Unreal Engine application. The Signalling and Web Server uses the default value of `8888`. |
-| `-PixelStreamingURL=<value>` | Only required if `-PixelStreamingIP` and `-PixelStreamingPort` are not present. If used replaces both `-PixelStreamingIP` and `-PixelStreamingPort.` |
+| `-PixelStreamingURL=<value>` | Only required if `-PixelStreamingIP` and `-PixelStreamingPort` are not present. If used replaces both `-PixelStreamingIP` and `-PixelStreamingPort.` > [!NOTE] > This must include the websocket protocol too. For example: `ws://127.0.0.1:8888` or `wss://127.0.0.1:8888`. |
 
 A typical Pixel Streaming application launch is as follows:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "MyPixelStreamingApplication.exe -PixelStreamingIP=127.0.0.1 -PixelStreamingPort=8888",
-  "lines_of_code": 1,
-  "id": 154049,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTQwNDksInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0NTo1MCswMDowMCJ9--1067bf90d6467c5777c1a72bc29b4ea7d75ac8ca3adf35b9281125947b4b6fee",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+MyPixelStreamingApplication.exe -PixelStreamingIP=127.0.0.1 -PixelStreamingPort=8888
 ```
 
 Or:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "MyPixelStreamingApplication.exe -PixelStreamingURL=&quot;ws://127.0.0.1:8888&quot;",
-  "lines_of_code": 1,
-  "id": 154050,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTQwNTAsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0NTo1MCswMDowMCJ9--ebbc4bd5c0fb99a1f600b8a74a1ebb04ea2c61a215d7f7280ab529b4d003315c",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+MyPixelStreamingApplication.exe -PixelStreamingURL="ws://127.0.0.1:8888"
 ```
 
 ### Unreal Engine Launch Arguments
@@ -198,7 +129,7 @@ Changing the following settings will configure the underlying video encoders tha
 | --- | --- | --- | --- |
 | `PixelStreaming.Encoder.Codec` | `-PixelStreamingEncoderCodec=<value>` | `H264` | Specified encoder used for Pixel Streaming. Supported encoders are: "H264, "AV1", "VP8", "VP9" |
 | `PixelStreaming.Encoder.TargetBitrate` | `-PixelStreamingEncoderTargetBitrate=<value>` | `-1` | Target bitrate (bps). Setting this ignores the bitrate WebRTC wants (not recommended). Set to -1 to disable. |
-| `PixelStreaming.Encoder.MaxBitrateVBR` | `-PixelStreamingEncoderMaxBitrate=<value>` | `20000000` | Max bitrate (bps). |
+| `PixelStreaming.Encoder.MaxBitrateVBR` | `-PixelStreamingEncoderMaxBitrate=<value>` | `20000000` | Max bitrate (bps). > [!NOTE] > Does not work in CBR rate control mode with NVENC. |
 | `PixelStreaming.Encoder.DumpDebugFrames` | `-PixelStreamingDebugDumpFrame=<value>` | `false` | Dumps frames from the encoder to a file on disk for debugging purposes. |
 | `PixelStreaming.Encoder.MinQuality` | `-PixelStreamingEncoderMinQuality=<value>` | `-1` | 0-100, higher values result in better quality but higher bitrate. |
 | `PixelStreaming.Encoder.MaxQuality` | `-PixelStreamingEncoderMaxQuality=<value>` | `-1` | 0-100, higher values result in better quality but higher bitrate. |
@@ -206,7 +137,7 @@ Changing the following settings will configure the underlying video encoders tha
 | `PixelStreaming.Encoder.EnableFillerData` | `-PixelStreamingEnableFillerData=<value>` | `false` | Maintains constant bitrate by filling with junk data. Note: Not required with CBR and MinQP = -1. |
 | `PixelStreaming.Encoder.Multipass` | `-PixelStreamingEncoderMultipass=<value>` | `"FULL"` | How many passes the encoder does per frame. See the NVENC docs for more details. Supported modes are `"DISABLED"`, `"QUARTER"`, `"FULL"` |
 | `PixelStreaming.Encoder.MaxSessions` | `-PixelStreamingEncoderMaxSessions` | `-1` | Sets the maximum number of concurrent hardware encoder sessions for Pixel Streaming (-1 means impose no limit). |
-| `PixelStreaming.Encoder.H264Profile` | `-PixelStreamingH264Profile=<value>` | `"BASELINE"` | H264 profile used by the encoder. Supported modes are `"AUTO"`, `"BASELINE"`, `"MAIN"`, `"HIGH"`, `"HIGH444"`, `STEREO`, `SVC_TEMPORAL_SCALABILITY`, `PROGRESSIVE_HIGH`, `CONSTRAINED_HIGH`. |
+| `PixelStreaming.Encoder.H264Profile` | `-PixelStreamingH264Profile=<value>` | `"BASELINE"` | H264 profile used by the encoder. Supported modes are `"AUTO"`, `"BASELINE"`, `"MAIN"`, `"HIGH"`, `"HIGH444"`, `STEREO`, `SVC_TEMPORAL_SCALABILITY`, `PROGRESSIVE_HIGH`, `CONSTRAINED_HIGH`. > [!NOTE] > Baseline is the only profile guaranteed to be supported by WebRTC capable devices on the receiving side. |
 
 ### WebRTC Configuration
 
@@ -217,12 +148,12 @@ Changing the following settings will configure the WebRTC library that the Pixel
 | `N/A` | `-LogCmds="LogPixelStreamingWebRTC <LogLevel>"` | `Log` | Specifies the log level of WebRTC. This is useful for debugging WebRTC. Helpful log levels are: Log, Verbose, VeryVerbose |
 | `PixelStreaming.WebRTC.DegradationPreference` | `-PixelStreamingWebRTCDegradationPreference=<value>` | `"MAINTAIN_FRAMERATE"` | Degradation preference is WebRTC's strategy to destructively adapt the bitrate (changing resolution/dropping frames) when changing the encoder bitrate/QP is not sufficient. |
 | `PixelStreaming.WebRTC.MaxFps` | `-PixelStreamingWebRTCMaxFps=<value>` | `60` | The maximum FPS WebRTC will try to capture/encode/transmit. |
-| `PixelStreaming.WebRTC.StartBitrate` | `-PixelStreamingWebRTCStartBitrate=<value>` | `10000000` | Start bitrate (bps) that WebRTC will try to begin the stream with. |
-| `PixelStreaming.WebRTC.MinBitrate` | `-PixelStreamingWebRTCMinBitrate=<value>` | `100000` | Minimum bitrate (bps) that WebRTC will not request below. |
-| `PixelStreaming.WebRTC.MaxBitrate` | `-PixelStreamingWebRTCMaxBitrate=<value>` | `100000000` | Maximum bitrate (bps) that WebRTC will not request above. |
-| `PixelStreaming.WebRTC.DisableReceiveAudio` | `-PixelStreamingWebRTCDisableReceiveAudio` | `false` | Disables receiving audio from the browser into UE. |
-| `PixelStreaming.WebRTC.DisableTransmitAudio` | `-PixelStreamingWebRTCDisableTransmitAudio` | `false` | Disables transmission of UE audio to the browser. |
-| `PixelStreaming.WebRTC.DisableAudioSync` | `-PixelStreamingWebRTCDisableAudioSync` | `true` | Disables the synchronization of audio and video tracks in WebRTC. |
+| `PixelStreaming.WebRTC.StartBitrate` | `-PixelStreamingWebRTCStartBitrate=<value>` | `10000000` | Start bitrate (bps) that WebRTC will try to begin the stream with. > [!NOTE] > Value must be between Min and Max bitrates. |
+| `PixelStreaming.WebRTC.MinBitrate` | `-PixelStreamingWebRTCMinBitrate=<value>` | `100000` | Minimum bitrate (bps) that WebRTC will not request below. > [!NOTE] > Be careful not to set this value too high, otherwise WebRTC will just drop frames. |
+| `PixelStreaming.WebRTC.MaxBitrate` | `-PixelStreamingWebRTCMaxBitrate=<value>` | `100000000` | Maximum bitrate (bps) that WebRTC will not request above. > [!NOTE] > Be careful not to set this value too high, as a local (ideal) network will actually attempt to reach this value. |
+| `PixelStreaming.WebRTC.DisableReceiveAudio` | `-PixelStreamingWebRTCDisableReceiveAudio` | `false` | Disables receiving audio from the browser into UE. > [!NOTE] > If audio is not required can improve latency in some cases. |
+| `PixelStreaming.WebRTC.DisableTransmitAudio` | `-PixelStreamingWebRTCDisableTransmitAudio` | `false` | Disables transmission of UE audio to the browser. > [!NOTE] > If audio is not required can improve latency in some cases. |
+| `PixelStreaming.WebRTC.DisableAudioSync` | `-PixelStreamingWebRTCDisableAudioSync` | `true` | Disables the synchronization of audio and video tracks in WebRTC. > [!NOTE] > This improves latency if synchronization is not required. |
 | `PixelStreaming.WebRTC.MinPort` | `-PixelStreamingWebRTCMinPort` | `49152` | Sets the minimum usable media port for the WebRTC port allocator. |
 | `PixelStreaming.WebRTC.MaxPort` | `-PixelStreamingWebRTCMaxPort` | `65535` | Sets the maximum usable media port for the WebRTC port allocator. |
 | `PixelStreaming.WebRTC.PortAllocator.Flags` | `-PixelStreamingWebRTCPortAllocatorFlags` | `""` | Sets the WebRTC port allocator flags. Flags are specified as comma separated. Supported values are: DISABLE\_UDP, DISABLE\_STUN, DISABLE\_RELAY, DISABLE\_TCP, ENABLE\_IPV6, ENABLE\_SHARED\_SOCKET, ENABLE\_STUN\_RETRANSMIT\_ATTRIBUTE, DISABLE\_ADAPTER\_ENUMERATION, DISABLE\_DEFAULT\_LOCAL\_CANDIDATE, DISABLE\_UDP\_RELAY, ENABLE\_IPV6\_ON\_WIFI, ENABLE\_ANY\_ADDRESS\_PORTS, DISABLE\_LINK\_LOCAL\_NETWORKS |
@@ -239,24 +170,8 @@ There are two ways you can set these parameters:
 - On the command line, when you start the Signalling and Web Server by running `start_with_stun.bat`. In this case, prefix each parameter name with `--` (two dashes), then follow it with a space, then the value you want to set. For example: `--player_port 81`.
 - In a configuration file. By default, the Signalling and Web Server looks for a file named `config.json` in the same folder. In this case, set each parameter and the value you want to set for it as a key-value pair in the JSON object defined in the file. If you've already started the Signalling and Web Server at least once, see the parameters [here](https://github.com/EpicGamesExt/PixelStreamingInfrastructure/tree/master/SignallingWebServer).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For a full list of arguments for the Signalling Server, see the relevant page on the Pixel Streaming Infrastructure <a href=\"https://github.com/EpicGamesExt/PixelStreamingInfrastructure/tree/master/SignallingWebServer\">here</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For a full list of arguments for the Signalling Server, see the relevant page on the Pixel Streaming Infrastructure [here](https://github.com/EpicGamesExt/PixelStreamingInfrastructure/tree/master/SignallingWebServer).
 
 ## Matchmaker Server Command-Line Parameters
 

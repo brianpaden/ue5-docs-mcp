@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Material expressions that allow the use of custom, plain shader code.
+
 The **Custom** Material Expression enables you to write custom HLSL shader code operating on an arbitrary amount of inputs and outputting the result of the operation.
 
 You can insert the Custom expression from the **Custom** category in the Material palette or from the right-click search menu in the Material Graph.
@@ -16,7 +18,7 @@ When the Custom node is selected, the following properties display in the **Deta
 
 | Property | Description |
 | --- | --- |
-| **Code** | Contains the shader code the expression will execute. (See [warnings](https://dev.epicgames.com/documentation/unreal-engine/custom-material-expressions-in-unreal-engine?application_version=5.8#warnings) below) |
+| **Code** | Contains the shader code the expression will execute. (See [warnings](custom-material-expressions-in-unreal-engine.md#warnings) below) |
 | **Output Type** | Specifies the type of the value output by the expression. |
 | **Description** | Specifies the text to display in the title bar of the expression in the Material Editor. |
 | **Inputs** | The array of inputs used by the expression. |
@@ -30,6 +32,8 @@ When the Custom node is selected, the following properties display in the **Deta
 Add as many inputs as you need to the **Inputs** array, and name them. Then type or paste your HLSL code in the **Code** property field. You can type either a full function body with return statements as shown in the example, or a simple expression such as **Input.bgr**. You must also specify the output data type in OutputType.
 
 The example shown below is a Custom expression that can blur a Texture Object based on the value in a Scalar Parameter.
+
+![Custom Material Expression - Blur Texture](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e9676431-a8a3-4031-8994-262b90fe5757/custom-blur-graph.png)
 
 Click for full image.
 
@@ -59,6 +63,8 @@ Here is the code that was used above so that you can try the Custom node for you
 ```
 
 The following video shows the creation and result of a Custom expression using the above HLSL code.
+
+[Video: 1\_3zf4xeyd](https://dev.epicgames.com/community/api/cms/videos/1_3zf4xeyd/embed.html)
 
 ## Known Issues
 
@@ -91,5 +97,7 @@ Some shader backends that use the older HLSLcc compiler report syntax errors on 
 
 ### Warnings
 
-* **Using the custom node prevents constant folding and may use significantly more instructions than an equivalent version done with built in nodes!** Constant folding is an optimization that Unreal Engine employs under the hood to reduce shader instruction count when necessary. For example, an expression chain of `Sin >Mul by parameter > Add to something` can and will be collapsed by Unreal Engine into a single instruction, the final add. This is possible because all of the inputs of that expression (parameter) are constant for the whole draw call, they do not change per-pixel. Unreal Engine cannot collapse anything in a custom node, which can produce less efficient shaders than an equivalent version made out of existing nodes. As a result, it is best to only use the custom node when it gives you access to functionality not possible with the existing nodes.
-* **Shader code written in a custom node must be valid HLSL.**
+> [!WARNING]
+>
+> * **Using the custom node prevents constant folding and may use significantly more instructions than an equivalent version done with built in nodes!** Constant folding is an optimization that Unreal Engine employs under the hood to reduce shader instruction count when necessary. For example, an expression chain of `Sin >Mul by parameter > Add to something` can and will be collapsed by Unreal Engine into a single instruction, the final add. This is possible because all of the inputs of that expression (parameter) are constant for the whole draw call, they do not change per-pixel. Unreal Engine cannot collapse anything in a custom node, which can produce less efficient shaders than an equivalent version made out of existing nodes. As a result, it is best to only use the custom node when it gives you access to functionality not possible with the existing nodes.
+> * **Shader code written in a custom node must be valid HLSL.**

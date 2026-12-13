@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A guide to setting up a material for vertex color painting.
+
 When you use the Vertex Color mode with mesh painting, the vertex color data is used with a material to color the mesh. To do this, you use the **Vertex Color** material expression in a material graph with some logic to effectively use this color data.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ed3c26b3-4b23-4da7-9893-93ac7d098b01/vertexcolornode.png)
@@ -12,7 +14,9 @@ Vertex Color Material Expression.
 
 There are many ways in which you can use this color-painted data with a Vertex Color material expression. The sections below demonstrate how to add vertex-painted color to an existing material to tint that color in some way. This is one way you can use the Vertex Color expression with your materials with the mesh painting system.
 
-To learn more about vertex color materials and how you can use them to blend textures layers together for painting on a mesh, see [Setting Up a Texture Blended Material for Mesh Painting](https://dev.epicgames.com/documentation/unreal-engine/setting-up-a-texture-blended-material-for-vertex-weights-painting-in-unreal-engine?application_version=5.8).
+> [!NOTE]
+>
+> To learn more about vertex color materials and how you can use them to blend textures layers together for painting on a mesh, see [Setting Up a Texture Blended Material for Mesh Painting](setting-up-a-texture-blended-material-for-vertex-weights-painting-in-unreal-engine.md).
 
 ## The Mesh and its Material
 
@@ -48,3 +52,5 @@ To get started, use this workflow:
 3. Use the **Color View Mode** dropdown selection to inspect the painted colors, as needed.
 
 With this change to your material, you can paint a color that tints the base material.
+
+[Video: V\_ZBXhiR](https://dev.epicgames.com/community/api/cms/videos/V_ZBXhiR/embed.html)

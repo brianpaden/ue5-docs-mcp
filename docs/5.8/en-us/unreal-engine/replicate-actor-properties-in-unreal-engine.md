@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-Your Unreal Engine class might have properties you want to replicate in your multiplayer game. Unreal Engine actors maintain a list of all [properties](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-uproperties?application_version=5.8) with the `Replicated` and `ReplicatedUsing` metadata specifiers. When a property is marked with a `Replicated` or `ReplicatedUsing` metadata specifier during multiplayer gameplay, the server sends an update to each connected client whenever a replicated property changes its value. Each client applies the updated value to its local version of the actor.
+Property replication, conditional replication, custom conditions, and object references.
+
+Your Unreal Engine class might have properties you want to replicate in your multiplayer game. Unreal Engine actors maintain a list of all [properties](unreal-engine-uproperties.md) with the `Replicated` and `ReplicatedUsing` metadata specifiers. When a property is marked with a `Replicated` or `ReplicatedUsing` metadata specifier during multiplayer gameplay, the server sends an update to each connected client whenever a replicated property changes its value. Each client applies the updated value to its local version of the actor.
 
 This page includes information on:
 
@@ -436,7 +438,9 @@ DerviedActor.cpp
 
 Notice that this example uses the `DOREPLIFETIME_CONDITION` macro instead of the `DOREPLIFETIME` macro since the replicated property has a condition.
 
-Replication conditions work for properties that are replicated using both the `Replicated` and the `ReplicatedUsing` specifiers.
+> [!TIP]
+>
+> Replication conditions work for properties that are replicated using both the `Replicated` and the `ReplicatedUsing` specifiers.
 
 ### Add a RepNotify Condition
 
@@ -468,7 +472,9 @@ DerivedActor.cpp
 
 Notice that this example uses the `DOREPLIFETIME_CONDITION_NOTIFY` macro instead of the `DOREPLIFETIME` macro since the replicated property has a condition.
 
-If you want even more control over how your property replicates, use the appropriate `DOREPLIFETIME_WITH_PARAMS` macro to specify a `FDoRepLifetimeParams` struct. Remember that more control also means more overhead, use the minimum amount of information for the maximum amount of control needed.
+> [!TIP]
+>
+> If you want even more control over how your property replicates, use the appropriate `DOREPLIFETIME_WITH_PARAMS` macro to specify a `FDoRepLifetimeParams` struct. Remember that more control also means more overhead, use the minimum amount of information for the maximum amount of control needed.
 
 ### Replication Condition Reference
 
@@ -484,7 +490,7 @@ The table below contains a list of property replication conditions:
 | `COND_AutonomousOnly` | Only replicates to autonomous actors. |
 | `COND_SimulatedOrPhysics` | Replicates to simulated or `bRepPhysics` actors. |
 | `COND_InitialOrOwner` | Replicates on the initial bunch, or to the actor's owner. |
-| `COND_Custom` | No particular condition, but has the ability to toggle on or off. See [Custom Property Replication](https://dev.epicgames.com/documentation/unreal-engine/replicate-actor-properties-in-unreal-engine?application_version=5.8#custompropertyreplication) for more information. |
+| `COND_Custom` | No particular condition, but has the ability to toggle on or off. See [Custom Property Replication](replicate-actor-properties-in-unreal-engine.md#custompropertyreplication) for more information. |
 | `COND_ReplayOrOwner` | Only replicates to the replay connection, or to the actor's owner. |
 | `COND_ReplayOnly` | Only replicates to the replay connection. |
 | `COND_SimulatedOnlyNoReplay` | Only replicates to simulated actors, but not to replay connections. |
@@ -501,7 +507,7 @@ For finer control over when an actor property replicates, you can use the `COND_
 
 To override property replication with a custom condition, follow these steps:
 
-1. Follow the first two steps in the [Add a Replicated Property](https://dev.epicgames.com/documentation/unreal-engine/replicate-actor-properties-in-unreal-engine?application_version=5.8#addareplicatedproperty) section.
+1. Follow the first two steps in the [Add a Replicated Property](replicate-actor-properties-in-unreal-engine.md#addareplicatedproperty) section.
 2. Override the `GetLifetimeReplicatedProps` function and add a macro call to replicate the `Health` property for the lifetime of the derived actor instance with the `COND_Custom` replication condition:
 
    DerivedActor.h
@@ -696,7 +702,9 @@ There are a few custom property replication macros that have a few differences t
 | `DOREPLIFETIME_ACTIVE_OVERRIDE_FAST` | Compile time | No |
 | `DOREPLIFETIME_ACTIVE_OVERRIDE_FAST_STATIC_ARRAY` | Compile time | Yes |
 
-The `_FAST` macro versions build the replication property descriptor struct at compile time. This saves CPU cycle time since the replication system does not need to search for the provided `UPROPERTY`, and then build the struct at runtime.
+> [!TIP]
+>
+> The `_FAST` macro versions build the replication property descriptor struct at compile time. This saves CPU cycle time since the replication system does not need to search for the provided `UPROPERTY`, and then build the struct at runtime.
 
 ## Replicate Object References
 
@@ -772,4 +780,6 @@ The following table describes property replication macros available in Unreal En
 | `DOREPLIFETIME_ACTIVE_OVERRIDE_FAST` | Replicate a property with a custom condition. Must be accompanied by a call to `DOREPLIFETIME_CONDITION(<CLASS>, <PROPERTY>, COND_Custom)`. | `PreReplication` | Compile Time | No |
 | `DOREPLIFETIME_ACTIVE_OVERRIDE_FAST_STATIC_ARRAY` | Replicate a property with a custom condition. Must be accompanied by a call to `DOREPLIFETIME_CONDITION(<CLASS>, <PROPERTY>, COND_Custom)`. | `PreReplication` | Compile Time | Yes |
 
-You can find the definitions for these macros in `Engine/Source/Runtime/Engine/Public/Net/UnrealNetwork.h`.
+> [!TIP]
+>
+> You can find the definitions for these macros in `Engine/Source/Runtime/Engine/Public/Net/UnrealNetwork.h`.

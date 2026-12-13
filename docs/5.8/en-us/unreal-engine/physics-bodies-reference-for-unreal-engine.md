@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-This page contains a reference listing of properties in the Physics and Collision categories of properties. If you are looking for reference on Collision Responses or Collision Presets please see: [Collision Response Reference](https://dev.epicgames.com/documentation/unreal-engine/collision-response-reference-in-unreal-engine?application_version=5.8).
+Physics Body, or Body Instance, property reference.
+
+This page contains a reference listing of properties in the Physics and Collision categories of properties. If you are looking for reference on Collision Responses or Collision Presets please see: [Collision Response Reference](collision-response-reference-in-unreal-engine.md).
 
 ## Properties
 
@@ -36,15 +38,13 @@ Below are the properties for Physics Bodies (Body Instances) separated by major 
 | **Max Angular Velocity** | The maximum angular velocity for this instance. |
 | **Sleep Family** | The set of values used in considering when to put this body to sleep. Normal, Sensitive, Custom. |
 | **Inertia Tensor Scale** | Per-instance scaling of inertia (larger values mean more difficulty rotating) |
-| **Walkable Slope Override** | Custom walkable slope setting for this body. See the **[Walkable Slope](https://dev.epicgames.com/documentation/unreal-engine/walkable-slope-in-unreal-engine?application_version=5.8)** documentation for usage information. |
+| **Walkable Slope Override** | Custom walkable slope setting for this body. See the **[Walkable Slope](walkable-slope-in-unreal-engine.md)** documentation for usage information. |
 | **Walkable Slope Behavior** | Behavior of this surface (whether we affect the walkable slope). |
 | **Walkable Slope Angle** | Override a walkable slope, applying the rules of the Walkable Slope Behavior. |
 | **Custom Sleep Threshold Multiplier** | If the Sleep Family is set to **Custom**, multiply the natural sleep threshold by this amount. A higher number will cause the body to sleep sooner. |
 | **Stabilization Threshold Multiplier** | The stabilization factor for this body if Physics stabilization is enabled. A higher number will cause more aggressive stabilization at the risk of loss of momentum at low speeds. A value of 0 will disable stabilization for this body. |
 | **Update Mass when Scale Changes** | If true, it will update the mass when the scale changes. |
 | **Generate Wake Events** | Determines whether 'wake/sleep' events should fire when this object is woken up or put to sleep by the physics simulation. |
-
-
 
 ## Collision
 
@@ -54,7 +54,7 @@ Below are the properties for Physics Bodies (Body Instances) separated by major 
 | --- | --- |
 | **Never Needs Cooked Collision Data** | To do chaos this is to opt out of CreatePhysicsMeshes for certain meshes. Better a long term mesh is not to call CreatePhysicsMesh until is known there is a mesh instance that needs it. |
 | **Collision Complexity** | Collision Trace behavior - by default, it will keep simple (convex) and complex (per-poly) separate. |
-| **Collision Responses** | See the [Collision Response Reference](https://dev.epicgames.com/documentation/unreal-engine/collision-response-reference-in-unreal-engine?application_version=5.8) documentation for more information. |
+| **Collision Responses** | See the [Collision Response Reference](collision-response-reference-in-unreal-engine.md) documentation for more information. |
 | **Simulation Generates Hit Events** | Should 'Hit' events fire when this object collides during physics simulation. |
 | **Phys Material Override** | Allows you to override the PhysicalMaterial to use for simple collision on this body. |
 

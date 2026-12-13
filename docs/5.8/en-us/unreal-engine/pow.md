@@ -1,8 +1,10 @@
 # Pow
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/Pow
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/pow
 
 > Application Version: 5.8
+
+Pow (v1) power ( A ^ B)
 
 ### Description
 

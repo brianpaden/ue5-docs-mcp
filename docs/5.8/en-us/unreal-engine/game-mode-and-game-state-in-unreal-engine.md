@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of the Game Mode and Game State
+
 There are two main classes which handle information about the game being played: **Game Mode** and **Game State**.
 
 Even the most open-ended game has an underpinning of rules, and these rules make up a **Game Mode**. On the most basic level, these rules include:
@@ -32,7 +34,7 @@ All Game Modes are subclasses of `AGameModeBase`, which contains considerable ba
 
 | Function/Event | Purpose |
 | --- | --- |
-| `InitGame` | The `InitGame` event is called before any other scripts (including `PreInitializeComponents`), and is used by `AGameModeBase` to initialize parameters and spawn its helper classes.  This is called before any Actor runs`PreInitializeComponents`, including the Game Mode instance itself. |
+| `InitGame` | The `InitGame` event is called before any other scripts (including `PreInitializeComponents`), and is used by `AGameModeBase` to initialize parameters and spawn its helper classes.  [!NOTE]  This is called before any Actor runs`PreInitializeComponents`, including the Game Mode instance itself. |
 | `PreLogin` | Accepts or rejects a player who is attempting to join the server. Causes the `Login` function to fail if it sets `ErrorMessage` to a non-empty string. `PreLogin` is called before `Login`, and a significant amount of time may pass before Login is called, especially if the joining player needs to download game content. |
 | `PostLogin` | Called after a successful login. This is the first place it is safe to call replicated functions on the `PlayerController`. `OnPostLogin` can be implemented in Blueprint to add extra logic. |
 | `HandleStartingNewPlayer` | Called after `PostLogin` or after seamless travel, this can be overridden in Blueprint to change what happens to a new player. By default, it will create a pawn for the player. |
@@ -65,9 +67,9 @@ It is possible to create Blueprints derived from Game Mode classes, and use thes
 
 Blueprints derived from Game Modes can set the following defaults:
 
-* Default [Pawn](https://dev.epicgames.com/documentation/unreal-engine/pawn-in-unreal-engine?application_version=5.8) Class
+* Default [Pawn](pawn-in-unreal-engine.md) Class
 * HUD Class
-* [Player Controllers](https://dev.epicgames.com/documentation/unreal-engine/player-controllers-in-unreal-engine?application_version=5.8) Class
+* [Player Controllers](player-controllers-in-unreal-engine.md) Class
 * Spectator Class
 * Game State Class
 * Player State Class
@@ -89,7 +91,7 @@ There are several methods to set the Game Mode for a level, ordered here from lo
 * To override the project settings for an individual map, set the **GameMode Override** in the **World Settings** tab in the editor.
 
   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4fd17118-cce9-4eb1-b0f8-f549011e331d/worldsettings_gamemode.png)
-* URLs can be passed to the executable to force the game to load with specific options. Use the `game` option to set the game mode. See [Command-Line Arguments](https://dev.epicgames.com/documentation/unreal-engine/commandline-arguments-in-unreal-engine?application_version=5.8) for more information.
+* URLs can be passed to the executable to force the game to load with specific options. Use the `game` option to set the game mode. See [Command-Line Arguments](commandline-arguments-in-unreal-engine.md) for more information.
 
   ```
             UE4Editor.exe /Game/Maps/MyMap?game=MyGameMode -game
@@ -103,7 +105,9 @@ There are several methods to set the Game Mode for a level, ordered here from lo
             +GameModeClassAliases=(Name="DM",GameMode="/Script/UnrealTournament.UTDMGameMode")
   ```
 
-For an example of setting up a Game Mode, refer to the [Setting Up a Game Mode](https://dev.epicgames.com/documentation/unreal-engine/setting-up-a-game-mode-in-unreal-engine?application_version=5.8) documentation.
+> [!NOTE]
+>
+> For an example of setting up a Game Mode, refer to the [Setting Up a Game Mode](setting-up-a-game-mode-in-unreal-engine.md) documentation.
 
 ## Game State
 

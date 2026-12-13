@@ -4,32 +4,33 @@
 
 > Application Version: 5.8
 
+An overview of the Stereo Video device provided by Capture Manager.
+
 The **Stereo Video** device enables the ingest of pairs of videos as stereo takes. An audio file (`.wav`) may also be provided alongside the video.
 
 ![Device Details Stereo](https://dev.epicgames.com/community/api/documentation/image/ce6dd3b6-75d8-4c51-8d37-a3e4c3261ce8)
 
 - **Display Name**: The name of the device as it will appear in the **Devices** list.
 - **Take Directory**: The path to the root folder containing pairs of video files. This folder can contain subfolders.
-- **Video Discovery Expression**: [Tokens](https://dev.epicgames.com/documentation/unreal-engine/stereo-video-device?application_version=5.6#discovery-expression-tokens) that can be extracted from the folder and file name of the video to identify the take.
-- **Audio Discovery Expression**: [Tokens](https://dev.epicgames.com/documentation/unreal-engine/stereo-video-device?application_version=5.6#discovery-expression-tokens) that can be extracted from the folder and file name of the audio file to identify the take.
+- **Video Discovery Expression**: [Tokens](stereo-video-device.md#discovery-expression-tokens) that can be extracted from the folder and file name of the video to identify the take.
+- **Audio Discovery Expression**: [Tokens](stereo-video-device.md#discovery-expression-tokens) that can be extracted from the folder and file name of the audio file to identify the take.
 
 A visual example of the content expected to be found by the Stereo Video device in the **Take Directory** is shown below:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "console_output",
-  "title": "",
-  "code_preview": "+-- take_1\n|   +-- top.mov\n|   \\-- bot.mov\n|\n+-- take_2\n|   +-- audio.wav\n|   |-- top.mov\n|   \\-- bot.mov\n|\n+-- take_3\n",
-  "lines_of_code": 24,
-  "id": 137688,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMzc2ODgsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozODo1NyswMDowMCJ9--8c8f12d7b1fb3d0b9a31938975701011591b3d7b79d05724f512df09b0a18997",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```text
++-- take_1
+|   +-- top.mov
+|   \-- bot.mov
+|
++-- take_2
+|   +-- audio.wav
+|   |-- top.mov
+|   \-- bot.mov
+|
++-- take_3
 ```
+
+<!-- truncated: 10 of 24 lines --> — see [source](stereo-video-device.md)
 
 ## Discovery Expression Tokens
 
@@ -44,24 +45,8 @@ The **Video Discovery Expression** and **Audio Discovery Expression** are used t
 
 Tokens can be separated using the following delimiters: `_-.\`
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When not using the <code class=\"inline-code\">&lt;Auto&gt;</code> token, both <code class=\"inline-code\">&lt;Slate&gt;</code> and <code class=\"inline-code\">&lt;Name&gt;</code> must be present.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> When not using the `<Auto>` token, both `<Slate>` and `<Name>` must be present.
 
 For example, consider the following take: `MyTakeFolder/MySlate_MyName_SomeString-005.mov`. If the Video Discovery Expression is set to the default value of `<Auto>`, the following tokens will be identified:
 

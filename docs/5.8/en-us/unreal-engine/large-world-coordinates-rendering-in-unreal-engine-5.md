@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of Rendering Large World Coordinates.
+
 Large World Coordinates (LWCs) uses a math library named **DoubleFloat** that emulates double-precision floating-point arithmetic using pairs of single-precision floating-point numbers.
 The C++/HLSL types and operators for this library are located in the `Math/DoubleFloat.h` and `DoubleFloat.ush` source files.
 
@@ -20,24 +22,8 @@ Operators are prefixed with “DF” and come with several variants that offer a
 - `DFFast*` is a postfix. For example, `DFFastAdd` is a postfix variant. This function is faster, but less precise. Use this variant to get the maximum speed at the cost of precision. For the base operators, each function is documented with a reference to a paper that gives details about its precision bounds.
 - `DF*Demote` is a prefix. For example, DFFastAddDemote is a prefix variant. This variant returns a 32-bit result instead of double precision. A `DF*Demote` function is available and is similar to the `LWCToFloat` function. Using `DF*Demote` shaves off unnecessary computations and is more efficient. It is the preferred method of truncation.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Many of the math functions in the DoubleFloat math library have a substantial performance cost. For guidance on achieving optimal performance and precision, see the <a data-document-id=\"3230341\" href=\"https://dev.epicgames.com/documentation/unreal-engine/large-world-coordinates-rendering-in-unreal-engine-5?application_version=5.8\">Translated World Space</a> section of this page.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Many of the math functions in the DoubleFloat math library have a substantial performance cost. For guidance on achieving optimal performance and precision, see the [Translated World Space](large-world-coordinates-rendering-in-unreal-engine-5.md) section of this page.
 
 ## FLWCVector and Similar Types
 
@@ -62,24 +48,8 @@ The FLWC types provide inferior precision compared to the DoubleFloat library. F
 
 The material translator works with LWC values. Some nodes in your materials output LWC values instead of floats. Notably, coordinate-based nodes for world space position, such as WorldPosition, Object, Camera, Actor, and Particle, along with the TransformPosition node output LWC values. Also, most math nodes output LWC types if the input is an LWC type variable.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "There is an added performance cost that comes with using LWC in materials. Absolute worldspace works at LWC scale but costs performance. Math with LWC takes longer to compute, thus is more expensive.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> There is an added performance cost that comes with using LWC in materials. Absolute worldspace works at LWC scale but costs performance. Math with LWC takes longer to compute, thus is more expensive.
 
 You can set the **World Position Origin Type** property — on most material nodes that take or produce a world space value — to use **Camera Relative World Position** (or translated world space) and achieve optimal precision and performance.
 
@@ -119,77 +89,29 @@ Prior to Unreal Engine 5.0, global camera uniforms were either accessed through 
 
 Switching these global types provides a general indication of where your shader code needs to be refactored to support LWC. For example:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "float3 WorldPosition = mul(Input.LocalPosition, View.LocalToWorld);\n\n    //The above line no longer compile, and will need to be refactored to:\n\n    FDFVector3 WorldPosition = DFMultiply(Input.LocalPosition, PrimaryView.LocalToWorld);",
-  "lines_of_code": 5,
-  "id": 44522,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NDUyMiwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjM2OjMxKzAwOjAwIn0=--793f6f86f127b59642b5156424a333f8eaaca236e949d23b324a4c46dedaafdd",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+float3 WorldPosition = mul(Input.LocalPosition, View.LocalToWorld);
+
+    //The above line no longer compile, and will need to be refactored to:
+
+    FDFVector3 WorldPosition = DFMultiply(Input.LocalPosition, PrimaryView.LocalToWorld);
 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The initial LWC pass does not check to ensure that all shaders work correctly with LWC. You can use the global function <code>LWCHackToFloat</code> to convert a LWC type to a non-LWC type.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> The initial LWC pass does not check to ensure that all shaders work correctly with LWC. You can use the global function `LWCHackToFloat` to convert a LWC type to a non-LWC type.
 
 `LWCHackToFloat` behaves as a wrapper around the `DFDemote` and `LWCToFloat` functions. The non-wrapped versions are used when you know a conversion is safe at LWC-scale. `LWCHackToFloat` is a searchable marker. If you didn't have time to refactor your codebase from switching `WorldPosition` from `float3` to `FDFVector3`, you could instead use the following code:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "float3 WorldPosition = mul(Input.LocalPosition, LWCHackToFloat(PrimaryView.LocalToWorld));",
-  "lines_of_code": 1,
-  "id": 44523,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NDUyMywidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjM2OjMxKzAwOjAwIn0=--8504b579222d2c587215a3ff281e023f089d4c049483526ca898c6dc38e97f18",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+float3 WorldPosition = mul(Input.LocalPosition, LWCHackToFloat(PrimaryView.LocalToWorld));
 ```
 
 If you are upgrading your project from Unreal Engine 5.0 or later and are using `FLWC*` types, the functions `DFFromTileOffset` and `DFToTileOffset` convert between these types and the new DoubleFloat ones. There’s also `DFFromTileOffset_Hack` and `DFToTileOffset_Hack` which are aliases that are used as a marker, similar to `LWCHackToFloat`. Converting between types incurs performance and precision loss, so these should be used only when necessary.
 
 TranslatedWorldSpace is an existing engine concept that is used in Unreal Engine shaders. It was previously intended to increase precision by working relative to the camera origin. However, this behavior is useful for LWC because it is safe to use floats when working in TranslatedWorldSpace. Rather than convert WorldPosition to a double-precision value, we recommend refactoring the function to use translated world space instead, which results in superior performance while retaining high precision. For example:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "float3 TranslatedWorldPosition = mul(Input.LocalPosition, PrimaryView.LocalToTranslatedWorld);",
-  "lines_of_code": 1,
-  "id": 44524,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NDUyNCwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjM2OjMxKzAwOjAwIn0=--2e0801689cb95032b3cd105cdf6eb75c082c8977d5b046aea94df3a07388554c",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+float3 TranslatedWorldPosition = mul(Input.LocalPosition, PrimaryView.LocalToTranslatedWorld);
 ```
 
 ## Translated World Space
@@ -205,24 +127,8 @@ Below shows examples of absolute world space (left), camera space (middle), and 
 
 You can convert your worldspace using the function `LWCAdd(WorldPosition`, `PreViewTranslation)` with the tile-offset types. The fastest method for this in the DoubleFloat library is `DFFastToTranslatedWorld()`. This method can also be used to convert `XToWorld` or `WorldToX` matrices to `XToTranslatedWorld` and `TranslatedWorldToX`. The fastest way to convert a local position to a translated worldspace with a LocalToWorld matrix is to use `DFTransformToTranslatedWorld()`.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "These functions apply specific optimizations to reduce overhead and are faster than using <code>DFFastAdd</code>, and other similar functions.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> These functions apply specific optimizations to reduce overhead and are faster than using `DFFastAdd`, and other similar functions.
 
 ## Mathematical Background for DoubleFloat
 
@@ -230,20 +136,12 @@ The `FDFVector` types consist of a High and Low single-precision vector. The Hig
 
 Conversion from a 64-bit double to a `FDFScalar` is performed like this:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "FDFScalar(double Input)\n\t{\n\t\tfloat High = (float)Input;\n\t\tfloat  Low = (float)(Input - High);\n\t}",
-  "lines_of_code": 5,
-  "id": 44525,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NDUyNSwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjM2OjMxKzAwOjAwIn0=--7f03b9dca6039d742a53e9f2dc24d49854caeab7d226cb95ab36c53b7b34ba91",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+FDFScalar(double Input)
+	{
+		float High = (float)Input;
+		float  Low = (float)(Input - High);
+	}
 ```
 
 The table below is an example of various binary representations of the number 1.1 rounded to 17 decimal places:
@@ -254,48 +152,8 @@ The table below is an example of various binary representations of the number 1.
 | `FDFScalar.High` | 1.1000000238418579 |
 | `FDFScalar.Low` | -2.3841858265427618e-08 |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The following are some resources on this subject:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "For an academic introduction, see the paper <a href=\"https://andrewthall.org/papers/df64_qf128.pdf\">Extended-Precision Floating-Point Numbers for GPU Computation by Andrew Thall (2006)</a>.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "For a more comprehensive and rigorous resource, see <a href=\"https://hal.science/hal-02972245/document\">Formalization of Double-Word Arithmetic, and Comments on “Tight and Rigorous Error Bounds for Basic Building Blocks of Double-Word Arithmetic” by Jean-Michel Muller and Laurence Rideau (2022)</a>.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> The following are some resources on this subject:
+>
+> - For an academic introduction, see the paper [Extended-Precision Floating-Point Numbers for GPU Computation by Andrew Thall (2006)](https://andrewthall.org/papers/df64_qf128.pdf).
+> - For a more comprehensive and rigorous resource, see [Formalization of Double-Word Arithmetic, and Comments on “Tight and Rigorous Error Bounds for Basic Building Blocks of Double-Word Arithmetic” by Jean-Michel Muller and Laurence Rideau (2022)](https://hal.science/hal-02972245/document).

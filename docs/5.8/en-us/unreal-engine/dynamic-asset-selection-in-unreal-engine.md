@@ -4,28 +4,14 @@
 
 > Application Version: 5.8
 
+Use Choosers Tables and Proxy Assets to dynamically select Assets such as Animations at runtime.
+
 You can use a combination of **Proxy**, **Proxy Table** and **Chooser Table** assets to build dynamic asset selection logic, to drive animations based on variables in your project. For example, you can use Proxy and Proxy Table assets to select what kind of animation set should be loaded and used for your character, such as different weapon sets. Alternatively, you can use Chooser Tables to dynamically select individual animation assets, such as different hit reactions based on the location your character is hit, using contextual variables from your project.
 
 You can use the following document to learn more about setting up a dynamic animation selection system in Unreal Engine.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Though this documentation focusses on using Choosers and Proxy Tables to select animation related assets such as Animation Sequences, Montages, or AnimInstance classes, the system itself is generic and can be used to select any type of Asset, Object, or Class.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Though this documentation focusses on using Choosers and Proxy Tables to select animation related assets such as Animation Sequences, Montages, or AnimInstance classes, the system itself is generic and can be used to select any type of Asset, Object, or Class.
 
 #### Prerequisites
 
@@ -39,30 +25,14 @@ Here you can read about how to set up an animation chooser system in your projec
 
 ### Create a Proxy Asset
 
-A **Proxy Asset** is used to store the contextual information of which [Proxy Table](https://dev.epicgames.com/documentation/unreal-engine/dynamic-asset-selection-in-unreal-engine?application_version=5.8#create-proxy-table-assets) asset is active, and other relevant variables.
+A **Proxy Asset** is used to store the contextual information of which [Proxy Table](dynamic-asset-selection-in-unreal-engine.md#create-proxy-table-assets) asset is active, and other relevant variables.
 
 To create a Proxy Asset, use (**+**) **Add** in the **Content Browser** and navigate to **Miscellaneous** > **Proxy Asset**.
 
 ![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/7e4c7625-13ea-4865-ad1e-49e721967ebb)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Create a Proxy Asset for each animation set you wish to dynamically select animations from to drive the character, such as an idle, walk, or run set.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Create a Proxy Asset for each animation set you wish to dynamically select animations from to drive the character, such as an idle, walk, or run set.
 
 After creating the Proxy Assets, open each to access their settings.
 
@@ -96,24 +66,8 @@ To create a Proxy Table asset, use (**+**) **Add** in the **Content Browser** an
 
 ![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/15228117-f019-43d0-9850-e35fa233ac4a)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Create a Proxy Table asset for every contextual situation that a different animation set would be needed, such as locomotion animation sets for unarmed characters and characters holding a pistol or rifle.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Create a Proxy Table asset for every contextual situation that a different animation set would be needed, such as locomotion animation sets for unarmed characters and characters holding a pistol or rifle.
 
 After creating a Proxy Table asset, open the asset to access the Proxy Table's values.
 
@@ -129,28 +83,12 @@ In the following workflow example, a `ProxyTable_Unarmed` asset is assigned an `
 | --- | --- |
 | ![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/9b740a53-fcc5-4760-b811-7192cf11283c) | ![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/79d11da4-4869-4c96-9218-2b2150bd2984) |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Value column can also contain a <strong>Class</strong> reference, a <strong>Chooser Asset</strong>, or a <strong>Lookup Proxy</strong> for more dynamic animation selection systems.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The Value column can also contain a **Class** reference, a **Chooser Asset**, or a **Lookup Proxy** for more dynamic animation selection systems.
 
 ### Using Proxy Tables at Runtime
 
-You can use Proxy Table assets at runtime using an [Animation Node function](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-node-functions-in-unreal-engine?application_version=5.8) on a Sequence Player node. To create a new function to select a Proxy Table asset, select the Sequence Player node, and add a new Function at the **On Update** binding.
+You can use Proxy Table assets at runtime using an [Animation Node function](animation-blueprint-node-functions-in-unreal-engine.md) on a Sequence Player node. To create a new function to select a Proxy Table asset, select the Sequence Player node, and add a new Function at the **On Update** binding.
 
 ![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/49825a10-9194-46fb-9514-14b88f1d8d18)
 
@@ -196,44 +134,7 @@ In order to drive the characters animations using this selection process, you mu
 
 Now the selected animation will change based both on the active Proxy Table asset and the selection made by the Chooser Table.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can also use ChooserTables without ProxyTables using an Evaluate Chooser node in your animation blueprint graph or state machine.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 25815807,
-      "caption": "",
-      "alt_text": "ImageAltText",
-      "image": {
-        "id": 25815807,
-        "file_name": "image_20.png",
-        "file_size": 37008,
-        "content_type": "image/png",
-        "created_at": "2025-07-18T15:16:22.839+00:00",
-        "height": 281,
-        "width": 562,
-        "storage_key": "71ae2b5a-72e2-4910-83ab-496dc1692cd9",
-        "context": "documentation"
-      },
-      "storage_key": "71ae2b5a-72e2-4910-83ab-496dc1692cd9",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You can also use ChooserTables without ProxyTables using an Evaluate Chooser node in your animation blueprint graph or state machine.
+>
+> ![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/71ae2b5a-72e2-4910-83ab-496dc1692cd9)

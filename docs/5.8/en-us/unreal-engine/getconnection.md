@@ -1,6 +1,6 @@
 # Get Connection
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetConnection
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getconnection
 
 > Application Version: 5.8
 

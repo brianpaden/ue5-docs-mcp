@@ -4,16 +4,18 @@
 
 > Application Version: 5.8
 
+A tutorial on setting up Horde test automation for Unreal Engine.
+
 ## Introduction
 
-The Horde Automation Hub surfaces individual and suite [Gauntlet](https://dev.epicgames.com/documentation/unreal-engine/gauntlet-automation-framework-in-unreal-engine?application_version=5.8) test results. Horde efficiently generates searchable metadata for streams, platforms, configurations, rendering apis, etc. The automation hub is used at Epic by QA, release managers, and code owners to quickly view and investigate the latest test results across platforms and streams. It provides historical data and views which drill into specific test events which can include screenshots, logging, and callstacks.
+The Horde Automation Hub surfaces individual and suite [Gauntlet](gauntlet-automation-framework-in-unreal-engine.md) test results. Horde efficiently generates searchable metadata for streams, platforms, configurations, rendering apis, etc. The automation hub is used at Epic by QA, release managers, and code owners to quickly view and investigate the latest test results across platforms and streams. It provides historical data and views which drill into specific test events which can include screenshots, logging, and callstacks.
 
 ## Prerequisites
 
-* The Horde Server installed (see the [Horde Installation Tutorial](https://dev.epicgames.com/documentation/unreal-engine/horde-installation-tutorial-for-unreal-engine?application_version=5.8)).
+* The Horde Server installed (see the [Horde Installation Tutorial](horde-installation-tutorial-for-unreal-engine.md)).
 * A Horde Agent with AutoSDK configured (see Engine\Extras\AutoSDK\README.md in the Engine sources)
-* The Horde Build example project configured (see the [Horde Build Automation Tutorial](https://dev.epicgames.com/documentation/unreal-engine/horde-build-automation-tutorial-for-unreal-engine?application_version=5.8)).
-* An Android phone or tablet added to the Device Manager (see the [Horde Device Manager Tutorial](https://dev.epicgames.com/documentation/unreal-engine/horde-device-manager-tutorial-for-unreal-engine?application_version=5.8)).
+* The Horde Build example project configured (see the [Horde Build Automation Tutorial](horde-build-automation-tutorial-for-unreal-engine.md)).
+* An Android phone or tablet added to the Device Manager (see the [Horde Device Manager Tutorial](horde-device-manager-tutorial-for-unreal-engine.md)).
 
 ## Steps
 
@@ -29,6 +31,6 @@ The Horde Automation Hub surfaces individual and suite [Gauntlet](https://dev.ep
 2. The job will build, cook, and run a Lyra Boot Test on the Android device, reserving it from the device manager during the process.
 
    ![Automation Labels](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/95bde8e5-39a9-4075-b74a-6c21f181a731/tutorial-testautomation-labels.png)
-3. Once completed the test results will be availble in the [Automation Hub](https://dev.epicgames.com/documentation/unreal-engine/horde-automation-hub-for-unreal-engine?application_version=5.8) which features finely grained filters and views that can cross compare platforms and streams.
+3. Once completed the test results will be availble in the [Automation Hub](horde-automation-hub-for-unreal-engine.md) which features finely grained filters and views that can cross compare platforms and streams.
 
    ![Test Results](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/29214101-f6c7-467e-a07b-547b2a96039b/tutorial-testautomation-testresult.png)

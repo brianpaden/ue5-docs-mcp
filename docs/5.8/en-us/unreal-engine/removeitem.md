@@ -1,8 +1,10 @@
 # Remove Item
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/RemoveItem
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/removeitem
 
 > Application Version: 5.8
+
+Removes an element from the hierarchy Note: This node only runs as part of the construction event.
 
 ### Description
 

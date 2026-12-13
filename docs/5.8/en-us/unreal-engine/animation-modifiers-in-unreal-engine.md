@@ -4,8 +4,12 @@
 
 > Application Version: 5.8
 
-**Animation Modifiers (Anim Modifier)** are a type of native or [Blueprint Class](https://dev.epicgames.com/documentation/unreal-engine/blueprint-class-assets-in-unreal-engine?application_version=5.8) that enable users to apply a sequence of actions to an [Animation Sequence](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8) or [Skeleton](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8) asset.
+Animation Modifiers enable users to define a sequence of actions for a given animation sequence or skeleton.
+
+**Animation Modifiers (Anim Modifier)** are a type of native or [Blueprint Class](blueprint-class-assets-in-unreal-engine.md) that enable users to apply a sequence of actions to an [Animation Sequence](animation-sequences-in-unreal-engine.md) or [Skeleton](skeletons-in-unreal-engine.md) asset.
 An example of this includes (but is not limited to) creating automatic foot sync markers by pin-pointing on which frames the right or left foot is place on the ground. Using this information, **Animation Sync Markers** can be added to frames where a foot bone is at its lowest point (or touching the floor).
+
+[Video: 0\_iu87to4i](https://dev.epicgames.com/community/api/cms/videos/0_iu87to4i/embed.html)
 
 Above an Anim Modifier is used to generate auto foot sync markers.
 
@@ -106,7 +110,9 @@ For example, you may want to **Add Float Curve Keys** to a Curve Track, **Add An
 To get Bone Transform data you can use the **Get Bone Pose for Frame** or **Get Bone Pose for Time** nodes which will return the Bone Transform for the provided Animation Sequence with the specified Bone Name.
 Alternatively, you can use the **Get Bone Poses for Frame** or **Get Bone Poses for Time** to collect Bone Transforms for a specified array of Bone Names.
 
-When getting Bone Transforms the transform data will be in local space. If you need it to be in component space, you will need to manually convert the transforms.
+> [!NOTE]
+>
+> When getting Bone Transforms the transform data will be in local space. If you need it to be in component space, you will need to manually convert the transforms.
 
 ### Helper Nodes
 

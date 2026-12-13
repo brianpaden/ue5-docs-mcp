@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A guide to setting up NDisplay workflows using SMPTE 2110.
+
 This guide provides instructions for setting up SMPTE 2110 using NVIDIA Rivermax to work with nDisplay, specifically when working with in-camera VFX (ICVFX) and an LED wall.
 
 ### nDisplay ICVFX Camera Streaming
@@ -20,7 +22,7 @@ Here’s an example of how you can configure a cluster of three nodes and two IC
 
 #### Node Configuration
 
-1. In the **Content Browser**, search for then open your nDisplay configuration. This example is named **NDC\_MyStage**: ![image alt text](https://dev.epicgames.com/community/api/documentation/image/a0627833-258a-4a5c-8424-3c0d5f28cbd4) This configuration has 3 nodes driving the wall, and each of them renders a set of viewports. These won’t be modified.
+1. In the **Content Browser**, search for then open your nDisplay configuration. This example is named **NDC\_MyStage**: ![image alt text](https://dev.epicgames.com/community/api/documentation/image/a0627833-258a-4a5c-8424-3c0d5f28cbd4) This configuration has 3 nodes driving the wall, and each of them renders a set of viewports. These won’t be modified. | Node | Viewports | | --- | --- | | Node\_1 | VP\_W1 | | Node\_2 | VP\_W2 | | Node\_3 | VP\_C1 VP\_C2 |
 2. It also has two ICVFX cameras. For each of them, click **+Add,** then select **Add New Cluster Node** to create a node you will use to render that camera. ![Add button options](https://dev.epicgames.com/community/api/documentation/image/2bb43ea7-31db-4279-b193-3cf1a0197ab2) For each node: Give it a name that identifies the camera to render for. Disable **Adjust Cluster Node Position to Prevent Overlap**. Disable **Add Viewport to New Cluster Node**. Set the desired host IP. Enable Headless Rendering. Configure the graphics adapters if your system has more than one.
 3. When fully configured, your **Add New Cluster Node** dialog box should resemble the following image. ![Add New Cluster Node dialog box options](https://dev.epicgames.com/community/api/documentation/image/a9e39a7f-0121-4e9a-a672-3d159aa3fd35)
 4. When you are done creating the nodes, your cluster should resemble the following image: ![Cluster nodes](https://dev.epicgames.com/community/api/documentation/image/1a60db6f-75dd-4566-a49b-2beea21cc981)
@@ -69,148 +71,15 @@ When you are done configuring ICVFXCameraA, you can configure ICVFXCameraB which
 1. Media Output Groups The **Cluster Node** rendering ICVFXCameraB will be Node\_CamB. The **Stream Address** must be different. Use 225.1.1.11, but keep the same **Port** number.
 2. Media Input Groups The **Stream Address** is the only setting you must change to match the output configuration, in this example 225.1.1.11.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can use a faster frame rate for your 2110 streams to reduce latency. This comes at a higher bandwidth cost, so take that into account based on your network configuration. If there are other devices using bandwidth on the same network, you must also consider them too.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Example bandwidth usage:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "4k24 RGB10",
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "enhanced_list",
-            "style": "unordered",
-            "items": [
-              [
-                {
-                  "type": "paragraph",
-                  "content": "~6.3Gb/s",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ]
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "4k48 RGB10",
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "enhanced_list",
-            "style": "unordered",
-            "items": [
-              [
-                {
-                  "type": "paragraph",
-                  "content": "~12.6Gb/s",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ]
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "8k24 RGB10",
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "enhanced_list",
-            "style": "unordered",
-            "items": [
-              [
-                {
-                  "type": "paragraph",
-                  "content": "~25Gb/s",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ]
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "8k48 RGB10",
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "enhanced_list",
-            "style": "unordered",
-            "items": [
-              [
-                {
-                  "type": "paragraph",
-                  "content": "~50Gb/s",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ]
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You can use a faster frame rate for your 2110 streams to reduce latency. This comes at a higher bandwidth cost, so take that into account based on your network configuration. If there are other devices using bandwidth on the same network, you must also consider them too.
+>
+> Example bandwidth usage:
+>
+> - 4k24 RGB10 ~6.3Gb/s
+> - 4k48 RGB10 ~12.6Gb/s
+> - 8k24 RGB10 ~25Gb/s
+> - 8k48 RGB10 ~50Gb/s
 
 ### nDisplay ICVFX Camera Streaming and Synchronous Output (Experimental)
 
@@ -231,24 +100,8 @@ _SMPTE ST 2110 ICVFX synchronous camera streaming._
 
 When configured in this way, all your nodes are configured as headless or offscreen. You don’t need to have mosaic configured or deal with EDID settings anymore, since you are not streaming using the GPU. However, the PTP time reference going to each node needs to be valid all the time.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For this configuration to work, <strong>the optional section about PTP setup mentioned in the deployment phase is mandatory.</strong>",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> For this configuration to work, **the optional section about PTP setup mentioned in the deployment phase is mandatory.**
 
 #### Configuration Basics
 

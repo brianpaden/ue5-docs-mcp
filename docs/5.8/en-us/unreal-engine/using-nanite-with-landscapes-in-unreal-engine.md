@@ -4,30 +4,16 @@
 
 > Application Version: 5.8
 
+An overview of how to use Nanite virtualized geometry with the Landscape system.
+
 Nanite is Unreal Engine's virtualized geometry system. Nanite uses an internal mesh format and rendering technology to render pixel scale detail and high object counts. Nanite's compressed data format provides support for high detail meshes and fine-grained streaming with automatic level of detail.
 
 You can use Nanite on your Landscape to improve performance with Nanite rendering, especially with regard to Virtual Shadow Maps. In-editor performance while the non-Nanite Landscape is in use is not representative of the runtime performance of the Nanite-enabled Landscape in your project until Nanite meshes are fully rebuilt. End users of your product should expect no visual improvement or downgrade since the source data is identical.
 
 For more information on Nanite and its advantages, see [Nanite Virtualized Geometry](designing-visuals-rendering-and-graphics/rendering-optimization/nanite).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Sometimes, parts of your landscape may use standard rendering, or Nanite meshes might not be fully updated. This is expected behavior. To make such issues disappear, save or cook your project.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Sometimes, parts of your landscape may use standard rendering, or Nanite meshes might not be fully updated. This is expected behavior. To make such issues disappear, save or cook your project.
 
 ## Technical Considerations
 
@@ -67,24 +53,8 @@ _The collapsed rebuild warning message in the viewport_
 
 When you rebuild the Nanite data or save the Landscape proxy mesh, the message disappears.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When Nanite landscape data is out of date, the editor will not render the landscape using Nanite, but the game will build the out-of-date landscape at cook time. This can negatively impact cook times, so keep landscape actors up to date and regularly save updated proxies.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> When Nanite landscape data is out of date, the editor will not render the landscape using Nanite, but the game will build the out-of-date landscape at cook time. This can negatively impact cook times, so keep landscape actors up to date and regularly save updated proxies.
 
 ## Nanite Skirts
 
@@ -100,7 +70,7 @@ This causes neighboring Nanite Landscape meshes to criss-cross each other and pr
 
 ## Nanite Tessellation
 
-Like other Nanite static meshes, the landscape material can specify a displacement, which allows Nanite tessellation to work on the landscape. See [Nanite Tessellation](https://dev.epicgames.com/documentation/unreal-engine/nanite-virtualized-geometry-in-unreal-engine?application_version=5.5#nanite-tessellation) for more information.
+Like other Nanite static meshes, the landscape material can specify a displacement, which allows Nanite tessellation to work on the landscape. See [Nanite Tessellation](nanite-virtualized-geometry-in-unreal-engine.md#nanite-tessellation) for more information.
 
 Nanite tessellation only works if the Nanite data is up to date, which means that one or more of the landscape proxies has been sculpted since the last time Nanite data was built for it. If a landscape proxy mesh is not up to date, then the tessellation effect will not be visible on that specific proxy in the editor, though it will be visible in the final build. To see the tessellation effect in the editor, rebuild the Nanite data or save the Landscape proxy mesh.
 
@@ -114,21 +84,5 @@ The following console variables are useful when you're working with Nanite-enabl
 | **Landscape.Nanite.LiveRebuildOnModification** | Triggers a rebuild of the Nanite representation whenever a modification is performed. This function is Experimental. The default value is 0. |
 | **Landscape.Nanite.MultithreadedBuild** | Enables rebuilding of Nanite-enabled Landscape meshes using multiple processor threads to improve performance when working with several Landscape components. The default value is 1. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When you're editing Nanite-enabled Landscapes,  we recommend that you keep the live rebuilding of Nanite meshes toggled off (<code>Landscape.LiveRebuildNaniteOnModification 0</code>), as this might decrease performance significantly. Landscape rendering relies on non-Nanite Landscapes until the Nanite mesh is rebuilt and up-to-date. Unreal Engine uses that version for rendering until it is fully rebuilt, so the editing experience is identical to working with non-Nanite Landscape actors.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> When you're editing Nanite-enabled Landscapes, we recommend that you keep the live rebuilding of Nanite meshes toggled off (`Landscape.LiveRebuildNaniteOnModification 0`), as this might decrease performance significantly. Landscape rendering relies on non-Nanite Landscapes until the Nanite mesh is rebuilt and up-to-date. Unreal Engine uses that version for rendering until it is fully rebuilt, so the editing experience is identical to working with non-Nanite Landscape actors.

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Using in-editor tools to simulate the distance between near and far objects to blur parts, not in focus.
+
 Similar to what happens with real-world cameras, **Depth of Field** (DOF) applies a blur to a scene based on the distance in front of, or behind, a focal point. The effect can be used to draw the viewer's attention to a specific subject of the shot based on depth and adds an aesthetic to make the rendering appear more like a photograph, or film.
 
 ## Depth of Field Types
@@ -14,6 +16,10 @@ There are several methods of performing depth of field effects in Unreal Engine 
 * **Mobile:** This method provides optimized and lower-cost DOF options that work for Mobile platforms.
 
 Select from the methods below to learn more about their features:
+
+- [Cinematic Depth of Field](cinematic-depth-of-field-in-unreal-engine.md) — Setting up and using depth of field on desktop and console platforms.
+
+- [Mobile Depth of Field](mobile-depth-of-field-in-unreal-engine.md) — Setting up and using depth of field on mobile platforms.
 
 ## Implementation
 
@@ -39,17 +45,23 @@ Visualizing the **Depth of Field Layers** also includes useful information relev
 
 ### Using Depth of Field in the Editor
 
-Using Depth of Field in Unreal Editor can be done in a few different ways; by placing a [Post Process Volume](https://dev.epicgames.com/documentation/unreal-engine/post-process-effects-in-unreal-engine?application_version=5.8), using a [Camera Actor](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8). Each of these has access to DOF properties via the [Post Process Volume and Camera](https://dev.epicgames.com/documentation/unreal-engine/cinematic-depth-of-field-in-unreal-engine?application_version=5.8#postprocessvolumeandcameraactor). For [Cine Camera](https://dev.epicgames.com/documentation/unreal-engine/cinematic-depth-of-field-in-unreal-engine?application_version=5.8#cinematiccamera), there are some additional industry-standard settings for cameras and lenses.
+Using Depth of Field in Unreal Editor can be done in a few different ways; by placing a [Post Process Volume](post-process-effects-in-unreal-engine.md), using a [Camera Actor](cinematic-cameras-in-unreal-engine.md). Each of these has access to DOF properties via the [Post Process Volume and Camera](cinematic-depth-of-field-in-unreal-engine.md#postprocessvolumeandcameraactor). For [Cine Camera](cinematic-depth-of-field-in-unreal-engine.md#cinematiccamera), there are some additional industry-standard settings for cameras and lenses.
 
 The majority of settings used can be accessed under the **Lens** tab in the **Camera** and **Depth of Field** sections.
 
+![Properties](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/be75b9c0-9c40-4998-bc56-965b6ac51e9f/ue5_1-depth-of-field-properties.png)
+
 Click the image for full size.
 
-When using a [Cine Camera Actor](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8), replacing properties that affect depth of field can be found under the **Current Camera Settings** in the **Lens Settings** section.
+When using a [Cine Camera Actor](cinematic-cameras-in-unreal-engine.md), replacing properties that affect depth of field can be found under the **Current Camera Settings** in the **Lens Settings** section.
+
+![Lens Settings Section](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4d908030-bf06-4f8e-857e-1422accb7403/ue5_1-depth-of-field-properties-cine-camera-actor.png)
 
 Click the image for full size.
 
 If you're using a Camera or Cine Camera Actor, you can inhabit them using Actor Piloting in the Level Viewport by selecting the **Perspective** and choosing from one of the placed **Cameras** in the scene.
+
+![Actor Piloting](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bdbb8d92-f8cb-481a-a141-33bf0a74fb9f/ue5_1-depth-of-field-pilot-camera.png)
 
 Click the image for full size.
 
@@ -63,7 +75,9 @@ To achieve similar results as the shot above, the key is to use a low **Aperture
 
 ### Using Cinematic Camera's Debug Focus Plane
 
-While using the [Cine Camera Actor](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8), enable **Draw Debug Focus Plane** to see where the focus is placed in your level.
+While using the [Cine Camera Actor](cinematic-cameras-in-unreal-engine.md), enable **Draw Debug Focus Plane** to see where the focus is placed in your level.
+
+![Camera And Depth Of Field Sections](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1536b5f2-0215-479f-9b55-ce203fd2ede8/ue5_1-properties-cine-camera-actor-draw-focus-plane.png)
 
 Click the image for full size.
 
@@ -73,6 +87,6 @@ When enabled, the focus plane will be drawn at the currently set **Manual Focus 
 
 ![Draw Debug Focus Plane: Enabled](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d82d1f5f-d4ac-479b-9168-8205d98ca975/ue5_1-debug-focus-plane-enabled.png)
 
-
-
-Use **Debug Focus Plane Color** to customize the RGBA color values for the focus plane being drawn. This is helpful in scenes where it may be hard to see the focus plane being drawn.
+> [!NOTE]
+>
+> Use **Debug Focus Plane Color** to customize the RGBA color values for the focus plane being drawn. This is helpful in scenes where it may be hard to see the focus plane being drawn.

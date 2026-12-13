@@ -4,40 +4,16 @@
 
 > Application Version: 5.8
 
+Dive into the technical details of using Lumen's global illumination and reflections features with software or hardware ray tracing.
+
 Lumen uses multiple ray-tracing methods to solve Global Illumination and Reflections. Screen Traces are done first, followed by a more reliable method. Lumen supports two different ray tracing methods: Hardware Ray Tracing and Software Ray Tracing through signed distance fields. Hardware ray tracing provides higher quality and is enabled by default, but it requires dedicated video card support and is more expensive.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Lumen's Global Illumination and Reflections primary shipping target is to support large, open worlds running at 60 frames per second (FPS) on next-generation consoles. The engine's <strong>High</strong> scalability level contains settings for Lumen targeting 60 FPS.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Lumen's secondary focus is on clean indoor lighting at 30 FPS on next-generation consoles. The engine's <strong>Epic</strong> scalability level produces around 8 milliseconds (ms) on next-generation consoles for global illumination and reflections at 1080p internal resolution, relying on <a data-document-id=\"3225866\" href=\"https://dev.epicgames.com/documentation/unreal-engine/temporal-super-resolution-in-unreal-engine?application_version=5.8\">Temporal Super Resolution</a> to output at quality approaching native 4K.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "You can read more about Lumen performance in the <a data-document-id=\"3224919\" href=\"https://dev.epicgames.com/documentation/unreal-engine/lumen-performance-guide-for-unreal-engine?application_version=5.5\">Lumen Performance Guide</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Lumen's Global Illumination and Reflections primary shipping target is to support large, open worlds running at 60 frames per second (FPS) on next-generation consoles. The engine's **High** scalability level contains settings for Lumen targeting 60 FPS.
+>
+> Lumen's secondary focus is on clean indoor lighting at 30 FPS on next-generation consoles. The engine's **Epic** scalability level produces around 8 milliseconds (ms) on next-generation consoles for global illumination and reflections at 1080p internal resolution, relying on [Temporal Super Resolution](temporal-super-resolution-in-unreal-engine.md) to output at quality approaching native 4K.
+>
+> You can read more about Lumen performance in the [Lumen Performance Guide](lumen-performance-guide-for-unreal-engine.md).
 
 ## Surface Cache
 
@@ -53,24 +29,8 @@ By default, Lumen only places 12 Cards on a mesh, but you can increase that amou
 
 Areas that don't have Surface Cache coverage are colored pink in the **Surface Cache** View Mode of the Level Editor.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "These areas will not bounce light and will appear black in reflections. Issues like this can be fixed by increasing the number of Cards used with <b>Max Lumen Mesh Cards</b>, but that may not solve all issues. Alternatively, breaking the mesh into less complex pieces can resolve these types of issues as well.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> These areas will not bounce light and will appear black in reflections. Issues like this can be fixed by increasing the number of Cards used with **Max Lumen Mesh Cards**, but that may not solve all issues. Alternatively, breaking the mesh into less complex pieces can resolve these types of issues as well.
 
 | ![View Mode Lumen Surface Cache](https://dev.epicgames.com/community/api/documentation/image/841c54d4-14f2-438a-ac9a-67a501173489) | ![Lumen Surface Cache Visualization Example](https://dev.epicgames.com/community/api/documentation/image/d1fd58fd-fe90-4de9-b6f1-e9fa3302db34) |
 | --- | --- |
@@ -84,66 +44,18 @@ Materials with view-dependent logic, such as Pixel Depth, Camera Position, or Ca
 
 ![ray tracing quality switch material node](https://dev.epicgames.com/community/api/documentation/image/544d2209-db4a-474b-9006-2b48dbf224cc)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For more information about using the Ray Tracing Quality Switch node, see <a data-document-id=\"3225131\" href=\"https://dev.epicgames.com/documentation/unreal-engine/ray-tracing-performance-guide-in-unreal-engine?application_version=5.5\">Ray Tracing Performance Guide</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For more information about using the Ray Tracing Quality Switch node, see [Ray Tracing Performance Guide](ray-tracing-performance-guide-in-unreal-engine.md).
 
-Nanite accelerates the mesh captures used to keep Surface Cache in sync with the triangle scene. High polygon meshes in particular, need to be using [Nanite](https://dev.epicgames.com/documentation/unreal-engine/nanite-virtualized-geometry-in-unreal-engine?application_version=5.5) to have efficient captures. Foliage and Instanced Static Mesh Components can only be supported if the mesh is using Nanite.
+Nanite accelerates the mesh captures used to keep Surface Cache in sync with the triangle scene. High polygon meshes in particular, need to be using [Nanite](nanite-virtualized-geometry-in-unreal-engine.md) to have efficient captures. Foliage and Instanced Static Mesh Components can only be supported if the mesh is using Nanite.
 
 After the Surface Cache is populated with material properties, Lumen calculates direct and indirect lighting for these surface positions. These updates are amortized over multiple frames, providing efficient support for many dynamic lights and multiple bounce global illumination.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Unreal Engine provides visualization modes for Surface Cache and Cards representation. See the <a data-document-id=\"4787846\" href=\"https://dev.epicgames.com/documentation/unreal-engine/lumen-technical-details-in-unreal-engine?application_version=5.8\">Lumen Visualization Options</a> section of this page for more details.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Unreal Engine provides visualization modes for Surface Cache and Cards representation. See the [Lumen Visualization Options](lumen-technical-details-in-unreal-engine.md) section of this page for more details.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Only meshes with simple interiors can be supported — walls, floors, and ceilings should all be separate meshes. Importing an entire room, which includes furniture, in a single mesh is not expected to work with Lumen.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Only meshes with simple interiors can be supported — walls, floors, and ceilings should all be separate meshes. Importing an entire room, which includes furniture, in a single mesh is not expected to work with Lumen.
 
 ## Screen Tracing
 
@@ -155,43 +67,13 @@ The example scene below uses Screen Traces first before falling back to other, m
 
 You can perform this type of comparison by disabling Screen Traces from the Level Viewport's **Show > Lumen** menu and removing the check next to **Screen Traces**, or disable the setting for **Screen Traces** in the **Post Process Volume** under **Lumen Global Illumination** and **Lumen Reflections** categories.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27101153,
-  "caption_left": "Screen Traces Enabled | (Default)",
-  "image_right_id": 27101154,
-  "caption_right": "Screen Traces Disabled | Using Surface Cache",
-  "image_left": {
-    "id": 27101153,
-    "file_name": "screen-traces-enabled.jpg",
-    "file_size": 446308,
-    "content_type": "image/jpeg",
-    "created_at": "2026-11-09T17:35:15.007+00:00",
-    "height": 858,
-    "width": 1526,
-    "storage_key": "7bafb4ef-2290-403a-82c2-0b3f087608e5",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27101154,
-    "file_name": "screen-traces-disabled.jpg",
-    "file_size": 444687,
-    "content_type": "image/jpeg",
-    "created_at": "2026-11-09T17:35:15.131+00:00",
-    "height": 858,
-    "width": 1526,
-    "storage_key": "0301bd64-3c17-404a-b873-e18ae3698429",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "7bafb4ef-2290-403a-82c2-0b3f087608e5",
-  "image_right_storage_key": "0301bd64-3c17-404a-b873-e18ae3698429",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Screen Traces Enabled | (Default)](https://dev.epicgames.com/community/api/documentation/image/7bafb4ef-2290-403a-82c2-0b3f087608e5)
+
+_Screen Traces Enabled | (Default)_
+
+![Screen Traces Disabled | Using Surface Cache](https://dev.epicgames.com/community/api/documentation/image/0301bd64-3c17-404a-b873-e18ae3698429)
+
+_Screen Traces Disabled | Using Surface Cache_
 
 ## Lumen Ray Tracing
 
@@ -213,24 +95,8 @@ Projects with extreme overlapping instances can control the method Lumen uses wi
 
 Mesh Distance Fields are streamed in and out based on distance as the camera moves through the world. They are packed into a single atlas to allow ray tracing.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Use the command <code>r.DistanceFields.LogAtlasStats 1</code> to output mesh distance field statistics to the log.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Use the command `r.DistanceFields.LogAtlasStats 1` to output mesh distance field statistics to the log.
 
 The quality of Lumen's Software Ray Tracing depends on the quality of the mesh's distance field representation. There are two visualization options, one for **Mesh DistanceFields** and the other for **Global DistanceField**. These visualization modes are found under the viewport's **Show > Visualize** menu.
 
@@ -255,24 +121,8 @@ There are two ways to go about improving a meshes distance field representation:
 - Projects can globally increase mesh distance field quality using the **Distance Field Voxel Density** found in the Project Settings.
 - Increase the **Distance Field Resolution Scale** of individual meshes that need more quality from the Static Mesh Editor **Build Settings**.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Increasing Distance Field resolution or density will increase the disk size of the project.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Increasing Distance Field resolution or density will increase the disk size of the project.
 
 #### Limitations of Software Ray Tracing
 
@@ -308,93 +158,33 @@ To use high quality hit lighting, the following must be enabled in the Project S
 - Use Hardware Ray Tracing when available: **Enabled**
 - Ray Lighting Mode: **Hit Lighting for Reflections**
 
-While Hardware Ray Tracing provides the highest quality of the two ray tracing methods, it also has the highest setup cost in large scenes causing tracing to become expensive with many overlapping meshes. Dynamically deforming meshes, like skinned meshes, also incur a large cost to update the Ray Tracing acceleration structures each frame, proportional to the number of skinned triangles. You can learn more about the setup and cost of Hardware Ray Tracing in the [Ray Tracing Performance Guide](https://dev.epicgames.com/documentation/unreal-engine/ray-tracing-performance-guide-in-unreal-engine?application_version=5.5).
+While Hardware Ray Tracing provides the highest quality of the two ray tracing methods, it also has the highest setup cost in large scenes causing tracing to become expensive with many overlapping meshes. Dynamically deforming meshes, like skinned meshes, also incur a large cost to update the Ray Tracing acceleration structures each frame, proportional to the number of skinned triangles. You can learn more about the setup and cost of Hardware Ray Tracing in the [Ray Tracing Performance Guide](ray-tracing-performance-guide-in-unreal-engine.md).
 
 For static meshes that have Nanite enabled, Hardware Ray Tracing mode can use the Nanite geometry or the **Fallback Mesh**. This is the mesh that is generated by **Fallback Relative Error** property to be used when the full detail mesh cannot be. If **Generate Ray Tracing Proxies** is enabled in the Project Settings (the default for new projects), Nanite meshes use a dedicated ray tracing proxy instead of the Fallback Mesh. You can see the mesh Lumen traces by disabling **Show > Nanite > Meshes** in the level viewport.
 
 Screen Traces are used to cover the mismatch between the full triangle meshes rendered by Nanite and the Fallback Mesh being ray-traced by Lumen. However, there are some cases where the mismatch is too large to be hidden. In these cases, raising the Fallback Relative Error can reduce incorrect self-intersection artifacts.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27101155,
-  "caption_left": "Full-detail Triangle Mesh",
-  "image_right_id": 27101156,
-  "caption_right": "Nanite Generated Fallback Mesh",
-  "image_left": {
-    "id": 27101155,
-    "file_name": "sme-naniteproxymesh1.png",
-    "file_size": 1629126,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T17:35:15.251+00:00",
-    "height": 908,
-    "width": 1349,
-    "storage_key": "3b544be0-1f81-4614-bc02-78a0e79569ca",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27101156,
-    "file_name": "sme-naniteproxymesh2.png",
-    "file_size": 1669041,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T17:35:15.413+00:00",
-    "height": 908,
-    "width": 1349,
-    "storage_key": "87a876aa-7ba0-4734-8d92-fcc3ed27b9d1",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "3b544be0-1f81-4614-bc02-78a0e79569ca",
-  "image_right_storage_key": "87a876aa-7ba0-4734-8d92-fcc3ed27b9d1",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Full-detail Triangle Mesh](https://dev.epicgames.com/community/api/documentation/image/3b544be0-1f81-4614-bc02-78a0e79569ca)
+
+_Full-detail Triangle Mesh_
+
+![Nanite Generated Fallback Mesh](https://dev.epicgames.com/community/api/documentation/image/87a876aa-7ba0-4734-8d92-fcc3ed27b9d1)
+
+_Nanite Generated Fallback Mesh_
 
 Lumen will use Hardware Ray Tracing when:
 
 - The project has **Support Hardware Ray Tracing** and **Use Hardware Ray Tracing when available** enabled. Changing the first setting requires restarting the engine.
 - The project is running on a supported operating system, RHI, and video card that supports inline ray tracing. Currently only the following platforms support performant Hardware Ray Tracing: Windows 10+ with DirectX 12 Video cards must be NVIDIA RTX-2000 series and higher, or AMD RX 6000 series and higher. PlayStation 5 Xbox Series S / X Switch 2
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "A project using Hardware Ray Tracing for Lumen may also want to fallback to Software Ray Tracing when needed, but not pay the memory costs and scene update costs of both at the same time. In these cases, you should add the following console variable to your <code>DefaultEngine.ini</code> configuration file:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "code_snippet",
-      "description": "",
-      "snippet_type": "cpp_programming",
-      "title": "",
-      "code_preview": "r.DistanceFields.SupportEvenIfHardwareRayTracingSupported=0",
-      "lines_of_code": 1,
-      "id": 233639,
-      "url_signature": "eyJzbmlwcGV0X2lkIjoyMzM2MzksInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTozOTo0MyswMDowMCJ9--797f3b14b7c7b0dd03e438812da1b343e09d3b20b681debf2ab9e11f57a63b57",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "With this setting disabled, it is no longer possible to toggle <strong>Use Hardware Ray Tracing when available</strong> at runtime.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> A project using Hardware Ray Tracing for Lumen may also want to fallback to Software Ray Tracing when needed, but not pay the memory costs and scene update costs of both at the same time. In these cases, you should add the following console variable to your `DefaultEngine.ini` configuration file:
+>
+> ```cpp
+> r.DistanceFields.SupportEvenIfHardwareRayTracingSupported=0
+> ```
+>
+> With this setting disabled, it is no longer possible to toggle **Use Hardware Ray Tracing when available** at runtime.
 
 ## Large Worlds
 
@@ -408,7 +198,7 @@ When Lumen is using Software Ray Tracing, Lumen Scene only covers 200 meters (m)
 
 Lumen Hardware Ray Tracing implements **Far Field** traces, which extend Lumen Global Illumination and Reflections to 10 kilometers from the camera by default.
 
-[Far Field](https://dev.epicgames.com/documentation/unreal-engine/ray-tracing-performance-guide-in-unreal-engine?application_version=5.5) traces are enabled by the console variable `r.LumenScene.FarField=1` in the `DefaultEngine.ini` configuration file, and requires the use of [World Partition's Hierarchical Level of Detail](https://dev.epicgames.com/documentation/unreal-engine/world-partition-hierarchical-level-of-detail-in-unreal-engine?application_version=5.8) (HLOD). Far Field requires the use of HLOD1 to be built.
+[Far Field](ray-tracing-performance-guide-in-unreal-engine.md) traces are enabled by the console variable `r.LumenScene.FarField=1` in the `DefaultEngine.ini` configuration file, and requires the use of [World Partition's Hierarchical Level of Detail](world-partition-hierarchical-level-of-detail-in-unreal-engine.md) (HLOD). Far Field requires the use of HLOD1 to be built.
 
 When Far Field is enabled, it is traced beginning at the **Max Trace Distance** (default is 200m) and continues to `r.LumenScene.FarField.MaxTraceDistance` (default is 10 kilometers). Since objects can be culled from ray tracing using `r.RayTracing.Culling.Radius`, your projects will likely want the culling radius and max trace distance to match. Otherwise, the near-field (objects from the camera to the Max Trace Distance) may be culled before the far-field traversal point, which will leave a gap in coverage.
 
@@ -418,16 +208,16 @@ _The Unreal Engine 5 technical demo "The Matrix Awakens" demonstrates large-worl
 
 ## General Limitations of Lumen Features
 
-- Lumen Global Illumination cannot be used with [Static Lighting](https://dev.epicgames.com/documentation/unreal-engine/static-light-mobility-in-unreal-engine?application_version=5.8) in lightmaps. Lumen Reflections can be used with global illumination from lightmaps, which provides a way to further scale up render quality for projects using Static lighting techniques.
-- Lumen is **not** compatible with [Forward Shading](https://dev.epicgames.com/documentation/unreal-engine/forward-shading-renderer-in-unreal-engine?application_version=5.8).
+- Lumen Global Illumination cannot be used with [Static Lighting](static-light-mobility-in-unreal-engine.md) in lightmaps. Lumen Reflections can be used with global illumination from lightmaps, which provides a way to further scale up render quality for projects using Static lighting techniques.
+- Lumen is **not** compatible with [Forward Shading](forward-shading-renderer-in-unreal-engine.md).
 
 ## Lumen Platform Support
 
 - Lumen **does not** support previous-generation consoles, such as PlayStation 4 and Xbox One.
 - Projects that rely on dynamic lighting can use a combination of [Distance Field Ambient Occlusion](https://dev.epicgames.com/documentation/unreal-engine/distance-field-ambient-occlusion-in-unreal-engine?application_version=5.8) on those platforms and legacy PC hardware.
 - Lumen is developed for next-generation consoles (PlayStation 5, Xbox Series S / X and Switch 2) and high-end PCs. Lumen has two ray tracing modes, each with different requirements.
-- Software Ray Tracing Requirements: Video cards using DirectX 12 with support for Shader Model 6 (SM6)
-- Lumen is supported on **Android Vulkan** when using the desktop renderer (Vulkan SM5). The Mobile Renderer doesn't support Lumen. Games using dynamic lighting on mobile platforms that are not supported need to use unshadowed [Sky Light](https://dev.epicgames.com/documentation/unreal-engine/sky-lights-in-unreal-engine?application_version=5.8).
+- Software Ray Tracing Requirements: Video cards using DirectX 12 with support for Shader Model 6 (SM6) > [!NOTE] > Requires an NVIDIA GeForce GTX-1070 or higher card.
+- Lumen is supported on **Android Vulkan** when using the desktop renderer (Vulkan SM5). The Mobile Renderer doesn't support Lumen. Games using dynamic lighting on mobile platforms that are not supported need to use unshadowed [Sky Light](sky-lights-in-unreal-engine.md).
 - Lumen **does not** currently support Virtual Reality (VR) systems. While VR can be supported, the high frame rates and resolutions required by VR make dynamic global illumination a poor fit.
 - Hardware Ray Tracing Requirements: Windows 10 with DirectX 12, or Linux with Vulkan. Video cards must be NVIDIA RTX-2000 series or higher, or AMD RX-6000 series or higher.
 
@@ -489,43 +279,13 @@ Splotchy artifacts seen in mirror reflections happen because Lumen uses very low
 
 Small meshes appear black in mirror reflections because Lumen culls small objects from Lumen Scene for performance. In the **Post Process** Setting, increasing the **Lumen Scene Detail** will capture smaller meshes over farther distances.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27101157,
-  "caption_left": "Lumen Scene View Mode",
-  "image_right_id": 27101158,
-  "caption_right": "Lumen Scene Detail Increased",
-  "image_left": {
-    "id": 27101157,
-    "file_name": "troubleshooting-topic-black-meshes-1.png",
-    "file_size": 1651326,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T17:35:15.645+00:00",
-    "height": 962,
-    "width": 1600,
-    "storage_key": "02717476-1511-494b-8571-9c98462d5f83",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27101158,
-    "file_name": "troubleshooting-topic-black-meshes-2.png",
-    "file_size": 1859537,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T17:35:15.805+00:00",
-    "height": 962,
-    "width": 1600,
-    "storage_key": "b5519776-d235-40ba-adaf-05f391ba21f3",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "02717476-1511-494b-8571-9c98462d5f83",
-  "image_right_storage_key": "b5519776-d235-40ba-adaf-05f391ba21f3",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Lumen Scene View Mode](https://dev.epicgames.com/community/api/documentation/image/02717476-1511-494b-8571-9c98462d5f83)
+
+_Lumen Scene View Mode_
+
+![Lumen Scene Detail Increased](https://dev.epicgames.com/community/api/documentation/image/b5519776-d235-40ba-adaf-05f391ba21f3)
+
+_Lumen Scene Detail Increased_
 
 #### Problem: Sky Occlusion and Global Illumination Disappears at 200 Meters
 
@@ -568,66 +328,20 @@ Notice how the skylighting turns off more quickly than before.
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/35853668-0d79-4aa7-8584-f7b3f05beb8e)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Remember to turn these settings back to defaults after the change to get back to cheaper lighting.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Remember to turn these settings back to defaults after the change to get back to cheaper lighting.
 
 #### Problem: Small Emissive Meshes Do Not Light the Scene Consistently
 
 Small objects are culled from Lumen Scene leaving only the Screen Traces to pick up small emissive meshes. This leads to inconsistency in their lighting in the scene. Set the Level instances **Emissive Light Source** from the **Details** panel.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27101159,
-  "caption_left": "Lumen Scene View Mode",
-  "image_right_id": 27101160,
-  "caption_right": "Emissive Light Source Property Enabled",
-  "image_left": {
-    "id": 27101159,
-    "file_name": "troubleshooting-topic-emissive-1.png",
-    "file_size": 415147,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T17:35:15.964+00:00",
-    "height": 966,
-    "width": 1076,
-    "storage_key": "42fa71a9-d925-4f15-a0f4-9df9488f8d31",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27101160,
-    "file_name": "troubleshooting-topic-emissive-2.png",
-    "file_size": 556912,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T17:35:16.082+00:00",
-    "height": 965,
-    "width": 1083,
-    "storage_key": "58381591-e319-4435-b861-c9a172f32fae",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "42fa71a9-d925-4f15-a0f4-9df9488f8d31",
-  "image_right_storage_key": "58381591-e319-4435-b861-c9a172f32fae",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Lumen Scene View Mode](https://dev.epicgames.com/community/api/documentation/image/42fa71a9-d925-4f15-a0f4-9df9488f8d31)
+
+_Lumen Scene View Mode_
+
+![Emissive Light Source Property Enabled](https://dev.epicgames.com/community/api/documentation/image/58381591-e319-4435-b861-c9a172f32fae)
+
+_Emissive Light Source Property Enabled_
 
 #### Problem: Wanting Highest Quality Mirror Reflections Even if Not Performant
 
@@ -639,40 +353,10 @@ Lumen uses its Surface Cache for lighting reflection rays by default since it is
 
 In the example scene below, notice how the specular highlights on the wall and stairs are missing in the reflection.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27101161,
-  "caption_left": "Lumen Surface Cache",
-  "image_right_id": 27101162,
-  "caption_right": "Lumen Hit Lighting for Reflections",
-  "image_left": {
-    "id": 27101161,
-    "file_name": "troubleshooting-topic-reflection-quality-1.png",
-    "file_size": 1687420,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T17:35:16.204+00:00",
-    "height": 955,
-    "width": 1600,
-    "storage_key": "32d87c89-8325-4650-85a4-5ec85a86a737",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27101162,
-    "file_name": "troubleshooting-topic-reflection-quality-2.png",
-    "file_size": 1688050,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T17:35:16.364+00:00",
-    "height": 952,
-    "width": 1600,
-    "storage_key": "9f6be808-6491-470b-ac02-44277ea9c715",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "32d87c89-8325-4650-85a4-5ec85a86a737",
-  "image_right_storage_key": "9f6be808-6491-470b-ac02-44277ea9c715",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Lumen Surface Cache](https://dev.epicgames.com/community/api/documentation/image/32d87c89-8325-4650-85a4-5ec85a86a737)
+
+_Lumen Surface Cache_
+
+![Lumen Hit Lighting for Reflections](https://dev.epicgames.com/community/api/documentation/image/9f6be808-6491-470b-ac02-44277ea9c715)
+
+_Lumen Hit Lighting for Reflections_

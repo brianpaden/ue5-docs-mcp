@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Examples showing how to create classes with Blueprints alone, C++ alone, and a combination of C++ and Blueprints.
+
 ![Image](https://dev.epicgames.com/community/api/documentation/image/b32766d2-d2ed-40d4-b3ac-4b0c3c540e30)
 
 These examples show how to create a new class using Blueprints only, C++ code only, and a combination of C++ code and Blueprints. The goal is to create new LightSwitch classes with the same properties and behavior using all three workflows, and then add an instance of each new class to the level, so there are three new LightSwitch Actors.
@@ -12,8 +14,8 @@ LightSwitch classes are based directly on the Actor class, since their primary r
 
 ## Examples
 
-- [Related Document](en-us/unreal-engine/blueprints-only-example.md)
+- [Blueprints Only](blueprints-only-example.md) — Introductory information for gameplay programmers getting started with Unreal Engine.
 
-- [Related Document](en-us/unreal-engine/cpp-only-example.md)
+- [C++ Only](cpp-only-example.md) — Introductory information for gameplay programmers getting started with Unreal Engine.
 
-- [Related Document](en-us/unreal-engine/cpp-and-blueprints-example.md)
+- [C++ and Blueprints](cpp-and-blueprints-example.md) — Introductory information for gameplay programmers getting started with Unreal Engine.

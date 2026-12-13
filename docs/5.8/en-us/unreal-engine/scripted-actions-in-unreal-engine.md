@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Create Blueprints that you can invoke by right-clicking an Asset in the Content Browser or an Actor in the Level.
+
 **Scripted Actions** are **Editor Utility Blueprints** that you launch in the **Unreal Editor** by right-clicking Assets in the **Content Browser**, or by right-clicking Actors either in the **Level Viewport** (shown above) or in the **World Outliner**.
 
 This kind of workflow is especially useful any time you need your Blueprint logic to have contextual awareness about a certain set of **Assets** or **Actors**. Typically, a **Scripted Action** gets the list of Assets or Actors that are selected at the time you run the action, then modifies those objects or otherwise takes them into consideration in its graph.
@@ -24,23 +26,28 @@ In this procedure, we'll create a new Editor Utility Blueprint class from one of
 3. Give your new class a descriptive name in the **Content Browser**.
 
    ![Name your new class](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1ee561f9-c685-4397-8767-afde996ac868/03_renameeubp.png "Name your new class")
-
-
-   You won't see this class name when you run its Scripted Actions. You'll need it only to distinguish this class from the other Blueprint classes in your Project if you need to modify your Scripted Actions or add new ones later.
+   > [!TIP]
+   >
+   > You won't see this class name when you run its Scripted Actions. You'll need it only to distinguish this class from the other Blueprint classes in your Project if you need to modify your Scripted Actions or add new ones later.
 4. Double-click your new class to open it in the Blueprint Editor.
 5. To create a Scripted Action for this class, you can either create a new function, or create a new **Custom Event** node in the Event Graph for the class.
 
-   Make sure that the **Call In Editor** box is checked on the function entry node or the Custom Event node. This is automatically done for you when you create a new function, but you'll have to do it yourself if you choose to use a Custom Event.
+   > [!NOTE]
+   >
+   > Make sure that the **Call In Editor** box is checked on the function entry node or the Custom Event node. This is automatically done for you when you create a new function, but you'll have to do it yourself if you choose to use a Custom Event.
 
    For example, this new function on an **AssetActionUtility** iterates through the list of Assets that are selected in the Content Browser, and prints the name of each one in the **Level Viewport**.
 
+   ![Asset Action example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/621a78a4-4147-4b2e-8850-05602a0a1a4a/04_assetactionscript.png)
+
    The image below shows a similar function implemented on an **ActorActionUtility**.
 
-
-
-   You'll find some useful Blueprint nodes for your Scripted Actions under the **Development > Editor** category, including the nodes shown in the examples above that return a list of the objects selected at the time your Scripted Action is run: **Get Selected Assets**, which returns an array of references to all the Assets selected in the **Content Browser**, and **Get Selection Set**, which returns an array of Actors that are currently selected in the Level.
-
-   You also will want to install the **Editor Scripting Utilities** Plugin, if you haven't already, to get access to additional function libraries for working with Assets and Level Actors. See [Scripting and Automating the Editor](https://dev.epicgames.com/documentation/unreal-engine/scripting-and-automating-the-unreal-editor?application_version=5.8).
+   ![Actor Action example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/07158bce-4f78-4e30-a9a7-a53157cb9f39/05_actoractionscript.png)
+   > [!TIP]
+   >
+   > You'll find some useful Blueprint nodes for your Scripted Actions under the **Development > Editor** category, including the nodes shown in the examples above that return a list of the objects selected at the time your Scripted Action is run: **Get Selected Assets**, which returns an array of references to all the Assets selected in the **Content Browser**, and **Get Selection Set**, which returns an array of Actors that are currently selected in the Level.
+   >
+   > You also will want to install the **Editor Scripting Utilities** Plugin, if you haven't already, to get access to additional function libraries for working with Assets and Level Actors. See [Scripting and Automating the Editor](scripting-and-automating-the-unreal-editor.md).
 6. **Save** and **Compile** your Blueprint class.
 
 ## End Result
@@ -54,9 +61,9 @@ For example, when you right-click one or more Assets in the **Content Browser**:
 Or when you right-click one or more Actors in the **Level Viewport** or **World Outliner**:
 
 ![Run a Scripted Action on selected Actors](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e6313032-187b-4e7e-9db8-c5d8ce35a85a/07_scriptedactionsrunactors.png "Run a Scripted Action on selected Actors")
-
-
-Each function and Custom Event that you set up on your **AssetActionUtility** or **ActorActionUtility** class becomes available as a separate option in the context menu. You can create as many different Scripted Actions as you need within a single Blueprint class, or you can create multiple Blueprint classes and distribute your Scripted Actions across those classes.
+> [!TIP]
+>
+> Each function and Custom Event that you set up on your **AssetActionUtility** or **ActorActionUtility** class becomes available as a separate option in the context menu. You can create as many different Scripted Actions as you need within a single Blueprint class, or you can create multiple Blueprint classes and distribute your Scripted Actions across those classes.
 
 ## Restricting an Action to a Specific Class
 
@@ -82,6 +89,6 @@ For example, this function has three inputs: a string, an Actor Object Reference
 When you run the Scripted Action for this function, the editor pops up a small window for you to set these input values:
 
 ![Set input values](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ceaba71c-d668-47a7-bbe6-e421a375288c/13_setinputvsluewindow.png "Set input values")
-
-
-The editor validates that each input matches the type of value it is supposed to be. However, it doesn't guarantee that the inputs will have values at all, or that those values will make sense in any particular context. Keep in mind that your script should handle unspecified input values and validate the input values the user does provide.
+> [!NOTE]
+>
+> The editor validates that each input matches the type of value it is supposed to be. However, it doesn't guarantee that the inputs will have values at all, or that those values will make sense in any particular context. Keep in mind that your script should handle unspecified input values and validate the input values the user does provide.

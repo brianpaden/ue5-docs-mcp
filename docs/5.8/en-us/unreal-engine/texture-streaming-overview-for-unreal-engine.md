@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+Basics of the system used to calculate which textures should be streamed in at what times and viewpoints.
+
 The texture streaming system, or streamer, is the part of the engine responsible for increasing and decreasing the resolution of each texture. This enables you to have good visual quality while
 managing the available memory effectively. This is in part done with Mips, or Mipmaps, that are pre-calculated sequences of images for your texture resolutions. You can think of these like LODs for your textures.
-For more information on Mips you can read about it on our [Texture Format Support and Settings](https://dev.epicgames.com/documentation/unreal-engine/texture-format-support-and-settings-in-unreal-engine?application_version=5.8) page.
+For more information on Mips you can read about it on our [Texture Format Support and Settings](texture-format-support-and-settings-in-unreal-engine.md) page.
 
 The streamer has its own view of the world, and its update cycle consists of:
 
@@ -57,5 +59,5 @@ platforms.
   + Material Texture Scales Accuracy
   + Required Texture Resolution
 
-To learn more about these latest improvements and debugging methods for your games continue on to our [Building Texture Streaming Data](https://dev.epicgames.com/documentation/unreal-engine/building-texture-streaming-data-in-unreal-engine?application_version=5.8) and
-[Reporting Texture Streaming Metrics](https://dev.epicgames.com/documentation/unreal-engine/texture-streaming-metrics-in-unreal-engine?application_version=5.8) pages.
+To learn more about these latest improvements and debugging methods for your games continue on to our [Building Texture Streaming Data](building-texture-streaming-data-in-unreal-engine.md) and
+[Reporting Texture Streaming Metrics](texture-streaming-metrics-in-unreal-engine.md) pages.

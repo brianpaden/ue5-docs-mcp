@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Authenticate and verify a local user with online services.
+
 The **Online Services Auth Interface** provides an API to authenticate and verify local users with online services. Authentication of a local user returns an account ID, which your project can use to interact with many other online service features.
 
 ## API Overview
@@ -81,24 +83,8 @@ The primary struct associated with a user and their login information is the [FA
 
 `Login` authenticates a local user with the chosen online services. Upon success, `Login` returns an `FAccountInfo` struct. The `FAccountInfo` struct contains an `FAccountId`, which is necessary to use many other functions included in the Auth interface. A successful login also sets the user's `LoginStatus` to `ELoginStatus::LoggedIn`. After a user logs in to their account, the status could change to `ELoginStatus::UsingLocalProfile` or `ELoginStatus::LoggedInReducedFunctionality` in the future based on other conditions.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If there are multiple local users that require login, each user must login individually. Furthermore, platform services may not require an explicit login. On these services, the user or users are implicitly logged in when the application starts. Refer to the specific platform services documentation for more information.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If there are multiple local users that require login, each user must login individually. Furthermore, platform services may not require an explicit login. On these services, the user or users are implicitly logged in when the application starts. Refer to the specific platform services documentation for more information.
 
 ### Authenticate with an External Server
 
@@ -114,24 +100,8 @@ On most platforms, this token is an OpenId token, which provides a guarantee of 
 
 Users need to prove their identity and allow for authentication session tracking when connecting to a game server or peer-to-peer network. On the client side, `QueryVerifiedAuthTicket` retrieves a single-use ticket to be sent to the game server proving the user's identity. `CancelVerifiedAuthTicket` cancels this ticket when the play session on the game server has concluded.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Since tickets obtained from a call to <code>QueryVerifiedAuthTicket</code> are single-use tickets, <code>QueryVerifiedAuthTicket</code> must be called each time a user begins a new verified auth session. The same logic applies to <code>CancelVerifiedAuthTicket</code>. <code>CancelVerifiedAuthTicket</code> must be called for every ticket that the user has created.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Since tickets obtained from a call to `QueryVerifiedAuthTicket` are single-use tickets, `QueryVerifiedAuthTicket` must be called each time a user begins a new verified auth session. The same logic applies to `CancelVerifiedAuthTicket`. `CancelVerifiedAuthTicket` must be called for every ticket that the user has created.
 
 The game server calls `BeginVerifiedAuthSession` with the client supplied ticket when the client connects. Successful completion begins a verified auth session for the user associated with the supplied ticket. `EndVerifiedAuthSession` cleans up associated resources when the game has concluded.
 
@@ -147,47 +117,15 @@ In a peer-to-peer network model the above process is different. Each user client
 - Each new remote peer calls `QueryVerifiedAuthTicket` and retrieves a single-use ticket to authenticate with every other existing peer.
 - Every existing peer calls `BeginVerifiedAuthSession` to begin a verified auth session for the new remote peer.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Not all interface implementations have peer-to-peer support. Refer to your platform services documentation for more information.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Not all interface implementations have peer-to-peer support. Refer to your platform services documentation for more information.
 
 ### Modify Account Attributes
 
 Game code may store additional custom attributes in the `FAccountInfo` struct as needed with a call to `ModifyAccountAttributes`.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Modified attributes persist in the user's data until <code>Logout</code> is called. These attributes will not persist after the auth session is ended. <code>Logout</code> destroys the user's <code>FAccountInfo</code> struct which contains these attributes.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Modified attributes persist in the user's data until `Logout` is called. These attributes will not persist after the auth session is ended. `Logout` destroys the user's `FAccountInfo` struct which contains these attributes.
 
 ### Logout
 
@@ -197,31 +135,30 @@ Game code may store additional custom attributes in the `FAccountInfo` struct as
 
 ### Login with Platform Services
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "UE::Online::IOnlineServicesPtr OnlineServices = UE::Online::GetServices();\n\tUE::Online::IAuthPtr AuthInterface = OnlineServices-&gt;GetAuthInterface();\n\n\tUE::Online::FAuthLogin::Params Params;\n\tParams.PlatformUserId = PlatformUserId;\n\tParams.CredentialsType = LoginCredentialsType::ExchangeCode;\n\tParams.CredentialsToken = TEXT(&quot;1234567890&quot;); // Exchange code from command-line\n\n\tAuthInterface-&gt;Login(MoveTemp(Params)).OnComplete([](const UE::Online::TOnlineResult&lt;UE::Online::FAuthLogin&gt;&amp; Result)\n\t{\n",
-  "lines_of_code": 21,
-  "id": 150009,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTAwMDksInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNjozNSswMDowMCJ9--e1233875e560568086a16294f4926e8dbd63f5cd6c9a4663ff29bd1c8b84c695",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+UE::Online::IOnlineServicesPtr OnlineServices = UE::Online::GetServices();
+	UE::Online::IAuthPtr AuthInterface = OnlineServices->GetAuthInterface();
+
+	UE::Online::FAuthLogin::Params Params;
+	Params.PlatformUserId = PlatformUserId;
+	Params.CredentialsType = LoginCredentialsType::ExchangeCode;
+	Params.CredentialsToken = TEXT("1234567890"); // Exchange code from command-line
+
+	AuthInterface->Login(MoveTemp(Params)).OnComplete([](const UE::Online::TOnlineResult<UE::Online::FAuthLogin>& Result)
+	{
 ```
+
+<!-- truncated: 10 of 21 lines --> — see [source](auth-interface-in-unreal-engine.md)
 
 #### Walkthrough
 
-1. Retrieve the default online services by calling `GetServices` with no parameters, then access the Auth interface:
-2. Instantiate the parameters necessary to login the user:
-3. Handle the `Login.OnComplete` callback by registering the account info upon successful login or processing the resulting error:
+1. Retrieve the default online services by calling `GetServices` with no parameters, then access the Auth interface: ```cpp UE::Online::IOnlineServicesPtr OnlineServices = UE::Online::GetServices(); UE::Online::IAuthPtr AuthInterface = OnlineServices->GetAuthInterface(); ```
+2. Instantiate the parameters necessary to login the user: ```cpp UE::Online::FAuthLogin::Params Params; Params.PlatformUserId = PlatformUserId; Params.CredentialsType = LoginCredentialsType::ExchangeCode; Params.CredentialsToken = TEXT("1234567890"); // Exchange code from command-line ```
+3. Handle the `Login.OnComplete` callback by registering the account info upon successful login or processing the resulting error: ```cpp AuthInterface->Login(MoveTemp(Params)).OnComplete([](const UE::Online::TOnlineResult<UE::Online::FAuthLogin>& Result) { if(Result.IsOk()) { const TSharedRef<UE::Online::FAccountInfo> AccountInfo = Result.GetOkValue().AccountInfo; // Account Info object is now accessible } else { FOnlineError Error = Result.GetErrorValue(); ``` <!-- truncated: 10 of 13 lines --> — see [source](auth-interface-in-unreal-engine.md)
 
 ## Converting Code from Online Subsystem
 
-The Online Services Auth Interface is responsible for all code owned by the [Online Subsystem Identity Interface](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-identity-interface-in-unreal-engine?application_version=5.5).
+The Online Services Auth Interface is responsible for all code owned by the [Online Subsystem Identity Interface](online-subsystem-identity-interface-in-unreal-engine.md).
 
 ## More Information
 
@@ -229,23 +166,11 @@ The Online Services Auth Interface is responsible for all code owned by the [Onl
 
 Consult the `Auth.h` header file directly for more information as needed. The Auth Interface header file `Auth.h` is located in the directory:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "Engine\\Plugins\\Online\\OnlineServices\\Source\\OnlineServicesInterface\\Public\\Online",
-  "lines_of_code": 1,
-  "id": 150013,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTAwMTMsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNjozNSswMDowMCJ9--93bd11f2ff0ad17c60adece04a6914dc1de4e213de6b908a8c5d9931ed1d0d6e",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+Engine\Plugins\Online\OnlineServices\Source\OnlineServicesInterface\Public\Online
 ```
 
-For instructions on how to obtain the UE source code, refer to our documentation on [Downloading Unreal Engine Source Code](https://dev.epicgames.com/documentation/unreal-engine/downloading-source-code-in-unreal-engine?application_version=5.8).
+For instructions on how to obtain the UE source code, refer to our documentation on [Downloading Unreal Engine Source Code](downloading-source-code-in-unreal-engine.md).
 
 ### Function Parameters and Return Types
 

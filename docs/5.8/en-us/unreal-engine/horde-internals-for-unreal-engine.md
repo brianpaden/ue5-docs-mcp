@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of Horde internals for use with Unreal Engine.
+
 ## Getting Started
 
 ### Server
@@ -15,7 +17,7 @@ Horde uses the standard
 
 Horde is configured to support local development by default. You can launch it by opening `Engine/Source/Programs/Horde/Horde.sln` and setting Horde.Server as the default project. By default, you can access the server at `http://localhost:5000/account`.
 
-When debugging a local Horde server against a live deployment, setting the `DatabaseReadOnlyMode` property in [`Server.json`](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#serversettings) prevents the server from attempting any operation that modifies the server state. Using a read-only DB account in addition is recommended for safety.
+When debugging a local Horde server against a live deployment, setting the `DatabaseReadOnlyMode` property in [`Server.json`](horde-settings-for-unreal-engine.md#serversettings) prevents the server from attempting any operation that modifies the server state. Using a read-only DB account in addition is recommended for safety.
 
 ### Dashboard
 
@@ -42,8 +44,8 @@ RunUAT.bat Engine/Source/Programs/Horde/HordeBuild.xml -Target="Build HordeServe
 
 ## Topics
 
-* [Build Health](https://dev.epicgames.com/documentation/unreal-engine/horde-build-health-for-unreal-engine?application_version=5.8)
-* [Storage](https://dev.epicgames.com/documentation/unreal-engine/horde-storage-for-unreal-engine?application_version=5.8)
-* [Leases](https://dev.epicgames.com/documentation/unreal-engine/horde-leases-for-unreal-engine?application_version=5.8)
-* [Logs](https://dev.epicgames.com/documentation/unreal-engine/horde-logs-for-unreal-engine?application_version=5.8)
-* [Structured Logging](https://dev.epicgames.com/documentation/unreal-engine/horde-structured-logging-for-unreal-engine?application_version=5.8)
+* [Build Health](horde-build-health-for-unreal-engine.md)
+* [Storage](horde-storage-for-unreal-engine.md)
+* [Leases](horde-leases-for-unreal-engine.md)
+* [Logs](horde-logs-for-unreal-engine.md)
+* [Structured Logging](horde-structured-logging-for-unreal-engine.md)

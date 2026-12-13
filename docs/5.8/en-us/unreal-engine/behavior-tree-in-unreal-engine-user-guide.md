@@ -1,8 +1,10 @@
 # Behavior Tree User Guide
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-tree-in-unreal-engine---user-guide
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-tree-in-unreal-engine-user-guide
 
 > Application Version: 5.8
+
+Describes how to create and edit Behavior Trees and Behavior Tree related assets.
 
 ## Creating Behavior Tree Assets
 
@@ -19,9 +21,9 @@ Click the **+Add** button, then under **Create Advanced Asset** select **Artif
 The new **Behavior Tree** asset will be added to the **Content Drawer** where you can define its name.
 
 ![The new Behavior Tree asset will be added to the Content Drawer where you can define its name](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/738c8c69-7624-4380-9f0b-a5ca40b1b917/behavior-tree-user-guide-02.png)
-
-
-You can also use the right-click context menu and select **+Add > Artificial Intelligence > Behavior Tree.**
+> [!TIP]
+>
+> You can also use the right-click context menu and select **+Add > Artificial Intelligence > Behavior Tree.**
 
 ### Creating a Blackboard
 
@@ -47,7 +49,9 @@ This will also create a new **Blackboard** asset inside the **Content Drawer**.
 
 A **Task**is an "action" you want the AI to perform, such as move to a location or rotate to face something.
 
-If optimization is a concern, you may want to consider switching Blueprint Behavior Tree Tasks to native Behavior Tree Tasks.
+> [!NOTE]
+>
+> If optimization is a concern, you may want to consider switching Blueprint Behavior Tree Tasks to native Behavior Tree Tasks.
 
 In addition to the existing **Tasks** available, you can create custom **Tasks** with your own logic:
 
@@ -61,7 +65,9 @@ This will open a new **Blueprint** of the **BTTask\_BlueprintBase** class where
 
 The **Task Blueprint** will be created inside the **Content Drawer**in the same location as your **Behavior Tree** asset.
 
-Whenever you create a new **Task**from the **Behavior Tree Editor**, it's a good practice to go into the **Content Drawer**and rename the asset instead of using the default name.
+> [!TIP]
+>
+> Whenever you create a new **Task**from the **Behavior Tree Editor**, it's a good practice to go into the **Content Drawer**and rename the asset instead of using the default name.
 
 When creating a new **Task**, you can use an existing **Behavior Tree Task** as the **Parent Class**to inherit functionality by selecting it from the drop-down menu.
 
@@ -81,7 +87,9 @@ This will open a new **BTDecorator\_BlueprintBase**class where you can provide 
 
 The **Decorator Blueprint** will be created inside the **Content Drawer**in the same location as your **Behavior Tree** asset.
 
-Whenever you create a new **Decorator**from the **Behavior Tree Editor**, it's a good practice to go into the **Content Drawer**and rename the asset instead of using the default name.
+> [!TIP]
+>
+> Whenever you create a new **Decorator**from the **Behavior Tree Editor**, it's a good practice to go into the **Content Drawer**and rename the asset instead of using the default name.
 
 When creating a new **Decorator**, you can use an existing **Behavior Tree Decorator** as the **Parent Class** to inherit functionality from by selecting it from the drop-down menu.
 
@@ -91,7 +99,9 @@ When creating a new **Decorator**, you can use an existing **Behavior Tree Decor
 
 **Services** attach to **Composite** nodes and will execute at their defined frequency as long as their branch is being executed. These are often used to make checks and to update the **Blackboard**and take the place of traditional Parallel nodes in other Behavior Tree systems. While there are a few **Services**available by default, you will more than likely want to create your own custom **Services** that assist in determining how your **Behavior Tree** is executed.
 
-If optimization is a concern, you may want to consider switching Blueprint Behavior Tree Services to native Behavior Tree Services.
+> [!NOTE]
+>
+> If optimization is a concern, you may want to consider switching Blueprint Behavior Tree Services to native Behavior Tree Services.
 
 Click the **New Service**button from the Toolbar inside the **Behavior Tree Editor**.
 
@@ -103,7 +113,9 @@ This will open a new **BTService\_BlueprintBase**class where you can provide yo
 
 The **Service** **Blueprint** will be created inside the **Content Drawer** in the same location as your **Behavior Tree** asset.
 
-Whenever you create a new **Service** from the **Behavior Tree Editor**, it's a good practice to go into the **Content Drawer**and rename the asset instead of using the default name.
+> [!TIP]
+>
+> Whenever you create a new **Service** from the **Behavior Tree Editor**, it's a good practice to go into the **Content Drawer**and rename the asset instead of using the default name.
 
 When creating a new **Service**, you can use an existing **Behavior Tree Service**as the **Parent Class**to inherit functionality by selecting it from the drop-down menu.
 
@@ -126,9 +138,9 @@ In the **Blackboard Details** panel, you can assign a different **Blackboard** a
 You can add **Keys** by clicking the **New Key** button in the **Blackboard** window.
 
 ![You can add Keys by clicking the New Key button in the Blackboard window](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c5eb13f1-0449-4405-8290-5fe163160a40/behavior-tree-user-guide-blackboard-03.png)
-
-
-Please see **Blueprint Variables** for a breakdown of variable types that can be stored as **Keys**.
+> [!NOTE]
+>
+> Please see **Blueprint Variables** for a breakdown of variable types that can be stored as **Keys**.
 
 When a **Key** has been created, you can define properties associated with the **Key** in the **Blackboard Details** panel.
 
@@ -192,9 +204,9 @@ After assigning a **Blackboard**, the **Blackboard**panel will update with its
 To add **Composites**or **Tasks**to the graph of your **Behavior Tree**, right-click the graph to bring up the context menu and select your desired node.
 
 ![Right-click the graph to bring up the context menu and select your desired node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/28ba62ce-9a5a-4f86-aec4-62209aac45f2/behavior-tree-user-guide-behavior-tree-nodes.png)
-
-
-Only **Composite**nodes can be connected to the **Root**node of a **Behavior Tree**.
+> [!NOTE]
+>
+> Only **Composite**nodes can be connected to the **Root**node of a **Behavior Tree**.
 
 You can also drag off a node and select a node to add from the context menu.
 
@@ -207,9 +219,9 @@ To remove nodes from the graph, select a node (or nodes) and press **Delete** 
 To connect nodes together, left-click and drag from the output pin, to input pin on another node.
 
 ![To connect nodes together left-click and drag from the output pin, to an input pin on another node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/51740ede-4ab1-449d-b9f3-bb9c2eb26be7/behavior-tree-user-guide-behavior-tree-connect-nodes.png)
-
-
-Connecting nodes in **Behavior Trees** only work by connecting an output to an input (you cannot connect from an input to an output).
+> [!NOTE]
+>
+> Connecting nodes in **Behavior Trees** only work by connecting an output to an input (you cannot connect from an input to an output).
 
 To disconnect nodes, right-click a node (or define a selection of nodes) and select your desired **Break All Pin Link(s)**method.
 
@@ -217,7 +229,9 @@ To disconnect nodes, right-click a node (or define a selection of nodes) and se
 
 **Break All Pin Link(s)**can be used to break a single link or multiple nodes that are pinned. **Break link to**... will break the connection to the specified node.
 
-You can also press alt + left-click on an input or output pin to break the connection.
+> [!NOTE]
+>
+> You can also press alt + left-click on an input or output pin to break the connection.
 
 To edit a node, select a node, then in the **Details**panel, you can adjust its properties.
 
@@ -246,6 +260,8 @@ To edit a **Decorator**or **Service**attached to the node, first, select the **
 **Composite** **Decorators**that are added to a node, can be opened up for editing.
 
 To open a Composite Decorator, double-click a **Composite Decorator** to open a graph that returns a Boolean (true or false) value.
+
+![To open a Composite Decorator double-click a Composite Decorator to open a graph that returns a Boolean true or false value](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7a4ba31b-5616-4e75-9553-bf3dcf371399/behavior-tree-user-guide-composites.png)
 
 Click image for full view
 

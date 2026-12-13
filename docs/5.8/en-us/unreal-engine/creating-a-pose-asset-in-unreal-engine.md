@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to use the Animation Editor to generate a single frame Pose Asset.
+
 While you've been able to extract single frames of animation from an Animation Sequence for some time, you've been left to set up blends on your own.
 This changes with the use of **Pose Assets** which were implemented to support facial animation where either FACS (Facial Action Coding System) or viseme curves can drive poses.
 However, you could use this system to drive and create new animation by blending multiple poses. Pose Assets also support bone transform as well as blendshapes which makes them an extremely flexible asset.
@@ -32,7 +34,7 @@ To preview it make sure **Preview Post Asset** is set to your **Pose Asset**, an
 
 You can then add keyframes to the variable curve to drive the value of the pose weights, affecting the animation.
 
-For these to work at run time, you'll also need to include a **PoseAsset** node in your [Anim Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8).
+For these to work at run time, you'll also need to include a **PoseAsset** node in your [Anim Blueprint](animation-blueprints-in-unreal-engine.md).
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1e0ccacc-1c97-4b2d-9e3f-9eb332194e77/poseasset6.png)
 

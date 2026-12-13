@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A guided overview of Unreal Engine's core features for Maya users.
+
 If you’re moving from a full or partial Maya workflow to Unreal Engine, it can be challenging to translate familiar features that you rely on from one application to another. While both have similar functionalities in some areas, the ecosystem Unreal Engine provides and the way it’s organized differs from that of Maya, and other DCCs, in many ways.
 
 This guide provides a walkthrough of how you would get started with Unreal Engine and its features and draw connections to Maya equivalents, where possible. The sections of this guide are broken up into many things you’d want to know as a first-time or casual user of Unreal Engine.
@@ -36,23 +38,15 @@ Before you dive completely into learning Unreal Engine, let’s take a moment an
 
 ## Topics
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To learn about and familiarize yourself with Unreal Engine and it's features, explore the topics below. Ideally, you'd follow along with these in order from top to bottom, but each area can be explored and learned independently of other topic pages.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> To learn about and familiarize yourself with Unreal Engine and it's features, explore the topics below. Ideally, you'd follow along with these in order from top to bottom, but each area can be explored and learned independently of other topic pages.
 
-- [Related Document](en-us/unreal-engine/unreal-editor-and-features-overview-for-maya-users.md)
+- [Unreal Engine Interface and Navigation](unreal-engine-interface-and-navigation.md) — An overview of Unreal Engine's editor interface and navigation controls for Maya users.
+- [Importing Content into Unreal Engine from Maya](importing-content-into-unreal-engine-from-maya.md) — An overview of importing content into Unreal Engine for Maya users.
+- [Using Materials and Textures in Unreal Engine for Maya Users](using-materials-and-textures-in-unreal-engine-for-maya-users.md) — An overview of Unreal Engine's Material System and Textures for Maya users.
+- [Lighting and Rendering in Unreal Engine for Maya Users](lighting-and-rendering-in-unreal-engine-for-maya-users.md) — An overview of Unreal Engine's lighting and rendering features for Maya users.
+- [Scripting in Unreal Engine for Maya Users](scripting-in-unreal-engine-for-maya-users.md) — An overview of Unreal Engine's scripting functionality for Maya users.
+- [Designing and Building Worlds in Unreal Engine for Maya Users](designing-and-building-worlds-in-unreal-engine-for-maya-users.md) — An overview of Unreal Engine's design tools to build scenes for Maya users.
+- [Animating in Unreal Engine for Maya Users](animating-in-unreal-engine-for-maya-users.md) — An overview of Unreal Engine's animation system and its core features as they relate to a Maya user.
+- [Using Cinematics and Sequencer in Unreal Engine for Maya Users](using-cinematics-and-sequencer-in-unreal-engine-for-maya-users.md) — An overview of Unreal Engine's cinematic tool Sequencer for Maya users.
+- [Additional Features and Resources of Unreal Engine for Maya Users](additional-features-and-resources-of-unreal-engine-for-maya-users.md) — A brief overview of additional features of Unreal Engine and useful resources for Maya users.

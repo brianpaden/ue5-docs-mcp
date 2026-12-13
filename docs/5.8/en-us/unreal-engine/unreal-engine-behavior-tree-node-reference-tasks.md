@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-This is a reference page for the **Task** nodes available in the Behavior Tree Editor. Tasks are nodes that "do" things, like move an AI, or adjust Blackboard values. They can have [Decorators](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-behavior-tree-node-reference-decorators?application_version=5.8) or [Services](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-behavior-tree-node-reference-services?application_version=5.8) attached to them.
+Reference for the Behavior Tree Task nodes.
+
+This is a reference page for the **Task** nodes available in the Behavior Tree Editor. Tasks are nodes that "do" things, like move an AI, or adjust Blackboard values. They can have [Decorators](unreal-engine-behavior-tree-node-reference-decorators.md) or [Services](unreal-engine-behavior-tree-node-reference-services.md) attached to them.
 
 ## Finish With Result
 
@@ -78,7 +80,9 @@ A **Move To** Task will cause a Pawn with a Character Movement component to move
 
 The **Play Animation** node can be used to play the specified animation asset.
 
-The animation selected must match the Skeleton of the Pawn the Behavior Tree is controlling.
+> [!NOTE]
+>
+> The animation selected must match the Skeleton of the Pawn the Behavior Tree is controlling.
 
 | Property | Description |
 | --- | --- |
@@ -118,7 +122,9 @@ The **Push Pawn Action** node enables you to push the specified action to the Pa
 
 The **Rotate to face BB entry** Task causes the associated Pawn to rotate towards the specified Blackboard Key.
 
-The Pawn must have **Use Controller Rotation Yaw** enabled to successfully rotate.
+> [!NOTE]
+>
+> The Pawn must have **Use Controller Rotation Yaw** enabled to successfully rotate.
 
 | Property | Description |
 | --- | --- |
@@ -133,7 +139,9 @@ The Pawn must have **Use Controller Rotation Yaw** enabled to successfully rotat
 
 The **Run Behavior** Task enables you to run another Behavior Tree by pushing sub-trees onto the execution stack. One limitation to consider however is that the subtree asset cannot be changed during runtime. This limitation is caused by support for the subtree's Root-level Decorators, which are injected into the Parent tree. Also, the structure of the running tree cannot be modified at runtime.
 
-You can use **Run Behavior Tree Dynamic** if you need a subtree that can be changed at runtime.
+> [!NOTE]
+>
+> You can use **Run Behavior Tree Dynamic** if you need a subtree that can be changed at runtime.
 
 | Property | Description |
 | --- | --- |
@@ -147,7 +155,9 @@ You can use **Run Behavior Tree Dynamic** if you need a subtree that can be chan
 
 The **Run Behavior Dynamic** Task enables pushing subtrees on the execution stack. Subtree Asset can be assigned at runtime with the **SetDynamicSubtree** function on a **Behavior Tree Component**.
 
-This does not support a subtree's Root-level Decorator.
+> [!NOTE]
+>
+> This does not support a subtree's Root-level Decorator.
 
 | Property | Description |
 | --- | --- |
@@ -160,7 +170,7 @@ This does not support a subtree's Root-level Decorator.
 
 ![The Run EQS Query node runs the specified Environment Query System asset when the Task node is executed](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0537af0a-48db-46f9-a338-a1c9260f4ab5/run-eqs-query-node.png)
 
-The **Run EQS Query** node runs the specified [Environment Query System (EQS)](https://dev.epicgames.com/documentation/unreal-engine/environment-query-system-in-unreal-engine?application_version=5.8) asset when the Task node is executed.
+The **Run EQS Query** node runs the specified [Environment Query System (EQS)](environment-query-system-in-unreal-engine.md) asset when the Task node is executed.
 
 | Property | Description |
 | --- | --- |
@@ -219,9 +229,9 @@ Works just like the **Wait** Task node, except it will pull a Blackboard value f
 You can create new **Tasks** with your custom Blueprint logic and (or) parameters by clicking the **New Task** button.
 
 ![Custom Task Toolbar](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7a3bdbce-beff-4a1d-bc03-ef72be3be875/custom-task-toolbar.png)
-
-
-Blueprint Tasks are slower than native Tasks. If you are looking to optimize your content, switch to using native Tasks.
+> [!NOTE]
+>
+> Blueprint Tasks are slower than native Tasks. If you are looking to optimize your content, switch to using native Tasks.
 
 The following parameters will also be included with your custom logic.
 

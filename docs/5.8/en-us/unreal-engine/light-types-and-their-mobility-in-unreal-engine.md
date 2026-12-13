@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+The available types of lights to choose from and how their mobility settings affect lighting in the scene.
+
 Unreal Engine provides several types of light to create nearly any type of lighting scenario and to work with small to large scale worlds. Each of these types of lights also has its own mobility option to define how it interacts with the other Actors in the scene and how the lighting system will utilize the light.
 
 ## Types of Lights
@@ -30,15 +32,15 @@ Unreal Engine provides the following types of lights:
 
 ### Overview of Light Types
 
-- [Related Document](en-us/unreal-engine/directional-lights-in-unreal-engine.md)
+- [Directional Lights](directional-lights-in-unreal-engine.md) — The basics of understanding directional lights.
 
-- [Related Document](en-us/unreal-engine/sky-lights-in-unreal-engine.md)
+- [Sky Lights](sky-lights-in-unreal-engine.md) — The basics of understanding sky lighting.
 
-- [Related Document](en-us/unreal-engine/point-lights-in-unreal-engine.md)
+- [Point Lights](point-lights-in-unreal-engine.md) — The basics of understanding point lights.
 
-- [Related Document](en-us/unreal-engine/spot-lights-in-unreal-engine.md)
+- [Spot Lights](spot-lights-in-unreal-engine.md) — The basics of understanding spot lights.
 
-- [Related Document](en-us/unreal-engine/rectangular-area-lights-in-unreal-engine.md)
+- [Rectangular Area Lights](rectangular-area-lights-in-unreal-engine.md) — The basics of understanding rectangular area lights.
 
 ## Light Mobility
 
@@ -52,33 +54,17 @@ Each Light Actor has three mobility states:
 
 | Mobility State | Description |
 | --- | --- |
-| **Static** | This mobility is reserved for Light Actors that are not intended to move or update in any way during gameplay. Static lights will contribute to pre-calculated lightmaps using [Lightmass](https://dev.epicgames.com/documentation/unreal-engine/lightmass-basics-in-unreal-engine?application_version=5.8). These lights will illuminate the scene and generate lighting data for any Actors set to Static and Stationary, but for Movable ones, they will be lit by lighting data stored in the [Indirect Lighting Cache](https://dev.epicgames.com/documentation/unreal-engine/indirect-lighting-cache-in-unreal-engine?application_version=5.8) or [Volumetric Lightmaps](https://dev.epicgames.com/documentation/unreal-engine/volumetric-lightmaps-in-unreal-engine?application_version=5.8) to light them. |
-| **Stationary** | This mobility is reserved for Actors that can change during gameplay, but not move. These lights can change in some way during gameplay, such as having their color or intensity changed, or turned completely off. Stationary Lights contribute to pre-calculated lightmaps using [Lightmass](https://dev.epicgames.com/documentation/unreal-engine/lightmass-basics-in-unreal-engine?application_version=5.8), but they can also cast dynamic shadows for movable objects. Stationary lights come with added cost and are limited by the number of lights that can affect a single object at any given time. For example, a single object can only be affected by up to four shadow-casting Stationary Lights at any time. |
+| **Static** | This mobility is reserved for Light Actors that are not intended to move or update in any way during gameplay. Static lights will contribute to pre-calculated lightmaps using [Lightmass](lightmass-basics-in-unreal-engine.md). These lights will illuminate the scene and generate lighting data for any Actors set to Static and Stationary, but for Movable ones, they will be lit by lighting data stored in the [Indirect Lighting Cache](indirect-lighting-cache-in-unreal-engine.md) or [Volumetric Lightmaps](volumetric-lightmaps-in-unreal-engine.md) to light them. |
+| **Stationary** | This mobility is reserved for Actors that can change during gameplay, but not move. These lights can change in some way during gameplay, such as having their color or intensity changed, or turned completely off. Stationary Lights contribute to pre-calculated lightmaps using [Lightmass](lightmass-basics-in-unreal-engine.md), but they can also cast dynamic shadows for movable objects. Stationary lights come with added cost and are limited by the number of lights that can affect a single object at any given time. For example, a single object can only be affected by up to four shadow-casting Stationary Lights at any time. |
 | **Movable** | This mobility is reserved for Light Actors that need to be added, removed, or moved during gameplay. These lights only cast dynamic shadows. In addition to being able to move them during gameplay, they can also change their color, intensity, and other light properties as needed. Care must be taken when using lights with this mobility since their shadowing cost is the most costly. However, non-shadowing Movable lights are very inexpensive to calculate, and carry a lower cost than lights that are set to Static since there is no lighting data that needs to be saved to disk. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "New projects use Lumen Global Illumination by default. When Lumen is enabled, it replaces the indirect lighting baked into lightmaps. Static lights then don't contribute any lighting, since all of their lighting is baked, while Stationary and Movable lights get their bounce lighting from Lumen instead.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> New projects use Lumen Global Illumination by default. When Lumen is enabled, it replaces the indirect lighting baked into lightmaps. Static lights then don't contribute any lighting, since all of their lighting is baked, while Stationary and Movable lights get their bounce lighting from Lumen instead.
 
 ### Overview of Light Mobility
 
-- [Related Document](en-us/unreal-engine/movable-light-mobility-in-unreal-engine.md)
+- [Movable Light Mobility](movable-light-mobility-in-unreal-engine.md) — Fully dynamic lights capable of changing all its properties during runtime.
 
-- [Related Document](en-us/unreal-engine/stationary-light-mobility-in-unreal-engine.md)
+- [Stationary Light Mobility](stationary-light-mobility-in-unreal-engine.md) — Partially dynamic and precomputed lighting capable of changing some of its properties during runtime.
 
-- [Related Document](en-us/unreal-engine/static-light-mobility-in-unreal-engine.md)
+- [Static Light Mobility](static-light-mobility-in-unreal-engine.md) — Precomputed lighting baked into textures that cannot change and has no lighting cost during runtime.

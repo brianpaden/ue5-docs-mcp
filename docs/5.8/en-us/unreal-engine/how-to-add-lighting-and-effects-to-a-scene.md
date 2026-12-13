@@ -4,24 +4,10 @@
 
 > Application Version: 5.8
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This part of the guide is purely exploratory and subjective to what you’d like to see. Aside from changing the visuals of the scene, the changes you make here won't affect any previous steps or completing this guide in the next and final step. ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+How to add lights and other actors to a scene while working in real-time.
+
+> [!NOTE]
+> This part of the guide is purely exploratory and subjective to what you’d like to see. Aside from changing the visuals of the scene, the changes you make here won't affect any previous steps or completing this guide in the next and final step.
 
 Now that you’ve got a basic animation in place using Sequencer and a control rigged prop, let’s take a look at how you can add some interesting rendering elements to your scene. The basic scene already has some basic rendering elements with a Directional Light, atmosphere and clouds, and fog. Let’s look at some of these elements and look at some others you can add to make this scene uniquely your own.
 
@@ -120,47 +106,12 @@ In the Details panel, you can change properties and settings to affect the look 
 - **Light Shafts:** Enable **Light Shaft Bloom** Click the color box next to **Bloom Tint** to change the color of the light shaft bloom in the scene. Change **Bloom Scale** to increase or decrease the amount of light bloom from the light shafts of this light source. Enable **Light Shaft Occlusion**
 - **Visibility:** You can disable a light in a couple of ways without removing it from the scene or changing its properties. In the **Details** panel, uncheck the box next to **Affects World**. This has the same effect as deleting the light and is useful for non-destructive experiments. In the **Outliner**, click the **Eye** icon next to the actor.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can right-click on any property in the <b>Details </b>panel and add it to the <b>Favorites </b>section of this panel. This makes it easier to access these particular properties and change them.<br><br>",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 25720579,
-      "caption": "Add individual properties to a Details panel favorites for quicker access to them.",
-      "alt_text": "Add individual properties to a Details panel favorites for quicker access to them.",
-      "image": {
-        "id": 25720579,
-        "file_name": "12.png",
-        "file_size": 23726,
-        "content_type": "image/png",
-        "created_at": "2025-06-06T18:08:05.728+00:00",
-        "height": 258,
-        "width": 441,
-        "storage_key": "9143eadb-16ca-46ac-a1f0-84f10ac32166",
-        "context": "documentation"
-      },
-      "storage_key": "9143eadb-16ca-46ac-a1f0-84f10ac32166",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> You can right-click on any property in the **Details** panel and add it to the **Favorites** section of this panel. This makes it easier to access these particular properties and change them.
+>
+> ![Add individual properties to a Details panel favorites for quicker access to them.](https://dev.epicgames.com/community/api/documentation/image/9143eadb-16ca-46ac-a1f0-84f10ac32166)
+>
+> _Add individual properties to a Details panel favorites for quicker access to them._
 
 Other light actors have similar features, and while all lights generally have the same properties, there are some properties that are unique to the type of light source it is.
 
@@ -239,7 +190,7 @@ In this example scene, you can see what the camera sees in the preview window an
 
 _And example of how to use post process with a camera to look different than the scene when it's being used._
 
-For more information on using post processing and its various properties, see [Post Process Effects](https://dev.epicgames.com/documentation/unreal-engine/post-process-effects-in-unreal-engine?application_version=5.8) documentation.
+For more information on using post processing and its various properties, see [Post Process Effects](post-process-effects-in-unreal-engine.md) documentation.
 
 ## Making Changes in a Real-Time Editor
 
@@ -257,4 +208,4 @@ Below is a scene built using the steps and suggestions in this guide up to this 
 
 In the next and final step of this getting started guide, we'll take a look at how you can render out what you've made so far. We'll show you the Movie Render Pipelines that Unreal Engine offers and how you can use these to generate final images.
 
-- [Related Document](en-us/unreal-engine/how-to-render-out-final-images-and-video.md)
+- [How to use the Movie Render Pipeline for Final Images and Video](how-to-render-out-final-images-and-video.md) — Learn about Unreal Engine's Movie Render Pipeline and how to use it to render out images and video.

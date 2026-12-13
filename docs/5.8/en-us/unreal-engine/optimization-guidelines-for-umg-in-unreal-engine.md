@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn best practices for reducing the amount of resources used in UMG widgets and HUDs.
+
 In real-time simulations and games, rendering and gameplay require significantly greater dedication of CPU, GPU, and texture memory compared with user interfaces (UI). Therefore, UI is typically allocated a smaller portion of the performance budget compared to other systems, and these budgetary constraints are most often felt on devices with limited resources. This makes it important to use those resources as efficiently as possible and reduce resource consumption in your UI wherever possible.
 
 While your UI's needs depend on the details of your project and your target platform, there are some guidelines for optimization you can follow when building a UI with **Slate** and **UMG** in **Unreal Engine**. This page provides an overview of these best practices, including:
@@ -13,11 +15,13 @@ While your UI's needs depend on the details of your project and your target plat
 * Information about what to avoid when building your UMG layout.
 * An overview of the CPU cost of different methods of animation in UMG.
 
-For general information about optimization and profiling, refer to the following pages:
-
-* [Testing and Optimizing Your Content](https://dev.epicgames.com/documentation/unreal-engine/testing-and-optimizing-your-content?application_version=5.8)
-* [Unreal Insights](https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.8)
-* [Unreal Slate Insights](https://dev.epicgames.com/documentation/unreal-engine/slate-insights-in-unreal-engine?application_version=5.8)
+> [!TIP]
+>
+> For general information about optimization and profiling, refer to the following pages:
+>
+> * [Testing and Optimizing Your Content](testing-and-optimizing-your-content.md)
+> * [Unreal Insights](unreal-insights-in-unreal-engine.md)
+> * [Unreal Slate Insights](slate-insights-in-unreal-engine.md)
 
 ## Invalidation
 
@@ -31,7 +35,7 @@ Unreal Engine supports several methods for incorporating Invalidation into your 
 
 Invalidation is most effective for groups of widgets that do not change often, effectively freeing up the CPU load that would be spent repainting them each frame at the cost of memory. Widgets that change on a frame-by-frame basis should be marked as **Volatile** to prevent them from needlessly caching information, as they will repaint every frame anyway.
 
-For more information about these systems, details about how to implement them, and their limitations, refer to [Invalidation in Slate and UMG](https://dev.epicgames.com/documentation/unreal-engine/invalidation-in-slate-and-umg-for-unreal-engine?application_version=5.8).
+For more information about these systems, details about how to implement them, and their limitations, refer to [Invalidation in Slate and UMG](invalidation-in-slate-and-umg-for-unreal-engine.md).
 
 ## Programming and Scripting
 
@@ -91,7 +95,9 @@ The **Canvas Panel** is a powerful container widget that can position other widg
 
 However, Canvas Panels also have high performance demands. Draw calls in Slate are grouped by widgets' Layer IDs. Other container widgets, such as Vertical or Horizontal Boxes, consolidate their child widgets' Layer IDs, thus reducing the number of draw calls. However, Canvas Panels increment their child widgets' IDs so they can render on top of one another if need be. This results in Canvas Panels using multiple draw calls, thus making them highly CPU-intensive compared with alternatives.
 
-Overlay panels also increment their Layer IDs, and therefore also use multiple draw calls. These are less likely to have the same impact as Canvas panels due to the more limited scope that they are used in by comparison, but keep this in mind when using Overlays as well.
+> [!NOTE]
+>
+> Overlay panels also increment their Layer IDs, and therefore also use multiple draw calls. These are less likely to have the same impact as Canvas panels due to the more limited scope that they are used in by comparison, but keep this in mind when using Overlays as well.
 
 Using one Canvas Panel to lay out the root widget for a HUD or menu system should not be a problem, as these are instances when you would most likely need detailed positioning or complex Z-ordering. However, you should avoid using them to lay out individual custom widgets like text boxes, custom buttons, or other templated elements. This results in nesting Canvas Panels multiple layers deep throughout many elements in your UI, which is extremely resource-intensive. Furthermore, excessive use of Canvas Panels in multiple layers can make it confusing to discern which layer of your UI is responsible for determining part of the final layout.
 

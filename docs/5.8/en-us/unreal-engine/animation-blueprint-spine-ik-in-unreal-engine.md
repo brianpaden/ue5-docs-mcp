@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-With the **Spline IK** [Animation Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8) node, you can define a chain of bones within a character's [skeleton](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8), as a spline.
+Describes how the Spline IK Solver node can be used for controlling character spines or bone chains within Animation Blueprints.
+
+With the **Spline IK** [Animation Blueprint](animation-blueprints-in-unreal-engine.md) node, you can define a chain of bones within a character's [skeleton](skeletons-in-unreal-engine.md), as a spline.
 
 ![spline ik animation blueprint node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9ead1814-5fc7-4f35-9a5b-7977f88f9816/splineik.png)
 
@@ -26,8 +28,8 @@ Here you can reference a list of the Spline IK node's properties.
 
 | Property | Description |
 | --- | --- |
-| **Start Bone** | Select a bone from the character's [skeleton](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8) to begin the chain of bones that will comprise the spline. |
-| **End Bone** | Select a bone from the character's [skeleton](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8) to end the chain of bones that will comprise the spline. |
+| **Start Bone** | Select a bone from the character's [skeleton](skeletons-in-unreal-engine.md) to begin the chain of bones that will comprise the spline. |
+| **End Bone** | Select a bone from the character's [skeleton](skeletons-in-unreal-engine.md) to end the chain of bones that will comprise the spline. |
 | **Bone Axis** | Select the Axis of motion (**X**, **Y**, or **Z**) the control points along the spline will move along. |
 | **Auto Calculate Spline** | Enable this property to automatically calculate the number of **Control Points** based on the number of bones between the **Start Bone** and the **End Bone**. |
 | **Point Count** | When **Auto Calculate Spline** is disabled you can specify how many **Control Points** will be added along the spline between the **Start Bone** and the **End Bone**. |

@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+Get started using lightweight emitters to optimize your Niagara Systems.
+
 This Niagara Lightweight Emitters Quick Start is designed to introduce you to **lightweight emitters**, a type of emitter that can help you optimize the performance of your Niagara systems across platforms. The examples in this guide are simple, in order to clearly demonstrate the process and illustrate the advantages of using lightweight emitters.
 
-To learn more about lightweight emitters, read the [Lightweight Emitters Overview](https://dev.epicgames.com/documentation/unreal-engine/niagara-lightweight-emitters-overview?application_version=5.8).
+To learn more about lightweight emitters, read the [Lightweight Emitters Overview](niagara-lightweight-emitters-overview.md).
 
 ## Objectives
 
@@ -52,7 +54,9 @@ Follow these steps to add a regular emitter to the NS\_Fountain system.
    ![Rename the fountain emitter](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8a0aebb4-1675-486d-bcf0-49cec4064684/rename-fountain-emitter.png)
 4. Select **Rename**. Name the emitter **Fountain-R** (to indicate a regular emitter).
 
-You can also rename the emitter by double-clicking the name of the emitter and typing in the new name.
+> [!TIP]
+>
+> You can also rename the emitter by double-clicking the name of the emitter and typing in the new name.
 
 ### Create the Lightweight Emitter Niagara System
 
@@ -165,7 +169,7 @@ You should see improvement in the Game Thread Average of Niagara effects when yo
 
 | **NS\_Fountain** | **NS\_Fountain\_LW** |
 | --- | --- |
-|  |  |
+| Performance overlay for NS_Fountain system | Performance overlay for NS_Fountain_LW system |
 | Click image for full size. | Click image for full size. |
 
 You should also see improvements in the Frame and Draw metrics when using lightweight emitters.

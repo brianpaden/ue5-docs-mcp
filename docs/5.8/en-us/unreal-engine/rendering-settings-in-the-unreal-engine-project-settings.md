@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the Rendering section of the Unreal Engine Project Settings.
+
 ## Rendering
 
 ### Mobile
@@ -18,7 +20,7 @@
 | **Enable Virtual Texture Support on Mobile** | Defines whether to support virtual textures on mobile.  Requires general virtual texturing to be enabled as well.  Changing this setting requires restarting the editor. |
 | **Mobile Reflection Capture Compression** | Defines whether to use the Reflection Capture Compression for mobile.  It will use ETC2 format to do the compression. |
 | **Support Movable Light CSM Shader Culling** | Primitives lit by a movable directional light will render with the CSM shader only when determined to be within CSM range.  Changing this setting requires restarting the editor. |
-| **Mobile Ambient Occlusion** | Enabling the mobile ambient occlusion.  An extra sampler will be occupied in the mobile Base Pass pixel shader after enabling the mobile ambient occlusion.  Changing this setting requires restarting the editor. |
+| **Mobile Ambient Occlusion** | Enabling the mobile ambient occlusion.  [!WARNING]  An extra sampler will be occupied in the mobile Base Pass pixel shader after enabling the mobile ambient occlusion.  Changing this setting requires restarting the editor. |
 | **Planar Reflection Mode** | Planar Reflections on Mobile work differently depending on the selected mode. Choose a mode that best fits your mobile project.  Changing this setting requires restarting the editor.  You can choose from the following options:   * **Usual:** The Planar Reflection Actor works as usual on all platforms. * **MobilePPR Exclusive:** The Planar Reflection Actor is only used for mobile pixel projection reflections, it will not affect PC and Console platforms. MobileMSAA will be disabled when using this mode. * **MobilePPR:** The Planar Reflection Actor works as usual on PC and Console platforms and is used for mobile pixel projected reflection on Mobile platforms. MobileMSAA will be disabled when using this mode. |
 | **Supports Desktop Gen4 TAA on Mobile** | Defines whether to support desktop Gen4 TAA with mobile rendering.  Changing this setting requires restarting the editor. |
 
@@ -82,7 +84,7 @@
 | **Section** | **Description** |
 | --- | --- |
 | **Reflection Method** | Reflection method.  You can choose from the following options:   * **None:** No global reflection method will be used. Reflections can still come from Reflection Captures, Planar Reflections or a Skylight placed in the level. * **Lumen:** Use Lumen Reflections, which supports Screen / Software / Hardware Ray Tracing together and integrates with Lumen Global Illumination for rough reflections and Global Illumination seen in reflections. * **Screen Space:** Standalone Screen Space Reflections. Low cost, but limited by screen space information. * **Standalone Ray Traced (Deprecated):** Standalone Ray Traced Reflections technique. Deprecated, use Lumen Reflections instead. * **Plugin:** Use a plugin for Global Illumination. |
-| **Reflection Capture Resolution** | The cubemap resolution for all reflection capture probes.  Must be a power of 2 number.  Very high values might have a severe impact on memory and performance. |
+| **Reflection Capture Resolution** | The cubemap resolution for all reflection capture probes.  Must be a power of 2 number.  [!WARNING]  Very high values might have a severe impact on memory and performance. |
 | **Reduce Lightmap Mixing on Smooth Surfaces** | Defines whether to reduce Lightmap mixing with reflection captures for very smooth surfaces.  This is useful to make sure reflection captures match Screen Space Reflections (SSR) or Planar Reflections in brightness. |
 | **Support Global Clip Plane for Planar Reflections** | Defines whether to support the global clip plane needed for planar reflections.  Enabling this increases Base Pass triangle cost by ~12% regardless of whether planar reflections are active.  Changing this setting requires restarting the editor. |
 
@@ -90,7 +92,7 @@
 
 | **Section** | **Description** |
 | --- | --- |
-| **Use Hardware Ray Tracing When Available** | Uses Hardware Ray Tracing for Lumen features, when supported by the video card, RHI, and Operating System.  Lumen will fall back to Software Ray Tracing otherwise.  Hardware Ray Tracing has significant scene update costs for scenes with more than 100,000 instances. |
+| **Use Hardware Ray Tracing When Available** | Uses Hardware Ray Tracing for Lumen features, when supported by the video card, RHI, and Operating System.  Lumen will fall back to Software Ray Tracing otherwise.  [!NOTE]  Hardware Ray Tracing has significant scene update costs for scenes with more than 100,000 instances. |
 | **Ray Lighting Mode** | Controls how Lumen Reflections rays are lit when Lumen is using Hardware Ray Tracing.  By default, Lumen uses the Surface Cache for best performance, but this can be set to **Hit Lighting** for higher quality. |
 | **Software Ray Tracing Mode** | Controls which tracing method Lumen uses when using Software Ray Tracing.  You can choose from the following options:   * **Detail Tracing:** When using Software Ray Tracing, Lumen will trace against individual meshes' Distance Fields for highest quality. Cost can be high in scenes with many overlapping instances. * **Global Tracing:** When using Software Ray Tracing, Lumen will trace against the Global Distance Field for fastest traces. |
 
@@ -98,7 +100,7 @@
 
 | **Section** | **Description** |
 | --- | --- |
-| **Shadow Map Method** | Selects the primary shadow mapping method. Automatically uses **Shadow Maps** when Forward Shading is enabled for the project as Virtual Shadow Maps are not supported.  You can choose from the following options:   * **Shadow Maps:** Renders geometry into Shadow Depth Maps for shadowing. Requires manual setup of shadowing distances and only culls per-component, causing poor performance with high-poly scenes. Bake shadowing for Stationary Lights requires this method. However, Stationary lighting is incompatible with Nanite-enabled meshes that are movable, so they will not cast any dynamic shadows. * **Virtual Shadow Maps (Beta):** Renders geometry into virtualized Shadow Depth Maps for shadowing. Provides high-quality shadows for next-gen projects with simplified setup. High-efficiency culling when used with Nanite.  This system is in development and thus has a number of performance pitfalls. |
+| **Shadow Map Method** | Selects the primary shadow mapping method. Automatically uses **Shadow Maps** when Forward Shading is enabled for the project as Virtual Shadow Maps are not supported.  You can choose from the following options:   * **Shadow Maps:** Renders geometry into Shadow Depth Maps for shadowing. Requires manual setup of shadowing distances and only culls per-component, causing poor performance with high-poly scenes. Bake shadowing for Stationary Lights requires this method. However, Stationary lighting is incompatible with Nanite-enabled meshes that are movable, so they will not cast any dynamic shadows. * **Virtual Shadow Maps (Beta):** Renders geometry into virtualized Shadow Depth Maps for shadowing. Provides high-quality shadows for next-gen projects with simplified setup. High-efficiency culling when used with Nanite.  [!WARNING]  This system is in development and thus has a number of performance pitfalls. |
 
 ### Hardware Ray Tracing
 
@@ -115,7 +117,7 @@
 | **Section** | **Description** |
 | --- | --- |
 | **Generate Mesh Distance Fields** | Defines whether to build distance fields of Static Meshes, needed for Software Ray Tracing in Lumen, and distance field AO, which is used to implement Movable SkyLight Shadows, and Ray Traced Distance Field Shadows on directional lights.  Enabling this will increase the build times, memory usage and disk size of Static Meshes.  Changing this setting requires restarting the editor. |
-| **Distance Field Voxel Density** | Determines how the default scale of a mesh converts into distance field voxel dimensions.  Changing this will cause all distance fields to be rebuilt.  Large values can consume memory very quickly!  Changing this setting requires restarting the editor. |
+| **Distance Field Voxel Density** | Determines how the default scale of a mesh converts into distance field voxel dimensions.  Changing this will cause all distance fields to be rebuilt.  [!WARNING]  Large values can consume memory very quickly!  Changing this setting requires restarting the editor. |
 
 ### Misc Lighting
 
@@ -157,7 +159,7 @@
 | --- | --- |
 | **Custom Depth-Stencil Pass** | Defines whether the Custom Depth Pass for tagging primitives for post-processing passes is enabled.  Enabling it on demand can save memory but may cause a hitch the first time the feature is used.  You can choose from the following options:   * **Disabled** * **Enabled:** Depth buffer is created immediately, Stencil is disabled. * **Enabled on Demand:** Depth buffer created on first use; this option can save memory but cause stalls. Stencil is disabled. * **Enabled with Stencil:** Depth buffer is created immediately, Stencil is available for read / write. |
 | **Custom Depth with TemporalAA Jitter** | Defines whether the Custom Depth Pass has the TemporalAA jitter enabled.  Disabling this can be useful when the result of the CustomDepth Pass is used after TAA (for example, after Tonemapping). |
-| **Enable Alpha Channel Support in Post-Processing (Experimental)** | Configures alpha channel support in renderer's post-processing chain.  Still experimental: works only with Temporal AA, Motion Blur, and Circle Depth of Field.  This option also force-disables the separate translucency.  You can choose from the following options:   * **Disabled:** Reduces GPU cost to the minimum. This is the default option. * **Linear Color Space Only:** Maintains alpha channel only within linear color space. Tonemapper won't output alpha channel. * **Allow Through Tonemapper:** Maintains alpha channel within linear color space, but also passes it through the tonemapper.   Passing the alpha channel through the tonemapper can inevitably lead to pretty poor compositing quality as opposed to linear color space compositing, especially on purely additive pixels bloom can generate.  This setting is exclusively targeting the broadcast industry in case the hardware is unable to do linear color space compositing and tonemapping. |
+| **Enable Alpha Channel Support in Post-Processing (Experimental)** | Configures alpha channel support in renderer's post-processing chain.  Still experimental: works only with Temporal AA, Motion Blur, and Circle Depth of Field.  This option also force-disables the separate translucency.  You can choose from the following options:   * **Disabled:** Reduces GPU cost to the minimum. This is the default option. * **Linear Color Space Only:** Maintains alpha channel only within linear color space. Tonemapper won't output alpha channel. * **Allow Through Tonemapper:** Maintains alpha channel within linear color space, but also passes it through the tonemapper.   [!WARNING]  Passing the alpha channel through the tonemapper can inevitably lead to pretty poor compositing quality as opposed to linear color space compositing, especially on purely additive pixels bloom can generate.  This setting is exclusively targeting the broadcast industry in case the hardware is unable to do linear color space compositing and tonemapping. |
 
 ### Default Settings
 
@@ -225,7 +227,7 @@
 | **Section** | **Description** |
 | --- | --- |
 | **Support Stationary Skylight** | Stationary skylight requires permutations of the Base Pass shaders.  Disabling this setting will reduce the number of shader permutations required per material.  Changing this setting requires restarting the editor. |
-| **Support Low-Quality Lightmap Shader Permutations** | Low-quality Lightmap requires permutations of the Lightmap rendering shaders.  Disabling this setting will reduce the number of shader permutations required per material.  The mobile renderer requires low-quality Lightmaps, so disabling this setting is not recommended for mobile titles using static lighting.  Changing this setting requires restarting the editor. |
+| **Support Low-Quality Lightmap Shader Permutations** | Low-quality Lightmap requires permutations of the Lightmap rendering shaders.  Disabling this setting will reduce the number of shader permutations required per material.  [!NOTE]  The mobile renderer requires low-quality Lightmaps, so disabling this setting is not recommended for mobile titles using static lighting.  Changing this setting requires restarting the editor. |
 | **Support PointLight WholeSceneShadows** | PointLight WholeSceneShadows requires many vertex and geometry shader permutations for cubemap rendering.  Disabling this setting will reduce the number of shader permutations required per Material.  Changing this setting requires restarting the editor. |
 | **Support Sky Atmosphere** | The Sky Atmosphere component requires extra samplers / textures to be bound to apply aerial perspective on transparent surfaces (and all surfaces on mobile via per-vertex evaluation). |
 | **Support Sky Atmosphere Affecting Height Fog** | The Sky Atmosphere component can light up the height for, but it requires extra samplers / texture to be bound to apply aerial perspective on transparent surfaces (and all surfaces on mobile via per-vertex evaluation).  It requires `r.SupportSkyAtmosphere` to be `true`. |

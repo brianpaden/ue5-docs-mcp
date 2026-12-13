@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
-This page contains reference for properties and settings of the features of [Real-Time Ray Tracing](https://dev.epicgames.com/documentation/unreal-engine/hardware-ray-tracing-in-unreal-engine?application_version=5.8) and the [Path Tracer](https://dev.epicgames.com/documentation/unreal-engine/path-tracer-in-unreal-engine?application_version=5.8).
+A listing of all available properties setting for Ray Tracing and Path Tracer features.
+
+This page contains reference for properties and settings of the features of [Real-Time Ray Tracing](hardware-ray-tracing-in-unreal-engine.md) and the [Path Tracer](path-tracer-in-unreal-engine.md).
 
 ## Post Process Volume
 
-The features of the Path Tracer and those for hardware ray tracing are found in the [Post Process Volume](https://dev.epicgames.com/documentation/unreal-engine/post-process-effects-in-unreal-engine?application_version=5.8) settings.
+The features of the Path Tracer and those for hardware ray tracing are found in the [Post Process Volume](post-process-effects-in-unreal-engine.md) settings.
 
 Lumen provides ray tracing global illumination and reflections when using hardware ray tracing. Its settings are in the **Global Illumination** and **Reflections** categories of the Post Process Volume.
 
@@ -41,7 +43,7 @@ Lumen provides ray tracing global illumination and reflections when using hardwa
 | **Emissive Materials** | Enables bounce lighting for emissive materials. Disabling this property prevents double-counting illumination of surfaces that are also represented by actual light sources, and noise from small emitters. For example, having an emissive material representing a small light bulb while also using a point or spot light source to illuminate the area would be double-counted in this case. |
 | **Reference Depth Of Field** | Enables reference-quality depth of field, which replaces the post-process effect. |
 | **Reference Atmosphere** | Path traces the atmosphere instead of baking the Sky Atmosphere contribution into a Sky Light. Any Sky Light in the scene is ignored when this is enabled. |
-| **Max Path Intensity** | Sets the maximum exposure allowed for path tracing in order to reduce [firefly artifacts](https://en.wikipedia.org/wiki/Fireflies_computer_graphics) from occurring. Adjusting the exposure to a higher value than the scene's exposure helps mitigate these artifacts. (See [Additional Information](https://dev.epicgames.com/documentation/unreal-engine/ray-tracing-and-path-tracer-features-properties-in-unreal-engine?application_version=5.8) section of this page for more details and an example of this type of artifact). |
+| **Max Path Intensity** | Sets the maximum exposure allowed for path tracing in order to reduce [firefly artifacts](https://en.wikipedia.org/wiki/Fireflies_computer_graphics) from occurring. Adjusting the exposure to a higher value than the scene's exposure helps mitigate these artifacts. (See [Additional Information](ray-tracing-and-path-tracer-features-properties-in-unreal-engine.md) section of this page for more details and an example of this type of artifact). |
 | **Denoiser** | This toggle uses the currently loaded denoiser plugin on the last sample to remove noise from the rendered output. By default, the NNE Denoiser plugin is used. This toggle has no effect on the rendered output if the denoiser plugin is not enabled. |
 | Path Tracing: Lighting Components |   |
 | **Emissive** | Whether the render includes directly visible emissive elements. |
@@ -54,11 +56,11 @@ Lumen provides ray tracing global illumination and reflections when using hardwa
 
 ## Types of Lights
 
-Unreal Engine includes different [types of lights](https://dev.epicgames.com/documentation/unreal-engine/light-types-and-their-mobility-in-unreal-engine?application_version=5.8) which have their own settings that work specifically with ray tracing and path tracing.
+Unreal Engine includes different [types of lights](light-types-and-their-mobility-in-unreal-engine.md) which have their own settings that work specifically with ray tracing and path tracing.
 
 ### Directional Light
 
-The following properties of [Directional Lights](https://dev.epicgames.com/documentation/unreal-engine/directional-lights-in-unreal-engine?application_version=5.8) affect real-time ray tracing and path tracing. Properties are located in the **Light** and **Ray Tracing** categories of the **Details** panel.
+The following properties of [Directional Lights](directional-lights-in-unreal-engine.md) affect real-time ray tracing and path tracing. Properties are located in the **Light** and **Ray Tracing** categories of the **Details** panel.
 
 | Property | Description |
 | --- | --- |
@@ -73,7 +75,7 @@ The following properties of [Directional Lights](https://dev.epicgames.com/docum
 
 ### Point and Spot Lights
 
-The following properties of [Point Lights](https://dev.epicgames.com/documentation/unreal-engine/point-lights-in-unreal-engine?application_version=5.8) and [Spot Lights](https://dev.epicgames.com/documentation/unreal-engine/spot-lights-in-unreal-engine?application_version=5.8) affect real-time ray tracing and path tracing. Properties are located in the **Light** and **Ray Tracing** categories of the **Details** panel.
+The following properties of [Point Lights](point-lights-in-unreal-engine.md) and [Spot Lights](spot-lights-in-unreal-engine.md) affect real-time ray tracing and path tracing. Properties are located in the **Light** and **Ray Tracing** categories of the **Details** panel.
 
 | Property | Description |
 | --- | --- |
@@ -87,7 +89,7 @@ The following properties of [Point Lights](https://dev.epicgames.com/documentati
 
 ### Rect Light
 
-The following properties of [Rect Lights](https://dev.epicgames.com/documentation/unreal-engine/rectangular-area-lights-in-unreal-engine?application_version=5.8) affect real-time ray tracing and path tracing. Properties are located in the **Light** and **Ray Tracing** categories of the **Details** panel.
+The following properties of [Rect Lights](rectangular-area-lights-in-unreal-engine.md) affect real-time ray tracing and path tracing. Properties are located in the **Light** and **Ray Tracing** categories of the **Details** panel.
 
 | Property | Description |
 | --- | --- |
@@ -104,7 +106,7 @@ The following properties of [Rect Lights](https://dev.epicgames.com/documentatio
 
 ### Sky Light
 
-The following properties of [Sky Lights](https://dev.epicgames.com/documentation/unreal-engine/sky-lights-in-unreal-engine?application_version=5.8) affect real-time ray tracing and path tracing. Properties are located in the **Light** and **Ray Tracing** categories of the **Details** panel.
+The following properties of [Sky Lights](sky-lights-in-unreal-engine.md) affect real-time ray tracing and path tracing. Properties are located in the **Light** and **Ray Tracing** categories of the **Details** panel.
 
 | Property | Description |
 | --- | --- |
@@ -131,7 +133,7 @@ The following properties of placed **Actors** affect real-time ray tracing and p
 
 ## Materials
 
-The following properties of [Materials](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-editor-user-guide?application_version=5.8) affect real-time ray tracing and path tracing. Properties are located in the **Details** panel of the Material Editor.
+The following properties of [Materials](unreal-engine-material-editor-user-guide.md) affect real-time ray tracing and path tracing. Properties are located in the **Details** panel of the Material Editor.
 
 | Property | Description |
 | --- | --- |

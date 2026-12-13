@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+A reference guide for organizing your In-Camera VFX project's Media files in the Content Browser.
+
 ![The recommended Media folder structure in the Content Browser](https://dev.epicgames.com/community/api/documentation/image/15f1714a-458e-468b-9c0f-3fadc187273f)
 
-The **Media** folder includes all the files associated with using media in your production. Some of the files in this section will be automatically populated at the Root level of the Content Browser by the [Media Framework](https://dev.epicgames.com/documentation/unreal-engine/media-framework-in-unreal-engine?application_version=5.8) plugin. The folders here are used in the background by the Media Profiles, but you should almost never have reason to work with them directly.
+The **Media** folder includes all the files associated with using media in your production. Some of the files in this section will be automatically populated at the Root level of the Content Browser by the [Media Framework](media-framework-in-unreal-engine.md) plugin. The folders here are used in the background by the Media Profiles, but you should almost never have reason to work with them directly.
 
 - Bundles - Auto populated at the Content Root level by the Media Framework plugin.
 - Proxies - Auto populated at the Content Root level by the Media Framework plugin.

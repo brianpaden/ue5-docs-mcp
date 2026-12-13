@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the Skeletal Mesh Simplification section of the Unreal Engine Project Settings.
+
 ## Skeletal Mesh Simplification
 
 ### General

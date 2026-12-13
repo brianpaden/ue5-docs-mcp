@@ -4,8 +4,9 @@
 
 > Application Version: 5.8
 
-The **Graph Editor** panel is the heart of the Blueprint system. It is here that you will create the networks of nodes and wires that will define your scripted behavior. Nodes can quickly be selected by clicking on them and repositioned via dragging.
+Editable, visual representation of a network of nodes within a Blueprint.
 
+The **Graph Editor** panel is the heart of the Blueprint system. It is here that you will create the networks of nodes and wires that will define your scripted behavior. Nodes can quickly be selected by clicking on them and repositioned via dragging.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/21cc21c0-522c-48da-943d-d48385cca894/grapheditor.png)
 
@@ -15,7 +16,6 @@ The **Graph Editor** panel is the heart of the Blueprint system. It is here that
 4. **Breadcrumbs** - These show a progression of graphs and subgraphs. As you step down into functions or collapsed graphs, this will show you where you are within your network.
 5. **Zoom Factor** - This simply shows the current zoom ratio in the graph editor.
 6. **Blueprint label** - This shows the type of Blueprint you are editing. As you edit Blueprint Interfaces, Animation Blueprints, Macros, and other types, this label will update.
-
 
 ### Graph Editor Controls
 
@@ -36,7 +36,9 @@ The **Graph Editor** tab can be navigated using the controls below:
 | **Click + Drag** from pin to empty space | Brings up context menu showing only relevant nodes. Wires the original pin to a compatible pin on the created node. |
 | **Alt + Click** on a pin | Remove all wires connected to the selected pin. |
 
-StaticMesh, SoundCue, SkeletalMesh, and ParticleSystem assets can be dragged from the **Content Browser** and
-dropped on the **Graph Editor** tab to create a new AddComponent function call with the asset automatically assigned.
-
-![Blueprints - Drag and Drop Component](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1c688ebb-b263-4419-88c3-41c8097b8248/k2_component_graph_drag.png)
+> [!TIP]
+>
+> StaticMesh, SoundCue, SkeletalMesh, and ParticleSystem assets can be dragged from the **Content Browser** and
+> dropped on the **Graph Editor** tab to create a new AddComponent function call with the asset automatically assigned.
+>
+> ![Blueprints - Drag and Drop Component](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1c688ebb-b263-4419-88c3-41c8097b8248/k2_component_graph_drag.png)

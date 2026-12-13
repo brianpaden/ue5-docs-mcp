@@ -6,13 +6,19 @@
 
 Over the course of this tutorial, you will learn to react to player input by extending the Pawn class.
 
+[Video: 1\_wjn6j1cn](https://dev.epicgames.com/community/api/cms/videos/1_wjn6j1cn/embed.html)
+
 ## 1 - Customize a Pawn
 
-If you are new to **Unreal Engine**, you might want to read our [Programming Quick Start](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-cpp-quick-start?application_version=5.8) first. For this tutorial, we will assume you are familiar with creating a project, adding C++ code to it, and compiling your code.
+> [!TIP]
+>
+> If you are new to **Unreal Engine**, you might want to read our [Programming Quick Start](unreal-engine-cpp-quick-start.md) first. For this tutorial, we will assume you are familiar with creating a project, adding C++ code to it, and compiling your code.
 
 1. We will begin by creating a new, Basic Code project, with starter content, named HowTo\_PlayerInput. Then, we'll add a customized **Pawn** class, which we will call MyPawn, to the project.
 
-   A Pawn is a type of **Actor** that is designed to be controlled by human players or AI.
+   > [!NOTE]
+   >
+   > A Pawn is a type of **Actor** that is designed to be controlled by human players or AI.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6534455b-13b0-45cf-9cda-770ca78f2f75/addpawn.png)
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e813bb93-1abf-40de-bf9b-1285fc4412bf/nameyournewpawn.png)
@@ -23,7 +29,7 @@ If you are new to **Unreal Engine**, you might want to read our [Programming Qui
             AutoPossessPlayer = EAutoReceiveInput::Player0;
    		
    ```
-3. Next, we'll build a few basic **Components**. If you want to learn more about adding and managing Components in code, as well as some common types of Components you will encounter, try reading our [Components Tutorial](https://dev.epicgames.com/documentation/unreal-engine/quick-start-guide-to-components-and-collision-in-unreal-engine-cpp?application_version=5.8). In order to keep track of the Component we will create, we should add the following code to MyPawn.h, at the bottom of our class definition:
+3. Next, we'll build a few basic **Components**. If you want to learn more about adding and managing Components in code, as well as some common types of Components you will encounter, try reading our [Components Tutorial](quick-start-guide-to-components-and-collision-in-unreal-engine-cpp.md). In order to keep track of the Component we will create, we should add the following code to MyPawn.h, at the bottom of our class definition:
 
    ```
             UPROPERTY(EditAnywhere)
@@ -31,7 +37,9 @@ If you are new to **Unreal Engine**, you might want to read our [Programming Qui
    		
    ```
 
-   This variable is tagged as a **UPROPERTY** so that it will be visible to **Unreal Engine**. This is important because it prevents the variable from being reset when the game is launched, or when the project or level is closed and reloaded.
+   > [!NOTE]
+   >
+   > This variable is tagged as a **UPROPERTY** so that it will be visible to **Unreal Engine**. This is important because it prevents the variable from being reset when the game is launched, or when the project or level is closed and reloaded.
 
    And back in MyPawn.cpp, we should add the following code to AMyPawn::AMyPawn:
 
@@ -199,7 +207,9 @@ void StopGrowing();
 FVector CurrentVelocity;
 bool bGrowing;
 
-The four input functions are going to be bound to our input events. When they run, they will update the values stored in our new input variables, which MyPawn will use to determine what it should do during in the game.
+> [!NOTE]
+>
+> The four input functions are going to be bound to our input events. When they run, they will update the values stored in our new input variables, which MyPawn will use to determine what it should do during in the game.
 
 1. We'll switch over to MyPawn.cpp and program the four functions we just declared. Add the following code:
 
@@ -229,7 +239,9 @@ The four input functions are going to be bound to our input events. When they ru
 
    We use **FMath::Clamp** to constrain the values we get from our inputs to the range of -1 to +1. Although it's not an issue in this example, if there were multiple keys that could affect an axis in the same way, the values would be added together if a player pressed those inputs at the same time. For example, if both W and Up Arrow were mapped to MoveX with scales of 1.0, pressing both would result in an AxisValue of 2.0, which would let the player move at double speed if we didn't clamp it.
 
-   You may notice that the two "Move" functions take axis values as floats, while the "Grow" functions do not. This is because they will be mapped to MoveX and MoveY, which are Axis Mappings, and therefore will have a floating-point parameter. Action Mappings do not have this parameter.
+   > [!NOTE]
+   >
+   > You may notice that the two "Move" functions take axis values as floats, while the "Grow" functions do not. This is because they will be mapped to MoveX and MoveY, which are Axis Mappings, and therefore will have a floating-point parameter. Action Mappings do not have this parameter.
 2. Now that we have our input functions defined, we'll need to bind them so that they will react to the appropriate inputs. Add the following code inside of **AMyPawn::SetupPlayerInputComponent**:
 
    ```
@@ -440,5 +452,5 @@ Using what you have learned, try to do the following:
 
 As for the specifics covered in this tutorial:
 
-* For more information about **Input**, try the [%making-interactive-experiences/Input:title%](https://dev.epicgames.com/documentation/unreal-engine/input-in-unreal-engine?application_version=5.8) page.
-* For further tutorials, see the [%programming-and-scripting/programming-language-implementation/cpp-in-unreal-engine/tutorials:title%](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-cpp-programming-tutorials?application_version=5.8) page.
+* For more information about **Input**, try the [%making-interactive-experiences/Input:title%](input-in-unreal-engine.md) page.
+* For further tutorials, see the [%programming-and-scripting/programming-language-implementation/cpp-in-unreal-engine/tutorials:title%](unreal-engine-cpp-programming-tutorials.md) page.

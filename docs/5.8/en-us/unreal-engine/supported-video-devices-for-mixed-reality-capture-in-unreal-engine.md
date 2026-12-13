@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Supported video devices for use with the Mixed Reality Capture feature.
+
 We have tested a limited number of video capture devices with the Mixed Reality Capture Framework (MRC). This is not to say that other video capture devices won't work, but below is a list of the devices that we've tested here at Epic Games.
 
 **Webcams**

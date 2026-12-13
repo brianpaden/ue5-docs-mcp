@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Examples of the ways to connect nodes together in Blueprints.
+
 This page covers the various methods in which you can connect nodes together on your graphs in Blueprints.
 
 ## Pin to Pin Connection
@@ -42,7 +44,7 @@ When releasing the **Left Mouse Button**, the context menu will appear.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/51100c4d-aba8-4a76-8e97-a15bf5f85724/dragoffnode.png)
 
-* See [Placing Nodes](https://dev.epicgames.com/documentation/unreal-engine/placing-nodes-in-unreal-engine?application_version=5.8) for more information on the Context Menu.
+* See [Placing Nodes](placing-nodes-in-unreal-engine.md) for more information on the Context Menu.
 
 After selecting a node to place, the nodes will automatically become connected.
 

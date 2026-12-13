@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for Unreal Engine's BuildID system, which mitigates potential errors that may result from outdated DLL files.
+
 The **Unreal Engine (UE)** **BuildID** system mitigates potential errors that may result from outdated DLL files. This system not only prevents crashes or failed library linkage, but also hard-to-track bugs that may arise from stale binaries, by loading only DLLs that were compiled at the same time as the executable file itself. The Build ID is typically generated automatically at compile-time, producing a new, unique value every time the Engine is built. However, you can override it with a manually specified value.
 
 ## Automatically-Generated Build ID

@@ -4,7 +4,11 @@
 
 > Application Version: 5.8
 
-Official support for containers in Unreal Engine is still in Beta and is subject to a number of limitations.
+Known limitations of container support in Unreal Engine.
+
+> [!WARNING]
+>
+> Official support for containers in Unreal Engine is still in Beta and is subject to a number of limitations.
 
 ## Windows Development Images
 
@@ -14,4 +18,4 @@ For a discussion on the technical issues that affect Windows development images,
 
 ## Support for AMD GPUs in Container-Based Pixel Streaming
 
-Windows runtime images that support [Pixel Streaming](https://dev.epicgames.com/documentation/unreal-engine/pixel-streaming-in-unreal-engine?application_version=5.8) support GPU acceleration with both NVIDIA and AMD GPUs. Linux images only support NVIDIA GPUs, but support for AMD GPUs is planned for a future release.
+Windows runtime images that support [Pixel Streaming](pixel-streaming-in-unreal-engine.md) support GPU acceleration with both NVIDIA and AMD GPUs. Linux images only support NVIDIA GPUs, but support for AMD GPUs is planned for a future release.

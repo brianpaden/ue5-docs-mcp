@@ -4,9 +4,13 @@
 
 > Application Version: 5.8
 
-You can find similar information in video format in the Developer Community site by watching the [Fracture and Clustering](https://dev.epicgames.com/community/learning/tutorials/k84m/chaos-destruction-fracture-and-clustering) tutorials.
+Overview of the various methods of clustering Geometry Collections.
 
-**Fracture Mode** is a [Level Editor Mode](https://dev.epicgames.com/documentation/unreal-engine/level-editor-modes-in-unreal-engine?application_version=5.8) that contains a variety of tools, including those used by the **Chaos Destruction System** for creating, fracturing, and manipulating **Geometry Collections**, the asset type for simulating real-time fracturing in Unreal Engine.
+> [!NOTE]
+>
+> You can find similar information in video format in the Developer Community site by watching the [Fracture and Clustering](https://dev.epicgames.com/community/learning/tutorials/k84m/chaos-destruction-fracture-and-clustering) tutorials.
+
+**Fracture Mode** is a [Level Editor Mode](level-editor-modes-in-unreal-engine.md) that contains a variety of tools, including those used by the **Chaos Destruction System** for creating, fracturing, and manipulating **Geometry Collections**, the asset type for simulating real-time fracturing in Unreal Engine.
 
 When you fracture a Geometry Collection, a new **fracture level** is created. This is reflected in the Geometry Collection's **Fracture Hierarchy** window.
 
@@ -32,7 +36,9 @@ Fracture Mode has a variety of tools to adjust the bone clusters in your Geometr
 
 In this guide you will learn how to use the available clustering tools.
 
-Before learning about the clustering tools, you should know how to create Geometry Collections and fracture them. If you are not familiar with the process, refer to the [Geometry Collections User Guide](https://dev.epicgames.com/documentation/unreal-engine/geometry-collections-user-guide?application_version=5.8) and the [Fracturing User Guide](https://dev.epicgames.com/documentation/unreal-engine/fracturing-geometry-collections-user-guide?application_version=5.8).
+> [!NOTE]
+>
+> Before learning about the clustering tools, you should know how to create Geometry Collections and fracture them. If you are not familiar with the process, refer to the [Geometry Collections User Guide](geometry-collections-user-guide.md) and the [Fracturing User Guide](fracturing-geometry-collections-user-guide.md).
 
 ## The Cluster Tools
 

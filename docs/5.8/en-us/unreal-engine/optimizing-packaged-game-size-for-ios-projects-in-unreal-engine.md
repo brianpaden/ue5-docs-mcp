@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Factors that affect the size of a packaged iOS game.
+
 There are a number of things that affect the size of a packaged iOS game, from the content it references to the build configuration you choose.
 
 ## Target Configuration
@@ -12,9 +14,11 @@ One of the biggest changes comes from targeting the Shipping configuration inste
 
 ## Game Content References
 
-It is important to understand that any content referenced in your game will get cooked; some common gotchas are referring to huge otherwise unused textures as the default for a texture sample in a material function or material, or referencing unused content in an disconnected node or unused variable in your Blueprint. These count as referenced even if all of your material instances replace them with something else. You can look in the cooked asset folder and if you spot any unexpected assets, use the  [Reference Viewer](https://dev.epicgames.com/documentation/unreal-engine/reference-viewer-in-unreal-engine?application_version=5.8) to track down who refers to it.
+It is important to understand that any content referenced in your game will get cooked; some common gotchas are referring to huge otherwise unused textures as the default for a texture sample in a material function or material, or referencing unused content in an disconnected node or unused variable in your Blueprint. These count as referenced even if all of your material instances replace them with something else. You can look in the cooked asset folder and if you spot any unexpected assets, use the  [Reference Viewer](reference-viewer-in-unreal-engine.md) to track down who refers to it.
 
-If you cook via the [Launch](https://dev.epicgames.com/documentation/unreal-engine/launching-unreal-engine-projects-on-devices?application_version=5.8) button on the toolbar, only the content referenced by your chosen maps will be cooked, but if you [package your project](https://dev.epicgames.com/documentation/404), all of the content in your game will be cooked, even unreferenced content.
+> [!NOTE]
+>
+> If you cook via the [Launch](launching-unreal-engine-projects-on-devices.md) button on the toolbar, only the content referenced by your chosen maps will be cooked, but if you [package your project](https://dev.epicgames.com/documentation/404), all of the content in your game will be cooked, even unreferenced content.
 
 ## Disabling Slate
 
@@ -24,6 +28,8 @@ Content-only projects have a larger executable since they cannot make any assump
 
 The **Obj List** command can be used to better understand which types of assets are consuming the most memory in your project.  When the Obj List command is entered into the UE4 console it will return list like in the following image.
 
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/30301092-22fd-4008-84d3-f5e46d52adf4/packagedgamesize_objlist.png)
+
 Click for full image.
 
 You can then use this list to figure out which items are using the most memory and make optimizations accordlying.
@@ -32,4 +38,4 @@ You can then use this list to figure out which items are using the most memory a
 
 The Low-Level Memory Tracker, or **LLM**, is a tool that tracks memory usage in Unreal Engine projects. LLM uses a scoped-tag system to keep an account of all memory allocated by the Unreal Engine and the operating system (OS). You can use LLM to help figure out where your memory is going. To read more about using LLM check out the following document that goes over using the LLM in your UE4 project.
 
-* [Low-Level Memory Tracker](https://dev.epicgames.com/documentation/unreal-engine/using-the-low-level-memory-tracker-in-unreal-engine?application_version=5.8)
+* [Low-Level Memory Tracker](using-the-low-level-memory-tracker-in-unreal-engine.md)

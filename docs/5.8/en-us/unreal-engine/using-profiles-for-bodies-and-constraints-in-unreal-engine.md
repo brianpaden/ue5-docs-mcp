@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-The [Physics Asset Editor](https://dev.epicgames.com/documentation/unreal-engine/physics-asset-editor-interface-in-unreal-engine?application_version=5.8) enables you to create your own [Profiles](https://dev.epicgames.com/documentation/unreal-engine/physics-asset-editor-in-unreal-engine---tools-and-profiles?application_version=5.8) that can be used to assign Physical Animation settings to [Bodies](https://dev.epicgames.com/documentation/unreal-engine/physics-bodies-in-unreal-engine?application_version=5.8) and Constraint settings to [Constraints](https://dev.epicgames.com/documentation/unreal-engine/physics-constraint-reference-in-unreal-engine?application_version=5.8).
+How to use profiles for bodies and constraints in the Physics Asset Editor.
+
+The [Physics Asset Editor](physics-asset-editor-interface-in-unreal-engine.md) enables you to create your own [Profiles](physics-asset-editor-in-unreal-engine-tools-and-profiles.md) that can be used to assign Physical Animation settings to [Bodies](physics-bodies-in-unreal-engine.md) and Constraint settings to [Constraints](physics-constraint-reference-in-unreal-engine.md).
 
 ![Profiles properties](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ad1cd6b7-76c0-4647-a4a5-c1f2cd9e9654/profiles.png)
 
@@ -20,9 +22,9 @@ To create and assign a profile, follow these steps:
 2. In the **Profiles** tab, click the **New** button next to the type of profile you want to create; **Physical Animation** or **Constraint**. Then under the **Current Profile** in the text box, give your profile a name to reference later.
 
    ![Create new profile](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2ceec65f-aba1-41f5-9ca9-9d599a704c58/create-assign-02.png)
-
-
-   When profiles are created, they are initialized "empty" meaning they use default settings.
+   > [!NOTE]
+   >
+   > When profiles are created, they are initialized "empty" meaning they use default settings.
 3. Use the **Graph** or **Skeleton Tree** to select the bodies or constraints you want to assign to a profile.
 
    ![Bodies selected in the Graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d78821f1-1780-4544-a2d0-111520722b30/create-assign-03.png)
@@ -42,9 +44,11 @@ To create and assign a profile, follow these steps:
 
    A Physical Animation profile is assigned to this selected Body.
 
-   For a Physical Animation profile, a solid place to start for these values is 1000, 100, 1000, 100, 0, 0
-
-   ![Recommended default Physical Animation values](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/953a2e35-46cf-4137-ab54-96a27e5abba2/physical-animation-start-values.png)
+   > [!TIP]
+   >
+   > For a Physical Animation profile, a solid place to start for these values is 1000, 100, 1000, 100, 0, 0
+   >
+   > ![Recommended default Physical Animation values](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/953a2e35-46cf-4137-ab54-96a27e5abba2/physical-animation-start-values.png)
 
 ## Unassigning a Profile
 
@@ -82,3 +86,5 @@ To **Delete** a profile, follow these steps:
    ![Delete profile](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0325b7c8-aecc-4762-b50a-96ab4a256f2f/delete-profile-02.png)
 
 ## Additional Resources
+
+[Video: 0\_a7gupzj5](https://dev.epicgames.com/community/api/cms/videos/0_a7gupzj5/embed.html)

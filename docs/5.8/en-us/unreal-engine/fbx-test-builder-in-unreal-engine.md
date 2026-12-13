@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-As a part of the [Automation System](https://dev.epicgames.com/documentation/unreal-engine/automation-test-framework-in-unreal-engine?application_version=5.8), the **FBX Test Builder** is a plugin that enables you to create your own tests for individual FBX files. The FBX Test Builder creates a **Test Plan** for a single FBX file that can be used to import or reimport and check against an array of expected results. The Test Plans that are created are stored in a JSON file which shares the same name as the FBX file that is being tested except without its extension.
+The FBX Automation Test Builder enables you to create tests for FBX files to be used with the Session Frontend for Automation Testing.
+
+As a part of the [Automation System](automation-test-framework-in-unreal-engine.md), the **FBX Test Builder** is a plugin that enables you to create your own tests for individual FBX files. The FBX Test Builder creates a **Test Plan** for a single FBX file that can be used to import or reimport and check against an array of expected results. The Test Plans that are created are stored in a JSON file which shares the same name as the FBX file that is being tested except without its extension.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b0b17063-283e-441f-9f59-fd9831a82b70/fbxtestbuilder.png)
 
@@ -14,13 +16,19 @@ The FBX Test Builder enables you to create your Test Plans that allow you to per
 
 Before you can start building your FBX automation tests, you will first need to enable the **FBXAutomationTestBuilder** plugin by going to **Edit** > **Plugins** > **Testing**.
 
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5cea00ac-89b9-4f72-adac-3af0d6ca6adc/enablefbxtestbuilderplugin.png)
+
 Click for full size.
 
 After enabling the plugin, you will need to restart **Unreal Engine** before you can access it.
 
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ec6176c5-1a4e-4576-a961-c2293c8d3e4d/restart.png)
+
 Click for full size.
 
 The FBX Test Builder can be accessed by using the file menu to select **Window** > **Automation Tools** > **FBX Test Builder**.
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b887f803-dc7f-45e0-8701-4065bad7b9ae/openfbxtestbuilder.png)
 
 Click for full size.
 
@@ -52,7 +60,7 @@ For each Test Plan, a list of **Expected Results** will be evaluated to determin
 
 | Settings | Description |
 | --- | --- |
-| **Expected Presets Type** | The predefined data that should be checked. [See below for details.](https://dev.epicgames.com/documentation/unreal-engine/fbx-test-builder-in-unreal-engine?application_version=5.8#expectedpresetstype) |
+| **Expected Presets Type** | The predefined data that should be checked. [See below for details.](fbx-test-builder-in-unreal-engine.md#expectedpresetstype) |
 | **Expected Presets Data Integer** | Enter the expected integer value that should be checked for the specified FBX file. |
 | **Expected Presets Data Float** | Enter the expected float value that should be checked for the specified FBX file. |
 | **Expected Presets Data Double** | Enter the expected double value that should be checked for the specified FBX file. |
@@ -104,7 +112,7 @@ For setting up the Expected Result, an example FBX with a box mesh that contains
 4. For array element 0, enter the number of Materials that should be imported with the FBX. In the case of this example, six Materials are expected.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b4115f4c-e9f1-4c3d-bcfb-9216239e005d/er_integervalue.png)
-5. Make sure to setup the necessary [Import Options](https://dev.epicgames.com/documentation/unreal-engine/fbx-test-builder-in-unreal-engine?application_version=5.8#importoptions) so that everything that is required by the Expected Preset Type you selected is imported correctly. For example, the Box FBX will need to
+5. Make sure to setup the necessary [Import Options](fbx-test-builder-in-unreal-engine.md#importoptions) so that everything that is required by the Expected Preset Type you selected is imported correctly. For example, the Box FBX will need to
    import the materials and textures from the FBX so the options for **Import Materials** and **Import Textures** should be enabled.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bd826289-f94a-46ff-a71a-d1720a295cd1/er_importmaterials.png)
@@ -112,17 +120,23 @@ For setting up the Expected Result, an example FBX with a box mesh that contains
 
    |  |  |
    | --- | --- |
-   |  | Click image for full view. |
+   |  | Image Click image for full view. |
    | FBX Test Editor | Session Frontend Automation Tab |
 7. After running the test, the operation system will test if the **Mesh Materials Number** (6) of the specified LOD(0) match with the imported Asset.
+
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/31dc46e5-cfac-42c1-83ad-503de8b1c584/er_successful.png)
 
    Click image for full view.
 
    If the test should fail, select the failed test in the Automation tab to see the reason why under the **Automation Test Results** panel.
 
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0ae9b645-556a-42c0-8e09-e715dd0aaa1c/er_failure.png)
+
    Click image for full view.
 
-   The Message Log will also pop up to indicate whether the test was successful or failed and why it failed regardless of having the Session Frontend window open.
+   > [!NOTE]
+   >
+   > The Message Log will also pop up to indicate whether the test was successful or failed and why it failed regardless of having the Session Frontend window open.
 
 ### Import Options
 
@@ -130,9 +144,9 @@ After having set up the Expected Results Test Plan, you must also make sure that
 Materials, you would want to make sure that **Import Materials** is enabled. These options are the same ones that are available when importing your own assets into the Editor via the Content Browser.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a0cc8e39-5bb4-4b63-a7c2-a5b1786b91b7/importoptions.png)
-
-
-For more information, see the [FBX Import Options](https://dev.epicgames.com/documentation/unreal-engine/fbx-import-options-reference-in-unreal-engine?application_version=5.8) page.
+> [!NOTE]
+>
+> For more information, see the [FBX Import Options](fbx-import-options-reference-in-unreal-engine.md) page.
 
 ## Test Plan Creation Workflow
 
@@ -163,12 +177,12 @@ Follow the steps below to create your Test Plans for FBX testing:
    **Expected Results:**
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6d8bdef6-2e22-40bb-bbed-bb47f1acc422/testplan_expectedresult.png)
-   * Set an [Expected Presets Type](https://dev.epicgames.com/documentation/unreal-engine/fbx-test-builder-in-unreal-engine?application_version=5.8#expectedresults) and fill in the necessary data types that are required to complete the test.
+   * Set an [Expected Presets Type](fbx-test-builder-in-unreal-engine.md#expectedresults) and fill in the necessary data types that are required to complete the test.
 
    **Import Options:**
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d4cfc2b2-723c-4d4a-ad3a-04110db63fb1/testplan_importoptions.png)
-   * Set the necessary [Import Options](https://dev.epicgames.com/documentation/unreal-engine/fbx-test-builder-in-unreal-engine?application_version=5.8#importoptions) required to successfully import this particular FBX for testing.
+   * Set the necessary [Import Options](fbx-test-builder-in-unreal-engine.md#importoptions) required to successfully import this particular FBX for testing.
 5. Click **Save JSON** button for your test plan to be saved and added to the available tests that will be run for this FBX file during automation testing.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6b62e75c-de33-4303-b574-97d04d65443e/testplan_savejson.png)

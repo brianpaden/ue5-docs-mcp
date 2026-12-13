@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Getting your project ready for Release to the Google Play store.
+
 In the following document, we will cover what you need to do in order to get your UE mobile project ready to be released on the Google Play store.
 
 Please keep in mind that this document will only focus on items that are relevant to getting UE based projects on the Google Play store.
@@ -16,7 +18,7 @@ A keystore is a unique key that will ensure that your project will be linked to 
 In the following section we will go over how you generate this key as well as where it needs to be placed to ensure that your project will use it when being packaged.
 
 1. Open a Command Line prompt window and navigate to the directory where Android Studio installed the `keytool.exe` file. This will be the `\jre\bin` folder if you are using default installation directories. ![Image](https://dev.epicgames.com/community/api/documentation/image/081c5ef5-f654-4d5e-8dac-8cb6caf9fc37) ![Image](https://dev.epicgames.com/community/api/documentation/image/39fbd168-19df-4154-af87-106234909662)
-2. With the Command Line prompt window now open, input the following Command Line argument and then press the Enter key. ![Image](https://dev.epicgames.com/community/api/documentation/image/4f148bc5-57b7-4b49-aa81-4a0a5642d5ef) ![Image](https://dev.epicgames.com/community/api/documentation/image/d516ed58-c546-4b8b-a325-5695037f312e)
+2. With the Command Line prompt window now open, input the following Command Line argument and then press the Enter key. ```cpp keytool -genkey -v -keystore ExampleKey.keystore -alias MyKey -keyalg RSA -keysize 2048 -validity 10000 ``` ![Image](https://dev.epicgames.com/community/api/documentation/image/4f148bc5-57b7-4b49-aa81-4a0a5642d5ef) ![Image](https://dev.epicgames.com/community/api/documentation/image/d516ed58-c546-4b8b-a325-5695037f312e) > [!NOTE] > Instead of typing this in by hand you can also copy the above text and then click with the right mouse button to paste what you copied into the Command Line argument window.
 3. Now enter a password for your Key Store. Make sure that this is something you will remember as you will have to enter it one more time after this. For this example, we will be using **123password** for our Keystore password. ![Image](https://dev.epicgames.com/community/api/documentation/image/860bf38d-9978-407d-bc53-b4524ae6c9cf) ![Image](https://dev.epicgames.com/community/api/documentation/image/f031c8ec-715a-403a-beae-324c137f22e5)
 4. Next you will need to enter a First and Last name into the Command Line window. For this example, input the name **TestGuy** and then press the Enter key. ![Image](https://dev.epicgames.com/community/api/documentation/image/ad7c12d4-f30c-4e22-a39c-97c647830f05) ![Image](https://dev.epicgames.com/community/api/documentation/image/72e0ef17-880d-46e1-89e5-1cf7fdea8f9c)
 5. Now enter the name of your Organizational Unit. For this example, input the name **MyCompany** and then press the Enter key to continue. ![Image](https://dev.epicgames.com/community/api/documentation/image/d4927fe5-8896-499c-8909-3ac6fb47e9a5) ![Image](https://dev.epicgames.com/community/api/documentation/image/255d66fc-630c-4117-b16c-db97a38f239c)
@@ -30,157 +32,37 @@ In the following section we will go over how you generate this key as well as wh
 
 Once the key has been created it will be placed in the `\jre\bin` folder containing `keytool.exe`.
 
-```json
-{
-  "type": "switch",
-  "switch_type": "operating_system",
-  "switchable_blocks": {
-    "windows": [
-      {
-        "type": "image",
-        "image_id": 26945209,
-        "caption": "",
-        "alt_text": "",
-        "image": {
-          "id": 26945209,
-          "file_name": "Keystore_Location.png",
-          "file_size": 114833,
-          "content_type": "image/png",
-          "created_at": "2026-06-12T19:15:47.324+00:00",
-          "height": 680,
-          "width": 874,
-          "storage_key": "9b81f90a-959a-4399-abf8-f7309e1f2ef9",
-          "context": "documentation"
-        },
-        "storage_key": "9b81f90a-959a-4399-abf8-f7309e1f2ef9",
-        "context": "documentation",
-        "width": null,
-        "settings": {
-          "is_hidden": false
-        }
-      }
-    ],
-    "macos": [
-      {
-        "type": "image",
-        "image_id": 26945210,
-        "caption": "",
-        "alt_text": "",
-        "image": {
-          "id": 26945210,
-          "file_name": "Keystore_Location_Mac.png",
-          "file_size": 250306,
-          "content_type": "image/png",
-          "created_at": "2026-06-12T19:15:47.572+00:00",
-          "height": 680,
-          "width": 874,
-          "storage_key": "f5a4c13e-480c-48f2-8b52-29bb644a074d",
-          "context": "documentation"
-        },
-        "storage_key": "f5a4c13e-480c-48f2-8b52-29bb644a074d",
-        "context": "documentation",
-        "width": null,
-        "settings": {
-          "is_hidden": false
-        }
-      }
-    ]
-  },
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+### Windows
+
+![Image](https://dev.epicgames.com/community/api/documentation/image/9b81f90a-959a-4399-abf8-f7309e1f2ef9)
+
+### Macos
+
+![Image](https://dev.epicgames.com/community/api/documentation/image/f5a4c13e-480c-48f2-8b52-29bb644a074d)
 
 ## Placing the Key
 
 Once you have the key generated, it will need to be placed in the following location inside of your UE project.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "(Your Game Folder)\\Build\\Android",
-  "lines_of_code": 1,
-  "id": 185512,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODU1MTIsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNzozMiswMDowMCJ9--ff6e1d7f139f9bf3a4ece4ff3457f2393c17612fde5c242229626573c8d3b5e0",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+(Your Game Folder)\Build\Android
 ```
 
-```json
-{
-  "type": "switch",
-  "switch_type": "operating_system",
-  "switchable_blocks": {
-    "windows": [
-      {
-        "type": "image",
-        "image_id": 26945211,
-        "caption": "",
-        "alt_text": "",
-        "image": {
-          "id": 26945211,
-          "file_name": "Keystore_Build_Location.png",
-          "file_size": 47784,
-          "content_type": "image/png",
-          "created_at": "2026-06-12T19:15:47.836+00:00",
-          "height": 372,
-          "width": 874,
-          "storage_key": "f100e5ea-971c-41a3-ac89-f91371706d42",
-          "context": "documentation"
-        },
-        "storage_key": "f100e5ea-971c-41a3-ac89-f91371706d42",
-        "context": "documentation",
-        "width": null,
-        "settings": {
-          "is_hidden": false
-        }
-      }
-    ],
-    "macos": [
-      {
-        "type": "image",
-        "image_id": 26945212,
-        "caption": "",
-        "alt_text": "",
-        "image": {
-          "id": 26945212,
-          "file_name": "Keystore_Build_Location_Mac.png",
-          "file_size": 138862,
-          "content_type": "image/png",
-          "created_at": "2026-06-12T19:15:47.944+00:00",
-          "height": 372,
-          "width": 874,
-          "storage_key": "095f818d-44f4-4f7e-9909-72d78d62c625",
-          "context": "documentation"
-        },
-        "storage_key": "095f818d-44f4-4f7e-9909-72d78d62c625",
-        "context": "documentation",
-        "width": null,
-        "settings": {
-          "is_hidden": false
-        }
-      }
-    ]
-  },
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+### Windows
+
+![Image](https://dev.epicgames.com/community/api/documentation/image/f100e5ea-971c-41a3-ac89-f91371706d42)
+
+### Macos
+
+![Image](https://dev.epicgames.com/community/api/documentation/image/095f818d-44f4-4f7e-9909-72d78d62c625)
 
 ## Applying the Key
 
 After the key has been placed in your **(Your Game Folder)\Build\Android** folder, you will need to apply it to your UE project by doing the following.
 
 1. Inside of UE, go to **Edit > Project Settings > Platforms > Android**. ![Navigate to the Distribution Signing section](https://dev.epicgames.com/community/api/documentation/image/e4e4bdef-aa91-41c5-bb6f-784704da3f39)
-2. Under the **APK Packing** section, make sure to set the **Store Version** to the number one if this is the first time you are uploading the project to the store. ![Set the Store Version of the application](https://dev.epicgames.com/community/api/documentation/image/dc8cfa73-389c-4712-943c-04e454206ec8)
-3. Next under **Distribution Signing**, make sure the following fields are filled in with the Keystore information that was used above to generate the Keystore. ![Setup of the Distribution Signing section](https://dev.epicgames.com/community/api/documentation/image/26ce89c2-7825-465e-a0d6-5dd5024a44af)
+2. Under the **APK Packing** section, make sure to set the **Store Version** to the number one if this is the first time you are uploading the project to the store. ![Set the Store Version of the application](https://dev.epicgames.com/community/api/documentation/image/dc8cfa73-389c-4712-943c-04e454206ec8) > [!NOTE] > Each time you re-cook your project to re upload to the store, you will need to increase the Store Version number. If you do not do this, your new APK file will fail to be uploaded over the old one.
+3. Next under **Distribution Signing**, make sure the following fields are filled in with the Keystore information that was used above to generate the Keystore. ![Setup of the Distribution Signing section](https://dev.epicgames.com/community/api/documentation/image/26ce89c2-7825-465e-a0d6-5dd5024a44af) | Property Name | Description | Name used in example | | --- | --- | --- | | **Key Store** | This is the name given to the .Keystore file. | ExampleKey.keystore | | **Key Alias** | This is the name of the .Keystore file. - ExampleKey.keystore | MyKey | | **Key Store Password** | The password that was used to secure the key | 123password |
 4. Once all of this has been filled, go to the **Packaging** section of your project and under the **Project** section make sure that both **Full Rebuild** and **For Distribution** are enabled. ![Setup of the Project Packaging](https://dev.epicgames.com/community/api/documentation/image/cd5e0ef1-d681-4a63-a7d6-1af8a51b4c29)
 
 ## Deploying to the Google Play Store

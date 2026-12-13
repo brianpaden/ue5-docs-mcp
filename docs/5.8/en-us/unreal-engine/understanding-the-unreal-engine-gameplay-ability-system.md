@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A breakdown of the Gameplay Ability System and how each of its component classes contribute to abilities.
+
 The **Gameplay Ability System** is a framework for building abilities and interactions that Actors can own and trigger. This system is designed mainly for RPGs, action-adventure games, MOBAs, and other types of games where characters have abilities that need to coordinate mechanics, visual effects, animations, sounds, and data-driven elements, although it can be adapted to a wide variety of projects. The Gameplay Ability System also supports replication for multiplayer games, and can save developers a lot of time scaling up their designs to support multiplayer.
 
 With this system, you can create abilities as simple as a single attack, or as complex as a spell that triggers many status effects depending on data from the user and the targets. This page provides an overview of the Ability System and how its components work together.
@@ -16,7 +18,9 @@ A **Gameplay Ability** is an in-game action that an Actor can own and trigger re
 
 Abilities and their effects must maintain a concept of ownership. When an effect runs a calculation, it needs to know who its owner is so that it can use their attributes, and when an ability does something that would score a point for a player, it needs to know what player owned it so that it can give credit correctly.
 
-The "Owner" for a Gameplay Ability is not the same as Ownership in network replication terms.
+> [!NOTE]
+>
+> The "Owner" for a Gameplay Ability is not the same as Ownership in network replication terms.
 
 ### Tracking an Ability's State
 
@@ -26,7 +30,9 @@ An ability must be able to track a cycle of states:
 * When the ability's execution is currently in-progress.
 * When the ability is fully completed and no longer active.
 
-The [Lyra sample project](https://dev.epicgames.com/documentation/unreal-engine/lyra-sample-game-in-unreal-engine?application_version=5.8) also tracks when an ability is granted.
+> [!NOTE]
+>
+> The [Lyra sample project](lyra-sample-game-in-unreal-engine.md) also tracks when an ability is granted.
 
 As an example, an Actor in the middle of using an ability typically wouldn't be able to activate the same ability again until it is done. However, abilities could have special rules that make it possible to **cancel** an ability, ending its execution early, and then start another one.
 
@@ -90,7 +96,9 @@ You can **Activate** Gameplay Abilities through four main methods:
 * Using Gameplay Events. This fires all abilities with a matching Ability Trigger. If you need to abstract your input and decision mechanisms, this method is preferable, as it provides the greatest degree of flexibility.
 * Using Gameplay Effects with matching tags. This fires all abilities with a matching Ability Trigger. This is the preferred method for triggering abilities off of Gameplay Effects. A typical use case would be a Sleep debuff, which triggers an ability that plays a disabled animation and inhibits other game actions.
 
-  Gameplay Abilities can represent a wide array of in-game actions, and are not limited to powers or spells that players explicitly use. Hit reactions, or the above example of a Sleep animation, are good examples.
+  > [!TIP]
+  >
+  > Gameplay Abilities can represent a wide array of in-game actions, and are not limited to powers or spells that players explicitly use. Hit reactions, or the above example of a Sleep animation, are good examples.
 * Using **Input Codes**. These are added to the Ability System Component, and when called they will trigger all Abilities that match. This functions similarly to Gameplay Events.
 
 When you **Activate** a Gameplay Ability, the system recognizes that ability as being in-progress. It then fires off any code attached to the Activate event, moving through each function and Gameplay Task until you call the **EndAbility** function to signal the ability is finished executing. You can attach further code to the **OnRemove** event if you need to do any extra cleanup. You can also **Cancel** an ability to stop it mid-execution. Most functions in GameplayAbility have a counterpart in the AbilitySystemComponent, so you can choose different functionality per-GameplayAbility, or per-AbilitySystemComponent class.
@@ -119,7 +127,9 @@ For an Actor to use Gameplay Attributes, you must add an Attribute Set to its Ab
 
 The Gameplay Ability System uses Gameplay Effects to apply changes to Actors targeted by Gameplay Abilities. These can be one-shot effects, such as applying damage, or persistent effects, such as ongoing poison damage, buffs, and debuffs. In the case of persistent effects, the Gameplay Effect attaches itself to the target Actor until it is removed, and they can be pre-set to have a limited lifetime before they expire and clean themselves up, undoing any changes to the target Actor's Gameplay Attributes.
 
-Instant Gameplay Effects modify the Base value of Attributes. Any Gameplay Effect that has a Duration will affect the Current value of Attributes and thus be undone when the Gameplay Effect ends.
+> [!TIP]
+>
+> Instant Gameplay Effects modify the Base value of Attributes. Any Gameplay Effect that has a Duration will affect the Current value of Attributes and thus be undone when the Gameplay Effect ends.
 
 Gameplay Effects use Gameplay Effect Calculations to handle calculations based on Gameplay Attributes. While you can create simple calculations directly in the Blueprint editor, you can also program custom Effect Calculations that have more complex logic and affect multiple attributes at a time. These are able to process information from both the owning Actor of the Gameplay Ability and the target Actor, so you can concentrate common calculations into one reusable piece of code.
 
@@ -129,7 +139,9 @@ Gameplay Cues are Actors and UObjects responsible for running visual and sound e
 
 For example, if you add the tag Ability.Magic.Fire.Weak to a Gameplay Cue, any Gameplay Effect that has Ability.Magic.Fire.Weak will automatically spawn that Gameplay Cue and run it. This makes it quick and easy to create a universal library of visual effects without manually triggering them from code.
 
-Alternatively, you can trigger Cues without a Gameplay Effect association. For an example of this implementation, you can look at the Lyra sample game's weapon firing feedback.
+> [!TIP]
+>
+> Alternatively, you can trigger Cues without a Gameplay Effect association. For an example of this implementation, you can look at the Lyra sample game's weapon firing feedback.
 
 Gameplay Cues do not use reliable replication, so there is a chance that some clients do not receive the Cue or display its feedback. This can cause desyncs if you tie in gameplay code to these. Therefore, Gameplay Cues should be used for cosmetic feedback only. For gameplay-relevant feedback that needs to be replicated to all clients, you should rely on Ability Tasks to handle replication instead. The **Play Montage** Ability Task is a good example of this.
 
@@ -153,4 +165,4 @@ Gameplay Abilities can handle interactions with bots, NPCs, and other server-own
 
 ## Further Reading
 
-For a working model of the Gameplay Ability System in action, examine the [Lyra sample game project](https://dev.epicgames.com/documentation/unreal-engine/abilities-in-lyra-in-unreal-engine?application_version=5.8), which implements several abilities and weapons.
+For a working model of the Gameplay Ability System in action, examine the [Lyra sample game project](abilities-in-lyra-in-unreal-engine.md), which implements several abilities and weapons.

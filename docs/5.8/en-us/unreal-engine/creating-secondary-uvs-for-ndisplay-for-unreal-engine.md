@@ -4,7 +4,11 @@
 
 > Application Version: 5.8
 
-This guide is meant for UV1 of the projection meshes. [The UV channel 0 is used for warp mapping with a mesh projection policy in nDisplay.](https://dev.epicgames.com/documentation/unreal-engine/projection-policies-in-ndisplay-in-unreal-engine?application_version=5.8)
+Guide for creating a second UV channel for the nDisplay projection meshes so that the In-Camera VFX editor can take full advantage of all of its features.
+
+> [!NOTE]
+>
+> This guide is meant for UV1 of the projection meshes. [The UV channel 0 is used for warp mapping with a mesh projection policy in nDisplay.](projection-policies-in-ndisplay-in-unreal-engine.md)
 
 Because of how **nDisplay** applies ‘2D style’ effects to the projection meshes, we utilize the second UV channel and expect all UV shells across meshes to have been given the same texel density, and for each UV shell to have no overlap.
 

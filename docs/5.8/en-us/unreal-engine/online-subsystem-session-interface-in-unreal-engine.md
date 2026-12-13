@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+System for setting up advertisement of matches and handling matchmaking of players
+
 Matchmaking is the process of matching players with sessions.
 A session is basically an instance of the game running on the server with a given set of properties which is either advertised so that it can be found and joined by players wanting to play the game or private so only players who are invited or notified of it in some way can join.
 
@@ -93,7 +95,7 @@ The Online Subsystem provides the basic building blocks necessary to match playe
 It does not provide any specific type of matchmaking built-in with the base implementation.
 However, implementations on platforms that provide matchmaking services do expose access to those services.
 This is essentially the process of finding a session for the player to join.
-Once that session is found, the player can [join the session](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-session-interface-in-unreal-engine?application_version=5.8#joinsession).
+Once that session is found, the player can [join the session](online-subsystem-session-interface-in-unreal-engine.md#joinsession).
 
 ### Searching Sessions
 

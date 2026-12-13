@@ -4,28 +4,30 @@
 
 > Application Version: 5.8
 
+Landing page exposing users to generating platform-specific content for assets using in games.
+
 ## Getting Started
 
-- [Related Document](en-us/unreal-engine/packaging-your-project.md)
+- [Packaging Unreal Engine Projects](packaging-your-project.md) — Packaging Unreal game projects for distribution.
 
-- [Related Document](en-us/unreal-engine/launching-unreal-engine-projects-on-devices.md)
+- [Launching to Devices](launching-unreal-engine-projects-on-devices.md) — One-click deploying your project to devices like iOS and Android for testing
 
-- [Related Document](en-us/unreal-engine/updating-unreal-engine-projects-with-patches-after-release.md)
+- [Patching Overview](updating-unreal-engine-projects-with-patches-after-release.md) — Creating updated content packages for updating your project after release.
 
 ## How-To
 
-- [Related Document](en-us/unreal-engine/preparing-unreal-engine-projects-for-release.md)
+- [Releasing Your Project](preparing-unreal-engine-projects-for-release.md) — Creating a release versioned project with cooked content for distribution.
 
-- [Related Document](en-us/unreal-engine/how-to-create-a-patch-in-unreal-engine.md)
+- [How To Create a Patch (Platform-Agnostic)](how-to-create-a-patch-in-unreal-engine.md) — This page describes how to create a patch for an existing project.
 
 ## Reference
 
-- [Related Document](en-us/unreal-engine/cooking-content-in-unreal-engine.md)
+- [Content Cooking](cooking-content-in-unreal-engine.md) — Generating platform-specific content for assets used in the game.
 
-- [Related Document](en-us/unreal-engine/cplusplus-cooking-development-reference.md)
+- [C++ Cooking Development Reference](cplusplus-cooking-development-reference.md) — C++ reference for declaring references, controlling cooked output, chunking, and incremental cook dependencies.
 
-- [Related Document](en-us/unreal-engine/using-the-project-launcher-in-unreal-engine.md)
+- [Project Launcher](using-the-project-launcher-in-unreal-engine.md) — A reference for the Project Launcher used to deploy projects.
 
-- [Related Document](en-us/unreal-engine/using-the-unreal-frontend-tool.md)
+- [Unreal Frontend](using-the-unreal-frontend-tool.md) — Tool for managing applications and deploying to consoles.
 
-- [Related Document](en-us/unreal-engine/setting-up-device-profiles-in-unreal-engine.md)
+- [Setting Device Profiles](setting-up-device-profiles-in-unreal-engine.md) — Set device profiles for platform-specific configurations

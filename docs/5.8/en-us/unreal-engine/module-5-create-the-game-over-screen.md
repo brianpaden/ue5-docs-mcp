@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Create the Game Over screen that displays when all the coins are collected using Widgets and custom artwork.
+
 Create the Game Over screen that displays when all the coins are collected using Blueprint Widgets and custom artwork.
 
 [Video: V_HYkFVK](https://dev.epicgames.com/community/api/cms/videos/V_HYkFVK/embed.html)
@@ -16,24 +18,9 @@ _The end game screen_
 
 ### Project Files
 
-```json
-{
-  "type": "attachment",
-  "attachment_id": 44949,
-  "caption": "Platformer UI Project Files",
-  "attachment": {
-    "id": 44949,
-    "file_name": "platformer-project-files.zip",
-    "file_size": 5061624,
-    "content_type": "application/zip",
-    "created_at": "2026-04-17T17:26:40.745+00:00",
-    "original_url": "https://d1iv7db44yhgxn.cloudfront.net/documentation/attachments/45baec99-742c-4da1-8a6c-a93995e684ea/platformer-project-files.zip"
-  },
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+[Download: platformer-project-files.zip (4.8 MB)](https://d1iv7db44yhgxn.cloudfront.net/documentation/attachments/45baec99-742c-4da1-8a6c-a93995e684ea/platformer-project-files.zip)
+
+_Platformer UI Project Files_
 
 ### Creating Game Over Visuals
 

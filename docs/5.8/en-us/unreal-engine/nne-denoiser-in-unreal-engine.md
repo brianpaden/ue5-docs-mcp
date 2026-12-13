@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+The default denoiser for path tracing using different versions of Intel's Open Image Denoiser or that can be used with custom models.
+
 The **NNE Denoiser** is a path tracer denoiser that allows importing and running custom neural denoiser networks through the NNE runtimes. Models are imported as regular **UNNEModelData** assets and the denoising inference can be run on CPU, GPU or RDG depending on the capabilities of the selected runtime.
 
 The plugin ships with different versions of Intel’s Open Image Denoiser (fast, balanced and high quality, each with and without alpha) that can be used instead of a custom model.
@@ -36,7 +38,9 @@ This will copy the noisy results to CPU, run inference there, and upload results
 
 This will copy the noisy results to CPU, pass it to the runtime, which will copy it to GPU for inference and back, so it will finally be copied to GPU again.
 
-Due to the 4 device copies, it is not recommended to use this setting, unless there is no other runtime available to run the model, or running the model on CPU is slower.
+> [!WARNING]
+>
+> Due to the 4 device copies, it is not recommended to use this setting, unless there is no other runtime available to run the model, or running the model on CPU is slower.
 
 #### RDG
 

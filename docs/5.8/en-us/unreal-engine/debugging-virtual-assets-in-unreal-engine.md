@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Logging and debug output for Virtual Assets
+
 This page contains information about how to view information and debug output about **Virtual Assets** in your projects.
 
 ## Validate Your Package Virtualized
@@ -48,7 +50,7 @@ Each row in the Virtual Assets tab represents a different backend that should be
 
 ## Debug Command Reference
 
-This section provides the debug commands for debugging the **Virtual Asset** system in **Unreal Engine**. It provides commands for both the command line and the Console window in Unreal Editor where applicable. Most commands used in the command line can also be used in your config files. You can also use the command line versions of these commands in your [Virtualization Graphs](https://dev.epicgames.com/documentation/unreal-engine/backend-graphs-for-virtual-assets-in-unreal-engine?application_version=5.8).
+This section provides the debug commands for debugging the **Virtual Asset** system in **Unreal Engine**. It provides commands for both the command line and the Console window in Unreal Editor where applicable. Most commands used in the command line can also be used in your config files. You can also use the command line versions of these commands in your [Virtualization Graphs](backend-graphs-for-virtual-assets-in-unreal-engine.md).
 
 ### Disable The Virtual Asset System
 
@@ -96,7 +98,9 @@ Simulate a bad connection by setting a percent chance that payload pulls will au
 
 Automatically miss the next `X` payload pulls, where `X` is the number you specify with this command.
 
-There is no command line version for `VA.MissCount`.
+> [!NOTE]
+>
+> There is no command line version for `VA.MissCount`.
 
 ### Validate Payload Pushes
 

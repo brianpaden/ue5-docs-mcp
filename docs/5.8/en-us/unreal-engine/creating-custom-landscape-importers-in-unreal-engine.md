@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Guide to creating new Landscape import formats via plugin.
+
 Creating your own heightmap and weightmap formats for importing landscape data is accomplished by writing a plugin. The plugin will add your new format to the engine, as well as importing the data from your files.
 
 ### Writing A Custom Importer

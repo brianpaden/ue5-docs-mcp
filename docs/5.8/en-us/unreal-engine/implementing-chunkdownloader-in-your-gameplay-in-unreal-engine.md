@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to integrate ChunkDownloader into your project, using Visual Studio and Blueprints, and how to test out the system on your local machine.
+
 **ChunkDownloader** is a patching solution for **Unreal Engine (UE)**. It downloads assets from a remote service and mounts them in memory for use in your games, enabling you to provide updates and assets easily. This guide shows you how to implement ChunkDownloader in your own projects. By the end of this guide you will be able to:
 
 * Initialize and shutdown of the ChunkDownloader, using Visual Studio.
@@ -17,9 +19,9 @@
 
 Before proceeding any further, you should review the following guides and follow each of their steps:
 
-* [Setting Up the ChunkDownloader Plugin](https://dev.epicgames.com/documentation/unreal-engine/setting-up-the-chunkdownloader-plugin-in-unreal-engine?application_version=5.8)
-* [Preparing Assets for Chunking](https://dev.epicgames.com/documentation/unreal-engine/preparing-assets-for-chunking-in-unreal-engine?application_version=5.8)
-* [Hosting a Manifest and Assets for ChunkDownloader](https://dev.epicgames.com/documentation/unreal-engine/hosting-a-manifest-and-assets-for-chunkdownloader-in-unreal-engine?application_version=5.8)
+* [Setting Up the ChunkDownloader Plugin](setting-up-the-chunkdownloader-plugin-in-unreal-engine.md)
+* [Preparing Assets for Chunking](preparing-assets-for-chunking-in-unreal-engine.md)
+* [Hosting a Manifest and Assets for ChunkDownloader](hosting-a-manifest-and-assets-for-chunkdownloader-in-unreal-engine.md)
 
 As described in reference quides, you need:
 
@@ -43,6 +45,8 @@ ChunkDownloader is an implementation of the `FPlatformChunkInstall` interface, o
 The simplest way to do this with ChunkDownloader is through a custom **GameInstance** class. Not only GameInstance have appropriate initialization and shutdown functions you can tie into, it also will provide continuous access to ChunkDownloader while your game is running. The following steps will walk you through this implementation.
 
 Create a **New C++ Class** using **GameInstance** as the base class. Name it **PatchingDemoGameInstance**.
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b939fb58-e6d3-4ff1-959e-49e9cca210f1/01_createpatchinggameinstance.png)
 
 Click image to enlarge.
 
@@ -424,6 +428,8 @@ To initiate the patching process, you can make a **Level** and **Game Mode** spe
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c2f54899-1c86-4c3e-8515-3756edebe6b3/05_patchingmaps.png)
 4. Open your **Project Settings** and navigate to **Project > Maps & Modes**. Set the following parameters:
 
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e07baca3-6ff1-48b8-9a0e-af24a232c56d/07_mapsandmodesparams.png)
+
    Click image to enlarge.
 
    | ID | Parameter | Value |
@@ -443,6 +449,8 @@ To initiate the patching process, you can make a **Level** and **Game Mode** spe
 4. Drag the output pin of **Set Current Game Instance**, then create a call to **Patch Game**.
 5. Drag the **Return Value** of **Patch Game**, then click **Promote to Variable** to create a boolean in which to store its value. Call the new variable **Is Patching In Progress**.
 
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/90755a7a-a110-4bb3-80e2-651997492340/09_patchgameblueprint1.png)
+
    Click image to enlarge.
 6. Create an integer variable with the name **Try Patch Count** and drag **Get Try Patch Count** node to the **Graph**.
 7. Drag the output pin of the **Get Try Patch Count** node and Create **Increament Int** node.
@@ -450,6 +458,8 @@ To initiate the patching process, you can make a **Level** and **Game Mode** spe
 9. Drag the output pin of the **Increament Int** node and create another **Branch** node, drag its **False** pin and create a **Delay** node.
 10. Connect **Complited** pin of the **Delay** node with input pin of the **Patch Game** node.
 11. Create **Greater** node. Connect its **A Input** pin to the **Result** pin of the **Increament Int** node. Connect its **Return** input to the **Condition** pin of the second **Branch** node.
+
+    ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a2d6e2bd-a97c-4347-a49f-addd507fc201/10_patchgameblueprint2.png)
 
     Click image to enlarge.
 12. Drag the **Tick** Event and create a new **Branch** node. Attach **Is Patching In Progress** to its **Condition** input.
@@ -464,11 +474,15 @@ To initiate the patching process, you can make a **Level** and **Game Mode** spe
 21. From the **Print String** node, create a **Branch** node, then create an **AND** node and connect it to the **Condition** pin.
 22. Create a **Greater Equal** node to check if **Download Percent** is **100.0** or higher, then do the same thing for **Mount Percent**. Connect both of these to the **AND** node. If both of these conditions are true, use **Open Level** to open your **PatchingGameTest** Level.
 
+    ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/62eb4c3a-1055-4758-b938-dfb39f38036d/11_openlevelwhendone.png)
+
     Click image to enlarge.
 
 Now when your game runs, it will open the Entry Map, run ChunkDownloader, and output the progress on downloading and mounting the chunks in your Chunk Download list. When the download finishes, it will then transition to your Test Map.
 
-If you try to run this using **Play In Editor**, the download will not start. You need to test ChunkDownloader with packaged builds.
+> [!NOTE]
+>
+> If you try to run this using **Play In Editor**, the download will not start. You need to test ChunkDownloader with packaged builds.
 
 ## 5. Displaying the Downloaded Content
 
@@ -494,8 +508,12 @@ To display our character meshes, you will need to get references to them. This s
 11. Drag the **Return Value** of the **Spawn Actor** node, then get a reference to its **Skeletal Mesh Component**. Use that to call **Set Skeletal Mesh**.
 12. Drag the **Array Element** pin of the **For Each Loop** node and connect the output of this node to the **New Mesh** input pin for **Set Skeletal Mesh**.
 
+    ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7e604ad2-1a1f-48eb-9c92-82222c166445/15_spawnobjectgraph.png)
+
     Click image to enlarge.
 13. Move the **Player Start** inside the level to **(256.0, 800.0, 100.0)**.
+
+    ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/13438b91-0cd8-42f0-bff0-90520222e5e7/16_playerstartpoint.png)
 
     Click image to enlarge.
 14. Save your progress and compile your Blueprints.

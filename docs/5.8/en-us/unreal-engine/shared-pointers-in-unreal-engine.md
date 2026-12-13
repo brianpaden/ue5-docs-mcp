@@ -4,12 +4,14 @@
 
 > Application Version: 5.8
 
+Smart pointers that support shared ownership, automatic invalidation, weak references, and more.
+
 **Shared Pointers** are Smart Pointers that are both strong and nullable. Shared pointers inherently include all the benefits of basic Smart Pointers in that they prevent memory leaks, dangling pointers, and pointers to uninitialized memory, but they also provide additional features, such as:
 
 * **Shared Ownership:** Reference counting enables multiple Shared Pointers to ensure that the data object they reference will never be deleted as long as any of them still points to it.
 * **Automatic Invalidation:** Volatile objects can be safely referenced without worrying about dangling pointers.
-* **Weak References:** [Weak Pointers](https://dev.epicgames.com/documentation/unreal-engine/weak-pointers-in-unreal-engine?application_version=5.8) can break reference cycles.
-* **Indication of Intent:** Distinguishes owners (see [Shared References](https://dev.epicgames.com/documentation/unreal-engine/shared-references-in-unreal-engine?application_version=5.8)) from observers and provides non-nullable references.
+* **Weak References:** [Weak Pointers](weak-pointers-in-unreal-engine.md) can break reference cycles.
+* **Indication of Intent:** Distinguishes owners (see [Shared References](shared-references-in-unreal-engine.md)) from observers and provides non-nullable references.
 
 Shared pointers have some basic characteristics worth noting, including:
 
@@ -18,7 +20,9 @@ Shared pointers have some basic characteristics worth noting, including:
 * Thread-safe (conditionally)
 * Good performance, light on memory
 
-Shared Pointers are similar to [Shared References](https://dev.epicgames.com/documentation/unreal-engine/shared-references-in-unreal-engine?application_version=5.8), the main distinction being that Shared References are not nullable and therefore always reference valid objects. When choosing between Shared References and Shared Pointers, Shared References are the preferred option unless you need an empty or nullable object.
+> [!NOTE]
+>
+> Shared Pointers are similar to [Shared References](shared-references-in-unreal-engine.md), the main distinction being that Shared References are not nullable and therefore always reference valid objects. When choosing between Shared References and Shared Pointers, Shared References are the preferred option unless you need an empty or nullable object.
 
 ## Declaration and Initialization
 
@@ -64,7 +68,9 @@ You can transfer the contents of one Shared Pointer to another, leaving the orig
 	PointerOne = MoveTempIfPossible(PointerTwo);
 ```
 
-`MoveTemp` and `MoveTempIfPossible` differ only in that `MoveTemp` includes static asserts to enforce that it can only execute on a non-const left-value (lvalue).
+> [!NOTE]
+>
+> `MoveTemp` and `MoveTempIfPossible` differ only in that `MoveTemp` includes static asserts to enforce that it can only execute on a non-const left-value (lvalue).
 
 ### Converting Between Shared Pointers and Shared References
 

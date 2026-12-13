@@ -1,6 +1,6 @@
 # Visual Log Circle
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/VisualLogCircle
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/visuallogcircle
 
 > Application Version: 5.8
 

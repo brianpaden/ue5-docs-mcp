@@ -1,8 +1,10 @@
 # Basic IK Transforms
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/BasicIKTransforms
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/basiciktransforms
 
 > Application Version: 5.8
+
+Solves the two bone IK given transforms Note: This node operates in world space!
 
 ### Description
 

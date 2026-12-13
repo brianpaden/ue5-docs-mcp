@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+Panel that provides a list of all debug tools currently in use for the Blueprint.
+
 The **Debug** panel provides a list of all debug tools currently in use for the Blueprint, such as Breakpoints and Watch Values. During Play-In-Editor, it also provides access to the Execution Trace, showing you each node execution taking place within a given Blueprint.
 
-For more information on debugging Blueprints, please see [Blueprint Debugger](https://dev.epicgames.com/documentation/unreal-engine/blueprint-debugger-in-unreal-engine?application_version=5.8).
+For more information on debugging Blueprints, please see [Blueprint Debugger](blueprint-debugger-in-unreal-engine.md).
 
 ## Interface
 

@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
+Create Procedural Music with MetaSounds.
+
 In this tutorial, you’ll learn how to create procedural music using **MetaSounds**. You’ll create procedurally-generated background music for your adventure game.
 
 MetaSounds is a high-performance audio system that can generate sound sources using a node-based system, similar to the Blueprint Visual Scripting system.
 
 ## Before You Begin
 
-Make sure you understand these topics covered in the [Unreal Engine for New Users](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-for-new-users?application_version=5.8) documentation:
+Make sure you understand these topics covered in the [Unreal Engine for New Users](unreal-engine-for-new-users.md) documentation:
 
 - Blueprint basics, such as adding and connecting nodes.
 
@@ -98,7 +100,7 @@ Now, press the **Play** button in the toolbar near the top of the MetaSound Sour
 
 [Video: V_BxJ4On](https://dev.epicgames.com/community/api/cms/videos/V_BxJ4On/embed.html)
 
-To learn more about crafting procedural music in Unreal Engine, see the [Creating Procedural Music with MetaSounds](https://dev.epicgames.com/documentation/unreal-engine/creating-procedural-music-with-metasounds?application_version=5.8) page.
+To learn more about crafting procedural music in Unreal Engine, see the [Creating Procedural Music with MetaSounds](creating-procedural-music-with-metasounds.md) page.
 
 ## Play the Music In-Game With Blueprints
 
@@ -138,4 +140,4 @@ Now, play the game. You should hear the music that you created play in the backg
 
 In the next module you will learn how to add dynamic footstep sound effects to your player character, that playback different sounds depending on the type of floor the character is currently moving across.
 
-- [Related Document](en-us/unreal-engine/artist-11-add-footstep-sounds-to-a-character.md)
+- [Add Footstep Sounds to a Character](artist-11-add-footstep-sounds-to-a-character.md) — Make a character produce different step sounds as they move across different surfaces.

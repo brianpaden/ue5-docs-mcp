@@ -4,24 +4,30 @@
 
 > Application Version: 5.8
 
+Overview of the Mesh Cut modeling tool for editing mesh pairs.
+
 The **Mesh Cut** tool splits one mesh into parts using a second mesh. You can use the tool to break up meshes into smaller components and add detail, reducing the manual process of adding edges and deleting faces when modeling.
+
+[Video: V\_4RcPMC](https://dev.epicgames.com/community/api/cms/videos/V_4RcPMC/embed.html)
 
 ## Accessing the Tool
 
-Mesh Cut is located in the **Model** category of **Modeling Mode**. To learn more about Modeling Mode and how to access it, see [Modeling Mode Overview](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8).
+Mesh Cut is located in the **Model** category of **Modeling Mode**. To learn more about Modeling Mode and how to access it, see [Modeling Mode Overview](modeling-mode-in-unreal-engine.md).
 
 ## Using Mesh Cut
 
 Gizmos for each mesh appear in the Viewport to dynamically change the cut.
 
-Similar to the [Boolean](https://dev.epicgames.com/documentation/unreal-engine/boolean-tool-in-unreal-engine?application_version=5.8) tool, the selection order matters as follows:
+Similar to the [Boolean](boolean-tool-in-unreal-engine.md) tool, the selection order matters as follows:
 
 * The first selected mesh becomes the one you cut.
 * The second selection becomes the cutting boundary.
 
-Mesh Cut is a single-cut tool, meaning you must start a new session for each cut you want to make on the mesh.
+> [!NOTE]
+>
+> Mesh Cut is a single-cut tool, meaning you must start a new session for each cut you want to make on the mesh.
 
-Once you are done using the tool, accept or cancel the changes in the [Tool Confirmation](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8#toolsundohistoryandacceptingchanges) panel.
+Once you are done using the tool, accept or cancel the changes in the [Tool Confirmation](modeling-mode-in-unreal-engine.md#toolsundohistoryandacceptingchanges) panel.
 
 ## Settings
 

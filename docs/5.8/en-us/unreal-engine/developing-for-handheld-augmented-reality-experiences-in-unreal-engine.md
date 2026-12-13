@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+Develop on handheld AR devices in Unreal Engine
+
 Unreal Engine supports handheld AR development with a unified framework so your applications can target multiple mobile platforms with minimal platform checks. Handheld AR platforms provide a variety of features that you can use in your Unreal Engine projects, such as facial tracking, environment probes, and object occlusion.
 
-Currently, you cannot use OpenXR to develop with handheld AR devices. To develop XR projects with OpenXR, refer to [Developing for Head-Mounted Experiences with OpenXR](https://dev.epicgames.com/documentation/unreal-engine/developing-for-headmounted-experiences-with-openxr-in-unreal-engine?application_version=5.8).
+Currently, you cannot use OpenXR to develop with handheld AR devices. To develop XR projects with OpenXR, refer to [Developing for Head-Mounted Experiences with OpenXR](developing-for-headmounted-experiences-with-openxr-in-unreal-engine.md).
 
 This page contains links to documentation on how to develop for handheld AR devices in Unreal Engine.
 
@@ -14,7 +16,8 @@ This page contains links to documentation on how to develop for handheld AR devi
 
 Unreal Engine includes a template project for handheld AR. This template provides a simple base for handheld augmented reality projects, which you can modify to suit your project's needs. These pages explain how to use the template and how to get started developing with handheld AR in Unreal Engine.
 
-- [Related Document](en-us/unreal-engine/developing-for-handheld-augmented-reality-experiences-in-unreal-engine.md)
+- [Handheld AR Template Quickstart](handheld-ar-template-quickstart-in-unreal-engine.md) — A guide to setting up a project with the Handheld AR Template and preparing your mobile device to test it
+- [Handheld AR Template Technical Reference](handheld-ar-template-technical-reference.md) — A reference page for where key features of the Handheld AR Template are implemented and how they function
 
 ## Supported Devices
 
@@ -23,7 +26,7 @@ These pages provide information on the platforms and mobile devices that support
 🚩 Conversion Failed 🚩
 Document list block: document with slug sharing-and-releasing-projects/xr-development/supported-xr-platforms does not exist
 
-- [Related Document](en-us/unreal-engine/supported-xr-devices-in-unreal-engine.md)
+- [Supported XR Devices](supported-xr-devices-in-unreal-engine.md) — Set up your augmented reality and virtual reality devices for development with Unreal Engine
 
 ## Handheld AR Features
 
@@ -37,6 +40,6 @@ The following is a list of handheld AR features you can add to your projects and
 | **Environment Probe** | You can estimate the intensity and direction of the real-world lighting. You can then apply this light estimation to your virtual objects to blend them with the real world. | Yes | Yes |
 | **ARPins** | You can attach your virtual objects to real-world locations with ARPins. You can also save these ARPins to the cloud and share them with other devices so multiple users can view the same content in the same location. | Yes, locally and through the cloud with Cloud Anchors and Azure Spatial Anchors. | Yes, locally and through the cloud with Geo Anchors, Cloud Anchors, and Azure Spatial Anchors. |
 | **Augmented Images** | You can provide reference images that your app can detect and augment. | Yes | Yes |
-| **Facial Tracking** | You can detect feature points on the user's face for tracking and augmenting. | Yes | Yes, through either the ARKit API or the [Live Link Face app](https://dev.epicgames.com/documentation/unreal-engine/recording-face-animation-on-ios-device-in-unreal-engine?application_version=5.8). |
+| **Facial Tracking** | You can detect feature points on the user's face for tracking and augmenting. | Yes | Yes, through either the ARKit API or the [Live Link Face app](recording-face-animation-on-ios-device-in-unreal-engine.md). |
 | **Geotracking** | You can track specific geographic locations using the device's GPS and world tracking based on downloaded images. This feature is dependent on whether images have been collected for the area. | No | Yes, for more details, refer to [Apple's documentation](https://developer.apple.com/documentation/arkit/content_anchors/tracking_geographic_locations_in_ar). |
 | **Camera Intrinsics** | You can retrieve information about the device's physical camera, such as focal length and image resolution. | Yes | Yes |

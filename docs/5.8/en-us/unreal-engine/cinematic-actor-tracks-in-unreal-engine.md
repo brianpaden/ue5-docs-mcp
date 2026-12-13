@@ -4,14 +4,16 @@
 
 > Application Version: 5.8
 
-In Sequencer, you can add **[Static Mesh Actors](https://dev.epicgames.com/documentation/unreal-engine/static-mesh-actors-in-unreal-engine?application_version=5.8)**, **[Skeletal Mesh Actors](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-actors-in-unreal-engine?application_version=5.8)**, and other kinds of Actors in order to animate them. All Actors in Sequencer are referenced by using the **Object Binding Track**, which enables access to their properties, components, and variables.
+The Object Binding Track is a track that binds Actors and Objects to Sequencer and provides controls to manipulate their specialized properties or components.
+
+In Sequencer, you can add **[Static Mesh Actors](static-mesh-actors-in-unreal-engine.md)**, **[Skeletal Mesh Actors](skeletal-mesh-actors-in-unreal-engine.md)**, and other kinds of Actors in order to animate them. All Actors in Sequencer are referenced by using the **Object Binding Track**, which enables access to their properties, components, and variables.
 
 This guide provides an overview of the Object Binding Track, how bindings work with it, how to access Actor components within Sequencer, and how to work with automatic track creation.
 
 #### Prerequisites
 
-* You have an understanding of **[Sequencer](https://dev.epicgames.com/documentation/unreal-engine/how-to-make-movies-in-unreal-engine?application_version=5.8)** and its **[Interface](https://dev.epicgames.com/documentation/404)**.
-* You have an understanding of **[Blueprint Visual Scripting](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8)**.
+* You have an understanding of **[Sequencer](how-to-make-movies-in-unreal-engine.md)** and its **[Interface](https://dev.epicgames.com/documentation/404)**.
+* You have an understanding of **[Blueprint Visual Scripting](blueprints-visual-scripting-in-unreal-engine.md)**.
 
 ## Creation
 
@@ -20,11 +22,11 @@ Object Binding tracks are created whenever you add an Actor to Sequencer through
 You can add Actors to your sequence by navigating within the **Track (+)** menu to the **Actor To Sequencer** submenu. From here you can choose any Actor currently in your Level to add to your sequence, or you can search for a specific Actor using the search bar.
 
 ![actor to sequencer](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/66aebe8f-f16f-465c-ba5d-86ccce453b3c/addactor.gif)
+> [!NOTE]
+>
+> If an Actor is already selected in your Level, then it will be listed at the top of the **Actor To Sequencer** list for convenience.
 
-
-If an Actor is already selected in your Level, then it will be listed at the top of the **Actor To Sequencer** list for convenience.
-
-You can also drag Actors from other windows, like the **[Outliner](https://dev.epicgames.com/documentation/unreal-engine/outliner-in-unreal-engine?application_version=5.8)** and add them into Sequencer.
+You can also drag Actors from other windows, like the **[Outliner](outliner-in-unreal-engine.md)** and add them into Sequencer.
 
 ![sequencer drag and drop actor add](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6b2e8a5c-d43f-4c46-b336-2688183d9b7e/addactor2.png)
 
@@ -32,7 +34,7 @@ You can also drag Actors from other windows, like the **[Outliner](https://dev.e
 
 When Actors are added to Sequencer, the Object Binding Track is created and is bound to the chosen Actor. The binding enables certain property tracks and components to become available that are dependent on the Actor's class.
 
-For example, when the track binds to a **[Skeletal Mesh Actor](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-actors-in-unreal-engine?application_version=5.8)**, it enables the creation of the **[Animation Track](https://dev.epicgames.com/documentation/unreal-engine/cinematic-animation-track-in-unreal-engine?application_version=5.8)**, which is a track specific to the **Skeletal Mesh Component**.
+For example, when the track binds to a **[Skeletal Mesh Actor](skeletal-mesh-actors-in-unreal-engine.md)**, it enables the creation of the **[Animation Track](cinematic-animation-track-in-unreal-engine.md)**, which is a track specific to the **Skeletal Mesh Component**.
 
 ![skeletal mesh actor component animation](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/dc3c70a1-e214-492f-81e1-3c049d669695/animationtrack.png)
 
@@ -43,15 +45,15 @@ Actor bindings can be changed or removed by right-clicking the track and navigat
 To change an Object Binding Track's binding, you can either choose the new Actor directly from the Actor list in the **Assign Actor** menu, or select the new Actor and click **Replace with Selected**.
 
 ![replace with selected](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5501e8bc-ee96-4751-bb89-23e81e1c77c3/replaceactor.gif)
-
-
-When rebinding between different classes of Actors, any class-specific tracks will remain, but will no longer function unless the new binding contains a compatible component for the track.
+> [!NOTE]
+>
+> When rebinding between different classes of Actors, any class-specific tracks will remain, but will no longer function unless the new binding contains a compatible component for the track.
 
 To remove a binding, right-click the Object Binding Track, navigate to the Assign Actor menu, and select **Remove All**. You may also select **Remove Selected** if the same Actor is selected in the viewport.
 
 ![remove object binding](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/127e52b9-89df-43fd-93e8-5da516294edb/removebinding.png)
 
-Bindings can also be changed with **[Blueprint Functions](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8)**. You can locate binding functions when calling Blueprint functions from a Level Sequence reference object by navigating to **Sequencer > Player > Bindings**. From here you can choose to use explicit binding functions, such as **Set Binding**, or changing bindings [**By Tag**](https://dev.epicgames.com/documentation/unreal-engine/cinematic-tags-and-groups-in-unreal-engine?application_version=5.8#tags).
+Bindings can also be changed with **[Blueprint Functions](blueprints-visual-scripting-in-unreal-engine.md)**. You can locate binding functions when calling Blueprint functions from a Level Sequence reference object by navigating to **Sequencer > Player > Bindings**. From here you can choose to use explicit binding functions, such as **Set Binding**, or changing bindings [**By Tag**](cinematic-tags-and-groups-in-unreal-engine.md#tags).
 
 ![sequencer player bindings blueprints](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1c077d22-2294-49e3-be93-d452fc6c7d07/bindingbp.png)
 
@@ -72,9 +74,9 @@ You can also share data between multiple characters in your cinematic, then cont
 To bind multiple Actors to the same track, select your required Actors from the viewport, then right-click a currently existing Object Binding Track, and select **Assign Actor > Add Selected**.
 
 ![create multiple bindings sequencer](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4d5894b7-36ce-4316-bd5f-b19fc54f1491/multibind.gif)
-
-
-You can bind Actors of different classes together, however you will only be able to access the components of the first bound Actor. Shared properties, such as [**Transform**](https://dev.epicgames.com/documentation/unreal-engine/cinematic-transform-and-property-tracks-in-unreal-engine?application_version=5.8#transformtrack), will still function correctly though.
+> [!NOTE]
+>
+> You can bind Actors of different classes together, however you will only be able to access the components of the first bound Actor. Shared properties, such as [**Transform**](cinematic-transform-and-property-tracks-in-unreal-engine.md#transformtrack), will still function correctly though.
 
 ## Accessing Components
 
@@ -92,20 +94,20 @@ Actor Blueprints, or Blueprints with multiple components can also have their com
 
 When adding certain Actors to Sequencer, you may notice that tracks are automatically created with them. For example:
 
-* **[Static Mesh Actors](https://dev.epicgames.com/documentation/unreal-engine/static-mesh-actors-in-unreal-engine?application_version=5.8)** will automatically create a [**Transform Track**](https://dev.epicgames.com/documentation/unreal-engine/cinematic-transform-and-property-tracks-in-unreal-engine?application_version=5.8#transformtrack).
+* **[Static Mesh Actors](static-mesh-actors-in-unreal-engine.md)** will automatically create a [**Transform Track**](cinematic-transform-and-property-tracks-in-unreal-engine.md#transformtrack).
 
   ![static mesh sequencer auto track](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7ad327a1-ec3b-45ab-aa63-76a57d8774d9/staticmesh.png)
-* **[Skeletal Mesh Actors](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-actors-in-unreal-engine?application_version=5.8)** will automatically create a [**Transform Track**](https://dev.epicgames.com/documentation/unreal-engine/cinematic-transform-and-property-tracks-in-unreal-engine?application_version=5.8#transformtrack) and an **[Animation Track](https://dev.epicgames.com/documentation/unreal-engine/cinematic-animation-track-in-unreal-engine?application_version=5.8)**.
+* **[Skeletal Mesh Actors](skeletal-mesh-actors-in-unreal-engine.md)** will automatically create a [**Transform Track**](cinematic-transform-and-property-tracks-in-unreal-engine.md#transformtrack) and an **[Animation Track](cinematic-animation-track-in-unreal-engine.md)**.
 
   ![skeletal mesh sequencer auto track](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0f80e2d0-35c9-420e-8445-bba54e05aa30/skellymesh.png)
-* **[Cine Camera Actors](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8)** will automatically create a [**Transform Track**](https://dev.epicgames.com/documentation/unreal-engine/cinematic-transform-and-property-tracks-in-unreal-engine?application_version=5.8#transformtrack) and a **Camera Component** with **Aperture**, **Focal Length**, and **Focus Distance** property tracks.
+* **[Cine Camera Actors](cinematic-cameras-in-unreal-engine.md)** will automatically create a [**Transform Track**](cinematic-transform-and-property-tracks-in-unreal-engine.md#transformtrack) and a **Camera Component** with **Aperture**, **Focal Length**, and **Focus Distance** property tracks.
 
   ![camera actor sequencer auto track](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c23ad0dc-48a6-4d4f-9c18-8c2cc4da83d9/cinecamera.png)
 * **[Light Actors](https://dev.epicgames.com/documentation/404)** will automatically create a **Light Component** with **Intensity** and **Light Color** property tracks.
 
   ![lights sequencer auto track](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a5031eef-3739-4e09-8ea2-98eb268a2934/light.png)
 
-This occurs because of the **Tracks Settings** located in the [**Sequencer Plugins Project Settings**](https://dev.epicgames.com/documentation/unreal-engine/cinematic-editor-and-project-settings-in-unreal-engine?application_version=5.8#projectsettings). You can locate these settings by opening the **Project Settings** window, and locating **Level Sequencer** in the **Plugins** category.
+This occurs because of the **Tracks Settings** located in the [**Sequencer Plugins Project Settings**](cinematic-editor-and-project-settings-in-unreal-engine.md#projectsettings). You can locate these settings by opening the **Project Settings** window, and locating **Level Sequencer** in the **Plugins** category.
 
 ![sequencer track settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/89b6d81e-c0af-4985-a5ae-1cb57392c999/projectsettings.png)
 

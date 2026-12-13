@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+The Collection Manager Scripting Subsystem adds a new field for more precise asset management.
+
 ## Overview
 
 The **Collection Manager Scripting Subsystem** was created to provide access to the Collection System through Blueprints. This includes the ability to create and delete collections, as well as add, remove, and search for assets within a given collection.

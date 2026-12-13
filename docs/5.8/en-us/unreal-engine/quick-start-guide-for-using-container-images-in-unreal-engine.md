@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Get started using Unreal Engine containers.
+
 The Containers Quick Start is designed to help you access the official container images for Unreal Engine and use them to run a simple container. This guide will walk you through the following tasks:
 
 * Install Docker on your computer.
@@ -14,7 +16,7 @@ The Containers Quick Start is designed to help you access the official container
 
 ## 1. Requirements
 
-To run the Unreal Engine container image for this Quick Start, your computer will need to meet the hardware and software requirements listed in the Linux containers section of the [Hardware and Software Requirements](https://dev.epicgames.com/documentation/unreal-engine/hardware-and-software-requirements-for-container-deployments-in-unreal-engine?application_version=5.8) page.
+To run the Unreal Engine container image for this Quick Start, your computer will need to meet the hardware and software requirements listed in the Linux containers section of the [Hardware and Software Requirements](hardware-and-software-requirements-for-container-deployments-in-unreal-engine.md) page.
 
 ## 2. Verifying GitHub Access
 
@@ -64,7 +66,7 @@ This will download a container image that encapsulates the files for Unreal Edit
 
 ## 6. Building a Project in a Development Container
 
-If you do not have an Unreal Engine project available for testing purposes then you will need to [follow the steps to create a new project](https://dev.epicgames.com/documentation/unreal-engine/creating-a-new-project-in-unreal-engine?application_version=5.8). You can use any project to test the development container image so long as that project does not use any code plugins which are incompatible with Linux.
+If you do not have an Unreal Engine project available for testing purposes then you will need to [follow the steps to create a new project](creating-a-new-project-in-unreal-engine.md). You can use any project to test the development container image so long as that project does not use any code plugins which are incompatible with Linux.
 
 Open a command-line prompt and run the command shown below to start a new container using the development image, replacing `PROJECT_PATH` with the path to the directory that contains the `.uproject` file for your project:
 
@@ -101,7 +103,7 @@ Now that you are familiar with the basics of working with prebuilt container ima
 
 * In addition to downloading prebuilt container images, all images that are included with Unreal Engine can also be customized and built from source:
 
-  + How-To: [Building the Linux Container Images from Source](https://dev.epicgames.com/documentation/unreal-engine/building-the-linux-container-images-from-source?application_version=5.8)
-  + How-To: [Building the Windows Container Images from Source](https://dev.epicgames.com/documentation/unreal-engine/building-the-windows-container-images-from-source?application_version=5.8)
+  + How-To: [Building the Linux Container Images from Source](building-the-linux-container-images-from-source.md)
+  + How-To: [Building the Windows Container Images from Source](building-the-windows-container-images-from-source.md)
 * If you're unsure whether you need a development image or a runtime image, take a look at the interactive [Quickstart Guide](https://unrealcontainers.com/docs/preliminaries/quickstart) on the Unreal Containers community hub.
 * Explore the [list of use cases](https://unrealcontainers.com/docs/use-cases/) that can benefit from Unreal Engine containers.

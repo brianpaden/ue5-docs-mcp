@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Modify the way thread syncing is performed to greatly reduce input latency.
+
 **Low-latency frame syncing** mode modifies the way thread syncing is performed between the game, rendering and RHI threads, and the GPU, to greatly reduce and control input latency. In previous engine releases, the game thread synced with the rendering thread at the end of the frame. When the **r.OneFrameThreadLag** CVar is enabled (as the default), this syncing ensures that the game thread does not get more than one whole frame ahead of the rendering thread.
 Platform-specific graphics drivers generally stall the thread that calls Present() to prevent the game running faster than the frames are presenting. The driver allows the swap chain to be filled, and then stalls the calling thread when there is no more room. Before UE4's parallel rendering was introduced, this syncing behavior was correct, as the game thread would wait on the rendering thread, which would then be stalled by the graphics driver/OS. However, with the introduction of parallel rendering, the RHI thread is now the thread that calls Present(), so it is that thread which is throttled by the driver. The game thread continues to sync with only the rendering thread, which allows both these threads to get much further ahead of the GPU and flipped frames than it used to. In a 30 Hz title with **rhi.SyncInterval** set to 2, this can lead to a worst case input latency of up to 130 ms.
 
@@ -35,4 +37,6 @@ This would have a best case input latency of ~66ms (two 30 Hz frames). Increasin
 
 **r.GTSyncType 2** works for 60 Hz titles too (i.e **rhi.SyncInterval** is set to 1), but the benefit of this will be less noticeable as the input latency is halved to start with, given the doubled frame rate vs 30hz.
 
-On unsupported platforms, **r.GTSyncType 2** will fall back to mode 1 instead.
+> [!NOTE]
+>
+> On unsupported platforms, **r.GTSyncType 2** will fall back to mode 1 instead.

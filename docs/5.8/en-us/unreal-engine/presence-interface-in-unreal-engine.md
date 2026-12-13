@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+Access the presence and joinability status of friends and followers.
+
 When logged into an online service, you may want to look for information about your friends and other users you have met online. For example, on many online services, you can see whether other users are online, what game they are currently playing, if they are available to join matches, and so on. The **Online Services Presence Interface** encompasses all functionality related to platform-specific user states across online services, including querying and updating a user's presence as well as listening for changes.
 
-This document provides an API overview and code examples as well as tips for converting code from the [Online Subsystem Presence Interface](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-presence-interface-in-unreal-engine?application_version=5.8).
+This document provides an API overview and code examples as well as tips for converting code from the [Online Subsystem Presence Interface](online-subsystem-presence-interface-in-unreal-engine.md).
 
 ## API Overview
 
@@ -29,7 +31,7 @@ The following table provides a high-level description of the functions included 
 
 ### Enumeration Classes
 
-The Presence Interface defines three enumeration classes that represent a user's status ([EUserPresenceStatus](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/OnlineServicesInterface/Online/UE__Online__EUserPresenceStatus?application_version=5.5)), joinability ([EUserPresenceJoinability](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/OnlineServicesInterface/Online/UE__Online__EUserPresenceJoinabi-?application_version=5.5)), and game status ([EUserPresenceGameStatus](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/OnlineServicesInterface/Online/UE__Online__EUserPresenceGameSta-?application_version=5.5)). These enumeration classes represent three primary members of the `FUserPresence` struct. For more information, refer to the [Primary Struct](https://dev.epicgames.com/documentation/unreal-engine/presence-interface-in-unreal-engine?application_version=5.5) section of this page.
+The Presence Interface defines three enumeration classes that represent a user's status ([EUserPresenceStatus](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/OnlineServicesInterface/Online/UE__Online__EUserPresenceStatus?application_version=5.5)), joinability ([EUserPresenceJoinability](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/OnlineServicesInterface/Online/UE__Online__EUserPresenceJoinabi-?application_version=5.5)), and game status ([EUserPresenceGameStatus](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/OnlineServicesInterface/Online/UE__Online__EUserPresenceGameSta-?application_version=5.5)). These enumeration classes represent three primary members of the `FUserPresence` struct. For more information, refer to the [Primary Struct](presence-interface-in-unreal-engine.md) section of this page.
 
 #### EUserPresenceStatus
 
@@ -76,24 +78,8 @@ The [FUserPresence](https://dev.epicgames.com/documentation/unreal-engine/API/Pl
 | `RichPresenceString` | `FString` | Game-defined representation of the current game state. |
 | `Properties` | `FPresenceProperties` | Session keys. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The type <code>FPresenceProperties</code> is a typedef for <code>TMap&lt;FString, FPresenceVariant&gt;</code> where <code>FPresenceVariant</code> is an <code>FString</code>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The type `FPresenceProperties` is a typedef for `TMap<FString, FPresenceVariant>` where `FPresenceVariant` is an `FString`.
 
 ## Examples
 
@@ -101,51 +87,51 @@ We now provide an example demonstrating `UpdatePresence`, `QueryPresence`, and `
 
 ### Code
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "UserAPresence.cpp",
-  "code_preview": "UE::Online::IOnlineServicesPtr OnlineServices = UE::Online::GetServices();\nUE::Online::IPresencePtr PresenceInterface = OnlineServices-&gt;GetPresenceInterface();\n\nTSharedRef&lt;UE::Online::FUserPresence&gt; Presence = MakeShared&lt;UE::Online::FUserPresence&gt;();\nPresence-&gt;AccountId = UserA;\nPresence-&gt;Status = UE::Online::EUserPresenceStatus::Online;\nPresence-&gt;Joinability = UE::Online::EUserPresenceJoinability::Public;\nPresence-&gt;RichPresenceString = TEXT(&quot;Exploring the Great Citadel&quot;);\nPresence-&gt;Properties.Add(TEXT(&quot;advanced_class&quot;), TEXT(&quot;advanced_class_assassin&quot;));\n\n",
-  "lines_of_code": 26,
-  "id": 150472,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTA0NzIsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNjo0MCswMDowMCJ9--8b445eba976acd4b2de07d49dd9783377317b7336c3b5e476b126b075658a778",
-  "settings": {
-    "is_hidden": false
-  }
-}
+**UserAPresence.cpp**
+
+```cpp
+UE::Online::IOnlineServicesPtr OnlineServices = UE::Online::GetServices();
+UE::Online::IPresencePtr PresenceInterface = OnlineServices->GetPresenceInterface();
+
+TSharedRef<UE::Online::FUserPresence> Presence = MakeShared<UE::Online::FUserPresence>();
+Presence->AccountId = UserA;
+Presence->Status = UE::Online::EUserPresenceStatus::Online;
+Presence->Joinability = UE::Online::EUserPresenceJoinability::Public;
+Presence->RichPresenceString = TEXT("Exploring the Great Citadel");
+Presence->Properties.Add(TEXT("advanced_class"), TEXT("advanced_class_assassin"));
 ```
 
-```json
+<!-- truncated: 9 of 26 lines --> — see [source](presence-interface-in-unreal-engine.md)
+
+**UserBPresence.cpp**
+
+```cpp
+UE::Online::IOnlineServicesPtr OnlineServices = UE::Online::GetServices();
+UE::Online::IPresencePtr PresenceInterface = OnlineServices->GetPresenceInterface();
+
+PresenceInterface->QueryPresence({UserA})
+.OnComplete([](const UE::Online::TOnlineResult<UE::Online::FQueryPresence> Result)
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "UserBPresence.cpp",
-  "code_preview": "UE::Online::IOnlineServicesPtr OnlineServices = UE::Online::GetServices();\nUE::Online::IPresencePtr PresenceInterface = OnlineServices-&gt;GetPresenceInterface();\n\nPresenceInterface-&gt;QueryPresence({UserA})\n.OnComplete([](const UE::Online::TOnlineResult&lt;UE::Online::FQueryPresence&gt; Result)\n{\n\tif(Result.IsOk())\n\t{\n\t\t// we succeeded - now use GetPresence to actually view the presence object\n\n",
-  "lines_of_code": 30,
-  "id": 150473,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTA0NzMsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNjo0MCswMDowMCJ9--0221b81e07572df6f4972016500ee6013929769b37dbd2ebd12fa3339356af24",
-  "settings": {
-    "is_hidden": false
-  }
-}
+	if(Result.IsOk())
+	{
+		// we succeeded - now use GetPresence to actually view the presence object
 ```
+
+<!-- truncated: 9 of 30 lines --> — see [source](presence-interface-in-unreal-engine.md)
 
 ### Walkthrough
 
-1. Both users retrieve the default online services by calling `GetServices` with no parameters specified and access the Presence Interface:
-2. `UserA` initializes an `FUserPresence` struct named `Presence`. Notice that we are using two of the aforementioned enumerations provided by the Presence Interface: `EUserPresenceStatus` and `EUserPresenceJoinability`.
-3. `UserA` initializes an `FUpdatePresence::Params` struct named `Params` with the parameters that will be passed to `UpdatePresence`:
-4. `UserA` calls `UpdatePresence` and processes the result with an `OnComplete` callback:
-5. `UserB` queries the presence of `UserA`. Inside the queries' `OnComplete` callback, `UserB` first checks to ensure `QueryPresence` returned an "Ok" status. If it did, then `UserB` is safe to retrieve the presence of `UserA` and process the result or error of `GetPresence` accordingly:
+1. Both users retrieve the default online services by calling `GetServices` with no parameters specified and access the Presence Interface: **UserAPresence.cpp and UserBPresence.cpp** ```cpp UE::Online::IOnlineServicesPtr OnlineServices = UE::Online::GetServices(); UE::Online::IPresencePtr PresenceInterface = OnlineServices->GetPresenceInterface(); ```
+2. `UserA` initializes an `FUserPresence` struct named `Presence`. Notice that we are using two of the aforementioned enumerations provided by the Presence Interface: `EUserPresenceStatus` and `EUserPresenceJoinability`. **UserAPresence.cpp** ```cpp TSharedRef<UE::Online::FUserPresence> Presence = MakeShared<UE::Online::FUserPresence>(); Presence->AccountId = UserA; Presence->Status = UE::Online::EUserPresenceStatus::Online; Presence->Joinability = UE::Online::EUserPresenceJoinability::Public; Presence->RichPresenceString = TEXT("Exploring the Great Citadel"); Presence->Properties.Add(TEXT("advanced_class"), TEXT("advanced_class_assassin")); ```
+3. `UserA` initializes an `FUpdatePresence::Params` struct named `Params` with the parameters that will be passed to `UpdatePresence`: **UserAPresence.cpp** ```cpp UE::Online::FUpdatePresence::Params Params; Params.LocalAccountId = AccountId; Params.Presence = Presence; ```
+4. `UserA` calls `UpdatePresence` and processes the result with an `OnComplete` callback: **UserAPresence.cpp** ```cpp PresenceInterface->UpdatePresence(MoveTemp(Params)) .OnComplete([](const UE::Online::TOnlineResult<UE::Online::FUpdatePresence> Result) { if(Result.IsOk()) { // we succeeded - UserB is now clear to query presence } else { // we failed - check the error state in Result.GetErrorValue(); ``` <!-- truncated: 10 of 12 lines --> — see [source](presence-interface-in-unreal-engine.md)
+5. `UserB` queries the presence of `UserA`. Inside the queries' `OnComplete` callback, `UserB` first checks to ensure `QueryPresence` returned an "Ok" status. If it did, then `UserB` is safe to retrieve the presence of `UserA` and process the result or error of `GetPresence` accordingly: **UserBPresence.cpp** ```cpp PresenceInterface->QueryPresence({UserA}) .OnComplete([](const UE::Online::TOnlineResult<UE::Online::FQueryPresence> Result) { if(Result.IsOk()) { // we succeeded - now use GetPresence to actually view the presence object UE::Online::TOnlineResult<UE::Online::FGetPresence> GetPresenceResult = PresenceInterface->GetPresence({UserB}); if(GetPresenceResult.IsOk()) { ``` <!-- truncated: 10 of 23 lines --> — see [source](presence-interface-in-unreal-engine.md)
 
 If all function calls return without error, `UserB` now sees the updated status of `UserA` and `UserB` can choose to make decisions based on this status. For example, `UserB` could access the `GetPresenceResult` to see `UserA` is online and their joinability status is public. Upon setting this status `UserB` could decide to join `UserA` and "Explore the Great Citadel" together.
 
 ## Converting Code from Online Subsystem
 
-The [Online Services](https://dev.epicgames.com/documentation/unreal-engine/online-services-in-unreal-engine?application_version=5.8) plugins are an updated version of the [Online Subsystem](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-in-unreal-engine?application_version=5.8) plugins and will exist alongside one another for the foreseeable future. The API functionality of the Online Services Presence Interface maps approximately one-to-one with the API functionality of the Online Subsystem Presence Interface. A few caveats include:
+The [Online Services](online-services-in-unreal-engine.md) plugins are an updated version of the [Online Subsystem](online-subsystem-in-unreal-engine.md) plugins and will exist alongside one another for the foreseeable future. The API functionality of the Online Services Presence Interface maps approximately one-to-one with the API functionality of the Online Subsystem Presence Interface. A few caveats include:
 
 - `SetPresence` was renamed to `UpdatePresence` to better represent the function's asynchronicity.
 - `UpdatePresence` and `QueryPresence` are no longer overloaded.
@@ -158,24 +144,12 @@ The [Online Services](https://dev.epicgames.com/documentation/unreal-engine/onli
 
 Consult the `Presence.h` header file directly for more information as needed. The Presence Interface header file `Presence.h` is located in the directory:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "Engine\\Plugins\\Online\\OnlineServices\\Source\\OnlineServicesInterface\\Public\\Online",
-  "lines_of_code": 1,
-  "id": 150479,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTA0NzksInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNjo0MCswMDowMCJ9--a627a716ece1075643e6f8e2e8f844f1da8c20054cc40a350acfc9f8613c9277",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+Engine\Plugins\Online\OnlineServices\Source\OnlineServicesInterface\Public\Online
 ```
 
-For instructions on how to obtain the UE source code, refer to our documentation on [Downloading Unreal Engine Source Code](https://dev.epicgames.com/documentation/unreal-engine/downloading-source-code-in-unreal-engine?application_version=5.8).
+For instructions on how to obtain the UE source code, refer to our documentation on [Downloading Unreal Engine Source Code](downloading-source-code-in-unreal-engine.md).
 
 ### Function Parameters and Return Types
 
-Refer to the [Functions](https://dev.epicgames.com/documentation/unreal-engine/overview-of-online-services-in-unreal-engine?application_version=5.5#functions) section of the Online Services Overview page for an explanation of function parameters and return types, including how to pass parameters and processing the results when functions return.
+Refer to the [Functions](overview-of-online-services-in-unreal-engine.md#functions) section of the Online Services Overview page for an explanation of function parameters and return types, including how to pass parameters and processing the results when functions return.

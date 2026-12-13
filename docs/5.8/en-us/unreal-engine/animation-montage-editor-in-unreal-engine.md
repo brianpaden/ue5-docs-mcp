@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+Outlines how you can edit and use Animation Montage assets.
+
 ## Editing Animation Montages
 
-If you are new to **Animation Montages**, you should read the [Animation Montage Overview](https://dev.epicgames.com/documentation/unreal-engine/animation-montage-in-unreal-engine?application_version=5.8) document before proceeding.
+If you are new to **Animation Montages**, you should read the [Animation Montage Overview](animation-montage-in-unreal-engine.md) document before proceeding.
 
-This document shows you how to set up an Animation Montage and the properties within the [Animation Sequence Editor](https://dev.epicgames.com/documentation/unreal-engine/animation-sequence-editor-in-unreal-engine?application_version=5.8) relevant to working with Animation Montages.
+This document shows you how to set up an Animation Montage and the properties within the [Animation Sequence Editor](animation-sequence-editor-in-unreal-engine.md) relevant to working with Animation Montages.
 
 ### Adding Animations
 
@@ -27,11 +29,11 @@ Right-clicking on an Animation in a Montage track provides the following context
 | Property | Description |
 | --- | --- |
 | **Delete Segment** | Deletes the selected Animation from the Montage. |
-| **Open Asset** | Opens the selected Animation Asset in the relevant editor window.  When working within more than one Animation Asset at once, it can be helpful to have more than one Asset open at the same time. You can open more than one Animation Asset at once in a new editor tab by holding **Shift** when clicking on an asset from the Content Browser or an asset linking instance. |
-| **New Montage Section** | Creates a new Montage Section. See [Creating Montage Sections](https://dev.epicgames.com/documentation/unreal-engine/animation-montage-editor-in-unreal-engine?application_version=5.8#creatingmontagesections) for more information. |
+| **Open Asset** | Opens the selected Animation Asset in the relevant editor window.  [!NOTE]  When working within more than one Animation Asset at once, it can be helpful to have more than one Asset open at the same time. You can open more than one Animation Asset at once in a new editor tab by holding **Shift** when clicking on an asset from the Content Browser or an asset linking instance. |
+| **New Montage Section** | Creates a new Montage Section. See [Creating Montage Sections](animation-montage-editor-in-unreal-engine.md#creatingmontagesections) for more information. |
 | **New Slot** | Creates a New Slot track after defining which slot to occupy. See [Defining Track Slots](https://dev.epicgames.com/documentation/unreal-engine/animation-montage-editor-in-unreal-engine?application_version=5.8#defining track slots) for more information. |
 | **Delete Slot** | Deletes the selected Slot, including all contained instances of assets. |
-| **Duplicate Slot** | Duplicates the selected Slot, including all contained assets.  Two or more tracks cannot occupy the same **Slot** on the same **Skeleton**. One of the duplicated tracks must be redefined with a new Slot. |
+| **Duplicate Slot** | Duplicates the selected Slot, including all contained assets.  [!WARNING]  Two or more tracks cannot occupy the same **Slot** on the same **Skeleton**. One of the duplicated tracks must be redefined with a new Slot. |
 | **Set Elements To…** | This property defines the nature of the associated Notifies and Sections tied to the selected Sequence.  The options include:  **Absolute**: The Notify location is tied to the location it occupies in the Montage timeline as a whole, regardless of sequence length or order.  **Relative**: The Notify is tied to the location relative to the ordered Sequence when this option is enabled. For example, a Notify that occurs one second after the beginning of the first Sequence in a Montage, will be tied to the location of one second after the beginning of the first Sequence regardless of which Sequence is the first Sequence, even after the property has been enabled.  **Proportional**: The Notify will be attached to the associated sequence even when reordering Sequences. |
 
 ### Creating Montage Sections
@@ -49,25 +51,29 @@ By default, all Animation Montages include a **Default** Section that, when used
 You can edit the location of Sections by dragging the Section header to the desired location.
 
 ![sequences snap into place when rearanging](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d9acad5a-302c-4aeb-bb57-73d6f616df48/sectionsnaping.gif)
-
-
-A section must be present at the beginning of an Animation Montage. If an edit is made moving or modifying the Section at the beginning of the timeline, the editor corrects the position of either the edited section or the next closest section to the beginning of the montage.
-
-![sections can be moved and edited](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4a9190b5-f9da-49a5-b3f7-3200a02f42b4/sectionediting.gif)
+> [!NOTE]
+>
+> A section must be present at the beginning of an Animation Montage. If an edit is made moving or modifying the Section at the beginning of the timeline, the editor corrects the position of either the edited section or the next closest section to the beginning of the montage.
+>
+> ![sections can be moved and edited](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4a9190b5-f9da-49a5-b3f7-3200a02f42b4/sectionediting.gif)
 
 ### Defining Track Slots
 
 **Slots** are a management system for animation playback on Skeletal Meshes that are assigned to areas or parts of a mesh. In the **Anim Graph** within a character's **Animation Blueprint**, Slots can be used to organize which region on a character an animation is played back on. You can organize which Slot an animation will play on, by declaring what Slot the Montage track uses when creating a **New Track** or with the dropdown menu.
 
-All sequence tracks must use Slots from the same [Slot Group](https://dev.epicgames.com/documentation/unreal-engine/animation-slots-in-unreal-engine?application_version=5.8#slotgroups).
+> [!NOTE]
+>
+> All sequence tracks must use Slots from the same [Slot Group](animation-slots-in-unreal-engine.md#slotgroups).
 
-For more information about slots and Slot Management see the [Slots](https://dev.epicgames.com/documentation/unreal-engine/animation-slots-in-unreal-engine?application_version=5.8) documentation.
+For more information about slots and Slot Management see the [Slots](animation-slots-in-unreal-engine.md) documentation.
 
 ### Using Multiple Slots
 
 Montages can contain many animation tracks using multiple slots in order to play animations on different regions of the mesh at the same time, or in instance of different states. Using Montages you can consolidate a group of related animations, and assign them to different Slots to playback in their respective circumstance using the same Asset. A single reload Montage can be used for any state a character occupies. For example, using Blueprints, a single reload Montage can be commanded to play animations from one Slot if the character is standing, and play animations from a different Slot if the character is lying prone.
 
-For best results when using multiple Slots in an Animation Montage, ensure that the length of each of your animation tracks are the same.
+> [!NOTE]
+>
+> For best results when using multiple Slots in an Animation Montage, ensure that the length of each of your animation tracks are the same.
 
 ## Playing Animation Montages
 
@@ -94,7 +100,7 @@ From the node's output, there are several events that you can use to activate co
 | **On Completed** | Functions can be connected from this pin to be activated when the Montage finishes playing and is fully blended out. |
 | **On Blend Out** | Here, functions can be activated when the Montage is starting to **Blend Out**, using **Blend Out Trigger Time** or if the Montage ends. |
 | **On Interrupted** | From this pin, functions can be activated when Montage playback is **Interrupted**. |
-| **On Notify Begin** | Functions can be activated from this pin when a **Play Montage Notify** is activated or a **Play Montage Notify Window** begins. For more information about the different types of Notifies and how to implement them into Animation Sequences or Montages, see the [Notifies](https://dev.epicgames.com/documentation/unreal-engine/animation-notifies-in-unreal-engine?application_version=5.8) documentation. |
+| **On Notify Begin** | Functions can be activated from this pin when a **Play Montage Notify** is activated or a **Play Montage Notify Window** begins. For more information about the different types of Notifies and how to implement them into Animation Sequences or Montages, see the [Notifies](animation-notifies-in-unreal-engine.md) documentation. |
 | **On Notify End** | When a **Play Montage Notify Window** ends, this pin will activate any connected functions. |
 | **Notify Name** | This pin outputs the active Notify's name. |
 
@@ -108,12 +114,12 @@ Inside your Animation Blueprint, on the AnimGraph, you can use a **Slot** node r
 
 ### Animation Blueprints Class Defaults
 
-When using [Layered Animation Blueprints](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-linking-in-unreal-engine?application_version=5.8) you can also define the behavior of montage playback in the Animation Blueprint's **Class Defaults** panel.
+When using [Layered Animation Blueprints](animation-blueprint-linking-in-unreal-engine.md) you can also define the behavior of montage playback in the Animation Blueprint's **Class Defaults** panel.
 
 ![montage asset class defaults properties](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5f671759-8987-4a5b-961a-02c1a0f8c0bd/montageclassdefaults.png)
 
 When you want a montage to play on all linked layers, you can enable the **Use Main Instance Montage Evaluation Data** property, which will use the main instance's montage data on all linked instances. For example, playing a montage on a main instance will play it on the linked layer too. This can be helpful for ensuring that montages are played in full, and not overridden by animation layers.
-For more information about using Linked Animation Blueprint Layers, see the [Using Layered Animations](https://dev.epicgames.com/documentation/unreal-engine/using-layered-animations-in-unreal-engine?application_version=5.8) for an example of how Montages can be used with layered animation systems.
+For more information about using Linked Animation Blueprint Layers, see the [Using Layered Animations](using-layered-animations-in-unreal-engine.md) for an example of how Montages can be used with layered animation systems.
 
 ## Montage Properties Reference
 
@@ -133,10 +139,10 @@ Here you can reference a list of properties that you can use to define the behav
 | **Blend Out** | When assigning blend behaviors, out of an Animation Montage, you can set the following options in this property:   * **Blend Time**: Set the blend time in sections, to dictate the duration of the blend to occur. * **Blend Option**: Select the method to which the blending will be performed. * **Custom Curve**: Assign a custom curve asset to be referenced when performing a blend. |
 | **Blend Out Trigger Time** | Set the threshold for a blend out process to begin. The assignable value is the time (in seconds) from the end of the Montage.  Using a value of **less** than 0 results in using **BlendOutTime**, so **BlendOut** finishes as the Montage ends. Using a value **greater** than or **equal** to 0 results in using the Montage End subtracting the **BlendOutTriggerTime** to trigger blend out. |
 | **Enable Auto Blend Out** | When toggled, the montage automatically blends out when the montage reaches its end. When disabled, no blending will occur and the final pose will last until stopped explicitly by another function. |
-| **Blend Profile In** | Select the Blend Profile to use when **Blending In** to the Montage. For more information on Blend Profiles, refer to the [Blend Profiles](https://dev.epicgames.com/documentation/unreal-engine/blend-masks-and-blend-profiles-in-unreal-engine?application_version=5.8#blendprofiles) documentation. |
-| **Blend Profile Out** | Select the Blend Profile to use when **Blending Out** of the Montage. For more information on Blend Profiles, refer to the [Blend Profiles](https://dev.epicgames.com/documentation/unreal-engine/blend-masks-and-blend-profiles-in-unreal-engine?application_version=5.8#blendprofiles) documentation. |
-| **Sync Group** | Define the name of the **Sync Group** the Montage is a part of. For more information about Sync Groups and using them in conjunction with Animation Montages, see the [Sync Groups](https://dev.epicgames.com/documentation/unreal-engine/animation-sync-groups-in-unreal-engine?application_version=5.8) documentation. |
-| **Sync Slot Index** | Define the **Sync Group Slot Index**. For more information about Sync Groups and using them in conjunction with Animation Montages, see the [Sync Groups](https://dev.epicgames.com/documentation/unreal-engine/animation-sync-groups-in-unreal-engine?application_version=5.8) documentation. |
+| **Blend Profile In** | Select the Blend Profile to use when **Blending In** to the Montage. For more information on Blend Profiles, refer to the [Blend Profiles](blend-masks-and-blend-profiles-in-unreal-engine.md#blendprofiles) documentation. |
+| **Blend Profile Out** | Select the Blend Profile to use when **Blending Out** of the Montage. For more information on Blend Profiles, refer to the [Blend Profiles](blend-masks-and-blend-profiles-in-unreal-engine.md#blendprofiles) documentation. |
+| **Sync Group** | Define the name of the **Sync Group** the Montage is a part of. For more information about Sync Groups and using them in conjunction with Animation Montages, see the [Sync Groups](animation-sync-groups-in-unreal-engine.md) documentation. |
+| **Sync Slot Index** | Define the **Sync Group Slot Index**. For more information about Sync Groups and using them in conjunction with Animation Montages, see the [Sync Groups](animation-sync-groups-in-unreal-engine.md) documentation. |
 | **Time Stretch Curve** | With Time Stretch Curves you can specify play-rate adjustments using an Animation Curve during animation playback. A Time Stretch Curves will only be referenced during playback when the montage has a non-default play rate. In this property you can define the following properties.   * **Sampling Rate**: Desired Sampling rate of the above curve. This will be rounded off so we sample the whole curve with a fixed time step. * **Curve Value Min Precision**: Minimum delta allowed between consecutive sampled segments. Below this value, segments will be combined to optimize the number of markers. * **Markers**: Lists an optimized array of markers. |
 | **Time Stretch Curve Name** | Define the name of the Time Stretch Curve you want to use to affect the Animation Montage playback. |
 
@@ -151,7 +157,7 @@ While working with an Animation Montage in the Animation Sequence Editor you wil
 | **Section Name** | Reference or rename the selected section. |
 | **Next Section Name** | Reference the next section from the selected section as defined in the Montage Section panel. |
 | **Slot Index** | Definable Slot Index value that can be referenced when using a Linked Montage. |
-| **Link Method** | When using Linked Montages, you can define the **Link Method** in this property as well as in the Right-Click context menu on the relevant Animation Sequence. Refer to the **Set Elements To…** property in the [Adding Animations](https://dev.epicgames.com/documentation/unreal-engine/animation-montage-editor-in-unreal-engine?application_version=5.8#addinganimations) section. |
+| **Link Method** | When using Linked Montages, you can define the **Link Method** in this property as well as in the Right-Click context menu on the relevant Animation Sequence. Refer to the **Set Elements To…** property in the [Adding Animations](animation-montage-editor-in-unreal-engine.md#addinganimations) section. |
 | **Linked Sequence** | Reference of the Animation Sequence the Notify is linked to. |
 
 ### Animations
@@ -166,8 +172,8 @@ Here you will find a reference for the available properties you can use to edit 
 | **Start Time** | Indicates the **Start Time** in seconds of the selected Animation in relation to the Sequence. |
 | **End Time** | Lists the **End Time** of the selected Animation in seconds in relation to the Sequence. |
 | **Play Rate** | Factor of **Play Rate**. Where a value of 2 makes the montage playback at double speed, while a value of 0.5 plays back at half speed. |
-| **Loop Count** | Define the number of **Loops** the Animation performs by default.  Changing this value alters the Animation in the Montage, resulting in any loops to be innate to the Animation. To have a dynamic looping Animation, you should set any Animation to only perform one loop, and use game logic to decide how many loops should be performed based on context. |
+| **Loop Count** | Define the number of **Loops** the Animation performs by default.  [!NOTE]  Changing this value alters the Animation in the Montage, resulting in any loops to be innate to the Animation. To have a dynamic looping Animation, you should set any Animation to only perform one loop, and use game logic to decide how many loops should be performed based on context. |
 | **Preview Window** | With the **Preview Window** you can see a preview of the animation playback on the mesh. You can pause or play this animation preview with the **Play**/**Pause** button. You can also scrub through the animation using the simplified timeline under the preview window. |
-| **Start Position** | Lists the **Start Position**, in seconds, in relation to the entire Montage.  The first animation in an Animation Montage must have a **Start Time** of 0. |
+| **Start Position** | Lists the **Start Position**, in seconds, in relation to the entire Montage.  [!NOTE]  The first animation in an Animation Montage must have a **Start Time** of 0. |
 
-For Notify properties, see the [Animation Notifies](https://dev.epicgames.com/documentation/unreal-engine/animation-notifies-in-unreal-engine?application_version=5.8) documentation.
+For Notify properties, see the [Animation Notifies](animation-notifies-in-unreal-engine.md) documentation.

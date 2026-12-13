@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn about BuildGraph Elements.
+
 **BuildGraph** scripts are written in XML. This document covers the types of data found within BuildGraph scripts, as well as their overall structure.
 
 ## Elements

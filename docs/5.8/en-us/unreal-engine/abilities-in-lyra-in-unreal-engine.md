@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-Lyra uses the [Gameplay Ability System](https://dev.epicgames.com/documentation/unreal-engine/gameplay-ability-system-for-unreal-engine?application_version=5.8) (**GAS**) to orchestrate most of its gameplay. Abilities can be innate to hero data like jump, granted from an action like a Game feature, gained through Experience, or granted from Equipment.
+An overview of how Lyra uses the Gameplay Ability System for its Gameplay.
+
+Lyra uses the [Gameplay Ability System](gameplay-ability-system-for-unreal-engine.md) (**GAS**) to orchestrate most of its gameplay. Abilities can be innate to hero data like jump, granted from an action like a Game feature, gained through Experience, or granted from Equipment.
 
 ## What is the Gameplay Ability System and Why Use It?
 
@@ -48,24 +50,8 @@ This guarantees that some of its Abilities, Attributes, and Effects persist betw
 
 Lyra accommodates this through the **ULyraHeroComponent** and the **ULyraPawnExtensionComponent**. These Components are responsible for granting a specific set of Abilities, Attributes, and Gameplay Effects to the PlayerState's AbilitySystemComponent when it's possessed by a valid Controller. These are revoked automatically when the Pawn is eliminated, unpossessed, or otherwise removed from play.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can navigate to the ULyraHeroComponent from the <code>c:\\ReleaseWorkspace\\Samples\\Games\\Lyra\\Source\\LyraGame\\Hero\\LyraHeroComponent.h</code> directory and the ULyraPawnExtensionComponent from the <code>c:\\Lyra\\Source\\LyraGame\\Pawn\\LyraPawnExtensionComponent.h</code> file directory.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You can navigate to the ULyraHeroComponent from the `c:\ReleaseWorkspace\Samples\Games\Lyra\Source\LyraGame\Hero\LyraHeroComponent.h` directory and the ULyraPawnExtensionComponent from the `c:\Lyra\Source\LyraGame\Pawn\LyraPawnExtensionComponent.h` file directory.
 
 ### ALyraGameState
 
@@ -77,50 +63,28 @@ High-level game phase logic is managed server-side by the **Lyra Game State** (*
 | Playing | In this phase, the Game has begun and is currently in play. Scoring and time limits are tracked, and will transition to PostGame when appropriate. |
 | PostGame | This phase reapplies damage immunity and disables controls on all players, then transitions to the next match round. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "While <strong>Game States</strong> exist on both the Client and Server, <strong>Game Mode</strong> is server-only",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> While **Game States** exist on both the Client and Server, **Game Mode** is server-only
 
 ### Game Phase Abilities
 
 Game Phase abilities extend from the **ULyraGamePhaseAbility** class, with each ability encapsulating an individual state. The Game State logic assumes ability activation is phase start, and ability end is phase end. This provides you with the capability to listen for the start or end of specific phases, using the **Gameplay Tag** `GamePhaseTag`.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "| */ Defines the game phase this game phase ability is part of.  For example, if your game phase is GamePhase.RoundStart, then it will cancel all sibling phases.\n\n\tSo, if you had a phase such as GamePhase.WaitingToStart that was active, starting the ability part of RoundStart would end WaitingToStart. However, to get nested behaviors you can also nest the phases. For example, GamePhase.Playing.NormalPlay, is a sub-phase of the parent GamePhase.Playing, so changing the sub-phase to GamePhase.Playing.SuddenDeath, would stop any ability tied to GamePhase.Playing.*, but wouldn&#39;t end any ability tied to the GamePhase.Playing phase.\n\n\t\tUPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = &quot;Lyra|Game Phase&quot;)\n\t\tFGameplayTag GamePhaseTag;\n\t |",
-  "lines_of_code": 7,
-  "id": 186085,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODYwODUsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0NjoxOSswMDowMCJ9--af1b4aea38ee183e282458d6c13dfa460047db82273d5ad560cee25aa420310b",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+| */ Defines the game phase this game phase ability is part of.  For example, if your game phase is GamePhase.RoundStart, then it will cancel all sibling phases.
+
+	So, if you had a phase such as GamePhase.WaitingToStart that was active, starting the ability part of RoundStart would end WaitingToStart. However, to get nested behaviors you can also nest the phases. For example, GamePhase.Playing.NormalPlay, is a sub-phase of the parent GamePhase.Playing, so changing the sub-phase to GamePhase.Playing.SuddenDeath, would stop any ability tied to GamePhase.Playing.*, but wouldn't end any ability tied to the GamePhase.Playing phase.
+
+		UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Lyra|Game Phase")
+		FGameplayTag GamePhaseTag;
+	 |
 ```
 
 You can switch phases from Blueprint using the **Lyra Game Phase Subsystem** (**ULyraGamePhaseSubsytem**), which ends the previous phase ability (if it's running) and activates a new one.
 
 ### Input Tag Activation Support
 
-Abilities granted through the **Gameplay Ability Set** (**UGameplayAbilitySet**) will automatically check for activation if a matching **Input Tag** is received from[Lyra's Input system](https://dev.epicgames.com/documentation/unreal-engine/lyra-input-settings-in-unreal-engine?application_version=5.8). This streamlines ability activation without having to rely on opaque numeric **Input ID** numbers or manually handling **Input Action** events. Examples include jumping (GA\_Hero\_Jump) and weapon firing (GA\_Weapon\_Fire), described below.
+Abilities granted through the **Gameplay Ability Set** (**UGameplayAbilitySet**) will automatically check for activation if a matching **Input Tag** is received from[Lyra's Input system](lyra-input-settings-in-unreal-engine.md). This streamlines ability activation without having to rely on opaque numeric **Input ID** numbers or manually handling **Input Action** events. Examples include jumping (GA\_Hero\_Jump) and weapon firing (GA\_Weapon\_Fire), described below.
 
 ### Expanded Tag Relationship System
 
@@ -156,9 +120,9 @@ Ability Sets can be granted in a variety of ways:
 
 | Method To Grant Ability Set | Description |
 | --- | --- |
-| ULyraExperienceDefinition ULyraPawnData | A list of Ability Sets is defined in the **ULyraPawnData** asset. These assets can be referenced from the **ULyraExperience Definition**, and its Ability Sets will be granted to the player's Pawn automatically upon initialization. This is mediated by ULyraPlayerState when the Experience is loaded. |
+| ULyraExperienceDefinition ULyraPawnData | A list of Ability Sets is defined in the **ULyraPawnData** asset. These assets can be referenced from the **ULyraExperience Definition**, and its Ability Sets will be granted to the player's Pawn automatically upon initialization. This is mediated by ULyraPlayerState when the Experience is loaded. > [!NOTE] > These abilities are granted to the Player State, not the Pawn it possesses. They may be granted before a Pawn is possessed and persist even if the possessed Pawn changes. They won't be Activated until the Pawn itself is possessed, even if their Activation Policy is set to On Spawn. Plan accordingly. |
 | Game Feature Actions | **UGameFeatureAction\_AddAbilities** can grant Ability Sets to an Actor upon activation. These Actions can be added to Game Feature plugins or the Experience Definition itself. |
-| Equipment | **ULyraEquipmentDefinitions** can also grant AbilitySets to the Actor they're added to. This is mediated by the **ULyraPlayerState** when the Experience is loaded. |
+| Equipment | **ULyraEquipmentDefinitions** can also grant AbilitySets to the Actor they're added to. This is mediated by the **ULyraPlayerState** when the Experience is loaded. > [!NOTE] > These abilities are granted to the Player State, not the Pawn it possesses. They may be granted before a Pawn is possessed and persist even if the possessed Pawn changes. They won't be Activated until the Pawn itself is possessed, even if their Activation Policy is set to On Spawn. Plan accordingly. |
 
 ## ULyraGameplayAbility
 
@@ -185,7 +149,7 @@ Allows ability activation to be automatically handled by the Lyra framework.
 | None | Activation is done manually by game code or Blueprint. |
 | On Spawn | The ability is activated as soon as a valid Avatar is assigned to the PlayerState. The Weapon Reload Gameplay Ability (**GA\_Weapon\_AutoReload**) is set to On Spawn. It activates immediately and runs passively, checking at periodic intervals if the current magazine is empty. The ability does not end until the Pawn is unpossessed. |
 | On Input Triggered | The ability is activated once as soon as the associated Input Tag is triggered. **Aim Down Sights** (**ADS**), Grenade, and other similar abilities are set to On Input Triggered. They are activated once and do not reactivate automatically if the button is held. |
-| While Input Active | The ability is activated continuously for as long as the associated Input Tag is triggered. Weapon Fire abilities like **GA\_Weapon\_Fire\_Shotgun** are set to While Input Active. They play a firing Animation Montage, then wait until the refire time has elapsed, and then will end the ability. This is because the Retrigger Instanced Ability is set to false, redundant activation messages are ignored until the ability is finished. |
+| While Input Active | The ability is activated continuously for as long as the associated Input Tag is triggered. Weapon Fire abilities like **GA\_Weapon\_Fire\_Shotgun** are set to While Input Active. They play a firing Animation Montage, then wait until the refire time has elapsed, and then will end the ability. This is because the Retrigger Instanced Ability is set to false, redundant activation messages are ignored until the ability is finished. > [!NOTE] > We recommend caution using this activation if the Retrigger Instanced Ability is set, otherwise you could spam activation and get undesired effects. |
 
 ### K2\_CanActivateAbility
 
@@ -255,7 +219,7 @@ These are some examples of how the Blueprint subclasses make use of the extended
 
 ## FLyraGameplayEffectContext
 
-The **Lyra Gameplay Effect Context** extends from the default **Gameplay Effect Context** (**FGameplayEffectContext**) struct provided by the GAS to define additional data members and functions to be sent to **Gameplay Cue Notifies**. Because FGameplayEffectContext is a struct type, it needs a replacement type that can be correctly recognized by Unreal and the Gameplay Ability System. The Lyra Gameplay Effect Context overrides multiple functions:
+The **Lyra Gameplay Effect Context** extends from the default **Gameplay Effect Context** (**FGameplayEffectContext**) struct provided by the GAS to define additional data members and functions to be sent to **Gameplay Cue Notifies**. Because FGameplayEffectContext is a struct type, it needs a replacement type that can be correctly recognized by the Gameplay Ability System. The Lyra Gameplay Effect Context overrides multiple functions:
 
 | Function | Description |
 | --- | --- |

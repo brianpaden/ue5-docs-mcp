@@ -1,6 +1,6 @@
 # Set Physics Joint Drive Use Skeletal Animation
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetPhysicsJointDriveUseSkeletalAnimation
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setphysicsjointdriveuseskeletalanimation
 
 > Application Version: 5.8
 

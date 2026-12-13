@@ -4,11 +4,15 @@
 
 > Application Version: 5.8
 
+Describes how you can use Skin Weight Profiles to improve visual fidelity on lower end platforms.
+
 The **Skin Weight Profile (SWP)** system enables you the ability to replace, a subset of, the original Skin Weights (SW) stored as part of a **Skeletal Mesh**.
 While the use-cases for this system may vary, one possible use-case is to improve visual fidelity in situations or on certain platforms that disable any dynamic character parts.
 
 For example in the video below, a character with a coat may have its dynamic parts disabled in order to improve performance on lower-end platforms.
 When the foot is raised, this leads to undesirable clipping. Using Skin Weight Profiles, you can achieve a suitable alternative to using more expensive dynamics and mitigate the amount of clipping.
+
+[Video: 0\_s5ujvgtp](https://dev.epicgames.com/community/api/cms/videos/0_s5ujvgtp/embed.html)
 
 Below you can also see the difference between using dynamic cloth, copy pose without Skin Weight Profiles, and running with Skin Weight Profiles.
 
@@ -65,9 +69,9 @@ If you update any of the source data for the Skin Weight Profile, you can reimpo
 To do so, click the **Reimport** icon for the SWP you wish to reimport.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2b6e271d-813b-4643-82f3-2dfa1ca81879/reimportswp.png)
-
-
-If you have multiple LODs, you can select which LOD you wish to reimport a SWP for from the reimport menu.
+> [!NOTE]
+>
+> If you have multiple LODs, you can select which LOD you wish to reimport a SWP for from the reimport menu.
 
 #### Reimporting with a Different File
 
@@ -80,13 +84,13 @@ Inside the **Skeletal Mesh Editor**, you can reimport Skin Weights from a differ
 You can remove a Profile, or a LOD within a Profile, inside the **Skeletal Mesh Editor** by clicking the **Remove Profile** button.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a6eca2f1-c2af-49de-919a-530613b02c50/removeprofile.png)
-
-
-You can remove an entire SWP or LOD within a profile from the remove option.
+> [!NOTE]
+>
+> You can remove an entire SWP or LOD within a profile from the remove option.
 
 ### Previewing a Profile
 
-You can preview what the different Skin Weights for a specific SWP look like inside the [Animation Editors](https://dev.epicgames.com/documentation/unreal-engine/animation-editors-in-unreal-engine?application_version=5.8) in the Viewport, or during a Play in Editor session.
+You can preview what the different Skin Weights for a specific SWP look like inside the [Animation Editors](animation-editors-in-unreal-engine.md) in the Viewport, or during a Play in Editor session.
 
 You can set a specific SWP for a Skinned Mesh component (or child class), by selecting it in the Viewport and selecting the desired profile to preview.
 
@@ -97,15 +101,15 @@ You can set a specific SWP for a Skinned Mesh component (or child class), by sel
    Debug information will be displayed in the Viewport when selecting a SWP to preview.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a8be0140-1818-40b7-874f-169a8e2600c7/previewskinweight_02.png)
-
-
-   You can also preview Skin Weights inside the Main Level Editor Viewport through the **Details** panel and the **Skin Weights Profile** setting.
-
-   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7de7220d-ee9e-4544-8538-d31f041cf39e/previewskinweight_04.png)
+   > [!NOTE]
+   >
+   > You can also preview Skin Weights inside the Main Level Editor Viewport through the **Details** panel and the **Skin Weights Profile** setting.
+   >
+   > ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7de7220d-ee9e-4544-8538-d31f041cf39e/previewskinweight_04.png)
 
 ## Runtime Blueprint Exposed API
 
-At runtime, you can set up a SWP for a Skinned Mesh component (or any child-class) using the provided ([Blueprint](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8) exposed) API.
+At runtime, you can set up a SWP for a Skinned Mesh component (or any child-class) using the provided ([Blueprint](blueprints-visual-scripting-in-unreal-engine.md) exposed) API.
 
 | Name | Blueprint Node | Description |
 | --- | --- | --- |
@@ -125,7 +129,9 @@ Using the **Static** path, during serialization of the Skeletal Mesh data, the s
 It will take the original Skin Weight buffer and overwrite its data with that of the default profile.
 This means that whenever a default SWP is loaded using the Static path, no more changes can be applied afterward, and the original data will be lost until the Skeletal Mesh is reloaded.
 
-If the user tries to change to the Dynamic path or try and set a SWP manually the system will cause an error.
+> [!WARNING]
+>
+> If the user tries to change to the Dynamic path or try and set a SWP manually the system will cause an error.
 
 ### Dynamic Path
 

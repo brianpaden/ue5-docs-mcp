@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-The [Modeling Mode Overview](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8), introduces you to **PolyGroups**, and the [Quick Start](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-quick-start-in-unreal-engine?application_version=5.8) guide shows you how to use some of the tools for assigning PolyGroups. We recommend reviewing these two documents before continuing.
+Learn the use of PolyGroups and how to create them.
+
+The [Modeling Mode Overview](modeling-mode-in-unreal-engine.md), introduces you to **PolyGroups**, and the [Quick Start](modeling-mode-quick-start-in-unreal-engine.md) guide shows you how to use some of the tools for assigning PolyGroups. We recommend reviewing these two documents before continuing.
 
 This guide further explores the tools for creating PolyGroups and how you can use these groups in other tools and scripts. The goal at the end of this guide is to understand PolyGroups to build an efficient workflow for creating and editing your geometry in-engine.
 
@@ -35,26 +37,10 @@ For example, using the cube [imported](working-with-content/static-meshes/import
 
 [Video: V_gLWGG2](https://dev.epicgames.com/community/api/cms/videos/V_gLWGG2/embed.html)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To visualize the PolyGroups on the mesh, set <strong>Face Color Mode</strong> to <strong>By Group</strong>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> To visualize the PolyGroups on the mesh, set **Face Color Mode** to **By Group**.
 
-With PolyGroups set, you can use the [PolyGroup Edit](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-in-unreal-engine?application_version=5.8) tool under the **Model** category. However, the current PolyGroups each represent a single triangle, which isn't the best use of the PolyGroup Edit tool.
+With PolyGroups set, you can use the [PolyGroup Edit](polygroup-edit-tool-in-unreal-engine.md) tool under the **Model** category. However, the current PolyGroups each represent a single triangle, which isn't the best use of the PolyGroup Edit tool.
 
 ![Creating PolyGroups in Unreal Engine](https://dev.epicgames.com/community/api/documentation/image/f8b34127-0c3a-4a9b-83bb-f353318888e3)
 
@@ -99,47 +85,15 @@ As shown in the video above, the **Tri Select** tool can assign a PolyGroup to o
 
 *In the video, new PolyGroups are created at the intersection of each edge loop.*
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Triangles not assigned a PolyGroup are automatically grouped into one.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Triangles not assigned a PolyGroup are automatically grouped into one.
 
 ### Merge
 
 When using the **PolyGroup Edit** tool, you can continue combining existing PolyGroups into a new group.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The process of combining existing PolyGroups is destructive, meaning the prior PolyGroups will no longer exist.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The process of combining existing PolyGroups is destructive, meaning the prior PolyGroups will no longer exist.
 
 [Video: V_rMwiV7](https://dev.epicgames.com/community/api/cms/videos/V_rMwiV7/embed.html)
 
@@ -147,7 +101,7 @@ When using the **PolyGroup Edit** tool, you can continue combining existing Poly
 
 ### Paint PolyGroups Tool
 
-There are dedicated tools for creating PolyGroups, and one is the [Paint PolyGroups](https://dev.epicgames.com/documentation/unreal-engine/paint-polygroups-tool-in-unreal-engine?application_version=5.8) tool, where you can interactively paint your groupings.
+There are dedicated tools for creating PolyGroups, and one is the [Paint PolyGroups](paint-polygroups-tool-in-unreal-engine.md) tool, where you can interactively paint your groupings.
 
 [Video: 1_cef7owgs](https://dev.epicgames.com/community/api/cms/videos/1_cef7owgs/embed.html)
 
@@ -160,28 +114,12 @@ You can use the **Action** setting to choose any of the following selection mode
 - **Group Fill**
 - **Lasso**
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To see what PolyGroup is assigned, hover over said PolyGroup and use the hotkey <strong>Shit + G</strong>. The <strong>Set Group</strong> row will update to the associated number.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> To see what PolyGroup is assigned, hover over said PolyGroup and use the hotkey **Shit + G**. The **Set Group** row will update to the associated number.
 
 ### Generate PolyGroups Tool
 
-Another dedicated tool for grouping triangles is the [Generate PolyGroups](https://dev.epicgames.com/documentation/unreal-engine/generate-polygroups-tool-in-unreal-engine?application_version=5.8) tool. PolyGroups are automatically assigned upon opening the tool. How the PolyGroups are assigned is determined by the **Conversion Mode**.
+Another dedicated tool for grouping triangles is the [Generate PolyGroups](generate-polygroups-tool-in-unreal-engine.md) tool. PolyGroups are automatically assigned upon opening the tool. How the PolyGroups are assigned is determined by the **Conversion Mode**.
 
 | Conversion Mode | Description |
 | --- | --- |
@@ -215,26 +153,10 @@ The Polygroup Mode has the following grouping options:
 
 ### PolyGroup Layers
 
-Because PolyGroups are arbitrary, you can create multiple **PolyGroup Layers** to handle different sets of them on the same model. You can configure these layers in the [Edit Attributes](https://dev.epicgames.com/documentation/unreal-engine/edit-attributes-tool-in-unreal-engine?application_version=5.8) tool of the **Attributes** category.
+Because PolyGroups are arbitrary, you can create multiple **PolyGroup Layers** to handle different sets of them on the same model. You can configure these layers in the [Edit Attributes](edit-attributes-tool-in-unreal-engine.md) tool of the **Attributes** category.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "PolyGroup Layers are not universal to your project. Instead, you create them for individual static mesh assets. This particular assignment means that you cannot assume that two different meshes have the same PolyGroup layers. However, it also means that you can define them as needed on a case-by-case basis.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> PolyGroup Layers are not universal to your project. Instead, you create them for individual static mesh assets. This particular assignment means that you cannot assume that two different meshes have the same PolyGroup layers. However, it also means that you can define them as needed on a case-by-case basis.
 
 ## Using PolyGroups
 
@@ -246,31 +168,15 @@ Additional ways in which PolyGroups help with constructing a mesh include:
 
 - Precise region edits. [Video: 1_61znr2pq](https://dev.epicgames.com/community/api/cms/videos/1_61znr2pq/embed.html) *Four PolyGroups are merged into one for extrusion.*
 - Hole creation. [Video: 1_x1x2rhf0](https://dev.epicgames.com/community/api/cms/videos/1_x1x2rhf0/embed.html)
-- Smoothing a mesh with the [Subdivide](https://dev.epicgames.com/documentation/unreal-engine/subdivide-tool-in-unreal-engine?application_version=5.8) tool. ![Subdividing a model in Unreal Engine](https://dev.epicgames.com/community/api/documentation/image/55082212-2125-4a1b-ac59-cf1b05b81b7f)
-- Creating deformations with the [Deform PolyGroups](https://dev.epicgames.com/documentation/unreal-engine/deform-polygroups-tool-in-unreal-engine?application_version=5.8) tool. [Video: 1_dnr4rykq](https://dev.epicgames.com/community/api/cms/videos/1_dnr4rykq/embed.html)
+- Smoothing a mesh with the [Subdivide](subdivide-tool-in-unreal-engine.md) tool. ![Subdividing a model in Unreal Engine](https://dev.epicgames.com/community/api/documentation/image/55082212-2125-4a1b-ac59-cf1b05b81b7f)
+- Creating deformations with the [Deform PolyGroups](deform-polygroups-tool-in-unreal-engine.md) tool. [Video: 1_dnr4rykq](https://dev.epicgames.com/community/api/cms/videos/1_dnr4rykq/embed.html)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Interior vertices of a PolyGroup are not selectable, only bordering vertices. To select the interior vertices, use <strong>Decompose</strong> to deconstruct the PolyGroup.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Interior vertices of a PolyGroup are not selectable, only bordering vertices. To select the interior vertices, use **Decompose** to deconstruct the PolyGroup.
 
 ### Creating UVs
 
-You can use PolyGroups to assist in creating UVs for your model. In the [Modeling Mode Quick Start](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-quick-start-in-unreal-engine?application_version=5.8) guide, six PolyGroups are assigned to the crate (one per side). Then UV islands are generated based on the existing PolyGroups.
+You can use PolyGroups to assist in creating UVs for your model. In the [Modeling Mode Quick Start](modeling-mode-quick-start-in-unreal-engine.md) guide, six PolyGroups are assigned to the crate (one per side). Then UV islands are generated based on the existing PolyGroups.
 
 ![Using PolyGroups to UV Unwrap in Unreal Engine](https://dev.epicgames.com/community/api/documentation/image/815e6f1c-04e3-4f8e-9dba-b62b237661cd)
 

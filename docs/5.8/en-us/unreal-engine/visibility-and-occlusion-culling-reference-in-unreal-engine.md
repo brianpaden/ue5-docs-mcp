@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A reference for available visibility and occlusion culling methods' settings.
+
 In this page, you'll find settings for your project and different volume types that are used for visibility and occlusion culling in your Unreal Engine projects.
 
 ## Project Settings
@@ -12,11 +14,13 @@ The **Project Settings** contains culling settings that affect the entirety of y
 
 You can view these settings by opening the Project Settings window, select **Rendering** and locate the **Culling** section.
 
+![ProjectSettings.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5d3d3726-3488-4640-809a-7dadec2315c2/projectsettings.png)
+
 Click image for full size.
 
 | Property | Description |
 | --- | --- |
-| **Occlusion Culling** | Allows occlusion query methods (such as Hardware, Software, and Round Robin Occlusion Queries) to cull Actors. This setting does not disable distance-based culling methods, like Cull Distance or Precomputed Visibility Volumes.  Disabling occlusion culling can have significant performance implications for your project and levels depending on the number of Actors being rendered. |
+| **Occlusion Culling** | Allows occlusion query methods (such as Hardware, Software, and Round Robin Occlusion Queries) to cull Actors. This setting does not disable distance-based culling methods, like Cull Distance or Precomputed Visibility Volumes.  [!NOTE]  Disabling occlusion culling can have significant performance implications for your project and levels depending on the number of Actors being rendered. |
 | **Min Screen Radius for Lights** | Sets the minimum screen radius at which lights are culled from view. Larger values can improve performance by culling lights more quickly. However, very large values can degrade performance if large occluders are not rendered. |
 | **Min Screen Radius for Early Z Pass** | Sets the minimum screen radius for objects to be culled by the Early-Z Pass. Larger values can improve performance by culling objects more quickly. However, very large values can degrade performance if large occluders are not rendered. |
 | **Min Screen Radius for Cascaded Shadow Maps** | Sets the minimum screen radius for objects to be culled for Cascaded Shadow Map depth passes. Larger values can improve performance. However, they can cause artifacts as objects stop casting shadows at closer distances from the camera. |
@@ -25,6 +29,8 @@ Click image for full size.
 ## Actor Settings
 
 Selected Actors in a Level or Blueprint contain distance settings accessed through their **Details** panel. They enable per-instance distances to be set or whether the Actor is culled using a Cull Distance Volume.
+
+![DetailsPanel-1.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9014f58b-9a11-44b0-b7cd-2f08018e8ac3/detailspanel-1.png)
 
 Click for full size image.
 
@@ -62,7 +68,9 @@ In the **World Settings** under **Precomputed Visibility** you'll have access to
 | **Visibility Cells** | World space size of precomputed visibility cells in the x and y. Smaller sizes produce more effective occlusion culling at the cost of increased runtime memory usage and lighting build times. |
 | **Visibility Aggressiveness** | Determines how aggressive precomputed visibility should be. More aggressive settings cull more objects, but also cause more visibility errors like popping. |
 
-For additional information, see [Precomputed Visibility Volumes](https://dev.epicgames.com/documentation/unreal-engine/precomputed-visibility-volumes-in-unreal-engine?application_version=5.8).
+> [!NOTE]
+>
+> For additional information, see [Precomputed Visibility Volumes](precomputed-visibility-volumes-in-unreal-engine.md).
 
 ## Precomputed Visibility Override Volume
 
@@ -76,4 +84,6 @@ For additional information, see [Precomputed Visibility Volumes](https://dev.epi
 | **Override Invisible Actors** | An array of Actors that will always be considered invisible by precomputed visibility when viewed from inside this volume. |
 | **Override Invisible Levels** | An array of level names whose Actors will always be considered invisible by precomputed visibility when viewed from inside this volume. |
 
-For additional information, see [Precomputed Visibility Volumes](https://dev.epicgames.com/documentation/unreal-engine/precomputed-visibility-volumes-in-unreal-engine?application_version=5.8).
+> [!NOTE]
+>
+> For additional information, see [Precomputed Visibility Volumes](precomputed-visibility-volumes-in-unreal-engine.md).

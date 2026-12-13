@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of how to set up a mesh partition definition.
+
 Setting up a new mesh partition requires a few different assets that work together to make the development process more efficient with a higher level of control. Mesh terrain is designed with the idea that a core technical artist or lead will define a number of files like the mesh partition definition data asset, transformer pipeline data assets, material, weight channels, and priority layers. This structure minimizes the number of shader permutations, incompatible layer structures, unnecessary weight channels, and more.
 
 ## Naming Conventions and Standards
@@ -125,24 +127,8 @@ _Transformer pipeline example used for preview sections._
 
 The Collision Transformer enables and defines the generation of collision geometry which is decoupled from the visual mesh.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you need to simplify the collision geometry, adjust the Error Tolerance setting.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> If you need to simplify the collision geometry, adjust the Error Tolerance setting.
 
 ![Collision transformer settings](https://dev.epicgames.com/community/api/documentation/image/9ffb611a-9f57-4fe0-8be7-24d0b2e42306)
 
@@ -243,7 +229,7 @@ You do not need to author `ScreenSize`. The transformer measures the achieved�
 Tuning loop:
 
 1. Set `ErrorTolerance` per LOD, leaving `ScreenSize = 0`.
-2. Build, then check the log: If the LOD pops too late or early, change `PixelError` (not `ErrorTolerance`) - that re-maps the same geometry to a different activation distance without re-running the simplifier. If the achieved deviation is much smaller than the budget, the triangle-fraction cap is binding. Raise `MaxTrianglesFraction` to let the simplifier ride the error budget instead.
+2. Build, then check the log: ```ini Static mesh transformer LOD2 simplified: 12345 -> 1234 tris (10.0% retained), ErrorTolerance=2.000000, achieved MaxDeviation symmetric=1.872 one-sided=1.640Static mesh transformer: LOD2 ScreenSize=0.142 (source: auto, ...) ``` If the LOD pops too late or early, change `PixelError` (not `ErrorTolerance`) - that re-maps the same geometry to a different activation distance without re-running the simplifier. If the achieved deviation is much smaller than the budget, the triangle-fraction cap is binding. Raise `MaxTrianglesFraction` to let the simplifier ride the error budget instead.
 
 #### Derive Target ErrorTolerance from ScreenSize
 
@@ -269,24 +255,8 @@ You author:
 
 The engine sets `ErrorTolerance = 0` (so the error budget never stops collapses), and `MaxTrianglesFraction = ScreenSize` (so retention is the binding criterion). `PixelError` is unused.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "In this mode, <code>ScreenSize</code> serves two purposes: it drives both the simplifier's retention-fraction target and the LOD's activation screen size. That is intentional — the simplification level scales with the LOD's on-screen footprint — but it means you cannot independently target, for example, an LOD2 activation of 0.3 screen size with 10% triangles. Pick one of the other modes for that.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> In this mode, `ScreenSize` serves two purposes: it drives both the simplifier's retention-fraction target and the LOD's activation screen size. That is intentional — the simplification level scales with the LOD's on-screen footprint — but it means you cannot independently target, for example, an LOD2 activation of 0.3 screen size with 10% triangles. Pick one of the other modes for that.
 
 #### Custom
 
@@ -294,20 +264,17 @@ All fields are editable. Use this mode only when you need to break the pairing b
 
 ### A Worked LOD Chain (Four LODs, Terrain-Style Mesh)
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "LOD0 — bReduceMesh = false (source geometry, ScreenSize defaults to 1.0), or use a conservative ErrorTolerance to get simplification in flat areas for free.\n\nLOD1\n  Mode            = Derive ScreenSize from Error\n  ErrorTolerance  = 4.0   \n  PixelError      = 8\n  MaxTrianglesFraction = 0.5     // force at least 2× reduction\n  MinTrianglesFraction = 0.05\n\nLOD2\n",
-  "lines_of_code": 10,
-  "id": 187114,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODcxMTQsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo1MjoyNiswMDowMCJ9--80e9ce1aea896a14da45723f910edd63147b04c7dbb359a488f4268b4feaf0b1",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+LOD0 — bReduceMesh = false (source geometry, ScreenSize defaults to 1.0), or use a conservative ErrorTolerance to get simplification in flat areas for free.
+
+LOD1
+  Mode            = Derive ScreenSize from Error
+  ErrorTolerance  = 4.0   
+  PixelError      = 8
+  MaxTrianglesFraction = 0.5     // force at least 2× reduction
+  MinTrianglesFraction = 0.05
+
+LOD2
 ```
 
 LOD0 is the source. LOD1 and LOD2 author error budgets and let the activation screen size fall out of the achieved deviation. LOD3 drops to the cheap retention-only mode for the smallest, far-distance LOD where the error metric isn't worth tuning.
@@ -323,20 +290,8 @@ LOD0 is the source. LOD1 and LOD2 author error budgets and let the activation sc
 
 Every LOD logs to `LogMegaMeshEditor` after build, for example:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "LOD1 simplified: 240000 -&gt; 60012 tris (25.0% retained), ErrorTolerance=1.000000, achieved MaxDeviation symmetric=0.974 one-sided=0.812LOD1 ScreenSize=0.512 (source: auto, calculated (from actual geometric deviation and PixelError): 0.512)",
-  "lines_of_code": 1,
-  "id": 187115,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODcxMTUsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo1MjoyNiswMDowMCJ9--51957839bee55c432aaff4300b4e2ec4c63cbcb9756c1a1507191c4c5fb63795",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+LOD1 simplified: 240000 -> 60012 tris (25.0% retained), ErrorTolerance=1.000000, achieved MaxDeviation symmetric=0.974 one-sided=0.812LOD1 ScreenSize=0.512 (source: auto, calculated (from actual geometric deviation and PixelError): 0.512)
 ```
 
 - `Achieved MaxDeviation` much smaller than `ErrorTolerance`- A triangle-fraction cap was binding. Raise `MaxTrianglesFraction` or lower `MinTrianglesFraction`.

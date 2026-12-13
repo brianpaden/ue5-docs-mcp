@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Layout and widget complexities not demonstrated in the Slate Viewer Widget Gallery.
+
 ## Common Slate Arguments
 
 The following arguments are common to every single widget that is created.

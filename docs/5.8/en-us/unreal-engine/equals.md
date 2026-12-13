@@ -1,6 +1,6 @@
 # Equals
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Equals
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/equals
 
 > Application Version: 5.8
 

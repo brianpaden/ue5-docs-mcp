@@ -1,8 +1,10 @@
 # GetBoolOverrideFromAsset
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/GetBoolOverrideFromAsset
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getbooloverridefromasset
 
 > Application Version: 5.8
+
+GetBoolOverrideFromAsset (v1) Get Bool Override from Asset Dataflow Node
 
 ### Description
 

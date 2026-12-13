@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Instructions on how to get started using Pix with Unreal Engine
+
 Pix is a free standalone proprietary graphics debugger maintained by Microsoft, that you can use to perform single-frame captures of an application, such as Unreal Engine. The capture is loaded into Pix to inspect what is happening on the GPU through events, API calls, and more, in full detail.
 
 ## Install Pix
@@ -16,7 +18,7 @@ Pix supports the following Operating Systems:
 
 Pix supports the following Graphics APIs:
 
-1. D3D11 (Using an emulator, instructions are provided [below](https://dev.epicgames.com/documentation/unreal-engine/using-pix-on-windows-with-unreal-engine?application_version=5.8#pixapplication).)
+1. D3D11 (Using an emulator, instructions are provided [below](using-pix-on-windows-with-unreal-engine.md#pixapplication).)
 2. D3D12
 3. Xbox GDK (Not covered in this article.)
 
@@ -53,9 +55,9 @@ The following are the high-level steps required to capture a frame using Unreal 
 
    1. You can either choose to launch the application through PIX or attach to a running process.
    2. Once launched, you can press the in-editor capture button or use the Pix's native capture button to capture a single frame.![Pix attach options](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3e67953b-fba9-48a1-9ca3-42c915e5b576/pix-attach-options.png)
-
-
-   If you are using a D3D11 application, make sure to select the Force D3D11On12 option.
+   > [!NOTE]
+   >
+   > If you are using a D3D11 application, make sure to select the Force D3D11On12 option.
 2. Launch the executable.
 
    1. The Pix capture button should automatically appear in the level viewport.

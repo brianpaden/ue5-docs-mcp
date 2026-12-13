@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Determine the network priority of an actor for replication.
+
 Unreal Engine does not guarantee that all actors replicate during a network update. This is due to the restricted nature of networking resources. A primary limiting factor is a connection's bandwidth. The *bandwidth* of a connection is the maximum data transfer capacity of that connection. A connection becomes *saturated* when the connection exceeds its capacity. When a connection is saturated, Unreal Engine’s replication system uses a load-balancing technique that assigns all actors a numerical **priority**. This priority gives each actor a fair share of the available network bandwidth resources based on how important the actor is to gameplay. Actors with higher relative priority are those that are more important to replicate, so they receive more bandwidth for replication.
 
 ## Obtain an Actor’s Priority
@@ -28,24 +30,8 @@ The network driver determines an actor’s current priority for replication to a
 
 You can customize actor priority by overriding the virtual function `GetNetPriority` in your `AActor`-derived class as well as changing the base network priority with `NetPriority`.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Use caution when overriding an actor’s <code>GetNetPriority</code>. This may have unintended consequences if you are not familiar with Unreal Engine’s replication system.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Use caution when overriding an actor’s `GetNetPriority`. This may have unintended consequences if you are not familiar with Unreal Engine’s replication system.
 
 ## How Priority is Determined
 
@@ -75,140 +61,17 @@ Network priority is determined as follows:
 - If at least one of the following conditions holds, then the current actor's network priority increases. The current actor is the current connection's pawn. The current connection's pawn is the instigator of some action.
 - If neither of the previous two points are the case, then distance based calculations are performed to determine the current actor's network priority: If the current actor is in front of the viewer, then priority decreases inversely proportional to set distances. If the distance between the current actor and the viewer is greater than `CLOSEPROXIMITY` but less than `NEARSIGHTTHRESHOLD`, then the priority is multiplied by `0.2`. If the distance between the current actor and the view is greater than `NEARSIGHTTHRESHOLD`, then the priority is multiplied by `0.4`. If the distance between the current actor and the viewer is less than `FARSIGHTTHRESHOLD` and the viewer is looking at the current actor, then the priority is multiplied by `2.0`. If the distance between the current actor and the view is greater than `MEDSIGHTTHRESHOLD`, then the priority is multiplied by `0.4`.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The distance and sight threshold constants have the following values:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_table",
-      "widths": null,
-      "rows": [
-        [
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Constant",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Value",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<code>CLOSEPROXIMITY</code>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "<code>500</code>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<code>NEARSIGHTTHRESHOLD</code>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "<code>2000</code>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<code>MEDSIGHTTHRESHOLD</code>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "<code>3162</code>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<code>FARSIGHTTHRESHOLD</code>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "<code>8000</code>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "These constant definitions can be found in <code>NetworkingDistanceConstants.h</code>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The distance and sight threshold constants have the following values:
+>
+> | Constant | Value |
+> | --- | --- |
+> | `CLOSEPROXIMITY` | `500` |
+> | `NEARSIGHTTHRESHOLD` | `2000` |
+> | `MEDSIGHTTHRESHOLD` | `3162` |
+> | `FARSIGHTTHRESHOLD` | `8000` |
+>
+> These constant definitions can be found in `NetworkingDistanceConstants.h`.
 
 ## Priority Reference
 

@@ -4,57 +4,19 @@
 
 > Application Version: 5.8
 
+Guidelines and best practices for how to optimize Mobile performance while getting the highest possible fidelity from Mobile HDR features
+
 This page provides guidelines and best practices for how to optimize mobile performance while getting the best possible fidelity from Mobile HDR features. This includes:
 
 - Information about what factors contribute to your performance budget on mobile devices
 - Best-practices for packaging projects with Mobile HDR features enabled
 - A walkthrough of the tools available to gauge performance bottlenecks within your **Unreal Engine** applications
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The following links contain helpful information for regarding general performance topics on Android:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "<a href=\"https://developer.android.com/topic/performance/vitals/launch-time\">App startup time</a>",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "<a href=\"https://developer.android.com/topic/performance/vitals/render\"></a><a href=\"https://developer.android.com/topic/performance/vitals/render\">Slow rendering</a>",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> The following links contain helpful information for regarding general performance topics on Android:
+>
+> - [App startup time](https://developer.android.com/topic/performance/vitals/launch-time)
+> - [Slow rendering](https://developer.android.com/topic/performance/vitals/render)
 
 ## Knowing Your Performance Budget
 
@@ -66,56 +28,24 @@ You should also *benchmark* your device to understand how it will run and where 
 
 You can check performance stats using a series of **console commands**. To open the developer console on a mobile device, tap the display using four fingers at once. This will open an onscreen keyboard and a prompt where you can enter console commands.
 
-![The console window displayed in a mobile application with the onscreen keyboard.](https://dev.epicgames.com/community/api/documentation/image/ca72bbfe-4fd5-4b89-a3b5-1e7938182e7f)
+![The console window displayed in a mobile application with the onscreen keyboard.](https://dev.epicgames.com/community/api/documentation/image/e5420ded-b46c-4387-89fa-a435e301d819)
 
 _The console window displayed in a mobile application._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The console and the four-finger tap command are only available in Development builds. It is not available in Shipping or Testing.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The console and the four-finger tap command are only available in Development builds. It is not available in Shipping or Testing.
 
 Within the console, you can enter commands to display debug information to the screen. The following table includes a list of commands that provide performance information:
 
 | Command | Description |
 | --- | --- |
-| Stat GPU | Displays the amount of time in milliseconds used by the GPU for different processes. |
+| Stat GPU | Displays the amount of time in milliseconds used by the GPU for different processes. > [!NOTE] > Some devices running Vulkan may support stat GPU, but it is not supported directly on most mobile devices. |
 | Stat Unit | Displays the amount of time in milliseconds used by the CPU for different processes. Also displays the game thread, rendering thread, and GPU times. |
 | Stat UnitGraph | Displays a graph showing CPU and GPU utilization over time. This can help identify spikes. |
 | Stat TextureGroup | Displays the amount of memory used by different pools of textures. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For more console commands you can use to analyze your application's performance on-device, refer to Stat Commands.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> For more console commands you can use to analyze your application's performance on-device, refer to Stat Commands.
 
 ## Common Performance Factors
 
@@ -131,7 +61,7 @@ You can use 16-bit normal maps to compensate for this, but the pixel cost for 16
 
 In the example below, we use high-density body panels with no normal maps. When targeting the Galaxy Tab S6, our body panels combine to about 500,000 vertices.
 
-![image alt text](https://dev.epicgames.com/community/api/documentation/image/f207d402-3718-4328-884a-3cc8b4b4ae80)
+![image alt text](https://dev.epicgames.com/community/api/documentation/image/51bd46ce-dc23-4f9b-ba70-86ec2b3dddc2)
 
 ### Best Practices for High-Resolution Normal Maps
 
@@ -142,9 +72,9 @@ Baking high-resolution vertices into a normal map for a low-poly model can be a 
 3. Apply a Gaussian Blur with a value of .35px.
 4. Convert the image from 16-bit to 8-bit.
 5. Export the image to a 24-bit TGA.
-6. Import the final normal map into Unreal.
+6. Import the final normal map into Unreal Engine.
 
-To ensure the surface normals used in the baking process are the same as what is present in the engine, you should export the optimized normals from inside Unreal. Import the baking model into Unreal, choose to create its own normals, then export the baking model from Unreal to be baked in xNormal. This is an important step when creating high quality normal maps, as xNormal needs to be aware of the surface normals of the mesh to apply the offsets from the high resolution model.
+To ensure the surface normals used in the baking process are the same as what is present in the engine, you should export the optimized normals from inside Unreal Engine. Import the baking model into Unreal Engine, choose to create its own normals, then export the baking model from Unreal Engine to be baked in xNormal. This is an important step when creating high quality normal maps, as xNormal needs to be aware of the surface normals of the mesh to apply the offsets from the high resolution model.
 
 Finally, there are two options that will reduce artifacts when rendering **static meshes**:
 
@@ -153,7 +83,7 @@ Finally, there are two options that will reduce artifacts when rendering **stati
 
 Both of these settings are available in the **Static Mesh editor**, in the **Details** panel under the **LODs**.
 
-![image alt text](https://dev.epicgames.com/community/api/documentation/image/f6ffbc45-a2c5-4050-adaa-296f5e6c35aa)
+![image alt text](https://dev.epicgames.com/community/api/documentation/image/ee508f08-19a5-46b3-8d5e-296c6c69e308)
 
 ### Draw Calls
 
@@ -165,82 +95,36 @@ A good target for draw calls in an optimized scene is roughly 700 on a Galaxy Ta
 
 You can output your draw call count with the console command **Stat RHI**.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Keep in mind that draw call count will change based on whether you are in PIE or on device. |",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Keep in mind that draw call count will change based on whether you are in PIE or on device. |
 
 #### Reducing Mesh Count
 
-The easiest way to reduce draw calls is to reduce the number of unique meshes in your world. You can do this by combining as many objects as possible into one mesh using a digital content creation (DCC) toolset, such as Maya, 3DSMax, or Blender, before importing them to Unreal.
+The easiest way to reduce draw calls is to reduce the number of unique meshes in your world. You can do this by combining as many objects as possible into one mesh using a digital content creation (DCC) toolset, such as Maya, 3DSMax, or Blender, before importing them to Unreal Engine.
 
 #### Reducing Material ID Count
 
 There are several possible options for reducing the number of unique materials on a mesh.
 
-The simplest method is to use a program like **Substance Painter**, which integrates multiple materials into the same texture. This enables you to take advantage of a vast number of material types in a very simple Unreal material, which you can then use as the basis for **material instances** with simple texture inputs. This can also reduce material instruction counts, which further improves performance.
+The simplest method is to use a program like **Substance Painter**, which integrates multiple materials into the same texture. This enables you to take advantage of a vast number of material types in a very simple Unreal Engine material, which you can then use as the basis for **material instances** with simple texture inputs. This can also reduce material instruction counts, which further improves performance.
 
-![Example of the using Matereial](https://dev.epicgames.com/community/api/documentation/image/eeac2247-e793-4fce-af21-173c725a1587)
+![Example of the using Matereial](https://dev.epicgames.com/community/api/documentation/image/57ef4e5a-30bb-41c1-b64e-9708688c2052)
 
 _Click for full view_
 
 The second method uses **masking** for a more procedural approach. Materials can denote certain characteristics of a surface, like color, roughness, or metallic qualities. Instead of using a separate material for different parts of a mesh, you can use masks to separate parts of a mesh's UVs and apply different settings to each section. You can create a basic mask using a black and white texture, but it is more efficient to use **vertex color**.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 25711329,
-  "caption_left": "Final Render",
-  "image_right_id": 25711330,
-  "caption_right": "Vertex Color",
-  "image_left": {
-    "id": 25711329,
-    "file_name": "image_4.png",
-    "file_size": 1252277,
-    "content_type": "image/png",
-    "created_at": "2025-06-03T18:20:10.815+00:00",
-    "height": 977,
-    "width": 1220,
-    "storage_key": "db0bd777-4915-4e2b-bc95-f86f62a51f36",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 25711330,
-    "file_name": "image_5.png",
-    "file_size": 201857,
-    "content_type": "image/png",
-    "created_at": "2025-06-03T18:20:10.951+00:00",
-    "height": 1060,
-    "width": 1323,
-    "storage_key": "18e7ae2b-8c3a-4615-b8a7-c0178fa96ad4",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "db0bd777-4915-4e2b-bc95-f86f62a51f36",
-  "image_right_storage_key": "18e7ae2b-8c3a-4615-b8a7-c0178fa96ad4",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Final Render](https://dev.epicgames.com/community/api/documentation/image/808c8bcd-6b2b-4bab-bd06-c39a34836f89)
+
+_Final Render_
+
+![Vertex Color](https://dev.epicgames.com/community/api/documentation/image/03d1ed84-a4f5-4275-8c59-d4a4035fb6e2)
+
+_Vertex Color_
 
 In the example below, vertex colors are used to define different material types, and the material defines parameters which can influence the look of those pieces individually. Vertex color masking is more efficient and creates a sharper separation, as it does not rely on texture resolution.
 
-![Vertex color material](https://dev.epicgames.com/community/api/documentation/image/730228dd-1fb5-4acd-b2e6-c44769cf59ce)
+![Vertex color material](https://dev.epicgames.com/community/api/documentation/image/a13fbf43-9679-4a81-9ccc-656c75ac82ef)
 
 _A material using vertex colors to separate different material types._
 
@@ -250,7 +134,7 @@ _A material using vertex colors to separate different material types._
 
 You can find a readout on the instruction count of a material in the **Stats** window inside the **Material Editor**.
 
-![The stats window in the Material Editor](https://dev.epicgames.com/community/api/documentation/image/cedf02b4-2d86-4e95-a795-836e42710008)
+![The stats window in the Material Editor](https://dev.epicgames.com/community/api/documentation/image/5a66c737-cb50-4cca-95d5-ce419df9f63d)
 
 _The Stats window displaying instruction count. Click for full view._
 
@@ -260,7 +144,7 @@ The instruction count will also increase depending on the number of math functio
 
 Headlights and taillights for vehicles are examples of problem areas with transparency. In many cases, we use hand-painted texture maps instead to reduce material complexity. Complex shapes and depth can be illustrated well, even with a flat texture.
 
-![image alt text](https://dev.epicgames.com/community/api/documentation/image/cd30fba1-c2ec-4b3d-8599-3de2453535f5)
+![image alt text](https://dev.epicgames.com/community/api/documentation/image/2c72c1a7-8417-41fe-a3b8-73e9ab80fe42)
 
 ### Optimizing Texture Resolution
 
@@ -272,7 +156,7 @@ Once a camera location is determined, you can use a special debug texture to det
 
 Plug the included texture into the Emissive channel of an unlit material, then apply that material to your mesh. When viewing the mesh from the proper camera distance, the color coding will indicate which mip level the engine is using to render. The highest level observed should be the native texture size of your Normal and Ambient Occlusion maps.
 
-![image alt text](https://dev.epicgames.com/community/api/documentation/image/f815d1f4-3024-47bd-a383-816550cbe2f5)
+![image alt text](https://dev.epicgames.com/community/api/documentation/image/8ff97817-ed1c-4b69-ae3a-72f75c391e54)
 
 ## Package Size and Boot Time
 
@@ -280,7 +164,7 @@ When packaging an application and its assets, there is a tradeoff between packag
 
 When **ZLib compression** is enabled, the package size of your application will be smaller. However, this requires more CPU time loading the application, which can slow down bootup speed. For optimal boot time, you can disable compression.
 
-![Zlib compression settings in Project Settings / Packaging](https://dev.epicgames.com/community/api/documentation/image/a0921a0e-dbf4-4522-ae0f-25ea53d3c744)
+![Zlib compression settings in Project Settings / Packaging](https://dev.epicgames.com/community/api/documentation/image/40e871b4-24b8-44b3-848e-1806e58c7ac1)
 
 _You can find Zlib compression settings in Project Settings > Packaging. Click for full view._
 
@@ -288,40 +172,24 @@ _You can find Zlib compression settings in Project Settings > Packaging. Click f
 
 The following streaming settings are recommended in `DefaultEngine.ini`. These provide extra time at the start of an application for asynchronous loading of assets, which can improve startup time.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "[/Script/Engine.StreamingSettings]\n\ts.PriorityAsyncLoadingExtraTime=275.0\n\ts.LevelStreamingActorsUpdateTimeLimit=250.0\n\ts.PriorityLevelStreamingActorsUpdateExtraTime=250.0",
-  "lines_of_code": 4,
-  "id": 51826,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo1MTgyNiwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjM3OjUwKzAwOjAwIn0=--4cc77df987b8dd67b3bacb54b2704c63112d07684ce58caa43c61dfb173213bf",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+[/Script/Engine.StreamingSettings]
+	s.PriorityAsyncLoadingExtraTime=275.0
+	s.LevelStreamingActorsUpdateTimeLimit=250.0
+	s.PriorityLevelStreamingActorsUpdateExtraTime=250.0
 ```
 
 ### Recommended Packaging Settings
 
 The following packaging settings are recommended in `DefaultEngine.ini`. These settings reduce the amount of compression being utilized when packaging assets, as uncompressed .pak files load significantly faster than ZLib compressed files on startup.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "[/Script/UnrealEd.ProjectPackagingSettings]\n\tbCompressed=False\n\tBuildConfiguration=PPBC_Development\n\tbShareMaterialShaderCode=True\n\tbSharedMaterialNativeLibraries=True\n\tbSkipEditorContent=True",
-  "lines_of_code": 6,
-  "id": 51827,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo1MTgyNywidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjM3OjUwKzAwOjAwIn0=--27674ecc4ee608af4cd135d9999dd979af9700f289457f163df7bdaa2f59936e",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+[/Script/UnrealEd.ProjectPackagingSettings]
+	bCompressed=False
+	BuildConfiguration=PPBC_Development
+	bShareMaterialShaderCode=True
+	bSharedMaterialNativeLibraries=True
+	bSkipEditorContent=True
 ```
 
 ## Analyzing Package Size on Disk
@@ -332,42 +200,26 @@ Unreal Engine features several useful tools that can provide insight into the da
 
 The **Size Map** reads and compares the relative memory consumption of assets in the editor. To use it, you must enable the **AssetManagerEditor** plugin. After that, you can access it by right-clicking on a folder in the Content Browser and selecting **Size Map** from the context menu.
 
-![image alt text](https://dev.epicgames.com/community/api/documentation/image/98875742-a344-4d25-bafa-ec1625b6da8c)
+![image alt text](https://dev.epicgames.com/community/api/documentation/image/f0429de0-0ad2-4e22-ad09-dbb4273b1704)
 
 The Size Map displays a window with icons representing the amount of memory that folders and files consume. The larger the icon, the more space a file consumes.
 
-![image alt text](https://dev.epicgames.com/community/api/documentation/image/fcb7b3c0-2749-441f-b095-46bb3eb7e020)
+![image alt text](https://dev.epicgames.com/community/api/documentation/image/f3318a12-8fd8-4950-aa35-856600872517)
 
-For more information about using the Size Map, refer to [Cooking and Chunking](https://dev.epicgames.com/documentation/unreal-engine/cooking-content-and-creating-chunks-in-unreal-engine?application_version=5.5).
+For more information about using the Size Map, refer to [Cooking and Chunking](cooking-content-and-creating-chunks-in-unreal-engine.md).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Size Map reads the footprint of assets as they are used within the editor. After you package your project, memory consumption will be different. This is due to the different types of compression which happen during the cook process. As a rule of thumb, the size map will represent the largest possible size that an asset could take up.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The Size Map reads the footprint of assets as they are used within the editor. After you package your project, memory consumption will be different. This is due to the different types of compression which happen during the cook process. As a rule of thumb, the size map will represent the largest possible size that an asset could take up.
 
 ### Statistics
 
 The **Statistics** tool offers more detailed information about asset usage within a **level**. You can locate it in the **Window** drop-down menu.
 
-![image alt text](https://dev.epicgames.com/community/api/documentation/image/7aaa19ef-d307-4a75-8839-0de8a120d5d6)
+![image alt text](https://dev.epicgames.com/community/api/documentation/image/19b2cfae-0e57-415c-a6ce-255f746bcab6)
 
 The Statistics window breaks down the number of assets in your level files, and can display either all levels or only specific levels. **Primitive Stats** lists information about the number of triangles, memory consumption, and count.
 
-![The statistics window](https://dev.epicgames.com/community/api/documentation/image/82ad474d-dac6-40d4-9757-8f93b83c3d92)
+![The statistics window](https://dev.epicgames.com/community/api/documentation/image/9ae5aac3-8e69-49eb-a4a0-09e3cbb6a2ec)
 
 _The Statistics Window displaying Primitive Stats._
 
@@ -393,6 +245,6 @@ The factors that affect boot time include the following:
 - The amount of string data that needs to be parsed
 - Any memory allocation or fragmentation on the user's device
 
-There are several different tools available to analyze your application's boot time, but **Unreal Insights** is the most recommended, as it can profile performance data remotely from a target device. For full information about this toolset, refer to the [Unreal Insights section](https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.8).
+There are several different tools available to analyze your application's boot time, but **Unreal Insights** is the most recommended, as it can profile performance data remotely from a target device. For full information about this toolset, refer to the [Unreal Insights section](unreal-insights-in-unreal-engine.md).
 
-For an example of how to use Unreal Insights in an Android application, refer to Unreal Insights on Android Devices.
+For an example of how to use Unreal Insights in an Android application, refer to[Unreal Insights on Android Devices](how-to-use-unreal-insights-to-profile-android-games-for-unreal-engine.md).

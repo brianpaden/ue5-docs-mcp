@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of the Interchange Framework and how it can be used to customize the import process.
+
 The **Interchange Framework** is Unreal Engine's import and export framework. It is file format agnostic, asynchronous, customizable, and can be used at runtime.
 
 ![Interchange Interface](https://dev.epicgames.com/community/api/documentation/image/aa6c5cc4-1b84-4131-b17d-7df50fb1c70d)
@@ -32,26 +34,10 @@ Assets are imported into Unreal Engine using one of several different methods.
 
 You can import assets in the Content Drawer or Content Browser, or by selecting **File > Import Into Level**.
 
-For more information on importing files, see [Importing Assets Directly](https://dev.epicgames.com/documentation/unreal-engine/importing-assets-directly-into-unreal-engine?application_version=5.8).
+For more information on importing files, see [Importing Assets Directly](importing-assets-directly-into-unreal-engine.md).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<strong>Import Into Level</strong> currently only works with <a data-document-id=\"3224008\" href=\"https://dev.epicgames.com/documentation/unreal-engine/the-gl-transmission-format-gltf-in-unreal-engine?application_version=5.8\">glTF</a> and <strong>MaterialX</strong> file formats.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> **Import Into Level** currently only works with [glTF](the-gl-transmission-format-gltf-in-unreal-engine.md) and **MaterialX** file formats.
 
 ## Import Process
 
@@ -83,93 +69,13 @@ The Interchange Pipeline Configuration window has the following options:
 | **Filter on Contents** | Filters the import pipeline options based on the data found in the source file. |
 | **Choose Pipeline Stack** | Selects that pipeline stack that is used for this import. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Support for the FBX file format is currently Experimental. To enable FBX import using Interchange, use the following console commands:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_table",
-      "widths": null,
-      "rows": [
-        [
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Console Command",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Description",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "Interchange.FeatureFlags.Import.FBX",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Toggles experimental support for FBX import using Interchange.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "Interchange.FeatureFlags.Import.FBX.ToLevel",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Toggles experimental support for FBX Import Into Level.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Support for the FBX file format is currently Experimental. To enable FBX import using Interchange, use the following console commands:
+>
+> | Console Command | Description |
+> | --- | --- |
+> | Interchange.FeatureFlags.Import.FBX | Toggles experimental support for FBX import using Interchange. |
+> | Interchange.FeatureFlags.Import.FBX.ToLevel | Toggles experimental support for FBX Import Into Level. |
 
 ### Interchange Preview
 
@@ -195,24 +101,8 @@ _The Interchange Conflicts Preview window shows changes to the material or skele
 
 This window highlights each conflict to inform you what changes when the asset is reimported.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "In previous versions, you could choose to preserve the original material assignment or replace it from the conflict window. You can no longer do this using Interchange. To change the assigned material of an asset, you must make the correction in the source file or use the Static Mesh Editor. For more information on using the Static Mesh Editor, see <a data-document-id=\"3223621\" href=\"https://dev.epicgames.com/documentation/unreal-engine/using-materials-with-static-meshes-in-unreal-engine?application_version=5.8\">Applying a Material via the Static Mesh Editor</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> In previous versions, you could choose to preserve the original material assignment or replace it from the conflict window. You can no longer do this using Interchange. To change the assigned material of an asset, you must make the correction in the source file or use the Static Mesh Editor. For more information on using the Static Mesh Editor, see [Applying a Material via the Static Mesh Editor](using-materials-with-static-meshes-in-unreal-engine.md).
 
 ## Reimporting Assets using Interchange
 
@@ -274,24 +164,8 @@ To make the function available at runtime:
 4. In the **Details** panel, fill in the **FilePath** and the **SavePath**.
 5. Click the **Interchange Import** button to import your file.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you use an <strong>Import Scene</strong> node with the Blueprint example above, the asset spawns directly into the scene.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> If you use an **Import Scene** node with the Blueprint example above, the asset spawns directly into the scene.
 
 ### Using Interchange in a Cooked Application
 
@@ -305,21 +179,20 @@ _Click image for full size._
 
 You can use Python script to import assets into Unreal Engine through the Interchange Framework.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "python",
-  "title": "",
-  "code_preview": "import unreal\n \nimport_path = &quot;C:/Users/foo/Downloads/Fbx/SkeletalMesh/Animations/Equilibre.fbx&quot;\n \nimport_extension = unreal.Paths.get_extension(import_path, False)\n \nis_gltf = import_extension == &#39;glb&#39; or import_extension == &#39;gltf&#39;\nis_fbx = import_extension == &#39;fbx&#39;\nis_usd = import_extension == &#39;usd&#39;\n \n",
-  "lines_of_code": 85,
-  "id": 89178,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo4OTE3OCwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjE4OjI4KzAwOjAwIn0=--671875a6c1af8b6a0dbc5e88c868bc4d3cdf5c65463cc04c8e19c70c08ab668e",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```python
+import unreal
+ 
+import_path = "C:/Users/foo/Downloads/Fbx/SkeletalMesh/Animations/Equilibre.fbx"
+ 
+import_extension = unreal.Paths.get_extension(import_path, False)
+ 
+is_gltf = import_extension == 'glb' or import_extension == 'gltf'
+is_fbx = import_extension == 'fbx'
+is_usd = import_extension == 'usd'
+ 
 ```
+
+<!-- truncated: 10 of 85 lines --> — see [source](importing-assets-using-interchange-in-unreal-engine.md)
 
 In the above example, a Python script is used to import the `Equilibre.fbx` file. The script checks to see if the file format is `.glb` `.gltf` `.fbx` or `.usd` and then assigns the correct pipeline.
 
@@ -439,41 +312,36 @@ _Interchange Blueprint Override Functions._
 
 To create a new Interchange pipeline using C++, Create a header file that contains the following:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "#pragma once\n​\n#include &quot;CoreMinimal.h&quot;\n​\n#include &quot;InterchangePipelineBase.h&quot;\n#include &quot;InterchangeSourceData.h&quot;\n#include &quot;Nodes/InterchangeBaseNodeContainer.h&quot;\n​\n#include &quot;InterchangeMyPipeline.generated.h&quot;\n​\n",
-  "lines_of_code": 25,
-  "id": 89179,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo4OTE3OSwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjE4OjI4KzAwOjAwIn0=--8fc360075d877c5e49ce547082f00e8db80183d466e6a06321fcb2df0adbb393",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+#pragma once
+​
+#include "CoreMinimal.h"
+​
+#include "InterchangePipelineBase.h"
+#include "InterchangeSourceData.h"
+#include "Nodes/InterchangeBaseNodeContainer.h"
+​
+#include "InterchangeMyPipeline.generated.h"
+​
 ```
+
+<!-- truncated: 10 of 25 lines --> — see [source](importing-assets-using-interchange-in-unreal-engine.md)
 
 Next, create a source file that contains the following:
 
-```json
+```cpp
+#include "InterchangeMyPipeline.h"
+​
+​
+void UInterchangeMyPipeline::ExecutePipeline(UInterchangeBaseNodeContainer* NodeContainer, const TArray<UInterchangeSourceData*>& InSourceDatas)
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "#include &quot;InterchangeMyPipeline.h&quot;\n​\n​\nvoid UInterchangeMyPipeline::ExecutePipeline(UInterchangeBaseNodeContainer* NodeContainer, const TArray&lt;UInterchangeSourceData*&gt;&amp; InSourceDatas)\n{\n\tSuper::ExecutePipeline(NodeContainer, InSourceDatas);\n​\t\n\t// Put the logic you need on either translated nodes or factory nodes\n}",
-  "lines_of_code": 9,
-  "id": 89180,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo4OTE4MCwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjE4OjI4KzAwOjAwIn0=--3db38acf5d8d205007d3cebb15d27228e3dae8700e22cf07d1a94a354f6f152e",
-  "settings": {
-    "is_hidden": false
-  }
+	Super::ExecutePipeline(NodeContainer, InSourceDatas);
+​	
+	// Put the logic you need on either translated nodes or factory nodes
 }
 ```
 
-For more information on working with C++ in Unreal Engine, see [Programming with C++](https://dev.epicgames.com/documentation/unreal-engine/programming-with-cplusplus-in-unreal-engine?application_version=5.8).
+For more information on working with C++ in Unreal Engine, see [Programming with C++](programming-with-cplusplus-in-unreal-engine.md).
 
 #### Create a Custom Pipeline Using Python
 
@@ -481,18 +349,17 @@ To create a new Interchange Pipeline using Python script, create a new Python sc
 
 In the example script below, Python script is used to create a basic asset import pipeline.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "python",
-  "title": "",
-  "code_preview": "import unreal\n​\n@unreal.uclass()\nclass PythonPipelineTest(unreal.InterchangePythonPipelineBase):\n​\n\timport_static_meshes = unreal.uproperty(bool,meta=dict(Category=&quot;StaticMesh&quot;))\n\timport_skeletal_meshes = unreal.uproperty(bool,meta=dict(Category=&quot;SkeletalMesh&quot;))\n​\n\tdef cast(self, object_to_cast, object_class):\n\t\ttry:\n",
-  "lines_of_code": 35,
-  "id": 89181,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo4OTE4MSwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjE4OjI4KzAwOjAwIn0=--39421eeb1c71bf6a105494a05fc11f798f7eb941cdc289072b9e82762511be59",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```python
+import unreal
+​
+@unreal.uclass()
+class PythonPipelineTest(unreal.InterchangePythonPipelineBase):
+​
+	import_static_meshes = unreal.uproperty(bool,meta=dict(Category="StaticMesh"))
+	import_skeletal_meshes = unreal.uproperty(bool,meta=dict(Category="SkeletalMesh"))
+​
+	def cast(self, object_to_cast, object_class):
+		try:
 ```
+
+<!-- truncated: 10 of 35 lines --> — see [source](importing-assets-using-interchange-in-unreal-engine.md)

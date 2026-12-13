@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use an actor reference to move actors around in a level.
+
 In object-oriented programming, there are two key types of variables:
 
 - **Primitives**, such as integers, text characters, floats, and booleans.

@@ -1,6 +1,6 @@
 # ClampLength
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/ClampLength
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/clamplength
 
 > Application Version: 5.8
 

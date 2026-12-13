@@ -4,17 +4,22 @@
 
 > Application Version: 5.8
 
-The **Pivot Painter 2.0** MAXScript stores the pivot and rotational information in the model's textures. Those textures can then be referenced inside of Unreal's shader system to create interactive effects.
+Guide to the Pivot Painter 2.0 MAXScript, which stores model pivot and rotation data within vertices for interactive animation.
+
+[Video: 1_lj31g9xz](https://dev.epicgames.com/community/api/cms/videos/1_lj31g9xz/embed.html)
+
+The **Pivot Painter 2.0** MAXScript stores the pivot and rotational information in the model's textures. Those textures can then be referenced inside of Unreal Engine's shader system to create interactive effects.
 
 The motion shown in the sample video is procedurally generated in real-time using vertex shaders. The Pivot Painter material function forms motion inheritance information for each of the model's leaves and branches. Each element is animated using its individual pivot point, direction vector, bounds size and inherited motion. The results are fluid and realistic.
 
-Creating these types of materials has been made much simpler with the addition of the [Pivot Painter 2's Material Functions](https://dev.epicgames.com/documentation/unreal-engine/pivot-painter-tool-1.0-in-unreal-engine?application_version=5.8). Sample content, [like that provided in Content Examples](https://dev.epicgames.com/documentation/unreal-engine/content-examples-sample-project-for-unreal-engine?application_version=5.8) also helps by showing how an animation, like the one featured above, can be generated. Retrieving sub-object pivot points is now simply a matter of processing a mesh in 3D Studio Max with the Pivot Painter script, importing the files and creating a material using the available Pivot Painter functions. The sample foliage motion material function provides support for hierarchies up to 4 levels deep and 30,000 model elements.
+Creating these types of materials has been made much simpler with the addition of the [Pivot Painter 2's Material Functions](designing-visuals-rendering-and-graphics\artist-tools\pivot-painter\PivotPainter1). Sample content, [like that provided in Content Examples](samples-and-tutorials\content-examples) also helps by showing how an animation, like the one featured above, can be generated. Retrieving sub-object pivot points is now simply a matter of processing a mesh in 3D Studio Max with the Pivot Painter script, importing the files and creating a material using the available Pivot Painter functions. The sample foliage motion material function provides support for hierarchies up to 4 levels deep and 30,000 model elements.
 
 Creating motion this way has its benefits. A model processed using this technique uses only one additional UV channel more than a standard Static Mesh, but its animations are far less expensive than skeletal animations because they are calculated in real time. Vertex shader instruction counts are generally less of a performance concern on the graphical side than pixel instruction counts, due to the number of vertices on a model generally being significantly lower than the number of pixels that the model draws.
 
-If you'd like to explore some of the examples demonstrated in this page, you can download the [Content Examples](https://dev.epicgames.com/documentation/unreal-engine/content-examples-sample-project-for-unreal-engine?application_version=5.8) project from the Epic Games Launcher and open the **PivotPainter2** map.
-
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7d186812-6645-4b74-a661-a17ffd8f6595/ce_pivotpainter2map.png)
+> [!NOTE]
+> If you'd like to explore some of the examples demonstrated in this page, you can download the [Content Examples](samples-and-tutorials\content-examples) project from the Epic Games Launcher and open the **PivotPainter2** map.
+>
+> ![Image](https://dev.epicgames.com/community/api/documentation/image/a3cafef5-8879-41ca-9c9a-8aa8ca13d5a4)
 
 ## What's New for Pivot Painter 2.0
 
@@ -24,28 +29,30 @@ With Pivot Painter 2.0's release, you'll notice that there have been some improv
 
 The rigging pre-processing step is now done through the standard **Link** tool in Autodesk 3ds Max. Simply model your tree as separate, logical elements like leaves and branches. Ensure that their pivots are ideally located and oriented (X-axis down the object's length) and then link them together as one would in a traditional rig.
 
+[Video: 1_53r3cppo](https://dev.epicgames.com/community/api/cms/videos/1_53r3cppo/embed.html)
+
 Ultimately, this makes producing complex foliage far simpler. You can rig one branch, duplicate it, and then place it. A re-parented branch will retain its children's hierarchical arrangement as well.
 
 Once your tree is rigged and modeled, simply select any element within the tree and under the Render Options sections, press the **Process The Selected Object Hierarchy** button. The script will automatically traverse the selected element's hierarchy to find its root and then go back up the chain to collect and process all of its children, finally, rendering the textures using whatever data was chosen from the available Render Options.
 
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f81cd8ba-2b62-4ded-b42c-b9cf051afb69/scriptmotion_ui.png)
+![Image](https://dev.epicgames.com/community/api/documentation/image/70c186a3-3cbb-4278-91c3-e395db5ee21e)
 
-This method supports both individual and linked elements at the same time. In the case of combined grass and tree models, you would select every blade at once and then an element from the tree before pressing the Process Selected Object Hierarchy button.
+*This method supports both individual and linked elements at the same time. In the case of combined grass and tree models, you would select every blade at once and then an element from the tree before pressing the Process Selected Object Hierarchy button.*
 
 ### Texture Coordinate Control
 
-You now have control over which UV set is written to, enabling you to combine this system with others like the [Vertex Animation tools](https://dev.epicgames.com/documentation/unreal-engine/vertex-animation-tool-in-unreal-engine?application_version=5.8). Also, the preferences chosen in Pivot Painter 2.0 are noted in the final output texture name as a helpful reminder.
+You now have control over which UV set is written to, enabling you to combine this system with others like the [Vertex Animation tools](vertex-animation-tool-in-unreal-engine.md). Also, the preferences chosen in Pivot Painter 2.0 are noted in the final output texture name as a helpful reminder.
 
 The automated naming convention is as follows:
 
-```
-	[MeshName]_rgb_[Current Texture RGB Choice]_a_[Alpha Choice]_[UV Channel]
+```cpp
+[MeshName]_rgb_[Current Texture RGB Choice]_a_[Alpha Choice]_[UV Channel]
 ```
 
 An example final output would look something like this.
 
-```
-	ExampleMesh_rgb_PivotPos_a_ParentIndex_UV_2
+```cpp
+ExampleMesh_rgb_PivotPos_a_ParentIndex_UV_2
 ```
 
 ### Extensibility
@@ -56,44 +63,48 @@ The processing and rendering code has been thoroughly abstracted, resulting in a
 
 As part of the improvements with the MAXScript, there is a new bit-shifting algorithm used behind the scenes that stores integers as float data. This enables the hierarchy depth and max object count to increase from 3,000 to 30,000, which is vital for representing complex foliage.
 
-This particular tree asset contains 14,431 sub-models.
+[Video: 1_ezuz99c4](https://dev.epicgames.com/community/api/cms/videos/1_ezuz99c4/embed.html)
 
-* **16-bit RGB:**
-  + Pivot Point Location
-  + Origin Positon
-  + Origin Extents
-* **8-bit RGB:**
-  + Object Basis Vectors (one vector at a time)
-* **16-bit Alpha:**
-  + Parent Index (Int as float)
-  + Number of Steps From Root
-  + Random 0-1 Value Per Element
-  + Bounding Box Diameter
-  + Selection Order (Int as float)
-  + Normalized 0-1 Hierarchy Position
-  + Object X,Y, Z Bound Lengths From Pivot Location
-  + Parent Index (Float - Up to 2048)
-* **8-bit Alpha:**
-  + Normalized 0-1 Position in the Hierarchy
-  + Random 0-1 Value Per Element
-  + Object X,Y, Z Bounds Length (Up To 2048)
+*This particular tree asset contains 14,431 sub-models.*
+
+- **16-bit RGB:** Pivot Point Location Origin Positon Origin Extents
+- **8-bit RGB:** Object Basis Vectors (one vector at a time)
+- **16-bit Alpha:** Parent Index (Int as float) Number of Steps From Root Random 0-1 Value Per Element Bounding Box Diameter Selection Order (Int as float) Normalized 0-1 Hierarchy Position Object X,Y, Z Bound Lengths From Pivot Location Parent Index (Float - Up to 2048)
+- **8-bit Alpha:** Normalized 0-1 Position in the Hierarchy Random 0-1 Value Per Element Object X,Y, Z Bounds Length (Up To 2048)
 
 ### Recreating Bounding Boxes
 
 When using 3ds Max, the model's bounding boxes are expanded as its sub-object geometry shifts during the modeling process. The object's bounding box is left no longer being oriented or aligned to the mesh during this process. The same thing can happen when you alter the meshes' pivot transform. To counteract this, the **Recreate Bounding Boxes** section will replace the bounding box of the selected meshes with one that is properly aligned and oriented to the meshes pivot point, which is very useful for the scripts other data gathering features (Vertex Alpha Painter and Bound information).
 
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ffc88ff0-4bce-459b-80e3-abd9d80dc87e/boundingbox.png)
+![Image](https://dev.epicgames.com/community/api/documentation/image/4d01f3cd-eb54-4f95-9210-17fe01e74b92)
 
-On the left, the model's pivot transform has been altered but the bounding box is not aligned and oriented properly. After using the Process Selected Objects button under the Recreate Bounding Boxes section, the rightmost model's bounding box has been properly aligned and oriented.
+*On the left, the model's pivot transform has been altered but the bounding box is not aligned and oriented properly. After using the Process Selected Objects button under the Recreate Bounding Boxes section, the rightmost model's bounding box has been properly aligned and oriented.*
 
 ### Merge Selected Model's Normals
 
 The Merge Selected Model's Normals feature averages out normals on multiple models where open edge vertices happen to lay on top of each other. This option will fix the normal seam issues that occur when a single model is broken into multiple pieces specifically for use with Pivot Painter.
 
-|  |  |
+|   |   |
 | --- | --- |
-|  | Before  After |
+| ![Image](https://dev.epicgames.com/community/api/documentation/image/f9bb8545-6d7f-440c-a765-b52ddf2c30b7) | ![Before](https://dev.epicgames.com/community/api/documentation/image/1405d63f-e9ec-46cd-90ab-50dc4ba4c2dc) _Before_ ![After](https://dev.epicgames.com/community/api/documentation/image/c5e59160-8e94-4082-88ab-1d9f5584c720) _After_ |
 | Press the Merge Mesh Normals button to adjust the normal of any open faces that meet. | Before the Normals are merged they are aligned to each face. After they are merged the they are more closely aligned so that the edges blend together more naturally. |
+
+[COMMENT]
+[EXCERPT:excerpt\_0]
+[OBJECT:ComparisonSlider]
+[PARAM:before]
+
+![Before](https://dev.epicgames.com/community/api/documentation/image/b38e0548-e04c-46d8-b1af-b12a48ee21f1)
+
+[/PARAM]
+[PARAM:after]
+
+![After](https://dev.epicgames.com/community/api/documentation/image/43783877-b316-4b7e-82a9-cbb23655e38e)
+
+[/PARAM]
+[/OBJECT]
+[/EXCERPT]
+[/COMMENT]
 
 ## 3ds Max Version and Script Information
 
@@ -101,9 +112,10 @@ This tool has been tested with **3ds Max 2015** and **2016** currently. Other ve
 
 To install the MAXScript, just drag-and-drop it from its location in **[UE5Directory]/Engine/Extras/3dsMaxScripts/PivotPainter2.ms** right into the 3ds Max viewport and the script will launch itself.
 
+[Video: 1_bm506g6e](https://dev.epicgames.com/community/api/cms/videos/1_bm506g6e/embed.html)
 
-
-If you find that you are using this script a lot, you can always add it to one of the tool bars or quad menus. If you are unfamiliar how to do this the *Autodesk* site has [a very detailed walk through](http://knowledge.autodesk.com/support/3ds-max/learn-explore/caas/CloudHelp/cloudhelp/2015/ENU/3DSMax/files/GUID-A2CF8BAA-7B52-40A8-8C40-803B1AB5FC05-htm.html) that will explain the process.
+> [!TIP]
+> If you find that you are using this script a lot, you can always add it to one of the tool bars or quad menus. If you are unfamiliar how to do this the *Autodesk* site has [a very detailed walk through](http://knowledge.autodesk.com/support/3ds-max/learn-explore/caas/CloudHelp/cloudhelp/2015/ENU/3DSMax/files/GUID-A2CF8BAA-7B52-40A8-8C40-803B1AB5FC05-htm.html) that will explain the process.
 
 ### 3ds Max Unit Setup
 
@@ -111,7 +123,7 @@ Before you begin to use the tool you will need to first ensure that the units of
 
 1. Open up 3ds Max and from the Main Toolbar select **Customize** > **Unit Setup**.
 2. Next, click on the **System Unit Setup** button and under the **System Unit Scale** section. Use the drop-down, changing the setting from **inches** to **centimeters**. Then click the **OK** button.
-3. Finally, change the **Display Unit Scale** to **Generic Units** and then press the **OK** button.
+3. Finally, change the **Display Unit Scale** to **Generic Units** and then press the **OK** button. [Video: VAT 3DsMax Unit Setup](https://www.youtube.com/watch?v=lZ6d6Q902qw)
 
 ## Importing Assets
 
@@ -121,58 +133,57 @@ When importing your assets, there are a few things you should be aware of to get
 
 In the **Import Options** window, make sure to uncheck **Skeletal Mesh** and to enable the option for **Combined Meshes**.
 
-|  |  |
+| Static Mesh Import Options |   |
 | --- | --- |
-| Static Mesh Import Options |  |
-| Click image for full size view | * **Skeletal Mesh:** unchecked * **Combine Meshes:** Enabled |
-| [OPTIONAL] Static Mesh Build Settings |  |
-| Click image for full size view | * If you've enabled Mesh Distance Fields for your project, you may want to enable **Generate Distance Field as if Two-Sided** from the Static Mesh Editor Build Settings. Depending on the content, you may not want distance fields enabled at all. If that's the case you should set the **Distance Field Resolution Scale** to 0 or from the **Level Details** panel you can uncheck the option for **Affect Distance Field Lighting**. * For some content, you may need to enable **Full Precision UVs** if you notice leaves are straying from their location. |
+| ![Image](https://dev.epicgames.com/community/api/documentation/image/d2fd6386-a1a3-427e-be8e-aabd66d99e9a) *Click image for full size view* | **Skeletal Mesh:** unchecked **Combine Meshes:** Enabled |
+| [OPTIONAL] Static Mesh Build Settings |   |
+| ![SMBuildSettings](https://dev.epicgames.com/community/api/documentation/image/6b1bd9b4-2ec3-452a-ba40-27848c64f8d2) *Click image for full size view* | If you've enabled Mesh Distance Fields for your project, you may want to enable **Generate Distance Field as if Two-Sided** from the Static Mesh Editor Build Settings. Depending on the content, you may not want distance fields enabled at all. If that's the case you should set the **Distance Field Resolution Scale** to 0 or from the **Level Details** panel you can uncheck the option for **Affect Distance Field Lighting**. For some content, you may need to enable **Full Precision UVs** if you notice leaves are straying from their location. |
 
-It is recommended to do a "full" reimport (overwrite the previous model) whenever updating, instead of using the **Reimport** option. This is the safest method to prevent any material issues.
+> [!NOTE]
+> It is recommended to do a "full" reimport (overwrite the previous model) whenever updating, instead of using the **Reimport** option. This is the safest method to prevent any material issues.
 
 ### Textures
 
 Once you import your generated textures created with Pivot Painter 2.0, make sure to open the Texture asset and set the following:
 
-|  |  |
+| 8-bit BMP Texture Settings |   |
 | --- | --- |
-| 8-bit BMP Texture Settings |  |
-| Click image for full size view | * **Mip Gen Settings:** NoMipMaps * **Compression Settings:** VectorDisplacementMap(RGBA8) * **sRGB:** Unchecked * **Filter:** Nearest |
-| 16-bit EXR Texture Settings |  |
-| Click image for full size view | * **Mip Gen Settings:** NoMipMaps * **Compression Settings:** HDR (RGB, no sRGB) * **sRGB:** Unchecked * **Filter:** Nearest |
+| ![Image](https://dev.epicgames.com/community/api/documentation/image/f18c3d89-2e8a-4c68-bf3d-8539e191296b) *Click image for full size view* | **Mip Gen Settings:** NoMipMaps **Compression Settings:** VectorDisplacementMap(RGBA8) **sRGB:** Unchecked **Filter:** Nearest |
+| 16-bit EXR Texture Settings |   |
+| ![Image](https://dev.epicgames.com/community/api/documentation/image/5649e4fb-7b63-44ae-a8ba-0cb785274a40) *Click image for full size view* | **Mip Gen Settings:** NoMipMaps **Compression Settings:** HDR (RGB, no sRGB) **sRGB:** Unchecked **Filter:** Nearest |
 
 ## Writing Shaders
 
 All of the textures rendered from Pivot Painter provide us with the tools to create simple mathematical representations of our trees' sub-object (branches and leaves). With that information, we can then start to approximate each sub-asset's reaction to a wind source enabling us to create very detailed elemental hierarchies to produce naturalistic motion.
 
-If you desire to write your own shader, you will need to know that some of the data types need to be unpacked. These unpacking functions use the following naming convention:
-
-```
-	ms_PivotPainter2_*
-```
-
-The PivotPainter2FolaigeShader Material Function, as it stands, can operate as a useful Material in itself, if it fits your needs, or it can act as the scaffolding for your own version of a foliage shader. For additional information about the Material Functions available for Pivot Painter, visit the Pivot Painter Material Functions reference page.
+> [!NOTE]
+> If you desire to write your own shader, you will need to know that some of the data types need to be unpacked. These unpacking functions use the following naming convention:
+>
+> ```cpp
+> ms_PivotPainter2_*
+> ```
+>
+> The PivotPainter2FolaigeShader Material Function, as it stands, can operate as a useful Material in itself, if it fits your needs, or it can act as the scaffolding for your own version of a foliage shader. For additional information about the Material Functions available for Pivot Painter, visit the Pivot Painter Material Functions reference page.
 
 ### Pivot Painter 2 Foliage Shader
 
 To implement Pivot Painter 2.0 animation within a Material is now fairly simple, with a lot of the back-end work already set up for you! Simply insert the **PivotPainter2FoliageShader** into your Material's code before making the final connection to the Material Attributes input pin. You'll also want to make sure to disable **Tangent Space Normals** in the Material Details panel.
 
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/53a08791-eac7-4bd1-929f-40b19bea8e7f/pivotpainter2foliageshader.png)
+![Image](https://dev.epicgames.com/community/api/documentation/image/e9ae2a73-c390-4f7b-b5db-b706b1ad4829)
 
-
-This Material Function assumes that you've processed the asset with Pivot Painter's default UV and texture settings.
+> [!NOTE]
+> This Material Function assumes that you've processed the asset with Pivot Painter's default UV and texture settings.
 
 Once you create a Material Instance, you will have access to the available Wind Settings that enable you to control the sub-object hierarchy. In order to make use of these, you will first need to enable the **Wind Setting** for the level(s) that you want to affect.
 
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/456d640c-0fcf-4ae0-9a1e-62a0f7c289ac/enablewindsettings.png)
+![Image](https://dev.epicgames.com/community/api/documentation/image/518e5e20-eb43-4fac-a857-1ccb6a0313fc)
 
-When a Wind Setting is enabled, the available options for that hierarchy depth will be visible and editable.
+*When a Wind Setting is enabled, the available options for that hierarchy depth will be visible and editable.*
 
 You'll now have access to the **Shared Wind Settings** that allows you to assign the rendered textures from Pivot Painter.
 
-|  |  |
+| ![Image](https://dev.epicgames.com/community/api/documentation/image/8fd39b36-0552-455b-994a-54738c3176c6) | **Position and Index Texture:** Assign your rendered Pivot Positional texture to this slot. **X-Vector and X-Extent Texture:** Assign your rendered X-Vector and X-Extent texture to this slot. |
 | --- | --- |
-|  | * **Position and Index Texture:** Assign your rendered Pivot Positional texture to this slot. * **X-Vector and X-Extent Texture:** Assign your rendered X-Vector and X-Extent texture to this slot. |
 
 With the correct textures assigned, you can now open the **Wind Settings** groups and enable the desired features. Each Wind Setting group controls the meshes at a specific hierarchical depth. In the example of a tree, Wind Setting 1 would control the trunk, the next group, the branches and so on.
 
@@ -180,13 +191,13 @@ With the correct textures assigned, you can now open the **Wind Settings** group
 
 This should enable you to produce fairly nice foliage animations. If they aren't tailored to your liking, you can create a new wind turbulence and gust magnitude texture. To do this, the RGB values of a vector are used to offset the wind vector and the alpha is then used to control the strength of the wind. These two channel sets are each sampled separately in the shader.
 
-Use a texture to control vector offsets and strength of the wind for variety.
+*Use a texture to control vector offsets and strength of the wind for variety.*
 
 ### Optimizations
 
 It is helpful to understand how the material works when attempting to optimize the results. The PivotPainter2FoliageShader Material Function has been designed in a generic fashion. It executes the same wind reaction code 4 times. Each time another set of settings is used it is done so on a hierarchy level that is one step deeper. You can see how this works by opening the PivotPainter2FoliageShader Material Function.
 
-Should you open the PivotPainter2FolaigeShader Material Function, you will find this network of shader functionality for the Wind Hierarchy Depths that is exposed when you create a Material Instance.
+*Should you open the PivotPainter2FolaigeShader Material Function, you will find this network of shader functionality for the Wind Hierarchy Depths that is exposed when you create a Material Instance.*
 
 Now, you can use the sections below to understand optimizations techniques you can use.
 
@@ -194,7 +205,7 @@ Now, you can use the sections below to understand optimizations techniques you c
 
 When all the shader features are enabled you can produce a fairly expensive Material. The shader can be optimized by disabling the Wind Settings groups (or hierarchy levels of a tree) that do not need to animate. For instance, you could simply enable Wind Setting 4 to animate the model's leaves on their own. Grouping wind reaction settings by hierarchy depth mean that the model's elements should be grouped in the same fashion. All leaves should be "X" number of steps away from the root object. All branches that behave similarly should be grouped together as well. For this reason, it is recommended to set up a "parent" or "master" Material Instance for assets like trees, where you can easily have multiple hierarchies.
 
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/75af20d3-291d-4a7a-bd20-62ace374cea4/instanceparents.png)
+![Image](https://dev.epicgames.com/community/api/documentation/image/c4d3cdb8-e5ff-4871-b697-290f4a04e6f5)
 
 The base Material is instanced to create your "master" Material Instance, which is used to define all of your wind settings all in one place. Then use additional Material Instances to define the pixel shader components of your hierarchy, like the base color textures for trunk, branches, and leaves. This way, you can also disable and optimize any properties not needed for that hierarchy depth.
 
@@ -208,9 +219,9 @@ Another optimization to consider, especially if you're writing your own shader o
 
 Using the positional information and the hierarchical depth, you can create your own procedural growth or building animations like the ones below. You can also take a look at the Content Examples map **PivotPainter2** for an example of how to set these types of examples up.
 
-|  |  |
+|   |   |
 | --- | --- |
-|  |  |
+| [Video: 0_j9a42ukb](https://dev.epicgames.com/community/api/cms/videos/0_j9a42ukb/embed.html) | [Video: 0_5e4d0b56](https://dev.epicgames.com/community/api/cms/videos/0_5e4d0b56/embed.html) |
 
 These examples can be found in the **Content Examples** project available from the **Learn** tab of the Epic Games Launcher. Open up the **PivotPainter2.umap** to explore these and other examples.
 
@@ -218,11 +229,8 @@ These examples can be found in the **Content Examples** project available from t
 
 If the models seem to be animating poorly, attempt the following solutions:
 
-* Reimport the assets.
-* Check the model and texture settings.
-* Make sure that the Materials have **Tangent Space Normals** disabled.
-* Non-uniformly scaled meshes within 3ds Max will return incorrect transform values and will result in broken results. If this appears to be the case attempt a "Reset XForm" operation. It's always safer to non-uniformly scaled meshes via the sub-objects rather than at the object-level. It's recommended to do this before you start duplicating, parenting and placing model elements.
-* Some mesh warping appears due to optimizations are done within the shader. To properly calculate wind's effect on a branch, we would need to calculate the wind's effect on each leaf's pivot and its vector before executing each mesh rotation. Every rotation and offset operation is expensive, so we perform the mesh rotation for each element within its local space (before the other rotations are factored in). The resulting mesh offset from the rotation is then added to the other transformations. The result is less accurate but far cheaper. Sometimes the reduced accuracy will cause the foliage scale to alter a little based on the combination of offsets. So if this occurs you can try the following:
-  + Reduce the intensity of the wind simulation.
-  + Animate fewer hierarchical levels.
-  + Rotate the mesh so that the coincidence occurs less frequently.
+- Reimport the assets.
+- Check the model and texture settings.
+- Make sure that the Materials have **Tangent Space Normals** disabled.
+- Non-uniformly scaled meshes within 3ds Max will return incorrect transform values and will result in broken results. If this appears to be the case attempt a "Reset XForm" operation. It's always safer to non-uniformly scaled meshes via the sub-objects rather than at the object-level. It's recommended to do this before you start duplicating, parenting and placing model elements.
+- Some mesh warping appears due to optimizations are done within the shader. To properly calculate wind's effect on a branch, we would need to calculate the wind's effect on each leaf's pivot and its vector before executing each mesh rotation. Every rotation and offset operation is expensive, so we perform the mesh rotation for each element within its local space (before the other rotations are factored in). The resulting mesh offset from the rotation is then added to the other transformations. The result is less accurate but far cheaper. Sometimes the reduced accuracy will cause the foliage scale to alter a little based on the combination of offsets. So if this occurs you can try the following: Reduce the intensity of the wind simulation. Animate fewer hierarchical levels. Rotate the mesh so that the coincidence occurs less frequently.

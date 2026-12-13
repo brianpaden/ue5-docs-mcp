@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+System for loading and unloading textures into and out of memory during play.
+
 After checking the accuracy of your built texture streaming, you may want to adjust the texture streamer's behavior and priorities.
 The parameters below can be adjusted through configuration files, and most of them can also be updated at runtime from the console window.
 
@@ -24,7 +26,7 @@ The parameters below can be adjusted through configuration files, and most of th
 | `r.Streaming.DropMips` | This is a debug option used to prevent keeping mips in memory even if the streaming pool allows it:   * 0 : Drop no mips. * 1 : Drop cached mips. * 2 : Drop cached and hidden mips.   The purpose of this is to assets the accuracy of the wanted mip computation, as the displayed resolution can be affected by previous load requests or hidden primitives. |
 | `r.Streaming.FullyLoadUsedTextures` | This will stream all used textures to their max available resolution and keep them in memory for as long as the application is opened. This should be used as an alternative to disabling texture streaming completely, which would load textures that are never used and ultimately, requiring more memory usage. |
 | `r.Streaming.UseAllMips` | Whether or not to remove all resolution limitations coming from texture group settings and cinematic settings. This should only be used when showcasing art or making promotional material. |
-| `r.Streaming.AnalysisIndex` | This is used in [Material Texture Coordinate Scale Accuracy View Mode](https://dev.epicgames.com/documentation/unreal-engine/building-texture-streaming-data-in-unreal-engine?application_version=5.8) to investigate the accuracy for individual textures. |
+| `r.Streaming.AnalysisIndex` | This is used in [Material Texture Coordinate Scale Accuracy View Mode](building-texture-streaming-data-in-unreal-engine.md) to investigate the accuracy for individual textures. |
 | `r.Streaming.CheckBuildStatus` | If enabled, the engine will check if texture streaming needs to be rebuilt, displaying a warning when simulating or in Play in Editor (PIE) mode. |
 | `r.Streaming.DefragDynamicBounds` | If enabled, unused dynamic bounds will be removed from the update loop. |
 | `r.Streaming.LimitPoolSizeToVRAM` | If enabled, the texture pool size will be limited to how much GPU memory is available. |

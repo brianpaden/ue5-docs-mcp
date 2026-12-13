@@ -4,11 +4,15 @@
 
 > Application Version: 5.8
 
-Volumetric Lightmaps replace the [Indirect Lighting Cache](https://dev.epicgames.com/documentation/404) and Volume Lighting Samples going forward.
+Volumetric lighting samples used for global illumination of dynamic objects and unbuild scene previews.
 
-The Indirect Lighting Cache can be re-enabled by opening the **World Settings > Lightmass Settings** and setting the **Volume Lighting Method** to **Sparse Volume Lighting Samples**.
+> [!NOTE]
+>
+> Volumetric Lightmaps replace the [Indirect Lighting Cache](https://dev.epicgames.com/documentation/404) and Volume Lighting Samples going forward.
+>
+> The Indirect Lighting Cache can be re-enabled by opening the **World Settings > Lightmass Settings** and setting the **Volume Lighting Method** to **Sparse Volume Lighting Samples**.
 
-Lightmass generates [surface lightmaps](https://dev.epicgames.com/documentation/unreal-engine/understanding-lightmapping-in-unreal-engine?application_version=5.8) for indirect lighting on static objects. However, dynamic objects (like characters) need a method of receiving indirect lighting as well. This is done by storing precomputed lighting in all points in space called a **Volumetric Lightmap** at build-time and then used for interpolation at runtime for indirect lighting of dynamic objects.
+Lightmass generates [surface lightmaps](understanding-lightmapping-in-unreal-engine.md) for indirect lighting on static objects. However, dynamic objects (like characters) need a method of receiving indirect lighting as well. This is done by storing precomputed lighting in all points in space called a **Volumetric Lightmap** at build-time and then used for interpolation at runtime for indirect lighting of dynamic objects.
 
 ![Sparse Volume Lighting Samples | (Old Method)](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0e9807f0-3403-4ea1-88b8-16027f7ba5b8/01-volumetric-lightmaps-lit-movable-character-ilc.png)
 
@@ -44,7 +48,7 @@ Use the view mode for **Volumetric Lightmap** to visualize the lighting samples 
 
 |  |  |
 | --- | --- |
-|  |  |
+| Enable Volumetric Lightmap view mode | Visualization Volumetric Lightmap lighting samples |
 | Enable Volumetric Lightmap view mode | Visualization Volumetric Lightmap lighting samples |
 | *Click image for full size.* | *Click image for full size.* |
 
@@ -128,6 +132,8 @@ The following considerations should be taken into account when considering perfo
 * Volumetric Lightmaps on a third person character cost .02ms of GPU time on the PlayStation 4. All Indirect Lighting Cache Rendering Thread cost is removed.
 * In Epic's Paragon map Monolith, memory usage increased from 5Mb with the Indirect Lighting Cache to 30Mb with Volumetric Lightmaps at default **Detail Cell Size** settings. Memory usage can be seen under the
   **Stat MapBuildData** command in the Editor with **Volumetric Lightmap Memory**
+
+  ![See Memory usage under the Stat MapBuildData command in the Editor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7edd2db5-69f5-42d0-921b-208630fbd0e4/23-volumetric-lightmaps-statmemory.png)
 
   Click image for full size.
 

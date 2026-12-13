@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the Hierarchical LOD Mesh Simplification Settings section of the Unreal Engine Project Settings.
+
 ## Hierarchical LOD Mesh Simplification
 
 ### General

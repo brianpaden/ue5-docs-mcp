@@ -1,6 +1,6 @@
 # Sphere Trace By Trace Channel
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SphereTraceByTraceChannel
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/spheretracebytracechannel
 
 > Application Version: 5.8
 

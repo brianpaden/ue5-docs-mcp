@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-Lights that have their Mobility set to **Stationary** are lights that are intended to stay in one position, but are able to change in other ways, such as their brightness and color. This is the primary way they differ from [Static Lights](https://dev.epicgames.com/documentation/unreal-engine/static-light-mobility-in-unreal-engine?application_version=5.8), which cannot change in any way during gameplay.
+Partially dynamic and precomputed lighting capable of changing some of its properties during runtime.
+
+Lights that have their Mobility set to **Stationary** are lights that are intended to stay in one position, but are able to change in other ways, such as their brightness and color. This is the primary way they differ from [Static Lights](static-light-mobility-in-unreal-engine.md), which cannot change in any way during gameplay.
 
 Of the three light mobilities to choose from, Stationary lights have the highest quality, medium mutability, and medium performance cost.
 
@@ -12,47 +14,17 @@ Stationary Lights use both dynamic and static lighting to achieve its result, wi
 
 ## Stationary Direct Lighting
 
-Stationary Lights use both dynamic direct lighting and static indirect lighting to achieve its result. The indirect lighting and shadowing is stored in lightmaps, while direct shadowing is stored in shadow maps. Because Stationary Lights are rendered dynamically using deferred shading, their brightness and color is able to change at runtime, and also support [Light Functions](building-virtual-worlds\lighting-and-shadows\features-of-lights\light-functions) and [IES Profiles](https://dev.epicgames.com/documentation/unreal-engine/using-ies-light-profiles-in-unreal-engine?application_version=5.8) in the same way.
+Stationary Lights use both dynamic direct lighting and static indirect lighting to achieve its result. The indirect lighting and shadowing is stored in lightmaps, while direct shadowing is stored in shadow maps. Because Stationary Lights are rendered dynamically using deferred shading, their brightness and color is able to change at runtime, and also support [Light Functions](building-virtual-worlds\lighting-and-shadows\features-of-lights\light-functions) and [IES Profiles](using-ies-light-profiles-in-unreal-engine.md) in the same way.
 
-Stationary Lights also have high quality analytical specular, like [Movable Lights](https://dev.epicgames.com/documentation/unreal-engine/movable-light-mobility-in-unreal-engine?application_version=5.8).
+Stationary Lights also have high quality analytical specular, like [Movable Lights](movable-light-mobility-in-unreal-engine.md).
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27101613,
-  "caption_left": "Stationary Directional Light | with Movable objects",
-  "image_right_id": 27101614,
-  "caption_right": "Static Directional Light | with Movable objects",
-  "image_left": {
-    "id": 27101613,
-    "file_name": "stationary-light-with-movable-objects.png",
-    "file_size": 3211189,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T17:58:35.386+00:00",
-    "height": 1040,
-    "width": 1849,
-    "storage_key": "86f919e6-8c51-4c84-b8c6-f1ed30ac40cc",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27101614,
-    "file_name": "static-light-with-movable-objects.png",
-    "file_size": 3197458,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T17:58:35.475+00:00",
-    "height": 1040,
-    "width": 1849,
-    "storage_key": "e0dfa607-91df-4785-a0af-85a6ae8c49ec",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "86f919e6-8c51-4c84-b8c6-f1ed30ac40cc",
-  "image_right_storage_key": "e0dfa607-91df-4785-a0af-85a6ae8c49ec",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Stationary Directional Light | with Movable objects](https://dev.epicgames.com/community/api/documentation/image/86f919e6-8c51-4c84-b8c6-f1ed30ac40cc)
+
+_Stationary Directional Light | with Movable objects_
+
+![Static Directional Light | with Movable objects](https://dev.epicgames.com/community/api/documentation/image/e0dfa607-91df-4785-a0af-85a6ae8c49ec)
+
+_Static Directional Light | with Movable objects_
 
 ## Stationary Light Shadowing
 
@@ -66,91 +38,29 @@ Enable the **Stationary Light Overlap** visualization from the Level Editor **Vi
 
 ### Stationary Indirect Lighting on Opaque Materials
 
-[Lightmass](https://dev.epicgames.com/documentation/unreal-engine/global-illumination-in-unreal-engine?application_version=5.8) generates distance field shadow maps for Stationary Lights on Static objects during the lighting build process. Distance field shadow maps provide accurate shadow transitions, even at lower resolutions, and incur very little runtime cost. Note that lightmaps require uniquely unwrapped UVs on all meshes that have their mobility set to Static and have indirect lighting from a Static or Stationary light source.
+[Lightmass](global-illumination-in-unreal-engine.md) generates distance field shadow maps for Stationary Lights on Static objects during the lighting build process. Distance field shadow maps provide accurate shadow transitions, even at lower resolutions, and incur very little runtime cost. Note that lightmaps require uniquely unwrapped UVs on all meshes that have their mobility set to Static and have indirect lighting from a Static or Stationary light source.
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/535538df-d407-47f2-9a37-0810c319fe23)
 
 _Accurate shadowing of a Static Mesh Actor onto opaque surfaces._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Lighting must be built to display shadows from Stationary or Static light sources, otherwise dynamic shadows are used.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Lighting must be built to display shadows from Stationary or Static light sources, otherwise dynamic shadows are used.
 
 ### Stationary Indirect Lighting on Translucent Materials
 
 Translucency receives shadowing at low cost with Stationary Lights since Lightmass precomputes a shadow depth map from Static geometry in the Level. That shadow depth is applied to translucency at runtime. This form of shadowing is fairly coarse and only captures shadowing in meters.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27101616,
-  "caption_left": "Unshadowed Translucency",
-  "image_right_id": 27101619,
-  "caption_right": "Translucency receiving static shadowing | from a Directional Light",
-  "image_left": {
-    "id": 27101616,
-    "file_name": "1OriginalCropped.png",
-    "file_size": 1328833,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T17:58:35.576+00:00",
-    "height": 960,
-    "width": 1412,
-    "storage_key": "901ff5ab-a09f-477c-ba39-880df8a74820",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27101619,
-    "file_name": "1ShadowedCropped.png",
-    "file_size": 1288125,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T17:58:35.654+00:00",
-    "height": 960,
-    "width": 1412,
-    "storage_key": "79f86862-0f2c-4583-a357-9bc34370eb33",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "901ff5ab-a09f-477c-ba39-880df8a74820",
-  "image_right_storage_key": "79f86862-0f2c-4583-a357-9bc34370eb33",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Unshadowed Translucency](https://dev.epicgames.com/community/api/documentation/image/901ff5ab-a09f-477c-ba39-880df8a74820)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The resolution of the static shadow depth map is controlled with <code>StaticShadowDepthMapTransitionSampleDistanceX</code> and <code>StaticShadowDepthMapTransitionSampleDistanceY</code> in the <code>BaseLightmass.ini</code> configuration file. It has a default value of 100, meaning one texel every meter.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+_Unshadowed Translucency_
+
+![Translucency receiving static shadowing | from a Directional Light](https://dev.epicgames.com/community/api/documentation/image/79f86862-0f2c-4583-a357-9bc34370eb33)
+
+_Translucency receiving static shadowing | from a Directional Light_
+
+> [!NOTE]
+> The resolution of the static shadow depth map is controlled with `StaticShadowDepthMapTransitionSampleDistanceX` and `StaticShadowDepthMapTransitionSampleDistanceY` in the `BaseLightmass.ini` configuration file. It has a default value of 100, meaning one texel every meter.
 
 ### Stationary Light Dynamic Shadowing
 
@@ -162,24 +72,8 @@ In the example scene below, a Stationary Directional Light is used to light the 
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/b8b0b398-2698-448b-9116-429efd12e487)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Per object shadows used by Movable components apply a shadow map to the object's bounds, therefore the bounds of the object must be accurate. For Skeletal Meshes, this means they should have a Physics Asset. For Particle Systems, a fixed bounding box must be large enough to contain all particles it generates.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Per object shadows used by Movable components apply a shadow map to the object's bounds, therefore the bounds of the object must be accurate. For Skeletal Meshes, this means they should have a Physics Asset. For Particle Systems, a fixed bounding box must be large enough to contain all particles it generates.
 
 #### Stationary Directional Light Dynamic Shadowing
 
@@ -187,24 +81,8 @@ Directional Stationary Lights are special in that they support whole scene shado
 
 A Directional Stationary Light uses Cascaded Shadow Maps for direct shadowing near the player within a specified range with **Dynamic Shadow Distance StationaryLight** (in the **Cascaded Shadow Maps** category). Any shadows beyond this distance fades into precomputed static shadows stored in lightmaps. By default, all Directional Stationary Lights start with a value of 0, meaning there is no dynamic shadowing taking place.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To save performance when you have a lot of Movable objects in the scene but want to use a smaller dynamic shadow distance, keep <strong>Inset Shadows For Movable Objects</strong> enabled (it's on by default). It allows for movable objects to have a shadow even when they are outside of the cascaded shadow maps range and reduces shadowing cost significantly if there are many movable objects in the scene.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> To save performance when you have a lot of Movable objects in the scene but want to use a smaller dynamic shadow distance, keep **Inset Shadows For Movable Objects** enabled (it's on by default). It allows for movable objects to have a shadow even when they are outside of the cascaded shadow maps range and reduces shadowing cost significantly if there are many movable objects in the scene.
 
 ### Stationary Light Indirect Shadowing
 
@@ -220,59 +98,13 @@ By default, Static Lights automatically use area shadows — crisp, hard shadowi
 
 This property is enabled on Stationary Lights under the **Lightmass** section in the Light's **Details** panel.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27101621,
-  "caption_left": "Default Stationary Shadows | for Static Geometry",
-  "image_right_id": 27101622,
-  "caption_right": "Area Shadows Enabled | for Static Geometry",
-  "image_left": {
-    "id": 27101621,
-    "file_name": "UniformPenumbraSharp.png",
-    "file_size": 702682,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T17:58:35.741+00:00",
-    "height": 539,
-    "width": 931,
-    "storage_key": "5d5bb878-c55c-47c7-8590-cc333e57e92c",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27101622,
-    "file_name": "AreaShadows.png",
-    "file_size": 693437,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T17:58:35.806+00:00",
-    "height": 533,
-    "width": 921,
-    "storage_key": "bbcecd4b-f241-41c9-ad82-d989ba5ce713",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "5d5bb878-c55c-47c7-8590-cc333e57e92c",
-  "image_right_storage_key": "bbcecd4b-f241-41c9-ad82-d989ba5ce713",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Default Stationary Shadows | for Static Geometry](https://dev.epicgames.com/community/api/documentation/image/5d5bb878-c55c-47c7-8590-cc333e57e92c)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<strong>Use Area Shadows for Stationary Light</strong> is only available on Stationary Lights and require higher lightmap resolutions for good results.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+_Default Stationary Shadows | for Static Geometry_
+
+![Area Shadows Enabled | for Static Geometry](https://dev.epicgames.com/community/api/documentation/image/bbcecd4b-f241-41c9-ad82-d989ba5ce713)
+
+_Area Shadows Enabled | for Static Geometry_
+
+> [!NOTE]
+> **Use Area Shadows for Stationary Light** is only available on Stationary Lights and require higher lightmap resolutions for good results.

@@ -1,6 +1,6 @@
 # Import Skeleton
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/ImportSkeleton
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/importskeleton
 
 > Application Version: 5.8
 

@@ -4,30 +4,16 @@
 
 > Application Version: 5.8
 
+An overview for using Cloners and Effectors in Motion Design.
+
 ## Introduction
 
 Motion Design has its own unique integration of the established Niagara particle system. You can use Motion Design to create lively motion graphics by way of creating clones or multiple instances of existing geometry. You can influence a variety of actor properties either as a group or on a granular level.
 
 The core features are powered by Niagara, but working with Cloners and Effectors simplifies that process significantly through streamlined tooling. You can use cloners and effectors for scaling, rotation, and positioning and for procedural noise, so you can randomize and colorize your actors to create unique visual effects.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This overview assumes readers are familiar with the content of the <a data-document-id=\"3232791\" href=\"https://dev.epicgames.com/documentation/unreal-engine/motion-design-quickstart-guide-in-unreal-engine?application_version=5.8\">Motion Design Quick Start</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This overview assumes readers are familiar with the content of the [Motion Design Quick Start](motion-design-quickstart-guide-in-unreal-engine.md).
 
 ## Where to Find the Tools
 
@@ -56,17 +42,17 @@ Here is an example of mixing and matching the shapes, using sphere and torus mes
 
 Your Details panel has the following categories:
 
-- [General](https://dev.epicgames.com/documentation/unreal-engine/motion-design-cloners-and-effectors-in-unreal-engine?application_version=5.8#general)
-- [Cloner](https://dev.epicgames.com/documentation/unreal-engine/motion-design-cloners-and-effectors-in-unreal-engine?application_version=5.8#cloner)
-- [Effector](https://dev.epicgames.com/documentation/unreal-engine/motion-design-cloners-and-effectors-in-unreal-engine?application_version=5.8#effector)
-- [Emission](https://dev.epicgames.com/documentation/unreal-engine/motion-design-cloners-and-effectors-in-unreal-engine?application_version=5.8#emission)
-- [Physics](https://dev.epicgames.com/documentation/unreal-engine/motion-design-cloners-and-effectors-in-unreal-engine?application_version=5.8#physics)
-- [Rendering](https://dev.epicgames.com/documentation/unreal-engine/motion-design-cloners-and-effectors-in-unreal-engine?application_version=5.8#rendering)
-- [Utilities](https://dev.epicgames.com/documentation/unreal-engine/motion-design-cloners-and-effectors-in-unreal-engine?application_version=5.8#utilities)
+- [General](motion-design-cloners-and-effectors-in-unreal-engine.md#general)
+- [Cloner](motion-design-cloners-and-effectors-in-unreal-engine.md#cloner)
+- [Effector](motion-design-cloners-and-effectors-in-unreal-engine.md#effector)
+- [Emission](motion-design-cloners-and-effectors-in-unreal-engine.md#emission)
+- [Physics](motion-design-cloners-and-effectors-in-unreal-engine.md#physics)
+- [Rendering](motion-design-cloners-and-effectors-in-unreal-engine.md#rendering)
+- [Utilities](motion-design-cloners-and-effectors-in-unreal-engine.md#utilities)
 
 ### General
 
-The **General** category contains common transforms for positioning your cloner actors. These transforms do not directly affect [layouts](https://dev.epicgames.com/documentation/unreal-engine/motion-design-cloners-and-effectors-in-unreal-engine?application_version=5.8#layouts).
+The **General** category contains common transforms for positioning your cloner actors. These transforms do not directly affect [layouts](motion-design-cloners-and-effectors-in-unreal-engine.md#layouts).
 
 ![Cloner actor General category](https://dev.epicgames.com/community/api/documentation/image/a282327c-11cb-460c-97a7-a04f547a3f03)
 
@@ -135,15 +121,15 @@ Setting the Layout changes how the clones arrange themselves. By setting the oth
 
 The available options for arranging the clones using the Layout dropdown are:
 
-- [Grid](https://dev.epicgames.com/documentation/unreal-engine/motion-design-cloners-and-effectors-in-unreal-engine?application_version=5.8#grid)
-- [Line](https://dev.epicgames.com/documentation/unreal-engine/motion-design-cloners-and-effectors-in-unreal-engine?application_version=5.8#line)
-- [Circle](https://dev.epicgames.com/documentation/unreal-engine/motion-design-cloners-and-effectors-in-unreal-engine?application_version=5.8#circle)
-- [Cylinder](https://dev.epicgames.com/documentation/unreal-engine/motion-design-cloners-and-effectors-in-unreal-engine?application_version=5.8#cylinder)
-- [Sphere Uniform](https://dev.epicgames.com/documentation/unreal-engine/motion-design-cloners-and-effectors-in-unreal-engine?application_version=5.8)
-- [Honeycomb](https://dev.epicgames.com/documentation/unreal-engine/motion-design-cloners-and-effectors-in-unreal-engine?application_version=5.8#honeycomb)
-- [Mesh](https://dev.epicgames.com/documentation/unreal-engine/motion-design-cloners-and-effectors-in-unreal-engine?application_version=5.8#mesh)
-- [Spline](https://dev.epicgames.com/documentation/unreal-engine/motion-design-cloners-and-effectors-in-unreal-engine?application_version=5.8#spline)
-- [Sphere Random](https://dev.epicgames.com/documentation/unreal-engine/motion-design-cloners-and-effectors-in-unreal-engine?application_version=5.8)
+- [Grid](motion-design-cloners-and-effectors-in-unreal-engine.md#grid)
+- [Line](motion-design-cloners-and-effectors-in-unreal-engine.md#line)
+- [Circle](motion-design-cloners-and-effectors-in-unreal-engine.md#circle)
+- [Cylinder](motion-design-cloners-and-effectors-in-unreal-engine.md#cylinder)
+- [Sphere Uniform](motion-design-cloners-and-effectors-in-unreal-engine.md)
+- [Honeycomb](motion-design-cloners-and-effectors-in-unreal-engine.md#honeycomb)
+- [Mesh](motion-design-cloners-and-effectors-in-unreal-engine.md#mesh)
+- [Spline](motion-design-cloners-and-effectors-in-unreal-engine.md#spline)
+- [Sphere Random](motion-design-cloners-and-effectors-in-unreal-engine.md)
 
 Each **Layout** has different settings and options.
 
@@ -421,7 +407,7 @@ The **Emission** category properties provide ways for you to spawn new clones, a
 
 #### Spawn
 
-You can use the **Spawn** feature when you want to create dynamic simulations by having your clones respawn after their lifetime expires. If you want your clones to respawn continuously, change the **Emission Mode** from **Once** to **Infinite**, then enable the [Lifetime](https://dev.epicgames.com/documentation/unreal-engine/motion-design-cloners-and-effectors-in-unreal-engine?application_version=5.8#lifetime) feature. You can edit the aesthetic by changing the **Emission Style** property from **Instant** to **Rate**. The **Emission Rate** property determines how many clones appear per second.
+You can use the **Spawn** feature when you want to create dynamic simulations by having your clones respawn after their lifetime expires. If you want your clones to respawn continuously, change the **Emission Mode** from **Once** to **Infinite**, then enable the [Lifetime](motion-design-cloners-and-effectors-in-unreal-engine.md#lifetime) feature. You can edit the aesthetic by changing the **Emission Style** property from **Instant** to **Rate**. The **Emission Rate** property determines how many clones appear per second.
 
 If you only want to spawn a fixed number of clones rather than an unlimited number, you can change the value of the Emission Mode property from **Infinite** to **Multiple** and set the **Emission Count** value to whatever you want.
 
@@ -672,70 +658,12 @@ For example, if you create something with the cloner and you want actual actors 
 
 If you deleted the default actor that spawns when you create a cloner, clicking this utility respawns that actor using the actor currently set as the default. If you didn’t change the current default actor, this utility spawns a standard cube static mesh.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you do not have a mesh attached below the cloner, you can set the default meshes that appear instead, using the <strong>Default Meshes</strong> option under the <strong>Rendering</strong> tab. In the example in the image below, we set it to SM_Ball_01.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26263526,
-      "caption": "",
-      "alt_text": "Example Default Mesh settings",
-      "image": {
-        "id": 26263526,
-        "file_name": "image_73.png",
-        "file_size": 36506,
-        "content_type": "image/png",
-        "created_at": "2025-11-12T20:45:16.848+00:00",
-        "height": 516,
-        "width": 636,
-        "storage_key": "2e321663-852c-4c28-8b0a-dde5fc8c76d0",
-        "context": "documentation"
-      },
-      "storage_key": "2e321663-852c-4c28-8b0a-dde5fc8c76d0",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26263527,
-      "caption": "",
-      "alt_text": "Example Default Mesh",
-      "image": {
-        "id": 26263527,
-        "file_name": "image_74.png",
-        "file_size": 1360148,
-        "content_type": "image/png",
-        "created_at": "2025-11-12T20:45:16.919+00:00",
-        "height": 961,
-        "width": 2048,
-        "storage_key": "0462bc1c-5379-484f-9671-8189b47f834d",
-        "context": "documentation"
-      },
-      "storage_key": "0462bc1c-5379-484f-9671-8189b47f834d",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If you do not have a mesh attached below the cloner, you can set the default meshes that appear instead, using the **Default Meshes** option under the **Rendering** tab. In the example in the image below, we set it to SM\_Ball\_01.
+>
+> ![Example Default Mesh settings](https://dev.epicgames.com/community/api/documentation/image/2e321663-852c-4c28-8b0a-dde5fc8c76d0)
+>
+> ![Example Default Mesh](https://dev.epicgames.com/community/api/documentation/image/0462bc1c-5379-484f-9671-8189b47f834d)
 
 #### Convert to Static Meshes
 
@@ -773,101 +701,16 @@ These utilities are similar to the utilities for converting to static meshes des
 
 You can use this to link a cloner to Sequencer, which helps you to scrub your colliding, cloned animations linearly. To accomplish this, the animation is cached.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Effector Collision Velocity Physics property is a good way to experiment with this feature. Enable the property first, then set up your clones before creating the track for Sequencer, as shown in the following images:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26263532,
-      "caption": "",
-      "alt_text": "Effector Collision Velocity Physics property settings",
-      "image": {
-        "id": 26263532,
-        "file_name": "image_79.png",
-        "file_size": 26392,
-        "content_type": "image/png",
-        "created_at": "2025-11-12T20:45:17.803+00:00",
-        "height": 359,
-        "width": 978,
-        "storage_key": "851ad4b5-d2a5-4340-9a12-bf8b1b399701",
-        "context": "documentation"
-      },
-      "storage_key": "851ad4b5-d2a5-4340-9a12-bf8b1b399701",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26263533,
-      "caption": "",
-      "alt_text": "Create Cloner Sequencer Tracks button",
-      "image": {
-        "id": 26263533,
-        "file_name": "image_80.png",
-        "file_size": 20461,
-        "content_type": "image/png",
-        "created_at": "2025-11-12T20:45:17.867+00:00",
-        "height": 334,
-        "width": 624,
-        "storage_key": "386f629a-8bcb-4c75-b811-080692ebf044",
-        "context": "documentation"
-      },
-      "storage_key": "386f629a-8bcb-4c75-b811-080692ebf044",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "When you create the Sequencer track, the result should be similar to the following example:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26263534,
-      "caption": "",
-      "alt_text": "Example Sequencer track",
-      "image": {
-        "id": 26263534,
-        "file_name": "image_81.gif",
-        "file_size": 4173393,
-        "content_type": "image/gif",
-        "created_at": "2025-11-12T20:45:17.935+00:00",
-        "height": 767,
-        "width": 1600,
-        "storage_key": "ed7a7e6f-5960-4a6e-bfdf-2739c906f5cf",
-        "context": "documentation"
-      },
-      "storage_key": "ed7a7e6f-5960-4a6e-bfdf-2739c906f5cf",
-      "context": "documentation",
-      "width": null,
-      "autoplay": true,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> The Effector Collision Velocity Physics property is a good way to experiment with this feature. Enable the property first, then set up your clones before creating the track for Sequencer, as shown in the following images:
+>
+> ![Effector Collision Velocity Physics property settings](https://dev.epicgames.com/community/api/documentation/image/851ad4b5-d2a5-4340-9a12-bf8b1b399701)
+>
+> ![Create Cloner Sequencer Tracks button](https://dev.epicgames.com/community/api/documentation/image/386f629a-8bcb-4c75-b811-080692ebf044)
+>
+> When you create the Sequencer track, the result should be similar to the following example:
+>
+> ![Example Sequencer track](https://dev.epicgames.com/community/api/documentation/image/ed7a7e6f-5960-4a6e-bfdf-2739c906f5cf)
 
 ## Effector Actors
 
@@ -909,7 +752,7 @@ The General category shows standard settings for transforms applied to the Effec
 | Location | Standard location transform, using X, Y, and Z coordinates. |
 | Rotation | Standard rotation transform, using X, Y, and Z coordinates. |
 | Scale | Standard scale transform, using X, Y, and Z coordinates. |
-| Mobility | Determines the [actor mobility](https://dev.epicgames.com/documentation/unreal-engine/actor-mobility-in-unreal-engine?application_version=5.8), similar to other UE actors. Options are: Static Stationary Movable |
+| Mobility | Determines the [actor mobility](actor-mobility-in-unreal-engine.md), similar to other UE actors. Options are: Static Stationary Movable |
 
 ### Effector
 
@@ -1053,7 +896,7 @@ Combining Gravity Force and Orientation Force produces an effect like in the ima
 
 | Gravity Force Properties | Description |
 | --- | --- |
-| **Gravity Force Acceleration X / Y / Z** | Determines the magnitude of the acceleration along each axis. |
+| **Gravity Force Acceleration X / Y / Z** | Determines the magnitude of the acceleration along each axis. > [!NOTE] > A value of -981 on the Z axis approximates real world gravity (9.81 m/s/s downwards, or -981 in Unreal Units). |
 
 #### Drag Force
 
@@ -1082,7 +925,7 @@ The results are deterministic, not random, and depend on the cloner's seed, so t
 
 ### Mode
 
-There are four modes that you can use to influence an individual clone’s transforms. The effects of the Mode you choose depend on the [shape](https://dev.epicgames.com/documentation/unreal-engine/motion-design-cloners-and-effectors-in-unreal-engine?application_version=5.8#shape) of the effector and the proximity of the clone.
+There are four modes that you can use to influence an individual clone’s transforms. The effects of the Mode you choose depend on the [shape](motion-design-cloners-and-effectors-in-unreal-engine.md#shape) of the effector and the proximity of the clone.
 
 | Mode Properties | Description |
 | --- | --- |
@@ -1204,24 +1047,8 @@ This push option creates a push effect on your clones vertically perpendicular t
 
 ![Push Up example](https://dev.epicgames.com/community/api/documentation/image/5690bfd6-a4cd-4a57-b466-e6059636d7bd)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When using the Push Forward, Push Right, and Push Up mode options, you can push in the opposite direction (back, left, or down) by using negative numbers for the values.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> When using the Push Forward, Push Right, and Push Up mode options, you can push in the opposite direction (back, left, or down) by using negative numbers for the values.
 
 ##### Push Effector
 
@@ -1252,185 +1079,22 @@ The Step effector provides a method for you to position, scale, and rotate your 
 
 Using the **Effector** panel, there are several shaped formations you can set up to control the scope of an effector's influence on your clones, for a variety of effects. Their primary function is to restrain the effector's influence within specific bounds. You can begin by using the **Unbound** mode to understand the full extent of the effectors on your design when they aren't limited,, but below you will find descriptions for each Shape option in the order that they appear on the menu.
 
-For all Shape options except Unbound, you can set the **Easing** property, which provides a list of curves you can choose from (linear, sine, cubic, circular, elastic, and so on). These apply an additional intensity effect on the clones in range, based on the shape you selected. See below under [Effector Boundaries](https://dev.epicgames.com/documentation/unreal-engine/motion-design-cloners-and-effectors-in-unreal-engine?application_version=5.8) for more information.
+For all Shape options except Unbound, you can set the **Easing** property, which provides a list of curves you can choose from (linear, sine, cubic, circular, elastic, and so on). These apply an additional intensity effect on the clones in range, based on the shape you selected. See below under [Effector Boundaries](motion-design-cloners-and-effectors-in-unreal-engine.md) for more information.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Except when specified otherwise, all examples for demonstrating shapes shown below use the following settings for the <strong>Mode</strong>.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_table",
-      "widths": null,
-      "rows": [
-        [
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Property",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Value",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Mode</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Noise Field",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Scale Strength X</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "1.0",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Scale Strength Y</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "1.0",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Scale Strength Z</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "25.0",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Frequency</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "1.0",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Values not listed are 0.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26263574,
-      "caption": "",
-      "alt_text": "Shape example settings",
-      "image": {
-        "id": 26263574,
-        "file_name": "image_124.png",
-        "file_size": 18189,
-        "content_type": "image/png",
-        "created_at": "2025-11-12T20:45:27.169+00:00",
-        "height": 271,
-        "width": 626,
-        "storage_key": "a7ae0421-a7e2-405d-99a1-f8cba17c5d5b",
-        "context": "documentation"
-      },
-      "storage_key": "a7ae0421-a7e2-405d-99a1-f8cba17c5d5b",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Except when specified otherwise, all examples for demonstrating shapes shown below use the following settings for the **Mode**.
+>
+> | Property | Value |
+> | --- | --- |
+> | **Mode** | Noise Field |
+> | **Scale Strength X** | 1.0 |
+> | **Scale Strength Y** | 1.0 |
+> | **Scale Strength Z** | 25.0 |
+> | **Frequency** | 1.0 |
+>
+> Values not listed are 0.
+>
+> ![Shape example settings](https://dev.epicgames.com/community/api/documentation/image/a7ae0421-a7e2-405d-99a1-f8cba17c5d5b)
 
 | Shape Properties | Description |
 | --- | --- |
@@ -1444,7 +1108,7 @@ Most effector shapes have two wireframe boundaries:
 - An **inner boundary**, inside which clones are fully affected by whatever effect is generated by the effector. By default, the inner boundary area is shown in **red**.
 - An **outer boundary**, inside which clones are partially affected by whatever effect is generated by the effector. By default, the outer boundary area is shown in **blue**.
 
-The exception is any effector with the [Unbound](https://dev.epicgames.com/documentation/unreal-engine/motion-design-cloners-and-effectors-in-unreal-engine?application_version=5.8#unbound) shape. See below for more information.
+The exception is any effector with the [Unbound](motion-design-cloners-and-effectors-in-unreal-engine.md#unbound) shape. See below for more information.
 
 The outer boundary interpolates the effect on the clones between the full effect within the inner boundary area, and the default clone behavior outside the effector's area. How much the effector affects the clones within the outer boundary area depends on:
 

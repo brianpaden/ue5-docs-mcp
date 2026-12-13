@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Instrument Clang sanitizers in your builds for Android and Linux to quickly diagnose problems.
+
 **UnrealBuildTool (UBT)** supports **Clang sanitizers** for Linux and Android. This page contains information about which sanitizers are supported and how to use them in your builds.
 
 ## Overview
@@ -18,7 +20,9 @@ There are many types of programming errors that are not normally caught at compi
 
 Normally, these can only be diagnosed at runtime through trial-and-error debugging. By building your application with Clang's sanitizers enabled, you can find these errors more rapidly with a log output that directly reports them.
 
-You can find thorough details on Clang's sanitizers and their benefits in [Clang's documentation](https://clang.llvm.org/docs/index.html).
+> [!TIP]
+>
+> You can find thorough details on Clang's sanitizers and their benefits in [Clang's documentation](https://clang.llvm.org/docs/index.html).
 
 ## Running Build Tool With Sanitizers
 
@@ -32,7 +36,9 @@ Commandline
 
 When you run your application, you will see the sanitizer's error detection output in your logs. You can run these builds directly through a command line, or you can open your project's **Properties** in **Visual Studio**, then add the sanitizer's command to **NMake** > **Build Command Line**.
 
-Clang's sanitizers typically consume extra memory and slow down the programs they are linked in by at least 2x and sometimes as much as 15x, depending on the sanitizer. Review Clang's specifications for each sanitizer for more information.
+> [!NOTE]
+>
+> Clang's sanitizers typically consume extra memory and slow down the programs they are linked in by at least 2x and sometimes as much as 15x, depending on the sanitizer. Review Clang's specifications for each sanitizer for more information.
 
 ### Supported Sanitizers
 

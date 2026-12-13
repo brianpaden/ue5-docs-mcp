@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Documents the Behavior Trees asset in Unreal Engine and how it can be used to create Artificial Intelligence (AI) for non-player characters in your projects.
+
 **Behavior Trees** assets in Unreal Engine 5 (Unreal Engine) can be used to create artificial intelligence (AI) for non-player characters in your projects. While the Behavior Tree asset is used to execute branches containing logic, to determine which branches should be executed, the Behavior Tree relies on another asset called a **Blackboard** which serves as the "brain" for a Behavior Tree.
 
 The Blackboard contains several user-defined **Keys** that hold information used by the Behavior Tree to make decisions. For example, you could have a Boolean Key called *Is Light On* which the Behavior Tree can reference to see if the value has changed. If the value is true, it could execute a branch that causes a roach to flee. If it is false, it could execute a different branch where the roach maybe moves randomly around the environment. Behavior Trees can be as simplistic as the roach example given, or as complex as simulating another human player in a multiplayer game that finds cover, shoots at players, and looks for item pickups.
@@ -12,12 +14,12 @@ If you are new to Behavior Trees in Unreal Engine, it is recommended that you go
 
 ## Starting Out
 
-- [Related Document](en-us/unreal-engine/behavior-tree-in-unreal-engine-quick-start-guide.md)
+- [Behavior Tree Quick Start Guide](behavior-tree-in-unreal-engine-quick-start-guide.md) — This guide shows how to use Behaviour Trees to set up an AI character that will patrol or chase a player.
 
 ## Essentials
 
-- [Related Document](en-us/unreal-engine/behavior-tree-in-unreal-engine-overview.md)
+- [Behavior Tree Overview](behavior-tree-in-unreal-engine-overview.md) — Describes the concepts behind Behavior Trees in Unreal Engine and how they differ from traditional Behavior Trees.
 
-- [Related Document](en-us/unreal-engine/behavior-tree-in-unreal-engine-user-guide.md)
+- [Behavior Tree User Guide](behavior-tree-in-unreal-engine-user-guide.md) — Describes how to create and edit Behavior Trees and Behavior Tree related assets.
 
-- [Related Document](en-us/unreal-engine/behavior-tree-node-reference-in-unreal-engine.md)
+- [Behavior Tree Node Reference](behavior-tree-node-reference-in-unreal-engine.md) — Outlines the different types of nodes available when working in the Behavior Tree Editor.

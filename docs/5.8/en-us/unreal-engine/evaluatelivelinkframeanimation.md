@@ -1,6 +1,6 @@
 # Evaluate Live Link Frame (Animation)
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/EvaluateLiveLinkFrameAnimation
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/evaluatelivelinkframeanimation
 
 > Application Version: 5.8
 

@@ -1,8 +1,10 @@
 # Multiply Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/MultiplySampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/multiplysampler
 
 > Application Version: 5.8
+
+Multiply Sampler (v1) Multiply sampler results together
 
 ### Description
 

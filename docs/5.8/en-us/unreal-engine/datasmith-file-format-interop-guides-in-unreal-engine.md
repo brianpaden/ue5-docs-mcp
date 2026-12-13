@@ -4,6 +4,12 @@
 
 > Application Version: 5.8
 
-One of the goals of Datasmith is to support the widest range of industry standard 3D design file formats used across industries including architecture, engineering, construction and manufacturing. For the most part, Datasmith treats each of these supported file formats in similar ways, and produces similar results, as described in the [Datasmith Overview](https://dev.epicgames.com/documentation/unreal-engine/datasmith-plugins-overview?application_version=5.8).
+Guides that describe special considerations that you should know about when you use Datasmith to import content using different file formats.
+
+One of the goals of Datasmith is to support the widest range of industry standard 3D design file formats used across industries including architecture, engineering, construction and manufacturing. For the most part, Datasmith treats each of these supported file formats in similar ways, and produces similar results, as described in the [Datasmith Overview](datasmith-plugins-overview.md).
 
 However, each of these supported file formats presents unique challenges and opportunities for the import process. The guides listed below detail additional considerations that are specific to each different data source.
+
+- [CAD File Formats](importing-cad-files-into-unreal-engine-using-datasmith.md) — Describes special considerations that apply when you use Datasmith to import content from CAD file formats.
+
+- [IFC Files](importing-ifc-files-into-unreal-engine-using-datasmith.md) — Describes special considerations that apply only when you use Datasmith to bring scenes from IFC files into the Unreal Editor.

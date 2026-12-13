@@ -1,6 +1,6 @@
 # SimulationSelfCollisionSpheresConfig
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SimulationSelfCollisionSpheresConfig
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/simulationselfcollisionspheresconfig
 
 > Application Version: 5.8
 

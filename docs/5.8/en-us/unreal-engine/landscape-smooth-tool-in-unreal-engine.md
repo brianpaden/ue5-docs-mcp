@@ -4,9 +4,13 @@
 
 > Application Version: 5.8
 
+This is an overview of the Smooth painting tool.
+
 The **Smooth** tool will soften the heightmaps painted values to give your Landscape a smoother flow and appearance by getting rid of jagged artifacts that can sometimes happen after using the Sculpting or Erosion tools.
 
 ## Using the Smooth Tool
+
+[Video: 1\_m5a7rofo](https://dev.epicgames.com/community/api/cms/videos/1_m5a7rofo/embed.html)
 
 In this example, the Smooth tool is used to soften some of the harder edge artifacts that can happen when using the various Landscape tools.
 

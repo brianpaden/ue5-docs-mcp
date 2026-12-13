@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
+This page describes querying, applying and overriding the active culture. It also discusses the localization preview, culture remapping, and culture restrictions.
+
 ## Querying and Applying Cultures
 
 The **Active Culture** in **Unreal Engine (UE)** can actually refer to one of three things:
 
 * The **language** - The language is used to work out which localization data should be used.
 * The **locale** - The locale is used to control how numbers/dates/times/etc are formatted within our internationalization library.
-* An **Asset group culture** - [Asset groups](https://dev.epicgames.com/documentation/unreal-engine/asset-localization-in-unreal-engine?application_version=5.8#creatingassetgroups) allow you to create a group of Asset classes that can be assigned a different culture than the main project language.
+* An **Asset group culture** - [Asset groups](asset-localization-in-unreal-engine.md#creatingassetgroups) allow you to create a group of Asset classes that can be assigned a different culture than the main project language.
 
 It is possible set all of these at once by changing the Active Culture. However, if your project intends to use Asset groups, then you'll want to treat the language and locale (which games often set to the same value) and Asset groups as separate settings.
 
@@ -103,13 +105,17 @@ The localization preview provides a way to preview your project localization dat
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/984e5cf0-0ddd-4f4c-bfd8-38f8765dbe5e/localizationpreview-01.png)
 2. In the **Editor Preferences** dialog, under **General**, click **Region and Language**.
+
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f2531a19-a435-4207-bcfa-bfc70025db76/localizationpreview-02.png)
 3. Click the dropdown next to **Preview Game Language** and select the language you want to preview.
 
 The preview is automatically activated when **Play in Editor (PIE)** is running, as well as being passed to any standalone instances that are launched in the Editor. This preview can also be used in the **UMG Editor** to preview widgets in different languages. While a preview is running, all editable text fields are made read-only to prevent accidentally overwriting source data with translation data.
 
+[Video: 0\_x3mquo5f](https://dev.epicgames.com/community/api/cms/videos/0_x3mquo5f/embed.html)
 
-
-The PIE and UMG previews are not always fully accurate representations of what your project will look like at runtime, because they only load the localization data without affecting the language or locale settings. If you want an accurate representation, run a standalone instance in the Editor (which is the same as running the editor with `-game`).
+> [!NOTE]
+>
+> The PIE and UMG previews are not always fully accurate representations of what your project will look like at runtime, because they only load the localization data without affecting the language or locale settings. If you want an accurate representation, run a standalone instance in the Editor (which is the same as running the editor with `-game`).
 
 ## Culture Remapping
 

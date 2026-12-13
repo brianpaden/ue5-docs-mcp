@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
-The [Unreal Engine Reflection System](https://dev.epicgames.com/documentation/unreal-engine/reflection-system-in-unreal-engine?application_version=5.8) uses information from [UProperty](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-uproperties?application_version=5.8) macros to decide how to display properties in the Details Panel. This is sufficient for most use-cases for exposing properties. However, you may want to customize how the Details Panel displays and edits information in greater detail.
+Learn about the classes used for customizing Details Panels.
 
-Unreal Engine provides **Details Panel Customization** Interface classes to override the Details Panel and change, remove, or add elements as needed. This includes modifications to displaying specific properties, custom edit conditions, or implementations of complex custom [Slate](https://dev.epicgames.com/documentation/unreal-engine/slate-user-interface-programming-framework-for-unreal-engine?application_version=5.8) widgets. This page provides an overview of the basics of Details Panel Customizations as well as links to tutorials showing you how to build them step-by-step.
+The [Unreal Engine Reflection System](reflection-system-in-unreal-engine.md) uses information from [UProperty](unreal-engine-uproperties.md) macros to decide how to display properties in the Details Panel. This is sufficient for most use-cases for exposing properties. However, you may want to customize how the Details Panel displays and edits information in greater detail.
+
+Unreal Engine provides **Details Panel Customization** Interface classes to override the Details Panel and change, remove, or add elements as needed. This includes modifications to displaying specific properties, custom edit conditions, or implementations of complex custom [Slate](slate-user-interface-programming-framework-for-unreal-engine.md) widgets. This page provides an overview of the basics of Details Panel Customizations as well as links to tutorials showing you how to build them step-by-step.
 
 ## Details Panel Customization Classes and Methods
 

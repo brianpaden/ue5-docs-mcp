@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A reference manual for the Console Slate Debugger tool, which helps users debug applications using the Slate UI framework.
+
 While developing the user-interface (UI) for applications, UI developers sometimes need to debug Slate, which is where the **Console Slate Debugger** can help. Console Slate Debugger hooks into the available systems in [FSlateDebugging](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/SlateCore/Debugging/FSlateDebugging?application_version=5.5) to print internal Slate data. Additionally, as the UI focus changes (or attempts to change), developers will need to know what system is handling those focus updates.
 
 ![Console Slate Debugger](https://dev.epicgames.com/community/api/documentation/image/3243aa16-9259-4c3c-bf40-106a2c40d849)
@@ -17,24 +19,8 @@ Extensions for Console Slate Debugger include the following:
 - An additional routing option to see how the system chooses a widget as the event handler.
 - Additional filter and event console commands.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This page's screenshots are taken from the Lyra Sample Game project. To test SlateDebugger commands in Lyra, use the command <code>Slate.EnableGlobalInvalidation 1</code> to enable <a data-document-id=\"3232598\" href=\"https://dev.epicgames.com/documentation/unreal-engine/invalidation-in-slate-and-umg-for-unreal-engine?application_version=5.8\">Global Invalidation</a>, as it is not active by default.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> This page's screenshots are taken from the Lyra Sample Game project. To test SlateDebugger commands in Lyra, use the command `Slate.EnableGlobalInvalidation 1` to enable [Global Invalidation](invalidation-in-slate-and-umg-for-unreal-engine.md), as it is not active by default.
 
 ## SlateDebugger
 
@@ -42,24 +28,8 @@ While running the project in PIE mode, press the tilde (~) key to open the PIE C
 
 [Video: V_8ffb6v](https://dev.epicgames.com/community/api/cms/videos/V_8ffb6v/embed.html)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "SlateDebugger logs are typically written to a <code>[ProjectName].txt</code> log file under <code>[ProjectName]/Saved/Logs</code>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> SlateDebugger logs are typically written to a `[ProjectName].txt` log file under `[ProjectName]/Saved/Logs`.
 
 ### Event Commands
 
@@ -98,8 +68,8 @@ _SlateDebugger.Invalidate displays the state of each widget during the invalidat
 | **Enable** | Starts the Invalidation Widget debug tool and display when widgets invalidate or stop the Invalidation Widget debug tool, depending on the current status. |
 | **Start** | Starts the Invalidation Widget debug tool and displays when widgets invalidate. |
 | **Stop** | Stops the Invalidation Widget debug tool. |
-| **SetInvalidateRootReasonFilter** | Enables the Invalidate Widget Reason Filters. |
-| **SetInvalidateWidgetReasonFilter** | Enable the Invalidate Root Reason filters. |
+| **SetInvalidateRootReasonFilter** | Enables the Invalidate Widget Reason Filters. > [!NOTE] > Usage is `SetInvalidateRootReasonFinder [None][ChildOrder][Root][ScreenPosition][Any]`. |
+| **SetInvalidateWidgetReasonFilter** | Enable the Invalidate Root Reason filters. > [!NOTE] > Usage is `SetInvalidateWidgetReasonFinder [None][ChildOrder][Root][ScreenPosition][Any][None][Layout][Paint][Volatility][ChildOrder][RenderTransform][Visibility][Any]`. |
 | **ToggleLegend** | Displays the color legend. |
 | **ToggleLogInvalidateWidget** | Logs the invalidated widget to the console. |
 | **ToggleWidgetNameList** | Displays the name of the invalidated widget. |
@@ -136,7 +106,7 @@ _SlateDebugger.Update displays which widgets are updating with color coded infor
 | **Start** | Starts the Update Widget debug tool and display when widgets update. |
 | **Stop** | Stops the Update Widget debug tool. |
 | **SetInvalidationRootIdFilter** | Only display widgets that are part of an invalidation root. |
-| **SetWidgetUpdateFlagsFilter** | Logs a warning if a widget paints more than once in the same frame. |
+| **SetWidgetUpdateFlagsFilter** | Logs a warning if a widget paints more than once in the same frame. > [!NOTE] > Enable or disable specific widget update flags filters. Usage is `SetWidgetUpdateFlagsFilter [None][Tick][ActiveTimer][Repaint][VolatilePaint][Any]`. |
 | **ToggleLegend** | Displays the color legend. |
 | **ToggleUpdateFromPaint** | Displays widgets that do not have an update flag but which are still updated as a side effect of another widget. |
 | **ToggleWidgetNameList** | Displays the names of Update Widgets. |

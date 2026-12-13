@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-**Nanite Foliage** is a set of integral systems using [Nanite’s virtualized geometry](https://dev.epicgames.com/documentation/unreal-engine/nanite-virtualized-geometry-in-unreal-engine?application_version=5.8) rendering to achieve dense, highly-detailed foliage at scale. Nanite foliage makes use of old and new techniques to render open worlds with large open vistas at higher quality at a fraction of the original frame costs, with instancing, skinned meshes, voxelization, animation, and material characteristics. When combined, this allows for more robust worlds to be imagined with lifelike and animated foliage.
+An overview of Nanite Foliage and its rendering pipeline.
+
+**Nanite Foliage** is a set of integral systems using [Nanite’s virtualized geometry](nanite-virtualized-geometry-in-unreal-engine.md) rendering to achieve dense, highly-detailed foliage at scale. Nanite foliage makes use of old and new techniques to render open worlds with large open vistas at higher quality at a fraction of the original frame costs, with instancing, skinned meshes, voxelization, animation, and material characteristics. When combined, this allows for more robust worlds to be imagined with lifelike and animated foliage.
 
 [Video: V_OMWHh9](https://dev.epicgames.com/community/api/cms/videos/V_OMWHh9/embed.html)
 
@@ -49,47 +51,10 @@ With this tree, it has the following:
 
 To enable Nanite Foliage for your project, use the **Project Settings > Rendering** to check the box for Nanite Foliage. You’ll need to restart the editor for the changes to take effect.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Nanite Foliage is not enabled by default for projects. If the engine encounters a Nanite Assembly asset without it enabled, a pop-up warning appears.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26377398,
-      "caption": "",
-      "alt_text": "",
-      "image": {
-        "id": 26377398,
-        "file_name": "image.png",
-        "file_size": 31438,
-        "content_type": "image/png",
-        "created_at": "2026-01-12T17:07:58.785+00:00",
-        "height": 214,
-        "width": 352,
-        "storage_key": "988abe1c-1e4c-45c0-a4bc-31d09db96442",
-        "context": "documentation"
-      },
-      "storage_key": "988abe1c-1e4c-45c0-a4bc-31d09db96442",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Nanite Foliage is not enabled by default for projects. If the engine encounters a Nanite Assembly asset without it enabled, a pop-up warning appears.
+>
+> ![Image](https://dev.epicgames.com/community/api/documentation/image/988abe1c-1e4c-45c0-a4bc-31d09db96442)
 
 ### Nanite Assemblies
 
@@ -107,7 +72,7 @@ Assemblies are a crucial part of Nanite Foliage. Without them, there wouldn’t 
 
 [Video: V_sZwDvF](https://dev.epicgames.com/community/api/cms/videos/V_sZwDvF/embed.html)
 
-For more information about using and creating assemblies in Unreal Engine, see [Nanite Assemblies](https://dev.epicgames.com/documentation/unreal-engine/nanite-assemblies?application_version=5.8).
+For more information about using and creating assemblies in Unreal Engine, see [Nanite Assemblies](nanite-assemblies.md).
 
 ## Nanite Voxels
 
@@ -142,24 +107,8 @@ To enable Nanite Voxelization:
 1. From the **Details** panel in a Static Mesh, look under the **Nanite Settings** category.
 2. Locate **Shape Preservation** and use the dropdown to select **Voxelize**.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Some properties below this dropdown become available to edit when <b>Voxelize </b>is set. These are not intended for most, if anyone, to adjust for their projects. Some are still in development and don’t actually work as intended yet, if at all. These settings are likely to change or be removed in future versions of Unreal Engine as Nanite Foliage matures.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Some properties below this dropdown become available to edit when **Voxelize** is set. These are not intended for most, if anyone, to adjust for their projects. Some are still in development and don’t actually work as intended yet, if at all. These settings are likely to change or be removed in future versions of Unreal Engine as Nanite Foliage matures.
 
 ## Using Nanite Skinning for Animation of Nanite Foliage
 
@@ -177,24 +126,8 @@ In this shot below, there are one-hundred thousand bones updating, which takes a
 
 ### Dynamic Wind Plugin
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This plugin is experimental.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> This plugin is experimental.
 
 The **Dynamic Wind** plugin is designed to work with Nanite Foliage. It requires some additional setup using a **Dynamic Wind Skeletal Data** asset for a particular skeletal mesh. The data in this asset classifies bones of the skeleton into **Simulation Groups** that helps the system logically identify bone chains in the simulation, as well as enabling you to adjust wind influence per group.
 
@@ -210,24 +143,8 @@ Skeletal meshes that contain user data from a **Dynamic Wind Data** asset can us
 
 To enable wind on a skinned mesh, use the **Transform Provider** dropdown on the component to select the **Transform Provider Data**. This creates a new **Dynamic Wind** **Data** asset for the mesh.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This asset is needed to register the component with the wind system. It doesn’t serve any other purpose (at this time).",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This asset is needed to register the component with the wind system. It doesn’t serve any other purpose (at this time).
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/38d41508-2269-401b-9d31-2ef725028e4f)
 
@@ -245,7 +162,7 @@ While Nanite Skinning works better than WPO for foliage wind movement, it’s st
 
 Keep these areas in mind:
 
-- [Virtual Shadow Map (VSM)](https://dev.epicgames.com/documentation/unreal-engine/virtual-shadow-maps-in-unreal-engine?application_version=5.5) performance requires you to disable animation in the distance.
+- [Virtual Shadow Map (VSM)](virtual-shadow-maps-in-unreal-engine.md) performance requires you to disable animation in the distance.
 - Instanced meshes that are disabled switch to an unskinned raster bin and render like a fixed function static mesh (in bind pose).
 - Use **Animation Min Screen Size** on the component to disable skinning when the object is small on screen. This is similar to the setting **World Position Offset Disable Distance**, except that it’s always active. If left at **0**, the global default value is used, which is 1/10th (0.1) of the object’s screen size when animation is stopped at. You can change this with the console command `r.Skinning.DefaultAnimationMinScreenSize`.
 

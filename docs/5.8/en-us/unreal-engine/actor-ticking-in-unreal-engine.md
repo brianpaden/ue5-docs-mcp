@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Explanation of the ticking system used to update Actors each frame.
+
 ## Ticking
 
 "Ticking" refers to running a piece of code or Blueprint script on an actor or component at regular intervals, usually once per frame. Understanding the order in which your game's actors and components tick relative to each other and other per-frame tasks performed by the engine is essential to avoid off-by-one frame issues, as well as to ensure consistency in the way your game runs. Actors and components can be set up to tick each frame, at set minimum time intervals, or not at all. In addition, they can be grouped together at different phases in the engine's per-frame update loop, and can be individually instructed to wait for specific ticks to complete before beginning.
@@ -88,7 +90,9 @@ Just as Actors can be segregated into different ticking groups, so can Component
 	PrimaryComponentTick.TickGroup = TG_PrePhysics;
 ```
 
-Remember that `PrimaryActorTick` uses the Actor's `Tick()` function, while PrimaryComponentTick uses the ActorComponent's `TickComponent()` function.
+> [!NOTE]
+>
+> Remember that `PrimaryActorTick` uses the Actor's `Tick()` function, while PrimaryComponentTick uses the ActorComponent's `TickComponent()` function.
 
 ## Advanced Ticking Functionality
 

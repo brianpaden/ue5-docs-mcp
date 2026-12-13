@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Using blueprints, learn how to create a key that players can pick up.
+
 In this section, you’ll create your first gameplay object: a Key Blueprint.
 
 To create the functionality for gameplay objects in your level, you’ll use [Blueprint Visual Scripting](https://dev.epicgames.com/documentation/unreal-engine/blueprint-foundations?application_version=5.8). Blueprints in Unreal Engine are assets with a physical representation and special functionality, like the player being able to pick them up.
@@ -22,12 +24,12 @@ Here's an overview of all of the assets you'll make to create a key with three d
 
 ## Before You Begin
 
-Make sure you understand the following topics, covered in previous sections of [Design a Puzzle Adventure](https://dev.epicgames.com/documentation/unreal-engine/design-a-puzzle-adventure-game-in-unreal-engine?application_version=5.8):
+Make sure you understand the following topics, covered in previous sections of [Design a Puzzle Adventure](design-a-puzzle-adventure-game-in-unreal-engine.md):
 
 - Unreal Editor UI, such as the **[Content Browser](https://dev.epicgames.com/documentation/unreal-engine/BlueprintAPI/ContentBrowser?application_version=5.6)** and **[Viewport](https://dev.epicgames.com/documentation/unreal-engine/BlueprintAPI/Viewport?application_version=5.6)**.
 - An understanding of Blueprints. See the [Blueprint Foundations](https://dev.epicgames.com/documentation/unreal-engine/blueprint-foundations?application_version=5.8) documentation for more information.
 
-You’ll need the following assets from [Project Setup and Level Blockout](https://dev.epicgames.com/documentation/unreal-engine/designer-01-project-setup-and-level-blockout-in-unreal-engine?application_version=5.8):
+You’ll need the following assets from [Project Setup and Level Blockout](designer-01-project-setup-and-level-blockout-in-unreal-engine.md):
 
 - A level with blocked-out rooms.
 
@@ -98,31 +100,15 @@ In Unreal Engine, a **Material** defines how a surface looks. It controls things
 
 In this example, you will create a base **Material** that defines attributes for all keys in the game. Then, you will create two **Material Instances** of that material to copy all attributes but override the colors.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This section briefly guides you through creating some materials so you can use them throughout this tutorial series; Materials are not explained in detail.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This section briefly guides you through creating some materials so you can use them throughout this tutorial series; Materials are not explained in detail.
 
 To create a colored Material asset, follow these steps:
 
 1. Go to the **Content Browser**. Navigate to the **Content > AdventureGame > Designer** folder.
 2. Right-click in the **Designer** folder and click **New Folder**. Name this folder `Materials`.
 3. Go to the **Materials** folder. Right-click in the folder and select **Material** to create a material asset. ![Creating a Material](https://dev.epicgames.com/community/api/documentation/image/a6fc5279-b38c-479d-9e30-22bdb86e3e58)
-4. Change the name of the material asset to `M_BasicColor`.
+4. Change the name of the material asset to `M_BasicColor`. > [!NOTE] > The tutorial’s sample level uses the `M_` prefix as a naming convention to identify materials.
 5. Double-click the Material to open it. This opens the **Material Editor** in a new window.
 
 The **Material Editor** is a node-based editor, meaning that it’s built with some similarities to Blueprint Visual Scripting. You should see a node called **M\_BasicColor**, which is the main node that you can use to change the properties of this material.
@@ -137,7 +123,7 @@ To create a color parameter node, follow these steps:
 
 1. Next to **Base Color**, you will see a **pin**. Click the pin and drag to an empty area of the graph. ![Base Color Material](https://dev.epicgames.com/community/api/documentation/image/b04c8bbc-7bf4-4bae-8f55-8e8fce55c8e1)
 2. In the dropdown list, type `VectorParameter` into the search field, and select **VectorParameter**. This will create a new node that has a color picker. A vector-type variable has three values so you can use it to define the RGB values of a color.
-3. The node’s default name, **Param**, is highlighted when you first create the node. Rename the node **Color** to make it easier to identify in your Material Instances.
+3. The node’s default name, **Param**, is highlighted when you first create the node. Rename the node **Color** to make it easier to identify in your Material Instances. > [!TIP] > If Param isn’t highlighted, click the node, then click the node name to rename it.
 4. On the new **Color** node, click the checkered square next to **Default Value** to open a color picker. ![Checkered Box on the Color Parameter](https://dev.epicgames.com/community/api/documentation/image/4ba26260-401f-45e5-9875-f0f3c57d47a0)
 5. In the Hex sRGB field, change the value to `F7DE0000`, a yellow color, and click OK. ![Color Picker](https://dev.epicgames.com/community/api/documentation/image/b7e70bad-fe0b-4779-b808-c269a42d3de5)
 6. **Save** and close the Material asset.
@@ -153,24 +139,8 @@ To create three Material Instances for your key colors, follow these steps:
 5. Click on the color swatch next to Color and set the **Hex sRGB** value to `F7005A00`. This changes the material instance to a beautiful, hot-red color!
 6. It’s your turn to lead the way! Repeat this process to create two more Material Instances: Create a Material Instance named `M_BasicColor_Blue`. Override the Color with **Hex sRGB** = `00AFF700` and **Save** the asset. Create a Material Instance named `M_BasicColor_Yellow`. Keep the base material color, and **Save** the asset.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Material Instance parameters inherited from a Material asset always use the parent material’s values unless you override them. For example, if you open the <code class=\"inline-code\">M_BasicColor</code> material and change its color, the <code class=\"inline-code\">M_BaseColor_Yellow</code> material instance would also change color; however, the Blue and Red material instances would keep their colors. ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Material Instance parameters inherited from a Material asset always use the parent material’s values unless you override them. For example, if you open the `M_BasicColor` material and change its color, the `M_BaseColor_Yellow` material instance would also change color; however, the Blue and Red material instances would keep their colors.
 
 ## Build the Key Blueprint
 
@@ -182,45 +152,14 @@ To create a new blueprint class for your key, follow these steps:
 2. Create a new folder named `Key`.
 3. Go to the **Key** folder. Right-click in the folder and select **Blueprint Class**.
 4. Select **Actor** as the parent class. ![Pick Parent Class](https://dev.epicgames.com/community/api/documentation/image/d62ad418-6778-4f5e-babc-2f808c1f275d)
-5. Name this new actor `BP_Key` and double-click to open it.
+5. Name this new actor `BP_Key` and double-click to open it. > [!NOTE] > The tutorial’s sample level uses the `BP_` prefix as a naming convention to identify blueprint classes.
 
 The **Actor** parent class is commonly used for an object that can be placed in a level — it doesn’t come with additional features like movement, like in the Character parent class, but it can be used to build interactions and logic.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To dock a window in the main editor, drag its tab next to your level’s tab.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "video",
-      "video_id": "V_owgIzC",
-      "provider": "kaltura",
-      "caption": "Docking Blueprint Editor Window",
-      "autoplay": false,
-      "loop": false,
-      "width": null,
-      "video": {
-        "height": 1440,
-        "width": 2560,
-        "identifier": "V_owgIzC"
-      },
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> To dock a window in the main editor, drag its tab next to your level’s tab.
+>
+> [Video: V_owgIzC](https://dev.epicgames.com/community/api/cms/videos/V_owgIzC/embed.html)
 
 You need to add a few things to our Key blueprint to make it function properly:
 
@@ -229,24 +168,8 @@ You need to add a few things to our Key blueprint to make it function properly:
 3. A way to know what type of key it is.
 4. Game logic to determine what happens when the player collides with the key.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Collision is the detection of two objects coming into contact at runtime. Box, capsule, and sphere collisions are shapes used to make these detections.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Collision is the detection of two objects coming into contact at runtime. Box, capsule, and sphere collisions are shapes used to make these detections.
 
 ### Set up the Key’s Components
 
@@ -255,8 +178,8 @@ First, set up the key’s components so you have something to place and interact
 To add a collision component and mesh shape to the key, follow these steps:
 
 1. In `BP_Key`, go to the **Viewport** tab.
-2. In the **Components** panel in the top-left corner, click **Add** and search for and select **Capsule Collision**. ![Capsule Collision Component](https://dev.epicgames.com/community/api/documentation/image/d5586f97-9a34-4203-9d27-2bcc63c68f7d) This is the collision volume that the player can touch to pick up the key. Without this, the player wouldn’t be able to detect the key.
-3. Select the **Capsule** component and click **Add** again. This time, search for and select a **Sphere** basic shape, and rename it `KeyMesh`.
+2. In the **Components** panel in the top-left corner, click **Add** and search for and select **Capsule Collision**. ![Capsule Collision Component](https://dev.epicgames.com/community/api/documentation/image/d5586f97-9a34-4203-9d27-2bcc63c68f7d) This is the collision volume that the player can touch to pick up the key. Without this, the player wouldn’t be able to detect the key. > [!TIP] > You could add collision to the key mesh itself, but using a collision shape helps even out complex geometry, improving collision detection and game performance.
+3. Select the **Capsule** component and click **Add** again. This time, search for and select a **Sphere** basic shape, and rename it `KeyMesh`. > [!TIP] > By selecting the **Capsule** component and then adding the **Sphere** mesh, the mesh becomes a child of the **Capsule**, and the **Capsule** is the parent of the mesh. The child component inherits all properties from the parent.
 4. Set up the **KeyMesh** component: Select the **KeyMesh** component. In the **Details** panel, go to the **Transform** category. Next to **Scale**, change the values to `0.3` , `0.3`, and `1.0`. ![Key Mesh Scale](https://dev.epicgames.com/community/api/documentation/image/69d9f6d2-a477-4083-bfba-f108daba04e6) This shrinks the sides of the mesh into an oval shape. Under the **Collision** category, set **Collision Presets** to **NoCollision**. ![Collision Presets](https://dev.epicgames.com/community/api/documentation/image/df9dca7e-bc45-4946-b8e1-a3ec5ff31c5a) You’ve added collision with the Capsule component, so this turns off collision on the mesh, ensuring the player character can smoothly collect the key without bouncing off the static mesh.
 5. Set up the Capsule component: Select the **Capsule** component. In the **Details** panel, under the **Transform** category, set the **Location** to `0.0`, `0.0`, `80.0`. This makes the key float above the ground. The mesh moves with the capsule because the mesh is a child component that inherits all properties from its parent component. Under the **Shape** category, set the **Capsule Half** **Height** to `60.0`. This stretches the collision volume to better surround the mesh.
 6. In the **Components** panel, select the **DefaultSceneRoot**. Click **Add**, and select **Rotating Movement**. This slowly spins your key to make it more interesting to the player. ![Rotating Movement](https://dev.epicgames.com/community/api/documentation/image/f217eef4-332e-4e52-98d6-7356997575ec)
@@ -272,7 +195,7 @@ To add a key type variable to the blueprint, follow these steps:
 
 1. Under the **Components** panel, you will see a **My Blueprint** panel. In the **Variables** section, click the plus (**+**) button to add a new variable.
 2. Name the variable `KeyType`.
-3. By default, its type is **Boolean**. Click the type dropdown, search for **Enum Key Type**, and select it. This variable type is the enum that you created earlier — so it’s time to use it! Here, it means the **KeyType** variable can be set to **Red**, **Yellow**, or **Blue**.
+3. By default, its type is **Boolean**. Click the type dropdown, search for **Enum Key Type**, and select it. This variable type is the enum that you created earlier — so it’s time to use it! Here, it means the **KeyType** variable can be set to **Red**, **Yellow**, or **Blue**. > [!TIP] > In blueprints, the variable type is also called the **pin type** because variables appear as pins in nodes.
 4. Click the **Eye** next to the **KeyType** variable to make it a public and editable variable. This is important to do so you can edit the value of this variable in the Unreal Editor later and set the type of each key in your level. ![Key Type Variable](https://dev.epicgames.com/community/api/documentation/image/c6d234e8-d0b2-4e74-a6ad-5c273bc5e012)
 5. Click **KeyType** to select it. In the **Details** panel, next to the **Category** property, delete **Default** and enter `Setup`. This makes the KeyType property appear in the **Details** panel under a category named **Setup**. ![Key Type Blue](https://dev.epicgames.com/community/api/documentation/image/dcd0c691-8b8b-490d-a96d-bb1a859173e3)
 
@@ -288,7 +211,7 @@ To set up a variable that maps key types to shapes and colors, follow these step
 6. Next to **Key Map**, click the **+**button to add a new **element** to the map.
 7. Change the **Key Type** from **Blue** to a different color. If you don’t do this, you might not be able to add a new element since an element with the default Key Type already exists.
 8. Repeat this two more times to create second and third elements.
-9. With your three map elements added, set up your key types with the following values: Your **KeyMap** should now look like the following: ![Key Map Reference](https://dev.epicgames.com/community/api/documentation/image/c5898650-b0d2-4b38-bf39-d853d66aad24)
+9. With your three map elements added, set up your key types with the following values: | Key Type | Key Material | Key Mesh | | --- | --- | --- | | Red | `M_BasicColor_Red` | Cone | | Yellow | `M_BasicColor_Yellow` | Sphere | | Blue | `M_BasicColor_Blue` | Cube | > [!NOTE] > There are multiple meshes named `Cube` and `Sphere` in the project. The correct `Cube` and `Sphere` meshes should appear second in the list when you search for them. When you hover over them, they should have a **Path** of /**Engine/BasicShapes** in their tooltip. > > ![File Path for Cube Static Mesh](https://dev.epicgames.com/community/api/documentation/image/d67d30e0-dd40-4879-92ae-11e87144f925) Your **KeyMap** should now look like the following: ![Key Map Reference](https://dev.epicgames.com/community/api/documentation/image/c5898650-b0d2-4b38-bf39-d853d66aad24)
 10. **Save** and **Compile** the blueprint.
 
 Finally, you need a variable that stores a reference to the player character when they touch the key.
@@ -319,24 +242,8 @@ This is because you’ve added components and data to your key, but those parts 
 
 Next, you’ll create a function that connects the KeyMap options to the KeyMesh component, automatically setting the correct mesh shape and material color for a key based on its type.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "A <b>function </b>is a reusable set of blueprint nodes that performs a specific task. They help keep your node graphs organized and let you execute (or “call”) the same logic multiple times without recreating it. With functions, you can trigger the execution of that part of a blueprint's logic from other blueprints. ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> A **function** is a reusable set of blueprint nodes that performs a specific task. They help keep your node graphs organized and let you execute (or “call”) the same logic multiple times without recreating it. With functions, you can trigger the execution of that part of a blueprint's logic from other blueprints.
 
 Instead of creating the function in the key blueprint, you’ll put it in a new **Blueprint Function Library**, which is a type of Blueprint asset that stores a collection of reusable functions. These functions are not tied to a specific blueprint or actor. Instead, they’re globally accessible across your entire project. Libraries keep useful functions in one place so you don’t have to copy and paste them into multiple blueprints.
 
@@ -344,7 +251,7 @@ To create a Blueprint Function Library with a new function, follow these steps:
 
 1. Go to the **Content Browser** and navigate to **Content > AdventureGame > Designer > Core**.
 2. Right-click in the **Core** folder, go to **Blueprint**, and select **Blueprint Function Library**. Name the new asset `BPL_FPGame` and open it. ![Create a Blueprint Function Library](https://dev.epicgames.com/community/api/documentation/image/215c72d6-2374-4247-a493-b63cc4994588)
-3. In the **My Blueprint** panel, in the **Functions** section, you start with one new function that’s highlighted. Name it `fnBPLSetKey`. ![Adding a New Function](https://dev.epicgames.com/community/api/documentation/image/1e941825-5a53-43a2-97a1-b3ade127454f)
+3. In the **My Blueprint** panel, in the **Functions** section, you start with one new function that’s highlighted. Name it `fnBPLSetKey`. ![Adding a New Function](https://dev.epicgames.com/community/api/documentation/image/1e941825-5a53-43a2-97a1-b3ade127454f) > [!NOTE] > The tutorial’s sample project uses a `BPL` label for functions in a blueprint library and an `fn` prefix for functions. This helps identify what SetKey is and where it comes from, and makes it easier to find the function in the node actions list.
 
 Next, set up the function with the inputs and outputs it needs.
 
@@ -354,10 +261,10 @@ Next, set up the function with the inputs and outputs it needs.
 
 To add inputs to the **fnBPLSetKey** function, follow these steps:
 
-1. Click the **fnBPLSetKey** function to select it. In the **Details** panel, next to the **Inputs** category, click the **+**button to create a new input.
+1. Click the **fnBPLSetKey** function to select it. In the **Details** panel, next to the **Inputs** category, click the **+**button to create a new input. > [!NOTE] > Like variables, each input has a name, variable pin type, and container type.
 2. Change the input’s name to `Static Mesh Array`.
 3. Change its type to a **Static Mesh Component > Object Reference**. In the function’s node graph, notice how the purple function entry node now has a pin with the input you created, and the style of pin reflects the type (static mesh array).
-4. Click the **Container Type** dropdown next to the type, and choose **Array**. ![BPL Static Mesh Array](https://dev.epicgames.com/community/api/documentation/image/cec7791c-0eff-4f4a-a9f3-d1dfeb582342)
+4. Click the **Container Type** dropdown next to the type, and choose **Array**. ![BPL Static Mesh Array](https://dev.epicgames.com/community/api/documentation/image/cec7791c-0eff-4f4a-a9f3-d1dfeb582342) > [!NOTE] > An **array** is a variable that stores multiple values of the same type in a single container. Each value is stored as an **array element**.
 5. Set up another input to match the key’s **KeyMap** property: Add another input, and name it `KeyMap`. Click the **Pin Type** dropdown and set it to **Enum Key Type**. Click the **Container Type** dropdown and select **Map**. Click the **Value Type** dropdown and set it to **Struct Key Data**.
 6. Set up a Key Type input: Add another input named `Key`. Set its **Container** to **Single**, and keep its type as **Enum Key Type**.
 
@@ -367,56 +274,16 @@ Your three inputs should now look like this:
 
 Now, you can build the function’s nodes. In the graph panel, you can see the function entry node **fnBPLSetKey** with the inputs you just created — a **Static Mesh Array**, **Key Map**, and **Key**.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Navigating the blueprint graph:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "<b>Pan: </b>Right-click and drag.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "<b>Zoom: </b>Use the mouse wheel.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Navigating the blueprint graph:
+>
+> - **Pan:** Right-click and drag.
+> - **Zoom:** Use the mouse wheel.
 
 To add logic to the function that sets up the keys with a new Key Mesh shape, follow these steps:
 
 1. Drag off the triangle **execution (exec)** pin of this node, search for **For Each Loop**, and select it in the node actions list. This creates a new node connected to the **fnBPLSetKey** node. With the **For Each Loop** node, you can perform some actions on each item in an array. Any logic you connect to the Loop Body execution pin runs once per array element. When the loop is done, execution continues through the Completed pin. ![EventGraph 01](https://dev.epicgames.com/community/api/documentation/image/79155d28-51ba-47bb-bd3c-7f3d7c38d310)
-2. Drag the **Static Mesh Array** pin of the **fnBPLSetKey** node, and connect it to the **Array** pin of the **For Each Loop**. ![EventGraph 02](https://dev.epicgames.com/community/api/documentation/image/e02c33cd-2f62-4217-9212-48fb3dd65ba7)
+2. Drag the **Static Mesh Array** pin of the **fnBPLSetKey** node, and connect it to the **Array** pin of the **For Each Loop**. ![EventGraph 02](https://dev.epicgames.com/community/api/documentation/image/e02c33cd-2f62-4217-9212-48fb3dd65ba7) > [!NOTE] > The key only has one mesh, but **fnBPLSetKey** uses a static mesh array so you can use it with a variety of level objects. For example, in the next part of this tutorial series, you’ll work with the door blueprint that has two static meshes for the right and left doors.
 3. Next, drag the **Key Map** pin of the **fnBPLSetKey** node and search for and select a **Find** node. This node can take a Key Type and pull the corresponding mesh and material from the KeyMap.
 4. Right-click the **blue output** pin of the **Find** node, and click **Split Struct Pin**. ![Find Node Split Struct Pin](https://dev.epicgames.com/community/api/documentation/image/e0ce61bc-a7e0-4cc5-9708-73e1e9a5af83) This splits the output into **Key Material** and **Key Mesh**, which are the two variables in `Struct_KeyData`.
 5. Connect the **Key** pin of the **fnBPLSetKey** node to the turquoise **Key** pin of the **Find** node. ![Connect Key Pin](https://dev.epicgames.com/community/api/documentation/image/d7a04ba6-4cc4-4cfd-831c-2595d7862da9)
@@ -424,61 +291,19 @@ To add logic to the function that sets up the keys with a new Key Mesh shape, fo
 7. Connect the **Key Mesh** pin of the **Find** node to the **Input Object** pin of the **Is Valid** node. ![Connect Key Mesh Pin](https://dev.epicgames.com/community/api/documentation/image/af9f0091-f510-4d5f-9878-4df0856a1013)
 8. In the **Is Valid** node, drag the **Is Valid** pin and toggle the **Context Sensitive** option to false. ![Toggle Context Sensitive](https://dev.epicgames.com/community/api/documentation/image/0f954608-e87d-40c1-8a9f-486fb83c0902)
 9. Search for and add a **Set Static Mesh** node.
-10. From the **For Each Loop** node, drag the **Array Element** pin and connect it to the **Set Static Mesh** node’s **Target** pin.
+10. From the **For Each Loop** node, drag the **Array Element** pin and connect it to the **Set Static Mesh** node’s **Target** pin. > [!TIP] > The **Target** is the entity the node will act on. You want to execute the Set Static Mesh action on the KeyMesh, so the Static Mesh Array should be the target.
 11. From the **Find** node, drag the **Key Mesh** pin and connect it to the **Set Static Mesh** node’s **New Mesh** pin.
 
 The function’s graph should now look like this:
 
 ![EventGraph 03](https://dev.epicgames.com/community/api/documentation/image/025d0984-f6ac-4f6a-98d1-b62f2286cd8d)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can double-click a wire between two nodes to create an additional connector. Hover over the connector until your cursor turns into four arrows, and then drag the connector to reshape the wires. This can help you position your nodes and lines freely.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26361523,
-      "caption": "",
-      "alt_text": "Blueprint Wire Pivot",
-      "image": {
-        "id": 26361523,
-        "file_name": "ue5-dt2-wire-pivot-point.png",
-        "file_size": 81207,
-        "content_type": "image/png",
-        "created_at": "2026-01-01T16:39:45.040+00:00",
-        "height": 355,
-        "width": 1041,
-        "storage_key": "fc9e8d06-03a1-4beb-af44-59399bf46341",
-        "context": "documentation"
-      },
-      "storage_key": "fc9e8d06-03a1-4beb-af44-59399bf46341",
-      "context": "documentation",
-      "width": 600,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Select a wire and press the <b>Q</b> key to straighten the wire.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> You can double-click a wire between two nodes to create an additional connector. Hover over the connector until your cursor turns into four arrows, and then drag the connector to reshape the wires. This can help you position your nodes and lines freely.
+>
+> ![Blueprint Wire Pivot](https://dev.epicgames.com/community/api/documentation/image/fc9e8d06-03a1-4beb-af44-59399bf46341)
+>
+> Select a wire and press the **Q** key to straighten the wire.
 
 You’ve set the new mesh shape on the key, now you just need to set the new material as well.
 
@@ -492,63 +317,32 @@ To add logic that sets up the keys with a new Key Material color, follow these s
 
 Your complete **fnBPLSetKey** function should now look like this:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "blueprint",
-  "title": "",
-  "code_preview": "Begin Object Class=/Script/BlueprintGraph.K2Node_FunctionEntry Name=&quot;K2Node_FunctionEntry_0&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_FunctionEntry&#39;/Game/AdventureGame/Designer/Blueprints/Core/BPL_FPGame.BPL_FPGame:fnBPLSetKey.K2Node_FunctionEntry_0&#39;&quot;\n   ExtraFlags=201465856\n   FunctionReference=(MemberName=&quot;fnBPLSetKey&quot;)\n   bIsEditable=True\n   NodePosX=-16\n   NodeGuid=5025DA9F4B2774BE3CBDFB9D0510FD4F\n   CustomProperties Pin (PinId=637532224A0C4A3C4FCDFD99FD4648F7,PinName=&quot;then&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;exec&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_MacroInstance_0 70F6A7E640ED81695510C69C7B53A686,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n   CustomProperties Pin (PinId=C288B24E40B142BF750E67A5ACBDD4D3,PinName=&quot;Static Mesh Array&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;object&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.StaticMeshComponent&#39;&quot;,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=Array,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_MacroInstance_0 EA2F0DB9461D8A30B0465CA5594EC470,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n   CustomProperties Pin (PinId=3738EA244D97B5EC08F41AB08AAA2F0C,PinName=&quot;KeyMap&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;byte&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=&quot;/Script/Engine.UserDefinedEnum&#39;/Game/AdventureGame/Designer/Blueprints/Core/Enum_KeyType.Enum_KeyType&#39;&quot;,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(TerminalCategory=&quot;struct&quot;,TerminalSubCategoryObject=&quot;/Script/CoreUObject.UserDefinedStruct&#39;/Game/AdventureGame/Designer/Blueprints/Core/Struct_KeyData.Struct_KeyData&#39;&quot;),PinType.ContainerType=Map,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue=&quot;NewEnumerator0&quot;,AutogeneratedDefaultValue=&quot;NewEnumerator0&quot;,LinkedTo=(K2Node_CallFunction_0 4D58D85A46B7D2141DC301B76553A740,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n   CustomProperties Pin (PinId=E17A97DA49FE0E0A3D4281957A760259,PinName=&quot;Key&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;byte&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=&quot;/Script/Engine.UserDefinedEnum&#39;/Game/AdventureGame/Designer/Blueprints/Core/Enum_KeyType.Enum_KeyType&#39;&quot;,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue=&quot;NewEnumerator0&quot;,AutogeneratedDefaultValue=&quot;NewEnumerator0&quot;,LinkedTo=(K2Node_CallFunction_0 327216CB49D4F8DD6B9419A872773A0B,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n",
-  "lines_of_code": 113,
-  "id": 153171,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTMxNzEsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0NSswMDowMCJ9--03fd030e4d2265323e3f7a456a4cbec6311d38b33091f50e9891d69417b392a4",
-  "settings": {
-    "is_hidden": false
-  }
-}
+_Blueprint graph snippet:_
+
+```text
+Begin Object Class=/Script/BlueprintGraph.K2Node_FunctionEntry Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AdventureGame/Designer/Blueprints/Core/BPL_FPGame.BPL_FPGame:fnBPLSetKey.K2Node_FunctionEntry_0'"
+   ExtraFlags=201465856
+   FunctionReference=(MemberName="fnBPLSetKey")
+   bIsEditable=True
+   NodePosX=-16
+   NodeGuid=5025DA9F4B2774BE3CBDFB9D0510FD4F
+   CustomProperties Pin (PinId=637532224A0C4A3C4FCDFD99FD4648F7,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_MacroInstance_0 70F6A7E640ED81695510C69C7B53A686,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=C288B24E40B142BF750E67A5ACBDD4D3,PinName="Static Mesh Array",Direction="EGPD_Output",PinType.PinCategory="object",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.StaticMeshComponent'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=Array,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_MacroInstance_0 EA2F0DB9461D8A30B0465CA5594EC470,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=3738EA244D97B5EC08F41AB08AAA2F0C,PinName="KeyMap",Direction="EGPD_Output",PinType.PinCategory="byte",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/Engine.UserDefinedEnum'/Game/AdventureGame/Designer/Blueprints/Core/Enum_KeyType.Enum_KeyType'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(TerminalCategory="struct",TerminalSubCategoryObject="/Script/CoreUObject.UserDefinedStruct'/Game/AdventureGame/Designer/Blueprints/Core/Struct_KeyData.Struct_KeyData'"),PinType.ContainerType=Map,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue="NewEnumerator0",AutogeneratedDefaultValue="NewEnumerator0",LinkedTo=(K2Node_CallFunction_0 4D58D85A46B7D2141DC301B76553A740,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=E17A97DA49FE0E0A3D4281957A760259,PinName="Key",Direction="EGPD_Output",PinType.PinCategory="byte",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/Engine.UserDefinedEnum'/Game/AdventureGame/Designer/Blueprints/Core/Enum_KeyType.Enum_KeyType'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue="NewEnumerator0",AutogeneratedDefaultValue="NewEnumerator0",LinkedTo=(K2Node_CallFunction_0 327216CB49D4F8DD6B9419A872773A0B,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To copy this group of nodes into your project, click <b>Copy Full Snippet</b>, click a blank area in the corresponding graph in your blueprint, and press <b>Ctrl </b>+ <b>V</b>. Then, connect the function entry node’s pins to the <b>For Each Loop</b> and <b>Find </b>nodes.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+<!-- truncated: 10 of 113 lines --> — see [source](designer-02-create-a-key-in-unreal-engine.md)
+
+> [!NOTE]
+> To copy this group of nodes into your project, click **Copy Full Snippet**, click a blank area in the corresponding graph in your blueprint, and press **Ctrl** + **V**. Then, connect the function entry node’s pins to the **For Each Loop** and **Find** nodes.
 
 ### Initialize the Keys
 
 You are now ready to use the functionality you’ve created inside the key blueprint. First, you will initialize the key based on the KeyType you assign to it.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To <b>initialize </b>a Blueprint level object means to set it up when it’s created, either in the viewport or when the game begins.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> To **initialize** a Blueprint level object means to set it up when it’s created, either in the viewport or when the game begins.
 
 To initialize the key, follow these steps:
 
@@ -563,40 +357,25 @@ To initialize the key, follow these steps:
 
 The key’s construction script should now look like this:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "blueprint",
-  "title": "",
-  "code_preview": "Begin Object Class=/Script/BlueprintGraph.K2Node_FunctionEntry Name=&quot;K2Node_FunctionEntry_0&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_FunctionEntry&#39;/Game/AdventureGame/Designer/Blueprints/Key/BP_Key.BP_Key:UserConstructionScript.K2Node_FunctionEntry_0&#39;&quot;\n   FunctionReference=(MemberParent=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.Actor&#39;&quot;,MemberName=&quot;UserConstructionScript&quot;)\n   NodePosX=-336\n   NodePosY=80\n   NodeGuid=61878545441B0F09AACCDB940A616004\n   CustomProperties Pin (PinId=244D947B4AB2413F1D5C5DA59BE34560,PinName=&quot;then&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;exec&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_Knot_0 3A85247B4126B2217A9055A459C7FD40,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\nEnd Object\nBegin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name=&quot;K2Node_CallFunction_0&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_CallFunction&#39;/Game/AdventureGame/Designer/Blueprints/Key/BP_Key.BP_Key:UserConstructionScript.K2Node_CallFunction_0&#39;&quot;\n   FunctionReference=(MemberParent=&quot;/Script/Engine.BlueprintGeneratedClass&#39;/Game/AdventureGame/Designer/Blueprints/Core/BPL_FPGame.BPL_FPGame_C&#39;&quot;,MemberName=&quot;fnBPLSetKey&quot;,MemberGuid=7AF3D58C4C63BF2B73042CBAB0D00407)\n   NodePosX=672\n",
-  "lines_of_code": 77,
-  "id": 153172,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTMxNzIsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0NSswMDowMCJ9--bbfe7b23f41809269d123b4dedca2783ce75fede7eafc728915f632ec039da7e",
-  "settings": {
-    "is_hidden": false
-  }
-}
+_Blueprint graph snippet:_
+
+```text
+Begin Object Class=/Script/BlueprintGraph.K2Node_FunctionEntry Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AdventureGame/Designer/Blueprints/Key/BP_Key.BP_Key:UserConstructionScript.K2Node_FunctionEntry_0'"
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="UserConstructionScript")
+   NodePosX=-336
+   NodePosY=80
+   NodeGuid=61878545441B0F09AACCDB940A616004
+   CustomProperties Pin (PinId=244D947B4AB2413F1D5C5DA59BE34560,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_Knot_0 3A85247B4126B2217A9055A459C7FD40,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AdventureGame/Designer/Blueprints/Key/BP_Key.BP_Key:UserConstructionScript.K2Node_CallFunction_0'"
+   FunctionReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/AdventureGame/Designer/Blueprints/Core/BPL_FPGame.BPL_FPGame_C'",MemberName="fnBPLSetKey",MemberGuid=7AF3D58C4C63BF2B73042CBAB0D00407)
+   NodePosX=672
 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you copy this snippet into your project, you need to connect the <b>FnBPLSetKey</b> node to the <b>Construction Script </b>node.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+<!-- truncated: 10 of 77 lines --> — see [source](designer-02-create-a-key-in-unreal-engine.md)
+
+> [!NOTE]
+> If you copy this snippet into your project, you need to connect the **FnBPLSetKey** node to the **Construction Script** node.
 
 ### Test the Key’s Functionality
 
@@ -610,47 +389,10 @@ Select the key actor, and in the **Details** panel, under the **Setup** section,
 
 [Video: V_cGIKlU](https://dev.epicgames.com/community/api/cms/videos/V_cGIKlU/embed.html)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If your rectangle and oval keys appear too large, you may have selected the wrong mesh assets when building the <b>KeyMap</b>. Go back to your <b>KeyMap’s </b>details and ensure the Sphere and Cube meshes are from the <b>/Engine/BasicShapes</b> path.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26361529,
-      "caption": "",
-      "alt_text": "Cube Path",
-      "image": {
-        "id": 26361529,
-        "file_name": "ue5-dt2-the-correct-cube-mesh.png",
-        "file_size": 129548,
-        "content_type": "image/png",
-        "created_at": "2026-01-01T16:39:45.706+00:00",
-        "height": 559,
-        "width": 638,
-        "storage_key": "b8d44eaa-0417-459e-96f4-35505ae0c09e",
-        "context": "documentation"
-      },
-      "storage_key": "b8d44eaa-0417-459e-96f4-35505ae0c09e",
-      "context": "documentation",
-      "width": 600,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If your rectangle and oval keys appear too large, you may have selected the wrong mesh assets when building the **KeyMap**. Go back to your **KeyMap’s** details and ensure the Sphere and Cube meshes are from the **/Engine/BasicShapes** path.
+>
+> ![Cube Path](https://dev.epicgames.com/community/api/documentation/image/b8d44eaa-0417-459e-96f4-35505ae0c09e)
 
 ## Grant Keys to the Player Character
 
@@ -675,7 +417,7 @@ To create a Blueprint Interface with two functions, follow these steps:
 7. Next, add a new function in the My Blueprint panel named fnBPIGetKeys, which will handle retrieving keys. ![Add New Function](https://dev.epicgames.com/community/api/documentation/image/9925c429-9361-4c7f-9bf2-bf83b52c4b11)
 8. Select the new **fnBPIGetKeys** function, and in the **Details** panel, under the **Outputs** section, click the **+**button to add a new parameter named **Held Keys**.
 9. Change its type to **Enum Key Type**, and the return value to **Array** so it can return the player’s found keys. ![Add Input](https://dev.epicgames.com/community/api/documentation/image/4d046a26-906e-4bba-a987-a67cd8d7678a)
-10. **Save** and **Compile** your interface. You can now close the **BPI\_PlayerKeys** window.
+10. **Save** and **Compile** your interface. You can now close the **BPI\_PlayerKeys** window. > [!NOTE] > Since an interface is related to the blueprint system, you need to compile it just like you do with blueprints.
 
 Notice that in the Blueprint Interface, you only created function declarations. Interface functions don’t contain logic themselves, but their setup determines how you can use them in blueprints.
 
@@ -697,54 +439,12 @@ To create a player character to use in your project, follow these steps:
 8. Change the **Default Pawn Class** to `BP_AdventureCharacter`. ![Default Pawn Class](https://dev.epicgames.com/community/api/documentation/image/160a2579-fee9-4a08-9bc9-02e2427c9147)
 9. Close the **Project Settings** window.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To change game mode settings on a per-level basis instead of for your entire project, use <b>World Settings</b>. You can find this tab next to the <b>Details </b>panel.  ",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26361534,
-      "caption": "",
-      "alt_text": "World Settings",
-      "image": {
-        "id": 26361534,
-        "file_name": "world-settings.png",
-        "file_size": 29483,
-        "content_type": "image/png",
-        "created_at": "2026-01-01T16:39:46.209+00:00",
-        "height": 311,
-        "width": 402,
-        "storage_key": "43a1de00-013b-4936-ab8e-35a99f6b2076",
-        "context": "documentation"
-      },
-      "storage_key": "43a1de00-013b-4936-ab8e-35a99f6b2076",
-      "context": "documentation",
-      "width": 400,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "If you can’t see the <b>World Settings</b> panel, in the main menu bar, go to <b>Window</b>, and select <b>World Settings</b>. ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> To change game mode settings on a per-level basis instead of for your entire project, use **World Settings**. You can find this tab next to the **Details** panel.
+>
+> ![World Settings](https://dev.epicgames.com/community/api/documentation/image/43a1de00-013b-4936-ab8e-35a99f6b2076)
+>
+> If you can’t see the **World Settings** panel, in the main menu bar, go to **Window**, and select **World Settings**.
 
 ### Add the Blueprint Interface to the Player
 
@@ -786,7 +486,7 @@ The door you’ll work with in the next part of this tutorial needs to check all
 
 To handle retrieving keys, follow these steps:
 
-1. In the `BP_AdventureCharacter` blueprint, under **My Blueprint > Interfaces**, expand the **Keys** section. ![My Blueprint Interfaces](https://dev.epicgames.com/community/api/documentation/image/6c827b92-2082-4900-81bc-c1fdecaa178f)
+1. In the `BP_AdventureCharacter` blueprint, under **My Blueprint > Interfaces**, expand the **Keys** section. ![My Blueprint Interfaces](https://dev.epicgames.com/community/api/documentation/image/6c827b92-2082-4900-81bc-c1fdecaa178f) > [!TIP] > In the list, **fnBPIGetKeys** has a grey icon, meaning you can use it as a regular function, not just an event.
 2. Double-click **fnBPIGetKeys** to open the function’s graph.
 3. Add a reference to the **Held Keys** variable by dragging it in and selecting **Get**.
 4. Connect the **Get Held Keys** node to the **Return** node’s **Held Keys** pin.
@@ -818,49 +518,34 @@ A **Branch** node checks if a condition is true or false so you can execute diff
 
 To call the add-key function when the player has touched the key, follow these steps:
 
-1. If the Branch result is true, the actor can pick up keys, so trigger the interface’s event function. Drag off the **True** pin of the **Branch** node and add an **Fn BPIAdd Key (Message)** node.
+1. If the Branch result is true, the actor can pick up keys, so trigger the interface’s event function. Drag off the **True** pin of the **Branch** node and add an **Fn BPIAdd Key (Message)** node. > [!TIP] > You’re adding a message node instead of a regular function node because when you call a blueprint interface function, you’re sending a message. The **Target** blueprint only responds if it implements that interface.
 2. Drag the **Fn BPIAdd Key** node’s **Target** pin and add a **Get Other Actor** node.
 3. Drag the **Key Type** pin and add a **Get Key Type** node. This is another way to add variable references. ![Add Get Key Type](https://dev.epicgames.com/community/api/documentation/image/9426de8f-9360-4840-b835-e09c75524252)
 4. When your key is picked up, it should disappear after a short delay so it can’t be picked up again. To handle this, drag the **Fn BPIAdd Key** node’s **exec** pin and add a **Delay** node. Keep the default Duration of `0.2`.
 5. When the timer expires your key should disappear, so connect a **Destroy Actor** node to the **Delay** node’s **Completed** pin. Make sure the **Target** is set to **self**, meaning that the key actor should remove itself from the level. ![Connecting a Delay Node](https://dev.epicgames.com/community/api/documentation/image/ff8f91fd-ceb3-4db2-8d01-5269229fa263)
 6. **Save** and **Compile** your blueprint.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You’ll notice you didn’t add any nodes to the <b>Branch </b>node’s <b>False</b> result. This is because if the overlapping actor doesn’t have the keys interface, they can’t pick up the key, so do nothing.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You’ll notice you didn’t add any nodes to the **Branch** node’s **False** result. This is because if the overlapping actor doesn’t have the keys interface, they can’t pick up the key, so do nothing.
 
 The key’s complete event graph should now look like the following:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "blueprint",
-  "title": "",
-  "code_preview": "Begin Object Class=/Script/BlueprintGraph.K2Node_ComponentBoundEvent Name=&quot;K2Node_ComponentBoundEvent_0&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_ComponentBoundEvent&#39;/Game/AdventureGame/Designer/Blueprints/Key/BP_Key.BP_Key:EventGraph.K2Node_ComponentBoundEvent_0&#39;&quot;\n   DelegatePropertyName=&quot;OnComponentBeginOverlap&quot;\n   DelegateOwnerClass=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.PrimitiveComponent&#39;&quot;\n   ComponentPropertyName=&quot;Capsule&quot;\n   EventReference=(MemberParent=&quot;/Script/CoreUObject.Package&#39;/Script/Engine&#39;&quot;,MemberName=&quot;ComponentBeginOverlapSignature__DelegateSignature&quot;)\n   bInternalEvent=True\n   CustomFunctionName=&quot;BndEvt__BP_Key_Capsule_K2Node_ComponentBoundEvent_0_ComponentBeginOverlapSignature__DelegateSignature&quot;\n   NodePosX=38\n   NodePosY=566\n   NodeGuid=C5E68C03468A77677E553AA9F1B116FB\n",
-  "lines_of_code": 120,
-  "id": 153173,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTMxNzMsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0NSswMDowMCJ9--0b93539d67e5bc036eb3fbdaaab55c47e1c6cc730140c35c152e9b22c56c5686",
-  "settings": {
-    "is_hidden": false
-  }
-}
+_Blueprint graph snippet:_
+
+```text
+Begin Object Class=/Script/BlueprintGraph.K2Node_ComponentBoundEvent Name="K2Node_ComponentBoundEvent_0" ExportPath="/Script/BlueprintGraph.K2Node_ComponentBoundEvent'/Game/AdventureGame/Designer/Blueprints/Key/BP_Key.BP_Key:EventGraph.K2Node_ComponentBoundEvent_0'"
+   DelegatePropertyName="OnComponentBeginOverlap"
+   DelegateOwnerClass="/Script/CoreUObject.Class'/Script/Engine.PrimitiveComponent'"
+   ComponentPropertyName="Capsule"
+   EventReference=(MemberParent="/Script/CoreUObject.Package'/Script/Engine'",MemberName="ComponentBeginOverlapSignature__DelegateSignature")
+   bInternalEvent=True
+   CustomFunctionName="BndEvt__BP_Key_Capsule_K2Node_ComponentBoundEvent_0_ComponentBeginOverlapSignature__DelegateSignature"
+   NodePosX=38
+   NodePosY=566
+   NodeGuid=C5E68C03468A77677E553AA9F1B116FB
 ```
+
+<!-- truncated: 10 of 120 lines --> — see [source](designer-02-create-a-key-in-unreal-engine.md)
 
 Here's the asset diagram from the beginning of this page again, but this time it shows a summary of all the assets and functions you've created and how they combine together to create the key's appearance and behavior:
 
@@ -870,27 +555,11 @@ Here's the asset diagram from the beginning of this page again, but this time it
 
 Go back to your level and add a key of each color. You can now try to pick up the keys in-game by walking over them.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To place a key on the floor after dragging it in from the <b>Content Browser</b>, press <b>End</b>. This snaps the selected level object to the floor.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> To place a key on the floor after dragging it in from the **Content Browser**, press **End**. This snaps the selected level object to the floor.
 
 ## Next Up
 
 In the next section, you’ll change the door blueprint to be able to change color like the keys and remain closed unless the player has picked up the corresponding key.
 
-- [Related Document](en-us/unreal-engine/designer-03-open-doors-with-keys-in-unreal-engine.md)
+- [Open Doors with Keys](designer-03-open-doors-with-keys-in-unreal-engine.md) — Configure the BP_DoorFrame blueprint so the doors can change color and only open with the matching BP_Key.

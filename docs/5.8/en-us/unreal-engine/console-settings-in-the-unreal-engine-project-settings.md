@@ -4,7 +4,11 @@
 
 > Application Version: 5.8
 
-This page is about project-wide settings for console input in Unreal Engine. Not to be confused with game console (platform) support.
+Reference for the Console section of the Unreal Engine Project Settings.
+
+> [!NOTE]
+>
+> This page is about project-wide settings for console input in Unreal Engine. Not to be confused with game console (platform) support.
 
 ## Console
 

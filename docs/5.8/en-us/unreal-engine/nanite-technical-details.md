@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Dive into the technical details of using Nanite's virtualized geometry system.
+
 This page provides deeper understanding and usage examples of Nanite's geometry system.
 
 ## Nanite Fallback Mesh and Precision Settings
@@ -54,11 +56,11 @@ Trimming Nanite’s detail data is like having a pre-decimate option before bein
 To trim detail data, you can adjust the following settings:
 
 - Keep Triangle Percent sets the percentage of triangles to keep from the original source (full detail) mesh.
-- Trim Relative Error sets the maximum amount of relative error that is allowed when trimming the data from the source mesh. Any triangle that, if removed, would incur a relative error less than this amount is removed.
+- Trim Relative Error sets the maximum amount of relative error that is allowed when trimming the data from the source mesh. Any triangle that, if removed, would incur a relative error less than this amount is removed. > [!NOTE] > The relative error does not have a unit size and is relative to the size of the mesh.
 
 The defaults for both of these properties are that nothing is trimmed by default, having Nanite store all of the original source mesh’s triangles. This is why it’s important to trim data to reduce disk size (in other words, download size), not specifically for improving performance.
 
-For more detailed information on this aspect, see [Data Size](https://dev.epicgames.com/documentation/unreal-engine/nanite-technical-details?application_version=5.8) below.
+For more detailed information on this aspect, see [Data Size](nanite-technical-details.md) below.
 
 ### Fallback Mesh
 
@@ -72,85 +74,25 @@ For example, if you wanted your mesh without any decimation (removal of triangle
 
 The comparison below shows the highly-detailed Nanite mesh based on the original source mesh versus the generated Fallback Mesh using default settings.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26376695,
-  "caption_left": "High Poly Nanite Mesh",
-  "image_right_id": 26376696,
-  "caption_right": "Nanite-generated Fallback mesh with Default Settings",
-  "image_left": {
-    "id": 26376695,
-    "file_name": "unnamed (5).png",
-    "file_size": 1917192,
-    "content_type": "image/png",
-    "created_at": "2026-01-11T19:00:17.363+00:00",
-    "height": 1055,
-    "width": 1600,
-    "storage_key": "d4876de2-beb3-4664-a8a2-3398d47c14e5",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26376696,
-    "file_name": "unnamed (6).png",
-    "file_size": 1819009,
-    "content_type": "image/png",
-    "created_at": "2026-01-11T19:00:20.388+00:00",
-    "height": 1055,
-    "width": 1600,
-    "storage_key": "bb97055f-6045-4bc0-9df1-85b71c1aeced",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "d4876de2-beb3-4664-a8a2-3398d47c14e5",
-  "image_right_storage_key": "bb97055f-6045-4bc0-9df1-85b71c1aeced",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![High Poly Nanite Mesh](https://dev.epicgames.com/community/api/documentation/image/d4876de2-beb3-4664-a8a2-3398d47c14e5)
+
+_High Poly Nanite Mesh_
+
+![Nanite-generated Fallback mesh with Default Settings](https://dev.epicgames.com/community/api/documentation/image/bb97055f-6045-4bc0-9df1-85b71c1aeced)
+
+_Nanite-generated Fallback mesh with Default Settings_
 
 Use the Fallback Relative Error value to specify how much of the original detail is retained from the source mesh, and the Fallback Percentage value to set how much of that detail is used.
 
 The comparison below shows the fallback mesh with properties reflecting changes to the Fallback Triangle Percent and Fallback Relative Error properties to retain more of the original source mesh’s triangles. When adjusting these values, use the Nanite details for **Nanite Triangles** in the viewport as an indicator of how many triangles the fallback mesh has.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26376697,
-  "caption_left": "Nanite-generated Fallback Mesh with Default Settings",
-  "image_right_id": 26376698,
-  "caption_right": "",
-  "image_left": {
-    "id": 26376697,
-    "file_name": "unnamed (6).png",
-    "file_size": 1819009,
-    "content_type": "image/png",
-    "created_at": "2026-01-11T19:02:53.400+00:00",
-    "height": 1055,
-    "width": 1600,
-    "storage_key": "8541e722-7b76-4be2-b56f-c33223832c9a",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26376698,
-    "file_name": "unnamed (7).png",
-    "file_size": 1904393,
-    "content_type": "image/png",
-    "created_at": "2026-01-11T19:03:35.454+00:00",
-    "height": 1055,
-    "width": 1600,
-    "storage_key": "efc30caa-11ba-475d-a3c5-f2e2f5d01a31",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "8541e722-7b76-4be2-b56f-c33223832c9a",
-  "image_right_storage_key": "efc30caa-11ba-475d-a3c5-f2e2f5d01a31",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Nanite-generated Fallback Mesh with Default Settings](https://dev.epicgames.com/community/api/documentation/image/8541e722-7b76-4be2-b56f-c33223832c9a)
+
+_Nanite-generated Fallback Mesh with Default Settings_
+
+![After](https://dev.epicgames.com/community/api/documentation/image/efc30caa-11ba-475d-a3c5-f2e2f5d01a31)
+
+_After_
 
 #### Fallback Mesh Visualization
 
@@ -173,24 +115,8 @@ Follow the steps below to specify your own custom fallback mesh, or to use a ser
 
 Complex collision presents a special case. Use the LOD for the Collision property under General Settings to specify which LOD should be used for collision. Any LOD can be used for collision, including LOD0.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This particular approach may not be feasible to make Nanite projects automatically compatible with non-Nanite-supporting platforms and should be tested and evaluated for your project specifically.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This particular approach may not be feasible to make Nanite projects automatically compatible with non-Nanite-supporting platforms and should be tested and evaluated for your project specifically.
 
 Nanite efficiently handles very large numbers of instances, but if Nanite is disabled, there could be an overwhelming number of draw calls for the traditional render pipeline. You can feasibly test this in your own project using r.Nanite 0 to toggle Nanite off and on.
 
@@ -204,43 +130,13 @@ For example, using the Unreal Engine 5 sample Valley of the Ancients, Nanite mes
 
 When comparing a traditional low poly mesh plus its Normal map to a high poly Nanite mesh, you would see something like:
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26376700,
-  "caption_left": "Low Polygon Static Mesh with a 4k Normal Map",
-  "image_right_id": 26376701,
-  "caption_right": "High Polygon Static Mesh with 4k Normal Map",
-  "image_left": {
-    "id": 26376700,
-    "file_name": "unnamed (8).png",
-    "file_size": 1913853,
-    "content_type": "image/png",
-    "created_at": "2026-01-11T19:09:17.492+00:00",
-    "height": 742,
-    "width": 1600,
-    "storage_key": "af7e9cdf-71a4-4b84-8a39-936b42868acf",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26376701,
-    "file_name": "unnamed (9).png",
-    "file_size": 1905954,
-    "content_type": "image/png",
-    "created_at": "2026-01-11T19:09:20.150+00:00",
-    "height": 742,
-    "width": 1600,
-    "storage_key": "3080cf6e-4189-4cbf-99d8-eef4995d4d45",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "af7e9cdf-71a4-4b84-8a39-936b42868acf",
-  "image_right_storage_key": "3080cf6e-4189-4cbf-99d8-eef4995d4d45",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Low Polygon Static Mesh with a 4k Normal Map](https://dev.epicgames.com/community/api/documentation/image/af7e9cdf-71a4-4b84-8a39-936b42868acf)
+
+_Low Polygon Static Mesh with a 4k Normal Map_
+
+![High Polygon Static Mesh with 4k Normal Map](https://dev.epicgames.com/community/api/documentation/image/3080cf6e-4189-4cbf-99d8-eef4995d4d45)
+
+_High Polygon Static Mesh with 4k Normal Map_
 
 | Low Polygon mesh | High Polygon Mesh |
 | --- | --- |
@@ -264,62 +160,16 @@ Because the Nanite mesh is very detailed already, replacing the unique normal ma
 
 Total compressed package size for the Nanite-enabled mesh and textures: 27.83 MB
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26376702,
-  "caption_left": "High Polygon Static Mesh with 4K Normal Map",
-  "image_right_id": 26376703,
-  "caption_right": "Nanite Mesh with 4K \"Detail\" Normal Map",
-  "image_left": {
-    "id": 26376702,
-    "file_name": "unnamed (10).png",
-    "file_size": 1905954,
-    "content_type": "image/png",
-    "created_at": "2026-01-11T19:46:12.929+00:00",
-    "height": 742,
-    "width": 1600,
-    "storage_key": "0d5a7575-7e2c-4835-ad84-b2a922104c1b",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26376703,
-    "file_name": "unnamed (11).png",
-    "file_size": 1897524,
-    "content_type": "image/png",
-    "created_at": "2026-01-11T19:46:39.748+00:00",
-    "height": 742,
-    "width": 1600,
-    "storage_key": "8bd549c7-87e6-434a-9413-89dace61eb42",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "0d5a7575-7e2c-4835-ad84-b2a922104c1b",
-  "image_right_storage_key": "8bd549c7-87e6-434a-9413-89dace61eb42",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![High Polygon Static Mesh with 4K Normal Map](https://dev.epicgames.com/community/api/documentation/image/0d5a7575-7e2c-4835-ad84-b2a922104c1b)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can try plenty of experiments with texture resolution and \"detail\" normal maps, and this particular comparison demonstrates that the data sizes of Nanite meshes are not too dissimilar from data that artists are already familiar with. ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+_High Polygon Static Mesh with 4K Normal Map_
+
+![Nanite Mesh with 4K "Detail" Normal Map](https://dev.epicgames.com/community/api/documentation/image/8bd549c7-87e6-434a-9413-89dace61eb42)
+
+_Nanite Mesh with 4K "Detail" Normal Map_
+
+> [!NOTE]
+> You can try plenty of experiments with texture resolution and "detail" normal maps, and this particular comparison demonstrates that the data sizes of Nanite meshes are not too dissimilar from data that artists are already familiar with.
 
 Lastly, we can compare the Nanite compression to the standard static mesh format using the high poly, where both are identical at LOD0.
 
@@ -331,7 +181,7 @@ Comparing the Nanite compression from earlier with a size of 19.64MB is 7.6x sma
 
 ### General Advice on Data Size
 
-Nanite and [Virtual Texturing](https://dev.epicgames.com/documentation/unreal-engine/virtual-texturing-in-unreal-engine?application_version=5.8) systems, coupled with fast SSDs, have lessened concern over runtime budgets of geometry and textures. The biggest bottleneck now is how to deliver this data to the user.
+Nanite and [Virtual Texturing](virtual-texturing-in-unreal-engine.md) systems, coupled with fast SSDs, have lessened concern over runtime budgets of geometry and textures. The biggest bottleneck now is how to deliver this data to the user.
 
 Data size on disk is an important factor when considering how content is delivered — on physical media or downloaded over the internet — and compression technology can only do so much. The average end user's internet bandwidth, optical media sizes, and hard drive sizes have not scaled at the same rate as hard drive bandwidth and access latency, GPU compute power, and software technology like Nanite. Pushing that data to users is proving challenging.
 
@@ -367,54 +217,17 @@ The following Nanite visualization modes are available to choose from:
 | Raster Bins | Displays groups that represent batches of geometry. |
 | Shading Bins |   |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Nanite includes an Advanced visualizations mode that enables additional visualization options in the Nanite Visualization menu. These visualizations are useful for programmers who are debugging or profiling various low-level aspects of Nanite.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Enable this advanced visualization mode with the console variable <code class=\"inline-code\">r.Nanite.Visualize.Advanced 1</code>.\n\n",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Nanite includes an Advanced visualizations mode that enables additional visualization options in the Nanite Visualization menu. These visualizations are useful for programmers who are debugging or profiling various low-level aspects of Nanite.
+>
+> Enable this advanced visualization mode with the console variable `r.Nanite.Visualize.Advanced 1`.
 
 ## Console Variables and Commands
 
 The following stats and console variables are available for use in debugging and configuring Nanite.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "  Nanite rendering can be enabled and disabled globally at runtime using the console variable<code class=\"inline-code\"> r.Nanite 0</code>. Disabling Nanite is a good way to emulate platforms where it is not supported.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Nanite rendering can be enabled and disabled globally at runtime using the console variable `r.Nanite 0`. Disabling Nanite is a good way to emulate platforms where it is not supported.
 
 ### Nanite Fallback Rendering Modes
 
@@ -424,24 +237,8 @@ Nanite provides fallback mesh rendering modes when Nanite is either disabled or 
 - **1** disables all rendering of Nanite-enabled meshes.
 - **2** works similarly to mode 1 but allows the Show > Nanite Fallback visualization in the Static Mesh Editor to render a Nanite fallback.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The fallback render modes 1 and 2 are useful for scenes that have far more instances than could possibly be supported without Nanite. They provide a way to open the scene in the editor on non-Nanite-supporting platforms.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The fallback render modes 1 and 2 are useful for scenes that have far more instances than could possibly be supported without Nanite. They provide a way to open the scene in the editor on non-Nanite-supporting platforms.
 
 For example, in the Unreal Engine 5 Valley of the Ancients sample project, disabling Nanite would cause there to be tens of thousands of regular draw calls to happen, making it difficult to open the map on a non-supporting platform.
 
@@ -464,24 +261,8 @@ Use NaniteStats List to show all available views in the debug output:
 
 Select a view by entering the command followed by the stat list name you want to view. For example, enter `NaniteStats VirtualShadowMaps`.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For views that use two-pass occlusion culling, the statistics are split into separate buckets for Main and Post pass.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For views that use two-pass occlusion culling, the statistics are split into separate buckets for Main and Post pass.
 
 ### Resizing the Nanite Streaming Pool Size
 
@@ -497,21 +278,5 @@ You can specify the maximum number of candidate and visible clusters used in a s
 
 There is no mechanism for dynamically resizing either of these buffers, or automatically scaling down quality on overflow, which can result in rendering artifacts from them being too small for scene complexity, and typically manifesting as missing or blinking geometry. When these types of artifacts occur, use NaniteStats to determine conservative bounds for candidates and visible clusters. More specifically, look at the stats for ClustersSW and ClustersHW. The memory cost of a candidate cluster is currently 12 bytes and a visible cluster is 16 bytes.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "  This console variable cannot be changed at runtime and must be specified in a configuration (.ini) file.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This console variable cannot be changed at runtime and must be specified in a configuration (.ini) file.

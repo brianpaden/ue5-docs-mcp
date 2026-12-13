@@ -1,6 +1,6 @@
 # ConvertStringConvertibleTypes
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/ConvertStringConvertibleTypes
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/convertstringconvertibletypes
 
 > Application Version: 5.8
 

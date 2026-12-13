@@ -4,11 +4,15 @@
 
 > Application Version: 5.8
 
+Plugin to help recover an Unreal Engine session after a crash or abnormal exit.
+
 **Recovery Hub** is an Unreal Engine plugin that helps with the recovery of an engine session after a crash or abnormal exit. In Unreal Engine 4, this plugin was named Disaster Recovery.
 
-The Recovery Hub plugin isn't enabled by default. To use it, you must first [enable it](https://dev.epicgames.com/documentation/unreal-engine/working-with-plugins-in-unreal-engine?application_version=5.8).
+> [!NOTE]
+>
+> The Recovery Hub plugin isn't enabled by default. To use it, you must first [enable it](working-with-plugins-in-unreal-engine.md).
 
-If you work with Assets larger than 2GB, Recovery Hub will consume a large amount of disk space as it records each transaction. You should disable the system temporarily if you start to run out of disk space. To do this, in the **Plugins > Recovery Hub** section of the [Project Settings](https://dev.epicgames.com/documentation/unreal-engine/project-settings-in-unreal-engine?application_version=5.8) window, disable the **Is Enabled** option.
+If you work with Assets larger than 2GB, Recovery Hub will consume a large amount of disk space as it records each transaction. You should disable the system temporarily if you start to run out of disk space. To do this, in the **Plugins > Recovery Hub** section of the [Project Settings](project-settings-in-unreal-engine.md) window, disable the **Is Enabled** option.
 
 ## How Recovery Hub Works
 
@@ -18,9 +22,13 @@ Recovery Hub reads each change to an Actor or Asset as a **transaction** and mai
 
 Because Recovery Hub only supports Level editing and Sequencer, it works best in conjunction with autosave files and it's not intended as a replacement for autosave. Each save and autosave counts as a transaction in Recovery Hub.
 
-Enable **Autosave** from the **General > Saving & Loading** section of the [Editor Preferences](https://dev.epicgames.com/documentation/unreal-engine/unreal-editor-preferences?application_version=5.8).
+> [!TIP]
+>
+> Enable **Autosave** from the **General > Saving & Loading** section of the [Editor Preferences](unreal-editor-preferences.md).
 
 ## Recovery Hub Interface
+
+![Recovery Hub interface](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/587606ea-fdd4-4a54-a059-f91c953bded6/ue5_1-recovery-hub-ui.png)
 
 Click the image for full size.
 

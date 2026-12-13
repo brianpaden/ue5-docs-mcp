@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Get started planning, designing, and blocking out your puzzle adventure level! Practice using different Viewport modes, transforming objects, and organizing assets in the Outliner.
+
 In this section of the tutorial series, you’ll get comfortable with the basics of the Unreal Editor, including how to create a new level, place and transform objects, work with different viewport modes, and use the Outliner to stay organized.
 
 You’ll also learn how to block out your ideas using simple shapes while applying level design concepts like scale, verticality, occlusion, contrast, and guiding lines. These are all tools that influence how players move through and experience your level.
@@ -16,11 +18,11 @@ By the end, you’ll have a playable space that sets the foundation for the game
 
 Ensure you’ve [installed the Epic Games Launcher and Unreal Engine](https://www.epicgames.com/help/en-US/epic-games-store-c-202300000001639/launcher-support-c-202300000001735/how-to-download-the-epic-games-launcher-a202300000012839).
 
-To follow this tutorial, you must understand the basics of Unreal Editor toolbars, panels, and Viewport controls. For more information, refer to the other pages in the [Unreal Engine for New Users](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-for-new-users?application_version=5.8) documentation before starting this tutorial:
+To follow this tutorial, you must understand the basics of Unreal Editor toolbars, panels, and Viewport controls. For more information, refer to the other pages in the [Unreal Engine for New Users](unreal-engine-for-new-users.md) documentation before starting this tutorial:
 
-- [Unreal Editor Interface](https://dev.epicgames.com/documentation/unreal-engine/unreal-editor-interface?application_version=5.8)
-- [Viewport Controls](https://dev.epicgames.com/documentation/unreal-engine/viewport-controls-in-unreal-engine?application_version=5.8)
-- [Viewport Toolbar](https://dev.epicgames.com/documentation/unreal-engine/viewport-toolbar?application_version=5.8)
+- [Unreal Editor Interface](unreal-editor-interface.md)
+- [Viewport Controls](viewport-controls-in-unreal-engine.md)
+- [Viewport Toolbar](viewport-toolbar.md)
 
 ## Sketch Your Ideas
 
@@ -54,43 +56,11 @@ No matter what approach you take to design a level and its gameplay, always cons
 
 To get started, create a new project using the First-Person template. Templates include premade assets such as meshes, gameplay objects, and a player character that are useful for expediting level design.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "A <b>mesh</b> is a 3D model, or the set of polygons that create a 3D model. A <b>static mesh</b> is a 3D model used to make an object in your level that can be translated, rotated, and scaled.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> A **mesh** is a 3D model, or the set of polygons that create a 3D model. A **static mesh** is a 3D model used to make an object in your level that can be translated, rotated, and scaled.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you started with the <a data-document-id=\"3947837\" href=\"https://dev.epicgames.com/documentation/unreal-engine/code-a-firstperson-adventure-game-in-unreal-engine?application_version=5.8\">Programming Track</a> tutorial, you can continue using your project in this track.  ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> If you started with the [Programming Track](code-a-firstperson-adventure-game-in-unreal-engine.md) tutorial, you can continue using your project in this track.
 
 To create a new first-person project, follow these steps:
 
@@ -107,24 +77,8 @@ Your project opens with the `Lvl_FirstPerson` sample level open in the viewport.
 
 To start making this project your own, create a brand-new **level** (sometimes called a **map**), explore its contents, set up how the game starts, and play it for the first time.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When you're working in Unreal Editor, if you run into unexpected behavior (for example, assets or actors not appearing or updating), try restarting the editor. Because Unreal Engine heavily relies on caching, a restart can often resolve these issues.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> When you're working in Unreal Editor, if you run into unexpected behavior (for example, assets or actors not appearing or updating), try restarting the editor. Because Unreal Engine heavily relies on caching, a restart can often resolve these issues.
 
 To create a new level, follow these steps:
 
@@ -144,24 +98,8 @@ In the **Lighting** folder, there’s a set of objects that control the backgrou
 
 ![Gif-to-show-toggling-visibility-in-lighting-folder](https://dev.epicgames.com/community/api/documentation/image/023a7501-4cd1-47bb-8714-a23c5d9f2f9d)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The location of these lighting level objects doesn’t matter, so you can move them out of the way if desired.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> The location of these lighting level objects doesn’t matter, so you can move them out of the way if desired.
 
 The level also contains a floor mesh and a **PlayerStart** spawn point that controls where players start the level.
 
@@ -169,49 +107,17 @@ In the **Outliner**, click the **DirectionalLight**. This light is configured to
 
 ![Image-showing-adjustments-to-the-light-source](https://dev.epicgames.com/community/api/documentation/image/74604e49-aee7-49b9-841d-29a045bb8720)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you can’t find an object in the viewport, in the <b>Outliner</b>, click that object and press <b>F</b> to reposition the viewport to focus on that object.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> If you can’t find an object in the viewport, in the **Outliner**, click that object and press **F** to reposition the viewport to focus on that object.
 
-To learn more about customizing your level’s lighting, see [Lighting the Environment](https://dev.epicgames.com/documentation/en-us/unreal-engine/environmental-light-with-fog-clouds-sky-and-atmosphere-in-unreal-engine).
+To learn more about customizing your level’s lighting, see [Lighting the Environment](environmental-light-with-fog-clouds-sky-and-atmosphere-in-unreal-engine.md).
 
 ### Preview Gameplay in the Viewport
 
 The viewport shows a preview of the level. In the Viewport Toolbar, click **Play** to play your level within the viewport. This is often also called **Play-In-Editor** (**PIE**) mode. With PIE mode, you can test how your project functions at runtime from within Unreal Editor (either within a viewport or in a new window).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<b>Runtime</b> refers to the period of time when a project is running on its target platform, such as your machine or a console. ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> **Runtime** refers to the period of time when a project is running on its target platform, such as your machine or a console.
 
 When you play the level, you’ll spawn at the location of the PlayerStart.
 
@@ -223,70 +129,17 @@ Look down and you’ll see that your game is using a default first-person player
 
 Press **Shift+F1** to switch back to your cursor and click **Stop** (or press **Escape**) to quit Play mode.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To play a full, standalone version of your game, click the three dots next to the Play Mode controls and select <b>Standalone Game</b> mode. This plays your game in a new window and simulates a finished, exported version of your game, allowing you to test UI menus and load screens, resolution scaling, and mouse input. However, this mode still runs within the editor. To build and run a temporary <code class=\"inline-code\">.exe</code> version of your packaged game, select <b>Quick Launch</b> mode.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> To play a full, standalone version of your game, click the three dots next to the Play Mode controls and select **Standalone Game** mode. This plays your game in a new window and simulates a finished, exported version of your game, allowing you to test UI menus and load screens, resolution scaling, and mouse input. However, this mode still runs within the editor. To build and run a temporary `.exe` version of your packaged game, select **Quick Launch** mode.
 
 Use this menu to switch back to play-in-viewport mode.
 
 ![Image-of-ellipses-menu](https://dev.epicgames.com/community/api/documentation/image/5b2f6af2-1251-4290-8e9a-1b20cccf76d3)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If Unreal Editor is feeling slow on your computer, click the <b>Performance and Scalability</b> tools button near the top-right corner of the viewport, go to <b>Viewport Scalability</b>, and select a lower quality setting. Or, near the right side of the Viewport Toolbar, click <b>Lit</b> to open the <b>View Mode</b> menu, and select <b>Unlit</b>. This only affects Unreal Editor, not your final project.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26326487,
-      "caption": "",
-      "alt_text": "Viewport-scalability-adjustments-to-increase-responsiveness",
-      "image": {
-        "id": 26326487,
-        "file_name": "image.png",
-        "file_size": 322550,
-        "content_type": "image/png",
-        "created_at": "2025-12-05T20:46:23.517+00:00",
-        "height": 509,
-        "width": 854,
-        "storage_key": "d00f9ef7-1eb0-4b90-aae7-58fb168248a6",
-        "context": "documentation"
-      },
-      "storage_key": "d00f9ef7-1eb0-4b90-aae7-58fb168248a6",
-      "context": "documentation",
-      "width": 700,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> If Unreal Editor is feeling slow on your computer, click the **Performance and Scalability** tools button near the top-right corner of the viewport, go to **Viewport Scalability**, and select a lower quality setting. Or, near the right side of the Viewport Toolbar, click **Lit** to open the **View Mode** menu, and select **Unlit**. This only affects Unreal Editor, not your final project.
+>
+> ![Viewport-scalability-adjustments-to-increase-responsiveness](https://dev.epicgames.com/community/api/documentation/image/d00f9ef7-1eb0-4b90-aae7-58fb168248a6)
 
 ### Change the Startup Level
 
@@ -347,7 +200,7 @@ As you decide on the scale of your level’s spaces, keep these average measurem
 | Level Object | Standard Measurement |
 | --- | --- |
 | **Human character** | 1.8m tall, jumps 0.5m high |
-| **Hallways** | 2-3m wide, 3-4m tall |
+| **Hallways** | 2-3m wide, 3-4m tall > [!NOTE] > Third-person cameras require wider hallways to fit a camera. |
 | **Doors** | 1 - 1.5m wide, 2m tall |
 | **Walls** | 4m tall |
 
@@ -371,43 +224,11 @@ However, you can introduce some contrast to draw the player’s attention or evo
 
 If you have many designers working on a level or project, standardizing measurements prevents inconsistency between assets (which avoids time spent redoing work) and helps create a cohesive experience for the player.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "As you design your level, create a player-sized cube or character mesh in each space as a reference of player scale. To add a player static mesh, go to the <b>Content &gt; Characters &gt; Mannequins &gt; Meshes</b> folder in the <b>Content Browser</b>, and drag a <code class=\"inline-code\">SKM_Manny_Simple</code> into the viewport.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> As you design your level, create a player-sized cube or character mesh in each space as a reference of player scale. To add a player static mesh, go to the **Content > Characters > Mannequins > Meshes** folder in the **Content Browser**, and drag a `SKM_Manny_Simple` into the viewport.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Objects appear smaller in third-person view because the camera is further back, so you may need to increase the scale of your spaces compared to a first-person game. A good guideline is to multiply your scale by 1.5 (a 50% increase) when working with a third-person camera.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Objects appear smaller in third-person view because the camera is further back, so you may need to increase the scale of your spaces compared to a first-person game. A good guideline is to multiply your scale by 1.5 (a 50% increase) when working with a third-person camera.
 
 #### Modular Versus Complete Pieces
 
@@ -444,47 +265,15 @@ To add your first static mesh to the level, follow these steps:
 
 ![Gif-of-dragging-cube-asset-into-level](https://dev.epicgames.com/community/api/documentation/image/530b0e62-7350-4336-8bca-d2b9d9d69a95)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The <b>Content Browser</b> asset and level-object instances of that asset have a parent-child relationship. Changes to the parent <code class=\"inline-code\">SM_Cube</code> asset affect the mesh in your level, but any changes you make to individual <code class=\"inline-code\">SM_Cube</code> object instances in your level won’t affect the <code class=\"inline-code\">SM_Cube</code> asset in the <b>Content Browser</b>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The **Content Browser** asset and level-object instances of that asset have a parent-child relationship. Changes to the parent `SM_Cube` asset affect the mesh in your level, but any changes you make to individual `SM_Cube` object instances in your level won’t affect the `SM_Cube` asset in the **Content Browser**.
 
 This block is 1m x 1m x 1m and has a grid material to help you see its dimensions at a glance. The dark lines on the material create a 1m grid, and the light lines on the floor material create a 0.1m grid. The light lines on vertical surfaces are 0.2m grids.
 
 ![1-meter-cubes-and-floor-grid-lines-for-assessing-scale](https://dev.epicgames.com/community/api/documentation/image/736d36e6-7146-4e4d-bec5-45a6f2181aaa)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "In Unreal Engine, a <b>material</b> is an asset made of 2D textures that changes how the surface of a mesh looks. Materials are what make a mesh look like metal, wood, or just a plain color.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> In Unreal Engine, a **material** is an asset made of 2D textures that changes how the surface of a mesh looks. Materials are what make a mesh look like metal, wood, or just a plain color.
 
 To resize the 1m block into a piece of wall, follow these steps:
 
@@ -494,62 +283,14 @@ To resize the 1m block into a piece of wall, follow these steps:
 
 [Video: V_PDaPfQ](https://dev.epicgames.com/community/api/cms/videos/V_PDaPfQ/embed.html)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When resizing the shape, look at the <b>Details</b> panel and notice how its <b>Scale</b> properties change. You can also change an object’s location, rotation, and size from the <b>Details</b> panel.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> When resizing the shape, look at the **Details** panel and notice how its **Scale** properties change. You can also change an object’s location, rotation, and size from the **Details** panel.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To make the shape larger or smaller in multiple dimensions at once, hover over the triangle between the red and blue handles until they are highlighted in yellow, then click and drag.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> To make the shape larger or smaller in multiple dimensions at once, hover over the triangle between the red and blue handles until they are highlighted in yellow, then click and drag.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To scale all three dimensions at once, click and drag the white sphere in the middle of the gizmo.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> To scale all three dimensions at once, click and drag the white sphere in the middle of the gizmo.
 
 To adjust the position of your wall, follow these steps:
 
@@ -570,24 +311,8 @@ To quickly make another wall piece, select your wall mesh, hold the **Alt** key,
 
 Duplicate and move wall pieces around to build your first room. Ensure there’s enough space to add an obstacle in a later module of this tutorial.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Press <b>Ctrl</b> to select multiple pieces at once and then press and hold <b>Alt</b> while rotating or translating to duplicate the entire selection.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Press **Ctrl** to select multiple pieces at once and then press and hold **Alt** while rotating or translating to duplicate the entire selection.
 
 [Video: V_IVeDSc](https://dev.epicgames.com/community/api/cms/videos/V_IVeDSc/embed.html)
 
@@ -595,24 +320,8 @@ As you move objects around, notice that they snap along an invisible grid. The g
 
 ![Moving-a-cube-as-it-snaps-to-grid-intesections](https://dev.epicgames.com/community/api/documentation/image/aad4f774-14a4-4903-afa2-b4a52444e8bd)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Man-made spaces adhere to a grid more than natural spaces.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Man-made spaces adhere to a grid more than natural spaces.
 
 In the Viewport Toolbar, you can use the grid snapping menus to select a different grid size (or snap increment) for translation, rotation, and scale. By default, the grid size for moving objects is 10 units, or 10cm.
 
@@ -620,7 +329,7 @@ In the Viewport Toolbar, you can use the grid snapping menus to select a differe
 
 Large snapping increments are great for laying out rooms and walls, and small grid sizes are useful for fine-tuning object placement. For example, change the rotation grid snap to 45° or 90° to make objects align at right angles.
 
-For more information about all snapping options, see the **Snapping Tools & Snap Settings** section in [Viewport Toolbar](https://dev.epicgames.com/documentation/unreal-engine/viewport-toolbar?application_version=5.8).
+For more information about all snapping options, see the **Snapping Tools & Snap Settings** section in [Viewport Toolbar](viewport-toolbar.md).
 
 Another way to ensure your objects are lined up is by using a 2D wireframe view. Near the right side of the Viewport Toolbar, click **Perspective** to open the camera options, and select **Top**.
 
@@ -628,24 +337,8 @@ Another way to ensure your objects are lined up is by using a 2D wireframe view.
 
 These orthographic-type views default to **Wireframe** view mode, which shows the edges and polygon structure of your level’s geometry. You can also see the grid in this mode. As you block out your level, switch to a **Top** or side view periodically to check the alignment of your meshes. When you’re done, switch back to **Perspective** mode.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Some objects, such as large lights, sky meshes, or trigger volumes, can get in the way when you’re trying to select objects in a 2D wireframe viewport. To hide these objects, use the <b>Show Flags</b> menu in the Viewport Toolbar to hide types of objects. Or, use the <b>Outliner</b> to hide individual objects.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Some objects, such as large lights, sky meshes, or trigger volumes, can get in the way when you’re trying to select objects in a 2D wireframe viewport. To hide these objects, use the **Show Flags** menu in the Viewport Toolbar to hide types of objects. Or, use the **Outliner** to hide individual objects.
 
 ### Set The Start Point
 
@@ -715,24 +408,8 @@ Ensure you play your level and check how your metrics and scale are feeling befo
 
 Test the player’s sight lines to check that your occlusion is set up properly. A space may look great from the viewport, but playtesting could reveal that the player can see something they shouldn’t, like the other team’s spawn point.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "As your level grows and you want to preview one section without starting back at your player’s spawn point, right-click a spot in the viewport and select Play From Here.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> As your level grows and you want to preview one section without starting back at your player’s spawn point, right-click a spot in the viewport and select Play From Here.
 
 ![Accessing-the-right-click-menu-to-play-from-here](https://dev.epicgames.com/community/api/documentation/image/4a6f50a9-da88-4b10-8d5b-73106225da48)
 
@@ -754,24 +431,8 @@ In the example hallway here, blocking volumes prevent the player from jumping ou
 
 ![Outlines-of-blocking-volumes](https://dev.epicgames.com/community/api/documentation/image/d43f8461-252e-43d9-82bc-c582a406199b)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Blocking volumes can also even out complex collision shapes or detailed geometry, so the player doesn’t get stuck on or bump awkwardly into small edges or holes.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Blocking volumes can also even out complex collision shapes or detailed geometry, so the player doesn’t get stuck on or bump awkwardly into small edges or holes.
 
 ## Organize Objects in the Outliner
 
@@ -785,44 +446,9 @@ To create a Geometry folder with all of your blockout meshes, follow these steps
 
 As your level grows, you could further organize your project by creating folders of blockout geometry for each region or room in the level.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "You can repeat these steps for a subset of meshes to sort them into a subfolder of the <b>Geometry</b> folder.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "Use the visibility toggles in the <b>Outliner</b> to hide all objects in a folder",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> - You can repeat these steps for a subset of meshes to sort them into a subfolder of the **Geometry** folder.
+> - Use the visibility toggles in the **Outliner** to hide all objects in a folder
 
 ## Add Text Labels
 
@@ -913,24 +539,8 @@ The rooms are built to demonstrate increasing complexity:
 
 The blockout style in Room 1 and 2 is usually the sort of detail you’re aiming for when level designing.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Hallway 3 and Room 3 also use the meshes from <code class=\"inline-code\">BP_DoorFrame</code> that are located in <b>Content &gt; LevelPrototyping &gt; Interactable &gt; Door &gt; Assets &gt; Meshes.</b>",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Hallway 3 and Room 3 also use the meshes from `BP_DoorFrame` that are located in **Content > LevelPrototyping > Interactable > Door > Assets > Meshes.**
 
 ![Image-focusing-on-the-start-room](https://dev.epicgames.com/community/api/documentation/image/1a0ac850-a1e7-4299-8635-23cc37395cba)
 
@@ -942,69 +552,73 @@ The blockout style in Room 1 and 2 is usually the sort of detail you’re aiming
 
 If you’d like to use the sample blockout we created for this tutorial, use the snippet below. This is a text version of all the blockout meshes used to create this example. When you copy and paste this text into the level editor, Unreal Engine turns it into level objects.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "Start Room",
-  "code_preview": "Begin Map\n   Begin Level\n      Begin Actor Class=/Game/LevelPrototyping/Interactable/Door/BP_DoorFrame.BP_DoorFrame_C Name=BP_DoorFrame_C_4 Archetype=&quot;/Game/LevelPrototyping/Interactable/Door/BP_DoorFrame.BP_DoorFrame_C&#39;/Game/LevelPrototyping/Interactable/Door/BP_DoorFrame.Default__BP_DoorFrame_C&#39;&quot; ExportPath=&quot;/Game/LevelPrototyping/Interactable/Door/BP_DoorFrame.BP_DoorFrame_C&#39;/Temp/Untitled_1.Untitled_1:PersistentLevel.BP_DoorFrame_C_4&#39;&quot;\n         Begin Object Class=/Script/Engine.SceneComponent Name=&quot;DefaultSceneRoot&quot; Archetype=&quot;/Script/Engine.SceneComponent&#39;/Game/LevelPrototyping/Interactable/Door/BP_DoorFrame.BP_DoorFrame_C:DefaultSceneRoot_GEN_VARIABLE&#39;&quot; ExportPath=&quot;/Script/Engine.SceneComponent&#39;/Temp/Untitled_1.Untitled_1:PersistentLevel.BP_DoorFrame_C_4.DefaultSceneRoot&#39;&quot;\n         End Object\n         Begin Object Class=/Script/Engine.BoxComponent Name=&quot;Box&quot; Archetype=&quot;/Script/Engine.BoxComponent&#39;/Game/LevelPrototyping/Interactable/Door/BP_DoorFrame.BP_DoorFrame_C:Box_GEN_VARIABLE&#39;&quot; ExportPath=&quot;/Script/Engine.BoxComponent&#39;/Temp/Untitled_1.Untitled_1:PersistentLevel.BP_DoorFrame_C_4.Box&#39;&quot;\n            Begin Object Class=/Script/Engine.BodySetup Name=&quot;BodySetup_0&quot; Archetype=&quot;/Script/Engine.BodySetup&#39;/Game/LevelPrototyping/Interactable/Door/BP_DoorFrame.BP_DoorFrame_C:Box_GEN_VARIABLE.BodySetup_0&#39;&quot; ExportPath=&quot;/Script/Engine.BodySetup&#39;/Temp/Untitled_1.Untitled_1:PersistentLevel.BP_DoorFrame_C_4.Box.BodySetup_0&#39;&quot;\n            End Object\n         End Object\n         Begin Object Class=/Script/Engine.TimelineComponent Name=&quot;Door Control&quot; ExportPath=&quot;/Script/Engine.TimelineComponent&#39;/Temp/Untitled_1.Untitled_1:PersistentLevel.BP_DoorFrame_C_4.Door Control&#39;&quot;\n",
-  "lines_of_code": 3318,
-  "id": 150046,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTAwNDYsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0NCswMDowMCJ9--494e9c516bd942807623d008407a218c3f19cd6e71fc6c9bc746dd313f297f46",
-  "settings": {
-    "is_hidden": false
-  }
-}
+**Start Room**
+
+```shell
+Begin Map
+   Begin Level
+      Begin Actor Class=/Game/LevelPrototyping/Interactable/Door/BP_DoorFrame.BP_DoorFrame_C Name=BP_DoorFrame_C_4 Archetype="/Game/LevelPrototyping/Interactable/Door/BP_DoorFrame.BP_DoorFrame_C'/Game/LevelPrototyping/Interactable/Door/BP_DoorFrame.Default__BP_DoorFrame_C'" ExportPath="/Game/LevelPrototyping/Interactable/Door/BP_DoorFrame.BP_DoorFrame_C'/Temp/Untitled_1.Untitled_1:PersistentLevel.BP_DoorFrame_C_4'"
+         Begin Object Class=/Script/Engine.SceneComponent Name="DefaultSceneRoot" Archetype="/Script/Engine.SceneComponent'/Game/LevelPrototyping/Interactable/Door/BP_DoorFrame.BP_DoorFrame_C:DefaultSceneRoot_GEN_VARIABLE'" ExportPath="/Script/Engine.SceneComponent'/Temp/Untitled_1.Untitled_1:PersistentLevel.BP_DoorFrame_C_4.DefaultSceneRoot'"
+         End Object
+         Begin Object Class=/Script/Engine.BoxComponent Name="Box" Archetype="/Script/Engine.BoxComponent'/Game/LevelPrototyping/Interactable/Door/BP_DoorFrame.BP_DoorFrame_C:Box_GEN_VARIABLE'" ExportPath="/Script/Engine.BoxComponent'/Temp/Untitled_1.Untitled_1:PersistentLevel.BP_DoorFrame_C_4.Box'"
+            Begin Object Class=/Script/Engine.BodySetup Name="BodySetup_0" Archetype="/Script/Engine.BodySetup'/Game/LevelPrototyping/Interactable/Door/BP_DoorFrame.BP_DoorFrame_C:Box_GEN_VARIABLE.BodySetup_0'" ExportPath="/Script/Engine.BodySetup'/Temp/Untitled_1.Untitled_1:PersistentLevel.BP_DoorFrame_C_4.Box.BodySetup_0'"
+            End Object
+         End Object
+         Begin Object Class=/Script/Engine.TimelineComponent Name="Door Control" ExportPath="/Script/Engine.TimelineComponent'/Temp/Untitled_1.Untitled_1:PersistentLevel.BP_DoorFrame_C_4.Door Control'"
 ```
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "Hallway 1, Room 1",
-  "code_preview": "Begin Map\n   Begin Level\n      Begin Actor Class=/Script/Engine.ExponentialHeightFog Name=ExponentialHeightFog_0 Archetype=&quot;/Script/Engine.ExponentialHeightFog&#39;/Script/Engine.Default__ExponentialHeightFog&#39;&quot; ExportPath=&quot;/Script/Engine.ExponentialHeightFog&#39;/Temp/Untitled_1.Untitled_1:PersistentLevel.ExponentialHeightFog_0&#39;&quot;\n         Begin Object Class=/Script/Engine.BillboardComponent Name=&quot;Sprite&quot; Archetype=&quot;/Script/Engine.BillboardComponent&#39;/Script/Engine.Default__ExponentialHeightFog:Sprite&#39;&quot; ExportPath=&quot;/Script/Engine.BillboardComponent&#39;/Temp/Untitled_1.Untitled_1:PersistentLevel.ExponentialHeightFog_0.Sprite&#39;&quot;\n         End Object\n         Begin Object Class=/Script/Engine.ExponentialHeightFogComponent Name=&quot;HeightFogComponent0&quot; Archetype=&quot;/Script/Engine.ExponentialHeightFogComponent&#39;/Script/Engine.Default__ExponentialHeightFog:HeightFogComponent0&#39;&quot; ExportPath=&quot;/Script/Engine.ExponentialHeightFogComponent&#39;/Temp/Untitled_1.Untitled_1:PersistentLevel.ExponentialHeightFog_0.HeightFogComponent0&#39;&quot;\n         End Object\n         Begin Object Name=&quot;Sprite&quot; ExportPath=&quot;/Script/Engine.BillboardComponent&#39;/Temp/Untitled_1.Untitled_1:PersistentLevel.ExponentialHeightFog_0.Sprite&#39;&quot;\n            AttachParent=&quot;HeightFogComponent0&quot;\n         End Object\n",
-  "lines_of_code": 3206,
-  "id": 150047,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTAwNDcsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0NCswMDowMCJ9--996946f3ab88cfa9bc0b48854f5923f0081de98166c465c7c302118766edb12b",
-  "settings": {
-    "is_hidden": false
-  }
-}
+<!-- truncated: 10 of 3318 lines --> — see [source](designer-01-project-setup-and-level-blockout-in-unreal-engine.md)
+
+**Hallway 1, Room 1**
+
+```shell
+Begin Map
+   Begin Level
+      Begin Actor Class=/Script/Engine.ExponentialHeightFog Name=ExponentialHeightFog_0 Archetype="/Script/Engine.ExponentialHeightFog'/Script/Engine.Default__ExponentialHeightFog'" ExportPath="/Script/Engine.ExponentialHeightFog'/Temp/Untitled_1.Untitled_1:PersistentLevel.ExponentialHeightFog_0'"
+         Begin Object Class=/Script/Engine.BillboardComponent Name="Sprite" Archetype="/Script/Engine.BillboardComponent'/Script/Engine.Default__ExponentialHeightFog:Sprite'" ExportPath="/Script/Engine.BillboardComponent'/Temp/Untitled_1.Untitled_1:PersistentLevel.ExponentialHeightFog_0.Sprite'"
+         End Object
+         Begin Object Class=/Script/Engine.ExponentialHeightFogComponent Name="HeightFogComponent0" Archetype="/Script/Engine.ExponentialHeightFogComponent'/Script/Engine.Default__ExponentialHeightFog:HeightFogComponent0'" ExportPath="/Script/Engine.ExponentialHeightFogComponent'/Temp/Untitled_1.Untitled_1:PersistentLevel.ExponentialHeightFog_0.HeightFogComponent0'"
+         End Object
+         Begin Object Name="Sprite" ExportPath="/Script/Engine.BillboardComponent'/Temp/Untitled_1.Untitled_1:PersistentLevel.ExponentialHeightFog_0.Sprite'"
+            AttachParent="HeightFogComponent0"
+         End Object
 ```
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "Hallway 2, Room 2",
-  "code_preview": "Begin Map\n   Begin Level\n      Begin Actor Class=/Script/Engine.StaticMeshActor Name=Floor_90 Archetype=&quot;/Script/Engine.StaticMeshActor&#39;/Script/Engine.Default__StaticMeshActor&#39;&quot; ExportPath=&quot;/Script/Engine.StaticMeshActor&#39;/Temp/Untitled_1.Untitled_1:PersistentLevel.Floor_90&#39;&quot;\n         Begin Object Class=/Script/Engine.StaticMeshComponent Name=&quot;StaticMeshComponent0&quot; Archetype=&quot;/Script/Engine.StaticMeshComponent&#39;/Script/Engine.Default__StaticMeshActor:StaticMeshComponent0&#39;&quot; ExportPath=&quot;/Script/Engine.StaticMeshComponent&#39;/Temp/Untitled_1.Untitled_1:PersistentLevel.Floor_90.StaticMeshComponent0&#39;&quot;\n         End Object\n         Begin Object Name=&quot;StaticMeshComponent0&quot; ExportPath=&quot;/Script/Engine.StaticMeshComponent&#39;/Temp/Untitled_1.Untitled_1:PersistentLevel.Floor_90.StaticMeshComponent0&#39;&quot;\n            StaticMesh=&quot;/Script/Engine.StaticMesh&#39;/Engine/MapTemplates/SM_Template_Map_Floor.SM_Template_Map_Floor&#39;&quot;\n            bUseDefaultCollision=False\n            StaticMeshDerivedDataKey=&quot;STATICMESH_34081786561B425A9523C94540EA599D_359a029847e84730ba516769d0f19427Simplygon_5_5_2156_18f808c3cf724e5a994f57de5c83cc4b_680318F3495BDBDEBE4C11B39CD497CE000000000100000001000000000000000000803F0000803F00000000000000000000344203030300000000&quot;\n            MaterialStreamingRelativeBoxes(0)=4294901760\n",
-  "lines_of_code": 2188,
-  "id": 150048,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTAwNDgsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0NCswMDowMCJ9--2969bc3808681236463b3733308fb3340404014b1920c08a23b5dabe07d52042",
-  "settings": {
-    "is_hidden": false
-  }
-}
+<!-- truncated: 10 of 3206 lines --> — see [source](designer-01-project-setup-and-level-blockout-in-unreal-engine.md)
+
+**Hallway 2, Room 2**
+
+```cpp
+Begin Map
+   Begin Level
+      Begin Actor Class=/Script/Engine.StaticMeshActor Name=Floor_90 Archetype="/Script/Engine.StaticMeshActor'/Script/Engine.Default__StaticMeshActor'" ExportPath="/Script/Engine.StaticMeshActor'/Temp/Untitled_1.Untitled_1:PersistentLevel.Floor_90'"
+         Begin Object Class=/Script/Engine.StaticMeshComponent Name="StaticMeshComponent0" Archetype="/Script/Engine.StaticMeshComponent'/Script/Engine.Default__StaticMeshActor:StaticMeshComponent0'" ExportPath="/Script/Engine.StaticMeshComponent'/Temp/Untitled_1.Untitled_1:PersistentLevel.Floor_90.StaticMeshComponent0'"
+         End Object
+         Begin Object Name="StaticMeshComponent0" ExportPath="/Script/Engine.StaticMeshComponent'/Temp/Untitled_1.Untitled_1:PersistentLevel.Floor_90.StaticMeshComponent0'"
+            StaticMesh="/Script/Engine.StaticMesh'/Engine/MapTemplates/SM_Template_Map_Floor.SM_Template_Map_Floor'"
+            bUseDefaultCollision=False
+            StaticMeshDerivedDataKey="STATICMESH_34081786561B425A9523C94540EA599D_359a029847e84730ba516769d0f19427Simplygon_5_5_2156_18f808c3cf724e5a994f57de5c83cc4b_680318F3495BDBDEBE4C11B39CD497CE000000000100000001000000000000000000803F0000803F00000000000000000000344203030300000000"
+            MaterialStreamingRelativeBoxes(0)=4294901760
 ```
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "Hallway 3, Room 3",
-  "code_preview": "Begin Map\n   Begin Level\n      Begin Actor Class=/Script/Engine.StaticMeshActor Name=StaticMeshActor_911 Archetype=&quot;/Script/Engine.StaticMeshActor&#39;/Script/Engine.Default__StaticMeshActor&#39;&quot; ExportPath=&quot;/Script/Engine.StaticMeshActor&#39;/Game/AdventureGame/deleteme.deleteme:PersistentLevel.StaticMeshActor_911&#39;&quot;\n         Begin Object Class=/Script/Engine.StaticMeshComponent Name=&quot;StaticMeshComponent0&quot; Archetype=&quot;/Script/Engine.StaticMeshComponent&#39;/Script/Engine.Default__StaticMeshActor:StaticMeshComponent0&#39;&quot; ExportPath=&quot;/Script/Engine.StaticMeshComponent&#39;/Game/AdventureGame/deleteme.deleteme:PersistentLevel.StaticMeshActor_911.StaticMeshComponent0&#39;&quot;\n         End Object\n         Begin Object Name=&quot;StaticMeshComponent0&quot; ExportPath=&quot;/Script/Engine.StaticMeshComponent&#39;/Game/AdventureGame/deleteme.deleteme:PersistentLevel.StaticMeshActor_911.StaticMeshComponent0&#39;&quot;\n            StaticMesh=&quot;/Script/Engine.StaticMesh&#39;/Game/LevelPrototyping/Meshes/SM_Cylinder.SM_Cylinder&#39;&quot;\n            StaticMeshImportVersion=1\n            StaticMeshDerivedDataKey=&quot;STATICMESH_FD1BFC73B5510AD60DFC65F62C1E933E_228332BAE0224DD294E232B87D83948FQuadricMeshReduction_V2$2e1_6D3AF6A2$2d5FD0$2d469B$2dB0D8$2dB6D9979EE5D2_CONSTRAINED0_100100000000000000000000000100000000000080FFFFFFFFFFFFFFFFFFFFFFFF000000000000803F00000000000000803F0000803F00000000000000003D19FC1626C9B2485E57DB4B8EC731318B8215AE8D46FAD400000000010000000100000000000000010000000100000000000000000000000100000001000000400000000000000001000000000000000000F03F000000000000F03F000000000000F03F0000803F00000000050000004E6F6E65000C00000030000000803FFFFFFFFF0000803FFFFFFFFF0000000000000041000000000000A0420303030000000000000000_RT00_0&quot;\n            RelativeLocation=(X=-2790.000000,Y=-1610.000000,Z=-0.499892)\n",
-  "lines_of_code": 5513,
-  "id": 150049,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTAwNDksInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0NCswMDowMCJ9--1b2a3e39d96fc037845bbca7ca7896ebb981321bf0926999f05b1e5e14d6cd2d",
-  "settings": {
-    "is_hidden": false
-  }
-}
+<!-- truncated: 10 of 2188 lines --> — see [source](designer-01-project-setup-and-level-blockout-in-unreal-engine.md)
+
+**Hallway 3, Room 3**
+
+```cpp
+Begin Map
+   Begin Level
+      Begin Actor Class=/Script/Engine.StaticMeshActor Name=StaticMeshActor_911 Archetype="/Script/Engine.StaticMeshActor'/Script/Engine.Default__StaticMeshActor'" ExportPath="/Script/Engine.StaticMeshActor'/Game/AdventureGame/deleteme.deleteme:PersistentLevel.StaticMeshActor_911'"
+         Begin Object Class=/Script/Engine.StaticMeshComponent Name="StaticMeshComponent0" Archetype="/Script/Engine.StaticMeshComponent'/Script/Engine.Default__StaticMeshActor:StaticMeshComponent0'" ExportPath="/Script/Engine.StaticMeshComponent'/Game/AdventureGame/deleteme.deleteme:PersistentLevel.StaticMeshActor_911.StaticMeshComponent0'"
+         End Object
+         Begin Object Name="StaticMeshComponent0" ExportPath="/Script/Engine.StaticMeshComponent'/Game/AdventureGame/deleteme.deleteme:PersistentLevel.StaticMeshActor_911.StaticMeshComponent0'"
+            StaticMesh="/Script/Engine.StaticMesh'/Game/LevelPrototyping/Meshes/SM_Cylinder.SM_Cylinder'"
+            StaticMeshImportVersion=1
+            StaticMeshDerivedDataKey="STATICMESH_FD1BFC73B5510AD60DFC65F62C1E933E_228332BAE0224DD294E232B87D83948FQuadricMeshReduction_V2$2e1_6D3AF6A2$2d5FD0$2d469B$2dB0D8$2dB6D9979EE5D2_CONSTRAINED0_100100000000000000000000000100000000000080FFFFFFFFFFFFFFFFFFFFFFFF000000000000803F00000000000000803F0000803F00000000000000003D19FC1626C9B2485E57DB4B8EC731318B8215AE8D46FAD400000000010000000100000000000000010000000100000000000000000000000100000001000000400000000000000001000000000000000000F03F000000000000F03F000000000000F03F0000803F00000000050000004E6F6E65000C00000030000000803FFFFFFFFF0000803FFFFFFFFF0000000000000041000000000000A0420303030000000000000000_RT00_0"
+            RelativeLocation=(X=-2790.000000,Y=-1610.000000,Z=-0.499892)
 ```
+
+<!-- truncated: 10 of 5513 lines --> — see [source](designer-01-project-setup-and-level-blockout-in-unreal-engine.md)
 
 To copy this blockout example into an empty level, follow these steps:
 
@@ -1017,53 +631,13 @@ In the Outliner, you’ll see all meshes organized into folders named after each
 
 ![Folder-structure-to-keep-room-files-organized](https://dev.epicgames.com/community/api/documentation/image/0e04e353-8d29-406e-a376-a54feea12a1e)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The sample level uses naming conventions for many objects in the Outliner. Level prototyping meshes are renamed depending on their use:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "Walls are named <code class=\"inline-code\">SM_Wall</code>",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "Columns are named <code class=\"inline-code\">SM_Column</code> and <code class=\"inline-code\">SM_QuarterColumn</code>",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The sample level uses naming conventions for many objects in the Outliner. Level prototyping meshes are renamed depending on their use:
+>
+> - Walls are named `SM_Wall`
+> - Columns are named `SM_Column` and `SM_QuarterColumn`
 
-If you’d like to use these naming conventions and rename your objects, select a group of meshes in the **Outliner**, right-click your selection, and go to **Edit > Rename Selected Actors**. For more information about working in the Outliner, see the [Outliner](https://dev.epicgames.com/documentation/en-us/unreal-engine/outliner-in-unreal-engine) documentation.
+If you’d like to use these naming conventions and rename your objects, select a group of meshes in the **Outliner**, right-click your selection, and go to **Edit > Rename Selected Actors**. For more information about working in the Outliner, see the [Outliner](outliner-in-unreal-engine.md) documentation.
 
 ## Next Up
 
@@ -1073,4 +647,4 @@ The next document in this tutorial serries involves the use of Unreal Engine's v
 
 If you are already comfortable with Blueprints, you can proceed to the **Create a Key** tutorial:
 
-- [Related Document](en-us/unreal-engine/designer-02-create-a-key-in-unreal-engine.md)
+- [Create a Key](designer-02-create-a-key-in-unreal-engine.md) — Using blueprints, learn how to create a key that players can pick up.

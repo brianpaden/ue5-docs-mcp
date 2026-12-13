@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Guide to the Landscape tool's Manage mode.
+
 In **Manage** Mode, you can create new Landscapes and use the component tools to modify an existing Landscape's components. You can also select components and modify their properties in the **Details** panel.
 
 For information about creating Landscapes, see .
@@ -108,7 +110,7 @@ You can toggle the visibility of the level by clicking the eye icon (![Level Win
 
 ![Editing Splines on a Landscape](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8d815b80-2ece-4d16-8032-610ee3c45d9b/16-editing-splines-landscape.png "Editing Splines on a Landscape")
 
-For information about how to create and modify spline curves, see [Landscape Splines](https://dev.epicgames.com/documentation/unreal-engine/landscape-splines-in-unreal-engine?application_version=5.8).
+For information about how to create and modify spline curves, see [Landscape Splines](landscape-splines-in-unreal-engine.md).
 
 ### Component Properties
 
@@ -120,7 +122,7 @@ You can also set LODs for selected component, which means an individual componen
 
 **To set LODs for selected component:**
 
-1. Select the components whose LODs you want to set. For information about selecting components, see [Selection](https://dev.epicgames.com/documentation/unreal-engine/landscape-manage-mode-in-unreal-engine?application_version=5.8#selection).
+1. Select the components whose LODs you want to set. For information about selecting components, see [Selection](landscape-manage-mode-in-unreal-engine.md#selection).
 2. In the **Details** panel, under **Landscape Component**, adjust the **Forced LOD** and **LODBias** settings to obtain the desired result.
 
    ![Changing ForcedLOD and LODBias in the Details panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d233de9d-41d7-4aad-b1ba-b7487abc8e98/17-landscape-component-lod.png "ForcedLOD and LODBias in the Details panel")
@@ -131,7 +133,7 @@ You can set a Material Override for selected components, which means that an ind
 
 **To set a Material Override for selected components:**
 
-1. Select the components that you want to use a different Material for. For information about selecting components, see [Selection](https://dev.epicgames.com/documentation/unreal-engine/landscape-manage-mode-in-unreal-engine?application_version=5.8#selection).
+1. Select the components that you want to use a different Material for. For information about selecting components, see [Selection](landscape-manage-mode-in-unreal-engine.md#selection).
 2. In the **Content Browser**, find and select the Material you want to use.
 3. In the Level Editor's **Details** panel, under **Landscape Component**, click the Assign arrow icon (![Assign](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4cd3e4b4-883f-4f6b-8636-4da9a6b8c4b3/18-assign.png "Assign")) to assign that Material to the selected components.
 

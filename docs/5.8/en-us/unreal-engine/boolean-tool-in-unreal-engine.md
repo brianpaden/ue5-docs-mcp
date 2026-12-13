@@ -4,11 +4,15 @@
 
 > Application Version: 5.8
 
+Overview of the Boolean modeling tool for editing mesh pairs.
+
 The **Boolean** tool subtracts or adds mesh pairs. It is helpful for quickly adding detail and displacement effects to your mesh.
+
+[Video: V\_XO7gKF](https://dev.epicgames.com/community/api/cms/videos/V_XO7gKF/embed.html)
 
 ## Accessing the Tool
 
-Boolean is located in the **Model** category of **Modeling Mode**. To learn more about Modeling Mode and how to access it, see [Modeling Mode Overview](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8).
+Boolean is located in the **Model** category of **Modeling Mode**. To learn more about Modeling Mode and how to access it, see [Modeling Mode Overview](modeling-mode-in-unreal-engine.md).
 
 ## Using Boolean
 

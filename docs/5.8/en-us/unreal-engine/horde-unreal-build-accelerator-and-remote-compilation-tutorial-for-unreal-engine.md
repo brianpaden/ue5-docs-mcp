@@ -4,19 +4,23 @@
 
 > Application Version: 5.8
 
+A tutorial on remote compiling using Horde for Unreal Engine.
+
 ## Introduction
 
 Horde implements a platform for generic remote execution workloads, allowing clients to leverage idle CPU cycles on other machines to accelerate workloads that would otherwise be executed locally. With Horde's remote execution platform, you can issue explicit commands to remote agents sequentially, such as "upload these files", "run this process", "send these files back", and so on.
 
 **Unreal Build Accelerator (UBA)** is a tool included with Horde that implements lightweight virtualization for third-party programs (such as C++ compilers), allowing it to run on a remote machine - requesting information from the initiating machine as required. The remotely executed process behaves as if it's executing on the local machine, seeing the same view of the file system and so on, and files are transferred to and from the remote machine behind the scenes as necessary.
 
-[Unreal Build Tool (UBT)](https://dev.epicgames.com/documentation/unreal-engine/unreal-build-tool-in-unreal-engine?application_version=5.8) can use UBA with Horde to offload build tasks to connected agents, spreading the workload over multiple machines.
+[Unreal Build Tool (UBT)](unreal-build-tool-in-unreal-engine.md) can use UBA with Horde to offload build tasks to connected agents, spreading the workload over multiple machines.
 
-UBA only supports Windows in Unreal Engine 5.5. Support for Mac and Linux are planned for a future release.
+> [!NOTE]
+>
+> UBA only supports Windows in Unreal Engine 5.5. Support for Mac and Linux are planned for a future release.
 
 ## Prerequisites
 
-* Horde Server and one or more Horde Agents (see the [Horde Installation Tutorial](https://dev.epicgames.com/documentation/unreal-engine/horde-installation-tutorial-for-unreal-engine?application_version=5.8)).
+* Horde Server and one or more Horde Agents (see the [Horde Installation Tutorial](horde-installation-tutorial-for-unreal-engine.md)).
 * A workstation with a UE project under development.
 * Network connectivity between your workstation and Horde Agents on port range 7000-7010.
 * The default `Anonymous` authentication method enabled (see below for more details)
@@ -53,7 +57,7 @@ UBA only supports Windows in Unreal Engine 5.5. Support for Mac and Linux are pl
 
    Replace `SERVER_HOST_NAME` with the address associated with your Horde server installation.
 
-   * `BuildConfiguration.xml` can be sourced from many locations in the filesystem, depending on your preference, including locations typically under source control. See [Build Configuration](https://dev.epicgames.com/documentation/unreal-engine/build-configuration-for-unreal-engine?application_version=5.8) in the UnrealBuildTool documentation for more details.
+   * `BuildConfiguration.xml` can be sourced from many locations in the filesystem, depending on your preference, including locations typically under source control. See [Build Configuration](build-configuration-for-unreal-engine.md) in the UnrealBuildTool documentation for more details.
 3. Compile your project through your IDE as normal. You should observe log lines such as:
 
    ```
@@ -72,11 +76,13 @@ UBA only supports Windows in Unreal Engine 5.5. Support for Mac and Linux are pl
     </UnrealBuildAccelerator>
    ```
 
-   It is not recommended to run a Horde Agent on the same machine as the Horde Server for performance reasons.
+   > [!NOTE]
+   >
+   > It is not recommended to run a Horde Agent on the same machine as the Horde Server for performance reasons.
 
-
-
-   When using Horde's build automation functionality, be mindful of mixing pools of agents for UBA and pools of agents for build automation. Agents used for build automation typically have higher requirements and are a more scarce resource than compute helpers.
+   > [!NOTE]
+   >
+   > When using Horde's build automation functionality, be mindful of mixing pools of agents for UBA and pools of agents for build automation. Agents used for build automation typically have higher requirements and are a more scarce resource than compute helpers.
 
 ## Enabling Authentication
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Illustrates how you can import and export EDLs for use in external video editing software applications.
+
 Sequencer in Unreal Engine not only allows you to render and export your entire cinematic, but you can also export your cinematic split up into each of your shots along with an **Edit Decision List** (**EDL**), which is a file that can be used with most video editing applications like Premiere, Avid or Final Cut.
 
 The EDL contains an ordered list of reel and timecode data representing where each video clip can be obtained in order to produce the final cut.
@@ -11,25 +13,39 @@ In this how-to, we export a cinematic and EDL file, take it into an external pro
 
 ## Steps
 
-For this how-to, we are using the **Blueprint Third Person Template** project, having created a sample cinematic; however, you can use your own project and cinematic sequence.
-We are also using Adobe Premiere Pro CS6 as our external editing software; however, you can use any software that supports EDL importing.
+> [!NOTE]
+>
+> For this how-to, we are using the **Blueprint Third Person Template** project, having created a sample cinematic; however, you can use your own project and cinematic sequence.
+> We are also using Adobe Premiere Pro CS6 as our external editing software; however, you can use any software that supports EDL importing.
 
 1. Make sure the cinematic you want to export includes a **Shot Track** containing your shots, then click the **Render Movie** button.
 2. Set the **Output Format** to **Video Sequence**, choose an **Output Directory** and **Filename Format** using the **{shot}** token, then enable **Write Edit Decision List**.
 
+   [Video: https://www.youtube.com/watch?v=c2J89J3b8WA](https://www.youtube.com/watch?v=c2J89J3b8WA)
+
    Here, we show the sample cinematic that we want to export (along with an EDL), and click the **Render Movie** button to bring up the settings dialog window. Inside the settings window, we create a new folder to export the cinematic to, and prefix our **{shot}** token with the name of our cinematic. By using the **{shot}** token, each of our shots will be exported as individual video files along with the full cinematic.
 
-   You must set the **Output Format** to **Video Sequence** in order for this to work, it does not work with individual frames.
+   > [!NOTE]
+   >
+   > You must set the **Output Format** to **Video Sequence** in order for this to work, it does not work with individual frames.
 3. **Import** the **EDL** file exported from the previous step into your external video editing software.
+
+   [Video: https://www.youtube.com/watch?v=LN0OeRF0G8A](https://www.youtube.com/watch?v=LN0OeRF0G8A)
 
    In Premiere Pro, you can right-click in the lower left of the window, choose **Import**, then point to the EDL file.
 4. Link the data from the EDL to the exported media files in your external video editing software.
 
+   [Video: https://www.youtube.com/watch?v=iUJenhTwFRk](https://www.youtube.com/watch?v=iUJenhTwFRk)
+
    In Premiere Pro, you can right-click the media folder, select **Link Media**, then point each file to its corresponding media file.
 5. Modify the shots in your external video editing software as desired, then **Export** as an **EDL**.
 
+   [Video: https://www.youtube.com/watch?v=AH3Fcy9v8tQ](https://www.youtube.com/watch?v=AH3Fcy9v8tQ)
+
    For our sample scene, we adjust the length of the shots as well as re-arrange their position in the sequence.
 6. Returning to your Sequence in Unreal Engine, right-click your **Shot Track** and **Import EDL**.
+
+   [Video: https://www.youtube.com/watch?v=uI-wIYvMEiQ](https://www.youtube.com/watch?v=uI-wIYvMEiQ)
 
    The changes we made externally are now reflected inside our Sequence in UE4.
 

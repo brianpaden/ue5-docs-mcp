@@ -1,6 +1,6 @@
 # Get Sphere Covering Sphere Count
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/GetSphereCoveringSphereCount
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getspherecoveringspherecount
 
 > Application Version: 5.8
 

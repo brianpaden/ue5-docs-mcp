@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
-In this tutorial, you’ll learn how to record visualizations in **[Chaos Visual Debugger](https://dev.epicgames.com/documentation/unreal-engine/chaos-visual-debugger-in-unreal-engine?application_version=5.8)** (**CVD**) and save them as a `.utrace` file for later debugging. Recording to file is useful if you don't want the performance overhead of live playback.
+Record to file with Chaos Visual Debugger
 
-For information on recording visualizations in real time, see [Recording a Live Session](https://dev.epicgames.com/documentation/unreal-engine/live-debugging-with-chaos-visual-debugger?application_version=5.8).
+In this tutorial, you’ll learn how to record visualizations in **[Chaos Visual Debugger](chaos-visual-debugger-in-unreal-engine.md)** (**CVD**) and save them as a `.utrace` file for later debugging. Recording to file is useful if you don't want the performance overhead of live playback.
+
+For information on recording visualizations in real time, see [Recording a Live Session](live-debugging-with-chaos-visual-debugger.md).
 
 ## Start a Recording Using the UI
 
@@ -22,24 +24,8 @@ To record and play back a local PIE session, follow these steps:
 4. To stop recording, hover over the recording icon and click the red square icon. ![Stop Recording](https://dev.epicgames.com/community/api/documentation/image/e56dec23-b75a-457e-ab8d-a4163192be23)
 5. This process outputs a single `.utrace` file that you can load immediately after recording by clicking **Yes** in the dialog box. ![Save To File](https://dev.epicgames.com/community/api/documentation/image/b6f8a7c0-229f-472a-a121-a5073e8d0e4a)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": " If you are currently recording, you can quit an existing PIE session and begin a new one — CVD automatically connects to it.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> If you are currently recording, you can quit an existing PIE session and begin a new one — CVD automatically connects to it.
 
 ### All Other Targets
 
@@ -91,6 +77,6 @@ The following example enables the Integrate and Scene Queries channels:
 
 In the next tutorial, you’ll learn how to locate your `.utrace` files and play back your recordings.
 
-- [Related Document](en-us/unreal-engine/live-debugging-with-chaos-visual-debugger.md)
+- [Recording a Live Session](live-debugging-with-chaos-visual-debugger.md) — Record a live session with Chaos Visual Debugger
 
-- [Related Document](en-us/unreal-engine/playback-in-chaos-visual-debugger.md)
+- [Playback in Chaos Visual Debugger](playback-in-chaos-visual-debugger.md) — Play back recordings in Chaos Visual Debugger.

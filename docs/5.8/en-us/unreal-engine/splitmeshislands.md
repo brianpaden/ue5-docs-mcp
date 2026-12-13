@@ -1,6 +1,6 @@
 # SplitMeshIslands
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SplitMeshIslands
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/splitmeshislands
 
 > Application Version: 5.8
 

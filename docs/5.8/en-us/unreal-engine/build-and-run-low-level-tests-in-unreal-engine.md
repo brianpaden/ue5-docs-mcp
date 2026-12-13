@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+Learn about the different ways to build and run Low-Level Tests.
+
 You can build and run low-level tests with:
 
-* [Visual Studio](https://dev.epicgames.com/documentation/unreal-engine/build-and-run-low-level-tests-in-unreal-engine?application_version=5.8#visualstudio)
-* [Unreal Build Tool (UBT)](https://dev.epicgames.com/documentation/unreal-engine/build-and-run-low-level-tests-in-unreal-engine?application_version=5.8#unrealbuildtool)
-* [BuildGraph](https://dev.epicgames.com/documentation/unreal-engine/build-and-run-low-level-tests-in-unreal-engine?application_version=5.8#buildgraph)
+* [Visual Studio](build-and-run-low-level-tests-in-unreal-engine.md#visualstudio)
+* [Unreal Build Tool (UBT)](build-and-run-low-level-tests-in-unreal-engine.md#unrealbuildtool)
+* [BuildGraph](build-and-run-low-level-tests-in-unreal-engine.md#buildgraph)
 
 You can build and run explicit tests using any of these tools. We recommend you build and run explicit tests with BuildGraph whenever possible.
 
@@ -16,7 +18,7 @@ You can build and run explicit tests using any of these tools. We recommend you 
 | --- | --- | --- | --- |
 | Explicit Tests | Yes | Yes | Yes |
 
-At the end of this page, the [Example: Foundation Tests](https://dev.epicgames.com/documentation/unreal-engine/build-and-run-low-level-tests-in-unreal-engine?application_version=5.8#example:foundationtests) section guides you through how to build and run a low-level tests project included with Unreal Engine.
+At the end of this page, the [Example: Foundation Tests](build-and-run-low-level-tests-in-unreal-engine.md#example:foundationtests) section guides you through how to build and run a low-level tests project included with Unreal Engine.
 
 ### Visual Studio
 
@@ -100,10 +102,12 @@ Once built, you can use a test executable for running pre-submit tests or as par
 | `--buildmachine` | Flag | Set the UE global variable `bIsBuildMachine=true`. Used for development to control CI/CD behavior. |
 | `--sleep=<SECONDS>` | Key-Value Pair | Set a sleep period in seconds before the global setup phase. Useful for cases where synchronization demands tests to wait before startup. |
 | `--timeout=<MINUTES>` | Key-Value Pair | Set a per-test timeout in minutes. When the timeout is reached during a single test case, an error message is printed. |
-| `--reporter=` etc. `-r` etc. | Both | Catch2 command-line options. Any command line option that is not one from the above, and it's not after --extra-args, is automatically sent to Catch2.  For a full reference of the Catch2 command-line options, see the external [Catch2 Command-Line](https://github.com/catchorg/Catch2/blob/devel/docs/command-line.md#top) documentation in the Catch2 GitHub repository. |
+| `--reporter=` etc. `-r` etc. | Both | Catch2 command-line options. Any command line option that is not one from the above, and it's not after --extra-args, is automatically sent to Catch2.  [!TIP]  For a full reference of the Catch2 command-line options, see the external [Catch2 Command-Line](https://github.com/catchorg/Catch2/blob/devel/docs/command-line.md#top) documentation in the Catch2 GitHub repository. |
 | `--extra-args` | Flag | All arguments set after this option are set on UE's `FCommandLine`. Useful in cases where features are enabled from the command-line. |
 
-As described in the last two entries above, any argument that is not enumerated in the reference, up to `--extra-args` included, is sent directly to the Catch2 command line argument list.
+> [!WARNING]
+>
+> As described in the last two entries above, any argument that is not enumerated in the reference, up to `--extra-args` included, is sent directly to the Catch2 command line argument list.
 
 ### BuildGraph
 
@@ -113,9 +117,11 @@ The recommended way to build and run tests is through the BuildGraph script. A b
 .\RunUAT.bat BuildGraph -Script="Engine/Build/LowLevelTests.xml" -Target="Run Low Level Tests"
 ```
 
-Windows, Mac and Linux can use similar commands.
+> [!NOTE]
+>
+> Windows, Mac and Linux can use similar commands.
 
-The script located at `Engine/Build/LowLevelTests.xml` works with test metadata files. To generate metadata files, refer to the Generate BuildGraph Script Metadata files section of the [Types of Low-Level Tests](https://dev.epicgames.com/documentation/unreal-engine/types-of-low-level-tests-in-unreal-engine?application_version=5.8) documentation. Correct execution of this script is conditional on successfully generated test metadata scripts, so be sure to confirm that files are produced in their expected locations. All the test metadata `.xml` files are included in `LowLevelTests.xml` and this metadata drives the execution of the nodes in the build graph.
+The script located at `Engine/Build/LowLevelTests.xml` works with test metadata files. To generate metadata files, refer to the Generate BuildGraph Script Metadata files section of the [Types of Low-Level Tests](types-of-low-level-tests-in-unreal-engine.md) documentation. Correct execution of this script is conditional on successfully generated test metadata scripts, so be sure to confirm that files are produced in their expected locations. All the test metadata `.xml` files are included in `LowLevelTests.xml` and this metadata drives the execution of the nodes in the build graph.
 
 Here are some common ways to use the BuildGraph script:
 

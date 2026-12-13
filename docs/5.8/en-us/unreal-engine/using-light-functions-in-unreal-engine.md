@@ -4,26 +4,9 @@
 
 > Application Version: 5.8
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 184,
-  "excerpt_assignment_id": 4367,
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Light functions are materials that can be applied to lights to mask out and filter the light’s intensity. This is a material-driven approach that means you can have animated effects that work with lights when applied to opaque meshes. They also support shadowing with volumetric fog, making lighting functions most useful for creating lighting variations, such as caustics in water, clouds, and projected stencils.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "4aj",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+An overview of using materials to mask a light's projected area.
+
+Light functions are materials that can be applied to lights to mask out and filter the light’s intensity. This is a material-driven approach that means you can have animated effects that work with lights when applied to opaque meshes. They also support shadowing with volumetric fog, making lighting functions most useful for creating lighting variations, such as caustics in water, clouds, and projected stencils.
 
 [Video: V_mQ33H6](https://dev.epicgames.com/community/api/cms/videos/V_mQ33H6/embed.html)
 
@@ -57,7 +40,7 @@ Light functions include the following properties on Lights:
 
 | Property | Description |
 | --- | --- |
-| **Light Function Material** | The slot to apply a light function material to this light. |
+| **Light Function Material** | The slot to apply a light function material to this light. > [!NOTE] > Only non-lightmapped lights can have a light function applied. |
 | **Light Function Scale** | Scales the light function being projected. X and Y scale the directions perpendicular to the light’s direction. Z scales along the light direction. |
 | **Fade Distance** | Sets a distance at which the light function should be completely faded to the **Disabled Brightness** value. This is useful for hiding aliasing from light functions applied in the distance. |
 | **Disabled Brightness** | Brightness factor applied to the light when the light function is specified but disabled, such as in scene captures that uses a view that have shadows disabled. This should be set to the average brightness of the light function material’s emissive input, which should be between 0 and 1. |
@@ -81,43 +64,13 @@ The process of baking light functions into the Atlas 2D texture is a fully paral
 
 Unlike legacy light functions, the light function atlas can support grayscale or colored light function materials.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27100796,
-  "caption_left": "Light Functions using Legacy Pipeline and Passes",
-  "image_right_id": 27100798,
-  "caption_right": "Light Function Atlas with 8 Bit Gray Scale (and with Reduced GPU Cost)",
-  "image_left": {
-    "id": 27100796,
-    "file_name": "lf-comparison-legacy.png",
-    "file_size": 825984,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T17:18:46.898+00:00",
-    "height": 1078,
-    "width": 1408,
-    "storage_key": "5f176dc5-2ce9-496a-84d4-1f033689234f",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27100798,
-    "file_name": "lf-comparison-atlas.png",
-    "file_size": 897690,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T17:18:46.983+00:00",
-    "height": 1078,
-    "width": 1408,
-    "storage_key": "66a6818b-6293-4d56-8660-0b58a36bcf24",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "5f176dc5-2ce9-496a-84d4-1f033689234f",
-  "image_right_storage_key": "66a6818b-6293-4d56-8660-0b58a36bcf24",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Light Functions using Legacy Pipeline and Passes](https://dev.epicgames.com/community/api/documentation/image/5f176dc5-2ce9-496a-84d4-1f033689234f)
+
+_Light Functions using Legacy Pipeline and Passes_
+
+![Light Function Atlas with 8 Bit Gray Scale (and with Reduced GPU Cost)](https://dev.epicgames.com/community/api/documentation/image/66a6818b-6293-4d56-8660-0b58a36bcf24)
+
+_Light Function Atlas with 8 Bit Gray Scale (and with Reduced GPU Cost)_
 
 ### Light Function Atlas Restrictions
 
@@ -125,7 +78,7 @@ Light function materials have some restrictions in order for them to be valid an
 
 - You cannot sample the depth buffer or world position.
 - You cannot sample the GBuffer.
-- To sample a texture, UVs should not be manipulated. However, if you do this, it’s important that the UV manipulation be aligned to the texture space edges of the light function. Otherwise, the atlas slot is not repeatable.
+- To sample a texture, UVs should not be manipulated. However, if you do this, it’s important that the UV manipulation be aligned to the texture space edges of the light function. Otherwise, the atlas slot is not repeatable. > [!NOTE] > This problem is visible on Directional and Rect lights, or any light that uses the scaling control from their details panel.
 - Directional Lights are currently forced to not sample the atlas.
 
 When these restrictions are met, a light function can be baked into the light function atlas for the fast lighting evaluation passes. Light functions are automatically detected and routed in and out of the light function atlas. If you know a material is safe to use with the atlas, you can also enable **Compatible With Light Function Atlas** in the material's **Details** panel to force it into the atlas.
@@ -167,28 +120,12 @@ By default, the light function atlas uses grayscale for light functions, but you
 | --- | --- |
 | Light Function Atlas Format: 8 bits Gray Scale (Default) | Light Function Atlas Format: 8 bits RGB Color |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Colored light functions require the project setting <strong>Deferred Lighting Uses Light Function Atlas</strong> to be enabled. This setting is on by default when using the light function atlas.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Colored light functions require the project setting **Deferred Lighting Uses Light Function Atlas** to be enabled. This setting is on by default when using the light function atlas.
 
 ### Light Function Atlas on Translucent and Single Layer Water Materials
 
-By default, the light function atlas is used for deferred lighting, [volumetric fog](https://dev.epicgames.com/documentation/unreal-engine/volumetric-fog-in-unreal-engine?application_version=5.8), and [Lumen global illumination and reflections](https://dev.epicgames.com/documentation/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine?application_version=5.8). You can further increase the fidelity of your project with light functions by enabling them to support sampling on translucent and [single layer water](https://dev.epicgames.com/documentation/unreal-engine/single-layer-water-shading-model-in-unreal-engine?application_version=5.8) materials.
+By default, the light function atlas is used for deferred lighting, [volumetric fog](volumetric-fog-in-unreal-engine.md), and [Lumen global illumination and reflections](lumen-global-illumination-and-reflections-in-unreal-engine.md). You can further increase the fidelity of your project with light functions by enabling them to support sampling on translucent and [single layer water](single-layer-water-shading-model-in-unreal-engine.md) materials.
 
 You can toggle on support for translucent and single layer water materials in the project settings under **Engine > Rendering** in the **Light Function Atlas** category with **Translucent Uses Light Function Atlas** and **Single Layer Water Uses Light Function Atlas**.
 
@@ -202,30 +139,14 @@ When **Translucent Uses Light Function Atlas** is enabled, any translucent mater
 | --- | --- |
 | Translucent Material with Lighting Mode set to “Surface TranslucencyVolume”. | Translucent Material with Lighting Mode set to “Surface ForwardShading”. |
 
-When **Single Layer Water Uses Light Function Atlas** is enabled, a water body using a single layer water material will receive light functions cast from a light source. The [absorption coefficients](https://dev.epicgames.com/documentation/unreal-engine/single-layer-water-shading-model-in-unreal-engine?application_version=5.8) and [scattering coefficients](https://dev.epicgames.com/documentation/unreal-engine/single-layer-water-shading-model-in-unreal-engine?application_version=5.8) of the single layer water material affect the look of the light function below the water’s surface. These properties affect how light travels through the medium, with blue light scattering by default causing colors in the red spectrum to become muted.
+When **Single Layer Water Uses Light Function Atlas** is enabled, a water body using a single layer water material will receive light functions cast from a light source. The [absorption coefficients](single-layer-water-shading-model-in-unreal-engine.md) and [scattering coefficients](single-layer-water-shading-model-in-unreal-engine.md) of the single layer water material affect the look of the light function below the water’s surface. These properties affect how light travels through the medium, with blue light scattering by default causing colors in the red spectrum to become muted.
 
 | ![Custom water body without single layer water support for light function atlas.](https://dev.epicgames.com/community/api/documentation/image/4d6ebb97-6170-482c-8a2b-6c893a09afa5) | ![Custom water body with single layer water support for light function atlas.](https://dev.epicgames.com/community/api/documentation/image/d7eab947-7810-4190-a4e7-7a1a00dc7b9c) |
 | --- | --- |
 | Single Layer Water Uses Light Function Atlas: Disabled | Single Layer Water Uses Light Function Atlas: Enabled |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you’re using the default single layer water material with a water body, you can adjust the roughness to make the light function more or less visible.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If you’re using the default single layer water material with a water body, you can adjust the roughness to make the light function more or less visible.
 
 ### Additional Light Function Atlas Notes
 

@@ -1,6 +1,6 @@
 # Set Physics Body Physics Blend Weight
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetPhysicsBodyPhysicsBlendWeight
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setphysicsbodyphysicsblendweight
 
 > Application Version: 5.8
 

@@ -4,12 +4,14 @@
 
 > Application Version: 5.8
 
+The Fade Track in Sequencer is used to fade the entire screen to a solid color. With it, you can fade to black, white, or any other color.
+
 There may be times when you want to fade in or out of your Level Sequence. You can accomplish this using the Fade Track. This page provides an overview of the Fade Track, as well as additional considerations when fading your cinematics.
 
 #### Prerequisites
 
 * You have an understanding of [Sequencer](https://dev.epicgames.com/documentation/404).
-* If you are fading between gameplay and cinematics, then you should have an understanding of [Blueprints](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8).
+* If you are fading between gameplay and cinematics, then you should have an understanding of [Blueprints](blueprints-visual-scripting-in-unreal-engine.md).
 
 ## Fade Track Overview
 
@@ -19,7 +21,7 @@ To create a Fade Track, click **Add track (+)** and select **Fade Track**.
 
 ![create fade track](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/65bf0e8d-2e87-49b4-bfe5-1895d717d344/create1.png)
 
-The Fade Track is a [Float Property Track](https://dev.epicgames.com/documentation/unreal-engine/cinematic-transform-and-property-tracks-in-unreal-engine?application_version=5.8#float) that you animate between values of **0** (no fade) and **1** (fully faded).
+The Fade Track is a [Float Property Track](cinematic-transform-and-property-tracks-in-unreal-engine.md#float) that you animate between values of **0** (no fade) and **1** (fully faded).
 
 Set keyframes on the track by selecting the Fade Track and pressing **Enter**, which keys the default value of **0**. Next, move the playhead to a new time and change the track value to **1**, which sets a new key with that value at the playhead time.
 
@@ -41,11 +43,13 @@ The following properties have special interaction with the **Fade Track**:
 | --- | --- |
 | **When Finished** | Determines what the property should do when the section finishes. You can select either:   * **Keep State**, which can be used to persist your fade after the sequence ends for the length of the fade section. * **Restore State**, which restores the fade back to its state before it was animated. * **Project Default**, which uses the settings defined in your `DefaultEngine.ini` project file. By default, it is set to **Restore State**. |
 | **Fade Color** | You can change the color of the fade effect to be any color you want. In some cases, you may want to fade to white instead of fading to black. The track section inherits the color specified here to indicate the color the Fade Track is fading to. |
-| **Fade Audio** | Enabling this causes the fade effect to also reduce the audio of all sounds playing, including sounds from the [Audio Track](https://dev.epicgames.com/documentation/unreal-engine/cinematic-audio-track-in-unreal-engine?application_version=5.8), during runtime. |
+| **Fade Audio** | Enabling this causes the fade effect to also reduce the audio of all sounds playing, including sounds from the [Audio Track](cinematic-audio-track-in-unreal-engine.md), during runtime. |
 
-Because Fade Color is set on the [section](https://dev.epicgames.com/documentation/unreal-engine/creating-animation-keyframes-in-unreal-engine?application_version=5.8#sections), you need to create two different fade sections if you want to have fades with different colors in a single sequence.
-
-![create different sections for each fade color](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/41fa5a44-3996-48e8-8031-9ef6b756d324/colornote.png)
+> [!NOTE]
+>
+> Because Fade Color is set on the [section](creating-animation-keyframes-in-unreal-engine.md#sections), you need to create two different fade sections if you want to have fades with different colors in a single sequence.
+>
+> ![create different sections for each fade color](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/41fa5a44-3996-48e8-8031-9ef6b756d324/colornote.png)
 
 ## Fading Between Gameplay and Cinematics
 

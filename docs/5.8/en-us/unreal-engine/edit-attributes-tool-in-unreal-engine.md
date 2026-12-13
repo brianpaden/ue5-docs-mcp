@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Tool for creating and editing mesh attributes, such as normals, UV channels, and weight maps.
+
 The **Edit Attributes** tool creates, edits, and inspects various attributes of your mesh. Attributes are information defined on a mesh surface, often at a mesh element level (for example, per-vertex or per-triangle). You can edit the following attributes:
 
 * Normals
@@ -21,8 +23,8 @@ You can use the Edit Attributes tool for optimization, organization, and adding 
 
 You can access the Edit Attributes tool from the following:
 
-* The **Attributes** category in **Modeling Mode**. To learn more about Modeling Mode and how to access it, see [Modeling Mode Overview](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8).
-* The **Editing Tools** tab in the **Skeleton Editor**. To learn more, see [Skeleton Editing](https://dev.epicgames.com/documentation/unreal-engine/skeleton-editing-in-unreal-engine?application_version=5.8).
+* The **Attributes** category in **Modeling Mode**. To learn more about Modeling Mode and how to access it, see [Modeling Mode Overview](modeling-mode-in-unreal-engine.md).
+* The **Editing Tools** tab in the **Skeleton Editor**. To learn more, see [Skeleton Editing](skeleton-editing-in-unreal-engine.md).
 
 ## Using Edit Attributes
 
@@ -37,7 +39,9 @@ For example:
 
 The Normals section consists of action buttons for removing normals and tangents.
 
-Adjusting a mesh with various operations over time can cause undesirable normals and tangents. For example, if you sculpt a box mesh into a round shape, the direction of the original faces changes. This change can cause improper lighting or parts of your mesh to not render. To correct this effect, you can reset the normals to compute the new direction of the faces.
+> [!NOTE]
+>
+> Adjusting a mesh with various operations over time can cause undesirable normals and tangents. For example, if you sculpt a box mesh into a round shape, the direction of the original faces changes. This change can cause improper lighting or parts of your mesh to not render. To correct this effect, you can reset the normals to compute the new direction of the faces.
 
 | **Buttons** | **Description** |
 | --- | --- |
@@ -46,7 +50,7 @@ Adjusting a mesh with various operations over time can cause undesirable normals
 
 ### UVs
 
-The **UVs** section contains options for creating and removing UV channels. You can use UV channels to create different UV maps for one mesh. To learn more about UVs and related terminology, see [UVs Category](https://dev.epicgames.com/documentation/unreal-engine/uvs-category-in-unreal-engine?application_version=5.8).
+The **UVs** section contains options for creating and removing UV channels. You can use UV channels to create different UV maps for one mesh. To learn more about UVs and related terminology, see [UVs Category](uvs-category-in-unreal-engine.md).
 
 To view and select UV channels, use the **UVLayer** dropdown. This dropdown is also known as UV channel. To create and adjust your UV channels, use the action buttons in the table below.
 
@@ -55,15 +59,17 @@ To view and select UV channels, use the **UVLayer** dropdown. This dropdown is a
 | **Clear All** | Removes all UV channels. UV values are set to (0,0) in a new UV0 channel. |
 | **Add New** | Adds a new UV channel. |
 | **Delete Selected** | Removes the selected UV channel. If you remove a channel in the center, the next channel takes its place. |
-| **Duplicate Selected** | Copies the selected UV channel. A new channel is created and added to the end of the list. You can confirm and visualize your channels in the [UV Editor](https://dev.epicgames.com/documentation/unreal-engine/uv-editor-in-unreal-engine?application_version=5.8). |
+| **Duplicate Selected** | Copies the selected UV channel. A new channel is created and added to the end of the list. You can confirm and visualize your channels in the [UV Editor](uv-editor-in-unreal-engine.md). |
 
 ### Lightmap UVs
 
-A lightmap (used in baked lighting for rendering) associates lighting information with the UV coordinates on meshes. Lightmap UVs have stricter requirements on UV islands than regular textures. When you generate lightmap UVs, the (source) UV islands are repacked to meet the lightmap requirements. To learn more about lightmap UVs, see [Understanding Lightmapping](https://dev.epicgames.com/documentation/unreal-engine/understanding-lightmapping-in-unreal-engine?application_version=5.8).
+A lightmap (used in baked lighting for rendering) associates lighting information with the UV coordinates on meshes. Lightmap UVs have stricter requirements on UV islands than regular textures. When you generate lightmap UVs, the (source) UV islands are repacked to meet the lightmap requirements. To learn more about lightmap UVs, see [Understanding Lightmapping](understanding-lightmapping-in-unreal-engine.md).
 
 The **Lightmap UVs** section consists of action buttons to enable or disable the generation of lightmap UVs for a static mesh. In addition, you can view which UV channel is set as the source and which stores the repacked UVs (destination).
 
-Only static meshes support lightmaps. The section doesn't show up as an option for dynamic meshes.
+> [!NOTE]
+>
+> Only static meshes support lightmaps. The section doesn't show up as an option for dynamic meshes.
 
 | **Buttons** | **Description** |
 | --- | --- |
@@ -73,7 +79,7 @@ Only static meshes support lightmaps. The section doesn't show up as an option f
 
 | **Lightmap UV Properties** | **Description** |
 | --- | --- |
-| **Generate Lightmap UVs** | Shows whether lightmap UVs are enabled in the **Build Settings** of the **Static Mesh Editor**. To change the value, use the action buttons above or the **Static Mesh Editor**.  If the **Static Mesh Editor** is open when you click **Enable** and complete the tool changes, you won't see the editor update. You must close and reopen the editor. |
+| **Generate Lightmap UVs** | Shows whether lightmap UVs are enabled in the **Build Settings** of the **Static Mesh Editor**. To change the value, use the action buttons above or the **Static Mesh Editor**.  [!NOTE]  If the **Static Mesh Editor** is open when you click **Enable** and complete the tool changes, you won't see the editor update. You must close and reopen the editor. |
 | **Source Channel** | Shows the source UV channel used to compute lightmap UVs. To change this value, use the **Static Mesh Editor**. |
 | **Dest (Destination) Channel** | Shows which channel lightmap UVs are stored in. By default, the value is set to the current number of channels plus one. You can use the UVs section to add channels to increase this value and the **Static Mesh Editor** to set a specific channel. |
 
@@ -85,8 +91,8 @@ Before making a new layer, you must set the name in the **New Attribute Name** f
 
 | **Attribute Layer** | **Description** |
 | --- | --- |
-| **Add Weight Map Layer** | Adds a new per-vertex weight map layer with the given name. The new layer is created in the **Vertex Attributes** field of the **Attributes Inspector** section.  You can use the layer in various tools, such as:   * [Smooth](https://dev.epicgames.com/documentation/unreal-engine/smooth-tool-in-unreal-engine?application_version=5.8) * [Displace](https://dev.epicgames.com/documentation/unreal-engine/displace-tool-in-unreal-engine?application_version=5.8) * [Offset](https://dev.epicgames.com/documentation/unreal-engine/offset-tool-in-unreal-engine?application_version=5.8) * [Paint Vertex Colors](https://dev.epicgames.com/documentation/404) * [Paint Maps](https://dev.epicgames.com/documentation/unreal-engine/paint-maps-tool-in-unreal-engine?application_version=5.8) |
-| **Add PolyGroup Layer** | Adds a new PolyGroup layer with the given name. The new layer is created in the **Triangle Attributes** field of the **Attributes Inspector** section.  You can use the layer in various tools, such as:   * [Paint PolyGroups](https://dev.epicgames.com/documentation/unreal-engine/modeling-tools-in-unreal-engine?application_version=5.8#attribs) * [Edit Materials](https://dev.epicgames.com/documentation/unreal-engine/modeling-tools-in-unreal-engine?application_version=5.8#attribs) * [UV Unwrap](https://dev.epicgames.com/documentation/unreal-engine/uvs-category-in-unreal-engine?application_version=5.8#unwrap) * [Edit Normals](https://dev.epicgames.com/documentation/unreal-engine/modeling-tools-in-unreal-engine?application_version=5.8#attribs)   For more information on PolyGroups, see [Understanding PolyGroups](https://dev.epicgames.com/documentation/unreal-engine/understanding-polygroups-in-unreal-engine?application_version=5.8). |
+| **Add Weight Map Layer** | Adds a new per-vertex weight map layer with the given name. The new layer is created in the **Vertex Attributes** field of the **Attributes Inspector** section.  [!NOTE]  You can use the layer in various tools, such as:   * [Smooth](smooth-tool-in-unreal-engine.md) * [Displace](https://dev.epicgames.com/documentation/unreal-engine/displace-tool-in-unreal-engine?application_version=5.8) * [Offset](offset-tool-in-unreal-engine.md) * [Paint Vertex Colors](https://dev.epicgames.com/documentation/404) * [Paint Maps](paint-maps-tool-in-unreal-engine.md) |
+| **Add PolyGroup Layer** | Adds a new PolyGroup layer with the given name. The new layer is created in the **Triangle Attributes** field of the **Attributes Inspector** section.  [!NOTE]  You can use the layer in various tools, such as:   * [Paint PolyGroups](modeling-tools-in-unreal-engine.md#attribs) * [Edit Materials](modeling-tools-in-unreal-engine.md#attribs) * [UV Unwrap](uvs-category-in-unreal-engine.md#unwrap) * [Edit Normals](modeling-tools-in-unreal-engine.md#attribs)   For more information on PolyGroups, see [Understanding PolyGroups](understanding-polygroups-in-unreal-engine.md). |
 
 ### Modify Attribute
 
@@ -96,7 +102,7 @@ To remove a layer, select the respective name in the **Attribute** dropdown, the
 
 ### Attributes Inspector
 
-The **Attributes Inspector** acts as a visualizer for attributes currently attached to the mesh. You can use the inspector to confirm that the attribute layers you created or deleted appear appropriately or as a debugger. For example, if you're using [Geometry Scripting](https://dev.epicgames.com/documentation/unreal-engine/introduction-to-geometry-scripting-in-unreal-engine?application_version=5.8) to store temporary data in a mesh but the data does not appear as expected, you can use the inspector to confirm the layer is created and its name. You can check the attributes of the following:
+The **Attributes Inspector** acts as a visualizer for attributes currently attached to the mesh. You can use the inspector to confirm that the attribute layers you created or deleted appear appropriately or as a debugger. For example, if you're using [Geometry Scripting](introduction-to-geometry-scripting-in-unreal-engine.md) to store temporary data in a mesh but the data does not appear as expected, you can use the inspector to confirm the layer is created and its name. You can check the attributes of the following:
 
 * Vertex
 * Instance
@@ -105,9 +111,11 @@ The **Attributes Inspector** acts as a visualizer for attributes currently attac
 * Edge
 * Group
 
-To exit the tool, click **Complete** in the [Tool Confirmation](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8) panel.
+To exit the tool, click **Complete** in the [Tool Confirmation](modeling-mode-in-unreal-engine.md) panel.
 
-Changes made in the Edit Attributes tool are automatically applied to the mesh. If you use **ESC** to exit the tool, any updates made during the tool are still applied. To remove changes, click **Edit > Undo History** in the menu bar or **Ctrl + Z**.
+> [!WARNING]
+>
+> Changes made in the Edit Attributes tool are automatically applied to the mesh. If you use **ESC** to exit the tool, any updates made during the tool are still applied. To remove changes, click **Edit > Undo History** in the menu bar or **Ctrl + Z**.
 
 ### Hotkeys
 

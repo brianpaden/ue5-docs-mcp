@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Unreal Turnkey simplifies platform setup by automating SDK installation and management.
+
 **Turnkey** is a system introduced in **Unreal Engine 5** that automates most of the steps required for setting up platform support, including finding source files for installing SDKs and flashing dev kits.
 
 Once your organization has set up a filesource repository for Turnkey, individual team members can use a one-click process to set up their system for any target platform. The guides listed on this page will show you how to host SDKs for Turnkey, and how to use Turnkey to download and install them on individual instances of Unreal Engine.
@@ -31,8 +33,14 @@ To use Turnkey, you need to host your SDKs in a filesource repository, then set 
 
 The pages listed below provide instructions on how to set up each of these components, as well as how to structure directories so that Turnkey's automation will recognize your SDK versions.
 
+- [Setting Up Turnkey For Your Organization](setting-up-turnkey-for-your-organization-in-unreal-engine.md) — Information about how to write Turnkey manifests and set up copy providers for your organization.
 
+- [Setting Up Google Drive for Unreal Turnkey](setting-up-google-drive-for-turnkey-for-unreal-engine.md) — How to set up the Google Drive API and host SDKs for use with Unreal Turnkey
 
 ## Usage
 
 Once you have set up Turnkey for your organization, users can interact with it either directly from within Unreal Engine, or using `RunUAT.bat` with a command-line interface. The pages listed below contain information about how to use each of these.
+
+- [Managing Platforms in Unreal Editor](using-the-platforms-dropdown-in-unreal-editor.md) — Using the new Platform dropdown in Unreal Editor to install SDKs and manage devices
+
+- [Using the Turnkey Commandline](using-the-turnkey-commandline-for-unreal-engine.md) — Reference information for how to run Turnkey from RunUAT.bat using a commandline interface

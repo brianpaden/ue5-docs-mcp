@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+3D projection that fixes the perspective projection's geometric distortion on sides of the view having a wide FOV.
+
 ## Configuration
 
 By default, Unreal Engine is using a perspective projection. However this projection model create distortions of the geometry when working with a wide field of view. It is very noticeable for instance here with sphere and a FOV = 120.

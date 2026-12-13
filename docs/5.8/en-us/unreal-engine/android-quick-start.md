@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Configure a project for Android platforms using Unreal Engine.
+
 This quick start guide walks you through the essentials for setting up Unreal Engine for Android game development, including the following topics:
 
 - Setting up your test device and computer for Android game development.
@@ -19,308 +21,28 @@ Once you’ve completed this guide, you’ll be prepared to take an Android proj
 
 The following is a list of development prerequisites:
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 2773,
-  "excerpt_assignment_id": 3327,
-  "blocks": [
-    {
-      "type": "callout",
-      "callout_type": "warning",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "content": "Since August 31, 2025, the Google Play Store requires both new apps and app updates to target Android 15 (API level 35). Apps built with versions of UE that target a lower API level won't submit successfully — neither for new submissions nor for updates to existing apps. To publish or update apps on Google Play, you must use UE 5.7 or newer, which provides target SDK 35 support.",
-          "settings": {
-            "is_hidden": false
-          }
-        },
-        {
-          "type": "paragraph",
-          "content": "Existing apps that are not being updated must already target API level 34 to remain available to new users on devices running newer versions of Android. Apps targeting API level 33 or lower will only be served to devices on the same or older OS version.<br><br>For more information, see the <a href=\"https://developer.android.com/google/play/requirements/target-sdk\">Android documentation on Google Play's target API level requirement</a>.",
-          "settings": {
-            "is_hidden": false
-          }
-        }
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "Current UE Version: 5.8",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "Android Studio Version: Koala 2024.1.2 Patch 1 September 17, 2024",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "Android SDK:",
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "enhanced_list",
-            "style": "unordered",
-            "items": [
-              [
-                {
-                  "type": "paragraph",
-                  "content": "Recommended target SDK: SDK 35",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ],
-              [
-                {
-                  "type": "paragraph",
-                  "content": "Minimum target SDK for compilation: SDK 34",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ],
-              [
-                {
-                  "type": "paragraph",
-                  "content": "Minimum install SDK level: SDK 26",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                },
-                {
-                  "type": "callout",
-                  "callout_type": "note",
-                  "blocks": [
-                    {
-                      "type": "paragraph",
-                      "content": "Different stores have their own target SDK minimum requirements, which may differ from that mentioned above.",
-                      "settings": {
-                        "is_hidden": false
-                      }
-                    }
-                  ],
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ]
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "NDK Version:  r27c",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "Build-tools: 35.0.1",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "Java runtime: OpenJDK 21.0.3 2024-04-16",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "AGDE v23.2.91+  required for <a data-document-id=\"3235552\" href=\"https://dev.epicgames.com/documentation/unreal-engine/debugging-unreal-engine-projects-for-android-in-visual-studio-with-the-agde-plugin?application_version=5.8\">AGDE debugging</a>. ",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "0NMN",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Since August 31, 2025, the Google Play Store requires both new apps and app updates to target Android 15 (API level 35). Apps built with versions of UE that target a lower API level won't submit successfully — neither for new submissions nor for updates to existing apps. To publish or update apps on Google Play, you must use UE 5.7 or newer, which provides target SDK 35 support.
+>
+> Existing apps that are not being updated must already target API level 34 to remain available to new users on devices running newer versions of Android. Apps targeting API level 33 or lower will only be served to devices on the same or older OS version.  
+>
+> For more information, see the [Android documentation on Google Play's target API level requirement](https://developer.android.com/google/play/requirements/target-sdk).
+
+- Current UE Version: 5.8
+- Android Studio Version: Koala 2024.1.2 Patch 1 September 17, 2024
+- Android SDK: Recommended target SDK: SDK 35 Minimum target SDK for compilation: SDK 34 Minimum install SDK level: SDK 26 > [!NOTE] > Different stores have their own target SDK minimum requirements, which may differ from that mentioned above.
+- NDK Version: r27c
+- Build-tools: 35.0.1
+- Java runtime: OpenJDK 21.0.3 2024-04-16
+- AGDE v23.2.91+ required for [AGDE debugging](debugging-unreal-engine-projects-for-android-in-visual-studio-with-the-agde-plugin.md).
 
 Unreal Engine 5.8 supports Android devices meeting the following specifications:
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 2774,
-  "excerpt_assignment_id": 3328,
-  "blocks": [
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "Android 8 or higher",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "64-bit Arm-based CPU",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "UE 5.6 supports both 4KB and 16KB page sizes",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "Compatible GPUs",
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "enhanced_list",
-            "style": "unordered",
-            "items": [
-              [
-                {
-                  "type": "paragraph",
-                  "content": "Mali-T8xx, G5x, G6x, G7x, G6xx, G7xx, and G9xx series",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ],
-              [
-                {
-                  "type": "paragraph",
-                  "content": "Adreno 5xx, 6xx, 7xx, and 8xx series",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ],
-              [
-                {
-                  "type": "paragraph",
-                  "content": "PowerVR Rogue (GM9446 and newer), and IMG B-series and newer (BXM, BXT, CXT, DXT)",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ],
-              [
-                {
-                  "type": "paragraph",
-                  "content": "Samsung Xclipse 5xx and 9xx series",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ]
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "Compatible Graphics APIs",
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "enhanced_list",
-            "style": "unordered",
-            "items": [
-              [
-                {
-                  "type": "paragraph",
-                  "content": "OpenGL ES 3.2",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ],
-              [
-                {
-                  "type": "paragraph",
-                  "content": "Vulkan 1.1 on Android 10 or later devices with compatible drivers",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ]
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "onrX",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+- Android 8 or higher
+- 64-bit Arm-based CPU
+- UE 5.6 supports both 4KB and 16KB page sizes
+- Compatible GPUs Mali-T8xx, G5x, G6x, G7x, G6xx, G7xx, and G9xx series Adreno 5xx, 6xx, 7xx, and 8xx series PowerVR Rogue (GM9446 and newer), and IMG B-series and newer (BXM, BXT, CXT, DXT) Samsung Xclipse 5xx and 9xx series
+- Compatible Graphics APIs OpenGL ES 3.2 Vulkan 1.1 on Android 10 or later devices with compatible drivers
 
 ## Set Up Your Android Device
 
@@ -332,24 +54,8 @@ To set up your Android device for development, follow these steps:
 4. Plug your device into your computer, then allow your computer to access your device's data.
 5. Permit your computer to install any needed drivers for your device.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For a deeper dive into setting up your Android device, see <a data-document-id=\"3235455\" href=\"https://dev.epicgames.com/documentation/unreal-engine/setting-up-your-android-device-for-developing-applications-in-unreal-engine?application_version=5.8\">Setting up Your Android Device for Development</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> For a deeper dive into setting up your Android device, see [Setting up Your Android Device for Development](setting-up-your-android-device-for-developing-applications-in-unreal-engine.md).
 
 ## Create a Project
 
@@ -365,24 +71,8 @@ To set up a mobile project, follow these steps:
 
 Your project will open in Unreal Editor.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For a deeper dive into the project specifications shown in the images above, see <a data-document-id=\"4787862\" href=\"https://dev.epicgames.com/documentation/unreal-engine/setting-up-an-unreal-engine-project-for-mobile-platforms?application_version=5.8\">Creating a Mobile Project</a>. ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For a deeper dive into the project specifications shown in the images above, see [Creating a Mobile Project](setting-up-an-unreal-engine-project-for-mobile-platforms.md).
 
 ## Set Up Android SDK, NDK, and JDK Using Turnkey
 
@@ -411,7 +101,7 @@ To configure your Unreal Engine Project Settings for Android, follow these steps
 3. Under **APK Packaging**, find the **Android Package Name** and fill it with an appropriate company and project name. The example below uses **com.EpicGames.AndroidQuickStart**. ![Image](https://dev.epicgames.com/community/api/documentation/image/7f580ce7-2854-4a2f-a4a9-db15c3e87ece)
 4. Under **APK Packaging**, find the **Minimum SDK Version** and **Target SDK Version** fields. Enter the target Android API device version for your project. The example below uses SDK Version 26 and SDK Version 35. ![Image](https://dev.epicgames.com/community/api/documentation/image/0b3271b7-5df5-47da-9175-f0b20e19fc5c)
 5. Under **APK Packaging**, you’ll see a warning that reads **Project is not configured for the Android platform**. Click **Configure Now** to configure your project to write the required platform files.
-6. If the **Accept SDK License** button is enabled, click it to accept Android's SDK license agreement. ![Image](https://dev.epicgames.com/community/api/documentation/image/ffc011ae-edbf-49b4-b1f0-d07ddfd83fcd)
+6. If the **Accept SDK License** button is enabled, click it to accept Android's SDK license agreement. > [!NOTE] > If you have previously accepted this agreement, you won’t need to complete this step. ![Image](https://dev.epicgames.com/community/api/documentation/image/ffc011ae-edbf-49b4-b1f0-d07ddfd83fcd)
 7. Under Google Play Services, you’ll see a warning that reads **Project is not configured for the Google Play services**. Click the **Configure Now** button to configure your project to write the required files. ![Image](https://dev.epicgames.com/community/api/documentation/image/cb9ea3c7-9a5f-4cb9-8e36-8c163d555352)
 
 Your project can now create Android builds and launch on an Android device.
@@ -422,7 +112,7 @@ Your project can now create Android builds and launch on an Android device.
 
 To get started with Quick Launch, follow these steps:
 
-1. Connect your Android device to your machine with a USB cable, or pair over Wi-Fi.
+1. Connect your Android device to your machine with a USB cable, or pair over Wi-Fi. > [!TIP] > USB connection is recommended for the first deployment.
 2. Confirm **Developer Mode** and **USB** **Debugging** are enabled, and accept the **Allow USB debugging?** prompt that appears on the device.
 3. In the Editor, in the main toolbar, open the **Platforms** dropdown. Your device should appear in the **Quick Launch Current Level** section.
 4. Click the device's name. ![Image](https://dev.epicgames.com/community/api/documentation/image/6ea6f94b-f3a4-42af-a4fb-214ceba8a278)
@@ -453,12 +143,12 @@ You’re now prepared to package and distribute your Unreal Engine projects to g
 
 Depending on your project's needs and the devices that you’re targeting, further configuration is required in order to optimize your builds. The following links provide more information for building your projects:
 
-- [Related Document](en-us/unreal-engine/android-development-basics-for-unreal-engine.md)
+- [Android Development Reference](android-development-basics-for-unreal-engine.md) — How to install different Android SDKs, set environment variables, and work with texture formats.
 
-- Related Document
+- [Android Development Requirements](android-development-requirements-for-unreal-engine.md) — Android development requirements including compatible hardware, software, and SDK information.
 
-- [Related Document](en-us/unreal-engine/debugging-unreal-engine-projects-for-android-using-android-studio.md)
+- [Debugging Android Projects](debugging-unreal-engine-projects-for-android-using-android-studio.md) — How to debug your Android project in Android Studio
 
-- [Related Document](en-us/unreal-engine/mobile-rendering-features-in-unreal-engine.md)
+- [Mobile Rendering Features](mobile-rendering-features-in-unreal-engine.md) — Learn about Unreal Engine's mobile rendering path.
 
-- [Related Document](en-us/unreal-engine/packaging-and-publishing-android-projects-in-unreal-engine.md)
+- [Packaging and Publishing for Android](packaging-and-publishing-android-projects-in-unreal-engine.md) — Guides for distribution on Android platforms

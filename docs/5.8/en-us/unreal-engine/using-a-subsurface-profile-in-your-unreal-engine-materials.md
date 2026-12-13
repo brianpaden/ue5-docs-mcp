@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Setting up Materials to use Subsurface Profiles as they offer a better way to render skin and wax like surfaces.
+
 The ability to render realistic looking human skin is a must for any modern Video Game engine. To fulfill this need, Unreal Engine now offers a shading method specifically for skin or wax like surfaces called **Subsurface Profile**.
 While the Subsurface Profile shading model has similar properties to the **Subsurface** shading model, its key difference is in how it renders.
 SubsurfaceProfile uses a rendering approach that is based in Screen Space because this helps to better display the subtle subsurface effects seen in human skin where backscattering is a secondary effect only seen in few cases like ears for example.
@@ -65,11 +67,13 @@ Connect each of the nodes to their corresponding input on the Main Material Node
    To do this, first find the **Subsurface Profile** input in the **Material** section of the **Details** panel. Use the drop-down menu to select the **SSP\_00** asset you created earlier, or drag it from the Content Browser directly onto the input.
 
    ![Select Subsurface Profile](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/63f94da5-ce90-4074-b320-4e382d0e2c1c/apply-subsurface-profile.png)
-
-
-   If you do not provide a Subsurface profile, a default one will be used. The default one that is used is a close approximation to Caucasian skin.
+   > [!NOTE]
+   >
+   > If you do not provide a Subsurface profile, a default one will be used. The default one that is used is a close approximation to Caucasian skin.
 2. With the Subsurface Profile applied and the Material expressions linked to the main Material node, it is now time to compile the shader and get ready to make a Material Instance out of this Material.
    When completed with the Material, it should look something like this.
+
+   ![Finished Material Graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e43c187d-272d-4860-b5de-6899ee40e93d/ssp-material-graph.png)
 
 ## Using a Subsurface Profile in a Material Instance
 
@@ -79,11 +83,14 @@ Connect each of the nodes to their corresponding input on the Main Material Node
 
    ![Create Material Instance](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3955a573-051c-4672-bde9-47f47abe0afd/create-material-instance.png)
 2. Now that the Material Instance has been created, open it up by using the **Left Mouse Button** to **Double-Click** on it in the **Content Browser**. Once open, you should see something that looks like this.
+
+   ![Subsurface Profile Material Instance](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f3cf9224-bc31-41e7-a83e-15b4e25bd23b/ssp-material-instance-editor.png)
 3. To change the Subsurface Profile in a Material Instance, you can enable the **Subsurface Profile** override by checking the box, and then use the drop-down menu to select a different Subsurface Profile asset. Once you click on the input you should see the Subsurface Profiles that are available to choose from.
 
-
-
-   If you have already supplied a Subsurface Profile in the Parent Material, then you do not need to override it in the Material Instance. This is only if you wish you use a different Subsurface Profile than what is already being used.
+   ![Override Subsurface Profile in Instance](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/834961d9-8a37-4516-bfee-090913ba8a19/override-ssp-material-instance-editor.png)
+   > [!NOTE]
+   >
+   > If you have already supplied a Subsurface Profile in the Parent Material, then you do not need to override it in the Material Instance. This is only if you wish you use a different Subsurface Profile than what is already being used.
 
 ## Applying a Subsurface Profile Material
 
@@ -136,6 +143,8 @@ Connect each of the nodes to their corresponding input on the Main Material Node
    * **Mean Free Path Color:** Controls how far light penetrates into the surface for the red, green, and blue channels, and determines the color of the region where light is scattered beneath the surface. Lighter values allow more transmission, black effectively turns off the subsurface scattering.
    * **Mean Free Path Distance:** A distance in world/Unreal units (cm), which scales how far light will penetrate into the surface. Decreasing makes the subsurface region tighter/sharper, increasing this value makes the subsurface region larger and blurrier.
 2. Keep in mind that you can adjust the parameters of the Subsurface Profile in real time as demonstrated below.
+
+[Video: 1\_ufi3du52](https://dev.epicgames.com/community/api/cms/videos/1_ufi3du52/embed.html)
 
 ## Tips & Tricks
 

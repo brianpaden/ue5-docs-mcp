@@ -1,6 +1,6 @@
 # Send Event
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SendEvent
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/sendevent
 
 > Application Version: 5.8
 

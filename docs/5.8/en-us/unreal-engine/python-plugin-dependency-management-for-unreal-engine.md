@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Manage Python dependencies with pip install.
+
 Many plugins using the Unreal Engine (UE) **Python Script Plugin** depend on Python code packages, such as those available through the **Python Package Index** ([PyPI](https://pypi.org/)). [Python Environment and Paths in the Unreal Editor](https://dev.epicgames.com/documentation/404) discusses methods to make Python scripts and libraries available to the Unreal Editor Python environment. In addition to those methods, Unreal Editor supports two other methods for packaging plugins and their Python dependencies so that they are accessible to the embedded Unreal Editor Python environment.
 
 ## Special Subdirectories of /Content/Python
@@ -21,7 +23,9 @@ If the library also contains compiled binaries (For example, C/C++ libraries wit
 
 Unreal Editor supports using **pip** to download and install all Python dependencies of enabled plugins upon launch, or through a special Unreal Build Tool (UBT) mode. To use this feature, you must add the `PythonRequirements` to each `.uplugin` descriptor file that requires installed dependencies.
 
-You can only install binary packages (wheels) with pip.
+> [!NOTE]
+>
+> You can only install binary packages (wheels) with pip.
 
 ### Pip Installer Settings
 
@@ -32,9 +36,9 @@ Project-specific settings for the pip installer are found in your **Project Sett
 | **Parameter** | **Description** |
 | --- | --- |
 | **Run Pip Install on Startup** | Enables the pip installer to run on editor startup. |
-| **Advanced - Pip Strict Hash Checking** | Ensures that only the valid packages are installed all Epic enabled plugins use pip strict hash checking. This is particularly important if you provide an untrusted Override Index Url (supply chain attacks). Strict hash checking requires all packages be version pinned and have hashes listed. If you are creating your own plugins with python dependencies, you may wish to disable this option for simplicity during development.  When this option is disabled, plugins that have python dependencies may not run correctly unless all packages are already installed. |
+| **Advanced - Pip Strict Hash Checking** | Ensures that only the valid packages are installed all Epic enabled plugins use pip strict hash checking. This is particularly important if you provide an untrusted Override Index Url (supply chain attacks). Strict hash checking requires all packages be version pinned and have hashes listed. If you are creating your own plugins with python dependencies, you may wish to disable this option for simplicity during development.  [!NOTE]  When this option is disabled, plugins that have python dependencies may not run correctly unless all packages are already installed. |
 | **Advanced - Offline Only** | Offline-only mode will run the pip install tool to check that all dependencies are available, but will simply fail with a log message if dependencies are not already installed. |
-| **Advanced - Override Index URL** | Force use of only the specified index URL. This is particularly useful for restrictive firewall scenarios where all necessary packages and versions may be cached in a local devpi or similar package index cache server.  This setting also overrides any ExtraIndexUrls specified in plugin descriptors (see Pip Install Plugin Descriptor Configuration below), so all packages from all indexes must be cached. |
+| **Advanced - Override Index URL** | Force use of only the specified index URL. This is particularly useful for restrictive firewall scenarios where all necessary packages and versions may be cached in a local devpi or similar package index cache server.  [!NOTE]  This setting also overrides any ExtraIndexUrls specified in plugin descriptors (see Pip Install Plugin Descriptor Configuration below), so all packages from all indexes must be cached. |
 
 ### Disable Pip Install on Startup
 
@@ -74,11 +78,15 @@ The `PythonRequirements` in the plugin descriptor file contains a JSON array of 
 
 Each object may optionally also contain an `ExtraIndexUrls` array with a list of additional urls for other package indexes (PyPI is always included).
 
-While UE supports most common pip requirements' line specifiers, it ignores command flags (for example, `--force index-url`).
+> [!NOTE]
+>
+> While UE supports most common pip requirements' line specifiers, it ignores command flags (for example, `--force index-url`).
 
 Below is an annotated excerpt from the engine `PythonFoundationPackages.uplugin` file showing the use of the `PythonRequirements` field to install `numpy 1.24.4` , `scipy 1.11.0` , and `torch 2.1.0` . The `torch` requirement is set for each platform so that the Windows/Linux platforms install CUDA-enabled package versions.
 
-If strict hash checking is enabled then each requirement line must contain hashes for all supported wheels.
+> [!NOTE]
+>
+> If strict hash checking is enabled then each requirement line must contain hashes for all supported wheels.
 
 PythonFoundationPackages.uplugin
 

@@ -1,6 +1,6 @@
 # Get Box Center
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetBoxCenter
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getboxcenter
 
 > Application Version: 5.8
 

@@ -4,14 +4,16 @@
 
 > Application Version: 5.8
 
-The **Game Animation Sample Project** is a project you can use to observe and learn about a modern, high-fidelity animation system in Unreal Engine. The system uses a suite of motion captured animations driven by animation features such as [Motion Matching](https://dev.epicgames.com/documentation/unreal-engine/motion-matching-in-unreal-engine?application_version=5.8) to deliver a high quality and responsive animation system for a human character’s traversal system. The system features coverage for common animation needs such as locomotion, scaling ledges, and vaulting. The project is broken up into several obstacle courses that you can navigate as several included characters.
+The Game Animation Sample project is an example project that you can use to observe and learn about high quality and responsive animation systems in Unreal Engine.
+
+The **Game Animation Sample Project** is a project you can use to observe and learn about a modern, high-fidelity animation system in Unreal Engine. The system uses a suite of motion captured animations driven by animation features such as [Motion Matching](motion-matching-in-unreal-engine.md) to deliver a high quality and responsive animation system for a human character’s traversal system. The system features coverage for common animation needs such as locomotion, scaling ledges, and vaulting. The project is broken up into several obstacle courses that you can navigate as several included characters.
 
 The animation sample project is also built to be extensible, allowing you to import your own character to see how the animation system works with different characters, and even migrate the animation assets and systems into your own project to be used and built off of.
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ae800846-43a5-4202-b12f-c1e77ccbb6a0/image_0.gif)
-
-
-The Game Animation Sample Project is designed to be built upon as Engine and feature development continues, so it is recommended that you continue to follow updates with upcoming releases.
+> [!TIP]
+>
+> The Game Animation Sample Project is designed to be built upon as Engine and feature development continues, so it is recommended that you continue to follow updates with upcoming releases.
 
 ### Installing the Project
 
@@ -70,18 +72,20 @@ After opening the Game Animation Widget, you can access the following properties
 | **Timescale** | Here you can set the timescale of the project, the default option of `1` will run the project at the intended speed. Selecting smaller options will slow the project down to make observing animation easier, while selecting larger values will increase the speed of the project so you can observe how the animation system performs during faster gameplay. |
 | **Sound** | Here you can set the volume for the project's sounds using the property field on the right, or mute the audio entirely using the **Mute** button. |
 | **Still Cam** | Here you can enable a simple debug camera mode during PIE. You can toggle the following buttons for different effects:   * **Enabled**: When enabled the camera’s position will be locked in place. You can use this mode in conjunction with the other two properties for debugging purposes. Disabling this property will revert the camera back to the default perspective. * **Follow**: Allows the Still Camera to follow the player character (but not rotate with the controller) when Still Cam is also **Enabled**. * **Rotate**: Allows the Still Camera to rotate to track the players position when Still Cam is also **Enabled**. |
-| **Draw** | Here you can toggle debug drawings in the viewport of the following player character components:   * **Collision**: The player characters' collision boundaries. * **Bones**: The player character’s [Skeleton Asset](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8). * **Movement**: The player character’s Movement Model. * **Trajectory**: The player character’s Motion Trajectory Component, which is queried by the Motion Matching system. * **Motion Matching** (**MM**) **Query**: The moments in the player character’s Trajectory Componen that are being queried by the Motion Matching system. |
+| **Draw** | Here you can toggle debug drawings in the viewport of the following player character components:   * **Collision**: The player characters' collision boundaries. * **Bones**: The player character’s [Skeleton Asset](skeletons-in-unreal-engine.md). * **Movement**: The player character’s Movement Model. * **Trajectory**: The player character’s Motion Trajectory Component, which is queried by the Motion Matching system. * **Motion Matching** (**MM**) **Query**: The moments in the player character’s Trajectory Componen that are being queried by the Motion Matching system. |
 | **Anim Nodes** | In the following set of properties you can toggle different additive components to the base motion matching system, to observe how each of these additional features enhance the quality and coverage of the animation system. Each feature contains a button to enable or disable the feature, and a debug render to better observe how the feature is altering the final pose used at runtime. |
 | Root Offset | Here you can toggle the experimental **Offset Root Bone** node in the **ABP\_SandboxCharacter** Animation Blueprint. This node is intended to fix mesh deviations from the capsule during animation playback. When the node is enabled, the system will blend the mesh's position back toward the capsules center when the character stops moving. You can toggle this property to test its effects, and enable the Debug drawing to observe the meshes deviations from the capsule during gameplay. |
-| **Orientation Warping** | Orientation Warping is an Animation Feature that warps character movement to meet specific goals and alignments. Orientation warping can assist in achieving your project’s desired animation coverage to fill in gaps where no animation data is present. You can use this property to toggle whether or not the Orientation Warping node is active in order to compare its effects. You can also enable the Debug option for a visual render of the Orientation Warpings influence on the character during runtime.  For more information about Orientation Warping, see the [Orientation Warping](https://dev.epicgames.com/documentation/unreal-engine/pose-warping-in-unreal-engine?application_version=5.8#orientationwarping) documentation. |
+| **Orientation Warping** | Orientation Warping is an Animation Feature that warps character movement to meet specific goals and alignments. Orientation warping can assist in achieving your project’s desired animation coverage to fill in gaps where no animation data is present. You can use this property to toggle whether or not the Orientation Warping node is active in order to compare its effects. You can also enable the Debug option for a visual render of the Orientation Warpings influence on the character during runtime.  For more information about Orientation Warping, see the [Orientation Warping](pose-warping-in-unreal-engine.md#orientationwarping) documentation. |
 | **Leg IK** | Inverse Kinematics (IK) are ways of creating chains of bones that can react more naturally to the character’s environment. The Leg IK system creates more natural poses where the character is standing on uneven surfaces. You can use this property to toggle whether or not the Leg IK node in the ABP\_SandboxCharacter Animation Blueprint is active at runtime. You can also use the Debug option to see the effects of the Leg IK node when the property is Enabled. |
 | **Motion Matching Database LOD** | Here you can set the **Level of Detail** (**LOD**) of the Pose Search Database assets that the Motion Matching system will make animation selections from. Using the **Motion Matching Database LOD** property, you can observe how the animation data is scaled when using Pose Search Databases with more dense or sparse animation data. |
-| **Character Override** | Here you can override the player character’s Blueprint to observe how different characters perform with the same Animation data set and logic.  Selecting a different character will override the project’s Game Mode Pawn Class. |
+| **Character Override** | Here you can override the player character’s Blueprint to observe how different characters perform with the same Animation data set and logic.  [!NOTE]  Selecting a different character will override the project’s Game Mode Pawn Class. |
 | **Controller** | Here you can observe a debug render of the inputs you are feeding the game at runtime. As you feed an input to the game, the controller is updated with a highlighted buttons representing the input. |
 
-After opening the Read Me, View Controls, or the Game Animation Widget for the first time, you can reopen these windows by navigating in the **Menu Bar** to **Tools** > **Editor Utility Widgets** and selecting the window you would like to open.
-
-![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/32b0950c-3282-4563-b318-3370dc94ef15/image_8.png)
+> [!NOTE]
+>
+> After opening the Read Me, View Controls, or the Game Animation Widget for the first time, you can reopen these windows by navigating in the **Menu Bar** to **Tools** > **Editor Utility Widgets** and selecting the window you would like to open.
+>
+> ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/32b0950c-3282-4563-b318-3370dc94ef15/image_8.png)
 
 ### Playing the Project
 
@@ -91,7 +95,9 @@ The project contains a level (`DefaultLevel`) that contains a series of obstacle
 
 The project contains several prototype style walls, ledges, and platforms that you can navigate with keyboard and mouse, or gamepad inputs.
 
-Try interacting with the different sizes of each obstacle in order to see the dynamic animation playback that scales to fit any of the interactions.
+> [!TIP]
+>
+> Try interacting with the different sizes of each obstacle in order to see the dynamic animation playback that scales to fit any of the interactions.
 
 There are a few buttons within the level, located on the ground. These buttons have different effects, and can be activated by stepping on them with the character.
 
@@ -117,8 +123,8 @@ You can use the Animation Sample Project as a jumping off point to build a simil
 
 #### Prerequisites
 
-* You have a Skeletal Mesh Character imported into the Game Animation Sample Project. For more information about importing Skeletal Mesh Characters, see the [FBX Content Pipeline](https://dev.epicgames.com/documentation/unreal-engine/fbx-content-pipeline?application_version=5.8) documentation.
-* You have created and set up an **IK Rig** asset for your imported Character. For more information about creating an IK Rig asset see the [IK Rig](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-ik-rig?application_version=5.8) documentation.
+* You have a Skeletal Mesh Character imported into the Game Animation Sample Project. For more information about importing Skeletal Mesh Characters, see the [FBX Content Pipeline](fbx-content-pipeline.md) documentation.
+* You have created and set up an **IK Rig** asset for your imported Character. For more information about creating an IK Rig asset see the [IK Rig](unreal-engine-ik-rig.md) documentation.
 
 ### Implement Your Character
 
@@ -147,9 +153,9 @@ Then with the mesh component still selected use (**+**) **Add** to create a new 
 Select the new child mesh component, and set the **Skeletal Mesh Asset** property in the **Details** panel, to your character’s Skeletal Mesh.
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5ac8a45e-dd76-4c27-b3a8-9b5eb7f87713/image_18.png)
-
-
-You may need to adjust the character’s placement in the viewport using the transform tools.
+> [!NOTE]
+>
+> You may need to adjust the character’s placement in the viewport using the transform tools.
 
 Select the new child mesh component, and set the Animation Blueprint to the ABP\_SandboxCharacter using the drop-down menu.
 
@@ -187,9 +193,11 @@ The Animation Sample project contains a robust suite of locomotion and climbing 
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9cb32e35-8a52-4f7c-8fc3-0ae2d23c1512/image_24.png)
 
-For more information about migrating assets between Unreal Engine projects, see the [Migrating Assets](https://dev.epicgames.com/documentation/unreal-engine/migrating-assets-in-unreal-engine?application_version=5.8) documentation.
+For more information about migrating assets between Unreal Engine projects, see the [Migrating Assets](migrating-assets-in-unreal-engine.md) documentation.
 
-You can also use the **Export** option to save the Animation Sequence assets to your computer, outside of an Unreal Engine project.
+> [!NOTE]
+>
+> You can also use the **Export** option to save the Animation Sequence assets to your computer, outside of an Unreal Engine project.
 
 ## Animation Blueprint
 
@@ -197,7 +205,7 @@ The primary Animation Blueprint that is used to drive the animation system for t
 
 ### AnimGraph
 
-The AnimGraph is the primary graph that controls the pose of the player character at runtime. This graph contains the Motion Matching node, as well as the supplementary animation nodes that are used to drive the characters animation. For more information about using the AnimGraph see the [AnimGraph](https://dev.epicgames.com/documentation/unreal-engine/graphing-in-animation-blueprints-in-unreal-engine?application_version=5.8) documentation, and for more information about debug and observation tools see the [Animation Debugging](https://dev.epicgames.com/documentation/unreal-engine/animation-debugging-and-optimization-in-unreal-engine?application_version=5.8) documentation.
+The AnimGraph is the primary graph that controls the pose of the player character at runtime. This graph contains the Motion Matching node, as well as the supplementary animation nodes that are used to drive the characters animation. For more information about using the AnimGraph see the [AnimGraph](graphing-in-animation-blueprints-in-unreal-engine.md) documentation, and for more information about debug and observation tools see the [Animation Debugging](animation-debugging-and-optimization-in-unreal-engine.md) documentation.
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/aded3f72-f049-42d1-a846-dde1889acb2d/image_25.png)
 
@@ -213,13 +221,17 @@ The Motion Matching node uses an AnimNode Function to perform the requisite logi
 
 In the update function you can observe how first a Evaluate Chooser node is used to select the active Pose Search Database asset the Motion Matching node will use to select an animation pose from. This is to limit the data the Node must search in order to control the results the node can select, as well as improve the performance of the system.
 
-You can access the Chooser Table asset by selecting the Evaluate chooser node, and double clicking the assigned asset in the Chooser Table property or by navigating to in the Content Browser to the following location `Content/Characters/UEFN_Mannequin/Animations/MotionMatchingData/CHT_PoseSearchDatabases`
+> [!NOTE]
+>
+> You can access the Chooser Table asset by selecting the Evaluate chooser node, and double clicking the assigned asset in the Chooser Table property or by navigating to in the Content Browser to the following location `Content/Characters/UEFN_Mannequin/Animations/MotionMatchingData/CHT_PoseSearchDatabases`
 
 After making the selection the Node also runs the Update\_MotionMatchingPostSelection function to set the selected Pose Search Database asset as the active Database in the CurrentDatabase.
 
-You can access the Pose Search Databases in the Content Browser by navigating to the following location:
-
-`Content/Characters/UEFN_Mannequin/Animations/MotionMatchingData/Databases`
+> [!NOTE]
+>
+> You can access the Pose Search Databases in the Content Browser by navigating to the following location:
+>
+> `Content/Characters/UEFN_Mannequin/Animations/MotionMatchingData/Databases`
 
 The node also uses a float variable input to set the blend time that will be used to transition between the previous pose and the selected animation pose.
 
@@ -232,6 +244,8 @@ The Pose history node is the second Motion Matching related AnimGraph node that 
 This node contains settings on how often poses are collected, how many previous poses can be stored, and a list of bones we want to sample from.
 
 For more information about the Motion Matching and Pose History nodes, see the following documentation:
+
+- [Motion Matching](motion-matching-in-unreal-engine.md) — Use Motion Matching to create responsive animation systems, that select animation poses from a database, to match a dynamicsystem query at runtime.
 
 #### AnimGraph Comments
 
@@ -295,4 +309,4 @@ The Character Blueprint contains the logic that controls the character’s movem
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a36c7b74-3829-4b54-814f-af0cc8be35ef/image_31.png)
 
-For more information about how to set up inputs using Unreal Engine’s **Enhanced Input** system, see the [Enhanced Input](https://dev.epicgames.com/documentation/unreal-engine/enhanced-input-in-unreal-engine?application_version=5.8) documentation.
+For more information about how to set up inputs using Unreal Engine’s **Enhanced Input** system, see the [Enhanced Input](enhanced-input-in-unreal-engine.md) documentation.

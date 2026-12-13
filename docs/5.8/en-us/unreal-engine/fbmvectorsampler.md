@@ -1,8 +1,10 @@
 # fBm Vector Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/fBmVectorSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/fbmvectorsampler
 
 > Application Version: 5.8
+
+fBm Vector Sampler (v1) Output a fBm vector sampler
 
 ### Description
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to stream levels with a custom streaming Actor created in C++
+
 We want to start streaming in the patio level here, so that by the time the player rounds the corner and begins approaching the patio, the streaming level
 will be loaded and visible.
 

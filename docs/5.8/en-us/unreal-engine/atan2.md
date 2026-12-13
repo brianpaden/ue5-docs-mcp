@@ -1,6 +1,6 @@
 # Atan2
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Atan2
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/atan2
 
 > Application Version: 5.8
 

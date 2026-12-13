@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-[World Partition](https://dev.epicgames.com/documentation/unreal-engine/world-partition-in-unreal-engine?application_version=5.8) introduces a builder commandlet framework through the **UWorldPartitionBuilderCommandlet** function and the **UWorldPartitionBuilder** base class. A **builder** is a class that performs one batch process on a World Partition level, such as generating H[ierarchical Levels of Detail (HLODs)](https://dev.epicgames.com/documentation/unreal-engine/world-partition-hierarchical-level-of-detail-in-unreal-engine?application_version=5.8), rebuilding navigation data, baking the editor minimap, or resaving a large number of actors. The commandlet loads the level, runs the selected builder, and saves or submits the result.
+A reference guide to World Partition Builder commandlets
+
+[World Partition](world-partition-in-unreal-engine.md) introduces a builder commandlet framework through the **UWorldPartitionBuilderCommandlet** function and the **UWorldPartitionBuilder** base class. A **builder** is a class that performs one batch process on a World Partition level, such as generating H[ierarchical Levels of Detail (HLODs)](world-partition-hierarchical-level-of-detail-in-unreal-engine.md), rebuilding navigation data, baking the editor minimap, or resaving a large number of actors. The commandlet loads the level, runs the selected builder, and saves or submits the result.
 
 You can use these commandlets to automate batch processes and to generate or modify data in World Partition levels at scale, typically from a build farm or script. Depending on the builder, the commandlet loads the world one region at a time, so you do not have to load large worlds all at once.
 
@@ -12,20 +14,8 @@ You can use these commandlets to automate batch processes and to generate or mod
 
 Unreal Engine ships with 15 builders and all the builders run using the same commandlet with the following format:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "UnrealEditor.exe &lt;Project&gt; &lt;Target&gt; -run=WorldPartitionBuilderCommandlet -Builder=&lt;BuilderClassName&gt; [-AllowCommandletRendering] [-SCCProvider=&lt;Provider&gt;] [-AutoSubmit] [builder arguments]",
-  "lines_of_code": 1,
-  "id": 234675,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzQ2NzUsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMDozMCswMDowMCJ9--145d4bb8c61ea719333afefb244399a932b7709157a7bc5b387184179cdbe41d",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+UnrealEditor.exe <Project> <Target> -run=WorldPartitionBuilderCommandlet -Builder=<BuilderClassName> [-AllowCommandletRendering] [-SCCProvider=<Provider>] [-AutoSubmit] [builder arguments]
 ```
 
 **Project** is the path to your `.uproject` file, or the project name when the project is next to the engine.
@@ -69,20 +59,8 @@ To run a builder from the command line, follow these steps:
 
 For example, the following command generates the HLODs of the OpenWorldTest level:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "UnrealEditor.exe &quot;C:\\Users\\user.name\\Documents\\Unreal Projects\\MyProject\\MyProject.uproject&quot; &quot;/Game/ThirdPersonBP/Maps/OpenWorldTest&quot; -run=WorldPartitionBuilderCommandlet -AllowCommandletRendering -Builder=WorldPartitionHLODsBuilder",
-  "lines_of_code": 1,
-  "id": 234676,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzQ2NzYsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMDozMCswMDowMCJ9--b5ad4c572b0ec075319c91e1009a377c617f3bd4e274ed331c3143e75b4360bf",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+UnrealEditor.exe "C:\Users\user.name\Documents\Unreal Projects\MyProject\MyProject.uproject" "/Game/ThirdPersonBP/Maps/OpenWorldTest" -run=WorldPartitionBuilderCommandlet -AllowCommandletRendering -Builder=WorldPartitionHLODsBuilder
 ```
 
 Add `-SCCProvider=None` to run without revision control, or `-SCCProvider=Perforce -AutoSubmit` to submit the modified files when the run succeeds. The commandlet writes its progress to the log. Add `-log=<FileName>` to write the log to a specific file.
@@ -122,20 +100,8 @@ Unreal Engine ships with the following builders. The table below notes how each 
 
 The **World Partition HLODs Builder** generates HLODs. It creates the HLOD actors for your World Partition cells according to the generation settings you specified in your **HLOD Layers**, then builds their geometry. With no step argument, the builder sets up the HLOD actors and then builds them. `-AllowCommandletRendering` is required whenever the builder builds HLOD geometry.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "UnrealEditor.exe &quot;C:\\Users\\user.name\\Documents\\Unreal Projects\\MyProject\\MyProject.uproject&quot; &quot;/Game/ThirdPersonBP/Maps/OpenWorldTest&quot; -run=WorldPartitionBuilderCommandlet -AllowCommandletRendering -Builder=WorldPartitionHLODsBuilder",
-  "lines_of_code": 1,
-  "id": 234677,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzQ2NzcsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMDozMCswMDowMCJ9--380e309db9ca4b64ab6c1a0a3869b1b2bd79bd35385ae4a041b3248c57919881",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+UnrealEditor.exe "C:\Users\user.name\Documents\Unreal Projects\MyProject\MyProject.uproject" "/Game/ThirdPersonBP/Maps/OpenWorldTest" -run=WorldPartitionBuilderCommandlet -AllowCommandletRendering -Builder=WorldPartitionHLODsBuilder
 ```
 
 This builder takes the following arguments:
@@ -153,26 +119,14 @@ This builder takes the following arguments:
 | `-DistributedBuild` | Runs the build step across several machines. To run a distributed build, follow these steps: 1. Run `-SetupHLODs`. 2. On each machine, run `-BuildHLODs -DistributedBuild` with `-BuildManifest=<Path>`, `-BuilderIdx=<N>`, and `-BuilderCount=<Total>`. 3. Run `-FinalizeHLODs` to gather the results and optionally submit them. Use `-ResumeBuild=<Index>` to resume an interrupted build. |
 | `-ReuseParentBranchHLODs` | Reuses the HLODs already built in a parent branch instead of rebuilding them. |
 
-For more information about using HLODs in World Partition, see the [World Partition - Hierarchical Level of Detail documentation](https://dev.epicgames.com/documentation/unreal-engine/world-partition-hierarchical-level-of-detail-in-unreal-engine?application_version=5.8).
+For more information about using HLODs in World Partition, see the [World Partition - Hierarchical Level of Detail documentation](world-partition-hierarchical-level-of-detail-in-unreal-engine.md).
 
 ## World Partition MiniMap Builder
 
 The **World Partition MiniMap Builder** generates or updates the minimap that appears in the **World Partition Editor** window. The builder captures the minimap from the **WorldPartitionMiniMap** actor. The options you select in the actor's **Details** panel controls the result. The minimap is stored as a virtual texture. If the texture is too big for the project, **Map Check** reports that the minimap cannot be rendered and asks you to reduce its size or turn on **Virtual Texture Support**.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "UnrealEditor.exe &quot;C:\\Users\\user.name\\Documents\\Unreal Projects\\MyProject\\MyProject.uproject&quot; &quot;/Game/ThirdPersonBP/Maps/OpenWorldTest&quot; -run=WorldPartitionBuilderCommandlet -AllowCommandletRendering -Builder=WorldPartitionMiniMapBuilder",
-  "lines_of_code": 1,
-  "id": 234678,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzQ2NzgsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMDozMCswMDowMCJ9--f81f5c5c34d29f5d9b1c9629ecfcff32d75e540526bfcf36ba1db9998e41d95d",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+UnrealEditor.exe "C:\Users\user.name\Documents\Unreal Projects\MyProject\MyProject.uproject" "/Game/ThirdPersonBP/Maps/OpenWorldTest" -run=WorldPartitionBuilderCommandlet -AllowCommandletRendering -Builder=WorldPartitionMiniMapBuilder
 ```
 
 This builder takes the following arguments:
@@ -185,20 +139,8 @@ This builder takes the following arguments:
 
 The **World Partition Navigation Data Builder** rebuilds the navigation mesh in your World Partition level. It requires a navigation mesh that is set up for World Partition and rebuilds the navigation data chunk actors in the level, loading the world in 2D regions. The builder takes the size of the regions it loads from the **Navigation Data Builder Loading Cell Size** setting in **World Settings**, and loads the Data Layers listed in **Base Navmesh Data Layers** during the build.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "UnrealEditor.exe &quot;C:\\Users\\user.name\\Documents\\Unreal Projects\\MyProject\\MyProject.uproject&quot; &quot;/Game/ThirdPersonBP/Maps/OpenWorldTest&quot; -run=WorldPartitionBuilderCommandlet -Builder=WorldPartitionNavigationDataBuilder -SCCProvider=None",
-  "lines_of_code": 1,
-  "id": 234679,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzQ2NzksInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMDozMCswMDowMCJ9--8be4cee0b0a020990e68732daa13d303eee26ed6753881cf14f7ac4db126c39b",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+UnrealEditor.exe "C:\Users\user.name\Documents\Unreal Projects\MyProject\MyProject.uproject" "/Game/ThirdPersonBP/Maps/OpenWorldTest" -run=WorldPartitionBuilderCommandlet -Builder=WorldPartitionNavigationDataBuilder -SCCProvider=None
 ```
 
 This builder takes the following arguments:
@@ -218,20 +160,8 @@ The **World Partition Landscape Builder** builds all data related to the landsca
 
 It loads the entire world and needs rendering for the Nanite build. The builder is also available using the **Build Landscape** option on the **Build** menu.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "UnrealEditor.exe &quot;C:\\Users\\user.name\\Documents\\Unreal Projects\\MyProject\\MyProject.uproject&quot; &quot;/Game/ThirdPersonBP/Maps/OpenWorldTest&quot; -run=WorldPartitionBuilderCommandlet -SCCProvider=Perforce -Builder=WorldPartitionLandscapeBuilder -AllowCommandletRendering",
-  "lines_of_code": 1,
-  "id": 234680,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzQ2ODAsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMDozMCswMDowMCJ9--929a8e8eff3b100484afc058dfe85e3d258855f5787f01a3169b11b00adf50f9",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+UnrealEditor.exe "C:\Users\user.name\Documents\Unreal Projects\MyProject\MyProject.uproject" "/Game/ThirdPersonBP/Maps/OpenWorldTest" -run=WorldPartitionBuilderCommandlet -SCCProvider=Perforce -Builder=WorldPartitionLandscapeBuilder -AllowCommandletRendering
 ```
 
 This builder takes the following arguments:
@@ -244,20 +174,8 @@ This builder takes the following arguments:
 
 The **World Partition Landscape Spline Meshes Builder** rebuilds the landscape spline meshes of a level and repartitions the actors that hold them into a new grid size. The same build is available from the **Build Landscape Spline Meshes** option on the **Build** menu.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "UnrealEditor.exe &quot;C:\\Users\\user.name\\Documents\\Unreal Projects\\MyProject\\MyProject.uproject&quot; &quot;/Game/ThirdPersonBP/Maps/OpenWorldTest&quot; -run=WorldPartitionBuilderCommandlet -SCCProvider=Perforce -Builder=WorldPartitionLandscapeSplineMeshesBuilder -NewGridSize=51200",
-  "lines_of_code": 1,
-  "id": 234681,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzQ2ODEsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMDozMCswMDowMCJ9--392df046c07809426f0d8063a3e899619dde63135ba481e6bee30c2747d1352d",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+UnrealEditor.exe "C:\Users\user.name\Documents\Unreal Projects\MyProject\MyProject.uproject" "/Game/ThirdPersonBP/Maps/OpenWorldTest" -run=WorldPartitionBuilderCommandlet -SCCProvider=Perforce -Builder=WorldPartitionLandscapeSplineMeshesBuilder -NewGridSize=51200
 ```
 
 This builder takes the following arguments:
@@ -270,20 +188,8 @@ This builder takes the following arguments:
 
 In a World Partition map, the default **Instanced Foliage Grid Size** for Foliage Instances is 256 meters (25,600 cm, set in **Editor Preferences > World Partition**). The **World Partition Foliage Builder** changes the Instanced Foliage Grid Size of an existing World Partition level. It repartitions the Instanced Foliage Actors one source actor at a time, and does nothing if the level already uses the requested grid size.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "UnrealEditor.exe &quot;C:\\Users\\user.name\\Documents\\Unreal Projects\\MyProject\\MyProject.uproject&quot; &quot;/Game/ThirdPersonBP/Maps/OpenWorldTest&quot; -run=WorldPartitionBuilderCommandlet -Builder=WorldPartitionFoliageBuilder -NewGridSize=51200",
-  "lines_of_code": 1,
-  "id": 234682,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzQ2ODIsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMDozMCswMDowMCJ9--8ca4863607c31915998afe0a34d3010a5d4c65a3ec908c97c3eb4c2f6d74a288",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+UnrealEditor.exe "C:\Users\user.name\Documents\Unreal Projects\MyProject\MyProject.uproject" "/Game/ThirdPersonBP/Maps/OpenWorldTest" -run=WorldPartitionBuilderCommandlet -Builder=WorldPartitionFoliageBuilder -NewGridSize=51200
 ```
 
 This builder takes the following arguments:
@@ -293,26 +199,14 @@ This builder takes the following arguments:
 | `-NewGridSize` | Sets a new Instanced Foliage Grid Size in cm. Required and cannot be combined with `-Repair`. |
 | `-Repair` | Renames the Instanced Foliage Actors of the level to their canonical names and merges duplicates. Cannot be combined with `-NewGridSize`. |
 
-For more information on using Foliage Mode with World Partition, see the [Foliage Mode](https://dev.epicgames.com/documentation/unreal-engine/foliage-mode-in-unreal-engine?application_version=5.8) documentation.
+For more information on using Foliage Mode with World Partition, see the [Foliage Mode](foliage-mode-in-unreal-engine.md) documentation.
 
 ## World Partition Static Lighting Builder
 
 The **World Partition Static Lighting Builder** builds static lighting for a World Partition level, loading the entire world, and can save or submit the resulting built data.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "UnrealEditor.exe &quot;C:\\Users\\user.name\\Documents\\Unreal Projects\\MyProject\\MyProject.uproject&quot; &quot;/Game/ThirdPersonBP/Maps/OpenWorldTest&quot; -run=WorldPartitionBuilderCommandlet -AllowCommandletRendering -Builder=WorldPartitionStaticLightingBuilder -Build -SinglePass",
-  "lines_of_code": 1,
-  "id": 234683,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzQ2ODMsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMDozMCswMDowMCJ9--1d64ac842a1a3057a308243d734d44e40823cd24710fd234f784dfca8f2fe13b",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+UnrealEditor.exe "C:\Users\user.name\Documents\Unreal Projects\MyProject\MyProject.uproject" "/Game/ThirdPersonBP/Maps/OpenWorldTest" -run=WorldPartitionBuilderCommandlet -AllowCommandletRendering -Builder=WorldPartitionStaticLightingBuilder -Build -SinglePass
 ```
 
 This builder takes the following arguments:
@@ -333,42 +227,18 @@ This builder takes the following arguments:
 
 The **World Partition RVT Builder** finds all of the runtime virtual texture components in your level, and for any that have an associated **Streaming Texture** asset, it rebuilds the asset. Those assets are baked low-resolution versions of the runtime virtual textures, used to render in the distance to improve performance. The builder also works on levels that do not use World Partition. The same build is available from the **Build Streaming Runtime Virtual Textures** option on the **Build** menu.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "UnrealEditor.exe &quot;C:\\Users\\user.name\\Documents\\Unreal Projects\\MyProject\\MyProject.uproject&quot; &quot;/Game/ThirdPersonBP/Maps/OpenWorldTest&quot; -run=WorldPartitionBuilderCommandlet -Builder=WorldPartitionRuntimeVirtualTextureBuilder -AllowCommandletRendering",
-  "lines_of_code": 1,
-  "id": 234684,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzQ2ODQsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMDozMCswMDowMCJ9--493349f0723ca0e5b8ada51181a38359985aed6cd506d86fbb079ead746e6e01",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+UnrealEditor.exe "C:\Users\user.name\Documents\Unreal Projects\MyProject\MyProject.uproject" "/Game/ThirdPersonBP/Maps/OpenWorldTest" -run=WorldPartitionBuilderCommandlet -Builder=WorldPartitionRuntimeVirtualTextureBuilder -AllowCommandletRendering
 ```
 
-For more information on using streaming runtime virtual textures, see [Runtime Virtual Texturing](https://dev.epicgames.com/documentation/unreal-engine/runtime-virtual-texturing-in-unreal-engine?application_version=5.8).
+For more information on using streaming runtime virtual textures, see [Runtime Virtual Texturing](runtime-virtual-texturing-in-unreal-engine.md).
 
 ## World Partition Resave Actors Builder
 
 The **World Partition Resave Actors Builder** resaves all the actors in a World Partition level, or of any level that uses One File Per Actor. It also supports filters to resave only a subset of actors. For example, when you run the example below the builder resaves all of the actor packages in the OpenWorldTest level.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "UnrealEditor.exe &quot;C:\\Users\\user.name\\Documents\\Unreal Projects\\MyProject\\MyProject.uproject&quot; &quot;/Game/ThirdPersonBP/Maps/OpenWorldTest&quot; -run=WorldPartitionBuilderCommandlet -SCCProvider=None -Builder=WorldPartitionResaveActorsBuilder",
-  "lines_of_code": 1,
-  "id": 234685,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzQ2ODUsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMDozMCswMDowMCJ9--8ada5949d77c9c0cbb002a4f793a26fb1aa3b3d1bdd18955579ded5c72d1a592",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+UnrealEditor.exe "C:\Users\user.name\Documents\Unreal Projects\MyProject\MyProject.uproject" "/Game/ThirdPersonBP/Maps/OpenWorldTest" -run=WorldPartitionBuilderCommandlet -SCCProvider=None -Builder=WorldPartitionResaveActorsBuilder
 ```
 
 You can use the `-ActorClassName` argument to resave only a subset of actors. For example, adding `-ActorClassName=StaticMeshActor` resaves only the static meshes in the level. The value can be a native class name, a Blueprint class path, or a Blueprint class in the form `Package.Name_C`.
@@ -392,20 +262,8 @@ This builder takes the following arguments:
 
 The **World Partition Rename Duplicate Builder** automates the process of renaming or duplicating an existing World Partition level and the actors of its main container. The builder does not duplicate actors that come from other containers, such as Level Instances, and logs a warning for them. The example below creates a duplicate of the OpenWorldTest Level named NewPackage and leaves the original level untouched.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "UnrealEditor.exe &quot;C:\\Users\\user.name\\Documents\\Unreal Projects\\MyProject\\MyProject.uproject&quot; &quot;/Game/ThirdPersonBP/Maps/OpenWorldTest&quot; -run=WorldPartitionBuilderCommandlet -SCCProvider=None -Builder=WorldPartitionRenameDuplicateBuilder -NewPackage=/Game/ThirdPersonBP/Maps/NewPackage",
-  "lines_of_code": 1,
-  "id": 234686,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzQ2ODYsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMDozMCswMDowMCJ9--4a9bc92e154099d1d9fba6758687e9f5febc96d58851c553a0a671b2c5327c60",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+UnrealEditor.exe "C:\Users\user.name\Documents\Unreal Projects\MyProject\MyProject.uproject" "/Game/ThirdPersonBP/Maps/OpenWorldTest" -run=WorldPartitionBuilderCommandlet -SCCProvider=None -Builder=WorldPartitionRenameDuplicateBuilder -NewPackage=/Game/ThirdPersonBP/Maps/NewPackage
 ```
 
 This builder takes the following arguments:
@@ -419,20 +277,8 @@ This builder takes the following arguments:
 
 The **World Partition Smart Object Collection Builder** rebuilds the smart object collection from all the smart object components in your World Partition level. It loads the level in 3D regions of 512 meters. You can start the same builder from the editor with **Build > Gameplay > Build Smart Object Collections**. When you run the example below, the builder rebuilds the Smart Object collection of the OpenWorldTest level.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "UnrealEditor.exe &quot;C:\\Users\\user.name\\Documents\\Unreal Projects\\MyProject\\MyProject.uproject&quot; &quot;/Game/ThirdPersonBP/Maps/OpenWorldTest&quot; -run=WorldPartitionBuilderCommandlet -Builder=WorldPartitionSmartObjectCollectionBuilder",
-  "lines_of_code": 1,
-  "id": 234687,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzQ2ODcsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMDozMCswMDowMCJ9--69c25b1e30b0b6ead5d5f7d0dcf1b6e495e598a671a1af01c697e939c4963c42",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+UnrealEditor.exe "C:\Users\user.name\Documents\Unreal Projects\MyProject\MyProject.uproject" "/Game/ThirdPersonBP/Maps/OpenWorldTest" -run=WorldPartitionBuilderCommandlet -Builder=WorldPartitionSmartObjectCollectionBuilder
 ```
 
 ## World Partition PCG Builder
@@ -441,20 +287,8 @@ The **World Partition PCG Builder** loads the level completely, waits for asynch
 
 You can start the same generation from the editor console with `pcg.BuildComponents -IncludeGraphNames=PCG_GraphA;PCG_GraphB`.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "UnrealEditor.exe &quot;C:\\Users\\user.name\\Documents\\Unreal Projects\\MyProject\\MyProject.uproject&quot; &quot;/Game/ThirdPersonBP/Maps/OpenWorldTest&quot; -Unattended -AllowCommandletRendering -run=WorldPartitionBuilderCommandlet -Builder=PCGWorldPartitionBuilder -IncludeGraphNames=PCG_GraphA;PCG_GraphB",
-  "lines_of_code": 1,
-  "id": 234688,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzQ2ODgsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMDozMCswMDowMCJ9--997618d4f8ed385f43d2bd35359cd5be35fdd475fe148549e3ff51a3adbc2bfd",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+UnrealEditor.exe "C:\Users\user.name\Documents\Unreal Projects\MyProject\MyProject.uproject" "/Game/ThirdPersonBP/Maps/OpenWorldTest" -Unattended -AllowCommandletRendering -run=WorldPartitionBuilderCommandlet -Builder=PCGWorldPartitionBuilder -IncludeGraphNames=PCG_GraphA;PCG_GraphB
 ```
 
 This builder takes the following arguments:
@@ -478,20 +312,8 @@ This builder takes the following arguments:
 
 The **World Partition Mesh Partition Builder** builds the compiled Mesh Partition data of a level. This builder requires rendering. The `-ReuseMode` argument controls how much of the previous build the builder reuses.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "UnrealEditor.exe &quot;C:\\Users\\user.name\\Documents\\Unreal Projects\\MyProject\\MyProject.uproject&quot; &quot;/Game/ThirdPersonBP/Maps/OpenWorldTest&quot; -run=WorldPartitionBuilderCommandlet -AllowCommandletRendering -Builder=WorldPartitionMeshPartitionBuilder -ReuseMode=ByPackageHash -SCCProvider=None",
-  "lines_of_code": 1,
-  "id": 234689,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzQ2ODksInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMDozMCswMDowMCJ9--65cc2eddd7d9a5040e413947b66e9dfead98b2334248c5ae9021bdacb7b89aa4",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+UnrealEditor.exe "C:\Users\user.name\Documents\Unreal Projects\MyProject\MyProject.uproject" "/Game/ThirdPersonBP/Maps/OpenWorldTest" -run=WorldPartitionBuilderCommandlet -AllowCommandletRendering -Builder=WorldPartitionMeshPartitionBuilder -ReuseMode=ByPackageHash -SCCProvider=None
 ```
 
 This builder takes the following arguments:
@@ -504,40 +326,16 @@ This builder takes the following arguments:
 
 The **World Partition Virtual Heightfield Mesh Builder** builds the Virtual Heightfield Mesh data in a level. It loads the entire world and requires rendering.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "UnrealEditor.exe &quot;C:\\Users\\user.name\\Documents\\Unreal Projects\\MyProject\\MyProject.uproject&quot; &quot;/Game/ThirdPersonBP/Maps/OpenWorldTest&quot; -run=WorldPartitionBuilderCommandlet -AllowCommandletRendering -Builder=WorldPartitionVirtualHeightfieldMeshBuilder",
-  "lines_of_code": 1,
-  "id": 234690,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzQ2OTAsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMDozMCswMDowMCJ9--84205fda6717ac0a51116542434d1de6920247db68e85bf7e1fb1141b6032cc1",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+UnrealEditor.exe "C:\Users\user.name\Documents\Unreal Projects\MyProject\MyProject.uproject" "/Game/ThirdPersonBP/Maps/OpenWorldTest" -run=WorldPartitionBuilderCommandlet -AllowCommandletRendering -Builder=WorldPartitionVirtualHeightfieldMeshBuilder
 ```
 
 ## Game Feature Action Convert Content Bundle World Partition Builder
 
 The **Game Feature Action Convert Content Bundle World Partition Builder** converts the Content Bundles in a level into External Data Layers. The level must contain Content Bundles and have an External Data Layer manager.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "UnrealEditor.exe &quot;C:\\Users\\user.name\\Documents\\Unreal Projects\\MyProject\\MyProject.uproject&quot; &quot;/Game/ThirdPersonBP/Maps/OpenWorldTest&quot; -run=WorldPartitionBuilderCommandlet -Builder=GameFeatureActionConvertContentBundleWorldPartitionBuilder -DestinationFolder=/Game/ExternalDataLayers",
-  "lines_of_code": 1,
-  "id": 234691,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzQ2OTEsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMDozMCswMDowMCJ9--89043b1bc02a45792dc64bd0ba47900f5da957b90d49a1264b7bb81a940fefd1",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+UnrealEditor.exe "C:\Users\user.name\Documents\Unreal Projects\MyProject\MyProject.uproject" "/Game/ThirdPersonBP/Maps/OpenWorldTest" -run=WorldPartitionBuilderCommandlet -Builder=GameFeatureActionConvertContentBundleWorldPartitionBuilder -DestinationFolder=/Game/ExternalDataLayers
 ```
 
 This builder takes the following arguments:

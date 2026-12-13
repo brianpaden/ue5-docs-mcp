@@ -1,6 +1,6 @@
 # ExtractClothWeightMap
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/ExtractClothWeightMap
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/extractclothweightmap
 
 > Application Version: 5.8
 

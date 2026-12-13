@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Information about setting up SteamVR in Unreal Engine.
+
 On the following page, you will find information on how to make sure your Unreal Engien 4 (UE4) project will work with SteamVR.
 
 ## Installing SteamVR

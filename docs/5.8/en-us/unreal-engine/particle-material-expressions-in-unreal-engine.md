@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Expressions used for creating Materials for emitters in Particle Systems.
+
 ## DynamicParameter
 
 The **DynamicParameter** expression provides a conduit for particle emitters to pass up to four values to the Material to be used in any manner. These values are set in **Cascade** by means of a **ParameterDynamic** module placed on an emitter.
@@ -35,8 +37,6 @@ The **ParticleColor** expression ties into the current color of a given particle
 
 In this example, you can see where the ParticleColor expression is providing color to the particles as defined within the particle system.
 
-
-
 ## ParticleDirection
 
 The **ParticleDirection** expression outputs Vector3 (RGB) data on a per-particle basis, representing the direction a given particle is currently traveling.
@@ -61,13 +61,11 @@ The **ParticleMacroUV** expression outputs UV texture coordinates that can be us
 
 ![Particle Macro UV Example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b6a74270-3be4-4edc-852b-240d1172dae1/particle-macro-uv.png)
 
-
 ## ParticleMotionBlurFade
 
 The **ParticleMotionBlurFade** expression outputs a value representing the amount of fade on a particle as a result of motion blur. A value of 1 represents no blur, black represents complete blur.
 
 ![Particle Motion Blur Fade](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a035e295-46e9-4985-a3da-d06ac3f9535f/particle-motion-blur-fade.png)
-
 
 ## ParticlePositionWS
 
@@ -77,8 +75,6 @@ The **ParticlePositionWS** expression outputs Vector3 (RGB) data representing ea
 
 In this image, ParticlePositionWS is being fed into emissive color to visualize the data. The particle system has been scaled up to show how the color is changing based on position.
 
-
-
 ## ParticleRadius
 
 The **ParticleRadius** expression outputs the radius in Unreal units of each particle individually. This allows, for example, for changes to be made to a material once the radius has reached a certain point.
@@ -86,8 +82,6 @@ The **ParticleRadius** expression outputs the radius in Unreal units of each par
 ![Particle Radius Example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d90aa257-76fa-42ee-8d2c-fe5f1ee9acd5/particle-radius.png)
 
 In this image, the particles are shifting from green to red as their radius exceeds 7 units.
-
-
 
 ## ParticleRelativeTime
 
@@ -97,20 +91,16 @@ The **ParticleRelativeTime** expression outputs a number between 0 and 1 represe
 
 In this example, you can see the particle relative time fed into the emissive color, resulting in particles that are fading from black at the moment of birth to white as they approach death.
 
-
-
 ## ParticleSize
 
 The **Particle Size** expression outputs the X and Y size of a particle sprite. This can then be used to drive some aspect of a Material.
 
 ![Particle Size Example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0f61f9d8-db86-4c3f-9ed5-b02d0d228869/particlesize.png)
-
+![Particle Size graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/455ac57f-1ed9-48f7-8545-5bc61642b9ff/particle-size.png)
 
 *Click image for full view.*
 
 In the example above, Particle Size is being multiplied into Particle Color. Notice that we are masking the output so that we only use the Green channel, which corresponds to the Y-Axis, or the length of the particles. This means that as the particles stretch out, they become brighter in color. As they shrink, they will become dimmer.
-
-
 
 ## ParticleSpeed
 
@@ -135,7 +125,6 @@ The **SphericalParticleOpacity** expression creates a procedural opacity map to 
 
 ![Particle Spherical Opacity graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2d5fac72-39e8-4b16-9e96-fa897a8a1176/spherical-particle-opacity.png)
 
-
 ## ParticleSubUV
 
 The **ParticleSubUV** expression is used to render sub-images of a texture to a particle. ParticleSubUV is similar to a flipbook, except that ParticleSubUV allows the texture animation to be manipulated in Cascade.
@@ -158,10 +147,9 @@ The **ParticleSubUV** expression is used to render sub-images of a texture to a 
 
 ![Particle Sub UV Example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/31ec81ef-fcfe-43dc-995a-1420e7182360/particle-sub-uv.png)
 
-
 ## TextureSampleParameterSubUV
 
-The **TextureSampleParameterSubUV** expression is identical to the [ParticleSubUV](https://dev.epicgames.com/documentation/unreal-engine/particle-material-expressions-in-unreal-engine?application_version=5.8#particlesubuv) except that it is a parameter that can be modified in instances of the material and through code.
+The **TextureSampleParameterSubUV** expression is identical to the [ParticleSubUV](particle-material-expressions-in-unreal-engine.md#particlesubuv) except that it is a parameter that can be modified in instances of the material and through code.
 
 | Item | Description |
 | --- | --- |

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to deploy agents for Horde with Perforce and Slack for use with Unreal Engine.
+
 ## Installation
 
 ### MSI Installer (Windows)
@@ -11,7 +13,9 @@
 Installing the agent in this manner also installs a background application that shows the agent status in the Windows
 notification area. You can also configure the agent to only run when the machine is idle.
 
-Agents installed in this manner must be upgraded manually for new Horde versions.
+> [!NOTE]
+>
+> Agents installed in this manner must be upgraded manually for new Horde versions.
 
 ### Download from Server
 
@@ -43,13 +47,13 @@ The -H parameter and value are not required when using an unauthenticated server
 
 ### General
 
-Agent settings are configured through the [`Agent.json`](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#agentsettings) file. On Windows, this file is stored at `C:\ProgramData\Epic\Horde\Agent\Agent.json`. On other platforms, it is stored in the `Data` folder under the application directory by default. Settings in this file are applied on top of the `appsettings.json` file distributed alongside the agent executable.
+Agent settings are configured through the [`Agent.json`](horde-settings-for-unreal-engine.md#agentsettings) file. On Windows, this file is stored at `C:\ProgramData\Epic\Horde\Agent\Agent.json`. On other platforms, it is stored in the `Data` folder under the application directory by default. Settings in this file are applied on top of the `appsettings.json` file distributed alongside the agent executable.
 
 All Horde-specific settings are stored under the `horde` top-level key, with middleware and standard .NET settings under other root keys.
 
 ### Server Profiles
 
-The agent's [`Agent.json`](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#agentsettings) file can contain settings for connecting to multiple Horde servers through the `ServerProfiles` property. Setting up multiple profiles can be useful when running Horde in multiple environments (eg. dev vs production), and each [server profile](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#serverprofile) contains a name, server URL and authentication token.
+The agent's [`Agent.json`](horde-settings-for-unreal-engine.md#agentsettings) file can contain settings for connecting to multiple Horde servers through the `ServerProfiles` property. Setting up multiple profiles can be useful when running Horde in multiple environments (eg. dev vs production), and each [server profile](horde-settings-for-unreal-engine.md#serverprofile) contains a name, server URL and authentication token.
 
 Server profiles are referenced by name. The default profile is configured through the `Server` property, or via the `-Server=..` command line argument when launching the agent.
 
@@ -212,13 +216,13 @@ systemctl daemon-reload
 
 The default location for data used by the agent (Perforce workspaces, caches, scratch space) is `C:\ProgramData\HordeAgent` on Windows and the application directory on Mac/Linux.
 
-This path can be overridden using the `WorkingDir` property in the agent's [`Agent.json`](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#agentsettings) file.
+This path can be overridden using the `WorkingDir` property in the agent's [`Agent.json`](horde-settings-for-unreal-engine.md#agentsettings) file.
 
 ITo prevent agents from being affected by runaway jobs filling up the disk with data, having the agent store data on a drive other than the system disk is a good idea. Setting the `%TEMP%` and `%TMP%` environment variables to this drive on Windows is also recommended.
 
 ### Mounting Network Shares
 
-The agent can be configured to mount certain network shares at startup before taking on any work using the `Shares` property in the agent's [`Agent.json`](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#agentsettings) file.
+The agent can be configured to mount certain network shares at startup before taking on any work using the `Shares` property in the agent's [`Agent.json`](horde-settings-for-unreal-engine.md#agentsettings) file.
 
 ### GPU Access
 
@@ -230,7 +234,7 @@ Since most agents won't require GPU access, it's recommended to create a separat
 
 Wine is a compatibility layer that enables Windows applications to run on Unix-like systems, allowing agents on Linux to execute remote compute tasks under Wine. Running workloads on Linux instead of Windows offers several advantages, such as faster OS boot times, improved disk I/O performance, and the elimination of license costs.
 
-To enable Wine, the path to `wine64` must be set in the [wineExecutablePath](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#agentsettings) configuration option, as described in the agent settings documentation. A wrapper script in Bash can be used to modify any parameters sent to Wine, in this case configuring necessary file paths. When running a build, the `-UBAHordeAllowWine` flag for UnrealBuildTool must be set to true, which also is the default value. Once these prerequisites are met, agents will attempt to utilize Wine when executing compute tasks, leveraging the benefits of running on Linux while maintaining compatibility with Windows applications, such as `cl.exe` and `link.exe`.
+To enable Wine, the path to `wine64` must be set in the [wineExecutablePath](horde-settings-for-unreal-engine.md#agentsettings) configuration option, as described in the agent settings documentation. A wrapper script in Bash can be used to modify any parameters sent to Wine, in this case configuring necessary file paths. When running a build, the `-UBAHordeAllowWine` flag for UnrealBuildTool must be set to true, which also is the default value. Once these prerequisites are met, agents will attempt to utilize Wine when executing compute tasks, leveraging the benefits of running on Linux while maintaining compatibility with Windows applications, such as `cl.exe` and `link.exe`.
 
 ```
 #!/bin/bash

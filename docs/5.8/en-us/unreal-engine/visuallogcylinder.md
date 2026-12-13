@@ -1,6 +1,6 @@
 # Visual Log Cylinder
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/VisualLogCylinder
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/visuallogcylinder
 
 > Application Version: 5.8
 

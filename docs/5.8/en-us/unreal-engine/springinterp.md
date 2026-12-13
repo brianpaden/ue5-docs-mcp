@@ -1,6 +1,6 @@
 # SpringInterp
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SpringInterp
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/springinterp
 
 > Application Version: 5.8
 

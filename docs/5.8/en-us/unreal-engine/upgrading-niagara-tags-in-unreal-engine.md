@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A short overview of upgrading existing Niagara systems and emitters to use the new Tagged Asset Browser Configuration assets.
+
 ![The Tagged Asset Browser](https://dev.epicgames.com/community/api/documentation/image/ab1ed11d-63d7-45cc-b7be-7568ec3f57ff)
 
 ![Comparing tags in an asset to tags in the Asset Browser](https://dev.epicgames.com/community/api/documentation/image/560b9418-f8ca-42e5-b6bc-61c09573bd9b)

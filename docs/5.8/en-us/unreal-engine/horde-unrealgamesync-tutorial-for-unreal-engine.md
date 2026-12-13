@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A tutorial on using Horde and UnrealGameSync together for Unreal Engine.
+
 ## Introduction
 
 Projects built with Unreal Engine typically require close collaboration between artists, designers and engineers - especially with technologies such as Blueprint, which allow interop of C++ code and gameplay scripting.
@@ -12,15 +14,17 @@ Coordinating these development efforts can be challenging due to the way that di
 
 **UnrealGameSync** (often abbreviated as **UGS**) is a tool to provide a unified frontend to developers syncing a project from **Perforce**, providing content creators and engineers with the same view of the repository. Engineers can use it to version their editor correctly for editing assets, and content creators can use it to sync pre-built editor binaries produced by Horde's build automation system. The interface provides an overview of the health of the project and the state of recent CI builds, and acts as a jumping-off point for launching other tools.
 
-Epic Games uses UnrealGameSync for development on all internal projects, such as Fortnite. More information about UnrealGameSync can be [found here](https://dev.epicgames.com/documentation/unreal-engine/unreal-game-sync-ugs-for-unreal-engine?application_version=5.8).
+Epic Games uses UnrealGameSync for development on all internal projects, such as Fortnite. More information about UnrealGameSync can be [found here](unreal-game-sync-ugs-for-unreal-engine.md).
 
-The graphical UnrealGameSync client is only available on Windows. A command line version is available for use on MacOS and Linux.
+> [!NOTE]
+>
+> The graphical UnrealGameSync client is only available on Windows. A command line version is available for use on MacOS and Linux.
 
 ![UnrealGameSync](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/efb65482-9b1e-42ad-bccc-6b2606f8d810/unrealgamesync-main.png)
 
 ## Prerequisites
 
-* Horde Server installation (see the [Horde Installation Tutorial](https://dev.epicgames.com/documentation/unreal-engine/horde-installation-tutorial-for-unreal-engine?application_version=5.8)).
+* Horde Server installation (see the [Horde Installation Tutorial](horde-installation-tutorial-for-unreal-engine.md)).
 
 ## Installation (Windows)
 
@@ -28,7 +32,9 @@ The graphical UnrealGameSync client is only available on Windows. A command line
 2. Click the `Download` button to the right of the `UnrealGameSync` item, and run the downloaded installer.
 3. After installation, you'll be prompted to configure auto-update settings for UnrealGameSync. Select 'Horde' and enter the path to your Horde server. This will also configure UnrealGameSync to fetch build information and metadata from other users from Horde.
 
-   You can modify this later using the `Options > Application Settings...` dialog inside UnrealGameSync.
+   > [!NOTE]
+   >
+   > You can modify this later using the `Options > Application Settings...` dialog inside UnrealGameSync.
 4. Select `Open Project...`, and select a project you already have synced locally, or create a new workspace with the project to sync.
 
 ## Installation (Mac)
@@ -61,7 +67,7 @@ The graphical UnrealGameSync client is only available on Windows. A command line
 
 ### Default Perforce Server
 
-* If your whole team uses the same Perforce server, you can configure UGS with a default value by modifying the server's [globals.json](https://dev.epicgames.com/documentation/unreal-engine/horde-orientation-for-unreal-engine?application_version=5.8) file. As long as UGS is configured to use your Horde server, it will query this property on startup.
+* If your whole team uses the same Perforce server, you can configure UGS with a default value by modifying the server's [globals.json](horde-orientation-for-unreal-engine.md) file. As long as UGS is configured to use your Horde server, it will query this property on startup.
 
   ```
         "parameters": {
@@ -79,7 +85,7 @@ UnrealGameSync was originally created with small teams in mind, where artists wo
 
 UnrealGameSync can query Horde for available editor builds (often referred to aspre-compiled binaries or PCBs). These builds can be stored and discovered on the Horde server automatically. Earlier builds of UnrealGameSync required storing these binaries in a zip file in Perforce; this is no longer necessary.
 
-The example stream configuration referenced from Horde's [build automation](https://dev.epicgames.com/documentation/unreal-engine/horde-build-automation-tutorial-for-unreal-engine?application_version=5.8) tutorial guide includes an **Incremental Build** job template which will compile and upload these binaries using the `Engine/Build/Graph/Examples/BuildEditorAndTools.xml` [BuildGraph](https://dev.epicgames.com/documentation/unreal-engine/buildgraph-for-unreal-engine?application_version=5.8) script.
+The example stream configuration referenced from Horde's [build automation](horde-build-automation-tutorial-for-unreal-engine.md) tutorial guide includes an **Incremental Build** job template which will compile and upload these binaries using the `Engine/Build/Graph/Examples/BuildEditorAndTools.xml` [BuildGraph](buildgraph-for-unreal-engine.md) script.
 
 Once you've built your project's editor on Horde, check the `Options > Sync Precompiled Binaries` option to download them rather than building locally.
 

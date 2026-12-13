@@ -1,6 +1,6 @@
 # GetAssetPath
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/GetAssetPath
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getassetpath
 
 > Application Version: 5.8
 

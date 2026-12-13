@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the Level Sequences Settings section of the Unreal Engine Project Settings.
+
 ## Level Sequences
 
 ### Timeline

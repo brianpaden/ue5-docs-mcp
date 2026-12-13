@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This page gives an overview on adjustment of DPI Scaling Rules.
+
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f231af35-0f22-4ce0-9ed2-23df8a273829/dpiscaling.png)
 
 **UMG** supports automatic scaling for resolution-independent UI. There are default DPI scaling settings applied to every project. You can configure it by the **Project Settings** menu under the **User Interface** section. You can change **Application Scale** value via the input box, choose option of **DPI Scale Rule** and adjust **DPI Curve**.

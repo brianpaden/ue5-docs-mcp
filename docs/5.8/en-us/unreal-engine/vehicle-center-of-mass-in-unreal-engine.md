@@ -4,10 +4,12 @@
 
 > Application Version: 5.8
 
+An overview of how Center of Mass works with Vehicles.
+
 Weight distribution of a vehicle is important to its control, as it affects a variety of its characteristics, like handling, acceleration, and traction. Different vehicle types will require different weight distributions depending on their intended use. For the purposes of game development, these characteristics can also define what style of game you are making, whether that is an arcade-style racer, a simulation, or even a hybrid of the two. Altering **Center of Mass** enables you to change the weight distribution of your vehicle.
 
 In games, the primary use of Center of Mass is for vehicles, but it can also be used for large Physics Bodies encapsulating an irregular shape. In your
-[Physics Asset](https://dev.epicgames.com/documentation/unreal-engine/physics-asset-editor-in-unreal-engine?application_version=5.8), you will often use one large Physics Body to define the majority of the Mass for the vehicle (or large object). The
+[Physics Asset](physics-asset-editor-in-unreal-engine.md), you will often use one large Physics Body to define the majority of the Mass for the vehicle (or large object). The
 Center of Mass will be generated at the center of this Physics Body, which can make the vehicle handle oddly, so you can adjust the Center of Mass to
 account for where the mass of the vehicle is really located.
 
@@ -26,7 +28,7 @@ Also, when you consider where to place the Center of Mass, it is worth noting th
 
 |  |  |
 | --- | --- |
-|  |  |
+| [Video: 0\_ijvgs4ql](https://dev.epicgames.com/community/api/cms/videos/0_ijvgs4ql/embed.html) | [Video: 0\_9sh1tu5k](https://dev.epicgames.com/community/api/cms/videos/0_9sh1tu5k/embed.html) |
 | Center of Mass: X: 0, Y: 0, Z: 0 | Center of Mass: X: -25, Y: 0, Z: -10 |
 
 ## Debugging Center of Mass

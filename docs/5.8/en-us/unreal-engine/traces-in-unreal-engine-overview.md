@@ -1,8 +1,10 @@
 # Traces Overview
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/traces-in-unreal-engine---overview
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/traces-in-unreal-engine-overview
 
 > Application Version: 5.8
+
+Overview of the Unreal Engine 5 tracing system.
 
 **Traces** offer a method for reaching out to your levels and getting feedback on what is present along a line segment. You use them by providing two endpoints (start and end locations) and the physics system "traces" a line segment between those points, reporting any Actors (with collision) that it hits. Traces are essentially the same as **Raycasts** or **Raytraces** in other software packages.
 
@@ -12,7 +14,7 @@ Whether you want to know if one **Actor** can "see" another, figure out the norm
 
 Since Traces use the physics system, you'll be able to define the category of thing you want to trace against. There are two broad categories to choose from: Channels and Object Types. Channels are used for things like visibility and the camera, and almost exclusively have to do with tracing. Object Types are the physics types of Actors with the collision in your scene, such as Pawns, Vehicles, Destructible Actors, and so on.
 
-You can add more Channels and Object types as you need them. See [Add a Custom Object Type to Your Project](https://dev.epicgames.com/documentation/unreal-engine/add-a-custom-object-type-to-your-project-in-unreal-engine?application_version=5.8) for more information on how to do this.
+You can add more Channels and Object types as you need them. See [Add a Custom Object Type to Your Project](add-a-custom-object-type-to-your-project-in-unreal-engine.md) for more information on how to do this.
 
 ## Returning Single or Multiple Hits
 
@@ -48,7 +50,9 @@ Shape Traces function like Line Traces, where you are sweeping and checking for 
 
 A trace can return the UV Coordinates of the Actor it hit, assuming trace complex is used. As of 4.14 this only works on **Static Mesh Components**, **Procedural Mesh Components**, and **BSP**. It will **not** work on **Skeletal Mesh Components** because you trace against the **Physics Asset**, which doesn't have UV coordinates (even if you choose to trace complex).
 
-Using this feature will increase CPU memory usage because Unreal Engine needs to keep an additional copy of vertex positions and UV coordinates in the main memory.
+> [!NOTE]
+>
+> Using this feature will increase CPU memory usage because Unreal Engine needs to keep an additional copy of vertex positions and UV coordinates in the main memory.
 
 ### Enabling UV Coordinates from Trace
 
@@ -62,8 +66,10 @@ To enable this feature, follow these steps:
    ![Enable the Support UV From Hit Results feature in the Physics Section of your Project Settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7699bf74-fbeb-4503-bb08-0e05d92e0510/project-settings.png)
 3. Restart the Editor.
 
-   You can inspect the Blueprint **Find Collision UV** node using this feature before restarting the editor; however, the node will only return [0.0, 0.0] when you inspect it.
-   If you want the node to return the correct UV data, you'll have to restart the editor.
+   > [!NOTE]
+   >
+   > You can inspect the Blueprint **Find Collision UV** node using this feature before restarting the editor; however, the node will only return [0.0, 0.0] when you inspect it.
+   > If you want the node to return the correct UV data, you'll have to restart the editor.
 
 ## Other Features
 

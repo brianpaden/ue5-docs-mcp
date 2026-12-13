@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
-**Temporal Upscalers** use data from the current and previous frames to produce a high-quality upscaled result. Temporal upscalers all work the same with Unreal Engine, whether they are Unreal Engine 4's Temporal Anti-Aliasing Upscaling (TAAU), Unreal Engine 5's [Temporal Super Resolution](https://dev.epicgames.com/documentation/unreal-engine/temporal-super-resolution-in-unreal-engine?application_version=5.8), or a third-party distributed plugins such as NVIDIA's DLSS 2+ Super Resolution, AMD's FSR 2.0+, and Intel's XeSS. They all plug into the post-processing chain in the same location — between Depth of Field and Motion Blur.
+How temporal upscalers are used in Unreal Engine.
+
+**Temporal Upscalers** use data from the current and previous frames to produce a high-quality upscaled result. Temporal upscalers all work the same with Unreal Engine, whether they are Unreal Engine 4's Temporal Anti-Aliasing Upscaling (TAAU), Unreal Engine 5's [Temporal Super Resolution](temporal-super-resolution-in-unreal-engine.md), or a third-party distributed plugins such as NVIDIA's DLSS 2+ Super Resolution, AMD's FSR 2.0+, and Intel's XeSS. They all plug into the post-processing chain in the same location — between Depth of Field and Motion Blur.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0c481fd9-8d1a-4e99-9389-10bf8e15fdea/8-pipeline-tsr.png)
 
-Regardless of what temporal upscaler is being used, the rendering resolution is controlled consistently using [Screen Percentage](https://dev.epicgames.com/documentation/unreal-engine/screen-percentage-with-temporal-upscale-in-unreal-engine?application_version=5.8) or with [Dynamic Resolution](https://dev.epicgames.com/documentation/404) when supported.
+Regardless of what temporal upscaler is being used, the rendering resolution is controlled consistently using [Screen Percentage](screen-percentage-with-temporal-upscale-in-unreal-engine.md) or with [Dynamic Resolution](https://dev.epicgames.com/documentation/404) when supported.
 
 ## Automatic View Texture Mip Bias
 
@@ -21,9 +23,9 @@ With a **Texture Sample** node selected in the Material Graph, you can use its *
 Automatic View Mip Bias can become problematic for textures with lots of small or high-frequency detail when combined with lower primary screen percentages, as sharper detail can be lost. You can compensate by setting **MipValueMode** to **MipBias** to apply some value to the **Bias** input on the Texture Sample or to the Const Mip Value in the Details panel, or you can opt out of Automatic View Mip Bias completely.
 
 ![Example of Mip Value on Fence Mesh](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e1eb8dcc-1ff8-4b74-a35a-930b9c6cc93d/10-example-mip-bias.jpg)
-
-
-Automatic View Mip Bias only happens when either TAAU or TSR is enabled. Other anti-aliasing methods, such as MSAA and FXAA, do not use this setting.
+> [!NOTE]
+>
+> Automatic View Mip Bias only happens when either TAAU or TSR is enabled. Other anti-aliasing methods, such as MSAA and FXAA, do not use this setting.
 
 ## Post Process Materials After TSR
 
@@ -41,7 +43,7 @@ If you want to recompute the viewport UV from the pixel position, multiply **Sce
 
 ## Temporal Upscaler Visualization Show Flag
 
-The **Temporal Upscaler** visualization show flag includes an overview of all relevant buffers that can help debug common ghosting problems that affect all temporal upscalers, such as [Temporal Super Resolution](https://dev.epicgames.com/documentation/unreal-engine/temporal-super-resolution-in-unreal-engine?application_version=5.8)
+The **Temporal Upscaler** visualization show flag includes an overview of all relevant buffers that can help debug common ghosting problems that affect all temporal upscalers, such as [Temporal Super Resolution](temporal-super-resolution-in-unreal-engine.md)
 , Temporal Anti-Aliasing or third party plugins. Common issues can include the wrong velocity vector of objects, ghosting with translucency, overly dark pre-exposure of internal buffers that cause TSR to be misled by what the actual exposure is for pixels, and generally any artifacts produced by other rendering algorithms.
 
 You can access this show flag from the Level Editor's **Show > Visualize** menu by selecting **Temporal Upscaler (TSR, TAAU, or third party plugins)**.
@@ -52,7 +54,7 @@ This visualization mode includes raw input and output buffers to help you diagno
 
 |  |  |
 | --- | --- |
-|  |  |
+| temporal upscalers visualizationmap | temporal upscalers visualization |
 | Temporal Upscaler Visualization Map | Temporal Upscaler Visualization with Example Scene |
 
 Each of these is the raw inputs and outputs of the temporal upscaler. Colors are still in pre-exposed linear color space.
@@ -61,13 +63,13 @@ Each of these is the raw inputs and outputs of the temporal upscaler. Colors are
 
 #### Thumbnails annotated with the corresponding command to dig deeper
 
-Each thumbnail is annotated with the console command that shares its name with the resource name used in resource debugging tools, such as [DumpGPU](https://dev.epicgames.com/documentation/unreal-engine/gpudump-viewer-tool-in-unreal-engine?application_version=5.8) and other third-party GPU debugging tools. For example, the depth buffer is called **SceneDepthZ**, and it can be visualized with our runtime visualization tool using `vis SceneDepth`.
+Each thumbnail is annotated with the console command that shares its name with the resource name used in resource debugging tools, such as [DumpGPU](gpudump-viewer-tool-in-unreal-engine.md) and other third-party GPU debugging tools. For example, the depth buffer is called **SceneDepthZ**, and it can be visualized with our runtime visualization tool using `vis SceneDepth`.
 
-Below is an example of the TSR pass using the SceneDepthZ in [DumpGPU](https://dev.epicgames.com/documentation/unreal-engine/gpudump-viewer-tool-in-unreal-engine?application_version=5.8).
+Below is an example of the TSR pass using the SceneDepthZ in [DumpGPU](gpudump-viewer-tool-in-unreal-engine.md).
 
 ![DumpGPU Example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/606fa33e-a82e-4b97-a7a0-f03d68c51f68/dumpgpu.png)
 
-These are some tips you can use with [DumpGPU](https://dev.epicgames.com/documentation/unreal-engine/gpudump-viewer-tool-in-unreal-engine?application_version=5.8) for debugging temporal upscalers:
+These are some tips you can use with [DumpGPU](gpudump-viewer-tool-in-unreal-engine.md) for debugging temporal upscalers:
 
 * Use `r.DumpGPU.Root *PostProcess*` to dump only the post processing chain that contains the temporal upscaler being used to speed up the process. For TSR specifically, you can use `r.DumpGPU.Root *TSR*`, which includes the pass producing TSR.Moire.Luma earlier in the pipeline.
 * If you notice ghosting, you can debug it in DumpGPU. You can delay the dump by a few seconds from the execution of the DumpGPU command with `r.DumpGPU.Delay 3` (in seconds) to give you time to reproduce the ghosting with gameplay logic.
@@ -85,9 +87,9 @@ The **VisualizeMotionBlur** show flag (located in the **Show > Visualize** menu 
 The Visualize Reprojection show (located in the **Show > Visualize** menu of the Level Viewport) reprojects the previous frame displayed using a motion vector and displays in color any difference between the current frame and that reprojected last frame. This allows for verification that even if the motion vector may look coherent with the motion of objects, they do indeed reproject the previous frame precisely. This is important for the quality of temporal upscalers and other internal temporal accumulation.
 
 ![visualize reprojection](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/01394ce8-87c1-49af-af95-063db7569c6e/visreprojection.png)
-
-
-VisualizeReprojection shows images to see reprojection failure. If you suspect an object has the wrong moton vector because it doesn't have enough texture details, try applying a material with more texture details. This material has an object-spaced aligned grid and can even work on animated Skeletal Meshes before bone transformation.
+> [!TIP]
+>
+> VisualizeReprojection shows images to see reprojection failure. If you suspect an object has the wrong moton vector because it doesn't have enough texture details, try applying a material with more texture details. This material has an object-spaced aligned grid and can even work on animated Skeletal Meshes before bone transformation.
 
 For reference, the scene below is using the VisualizeMotionBlur and VisualizeReprojection show flags with the raw internal velocity buffer (`vis SceneVelocity`) to show static geometry draws as black.
 
@@ -101,7 +103,9 @@ Translucent materials can also be a challenge for depth of field for VFX happeni
 
 When it happens that post DOF translucent behind the focus distance is drawn before DOF, the DOF blurring of the full image makes it a lot simpler for the temporal upscaler to reproject it without introducing ghosting because of depth of field's blur minimizes noise coming into the scene color input.
 
-Post DOF translucency format is premultiplied RGBA with Alpha = Translucency = 1 - Opacity. It gets composed onto scene color so that `SceneColor.rgb = SceneColor.rgb * PostDOFTranlucency.a + PostDOFTranslucency.rgb`.
+> [!NOTE]
+>
+> Post DOF translucency format is premultiplied RGBA with Alpha = Translucency = 1 - Opacity. It gets composed onto scene color so that `SceneColor.rgb = SceneColor.rgb * PostDOFTranlucency.a + PostDOFTranslucency.rgb`.
 
 #### Summary
 

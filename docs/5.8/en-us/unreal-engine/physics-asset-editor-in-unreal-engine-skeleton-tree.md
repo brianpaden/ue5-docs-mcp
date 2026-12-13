@@ -1,12 +1,14 @@
 # Physics Asset Editor - Skeleton Tree
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/physics-asset-editor-in-unreal-engine---skeleton-tree
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/physics-asset-editor-in-unreal-engine-skeleton-tree
 
 > Application Version: 5.8
 
+User guide for the Skeleton Tree inside the Physics Asset Editor.
+
 ![The Skeleton Tree panel in the Physics Asset Editor shows the skeletal hierarchy of the current Skeleton asset](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1b2de95f-d542-4f9e-8993-fdb147091a5c/skeleton-tree.png)
 
-The **Skeleton Tree** panel in the [Physics Asset Editor](https://dev.epicgames.com/documentation/unreal-engine/physics-asset-editor-in-unreal-engine?application_version=5.8) shows the skeletal hierarchy of the current [Skeleton](https://dev.epicgames.com/documentation/unreal-engine/physics-asset-editor-in-unreal-engine---skeleton-tree?application_version=5.8) asset, along with additional assets like the collision bodies, primitives, and constraints. Within it, you can perform the following actions:
+The **Skeleton Tree** panel in the [Physics Asset Editor](physics-asset-editor-in-unreal-engine.md) shows the skeletal hierarchy of the current [Skeleton](physics-asset-editor-in-unreal-engine-skeleton-tree.md) asset, along with additional assets like the collision bodies, primitives, and constraints. Within it, you can perform the following actions:
 
 * Select and view specific bones in the skeletal hierarchy with their attached bodies and constraints.
 * Create and edit bodies, primitives, and constraints, which can be simulated in the Viewport to see the results of ragdoll animations, constraints, and collision interaction.
@@ -16,9 +18,9 @@ The **Skeleton Tree** panel in the [Physics Asset Editor](https://dev.epicgames.
 
 ![Interface Breakdown](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8ed7bb1c-0051-4ff3-8d61-ae67ffa67988/skeleton-tree-interface.png)
 
-1. [Search Line](https://dev.epicgames.com/documentation/unreal-engine/physics-asset-editor-in-unreal-engine---skeleton-tree?application_version=5.8#searchline)
-2. [Bone Hierarchy List](https://dev.epicgames.com/documentation/unreal-engine/physics-asset-editor-in-unreal-engine---skeleton-tree?application_version=5.8#bonehierarchylist)
-3. [Skeleton Options](https://dev.epicgames.com/documentation/unreal-engine/physics-asset-editor-in-unreal-engine---skeleton-tree?application_version=5.8#skeletonshow/hideoptions)
+1. [Search Line](physics-asset-editor-in-unreal-engine-skeleton-tree.md#searchline)
+2. [Bone Hierarchy List](physics-asset-editor-in-unreal-engine-skeleton-tree.md#bonehierarchylist)
+3. [Skeleton Options](physics-asset-editor-in-unreal-engine-skeleton-tree.md#skeletonshow/hideoptions)
 
 ### Search Line
 
@@ -56,7 +58,7 @@ When right-clicking on a Bone, you will see the following context menu:
 | **Reset Selected Bone Transforms** | Reset the transforms of the selected bones. |
 | **Add Preview Asset** | Opens a menu of all eligible assets that can be temporarily attached to a bone for previewing purposes. For instance, if you want to see what a certain piece of armor would look like attached to a bone, this is the option you would use. Note, however, that this is not a permanent attachment and will only be visible while previewing. |
 | **Remove All Attached Assets** | Removes all attached assets from the Skeleton and the mesh. |
-| **Add/Replace Bodies** | Adds or replaces bodies for the selected bones using the current generation settings found in the [Tools](https://dev.epicgames.com/documentation/unreal-engine/physics-asset-editor-in-unreal-engine---tools-and-profiles?application_version=5.8#toolstab) tab. |
+| **Add/Replace Bodies** | Adds or replaces bodies for the selected bones using the current generation settings found in the [Tools](physics-asset-editor-in-unreal-engine-tools-and-profiles.md#toolstab) tab. |
 | **Add Shape** | Adds shapes to the body. |
 | **Select All Bodies** | Selects all bodies in the Skeleton Tree. |
 | **Select Simulated Bodies** | Selects all simulated bodies in the Skeleton Tree. |
@@ -71,7 +73,7 @@ When right-clicking on a Body, you will see the following context menu:
 
 | Option | Description |
 | --- | --- |
-| **Regenerate Bodies** | Regenerates the selected bodies using the current generation settings found in the [Tools](https://dev.epicgames.com/documentation/unreal-engine/physics-asset-editor-in-unreal-engine---tools-and-profiles?application_version=5.8#toolstab) tab. |
+| **Regenerate Bodies** | Regenerates the selected bodies using the current generation settings found in the [Tools](physics-asset-editor-in-unreal-engine-tools-and-profiles.md#toolstab) tab. |
 | **Add Shape** | Adds shapes to this body. A Box, Sphere, or Capsule shape can be selected. |
 | **Collision** | Adjust collision between bodies.   * **Weld**: Weld the currently selected bodies together. * **Enable Collision**: Enable collision between the currently selected bodies. * **Enable Collision All**: Enable collision between the currently selected bodies and all bodies. * **Disable Collision**: Disable collision between the currently selected bodies. * **Disable Collision All**: Disable collision between the currently selected bodies and all bodies. |
 | **Constraint selected bodies** | Create a constraint between all selected bodies as children and the last selected body as parent. |

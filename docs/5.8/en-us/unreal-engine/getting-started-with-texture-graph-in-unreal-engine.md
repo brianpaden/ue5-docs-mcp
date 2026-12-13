@@ -4,15 +4,17 @@
 
 > Application Version: 5.8
 
-The **Texture Graph Editor** provides artists with a node-based interface to procedurally create and edit textures in Unreal Engine. With a node graph similar to the [Material Editor](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-editor-user-guide?application_version=5.8), you arrange nodes in the editor to build a texture graph that represents an image. From the graph, you output textures. The network of nodes saves as a **texture graph asset**.
+Fundamentals of the Texture Graph Editor and asset to procedurally create textures.
+
+The **Texture Graph Editor** provides artists with a node-based interface to procedurally create and edit textures in Unreal Engine. With a node graph similar to the [Material Editor](unreal-engine-material-editor-user-guide.md), you arrange nodes in the editor to build a texture graph that represents an image. From the graph, you output textures. The network of nodes saves as a **texture graph asset**.
 
 ## Using the Texture Graph
 
-[Textures](https://dev.epicgames.com/documentation/unreal-engine/textures-in-unreal-engine?application_version=5.8) are image assets and part of the core process for creating experiences in Unreal Engine. Textures are primarily used in materials and user interfaces (UI). You can apply textures directly as an input (like base color), use them as a mask, or use the RGBA values in other calculations. Textures can be unique to an asset or tiled.
+[Textures](textures-in-unreal-engine.md) are image assets and part of the core process for creating experiences in Unreal Engine. Textures are primarily used in materials and user interfaces (UI). You can apply textures directly as an input (like base color), use them as a mask, or use the RGBA values in other calculations. Textures can be unique to an asset or tiled.
 
-[Materials](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-materials?application_version=5.8) define the surface properties of meshes and may sample several textures for different purposes. For instance, a simple material may have a Base Color, Specular and Normal Map textures. In addition, there may be a map for Emissive and Roughness stored in the alpha channels of one or more of these same textures. The process of packing multiple values in a single texture makes them readily available while saving draw calls for performance and reducing disk space.
+[Materials](unreal-engine-materials.md) define the surface properties of meshes and may sample several textures for different purposes. For instance, a simple material may have a Base Color, Specular and Normal Map textures. In addition, there may be a map for Emissive and Roughness stored in the alpha channels of one or more of these same textures. The process of packing multiple values in a single texture makes them readily available while saving draw calls for performance and reducing disk space.
 
-You can combine texture graphs with Blueprints, materials, and material functions for unique workflows only possible within Unreal Engine. The editor works with the [Texture Asset Editor](https://dev.epicgames.com/documentation/unreal-engine/texture-asset-editor-in-unreal-engine?application_version=5.8), which provides additional controls for managing the texture asset.
+You can combine texture graphs with Blueprints, materials, and material functions for unique workflows only possible within Unreal Engine. The editor works with the [Texture Asset Editor](texture-asset-editor-in-unreal-engine.md), which provides additional controls for managing the texture asset.
 
 ## Loading the Plugin
 
@@ -174,7 +176,7 @@ _Texture Graph Node_
 
 You can combine a texture graph with Blueprints for a wide range of pipeline related functions to streamline common tasks.
 
-When you load the Texture Graph plugin, you get additional functions in the [palette] of the Blueprint Editor. To learn more about Blueprints, see [Blueprints Visual Scripting](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8) and [Blueprint Editor Palette](https://dev.epicgames.com/documentation/unreal-engine/palette-in-the-bleprints-visual-scripting-editor-for-unreal-engine?application_version=5.8).
+When you load the Texture Graph plugin, you get additional functions in the [palette] of the Blueprint Editor. To learn more about Blueprints, see [Blueprints Visual Scripting](blueprints-visual-scripting-in-unreal-engine.md) and [Blueprint Editor Palette](palette-in-the-bleprints-visual-scripting-editor-for-unreal-engine.md).
 
 With these functions an existing graph can be controlled easily. For example, you can have a basic texture graph that creates a common UV checker pattern.
 
@@ -188,6 +190,6 @@ For a full list of functions and descriptions, see the [Blueprint API](https://d
 
 With the fundamentals of texture graph, use the following resources to learn more about the nodes and to get started creating textures.
 
-- [Related Document](en-us/unreal-engine/making-your-first-texture-graph-in-unreal-engine.md)
+- [Making your First Texture Graph](making-your-first-texture-graph-in-unreal-engine.md) — Procedurally create a UV checker pattern texture with the Texture Graph Editor.
 
-- [Related Document](en-us/unreal-engine/texture-graph-node-reference-in-unreal-engine.md)
+- [Texture Graph Node Reference](texture-graph-node-reference-in-unreal-engine.md) — Texture Graph node reference for procedurally creating and editing textures.

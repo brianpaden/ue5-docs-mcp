@@ -4,12 +4,14 @@
 
 > Application Version: 5.8
 
+Methods of creating new instances of Objects in gameplay code.
+
 ## NewObject
 
 `NewObject()` is the simplest UObject factory method. It takes in an optional outer object and class and creates a new instance with an automatically generated name.
 
-```
-	template< class T >
+```cpp
+template< class T >
 	T* NewObject
 	(
 		UObject* Outer=(UObject*)GetTransientPackage(),
@@ -25,10 +27,10 @@
 
 ## NewNamedObject
 
-`NewNamedObject()` expands on `NewObject()` by allowing a name for the new instance as well as [Object Flags](https://dev.epicgames.com/documentation/unreal-engine/creating-objects-in-unreal-engine?application_version=5.8#objectflags) and a template object to be specified as an argument.
+`NewNamedObject()` expands on `NewObject()` by allowing a name for the new instance as well as [Object Flags](creating-objects-in-unreal-engine.md#object-flags) and a template object to be specified as an argument.
 
-```
-	template< class TClass >
+```cpp
+template< class TClass >
 	TClass* NewNamedObject
 	(
 		UObject* Outer,
@@ -50,8 +52,8 @@
 
 For complete flexibility, new instances of `UObjects` can be created using the `ConstructObject()` function. This function calls `StaticConstructObject()`, which allocates the Object, executes the `ClassConstructor`, and performs any initialization such as loading config properties, loading localized properties, and instancing components.
 
-```
-	template< class T >
+```cpp
+template< class T >
 	T* ConstructObject
 	(
 		UClass* Class,
@@ -61,8 +63,9 @@ For complete flexibility, new instances of `UObjects` can be created using the `
 		UObject const* Template=NULL,
 		bool bCopyTransientsFromClassDefaults=false,
 		struct FObjectInstancingGraph* InstanceGraph=NULL
-	)
 ```
+
+<!-- truncated: 10 of 11 lines --> — see [source](creating-objects-in-unreal-engine.md)
 
 | Parameter | Description |
 | --- | --- |
@@ -81,7 +84,7 @@ The `EObjectFlags` enumeration is used to quickly and succinctly describe an Obj
 
 | Flag | Value | Description |
 | --- | --- | --- |
-| **Object Type** |  |  |
+| **Object Type** |   |   |
 | RF\_Public | `0x00000001` | The Object is visible outside of the package it is contained within. |
 | RF\_Standalone | `0x00000002` | The Object is kept around for editing even if is not referenced by anything. |
 | RF\_Native | `0x00000004` | The Objectis native. This is only used for `UClass` objects. |
@@ -89,12 +92,12 @@ The `EObjectFlags` enumeration is used to quickly and succinctly describe an Obj
 | RF\_ClassDefaultObject | `0x00000010` | The Object is the default object for its class, i.e. the default template that new instances of that class use when being created. |
 | RF\_ArchetypeObject | `0x00000020` | The Object is a template for another object. It is treated like a class default object. |
 | RF\_Transient | `0x00000040` | The Object is not saved to disk. |
-| **Garbage Collection** |  |  |
+| **Garbage Collection** |   |   |
 | RF\_RootSet | `0x00000080` | The Object is not garbage collected even if it is not referenced by anything. |
 | RF\_IsLazyReferenced | `0x00000100` | The Object is referenced by a lazy pointer and requires additional cleanup upon deletion. |
 | RF\_Unreachable | `0x00000200` | The Object is not reachable on the object graph. |
 | RF\_TagGarbageTemp | `0x00000400` | The Object is marked for use by various utilities that use garbage collection. This flag is not interpreted by the garbage collector itself. |
-| **Object Lifetime** |  |  |
+| **Object Lifetime** |   |   |
 | RF\_NeedLoad | `0x00000800` | The Object needs loading. |
 | RF\_AsyncLoading | `0x00001000` | The Object is being loaded asynchronously. |
 | RF\_NeedPostLoad | `0x00002000` | The Object needs to be post-loaded. |
@@ -102,9 +105,9 @@ The `EObjectFlags` enumeration is used to quickly and succinctly describe an Obj
 | RF\_PendingKill | `0x00008000` | The Object is pending destruction. Marks the Object as being invalid for gameplay purposes, but still a valid Object. |
 | RF\_BeginDestroyed | `0x00010000` | The Object has had `BeginDestroy()` called on it. |
 | RF\_FinishDestroyed | `0x00020000` | The Object has had `FinishDestroy()` called on it. |
-| **Special Masks** |  |  |
+| **Special Masks** |   |   |
 | RF\_AllFlags | `0x0003ffff` | The Object has all flags. Used mainly for error checking. |
 | RF\_NoFlags | `0x00000000` | The Object has no flags. Used to avoid a cast. |
-| **Predefined Groups** |  |  |
-| RF\_Load | `RF_Public | RF_Standalone | RF_Native | RF_Transactional | RF_ClassDefaultObject | RF_ArchetypeObject` | Flags loaded from Unreal files. |
-| RF\_PropagateToSubobjects | `RF_Public | RF_ArchetypeObject | RF_Transactional` | Flags inherited by sub-objects from their super-objects. |
+| **Predefined Groups** |   |   |
+| RF\_Load | `RF_Public \| RF_Standalone \| RF_Native \| RF_Transactional \| RF_ClassDefaultObject \| RF_ArchetypeObject` | Flags loaded from Unreal Engine files. |
+| RF\_PropagateToSubobjects | `RF_Public \| RF_ArchetypeObject \| RF_Transactional` | Flags inherited by sub-objects from their super-objects. |

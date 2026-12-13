@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to switch between the generic UE shader library and the Apple native shader library.
+
 ## Introduction
 
 On Apple platforms, the default behavior is now to use UE's `FMetalIoStoreShaderCodeArchive` for shader storage instead of the `FMetalShaderLibrary` native Metal shader library, bringing UE shader functionality for Apple platforms in line with other platforms.
@@ -56,38 +58,22 @@ You can find both `bSharedMaterialNativeLibraries` and the shader group compress
 
 If you want to disable compression for use with mmap on iOS, you can optionally keep it on for specific pak chunks using `FilteredShaderGroupCompressionContainers`:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "config",
-  "title": "",
-  "code_preview": "[/Script/UnrealEd.ProjectPackagingSettings]\nbSharedMaterialNativeLibraries=false\nbFilterShaderGroupCompression=true\n; Optional: keep compression on for these chunks (omit to disable everywhere)\n+FilteredShaderGroupCompressionContainers=pakchunk30\n+FilteredShaderGroupCompressionContainers=pakchunk31",
-  "lines_of_code": 6,
-  "id": 186712,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODY3MTIsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo1MjoyNyswMDowMCJ9--7f4542cb8767794e0b0b718674cc90ee514951de3a16f98b62e3a183fd98d8e0",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```ini
+[/Script/UnrealEd.ProjectPackagingSettings]
+bSharedMaterialNativeLibraries=false
+bFilterShaderGroupCompression=true
+; Optional: keep compression on for these chunks (omit to disable everywhere)
++FilteredShaderGroupCompressionContainers=pakchunk30
++FilteredShaderGroupCompressionContainers=pakchunk31
 ```
 
 #### Enable Memory Mapping (iOS)
 
 The mmap functionality for iOS requires you to also disable compression. Add the following to `{Game}.Target.cs`:
 
-```json
+```csharp
+if (Target.Platform == UnrealTargetPlatform.IOS)
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "c_sharp",
-  "title": "",
-  "code_preview": "if (Target.Platform == UnrealTargetPlatform.IOS)\n{\n    GlobalDefinitions.Add(&quot;USE_MMAPPED_SHADERARCHIVE=1&quot;);\n}\n",
-  "lines_of_code": 4,
-  "id": 186713,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODY3MTMsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo1MjoyNyswMDowMCJ9--432776eb37d9b4110bfbd4ca5fad331a957642a08275f2c87c0a4766f9eecc93",
-  "settings": {
-    "is_hidden": false
-  }
+    GlobalDefinitions.Add("USE_MMAPPED_SHADERARCHIVE=1");
 }
 ```

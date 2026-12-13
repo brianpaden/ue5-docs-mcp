@@ -4,11 +4,15 @@
 
 > Application Version: 5.8
 
+Use Player Start Actors to set up starting locations for players.
+
 For any Unreal Engine project that uses playable characters, you can use the **Player Start** Actor to control where, in the game world, each player character will spawn at runtime.
 
 The Player Start Actor is visually represented as a game controller icon with a flag and an arrow that indicates which direction the player will be facing when they spawn.
 
 When you select a Player Start Actor, you will see two additional components: a Capsule that is a visual representation of the physical space the Actor occupies in the game world, and a Transform widget.
+
+![Player Start actors, selected and unselected](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1f2ab129-d04b-41af-a1d7-92dd207ce665/ue5_1-player-start-actors.png)
 
 A Player Start Actor in the Level. Left: Unselected; Right: Selected.
 Click the image for full size.
@@ -19,9 +23,13 @@ If your Level doesn't have a Player Start Actor, the player will always start at
 
 Player Start Actors are placed into the Level via drag-and-drop, same as other Actors.
 
-You can have multiple Player Start Actors into the Level and control which Player Start is used as the player spawn location using Blueprint or C++.
+> [!TIP]
+>
+> You can have multiple Player Start Actors into the Level and control which Player Start is used as the player spawn location using Blueprint or C++.
 
 To place a Player Start Actor, follow these steps:
+
+![Visual illustration of the workflow described below this image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8c39cc1d-e845-4d1a-b8ae-4228140d0260/ue5_1-place-player-start-actor.png)
 
 Click the image for full size.
 
@@ -36,6 +44,8 @@ If you have more than one Player Start Actor in your Level, the player will star
 ## Player Start BADsize Warning
 
 While placing or moving a Player Start Actor, you may see a white label with red borders and the text **BADsize**.
+
+![A Player Start Actors with a BADSize warning](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e8078a65-1f33-467a-8a59-84a361942a1f/ue5_1-player-start-badsize.png)
 
 Click the image for full size.
 
@@ -56,11 +66,13 @@ The following nodes for working Player Start Actors are available in the **Game 
 
 The screenshot below shows an example of how to use these nodes to restart a player at the location of a Player Start with the tag `TheStartIWant` when pressing the **E** key. If you want to try this yourself, recreate these nodes in your project's **Game Mode** Blueprint.
 
+![Example Blueprint use of the FindPlayerStart and Restart Player at Player Start nodes](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/194a4867-1862-4219-bb7f-187827c78e44/ue5_1-player-start-blueprint-example.png)
+
 Click the image for full size.
 
 ## Ignoring Player Start in PIE
 
-When you preview your game in the Unreal Editor using [Play-in-Editor (PIE)](https://dev.epicgames.com/documentation/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.8), you may not want to spawn your character at the position of the Player Start actor. Instead, you might want to navigate to a specific location in your level first, and start your PIE session from that location.
+When you preview your game in the Unreal Editor using [Play-in-Editor (PIE)](playing-and-simulating-in-unreal-engine.md), you may not want to spawn your character at the position of the Player Start actor. Instead, you might want to navigate to a specific location in your level first, and start your PIE session from that location.
 
 There are two ways you can achieve this:
 
@@ -87,7 +99,9 @@ The engine calls `FindPlayerStart()` automatically whenever it needs a new start
 
 This is a good choice to override if you may want to determine a different starting location when a player restarts than the one that was chosed when they initially joined the game.
 
-`FindPlayerStart()` also accepts an Incoming Name parameter. If this name is provided, the default implementation looks for a Player Start Actor that has been assigned the matching string in its Player Start Tag setting. If it finds a matching Player Start Actor, it returns that Actor. This behavior can be useful if you call `FindPlayerStart()` in your own gameplay code. However, the engine does not provide an Incoming Name in most cases when it calls `FindPlayerStart()` internally.
+> [!NOTE]
+>
+> `FindPlayerStart()` also accepts an Incoming Name parameter. If this name is provided, the default implementation looks for a Player Start Actor that has been assigned the matching string in its Player Start Tag setting. If it finds a matching Player Start Actor, it returns that Actor. This behavior can be useful if you call `FindPlayerStart()` in your own gameplay code. However, the engine does not provide an Incoming Name in most cases when it calls `FindPlayerStart()` internally.
 
 ### ChoosePlayerStart
 
@@ -99,6 +113,10 @@ This is a good choice to override if you want to keep the default behavior of `F
 
 The following implementation of `FindPlayerStart()` is from a Blueprint class that derives from Game Mode Base. It gets the current Game State, and looks for a reference position called Checkpoint Location that has been saved in that Game State. If it is able to get that reference position from the Game State, it returns the Player Start Actor that is closest to that position. Otherwise, it falls back on choosing a Player Start Actor at random by calling the original implementation in the base class.
 
+![Example Blueprint override for the FindPlayerStart function](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ea161cba-3e81-4c87-a315-7164d427e7b0/game-mode-find-player-start.png)
+
 Click the image for full size.
 
-For more information on the Game Mode and Game State, see [Game Mode and Game State](https://dev.epicgames.com/documentation/unreal-engine/game-mode-and-game-state-in-unreal-engine?application_version=5.8).
+> [!NOTE]
+>
+> For more information on the Game Mode and Game State, see [Game Mode and Game State](game-mode-and-game-state-in-unreal-engine.md).

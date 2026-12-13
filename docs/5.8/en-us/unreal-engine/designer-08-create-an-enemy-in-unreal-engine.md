@@ -4,17 +4,19 @@
 
 > Application Version: 5.8
 
+Build game logic to create Enemy Characters that deal and receive damage.
+
 In this part of the tutorial, you will create an enemy NPC that detects, chases, and damages the player. In addition, the enemy will be able to receive damage and navigate around the environment to avoid obstacles using a **Navigation Mesh**.
 
 First you will create the enemy logic using Blueprint Visual Scripting as with the previous tutorials. Then, you’ll create the Navigation Mesh to define the zones that **AI Controller**-possessed characters can navigate during gameplay.
 
 ## Before You Begin
 
-Make sure you understand these topics covered in the previous section of the [Design a Puzzle Adventure](https://dev.epicgames.com/documentation/unreal-engine/design-a-puzzle-adventure-game-in-unreal-engine?application_version=5.8):
+Make sure you understand these topics covered in the previous section of the [Design a Puzzle Adventure](design-a-puzzle-adventure-game-in-unreal-engine.md):
 
 - Blueprints and Blueprint Functions
 
-You’ll need the following assets from [Create a Key](https://dev.epicgames.com/documentation/unreal-engine/designer-02-create-a-key-in-unreal-engine?application_version=5.8):
+You’ll need the following assets from [Create a Key](designer-02-create-a-key-in-unreal-engine.md):
 
 - `BPL_FPGame` Blueprint Function Library
 
@@ -28,27 +30,11 @@ To add navigation mesh to your level, follow these steps:
 
 1. In Unreal Editor’s Level Editor, in the **Main Toolbar**, click the **Create** button, go to **Volumes** and select **Nav Mesh Bounds Volume**. This creates a navigable zone for the AI in your project. ![Image](https://dev.epicgames.com/community/api/documentation/image/9644f0ce-1014-42ee-bee8-895200757569)
 2. Using the **Transform** tools, move the NavMesh to intersect with the floor in your level.
-3. Press **P** on your keyboard to toggle the debug view. Use this to view the NavMesh details in the level viewport — including the navigable zones on the level, as well as text-based debug information on the left-hand side of the viewport.
+3. Press **P** on your keyboard to toggle the debug view. Use this to view the NavMesh details in the level viewport — including the navigable zones on the level, as well as text-based debug information on the left-hand side of the viewport. > [!NOTE] > If you see a “NavMesh Needs To Be Rebuilt” message in the debug info, navigate in the **Menu Bar** to **Build > Build Paths**. This rebuilds your NavMesh.
 4. Continue to move and scale (**W** and **R** keys on your keyboard) the NavMesh to modify the NavMesh bounds. Scale this volume up to your liking. Ensure the bottom of the NavMesh is low enough to include any recessed floor pieces and that the top of the NavMesh is high enough to accommodate the height of the enemy. If you’re using the tutorial sample level, create and scale two Nav Mesh Bounds Volumes so they fill Hallway 3 and Room 3. ![Image](https://dev.epicgames.com/community/api/documentation/image/6d1bd313-7808-45c2-a08e-82028259f606) As you scale and move the NavMesh, you will see the green zones expanding with the size of the bounding box — unless you have some obstacles, like cubes. Any parts that are cut-off in red mean that they are unnavigable by AI in your game.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If Unreal Editor is including anything in the NavMesh that it shouldn’t, select that mesh level object and disable <b>Can Ever Affect Navigation</b> in the <b>Details </b>panel.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If Unreal Editor is including anything in the NavMesh that it shouldn’t, select that mesh level object and disable **Can Ever Affect Navigation** in the **Details** panel.
 
 ## Create an Enemy
 
@@ -156,7 +142,7 @@ To set the enemy’s movement speed when the game starts, follow these steps:
 4. Right-click the green **Max Walk Speed** pin of the **Set** node and select **Promote to Variable**. This creates a new variable in the My Blueprint panel, under the Variables list.
 5. Rename this variable `Max Speed`. Click the **eye** icon next to the variable to turn this into a public and editable variable.
 6. Change its **Category** to **Setup**.
-7. **Compile** the blueprint, and in the **Details** panel, set **Max Speed**’s **Default Value** to `200`.
+7. **Compile** the blueprint, and in the **Details** panel, set **Max Speed**’s **Default Value** to `200`. > [!NOTE] > Always assign your editable variables a default value. If you forgot to change its value in the level editor, and the default value was 0, the enemy would not be able to move.
 8. Connect **Event BeginPlay** to the **Set Max Walk Speed** node. ![Image](https://dev.epicgames.com/community/api/documentation/image/fa25a216-6794-4f9b-b0b4-f98e6f73684b)
 
 Next, two variables will track the enemy’s health. **TotalHP**, an instance-editable variable, sets the enemy’s starting HP. **CurrentHP** tracks how much health the enemy has during gameplay as they’re damaged by the player or environment.
@@ -173,7 +159,7 @@ You’ll be performing a lot of actions with the player character in this event 
 
 To set up a variable for the player character, follow these steps:
 
-1. In the **Variables** list, create a new variable named `PlayerRef` and change its type to **Character** (Object Reference). ![Image](https://dev.epicgames.com/community/api/documentation/image/40c49512-b622-4af3-9249-46223601747a)
+1. In the **Variables** list, create a new variable named `PlayerRef` and change its type to **Character** (Object Reference). ![Image](https://dev.epicgames.com/community/api/documentation/image/40c49512-b622-4af3-9249-46223601747a) > [!NOTE] > Creating a reference variable for the Character Object is better for your project’s performance than calling the **Get Player Character** function each time you need to reference the player.
 2. After the Set Current HP node, connect a Set PlayerRef node.
 3. For its **Player Ref** input pin, connect a **Get Player Character** node. Ensure the **Player Index** value is **0**. This is the default index for the first player character spawned into the level. ![Image](https://dev.epicgames.com/community/api/documentation/image/8657b742-15a2-45ab-9eec-49a52a6e6cc3)
 
@@ -184,7 +170,7 @@ Next, you’ll create the logic for moving the enemy towards the player. You can
 To create a custom event that triggers a move action, follow these steps:
 
 1. Right-click anywhere in the event graph and enter `Custom Event` in the search field. Click the **Add Custom Event** option in the list and name this event **MoveToPlayer**.
-2. Drag the pin of the **MoveToPlayer** event node and search for and create an **AI MoveTo** node. This node is an action that pawns with an AI Controller use to move to a specific location. In this case, you will use it to move the enemy to the player.
+2. Drag the pin of the **MoveToPlayer** event node and search for and create an **AI MoveTo** node. This node is an action that pawns with an AI Controller use to move to a specific location. In this case, you will use it to move the enemy to the player. > [!NOTE] > Just like your player character is possessed with a Player Controller, NPC characters can be possessed with an AI Controller. To view **Auto Possess AI** settings in the `BP_Enemy` blueprint, select the root component and go to the **Pawn** category in the **Details** panel. > > ![Image](https://dev.epicgames.com/community/api/documentation/image/ac31fed1-c43b-40c0-b8e7-e9176a31867f)
 3. On the **AI MoveTo** node, drag the **Pawn** pin and enter `Self` in the search field. Select **Get a reference to self** to create a node that refers to the actor of this blueprint in-game.
 4. Drag the **Target Actor** pin of the **AI MoveTo** node and create a **Get PlayerRef** node.
 5. Set **Acceptance Radius** to `10`. This is the distance in centimeters at which the enemy considers itself to have arrived at its destination. It gives you more control than **Stop on Overlap**. ![Image](https://dev.epicgames.com/community/api/documentation/image/16e12da9-59eb-436b-8f9f-da9069350946)
@@ -252,40 +238,25 @@ Now, the enemy can run towards the player and then apply damage and self-destruc
 
 `BP_Enemy`’s finished **On Component Hit** logic should look like the following:
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To copy the blueprint snippet below into your <code class=\"inline-code\">BP_Enemy</code> event graph, ensure your variable names match those in the sample project.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
+> [!TIP]
+> To copy the blueprint snippet below into your `BP_Enemy` event graph, ensure your variable names match those in the sample project.
+
+_Blueprint graph snippet:_
+
+```text
+Begin Object Class=/Script/BlueprintGraph.K2Node_ComponentBoundEvent Name="K2Node_ComponentBoundEvent_0" ExportPath="/Script/BlueprintGraph.K2Node_ComponentBoundEvent'/Game/AdventureGame/Designer/Blueprints/Characters/BP_Enemy.BP_Enemy:EventGraph.K2Node_ComponentBoundEvent_0'"
+   DelegatePropertyName="OnComponentHit"
+   DelegateOwnerClass="/Script/CoreUObject.Class'/Script/Engine.PrimitiveComponent'"
+   ComponentPropertyName="CapsuleComponent"
+   EventReference=(MemberParent="/Script/CoreUObject.Package'/Script/Engine'",MemberName="ComponentHitSignature__DelegateSignature")
+   bInternalEvent=True
+   CustomFunctionName="BndEvt__BP_Enemy_CapsuleComponent_K2Node_ComponentBoundEvent_0_ComponentHitSignature__DelegateSignature"
+   NodePosX=-80
+   NodePosY=912
+   NodeGuid=A92DDABD434F0953E4F19AB48EA106FC
 ```
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "blueprint",
-  "title": "",
-  "code_preview": "Begin Object Class=/Script/BlueprintGraph.K2Node_ComponentBoundEvent Name=&quot;K2Node_ComponentBoundEvent_0&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_ComponentBoundEvent&#39;/Game/AdventureGame/Designer/Blueprints/Characters/BP_Enemy.BP_Enemy:EventGraph.K2Node_ComponentBoundEvent_0&#39;&quot;\n   DelegatePropertyName=&quot;OnComponentHit&quot;\n   DelegateOwnerClass=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.PrimitiveComponent&#39;&quot;\n   ComponentPropertyName=&quot;CapsuleComponent&quot;\n   EventReference=(MemberParent=&quot;/Script/CoreUObject.Package&#39;/Script/Engine&#39;&quot;,MemberName=&quot;ComponentHitSignature__DelegateSignature&quot;)\n   bInternalEvent=True\n   CustomFunctionName=&quot;BndEvt__BP_Enemy_CapsuleComponent_K2Node_ComponentBoundEvent_0_ComponentHitSignature__DelegateSignature&quot;\n   NodePosX=-80\n   NodePosY=912\n   NodeGuid=A92DDABD434F0953E4F19AB48EA106FC\n",
-  "lines_of_code": 156,
-  "id": 121051,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMjEwNTEsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0OCswMDowMCJ9--bd6873790267e71104d2f238a2d51ecd2c53f409797005cec040502c161aacc4",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+<!-- truncated: 10 of 156 lines --> — see [source](designer-08-create-an-enemy-in-unreal-engine.md)
 
 ## Add Distance and Obstacle Logic
 
@@ -299,7 +270,7 @@ A **Line Trace** (or raycast) is a common practice in game development. Line Tra
 
 In this tutorial, you’ll cast a line trace from the enemy character to detect when the player character is in the enemy’s line of sight.
 
-For more information about Line Traces, see the [Traces with Raycasts](https://dev.epicgames.com/documentation/unreal-engine/traces-with-raycasts-in-unreal-engine?application_version=5.8) documentation.
+For more information about Line Traces, see the [Traces with Raycasts](traces-with-raycasts-in-unreal-engine.md) documentation.
 
 To set up a function that uses a line trace to find the player, follow these steps:
 
@@ -314,7 +285,7 @@ The player reference is critical for the function to execute properly, so when t
 To check for valid input, follow these steps:
 
 1. Delete the wire between the entry node and **Return Node** by holding **Alt** and clicking the wire or either exec pin.
-2. After the function entry node, create and connect an **Is Valid** node.
+2. After the function entry node, create and connect an **Is Valid** node. > [!NOTE] > Ensure you create an **Is Valid** node represented with a question mark (**?**) icon near the bottom of the node actions list.
 3. Connect the **Player Reference** pin from the entry node to the **Input Object** pin on the **Is Valid** node.
 4. Connect the **Is Not Valid** exec pin to the **Return Node**.
 5. For the **Found** return value, connect a reference to the **PlayerFound** variable. This exits the function, returning PlayerFound=False back to the enemy’s event graph. ![Image](https://dev.epicgames.com/community/api/documentation/image/053cdb12-59d2-46d9-9c56-76face3851fd)
@@ -324,7 +295,7 @@ If the player is valid, the function should execute the line trace object, then 
 To set up the line trace, follow these steps:
 
 1. From the **Is Valid** exec pin, add a **Sequence** node to organize your logic.
-2. Drag off the **Sequence** node’s **Then 0** pin and add a **Line Trace By Channel** node. ![Image](https://dev.epicgames.com/community/api/documentation/image/f7a2d930-e0b8-4824-98cc-49158384c31e)
+2. Drag off the **Sequence** node’s **Then 0** pin and add a **Line Trace By Channel** node. ![Image](https://dev.epicgames.com/community/api/documentation/image/f7a2d930-e0b8-4824-98cc-49158384c31e) > [!NOTE] > **Line Trace By Channel** detects objects on a specific collision channel. To view collision channel settings for a blueprint, select the blueprint’s collision component, and go to the **Collision > Collision Presets** properties in the **Details** panel. The **Trace Responses** section has **Visibility** and **Camera** channels.
 3. From the function entry node, drag the **Start Location** pin and connect it to the **Line Trace By Channel** node’s **Start** pin. This sets the enemy character’s location as the starting point for the line trace.
 4. To keep your graph tidy, create a **Get Player Referenc**e node. The **f** icon in the top-right corner of the node shows it’s a function input. You can add references to these inputs like you would any other variable.
 5. Drag off the **Player Reference** pin to a blank spot in the graph. This opens the node actions list. In the list, search for and create a **Get Actor Location** node.
@@ -337,8 +308,8 @@ To check if a line trace has hit the player, follow these steps:
 
 1. Drag off the line trace’s **Out Hit** pin and add a **Break Hit Result** node. When a line trace hits an object, a lot of information is collected. You only need to use a few specific values, so a **Break Hit** **Result** node is needed to split the data into the individual components of the returned data.
 2. In the **Break Hit Result** node, click the arrow at the bottom to see more options. You want to know if the player is in line of sight and within a certain distance of the enemy, so you’ll use the **Hit Actor**pin to check for the player, and use **Trace Start**and **Trace End**to measure the distance to the hit object.
-3. Drag off the **Hit Actor** pin and add an **Equal** operator node. For the bottom input, connect a reference to the **Player Reference** function input. ![Image](https://dev.epicgames.com/community/api/documentation/image/f50da774-308a-455b-95f9-563878122a98)
-4. Create a **Distance (Vector)** node. Connect **V1** to **Trace Start** and connect **V2** to **Trace End**.
+3. Drag off the **Hit Actor** pin and add an **Equal** operator node. For the bottom input, connect a reference to the **Player Reference** function input. > [!NOTE] > To reference function input values, you can add a **Get** node similar to other variables. ![Image](https://dev.epicgames.com/community/api/documentation/image/f50da774-308a-455b-95f9-563878122a98)
+4. Create a **Distance (Vector)** node. Connect **V1** to **Trace Start** and connect **V2** to **Trace End**. > [!NOTE] > A vector is a set of X, Y, and Z values that represent an object or point’s position in 3D space. The **Distance** node calculates the distance between two of these points, which results in a float value.
 5. Drag off the **Distance** node’s **Return Value** and add a **Less (<)** node. For the bottom input, connect a reference to the **Max Detection Distance** function input.
 6. Create an **AND (Boolean)** node.
 7. Connect both the **Equals (==)** and **Less (<)** nodes’ boolean output pins to the **AND** node’s input pins. ![Image](https://dev.epicgames.com/community/api/documentation/image/1aeade31-6892-421f-9dba-c5ef528e2fa9) With this logic, the **AND** node returns true if the line trace hits an actor that’s equal to **Player Reference**, and the distance between the start of the trace (the enemy) and the end (the hit object) is less than **Max Detection Distance**.
@@ -372,40 +343,25 @@ This logic uses the **Debug** variable to determine if the Line Trace debug draw
 
 The finished **fnBPLFindPlayer** function should look like the following:
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you copy this blueprint snippet into your project, you’ll need to connect the function entry node’s <b>Exec</b> and <b>Player Reference</b> pins to the <b>Is Valid</b> node’s <b>Exec </b>and<b> Input Object</b> pins. For the snippet to copy properly, ensure the names of your function inputs match those in the sample project.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
+> [!TIP]
+> If you copy this blueprint snippet into your project, you’ll need to connect the function entry node’s **Exec** and **Player Reference** pins to the **Is Valid** node’s **Exec** and **Input Object** pins. For the snippet to copy properly, ensure the names of your function inputs match those in the sample project.
+
+_Blueprint graph snippet:_
+
+```text
+Begin Object Class=/Script/BlueprintGraph.K2Node_FunctionEntry Name="K2Node_FunctionEntry_1" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AdventureGame/Designer/Blueprints/Core/BPL_FPGame.BPL_FPGame:fnBPLFindPlayer.K2Node_FunctionEntry_1'"
+   LocalVariables(0)=(VarName="PlayerFound",VarGuid=94302A1A45BD46C79705FCB560E3EB09,VarType=(PinCategory="bool"),FriendlyName="Player Found",Category=NSLOCTEXT("KismetSchema", "Default", "Default"),PropertyFlags=5)
+   ExtraFlags=201465856
+   FunctionReference=(MemberName="fnBPLFindPlayer")
+   bIsEditable=True
+   NodePosX=-144
+   NodePosY=16
+   NodeGuid=EAFB7A904952D010872CFF829959454B
+   CustomProperties Pin (PinId=FAE6B2EF46B386BDD4702C93009F87EA,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_MacroInstance_0 CBC3A465467F6FE74EEDCEAC16F4CF48,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=E527626E432496363451E88024A71221,PinName="Player Reference",Direction="EGPD_Output",PinType.PinCategory="object",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.Pawn'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_MacroInstance_0 D559C05B4266D2BEABA608A6C1735202,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
 ```
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "blueprint",
-  "title": "",
-  "code_preview": "Begin Object Class=/Script/BlueprintGraph.K2Node_FunctionEntry Name=&quot;K2Node_FunctionEntry_1&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_FunctionEntry&#39;/Game/AdventureGame/Designer/Blueprints/Core/BPL_FPGame.BPL_FPGame:fnBPLFindPlayer.K2Node_FunctionEntry_1&#39;&quot;\n   LocalVariables(0)=(VarName=&quot;PlayerFound&quot;,VarGuid=94302A1A45BD46C79705FCB560E3EB09,VarType=(PinCategory=&quot;bool&quot;),FriendlyName=&quot;Player Found&quot;,Category=NSLOCTEXT(&quot;KismetSchema&quot;, &quot;Default&quot;, &quot;Default&quot;),PropertyFlags=5)\n   ExtraFlags=201465856\n   FunctionReference=(MemberName=&quot;fnBPLFindPlayer&quot;)\n   bIsEditable=True\n   NodePosX=-144\n   NodePosY=16\n   NodeGuid=EAFB7A904952D010872CFF829959454B\n   CustomProperties Pin (PinId=FAE6B2EF46B386BDD4702C93009F87EA,PinName=&quot;then&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;exec&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_MacroInstance_0 CBC3A465467F6FE74EEDCEAC16F4CF48,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n   CustomProperties Pin (PinId=E527626E432496363451E88024A71221,PinName=&quot;Player Reference&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;object&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.Pawn&#39;&quot;,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_MacroInstance_0 D559C05B4266D2BEABA608A6C1735202,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n",
-  "lines_of_code": 302,
-  "id": 121052,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMjEwNTIsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0OCswMDowMCJ9--c1b5ff1067993edf934f8230760daa3991fe36556425d84c6191cbc0e44e0d58",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+<!-- truncated: 10 of 302 lines --> — see [source](designer-08-create-an-enemy-in-unreal-engine.md)
 
 ### Update the Move-to-Player Logic
 
@@ -414,7 +370,7 @@ Now that you can call a function that looks for the player while considering dis
 To make the enemy chase the player after finding the player, follow these steps:
 
 1. Go back to the `BP_Enemy` blueprint. In the Event Graph, find the provided **Event Tick** node.
-2. Drag the **Exec** pin of the **Event Tick** node and create a **Branch** node.
+2. Drag the **Exec** pin of the **Event Tick** node and create a **Branch** node. > [!NOTE] > The **On Tick** event runs every frame while the game is playing. Use it to make the enemy constantly check for the player’s position and determine whether to start chasing.
 3. Drag the **Condition** pin of the **Branch** node and create a **NOT Boolean** node, which returns the inverse of a boolean’s value.
 4. In this case, you want to negate the **Eliminated** variable, so drag the input pin of the **NOT** node and search for **Get Eliminated**. ![Image](https://dev.epicgames.com/community/api/documentation/image/b43ba716-9282-487d-8f05-4421c64708fc) This checks if the enemy is not eliminated before proceeding with the **True** pin of the **Branch** node.
 5. Drag the **True** pin of the **Branch** node and create a **FnBPLFindPlayer** node. This node performs a line trace to find the player in the world and checks the current distance between the enemy and player.
@@ -441,78 +397,65 @@ Now, If the player is within the given distance to the enemy, and there are no o
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/d7119fe3-452f-43f6-ba4d-7de4ec715f53)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To copy the blueprint snippets below into your <code class=\"inline-code\">BP_Enemy</code> event graph, ensure your variable names match those in the sample project.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> To copy the blueprint snippets below into your `BP_Enemy` event graph, ensure your variable names match those in the sample project.
 
 `BP_Enemy`’s final **Event BeginPlay** logic should look like the following:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "blueprint",
-  "title": "",
-  "code_preview": "Begin Object Class=/Script/BlueprintGraph.K2Node_Event Name=&quot;K2Node_Event_5&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_Event&#39;/Game/AdventureGame/Designer/Blueprints/Characters/BP_Enemy.BP_Enemy:EventGraph.K2Node_Event_5&#39;&quot;\n   EventReference=(MemberParent=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.Actor&#39;&quot;,MemberName=&quot;ReceiveBeginPlay&quot;)\n   bOverrideFunction=True\n   NodePosX=-48\n   bCommentBubblePinned=True\n   NodeGuid=C0ACDDF2415264C5F4499B869CA0B365\n   CustomProperties Pin (PinId=7448A4F142A35B5700C36BACCE024D09,PinName=&quot;OutputDelegate&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;delegate&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.Actor&#39;&quot;,MemberName=&quot;ReceiveBeginPlay&quot;),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n   CustomProperties Pin (PinId=96057B524923CDDB61E14FA29FAE395D,PinName=&quot;then&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;exec&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_VariableSet_14 1EF476AE4EAF8DDF3D4464BF84D9B008,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\nEnd Object\nBegin Object Class=/Script/BlueprintGraph.K2Node_VariableGet Name=&quot;K2Node_VariableGet_25&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_VariableGet&#39;/Game/AdventureGame/Designer/Blueprints/Characters/BP_Enemy.BP_Enemy:EventGraph.K2Node_VariableGet_25&#39;&quot;\n",
-  "lines_of_code": 102,
-  "id": 121053,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMjEwNTMsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0OCswMDowMCJ9--cd25f53243e674e88e18ae116cc6091bde8cd4ceee341743ca2455d59471bd2f",
-  "settings": {
-    "is_hidden": false
-  }
-}
+_Blueprint graph snippet:_
+
+```text
+Begin Object Class=/Script/BlueprintGraph.K2Node_Event Name="K2Node_Event_5" ExportPath="/Script/BlueprintGraph.K2Node_Event'/Game/AdventureGame/Designer/Blueprints/Characters/BP_Enemy.BP_Enemy:EventGraph.K2Node_Event_5'"
+   EventReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveBeginPlay")
+   bOverrideFunction=True
+   NodePosX=-48
+   bCommentBubblePinned=True
+   NodeGuid=C0ACDDF2415264C5F4499B869CA0B365
+   CustomProperties Pin (PinId=7448A4F142A35B5700C36BACCE024D09,PinName="OutputDelegate",Direction="EGPD_Output",PinType.PinCategory="delegate",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveBeginPlay"),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=96057B524923CDDB61E14FA29FAE395D,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_VariableSet_14 1EF476AE4EAF8DDF3D4464BF84D9B008,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableGet Name="K2Node_VariableGet_25" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/AdventureGame/Designer/Blueprints/Characters/BP_Enemy.BP_Enemy:EventGraph.K2Node_VariableGet_25'"
 ```
+
+<!-- truncated: 10 of 102 lines --> — see [source](designer-08-create-an-enemy-in-unreal-engine.md)
 
 `BP_Enemy`’s final **MoveToPlayer** logic should look like the following:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "blueprint",
-  "title": "",
-  "code_preview": "Begin Object Class=/Script/BlueprintGraph.K2Node_CustomEvent Name=&quot;K2Node_CustomEvent_1&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_CustomEvent&#39;/Game/AdventureGame/Designer/Blueprints/Characters/BP_Enemy.BP_Enemy:EventGraph.K2Node_CustomEvent_1&#39;&quot;\n   CustomFunctionName=&quot;MoveToPlayer&quot;\n   NodePosX=-48\n   NodePosY=368\n   NodeGuid=AB9A889C43952937C8B0FB96254309E9\n   CustomProperties Pin (PinId=4F60F9CD4B824D8F872977B1CF89B730,PinName=&quot;OutputDelegate&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;delegate&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent=&quot;/Script/Engine.BlueprintGeneratedClass&#39;/Game/AdventureGame/Designer/Blueprints/Characters/BP_Enemy.BP_Enemy_C&#39;&quot;,MemberName=&quot;MoveToPlayer&quot;,MemberGuid=AB9A889C43952937C8B0FB96254309E9),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n   CustomProperties Pin (PinId=9FBFED8B448951E0794338A5BB984430,PinName=&quot;then&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;exec&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_IfThenElse_9 CFF8C8734D1C5C3B9CC1138ACF1E7A04,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\nEnd Object\nBegin Object Class=/Script/AIGraph.K2Node_AIMoveTo Name=&quot;K2Node_AIMoveTo_1&quot; ExportPath=&quot;/Script/AIGraph.K2Node_AIMoveTo&#39;/Game/AdventureGame/Designer/Blueprints/Characters/BP_Enemy.BP_Enemy:EventGraph.K2Node_AIMoveTo_1&#39;&quot;\n   NodePosX=928\n",
-  "lines_of_code": 153,
-  "id": 121054,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMjEwNTQsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0OCswMDowMCJ9--35fb3457bbf690bfc07a120145925397b7db918949769674cb42fbdc87d97455",
-  "settings": {
-    "is_hidden": false
-  }
-}
+_Blueprint graph snippet:_
+
+```text
+Begin Object Class=/Script/BlueprintGraph.K2Node_CustomEvent Name="K2Node_CustomEvent_1" ExportPath="/Script/BlueprintGraph.K2Node_CustomEvent'/Game/AdventureGame/Designer/Blueprints/Characters/BP_Enemy.BP_Enemy:EventGraph.K2Node_CustomEvent_1'"
+   CustomFunctionName="MoveToPlayer"
+   NodePosX=-48
+   NodePosY=368
+   NodeGuid=AB9A889C43952937C8B0FB96254309E9
+   CustomProperties Pin (PinId=4F60F9CD4B824D8F872977B1CF89B730,PinName="OutputDelegate",Direction="EGPD_Output",PinType.PinCategory="delegate",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/AdventureGame/Designer/Blueprints/Characters/BP_Enemy.BP_Enemy_C'",MemberName="MoveToPlayer",MemberGuid=AB9A889C43952937C8B0FB96254309E9),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=9FBFED8B448951E0794338A5BB984430,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_IfThenElse_9 CFF8C8734D1C5C3B9CC1138ACF1E7A04,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+End Object
+Begin Object Class=/Script/AIGraph.K2Node_AIMoveTo Name="K2Node_AIMoveTo_1" ExportPath="/Script/AIGraph.K2Node_AIMoveTo'/Game/AdventureGame/Designer/Blueprints/Characters/BP_Enemy.BP_Enemy:EventGraph.K2Node_AIMoveTo_1'"
+   NodePosX=928
 ```
+
+<!-- truncated: 10 of 153 lines --> — see [source](designer-08-create-an-enemy-in-unreal-engine.md)
 
 `BP_Enemy`’s final **Event Tick** logic should look like the following:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "blueprint",
-  "title": "",
-  "code_preview": "Begin Object Class=/Script/BlueprintGraph.K2Node_Event Name=&quot;K2Node_Event_1&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_Event&#39;/Game/AdventureGame/Designer/Blueprints/Characters/BP_Enemy.BP_Enemy:EventGraph.K2Node_Event_1&#39;&quot;\n   EventReference=(MemberParent=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.Actor&#39;&quot;,MemberName=&quot;ReceiveTick&quot;)\n   bOverrideFunction=True\n   NodePosX=-80\n   NodePosY=1312\n   NodeGuid=68BFB13549DA2EF25EB1BAB842855927\n   CustomProperties Pin (PinId=A4B4CCDF4BBE594FC0F701803F2D8BD5,PinName=&quot;OutputDelegate&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;delegate&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.Actor&#39;&quot;,MemberName=&quot;ReceiveTick&quot;),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n   CustomProperties Pin (PinId=25D594704A278336F5BCEC88FFE4253E,PinName=&quot;then&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;exec&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_IfThenElse_8 2D51D3DB49DAF3FBEE81EE9B60BE73B2,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n   CustomProperties Pin (PinId=4709AC3E4DE854E27D97BA8923EEF163,PinName=&quot;DeltaSeconds&quot;,PinToolTip=&quot;Delta Seconds\\nFloat (single-precision)&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;real&quot;,PinType.PinSubCategory=&quot;float&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue=&quot;0.0&quot;,AutogeneratedDefaultValue=&quot;0.0&quot;,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\nEnd Object\n",
-  "lines_of_code": 205,
-  "id": 121055,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMjEwNTUsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0OCswMDowMCJ9--74dd16d10b28d54a65a0c90dfb2ca5da6e4a36b8c0b8a843287443c99c991807",
-  "settings": {
-    "is_hidden": false
-  }
-}
+_Blueprint graph snippet:_
+
+```text
+Begin Object Class=/Script/BlueprintGraph.K2Node_Event Name="K2Node_Event_1" ExportPath="/Script/BlueprintGraph.K2Node_Event'/Game/AdventureGame/Designer/Blueprints/Characters/BP_Enemy.BP_Enemy:EventGraph.K2Node_Event_1'"
+   EventReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveTick")
+   bOverrideFunction=True
+   NodePosX=-80
+   NodePosY=1312
+   NodeGuid=68BFB13549DA2EF25EB1BAB842855927
+   CustomProperties Pin (PinId=A4B4CCDF4BBE594FC0F701803F2D8BD5,PinName="OutputDelegate",Direction="EGPD_Output",PinType.PinCategory="delegate",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveTick"),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=25D594704A278336F5BCEC88FFE4253E,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_IfThenElse_8 2D51D3DB49DAF3FBEE81EE9B60BE73B2,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=4709AC3E4DE854E27D97BA8923EEF163,PinName="DeltaSeconds",PinToolTip="Delta Seconds\nFloat (single-precision)",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="float",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue="0.0",AutogeneratedDefaultValue="0.0",PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+End Object
 ```
+
+<!-- truncated: 10 of 205 lines --> — see [source](designer-08-create-an-enemy-in-unreal-engine.md)
 
 ## Allow Enemies to Receive Damage
 
@@ -543,21 +486,22 @@ To remove the enemy when its HP is 0, follow these steps:
 
 `BP_Enemy`’s finished **Event AnyDamage** logic should look like the following:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "blueprint",
-  "title": "",
-  "code_preview": "Begin Object Class=/Script/BlueprintGraph.K2Node_Event Name=&quot;K2Node_Event_4&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_Event&#39;/Game/AdventureGame/Designer/Blueprints/Characters/BP_Enemy.BP_Enemy:EventGraph.K2Node_Event_4&#39;&quot;\n   EventReference=(MemberParent=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.Actor&#39;&quot;,MemberName=&quot;ReceiveAnyDamage&quot;)\n   bOverrideFunction=True\n   NodePosY=1856\n   NodeGuid=1FB06F484978B51E14866880CF6F0D9C\n   CustomProperties Pin (PinId=2521DBC5454C11D8258C2D82F6F64502,PinName=&quot;OutputDelegate&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;delegate&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.Actor&#39;&quot;,MemberName=&quot;ReceiveAnyDamage&quot;),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n   CustomProperties Pin (PinId=7CC3980048CFA2CFC23986B1D626CEF9,PinName=&quot;then&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;exec&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_VariableSet_10 208F6C344B91B77A73BC49863AC7FEEE,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n   CustomProperties Pin (PinId=8A76A8F34971F5C48A6A7CB6BF6A28A6,PinName=&quot;Damage&quot;,PinToolTip=&quot;Damage\\nFloat (single-precision)&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;real&quot;,PinType.PinSubCategory=&quot;float&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue=&quot;0.0&quot;,AutogeneratedDefaultValue=&quot;0.0&quot;,LinkedTo=(K2Node_Knot_1 2BB8F9194B370F781F38D0B35CBD29EA,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n   CustomProperties Pin (PinId=CEC955274D85B5ACB8B65F9C56A35842,PinName=&quot;DamageType&quot;,PinToolTip=&quot;Damage Type\\nDamage Type Object Reference&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;object&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.DamageType&#39;&quot;,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=True,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n   CustomProperties Pin (PinId=0CFEF0FB4735F4F5E7BCF095765378CF,PinName=&quot;InstigatedBy&quot;,PinToolTip=&quot;Instigated By\\nController Object Reference&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;object&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.Controller&#39;&quot;,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n",
-  "lines_of_code": 146,
-  "id": 121056,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMjEwNTYsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0OCswMDowMCJ9--905a76b3f2631260844ebf21e356068b3e334412de345f6995d808e4d73d2795",
-  "settings": {
-    "is_hidden": false
-  }
-}
+_Blueprint graph snippet:_
+
+```text
+Begin Object Class=/Script/BlueprintGraph.K2Node_Event Name="K2Node_Event_4" ExportPath="/Script/BlueprintGraph.K2Node_Event'/Game/AdventureGame/Designer/Blueprints/Characters/BP_Enemy.BP_Enemy:EventGraph.K2Node_Event_4'"
+   EventReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveAnyDamage")
+   bOverrideFunction=True
+   NodePosY=1856
+   NodeGuid=1FB06F484978B51E14866880CF6F0D9C
+   CustomProperties Pin (PinId=2521DBC5454C11D8258C2D82F6F64502,PinName="OutputDelegate",Direction="EGPD_Output",PinType.PinCategory="delegate",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveAnyDamage"),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=7CC3980048CFA2CFC23986B1D626CEF9,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_VariableSet_10 208F6C344B91B77A73BC49863AC7FEEE,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=8A76A8F34971F5C48A6A7CB6BF6A28A6,PinName="Damage",PinToolTip="Damage\nFloat (single-precision)",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="float",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue="0.0",AutogeneratedDefaultValue="0.0",LinkedTo=(K2Node_Knot_1 2BB8F9194B370F781F38D0B35CBD29EA,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=CEC955274D85B5ACB8B65F9C56A35842,PinName="DamageType",PinToolTip="Damage Type\nDamage Type Object Reference",Direction="EGPD_Output",PinType.PinCategory="object",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.DamageType'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=True,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=0CFEF0FB4735F4F5E7BCF095765378CF,PinName="InstigatedBy",PinToolTip="Instigated By\nController Object Reference",Direction="EGPD_Output",PinType.PinCategory="object",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.Controller'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
 ```
+
+<!-- truncated: 10 of 146 lines --> — see [source](designer-08-create-an-enemy-in-unreal-engine.md)
 
 ## Test the Finished Enemy Character
 
@@ -569,47 +513,10 @@ If the player starts behind this obstacle, the enemy won’t be able to chase th
 
 [Video: V_CIaUuz](https://dev.epicgames.com/community/api/cms/videos/V_CIaUuz/embed.html)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you’d like an enemy to see through an obstacle to the player, select the level object and go to <b>Collision &gt; Collision Presets</b> in the <b>Details </b>panel. Change the preset to <b>Custom </b>and enable <b>Ignore </b>in the <b>Camera </b>channel. To make an object block the line trace, change the preset back to <b>Default</b>.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26102825,
-      "caption": "",
-      "alt_text": "",
-      "image": {
-        "id": 26102825,
-        "file_name": "image.png",
-        "file_size": 18228,
-        "content_type": "image/png",
-        "created_at": "2025-10-02T15:07:52.158+00:00",
-        "height": 220,
-        "width": 438,
-        "storage_key": "00921a6a-442d-45b9-b43a-48cb24e63ec3",
-        "context": "documentation"
-      },
-      "storage_key": "00921a6a-442d-45b9-b43a-48cb24e63ec3",
-      "context": "documentation",
-      "width": 450,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If you’d like an enemy to see through an obstacle to the player, select the level object and go to **Collision > Collision Presets** in the **Details** panel. Change the preset to **Custom** and enable **Ignore** in the **Camera** channel. To make an object block the line trace, change the preset back to **Default**.
+>
+> ![Image](https://dev.epicgames.com/community/api/documentation/image/00921a6a-442d-45b9-b43a-48cb24e63ec3)
 
 ## Placing Enemy Locations in Your Project
 
@@ -623,4 +530,4 @@ You can vary enemy numbers and types to provide different levels of difficulty t
 
 In the next module, you will learn how to add a sprint mechanic to the player’s moveset. This helps the player move through familiar places in the level and also gives them a tool to avoid the enemies you just added to the project.
 
-- [Related Document](en-us/unreal-engine/designer-09-sprint-input-action-in-unreal-engine.md)
+- [Add a Sprint Mechanic to the Player](designer-09-sprint-input-action-in-unreal-engine.md) — Use Input Actions to add a sprint mechanic to the player character's move set.

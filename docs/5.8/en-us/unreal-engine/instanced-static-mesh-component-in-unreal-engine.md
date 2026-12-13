@@ -4,26 +4,28 @@
 
 > Application Version: 5.8
 
+Learn to optimize a project through instancing with the instanced static mesh component.
+
 In Unreal Engine, you use **actors**, such as static mesh actors, to fill levels. Static mesh actors make up most of what you see in a level, such as copies of walls, floors, or books on a shelf. Each static mesh actor has an inherent performance cost that increases with each new actor.
 
 To reduce performance and workflow costs, you can use the engine's instancing features. For repeated meshes, the Instance Static Mesh (ISM) component helps efficiently group identical static meshes into one actor.
 
-This overview discusses the use of ISMs for optimization and the various tools for creating and editing the component type. For an overview of the tools to create ISMs, see the [Creating and Editing ISM](https://dev.epicgames.com/documentation/unreal-engine/instanced-static-mesh-component-in-unreal-engine?application_version=5.8) section on this page.
+This overview discusses the use of ISMs for optimization and the various tools for creating and editing the component type. For an overview of the tools to create ISMs, see the [Creating and Editing ISM](instanced-static-mesh-component-in-unreal-engine.md) section on this page.
 
 ![Valley of the Ancient using ISM](https://dev.epicgames.com/community/api/documentation/image/e03cf211-805c-49a2-b184-6fd195067c50)
 
 *The Valley of the Ancient sample project uses ISMs extensively to build the world in an optimized way with different static meshes placed together (known as kitbash) rather than unique pieces.*
 
-To learn more about the Valley of the Ancient sample project and how to download it to explore its use of ISMs, see the [Valley of the Ancient Sample](https://dev.epicgames.com/documentation/unreal-engine/valley-of-the-ancient-sample-game-for-unreal-engine?application_version=5.8) document.
+To learn more about the Valley of the Ancient sample project and how to download it to explore its use of ISMs, see the [Valley of the Ancient Sample](valley-of-the-ancient-sample-game-for-unreal-engine.md) document.
 
 ## Prerequisite Knowledge
 
 We recommend understanding the following topics before continuing with the page:
 
-- [Unreal Engine Terminology](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-terminology?application_version=5.8) Specifically componet, actor, level, and Blueprint
-- [Assets](https://dev.epicgames.com/documentation/unreal-engine/assets-and-content-packs-in-unreal-engine?application_version=5.8)
-- [Static Mesh Actor](https://dev.epicgames.com/documentation/unreal-engine/static-mesh-actors-in-unreal-engine?application_version=5.8)
-- [Draw Calls](https://dev.epicgames.com/documentation/unreal-engine/guidelines-for-optimizing-rendering-for-real-time-in-unreal-engine?application_version=5.8)
+- [Unreal Engine Terminology](unreal-engine-terminology.md) Specifically componet, actor, level, and Blueprint
+- [Assets](assets-and-content-packs-in-unreal-engine.md)
+- [Static Mesh Actor](static-mesh-actors-in-unreal-engine.md)
+- [Draw Calls](https://dev.epicgames.com/documentation/unreal-engine/guidelines-for-optimizing-rendering-for-realtime-in-unreal-engine?application_version=5.8)
 
 ## Instanced Static Mesh
 
@@ -38,38 +40,22 @@ You can use ISMs as a performance and creative workflow technique for repeating 
 
 *Stat comparison of 200 non-nanite books as individual static mesh actors and as a single actor with an instanced static mesh component.*
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "With any project it is important to understand your target platforms and performance budget. To learn more about optimization and stat commands, see <a data-document-id=\"3225915\" href=\"https://dev.epicgames.com/documentation/unreal-engine/guidelines-for-optimizing-rendering-for-real-time-in-unreal-engine?application_version=5.8\">Guidelines for Optimizing Rendering for Real-Time</a> and <a data-document-id=\"3234808\" href=\"https://dev.epicgames.com/documentation/unreal-engine/stat-commands-in-unreal-engine?application_version=5.8\">Stat Commands</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> With any project it is important to understand your target platforms and performance budget. To learn more about optimization and stat commands, see [Guidelines for Optimizing Rendering for Real-Time](https://dev.epicgames.com/documentation/unreal-engine/guidelines-for-optimizing-rendering-for-realtime-in-unreal-engine?application_version=5.8) and [Stat Commands](stat-commands-in-unreal-engine.md).
 
 ### Details Panel
 
-An instanced static mesh is a component of an actor. You can view the hierarchy in the **Details** panel. The type of actor depends on which tool you use to create an ISM. Learn more about selecting and creating an ISM in the [Creating and Editing ISMs](https://dev.epicgames.com/documentation/unreal-engine/instanced-static-mesh-component-in-unreal-engine?application_version=5.8) section on this page.
+An instanced static mesh is a component of an actor. You can view the hierarchy in the **Details** panel. The type of actor depends on which tool you use to create an ISM. Learn more about selecting and creating an ISM in the [Creating and Editing ISMs](instanced-static-mesh-component-in-unreal-engine.md) section on this page.
 
 In addition, you can view and modify the following in the Details panel:
 
 - The static mesh asset applied to a component of the actor.
 - The number of instances inside a component. Includes the option to add, delete, or duplicate instances.
 - The material used by all instances generated by the component.
-- Custom data per instance. To learn more, see the [Custom Data](https://dev.epicgames.com/documentation/unreal-engine/instanced-static-mesh-component-in-unreal-engine?application_version=5.8#custom-data) section of the page.
-- Levels of Details (LODs). To learn more, see the [Hierarchical Instanced Static Mesh](https://dev.epicgames.com/documentation/unreal-engine/instanced-static-mesh-component-in-unreal-engine?application_version=5.8#hierarchical-instanced-static-mesh) section on this page.
-- Instance culling distance. To learn more, see [Visibility and Occlusion Culling](https://dev.epicgames.com/documentation/unreal-engine/visibility-and-occlusion-culling-in-unreal-engine?application_version=5.8).
-- Additional properties commonly found in the panel. To learn more, see [Level Editor Details Panel](https://dev.epicgames.com/documentation/unreal-engine/level-editor-details-panel-in-unreal-engine?application_version=5.8).
+- Custom data per instance. To learn more, see the [Custom Data](instanced-static-mesh-component-in-unreal-engine.md#custom-data) section of the page.
+- Levels of Details (LODs). To learn more, see the [Hierarchical Instanced Static Mesh](instanced-static-mesh-component-in-unreal-engine.md#hierarchical-instanced-static-mesh) section on this page.
+- Instance culling distance. To learn more, see [Visibility and Occlusion Culling](visibility-and-occlusion-culling-in-unreal-engine.md).
+- Additional properties commonly found in the panel. To learn more, see [Level Editor Details Panel](level-editor-details-panel-in-unreal-engine.md).
 
 ![ISM Details Panel](https://dev.epicgames.com/community/api/documentation/image/fc17868d-42a0-4619-8e20-cbda67db61c2)
 
@@ -93,32 +79,16 @@ The table below shows the difference between a **static mesh component** and an 
 | ![Image](https://dev.epicgames.com/community/api/documentation/image/50eb9bad-f35c-457b-9454-264881335c47) | ![Image](https://dev.epicgames.com/community/api/documentation/image/2f1aed6a-6224-4571-b08e-a76e00e4a0fa) |
 | Static Mesh Component | Instanced Static Mesh Component |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "An actor can consist of multiple ISM components and static mesh components. Similar to repeated identical static mesh actors placed in a level, it is more efficient to use an ISM instead of duplicating a static mesh component in an actor.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> An actor can consist of multiple ISM components and static mesh components. Similar to repeated identical static mesh actors placed in a level, it is more efficient to use an ISM instead of duplicating a static mesh component in an actor.
 
 ## Hierarchical Instanced Static Mesh
 
 Traditionally, **hierarchical instanced static meshes** (HISMs) uniquely applied levels of details (LODs) per instance, while an ISM applied LODs to the overall component bounds. Now, you can use LODs per instance for an ISM.
 
-LODs are an array of the same mesh at different triangle counts depending on its screen space in the viewport. A reduced triangle count helps decrease the compute time, increasing optimization. You can adjust LOD properties for an ISM and HISM component in the Details panel. To learn more about LODs, see [Creating and Using LOD](https://dev.epicgames.com/documentation/unreal-engine/creating-and-using-lods-in-unreal-engine?application_version=5.8).
+LODs are an array of the same mesh at different triangle counts depending on its screen space in the viewport. A reduced triangle count helps decrease the compute time, increasing optimization. You can adjust LOD properties for an ISM and HISM component in the Details panel. To learn more about LODs, see [Creating and Using LOD](creating-and-using-lods-in-unreal-engine.md).
 
-There are some differences between a HISM and ISM to keep in mind. However, the implementation of an ISM over a HISM depends on your project and requires testing. To understand your project's performance needs, see [Testing and Optimizing Your Content](https://dev.epicgames.com/documentation/unreal-engine/testing-and-optimizing-your-content?application_version=5.8).
+There are some differences between a HISM and ISM to keep in mind. However, the implementation of an ISM over a HISM depends on your project and requires testing. To understand your project's performance needs, see [Testing and Optimizing Your Content](testing-and-optimizing-your-content.md).
 
 Here are some differences to keep in mind:
 
@@ -127,24 +97,8 @@ Here are some differences to keep in mind:
 - If you want LODs to match a static mesh behavior, you can't rely on a HISM because it does groups of instances. HISM is most useful where the individual LOD is not very important. For example, meshes with few triangles.
 - If your project only uses Nanite then ISM is always the choice since Nanite has its own culling and LOD system. Use HISMs when appropriate for projects using Nanite and fallback meshes.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This page refers to ISM and HISM as instanced static mesh except where needed to distinguish the two.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This page refers to ISM and HISM as instanced static mesh except where needed to distinguish the two.
 
 ## Instancing Systems
 
@@ -152,29 +106,13 @@ Unreal Engine provides systems that apply instance optimization to meshes. The u
 
 | System | Description |
 | --- | --- |
-| **Dynamic Instancing** | Draw calls are reduced by combining static mesh draws that have identical materials and meshes. To learn more, see [Mesh Drawing Pipeline](https://dev.epicgames.com/documentation/unreal-engine/mesh-drawing-pipeline-in-unreal-engine?application_version=5.8). |
+| **Dynamic Instancing** | Draw calls are reduced by combining static mesh draws that have identical materials and meshes. To learn more, see [Mesh Drawing Pipeline](mesh-drawing-pipeline-in-unreal-engine.md). |
 | **Nanite** | Virtualized geometry system in which frame budgets are no longer constrained by polycounts, draw calls, and mesh memory usage. You can reference a Nanite-enabled mesh in an ISM and HISM component. To learn more, see [Nanite Virtualized Geometry](designing-visuals-rendering-and-graphics/rendering-optimization/nanite). |
 | **Procedural Content Generation** | Framework for spawning instances to procedurally spawn content. To learn more, see [Procedural Content Generation](building-virtual-worlds/procedural-generation). |
-| **Niagara** | System for creating visual effects. You can instance particle meshes at render. To learn more, see [Niagara Renders](https://dev.epicgames.com/documentation/unreal-engine/render-module-reference-for-niagara-effects-in-unreal-engine?application_version=5.8). |
+| **Niagara** | System for creating visual effects. You can instance particle meshes at render. To learn more, see [Niagara Renders](render-module-reference-for-niagara-effects-in-unreal-engine.md). |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Instanced static meshes help create an efficient pipeline and ensure you aren't breaking the engine's auto-instancing. You can also create ISMs with nanite-enabled meshes.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Instanced static meshes help create an efficient pipeline and ensure you aren't breaking the engine's auto-instancing. You can also create ISMs with nanite-enabled meshes.
 
 ## Working with ISMs
 
@@ -184,56 +122,24 @@ An ISM's primary function is to increase your project's performance. Creating a 
 
 Grouping identical static meshes into a component is a valuable workflow for designing an optimized level. ISMs can help complete a level design, such as placing background props in environments or repeating instances of architecture to create a tower.
 
-This type of prefabrication differs from the workflow of merging meshes to create a new static mesh asset in that each instance is identical, selectable, and updating one instance updates all instances. To create prefabrication instances, see [Creating and Editing ISMs](https://dev.epicgames.com/documentation/unreal-engine/instanced-static-mesh-component-in-unreal-engine?application_version=5.8) section of the page.
+This type of prefabrication differs from the workflow of merging meshes to create a new static mesh asset in that each instance is identical, selectable, and updating one instance updates all instances. To create prefabrication instances, see [Creating and Editing ISMs](instanced-static-mesh-component-in-unreal-engine.md) section of the page.
 
 ### Custom Data
 
 With an ISM, you can use **Custom Primitive Data** and **Per Instance Custom Data** to reduce draw calls further by passing data without generating a new **dynamic material instance** per mesh. Both data sets are available in the Details panel. You can read the data into a material and manipulate it using Blueprints.
 
-- **Custom Primitive Data:** Additional float data stored on a primitive. To learn more, see [Storing Custom Data in Materials Per-Primitive](https://dev.epicgames.com/documentation/unreal-engine/storing-custom-data-in-unreal-engine-materials-per-primitive?application_version=5.8).
+- **Custom Primitive Data:** Additional float data stored on a primitive. To learn more, see [Storing Custom Data in Materials Per-Primitive](storing-custom-data-in-unreal-engine-materials-per-primitive.md).
 - **Per Instance Custom Data:** Additional float data per instance. To learn more, see [Deterministic Replacement for Material Per Instance Random for nDisplay](https://dev.epicgames.com/community/learning/tutorials/wdMm/unreal-engine-deterministic-replacement-for-material-perinstancerandom-for-ndisplay).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can profile your project to understand performance bottlenecks and potential areas to incorporate ISMs. To learn more, see <a data-document-id=\"3234805\" href=\"https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.8\">Unreal Insights</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> You can profile your project to understand performance bottlenecks and potential areas to incorporate ISMs. To learn more, see [Unreal Insights](unreal-insights-in-unreal-engine.md).
 
 ## Creating and Editing ISMs
 
 The following are various in-engine tools for creating and editing ISMs.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When selecting multiple unique static meshes to group into a single actor, an instanced static mesh component is created per unique static mesh asset.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> When selecting multiple unique static meshes to group into a single actor, an instanced static mesh component is created per unique static mesh asset.
 
 ### Instance Selection
 
@@ -241,15 +147,15 @@ You can use the following methods to select instances of an ISM:
 
 - The console command `TypedElements.EnableViewportSMInstanceSelection`. Where true (1) is the default value.
 - Under the **Instances** section of the **Details** panel.
-- The [ISM Editor](https://dev.epicgames.com/documentation/unreal-engine/instanced-static-mesh-component-in-unreal-engine?application_version=5.8#ism-editor).
+- The [ISM Editor](instanced-static-mesh-component-in-unreal-engine.md#ism-editor).
 
 ### Blueprints
 
-The **Blueprint Visual Scripting system** is a node-based scripting interface. You can use a Blueprint actor to add an ISM or HISM and then incorporate logic, such as spawning books on a shelf. To learn more about creating Blueprints, see [Introduction to Blueprints](https://dev.epicgames.com/documentation/unreal-engine/introduction-to-blueprints-visual-scripting-in-unreal-engine?application_version=5.8).
+The **Blueprint Visual Scripting system** is a node-based scripting interface. You can use a Blueprint actor to add an ISM or HISM and then incorporate logic, such as spawning books on a shelf. To learn more about creating Blueprints, see [Introduction to Blueprints](introduction-to-blueprints-visual-scripting-in-unreal-engine.md).
 
 To add an ISM to a Blueprint actor, follow these steps:
 
-1. Open your Blueprint actor. To learn how to create and open a Blueprint class, see [Creating Blueprint Classes](https://dev.epicgames.com/documentation/unreal-engine/creating-blueprint-classes-in-unreal-engine?application_version=5.8).
+1. Open your Blueprint actor. To learn how to create and open a Blueprint class, see [Creating Blueprint Classes](creating-blueprint-classes-in-unreal-engine.md).
 2. Click **+ Add** in the **Components** tab.
 3. Search "Instanced" and choose your preferred instanced component.
 4. In the **Static Mesh** category of the **Details** panel, add your static mesh asset.
@@ -266,7 +172,7 @@ The **Merge Actors** tool consists of various methods for combining static mesh 
 To batch actors, follow these steps:
 
 1. Select your desired actors.
-2. From the [menu bar](https://dev.epicgames.com/documentation/unreal-engine/level-editor-in-unreal-engine?application_version=5.8), select **Actor > Merge Actors > Merge Actors Settings**.
+2. From the [menu bar](level-editor-in-unreal-engine.md), select **Actor > Merge Actors > Merge Actors Settings**.
 3. Change the method to **Batch** and adjust settings as needed.
 4. Click **Merge Actors**.
 
@@ -274,26 +180,10 @@ To batch actors, follow these steps:
 
 *Batch method for creating instanced static mesh components.*
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "After defining your preferred settings, you can run the command again by selecting the <strong>Batch</strong> option from the <strong>Merge Actor</strong> dropdown instead of <strong>Merge Actors Settings</strong>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> After defining your preferred settings, you can run the command again by selecting the **Batch** option from the **Merge Actor** dropdown instead of **Merge Actors Settings**.
 
-To learn more about the tool, see [Merge Actor](https://dev.epicgames.com/documentation/unreal-engine/merging-actors-in-unreal-engine?application_version=5.8).
+To learn more about the tool, see [Merge Actor](merging-actors-in-unreal-engine.md).
 
 ### Foliage Mode
 
@@ -303,7 +193,7 @@ To learn more about the tool, see [Merge Actor](https://dev.epicgames.com/docume
 
 *Painting instanced static mesh components using the Foliage tool.*
 
-To learn more, see [Foliage Mode.](https://dev.epicgames.com/documentation/unreal-engine/foliage-mode-in-unreal-engine?application_version=5.8)
+To learn more, see [Foliage Mode.](foliage-mode-in-unreal-engine.md)
 
 ### Packed Level Actor
 
@@ -322,30 +212,14 @@ To create a packed level actor, follow these steps:
 5. Name the level and click **Save**.
 6. Name the Blueprint and click **Save**.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Actors are automatically grouped into a HISM when you use this method. To edit the component's properties, open the Blueprint actor.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Actors are automatically grouped into a HISM when you use this method. To edit the component's properties, open the Blueprint actor.
 
-To learn more about packed level actors, see [Level Instancing](https://dev.epicgames.com/documentation/unreal-engine/level-instancing-in-unreal-engine?application_version=5.8).
+To learn more about packed level actors, see [Level Instancing](level-instancing-in-unreal-engine.md).
 
 ### Modeling Mode Tools
 
-The Modeling editor mode, known as **Modeling Mode**, is a toolkit for creating and editing meshes. The editor mode includes tools for instanced static meshes. To learn more about Modeling Mode and how to access it, see [Modeling Mode Overview](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8).
+The Modeling editor mode, known as **Modeling Mode**, is a toolkit for creating and editing meshes. The editor mode includes tools for instanced static meshes. To learn more about Modeling Mode and how to access it, see [Modeling Mode Overview](modeling-mode-in-unreal-engine.md).
 
 #### Harvest Instances Tool
 
@@ -367,21 +241,5 @@ The **ISM Editor** selects instances of an ISM component and performs transforma
 
 [Video: V_cMx3vf](https://dev.epicgames.com/community/api/cms/videos/V_cMx3vf/embed.html)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When you replace an instance with a new static mesh asset, a second ISM component is added.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> When you replace an instance with a new static mesh asset, a second ISM component is added.

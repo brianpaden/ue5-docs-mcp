@@ -4,14 +4,16 @@
 
 > Application Version: 5.8
 
+Learn about the different solve directions in Control Rig and the features they enable.
+
 Control Rigs are evaluated in several ways, called **solve directions**, which are created in the Control Rig Rig Graph. By using these tools to split the rig logic into multiple solve directions, or **solvers**, you can expand on the incoming data for a rig, which enables workflows such as rig sharing, baking animation back to your controls, and debugging this behavior.
 
 This page provides an overview of the different solve directions available in Control Rig, how to use them, and the workflows these features enable.
 
 #### Prerequisites
 
-- You have an understanding of the [Control Rig Editor](https://dev.epicgames.com/documentation/unreal-engine/control-rig-editor-in-unreal-engine?application_version=5.8).
-- You have an understanding of [Sequencer](https://dev.epicgames.com/documentation/unreal-engine/how-to-make-movies-in-unreal-engine?application_version=5.8), and know [how to add Control Rig characters to Sequencer](https://dev.epicgames.com/documentation/unreal-engine/how-to-create-control-rigs-in-unreal-engine?application_version=5.8).
+- You have an understanding of the [Control Rig Editor](control-rig-editor-in-unreal-engine.md).
+- You have an understanding of [Sequencer](how-to-make-movies-in-unreal-engine.md), and know [how to add Control Rig characters to Sequencer](how-to-create-control-rigs-in-unreal-engine.md).
 
 ## Forwards Solve
 
@@ -25,51 +27,14 @@ By default, all Control Rig assets will include the Forwards Solve node in the R
 
 ### Previewing Forwards Solve
 
-Forwards Solve is the default preview mode within the [Viewport](https://dev.epicgames.com/documentation/unreal-engine/control-rig-editor-in-unreal-engine?application_version=5.8). This can be verified by ensuring the solve direction [Toolbar](https://dev.epicgames.com/documentation/unreal-engine/control-rig-editor-in-unreal-engine?application_version=5.8) button is set to **Forwards Solve**. Similar to AnimBP's, Forwards Solve will continuously execute regardless of your editor state within a level.
+Forwards Solve is the default preview mode within the [Viewport](control-rig-editor-in-unreal-engine.md#viewport). This can be verified by ensuring the solve direction [Toolbar](control-rig-editor-in-unreal-engine.md#toolbar) button is set to **Forwards Solve**. Similar to AnimBP's, Forwards Solve will continuously execute regardless of your editor state within a level.
 
 ![forwards solve](https://dev.epicgames.com/community/api/documentation/image/06f82d05-e023-4715-a3c1-9a47e80e825b)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Depending on which solve direction is active, then this will affect which execution lines are highlighted in the rig graph. For example, if Forwards Solve is active, then the execution lines from Backwards Solve will appear more transparent.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 24624354,
-      "caption": "",
-      "alt_text": "solve direction execution",
-      "image": {
-        "id": 24624354,
-        "file_name": "ExecutionLines.png",
-        "file_size": 59040,
-        "content_type": "image/png",
-        "created_at": "2025-05-21T00:21:56.511+00:00",
-        "height": 432,
-        "width": 508,
-        "storage_key": "8fccabf8-67ff-4edb-b690-653987be13a2",
-        "context": "documentation"
-      },
-      "storage_key": "8fccabf8-67ff-4edb-b690-653987be13a2",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Depending on which solve direction is active, then this will affect which execution lines are highlighted in the rig graph. For example, if Forwards Solve is active, then the execution lines from Backwards Solve will appear more transparent.
+>
+> ![solve direction execution](https://dev.epicgames.com/community/api/documentation/image/8fccabf8-67ff-4edb-b690-653987be13a2)
 
 ## Backwards Solve
 
@@ -87,7 +52,7 @@ From this node, the logic you will be creating will be based on affecting your c
 
 ### Previewing Backwards Solve
 
-You can preview Backwards Solve behavior in the the [Viewport](https://dev.epicgames.com/documentation/unreal-engine/control-rig-editor-in-unreal-engine?application_version=5.8) by opening the solve direction **dropdown menu** in the [Toolbar](https://dev.epicgames.com/documentation/unreal-engine/control-rig-editor-in-unreal-engine?application_version=5.8), then clicking **Backwards Solve**. This will cause the viewport to execute Backwards Solve logic from the Rig Graph, rather than Forwards Solve.
+You can preview Backwards Solve behavior in the the [Viewport](control-rig-editor-in-unreal-engine.md#viewport) by opening the solve direction **dropdown menu** in the [Toolbar](control-rig-editor-in-unreal-engine.md#toolbar), then clicking **Backwards Solve**. This will cause the viewport to execute Backwards Solve logic from the Rig Graph, rather than Forwards Solve.
 
 ![enable backwards solve](https://dev.epicgames.com/community/api/documentation/image/67788cb6-28f8-4e20-8cc1-e0036291e672)
 
@@ -95,74 +60,21 @@ To better preview this inverse Control Rig behavior, you can navigate to the **P
 
 ![preview backwards solve](https://dev.epicgames.com/community/api/documentation/image/39dd2b0c-22a7-4a7f-80da-b9dd9d0d409b)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When previewing Backwards Solve, the viewport will be outlined in a <strong>yellow</strong> border. This color and other colors can be changed in the <strong>Control Rig Editor Preferences</strong>.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 24624360,
-      "caption": "",
-      "alt_text": "solve viewport color preference",
-      "image": {
-        "id": 24624360,
-        "file_name": "SolveBorderColor.png",
-        "file_size": 28450,
-        "content_type": "image/png",
-        "created_at": "2025-05-21T00:21:57.643+00:00",
-        "height": 300,
-        "width": 804,
-        "storage_key": "267038e7-f447-4937-97dd-740fa05b35a0",
-        "context": "documentation"
-      },
-      "storage_key": "267038e7-f447-4937-97dd-740fa05b35a0",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> When previewing Backwards Solve, the viewport will be outlined in a **yellow** border. This color and other colors can be changed in the **Control Rig Editor Preferences**.
+>
+> ![solve viewport color preference](https://dev.epicgames.com/community/api/documentation/image/267038e7-f447-4937-97dd-740fa05b35a0)
 
 ### Bake Animation to Control Rig
 
 The main use of Backwards Solve is to bake animation sequences to your Control Rig, in order to make further changes to an animation in Unreal Engine.
 
-To do this, assuming you [have an animated character in Sequencer](https://dev.epicgames.com/documentation/unreal-engine/how-to-add-cinematic-animation-to-a-character-in-unreal-engine?application_version=5.8), right-click on the character track, select **Bake To Control Rig**, then select your **Control Rig Asset** you want to bake to.
+To do this, assuming you [have an animated character in Sequencer](how-to-add-cinematic-animation-to-a-character-in-unreal-engine.md), right-click on the character track, select **Bake To Control Rig**, then select your **Control Rig Asset** you want to bake to.
 
 ![bake to control rig](https://dev.epicgames.com/community/api/documentation/image/95c5a231-1740-447c-baa6-8df8e3b4fb02)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If your Control Rig asset does not use the Backwards Solve node in the Rig Graph, then the Control Rig will not be selectable in the <strong>Bake To Control Rig</strong> menu.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If your Control Rig asset does not use the Backwards Solve node in the Rig Graph, then the Control Rig will not be selectable in the **Bake To Control Rig** menu.
 
 A dialog window will appear where you can specify options related to the bake operation:
 
@@ -176,48 +88,17 @@ A dialog window will appear where you can specify options related to the bake op
 | **Evaluate All Skeletal Mesh Components** | Evaluates all skeletal mesh components when baking. Typically you may want to enable this if you are using a Blueprint with other Skeletal Mesh Components. |
 | **Warm Up Frames** | The number of frames to evaluate before the baking process occurs. This is useful if there are post process Animation Blueprint effects that require additional time to settle before evaluation. |
 | **Delay Before Start** | The number of Display Rate frames to delay before the baking process occurs. This is useful if there are post process Animation Blueprint effects you need to run repeatedly before evaluation. |
-| **Reduce Keys** | Enable this to run a [Simplify](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8) process after the baking process occurs, which removes redundant keyframes based on a tolerance amount. |
+| **Reduce Keys** | Enable this to run a [Simplify](animation-curve-editor-in-unreal-engine.md) process after the baking process occurs, which removes redundant keyframes based on a tolerance amount. |
 | **Tolerance** | The higher the **Tolerance** value, the more the filtered curve is allowed to deviate from the original, which causes more keyframes to be removed if **Reduce Keys** is enabled. |
 
 Click **Create** to bake the animation sequence to Control Rig. Once completed, you should now see a Control Rig track with keyframes along the timeline. These keyframes should correspond to the overall animation that you have baked from.
 
 ![bake animation to control rig](https://dev.epicgames.com/community/api/documentation/image/0312a08d-3a9e-4b77-88f2-b61c7dbdfdb4)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can also import an animation sequence directly as Control Rig keyframes by right-clicking on the <strong>Control Rig Section</strong>, then selecting an animation from <strong>Import Anim Sequence Into This Sequence</strong>. The animation will import relative to the Sequencer Playhead.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "video",
-      "video_id": "V_pb9rvP",
-      "provider": "kaltura",
-      "caption": "",
-      "autoplay": false,
-      "loop": false,
-      "width": null,
-      "video": {
-        "height": 400,
-        "width": 800,
-        "identifier": "V_pb9rvP"
-      },
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You can also import an animation sequence directly as Control Rig keyframes by right-clicking on the **Control Rig Section**, then selecting an animation from **Import Anim Sequence Into This Sequence**. The animation will import relative to the Sequencer Playhead.
+>
+> [Video: V_pb9rvP](https://dev.epicgames.com/community/api/cms/videos/V_pb9rvP/embed.html)
 
 ## Construction Event
 
@@ -235,7 +116,7 @@ From this node, the logic you will be creating will be based on affecting the in
 
 ### Spawn Rig Elements
 
-One of the other main purposes of the Construction Event is to spawn rig elements during this initialization phase. This makes it possible to create procedural Control Rigs by spawning new [Controls, Bones, and Nulls](https://dev.epicgames.com/documentation/unreal-engine/controls-bones-and-nulls-in-control-rig-in-unreal-engine?application_version=5.8), and initialize them using Rig Graph logic.
+One of the other main purposes of the Construction Event is to spawn rig elements during this initialization phase. This makes it possible to create procedural Control Rigs by spawning new [Controls, Bones, and Nulls](controls-bones-and-nulls-in-control-rig-in-unreal-engine.md), and initialize them using Rig Graph logic.
 
 To create a spawn node, right-click in the Rig Graph and click one of the **Spawn** nodes from the **Dynamic Hierarchy** category. The following nodes can be added:
 
@@ -243,10 +124,10 @@ To create a spawn node, right-click in the Rig Graph and click one of the **Spaw
 
 | Name | Description |
 | --- | --- |
-| **Spawn Bone** | Creates a new [Bone](https://dev.epicgames.com/documentation/unreal-engine/controls-bones-and-nulls-in-control-rig-in-unreal-engine?application_version=5.8) in the hierarchy. |
-| **Spawn Null** | Creates a new [Null](https://dev.epicgames.com/documentation/unreal-engine/controls-bones-and-nulls-in-control-rig-in-unreal-engine?application_version=5.8) in the hierarchy. |
-| **Spawn Animation Channel** | Creates a new **Animation Channel** in the hierarchy. Animation Channels are a [type](https://dev.epicgames.com/documentation/unreal-engine/controls-bones-and-nulls-in-control-rig-in-unreal-engine?application_version=5.8) of **Control** that is used to provide an animation channel or custom attribute. |
-| **Spawn Control** | Creates a new [Control](https://dev.epicgames.com/documentation/unreal-engine/controls-bones-and-nulls-in-control-rig-in-unreal-engine?application_version=5.8) in the hierarchy. |
+| **Spawn Bone** | Creates a new [Bone](controls-bones-and-nulls-in-control-rig-in-unreal-engine.md) in the hierarchy. |
+| **Spawn Null** | Creates a new [Null](controls-bones-and-nulls-in-control-rig-in-unreal-engine.md) in the hierarchy. |
+| **Spawn Animation Channel** | Creates a new **Animation Channel** in the hierarchy. Animation Channels are a [type](controls-bones-and-nulls-in-control-rig-in-unreal-engine.md) of **Control** that is used to provide an animation channel or custom attribute. |
+| **Spawn Control** | Creates a new [Control](controls-bones-and-nulls-in-control-rig-in-unreal-engine.md) in the hierarchy. |
 
 When spawning **Animation Channels** or **Controls**, you will need to specify their property type. Do this by right-clicking the **Initial Value** pin and selecting a type from the **Wildcard** dropdown menu.
 
@@ -256,24 +137,8 @@ When connecting the Spawn node to the Construction Event, you should see the new
 
 ![spawn control hierarchy](https://dev.epicgames.com/community/api/documentation/image/13781c6f-920a-4788-b74c-3528561fc3b8)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Spawn nodes currently only function with the Construction Event.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Spawn nodes currently only function with the Construction Event.
 
 You can also right-click any spawned element and click **Select Spawner Node**, which frames the node used to spawn this element. This makes it easy to locate spawn nodes in a complex graph.
 
@@ -289,7 +154,7 @@ There is a limit to the number of spawned elements you can create in a Control R
 
 ### Previewing Construction Event
 
-You can preview Construction Event behavior in the [Viewport](https://dev.epicgames.com/documentation/unreal-engine/control-rig-editor-in-unreal-engine?application_version=5.8) by selecting the Solve Direction dropdown menu in the [Toolbar](https://dev.epicgames.com/documentation/unreal-engine/control-rig-editor-in-unreal-engine?application_version=5.8), then clicking **Construction Event**. This causes the viewport to execute Construction Event logic from the Rig Graph, rather than Forwards Solve. Entering into this mode is useful for debugging your construction logic.
+You can preview Construction Event behavior in the [Viewport](control-rig-editor-in-unreal-engine.md#viewport) by selecting the Solve Direction dropdown menu in the [Toolbar](control-rig-editor-in-unreal-engine.md#toolbar), then clicking **Construction Event**. This causes the viewport to execute Construction Event logic from the Rig Graph, rather than Forwards Solve. Entering into this mode is useful for debugging your construction logic.
 
 ![enable setup event](https://dev.epicgames.com/community/api/documentation/image/a2360cd3-dc47-493a-a2a0-e913137540f9)
 
@@ -297,50 +162,18 @@ When Construction Event is enabled, you can also edit the initial locations of b
 
 ![edit initial rig location](https://dev.epicgames.com/community/api/documentation/image/523bfc18-ed31-4e74-ba02-68e6060e56df)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When previewing Construction Event, the viewport will be outlined in a <strong>red</strong> border.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> When previewing Construction Event, the viewport will be outlined in a **red** border.
 
 ## Backwards and Forwards
 
 ![backwards and forwards](https://dev.epicgames.com/community/api/documentation/image/9d99c9bf-4d4e-4b01-baa4-248997b85e4e)
 
-The Backwards and Forwards preview mode executes the Backwards Solve, then the Forwards Solve rig logic. This results in behavior that mimics the [Bake Animation to Control Rig](https://dev.epicgames.com/documentation/unreal-engine/control-rig-forwards-solve-and-backwards-solve-in-unreal-engine?application_version=5.8) process within the viewport. Typically you will enable this mode if you want to debug the baking process to ensure your bones and controls are operating correctly.
+The Backwards and Forwards preview mode executes the Backwards Solve, then the Forwards Solve rig logic. This results in behavior that mimics the [Bake Animation to Control Rig](control-rig-forwards-solve-and-backwards-solve-in-unreal-engine.md) process within the viewport. Typically you will enable this mode if you want to debug the baking process to ensure your bones and controls are operating correctly.
 
-You can preview Backwards and Forwards behavior in the [Viewport](https://dev.epicgames.com/documentation/unreal-engine/control-rig-editor-in-unreal-engine?application_version=5.8) by selecting the Solve Direction dropdown menu in the [Toolbar](https://dev.epicgames.com/documentation/unreal-engine/control-rig-editor-in-unreal-engine?application_version=5.8), then clicking **Backwards and Forwards**. This will cause the viewport to execute both the Backwards and Forwards Solve logic sequentially from the Rig Graph.
+You can preview Backwards and Forwards behavior in the [Viewport](control-rig-editor-in-unreal-engine.md#viewport) by selecting the Solve Direction dropdown menu in the [Toolbar](control-rig-editor-in-unreal-engine.md#toolbar), then clicking **Backwards and Forwards**. This will cause the viewport to execute both the Backwards and Forwards Solve logic sequentially from the Rig Graph.
 
 ![backwards and forwards](https://dev.epicgames.com/community/api/documentation/image/66cd7318-65b9-43df-936e-a3ee72f71a23)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When previewing Backwards and Forwards, the viewport will be outlined in a <strong>blue </strong>border.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> When previewing Backwards and Forwards, the viewport will be outlined in a **blue** border.

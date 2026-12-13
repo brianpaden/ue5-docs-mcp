@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Workflows for importing MaterialX files into Unreal Engine.
+
 Unreal Engine (UE) supports three workflows for importing MaterialX™ surface descriptions:
 
 - The direct import of a .mtlx file in the content folder.
@@ -16,7 +18,7 @@ UE imports materials as non-Substrate Materials or Material Instance, and in a S
 
 To import MaterialX files (.mtlx) into UE, use the import button from the Content Browser or drag & drop the file in the Content Browser.
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/9cf53a57-688e-442d-8d5d-8e6bd37a0840)
+![Image](https://dev.epicgames.com/community/api/documentation/image/55453a5f-1464-406a-a989-c2b3362011d4)
 
 _Importing a MaterialX File, settings related to generic material import._
 
@@ -25,144 +27,54 @@ _Importing a MaterialX File, settings related to generic material import._
 | Volumetric Material | Defines how the importer will handle the Volumetric Distribution function. If enabled it will use an internal Substrate Volumetric FOG-Cloud BSDF instead of the simple volume slab BSDF. This option should be disabled for material graph operation. |
 | Normals from Height | Recompute the normals for the displacement shaders, this option is best suited with procedural normals (for example shader graphs created specifically for offline-renderers). Otherwise this option should be disabled if there’s already a normal map plugged to the normal input of the surface shader. |
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/217d1ad2-2d19-44b5-a998-e004e2ea8683)
+![Image](https://dev.epicgames.com/community/api/documentation/image/0b25c395-fe51-4555-8657-179c860964b3)
 
 _Importing a MaterialX File, settings related to MaterialX import._
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26947898,
-  "caption_left": "Volumetric material checked (Outside + Inside + Volume)",
-  "image_right_id": 26947899,
-  "caption_right": "Volumetric material unchecked (Simple Volume BSDF)",
-  "image_left": {
-    "id": 26947898,
-    "file_name": "greenegg1.png",
-    "file_size": 1447264,
-    "content_type": "image/png",
-    "created_at": "2026-06-15T19:37:48.558+00:00",
-    "height": 999,
-    "width": 996,
-    "storage_key": "a118f797-a6ba-46ca-82fc-cb7d107b5f42",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26947899,
-    "file_name": "greenegg2.png",
-    "file_size": 1473847,
-    "content_type": "image/png",
-    "created_at": "2026-06-15T19:37:48.758+00:00",
-    "height": 997,
-    "width": 997,
-    "storage_key": "3292f161-0814-4130-a503-584fa439ee27",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "a118f797-a6ba-46ca-82fc-cb7d107b5f42",
-  "image_right_storage_key": "3292f161-0814-4130-a503-584fa439ee27",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Volumetric material checked (Outside + Inside + Volume)](https://dev.epicgames.com/community/api/documentation/image/8a63f6e9-88c4-44b0-aed3-64f63bcf8b9d)
+
+_Volumetric material checked (Outside + Inside + Volume)_
+
+![Volumetric material unchecked (Simple Volume BSDF)](https://dev.epicgames.com/community/api/documentation/image/df723bb5-17a2-4f64-baa1-627c8412d612)
+
+_Volumetric material unchecked (Simple Volume BSDF)_
 
 If the imported file contains a Sparse Volume Texture (SVT) and creates a Heterogeneous Volume actor, enable the Volumetric setting; otherwise leave it unchecked. This follows the same logic as Volume Material support in glTF, which internally uses a Substrate Slab configured as a Simple Volume.
 
 |   |   |
 | --- | --- |
-| ![Image](https://dev.epicgames.com/community/api/documentation/image/d9ffca61-9cb6-4ae8-bad2-8bd8dbb99b8e) | ![Image](https://dev.epicgames.com/community/api/documentation/image/7b4398f1-7b2a-4064-a492-07caa8dab291) |
+| ![Image](https://dev.epicgames.com/community/api/documentation/image/43888138-a4b1-4edc-b947-ce207baf6dd9) | ![Image](https://dev.epicgames.com/community/api/documentation/image/2f968330-b709-46d7-bbf9-81b211ecbef1) |
 | Image Source: [Dragon Attenuation](https://github.com/KhronosGroup/glTF-Sample-Models/tree/main/2.0/DragonAttenuation) | Image Source: [Mosquito In Amber](https://github.com/KhronosGroup/glTF-Sample-Models/tree/main/2.0/MosquitoInAmber) |
 
 To enable **Heterogeneous Volume**, check the box under **Engine - Rendering** in the project setting.
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/41e0d7f9-c2f6-479d-a7e9-db90abcab4eb)
+![Image](https://dev.epicgames.com/community/api/documentation/image/267092f9-e811-4c5d-9c3c-ab9860878c1d)
 
 ## Recompute Normals Option
 
 This option is for material with displacement authored in offline-renderer, especially with procedural normals. For already baked normal maps, the option should be disabled. For example; in the `egg_gold` from the [MaterialEggs - USD MaterialX  Examples](https://github.com/stehrani3d/MaterialEggs?tab=readme-ov-file), this material has displacement with procedural normals in its shader graph.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26947900,
-  "caption_left": "With \"Recompute Normals\" disabled",
-  "image_right_id": 26947901,
-  "caption_right": "With \"Recompute Normals\" enabled (desired)",
-  "image_left": {
-    "id": 26947900,
-    "file_name": "goldegg1.png",
-    "file_size": 903318,
-    "content_type": "image/png",
-    "created_at": "2026-06-15T19:37:49.054+00:00",
-    "height": 825,
-    "width": 810,
-    "storage_key": "f5a4785f-475c-4293-9a7e-7dff05599dea",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26947901,
-    "file_name": "goldegg2.png",
-    "file_size": 925567,
-    "content_type": "image/png",
-    "created_at": "2026-06-15T19:37:49.344+00:00",
-    "height": 825,
-    "width": 810,
-    "storage_key": "3a425407-cd91-4b54-ab8f-830d86915a4b",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "f5a4785f-475c-4293-9a7e-7dff05599dea",
-  "image_right_storage_key": "3a425407-cd91-4b54-ab8f-830d86915a4b",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![With "Recompute Normals" disabled](https://dev.epicgames.com/community/api/documentation/image/6808ac00-e82f-46e8-9751-3a54365a27c7)
+
+_With "Recompute Normals" disabled_
+
+![With "Recompute Normals" enabled (desired)](https://dev.epicgames.com/community/api/documentation/image/327c2fad-e201-463c-8d01-20cb0a924dca)
+
+_With "Recompute Normals" enabled (desired)_
 
 For the import of a file generated by Quixel which includes a MaterialX material, the normals are already baked in texture normal maps.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26947902,
-  "caption_left": "With ‘Recompute Normals’ enabled",
-  "image_right_id": 26947903,
-  "caption_right": "With ‘Recompute Normals’ disabled (desired)",
-  "image_left": {
-    "id": 26947902,
-    "file_name": "skull1.png",
-    "file_size": 2285130,
-    "content_type": "image/png",
-    "created_at": "2026-06-15T19:37:49.658+00:00",
-    "height": 837,
-    "width": 1462,
-    "storage_key": "0df1e02f-8d12-4172-9843-4669daa16451",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26947903,
-    "file_name": "skull2.png",
-    "file_size": 2056639,
-    "content_type": "image/png",
-    "created_at": "2026-06-15T19:37:50.226+00:00",
-    "height": 835,
-    "width": 1464,
-    "storage_key": "eeba2963-31da-490e-814d-3559a1e1fd0c",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "0df1e02f-8d12-4172-9843-4669daa16451",
-  "image_right_storage_key": "eeba2963-31da-490e-814d-3559a1e1fd0c",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![With ‘Recompute Normals’ enabled](https://dev.epicgames.com/community/api/documentation/image/051cccd0-f329-41df-9a60-ad00ed69b6c9)
+
+_With ‘Recompute Normals’ enabled_
+
+![With ‘Recompute Normals’ disabled (desired)](https://dev.epicgames.com/community/api/documentation/image/1149802f-675b-4622-b13f-d320ac98ab84)
+
+_With ‘Recompute Normals’ disabled (desired)_
 
 It’s also possible to set the setting once the material has been imported in the Material Editor by checking the Static Bool Parameter `bRecomputeNormals`:
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/60f648f9-171c-49d2-987c-c89d150980e1)
+![Image](https://dev.epicgames.com/community/api/documentation/image/561ac297-baa3-437e-ac40-153dc6036cc1)
 
 ## Edit MaterialX Import Settings
 
@@ -171,18 +83,18 @@ You can customize the MaterialX import settings in two ways:
 - In UE's Project Settings editor.
 - During import in the dialog window.
 
-For more information on customizing settings using the dialog window, see the [Interchange Import Reference](https://dev.epicgames.com/documentation/unreal-engine/interchange-import-reference-in-unreal-engine?application_version=5.8).
+For more information on customizing settings using the dialog window, see the [Interchange Import Reference](interchange-import-reference-in-unreal-engine.md).
 
 MaterialX import settings are found in **Project Settings > Interchange MaterialX**:
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/24ddb67e-851c-4a70-945e-b5af6a61378e)
+![Image](https://dev.epicgames.com/community/api/documentation/image/241aba07-5bd5-415d-b43a-def92bf0b039)
 
 | Option | Description |
 | --- | --- |
-| OpenPBR Surface | Defines the material function to use when translating data for OpenPBR Surface shader. See [Limitations](https://dev.epicgames.com/documentation/unreal-engine/importing-materialx-files-in-unreal-engine?application_version=5.8#transmission-and-subsurface-limitations) below. |
-| OpenPBR Surface Transmission | Defines the material function to use when translating OpenPBR Surface data for translucency. See [Limitations](https://dev.epicgames.com/documentation/unreal-engine/importing-materialx-files-in-unreal-engine?application_version=5.8#transmission-and-subsurface-limitations) below. |
-| Standard Surface | Defines the material function to use when translating data for Autodesk's Standard Surface shader. See [Limitations](https://dev.epicgames.com/documentation/unreal-engine/importing-materialx-files-in-unreal-engine?application_version=5.8#transmission-and-subsurface-limitations) below. |
-| Standard Surface Transmission | Defines the material function to use when translating Standard Surface data for translucency. See [Limitations](https://dev.epicgames.com/documentation/unreal-engine/importing-materialx-files-in-unreal-engine?application_version=5.8#transmission-and-subsurface-limitations) below. |
+| OpenPBR Surface | Defines the material function to use when translating data for OpenPBR Surface shader. See [Limitations](importing-materialx-files-in-unreal-engine.md#transmission-and-subsurface-limitations) below. |
+| OpenPBR Surface Transmission | Defines the material function to use when translating OpenPBR Surface data for translucency. See [Limitations](importing-materialx-files-in-unreal-engine.md#transmission-and-subsurface-limitations) below. |
+| Standard Surface | Defines the material function to use when translating data for Autodesk's Standard Surface shader. See [Limitations](importing-materialx-files-in-unreal-engine.md#transmission-and-subsurface-limitations) below. |
+| Standard Surface Transmission | Defines the material function to use when translating Standard Surface data for translucency. See [Limitations](importing-materialx-files-in-unreal-engine.md#transmission-and-subsurface-limitations) below. |
 | Surface Unlit | Defines the material function to use when translating Standard Surface data for unlit surfaces. |
 | USD Preview Surface | Defines the material function to use when translating data for USD's surface shader. |
 
@@ -209,7 +121,7 @@ If Substrate is deactivated in the project, the import process will use the foll
 - `/InterchangeAssets/Functions/MX_Surface`
 - `/InterchangeAssets/Functions/MX_Displacement`
 
-If the imported file defines an unsupported surface or volume material, Unreal attempts to generate the corresponding UE shader graph based on the provided surfaceshader node definition using the predefined Material assets.
+If the imported file defines an unsupported surface or volume material, the engine attempts to generate the corresponding UE shader graph based on the provided surfaceshader node definition using the predefined Material assets.
 
 These assets are found in the following UE directories:
 
@@ -220,7 +132,7 @@ These assets are found in the following UE directories:
 Editing the default engine material functions is not recommended. If you need to customize these functions, follow these steps:
 
 1. Create a copy of the material function you want to edit and move this new function into your project's Content folder.
-2. Make changes to the material function and save.
+2. Make changes to the material function and save. > [!NOTE] > Inputs can be different, removed or added as long as it respects the same naming of the `nodedef`, but the outputs must match the name and numbers of the original Material Function.
 3. Set the newly created material function in **Project Settings > Interchange MaterialX**.
 
 ### Transmission and Subsurface Limitations
@@ -249,46 +161,11 @@ These transformations preserve the intended material appearance while aligning w
 
 #### Displacement Shaders
 
-Displacement shaders are fully supported, with the possibility to recompute normals as explained [above](https://dev.epicgames.com/documentation/unreal-engine/importing-materialx-files-in-unreal-engine?application_version=5.8#recompute-normals-option).
+Displacement shaders are fully supported, with the possibility to recompute normals as explained [above](importing-materialx-files-in-unreal-engine.md#recompute-normals-option).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "The displacement effect is only visible if Nanite is enabled on the mesh the material is applied to.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "Nanite doesn’t support transparent materials.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> - The displacement effect is only visible if Nanite is enabled on the mesh the material is applied to.
+> - Nanite doesn’t support transparent materials.
 
 #### Substrate: Standard Surface and OpenPBR materials
 

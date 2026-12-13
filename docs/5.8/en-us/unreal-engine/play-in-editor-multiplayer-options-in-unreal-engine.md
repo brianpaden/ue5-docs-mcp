@@ -4,11 +4,15 @@
 
 > Application Version: 5.8
 
+Testing gameplay with clients and servers
+
 The **Play In Editor (PIE)** preview mode supports testing using multiple worlds, so you can test networked play. The editor spawns multiple worlds within the already loaded instance of Unreal Engine, which results in fast iteration time and allows you to debug Blueprints for each world.
 
 ## Setting up Networked Testing
 
 In the **Play In** drop down menu in the **Level Editor Toolbar** or **Blueprint Editor Toolbar**, you can set how many client worlds to create when you begin a Play In Editor session. In addition, you can specify whether or not to run a dedicated server.
+
+![Networking Settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/08181ba9-e35e-4e9c-9995-9824853c584d/lyra-pie-menu.png)
 
 Click image for full size.
 
@@ -28,9 +32,11 @@ If the NetMode is set to **Play as Client**, a dedicated server world is launche
 
 After setting these options, pick your preferred Play In Editor mode to begin testing gameplay. If you have more than one client world and select the Viewport display option for your Play In Editor session, one client world is shown in the viewport, and all others will be shown in new windows. The image below shows testing with 4 players and a dedicated server.
 
+![Networked Play With Four Players](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e94ead70-9096-4b16-b9e3-5f5a7eb02cfa/networked-play-4-players.png)
+
 ## Advanced Settings
 
-The number of client worlds, as well as whether or not to use a dedicated server, can also be set in the [Level Editor - Play In Settings](https://dev.epicgames.com/documentation/unreal-engine/play-in-editor-settings-in-unreal-engine?application_version=5.8) window. Here, you can also specify any command line options to be sent to the preview session.
+The number of client worlds, as well as whether or not to use a dedicated server, can also be set in the [Level Editor - Play In Settings](play-in-editor-settings-in-unreal-engine.md) window. Here, you can also specify any command line options to be sent to the preview session.
 
 | **Setting** | **Description** |
 | --- | --- |
@@ -48,10 +54,14 @@ The number of client worlds, as well as whether or not to use a dedicated server
 
 There is an additional drop down menu in the **Blueprint Editor** to select the world to debug when running a multiple world scenario:
 
+![Debugging Network Play Blueprints](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2eccc528-e77e-4cd0-ae25-47053dc16a95/networked-play-debug.png)
+
 The world selected in the world list filters the Actors in the Actor list. For example, with **All Worlds** selected, you will see Actors from every world in the other drop down list. By selecting only one of the worlds, you can see Actors from only that world instance.
 
 This also affects break points. For example, setting the debug world to Client 1 will make it so that only breakpoints will trigger on Actors in Client 1's world.
 
-You can see the client number for a preview window by looking at the window title. For example, in the networked play image above, one window is titled **LyraStarterGame Preview [NetMode Client 1]**.
+> [!TIP]
+>
+> You can see the client number for a preview window by looking at the window title. For example, in the networked play image above, one window is titled **LyraStarterGame Preview [NetMode Client 1]**.
 
 When **All Worlds** is selected, any world can trigger break points.

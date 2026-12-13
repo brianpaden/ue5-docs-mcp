@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to achieve bump mapping from 3D procedural shaders where classic tangent space does not work.
+
 **Bump mapping** is an old trick of graphics programmers (1978 James Blinn) that creates the illusion of bump
 surfaces through an adjusted shading computation without adding more geometry. Instead of using the surface
 normal, a new normal is used for shading. The new normal can be adjusted by a 1d function (e.g. Perlin noise,
@@ -53,18 +55,20 @@ implementing larger effects.
 | Outputs |  |
 | Out | The approximate derivative of the input. The type will match that of the input. For example, a scalar results in a scalar output, a 2d in a 2d output, and so on. |
 
-ddx and ddy are computed for a 2x2 block and therefore show some blocky artifacts when used with high frequency input.
+> [!WARNING]
+>
+> ddx and ddy are computed for a 2x2 block and therefore show some blocky artifacts when used with high frequency input.
 
 ## Bump Mapping Material Functions
 
-Several [**Material Functions**](https://dev.epicgames.com/documentation/unreal-engine/material-functions-in-unreal-engine?application_version=5.8) are provided
+Several [**Material Functions**](material-functions-in-unreal-engine.md) are provided
 to implement bump mapping in your materials without relying on tangent-space normal maps.
 
 ### ComputeFilterWidth
 
 ![Compute Filter Width](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f25ba731-a947-4390-b146-970956066257/compute-filter-width.png)
 
-This function makes use of [**ddx and ddy**](https://dev.epicgames.com/documentation/unreal-engine/bump-mapping-without-tangent-space-in-unreal-engine?application_version=5.8#ddxandddy) to compute how quickly a value is changing over the screen. This allows to
+This function makes use of [**ddx and ddy**](bump-mapping-without-tangent-space-in-unreal-engine.md#ddxandddy) to compute how quickly a value is changing over the screen. This allows to
 fade out a procedural shader in the distance where it would start getting noisy. The fading results in less shimmering which is
 even more noticeable in motion and extremely important for bump mapping as specularity on bumpy surfaces can produce
 extreme aliasing artifacts.
@@ -85,7 +89,7 @@ The following example images show how a procedural bump map function can be fade
 ### PerturbNormalLQ
 
 The **PerturbNormalLQ** function converts a grayscale bump map input into a world-space normal.
-However, because it uses [**ddx and ddy**](https://dev.epicgames.com/documentation/unreal-engine/bump-mapping-without-tangent-space-in-unreal-engine?application_version=5.8#ddxandddy), which have the aforementioned 2x2 block artifacts,
+However, because it uses [**ddx and ddy**](bump-mapping-without-tangent-space-in-unreal-engine.md#ddxandddy), which have the aforementioned 2x2 block artifacts,
 the output world-space normal is of low quality.
 
 ![Low Quality](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c15ad1fb-f056-4da9-83fd-af4515dc9e65/bump_lq.png)
@@ -99,13 +103,15 @@ the output world-space normal is of low quality.
 | Outputs |  |
 | **WS Normal** | The computed world-space normal. |
 
-In order to use the world-space normal this function outputs, the **tangent-space normal**
-setting on the Material node must be *false*.
+> [!NOTE]
+>
+> In order to use the world-space normal this function outputs, the **tangent-space normal**
+> setting on the Material node must be *false*.
 
-
-
-This function exists only as a reference and is not exposed to the Material Function Library.
-Use the [**PerturbNormalHQ**](https://dev.epicgames.com/documentation/unreal-engine/bump-mapping-without-tangent-space-in-unreal-engine?application_version=5.8#perturbnormalhq) function instead.
+> [!WARNING]
+>
+> This function exists only as a reference and is not exposed to the Material Function Library.
+> Use the [**PerturbNormalHQ**](bump-mapping-without-tangent-space-in-unreal-engine.md#perturbnormalhq) function instead.
 
 ### PerturbNormalHQ
 
@@ -118,16 +124,20 @@ ddx and ddy provide. It does this by computing the scalar function multiple time
 | **Bump one pixel right** | The scalar bump value (grayscale) one pixel to the right of the current position. |
 | **Bump center** | The scalar bump value (grayscale) at the current position. |
 | **Bump one pixel down** | The scalar bump value (grayscale) one pixel down from the current position. |
-| **WS Normal** | Optional. A world-space normal that is combined with the bump map. A tangent-space normal can be converted to a world-space normal with a [Vector Transform](https://dev.epicgames.com/documentation/unreal-engine/vector-operation-material-expressions-in-unreal-engine?application_version=5.8#transform) expression. |
+| **WS Normal** | Optional. A world-space normal that is combined with the bump map. A tangent-space normal can be converted to a world-space normal with a [Vector Transform](vector-operation-material-expressions-in-unreal-engine.md#transform) expression. |
 | Outputs |  |
 | **WS Normal** | The combined world-space normal. |
 
-In order to use the world-space normal this function outputs, the **tangent-space normal** setting on the Material node must be *false*.
+> [!NOTE]
+>
+> In order to use the world-space normal this function outputs, the **tangent-space normal** setting on the Material node must be *false*.
 
 ### PreparePerturbNormalHQ
 
 The **PreparePerturbNormalHQ** function computes the three sample positions needed by the **PerturbNormalHQ**
 function to compute the world-space normal.
+
+![Using Perturb Normal HQ](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/40e6651d-7bf0-48d1-8e31-1472f1a6c3dc/perturb-normal-hq.png)
 
 | Item | Description |
 | --- | --- |

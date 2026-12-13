@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-The Machine Learning (ML) Deformer Sample demonstrates how you can use Unreal Engine's Machine Learning (ML) technology to create a high-fidelity real-time game character, with realistic deformations driven by learned offline muscle, flesh and cloth simulations. The sample uses the [ML Deformer](https://dev.epicgames.com/documentation/unreal-engine/how-to-use-the-machine-learning-deformer-in-unreal-engine?application_version=5.8) plugin.
+Example use of Unreal Engine's Machine Learning (ML) techology to create a high-fidelity character with realistic deformations.
+
+The Machine Learning (ML) Deformer Sample demonstrates how you can use Unreal Engine's Machine Learning (ML) technology to create a high-fidelity real-time game character, with realistic deformations driven by learned offline muscle, flesh and cloth simulations. The sample uses the [ML Deformer](how-to-use-the-machine-learning-deformer-in-unreal-engine.md) plugin.
 
 This main Level in the sample is an interactive demo sequence. It shows muscles bulging and sliding under the skin and folds forming on clothing. You can also compare the results with ML Deformer on and off, and animate the model with the included ControlRig Asset.
 
@@ -13,10 +15,10 @@ This main Level in the sample is an interactive demo sequence. It shows muscles 
 To create a project with the ML Deformer sample, follow these steps:
 
 1. Access the [ML Deformer sample](https://fab.com/s/fb59a5b662f2) from **Fab** and click **Add to My Library** for the project file to show in the **Epic Games Launcher**. Alternatively, you can search for the sample project using Fab in Launcher, or the Fab plugin for UE.
-2. From the **Epic Games Launcher**, go to **Unreal Engine > Library > Fab Library** to access the project.
+2. From the **Epic Games Launcher**, go to **Unreal Engine > Library > Fab Library** to access the project. > [!NOTE] > Sample projects only appear in **Fab Library** when you install the compatible engine version.
 3. Click **Create Project** and follow the on-screen instructions to download the sample and start a new project.
 
-To learn more about accessing sample content from Fab, see [Samples and Tutorials](https://dev.epicgames.com/documentation/unreal-engine/samples-and-tutorials-for-unreal-engine?application_version=5.8).
+To learn more about accessing sample content from Fab, see [Samples and Tutorials](samples-and-tutorials-for-unreal-engine.md).
 
 ## Navigating the Scene
 
@@ -26,43 +28,13 @@ While the scene is playing in-Editor, you can use keyboard or PlayStation gamepa
 
 While the scene is playing, press and hold the **M** key, or **left D-pad** button on your gamepad, to temporarily disable ML deformation.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26055928,
-  "caption_left": "ML Deformer off",
-  "image_right_id": 26055929,
-  "caption_right": "ML Deformer on",
-  "image_left": {
-    "id": 26055928,
-    "file_name": "cloth-ml-deformer-off.png",
-    "file_size": 1607662,
-    "content_type": "image/png",
-    "created_at": "2025-09-11T18:30:02.267+00:00",
-    "height": 877,
-    "width": 1555,
-    "storage_key": "fcd160c6-242d-4bb5-9747-f43b81d92363",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26055929,
-    "file_name": "cloth-ml-deformer-on.png",
-    "file_size": 1642798,
-    "content_type": "image/png",
-    "created_at": "2025-09-11T18:30:02.506+00:00",
-    "height": 874,
-    "width": 1557,
-    "storage_key": "7c32fc5d-315d-4da6-9194-d344fc8d25d4",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "fcd160c6-242d-4bb5-9747-f43b81d92363",
-  "image_right_storage_key": "7c32fc5d-315d-4da6-9194-d344fc8d25d4",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![ML Deformer off](https://dev.epicgames.com/community/api/documentation/image/fcd160c6-242d-4bb5-9747-f43b81d92363)
+
+_ML Deformer off_
+
+![ML Deformer on](https://dev.epicgames.com/community/api/documentation/image/7c32fc5d-315d-4da6-9194-d344fc8d25d4)
+
+_ML Deformer on_
 
 Press the **Up** and **Down** arrow keys or use the D-pad **up / down** buttons to switch between the cloth, skin, and muscle layers.
 
@@ -70,43 +42,13 @@ Press the **Up** and **Down** arrow keys or use the D-pad **up / down** buttons 
 
 Toggle between normal Materials and a clay shader with the **N** key or the **right D-pad** button.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26055930,
-  "caption_left": "Clay shader on",
-  "image_right_id": 26055931,
-  "caption_right": "Clay shader off",
-  "image_left": {
-    "id": 26055930,
-    "file_name": "clay-material-on.png",
-    "file_size": 1413287,
-    "content_type": "image/png",
-    "created_at": "2025-09-11T18:30:02.708+00:00",
-    "height": 876,
-    "width": 1566,
-    "storage_key": "74d40979-b5ed-4214-affd-726af70710c7",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26055931,
-    "file_name": "clay-material-off.png",
-    "file_size": 1492474,
-    "content_type": "image/png",
-    "created_at": "2025-09-11T18:30:02.977+00:00",
-    "height": 872,
-    "width": 1565,
-    "storage_key": "9a36d384-7188-4036-8bbe-646b0c73ba85",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "74d40979-b5ed-4214-affd-726af70710c7",
-  "image_right_storage_key": "9a36d384-7188-4036-8bbe-646b0c73ba85",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Clay shader on](https://dev.epicgames.com/community/api/documentation/image/74d40979-b5ed-4214-affd-726af70710c7)
+
+_Clay shader on_
+
+![Clay shader off](https://dev.epicgames.com/community/api/documentation/image/9a36d384-7188-4036-8bbe-646b0c73ba85)
+
+_Clay shader off_
 
 ### Playback and HUD Controls
 
@@ -148,4 +90,4 @@ The sample contains a Control Rig that you can use to further explore how ML def
 
 The 2023 State of Unreal GDC presentation included an in-depth segment of how the results in this technical demo were achieved. You can learn about the whole process, from scanning the character, to training the ML model, then combining different software and technologies to achieve the final result. Watch the full segment on YouTube at [this link](https://www.youtube.com/watch?v=teTroOAGZjM&t=19000s).
 
-To learn more about the ML Deformer plugin, see the [ML Deformer](https://dev.epicgames.com/documentation/unreal-engine/how-to-use-the-machine-learning-deformer-in-unreal-engine?application_version=5.8) page.
+To learn more about the ML Deformer plugin, see the [ML Deformer](how-to-use-the-machine-learning-deformer-in-unreal-engine.md) page.

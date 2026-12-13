@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn how to control your Niagara system in Unreal Engine.
+
 ## Controlling Niagara Systems with Life Cycle Tracks
 
 At the moment the Movie Render Queue (MRQ) is simply capturing whatever the camera is pointing at. The Niagara Systems are activated when MRQ starts up. To be able to trigger the systems at a specific time and control the behavior through the shot, we need to add tracks for the systems.
@@ -16,6 +18,8 @@ Follow these steps to add a Niagara Life Cycle Track:
 4. Modify the Section Range Start/End values so the red bar sits somewhere within the shot.
 5. Press **Play**.
 
+[Video: V\_CliW0z](https://dev.epicgames.com/community/api/cms/videos/V_CliW0z/embed.html)
+
 ## Life Cycle Track Modes
 
 The default System Life Cycle Track mode controls when the system becomes active and inactive. Sequencer does not dictate the age of the system. If you pause the sequence you'll notice that the system keeps emitting so long as it remains active.
@@ -25,6 +29,8 @@ Follow these steps to switch the Age Update Mode:
 1. Over the red **System Life Cycle track**, right-click to open up the **track properties**.
 2. Under the **Properties** section, switch the **Age Update Mode** to **Desired Age**.
 3. Scrub the timeline back and forth over the Life Cycle Track.
+
+[Video: V\_lBAckq](https://dev.epicgames.com/community/api/cms/videos/V_lBAckq/embed.html)
 
 There are 3 modes you can choose from:
 

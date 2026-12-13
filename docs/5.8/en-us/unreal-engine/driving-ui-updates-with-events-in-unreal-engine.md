@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
-When crafting your UI elements, it's best practice to think of ways you can optimize your content to increase performance and minimize inefficiencies. For example, based on the scope of your project, [Property Binding](https://dev.epicgames.com/documentation/unreal-engine/property-binding-for-umg-in-unreal-engine?application_version=5.8) may be fine for communicating information to your UI. However, if you have a more complex UI setup, or need to optimize your project, you may want to consider updating your UI on a need-to-know basis.
+Learn how to optimize your UI elements by driving updates through the use of Events.
 
-In this reference guide, we will examine three ways of communicating information to a HUD. While all three approaches accomplish the task, the third example presents the most cost effective way by moving the update process away from tick events, and instead manually updates information through the use of [Event Dispatchers](https://dev.epicgames.com/documentation/unreal-engine/event-dispatchers-in-unreal-engine?application_version=5.8).
+When crafting your UI elements, it's best practice to think of ways you can optimize your content to increase performance and minimize inefficiencies. For example, based on the scope of your project, [Property Binding](property-binding-for-umg-in-unreal-engine.md) may be fine for communicating information to your UI. However, if you have a more complex UI setup, or need to optimize your project, you may want to consider updating your UI on a need-to-know basis.
+
+In this reference guide, we will examine three ways of communicating information to a HUD. While all three approaches accomplish the task, the third example presents the most cost effective way by moving the update process away from tick events, and instead manually updates information through the use of [Event Dispatchers](event-dispatchers-in-unreal-engine.md).
 
 ## Example 1. Function Binding
 
@@ -19,6 +21,8 @@ Here we have a basic Health/Energy setup.
 With display in place, we **Create Bindings** for our progress bars called **GetHealth** and **GetEnergy**. The function bindings cast to the Player Character Blueprint and assign the variables we defined for Health and Energy.
 
 Below is the binding for GetHealth. For debugging purposes, we also added a **Print String** node to print to the screen the value of our Health variable.
+
+![BP script of the binded function Get Health](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c9aa43bb-38bf-4a1a-bbda-7aa47f50ee9a/ue5_1-02-get-health-bind-script.png)
 
 Click image for full view.
 
@@ -36,7 +40,7 @@ Using the same Health/Energy setup, let's examine how Property Bindings work.
 
 ![Hierarchy structure of the HUD widget](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c6d1b955-f9c6-424b-9dc6-0aac210d39ed/ue5_1-01-hierarchy.png "Hierarchy structure of the HUD widget")
 
-In the **Event Graph** of our [Widget Blueprint](https://dev.epicgames.com/documentation/unreal-engine/widget-blueprints-in-umg-for-unreal-engine?application_version=5.8), we use the **Event Construct** to get a reference to the Player Character Blueprint.
+In the **Event Graph** of our [Widget Blueprint](widget-blueprints-in-umg-for-unreal-engine.md), we use the **Event Construct** to get a reference to the Player Character Blueprint.
 
 By using Event Construct, we are casting to the Character Blueprint once and storing the information as a reference so the script does not have to call that information every frame.
 
@@ -64,6 +68,8 @@ For testing purposes, Health is set to decrease whenever the **F** key is presse
 
 Now, whenever we decrease our Health, we also call this Event Dispatcher. In the Event Graph of the HUD Widget Blueprint, we can use the Event Construct again to get and store a reference to the Player Character Blueprint. We can also Bind a Custom Event to the Event Dispatcher inside that Character Blueprint so that the Custom Event is called when the Event Dispatcher is called.
 
+![BP script of the HUD Widget Blueprint](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f4913d8f-6a18-4724-94cd-6190594469ec/ue5_1-07-hud-widget-bp-script-2.png)
+
 Click image for full view.
 
 The Custom Event inside the HUD Widget Blueprint now only checks and updates the display of player's Health when it changes, rather than always checking the value regardless of whether or not it changed.
@@ -71,5 +77,7 @@ The Custom Event inside the HUD Widget Blueprint now only checks and updates the
 The image below shows how you can incorporate Health and Energy into the same Event Construct script.
 
 The Custom Events **UpdateHealth** and **UpdateEnergy** are bound to Event Dispatchers from the Character Blueprint, which are only called when the character's Health/Energy value changes. We can also initialize the display by calling those two Custom Events when the HUD is constructed following the binding process.
+
+![BP script of the HUD Widget Blueprint](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9c754eb0-9c3f-41c1-bdbb-3525ef758d95/ue5_1-08-hud-widget-bp-script-3.png)
 
 Click image for full view.

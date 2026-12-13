@@ -1,8 +1,10 @@
 # SimulationBendingConfig
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SimulationBendingConfig
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/simulationbendingconfig
 
 > Application Version: 5.8
+
+SimulationBendingConfig (v1) Bending constraint property configuration node.
 
 ### Description
 

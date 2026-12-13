@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of the state selectors available in StateTree for Unreal Engine.
+
 ## StateTree Selectors Overview
 
 A StateTree contains states arranged in a tree structure, with parent and child states. As the StateTree runs, it starts at the root state and moves down, selecting child states based on their **selection behavior** and enter conditions. This document provides an overview of the selection behaviors available for each state.

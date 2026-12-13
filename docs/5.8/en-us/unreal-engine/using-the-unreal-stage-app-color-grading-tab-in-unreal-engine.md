@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Color grade the nDisplay LED volume through the Unreal Stage app.
+
 ## Color Grading
 
 The nDisplay Color Grading Tab enables you to perform color grading operations on the nDisplay cluster as a whole, just as you can in the ICVFX Editor. You can apply color grading to the entire cluster or on a per-viewport basis, as well as any ICVFX Cameras (plural) with per-node granularity if desired.

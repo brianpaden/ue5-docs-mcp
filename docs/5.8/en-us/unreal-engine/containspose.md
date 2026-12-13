@@ -1,6 +1,6 @@
 # Contains Pose
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/ContainsPose
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/containspose
 
 > Application Version: 5.8
 

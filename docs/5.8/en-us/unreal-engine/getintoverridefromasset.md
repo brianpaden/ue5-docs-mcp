@@ -1,8 +1,10 @@
 # GetIntOverrideFromAsset
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/GetIntOverrideFromAsset
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getintoverridefromasset
 
 > Application Version: 5.8
+
+GetIntOverrideFromAsset (v1) Get Int Override from Asset Dataflow Node
 
 ### Description
 

@@ -1,6 +1,6 @@
 # Evaluate Curve
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/EvaluateCurve
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/evaluatecurve
 
 > Application Version: 5.8
 

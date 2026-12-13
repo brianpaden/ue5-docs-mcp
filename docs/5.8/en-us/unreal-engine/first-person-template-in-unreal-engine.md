@@ -4,15 +4,17 @@
 
 > Application Version: 5.8
 
+An introduction to the First Person game template in Unreal Engine.
+
 When you create a new project, Unreal Engine gives you a list of templates you can choose from. These templates contain some ready-to-use assets, such as level geometry, a character you can control, and simple character animations. Many tutorials use one of these templates as a starting point.
 
-In a **First Person** game, the player sees the game from the viewpoint of the character they are playing as. Some first-person games show parts of the character models, like the character's arms or a weapon. This is different from a [third-person game](https://dev.epicgames.com/documentation/unreal-engine/third-person-template-in-unreal-engine?application_version=5.8), where you see the action from a point that's behind and slightly above the character.
+In a **First Person** game, the player sees the game from the viewpoint of the character they are playing as. Some first-person games show parts of the character models, like the character's arms or a weapon. This is different from a [third-person game](third-person-template-in-unreal-engine.md), where you see the action from a point that's behind and slightly above the character.
 
 ## Creating a First Person Project
 
-Launching Unreal Engine opens the **Project Browser** window, where you can choose to open an existing Unreal project or create something new. To create a first-person project, select the **Games** category on the left, and then select the **First Person** template.
+Launching Unreal Engine opens the **Project Browser** window, where you can choose to open an existing project or create something new. To create a first-person project, select the **Games** category on the left, and then select the **First Person** template.
 
-![Creating a new first-person project in Unreal Engine 5.](https://dev.epicgames.com/community/api/documentation/image/debd6ed0-878f-4c94-95e8-19763c0e3195)
+![Creating a new first-person project in Unreal Engine 5.](https://dev.epicgames.com/community/api/documentation/image/312e8964-dec4-49ff-a96a-2d199ac9ca5d)
 
 _Creating a new first-person project in Unreal Engine 5._
 
@@ -32,7 +34,7 @@ To try out the level, click **Play** in the Main Toolbar. Use the **WASD** keys 
 
 The First Person template includes a set of variants to choose from located in the **Variants** dropdown menu. Variants give you a way to build select gameplay styles faster. The First Person template includes a variant with no additional content (**None**) and variants for **Arena Shooter** and **Survival Horror** gameplay.
 
-![The Variants dropdown menu](https://dev.epicgames.com/community/api/documentation/image/38cf47c0-e22d-41d7-b02f-f6d849faf672)
+![The Variants dropdown menu](https://dev.epicgames.com/community/api/documentation/image/d4fe9c03-e3da-41d6-9578-8bb881045baf)
 
 | Variant Name | Description |
 | --- | --- |
@@ -40,13 +42,13 @@ The First Person template includes a set of variants to choose from located in t
 | **Arena Shooter** | A template of a first person shooter game with the follow contents: A playable first-person character that can move. A level with basic geometry such as ramps and platforms. Multiple guns that the player can pick up and use to fire projectiles. Enemies that move around the level and can be shot by the player. Pads that cause the character to jump. A UI that shows a crosshair, a score, and weapon ammo. |
 | **Survival Horror** | A template of a first person survival horror game with the follow contents: A playable first-person character that can move. A dark level with lights, ramps, platforms, and automatic doors. A sprint function and stamina bar for the character. |
 
-For a deeper dive into the features of these variants, see [Game Template Variants](https://dev.epicgames.com/documentation/unreal-engine/variants-in-game-templates?application_version=5.8).
+For a deeper dive into the features of these variants, see [Game Template Variants](variants-in-game-templates.md).
 
 ### Arena Shooter Variant
 
 The **Arena Shooter** variant includes a confined level with multiple levels, weapon pickups, and AI opponents.
 
-![In-game screenshot of the Arena Shooter variant](https://dev.epicgames.com/community/api/documentation/image/34bf0882-0074-4769-add1-0f00762d5c03)
+![In-game screenshot of the Arena Shooter variant](https://dev.epicgames.com/community/api/documentation/image/4a7a7f21-e7dd-4094-9556-2405a9762874)
 
 #### Weapons
 
@@ -62,7 +64,7 @@ There are animations for the character mesh that correspond to each of the weapo
 
 #### Enemies
 
-The Arena Shooter variant includes enemies that walk around the level, searching for and shooting at the player. The player and the enemies can all be shot and killed. The blueprints for the enemy are in the `Content/Variant_Shooter/Blueprints/AI` folder, along with [State Trees](https://dev.epicgames.com/documentation/unreal-engine/overview-of-state-tree-in-unreal-engine?application_version=5.8), [Environment Queries](https://dev.epicgames.com/documentation/unreal-engine/environment-query-system-overview-in-unreal-engine?application_version=5.8), and a [Behavior Tree](https://dev.epicgames.com/documentation/unreal-engine/behavior-tree-in-unreal-engine---user-guide?application_version=5.8) Blackboard asset.
+The Arena Shooter variant includes enemies that walk around the level, searching for and shooting at the player. The player and the enemies can all be shot and killed. The blueprints for the enemy are in the `Content/Variant_Shooter/Blueprints/AI` folder, along with [State Trees](overview-of-state-tree-in-unreal-engine.md), [Environment Queries](environment-query-system-overview-in-unreal-engine.md), and a [Behavior Tree](behavior-tree-in-unreal-engine-user-guide.md) Blackboard asset.
 
 #### UI
 
@@ -72,7 +74,7 @@ The Arena Shooter variant has a UI that includes a crosshair, the player's numbe
 
 The **Survival Horror** variant features pre-configured lighting and mood setup for a low-light, high-contrast atmosphere.
 
-![In-game screenshot of the Survival Horror variant](https://dev.epicgames.com/community/api/documentation/image/588ddd76-6040-4a94-ad2c-7187be7ea1a9)
+![In-game screenshot of the Survival Horror variant](https://dev.epicgames.com/community/api/documentation/image/cad14c27-b1e5-457f-8b1c-6feabc1d155a)
 
 #### Lights
 
@@ -109,7 +111,7 @@ The **Survival Horror** variant uses the player character and game mode in the `
 
 ### First Person Character
 
-The first person character includes a full body mesh that is rendered in the first person camera using [First Person Rendering](https://dev.epicgames.com/documentation/unreal-engine/first-person-rendering?application_version=5.8). The mesh is visible to the player when they point the camera down, and when the character is moving or holding a gun. The mesh does not render in other camera views.
+The first person character includes a full body mesh that is rendered in the first person camera using [First Person Rendering](first-person-rendering.md). The mesh is visible to the player when they point the camera down, and when the character is moving or holding a gun. The mesh does not render in other camera views.
 
 Assets for the player character are located in the `Content/Characters/Mannequins` folder. Here, you can find the skeletal mesh, materials, textures, animations, and rigs for the character.
 
@@ -127,16 +129,16 @@ In the **Survival Horror** variant, the level, **Lvl\_Horror**, is located in th
 
 Now that you have a playable level, you can start to import content and make changes to the game. The easiest way to add more content to your level is to drag it in from the **Content Browser**.
 
-For more in-depth instructions on how to populate your Level, see [Level Designer Quick Start](https://dev.epicgames.com/documentation/unreal-engine/level-designer-quick-start-in-unreal-engine?application_version=5.8).
+For more in-depth instructions on how to populate your Level, see [Level Designer Quick Start](level-designer-quick-start-in-unreal-engine.md).
 
 ## What's Next?
 
 Now that you've gone through the basics of creating a first-person experience, here are some other things you can try:
 
-- Populate your level with content and props from [Quixel Bridge](https://dev.epicgames.com/documentation/unreal-engine/quixel-bridge-plugin-for-unreal-engine?application_version=5.8). You can build a variety of indoor and outdoor environments.
-- Add some visual effects to your game, like motion blur or vignette, by using [post-processing](https://dev.epicgames.com/documentation/unreal-engine/post-process-effects-in-unreal-engine?application_version=5.8).
-- For the Arena Shooter variant, [import and configure](https://dev.epicgames.com/documentation/unreal-engine/fbx-skeletal-mesh-pipeline-in-unreal-engine?application_version=5.8) a different model for your gun, or choose a different weapon entirely. You can download premade Assets from [Fab](https://www.fab.com) or create your own.
-- Create or modify the in-game heads-up display (HUD) with [Unreal Motion Graphics (UMG)](https://dev.epicgames.com/documentation/unreal-engine/umg-editor-reference-for-unreal-engine?application_version=5.8) to display information such as player health and ammo count.
-- Add or build upon existing AI characters using [State Trees](https://dev.epicgames.com/documentation/unreal-engine/overview-of-state-tree-in-unreal-engine?application_version=5.8) and [Behavior Trees](https://dev.epicgames.com/documentation/unreal-engine/behavior-trees-in-unreal-engine?application_version=5.8).
+- Populate your level with content and props from [Quixel Bridge](quixel-bridge-plugin-for-unreal-engine.md). You can build a variety of indoor and outdoor environments.
+- Add some visual effects to your game, like motion blur or vignette, by using [post-processing](post-process-effects-in-unreal-engine.md).
+- For the Arena Shooter variant, [import and configure](fbx-skeletal-mesh-pipeline-in-unreal-engine.md) a different model for your gun, or choose a different weapon entirely. You can download premade Assets from [Fab](https://www.fab.com) or create your own.
+- Create or modify the in-game heads-up display (HUD) with [Unreal Motion Graphics (UMG)](umg-editor-reference-for-unreal-engine.md) to display information such as player health and ammo count.
+- Add or build upon existing AI characters using [State Trees](overview-of-state-tree-in-unreal-engine.md) and [Behavior Trees](behavior-trees-in-unreal-engine.md).
 
 **er**: A template of a first person shooter game with the following contents:

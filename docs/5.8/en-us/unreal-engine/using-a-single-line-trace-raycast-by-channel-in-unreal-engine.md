@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This how-to guide covers using a Single Line Trace by Channel Blueprint node to return the first Actor it hits that responds on the Visibility channel, and prints its name.
+
 **Line Trace By Channel** will perform a collision trace along a given line and return the first Object that the trace hits. Below, you will find steps for setting up a **Single Line Trace By Channel** Blueprint.
 
 ## Steps
@@ -52,19 +54,27 @@
     ![Drag off the Out Hit pin and search for Break Hit then add a Break Hit Result node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4989daba-35b5-4100-9227-7ea749c7f69e/guide-how-to-2b-9.png)
 13. Drag off the **Hit Actor** pin (off of the **Break Hit Result** node), add a **To String (Object)** node, and connect it to the **Print String** node.
 
+    ![Drag off the Hit Actor pin off of the Break Hit Result node and add a To String Object node and connect it to the Print String node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/20d46020-e072-4f7f-b904-36363810fcd7/guide-how-to-2b-10.png)
+
     Click image for a full view.
 
-    This will allow us to debug print the object we hit with our trace.
+    > [!NOTE]
+    >
+    > This will allow us to debug print the object we hit with our trace.
 14. Click the **Compile** button, then play in the Editor and look at the cubes in the level.
 
     ![Play in the Editor and look at the cubes in the level](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bd67ce85-1155-4bfd-9da7-6a7f4c9126d8/guide-how-to-2b-11.png)
 
     Here, we have ejected from the First Person's perspective so that you can see the view angle of the trace.
 
-    You should see that when the trace hits a cube, it prints the cube to the screen.
+    > [!NOTE]
+    >
+    > You should see that when the trace hits a cube, it prints the cube to the screen.
 
 ## End Result
 
 The example above returns all Objects that are set to respond to the provided Trace Channel, however, there may be instances when you want to only return certain objects. In the example above, you can use the **Actors to Ignore** pin, taking an Array of Actors that should be ignored by the trace (this means that you have to specify each Actor to ignore).
 
-You can also perform a **Line Trace By Object** where only the specified **Object Types** are returned. This will allow you to target a specific set of Objects (only to be included in the trace).
+> [!TIP]
+>
+> You can also perform a **Line Trace By Object** where only the specified **Object Types** are returned. This will allow you to target a specific set of Objects (only to be included in the trace).

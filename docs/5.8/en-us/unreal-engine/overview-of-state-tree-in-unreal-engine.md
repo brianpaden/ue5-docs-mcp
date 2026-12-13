@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of the StateTree system.
+
 ## Overview
 
 **StateTree** is a general-purpose hierarchical state machine that combines the **Selectors** from behavior trees with **States** and **Transitions** from state machines. Users can create highly performant logic that stays flexible and organized.
@@ -26,6 +28,8 @@ If the State selection succeeds, a new State will be selected. Some Transitions 
 
 These are the different elements of the StateTree:
 
+![Different elements of StateTree](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/af7af0ae-d238-45b6-8aa4-639da23eb006/st-overview-1.png)
+
 | Legend | StateTree element | Description |
 | --- | --- | --- |
 | **1** | Root | First State selected when the StateTree starts running. |
@@ -44,7 +48,9 @@ StateTree selects active States similarly to a behavior tree. State selection st
 * If the Enter Conditions pass, and the State is a leaf State, it is selected as a new State.
 * If the State has child States, the same process continues on to the first child State until a leaf State is found.
 
-If a State has child States, yet none can be selected (their Enter Conditions fail), the State will not be selected even if all its Enter Conditions passed the test.
+> [!NOTE]
+>
+> If a State has child States, yet none can be selected (their Enter Conditions fail), the State will not be selected even if all its Enter Conditions passed the test.
 
 One of the big differences between behavior trees and state machines is that state machines usually commit State selection as the execution goes down the tree, compared to behavior trees which try to find a suitable leaf node.
 

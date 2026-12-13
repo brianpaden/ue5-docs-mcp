@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of profiling your package data using Unreal Cooking Insights
+
 **Unreal Cooking Insights** provides you with the ability to gather and display information about the way packages are cooked in your project. Large cooking times can significantly affect the productivity of teams that are working on larger projects. By showing the times it takes to cook each package, this tool can help reduce cooking times.
 
 ### Setup
@@ -21,6 +23,8 @@ Alternatively, you can run the following command to target a specific host and p
 ```
 
 When loading a trace that contains cook data, the **Packages** table will be populated with the **load time**, **save time**, and **cooking time** for each package when the analysis is complete.
+
+![packages-view](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bb121992-fc3b-4ed6-8360-0461501c2a92/packagesview.png)
 
 ### Hierarchy Sorting
 

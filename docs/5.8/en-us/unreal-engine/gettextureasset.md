@@ -1,8 +1,10 @@
 # GetTextureAsset
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/GetTextureAsset
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/gettextureasset
 
 > Application Version: 5.8
+
+GetTextureAsset (v1) Get a texture asset
 
 ### Description
 

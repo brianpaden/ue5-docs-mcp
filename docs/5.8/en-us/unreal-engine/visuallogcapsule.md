@@ -1,6 +1,6 @@
 # Visual Log Capsule
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/VisualLogCapsule
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/visuallogcapsule
 
 > Application Version: 5.8
 

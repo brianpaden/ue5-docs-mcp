@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Examples of how to set up and use different methods of Blueprint Communication.
+
 On this page you will learn step-by-step how to set up and use different methods of **Blueprint Communication**.
 
 ### Direct Blueprint Communications
@@ -71,7 +73,7 @@ In the example below, inside our **MyCharacter** Blueprint, we have stated that 
 
 We can then access the **Blueprint\_Effect\_Smoke** Blueprint (contained in the yellow boxes above) and get the Smoke Effect and Smoke Audio components from our **Target Blueprint** and **Deactivate** them when **F** is pressed a second time (which is what the **Flip/Flop** node does). Therefore we are accessing one Blueprint from inside another Blueprint through **Direct Blueprint Communication**.
 
-Refer to the [Blueprint Communication Usage](https://dev.epicgames.com/documentation/unreal-engine/blueprint-communication-usage-in-unreal-engine?application_version=5.8) documentation for more information.
+Refer to the [Blueprint Communication Usage](blueprint-communication-usage-in-unreal-engine.md) documentation for more information.
 
 ### Blueprint Casting
 
@@ -187,7 +189,7 @@ If you compile and save then play in the editor, you should see that when you pr
 
 This is of course a simple example and you would probably want more checking to occur (if the player is near the bush allow them to set it on fire) as well only allowing the player to start the fire once, but it illustrates how you can execute events inside the **Level Blueprint** by way of a **Character Blueprint** using an **Event Dispatcher**. The example above also shows how you can assign an **Event Dispatcher** to a Spawned Actor and execute Events when something occurs to that Actor (in this case, when it is destroyed).
 
-Refer to the **[Event Dispatchers](https://dev.epicgames.com/documentation/unreal-engine/event-dispatchers-in-unreal-engine?application_version=5.8)** documentation for more information.
+Refer to the **[Event Dispatchers](event-dispatchers-in-unreal-engine.md)** documentation for more information.
 
 ### Blueprint Interfaces
 
@@ -325,10 +327,12 @@ Here is how we would set up passing through those variables:
     Be sure to implement the **Interface Message** and not the **Call Function**.
 14. Re-create the setup below.
 
+    ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/63af660c-5c22-4546-8b54-edfe559b4f2c/interfaceexample2_9.png)
+
     *Click image for full view.*
 
     Here, the **GetHealth** Interface is connected to a series of **Branch** nodes where the first checks if the **PlayerIsDead** (defined in the **MyCharacter** Blueprint) and if so, text is printed to the screen and the fire effect/audio is deactivated.
 
     The second **Branch** node checks if the **PlayerHealth** value is 0 and if it is, text is printed to the screen that states "1 More Hit" before the character is "dead". This is by no means a perfect Health/Damage setup, but it illustrates how you can pass two variables through an Interface and how you could then use those variables in another Blueprint. The "PlayerHealth" value in this example could be passed to a HUD and updated to reflect current Health for example.
 
-Refer to the **[Blueprint Interface](https://dev.epicgames.com/documentation/unreal-engine/blueprint-interface-in-unreal-engine?application_version=5.8)** documentation for more information.
+Refer to the **[Blueprint Interface](blueprint-interface-in-unreal-engine.md)** documentation for more information.

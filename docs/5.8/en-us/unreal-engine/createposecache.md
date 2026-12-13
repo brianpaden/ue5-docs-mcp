@@ -1,6 +1,6 @@
 # Create Pose Cache
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/CreatePoseCache
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/createposecache
 
 > Application Version: 5.8
 

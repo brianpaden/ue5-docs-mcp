@@ -4,9 +4,13 @@
 
 > Application Version: 5.8
 
+This document overviews the Source Control features.
+
 The Unreal Editor has built-in support for source control packages. Source control is used to manage changes over time to code and data, and enables teams to coordinate their game development efforts.
 
-Perforce and SVN are supported by default.
+> [!NOTE]
+>
+> Perforce and SVN are supported by default.
 
 ## Activating Source Control
 
@@ -72,9 +76,9 @@ To check out an asset for editing, simply right-click it and choose **Check Out*
 * Click **OK** when finished.
 
 ![ChangelistDescription.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1bbdd703-ec4d-41eb-91f4-34c9e300e03e/changelistdescription.png)
-
-
-A changelist description is required, so the **OK** button will not be enabled until a description is entered.
+> [!NOTE]
+>
+> A changelist description is required, so the **OK** button will not be enabled until a description is entered.
 
 ## Content Hot Reloading
 
@@ -83,13 +87,17 @@ A changelist description is required, so the **OK** button will not be enabled u
 Content Hot Reloading also provides the ability to reload an asset from its last saved state on command. This can be done by right-clicking the asset in the **Content Browser** and selecting the **Reload** option under the **Asset Actions** group. This can be extremely useful if you have unsaved changes to an asset that you wish to discard in order to revert back to the on-disk version.
 
 ![ContentHotReload.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1669afbd-924d-4a94-829d-0e6341676f03/contenthotreload.png)
-This feature currently carries the requirement that you have source control active for your project.
+> [!NOTE]
+>
+> This feature currently carries the requirement that you have source control active for your project.
 
 ## Deactivating Source Control
 
 You may find that you want to deactivate source control after activating it.
 
-Only use this option if you are absolutely certain that you do not want to use source control. Deactivating source control will put your content out of sync with your source-control system, and will make it impossible to check in changes.
+> [!WARNING]
+>
+> Only use this option if you are absolutely certain that you do not want to use source control. Deactivating source control will put your content out of sync with your source-control system, and will make it impossible to check in changes.
 
 **To deactivate source control**:
 

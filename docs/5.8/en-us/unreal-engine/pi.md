@@ -1,6 +1,6 @@
 # Pi
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Pi
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/pi
 
 > Application Version: 5.8
 

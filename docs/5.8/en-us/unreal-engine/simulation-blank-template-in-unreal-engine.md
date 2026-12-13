@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Introduction to the Simulation Blank template in Unreal Engine
+
 The **Simulation Blank** template is an **Empty World** Level template enriched with simulation-specific settings and functionality. It consists of an empty environment with the following features and characteristics:
 
 * A flat Static Mesh as the ground/floor.
@@ -11,13 +13,15 @@ The **Simulation Blank** template is an **Empty World** Level template enriched 
 
   + North offset compatible with the GeoReferencing plugin conventions.
   + A directional light with realistic Sun properties (**Intensity**, **Source Angle**), casting far shadows that leverage the [Virtual Shadow Maps](https://dev.epicgames.com/documentation/404) system (requires enabling the **DirectX 12 (SM6. Experimental)** option under **Project Settings > Platforms - Windows** and a compatible graphics card).
-* [Volumetric clouds](https://dev.epicgames.com/documentation/unreal-engine/volumetric-cloud-component-in-unreal-engine?application_version=5.8), with a natural-looking material.
+* [Volumetric clouds](volumetric-cloud-component-in-unreal-engine.md), with a natural-looking material.
 * [Exponential Height Fog](https://dev.epicgames.com/documentation/404).
 * Stars (note that these are for cosmetic purposes only, and do not accurately represent realistic star positioning for any given real-world location).
 * A global Post-Process Volume with **Exposure** settings corresponding to human vision.
-* A [Georeferencing](https://dev.epicgames.com/documentation/unreal-engine/georeferencing-a-level-in-unreal-engine?application_version=5.8) Actor to locate the environment on Earth.
+* A [Georeferencing](georeferencing-a-level-in-unreal-engine.md) Actor to locate the environment on Earth.
 
-The Geographic location of the UE origin in the SunSky and Georeferencing Actors has been set to 73W, 45N. You'll have to adapt it to your actual environment location if needed.
+> [!NOTE]
+>
+> The Geographic location of the UE origin in the SunSky and Georeferencing Actors has been set to 73W, 45N. You'll have to adapt it to your actual environment location if needed.
 
 This template also comes with a custom `BP_SimGameMode` Blueprint that defines a specific `BP_SimPlayerController` and `BP_SimfloatingPawn`. These Blueprints are provided as an example of how to enhance the default features of the base Controller and Pawn classes and are explained below.
 
@@ -52,6 +56,8 @@ The following keyboard shortcuts are available:
 
 ### Geospatial Widget
 
+![Geospatial Widget](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e68aed4c-f682-4dc4-8042-43300b280bab/geospatial-widget.png)
+
 Click image for full size.
 
 The **Geospatial Widget** is a status bar displaying your current location on Earth in different coordinate systems:
@@ -60,9 +66,11 @@ The **Geospatial Widget** is a status bar displaying your current location on Ea
 * Geographic CRS (Lat/Long).
 * Geocentric (ECEF).
 
-To learn more, refer to the [Georeferencing a Level](https://dev.epicgames.com/documentation/unreal-engine/georeferencing-a-level-in-unreal-engine?application_version=5.8) page.
+To learn more, refer to the [Georeferencing a Level](georeferencing-a-level-in-unreal-engine.md) page.
 
 ### Profiling Widget
+
+![Profiling Widget](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9e22708a-fd1c-45ec-a52d-ce4cbeedc83b/profiling-widget.png)
 
 Click image for full size.
 

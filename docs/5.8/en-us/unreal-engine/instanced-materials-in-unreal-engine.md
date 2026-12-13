@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Hierarchical Material relationships help you alter the behavior and appearance of child Materials without recompiling the shader.
+
 **Material instancing** in Unreal Engine is used to change the appearance of a Material without incurring an expensive recompilation of the Material.
 
 Whereas a typical Material cannot be changed without recompiling (something that must happen prior to gameplay), a parameterized Material can be edited in a Material instance without such recompilation. This has numerous workflow advantages, and can improve Material performance.
@@ -24,51 +26,11 @@ Any Material instances created from **M\_Chair** inherit all the attributes from
 
 ![Material Inheritance](https://dev.epicgames.com/community/api/documentation/image/29405d9f-2d77-45a9-bf1a-48be456929bc)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Note the naming conventions used above. This is a good practice to adopt so that you can easily identify parent Materials and Material instances in the Content Browser.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "ordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "The prefix <strong>M_</strong> denotes a parent Material, as in <strong>M_Chair</strong>.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "The prefix <strong>MI_</strong> denotes a Material instance, as in the two examples pictured right.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Note the naming conventions used above. This is a good practice to adopt so that you can easily identify parent Materials and Material instances in the Content Browser.
+>
+> 1. The prefix **M\_** denotes a parent Material, as in **M\_Chair**.
+> 2. The prefix **MI\_** denotes a Material instance, as in the two examples pictured right.
 
 Because they inherit their attributes from the parent, newly created Material instances appear identical to the parent Material when applied to objects in the Level. In the image below, the chair on the far left has the parent Material applied while the center and right chairs use unaltered Material instances.
 
@@ -147,7 +109,7 @@ There are several additional types of texture parameters available. Each one is 
 - TextureSampleParameterMeshSubUV accepts a Texture2D that is used for sub-uv effects with a mesh emitter.
 - TextureSampleParameterMeshSubUV accepts a Texture2D that is used for sub-uv blending effects with a mesh emitter.
 
-See the [Material Expression Reference](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-expressions-reference?application_version=5.8) for a complete list of texture parameters.
+See the [Material Expression Reference](unreal-engine-material-expressions-reference.md) for a complete list of texture parameters.
 
 ### Static Parameters
 
@@ -159,31 +121,10 @@ They can be used to mask out branches of a Material. For example, a **StaticSwit
 
 See [Static Switch Parameter](designing-visuals-rendering-and-graphics/materials/material-expressions/parameters#StaticSwitchParameter) and [Static Component Mask Parameter](designing-visuals-rendering-and-graphics/materials/material-expressions/parameters#StaticComponentMaskParameter) for information on the specific static parameter types.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "A new Material is compiled for every combination of static parameters in the base Material that are used by instances.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "This can lead to an excessive number of shaders that must compile.  Try to minimize the number of static parameters in the Material and the number of permutations of those static parameters that are actually used.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> A new Material is compiled for every combination of static parameters in the base Material that are used by instances.
+>
+> This can lead to an excessive number of shaders that must compile. Try to minimize the number of static parameters in the Material and the number of permutations of those static parameters that are actually used.
 
 ## Constant and Dynamic Instances
 
@@ -198,7 +139,7 @@ A **Material Instance Constant** is an instanced Material that calculates only o
 
 For instance, if your game has a variety of cars with different paint jobs whose colors will not change during gameplay, the best practice approach is to create a master Material that represented the base aspects of a generic car paint. Then create **Material Instance Constants** to represent the variations for different types of car, such as different colors, varying levels of roughness, and so on. This approach was demonstrated with the chair example earlier on this page.
 
-Material Instance Constants are created within the [Content Browser](https://dev.epicgames.com/documentation/unreal-engine/content-browser-in-unreal-engine?application_version=5.5) and are edited from the [Material Instance Editor](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-instance-editor-ui?application_version=5.8).
+Material Instance Constants are created within the [Content Browser](content-browser-in-unreal-engine.md) and are edited from the [Material Instance Editor](unreal-engine-material-instance-editor-ui.md).
 
 ### Material Instance Dynamic
 
@@ -212,4 +153,4 @@ MIDs are created within script, either from a parameterized Material or a Materi
 
 Creating and using Material instances is a two step process. First you must create a parent Material that uses parameter expressions for the properties you want to be able to override in a Material instance. Then you can create a Material Instance and customize the properties in the Material Instance Editor.
 
-To learn how to create a parameterized Material and use it in a Material instance, read here: [Creating and Using Material Instances](https://dev.epicgames.com/documentation/unreal-engine/creating-and-using-material-instances-in-unreal-engine?application_version=5.8).
+To learn how to create a parameterized Material and use it in a Material instance, read here: [Creating and Using Material Instances](creating-and-using-material-instances-in-unreal-engine.md).

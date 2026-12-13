@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-With the **Spring Controller** [Animation Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8) node, you can apply a controlled stretch to bone from a character's skeleton.
+Describes the Spring Controller which is used to limit how far a bone can stretch from its reference pose before force is applied in the opposite direction.
+
+With the **Spring Controller** [Animation Blueprint](animation-blueprints-in-unreal-engine.md) node, you can apply a controlled stretch to bone from a character's skeleton.
 
 ![spring controller animation blueprint node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8bbec2cf-db23-4f25-9d2a-b8157e4786b1/springcontroller.png)
 

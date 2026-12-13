@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+Learn how you can set up and manage level of detail groups for your grooms.
+
 Like many other types of geometry in Unreal Engine, it's just as important to set up levels of detail (LOD) for your grooms. Simplifying your grooms the farther they are from the camera decreases their rendering cost while improving performance.
 
-You can set up and manage LODs for your groom in the [Groom Asset Editor](https://dev.epicgames.com/documentation/unreal-engine/groom-asset-editor-user-guide-in-unreal-engine?application_version=5.8) from the **LOD** panel. This is where you can define how the various hair groups behave according to their screen coverage.
+You can set up and manage LODs for your groom in the [Groom Asset Editor](groom-asset-editor-user-guide-in-unreal-engine.md) from the **LOD** panel. This is where you can define how the various hair groups behave according to their screen coverage.
 
 ![Groom Asset Editor LOD Panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/272953d9-12c5-4ff1-8807-dccc0a9184ea/groom-editor-lod-panel.png)
 
@@ -26,7 +28,9 @@ Choose one of the following options:
 * **Auto:** Automatically adapts the number of curves of the strands based on the groom's screen size, meaning there is no need to create manual LOD entries. This overrides the default LOD mode.
 * **Manual:** Adapts the number of curves and points of strand geometry based on information in the LOD entries. This overrides the default LOD mode.
 
-You can use **Auto LOD Bias** to increase the distance at which the groom starts to reduce the number of curves. This can be useful when the automatic curve reduction is too visible.
+> [!TIP]
+>
+> You can use **Auto LOD Bias** to increase the distance at which the groom starts to reduce the number of curves. This can be useful when the automatic curve reduction is too visible.
 
 For each colored hair group, you can create up to 8 LOD entries. Each LOD entry primarily defines the screen size at which it becomes active, the type of geometry used, the type of binding to use, and more. You can add additional LODs to each group by clicking on the **Add (+)** next to the first group in the LOD panel.
 
@@ -38,7 +42,9 @@ For each hair group, you can decide which type of geometry to use:
 * **Cards:** Uses card (or flat sheets) geometry and supports skinning, RBF, and simulation.
 * **Meshes:** Uses mesh geometry, such as a hair helmet. Only RBF is supported.
 
-To learn more about setting up cards and mesh geometry, see [Setting up Cards and Meshes for Grooms](https://dev.epicgames.com/documentation/unreal-engine/setting-up-cards-and-meshes-for-grooms-in-unreal-engine?application_version=5.8).
+> [!NOTE]
+>
+> To learn more about setting up cards and mesh geometry, see [Setting up Cards and Meshes for Grooms](setting-up-cards-and-meshes-for-grooms-in-unreal-engine.md).
 
 These are examples of each geometry type on a MetaHuman character created in [MetaHuman Creator](https://www.unrealengine.com/metahuman).
 

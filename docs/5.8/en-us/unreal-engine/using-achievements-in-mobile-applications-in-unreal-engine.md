@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Using Mobile Achievements to increase player engagement.
+
 Whether you are using them as goals to strive for, badges of honor, or simple story mile markers, **Achievements** are a great way to keep players engaged with your game.
 
 ![iOS Game Center](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4820643f-b917-4a4c-8972-a44f9ebbeae0/iosachievements.png)
@@ -14,7 +16,7 @@ Whether you are using them as goals to strive for, badges of honor, or simple st
 
 See the appropriate platform-specific page below for details on configuring achievements for each platform:
 
-* [Using Google Play Achievements](https://dev.epicgames.com/documentation/unreal-engine/using-google-play-achievements-in-unreal-engine-projects?application_version=5.8)
+* [Using Google Play Achievements](using-google-play-achievements-in-unreal-engine-projects.md)
 
 ## Caching your Achievements
 
@@ -53,9 +55,9 @@ Note that it is a **latent** node, and thusly has a number of execution output p
 The example below is from the **Global Game Instance** Blueprint in the Unreal Match 3 sample game. There's a loop that compares the current achievement value to the metrics required to increase that achievement, and if progress has been made, the **Write Achievement** event is called:
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5aaafac6-48f6-493e-a2c1-871bb3dd000a/writeachievement.png)
-
-
-This was done because latent nodes can't be used in Functions.
+> [!NOTE]
+>
+> This was done because latent nodes can't be used in Functions.
 
 ## Showing the Platform Specific Achievement Screen
 

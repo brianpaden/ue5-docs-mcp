@@ -1,8 +1,10 @@
 # AddStitch
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/AddStitch
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/addstitch
 
 > Application Version: 5.8
+
+AddStitch (v1) Chaos Cloth Asset Add Stitch Node
 
 ### Description
 

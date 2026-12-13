@@ -4,14 +4,16 @@
 
 > Application Version: 5.8
 
+Introductory information for gameplay programmers getting started with Unreal Engine.
+
 C++ classes can be extended with Blueprints, allowing programmers to set up new gameplay classes in code that can be built upon and changed with Blueprints by level designers.
 There are a number of specifiers that change how a C++ class interacts with the Blueprint system, and some of them will be highlighted in this example.
 
 ## Class Setup
 
-For the first section of the class setup, a class called LightSwitchBoth is created using the [C++ Class Wizard](https://dev.epicgames.com/documentation/unreal-engine/using-the-cplusplus-class-wizard-in-unreal-engine?application_version=5.8).
+For the first section of the class setup, a class called LightSwitchBoth is created using the [C++ Class Wizard](using-the-cplusplus-class-wizard-in-unreal-engine.md).
 
-Most of the code setup in the LightSwitchBoth class is similar to the code in the [C++ Only LightSwitch example](https://dev.epicgames.com/documentation/unreal-engine/cpp-only-example?application_version=5.8). While you could extend the LightSwitchCodeOnly class with a Blueprint, the components, variables, and functions created in that class would not be accessible to Blueprint graphs. This example will go over the `UPROPERTY()` and `UFUNCTION()` specifiers that make LightSwitchBoth work as a template for the Blueprint that will derive from it.
+Most of the code setup in the LightSwitchBoth class is similar to the code in the [C++ Only LightSwitch example](cpp-only-example.md). While you could extend the LightSwitchCodeOnly class with a Blueprint, the components, variables, and functions created in that class would not be accessible to Blueprint graphs. This example will go over the `UPROPERTY()` and `UFUNCTION()` specifiers that make LightSwitchBoth work as a template for the Blueprint that will derive from it.
 
 You may find it helpful to first refer to the C++ Only LightSwitch example, to see how the header file and source file are set up to create the LightSwitchComponent, SphereComponent, DesiredIntensity variable, and OnOverlap function.
 
@@ -22,7 +24,9 @@ This header file is adapted from the C++ Only LightSwitch example to add the fol
 * DesiredIntensity is BlueprintReadWrite, and will show up in the category **Switch Variables** in the **My Blueprint** tab.
 * DesiredIntensity is now EditAnywhere instead of VisibleAnywhere.
 
-There is a `Blueprintable` specifier for the `UCLASS()` macro. It is not necessary in this case because LightSwitchBoth inherits directly from Actor, which is Blueprintable, and the Blueprintable specifier is inherited.
+> [!TIP]
+>
+> There is a `Blueprintable` specifier for the `UCLASS()` macro. It is not necessary in this case because LightSwitchBoth inherits directly from Actor, which is Blueprintable, and the Blueprintable specifier is inherited.
 
 With the additional specifiers in the `UPROPERTY()` and `UFUNCTION()` macros, the header file for the LightSwitchBoth class looks like:
 
@@ -131,38 +135,40 @@ LightSwitchBoth.cpp
 	}
 ```
 
-If this is the first code class you have added to a blank project, you need to close Unreal Editor, compile the project in Visual Studio or Xcode, and then open Unreal Editor and re-open the project to ensure that the game module is created and loaded properly. Also, it is important to make sure that the **Build Configuration** matches the version of the Unreal Editor executable you are using to open the project. Read more about build configurations and compiling projects in the [Compiling Game Projects](https://dev.epicgames.com/documentation/unreal-engine/compiling-game-projects-in-unreal-engine-using-cplusplus?application_version=5.8) documentation.
+If this is the first code class you have added to a blank project, you need to close Unreal Editor, compile the project in Visual Studio or Xcode, and then open Unreal Editor and re-open the project to ensure that the game module is created and loaded properly. Also, it is important to make sure that the **Build Configuration** matches the version of the Unreal Editor executable you are using to open the project. Read more about build configurations and compiling projects in the [Compiling Game Projects](compiling-game-projects-in-unreal-engine-using-cplusplus.md) documentation.
 
 If you are adding code to an existing C++ project, you can use the Hot Reload functionality to compile the new code within Unreal Editor.
 
-After compiling this new class, it is possible to [create](https://dev.epicgames.com/documentation/unreal-engine/creating-blueprint-classes-in-unreal-engine?application_version=5.8) a new [Blueprint Class](https://dev.epicgames.com/documentation/unreal-engine/blueprint-class-assets-in-unreal-engine?application_version=5.8).
+After compiling this new class, it is possible to [create](creating-blueprint-classes-in-unreal-engine.md) a new [Blueprint Class](blueprint-class-assets-in-unreal-engine.md).
 In this case, LightSwitchBoth is chosen as the parent class for the Blueprint, which will be named **LightSwitchBoth\_BP**.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/17404efd-7bdd-403d-a860-54cc886ca3cb/bpboth_parentclass.png)
 
-The PointLightComponent and SphereComponent added in C++ also show in the **Components** tab in the **Blueprint Editor**. Their icons are dark blue to indicate that they are native components, inherited from the parent LightSwitchBoth class. Any new components added just to the **LightSwitchBoth\_BP** Blueprint would have light blue icons instead. To learn more about adding and arranging components using the **Components** tab, refer to the [Components](https://dev.epicgames.com/documentation/unreal-engine/components-window-in-unreal-engine?application_version=5.8) tab documentation.
+The PointLightComponent and SphereComponent added in C++ also show in the **Components** tab in the **Blueprint Editor**. Their icons are dark blue to indicate that they are native components, inherited from the parent LightSwitchBoth class. Any new components added just to the **LightSwitchBoth\_BP** Blueprint would have light blue icons instead. To learn more about adding and arranging components using the **Components** tab, refer to the [Components](components-window-in-unreal-engine.md) tab documentation.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/99599b49-dbe9-45de-85fd-382f1e16e97d/both_componentlist.png)
 
-The **Blueprint Editor**'s **Graph** panel is the core of Blueprint editing. In the **Graph** panel, you can add new [variables](https://dev.epicgames.com/documentation/unreal-engine/blueprint-variables-in-unreal-engine?application_version=5.8), [functions](https://dev.epicgames.com/documentation/unreal-engine/functions-in-unreal-engine?application_version=5.8), and [macros](https://dev.epicgames.com/documentation/unreal-engine/macros-in-unreal-engine?application_version=5.8) in the [Blueprint Editor My Blueprint Panel](https://dev.epicgames.com/documentation/unreal-engine/my-blueprint-panel-in-the-blueprints-visual-scripting-editor-for-unreal-engine?application_version=5.8) tab.
-You also have access to all the [graphs](https://dev.epicgames.com/documentation/unreal-engine/graphs-in-unreal-engine?application_version=5.8) contained within the Blueprint Class. In graphs, [nodes](https://dev.epicgames.com/documentation/unreal-engine/nodes-in-unreal-engine?application_version=5.8) are wired together to create design-time and gameplay functionality that can be driven by class variables, gameplay events,and even an Actor's surroundings.
+The **Blueprint Editor**'s **Graph** panel is the core of Blueprint editing. In the **Graph** panel, you can add new [variables](blueprint-variables-in-unreal-engine.md), [functions](functions-in-unreal-engine.md), and [macros](macros-in-unreal-engine.md) in the [Blueprint Editor My Blueprint Panel](my-blueprint-panel-in-the-blueprints-visual-scripting-editor-for-unreal-engine.md) tab.
+You also have access to all the [graphs](graphs-in-unreal-engine.md) contained within the Blueprint Class. In graphs, [nodes](nodes-in-unreal-engine.md) are wired together to create design-time and gameplay functionality that can be driven by class variables, gameplay events,and even an Actor's surroundings.
 
-The **My Blueprint** tab in the **Graph** panel displays the PointLightComponent and the SphereComponent added in C++ to the LightSwitchBoth class. This is because of the `BlueprintReadOnly` specifier. Nodes for these components can be added to a graph by clicking and dragging from their names in the **My Blueprint** tab into the graph. These nodes can then be connected to nodes that change variables like visibility or light color. The **DesiredIntensity** variable also appears in the **My Blueprint** tab. Because it is a variable and not a component, the `BlueprintReadWrite` specifier can be used. This means it is possible to create nodes to both get and set the value of **DesiredIntensity** in a Blueprint graph. Refer to the [Blueprint Editor My Blueprint Panel](https://dev.epicgames.com/documentation/unreal-engine/my-blueprint-panel-in-the-blueprints-visual-scripting-editor-for-unreal-engine?application_version=5.8) documentation for general usage information.
+The **My Blueprint** tab in the **Graph** panel displays the PointLightComponent and the SphereComponent added in C++ to the LightSwitchBoth class. This is because of the `BlueprintReadOnly` specifier. Nodes for these components can be added to a graph by clicking and dragging from their names in the **My Blueprint** tab into the graph. These nodes can then be connected to nodes that change variables like visibility or light color. The **DesiredIntensity** variable also appears in the **My Blueprint** tab. Because it is a variable and not a component, the `BlueprintReadWrite` specifier can be used. This means it is possible to create nodes to both get and set the value of **DesiredIntensity** in a Blueprint graph. Refer to the [Blueprint Editor My Blueprint Panel](my-blueprint-panel-in-the-blueprints-visual-scripting-editor-for-unreal-engine.md) documentation for general usage information.
 
-The components and variables from the parent LightSwitchBoth class might not display by default. The **Show inherited variables** checkbox at the bottom of the **My Blueprint** tab shows variables inherited from the parent class when checked.
+> [!TIP]
+>
+> The components and variables from the parent LightSwitchBoth class might not display by default. The **Show inherited variables** checkbox at the bottom of the **My Blueprint** tab shows variables inherited from the parent class when checked.
 
 | Showing All Variables | Showing Only User-Created Variables |
 | --- | --- |
 |  |  |
 |  |  |
 
-There are two graphs used to set up the LightSwitchBoth\_BP class behavior. The first is the [Construction Script](https://dev.epicgames.com/documentation/unreal-engine/construction-script-in-unreal-engine?application_version=5.8) graph, which contains a specialized Construction Script event. Without the Construction Script setup, a new LightSwitchBoth\_BP Actor would just use the LightSwitchBoth constructor. However, the Construction Script executes when the Actor is moved within the level, as well as when DesiredIntensity is changed. Using the Construction Script means that Actor variables exposed to Blueprints can be changed easily and the effects of these changes can be seen quickly.
+There are two graphs used to set up the LightSwitchBoth\_BP class behavior. The first is the [Construction Script](construction-script-in-unreal-engine.md) graph, which contains a specialized Construction Script event. Without the Construction Script setup, a new LightSwitchBoth\_BP Actor would just use the LightSwitchBoth constructor. However, the Construction Script executes when the Actor is moved within the level, as well as when DesiredIntensity is changed. Using the Construction Script means that Actor variables exposed to Blueprints can be changed easily and the effects of these changes can be seen quickly.
 
 In the **LightSwitchBoth\_BP** class, the **Construction Script** event is connected to a **Set Intensity** node, so that the brightness of **Point Light 1** (the PointLightComponent) is set to the value of **DesiredIntensity** when the Actor is added to or moved within the level or DesiredIntensity changes.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7ee7ec66-25f0-40d1-91cd-14756c9febd6/both_constructionscript.png)
 
-The other graph set up in the LightSwitch\_BPOnly class is the [EventGraph](https://dev.epicgames.com/documentation/unreal-engine/event-graph-in-unreal-engine?application_version=5.8). Execution in the EventGraph begins from events. In this case, the OnOverlap event executes whenever the C++ function `OnOverlap` would be called. In the LightSwitchBoth source file, delegates were setup so OnOverlap will execute when an Actor enters or leaves the SphereComponent:
+The other graph set up in the LightSwitch\_BPOnly class is the [EventGraph](event-graph-in-unreal-engine.md). Execution in the EventGraph begins from events. In this case, the OnOverlap event executes whenever the C++ function `OnOverlap` would be called. In the LightSwitchBoth source file, delegates were setup so OnOverlap will execute when an Actor enters or leaves the SphereComponent:
 
 ```
 		Sphere1->OnComponentBeginOverlap.AddDynamic(this, &ALightSwitchBoth::OnOverlapBegin);		// set up a notification for when this component overlaps something
@@ -171,7 +177,7 @@ The other graph set up in the LightSwitch\_BPOnly class is the [EventGraph](http
 
 The **OnOverlap** event node is connected to a **Set Light Color** node. Whenever the event executes, it will cause the light color of the PointLightComponent to be set to a random color. This overrides the `OnOverlap_Implementation` function in the source file, which toggles the visibility of the PointLightComponent.
 
-For more on events and working with graphs, refer to the [Events](https://dev.epicgames.com/documentation/unreal-engine/events-in-unreal-engine?application_version=5.8), [EventGraph](https://dev.epicgames.com/documentation/unreal-engine/event-graph-in-unreal-engine?application_version=5.8), and [Blueprint Class UI](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-user-interface-for-blueprint-classes-in-unreal-engine?application_version=5.8) documentation.
+For more on events and working with graphs, refer to the [Events](events-in-unreal-engine.md), [EventGraph](event-graph-in-unreal-engine.md), and [Blueprint Class UI](blueprints-visual-scripting-user-interface-for-blueprint-classes-in-unreal-engine.md) documentation.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5f0e3b06-54b5-4d26-8d9d-5263900b6925/both_eventgraph_2.png)
 
@@ -181,5 +187,5 @@ The **DesiredIntensity** variable is set to EditAnywhere in the LightSwitchBoth 
 
 Blueprinted classes can be extended with other Blueprint Classes, either using the dropdown button next to the class in the **Class Viewer** to create a new Blueprint, or by **Right-clicking** on the Blueprint and selecting **Create New Blueprint Based on This**.
 
-The Blueprint Class LightSwitchBoth\_BP is in the , and can be dragged into the level from there. It is also in the [Class Viewer](https://dev.epicgames.com/documentation/unreal-engine/class-viewer-in-unreal-engine?application_version=5.8).
-For more information on placing Actors in a level using the Content Browser or Class Viewer, refer to the [Placing Actors](https://dev.epicgames.com/documentation/unreal-engine/placing-actors-in-unreal-engine?application_version=5.8) documentation.
+The Blueprint Class LightSwitchBoth\_BP is in the , and can be dragged into the level from there. It is also in the [Class Viewer](class-viewer-in-unreal-engine.md).
+For more information on placing Actors in a level using the Content Browser or Class Viewer, refer to the [Placing Actors](placing-actors-in-unreal-engine.md) documentation.

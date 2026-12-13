@@ -16,7 +16,7 @@ Sequencer can create level fly-throughs, animate assets such as lights, material
 
 ![Finished camera cuts](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cf4365e7-5e36-47a5-8cc5-8116bf5066cb/finished_camera_cuts.gif "Complete sequence")
 
-Sequencer provides you with the tools and intuitive UI to create cinematics using level sequences, [tracks](https://dev.epicgames.com/documentation/404), and [keyframed assets](https://dev.epicgames.com/documentation/unreal-engine/how-to-animate-cinematic-cameras-in-unreal-engine?application_version=5.8#creatingtransformkeyframes) all in one platform.
+Sequencer provides you with the tools and intuitive UI to create cinematics using level sequences, [tracks](https://dev.epicgames.com/documentation/404), and [keyframed assets](how-to-animate-cinematic-cameras-in-unreal-engine.md#creatingtransformkeyframes) all in one platform.
 
 ### What You'll Learn
 
@@ -33,28 +33,28 @@ This tutorial is designed to show new users to UE how to gain experience, provid
 
 With your level sequence set up, you need to consider what your camera cuts will focus on. For this tutorial, you'll animate a cube moving across the scene and create three camera cuts to follow it as it moves.
 
-1. From the [**Outliner**](https://dev.epicgames.com/documentation/unreal-engine/outliner-in-unreal-engine?application_version=5.8) or the [**Viewport**](https://dev.epicgames.com/documentation/unreal-engine/editor-viewports-in-unreal-engine?application_version=5.8), select **SM\_ChamferCube2**. This cube is the one furthest away from the three cubes that come with the template.
+1. From the [**Outliner**](outliner-in-unreal-engine.md) or the [**Viewport**](editor-viewports-in-unreal-engine.md), select **SM\_ChamferCube2**. This cube is the one furthest away from the three cubes that come with the template.
 
    ![Select the cube](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/367d9d9a-0d60-417d-90b0-6e8973e6d336/select_cube.png "Select the cube")
 2. In Sequencer, click the **+ Add** button and select **Actor to Sequencer > Add 'SM\_ChamferCube2'**. This creates a track that has a transform property that you can animate in Sequencer.
 
    ![Add selected cube as a track in Sequencer](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ecf6c18f-a737-4020-9be1-a0fdfb8c4384/track_actor_to_sequencer_cube.png "Add cube to Sequencer")
-3. Expand the [**Transform property**](https://dev.epicgames.com/documentation/unreal-engine/cinematic-transform-and-property-tracks-in-unreal-engine?application_version=5.8) and click the **Add keyframe button** at frame 0000 for the **Location** property of Transform. This adds a keyframe to the X, Y, and Z attributes of Location. If you haven't moved this cube, the Location keyframe should be set to 1050 on X, 320 on Y, and 50 on Z.
+3. Expand the [**Transform property**](cinematic-transform-and-property-tracks-in-unreal-engine.md) and click the **Add keyframe button** at frame 0000 for the **Location** property of Transform. This adds a keyframe to the X, Y, and Z attributes of Location. If you haven't moved this cube, the Location keyframe should be set to 1050 on X, 320 on Y, and 50 on Z.
 
    ![Set intitial keyframe on cube](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7ab02527-186a-413c-8310-3194b091a310/set_start_keyframe_cube.png "Set intitial keyframe")
 4. Move the playback head to the end of the shot by clicking the **To End** button.
 
    ![Move playback head to end](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/de78a570-6bc3-403a-a291-d70d8af52d5c/move_playback_head_to_end.png "Move playback head to end")
-5. Toggle the automatic keyframe creation feature by enabling the [**Auto-Key**](https://dev.epicgames.com/documentation/unreal-engine/creating-animation-keyframes-in-unreal-engine?application_version=5.8) button in the Toolbar.
+5. Toggle the automatic keyframe creation feature by enabling the [**Auto-Key**](creating-animation-keyframes-in-unreal-engine.md) button in the Toolbar.
 
    ![Enable Auto-Key](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e3dfb206-02a4-4b92-9d35-f74a6ae817bd/enable_auto-key.png "Enable Auto-Key")
-
-
-   The magnet icon turns blue when enabled.
+   > [!NOTE]
+   >
+   > The magnet icon turns blue when enabled.
 6. Move the cube to the other side of the scene to these Location coordinates: X: 1050, Y: 3200, and Z: 280. At this point, you can scrub the playback head back and forth and see the cube move from the start to end point in your shot.
 
    ![Finished cube animation](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9c83a984-d086-46ee-8eb6-eecc40c6db0d/finished_cube_animation.gif "Finished cube animation")
-7. If you need to adjust the animation, move the selected cube around on the end frame with the **Auto-Key** enabled. This updates the cube's Location keyframes automatically. Or, you can click the [**Curve Editor**](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8) and adjust the keyframe values as necessary by selecting the appropriate key and drag it up ordown to adjust its value or left-right to change what frame it starts or ends on.
+7. If you need to adjust the animation, move the selected cube around on the end frame with the **Auto-Key** enabled. This updates the cube's Location keyframes automatically. Or, you can click the [**Curve Editor**](animation-curve-editor-in-unreal-engine.md) and adjust the keyframe values as necessary by selecting the appropriate key and drag it up ordown to adjust its value or left-right to change what frame it starts or ends on.
 
    ![Curve Editor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0493d937-aca1-4926-8ea1-9f9bd2783cbf/curve_editor.png "Curve Editor")
 
@@ -62,15 +62,15 @@ With your level sequence set up, you need to consider what your camera cuts will
 
 Now you need to create some cameras to focus on the action of the cube.
 
-1. In Sequencer, click the **Create Camera button** (1) to create a camera. This action creates a camera called [**Cine Camera Actor**](https://dev.epicgames.com/documentation/unreal-engine/actors-and-geometry-in-unreal-engine?application_version=5.8), creates and assigns this asset to its own Sequencer track, creates a [**Camera Cuts**](https://dev.epicgames.com/documentation/unreal-engine/cinematic-camera-cut-track-in-unreal-engine?application_version=5.8) (2) track (more on this later), and changes your viewport to look through this newly created camera.
+1. In Sequencer, click the **Create Camera button** (1) to create a camera. This action creates a camera called [**Cine Camera Actor**](actors-and-geometry-in-unreal-engine.md), creates and assigns this asset to its own Sequencer track, creates a [**Camera Cuts**](cinematic-camera-cut-track-in-unreal-engine.md) (2) track (more on this later), and changes your viewport to look through this newly created camera.
 
    ![Add first camera](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/732cfd97-5304-45c4-a384-5543eca376c8/add_first_camera.png "Add first camera")
-
-
-   If you want to change back to the scene view in the Viewport, you can enable the **Cine Camera Actor** icon in its Sequencer track.
+   > [!NOTE]
+   >
+   > If you want to change back to the scene view in the Viewport, you can enable the **Cine Camera Actor** icon in its Sequencer track.
 
    ![Toggle camera cut views](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/72b108df-c6b0-4219-9cf6-625ec9ba663e/toggle_camera_cut_views.png "Toggle camera cut view")
-2. While the camera is locked to the Viewport, you can [**pilot**](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8#piloting) the camera. Ensure that your frame is set to 0000, then expand the tracks for **Location** and **Rotation** (found under Transform for the Cine Camera Actor track) and position the camera to these Transform values:
+2. While the camera is locked to the Viewport, you can [**pilot**](cinematic-cameras-in-unreal-engine.md#piloting) the camera. Ensure that your frame is set to 0000, then expand the tracks for **Location** and **Rotation** (found under Transform for the Cine Camera Actor track) and position the camera to these Transform values:
    * **Location**:
      + X: -520
      + Y: 740
@@ -80,7 +80,7 @@ Now you need to create some cameras to focus on the action of the cube.
      + Pitch: -25
      + Yaw: 355
 3. Move the playback head to just before the cube leaves the camera's view (frame 0050).
-   Now you are ready to make your first camera cut. [**Trim**](https://dev.epicgames.com/documentation/unreal-engine/cinematic-animation-track-in-unreal-engine?application_version=5.8#trim,loop,andplayrate) the duration of the camera shot by grabbing and pulling the right end of the track until it reaches frame 0050. Hover your mouse over the end of the track until you see the edge turn blue and the cursor turn into a right-left arrow.
+   Now you are ready to make your first camera cut. [**Trim**](cinematic-animation-track-in-unreal-engine.md#trim,loop,andplayrate) the duration of the camera shot by grabbing and pulling the right end of the track until it reaches frame 0050. Hover your mouse over the end of the track until you see the edge turn blue and the cursor turn into a right-left arrow.
 
    ![Trim camera cut](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/552a4d64-00c6-4e85-851b-01e5f5eac14a/trim_camera_cut.gif "Trim camera cut")
 4. For a little more practice, create a second camera called Cine Camera Actor (2) by clicking the **Create Camera** button in **Sequencer**. From the Viewport, nothing changes, but a new camera asset and track have been added to Sequencer. The new camera has the same position as the first camera.

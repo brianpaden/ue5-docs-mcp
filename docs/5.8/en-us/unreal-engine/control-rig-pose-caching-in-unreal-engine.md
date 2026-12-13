@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
-The Pose Caching feature in Control Rig is used to save and apply animation poses at different times in the control rig graph. Any **[Rig Element](https://dev.epicgames.com/documentation/unreal-engine/controls-bones-and-nulls-in-control-rig-in-unreal-engine?application_version=5.8)** can be cached into a pose and different properties can be accessed within the rig graph, such as curve values or transforms.
+Save bone poses and states to reference in your Control Rig graph.
+
+The Pose Caching feature in Control Rig is used to save and apply animation poses at different times in the control rig graph. Any **[Rig Element](controls-bones-and-nulls-in-control-rig-in-unreal-engine.md)** can be cached into a pose and different properties can be accessed within the rig graph, such as curve values or transforms.
 
 This document provides an overview of the Pose Caching feature, and how to store and apply poses.
 
 #### Prerequisites
 
-* You have created a Control Rig Asset for a character. See the **[Control Rig Quick Start](https://dev.epicgames.com/documentation/unreal-engine/how-to-create-control-rigs-in-unreal-engine?application_version=5.8)** page for information on how to do this.
+* You have created a Control Rig Asset for a character. See the **[Control Rig Quick Start](how-to-create-control-rigs-in-unreal-engine.md)** page for information on how to do this.
 
 ## Quickstart
 
@@ -30,7 +32,7 @@ Then, create a **Get Pose Cache** node by right-clicking in the graph and select
 
 ![gest pose cache](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1a7fb713-0de9-4992-906c-507809601efb/store2.png)
 
-Lastly, connect the Set node to an event. In this example, you can connect it to the **[Setup Event](https://dev.epicgames.com/documentation/unreal-engine/control-rig-forwards-solve-and-backwards-solve-in-unreal-engine?application_version=5.8#setupevent)**, which will store the character's initial A-Pose.
+Lastly, connect the Set node to an event. In this example, you can connect it to the **[Setup Event](control-rig-forwards-solve-and-backwards-solve-in-unreal-engine.md#setupevent)**, which will store the character's initial A-Pose.
 
 ![store control rig pose](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a1f88304-358e-49b1-a343-dc80f39082d4/store3.png)
 
@@ -42,11 +44,11 @@ To start, reference the Rig Pose variable in the graph as a **Get** operation by
 
 ![rig pose reference](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b4edd233-9529-4fdf-b2fc-951c0fb5d63c/apply1.png)
 
-Then, create an **Apply Pose Cache** node by right-clicking in the graph and selecting **Apply Pose Cache**. Connect the **Pose** and **Value** pins. Also connect it to an event so you can preview its evaluation, like the **[Forwards Solve](https://dev.epicgames.com/documentation/unreal-engine/control-rig-forwards-solve-and-backwards-solve-in-unreal-engine?application_version=5.8#forwardssolve)** event.
+Then, create an **Apply Pose Cache** node by right-clicking in the graph and selecting **Apply Pose Cache**. Connect the **Pose** and **Value** pins. Also connect it to an event so you can preview its evaluation, like the **[Forwards Solve](control-rig-forwards-solve-and-backwards-solve-in-unreal-engine.md#forwardssolve)** event.
 
 ![apply pose cache](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/efcaf91b-67f1-474f-aa3c-b36a5549c055/apply2.png)
 
-Since you are applying the entire pose, you can preview the pose effect by editing the **Weight** value. For this example, you can also use a Preview Controller from the **[Preview Scene Settings](https://dev.epicgames.com/documentation/unreal-engine/control-rig-editor-in-unreal-engine?application_version=5.8#previewscenesettings)** in order to better see the pose application.
+Since you are applying the entire pose, you can preview the pose effect by editing the **Weight** value. For this example, you can also use a Preview Controller from the **[Preview Scene Settings](control-rig-editor-in-unreal-engine.md#previewscenesettings)** in order to better see the pose application.
 
 ![apply pose](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6d3a0584-e84b-4646-80e4-99ba57b33047/apply3.gif)
 
@@ -59,7 +61,7 @@ The following pose cache nodes are available for use in your Control Rig Graph:
 | **Apply Pose Cache** | apply pose cache | Applies a saved pose. Includes properties for setting rig elements, the transform space, items to set, and weight. |
 | **For Each Pose Cache Element** | for each pose cache element | This node executes iteratively across all items from a given pose. |
 | **Get Pose Cache** | get pose cache | Saves a pose based on the input of **Items to Get** and rig element types. If no items are specified, then all items will be used. |
-| **Get Pose Cache Curve** | get pose cache curve | Gets a single **[Animation Curve](https://dev.epicgames.com/documentation/unreal-engine/animation-curves-in-unreal-engine?application_version=5.8)** from a saved pose. |
+| **Get Pose Cache Curve** | get pose cache curve | Gets a single **[Animation Curve](animation-curves-in-unreal-engine.md)** from a saved pose. |
 | **Get Pose Cache Delta** | get pose cache delta | Compares two poses and outputs a comparison check boolean. |
 | **Get Pose Cache Items** | get pose cache items | Returns rig elements in an item array. |
 | **Get Pose Cache Transform** | get pose cache transform | Gets the transform or Animation Curve value from a single rig element in a pose. |

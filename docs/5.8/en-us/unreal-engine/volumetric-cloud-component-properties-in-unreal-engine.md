@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Settings and property reference for the Volumetric Clouds Component.
+
 This page includes reference information for the Volumetric Cloud, Material expressions, and Light component properties.
 
 ## Volumetric Cloud Component
@@ -22,10 +24,10 @@ The following properties can be found on the **Volumetric Cloud** component thro
 | **Tracing Max Distance Mode** | Select the mode to control how the tracing max distance should be interpreted. Options are: **Distance from Point of View** **Distance from Cloud Layer Entry Point** **Distance from Point of View** is useful to avoid clipping the top of the cloud layer when you shorten **Tracing Max Distance** for performance. |
 | **Tracing Max Distance** | The maximum distance that will be traced inside the cloud layer, measured in kilometers (km). |
 | Planet |   |
-| **Planet Radius** | The planet radius used when there is not a [Sky Atmosphere](https://dev.epicgames.com/documentation/unreal-engine/sky-atmosphere-component-in-unreal-engine?application_version=5.8) component present in the scene. |
+| **Planet Radius** | The planet radius used when there is not a [Sky Atmosphere](sky-atmosphere-component-in-unreal-engine.md) component present in the scene. |
 | **Ground Albedo** | The ground albedo color used to light the cloud from below with respect to the sun light and the Sky Atmosphere. This is only used by the cloud material when the **Volumetric Advanced Material Output** node has **Ground Contribution** enabled in its Details panel. (See the Material Expressions section of this page.) |
 | Cloud Material |   |
-| **Material** | The material assigned that describes the cloud volume. It must be a material that uses the **Volume** Material Domain. By default, this is the engine's `m_SimpleVolumetricCloud_Inst` material instance. For more information, see [Volumetric Cloud Material](https://dev.epicgames.com/documentation/unreal-engine/volumetric-cloud-material-in-unreal-engine?application_version=5.8). |
+| **Material** | The material assigned that describes the cloud volume. It must be a material that uses the **Volume** Material Domain. By default, this is the engine's `m_SimpleVolumetricCloud_Inst` material instance. For more information, see [Volumetric Cloud Material](volumetric-cloud-material-in-unreal-engine.md). |
 | Cloud Tracing |   |
 | **Use Per Sample Atmospheric Light Transmittance** | Whether to apply atmosphere transmittance per sample instead of using the light global transmittance. |
 | **Sky Light Cloud Bottom Occlusion** | Occlusion amount applied to the Sky Light contribution at the bottom of the cloud layer. This is a fast approximation to sky lighting being occluded by clouds without having to trace rays or sample an ambient occlusion (AO) texture. It's ignored if the cloud material sets the ambient occlusion value itself. |
@@ -94,7 +96,7 @@ Atmospheric lights contribute to rendering of the volumetric clouds in your scen
 
 ### Directional Light
 
-The Volumetric Cloud component supports lighting from up to two [Directional Light](https://dev.epicgames.com/documentation/unreal-engine/directional-lights-in-unreal-engine?application_version=5.8) sources, such as a moon and sun, or two suns. The Directional Light provides lighting and shadowing for clouds and opaque objects onto clouds. It also enables you to specify the strength, extent, and resolution of the shadows of clouds in your scene.
+The Volumetric Cloud component supports lighting from up to two [Directional Light](directional-lights-in-unreal-engine.md) sources, such as a moon and sun, or two suns. The Directional Light provides lighting and shadowing for clouds and opaque objects onto clouds. It also enables you to specify the strength, extent, and resolution of the shadows of clouds in your scene.
 
 ![Directional Light Atmosphere and Cloud properties](https://dev.epicgames.com/community/api/documentation/image/c810bb1c-7889-4873-baf9-e937c142af3f)
 
@@ -120,7 +122,7 @@ The Volumetric Cloud component supports lighting from up to two [Directional Lig
 
 ### Sky Light
 
-The [Sky Light](https://dev.epicgames.com/documentation/unreal-engine/sky-lights-in-unreal-engine?application_version=5.8) component provides soft ambient shadowing support that can be enabled and controlled with the following properties.
+The [Sky Light](sky-lights-in-unreal-engine.md) component provides soft ambient shadowing support that can be enabled and controlled with the following properties.
 
 ![Sky Light Atmosphere and Cloud properties](https://dev.epicgames.com/community/api/documentation/image/1c9b0c34-ede3-4f29-9e91-1853a3e0232f)
 

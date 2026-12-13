@@ -4,8 +4,10 @@
 
 > Application Version: 5.8
 
+User guide for the 3ds Max Vertex Animation tool set.
+
 Storing complex animation data into 2D Textures or a meshes UV's is a great way to reduce animation overhead while still maintaining the required look and feel of the animation.
-In the past you might have used [Morph Targets](https://dev.epicgames.com/documentation/unreal-engine/static-mesh-morph-targets-in-unreal-engine?application_version=5.8) to do the exact same thing, however this new method has a few advantages that Morph Targets do not.
+In the past you might have used [Morph Targets](static-mesh-morph-targets-in-unreal-engine.md) to do the exact same thing, however this new method has a few advantages that Morph Targets do not.
 One of those advantages is allowing you to use complex animation data inside systems that would not otherwise be capable of utilizing Morph Targets like the Cascade Particle Editor.
 In the following documents we will cover how you can use this script to generate content for your projects.
 
@@ -36,7 +38,7 @@ The tool generates the data in the Texture using the following formula.
 
 Due to this limitation this tool is best suited for Visual Effects or ambient Static Meshes that require animations but might not justify using a complex animation rig to do so.
 This tool will also **not work** with Skeletal Mesh Animations as the bone transforms are not available to the Material Editor.
-This means that if you want to affect the vertices of a Skeletal Mesh in a similar manner you will need to use [Morph Targets](https://dev.epicgames.com/documentation/unreal-engine/static-mesh-morph-targets-in-unreal-engine?application_version=5.8) instead.
+This means that if you want to affect the vertices of a Skeletal Mesh in a similar manner you will need to use [Morph Targets](static-mesh-morph-targets-in-unreal-engine.md) instead.
 
 ### Vertex Animation Tools Break Down
 
@@ -69,9 +71,11 @@ This tool has only be tested using **3Ds Max 2015**.
 While it might be able to work with other 3Ds Max versions, none of them have been tested so use other version of 3Ds Max at your own risk.
 To install the script just drag it from its location in **4.8\Engine\Extras\3dsMaxScripts** right into the 3Ds Max viewport and the script will launch itself.
 
+[Video: 0\_9bwgttiu](https://dev.epicgames.com/community/api/cms/videos/0_9bwgttiu/embed.html)
 
-
-If you find that you are using this script a lot you can always add the script to one of the tool bars or quad menus. If you are unfamiliar how to do this the [Autodesk site has a very detailed walk through](http://knowledge.autodesk.com/support/3ds-max/learn-explore/caas/CloudHelp/cloudhelp/2015/ENU/3DSMax/files/GUID-A2CF8BAA-7B52-40A8-8C40-803B1AB5FC05-htm.html) that will explain how you go about doing this.
+> [!TIP]
+>
+> If you find that you are using this script a lot you can always add the script to one of the tool bars or quad menus. If you are unfamiliar how to do this the [Autodesk site has a very detailed walk through](http://knowledge.autodesk.com/support/3ds-max/learn-explore/caas/CloudHelp/cloudhelp/2015/ENU/3DSMax/files/GUID-A2CF8BAA-7B52-40A8-8C40-803B1AB5FC05-htm.html) that will explain how you go about doing this.
 
 ## 3Ds Max Unit Setup
 
@@ -83,9 +87,11 @@ Since UE4 uses Centimeters for its default unit of measurement we will need to e
 2. Next click on **System Unit Setup** and change the **System Unit Setup** from Inches to **Centimeters** and then press the **OK** button.
 3. Finally change the **Display Unit Scale** to **Generic Units** and then press the **OK** button.
 
+[Video: 0\_tjasly17](https://dev.epicgames.com/community/api/cms/videos/0_tjasly17/embed.html)
 
-
-It is extremely important that you **DO NOT** skip this step. Skipping this step could result in rendering errors when the content is imported into UE4 because UE4 and 3Ds Max's units are not the same.
+> [!NOTE]
+>
+> It is extremely important that you **DO NOT** skip this step. Skipping this step could result in rendering errors when the content is imported into UE4 because UE4 and 3Ds Max's units are not the same.
 
 ## Tool Choices
 
@@ -93,9 +99,9 @@ The Vertex Animation 3Ds Max script offers two different ways to store the verte
 One method will store the vertices positions in a 2D Texture while the other method will store the vertex position data in the UV's of the mesh.
 Below you will find links that show you how to setup and use both methods.
 
-[Key framed Method](https://dev.epicgames.com/documentation/unreal-engine/vertex-animation-tool---key-framed-meshes-in-unreal-engine?application_version=5.8) - This method uses individual key frames that can be exported from other 3D packages and imported into 3Ds Max. That information is saved to the meshes UVs.
+[Key framed Method](vertex-animation-tool-key-framed-meshes-in-unreal-engine.md) - This method uses individual key frames that can be exported from other 3D packages and imported into 3Ds Max. That information is saved to the meshes UVs.
 
-[Animation Timeline Method](https://dev.epicgames.com/documentation/unreal-engine/vertex-animation-tool---timeline-meshes-in-unreal-engine?application_version=5.8) - This method uses the 3Ds Max animation timeline and the results are encoded into a 2D Texture.
+[Animation Timeline Method](vertex-animation-tool-timeline-meshes-in-unreal-engine.md) - This method uses the 3Ds Max animation timeline and the results are encoded into a 2D Texture.
 
 ## Tips & Tricks
 
@@ -127,6 +133,8 @@ If we take a look at the example video below, we can see the Frame Skip feature 
 The first Teapot you see in front of the word, Original, shows how the Teapot will animate using the full frame range.
 The next Teapot, with the number 2 in front of it, shows how the teapot animates skipping every 2nd frame and so on.
 As you can see the last example, the effect will still maintain its look and feel even if you skip 10 frames.
+
+[Video: 0\_ob4ssnmy](https://dev.epicgames.com/community/api/cms/videos/0_ob4ssnmy/embed.html)
 
 | Mesh Name /Number | Texture Size | Memory Savings |
 | --- | --- | --- |

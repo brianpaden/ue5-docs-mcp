@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Add automation scripts to be compiled and run with Unreal Automation Tool.
+
 To create a project-specific automation script, you need to create a new C# project in a location that Unreal Automation Tool can detect it.
 
 ## Create an Automation Project
@@ -16,16 +18,22 @@ The following steps guide you to create a new C# automation project:
 3. In Visual Studio, right-click the main **Solution UE5** directory and select **Add > New Project...**
 4. With the **Add a new project** window open, find and select **C# Class Library**.
 
-   Do not select the **Class Library (.NET Framework) Visual C#** option. Unreal Automation Tool targets .NET 6.0 and an error will occur if you try to target the .NET Framework.
+   > [!WARNING]
+   >
+   > Do not select the **Class Library (.NET Framework) Visual C#** option. Unreal Automation Tool targets .NET 6.0 and an error will occur if you try to target the .NET Framework.
 5. A menu pops up prompting you to choose settings for your new C# Class Library.
 6. Set **Project name** to be the name of your automation script. For example purposes, call this `SampleScript.Automation`.
 
-   `<SCRIPT_NAME>.Automation` is the preferred naming convention for automation scripts.
+   > [!NOTE]
+   >
+   > `<SCRIPT_NAME>.Automation` is the preferred naming convention for automation scripts.
 7. The **Location** of your project depends on whether your project is a native or foreign Unreal Engine project.
    * Set **Location** to be `<UNREAL_ENGINE_ROOT>\Engine\Source\Programs` if your project is native.
    * Set **Location** to be `<PROJECT_ROOT>\Build` if your project is foreign.
 
-     For more information about the different between native and foreign projects, see the [Managing Game Code](https://dev.epicgames.com/documentation/unreal-engine/managing-game-code-in-unreal-engine?application_version=5.8) documentation.
+     > [!NOTE]
+     >
+     > For more information about the different between native and foreign projects, see the [Managing Game Code](managing-game-code-in-unreal-engine.md) documentation.
 8. Click **Next** to bring up an **Additional Information** window. Here you choose the **Framework** for this Class Library.
 9. In the dropdown menu, choose **.NET 6.0 (Long-term support)** and click **Create**.
 10. Visual Studio creates a new folder named `SampleScript.Automation`. Within the newly created `SampleScript.Automation` folder is a file named `Class1.cs`. Change the name of this file to `SampleScript.cs`. Visual Studio prompts you as to whether you wish to change all project references as well. Choose **Yes**.
@@ -60,11 +68,13 @@ Now you must configure the output path for your automation project:
 2. Right-click this folder and select **Properties**.
 3. Under the **Build** tab, choose your desired **Base output path**. For our purposes, if it is not already, set the output path to **bin\**.
 
-If you are using a foregin UE project, you need to open your `.csproj` file and update the ProjectReference to use the `$(EngineDir)`:
-
-```
-	<ProjectReference Include="$(EngineDir)\Source\Programs\AutomationTool\AutomationUtils\AutomationUtils.Automation.csproj" />
-```
+> [!NOTE]
+>
+> If you are using a foregin UE project, you need to open your `.csproj` file and update the ProjectReference to use the `$(EngineDir)`:
+>
+> ```
+> 	<ProjectReference Include="$(EngineDir)\Source\Programs\AutomationTool\AutomationUtils\AutomationUtils.Automation.csproj" />
+> ```
 
 ### Verify Automation Project
 
@@ -81,7 +91,7 @@ You can now register your automation project with Unreal Automation Tool:
 
 ## Add Code to an Automation Script
 
-The [Create an Automation Project](https://dev.epicgames.com/documentation/unreal-engine/create-an-automation-project-in-unreal-engine?application_version=5.8#createanautomationproject) and [Configure your Automation Project](https://dev.epicgames.com/documentation/unreal-engine/create-an-automation-project-in-unreal-engine?application_version=5.8#configureyourautomationproject) sections instructed you to create an automation project named `SampleScript.Automation`. Within this folder, you also created a C# file named `SampleScript.cs`. This is the file where we add our automation script commands.
+The [Create an Automation Project](create-an-automation-project-in-unreal-engine.md#createanautomationproject) and [Configure your Automation Project](create-an-automation-project-in-unreal-engine.md#configureyourautomationproject) sections instructed you to create an automation project named `SampleScript.Automation`. Within this folder, you also created a C# file named `SampleScript.cs`. This is the file where we add our automation script commands.
 
 For our purposes, we will write a function that prints the terms of the Fibonacci sequence to the command line up to the number of terms specified by a command line argument that the user enters when our automation script is called. This example demonstrates the following features of automation scripts:
 
@@ -146,7 +156,11 @@ You are now ready to run your automation script:
 3. This command builds and runs AutomationTool executing the `SampleCommand` located in the `SampleScript.cs` file.
 4. If everything goes correctly, you should see something similar to the following output in the command prompt:
 
+   ![Output of executing automation script.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/dd297b1f-11db-4592-be48-0e8f9c8d2a05/uat-script.png)
+
    Click image to expand.
 5. You can also run: `RunUAT.bat SampleCommand -help` to display the information in the `[Help(...)]` message text from your `SampleCommand` class.
+
+   ![Automation script help command.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8555a46b-8fdc-459d-ae21-c04dead2547a/uat-script-helpcmd.png)
 
    Click image to expand.

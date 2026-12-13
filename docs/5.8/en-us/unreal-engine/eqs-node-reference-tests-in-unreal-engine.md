@@ -4,26 +4,12 @@
 
 > Application Version: 5.8
 
-Within the Environmental Query System (EQS), a **Test**can be performed to determine which **Item**produced from a [Generator](https://dev.epicgames.com/documentation/unreal-engine/eqs-node-reference-generators-in-unreal-engine?application_version=5.8) is the "best" option, given the [Context](https://dev.epicgames.com/documentation/unreal-engine/eqs-node-reference-contexts-in-unreal-engine?application_version=5.8) (or frame of reference). Several Tests are provided with the Engine that covers a good percentage of use cases, such as "can an Item trace (see) another Location" or "is the distance between and Item and its Context within a specified range".  You can add multiple Tests to a Generator which can be an effective way to narrow down the results, giving you the best possible option.
+Describes how to use Tests within EQS to generate the "best" option.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If the default Engine Tests do not accomplish what you desire, you can create custom Tests through C++ code.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+Within the Environmental Query System (EQS), a **Test**can be performed to determine which **Item**produced from a [Generator](eqs-node-reference-generators-in-unreal-engine.md) is the "best" option, given the [Context](eqs-node-reference-contexts-in-unreal-engine.md) (or frame of reference). Several Tests are provided with the Engine that covers a good percentage of use cases, such as "can an Item trace (see) another Location" or "is the distance between and Item and its Context within a specified range".  You can add multiple Tests to a Generator which can be an effective way to narrow down the results, giving you the best possible option.
+
+> [!NOTE]
+> If the default Engine Tests do not accomplish what you desire, you can create custom Tests through C++ code.
 
 ## Common Test Properties
 
@@ -40,32 +26,16 @@ Each Test type has some unique properties to it that enables you to define how t
 
 The following options are available when **Test Purpose**is set to **Filter**(or set to **Filter and Score**):
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Filtering is done before scoring to avoid calculating the score on filtered-out items.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Filtering is done before scoring to avoid calculating the score on filtered-out items.
 
 | Property | Description |
 | --- | --- |
 | **Bool Match** | This is the value (true or false) to match to grant a scoring factor. When performing a Test, not matching this value will not change the score. For example, on a **Trace**Test, true or false did we hit something? Or for **Pathing**does a path exist? |
 | **Multiple Context Filter Op** | Defines the filtering operator when the **Distance To**Context returns multiple items. **All Pass**means all Contexts must pass while **Any Pass**states at least one Context must pass. |
-| **Float Value Min** | Filter any value less than or equal to this value. |
-| **Float Value Max** | Filter any value greater than or equal to this value. |
-| **Filter Type** | Used to change the type of Filter applied to **Minimum**, **Maximum**, or a **Range**of values. Any values outside the values specified in the **Float Value Min** and/or **Float Value Max** properties will be culled out. |
+| **Float Value Min** | Filter any value less than or equal to this value. > [!NOTE] > This option is only available for **Distance** and **Dot** Tests. |
+| **Float Value Max** | Filter any value greater than or equal to this value. > [!NOTE] > This option is only available for **Distance** and **Dot** Tests. |
+| **Filter Type** | Used to change the type of Filter applied to **Minimum**, **Maximum**, or a **Range**of values. Any values outside the values specified in the **Float Value Min** and/or **Float Value Max** properties will be culled out. > [!NOTE] > This option is only available for **Distance** and **Dot** Tests. |
 
 **Score Properties**
 
@@ -74,12 +44,12 @@ The following options are available when **Test Purpose**is set to **Score**(o
 | Property | Description |
 | --- | --- |
 | **Multiple Context Filter Op** | Defines the filtering operator when the **Distance To**Context returns multiple items. **All Pass**means all Contexts must pass while **Any Pass**states at least one Context must pass. |
-| **Clamp Min Type** | Defines whether a **Specified Value**should be used to normalize the raw test value before applying the scoring formula, or if the **lowest** value found (Tested) should be used. |
-| **Clamp Max Type** | Defines whether a **Specified Value**should be used to normalize the raw test value before applying the scoring formula, or if the **highest** value found (Tested) should be used. |
-| **Scoring Equation** | This modifies the score of the Test to adhere to a curve of the **Constant**, **Linear**, **Square**, **Inverse Linear**, or **Square Root**type. |
-| **Scoring Factor** | The weight (factor) in which to multiply the normalized score after the scoring equation is applied. This value can be a negative number. |
-| **Normalization Type** | Specifies how to determine the value span used to normalize score. **Absolute**(use 0 as the base of normalization range) or **Relative to Scores**(use the lowest Item score as the base of normalization range). |
-| **Reference Value** | Used to normalize Test's results in such a way that the closer a value is to **Reference Value** the higher normalized result it will produce. The value farthest away from **Reference Value** will be normalized to 0, and all other values in between will get normalized linearly with the distance to **Reference Value**. |
+| **Clamp Min Type** | Defines whether a **Specified Value**should be used to normalize the raw test value before applying the scoring formula, or if the **lowest** value found (Tested) should be used. > [!NOTE] > This option is only available for **Distance** and **Dot** Tests. |
+| **Clamp Max Type** | Defines whether a **Specified Value**should be used to normalize the raw test value before applying the scoring formula, or if the **highest** value found (Tested) should be used. > [!NOTE] > This option is only available for **Distance** and **Dot** Tests. |
+| **Scoring Equation** | This modifies the score of the Test to adhere to a curve of the **Constant**, **Linear**, **Square**, **Inverse Linear**, or **Square Root**type. > [!NOTE] > This option is only available for **Distance** and **Dot** Tests. |
+| **Scoring Factor** | The weight (factor) in which to multiply the normalized score after the scoring equation is applied. This value can be a negative number. > [!NOTE] > This option is only available for **Distance** and **Dot** Tests. |
+| **Normalization Type** | Specifies how to determine the value span used to normalize score. **Absolute**(use 0 as the base of normalization range) or **Relative to Scores**(use the lowest Item score as the base of normalization range). > [!NOTE] > This option is only available for **Distance** and **Dot** Tests. |
+| **Reference Value** | Used to normalize Test's results in such a way that the closer a value is to **Reference Value** the higher normalized result it will produce. The value farthest away from **Reference Value** will be normalized to 0, and all other values in between will get normalized linearly with the distance to **Reference Value**. > [!NOTE] > This option is only available for **Distance** and **Dot** Tests. |
 
 ## Distance
 
@@ -138,10 +108,10 @@ The **Overlap**Test can be used to determine if an Item (or Items) are within t
 | **Extent Y** | Shape parameter for the overlap along the Y-axis. |
 | **Extent Z** | Shape parameter for the overlap along the Z-axis. |
 | **Shape Offset** | Offset from the Item location at which to test the overlap. For example, you may need to offset vertically to avoid overlaps with flat ground. |
-| **Overlap Channel** | Geometry trace [channel](https://dev.epicgames.com/documentation/unreal-engine/collision-response-reference-in-unreal-engine?application_version=5.8) used for overlap. |
+| **Overlap Channel** | Geometry trace [channel](collision-response-reference-in-unreal-engine.md) used for overlap. |
 | **Overlap Shape** | The shape used for geometry overlap (**Box**, **Sphere**, or **Capsule**). |
-| **Only Blocking Hits** | if set, overlap will only look for [blocking hits](https://dev.epicgames.com/documentation/unreal-engine/traces-with-raycasts-in-unreal-engine?application_version=5.8). |
-| **Overlap Complex** | If set, overlap will only run on [complex collisions](https://dev.epicgames.com/documentation/unreal-engine/simple-versus-complex-collision-in-unreal-engine?application_version=5.8). |
+| **Only Blocking Hits** | if set, overlap will only look for [blocking hits](traces-with-raycasts-in-unreal-engine.md). |
+| **Overlap Complex** | If set, overlap will only run on [complex collisions](simple-versus-complex-collision-in-unreal-engine.md). |
 | **Skip Overlap Querier** | If set, overlap will skip querier context hits. |
 
 ## Pathfinding
@@ -160,24 +130,8 @@ The **Pathfinding**Test can be used to determine if a path exists to (or from)
 | **Filter Class** | The optional navigation filter to use in pathfinding. |
 | **Skip Unreachable** | If set, Items with failed paths will be invalidated. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When <strong>Test Mode </strong>is set to <strong>Path Cost </strong>or <strong>Path Length</strong>, the <strong>Filter </strong>and <strong>Score </strong>sections of the <strong>Details </strong>panel change to provide the options typically only available to the common properties outlined for <strong>Dot </strong>and <strong>Distance </strong>tests.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> When **Test Mode**is set to **Path Cost**or **Path Length**, the **Filter**and **Score**sections of the **Details**panel change to provide the options typically only available to the common properties outlined for **Dot**and **Distance**tests.
 
 ## Pathfinding Batch
 
@@ -196,24 +150,8 @@ The **Pathfinding**Test can be used to determine if a path exists to (or from)
 | **Scan Range Multiplier** | The multiplier for the max distance between point and Context. |
 | **Skip Unreachable** | If set, Items with failed paths will be invalidated. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When <strong>Test Mode </strong>is set to <strong>Path Cost </strong>or <strong>Path Length</strong>, the <strong>Filter </strong>and <strong>Score </strong>sections of the <strong>Details </strong>panel change to provide the options typically only available to the common properties outlined for <strong>Dot </strong>and <strong>Distance </strong>tests.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> When **Test Mode**is set to **Path Cost**or **Path Length**, the **Filter**and **Score**sections of the **Details**panel change to provide the options typically only available to the common properties outlined for **Dot**and **Distance**tests.
 
 ## Project
 
@@ -232,13 +170,13 @@ This will move Items that may be inside walls or blocked, back onto the NavMesh,
 | **Extent X** | Shape parameter for trace. |
 | **Project Down** | Search height is defined below the specified point. |
 | **Project Up** | Search Height is defined above the specified point. |
-| **Post Projection Vertical Offset** | This value will be added to the resulting location's Z-axis. |
+| **Post Projection Vertical Offset** | This value will be added to the resulting location's Z-axis. > [!NOTE] > This can be useful when projecting points on navigation since the Navmesh is just an approximation of Level geometry and items may end up being under collide-able geometry which would, for example, falsify visibility tests. |
 
 ## Trace
 
 ![Trace Test](https://dev.epicgames.com/community/api/documentation/image/65bbd4c6-50da-44cd-b294-59a39b605235)
 
-The **Trace**Test will [trace](https://dev.epicgames.com/documentation/unreal-engine/traces-in-unreal-engine---overview?application_version=5.8) to (or from) an Item or Context and return if it hit it or not something. You can invert the result using the **Filter**option, **Bool Match**. One typical use-case for this type of test is to determine if an enemy can (or cannot) see a Player in the Level.
+The **Trace**Test will [trace](traces-in-unreal-engine-overview.md) to (or from) an Item or Context and return if it hit it or not something. You can invert the result using the **Filter**option, **Bool Match**. One typical use-case for this type of test is to determine if an enemy can (or cannot) see a Player in the Level.
 
 ![Trace Test Details](https://dev.epicgames.com/community/api/documentation/image/a0a368da-2d39-4346-bcf2-a2c757885d4d)
 

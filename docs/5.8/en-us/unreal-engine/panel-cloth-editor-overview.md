@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of the Panel Cloth Editor in Unreal Engine
+
 ## Introduction
 
 Unreal Engine 5.3 introduces a new way of authoring cloth by using the **Chaos Cloth Panel** node editor. This new workflow focuses on improving iteration times and providing a more flexible, non-destructive way of authoring Chaos Cloth in-engine.

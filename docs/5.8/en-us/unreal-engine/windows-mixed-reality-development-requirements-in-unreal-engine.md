@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-In this page you'll find hardware and software development kit (SDK) requirements needed to start developing for the [Windows Mixed Reality](https://dev.epicgames.com/documentation/unreal-engine/develping-for-windows-mixed-reality-in-unreal-engine?application_version=5.8) platform.
+Windows Mixed Reality development requirements including hardware, software, and SDK information.
+
+In this page you'll find hardware and software development kit (SDK) requirements needed to start developing for the [Windows Mixed Reality](develping-for-windows-mixed-reality-in-unreal-engine.md) platform.
 
 ## Unreal Engine 5.1
 

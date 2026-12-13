@@ -4,24 +4,10 @@
 
 > Application Version: 5.8
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Using the content of this page requires a custom license support agreement with Epic Games that includes access to the Unreal Engine P4 Perforce depot.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+Guide to connecting to Epic Games' Perforce server to obtain Unreal Engine builds.
+
+> [!WARNING]
+> Using the content of this page requires a custom license support agreement with Epic Games that includes access to the Unreal Engine P4 Perforce depot.
 
 Epic Games makes QA-approved builds of Unreal Engine, as well as other specialized code drops, available to licensees through a Perforce depot that can be accessed externally. This is one of the methods licensees use to first obtain the engine, as well as update to new versions as they are released and it is deemed appropriate by the licensee. This document covers the steps to set up Perforce locally in order to connect to the Epic Games' Unreal Engine depot and sync to a build of the engine.
 
@@ -33,7 +19,7 @@ Epic Games' guidance is for a single user or automation to use the account to sy
 
 If you don’t already have a Perforce license for your team, it is [free for up to 5 users](https://www.perforce.com/products/helix-core/free-version-control) or you can [explore licensing options](https://www.perforce.com/how-buy).
 
-The complete process for downloading builds or revisions of Unreal Engine from Epic Games' Perforce depot is detailed on the [Downloading Unreal Engine with Perforce](https://dev.epicgames.com/documentation/unreal-engine/downloading-unreal-engine-with-perforce?application_version=5.8) page.
+The complete process for downloading builds or revisions of Unreal Engine from Epic Games' Perforce depot is detailed on the [Downloading Unreal Engine with Perforce](downloading-unreal-engine-with-perforce.md) page.
 
 ## Installation and Configuration
 
@@ -45,31 +31,10 @@ The P4V client is the current client provided by Perforce. It provides access to
 
 The full P4V installer can be downloaded from the [Perforce Downloads](https://www.perforce.com/downloads) page. Refer to Perforce's [P4V documentation](https://help.perforce.com/helix-core/server-apps/p4v/current/Content/P4V/Home-p4v.html) for instructions on installing and setting up P4V.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Be sure to download the version that applies to your operating system, including 32- or 64-bit.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "You must be running a 2017.2 or later version of a Perforce client",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Be sure to download the version that applies to your operating system, including 32- or 64-bit.
+>
+> You must be running a 2017.2 or later version of a Perforce client
 
 ### Character Encoding
 
@@ -88,7 +53,7 @@ Your team is granted a single account on Epic Games’ Perforce P4 server from w
 1. Create your own (local) P4 Server.
 2. Create a stream’s depot on that server for importing into, for example: `//UE5`
 3. Create a stream for the particular release you are importing from Epic, for example: `//UE5/Release-5.6.0` Do not add any files to this local stream – you will add them below as a separate step.
-4. Create a workspace on the Epic Games Perforce P4 Server (see [Downloading Unreal Engine with Perforce](https://dev.epicgames.com/documentation/unreal-engine/downloading-unreal-engine-with-perforce?application_version=5.8)) and sync the data you want. Set the workspace Root folder to something like: `c:\UE5\release-5.6` Note the latest changelist you are syncing to (view the history tab in P4V with the stream selected).
+4. Create a workspace on the Epic Games Perforce P4 Server (see [Downloading Unreal Engine with Perforce](downloading-unreal-engine-with-perforce.md)) and sync the data you want. Set the workspace Root folder to something like: `c:\UE5\release-5.6` Note the latest changelist you are syncing to (view the history tab in P4V with the stream selected).
 5. Create a new connection in P4V to your own Perforce P4 Server.
 6. Create a workspace for your new Stream (`//UE5/Release-5.6.0`)
 7. Set the root of the workspace to be the same folder as for your workspace on the Epic Games Perforce P4 server (in this example, `c:\UE\release-5.6`).

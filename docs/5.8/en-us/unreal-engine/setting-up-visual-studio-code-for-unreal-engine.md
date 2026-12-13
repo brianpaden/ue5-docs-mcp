@@ -4,11 +4,15 @@
 
 > Application Version: 5.8
 
+How to set up Visual Studio Code as your IDE for use with Unreal Engine projects.
+
 While **Unreal Engine (UE)** supports **Microsoft Visual Studio** as its default IDE for C++ projects in Windows, it also supports **Visual Studio Code (VS Code)** as a more lightweight, free, open-source alternative. Although VS Code does not have the same capabilities as Visual Studio out of the box, it is highly extensible, and is available for Windows, MacOS, and Linux, providing a common ground for developers working in multiple platforms.
 
 However, VS Code requires extra manual setup to give it equivalent functionality to Visual Studio for Windows. This guide will walk you through these extra steps so that your VS Code environment is fully equipped for UE development.
 
-You do not need a full Visual Studio installation to use VS Code.
+> [!NOTE]
+>
+> You do not need a full Visual Studio installation to use VS Code.
 
 ## Required Setup
 
@@ -21,12 +25,14 @@ This guide assumes that you have installed Unreal Engine and created a C++ proje
 
    * **Windows:** The [Microsoft Visual C++ (MSVC) compiler toolset](https://visualstudio.microsoft.com/downloads/).
    * **Mac:** [LLVM/Clang](https://code.visualstudio.com/docs/cpp/config-clang-mac).
-   * **Linux:** [LLVM/Clang](https://dev.epicgames.com/documentation/unreal-engine/setting-up-visual-studio-code-for-unreal-engine?application_version=5.8#compilertoolsetforlinux).
+   * **Linux:** [LLVM/Clang](setting-up-visual-studio-code-for-unreal-engine.md#compilertoolsetforlinux).
 
-For details about how to set up these components, refer to [Installing the Compiler Toolset](https://dev.epicgames.com/documentation/unreal-engine/setting-up-visual-studio-code-for-unreal-engine?application_version=5.8#installingthecompilertoolset).
+For details about how to set up these components, refer to [Installing the Compiler Toolset](setting-up-visual-studio-code-for-unreal-engine.md#installingthecompilertoolset).
 
 1. If you are debugging on Mac or Linux, download and install the [LLDB extension](https://marketplace.visualstudio.com/items?itemName=vadimcn.vscode-lldb).
 2. If you need to set VS Code as your default IDE, open **Unreal Editor** and go to **Edit** > **Editor Preferences** > **General** > **Source Code**, then set your **Source Code Editor** to **Visual Studio Code**. Restart the editor for the change to take effect. This is not necessary to generate a VS Code solution (see step 5c), but it becomes the default instead of Visual Studio.
+
+   ![Setting VS Code as the default IDE for Unreal Engine](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/aa3d2498-ec0f-4bc2-a9cf-4116f9171a98/default_ide.png)
 
    Click image to enlarge.
 3. Generate your VS Code workspace. There are three ways you can do this:
@@ -50,6 +56,8 @@ VS Code uses the Microsoft Visual C++ compiler (MSVC) toolset on Windows.
 1. Open the [Microsoft Visual Studio Downloads page](https://visualstudio.microsoft.com/downloads/).
 2. Scroll down to the **All Downloads** section, then expand **Tools for Visual Studio**.
 3. Click the **Download** button next to **Build Tools for Visual Studio 2022** and install it.
+
+   ![Downloading the VS 2022 tools](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/940ebc16-dca2-4052-a280-3afa0bb3515e/download_vs2022_tools.png)
 
    Click image to enlarge.
 
@@ -88,11 +96,17 @@ VS Code can use **IntelliSense** for code hinting, but using it for Unreal Engin
 
    This exposes these paths in your project to IntelliSense so it can discover your project's code.
 
-   `${workspaceFolder}` is not placeholder text. It is a shortcut indicating your workspace's current directory, which removes the need for absolute paths when editing these files.
+   > [!NOTE]
+   >
+   > `${workspaceFolder}` is not placeholder text. It is a shortcut indicating your workspace's current directory, which removes the need for absolute paths when editing these files.
 3. Open the **Extensions** panel. Click the gear icon for the **C/C++** extension, then click **Extension Settings**.
+
+   ![Editing the C++ extension settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4947f235-745e-41d2-8587-4c3fbb53e51b/extensionsettings.png)
 
    Click image to enlarge.
 4. Locate the entry for **C\_Cpp: IntelliSense Engine Fallback**. Click the dropdown and set it to **Enabled**.
+
+   ![Enabling IntelliSense Engine Fallback](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b07677a4-22b3-4291-819a-8fd022e22ccf/intellisenseenginefallback.png)
 
    Click image to enlarge.
 5. Set your **configuration** in the status tray to match the name of your configuration in `c_cpp_properties.json`.
@@ -148,4 +162,6 @@ Before you can build your project, make sure VS Code is set to the correct **bui
    Refer to the [Build Configuration Reference](https://dev.epicgames.com/documentation/404) page for more information about these options.
 3. Click the **Play** button or press **F5** to start building your project in Editor mode. The project compiles, and when it finishes it opens Unreal Editor. Make sure you do not already have Unreal Editor open.
 
-   After you choose your Build Configuration, you can press F5 or click **Run** > **Start Debugging** in the toolbar to build and debug your project regardless of whether you are using the Run and Debug panel.
+   > [!NOTE]
+   >
+   > After you choose your Build Configuration, you can press F5 or click **Run** > **Start Debugging** in the toolbar to build and debug your project regardless of whether you are using the Run and Debug panel.

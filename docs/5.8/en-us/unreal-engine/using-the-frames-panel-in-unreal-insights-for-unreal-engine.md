@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+View the CPU and GPU time used by your application on a frame-by-frame basis.
+
 The **Frames** panel displays the total time taken by each frame using a bar graph format. This is useful for identifying general trends, such as low performance or framerate drops when a level is loaded, an unoptimized scene is visible, or spawning a large number of Actors simultaneously.
 
 ![The Frames Panel displayed in Unreal Insights.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/737e1ced-fd1e-43ac-b668-2559377f6bbb/main-image.png)
@@ -23,4 +25,6 @@ If you right-click on on the bar, the following **Zoom** context menu options wi
 | **Auto Zoom** | Toggles auto zoom, which fits the entire session time range into the frames display window. |
 | **Zoom Timing View on Frame Selection** | Toggles whether the timing view is zoomed when a frame is selected. |
 
-These options are also available to edit in the UnrealInsightsSettings.ini file.
+> [!NOTE]
+>
+> These options are also available to edit in the UnrealInsightsSettings.ini file.

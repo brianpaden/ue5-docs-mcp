@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Actor owner, owning connection, and what this tells you about an actor in networked gameplay.
+
 There are many different types of parent-child relationships for objects in Unreal Engine. Two important relationships for network replication in Unreal Engine are an actor’s owner and the owner’s associated owning connection.
 
 ## Overview
@@ -20,9 +22,9 @@ Connection ownership is important for:
 - Property replication
 - RPCs
 
-An actor’s owning connection is used during actor replication to determine which connections get updates for an actor, known as [actor relevancy](https://dev.epicgames.com/documentation/unreal-engine/actor-relevancy-in-unreal-engine?application_version=5.5). For actors that have [bOnlyRelevantToOwner](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/AActor/bOnlyRelevantToOwner?application_version=5.5) set to true, only the connection that owns the actor receives property updates for the actor. By default, all player controllers are only relevant to their owner. This is why each client only receives updates for their own player controllers.
+An actor’s owning connection is used during actor replication to determine which connections get updates for an actor, known as [actor relevancy](actor-relevancy-in-unreal-engine.md). For actors that have [bOnlyRelevantToOwner](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/AActor/bOnlyRelevantToOwner?application_version=5.5) set to true, only the connection that owns the actor receives property updates for the actor. By default, all player controllers are only relevant to their owner. This is why each client only receives updates for their own player controllers.
 
-An actor’s owning connection is used during property replication involving conditions that use the owner. For more information about how an actor’s owner can affect property replication, see [Conditional Replication](https://dev.epicgames.com/documentation/unreal-engine/replicate-actor-properties-in-unreal-engine?application_version=5.8).
+An actor’s owning connection is used during property replication involving conditions that use the owner. For more information about how an actor’s owner can affect property replication, see [Conditional Replication](replicate-actor-properties-in-unreal-engine.md).
 
 An actor’s owning connection is also important for RPCs. When the server calls a client RPC function on an actor, unless the RPC is marked as `NetMulticast`, the RPC needs to know which connections to execute the RPC on. The actor’s owning connection determines the connections to send and execute the RPC.
 

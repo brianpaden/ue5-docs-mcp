@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Add code to your project and generate project files for IDEs.
+
 Windows
 macOS
 Linux
@@ -136,7 +138,9 @@ You can change the Unreal Engine version that is used to open a project by first
 The **C++ Class Wizard** provides a fast and easy way to add native C++ code classes into your project for you to extend
 with your own functionality, if you wish. This converts a content-only project into a code project. You can access the C++ Class Wizard and create a new C++ class by following these steps:
 
-Check [Setting Up Visual Studio](https://dev.epicgames.com/documentation/404) to ensure that you have a compatible version of Visual Studio installed before proceeding. For information about the correct version of Xcode, refer to the [Unreal Engine Release Notes](https://dev.epicgames.com/documentation/unreal-engine/whats-new?application_version=5.8).
+> [!NOTE]
+>
+> Check [Setting Up Visual Studio](https://dev.epicgames.com/documentation/404) to ensure that you have a compatible version of Visual Studio installed before proceeding. For information about the correct version of Xcode, refer to the [Unreal Engine Release Notes](whats-new.md).
 
 1. In the main editor, select **Tools > New C++ Class...**
 
@@ -145,19 +149,23 @@ Check [Setting Up Visual Studio](https://dev.epicgames.com/documentation/404) to
 
    |  |  |
    | --- | --- |
-   |  |  |
+   | Image | Image |
    | Common Classes | All Classes |
 3. Choose the Class you want to add. For the purposes of this demonstration, we will choose to create a new **Actor** Class. Select the **Actor** Class, then click **Next >**.
+
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6d51af22-f6a9-405d-ba71-117e92d7c465/choose-actor-class.png)
 4. You will then be prompted to enter a **Name** for your new Class. Do so, then click **Create Class**. This will create the header (`.h`) and source (`.cpp`) files.
 
-
-
-   Class names can only contain alphanumeric characters and cannot contain spaces. The field will notify you if you enter an invalid name.
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/746eb833-ed95-4337-bc19-52524e0c8f3a/name-new-actor-class.png)
+   > [!NOTE]
+   >
+   > Class names can only contain alphanumeric characters and cannot contain spaces. The field will notify you if you enter an invalid name.
 5. In Unreal Engine, **Live Coding** is now enabled by default. A Live Coding window will appear and compile the new class files that were created.
+
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9c8bc966-829d-4f3c-bcfb-f208aa7e9f10/live-coding.png)
 6. The code will immediately open in Visual Studio, ready for editing.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3d2592c6-86bd-4d12-a1a2-53ccebcb6593/code-in-vs.png)
-
 
    The code will immediately open in Xcode, ready for editing.
 
@@ -166,8 +174,6 @@ Check [Setting Up Visual Studio](https://dev.epicgames.com/documentation/404) to
 ### Development Environment
 
 Code files can be created through **Visual Studio** and added to the game project through the **Solution Explorer** in the usual manner. You can also add code files to the appropriate folders outside of Visual Studio and rebuild the solution and project files automatically. This makes it easy to add lots of files quickly through the operating system UI, and also makes working on teams easier as the solution and project files do not need to be synced between members of the team. Each person can just sync the code files and rebuild the project files locally.
-
-
 
 Code files can be created through **Xcode** and added to the game project through the **Project Navigator** in the usual manner. You can also add code files to the appropriate folders outside of Xcode and rebuild the project file automatically. This makes it easy to add lots of files quickly through the operating system UI, and also makes working on teams easier as the solution and project files do not need to be synced between members of the team. Each person can just sync the code files and rebuild the project files locally.
 
@@ -187,8 +193,6 @@ If your project is outside of the UE root directory:
 
 \* Open the `PROJECT_NAME.sln` Visual Studio solution located in the root of the project's directory.
 
-
-
 If your project is already open in the editor, you can easily open it in Xcode by selecting **Open in Xcode** from the **File** menu.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bd3df983-010a-47ac-b20f-f7e7dd819c8e/open_xcode.png)
@@ -199,7 +203,9 @@ You can also open the project in Xcode through Finder or Xcode's **File > Open**
 
 ## Generating Project Files
 
-The project files are considered intermediate files - located in `PROJECT_DIRECTORY\Intermediate\ProjectFiles`. This means if you delete your `Intermediate` folder, you must regenerate the project files.
+> [!WARNING]
+>
+> The project files are considered intermediate files - located in `PROJECT_DIRECTORY\Intermediate\ProjectFiles`. This means if you delete your `Intermediate` folder, you must regenerate the project files.
 
 ### .uproject files
 
@@ -214,8 +220,6 @@ The project files are considered intermediate files - located in `PROJECT_DIRECT
 ![Generating Project Files Dialogue Box](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f38bc58d-0987-471e-9cba-23a293c2148f/generating-project-files-dialogue.png "Generate Project Files")
 
 1. Open the `PROJECT_NAME.sln` Visual Studio solution located in the root of the project's directory to view the game project in Visual Studio.
-
-
 
 1. Navigate to the location of `PROJECT_NAME.uproject` in Finder.
 

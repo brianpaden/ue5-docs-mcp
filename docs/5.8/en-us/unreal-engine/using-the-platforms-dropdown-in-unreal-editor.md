@@ -4,17 +4,21 @@
 
 > Application Version: 5.8
 
+Using the new Platform dropdown in Unreal Editor to install SDKs and manage devices
+
 **Unreal Editor** now features a dedicated **Platforms** dropdown in the toolbar. This dropdown accesses the **Turnkey** platform support system, providing a means for quickly installing and updating SDKs, as well as an interface for launching and testing on devices.
 
 ![Accessing the Platform Menu in the Unreal Editor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5e812cc1-6a77-49ce-b695-de0c7601b79c/platformmenu.png)
 
 This page provides a reference for the tools available through this menu.
 
-The editor functions here access the same system as the [Turnkey commandline](https://dev.epicgames.com/documentation/unreal-engine/using-the-turnkey-commandline-for-unreal-engine?application_version=5.8).
+> [!TIP]
+>
+> The editor functions here access the same system as the [Turnkey commandline](using-the-turnkey-commandline-for-unreal-engine.md).
 
 ## Prerequisites
 
-To use the Platforms menu for installing SDKs, your organization must make the SDK files for your platforms available in a file source repository, and you must have a valid TurnkeyManifest XML file pointing to that repository. For more information about how to prepare a file source repository, refer to Setting up [Turnkey for Your Organization](https://dev.epicgames.com/documentation/unreal-engine/setting-up-turnkey-for-your-organization-in-unreal-engine?application_version=5.8).
+To use the Platforms menu for installing SDKs, your organization must make the SDK files for your platforms available in a file source repository, and you must have a valid TurnkeyManifest XML file pointing to that repository. For more information about how to prepare a file source repository, refer to Setting up [Turnkey for Your Organization](setting-up-turnkey-for-your-organization-in-unreal-engine.md).
 
 ## Installing and Managing SDKs
 
@@ -28,7 +32,9 @@ If the platform you want does not appear in this list, navigate to **Platforms W
 
 Selecting **Install Sdk** will start up Turnkey and initialize the download and installation process for the selected SDK. **Prefer Full** will favor a full SDK installation. **Prefer Minimal** will prefer the smallest possible SDK installation, such as a Flash SDK for testing purposes.
 
-Depending on which SDK you are installing, additional prompts may appear for setting up specific SDK components, like Android Studio.
+> [!NOTE]
+>
+> Depending on which SDK you are installing, additional prompts may appear for setting up specific SDK components, like Android Studio.
 
 You can check the SDK status by looking at a platform's **SDK Management** section, which will display your current SDK and the range of compatible SDKs for your platform. You can check the SDK status for an individual device in the submenu for its platform. Locate the **All Devices** section and highlight the entry for a device to display this information.
 

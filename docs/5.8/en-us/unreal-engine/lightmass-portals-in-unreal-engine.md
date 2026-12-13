@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Help increase the quality of baked interior lighting.
+
 ![Banner image](https://dev.epicgames.com/community/api/documentation/image/0ab4f6e1-4e2b-44ec-a425-44f3381d63c3)
 
 When gathering lighting, Lightmass can backtrack to Point, Spot and Directional light sources using photons from the Photon Mapping technique.
@@ -16,9 +18,9 @@ In the following document, we will take a look at setting up and using Lightmass
 
 From a high-level, Lightmass Portals work in the following manner:
 
-- Lightmass Portals are most useful when a scene is lit using a [Skylight](https://dev.epicgames.com/documentation/unreal-engine/sky-lights-in-unreal-engine?application_version=5.8), HDR image or a Static Mesh that is set to [Use Emissive for Static Lighting](designing-visuals-rendering-and-graphics\materials\tutorials\emissive-glow#usingemissivematerialstolighttheworld) checked. ![Setting up Lights options for Skylights](https://dev.epicgames.com/community/api/documentation/image/793e6713-d2ac-48e3-986a-b22040a8ca94) *Click for full image.*
+- Lightmass Portals are most useful when a scene is lit using a [Skylight](sky-lights-in-unreal-engine.md), HDR image or a Static Mesh that is set to [Use Emissive for Static Lighting](designing-visuals-rendering-and-graphics\materials\tutorials\emissive-glow#usingemissivematerialstolighttheworld) checked. ![Setting up Lights options for Skylights](https://dev.epicgames.com/community/api/documentation/image/793e6713-d2ac-48e3-986a-b22040a8ca94) *Click for full image.*
 - Lightmass Portals are placed and in the level and scaled to fit any open areas that are important to the final lighting. ![Example of the scene with Lightmass Portals](https://dev.epicgames.com/community/api/documentation/image/43a6ca42-5b91-435b-ac52-4a8e56382c3d)
-- When Lightmass is building the light, the Lightmass Portals tell Lightmass that more light rays should come from this area yielding higher quality light and shadows.
+- When Lightmass is building the light, the Lightmass Portals tell Lightmass that more light rays should come from this area yielding higher quality light and shadows. ![Scene without Portals](https://dev.epicgames.com/community/api/documentation/image/d031c674-a49a-4239-b248-0ba585475275) _Scene without Portals_ ![Scene with Portals](https://dev.epicgames.com/community/api/documentation/image/d86b7440-981e-47f5-a3f2-a89e7e09b511) _Scene with Portals_
 
 ## Steps
 
@@ -33,43 +35,13 @@ To use Lightmass Portals in your projects, you will need to do the following.
 
 Once your Lightmass build has completed, you will have something similar to the following image.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27104015,
-  "caption_left": "Scene without Portals",
-  "image_right_id": 27104016,
-  "caption_right": "Scene with Portals",
-  "image_left": {
-    "id": 27104015,
-    "file_name": "09-lightmass-portals-off.png",
-    "file_size": 2211560,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T22:55:04.096+00:00",
-    "height": 1400,
-    "width": 2560,
-    "storage_key": "1fc48e61-3f44-42d7-9977-3e2839366c5c",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27104016,
-    "file_name": "10-lightmass-portals-on.png",
-    "file_size": 3350280,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T22:55:04.171+00:00",
-    "height": 1400,
-    "width": 2560,
-    "storage_key": "0ce8b592-152b-406d-b43a-f34c1cd0b211",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "1fc48e61-3f44-42d7-9977-3e2839366c5c",
-  "image_right_storage_key": "0ce8b592-152b-406d-b43a-f34c1cd0b211",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Scene without Portals](https://dev.epicgames.com/community/api/documentation/image/1fc48e61-3f44-42d7-9977-3e2839366c5c)
+
+_Scene without Portals_
+
+![Scene with Portals](https://dev.epicgames.com/community/api/documentation/image/0ce8b592-152b-406d-b43a-f34c1cd0b211)
+
+_Scene with Portals_
 
 If you take a close look at the **Without Portals** image, you will notice that there is a lot of noise in the image, especially in the darker areas when compared to the **With Portals** image.
 

@@ -4,9 +4,13 @@
 
 > Application Version: 5.8
 
+Learn how to add an OpenXR Stereo Layer to your project.
+
 This page describes how to get started with Stereo Layers in your OpenXR project.
 
-The steps and images on this page use the [VR Template](https://dev.epicgames.com/documentation/unreal-engine/vr-template-in-unreal-engine?application_version=5.8) Project as a starting point. The steps should apply to any project set up for OpenXR.
+> [!TIP]
+>
+> The steps and images on this page use the [VR Template](vr-template-in-unreal-engine.md) Project as a starting point. The steps should apply to any project set up for OpenXR.
 
 To add an OpenXR Stereo Layer to your project's Pawn:
 
@@ -36,4 +40,6 @@ To add an OpenXR Stereo Layer to your project's Pawn:
 
    ![image alt text](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8fad1e46-6550-4407-9e89-a60abd7f066f/image_12.gif)
 
-To change where the Stereo Layer appears, change the Stereo Layer Type parameter. See the [OpenXR Stereo Layers Overview](https://dev.epicgames.com/documentation/unreal-engine/openxr-stero-layers-overview-in-unreal-engine?application_version=5.8) for details on the available options.
+> [!TIP]
+>
+> To change where the Stereo Layer appears, change the Stereo Layer Type parameter. See the [OpenXR Stereo Layers Overview](openxr-stero-layers-overview-in-unreal-engine.md) for details on the available options.

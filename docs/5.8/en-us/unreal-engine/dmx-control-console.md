@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use the Control Console to control your fixtures using your library and patch selection.
+
 The **Control Console** simplifies **DMX** debugging and gives you quick control of a set of fixtures, which can be virtual or physical. It auto-generates and populates faders based on your library and patch selection. You can then use these faders to generate and send DMX data.
 
 ![The DMX Control Console](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/82a5f515-ffde-414e-a646-67ad0b1dabb8/control-console.png)
@@ -57,7 +59,7 @@ The Filter dropdown has the following options:
 
 ### Add Fixture Patches
 
-In **Auto** layout mode, patches are added to the console by selecting them (see [Layout Options](https://dev.epicgames.com/documentation/unreal-engine/dmx-control-console?application_version=5.8#librarylayoutoptions)).
+In **Auto** layout mode, patches are added to the console by selecting them (see [Layout Options](dmx-control-console.md#librarylayoutoptions)).
 
 In **Custom** layout mode, you can add fixture patches to the console by selecting them one by one or already in group form:
 
@@ -88,7 +90,7 @@ While DMX data is being sent, you can change Fader values and see the changes re
 
 Sent DMX data can be received back in Unreal Engine, either by adding a corresponding Input Port, or by internal loopback when **Send or Receive DMX** is disabled in the Level Editor Toolbar menu. When set up like this, you can change Fader values and see the changes reflected in real time in Unreal Engine.
 
-For Fixture Patch-based faders, DMX is sent to the Output Ports used in the DMX Library. For raw faders, DMX is sent to the first Output Port. For more on defining Input and Output Ports, see [DMX Quickstart](https://dev.epicgames.com/documentation/unreal-engine/dmx-quick-start-in-unreal-engine?application_version=5.8#inputports).
+For Fixture Patch-based faders, DMX is sent to the Output Ports used in the DMX Library. For raw faders, DMX is sent to the first Output Port. For more on defining Input and Output Ports, see [DMX Quickstart](dmx-quick-start-in-unreal-engine.md#inputports).
 
 ### Add Raw Faders
 

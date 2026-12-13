@@ -1,6 +1,6 @@
 # Set Physics Body Kinematic Target
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetPhysicsBodyKinematicTarget
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setphysicsbodykinematictarget
 
 > Application Version: 5.8
 

@@ -1,8 +1,10 @@
 # Frac
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/Frac
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/frac
 
 > Application Version: 5.8
+
+Frac (v1) Frac ( 1.4 => 0.4 | 1.9 => 0.9 | -5.3 => 0.3 )
 
 ### Description
 

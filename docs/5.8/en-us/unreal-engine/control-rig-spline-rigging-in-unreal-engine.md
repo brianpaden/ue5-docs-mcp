@@ -4,14 +4,16 @@
 
 > Application Version: 5.8
 
+Utilize Splines in your Control Rig to achieve easier procedural animation on long joint chains.
+
 Splines can be built and used in Control Rig in order to create dynamic and procedural motion regardless of skeletal hierarchy. With splines, you can create more complex poses with fewer necessary controls on limbs such as tentacles, spines, and snakes.
 
 This document provides an overview of how to create and use splines in your rig.
 
 #### Prerequisites
 
-* You have created a Control Rig Asset for a Skeletal Mesh that has a suitable joint structure for splines, such as a tail. See the **[Control Rig Quick Start](https://dev.epicgames.com/documentation/unreal-engine/how-to-create-control-rigs-in-unreal-engine?application_version=5.8)** page for information on how to do this.
-* You are familiar with how to create and position **[Controls](https://dev.epicgames.com/documentation/unreal-engine/controls-bones-and-nulls-in-control-rig-in-unreal-engine?application_version=5.8#controls)**.
+* You have created a Control Rig Asset for a Skeletal Mesh that has a suitable joint structure for splines, such as a tail. See the **[Control Rig Quick Start](how-to-create-control-rigs-in-unreal-engine.md)** page for information on how to do this.
+* You are familiar with how to create and position **[Controls](controls-bones-and-nulls-in-control-rig-in-unreal-engine.md#controls)**.
 
 ## Create Spline
 
@@ -32,9 +34,9 @@ Next, reference your root rig element into the rig graph, and click the **Add (+
 Continue to add additional spline points for all the rig elements you want to use to form the spline. You must ensure that the order in which you connect them to the **Spline From Points** node corresponds to the direction of the spline.
 
 ![control rig spline points](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a79d23c8-749d-4c17-ae7c-6f3318945d0a/create4.png)
-
-
-Splines in Control Rig require a minimum of four points in order to create the spline successfully.
+> [!NOTE]
+>
+> Splines in Control Rig require a minimum of four points in order to create the spline successfully.
 
 You can now preview your spline by using the **Draw Spline** node, which provides a visual display for the spline. Create this node by right-clicking in the graph and selecting **Draw Spline**, then connect the **Spline** pin from **Spline From Points**, and the **Execute** event from **Forwards Solve**. Manipulating your controls in the viewport will preview the spline behavior.
 

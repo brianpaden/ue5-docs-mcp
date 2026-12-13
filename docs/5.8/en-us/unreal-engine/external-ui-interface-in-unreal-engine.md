@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Display your platform's online services external user interface.
+
 The **Online Services External UI Interface** provides access to your platform's online services external user interface. A platform-specific External UI can be useful for:
 
 - User login
@@ -35,24 +37,12 @@ These operations might bring up a game-independent form, overlay, screen, or wor
 
 See the `ExternalUI.h` header file directly for more information as needed. The External UI Interface header file `ExternalUI.h` is located in the directory:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "Engine\\Plugins\\Online\\OnlineServices\\Source\\OnlineServicesInterface\\Public\\Online",
-  "lines_of_code": 1,
-  "id": 150052,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTAwNTIsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNjozNyswMDowMCJ9--46b8836deb345e322d76c9c3344b5f9f36bb5491f4249c11b6b8e18f5d103aa1",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+Engine\Plugins\Online\OnlineServices\Source\OnlineServicesInterface\Public\Online
 ```
 
-For instructions on how to obtain the UE source code, see our documentation on [Downloading Unreal Engine Source Code](https://dev.epicgames.com/documentation/unreal-engine/downloading-source-code-in-unreal-engine?application_version=5.8).
+For instructions on how to obtain the UE source code, see our documentation on [Downloading Unreal Engine Source Code](downloading-source-code-in-unreal-engine.md).
 
 ### Function Parameters and Return Types
 
-See the [Functions](https://dev.epicgames.com/documentation/unreal-engine/overview-of-online-services-in-unreal-engine?application_version=5.5#functions) section of the Online Services Overview page for an explanation of function parameters and return types, including how to pass parameters and processing the results when functions return.
+See the [Functions](overview-of-online-services-in-unreal-engine.md#functions) section of the Online Services Overview page for an explanation of function parameters and return types, including how to pass parameters and processing the results when functions return.

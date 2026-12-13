@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Edit cinematics in a non-linear editor using Sequences, Shots, and Takes.
+
 When creating cinematic content in **Unreal Engine**, you can craft more complex **Sequences** using multiple **Sub-Sequences**. By adding Sequences as Sub-Sequences to larger level Sequences you can organize larger cinematic content into more performant sections that team members can work on independently. Within a Sequence or Sub-Sequence you can create **Shots**, or individual camera cuts within your cinematic, similar to other non-linear editors.
 
 Content and game objects can be added to shots, such as Cameras, Characters, and other Actors. They can be trimmed and moved anywhere within its Sequence, enabling a full non-linear editing experience. You can also differentiate shots from one another using the Take System, in order to experiment with different Shots and content without modifying the original shot.
@@ -12,7 +14,7 @@ You can use the following document to learn more about using Sequences, Shots, a
 
 #### Prerequisites
 
-- You have an understanding of [Sequencer](https://dev.epicgames.com/documentation/unreal-engine/how-to-make-movies-in-unreal-engine?application_version=5.8) and its [Interface](animating-characters-and-objects\Sequencer\Overview\ReferenceEditor).
+- You have an understanding of [Sequencer](how-to-make-movies-in-unreal-engine.md) and its [Interface](animating-characters-and-objects\Sequencer\Overview\ReferenceEditor).
 
 ## Level Sequences
 
@@ -38,7 +40,7 @@ Here you can reference a list of the Level Sequence with Shots Settings properti
 | **Suffix** | Set a suffix name to apply to the Level Sequence name to distinguish the main, or root sequence asset from the Sub-Sequence Shot assets. |
 | **Base Path** | Set the base file directory in which to save the Level Sequence asset and its contained Shot assets. The Level Sequence will be stored in a folder relative to this. The Seqencce's Shots will then be stored in nested shot-named folders relative to the Level Sequence's folder. |
 | **Number of Shots** | Set the number of Sub-Sequence assets to create, and add to the Level Sequence as Shots. Each Shot will be automatically added to the Level Sequence, named, lengthened, and incremented based on the Shots settings you have set. |
-| **Sequence to Duplicate** | If you already have a Level Sequence with cinematic content, you wish to duplicate, you can assign it here using the asset drop-down menu. When assigning an existing Level Sequence its contents will be copied and duplicated over the number of shots you have specified. If no sequence is specified, then all shots will be created, and preconfigured with a [Camera](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8) and a [Camera Cut Track](https://dev.epicgames.com/documentation/unreal-engine/cinematic-camera-cut-track-in-unreal-engine?application_version=5.8). This is useful if you want to automatically populate your Shots with Actors and Cameras. |
+| **Sequence to Duplicate** | If you already have a Level Sequence with cinematic content, you wish to duplicate, you can assign it here using the asset drop-down menu. When assigning an existing Level Sequence its contents will be copied and duplicated over the number of shots you have specified. If no sequence is specified, then all shots will be created, and preconfigured with a [Camera](cinematic-cameras-in-unreal-engine.md) and a [Camera Cut Track](cinematic-camera-cut-track-in-unreal-engine.md). This is useful if you want to automatically populate your Shots with Actors and Cameras. |
 | **Sub-Sequence Names** | Here you can add and name [Sub Sequences](https://dev.epicgames.com/documentation/unreal-engine/cinematic-subscequences-track-in-unreal-engine?application_version=5.8) that will be created within each shot. To add a Sub Sequence to each of your Level Seqence's Shots, select (**+**) **Add** and set a **Name** using the array instance. |
 | **Instance Sub Sequences** | When enabled, Sub Sequence assets will only be generated for the first Shot. Any other Shots will reference that Sub-Sequence, instead of creating a unique Sub Sequence per shot. |
 | **Default Start Time** | Set the Default start time for the new Level Sequence, in seconds. |
@@ -51,30 +53,14 @@ Here you can reference a list of the Level Sequence with Shots Settings properti
 | **First Take Number** | Set the total number of digits added to the end of a new Take asset's name. |
 | **Take Separator** | Set the character that will be used to separate a new Take asset's name and number. |
 | **Sub Sequence Separator** | Set a character that will be used to separate a new Sub-Sequence asset's name and number. |
-| **FBX Settings** | Here you can set FBX property readers used to map properties and their keyframes to relevant tracks when [Importing FBXs in Sequencer](https://dev.epicgames.com/documentation/unreal-engine/import-and-export-cinematic-fbx-animations-in-unreal-engine?application_version=5.8). You can add a new FBX setting to your Level Sequence using (**+**) **Add**. By default this array includes property mappings for common FBX camera properties such as **FieldOfView**, **FocalLength**, and **FocusDistance**. After adding a new FBX Settings array, you can set the following properties within each array: **Fbx Property Name**: Set the name of the FBX property you wish to generate a track for in the Level Sequence. **Component Name**: Set the ActorComponent tag of the FBX actor contained within your Level Sequence, you want to reference with the property track. **Property Name**: Set the Actor's or Component's property you wish to create an associated Sequence Track in your Level Sequence **Property Type**: Set the property track's data type. You can select either **Float Track** or **Double Track**. |
+| **FBX Settings** | Here you can set FBX property readers used to map properties and their keyframes to relevant tracks when [Importing FBXs in Sequencer](import-and-export-cinematic-fbx-animations-in-unreal-engine.md). You can add a new FBX setting to your Level Sequence using (**+**) **Add**. By default this array includes property mappings for common FBX camera properties such as **FieldOfView**, **FocalLength**, and **FocusDistance**. After adding a new FBX Settings array, you can set the following properties within each array: **Fbx Property Name**: Set the name of the FBX property you wish to generate a track for in the Level Sequence. **Component Name**: Set the ActorComponent tag of the FBX actor contained within your Level Sequence, you want to reference with the property track. **Property Name**: Set the Actor's or Component's property you wish to create an associated Sequence Track in your Level Sequence **Property Type**: Set the property track's data type. You can select either **Float Track** or **Double Track**. |
 
 After setting the new Level Sequence with Shot's settings, the asset will be saved in the assigned location using a folder structure containing the Sub-Sequence Shot assets.
 
 ![new level sequence file structure location](https://dev.epicgames.com/community/api/documentation/image/057efed5-7391-4db0-8895-5e2b92c7f200)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can save alternate versions of Shots, called Takes, within these folders to organize your Sequence.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You can save alternate versions of Shots, called Takes, within these folders to organize your Sequence.
 
 ### User Interface
 
@@ -82,8 +68,8 @@ When viewing a Level Sequence with Shots, there are two main areas for navigatio
 
 ![sequencer user interface](https://dev.epicgames.com/community/api/documentation/image/457a6bf3-de18-40b1-9428-db3a7dc7d120)
 
-1. [Breadcrumbs](https://dev.epicgames.com/documentation/unreal-engine/sequences-shots-and-takes-in-unreal-engine?application_version=5.5#breadcrumbs)
-2. [Shot Sections](https://dev.epicgames.com/documentation/unreal-engine/sequences-shots-and-takes-in-unreal-engine?application_version=5.5#shot-sections)
+1. [Breadcrumbs](sequences-shots-and-takes-in-unreal-engine.md#breadcrumbs)
+2. [Shot Sections](sequences-shots-and-takes-in-unreal-engine.md#shot-sections)
 
 #### Breadcrumbs
 
@@ -103,7 +89,7 @@ You can use the **Forward** and **Backward** to step through your sequence view 
 
 #### Shot Sections
 
-Your **Shots** are displayed in Sequencer's timeline as **Sections**. Each Shot Section operates similar to most [Sections](https://dev.epicgames.com/documentation/unreal-engine/creating-animation-keyframes-in-unreal-engine?application_version=5.8#sections), and can be moved, trimmed or edited. Double-clicking a shot will open it.
+Your **Shots** are displayed in Sequencer's timeline as **Sections**. Each Shot Section operates similar to most [Sections](creating-animation-keyframes-in-unreal-engine.md#sections), and can be moved, trimmed or edited. Double-clicking a shot will open it.
 
 [Video: V_4mNRrX](https://dev.epicgames.com/community/api/cms/videos/V_4mNRrX/embed.html)
 
@@ -135,7 +121,7 @@ You can add Shots to an existing Level Sequence, by navigating in the Sequence E
 
 ![sequencer insert shot using add in the shots track](https://dev.epicgames.com/community/api/documentation/image/a449e729-d50e-4e62-861e-9f3d5e98f249)
 
-When selecting **Insert Shot**, an asset creation dialog window will appear, asking you to save the shot sequence asset to a location in your project. By default, the directory will be relative to the main Level Sequence, and placed in a shot subdirectory if one is defined in your [Editor Project Settings](https://dev.epicgames.com/documentation/unreal-engine/cinematic-editor-and-project-settings-in-unreal-engine?application_version=5.8).
+When selecting **Insert Shot**, an asset creation dialog window will appear, asking you to save the shot sequence asset to a location in your project. By default, the directory will be relative to the main Level Sequence, and placed in a shot subdirectory if one is defined in your [Editor Project Settings](cinematic-editor-and-project-settings-in-unreal-engine.md).
 
 ![save asset as settings menu data correlation to level sequences project settings](https://dev.epicgames.com/community/api/documentation/image/eeddc4d0-194a-4670-901c-179fb32e8114)
 
@@ -143,7 +129,7 @@ Alternatively you can add an existing Level Sequence asset as a Shot using (**+*
 
 ![add existing level sequence asset as a shot by selecting add shot in the shot track and selecting asset in drop down](https://dev.epicgames.com/community/api/documentation/image/89fe4adc-87f4-48eb-9b1c-33745676611b)
 
-Shots can also be added by dragging a Level Sequencer asset from the [Content Browser](https://dev.epicgames.com/documentation/unreal-engine/content-browser-in-unreal-engine?application_version=5.5) to the Shots track in the main Level Sequence's timeline.
+Shots can also be added by dragging a Level Sequencer asset from the [Content Browser](content-browser-in-unreal-engine.md) to the Shots track in the main Level Sequence's timeline.
 
 [Video: V_lbQ8lC](https://dev.epicgames.com/community/api/cms/videos/V_lbQ8lC/embed.html)
 
@@ -162,7 +148,7 @@ Here you can reference a list of a Shot's Properties and a description of their 
 | **End Frame Offset** | When the **Can Loop** property is enabled, this property can be used to offset the loop region end time. |
 | **First Loop Start Frame** | When **Can Loop** is enabled, this property can be used to offset the first loops start time. |
 | **Time Scale** | Controls the playback rate of the shot. A value of `1` is normal speed, larger numbers are faster, and smaller numbers are slower. |
-| **Hierarchical Bias** | Controls the [Hierarchical Bias](https://dev.epicgames.com/documentation/unreal-engine/sequences-shots-and-takes-in-unreal-engine?application_version=5.5#hierarchical-bias) of the shot. Larger numbers will cause this shot to take priority over other sources when referencing the same Actors. |
+| **Hierarchical Bias** | Controls the [Hierarchical Bias](sequences-shots-and-takes-in-unreal-engine.md#hierarchical-bias) of the shot. Larger numbers will cause this shot to take priority over other sources when referencing the same Actors. |
 | **Sub Sequence** | The assigned Sequence asset the selected Shot is playing. |
 
 Right-clicking a shot and navigating to the bottom of the context menu will reveal shot-specific actions.
@@ -173,8 +159,8 @@ Here you can reference a list of Shot Actions and their functionality, that you 
 
 | Name | Description |
 | --- | --- |
-| **Thumbnails** | Opens the [Thumbnails](https://dev.epicgames.com/documentation/unreal-engine/sequences-shots-and-takes-in-unreal-engine?application_version=5.5#thumbnails) menu for controlling the image preview on the shot section. |
-| **Takes** | Opens the [Takes](https://dev.epicgames.com/documentation/unreal-engine/sequences-shots-and-takes-in-unreal-engine?application_version=5.5#takes) list for switching your current take for the shot. |
+| **Thumbnails** | Opens the [Thumbnails](sequences-shots-and-takes-in-unreal-engine.md#thumbnails) menu for controlling the image preview on the shot section. |
+| **Takes** | Opens the [Takes](sequences-shots-and-takes-in-unreal-engine.md#takes) list for switching your current take for the shot. |
 | **New Take** | Creates a new Take based on this current shot. |
 | **Insert Shot** | Creates a new Shot at the playhead's location. |
 | **Duplicate Shot** | Creates a new Sequence asset by duplicating the currently selected Shot's data. |
@@ -215,7 +201,7 @@ If an actor in the level is selected as well as the subsection, the gizmo behave
 
 #### Time Warp
 
-You can add a [Time Warp](https://dev.epicgames.com/documentation/unreal-engine/time-warp-track-in-unreal-engine?application_version=5.8) curve to a shot or subsequence to adjust the playback rate of the instanced sequence. You can choose either a Play Rate Curve, which sets a fixed play rate that can't be keyframed, or a Time Warp Curve, which has a variable play rate that can be animated using keyframes.
+You can add a [Time Warp](time-warp-track-in-unreal-engine.md) curve to a shot or subsequence to adjust the playback rate of the instanced sequence. You can choose either a Play Rate Curve, which sets a fixed play rate that can't be keyframed, or a Time Warp Curve, which has a variable play rate that can be animated using keyframes.
 
 To add Time Warp to a shot or subsequence, follow these steps:
 
@@ -273,473 +259,75 @@ Conversely, you can also trim the **Start** and **End** times within a shot and 
 
 ![contextual shot trim lines to indicate shot context in root level sequence](https://dev.epicgames.com/community/api/documentation/image/7784d172-6cf8-42a0-aa3f-3f8202858c5f)
 
-If **Keep Cursor in Playback Range While Scrubbing** is disabled from the [Playback Menu](https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-toolbar-in-unreal-engine?application_version=5.8), then you can further utilize the Root Level Sequence context by scrubbing outside of the bounds of the trimmed area and see the previous or next shots. This is useful when aligning your current shot with the edits of your adjacent shots.
+If **Keep Cursor in Playback Range While Scrubbing** is disabled from the [Playback Menu](sequencer-cinematic-toolbar-in-unreal-engine.md), then you can further utilize the Root Level Sequence context by scrubbing outside of the bounds of the trimmed area and see the previous or next shots. This is useful when aligning your current shot with the edits of your adjacent shots.
 
 [Video: V_52NzHi](https://dev.epicgames.com/community/api/cms/videos/V_52NzHi/embed.html)
 
-You can disable this context view by enabling **Evaluate Sub Sequences In Isolation** from Sequencer's [Playback Menu](https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-toolbar-in-unreal-engine?application_version=5.8). This option is useful if you want to isolate a specific shot sequence from its Root Level Sequence, as any tracks not in this sequence will no longer evaluate alongside the sequence you are currently viewing.
+You can disable this context view by enabling **Evaluate Sub Sequences In Isolation** from Sequencer's [Playback Menu](sequencer-cinematic-toolbar-in-unreal-engine.md). This option is useful if you want to isolate a specific shot sequence from its Root Level Sequence, as any tracks not in this sequence will no longer evaluate alongside the sequence you are currently viewing.
 
 ![evaluate sub sequences in isolation property](https://dev.epicgames.com/community/api/documentation/image/29fb4a73-4c63-465c-b3f7-c190ca80f3e4)
 
 ### Hierarchical Bias
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 2901,
-  "excerpt_assignment_id": 3361,
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Due to the nature of the Root Level Sequence, Shot, and Subsequence systems, there may be cases where the same Actor is being referenced by both the shot and the Root Level Seqeunce, which can cause conflicts. <strong>Hierarchical Bias</strong> can be used to arbitrate which reference of that Actor should be prioritized to evaluate over other sources. This property is found when right-clicking <strong>Shots </strong>or <a data-document-id=\"3231591\" href=\"https://dev.epicgames.com/documentation/unreal-engine/cinematic-subscequences-track-in-unreal-engine?application_version=5.8\">Sub Sequence</a>, navigating to the <strong>Properties </strong>menu, and locating <strong>Hierarchical Bias</strong>.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26959600,
-      "caption": "",
-      "alt_text": "set hierarchy bias value in shots properties menu",
-      "image": {
-        "id": 26959600,
-        "file_name": "HierarchicalBias.png",
-        "file_size": 80431,
-        "content_type": "image/png",
-        "created_at": "2026-06-19T03:35:35.389+00:00",
-        "height": 386,
-        "width": 1169,
-        "storage_key": "292404bf-8119-455c-917f-c1a0372c2267",
-        "context": "documentation"
-      },
-      "storage_key": "292404bf-8119-455c-917f-c1a0372c2267",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Increasing the bias number on a source will cause that source to \"win\", decreasing the number will cause it to \"lose\", and having equal bias between sources will cause all sources to evaluate together and blend when possible.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "The default value for Hierarchical Bias on the top-level (root) sequence is <strong>0</strong>, while for subsequences it is <strong>100</strong>. This causes shot sources to take precedence over Root Level Seqeunce sources. Bias also compounds for each subseqeunce layer added, so if a shot sequence contained a child Sub Sequence, then it would have a total bias of <strong>200 </strong>(100 + 100), causing the deepest level of influence to \"win'' by default.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "This effect is demonstrated in the image below, where:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "ordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "The root sequence, which has a default bias of 0, and cumulative bias of <strong>0</strong>.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "The first child sequence, which has a default bias of 100, and cumulative bias of <strong>100</strong>.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "The second child sequence, which has a default bias of 100, and cumulative bias of <strong>200</strong>.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "header",
-      "content": "Bias Example",
-      "level": 4,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "The following example demonstrates how to utilize Hierarchical Bias values in your sequences.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "A <strong>Light Actor</strong> is placed in a Level, and is referenced by three different sequences:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "The <strong>Root Level Sequence</strong> references this light, and its color is keyframed to <strong>red</strong>.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26959601,
-      "caption": "",
-      "alt_text": "root level sequence bias 0 red light",
-      "image": {
-        "id": 26959601,
-        "file_name": "Red.png",
-        "file_size": 341755,
-        "content_type": "image/png",
-        "created_at": "2026-06-19T03:35:35.674+00:00",
-        "height": 717,
-        "width": 694,
-        "storage_key": "76b57dcd-c6d1-468b-8dcf-bfbf49340779",
-        "context": "documentation"
-      },
-      "storage_key": "76b57dcd-c6d1-468b-8dcf-bfbf49340779",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "Within the Root Level Sequence is a <strong>Shot</strong>, and its color is keyframed to <strong>green</strong>.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26959602,
-      "caption": "",
-      "alt_text": "shot sequence bias 100 green light",
-      "image": {
-        "id": 26959602,
-        "file_name": "Green.png",
-        "file_size": 305010,
-        "content_type": "image/png",
-        "created_at": "2026-06-19T03:35:35.865+00:00",
-        "height": 739,
-        "width": 690,
-        "storage_key": "56156c5c-6351-43f8-ba14-29e59cb4bc06",
-        "context": "documentation"
-      },
-      "storage_key": "56156c5c-6351-43f8-ba14-29e59cb4bc06",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "Within the Shot, is a <a data-document-id=\"3231591\" href=\"https://dev.epicgames.com/documentation/unreal-engine/cinematic-subscequences-track-in-unreal-engine?application_version=5.8\">Sub Sequence</a>, and its color is keyframed to <strong>blue</strong>.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26959603,
-      "caption": "",
-      "alt_text": "sub sequence bias 100 cumulative bias 200 blue light",
-      "image": {
-        "id": 26959603,
-        "file_name": "Blue.png",
-        "file_size": 402341,
-        "content_type": "image/png",
-        "created_at": "2026-06-19T03:35:36.072+00:00",
-        "height": 738,
-        "width": 690,
-        "storage_key": "52315e9f-171b-486a-9887-05244b5c1c06",
-        "context": "documentation"
-      },
-      "storage_key": "52315e9f-171b-486a-9887-05244b5c1c06",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "By default, the <strong>Sub Sequnce</strong>, and <strong>blue </strong>light take priority, because it has the largest cumulative bias. For reference, each sequence's bias value is listed below:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "Root Level Sequence = <strong>0</strong>",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "First child sequence = <strong>100</strong>",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "Second child sequence = <strong>200</strong> (<strong>100</strong> + <strong>100</strong>)",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26959604,
-      "caption": "",
-      "alt_text": "root level sequence is keyed red but displays blue due to bias",
-      "image": {
-        "id": 26959604,
-        "file_name": "RootSequenceBlue.png",
-        "file_size": 347909,
-        "content_type": "image/png",
-        "created_at": "2026-06-19T03:35:36.221+00:00",
-        "height": 738,
-        "width": 728,
-        "storage_key": "cbf5068d-d5fb-4656-867d-4074961c81c9",
-        "context": "documentation"
-      },
-      "storage_key": "cbf5068d-d5fb-4656-867d-4074961c81c9",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "If you right-click the Sub Sequence section and lower its hierarchical bias to <strong>-50</strong>, then that will cause the <strong>Shot</strong>, and <strong>green </strong>light to take priority. This is because the Sub Sequence's cumulative bias is now smaller than its parent, causing the green light to have the largest bias.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "At this point, each sequence's bias value would be:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "Root Sequence = <strong>0</strong>",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "First child sequence = <strong>100</strong>",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "Second child sequence = <strong>50</strong> (<strong>100</strong> - <strong>50</strong>)",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26959605,
-      "caption": "",
-      "alt_text": "negative bias reduces an assets influence",
-      "image": {
-        "id": 26959605,
-        "file_name": "NegativeBias.png",
-        "file_size": 209095,
-        "content_type": "image/png",
-        "created_at": "2026-06-19T03:35:36.418+00:00",
-        "height": 564,
-        "width": 1172,
-        "storage_key": "104ac6d8-fbe4-4e4c-989b-5ee38f2be166",
-        "context": "documentation"
-      },
-      "storage_key": "104ac6d8-fbe4-4e4c-989b-5ee38f2be166",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Setting all the bias values to <strong>0</strong> will cause all sequences to evaluate together and the results will be blended. In this example, the red, green, and blue light color values are combined, becoming <strong>white</strong>.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "At this point, each sequence's bias value would be:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "Root Sequence = <strong>0</strong>",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "First child sequence = <strong>0</strong>",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "Second child sequence = <strong>0</strong> (<strong>0</strong> + <strong>0</strong>)",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26959606,
-      "caption": "",
-      "alt_text": "setting all bias to zero will blend shots evenly",
-      "image": {
-        "id": 26959606,
-        "file_name": "ZeroBias.png",
-        "file_size": 203140,
-        "content_type": "image/png",
-        "created_at": "2026-06-19T03:35:36.667+00:00",
-        "height": 669,
-        "width": 1032,
-        "storage_key": "ca76a11a-33bf-40b1-b574-3c462d683106",
-        "context": "documentation"
-      },
-      "storage_key": "ca76a11a-33bf-40b1-b574-3c462d683106",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "bqyL",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+Due to the nature of the Root Level Sequence, Shot, and Subsequence systems, there may be cases where the same Actor is being referenced by both the shot and the Root Level Seqeunce, which can cause conflicts. **Hierarchical Bias** can be used to arbitrate which reference of that Actor should be prioritized to evaluate over other sources. This property is found when right-clicking **Shots** or [Sub Sequence](https://dev.epicgames.com/documentation/unreal-engine/cinematic-subscequences-track-in-unreal-engine?application_version=5.8), navigating to the **Properties** menu, and locating **Hierarchical Bias**.
+
+![set hierarchy bias value in shots properties menu](https://dev.epicgames.com/community/api/documentation/image/292404bf-8119-455c-917f-c1a0372c2267)
+
+Increasing the bias number on a source will cause that source to "win", decreasing the number will cause it to "lose", and having equal bias between sources will cause all sources to evaluate together and blend when possible.
+
+The default value for Hierarchical Bias on the top-level (root) sequence is **0**, while for subsequences it is **100**. This causes shot sources to take precedence over Root Level Seqeunce sources. Bias also compounds for each subseqeunce layer added, so if a shot sequence contained a child Sub Sequence, then it would have a total bias of **200** (100 + 100), causing the deepest level of influence to "win'' by default.
+
+This effect is demonstrated in the image below, where:
+
+1. The root sequence, which has a default bias of 0, and cumulative bias of **0**.
+2. The first child sequence, which has a default bias of 100, and cumulative bias of **100**.
+3. The second child sequence, which has a default bias of 100, and cumulative bias of **200**.
+
+#### Bias Example
+
+The following example demonstrates how to utilize Hierarchical Bias values in your sequences.
+
+A **Light Actor** is placed in a Level, and is referenced by three different sequences:
+
+- The **Root Level Sequence** references this light, and its color is keyframed to **red**.
+
+![root level sequence bias 0 red light](https://dev.epicgames.com/community/api/documentation/image/76b57dcd-c6d1-468b-8dcf-bfbf49340779)
+
+- Within the Root Level Sequence is a **Shot**, and its color is keyframed to **green**.
+
+![shot sequence bias 100 green light](https://dev.epicgames.com/community/api/documentation/image/56156c5c-6351-43f8-ba14-29e59cb4bc06)
+
+- Within the Shot, is a [Sub Sequence](https://dev.epicgames.com/documentation/unreal-engine/cinematic-subscequences-track-in-unreal-engine?application_version=5.8), and its color is keyframed to **blue**.
+
+![sub sequence bias 100 cumulative bias 200 blue light](https://dev.epicgames.com/community/api/documentation/image/52315e9f-171b-486a-9887-05244b5c1c06)
+
+By default, the **Sub Sequnce**, and **blue** light take priority, because it has the largest cumulative bias. For reference, each sequence's bias value is listed below:
+
+- Root Level Sequence = **0**
+- First child sequence = **100**
+- Second child sequence = **200** (**100** + **100**)
+
+![root level sequence is keyed red but displays blue due to bias](https://dev.epicgames.com/community/api/documentation/image/cbf5068d-d5fb-4656-867d-4074961c81c9)
+
+If you right-click the Sub Sequence section and lower its hierarchical bias to **-50**, then that will cause the **Shot**, and **green** light to take priority. This is because the Sub Sequence's cumulative bias is now smaller than its parent, causing the green light to have the largest bias.
+
+At this point, each sequence's bias value would be:
+
+- Root Sequence = **0**
+- First child sequence = **100**
+- Second child sequence = **50** (**100** - **50**)
+
+![negative bias reduces an assets influence](https://dev.epicgames.com/community/api/documentation/image/104ac6d8-fbe4-4e4c-989b-5ee38f2be166)
+
+Setting all the bias values to **0** will cause all sequences to evaluate together and the results will be blended. In this example, the red, green, and blue light color values are combined, becoming **white**.
+
+At this point, each sequence's bias value would be:
+
+- Root Sequence = **0**
+- First child sequence = **0**
+- Second child sequence = **0** (**0** + **0**)
+
+![setting all bias to zero will blend shots evenly](https://dev.epicgames.com/community/api/documentation/image/ca76a11a-33bf-40b1-b574-3c462d683106)
 
 ## Takes
 
@@ -749,24 +337,8 @@ To create a Take, right-click a shot and select **New Take**. A new asset window
 
 ![new take](https://dev.epicgames.com/community/api/documentation/image/159ccae7-d06f-41af-ad22-5ab4d3371993)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "By default, new takes will be named after a shot, with a numerical postfix. You can customize this postfix in the <strong><a data-document-id=\"3231690\" href=\"https://dev.epicgames.com/documentation/unreal-engine/cinematic-editor-and-project-settings-in-unreal-engine?application_version=5.8\">Editor Project Settings Page</a></strong>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> By default, new takes will be named after a shot, with a numerical postfix. You can customize this postfix in the **[Editor Project Settings Page](cinematic-editor-and-project-settings-in-unreal-engine.md)**.
 
 When a new take is created, the shot will switch to using it instead of the original shot. You can change between the original (**Take 1**), and other Takes by right-clicking and navigating to the **Takes** menu. The active take is denoted by a **star icon** next to the entry.
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn how to use the PCG framework with the PCG Biome Core and Sample Plugins.
+
 The PCG Biome Core and Sample Plugins provide examples of how to use the  [PCG Framework](building-virtual-worlds/procedural-generation/procedural-content-generation-overview) with features like Attribute Set Tables, Feedback loops, Recursive Sub-graphs, and [Runtime Hierarchical Generation](building-virtual-worlds/procedural-generation/pcg-development-guides/using-pcg-generation-modes). This section contains the definition of the PCG Biome Core and Sample plugins and the tool features list.
 
 For more information on the Procedural Content Generation (PCG) Framework, see [Procedural Content Generation Framework](building-virtual-worlds/procedural-generation/procedural-content-generation-overview).
@@ -20,24 +22,8 @@ It serves as an example to learn about the PCG Framework and leverages features 
 
 It can be used by productions to get started in their world creation tool set and copied, modified or extended for specific needs and requirements without any or with minimal programming support.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The plugin itself is labeled as experimental and will evolve through future updates while relying on the PCG Framework and standard UE functionality that is Beta or Ready for Production. If used in production, it is recommended to copy the plugin to prevent future releases from breaking existing content.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The plugin itself is labeled as experimental and will evolve through future updates while relying on the PCG Framework and standard UE functionality that is Beta or Ready for Production. If used in production, it is recommended to copy the plugin to prevent future releases from breaking existing content.
 
 The PCG Biome Core plugin is standalone, containing only what is required for the tool to work such as base data assets, structures, blueprint classes, and PCG graphs. For more information on enabling plugins, see [Working with Plugins](understanding-the-basics/customizing-unreal-engine/working-with-plugins).
 
@@ -84,21 +70,5 @@ The PCG Biome Core contains the following features:
 - Transforms offsets and scale per asset entry.
 - GPU Hierarchical Generation details spawning on landscape and meshes.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The major changes introduced in Biome Core for Unreal Engine 5.6 release are backward-compatible with previously existing Biome assets and actors, but they require a global refresh that can be triggered by toggling enable state on Biome actors in a given world. The Biome Setup actor class has been deprecated and must be replaced with Biome Texture volumes as shown in the Biome Sample Level.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> The major changes introduced in Biome Core for Unreal Engine 5.6 release are backward-compatible with previously existing Biome assets and actors, but they require a global refresh that can be triggered by toggling enable state on Biome actors in a given world. The Biome Setup actor class has been deprecated and must be replaced with Biome Texture volumes as shown in the Biome Sample Level.

@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-**Forward And Backward Reaching Inverse Kinematics** (**FABRIK**) is an **IK solver** that operates on a chain of [bones](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8) of arbitrary length as long as there are at least of 2 bones links in the chain.
+Animation node for Forward And Backward Reaching Inverse Kinematics.
+
+**Forward And Backward Reaching Inverse Kinematics** (**FABRIK**) is an **IK solver** that operates on a chain of [bones](skeletons-in-unreal-engine.md) of arbitrary length as long as there are at least of 2 bones links in the chain.
 
 ![fabrik animation blueprint node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a17c53f3-d44e-4f9a-9690-a6b400c643a1/fabrik.png)
 
@@ -12,7 +14,7 @@
 
 You can add the **FABRIK** blueprint node to the **AnimGraph** of your Animation Blueprint. Once added, you can integrate the FABRIK node into your AnimBP using your objects **Component Pose**.
 
-You can use the FABRIK node's **Effector Transform** input pin to connect a [transform variable](https://dev.epicgames.com/documentation/unreal-engine/blueprint-variables-in-unreal-engine?application_version=5.8) to implement a **relative** or **absolute** bone transform to the chain. You can use a relative transform to reference a different bone from the same skeleton for the transform, or transform the chain without a reference using an absolute transform.
+You can use the FABRIK node's **Effector Transform** input pin to connect a [transform variable](blueprint-variables-in-unreal-engine.md) to implement a **relative** or **absolute** bone transform to the chain. You can use a relative transform to reference a different bone from the same skeleton for the transform, or transform the chain without a reference using an absolute transform.
 
 ![effector transform variable input pin](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/212facfc-bd15-4af3-bf15-acbbbfbf193c/transformvar.png)
 
@@ -28,7 +30,9 @@ Inside the **Details** panel for the **FABRIK** node you will find additional se
 
 In the **End Effector** section, you determine the target location and rotation.
 
-The **End Effector** properties, found in the FABRIK node's details panel are very similar to the [TwoBone\_IK](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8) node properties.
+> [!NOTE]
+>
+> The **End Effector** properties, found in the FABRIK node's details panel are very similar to the [TwoBone\_IK](skeletons-in-unreal-engine.md) node properties.
 
 | Property | Description |
 | --- | --- |

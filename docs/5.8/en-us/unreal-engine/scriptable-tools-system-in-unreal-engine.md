@@ -4,15 +4,21 @@
 
 > Application Version: 5.8
 
+Overview of the Scriptable Tools system and editor mode to create custom interactive tools.
+
 The **Scriptable Tools** system provides functions and an editor mode to create custom interactive tools. The goal of the system is to make it possible for non-C++ programmers to build interactive tools in Unreal Engine.
 
-The main point of reference for an interactive tool is the [Modeling editor mode](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8). However, the Scriptable Tools system has no direct connection to Modeling Mode or Geometry Scripting.
+The main point of reference for an interactive tool is the [Modeling editor mode](modeling-mode-in-unreal-engine.md). However, the Scriptable Tools system has no direct connection to Modeling Mode or Geometry Scripting.
 
-The Scriptable Tools system plugin exposes the **Interactive Tools Framework** to [Blueprint](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8) (BP), providing creators and technical artists the means to design tools that behave similarly to Modeling Mode.
+The Scriptable Tools system plugin exposes the **Interactive Tools Framework** to [Blueprint](blueprints-visual-scripting-in-unreal-engine.md) (BP), providing creators and technical artists the means to design tools that behave similarly to Modeling Mode.
 
-We recommend understanding the fundamentals of Blueprints to get started with Scriptable Tools. To learn more, see [Introduction to Blueprints](https://dev.epicgames.com/documentation/unreal-engine/introduction-to-blueprints-visual-scripting-in-unreal-engine?application_version=5.8).
+> [!NOTE]
+>
+> We recommend understanding the fundamentals of Blueprints to get started with Scriptable Tools. To learn more, see [Introduction to Blueprints](introduction-to-blueprints-visual-scripting-in-unreal-engine.md).
 
 By creating Blueprint (BP) subclasses of base classes, you can add custom-defined tools to the **Scriptable Tools** editor mode. With the editor mode, artists can access these custom tools for their projects.
+
+[Video: V\_tqa4zz](https://dev.epicgames.com/community/api/cms/videos/V_tqa4zz/embed.html)
 
 ## What is a Scriptable Tool For
 
@@ -25,12 +31,14 @@ You can use a scriptable tool to:
 * Create one or more 3D gizmos, control their positions, and respond to transform changes.
 * Provide feedback messages to the user.
 * Add input device behaviors, like mouse click, mouse hover, and keyboard watchers, and run Blueprint graphs on their key events.
-* Integrate with [Blueprint Slate Widgets](https://dev.epicgames.com/documentation/unreal-engine/creating-user-interfaces-with-umg-and-slate-in-unreal-engine?application_version=5.8) (UMG) to provide custom user interface (UI) as in viewport widgets.
+* Integrate with [Blueprint Slate Widgets](creating-user-interfaces-with-umg-and-slate-in-unreal-engine.md) (UMG) to provide custom user interface (UI) as in viewport widgets.
 * Define custom conditions for the tool to start based on current scene selections.
 
-You can pair Scriptable Tools with other features of the engine, such as [Procedural Content Generation](https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-framework-in-unreal-engine?application_version=5.8) (PCG) and [Motion Design](https://dev.epicgames.com/documentation/unreal-engine/motion-design-in-unreal-engine?application_version=5.8).
-
-For an overview of the system and how developers used it with other features to build a dungeon, see the [Geometry Scripting and Scriptable Tools | Unreal Fest 2024](https://youtu.be/gNKVGbwfX4c?feature=shared) video.
+> [!TIP]
+>
+> You can pair Scriptable Tools with other features of the engine, such as [Procedural Content Generation](procedural-content-generation-framework-in-unreal-engine.md) (PCG) and [Motion Design](motion-design-in-unreal-engine.md).
+>
+> For an overview of the system and how developers used it with other features to build a dungeon, see the [Geometry Scripting and Scriptable Tools | Unreal Fest 2024](https://youtu.be/gNKVGbwfX4c?feature=shared) video.
 
 ## Access Scriptable Tools Editor Mode and Nodes
 
@@ -54,7 +62,7 @@ You access all scriptable tools from the **Scriptable Tools** editor mode. To op
 
 ![Scriptable Tools Editor Mode](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ca40fcb2-73f7-4e7e-a8c6-2bbf46c6439d/scriptable-tool-mode-ui.png)
 
-Each tool appears in an automatically-managed tool palette in the editor mode, and the property sets for an active tool appear in the settings panel. To learn more about editor modes, see [Level Editor Modes](https://dev.epicgames.com/documentation/unreal-engine/level-editor-modes-in-unreal-engine?application_version=5.8).
+Each tool appears in an automatically-managed tool palette in the editor mode, and the property sets for an active tool appear in the settings panel. To learn more about editor modes, see [Level Editor Modes](level-editor-modes-in-unreal-engine.md).
 
 The tool palette includes a filter option that displays tools based on a group tag. The feature provides the means to group tools together and select which groups of tools to load in the editor mode. The grouping helps organize a project with many tools, which can reduce the cognitive load of seeing all the tools.
 
@@ -62,7 +70,7 @@ The tool palette includes a filter option that displays tools based on a group t
 
 ### Blueprint Nodes
 
-To create tools that appear in the editor mode, use the Scriptable Tool functions exposed in Blueprints. You can use either a Blueprint Class or Editor Utility Blueprint to access the scriptable tool base class. To learn more about the base class and subclass, see the [Scriptable Tool Classes](https://dev.epicgames.com/documentation/unreal-engine/scriptable-tools-system-in-unreal-engine?application_version=5.8#scriptabletoolclasses) section on this page.
+To create tools that appear in the editor mode, use the Scriptable Tool functions exposed in Blueprints. You can use either a Blueprint Class or Editor Utility Blueprint to access the scriptable tool base class. To learn more about the base class and subclass, see the [Scriptable Tool Classes](scriptable-tools-system-in-unreal-engine.md#scriptabletoolclasses) section on this page.
 
 In the Blueprint Editor, all the Scriptable Tool nodes live under the Scriptable Tool sub-menu.
 
@@ -93,11 +101,11 @@ Additionally, Scriptable Tools provide a more central location to discover and a
 The `UScriptableModularBehaviorTool` and `UEditorScriptableModularBehaviorTool` are the subclasses for supporting mouse and keyboard interactions within the tool. These two are the common classes to use, unless mouse and keyboard behavior are not needed.
 
 ![Scriptable Tool Classes](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/78fe31cf-dea7-47ce-9b0f-a06de0fa5016/scriptable-tools-classes.png)
+> [!NOTE]
+>
+> `UScriptableClickDragTool` is deprecated. However, tools you previously created from the class will function in the latest editor version.
 
-
-`UScriptableClickDragTool` is deprecated. However, tools you previously created from the class will function in the latest editor version.
-
-When you create a Blueprint Class or Utility Widget Blueprint you must select one of the classes above to access the Scriptable Tools nodes. To learn more about these classes, see the [Modular Base Tool](https://dev.epicgames.com/documentation/unreal-engine/scriptable-tools-system-in-unreal-engine?application_version=5.8#modularbasetool) section on this page.
+When you create a Blueprint Class or Utility Widget Blueprint you must select one of the classes above to access the Scriptable Tools nodes. To learn more about these classes, see the [Modular Base Tool](scriptable-tools-system-in-unreal-engine.md#modularbasetool) section on this page.
 
 ### Scriptable Tool Settings
 
@@ -127,12 +135,12 @@ The Scriptable Tool class provides a set of standard events for your tool to do 
 * **Event On Script Draw HUD:** Runs every frame and where the tool can draw a 2D HUD from a **HUD API** object. For more information, see the section below.
 
 ![Scriptable Tool Events](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c2ace88f-89c5-483e-86e7-01b4500f5da7/scriptable-tool-events.png)
-
-
-**Event On Script Render** is a legacy drawing method. The event runs every frame and allows the tool to draw simple 3D geometry like lines and points. You can use the legacy feature but should note the following:
-
-* The event is real-time, so the lines are redrawn each and every time Render is called.
-* There aren't any persistent references held to the geometry, so you must manage the manipulations of the primitives in the Blueprint.
+> [!NOTE]
+>
+> **Event On Script Render** is a legacy drawing method. The event runs every frame and allows the tool to draw simple 3D geometry like lines and points. You can use the legacy feature but should note the following:
+>
+> * The event is real-time, so the lines are redrawn each and every time Render is called.
+> * There aren't any persistent references held to the geometry, so you must manage the manipulations of the primitives in the Blueprint.
 
 ### Custom Conditions
 
@@ -143,7 +151,9 @@ The custom class contains the following functions:
 * **OnCanBuildTool:** Has to be run on tick.
 * **OnSetupTool:** Runs after user clicks and before tool runs.
 
-The tool builder graph is run every tick, so complex conditions here can risk slowing the editor's performance.
+> [!WARNING]
+>
+> The tool builder graph is run every tick, so complex conditions here can risk slowing the editor's performance.
 
 ### Tool Rendering
 
@@ -159,9 +169,11 @@ The **Drawing** API of Scriptable Tools includes render option sets for lines, p
 
 These drawing options are allocated by the tool and contain the geometry. With these sets, you can add and remove the respective geometry at any point during the tool's lifetime and update them as needed.
 
-The **Add Triangle Set** node includes options for quads.
-
-![Scriptable Tools Quad Drawing Options](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/57d8d094-3724-4cc3-8ddb-aab2355d7b19/scriptable-tools-quad-render-options.png)
+> [!NOTE]
+>
+> The **Add Triangle Set** node includes options for quads.
+>
+> ![Scriptable Tools Quad Drawing Options](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/57d8d094-3724-4cc3-8ddb-aab2355d7b19/scriptable-tools-quad-render-options.png)
 
 #### Legacy Options
 
@@ -176,11 +188,13 @@ As noted earlier with this event:
 
 The 2D Draw HUD and 3D Render events are called with `DrawHUDAPI` and `RenderAPI` objects, respectively. The tool creates and manages these API objects internally. The only place you can access them is from these events, as they depend on per-frame temporary state information provided by the tool.
 
-BP also has a standard library of Debug Draw functions. You can use these as an alternative to the DrawHUD and Render functions and call them at any time. However, they are development only, and the tool Render APIs will provide more functionality.
+> [!NOTE]
+>
+> BP also has a standard library of Debug Draw functions. You can use these as an alternative to the DrawHUD and Render functions and call them at any time. However, they are development only, and the tool Render APIs will provide more functionality.
 
 ### Gizmos
 
-Another functionality of the Scriptable Tool base class is the option to create multiple 3D transform gizmos. This widget is not the standard editor gizmo but rather [Modeling Mode's gizmo](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8#gizmo). A set of functions is provided to develop and manage gizmos and an event to respond to gizmo changes.
+Another functionality of the Scriptable Tool base class is the option to create multiple 3D transform gizmos. This widget is not the standard editor gizmo but rather [Modeling Mode's gizmo](modeling-mode-in-unreal-engine.md#gizmo). A set of functions is provided to develop and manage gizmos and an event to respond to gizmo changes.
 
 Gizmo objects are not directly exposed to Blueprints. Instead, you spawn a gizmo with a string **Identifier**, and the various gizmo functions and events work from this Identifier.
 
@@ -212,7 +226,9 @@ The standard scriptable tool BP API provides various functions for messaging to 
 * **Clear User Messages:** Clears current help or warning messages.
 * **Add Log Message:** Currently prints a message to the editor's log.
 
-The messages above are FText strings, and so are localizable. Currently only a single Warning can be displayed, this may be improved in future.
+> [!NOTE]
+>
+> The messages above are FText strings, and so are localizable. Currently only a single Warning can be displayed, this may be improved in future.
 
 ### Miscellaneous
 
@@ -256,10 +272,12 @@ A common function you will likely want to do with a Property Set is react to cha
 
 You can use the functions below in a scriptable tool to watch for changes in a specific property of a Property Set and call an event when the value is modified.
 
-In BP, it is currently not possible to automatically detect a UProperty Type from a variable reference. To set up the detection, ensure the following:
-
-* Make sure to use the function that matches the type of the public variable in the property set.
-* Pass the correct **Property Name** (the name of the public variable in the property set).
+> [!NOTE]
+>
+> In BP, it is currently not possible to automatically detect a UProperty Type from a variable reference. To set up the detection, ensure the following:
+>
+> * Make sure to use the function that matches the type of the public variable in the property set.
+> * Pass the correct **Property Name** (the name of the public variable in the property set).
 
 If the type is not simple (Int, Float, Bool, String, FName, Enum, or Object Property), use the general-purpose **Watch Property** version. However, its callback event is more limited.
 
@@ -297,7 +315,7 @@ Scriptable Tools behavior inputs.
 In Unreal Engine, you can define plugin dependencies for project modules and plugins.
 
 In the `.uproject` and `.uplugin` files that require `UScriptabletoolsFramework` or `UScriptabletoolsEditorMode` for in-editor usage, configure the `TargetAllowList` section to `Editor`.
-To learn more about plugins and file configuration, see [Plugins](https://dev.epicgames.com/documentation/unreal-engine/plugins-in-unreal-engine?application_version=5.8).
+To learn more about plugins and file configuration, see [Plugins](plugins-in-unreal-engine.md).
 
 ```
 		{
@@ -317,4 +335,6 @@ To learn more about plugins and file configuration, see [Plugins](https://dev.ep
 
 ## Next Steps
 
-With a base understanding of the Scriptable Tools system, you can get started making your tools with the [Creating a Scriptable Tool](https://dev.epicgames.com/documentation/unreal-engine/creating-a-scriptable-tool-in-unreal-engine?application_version=5.8) tutorial.
+With a base understanding of the Scriptable Tools system, you can get started making your tools with the [Creating a Scriptable Tool](creating-a-scriptable-tool-in-unreal-engine.md) tutorial.
+
+- [Creating a Scriptable Tool](creating-a-scriptable-tool-in-unreal-engine.md) — A guide to using the Scriptable Tools system to create custom interactive tools.

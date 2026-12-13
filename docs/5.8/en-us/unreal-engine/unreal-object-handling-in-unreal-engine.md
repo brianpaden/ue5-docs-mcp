@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of the features of the UObject system.
+
 Marking classes, properties, and functions with the appropriate macros turns them into `UClasses`, `UProperties`, and `UFunctions`. This gives Unreal Engine access to them, which allows for a number of under-the-hood handling features to be implemented.
 
 ## Automatic Property Initialization
@@ -30,7 +32,7 @@ If custom behavior is required, the `UObject::Serialize` function can be overrid
 
 When the **Class Default Object** (or CDO) of a `UClass` has changed, the engine will try to apply those changes to all instances of the class when they are loaded. For a given Object instance, if the updated variable's value matches the value in the old CDO, it will be updated to the value it holds in the new CDO. If the variable has any other value, the assumption is that the value was set intentionally, and those changes will be preserved.
 
-As an example, let us say you saved a level with several of your `AEnemy` Objects placed in it, and you had set the default Health value in the `AEnemy` constructor to 100. Let us also assume you set the health for Enemy\_3 to 500, because they are particularly tough. Now imagine you changed your mind and increased the default value of Health to 150. When you next load your level, Unreal will realize you have changed the CDO and will update all instances of `AEnemy` with the old default Health value (100) to have a Health value of 150. Enemy\_3's Health will remain at 500 because it wasn't using the old default value.
+As an example, let us say you saved a level with several of your `AEnemy` Objects placed in it, and you had set the default Health value in the `AEnemy` constructor to 100. Let us also assume you set the health for Enemy\_3 to 500, because they are particularly tough. Now imagine you changed your mind and increased the default value of Health to 150. When you next load your level, Unreal Engine will realize you have changed the CDO and will update all instances of `AEnemy` with the old default Health value (100) to have a Health value of 150. Enemy\_3's Health will remain at 500 because it wasn't using the old default value.
 
 ## Editor Integration
 
@@ -42,8 +44,8 @@ Because `UObjects` are part of the Unreal Engine's reflection system, they alway
 
 In native code, every `UObject` class has a custom `Super` typedef set to its parent class, which allows easy control of overriding behavior. As an example:
 
-```
-	class AEnemy : public ACharacter
+```cpp
+class AEnemy : public ACharacter
 	{
 		virtual void Speak()
 		{
@@ -53,20 +55,16 @@ In native code, every `UObject` class has a custom `Super` typedef set to its pa
 
 	class AMegaBoss : public AEnemy
 	{
-		virtual void Speak()
-		{
-			Say("Powering up! ");
-			Super::Speak();
-		}
-	};
 ```
+
+<!-- truncated: 10 of 16 lines --> — see [source](unreal-object-handling-in-unreal-engine.md)
 
 As you can see, calling `Speak` will result in the MegaBoss saying "Powering up! Time to fight!".
 
 Also, you can safely cast an Object from a base class to a more derived class using the templated Cast function, or query if an Object is of a particular class using `IsA`. A quick example follows:
 
-```
-	class ALegendaryWeapon : public AWeapon
+```cpp
+class ALegendaryWeapon : public AWeapon
 	{
 		void SlayMegaBoss()
 		{
@@ -76,20 +74,15 @@ Also, you can safely cast an Object from a base class to a more derived class us
 			for (AEnemy Enemy : EnemyList)
 			{
 				AMegaBoss* MegaBoss = Cast<AMegaBoss>(Enemy);
-				if (MegaBoss)
-				{
-					Incinerate(MegaBoss);
-				}
-			}
-		}
-	};
 ```
+
+<!-- truncated: 10 of 17 lines --> — see [source](unreal-object-handling-in-unreal-engine.md)
 
 Here we have used `Cast` to attempt to cast the `AEnemy` to an `AMegaBoss`. If the Object in question is not actually an `AMegaBoss` (or a child class thereof), the cast will return a null pointer and we can react appropriately. In the code above, the `Incinerate` function will only be called against the MegaBoss.
 
 ## Garbage Collection
 
-Unreal implements a garbage collection scheme whereby `UObjects` that are no longer referenced or have been explicitly flagged for destruction will be cleaned up at regular intervals. The engine builds a reference graph to determine which `UObjects` are still in use and which ones are orphaned. At the root of this graph is a set of `UObjects` designated as the "root set". Any `UObject` can be added to the root set. When garbage collection occurs, the engine can track all referenced `UObjects` by searching the tree of known `UObject` references, starting from the root set. Any unreferenced `UObjects`, meaning those which are not found in the tree search, will be assumed to be unneeded, and will be removed.
+Unreal Engine implements a garbage collection scheme whereby `UObjects` that are no longer referenced or have been explicitly flagged for destruction will be cleaned up at regular intervals. The engine builds a reference graph to determine which `UObjects` are still in use and which ones are orphaned. At the root of this graph is a set of `UObjects` designated as the "root set". Any `UObject` can be added to the root set. When garbage collection occurs, the engine can track all referenced `UObjects` by searching the tree of known `UObject` references, starting from the root set. Any unreferenced `UObjects`, meaning those which are not found in the tree search, will be assumed to be unneeded, and will be removed.
 
 One practical implication here is that you typically need to maintain a `UPROPERTY` reference to any Object you wish to keep alive, whether it's a simple Object pointer or an Unreal Engine container class that contains Object pointer types, such as `TArray<UObject*>`. Actors and their Components are frequently an exception to this, since the Actors are usually referenced by an Object that links back to the root set, such as the Level to which they belong, and the Actor's Components are referenced by the Actor itself. Actors can be explicitly marked for destruction by calling their `Destroy` function, which is the standard way to remove an Actor from an in-progress game. Components can be destroyed explicitly with the `DestroyComponent` function, but they are usually destroyed when their owning Actor is removed from the game.
 
@@ -103,14 +96,14 @@ Garbage collection in Unreal Engine 4 is fast and efficient, and has a number of
 | **Blueprint Clustering Enabled** | A Blueprint's `UBlueprintGeneratedClass` and related data, such as the shared UPROPERTY and UFUNCTION data, can be clustered by turning this setting on. It is important to recognize that this clustering refers to the Blueprint Generated Class itself, not individual instances of the Blueprint. |
 | **Time Between Purging Pending Kill Objects** | The frequency of garbage collection activity can be adjusted in the project's settings. This high-level control is especially useful in preventing hitches. By shortening the time between collections, you decrease the likely amount of unreachable objects that will be discovered on the next reachability analysis pass, and can avoid the hitches that can happen when a lot of Actors are cleaned up at the same time. |
 
-![ProjectSettingsGarbageCollection.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/895d6e77-fa67-4d81-a32c-bc2a1ba3b83b/projectsettingsgarbagecollection.png)
+![ProjectSettingsGarbageCollection.png](https://dev.epicgames.com/community/api/documentation/image/3b10ac7c-0801-40fb-8963-cec62a243253)
 
-The Garbage Collection settings within Project Settings.
+*The Garbage Collection settings within Project Settings.*
 
 ## Network Replication
 
-The `UObject` system includes a robust set of functionality to facilitate [network communication and multiplayer games](https://dev.epicgames.com/documentation/unreal-engine/programming-network-multiplayer-games-for-unreal-engine?application_version=5.8).
+The `UObject` system includes a robust set of functionality to facilitate [network communication and multiplayer games](programming-network-multiplayer-games-for-unreal-engine.md).
 
-`UProperties` can be tagged to tell the Engine to [replicate their data during network play](https://dev.epicgames.com/documentation/unreal-engine/networking-and-multiplayer-in-unreal-engine?application_version=5.8). A common model here is that a variable gets changed on the server, and the Engine then detects this change and sends it reliably to all clients. Clients can optionally receive a callback function when the variable changes from replication.
+`UProperties` can be tagged to tell the Engine to [replicate their data during network play](networking-and-multiplayer-in-unreal-engine.md). A common model here is that a variable gets changed on the server, and the Engine then detects this change and sends it reliably to all clients. Clients can optionally receive a callback function when the variable changes from replication.
 
-`UFunctions` can also be tagged to [execute on a remote machine](https://dev.epicgames.com/documentation/404). A "server" function, for example, when called on a client machine, will cause the function to execute on the server machine for the server's version of the Actor. A "client" function, on the other hand, can be called from the server and will run on the owning client's version of that Actor.
+`UFunctions` can also be tagged to [execute on a remote machine](making-interactive-experiences/network-multiplayer/network-programming/RPCs/). A "server" function, for example, when called on a client machine, will cause the function to execute on the server machine for the server's version of the Actor. A "client" function, on the other hand, can be called from the server and will run on the owning client's version of that Actor.

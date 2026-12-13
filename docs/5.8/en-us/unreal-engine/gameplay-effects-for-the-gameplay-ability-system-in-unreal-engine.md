@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of Gameplay Effects within the Gameplay Ability System.
+
 The Gameplay Ability System uses **Gameplay Effects** to change Attributes on Actors that are targeted by Gameplay Abilities. Gameplay Effects consist of function libraries that you can apply to Actor Attributes. These can be instant effects, such as applying damage, or persistent effects, such as poison, that damage a character over time.
 
 - You can use Gameplay Effects for buffs and debuffs. Make your characters stronger or weaker depending on the design of your game.
@@ -16,60 +18,17 @@ A Gameplay Effect has a **Duration** that can be set to **Instant**, **Infinite,
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/16c0a97a-8ff3-494f-9c29-88aad3cbe648)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "A Gameplay Effect that is instant is declared \"Executed.\"  It never makes its way into the Active Gameplay Effects Container.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "In the case of both instant and duration, the term used is \"Applied.\"  For example,  the method <code>CanApplyGameplayEffect</code> does not consider whether it's instant or has duration.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "Periodic effects are executed at every period; therefore, it is both \"Added\" and \"Executed\".",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> - A Gameplay Effect that is instant is declared "Executed." It never makes its way into the Active Gameplay Effects Container.
+> - In the case of both instant and duration, the term used is "Applied." For example, the method `CanApplyGameplayEffect` does not consider whether it's instant or has duration.
+> - Periodic effects are executed at every period; therefore, it is both "Added" and "Executed".
 
 The table below lists the properties of Gameplay Effects that you can adjust:
 
 | Property | Description |
 | --- | --- |
 | **Duration** | Gameplay Effects can apply instantly (such as Health decreasing when attacked), over a limited duration (such as a movement speed boost that lasts for a few seconds), or infinitely (such as a character naturally regenerating magic points over time). Effects that have a non-instant duration can apply themselves at different intervals. These intervals can change how the Effect works regarding gameplay and the timing of audio or visual effects. |
-| **Components** | Gameplay Effect Components define how a Gameplay Effect behaves. For a complete list of available components, see [Gameplay Effect Components](https://dev.epicgames.com/documentation/unreal-engine/gameplay-effects-for-the-gameplay-ability-system-in-unreal-engine?application_version=5.8#gameplay-effect-components). |
+| **Components** | Gameplay Effect Components define how a Gameplay Effect behaves. For a complete list of available components, see [Gameplay Effect Components](gameplay-effects-for-the-gameplay-ability-system-in-unreal-engine.md#gameplay-effect-components). |
 | **Modifiers** | Modifiers determine how the Gameplay Effect interacts with Attributes. This includes mathematical interactions with Attributes themselves, such as increasing an armor rating attribute by 5 percent of its base value, and includes Gameplay Tag requirements to execute the Effect. |
 | **Executions** | Executions use the `UGameplayEffectExecutionCalculation` to define custom behaviors that the Gameplay Effect has when it executes. These are particularly useful for defining complex equations that aren't adequately covered by Modifiers. |
 | **Gameplay Cues** | Gameplay Cues are a network-efficient way to manage cosmetic effects, like particles or sounds, that you can control with the Gameplay Ability System. Gameplay Abilities and Gameplay Effects can trigger Gameplay cues. Gameplay Cues act through four main functions that can be overridden in native or Blueprint code: On Active While Active Removed Executed (used only by Gameplay Effects). All Gameplay Cues must be associated with a Gameplay Tag that starts with `GameplayCue`, such as `GameplayCue.ElectricalSparks` or `GameplayCue.WaterSplash.Big`. |
@@ -79,7 +38,7 @@ The table below lists the properties of Gameplay Effects that you can adjust:
 
 Gameplay Effects contain **Gameplay Effect Components** (GEComponents) to determine how a Gameplay Effect behaves. Gameplay effects can:
 
-- Alter the [Gameplay Tags](https://dev.epicgames.com/documentation/unreal-engine/using-gameplay-tags-in-unreal-engine?application_version=5.8) of the Actor to which a Gameplay Effect is applied, or remove other active Gameplay Effects based on conditions.
+- Alter the [Gameplay Tags](using-gameplay-tags-in-unreal-engine.md) of the Actor to which a Gameplay Effect is applied, or remove other active Gameplay Effects based on conditions.
 - You can create your own game-specific Gameplay Effect Components, which help extend the usability of Gameplay Effects. Instead of providing a larger API for all desired functionality, the implementer of a Gameplay Effect Component must read the Gameplay Effect flow carefully and register any desired callbacks to achieve the desired results. This limits the implementation of Gameplay Effect Components to native code.
 - GEComponents live within a Gameplay Effect, a data-only Blueprint asset. Therefore, like Gameplay Effects, only one GEComponent exists for all applied instances.
 
@@ -110,24 +69,8 @@ A **Gameplay Attribute** contains a measurement of an Actor's current state that
 
 and so on. Attributes are declared as UProperties of FGameplayAttributeData type within Attribute Sets, which both contain Attributes and supervise any attempts to modify them.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Attributes and Attribute Sets must be created in native code — they cannot be created in Blueprints.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Attributes and Attribute Sets must be created in native code — they cannot be created in Blueprints.
 
 ### Creating an Attribute Set
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Explore the settings and nodes available in Movie Render Graph.
+
 ## Globals
 
 Most nodes can be applied to the Globals chain, but some nodes can only be connected to the Globals chain. These settings can only be set **once per render job** and not per layer.
@@ -15,7 +17,7 @@ Here you can reference a list of some of the Global Nodes you can use in the Mov
 | Node | Description |
 | --- | --- |
 | **Warm Up Settings** | The warm-up settings have been improved and streamlined by now only having to set one number and whether or not you would like to emulate motion blur. |
-| **Global Game Overrides** | This matches the Game Overrides section in the Legacy MRQ UI. This node can be used to increase the rendering quality in various ways at render time in an effort to keep the editor fast to work in. If you are noticing differences between the editor viewport and MRQ renders consider disconnecting/disabling this node to troubleshoot. |
+| **Global Game Overrides** | This matches the Game Overrides section in the Legacy MRQ UI. This node can be used to increase the rendering quality in various ways at render time in an effort to keep the editor fast to work in. If you are noticing differences between the editor viewport and MRQ renders consider disconnecting/disabling this node to troubleshoot. > [!NOTE] > If you experience issues when rendering multiple layers with Lumen, enable the Rebuild Lumen Scene Between Render Layers setting on this node. |
 | **Global Output Settings** | The Output setting controls your output file's directory, frame rate, and output resolution. File name control is under the File Type node in Movie Render Graph. This node has a dedicated **Frame Range Variable Type** that can be set to use the **Sequence Default** or a **Custom** value. Thisnode has an **Adapt Resolution** property with the following options: **Disabled**: The output resolution does not change. **Automatic**: Modifies the output resolution to omit the pixels that are not part of the filmback. **Scale to Width**: Modifies the output resolution so that the render is the specified width. The height will be set based on the filmback. **Scale to Height**: Modifies the output resolution so that the render is the specified height. The width will be modified based on the filmback. The **Global Output Settings** node also has a **Timecode** category with the following properties: **Custom Timecode Start**: By default, Movie Render Queue will include whatever timecode data it receives from the Level Sequence being rendered. However, you can override it by selecting **Custom Timecode Start**. **Use DF Timecode if 29.97 fps**: **Drop-frame (DF)** timecode is only applicable when the frame rate is `29.97`. The system defaults to using it when the configuration uses `29.97`. However, if you disable this property, you can choose not use the DF timecode. |
 | **Sampling Method** | Set your Temporal Sample count here. Temporal Samples can only be applied per render job. Spatial Samples can be applied per layer and are located in the Render Type node. A high Temporal Sample count is not needed during warm up, so the count only increases for the last 5 frames of warm up. The full Temporal Sample count will still be used outside of warm up. |
 | **Camera Settings** | The Camera setting contains settings for the shutter timing and you can specify an overscan percentage to render extra pixels around the edges of your images. |
@@ -58,7 +60,7 @@ In the **Deferred Renderer** node you will find many parameters that can overrid
 | **Disable Tone Curve** |
 | **Allow OCIO** |
 | **View Index Mode** |
-| **Additional Post Process Materials** |
+| **Additional Post Process Materials** > [!NOTE] > Enabling the **Use High Precision (32 bit) Output** property will render your image with a 32-bit color output on a per-PPM basis. PPMs also have a **Name** property, which you can use to define the output name to a friendly, customizable string. |
 | **Render Show Flags** |
 | **High Resolution Tiling** **Enable High Resolution Tiling**: Enables the feature. **Tile Count**: The number of tiles to divide the render into based on the Output Resolution on the Global Output Settings node. **Overlap Percentage**: The percentage overlap across each tile to reduce the potential for seam artifacts. **Allocate History Per Tile**: When enabled, this setting supports rendering features such as Auto-Exposure and Lumen. **Page to System Memory**: When enabled, data in GPU memory is mirrored to system memory. This has a performance cost but allows for much higher resolutions to be reached, especially if the user does not have a GPU with a lot of memory. |
 
@@ -72,7 +74,7 @@ In the **Path Traced Renderer** node you will find many parameters that can over
 | **Denoiser** |
 | **Disable Tone Curve** |
 | **Allow OCIO** |
-| **Additional Post Process Materials** |
+| **Additional Post Process Materials** > [!NOTE] > Enabling the **Use High Precision (32 bit) Output** property will render your image with a 32-bit color output on a per-PPM basis. PPMs also have a **Name** property, which you can use to define the output name to a friendly, customizable string. |
 | **Render Show Flags** |
 | **Reference Motion Blur** |
 | **High Resolution Tiling** **Enable High Resolution Tiling**: Enables the feature. **Tile Count**: The number of tiles to divide the render into based on the Output Resolution on the Global Output Settings node. **Overlap Percentage**: The percentage overlap across each tile to reduce the potential for seam artifacts. **Allocate History Per Tile**: When enabled, this setting supports rendering features such as Auto-Exposure and Lumen. **Page to System Memory**: When enabled, data in GPU memory is mirrored to system memory. This has a performance cost but allows for much higher resolutions to be reached, especially if the user does not have a GPU with a lot of memory. |
@@ -147,24 +149,8 @@ The **H.264 Movie** node has the following settings:
 
 **H.264 Movie** and **Apple ProRes Movie** nodes support embedded audio. If the content being rendered has audio, it will be included. Each **Output Type** node has an **Include Audio** checkbox which can be turned on or off to include or exclude the audio.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Both <strong>H.264 Movie</strong> and <strong>Avid DNxHR Movie</strong> nodes are only usable in Windows builds of Unreal Engine. <b>Apple ProRes Movie</b> nodes are available for Windows and Mac builds.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Both **H.264 Movie** and **Avid DNxHR Movie** nodes are only usable in Windows builds of Unreal Engine. **Apple ProRes Movie** nodes are available for Windows and Mac builds.
 
 ### Collection Nodes
 
@@ -172,24 +158,8 @@ The Collections node allows you to gather and group different actors based on vi
 
 ![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/1b118b1e-aced-4ab3-9852-94cf2263e506)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You will need to give each Collection node its own unique name. Otherwise, Collections of the same name later in the graph will override the original.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You will need to give each Collection node its own unique name. Otherwise, Collections of the same name later in the graph will override the original.
 
 #### Condition Groups
 
@@ -207,24 +177,8 @@ Collections have a notion of **Condition Groups**. These are groups where you de
 - **Data Layer**
 - **Is Spawnable**
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To add a Spawnable Actor to a condition group, you must use an Actor Name Condition, or by using the <strong>Is Spawnable</strong> property to include any Spawnable Actor in the scene for a given Shot.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> To add a Spawnable Actor to a condition group, you must use an Actor Name Condition, or by using the **Is Spawnable** property to include any Spawnable Actor in the scene for a given Shot.
 
 The following are some examples of wildcards used for the **String** data type inputs, such as **Actor Name**, **Actor Tag Name**, and **Component Tag Name**.
 
@@ -285,24 +239,8 @@ Collections must be defined in the same chain as the Modifier you want to use th
 
 Due to the transient nature of Spawnables in the Engine, they have somewhat limited support in Movie Render Graph that will likely be improved in the future. In the Collection node, you will need to get the spawnable actors by using an applied Actor Tag.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "There is a current limitation on tagged components. Those will not be retained in the level when the actor re-spawns due to Blueprint reconstruction. To tag components, apply these render tags to the asset rather than the actor.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> There is a current limitation on tagged components. Those will not be retained in the level when the actor re-spawns due to Blueprint reconstruction. To tag components, apply these render tags to the asset rather than the actor.
 
 ### Modifier Nodes
 
@@ -317,24 +255,8 @@ These parameters coincide with the same parameters on the Actor. The SkyAtmosphe
 
 ![Settings in the Visibility section](https://dev.epicgames.com/community/api/documentation/image/251139af-cfff-4ff4-9a55-010f3714cb0f)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you do not see these attributes on a given actor type, that means those types are not supported yet.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If you do not see these attributes on a given actor type, that means those types are not supported yet.
 
 | Property | Description |
 | --- | --- |
@@ -454,24 +376,8 @@ File Name Format tokens can be used to provide dynamic metadata. Additionally yo
 
 This node is also scriptable and pipelines can automate metadata creation by adding nodes via Python, alleviating the need for custom tools to interject metadata after the EXR is written.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "EXR is the only Output Type capable of receiving metadata.  Other formats such as JPG, PNG, and TIF do not support metadata.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> EXR is the only Output Type capable of receiving metadata. Other formats such as JPG, PNG, and TIF do not support metadata.
 
 ## Subgraphs
 

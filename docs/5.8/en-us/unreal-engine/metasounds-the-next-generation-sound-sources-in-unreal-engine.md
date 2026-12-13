@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of MetaSounds in Unreal Engine 5.
+
 ## Introducing MetaSounds
 
 MetaSound is a high-performance audio system that provides audio designers complete control over a Digital Signal Processing (DSP) graph for generating sound sources.

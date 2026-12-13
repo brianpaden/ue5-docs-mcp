@@ -4,22 +4,24 @@
 
 > Application Version: 5.8
 
+Find and fix issues inside the Control Rig graph using Control Rig Debugging tools.
+
 Use Control Rig's debug tools to evaluate your rig behavior, and address issues in the Rig Graph. This document provides an overview of these tools.
 
 #### Prerequisites
 
-* You have created a Control Rig Asset. See the **[Control Rig Quick Start](https://dev.epicgames.com/documentation/unreal-engine/how-to-create-control-rigs-in-unreal-engine?application_version=5.8)** page for information on how to do this.
+* You have created a Control Rig Asset. See the **[Control Rig Quick Start](how-to-create-control-rigs-in-unreal-engine.md)** page for information on how to do this.
 
 ## Debug Mode
 
-Similar to **[Blueprint Debugging](https://dev.epicgames.com/documentation/unreal-engine/blueprint-debugging-example-in-unreal-engine?application_version=5.8)**, Control Rig Graphs can be debugged using **Debug Mode**. Using this mode, you can add breakpoints to nodes, step through graph logic, and inspect the live value of properties at any point in the graph.
+Similar to **[Blueprint Debugging](blueprint-debugging-example-in-unreal-engine.md)**, Control Rig Graphs can be debugged using **Debug Mode**. Using this mode, you can add breakpoints to nodes, step through graph logic, and inspect the live value of properties at any point in the graph.
 
 Debug Mode can be enabled by clicking **ReleaseMode** in the Control Rig Toolbar. This button toggles between **Debug** and **Release** modes.
 
 ![control rig debug mode](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f6ef1084-a083-49a8-a8a8-f5f15176ce8e/debug1.png)
-
-
-Debug mode supports your **[Solve Direction](https://dev.epicgames.com/documentation/unreal-engine/control-rig-forwards-solve-and-backwards-solve-in-unreal-engine?application_version=5.8)** context, and will apply depending on if you are evaluating **Forwards Solve**, **Backwards Solve**, or **Setup Event**.
+> [!NOTE]
+>
+> Debug mode supports your **[Solve Direction](control-rig-forwards-solve-and-backwards-solve-in-unreal-engine.md)** context, and will apply depending on if you are evaluating **Forwards Solve**, **Backwards Solve**, or **Setup Event**.
 
 ### Breakpoints
 
@@ -88,5 +90,5 @@ Once opened, the Execution Stack displays the following information:
 ![execution stack](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4d7846f7-86fc-4b75-8499-0f8ba9b45670/execution2.png)
 
 1. **Node Column**, which displays the order of evaluation for all nodes from the given solve direction. Double-clicking any node here will frame the rig graph view to that node. Selecting a node in the Rig Graph will also highlight the instructions associated with it.
-2. **Node Run Count**, which displays the number of times the node has been executed. This will only display if **Show Node Run Counts** is enabled from [**Class Settings**](https://dev.epicgames.com/documentation/unreal-engine/control-rig-debugging-in-unreal-engine?application_version=5.8#classsettingsdebugandprofiling).
-3. **Microsecond Count**, which displays the total time in microseconds (μs) it takes for the node to execute, if [**Profiling**](https://dev.epicgames.com/documentation/unreal-engine/control-rig-debugging-in-unreal-engine?application_version=5.8#vmprofiling) is enabled.
+2. **Node Run Count**, which displays the number of times the node has been executed. This will only display if **Show Node Run Counts** is enabled from [**Class Settings**](control-rig-debugging-in-unreal-engine.md#classsettingsdebugandprofiling).
+3. **Microsecond Count**, which displays the total time in microseconds (μs) it takes for the node to execute, if [**Profiling**](control-rig-debugging-in-unreal-engine.md#vmprofiling) is enabled.

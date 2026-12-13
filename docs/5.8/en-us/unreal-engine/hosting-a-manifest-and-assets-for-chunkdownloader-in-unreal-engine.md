@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
+Setting up a local host web site
+
 The **ChunkDownloader** patching solution for **Unreal Engine** requires you to distribute packaging files to a web server and to build a **Manifest File**. Manifest File is a text file containing a list of all of the files the user expects to download, as well as the expected file size for each one.
 
 When the patching process starts, the Manifest File is the first thing, that ChunkDownloader will download to the user's device. ChunkDownloader uses information from the Manifest File to request and download each of the packaging files one-by-one. The expected file size enables the system to recognize how much progress is made for each file.
 
 ## 1. Required Setup
 
-This guide uses the project from [Setting Up the ChunkDownloader Plugin](https://dev.epicgames.com/documentation/unreal-engine/setting-up-the-chunkdownloader-plugin-in-unreal-engine?application_version=5.8) and [Preparing Assets for Chunking](https://dev.epicgames.com/documentation/unreal-engine/preparing-assets-for-chunking-in-unreal-engine?application_version=5.8).
+This guide uses the project from [Setting Up the ChunkDownloader Plugin](setting-up-the-chunkdownloader-plugin-in-unreal-engine.md) and [Preparing Assets for Chunking](preparing-assets-for-chunking-in-unreal-engine.md).
 
 As described in reference quides, you need:
 
@@ -51,9 +53,9 @@ To create a Manifest File, follow these steps:
    * The **file size in bytes**. To find this, right-click your packaging file and view its **Properties**.
 
      ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9c7a29bb-7ee2-480f-9f48-b17336ea11d4/pakproperties.png)
-
-
-     Make sure to use the **File Size** for the, not the **Size on Disk**.
+     > [!WARNING]
+     >
+     > Make sure to use the **File Size** for the, not the **Size on Disk**.
    * The **version**. You can set this to any string.
    * The **index**. This should match the **chunk index** values you used for your Primary Asset Labels.
    * The **file path**, relative to where the Manifest File will be located.
@@ -87,7 +89,9 @@ BuildManifest-Windows.txt
 	pakchunk1003-Windows.pak	339 ver01	1003	/Windows/pakchunk1003-Windows.pak
 ```
 
-Files with chunk index **0** also located in the `[Build_Folder]/Windows/PatchingDemo/Content/Paks`. You don't need add information about them to the Manifest File and copy them to the **PatchingDemoKey**.
+> [!NOTE]
+>
+> Files with chunk index **0** also located in the `[Build_Folder]/Windows/PatchingDemo/Content/Paks`. You don't need add information about them to the Manifest File and copy them to the **PatchingDemoKey**.
 
 ## 3. Hosting Files on a Local Test Server
 
@@ -135,7 +139,9 @@ Now that you have packaged your files, you need to host them on a server that yo
 
     This URL points ChunkDownloader to the website where the files are located. The **PatchingDemoLive** qualifier enables you to use different CDN deployment configurations depending on your target platform.
 
-The URL used in this example only points to the local web site we set up in the earlier steps. If you are trying to connect to a server with a local area network or a remote CDN, you will require additional configuration and security.
+> [!NOTE]
+>
+> The URL used in this example only points to the local web site we set up in the earlier steps. If you are trying to connect to a server with a local area network or a remote CDN, you will require additional configuration and security.
 
 ## Final Result
 

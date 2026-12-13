@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Initial settings for configuring gameplay or engine behavior on startup.
+
 **Configuration Files** or **Config Files** provide the initial settings for **Unreal Engine (UE)**. At their most basic level, they contain lists of key-value pairs organized into sections. These files are used to set default values for objects and properties that are loaded upon startup of Unreal Engine for all builds and platforms. Configuration files use the `.ini` file extension.
 
 ## Syntax
@@ -84,7 +86,7 @@ Any alphabetic string can be used as a custom category name. For example, if you
 [MyConfigSection]
 ```
 
-When you use custom section names, you must manually query the config variables contained in the section. See the [Manually Apply Configuration Settings to Variables](https://dev.epicgames.com/documentation/unreal-engine/configuration-files-in-unreal-engine?application_version=5.8#manually) section for more information.
+When you use custom section names, you must manually query the config variables contained in the section. See the [Manually Apply Configuration Settings to Variables](configuration-files-in-unreal-engine.md#manually) section for more information.
 
 ### Comments
 
@@ -226,11 +228,13 @@ Category configuration files are loaded in the following order:
 11. `<MY_DOCUMENTS>/Unreal Engine/Engine/Config/User<CATEGORY>.ini`
 12. `<PROJECT_DIRECTORY>/Config/User<CATEGORY>.ini`
 
-Configuration set in the Engine directory applies to all projects that use this engine distribution. If possible, use the configuration files located in your project directory for finer control over configuration changes.
+> [!NOTE]
+>
+> Configuration set in the Engine directory applies to all projects that use this engine distribution. If possible, use the configuration files located in your project directory for finer control over configuration changes.
 
-
-
-For more information about the configuration file hierarchy, see the header file `ConfigHierarchy.h` located in `Engine/Source/Runtime/Core/Public/Misc`.
+> [!TIP]
+>
+> For more information about the configuration file hierarchy, see the header file `ConfigHierarchy.h` located in `Engine/Source/Runtime/Core/Public/Misc`.
 
 #### Hierarchy Example
 
@@ -273,7 +277,9 @@ where
 * `ModuleName` is the name of the module where the class `ClassName` is defined.
 * `ClassName` is the name of the class where the variable in question is defined.
 
-`ClassName` is the name of the class without the `U` or `A` prefix.
+> [!NOTE]
+>
+> `ClassName` is the name of the class without the `U` or `A` prefix.
 
 ##### Steps to Automatically Load Config Variables
 
@@ -357,7 +363,9 @@ You can change your configuration settings by either:
 * Editing configuration values in an appropriate `.ini` file.
 * Editing configuration values exposed in the **Project Settings** within **Unreal Editor**.
 
-Not all configuration settings are exposed in the **Project Settings** within **Unreal Editor**.
+> [!NOTE]
+>
+> Not all configuration settings are exposed in the **Project Settings** within **Unreal Editor**.
 
 ### Save Configuration Settings in Code
 
@@ -365,7 +373,7 @@ You can save your configuration settings from your game code with `SaveConfig`.
 
 #### Save Configuration Example
 
-Suppose that you have the same code as in the example in the section [Steps to Automatically Load Config Variables](https://dev.epicgames.com/documentation/unreal-engine/configuration-files-in-unreal-engine?application_version=5.8#stepstoautomaticallyloadconfigvariables):
+Suppose that you have the same code as in the example in the section [Steps to Automatically Load Config Variables](configuration-files-in-unreal-engine.md#stepstoautomaticallyloadconfigvariables):
 
 ```
 UCLASS(config=Game)
@@ -416,7 +424,9 @@ GetIni Windows@Engine:URL Protocol
 
 Unreal Engine provides a mechanism by which you can override configuration settings through command-line arguments.
 
-Command-line overrides do not work with arrays.
+> [!NOTE]
+>
+> Command-line overrides do not work with arrays.
 
 ### Specific Config File Properties
 
@@ -428,7 +438,7 @@ Command-line overrides do not work with arrays.
 
 #### Description
 
-Override the specified `KEY` with the provided `VALUE` contained in the given `SECTION` of the configuration file `CATEGORY`. For a full list of available configuration file categories, see the [Configuration File Categories](https://dev.epicgames.com/documentation/unreal-engine/configuration-files-in-unreal-engine?application_version=5.8#configurationfilecategories) section of this page.
+Override the specified `KEY` with the provided `VALUE` contained in the given `SECTION` of the configuration file `CATEGORY`. For a full list of available configuration file categories, see the [Configuration File Categories](configuration-files-in-unreal-engine.md#configurationfilecategories) section of this page.
 
 #### Example
 
@@ -448,7 +458,7 @@ Override the value of `bSmoothFrameRate` contained in the `[/Script/Engine.Engin
 
 #### Description
 
-Override the `Default<CATEGORY>.ini` file with the file `<FILE_NAME>` where `CATEGORY` is the specific configuration file type you wish to override. For a full list of available configuration file categories, see the [Configuration File Categories](https://dev.epicgames.com/documentation/unreal-engine/configuration-files-in-unreal-engine?application_version=5.8#configurationfilecategories) section of this page.
+Override the `Default<CATEGORY>.ini` file with the file `<FILE_NAME>` where `CATEGORY` is the specific configuration file type you wish to override. For a full list of available configuration file categories, see the [Configuration File Categories](configuration-files-in-unreal-engine.md#configurationfilecategories) section of this page.
 
 #### Example
 
@@ -456,7 +466,7 @@ Override the `Default<CATEGORY>.ini` file with the file `<FILE_NAME>` where `CAT
 -DefGameIni=FooGame.ini
 ```
 
-`FooGame.ini` overrides the `DefaultGame.ini` configuration file. For a full list of available configuration file categories, see the [Configuration File Categories](https://dev.epicgames.com/documentation/unreal-engine/configuration-files-in-unreal-engine?application_version=5.8#configurationfilecategories) section of this page.
+`FooGame.ini` overrides the `DefaultGame.ini` configuration file. For a full list of available configuration file categories, see the [Configuration File Categories](configuration-files-in-unreal-engine.md#configurationfilecategories) section of this page.
 
 ### All Files in a Category
 
@@ -468,7 +478,7 @@ Override the `Default<CATEGORY>.ini` file with the file `<FILE_NAME>` where `CAT
 
 #### Description
 
-Override all configuration files in the given `CATEGORY`. For a full list of available configuration file categories, see the [Configuration File Categories](https://dev.epicgames.com/documentation/unreal-engine/configuration-files-in-unreal-engine?application_version=5.8#configurationfilecategories) section of this page.
+Override all configuration files in the given `CATEGORY`. For a full list of available configuration file categories, see the [Configuration File Categories](configuration-files-in-unreal-engine.md#configurationfilecategories) section of this page.
 
 #### Example
 
@@ -476,7 +486,7 @@ Override all configuration files in the given `CATEGORY`. For a full list of ava
 -EngineIni=FooEngine.ini
 ```
 
-`FooEngine.ini` overrides all other `*Engine.ini` files. For a full list of available configuration file categories, see the [Configuration File Categories](https://dev.epicgames.com/documentation/unreal-engine/configuration-files-in-unreal-engine?application_version=5.8#configurationfilecategories) section of this page.
+`FooEngine.ini` overrides all other `*Engine.ini` files. For a full list of available configuration file categories, see the [Configuration File Categories](configuration-files-in-unreal-engine.md#configurationfilecategories) section of this page.
 
 ### Config File with Matching Suffix
 
@@ -490,7 +500,9 @@ Override all configuration files in the given `CATEGORY`. For a full list of ava
 
 Override the config file with the matching suffix path.
 
-This command requires that your path's suffix directory structure match the engine directory structure for configuration files.
+> [!NOTE]
+>
+> This command requires that your path's suffix directory structure match the engine directory structure for configuration files.
 
 #### Example
 
@@ -498,7 +510,7 @@ This command requires that your path's suffix directory structure match the engi
 -iniFile=C:/MyAdditionalConfigFiles/Engine/Config/BaseEngine.ini
 ```
 
-`C:/MyAdditionalConfigFiles/Engine/Config/BaseEngine.ini` overrides the configuration file `<PROJECT_DIRECTORY>/Engine/Config/BaseEngine.ini`. For a full list of available configuration file categories, see the [Configuration File Categories](https://dev.epicgames.com/documentation/unreal-engine/configuration-files-in-unreal-engine?application_version=5.8#configurationfilecategories) section of this page.
+`C:/MyAdditionalConfigFiles/Engine/Config/BaseEngine.ini` overrides the configuration file `<PROJECT_DIRECTORY>/Engine/Config/BaseEngine.ini`. For a full list of available configuration file categories, see the [Configuration File Categories](configuration-files-in-unreal-engine.md#configurationfilecategories) section of this page.
 
 ### All Config Files
 

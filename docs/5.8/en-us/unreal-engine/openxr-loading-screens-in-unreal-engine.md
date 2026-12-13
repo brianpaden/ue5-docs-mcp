@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn how to use a texture as a loading screen to ease transitions between levels in XR experiences.
+
 For apps targeting head-mounted displays (HMDs), you can use a texture as a loading screen to ease transitions between levels. At the end of this guide, you will be familiar with the Blueprint nodes used for loading screens and will know how to use them within your project.
 
 ## Set Loading Screen Node
@@ -15,9 +17,9 @@ On the **Set Loading Screen** node, you can select the texture that you want to 
 Then, change the **Offset** vector to specify the texture's position relative to the position of the HMD.
 
 ![Set Loading Screen Blueprint Node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f24d6c1e-bcf1-4577-9bcb-f5fc7a4f1dbf/01-set-loading-screen_ue5.png)
-
-
-Media playback through [Media Framework](https://dev.epicgames.com/documentation/unreal-engine/media-framework-in-unreal-engine?application_version=5.8) is not currently supported with Loading Screens in XR.
+> [!NOTE]
+>
+> Media playback through [Media Framework](media-framework-in-unreal-engine.md) is not currently supported with Loading Screens in XR.
 
 ## Show and Hide Loading Screen Nodes
 
@@ -26,13 +28,13 @@ Once the Set Loading Screen node has been created, connect its output pin to the
 When you want the loading screen to no longer display, you can connect it to the **Hide Loading Screen** node's execution pin.
 
 ![Show Loading Screen and Hide Loading Screen Blueprint Nodes](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/649c4d5f-55d2-40a9-be2b-2a2de755dd7f/02-show-hide-screen_ue5.png)
-
-
-Sometimes it's necessary to add a short delay, using the Delay node, after the Show Loading Screen to ensure the loading screen is visible before the next operation.
+> [!NOTE]
+>
+> Sometimes it's necessary to add a short delay, using the Delay node, after the Show Loading Screen to ensure the loading screen is visible before the next operation.
 
 ## Using Loading Screen Nodes
 
-In the following example, a map is loaded using [Level Streaming](https://dev.epicgames.com/documentation/unreal-engine/level-streaming-in-unreal-engine?application_version=5.8) as the map transition.
+In the following example, a map is loaded using [Level Streaming](level-streaming-in-unreal-engine.md) as the map transition.
 
 Follow these general steps to add a loading screen to your project:
 
@@ -70,4 +72,6 @@ Follow these general steps to add a loading screen to your project:
     ![Level Blueprint where the Load Stream Level node is connected as an input to the Hide Loading Screen node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/efbd33f9-d458-455f-8ea9-b260d661fbb7/09-add-hide-loading_ue5.png)
 12. Launch the Level on your HMD to see the loading screen appear as the Level changes.
 
-You can also call Hide Loading Screen from Event BeginPlay in the Level Blueprint for the Level you're loading next to ensure the loading screen isn't hidden until the Level has finished loading. You won't need to enable Should Block on Load in the Load Stream Level node when using this method. |
+> [!NOTE]
+>
+> You can also call Hide Loading Screen from Event BeginPlay in the Level Blueprint for the Level you're loading next to ensure the loading screen isn't hidden until the Level has finished loading. You won't need to enable Should Block on Load in the Load Stream Level node when using this method. |

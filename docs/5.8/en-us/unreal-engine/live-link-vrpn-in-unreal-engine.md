@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Add tracking and input data from VR peripherals with the Live Link VRPN plugin.
+
 **Live Link** supports devices exposed through a [VRPN](https://github.com/vrpn/vrpn/wiki) server that has OpenVR support. VRPN provides an abstraction layer for VR peripherals so that they all appear to have the same data reports. Because of the nature of VRPN, you can have multiple **Live Link Subjects** that map to the same device.
 
 ## Getting Started
@@ -12,7 +14,9 @@ Follow these steps to set up your devices with **Live Link VRPN**.
 
 1. Start your VRPN server.
 
-   The VRPN server must support OpenVR.
+   > [!NOTE]
+   >
+   > The VRPN server must support OpenVR.
 2. Launch **Unreal Engine** and open your project.
 3. Enable the following plugins:
 
@@ -45,9 +49,9 @@ Follow these steps to set up your devices with **Live Link VRPN**.
 8. A Live Link Subject with the given name appears under a **VRPN** section when the first data is received. In this example, the subject name is LeftController\_VRPNTracker.
 
    ![Live Link Subject in the VRPN section](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4caaa76a-9472-4c2a-8fc0-9ab6dc444dc5/live-link-subject.png)
-
-
-   If your Live Link VRPN Subject doesn't appear, refer to the [Troubleshooting](https://dev.epicgames.com/documentation/unreal-engine/live-link-vrpn-in-unreal-engine?application_version=5.8#troubleshooting) section below for tips on how to make sure you're receiving data.
+   > [!TIP]
+   >
+   > If your Live Link VRPN Subject doesn't appear, refer to the [Troubleshooting](live-link-vrpn-in-unreal-engine.md#troubleshooting) section below for tips on how to make sure you're receiving data.
 9. **For Tracker type:** Select an **Actor** in the level and add a **LiveLinkComponentController** to it. Set **Subject Representation** to the Live Link VRPN Subject. In this example, the subject is LeftController\_VRPNTracker.
 
    ![Ading a Live Link Component Controller](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e59cf3fa-96b8-4396-92b0-f39a724f27b5/live-link-component-controller.png)
@@ -80,7 +84,7 @@ Follow these steps to change the axis mappings in Unreal Engine for your device.
 If your Live Link VRPN Subject doesn't appear when you add a Live Link Source, try the following tips to troubleshoot.
 
 * Make sure the IP address and port specified in Live Link match the VRPN server.
-* You can use the [LiveLinkXR](https://dev.epicgames.com/documentation/unreal-engine/livelinkxr-in-unreal-engine?application_version=5.8) plugin on the same server to troubleshoot if the stream of data is correctly sent from VRPN.
+* You can use the [LiveLinkXR](livelinkxr-in-unreal-engine.md) plugin on the same server to troubleshoot if the stream of data is correctly sent from VRPN.
 * In Live Link, select the Live Link VRPN Subject and click **View Options > Show Frame Data** to see what data Unreal Engine is receiving.
 
 ![The Show Frame Data View Option](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9b1b6d40-5617-4a27-a80a-a98c8737756a/show-frame-data.png)

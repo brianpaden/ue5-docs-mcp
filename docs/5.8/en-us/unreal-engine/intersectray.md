@@ -1,6 +1,6 @@
 # Intersect Ray
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/IntersectRay
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/intersectray
 
 > Application Version: 5.8
 

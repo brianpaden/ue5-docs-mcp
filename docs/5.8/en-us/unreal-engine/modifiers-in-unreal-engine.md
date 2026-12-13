@@ -4,14 +4,16 @@
 
 > Application Version: 5.8
 
+All about Modifiers for use in your Motion Design projects.
+
 Modifiers provide you with a variety of tools to assist you as a designer for both 2D and 3D layouts. With modifiers you can:
 
-- Rig your designs’ layouts using the [Layout](https://dev.epicgames.com/documentation/unreal-engine/modifiers-in-unreal-engine?application_version=5.8#layout) tools.
-- Edit your 2D and 3D Motion Design primitives with the [Geometry](https://dev.epicgames.com/documentation/unreal-engine/modifiers-in-unreal-engine?application_version=5.8#geometry) tools.
-- Manipulate how your designs render using the [Rendering](https://dev.epicgames.com/documentation/unreal-engine/modifiers-in-unreal-engine?application_version=5.8#rendering) tools.
-- Use the [Transition Logic](https://dev.epicgames.com/documentation/unreal-engine/modifiers-in-unreal-engine?application_version=5.8#transition-logic) modifier to simplify setting up a system for many use-cases, so you won't need to inspect the transition tree.
+- Rig your designs’ layouts using the [Layout](modifiers-in-unreal-engine.md#layout) tools.
+- Edit your 2D and 3D Motion Design primitives with the [Geometry](modifiers-in-unreal-engine.md#geometry) tools.
+- Manipulate how your designs render using the [Rendering](modifiers-in-unreal-engine.md#rendering) tools.
+- Use the [Transition Logic](modifiers-in-unreal-engine.md#transition-logic) modifier to simplify setting up a system for many use-cases, so you won't need to inspect the transition tree.
 
-You can access modifiers from the [Operator Stack](https://dev.epicgames.com/documentation/unreal-engine/operator-stack-in-unreal-engine?application_version=5.8), along with [animators](https://dev.epicgames.com/documentation/unreal-engine/animators-in-unreal-engine?application_version=5.8).
+You can access modifiers from the [Operator Stack](operator-stack-in-unreal-engine.md), along with [animators](animators-in-unreal-engine.md).
 
 ## Adding Modifiers
 
@@ -328,7 +330,7 @@ Enabling the **Orient** property gives you control over how the radial arrangeme
 
 ### Spline Path
 
-You can use the **Spline Path** modifier to have your modified shape follow a spline you create using the [Draw Spline](https://dev.epicgames.com/documentation/unreal-engine/draw-spline-tool-in-unreal-engine?application_version=5.8) tool.
+You can use the **Spline Path** modifier to have your modified shape follow a spline you create using the [Draw Spline](draw-spline-tool-in-unreal-engine.md) tool.
 
 ![Spline Path modifier](https://dev.epicgames.com/community/api/documentation/image/a0d47a27-48bc-4385-9c2b-49a96826573b)
 
@@ -385,70 +387,12 @@ You can use Geometry modifiers to build 3D designs without relying on a dedicate
 
 ![geometry modifiers](https://dev.epicgames.com/community/api/documentation/image/3ecaaa96-28aa-40e8-b857-b020900ea643)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Using these tools requires you to use the built-in <b>Motion Design 2D/3D primitives</b>, or to convert a static mesh for use by Motion Design using the <b>Dynamic Mesh Converter</b>.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 25786998,
-      "caption": "",
-      "alt_text": "2D shapes for use with geometry modifiers",
-      "image": {
-        "id": 25786998,
-        "file_name": "image64.png",
-        "file_size": 20503,
-        "content_type": "image/png",
-        "created_at": "2025-07-10T17:57:28.406+00:00",
-        "height": 420,
-        "width": 358,
-        "storage_key": "d158682a-ecaf-41ae-bcc6-44025a562754",
-        "context": "documentation"
-      },
-      "storage_key": "d158682a-ecaf-41ae-bcc6-44025a562754",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 25786999,
-      "caption": "",
-      "alt_text": "3D shapes for use with geometry modifiers",
-      "image": {
-        "id": 25786999,
-        "file_name": "image19.png",
-        "file_size": 16469,
-        "content_type": "image/png",
-        "created_at": "2025-07-10T17:58:06.130+00:00",
-        "height": 410,
-        "width": 355,
-        "storage_key": "759f00e0-b0df-48f4-a472-3cc366f22ce1",
-        "context": "documentation"
-      },
-      "storage_key": "759f00e0-b0df-48f4-a472-3cc366f22ce1",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Using these tools requires you to use the built-in **Motion Design 2D/3D primitives**, or to convert a static mesh for use by Motion Design using the **Dynamic Mesh Converter**.
+>
+> ![2D shapes for use with geometry modifiers](https://dev.epicgames.com/community/api/documentation/image/d158682a-ecaf-41ae-bcc6-44025a562754)
+>
+> ![3D shapes for use with geometry modifiers](https://dev.epicgames.com/community/api/documentation/image/759f00e0-b0df-48f4-a472-3cc366f22ce1)
 
 ### Auto Size
 
@@ -501,24 +445,8 @@ When enabled, the **Include Children** property causes your modified actor to re
 
 This modifier provides a way for you to take a Motion Design shape like a cube and bend it using a variety of properties.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Bend modifier is dependent on an associated Subdivide modifier, which is automatically added and can't be removed.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The Bend modifier is dependent on an associated Subdivide modifier, which is automatically added and can't be removed.
 
 | ![Bend modifier, simple bend on a shape](https://dev.epicgames.com/community/api/documentation/image/fa8f8a27-ca98-46e0-abe4-43631fdaf153) | ![Bend modifier properties, simple bend](https://dev.epicgames.com/community/api/documentation/image/7a395be8-82c6-457a-a5fe-4f9efa918043) |
 | --- | --- |
@@ -725,24 +653,8 @@ The **Distance** property determines how far your outline extends. You can type 
 
 The **Remove Inside** property hides the part of your shape inside the outline. Enabled by default.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you disable Remove Inside while using Inset Mode, the shape does not appear to change, but the polygons that make up the underlying geometry do change.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If you disable Remove Inside while using Inset Mode, the shape does not appear to change, but the polygons that make up the underlying geometry do change.
 
 [Video: V_ORpZUb](https://dev.epicgames.com/community/api/cms/videos/V_ORpZUb/embed.html)
 
@@ -911,24 +823,8 @@ In both cases, the texture ratio is maintained.
 
 [Video: V_Wf4Ijs](https://dev.epicgames.com/community/api/cms/videos/V_Wf4Ijs/embed.html)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Size to Texture modifier is intended for use with rectangular shapes. Using it with other shapes will result in unintended behavior. Use at your own risk.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> The Size to Texture modifier is intended for use with rectangular shapes. Using it with other shapes will result in unintended behavior. Use at your own risk.
 
 | Size to Texture Properties | Description |
 | --- | --- |
@@ -1002,24 +898,8 @@ The **Capped** property is enabled by default, and closes the ends of the sweep 
 
 By enabling the **Looped** property you connect the ends of your sweep into a closed loop.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If Progress Start, Progress End, or both are enabled, they will override the Looped property and break the loop.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> If Progress Start, Progress End, or both are enabled, they will override the Looped property and break the loop.
 
 ![Spline Sweep Looped](https://dev.epicgames.com/community/api/documentation/image/68e5c249-9484-45f2-8b7b-08586f635d68)
 
@@ -1067,24 +947,8 @@ The **Type** property determines how the polygons are subdivided. There are seve
 
 The **Taper** modifier provides a way for you to narrow your shape, at multiple points along the surface.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Taper modifier is dependent on an associated Subdivide modifier, which is automatically added and can't be removed.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The Taper modifier is dependent on an associated Subdivide modifier, which is automatically added and can't be removed.
 
 To create a smoother shape, you can use the Cuts property of the Subdivide modifier associated with the Taper modifier. Setting the Cuts count to 9 produces a relatively smooth curve. If you reduce the Cuts count to 3, you get a blocky curve instead of a smooth curve.
 
@@ -1130,24 +994,8 @@ The shapes that you create using Motion Design's procedural shape tools aren’t
 
 Static meshes are functional with some modifiers like Grid Arrange, because the geometry has several actors present. However, if you want to use a static mesh with tools such as Patterns and Mirror, you first need to convert it.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Only geometry modifiers require dynamic meshes. All other modifiers are functional when used with static meshes.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Only geometry modifiers require dynamic meshes. All other modifiers are functional when used with static meshes.
 
 ![Dynamic Mesh Converter modifier](https://dev.epicgames.com/community/api/documentation/image/39b009f2-be4e-4220-a9cb-19fe70f24c81)
 
@@ -1377,24 +1225,8 @@ You can apply Masks to your shapes using a combination of two modifiers: **Mask 
 
 You use the Mask Layer (Input) modifier to establish the shape you want to use as a mask. In this example, we use a simple ellipse from the Motion Design shape palette.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This modifier can only mask shapes that have either a Translucent or Masked material type.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This modifier can only mask shapes that have either a Translucent or Masked material type.
 
 #### Mask Set Up
 
@@ -1468,7 +1300,7 @@ You can use the **Sub Layer** modifier to identify the groups in your level to a
 
 ### Sub Layer
 
-After adding a Sub Layer modifier to your actor, you can select animations for the **Change In** and **Change Out** properties. Your selection options populate based on the animations you create and add to [Sequencer](https://dev.epicgames.com/documentation/unreal-engine/cinematics-and-movie-making-in-unreal-engine?application_version=5.8).
+After adding a Sub Layer modifier to your actor, you can select animations for the **Change In** and **Change Out** properties. Your selection options populate based on the animations you create and add to [Sequencer](cinematics-and-movie-making-in-unreal-engine.md).
 
 ![Sub Layer selection options](https://dev.epicgames.com/community/api/documentation/image/8a1c22c6-7d0f-40b4-a8ef-11d48589c5f2)
 

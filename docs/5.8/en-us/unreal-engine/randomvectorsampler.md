@@ -1,8 +1,10 @@
 # Random Vector Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/RandomVectorSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/randomvectorsampler
 
 > Application Version: 5.8
+
+Random Vector Sampler (v1) Output a random vector sampler
 
 ### Description
 

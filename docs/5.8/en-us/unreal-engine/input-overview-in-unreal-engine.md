@@ -4,246 +4,51 @@
 
 > Application Version: 5.8
 
+The Input object is responsible for converting input from the player into data in a form Actors can understand and make use of.
+
 The **PlayerInput** Object is responsible for converting input from the player into data that Actors (like PlayerControllers or Pawns)
 can understand and make use of. It is part of an input processing flow that translates hardware input from players into game events and movement with PlayerInput mappings and InputComponents.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For an example of setting up Input, refer to the <a data-document-id=\"3229199\" href=\"https://dev.epicgames.com/documentation/unreal-engine/setting-up-user-inputs-in-unreal-engine?application_version=5.8\">Setting Up Inputs</a> documentation.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For an example of setting up Input, refer to the [Setting Up Inputs](setting-up-user-inputs-in-unreal-engine.md) documentation.
 
 ## Hardware Input
 
-Hardware input from a player is straightforward. It commonly includes key presses, mouse clicks or mouse movement, and controller button presses or joystick movement. Specialized input devices that don't conform to standard axis or button indices, or that have unusual input ranges, can be configured manually by using the [Raw Input Plugin](https://dev.epicgames.com/documentation/unreal-engine/rawinput-plugin-in-unreal-engine?application_version=5.8).
+Hardware input from a player is straightforward. It commonly includes key presses, mouse clicks or mouse movement, and controller button presses or joystick movement. Specialized input devices that don't conform to standard axis or button indices, or that have unusual input ranges, can be configured manually by using the [Raw Input Plugin](rawinput-plugin-in-unreal-engine.md).
 
 ## PlayerInput
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 2924,
-  "excerpt_assignment_id": 3800,
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "PlayerInput is a UObject within the PlayerController class that manages player input. It is only spawned on the client.  Two structs are\ndefined within PlayerInput.  The first, <strong>FInputActionKeyMapping</strong>, defines an ActionMapping. The other, <strong>FInputAxisKeyMapping</strong>, defines an AxisMapping.\nThe hardware input definitions used in both ActionMappings and AxisMappings are established in InputCoreTypes.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "<b>$ ActionMappings</b> : Map a discrete button or key press to a \"friendly name\" that will later be bound to event-driven behavior. The end effect is that pressing (and/or releasing) a key, mouse button, or keypad button directly triggers some game behavior.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "<b>$ AxisMappings </b>: Map keyboard, controller, or mouse inputs to a \"friendly name\" that will later be bound to continuous game behavior, such as movement.  The inputs mapped in AxisMappings are continuously polled, even if they are just reporting that their input value is currently zero.  This allows for smooth transitions in movement or other game behavior, rather than the discrete game events triggered by inputs in ActionMappings.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "callout",
-      "callout_type": "tip",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "content": "Hardware axes, such as controller joysticks, provide degrees of input, rather than discrete 1 (pressed) or 0 (not pressed) input.  That is, they can be moved to a small degree or a large degree, and your character's movement can vary accordingly. While these input methods are ideal for providing scalable amounts of movement input, AxisMappings can also map common movement keys, like WASD or Up, Down, Left, Right, to continuously-polled game behavior.",
-          "settings": {
-            "is_hidden": false
-          }
-        }
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "header",
-      "content": "Setting Input Mappings",
-      "level": 3,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Input mappings are stored in configuration files, and can be edited in the Input section of Project Settings.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "ordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "In the Level Editor, select <strong>Edit &gt; Project Settings</strong>.",
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "image",
-            "image_id": 27046947,
-            "caption": "",
-            "alt_text": "",
-            "image": {
-              "id": 27046947,
-              "file_name": "ProjectSettingsMenu.png",
-              "file_size": 22885,
-              "content_type": "image/png",
-              "created_at": "2026-10-14T15:30:41.395+00:00",
-              "height": 305,
-              "width": 490,
-              "storage_key": "f250eecd-c27d-4013-994a-f417b97a95dc",
-              "context": "documentation"
-            },
-            "storage_key": "f250eecd-c27d-4013-994a-f417b97a95dc",
-            "context": "documentation",
-            "width": null,
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "Click <strong>Input</strong> in the <strong>Project Settings</strong> tab that appears.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "In this window, you can:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "<strong>Change the properties of (hardware) axis inputs:</strong>\n",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 27047523,
-      "caption": "",
-      "alt_text": "Configure hardware axis inputs",
-      "image": {
-        "id": 27047523,
-        "file_name": "axisconfig.png",
-        "file_size": 92242,
-        "content_type": "image/png",
-        "created_at": "2026-10-14T17:21:41.338+00:00",
-        "height": 666,
-        "width": 1102,
-        "storage_key": "8389bfae-cfaa-4825-81f8-2911cf14469b",
-        "context": "documentation"
-      },
-      "storage_key": "8389bfae-cfaa-4825-81f8-2911cf14469b",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "<strong>Add or edit ActionMappings:</strong>\n",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 27047525,
-      "caption": "",
-      "alt_text": "Configure action mappings",
-      "image": {
-        "id": 27047525,
-        "file_name": "actionmappings.png",
-        "file_size": 109813,
-        "content_type": "image/png",
-        "created_at": "2026-10-14T17:22:14.407+00:00",
-        "height": 666,
-        "width": 1102,
-        "storage_key": "9316d76a-e75e-4f7b-bed3-fd2071192632",
-        "context": "documentation"
-      },
-      "storage_key": "9316d76a-e75e-4f7b-bed3-fd2071192632",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "<strong>Add or edit AxisMappings:</strong>\n",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 27047526,
-      "caption": "",
-      "alt_text": "Configure axis mappings",
-      "image": {
-        "id": 27047526,
-        "file_name": "axismappings.png",
-        "file_size": 112286,
-        "content_type": "image/png",
-        "created_at": "2026-10-14T17:22:39.261+00:00",
-        "height": 666,
-        "width": 1102,
-        "storage_key": "3a7b47fe-6d89-4ef7-87f1-b8951952aa41",
-        "context": "documentation"
-      },
-      "storage_key": "3a7b47fe-6d89-4ef7-87f1-b8951952aa41",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "rBLN",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+PlayerInput is a UObject within the PlayerController class that manages player input. It is only spawned on the client. Two structs are
+defined within PlayerInput. The first, **FInputActionKeyMapping**, defines an ActionMapping. The other, **FInputAxisKeyMapping**, defines an AxisMapping.
+The hardware input definitions used in both ActionMappings and AxisMappings are established in InputCoreTypes.
+
+**$ ActionMappings** : Map a discrete button or key press to a "friendly name" that will later be bound to event-driven behavior. The end effect is that pressing (and/or releasing) a key, mouse button, or keypad button directly triggers some game behavior.
+
+**$ AxisMappings** : Map keyboard, controller, or mouse inputs to a "friendly name" that will later be bound to continuous game behavior, such as movement. The inputs mapped in AxisMappings are continuously polled, even if they are just reporting that their input value is currently zero. This allows for smooth transitions in movement or other game behavior, rather than the discrete game events triggered by inputs in ActionMappings.
+
+> [!TIP]
+> Hardware axes, such as controller joysticks, provide degrees of input, rather than discrete 1 (pressed) or 0 (not pressed) input. That is, they can be moved to a small degree or a large degree, and your character's movement can vary accordingly. While these input methods are ideal for providing scalable amounts of movement input, AxisMappings can also map common movement keys, like WASD or Up, Down, Left, Right, to continuously-polled game behavior.
+
+### Setting Input Mappings
+
+Input mappings are stored in configuration files, and can be edited in the Input section of Project Settings.
+
+1. In the Level Editor, select **Edit > Project Settings**. ![Image](https://dev.epicgames.com/community/api/documentation/image/f250eecd-c27d-4013-994a-f417b97a95dc)
+2. Click **Input** in the **Project Settings** tab that appears.
+
+In this window, you can:
+
+**Change the properties of (hardware) axis inputs:**
+
+![Configure hardware axis inputs](https://dev.epicgames.com/community/api/documentation/image/8389bfae-cfaa-4825-81f8-2911cf14469b)
+
+**Add or edit ActionMappings:**
+
+![Configure action mappings](https://dev.epicgames.com/community/api/documentation/image/9316d76a-e75e-4f7b-bed3-fd2071192632)
+
+**Add or edit AxisMappings:**
+
+![Configure axis mappings](https://dev.epicgames.com/community/api/documentation/image/3a7b47fe-6d89-4ef7-87f1-b8951952aa41)
 
 ## InputComponent
 
@@ -252,7 +57,7 @@ project to game actions, usually functions, set up either in C++ code or Bluepri
 
 The priority stack for input handling by InputComponents is as follows (highest priority first):
 
-1. Actors with "Accepts input" enabled, from most-recently enabled to least-recently enabled.
+1. Actors with "Accepts input" enabled, from most-recently enabled to least-recently enabled. > [!TIP] > If you want a particular Actor to always be the first one considered for input handling, you can re-enable its "Accepts input" and it will be moved to the top of the stack.
 2. Controllers.
 3. Level Script.
 4. Pawns.
@@ -269,8 +74,8 @@ This example is taken from the First Person template provided with Unreal Engine
 
 1. **Hardware Input from Player:** The player presses W.
 2. **PlayerInput Mapping:** The AxisMapping translates W to "MoveForward" with a scale of 1. ![Image](https://dev.epicgames.com/community/api/documentation/image/bcb0c28b-2696-4b87-9865-217a55bdd235)
-3. **InputComponent Priority Stack:** Proceeding through the InputComponent priority stack, the first binding of the "MoveForward" input is in the AFirstPersonBaseCodeCharacter class. This class is the current player's Pawn, so its InputComponent is checked last. This step could also be accomplished in Blueprints by having an InputAxis MoveForward node in the Character's EventGraph. Whatever this node is connected to is what will execute when W is pressed. ![Image](https://dev.epicgames.com/community/api/documentation/image/54b32006-c3ca-4172-8514-abb0ac42dbbc)
-4. **Game Logic:** AFirstPersonBaseCodeCharacter's MoveForward function executes. Blueprint Implementation: ![Image](https://dev.epicgames.com/community/api/documentation/image/326bb7db-4d05-4091-a7c6-45d24ed084e3)
+3. **InputComponent Priority Stack:** Proceeding through the InputComponent priority stack, the first binding of the "MoveForward" input is in the AFirstPersonBaseCodeCharacter class. This class is the current player's Pawn, so its InputComponent is checked last. ```cpp void AFirstPersonBaseCodeCharacter::SetupPlayerInputComponent(class UInputComponent* InputComponent) { // set up gameplay key bindings check(InputComponent); ... InputComponent->BindAxis("MoveForward", this, &AFirstPersonBaseCodeCharacter::MoveForward); ... } ``` This step could also be accomplished in Blueprints by having an InputAxis MoveForward node in the Character's EventGraph. Whatever this node is connected to is what will execute when W is pressed. ![Image](https://dev.epicgames.com/community/api/documentation/image/54b32006-c3ca-4172-8514-abb0ac42dbbc)
+4. **Game Logic:** AFirstPersonBaseCodeCharacter's MoveForward function executes. ```cpp void AFirstPersonBaseCodeCharacter::MoveForward(float Value) { if ( (Controller != NULL) && (Value != 0.0f) ) { // find out which way is forward FRotator Rotation = Controller->GetControlRotation(); // Limit pitch when walking or falling if ( CharacterMovement->IsMovingOnGround() || CharacterMovement->IsFalling() ) { Rotation.Pitch = 0.0f; ``` <!-- truncated: 10 of 16 lines --> — see [source](input-overview-in-unreal-engine.md) Blueprint Implementation: ![Image](https://dev.epicgames.com/community/api/documentation/image/326bb7db-4d05-4091-a7c6-45d24ed084e3)
 
 ## Touch Interface
 
@@ -289,7 +94,7 @@ Always Show Touch Interface (or by running the PC game with -faketouches).
 
 ## Enhanced Input Plugin
 
-For projects that require more advanced input features, like complex input handling or runtime control remapping, the experimental [Enhanced Input Plugin](https://dev.epicgames.com/documentation/unreal-engine/enhanced-input-in-unreal-engine?application_version=5.8) gives developers an easy upgrade path and backward compatibility with the engine's default input system. This plugin implements features like radial dead zones, chorded actions, contextual input and prioritization, and the ability to extend your own filtering and processing of raw input data in an Asset-based environment.
+For projects that require more advanced input features, like complex input handling or runtime control remapping, the experimental [Enhanced Input Plugin](enhanced-input-in-unreal-engine.md) gives developers an easy upgrade path and backward compatibility with the engine's default input system. This plugin implements features like radial dead zones, chorded actions, contextual input and prioritization, and the ability to extend your own filtering and processing of raw input data in an Asset-based environment.
 
 ## Getting Started
 
@@ -326,21 +131,20 @@ Input Actions are the connection between the system and your project's code. You
 
 To make your Pawn class respond to a triggered Input Action, you must bind it to the appropriate type of **Trigger Event** in SetupPlayerInputComponent. The following sample code overrides SetupPlayerInputComponent to bind two Input Actions, MyInputAction and MyOtherInputAction, to handler functions:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "// Make sure that we are using a UEnhancedInputComponent; if not, the project is not configured correctly.\n if (UEnhancedInputComponent* PlayerEnhancedInputComponent = Cast&lt;UEnhancedInputComponent&gt;(PlayerInputComponent))\n {\n    // There are ways to bind a UInputAction* to a handler function and multiple types of ETriggerEvent that may be of interest.\n\n    // This calls the handler function on the tick when MyInputAction starts, such as when pressing an action button.\n    if (MyInputAction)\n    {\n        PlayerEnhancedInputComponent-&gt;BindAction(MyInputAction, ETriggerEvent::Started, this, &amp;AMyPawn::MyInputHandlerFunction);\n    }\n",
-  "lines_of_code": 17,
-  "id": 231112,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzExMTIsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNToxNCswMDowMCJ9--84686c75e63b651f0d39cc8dc49ea1287fa44e72aa50ad183ba102990b29e460",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+// Make sure that we are using a UEnhancedInputComponent; if not, the project is not configured correctly.
+ if (UEnhancedInputComponent* PlayerEnhancedInputComponent = Cast<UEnhancedInputComponent>(PlayerInputComponent))
+ {
+    // There are ways to bind a UInputAction* to a handler function and multiple types of ETriggerEvent that may be of interest.
+
+    // This calls the handler function on the tick when MyInputAction starts, such as when pressing an action button.
+    if (MyInputAction)
+    {
+        PlayerEnhancedInputComponent->BindAction(MyInputAction, ETriggerEvent::Started, this, &AMyPawn::MyInputHandlerFunction);
+    }
 ```
+
+<!-- truncated: 10 of 17 lines --> — see [source](input-overview-in-unreal-engine.md)
 
 Binding Input Actions with the Enhanced Input Plugin replaces the built-in input system's Action and Axis bindings; if you are using the Enhanced Input Plugin, you should only bind Input Actions.
 When binding Input Actions, you can choose between four different handler function signatures, as follows:
@@ -355,20 +159,13 @@ When binding Input Actions, you can choose between four different handler functi
 Input Actions have built-in events that expose them to Blueprints Scripting; C++ developers do not have to create pass-through functions to give Blueprint Scripting developers access to Input Action events.
 A typical handler function might take the following form:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "void AMyPawn::MyFirstAction(const FInputActionValue&amp; Value)\n {\n    // Debug log output to confirm that the handler function is running.\n    UE_LOG(LogTemp, Warning, TEXT(&quot;%s called with Input Action Value %s (magnitude %f)&quot;), TEXT(__FUNCTION__), *Value.ToString(), Value.GetMagnitude());\n    // Use the GetType() function to determine Value&#39;s type, and the [] operator with an index between 0 and 2 to access its data.\n }",
-  "lines_of_code": 6,
-  "id": 231113,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzExMTMsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNToxNCswMDowMCJ9--3961526bed597c79c3cc26a096453e3134f223979114a01c891686fdf8d214e8",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+void AMyPawn::MyFirstAction(const FInputActionValue& Value)
+ {
+    // Debug log output to confirm that the handler function is running.
+    UE_LOG(LogTemp, Warning, TEXT("%s called with Input Action Value %s (magnitude %f)"), TEXT(__FUNCTION__), *Value.ToString(), Value.GetMagnitude());
+    // Use the GetType() function to determine Value's type, and the [] operator with an index between 0 and 2 to access its data.
+ }
 ```
 
 For most use cases, using the `void (const FInputActionValue&)` signature is recommended.
@@ -391,7 +188,7 @@ Populate your Input Mapping Context with all of the relevant Input Actions. For 
 As an example, a character who can swim, walk, and drive vehicles might have an Input Mapping Context for common actions that are always available and always mapped to the same user inputs, and separate Input Mapping Contexts for each mode of travel.
 Developers could then place the vehicle-related Input Actions into a separate Input Mapping Context, which they can then add to the local player upon entering a vehicle, and remove from the local player upon exiting.
 
-Doing this helps to reduce bugs by ensuring that inappropriate Input Actions cannot run (and don't waste CPU cycles), and by avoiding input collisions when a user input is used for different Input Actions by mutually-exclusive Input Mapping Contexts. See the sections on [Modifiers](https://dev.epicgames.com/documentation/unreal-engine/input-overview-in-unreal-engine?application_version=5.8#input-modifiers) and [Triggers](https://dev.epicgames.com/documentation/unreal-engine/input-overview-in-unreal-engine?application_version=5.8#input-triggers) for more details.
+Doing this helps to reduce bugs by ensuring that inappropriate Input Actions cannot run (and don't waste CPU cycles), and by avoiding input collisions when a user input is used for different Input Actions by mutually-exclusive Input Mapping Contexts. See the sections on [Modifiers](input-overview-in-unreal-engine.md#input-modifiers) and [Triggers](input-overview-in-unreal-engine.md#input-triggers) for more details.
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/881216fe-7211-476c-be4f-382440b37439)
 
@@ -407,21 +204,20 @@ There are a large number of input bindings available in the dropdown list. To se
 This simple Input Mapping Context supports Input Actions for running and jumping.
 Once you have populated an Input Mapping Context, you can add it to the Local Player associated with the Pawn's Player Controller . Do this by overriding the PawnClientRestart function and adding a code block like this:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "// Make sure that we have a valid PlayerController.\n if (APlayerController* PC = Cast&lt;APlayerController&gt;(GetController()))\n {\n    // Get the Enhanced Input Local Player Subsystem from the Local Player related to our Player Controller.\n    if (UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem&lt;UEnhancedInputLocalPlayerSubsystem&gt;(PC-&gt;GetLocalPlayer()))\n    {\n        // PawnClientRestart can run more than once in an Actor&#39;s lifetime, so start by clearing out any leftover mappings.\n        Subsystem-&gt;ClearAllMappings();\n\n        // Add each mapping context, along with their priority values. Higher values take priority over lower values.\n",
-  "lines_of_code": 13,
-  "id": 231114,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzExMTQsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNToxNCswMDowMCJ9--76635ed2b4832e982f2be75262173d769fce361e2ded3699f582206f194dfac2",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+// Make sure that we have a valid PlayerController.
+ if (APlayerController* PC = Cast<APlayerController>(GetController()))
+ {
+    // Get the Enhanced Input Local Player Subsystem from the Local Player related to our Player Controller.
+    if (UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PC->GetLocalPlayer()))
+    {
+        // PawnClientRestart can run more than once in an Actor's lifetime, so start by clearing out any leftover mappings.
+        Subsystem->ClearAllMappings();
+
+        // Add each mapping context, along with their priority values. Higher values take priority over lower values.
 ```
+
+<!-- truncated: 10 of 13 lines --> — see [source](input-overview-in-unreal-engine.md)
 
 With your Input Mapping Contexts added, your Pawn is able to respond to any Input Action events you bound in SetupPlayerInputComponent, or that Blueprint Scripting users have set up. If events occur during gameplay that warrant changing the set of available Input Mapping Contexts, you can use ClearAllMappings, AddMappingContext, and RemoveMappingContext to update the set of available commands dynamically.
 Check the [IEnhancedInputSubsystemInterface](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/EnhancedInput/IEnhancedInputSubsystemInterface?application_version=5.8) API reference page for more information.

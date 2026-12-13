@@ -4,17 +4,19 @@
 
 > Application Version: 5.8
 
+How to use commenting, reroutes, and other strategies to organize Material Graphs and keep them easy to read and edit.
+
 As Materials increase in complexity, the node graph can quickly become difficult to read and interact with. Complicated, unorganized graphs can be slow to edit, and difficult to comprehend when a Material is handed off from the primary author to another artist or developer.
 
 ## Material Editor Organization Tools
 
 Unreal Engine includes several tools to improve the organization of your Material graphs.
 
-1. [Commenting](https://dev.epicgames.com/documentation/unreal-engine/organizing-a-material-graph-in-unreal-engine?application_version=5.8#commenting)
-2. [Reroute Nodes](https://dev.epicgames.com/documentation/unreal-engine/organizing-a-material-graph-in-unreal-engine?application_version=5.8#reroutenodes)
-3. [Named Reroutes](https://dev.epicgames.com/documentation/unreal-engine/organizing-a-material-graph-in-unreal-engine?application_version=5.8#namedreroutes)
-4. [Align and Distribute](https://dev.epicgames.com/documentation/unreal-engine/organizing-a-material-graph-in-unreal-engine?application_version=5.8#alignanddistribute)
-5. [Collapse Nodes](https://dev.epicgames.com/documentation/unreal-engine/organizing-a-material-graph-in-unreal-engine?application_version=5.8#collapsenodes)
+1. [Commenting](organizing-a-material-graph-in-unreal-engine.md#commenting)
+2. [Reroute Nodes](organizing-a-material-graph-in-unreal-engine.md#reroutenodes)
+3. [Named Reroutes](organizing-a-material-graph-in-unreal-engine.md#namedreroutes)
+4. [Align and Distribute](organizing-a-material-graph-in-unreal-engine.md#alignanddistribute)
+5. [Collapse Nodes](organizing-a-material-graph-in-unreal-engine.md#collapsenodes)
 
 ## Commenting
 
@@ -60,6 +62,8 @@ You can use a comment box to group a selection of related nodes.
 
 Comment boxes let you move all the nodes within the box as a single group. **Left-click and drag** the header bar to move a comment box.
 
+[Video: 1\_u4gkz59o](https://dev.epicgames.com/community/api/cms/videos/1_u4gkz59o/embed.html)
+
 * You can add and remove nodes by dragging them in or out of the comment box.
 * Resize a comment box by dragging the corners or edges.
 * You can nest comment boxes within one another.
@@ -92,6 +96,8 @@ Left-click and drag the node to a new location. Reroutes allow you to redirect w
 ![New cable path](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d6fb4ed0-62fb-4fef-8ade-0f866c61266f/cable-reroute-example.png)
 
 In this video a Reroute node is used to split a wire in order to feed it into three downstream inputs.
+
+[Video: 1\_o4q32b2n](https://dev.epicgames.com/community/api/cms/videos/1_o4q32b2n/embed.html)
 
 ## Named Reroutes
 
@@ -165,6 +171,8 @@ The Roughness Named Reroute is converted back to a traditional Reroute pin.
 ### Reroute Selection Options
 
 There are selection options for Named Reroute nodes that let you **find and select** corresponding Reroute nodes in the Material Graph.
+
+[Video: 1\_qvxpiwvr](https://dev.epicgames.com/community/api/cms/videos/1_qvxpiwvr/embed.html)
 
 Right-click a **Named Reroute Declaration** node and click **Select Named Reroute Usages** to select all the downstream output nodes for that reroute.
 
@@ -255,6 +263,8 @@ If you mouse over a Collapsed Node you will see a preview of the Material graph 
 ![Hover preview](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/dadca7ea-e0a9-4aaa-a42f-5ea37fada9ba/collapsed-node-preview.png)
 
 **Double-click** a Collapsed Node to view and edit the contents. This opens a sub-graph within the same Material Editor tab.
+
+[Video: 1\_t5myd988](https://dev.epicgames.com/community/api/cms/videos/1_t5myd988/embed.html)
 
 Click **Material Graph** in the breadcrumb navigation at the top of the Material Editor to stop viewing the collapsed nodes and return to the main graph.
 

@@ -4,15 +4,17 @@
 
 > Application Version: 5.8
 
+An overview of Horde Agents.
+
 ## Installing the Horde Agent
 
-For information about deploying new agents, see [Horde > Deployment > Agent](https://dev.epicgames.com/documentation/unreal-engine/horde-agent-deployment-for-unreal-engine?application_version=5.8).
+For information about deploying new agents, see [Horde > Deployment > Agent](horde-agent-deployment-for-unreal-engine.md).
 
 ## Pools
 
 Pools are groups of machines that can be used interchangeably, typically due to being a particular platform or hardware class. Pools simplify the management of build pipelines by allowing DevOps engineers to configure a mapping from agent types to physical machines.
 
-Pools are defined in the [.globals.json](https://dev.epicgames.com/documentation/unreal-engine/horde-schema-for-unreal-engine?application_version=5.8#globals) file, via the `pools` property. Agents may be added to a pool manually through the Horde Dashboard or automatically by matching a particular condition. For example, the following configuration block defines a pool that automatically includes all Windows machines:
+Pools are defined in the [.globals.json](horde-schema-for-unreal-engine.md#globals) file, via the `pools` property. Agents may be added to a pool manually through the Horde Dashboard or automatically by matching a particular condition. For example, the following configuration block defines a pool that automatically includes all Windows machines:
 
 ```
 {
@@ -21,7 +23,7 @@ Pools are defined in the [.globals.json](https://dev.epicgames.com/documentation
 }
 ```
 
-See also: [Condition expression syntax](https://dev.epicgames.com/documentation/unreal-engine/horde-conditions-for-unreal-engine?application_version=5.8)
+See also: [Condition expression syntax](horde-conditions-for-unreal-engine.md)
 
 ## Remoting to Agents
 

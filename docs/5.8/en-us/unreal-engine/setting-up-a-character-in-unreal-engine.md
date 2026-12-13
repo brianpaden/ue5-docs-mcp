@@ -4,15 +4,17 @@
 
 > Application Version: 5.8
 
-![Character](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d1ad8a81-1eaf-4735-a011-855e638e2763/ue5_1-character.png)
+A high-level overview of how to set up a basic character or Skeletal Mesh in Unreal Engine.
+
+![Character](https://dev.epicgames.com/community/api/documentation/image/9858fd9a-0a2c-4e74-8d64-7d45a3fcf594)
 
 No matter your game project or genre, it is likely that at some point you are going to need some kind of animated character to move around in your environment. This may be a character that the player controls or may be some AI-driven entity that interacts with the world in some way. Regardless, you are going to need to know how to set such characters up so that they can properly animate in your world. The purpose of this document is to give you a very high-level overview of how this is done while guiding you to dedicated documents and examples for specific details. For our purposes, we will assume that you want to create a character that is controllable by the player in some way.
 
-Throughout this document, we will make references to various scripting operations that can be done with Blueprints. Anything that can be done in Blueprints can also be done in C++, so you should not feel restricted solely to Blueprint visual scripting. The final section of this document contains references to example content showing the setup in both C++ and in Blueprints.
+> [!NOTE]
+> Throughout this document, we will make references to various scripting operations that can be done with Blueprints. Anything that can be done in Blueprints can also be done in C++, so you should not feel restricted solely to Blueprint visual scripting. The final section of this document contains references to example content showing the setup in both C++ and in Blueprints.
 
-
-
-You can also find an example of the Playable Owen Character on the [Animation Content Examples](https://dev.epicgames.com/documentation/unreal-engine/content-examples-sample-project-for-unreal-engine?application_version=5.8) page under section 1.10.
+> [!TIP]
+> You can also find an example of the Playable Owen Character on the [Animation Content Examples](samples-and-tutorials/content-examples) page under section 1.10.
 
 ## Workflow at a Glance
 
@@ -30,26 +32,26 @@ Each of these steps will generally require a wide variety of further sub-steps t
 
 ## Creating Art Assets
 
-![Art Assets](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e27d4486-a585-4a7d-9d39-b60838bb3454/ue5_1-art-assets.png)
+![Art Assets](https://dev.epicgames.com/community/api/documentation/image/f620ded5-1cf1-4786-8523-12de278052f3)
 
 In many ways, the creation of your art assets may be the most challenging part of the character development process. Generally, there is significant design, modeling, surfacing, rigging, and animation time that must take place long before you even touch the Unreal Engine. While we cannot teach you the nuances of character design and animation, we do have certain tools to help the process along.
 
 ## Importing Skeletal Meshes
 
-![Character Viewport](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/58cd9c0e-aaf1-4d57-9555-c671c4d20ad2/ue5_1-character-viewport.png)
+![Character Viewport](https://dev.epicgames.com/community/api/documentation/image/6585d1d1-62c9-4946-ba9b-197564a1842a)
 
+> [!NOTE]
+> For more information, please see the [FBX Importing](working-with-content\fbx-content-pipeline\fbx-import-options-reference) and [Skeletal Meshes](working-with-content/SkeletalMeshes) documentation.
 
-For more information, please see the [FBX Importing](https://dev.epicgames.com/documentation/unreal-engine/fbx-import-options-reference-in-unreal-engine?application_version=5.8) and [Skeletal Meshes](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-assets-in-unreal-engine?application_version=5.8) documentation.
-
-Properly importing your Skeletal Meshes into Unreal Engine is a vital step in the process of creating your animated characters. Unreal contains a robust importing system with a variety of options to speed up your import process.
+Properly importing your Skeletal Meshes into Unreal Engine is a vital step in the process of creating your animated characters. Unreal Engine contains a robust importing system with a variety of options to speed up your import process.
 
 ## Creating a Player Controller
 
-![Player Controller](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9f3ffe14-8629-41d6-bc4a-7754f3eca7a0/ue5_1-player-controller.png)
+![Player Controller](https://dev.epicgames.com/community/api/documentation/image/c9a18651-019c-4c3a-9b2c-6bb75c241d19)
 
 The PlayerController is a special type of script or Blueprint whose primary purpose is to parse inputs from the player into events that can drive a character. For instance, it can control how moving the analog stick on a controller upward can cause an event that will eventually be used to push the character forward on the screen.
 
-A PlayerController is already an existing Class within Unreal. In the editor, you can create a new Blueprint with a parent class of PlayerController, and then use this to set up your events that will take place upon inputs from the player.
+A PlayerController is already an existing Class within Unreal Engine. In the editor, you can create a new Blueprint with a parent class of PlayerController, and then use this to set up your events that will take place upon inputs from the player.
 
 For an example of a custom Blueprint PlayerController, you can start a new project within the editor (**File > New Project**) and check out the **Blueprint Top Down** template. All of the Blueprint-based templates will contain a PlayerController of some sort (either the default Player Controller or a Player Controller Blueprint), though if you want to see a custom application using a Player Controller, the **Blueprint Top Down** template is the most straight forward.
 
@@ -59,7 +61,7 @@ You can also see a PlayerController in C++ script by creating a new project (**F
 
 ## Creating a Pawn or Character Blueprint
 
-![Character Blueprint](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/08525987-beba-4e3b-9880-c691a3a73918/ue5_1-character-blueprint.png)
+![Character Blueprint](https://dev.epicgames.com/community/api/documentation/image/397e00fc-1f58-4990-95a0-a54029887a95)
 
 Once you have set up your PlayerController, your system is now prepared to handle inputs from the player. Now, however, you have to translate those inputs into something that can in turn drive a character around on the screen. That means those inputs need to be translated (or parsed) into actions. This is where the Pawn or Character classes come into play.
 
@@ -69,7 +71,7 @@ You will notice that we mention two potential classes here: Pawn and Character. 
 
 ### Character Class Setup
 
-![Character Class Setup](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/04d07fe5-7654-4e21-8bc4-1c9acbd4f93a/ue5_1-character-blueprint-graph.png)
+![Character Class Setup](https://dev.epicgames.com/community/api/documentation/image/904b3125-0411-46d8-94d0-8d509abd5c8f)
 
 Your Character Class is going to start with events that are triggered from the PlayerController, and use scripting (including Blueprint visual scripting) to control what to do with those inputs and how they can be used to control the character. For instance, where the PlayerController simply creates a basic event for moving the analog stick on a controller in an upward direction, the Character class is responsible for receiving that event and using it to drive the character forward.
 
@@ -85,7 +87,7 @@ You can also see a Character in C++ script by creating a new project (**File > N
 
 ## Animation Blueprint
 
-![Animation Blueprint](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f41ea1a4-c8ff-4033-b2e0-454544c75b99/ue5_1-animation-blueprint.png)
+![Animation Blueprint](https://dev.epicgames.com/community/api/documentation/image/3c7bcd15-af76-46dd-8941-5cc6e68b488e)
 
 You do most of the heavy lifting of hooking up animation to Characters in the Animation Blueprint.
 
@@ -93,57 +95,51 @@ After you have defined how a Skeletal Mesh Actor moves around in the world in th
 
 Animation Blueprints are by far the most sophisticated aspect of character setup. This is where all of your data comes together to cause your Skeletal Meshes to perform the appropriate animations. To fully understand Animation Blueprints and their power, there are many different animation assets that you should know about, including:
 
-* [State Machines](https://dev.epicgames.com/documentation/unreal-engine/state-machines-in-unreal-engine?application_version=5.8)
-* [Blend Spaces](https://dev.epicgames.com/documentation/unreal-engine/blend-spaces-in-unreal-engine?application_version=5.8)
-* [Sequences](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8)
+- [State Machines](state-machines-in-unreal-engine.md)
+- [Blend Spaces](blend-spaces-in-unreal-engine.md)
+- [Sequences](animation-sequences-in-unreal-engine.md)
 
-These are just the tip of the iceberg. You would do well to look at the [Animation Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8) documentation, and to also look at some of the Animation Blueprints included in some of our examples content, such as the First and Third Person Templates and those found within the Content Examples project.
+These are just the tip of the iceberg. You would do well to look at the [Animation Blueprint](animation-blueprints-in-unreal-engine.md) documentation, and to also look at some of the Animation Blueprints included in some of our examples content, such as the First and Third Person Templates and those found within the Content Examples project.
 
 Once you have created the Animation Blueprint that defines the motion of your character, you will need to make sure you assign it to the **Anim Blueprint Generated Class** property, found under the Mesh Component of the Character Blueprint. This is necessary because you may have multiple Animation Blueprints for each Skeletal Mesh, and the Character Blueprint needs to know the one into which it will be sending the necessary animation and variable data.
 
 ## GameMode Setup
 
-![GameMode Setup](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/41d79a3b-409a-45f9-ae2a-dbd5890e8440/ue5_1-game-mode.png)
+![GameMode Setup](https://dev.epicgames.com/community/api/documentation/image/9b3c3e3b-af09-4e40-831c-c3ede85ef48a)
 
 A GameMode is a special type of class that is used to define your game. Generally speaking, is it going to be just a collection of properties used to define what the essential classes for your game are going to be. The primary properties you will set up include:
 
-* **Game Session Class** - This class of Game Session handles loging approval and online game interface.
-* **Game State Class** - This class controls any special rules or setup for how your game will be played, but is not covered in this document.
-* **Player Controller Class** - This will hold the custom PlayerController you set up for your in-game character.
-* **Player State Class** - This class defines any special rules for replicating relevant player information to all clients.
-* **HUD Class** - This contains any special heads-up display (HUD) classes created, which are not covered in this document.
-* **Default Pawn Class** - This will hold the Character class you set up for your in-game character.
-* **Spectator Class** - This holds any special classes used to control spectators or passive players that just watch the action. These are not covered in this document.
-* **Replay Spectator Class** - This holds any special classes used to control spectators when in a replay. These are not covered in this document.
-* **Server Stat Replicator Class** - Class used to replicate server "stat net" data over.
+- **Game Session Class** - This class of Game Session handles loging approval and online game interface.
+- **Game State Class** - This class controls any special rules or setup for how your game will be played, but is not covered in this document.
+- **Player Controller Class** - This will hold the custom PlayerController you set up for your in-game character.
+- **Player State Class** - This class defines any special rules for replicating relevant player information to all clients.
+- **HUD Class** - This contains any special heads-up display (HUD) classes created, which are not covered in this document.
+- **Default Pawn Class** - This will hold the Character class you set up for your in-game character.
+- **Spectator Class** - This holds any special classes used to control spectators or passive players that just watch the action. These are not covered in this document.
+- **Replay Spectator Class** - This holds any special classes used to control spectators when in a replay. These are not covered in this document.
+- **Server Stat Replicator Class** - Class used to replicate server "stat net" data over.
 
 For testing out your character, you need to at the very least set up the Default Pawn Class and the PlayerController Class properties.
 
 ### World Settings
 
-![World Settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e276bb7f-1e41-4fee-a9c4-6e21ade219f6/ue5_1-button-toolbar-world-settings.png)
+![World Settings](https://dev.epicgames.com/community/api/documentation/image/bea2682e-6ac0-4027-8fbd-c542f77e327b)
 
 Once you have set up your GameMode, the last step to being able to play with your custom Character is to make sure that the current Level is using your GameMode. This is done using the **World Settings** tab, accessible from the **Settings** button located on the main toolbar.
 
 Within the **World Settings**, you will want to make sure you have set the **GameMode Override** to the name of your GameMode class. Once you have done that, you are ready to save and test out your new character!
 
-![Game Mode Settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9599bddc-9fb1-4de3-ba0c-7a033ecac389/ue5_1-game-mode-settings.png)
+![Game Mode Settings](https://dev.epicgames.com/community/api/documentation/image/3e1347e4-9b09-4223-bc37-d90bdf8b518b)
 
 ## Summary
 
 So, to summarize the flow of setup back up the chain:
 
-* Your Level's World Settings are used to set which GameMode you are using.
-* The GameMode specifies which Pawn (Character) Class and which PlayerController Class you will need to play the game.
-* The Character Class:
-  + Contains the Skeletal Mesh that you imported via FBX.
-  + Takes in data from the PlayerController Class and converts it to the movement (not animation).
-  + Stores which Animation Blueprint will be used to drive skeletal animation within its Mesh Component.
-* The Animation Blueprint:
-  + Takes data from the Character Class into its Event Graph.
-  + Uses that data to drive State Machines, Blend Spaces, and other assets.
-  + Those assets use Animation Sequences (skeletal animation data from an FBX file) to animate the character.
-* The final result of the Animation Blueprint is applied to your Skeletal Mesh so that you can see the in-game character animate.
+- Your Level's World Settings are used to set which GameMode you are using.
+- The GameMode specifies which Pawn (Character) Class and which PlayerController Class you will need to play the game.
+- The Character Class: Contains the Skeletal Mesh that you imported via FBX. Takes in data from the PlayerController Class and converts it to the movement (not animation). Stores which Animation Blueprint will be used to drive skeletal animation within its Mesh Component.
+- The Animation Blueprint: Takes data from the Character Class into its Event Graph. Uses that data to drive State Machines, Blend Spaces, and other assets. Those assets use Animation Sequences (skeletal animation data from an FBX file) to animate the character.
+- The final result of the Animation Blueprint is applied to your Skeletal Mesh so that you can see the in-game character animate.
 
 ## Included Examples
 
@@ -151,7 +147,7 @@ There are several examples you can check out in the engine to see how these setu
 
 ### Templates
 
-![Templates](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b8649f03-0430-4ae7-8c44-bddcfc0ef772/ue5_1-new-project.png)
+![Templates](https://dev.epicgames.com/community/api/documentation/image/966284b2-ed7c-4b7f-bae5-c2f36eac8af8)
 
 When you create a new project in Unreal Engine (**File > New Project**), you are given the option to choose a Template. Virtually all of these will use their GameModes, Character Blueprints, Animation Blueprints, and every asset mentioned in this document. For purposes of simplicity and clarity, we strongly recommend you check out the First Person or Third Person Templates.
 
@@ -159,6 +155,6 @@ Each of these Templates is available in a coded form or a Blueprint form so that
 
 ### Content Examples
 
-![Content Examples](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d13afe78-6dc8-42ba-b62a-06571da22573/ue5_1-animation-content-examples.png)
+![Content Examples](https://dev.epicgames.com/community/api/documentation/image/c6742f6b-1282-49a8-86b8-3acf429298c0)
 
 Content Examples are specialized versions of content designed by artists and technicians here at Epic. They are found within a project named **ContentExamples**, which can be downloaded by users via the **Marketplace**. Of particular importance would be the assets found within the **Animation** map inside the **Maps** folder, which shows a variety of uses for Skeletal Mesh animation on a character.

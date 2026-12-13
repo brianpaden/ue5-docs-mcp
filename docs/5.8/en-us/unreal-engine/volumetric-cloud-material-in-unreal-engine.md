@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-The [Volumetric Clouds](https://dev.epicgames.com/documentation/unreal-engine/volumetric-cloud-component-in-unreal-engine?application_version=5.8) component is driven by a volume material. This volumetric cloud material includes parameters in named categories that are simple, clear, and easy to understand when defining the types and shapes of clouds you want, and making them look like storm clouds.
+The default volumetric material used to create various types of cloud types, shapes, and effects.
+
+The [Volumetric Clouds](volumetric-cloud-component-in-unreal-engine.md) component is driven by a volume material. This volumetric cloud material includes parameters in named categories that are simple, clear, and easy to understand when defining the types and shapes of clouds you want, and making them look like storm clouds.
 
 ## Recommended Workflow with the Volumetric Cloud Material
 
@@ -125,9 +127,9 @@ The Multiscatter section has the following settings:
 
 #### Migrating and Redirecting Materials
 
-You can move the original material from Unreal Engine 5.4 to any later version of the engine by following the steps for [Migrating Assets](https://dev.epicgames.com/documentation/unreal-engine/migrating-assets-in-unreal-engine?application_version=5.8).
+You can move the original material from Unreal Engine 5.4 to any later version of the engine by following the steps for [Migrating Assets](migrating-assets-in-unreal-engine.md).
 
-For content like the [Sun Position Calculator](https://dev.epicgames.com/documentation/unreal-engine/geographically-accurate-sun-positioning-tool-in-unreal-engine?application_version=5.5) plugin, you only need to redirect the material to its location in the engine content folder, which can be found here: **Engine > Content > EngineSky > VolumetricClouds**.
+For content like the [Sun Position Calculator](geographically-accurate-sun-positioning-tool-in-unreal-engine.md) plugin, you only need to redirect the material to its location in the engine content folder, which can be found here: **Engine > Content > EngineSky > VolumetricClouds**.
 
 #### Engine Content Original Volumetric Clouds Textures
 

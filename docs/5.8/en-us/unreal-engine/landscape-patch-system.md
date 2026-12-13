@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use the Landscape Patch plugin to procedurally change landscape heightmaps and weightmaps.
+
 Landscape Patch is an editor plugin you can use to procedurally change landscape heightmaps and weightmaps using texture patch components called landscape patches. These patches can be attached to any actor and automatically apply a texture-based modification to a patch edit layer of a given landscape. Patches can read from a texture or render target and apply the results to the landscape in the editor. The results are baked into the final landscape. Any data they require is editor-only, so there is no impact on memory or performance.
 
 ## Landscape Patch Edit Layer

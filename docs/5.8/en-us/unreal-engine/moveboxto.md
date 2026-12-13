@@ -1,6 +1,6 @@
 # Move Box To
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/MoveBoxTo
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/moveboxto
 
 > Application Version: 5.8
 

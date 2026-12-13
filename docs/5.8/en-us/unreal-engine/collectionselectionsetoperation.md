@@ -1,6 +1,6 @@
 # CollectionSelectionSetOperation
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/CollectionSelectionSetOperation
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/collectionselectionsetoperation
 
 > Application Version: 5.8
 

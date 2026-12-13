@@ -1,6 +1,6 @@
 # Set Physics Body Source Bone
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetPhysicsBodySourceBone
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setphysicsbodysourcebone
 
 > Application Version: 5.8
 

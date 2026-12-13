@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-The **Settings** menu in the **Level Editor Toolbar** contains a set of properties that control selecting, editing, and previewing in the Level Viewport. Open the Settings menu from the Main Toolbar (also known as the [Level Editor Toolbar](https://dev.epicgames.com/documentation/unreal-engine/level-editor-toolbar-in-unreal-engine?application_version=5.8)).
+Configure selection, editing, and preview in the Level Viewport.
+
+The **Settings** menu in the **Level Editor Toolbar** contains a set of properties that control selecting, editing, and previewing in the Level Viewport. Open the Settings menu from the Main Toolbar (also known as the [Level Editor Toolbar](level-editor-toolbar-in-unreal-engine.md)).
 
 ![Settings button in the Main Toolbar](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e1ee1e38-a58c-4396-96cb-a57257cbcf5d/ue5_1-main-toolbar-settings-button.png)
 
@@ -21,7 +23,7 @@ The Settings menu contains the following groups of settings:
 
 | **Option** | **Description** |
 | --- | --- |
-| **Allow Translucent Selection** | If enabled, clicking geometry with translucent Materials applied selects the Actor.  Enabling this option makes it possible to select transparent meshes, such as glass objects. Disabling it can be useful in other cases. For example, if you have a room filled with translucent particles, selecting other objects in the room would be difficult with this option enabled because clicking the particles would select the Emitter Actor. |
+| **Allow Translucent Selection** | If enabled, clicking geometry with translucent Materials applied selects the Actor.  [!TIP]  Enabling this option makes it possible to select transparent meshes, such as glass objects. Disabling it can be useful in other cases. For example, if you have a room filled with translucent particles, selecting other objects in the room would be difficult with this option enabled because clicking the particles would select the Emitter Actor. |
 | **Allow Group Selection** | If enabled, selecting an Actor in a group selects the whole group instead of the individual Actor. |
 | **Strict Box Selection** | If enabled, an Actor must be completely within the marquee selection box in order to be selected. |
 | **Box Select Occluded Objects** | If enabled, marquee box select operations also select objects that are occluded by other objects. |
@@ -31,8 +33,8 @@ The Settings menu contains the following groups of settings:
 
 | **Option** | **Description** |
 | --- | --- |
-| **Engine Scalability Settings** | Provides quick access to [Scalability](https://dev.epicgames.com/documentation/unreal-engine/scalability-in-unreal-engine?application_version=5.8) settings that control the fidelity of various rendering features.  Enable the **Monitor Engine Performance?** option to see how changing this settings affects your project's performance in real time. |
-| **Material Quality Level** | Sets the Material quality level used for previewing in the Viewports.  See [Material Quality Switch Expression](https://dev.epicgames.com/documentation/unreal-engine/utility-material-expressions-in-unreal-engine?application_version=5.8#qualityswitch) for more information on setting up Materials to work with this setting. |
+| **Engine Scalability Settings** | Provides quick access to [Scalability](scalability-in-unreal-engine.md) settings that control the fidelity of various rendering features.  Enable the **Monitor Engine Performance?** option to see how changing this settings affects your project's performance in real time. |
+| **Material Quality Level** | Sets the Material quality level used for previewing in the Viewports.  See [Material Quality Switch Expression](utility-material-expressions-in-unreal-engine.md#qualityswitch) for more information on setting up Materials to work with this setting. |
 | **Preview Rendering Level** | Sets the rendering level used by the editor. You can restrict rendering quality to device-specific capabilities, including different version of:   * Android * iOS * D3D |
 
 ## Real Time Audio

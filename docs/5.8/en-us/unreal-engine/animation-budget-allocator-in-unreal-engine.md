@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+System for constraining the time taken for animation data by dynamically throttling Skeletal Mesh Component ticking.
+
 The **Animation Budget Allocator** is a plugin, you can use in **Unreal Engine**, to constrain the computation time allotted for animation data running on specified skeletal meshes. You can use the Animation Budget allocator to reduce the cost of many animating characters, by setting a processing budget, that the Budget Allocator will dynamically throttle Skeletal Mesh Component animation ticking. By setting a fixed CPU budget for animation data, you can maximizing perceived animation quality with minimal system overhead when animating many characters at once.
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e77d7cb4-01ec-4de8-a163-a98d489369e7/bademo.gif)
@@ -18,7 +20,7 @@ The following are targeted areas the Budget Allocator makes optimizations to red
 
 #### Prerequisites
 
-* Enable the Animation Budget Allocator [Plugin](https://dev.epicgames.com/documentation/unreal-engine/working-with-plugins-in-unreal-engine?application_version=5.8). Navigate in the **Menu Bar** to **Edit** > **Plugins** and locate the **Animation Budget Allocator**, listed under the **Animation** section, or by using the Search Bar. Enable the Plugin and restart the editor.
+* Enable the Animation Budget Allocator [Plugin](working-with-plugins-in-unreal-engine.md). Navigate in the **Menu Bar** to **Edit** > **Plugins** and locate the **Animation Budget Allocator**, listed under the **Animation** section, or by using the Search Bar. Enable the Plugin and restart the editor.
 * ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/23ec16c4-8135-49df-ab0b-887ea1534809/enableplugin.png)
 * A Skeletal Mesh character with a character blueprint.
 * An animation to play on the character.
@@ -30,11 +32,11 @@ In order to take advantage of the Animation Blueprint Allocator, you must set th
 To set the character's component class, navigate in the character's blueprint to the **Components** panel and select the Mesh component to open the **Details** panel. Set the **Component Class** property to the **SkeletalMeshComponentBudgeted** option from the drop-down menu.
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/dcd85dd9-9cc4-4a0e-860b-a207c444f7af/setclass.png)
-
-
-Alternativly, you can also add the following C++ code to your `ACharacter` subclass constructor:
-
-`: Super(ObjectInitializer.SetDefaultSubobjectClass<USkeletalMeshComponentBudgeted>(ACharacter::MeshComponentName))`
+> [!NOTE]
+>
+> Alternativly, you can also add the following C++ code to your `ACharacter` subclass constructor:
+>
+> `: Super(ObjectInitializer.SetDefaultSubobjectClass<USkeletalMeshComponentBudgeted>(ACharacter::MeshComponentName))`
 
 In the Budgeting section enable **Auto Calculate Significance** and ensure **Auto Register with Budget Allocator** is enabled.
 
@@ -46,9 +48,11 @@ Create and connect the **Enable Animation Budget** node to the **Event Begin Pla
 
 You can now add the character blueprint to the level, by dragging the asset from the **Content Browser** into the level **viewport**, or by spawning the character using blueprints. The Budget Allocator will be enabled by default when beginning the simulation. You can observe the processing load, using the graph that is rendered over the scene in the viewport.
 
-Both the Enable Animation Blueprint Budget node and the feature must be enabled for the budget allocator to operate. By default the feature is enabled, but can be toggled using the `a.Budget.Enabled` console command during simulation. You can enter a console command using the backtik (`) key, and input the command in the field.
-
-You can toggle the Animation Budget Allocator's debug overlay, to observe its operations in real-time during your project's simulation with the `a.Budget.Debug.Enabled` console command.
+> [!NOTE]
+>
+> Both the Enable Animation Blueprint Budget node and the feature must be enabled for the budget allocator to operate. By default the feature is enabled, but can be toggled using the `a.Budget.Enabled` console command during simulation. You can enter a console command using the backtik (`) key, and input the command in the field.
+>
+> You can toggle the Animation Budget Allocator's debug overlay, to observe its operations in real-time during your project's simulation with the `a.Budget.Debug.Enabled` console command.
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2e22f346-84ee-4f51-8b7f-ddb9fe666b7f/overview.png)
 
@@ -78,7 +82,7 @@ Here you can reference a list of the information present the Animation Budget Al
 | --- | --- |
 | **Initial Tick** | You can use the Initial Tick to observe the initial tick stats when the budget allocator is activated. Using this category you can observe the initial tick's Inclusive Average, Inclusive Max, Exclusive Average and Exclusive Max times in milliseconds (ms). |
 | **Demand** | Here you can observe the demand the Budget Allocator is being operated with. You can observe the Average, Maximum (Max) and Minimum (Min) number of objects that the Budget Allocator is processing. |
-| **Num Registered Components** | Here you can observe the number of registered skeletal mesh components the Budget Allocator is processing, including the multiple skeletal mesh components that comprise [modular characters](https://dev.epicgames.com/documentation/unreal-engine/working-with-modular-characters-in-unreal-engine?application_version=5.8). You can observe the Average, Maximum (Max) and Minimum (Min) number of skeletal mesh objects. |
+| **Num Registered Components** | Here you can observe the number of registered skeletal mesh components the Budget Allocator is processing, including the multiple skeletal mesh components that comprise [modular characters](working-with-modular-characters-in-unreal-engine.md). You can observe the Average, Maximum (Max) and Minimum (Min) number of skeletal mesh objects. |
 | **Throttled** | Here you can observe the number of throttled skeletal mesh objects the Budget Allocator is optimizing. You can observe the Average, Maximum (Max) and Minimum (Min) number of skeletal mesh objects. |
 | **Num Ticked Components** | Here you can observe the number of skeletal mesh objects the Budget Allocator is optimizing per tick. You can observe the Average, Maximum (Max) and Minimum (Min) number of skeletal mesh objects. |
 | **Budget** | Here you can observe the number of skeletal mesh objects the Budget Allocator is able to optimize per tick. You can observe the Average, Maximum (Max) and Minimum (Min) number of skeletal mesh objects. |
@@ -99,9 +103,11 @@ The other present information indicates at what fidelity the animation data is b
 * **Lo** (low detail) - that expensive logic (such as extra character parts or more expensive work that can be skipped at a distance) is not running.
 * **I** (interpolating) - the Skeletal Mesh is interpolating between frames.
 
-When using [Modular Characters](https://dev.epicgames.com/documentation/unreal-engine/working-with-modular-characters-in-unreal-engine?application_version=5.8), you can view individual groups of debug information for each skeletal mesh component that comprises the modular character.
-
-![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7893f5ee-3009-4c68-a5fb-6d22283b19f6/budgetedchar.png)
+> [!NOTE]
+>
+> When using [Modular Characters](working-with-modular-characters-in-unreal-engine.md), you can view individual groups of debug information for each skeletal mesh component that comprises the modular character.
+>
+> ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7893f5ee-3009-4c68-a5fb-6d22283b19f6/budgetedchar.png)
 
 ### Platform Scaling
 
@@ -133,7 +139,7 @@ For example, you can add a `DefaultScalability.ini` file to set the budget for t
 
 You can then override these values within the platform specific scalability settings.
 
-For more information about creating profiles for specific platforms see the [Customizing Device Profiles and Scalability for Android](https://dev.epicgames.com/documentation/unreal-engine/customizing-device-profiles-and-scalability-in-unreal-engine-projects-for-android?application_version=5.8) for an example of building a profile for android devices.
+For more information about creating profiles for specific platforms see the [Customizing Device Profiles and Scalability for Android](customizing-device-profiles-and-scalability-in-unreal-engine-projects-for-android.md) for an example of building a profile for android devices.
 
 ## Animation Budget Allocator C++ API
 

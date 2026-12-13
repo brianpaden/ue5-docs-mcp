@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of the Single Layer Water Material shading model used to render physically based water surfaces.
+
 The **Single Layer Water** material shading model is a material that provides a cost-effective translucency method using a single depth layer. It is a physically-based shading model that supports proper light scattering, absorption, reflection and refraction, and shadowing on water surfaces.
 
 ## Single Layer Water's Implementation
@@ -14,12 +16,12 @@ Single Layer Water shading is a homogeneous volume of a participating medium tha
 
 In the Material Editor, the **Single Layer Water Material** node has four inputs: **Scattering Coefficients**, **Absorption Coefficients**, **PhaseG**, and **Color Scale Behind Water**. These inputs define the look of the water. How translucent the water is is handled by the main material node's **Opacity** input, whereby it controls the ratio between the volume's bi-directional scattering distribution function (BSDF) and the surface's bi-directional reflectance distribution function (BRDF).
 
-You can use [RenderDoc](https://dev.epicgames.com/documentation/unreal-engine/using-renderdoc-with-unreal-engine?application_version=5.8) to perform a frame capture that allows you to see where the Single Layer Water pass happens in the GPU capture. When the Single Layer Water pass happens, the BasePass has already been rendered and lit. The fully lit scene and depth are used as input to the Single Layer Water pass, and reading the buffers is how refraction and translucency is achieved for an Opaque or Masked material.
+You can use [RenderDoc](using-renderdoc-with-unreal-engine.md) to perform a frame capture that allows you to see where the Single Layer Water pass happens in the GPU capture. When the Single Layer Water pass happens, the BasePass has already been rendered and lit. The fully lit scene and depth are used as input to the Single Layer Water pass, and reading the buffers is how refraction and translucency is achieved for an Opaque or Masked material.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/69733853-126f-4fcf-950d-0190c1c6fef8/slw_renderdocoutput.png)
-
-
-Prior to the first item in the list, you can use an optional step to downsample the scene color and depth buffer for the refraction reads. This can speed up rendering but gives a slightly blurry (or low resolution) appearance to objects rendered below the water's surface.
+> [!TIP]
+>
+> Prior to the first item in the list, you can use an optional step to downsample the scene color and depth buffer for the refraction reads. This can speed up rendering but gives a slightly blurry (or low resolution) appearance to objects rendered below the water's surface.
 
 1. All objects with SingleLayerWater are rendered into the GBuffer (including depth) using the user-defined material.
 2. A compute shader is run to tile-classify all of SingleLayerWater based on the MaterialID in the GBuffer.
@@ -56,6 +58,8 @@ The amount of scattering affects how light travels through the medium, and that 
 
 Applying this concept to the default Water Body material, notice how it looks when some amount of scattering is applied, compared to no scattering at all. When there is no scattering, light doesn't bounce or get dispersed in the same way, so the cubes are visible farther down than they are when light is scattered.
 
+[Video: 1\_vw9r5vof](https://dev.epicgames.com/community/api/cms/videos/1_vw9r5vof/embed.html)
+
 Using a higher amount of scattering gives a thicker appearance and consistency to the water. Light scatters much more through the medium, making it more difficult to see objects the deeper they travel. The example below demonstrates the effect of having different amounts of light scattering, from a lower amount to a very high amount, and then to the point where it is impossible to see any part of the cubes below the surface.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/416dab27-4d10-473a-a361-3394017db8a5/slw_scattering_seq_05.png)
@@ -76,15 +80,19 @@ Absorption coefficients control what colors of light are likely to be absorbed m
 
 The example below shows three cubes (red, green, and blue) moving farther into the medium. When using a moderate absorption coefficient for these primary colors (Red =0.0033, Green = 0.0016,Blue = 0.0011), the results show how each color dissipates as they move deeper into the medium. First red goes extinct, then green, and finally blue.
 
+[Video: 1\_sksj2tdu](https://dev.epicgames.com/community/api/cms/videos/1_sksj2tdu/embed.html)
+
 Using the same values and setup as above with the default water material, the three primary-colored cubes each lose their coloring as they submerge and travel deeper into the water. Their colors become extinct in the same order.
 
+[Video: 1\_ukl753yr](https://dev.epicgames.com/community/api/cms/videos/1_ukl753yr/embed.html)
 
-
-When using the default water material, the absorption coefficient values are reversed. Larger values cause colors to go extinct quicker than lower values. The distance light travels through the volume is expressed in reciprocal meters, meaning that it is expressed by dividing 1 by the absorption distance in your material.
-
-The distance setup used looks like this:
-
-![Single Layer Water Absorption](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2bc301a1-1886-4444-838d-81f8a88dcc74/single-layer-water-absorption.png)
+> [!TIP]
+>
+> When using the default water material, the absorption coefficient values are reversed. Larger values cause colors to go extinct quicker than lower values. The distance light travels through the volume is expressed in reciprocal meters, meaning that it is expressed by dividing 1 by the absorption distance in your material.
+>
+> The distance setup used looks like this:
+>
+> ![Single Layer Water Absorption](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2bc301a1-1886-4444-838d-81f8a88dcc74/single-layer-water-absorption.png)
 
 ### PhaseG Function
 
@@ -111,9 +119,9 @@ The comparison below demonstrates how visible caustics can be on surfaces below 
 
 ![Material Caustics: Enabled](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a96b9707-f505-481a-8b4f-8bc60ee7ccc1/slw_caustics_on.png)
 
-
-
-This is simply a visual effect of the material, which is visible above the water material. Moving below the surface of the water does not change the brightness of surfaces behind the water nor does it actually project caustics or shadowing on these surfaces.
+> [!NOTE]
+>
+> This is simply a visual effect of the material, which is visible above the water material. Moving below the surface of the water does not change the brightness of surfaces behind the water nor does it actually project caustics or shadowing on these surfaces.
 
 ### Water Opacity
 

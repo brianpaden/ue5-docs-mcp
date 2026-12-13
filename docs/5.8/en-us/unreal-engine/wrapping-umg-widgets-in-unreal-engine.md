@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Using a Wrap Box to automatically wrap Widgets when width is exceeded.
+
 **Wrap Box** Widget is a widget you can add to the UI layout to arrange child widgets. Arrangement is from left to right. Widgets that exceed the width, will be placed on the next line.
 
 This page gives basic information about using and adjustment the Wrap Box Widget in the UI layout. Also, get familiar with example of using and adjustment the Wrap Box Widget below using **Unreal Motion Graphics UI Designer (UMG)**.
@@ -37,8 +39,14 @@ The white images above could represent different items that the player could buy
 
 For example, "buying" and removing items would automatically update the window:
 
+[Video: 0\_4ujdvtwo](https://dev.epicgames.com/community/api/cms/videos/0_4ujdvtwo/embed.html)
+
 As would "selling" and adding items (automatically wrapping when reaching the max width of the window):
 
+[Video: 0\_5oyd9jez](https://dev.epicgames.com/community/api/cms/videos/0_5oyd9jez/embed.html)
+
 It could also be used to keep things inside it arranged when resizing the window:
+
+[Video: 0\_iruvvqcc](https://dev.epicgames.com/community/api/cms/videos/0_iruvvqcc/embed.html)
 
 While the Wrap Box only checks width to determine when to arrange the Widgets within it, you could also use this in combination with a Scroll Box which will add a scroll bar when the amount of Widgets within the window becomes cut off allowing the user to scroll down to see the remaining Widgets.

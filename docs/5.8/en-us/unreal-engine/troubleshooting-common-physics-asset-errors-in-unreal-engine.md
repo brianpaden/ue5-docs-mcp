@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This tutorial covers how to troubleshoot the two common Physics Asset issues of Exploding and Jittering.
+
 While there are several things that can be out of your control during a physical simulation, there are two issues that are definitely within your power to correct: **Exploding**
 (interpenetrating physics bodies that are set to collide with each other) and **Jitter** (when the **Physics Bodies** refuse to sleep due to micro-movements). Below are some steps for correcting
 these issues.
@@ -31,7 +33,7 @@ even hit the ground.
 Often a small amount of **Linear** and **Angular Damping** on all the Physics Asset's Physics Bodies is more than enough to stop the asset from shaking. However, using large
 values in Linear Damping will cause a Physics Body to slow its movement through the world, even due to gravity. Damping, as it is implemented here, is like the drag of moving through a viscous substance.
 
-If jitter is still an issue, perhaps you have several really small Physics Bodies, check the [Substepping](https://dev.epicgames.com/documentation/unreal-engine/physics-sub-stepping-in-unreal-engine?application_version=5.8) documentation for information on having the
+If jitter is still an issue, perhaps you have several really small Physics Bodies, check the [Substepping](physics-sub-stepping-in-unreal-engine.md) documentation for information on having the
 physics simulation calculates in-between solutions.
 
-See the [Constraints Reference](https://dev.epicgames.com/documentation/unreal-engine/physics-constraint-reference-in-unreal-engine?application_version=5.8) for more details on the properties for Physics Constraints.
+See the [Constraints Reference](physics-constraint-reference-in-unreal-engine.md) for more details on the properties for Physics Constraints.

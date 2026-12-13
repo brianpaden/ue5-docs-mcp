@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Show, hide, enable, and disable fields and widgets in the Details panel.
+
 Sometimes you may want to selectively show, hide, or disable property fields or other UI elements in the **Details** panel based on specific edit conditions. For example, the **Font Resolution** setting in Project Settings shows a dropdown field where you can select pre-set DPI values, but if you check the **Use** **Custom DPI** setting, it shows an integer field instead.
 
 ![The Custom DPI setting changes the field from a dropdown to an integer slider.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7376d52d-51ee-4d38-b758-dc273a8ab91b/enablingcustomdpi.png)
@@ -12,7 +14,7 @@ Unreal Engine (UE) Provides several paths for handling custom edit conditions in
 
 ## Prerequisites
 
-This page uses the [Details Panel Customization Quickstart](https://dev.epicgames.com/documentation/unreal-engine/details-panel-quickstart-guide-for-unreal-engine?application_version=5.8) tutorial as the basis for its examples and refers to the following:
+This page uses the [Details Panel Customization Quickstart](details-panel-quickstart-guide-for-unreal-engine.md) tutorial as the basis for its examples and refers to the following:
 
 * FCustomDataProperty – A custom struct consisting of the following:
   + TSoftObjectPtr CustomTexture
@@ -121,7 +123,9 @@ CustomClassDetailsCustomization.h
 	#endif
 ```
 
-`UUserInterfaceSettings` also uses `bUseCustomFontDPI` in the Font DPI calculations to select whether to use the CustomFontDPI value directly or to convert the FontDPIPreset to an integer value.
+> [!TIP]
+>
+> `UUserInterfaceSettings` also uses `bUseCustomFontDPI` in the Font DPI calculations to select whether to use the CustomFontDPI value directly or to convert the FontDPIPreset to an integer value.
 
 The `CustomFontDPI` property's `EditCondition` uses "bUseCustomFontDPI" directly, which means `bUseCustomFontDPI` must be true to display and use `CustomFontDPI`.
 
@@ -147,7 +151,7 @@ You can use Details panel customizations to create edit conditions that are more
 
 To create a custom edit condition for property fields:
 
-1. Register a delegate that can refresh the Details panel with any properties that you want to trigger the refresh. For more details on this process, see [Refreshing the Details Panel](https://dev.epicgames.com/documentation/unreal-engine/refreshing-custom-details-panels-in-unreal-engine?application_version=5.8).
+1. Register a delegate that can refresh the Details panel with any properties that you want to trigger the refresh. For more details on this process, see [Refreshing the Details Panel](refreshing-custom-details-panels-in-unreal-engine.md).
 2. Use `TSharedRef::Get` and `IPropertyHandle::GetValue` to obtain the value for the property, if needed.
 3. Add or hide properties based on its value. See [Reordering and Hiding Properties](https://dev.epicgames.com/documentation/404) for more details.
 

@@ -1,8 +1,10 @@
 # GroomAssetTerminal
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/GroomAssetTerminal
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/groomassetterminal
 
 > Application Version: 5.8
+
+GroomAssetTerminal (v2) Experimental Groom Asset Terminal Dataflow Node V 2
 
 ### Description
 

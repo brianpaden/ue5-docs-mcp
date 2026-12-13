@@ -1,8 +1,10 @@
 # SkeletalMeshToCollection
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SkeletalMeshToCollection
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/skeletalmeshtocollection
 
 > Application Version: 5.8
+
+SkeletalMeshToCollection (v1) Skeletal Mesh to Collection Dataflow Node
 
 ### Description
 

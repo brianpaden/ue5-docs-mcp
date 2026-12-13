@@ -4,9 +4,13 @@
 
 > Application Version: 5.8
 
-The **CommonUI plugin** provides limited support for [Enhanced Input](https://dev.epicgames.com/documentation/unreal-engine/enhanced-input-in-unreal-engine?application_version=5.8) actions.
+Learn how to incorporate Enhanced Input with CommonUI's input system.
 
-As of UE 5.2, Enhanced Input support has not been tested as thoroughly as other features in CommonUI. We do not recommend attempting to ship titles with this feature at this time.
+The **CommonUI plugin** provides limited support for [Enhanced Input](enhanced-input-in-unreal-engine.md) actions.
+
+> [!NOTE]
+>
+> As of UE 5.2, Enhanced Input support has not been tested as thoroughly as other features in CommonUI. We do not recommend attempting to ship titles with this feature at this time.
 
 ## 1. Required Setup
 
@@ -35,9 +39,9 @@ To set up Enhanced Input Actions within CommonUI, follow these steps:
 3. In the **Settings** for your **PlayerMappableKeySettings**, set the **Metadata** field to an object that implements the ICommonMappingContextMetadataInterface.
 
    ![Player Mappable Key Settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1e1c3574-4c2f-4678-88aa-db0e76a27d7c/mappingmetadata.png)
-
-
-   You might need your Input Action Metadata for something other than CommonUI. Therefore, we advise using a class that implements `ICommonMappingContextMetadataInterface` to ensure flexibility.
+   > [!TIP]
+   >
+   > You might need your Input Action Metadata for something other than CommonUI. Therefore, we advise using a class that implements `ICommonMappingContextMetadataInterface` to ensure flexibility.
 4. Right-click in the Content Browser, then click **Miscellaneous** > **Data Asset** to create a Data Asset.
 5. Select a metadata class that implements `ICommonMappingContextMetadataInterface` as your Data Asset class. Name your Metadata UI\_IA\_GenericMetadata. You can use UCommonMappingContextMetadata as a default, or you can use a custom asset class.
 
@@ -52,7 +56,9 @@ To set up Enhanced Input Actions within CommonUI, follow these steps:
 
    This data asset provides a metadata object where you can set CommonUI action data. If you are already familiar with CommonUI, you might recognize the Nav Bar Priority setting from CommonUI's data tables. You can also extend your input actions with additional metadata by inheriting from *UCommonInputMetadata*.
 
-   You can use the **Per Action Enhanced Input Metadata** to handle the metadata for multiple actions in a single asset rather than creating one asset for each action.
+   > [!TIP]
+   >
+   > You can use the **Per Action Enhanced Input Metadata** to handle the metadata for multiple actions in a single asset rather than creating one asset for each action.
 7. Repeat steps 5-6, but this time leave Is Generic Input Action unchecked. Name this metadata `UI_IA_SpecificMetadata`. This results in a metadata class you can use on any Input Action that is not generic.
 8. Open your Input Action. Set the Metadata to UI\_IA\_GenericMetadata. The Input Action now has all the information needed to function with CommonUI.
 
@@ -83,7 +89,9 @@ You can use Input Actions anywhere you previously used **DataTableRows**to speci
 
   ![Common UI Input Data](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8398d146-6b09-469f-bdcc-3b7ae96aeed1/genericacceptback.png)
 
-If these settings do not appear, check that the [Enable Enhanced Input in CommonUI](https://dev.epicgames.com/documentation/unreal-engine/using-commonui-with-enhnaced-input-in-unreal-engine?application_version=5.8#enableenhanced) setting is set to true.
+> [!NOTE]
+>
+> If these settings do not appear, check that the [Enable Enhanced Input in CommonUI](using-commonui-with-enhnaced-input-in-unreal-engine.md#enableenhanced) setting is set to true.
 
 In Activatable Widgets, you can specify IMCs to apply and remove on activation and deactivation. For better organization, we suggest applying your generic UI IMC wherever you apply other top-level game IMCs.
 

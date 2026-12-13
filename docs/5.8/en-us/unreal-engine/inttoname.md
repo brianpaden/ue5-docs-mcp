@@ -1,8 +1,10 @@
 # Int to Name
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/InttoName
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/inttoname
 
 > Application Version: 5.8
+
+Converts an integer to a string Converts an integer to a name
 
 ### Description
 

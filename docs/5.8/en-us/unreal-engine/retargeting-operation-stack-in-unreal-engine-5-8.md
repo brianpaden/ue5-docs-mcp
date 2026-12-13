@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use operations in the Retarget Stack to get faithfully retargeted poses and animations.
+
 The **IK Retargeter** is a platform you can use to quickly retarget 3D animations from a source character to a target character with a different skeleton structure and proportions while maintaining high visual quality.
 
 The IK Retargeter uses an operation stack to determine how poses and motion data are transferred between a source and target skeletal mesh. The **Retarget Stack** is a modular framework that provides a way to add custom operations for the retargeter. You can reorder and move around all operations in the Retarget Stack.
@@ -12,7 +14,7 @@ Each operation has its own editor interface depending on what you are editing. O
 
 #### Prerequisites
 
-- You have an understanding of [IK Rigs](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-ik-rig?application_version=5.8), [IK Rig Editor](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-in-unreal-engine?application_version=5.8), and [IK Rig Retargeting](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine?application_version=5.5).
+- You have an understanding of [IK Rigs](unreal-engine-ik-rig.md), [IK Rig Editor](ik-rig-in-unreal-engine.md), and [IK Rig Retargeting](ik-rig-animation-retargeting-in-unreal-engine.md).
 
 ## Operations List
 
@@ -42,10 +44,10 @@ By default, the Pelvis Motion operation takes the assigned retarget pelvis from 
 | **Name** | **Description** |
 | --- | --- |
 | **Floor Constraint Weight** | When set, the floor constraint adjusts the vertical pelvis motion separately according to the following rule: When the source pelvis is lower than the reference pose, the target pelvis is lowered proportional to their relative crotch height. When the source pelvis is higher than the reference pose, the target pelvis is raised proportional to their relative crotch height. The range for Floor Constraint Weight is **0-1**. The default value is set to 0. Set the value to **1** to turn the option **On**. |
-| **Source Crotch Offset** | A negative vertical offset in centimeters relative to the pelvis bone of the source. |
-| **Target Crotch Offset** | A negative vertical offset in centimeters relative to the pelvis bone of the target. |
+| **Source Crotch Offset** | A negative vertical offset in centimeters relative to the pelvis bone of the source. > [!NOTE] > Adjust this option until the green dot is located roughly at the crotch of the character. |
+| **Target Crotch Offset** | A negative vertical offset in centimeters relative to the pelvis bone of the target. > [!NOTE] > Adjust this option until the green dot is located roughly at the crotch of the character. |
 | **Use Ground Falloff** | Toggle the option on and off. |
-| **Ground Falloff Height Percent** | Controls the height at which the floor constraint will begin blending in as a percentage of the pelvis height in the retarget pose. At 1, the constraint is active at normal standing height. At 0, the constraint only activates when within 10% of the height off the floor. |
+| **Ground Falloff Height Percent** | Controls the height at which the floor constraint will begin blending in as a percentage of the pelvis height in the retarget pose. > [!NOTE] > Use this to prevent the floor constraint from dampening vertical pelvis motion at normal heights. At 1, the constraint is active at normal standing height. At 0, the constraint only activates when within 10% of the height off the floor. |
 
 #### Pelvis Rotation
 
@@ -114,7 +116,7 @@ The tools within this setting do the following:
 
 _Retarget Chain Settings_
 
-1. **IK Rig Asset**: This property is set from the Default Target IK Rig property from Asset settings. Below, the asset’s bone chains are listed in a scrollable menu.
+1. **IK Rig Asset**: This property is set from the Default Target IK Rig property from Asset settings. Below, the asset’s bone chains are listed in a scrollable menu. > [!NOTE] > You can use a separate target for this setting.
 2. **Chain Mapping Options**: Filters bones using different filtering options: **Hide Mapped Chains**: Hides chains mapped to a source chain. **Hide Unmapped Chains**: Hides chains not mapped to a source chain. **Hide Chains Without IK**: Hides chains not using IK. **Clear Filters**: Clears filter options.
 3. **Auto-Maps Chains**: Automatically assigns source based on matching rule. **Map All (Fuzzy)**: Maps all chains to the source chain with the closest name. **Map Only Empty (Fuzzy)**: Map all unmapped chains to the source chain with the closest name. **Map All (Exact)**: Maps all chains with identical names. Does not change mapping if an exact match is not found. **Map Only Empty (Exact)**: Maps unmapped chains using identical names. Does not change mapping if an exact match is not found. **Clear Filters**: Clears filter options.
 
@@ -158,9 +160,9 @@ Defines which specific bone chain or movement component from the source characte
 
 | **Name** | **Description** |
 | --- | --- |
-| **Root Motion Source** | Determines where to copy the root motion from. **Copy From Source Root**: Copies the motion from the source root bone, but scales it according to relative height difference. **Generate From Target Pelvis**: Uses the retargeted pelvis motion to generate root motion. |
+| **Root Motion Source** | Determines where to copy the root motion from. **Copy From Source Root**: Copies the motion from the source root bone, but scales it according to relative height difference. **Generate From Target Pelvis**: Uses the retargeted pelvis motion to generate root motion. > [!NOTE] > Root Motion is generated from the pelvis. |
 | **Target Pelvis** | The pelvis of the target skeleton. This setting is only used when the RootMotionSource is set to the target pelvis. |
-| **Rotate with Pelvis** | When enabled, this setting applies an offset rotation with the pelvis when generating root motion from the pelvis. |
+| **Rotate with Pelvis** | When enabled, this setting applies an offset rotation with the pelvis when generating root motion from the pelvis. > [!NOTE] > This may cause unwanted rotations, for example, if Pelvis Yaw is animated. |
 
 #### Height Source
 
@@ -201,7 +203,7 @@ Converts the movement from one skeleton to another.
 
 | **Name** | **Description** |
 | --- | --- |
-| **Copy All Source Curves** | Determines whether to copy all curves over to the target animation instance. **When enabled**: All source curves are copied to the target animation instance/asset. **When disabled**: Only remapped curves are copied on the target animation instance/asset. |
+| **Copy All Source Curves** | Determines whether to copy all curves over to the target animation instance. **When enabled**: All source curves are copied to the target animation instance/asset. **When disabled**: Only remapped curves are copied on the target animation instance/asset. > [!NOTE] > This setting also applies when exporting retargeted animations. |
 
 #### Remap Curves
 
@@ -210,7 +212,7 @@ Maps named curves from the source character to the target character.
 | **Name** | **Description** |
 | --- | --- |
 | **Remap Curves** | Toggles curve mapping on and off. |
-| **Curves to Remap** | Adds pairs of source and target curve names to an array to remap. While retargeting, the animation from the source curves are redirected to the curves on the target skeletal meshes. This can be used to drive blendshapes or other downstream systems. |
+| **Curves to Remap** | Adds pairs of source and target curve names to an array to remap. While retargeting, the animation from the source curves are redirected to the curves on the target skeletal meshes. This can be used to drive blendshapes or other downstream systems. > [!NOTE] > By default, the IK Retargeter automatically copies all equivalently named curves from the source to the target. Remapping is only necessary when the Target curve name(s) are different. |
 
 #### Remap Curves Enable Op
 
@@ -224,24 +226,8 @@ Maps named curves from the source character to the target character.
 
 Retargeted assets can only use one copy of an op at a time in the op stack.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Retarget Pose must be the first op in the stack for the retargeting op to work as expected.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Retarget Pose must be the first op in the stack for the retargeting op to work as expected.
 
 #### Source Pose
 
@@ -286,24 +272,8 @@ This operation can be added to the default ops stack and arranged in any order t
 
 This operation can be added to the default ops stack and arranged in any order to optimize retargeting.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Using the Pin Bones operation together with Scale Source improves the animation transfer between to characters of different heights.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Using the Pin Bones operation together with Scale Source improves the animation transfer between to characters of different heights.
 
 #### Pin Bones Setup
 
@@ -379,31 +349,15 @@ Determines which bones to target.
 | --- | --- |
 | **Min Frequency** | Determines the low-pass cutoff point when motion is near zero. Values are set in Hertz (Hz). Higher values result in less smoothing at rest and are more responsive to jitter. Lower values result in more smoothing at rest and less jitter. |
 | **Responsiveness** | Raises the cutoff as angular speed grows. Use values between **0.3-0.8** for the best results. Larger values are snappier on fast turns. Smaller values are smoother but lag during quick motion. |
-| **Velocity Cutoff Hz** | Low-passes the raw angular velocity before it can be used to adapt the derivative cutoff. For best results begin with values between **15-30Hz.** If breathing or pumping of the smoothing onsets or reversals is visible, lower the value. For example between **30-20 Hz**. If responsiveness to fast changes is sluggish, raise the Velocity Cutoff value a bit. |
+| **Velocity Cutoff Hz** | Low-passes the raw angular velocity before it can be used to adapt the derivative cutoff. For best results begin with values between **15-30Hz.** If breathing or pumping of the smoothing onsets or reversals is visible, lower the value. For example between **30-20 Hz**. If responsiveness to fast changes is sluggish, raise the Velocity Cutoff value a bit. > [!WARNING] > Keep under the Nyquist frequency (frame\_rate/2). |
 | **Reset Playback** | Select True or False. When this option is set to true, the filter resets when playback loops in the Editor. |
 
 ### Scale Source
 
 **Scale Source** operations include features that control how the source animation’s scale and proportion-driven translation are adapted to a target character of a different size. This operation can’t be used multiple times in an op stack.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Scale Source operations affect IK Goals that use Blend to Source sub-operations.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Scale Source operations affect IK Goals that use Blend to Source sub-operations.
 
 [Video: V_EvlmPP](https://dev.epicgames.com/community/api/cms/videos/V_EvlmPP/embed.html)
 
@@ -467,24 +421,8 @@ _Stretch Chain Settings_
 
 This operation can be added to the default ops stack and arranged in any order to optimize retargeting.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This operation runs in the same way as FK Chains.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This operation runs in the same way as FK Chains.
 
 #### Pole Vector Alignment Settings
 
@@ -527,7 +465,7 @@ Defines the stages of mapping animation data from a source skeleton to a target 
 
 | **Name** | **Description** |
 | --- | --- |
-| **Copy Base Pose** | When set to True, this setting copies all the source bone transforms with matching names to use as a base pose. This is useful for partial retargeting. |
+| **Copy Base Pose** | When set to True, this setting copies all the source bone transforms with matching names to use as a base pose. This is useful for partial retargeting. > [!NOTE] > No retargeting is applied to the bone transforms, they are assumed to be fully compatible between the source and the target skeletons. |
 | **Copy from Start** | Filters the bones to copy when using Copy Base Pose. If specified, this setting only copies the children of the specified bone (inclusive). |
 | **Bones to Exclude** | Bones added to this list (and their children) don’t have their pose copied. They are left at the reference pose. |
 
@@ -555,7 +493,7 @@ The tools within this setting do the following:
 
 _Solve IK Goals Settings_
 
-1. **IK Rig Asset**: This property is set from the Default Target IK Rig property from [Asset settings](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine?application_version=5.8#creation-and-overview). Below, the asset’s bone chains are listed in a scrollable menu.
+1. **IK Rig Asset**: This property is set from the Default Target IK Rig property from [Asset settings](ik-rig-animation-retargeting-in-unreal-engine.md#creation-and-overview). Below, the asset’s bone chains are listed in a scrollable menu. > [!NOTE] > You can use a separate target for this setting.
 2. **Chain Mapping Options**: Filters bones using different filtering options: **Hide Mapped Chains**: Hides chains mapped to a source chain. **Hide Unmapped Chains**: Hides chains not mapped to a source chain. **Hide Chains Without IK**: Hides chains not using IK. **Clear Filters**: Clears filter options.
 3. **Auto-Maps Chains**: Automatically assigns source based on matching rule. **Map All (Fuzzy)**: Maps all chains to the source chain with the closest name. **Map Only Empty (Fuzzy)**: Map all unmapped chains to the source chain with the closest name. **Map All (Exact)**: Maps all chains with identical names. Does not change mapping if an exact match is not found. **Map Only Empty (Exact)**: Maps unmapped chains using identical names. Does not change mapping if an exact match is not found. **Clear All Mapping**: Clears mapping and sets mappin gto None.
 
@@ -565,9 +503,9 @@ Select a chain from the list to open the Chain Settings options.
 
 | **Name** | **Description** |
 | --- | --- |
-| **Enable IK** | Determines whether to modify the location of the IK goal on this chain. This setting is set to true by default. When this option is disabled on an asset with an IK goal, the IK is still evaluated, but the goal is set to the input bone location from the FK pass. |
+| **Enable IK** | Determines whether to modify the location of the IK goal on this chain. This setting is set to true by default. When this option is disabled on an asset with an IK goal, the IK is still evaluated, but the goal is set to the input bone location from the FK pass. > [!NOTE] > This only has an effect if the chain has an IK goal assigned to it in the Target IK Rig asset. |
 | **Chain Position Alpha** | Retargets the goal position based on the source length and direction. This tool has a range of 0-1. At 0, the goal is left at the input pose bone location. At 1, the goal is transferred in the direction of the source chain, at a distance from the base of the chain proportional to how much it’s compressed or stretched. |
-| **Chain Rotation Alpha** | Retargets the goal rotation based on the source chain end bone rotation. This tool has a range of 0-1. This setting is useful; if no IK retargeting is being performed on this chain before the IK op. At 0, the goal is left at the input pose bone rotation. At 1, the goal is rotated by the same world space rotation applied to the source chain end bone. |
+| **Chain Rotation Alpha** | Retargets the goal rotation based on the source chain end bone rotation. This tool has a range of 0-1. This setting is useful; if no IK retargeting is being performed on this chain before the IK op. At 0, the goal is left at the input pose bone rotation. At 1, the goal is rotated by the same world space rotation applied to the source chain end bone. > [!NOTE] > If the target end bone rotation was already retargeted before this op, this setting may have no effect. The Op Stack doesn’t double-rotate the goal. |
 | **Override Goal Alpha** | Toggle this option on and off. When set to on, the alpha values override the goal alpha settings from the IK Rig asset. The default value is 0. |
 | **Final Position Alpha** | Blends all goal translation offsets on and off. This tool has a range of 0-1. At 0, the goal is left at the input bone location. At 1, the goal is moved to the location generated by the IK goal ops. |
 | **Final Rotation Alpha** | Blends all goal translation offsets on and off. This tool has a range of 0-1. At 0, the goal is left at the input bone location. At 1, the goal is moved to the location generated by the IK goal ops. |
@@ -607,7 +545,7 @@ Select a chain in the list to open these options.
 | **Translation Alpha** | Blends the translational component of BlenToSource in a range of **0-1**. At **0**, the goal is placed at the location. At **1**, the goal is placed at the location of the source chain’s end bone. The default setting is **1**. |
 | **Rotation Alpha** | Blends the amount of FK rotation copying between the retargeted rotation (**0**) and the exact source rotation (**1**) of the chain’s end bone. The default setting is **0**. At **0**, the goal is oriented to the input rotation. At **1**, the goal is oriented to the source chain’s end bone rotation. |
 | **Translation Per Sxis Alpha** | Weight each axis separately when using Blend To Source between the retargeted location (**0**) and the exact source location (**1**) of the chain’s end bone. The default setting is **1**. |
-| **Apply Pelvis Offset** | When set to true, the source locations are affected by the target pelvis motion. When set to false, the Pelvis Motion operation is present, or if the Affect IK weights in the Pelvis Motion op are zero, then this setting has no effect. The default setting is false. |
+| **Apply Pelvis Offset** | When set to true, the source locations are affected by the target pelvis motion. When set to false, the Pelvis Motion operation is present, or if the Affect IK weights in the Pelvis Motion op are zero, then this setting has no effect. The default setting is false. > [!NOTE] > This setting applies all offsets generated in the Pelvis Motion op. |
 
 #### Blend to Source Op Settings
 
@@ -697,7 +635,7 @@ Select a chain in the list to open these options.
 
 | **Name** | **Description** |
 | --- | --- |
-| **Enable Floor Constraint** | Determines whether to apply the floor constraint location of the IK goal on this chain. The default value is set to False. When this option is enabled, the floor constraint adjusts the vertical position of the IK goal according to the following rules: When the source goal bone is lower than the `FloorHeightFalloffStart`, the height of the goal is smoothly blended to the height of the source bone. When the source goal bone is Higher than the `FloorHeightFalloffStart`, the height of the goal is left at its normal retargeted location. |
+| **Enable Floor Constraint** | Determines whether to apply the floor constraint location of the IK goal on this chain. The default value is set to False. When this option is enabled, the floor constraint adjusts the vertical position of the IK goal according to the following rules: When the source goal bone is lower than the `FloorHeightFalloffStart`, the height of the goal is smoothly blended to the height of the source bone. When the source goal bone is Higher than the `FloorHeightFalloffStart`, the height of the goal is left at its normal retargeted location. > [!NOTE] > The floor is assumed to be the XY plane where **Z=0**. This only has an effect if the chain has an IK goal assigned to it in the Target IK Rig asset. |
 | **Alpha** | Blends the effect of the constraint on this goal. This option when toggled On has a range of **0-1**. The setting is set to **0** by default. |
 | **Maintain Height Offset** | Maintains the height difference between the source and target from the retarget pose using a range between **0-1**. The default value is set to **0**. |
 
@@ -790,24 +728,8 @@ A sub-operation that scales and warps specified IK goals based on a specified fo
 
 ### Relative IK Retarget
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To use this experimental sub-operation, add the <b>Spatially Aware Retarget Ops</b> plugin to your project.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> To use this experimental sub-operation, add the **Spatially Aware Retarget Ops** plugin to your project.
 
 This sub-operation takes animation data created from one character and maps it to another character with different proportions. The animation notify data records which parts of the character come in contact with each other during an animation, such as a hand touching a shoulder. Then, when the animation is applied to a different character with different proportions, the same body parts connect in the correct places, based on the new proportions.
 
@@ -830,24 +752,8 @@ When the modifier is applied, it creates **RelativeBodyBakeAnimNotify** data and
 
 ![The RelativeBodyBakeAnimNotify data](https://dev.epicgames.com/community/api/documentation/image/5f501a11-7e60-47df-85f2-07094084b3b0)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you edit the physics asset after creating the animation data, you will have to apply the modifier again to create new animation data that includes your edits.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If you edit the physics asset after creating the animation data, you will have to apply the modifier again to create new animation data that includes your edits.
 
 #### Add Relative IK Retarget Sub-Operation
 
@@ -860,24 +766,8 @@ To add the Relative IK Retarget sub-operation, follow these steps:
 3. In the **Details** tab, under **Physics**, add a **Source Physics Asset Override** and a **Target Physics Asset Override**. Set the source asset to be the physics asset used when generating the animation notify data, and set the target asset to the physics asset of the character you want to apply the animation to. ![The Source Physics Asset Override and Target Physics Asset Override settings](https://dev.epicgames.com/community/api/documentation/image/4ea89855-a6f5-4b8d-b21d-6a994cfb8e2a)
 4. If the source and target assets' skeletons have different hierarchy and names, then use the **Body Mapping** property to map the target asset's bones to the source asset's bones. The relationships between the target and source bones are referred to as body pairs. ![The Body Mapping property](https://dev.epicgames.com/community/api/documentation/image/c6fc94b7-5369-4d01-b411-2b1152b0dc9e)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If the animation doesn't play for the new character, check to make sure the original animation sequence has the animation notify data. The Relative IK Retarget sub-op won't work if there is no animation notify data.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If the animation doesn't play for the new character, check to make sure the original animation sequence has the animation notify data. The Relative IK Retarget sub-op won't work if there is no animation notify data.
 
 #### Relative IK Retarget Settings
 
@@ -906,47 +796,15 @@ To add the Relative IK Retarget sub-operation, follow these steps:
 
 ### Body Intersect Goals
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To use this experimental sub-operation, add the <b>Spatially Aware Retarget Ops</b> plugin to your project.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> To use this experimental sub-operation, add the **Spatially Aware Retarget Ops** plugin to your project.
 
 The **Body Intersect Goals** sub-operation moves specified IK goals based on collisions to prevent a character's body parts from intersecting during an animation. It takes a list of IK goals and a list of body names from a physics asset. The sub-operation checks if the IK goals intersect with the bodies, and adjusts the position of the IK goals to prevent clipping.
 
 [Video: V_Ut7XTd](https://dev.epicgames.com/community/api/cms/videos/V_Ut7XTd/embed.html)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you're using this sub-operation with the Relative IK Retarget sub-operation, put Relative IK Retarget before Body Intersect Goals in the operation stack. Otherwise, the Body Intersect Goals sub-operation will be overwritten.  ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> If you're using this sub-operation with the Relative IK Retarget sub-operation, put Relative IK Retarget before Body Intersect Goals in the operation stack. Otherwise, the Body Intersect Goals sub-operation will be overwritten.
 
 Before using the Body Intersect Goals sub-operation, you must have a target character, which has an associated physics asset and a skeletal mesh body that's set to be collided.
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn to use FSR on mobile devices for improved rendering performance.
+
 AMD's **FidelityFX Super Resolution (FSR)** uses temporal upscaling to produce high-resolution images from low-resolution input. Instead of rendering at native resolution, your application renders at a lower resolution, then uses FSR to upscale the initial render results to native resolution, making it possible to use otherwise costly rendering processes on limited hardware.
 
 **Unreal Engine (UE)** supports a mobile-optimized version of FSR 1.0. This page provides instructions on how to enable Mobile FSR as well as a reference guide for its configuration parameters.
@@ -17,28 +19,12 @@ This implementation of FSR slightly reduces render quality, but produces a perfo
 To enable Mobile FSR, follow these steps:
 
 1. Open the **Plugins** window and enable the **Mobile FSR** plugin, which you can find in the **Rendering** category. ![Enabling the Mobile FSR plugin](https://dev.epicgames.com/community/api/documentation/image/72668066-4f70-466c-8613-89f2c0c95f64)
-2. Set the CVar `r.Mobile.FSR.enabled` to 1. You can do this in the console or in your [Device Profiles](https://dev.epicgames.com/documentation/unreal-engine/setting-up-device-profiles-in-unreal-engine?application_version=5.8).
+2. Set the CVar `r.Mobile.FSR.enabled` to 1. You can do this in the console or in your [Device Profiles](setting-up-device-profiles-in-unreal-engine.md).
 
 Once you enable Mobile FSR, the variables for configuring it become available. The variables `r.Mobile.FSR.RCAS.enabled` and `r.Mobile.FSR.Upsampling.enabled` are both set to 1 (true) by default.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Mobile FSR will take effect in the <a href=\"sharing-and-releasing-projects\\general-mobile-development\\mobile-development-tools\\Previewer\">Mobile Preview</a> in Unreal Editor.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Mobile FSR will take effect in the [Mobile Preview](sharing-and-releasing-projects\general-mobile-development\mobile-development-tools\Previewer) in Unreal Editor.
 
 ## Configure Mobile FSR
 

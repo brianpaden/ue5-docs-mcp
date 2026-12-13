@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A reference for the Project Launcher used to deploy projects.
+
 The Project Launcher is used to cook and deploy builds of your projects to specified platforms for testing, debugging, and releasing your project. The following reference page breaks down the elements that make up the Project Launcher and the settings you can use when creating your own Custom Launch Profiles for deploying your content to different platforms.
 
 ![Project Launcher UI](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6f3bf514-db3b-4172-bd7c-3cef47ae4341/ue5_1-01-project-launcher-ui.png "Project Launcher UI")
@@ -27,7 +29,7 @@ When you click the **Advanced** toggle button, you'll get additional options nex
 
 ![Advance options in the Project Launcher](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d00a66a3-cd69-4ad6-b2b9-f9d81de1cc0a/ue5_1-04-project-launcher-advance.png "Advance options in the Project Launcher")
 
-In the **Custom Launch Profiles** window, you can create your own profiles that enable you to specify many more options for how content is built and deployed, which is detailed more in the [Custom Launch Profiles](https://dev.epicgames.com/documentation/unreal-engine/using-the-project-launcher-in-unreal-engine?application_version=5.8#customlaunchprofiles) section.
+In the **Custom Launch Profiles** window, you can create your own profiles that enable you to specify many more options for how content is built and deployed, which is detailed more in the [Custom Launch Profiles](using-the-project-launcher-in-unreal-engine.md#customlaunchprofiles) section.
 
 ## Custom Launch Profiles
 
@@ -62,7 +64,7 @@ The **Build** section enables you to specify the type of configuration you want 
 | Setting | Description |
 | --- | --- |
 | **Build Configuration** | Choose from the available configurations you want to build and test with your project. Settings of the Build Configuration  * **DebugGame**: This configuration builds the Engine as optimized but leaves the game code debuggable. It is ideal only for debugging game modules. * **Development**: This configuration is equivalent to a release build. Unreal Editor uses the Development configuration by default. When your project is compiled using this configuration, it enables you to see code changes made to your project reflected in the Editor. * **Shipping**: This is the configuration for optimal performance and shipping your game. This configuration strips out console commands, stats, and profiling tools. This configuration should be used when you are ready to release your game. |
-| **Build UAT** | When enabled, the [Unreal Automation Tool](https://dev.epicgames.com/documentation/unreal-engine/automation-test-framework-in-unreal-engine?application_version=5.8) will be built as part of the build. |
+| **Build UAT** | When enabled, the [Unreal Automation Tool](automation-test-framework-in-unreal-engine.md) will be built as part of the build. |
 | **Additional Command Line Parameters** | Parameters specified here will be passed to the app on launch |
 
 ### Cook

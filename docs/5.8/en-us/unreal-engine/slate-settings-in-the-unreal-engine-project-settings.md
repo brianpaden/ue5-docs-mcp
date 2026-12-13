@@ -4,10 +4,12 @@
 
 > Application Version: 5.8
 
+Reference for the Slate Settings section of the Unreal Engine Project Settings.
+
 ## Slate Settings
 
 ### Constraint Canvas
 
 | **Section** | **Description** |
 | --- | --- |
-| **Explicit Canvas Child ZOrder** | Allow children of `SConstraintCanvas` to share render layers.  Children must set explicit ZOrder on their slots to control render order.  We recommend that you enable this setting for mobile platforms. |
+| **Explicit Canvas Child ZOrder** | Allow children of `SConstraintCanvas` to share render layers.  Children must set explicit ZOrder on their slots to control render order.  [!NOTE]  We recommend that you enable this setting for mobile platforms. |

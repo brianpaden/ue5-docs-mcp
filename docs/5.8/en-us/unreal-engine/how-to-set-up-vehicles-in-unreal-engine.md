@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This guide explains how to set up a vehicle to use the Chaos Physics Solver.
+
 The individual assets that make up a vehicle are as follows.
 
 * A Skeletal Mesh
@@ -36,8 +38,10 @@ Before using Chaos Vehicles, the Chaos Plugin needs to be enabled.
 
    ![Enable the Chaos Vehicles plugin](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5d34c5af-21e6-41f5-af33-d1cfd912aeff/vs-plugins-2.png)
 
-* Restart Unreal Editor after enabling the plugin.
-* This plugin will not work with PhysX enabled.
+> [!NOTE]
+>
+> * Restart Unreal Editor after enabling the plugin.
+> * This plugin will not work with PhysX enabled.
 
 ## Creating and Editing Chaos Wheel Blueprints
 
@@ -94,9 +98,13 @@ To create your torque curve, follow these steps:
    ![Select Miscellaneous - Curve](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d0132a1f-f351-4dcc-827d-5dcbe5febf94/vs-curve-3.png)
 3. In the **Content Browser**, double-click **TorqueCurve** to open it in the **Curve Editor**. Add points to create the curve shape to your liking.
 
+   ![Create the curve shape](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/29ae2efd-37db-4400-a767-e787cbb46d45/vs-curve-4.png)
+
 ## Importing a Vehicle Mesh
 
 This guide uses the **Buggy vehicle mesh** from the **Vehicle Game** sample project. In the **Epic Games Launcher** click the **Learn tab** to find the project.
+
+![This is the Vehicle Game project](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c3c45343-f605-4b15-b2e6-ce1b7d55aa6d/vs-vehicle-game.png)
 
 ### Vehicle Physics Editor
 
@@ -108,6 +116,7 @@ After importing a vehicle mesh to your project, follow these steps to view the m
 2. Click the **Physics** tab to open the **Physics Asset Editor**.
 
    ![Click the Physics tab](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d105df2a-3e03-44e2-be9d-2310939d9bf8/vs-mesh-2.png)
+   ![This is the Vehicle Physics Editor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/401c8a4e-5d28-4d23-9850-9e15a30e35f3/vs-mesh-3.png)
 
 ## Creating and Editing a Physics Asset
 
@@ -184,6 +193,8 @@ The node gets the necessary information from the wheels (such as "How fast is it
    ![Select Component To Local node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3b539dd8-c7d6-4809-9ca2-6515d4462040/vs-anim-7.png)
    ![Connect the Wheel Controller node to the Component To Local node. Connect the Component To Local node to the Output Pose node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/227b9aee-b7be-4390-b8ba-a6641fc7b68f/vs-anim-8.png)
 7. (**Optional Step**) If you have additional struts or other suspension needs (like the sample Buggy from **Vehicle Game**), you will need additional nodes in the **Animation Graph** to handle the joints that affect those polygons. For example, in the Buggy, the extra joints are used to control the axle connections to the wheels. These are driven by **Look At** nodes, which, when given the wheel joints, will be driven by the **Wheel Controller** node. The **Look At** nodes will ensure the suspension stays attached to the wheels, as demonstrated in the following example.
+
+   ![Example for the Buggy in Vehicle Game](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/113a05a0-4e92-4bba-aaa0-43d22d156d30/vs-anim-buggy-sample.png)
 
 The Buggy uses the following Look At node composition:
 
@@ -304,4 +315,4 @@ In this section, you will create the Vehicle Blueprint that uses all the assets 
 
    ![Showcase of three Fluid Systems in the level](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/39da5f5c-b2f9-45e7-9aac-7ee17acb03dc/vs-vehicle-demo.gif)
 
-If you have an existing PhysX vehicle that you want to convert to Chaos, follow the [PhysX to Chaos Vehicle Conversion](https://dev.epicgames.com/documentation/unreal-engine/how-to-convert-physx-vehicles-to-chaos-in-unreal-engine?application_version=5.8) guide.
+If you have an existing PhysX vehicle that you want to convert to Chaos, follow the [PhysX to Chaos Vehicle Conversion](how-to-convert-physx-vehicles-to-chaos-in-unreal-engine.md) guide.

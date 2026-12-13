@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A bar at the top of the editor that contains buttons that control multiple functions.
+
 The **Toolbar** is displayed at the top-left of the Blueprint Editor by default. The Blueprint Editor Toolbar buttons provide easy access to common commands needed when editing Blueprints. The Toolbar provides different buttons depending on which mode is active and which Blueprint type you are currently editing.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1eb2fd31-cd4e-490e-a505-f2841a144e32/toolbarbp.png)
@@ -28,8 +30,8 @@ The Toolbar contains two sections:
 | Search Button | Finds references to functions, events, variables, and pins in the current Blueprint. |
 | Blueprint Properties Button | Opens the Blueprint Properties in the **Details** pane. |
 | Blueprint Properties Button | Shows the Class Defaults Panel in the Details Tab |
-| Simulate Button | Starts the game in simulation mode. See the [Simulate In Editor](https://dev.epicgames.com/documentation/unreal-engine/ineditor-testing-play-and-simulate-in-unreal-engine?application_version=5.8#simulateineditor) section for more information. |
-| Play In Editor Button | Starts the game in normal play mode. Clicking the arrow displays the **Play Options** menu. See the [Play In Editor](https://dev.epicgames.com/documentation/unreal-engine/ineditor-testing-play-and-simulate-in-unreal-engine?application_version=5.8#playineditor) section for more information. |
+| Simulate Button | Starts the game in simulation mode. See the [Simulate In Editor](ineditor-testing-play-and-simulate-in-unreal-engine.md#simulateineditor) section for more information. |
+| Play In Editor Button | Starts the game in normal play mode. Clicking the arrow displays the **Play Options** menu. See the [Play In Editor](ineditor-testing-play-and-simulate-in-unreal-engine.md#playineditor) section for more information. |
 | Pause Button | Pauses simulation. When the simulation is paused, the **Resume** and **Frame Skip** buttons will appear on the toolbar. |
 | Resume Button | Resumes execution after a breakpoint is hit or the Pause button is pressed. |
 | Frame Skip Button | Advances a single frame, or tick. This button appears when simulation is paused, or when a breakpoint is hit. |

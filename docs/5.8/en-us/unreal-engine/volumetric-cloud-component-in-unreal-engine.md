@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Real-time cloud rendering using volumetric materials.
+
 The Volumetric Cloud component is a physically-based cloud rendering system that uses a material-driven approach to give artists and designers the freedom to create any type of clouds they need for their projects. The cloud system handles dynamic time-of-day setups that is complemented by the [Sky Atmosphere](https://dev.epicgames.com/documentation/404) and [Sky Light](https://dev.epicgames.com/documentation/404) using the real time capture mode. The system provides scalable, artist-defined clouds that can adapt to projects using ground views, flying, and ground to outer space transitions.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a75c0db7-50bb-4aab-a6e3-ea7a91d0cc2c/vt_cloudexamples.png)
@@ -26,7 +28,9 @@ The complexity of multiple scattering in real-time rendering is solved by using 
 
 The example below shows the difference between no octaves used (single scattering), one octave, and two octaves of multiple scattering approximation. High octaves apply additional scattering approximations to your cloud material but make the shader more expensive in the process.
 
-For games projects, it is recommended to only use a single octave of light multiple scattering for performance considerations. However, you can use high Contribution and low Occlusion values on the **Volumetric Advanced Material** expression in your cloud material to similar effect without impact to performance. See the Volumetric Material section below.
+> [!NOTE]
+>
+> For games projects, it is recommended to only use a single octave of light multiple scattering for performance considerations. However, you can use high Contribution and low Occlusion values on the **Volumetric Advanced Material** expression in your cloud material to similar effect without impact to performance. See the Volumetric Material section below.
 
 **Ground View:**
 
@@ -59,7 +63,9 @@ There are two modes for cloud shadowing available which can be toggled in the cl
 * **Ray marching the volume shadow** uses secondary ray marching to get sharp, colored shadows but is limited in distance that shadows can be traced due to the limited number of samples that can be used. Ray-marched shadows are good for ground to sky to space transitions even though they are more expensive.
 * **Beer shadow maps** use cascaded shadow maps to support far shadow distances for clouds and casting shadows on the ground. They are also faster to render, but are less accurate and lack volumetric self shadow color. Beer shadow maps are usually enough for clouds viewed from the ground.
 
-For console platforms, such as Xbox One and PlayStation 4 or other systems using similar specifications, Beer shadow maps are recommended for cloud shadowing.
+> [!NOTE]
+>
+> For console platforms, such as Xbox One and PlayStation 4 or other systems using similar specifications, Beer shadow maps are recommended for cloud shadowing.
 
 Toggle between these modes inside of your cloud volume material by adding a **Volumetric Advanced Material Output** expression to your material graph. With the node selected, toggle the **Ray March Volume Shadow** checkbox from the Details panel to switch between two types of shadowing.
 
@@ -77,15 +83,17 @@ Enabling **Cast Cloud Shadows** on an atmospheric light allows for the cloud vol
 
 ![Cloud Shadows: Enabled](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fb7821ac-d05d-4c76-9432-1ac1370dae51/shadows_cloudshadows_on.png)
 
-
-
-The **Cloud Shadow Map Resolution Scale** drives the resolution and performance cost of the sunlight shafts. Reducing the radius of the cloud shadow map around the camera with the **Cloud Shadow Extent** property can help focus the shadow map resolution for sharper, better results.
+> [!TIP]
+>
+> The **Cloud Shadow Map Resolution Scale** drives the resolution and performance cost of the sunlight shafts. Reducing the radius of the cloud shadow map around the camera with the **Cloud Shadow Extent** property can help focus the shadow map resolution for sharper, better results.
 
 Casting shadows onto the atmosphere and clouds from opaque objects is enabled with **Cast Shadows on Atmosphere** and **Cast Shadows on Clouds**. Shadowing for large objects is achieved using a large enough **Dynamic Shadow Distance** or using **Far Shadow Distance** on the Directional Light to shadow objects that enable the **Far Shadow** flag in their details.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ed0c4cd9-951d-4763-aad5-f52798d791d9/directionallight_opaqueshadowsonclouds.png)
 
 Simulating light multiple scattering within participating media using the octave approximation can result in some energy being lost. The atmosphere light property **Cloud Scattering Luminance Scale** provides a nice counterbalance that enables you to scale the light contribution using a color picker, making it possible to have more interesting and natural light scattering without the added expense.
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b670054a-b469-4e9a-bcc3-9cbf845005d1/directionallight_cloudluminancescale.png)
 
 These are some examples with different Cloud Scattering Luminance Scales.
 
@@ -95,7 +103,9 @@ Click image for full size.
 
 The Sky Light component provides a Real Time Capture mode that handles interactions with atmosphere, clouds, height fog, and opaque meshes using an Unlit material that is tagged Is Sky. This mode makes it possible to create natural-looking and dynamic time-of-day simulations without sacrificing performance.
 
-Learn more about the Real Time Capture mode and other optimizations in the Sky Light page.
+> [!NOTE]
+>
+> Learn more about the Real Time Capture mode and other optimizations in the Sky Light page.
 
 #### Sky Lighting Cloud Ambient Occlusion
 
@@ -126,9 +136,11 @@ Create a new level (or use an existing one) that contains the following componen
 * A **Sky Light** with **Real Time Capture** optionally enabled if you want to have dynamic time-of-day simulation.
 * A **Volumetric Cloud** component with a volume material assigned to represent the clouds in the sky.
 
-Simplify creation and editing of atmospheric components within your level by using the Environment Light Mixer. It provides relevant settings for each component within a single panel.
-
-For more information, see [Environment Light Mixer](https://dev.epicgames.com/documentation/404).
+> [!TIP]
+>
+> Simplify creation and editing of atmospheric components within your level by using the Environment Light Mixer. It provides relevant settings for each component within a single panel.
+>
+> For more information, see [Environment Light Mixer](https://dev.epicgames.com/documentation/404).
 
 ### Sky Light Cloud Reflections Quality
 
@@ -144,16 +156,19 @@ The [Sky Light](https://dev.epicgames.com/documentation/404) component provides 
 
 Drag the slider to see progressive increase of samples used when tracing the cloud's reflection ray sample counts: 0.25, 0.5, 0.75, 1 (Default), 2, 4, and 8.
 
-The properties **Reflection Sample Count Scale** and **Shadow Reflection Sample Count Scale** are clamped. The following commands can be used to increase scale and sample counts:
+> [!TIP]
+>
+> The properties **Reflection Sample Count Scale** and **Shadow Reflection Sample Count Scale** are clamped. The following commands can be used to increase scale and sample counts:
+>
+> * `r.VolumetricCloud.ReflectionRaySampleMaxCount`
+> * `r.VolumetricCloud.Shadow.ReflectionRaySampleMaxCount`
+> * `r.VolumetricCloud.ViewRaySampleMaxCount`
+> * `r.VolumetricCloud.SampleMinCount`
+> * `r.VolumetricCloud.DistanceToSampleMaxCount`
 
-* `r.VolumetricCloud.ReflectionRaySampleMaxCount`
-* `r.VolumetricCloud.Shadow.ReflectionRaySampleMaxCount`
-* `r.VolumetricCloud.ViewRaySampleMaxCount`
-* `r.VolumetricCloud.SampleMinCount`
-* `r.VolumetricCloud.DistanceToSampleMaxCount`
-
-
-See [Sky Light](https://dev.epicgames.com/documentation/404) for more information on its real time capture mode and reflection quality properties.
+> [!NOTE]
+>
+> See [Sky Light](https://dev.epicgames.com/documentation/404) for more information on its real time capture mode and reflection quality properties.
 
 ### Ray Marching Quality Modes
 
@@ -181,7 +196,9 @@ When adjusting the quality of volumetric cloud shadows on a directional light, t
 
 ### Achieving Cinematic Quality
 
-This is an advanced workflow that bypasses optimizations used by the engine for real time rendering of clouds and sky and can significantly impact performance.
+> [!WARNING]
+>
+> This is an advanced workflow that bypasses optimizations used by the engine for real time rendering of clouds and sky and can significantly impact performance.
 
 Achieving cinematic (or per pixel) quality for the Sky Atmosphere and Volumetric Clouds components is handled through some commands, setting attributes in your cloud material, and by increasing the number of samples used to trace the atmosphere and cloud volume.
 
@@ -206,7 +223,9 @@ The steps below are the primary starting points to achieving the highest quality
    * Set **Cast Cloud Shadow** to cast shadows from clouds onto scene elements and into the atmosphere.
    * Set **Cast Shadows on Clouds** to cast shadows from opaque objects onto cloud layers.
 
-     The Directional Light must have a large enough **Shadow Dynamic Distance** to effectively shadow large objects onto clouds.
+     > [!NOTE]
+     >
+     > The Directional Light must have a large enough **Shadow Dynamic Distance** to effectively shadow large objects onto clouds.
 
      \* Choose between the following quality improvements for Sky Atmosphere based on your project needs:
 6. Choose between the following quality improvements for [Sky Atmosphere](https://dev.epicgames.com/documentation/404) based on your project needs:
@@ -214,14 +233,17 @@ The steps below are the primary starting points to achieving the highest quality
      + Set **r.SkyAtmosphere.FastSkyLUT** to **0**. Disabling this optimization is slower to render, but produces fewer visual artefacts with high-frequency detail that can appear in places like the earth's shadow or scattering lobe.
    * **Increase tracing quality of the atmosphere and sunlight shafts within the atmosphere.**
 
-     Requires `r.SkyAtmosphere.FastSkyLUT` to be enabled.
+     > [!NOTE]
+     >
+     > Requires `r.SkyAtmosphere.FastSkyLUT` to be enabled.
 
      + Set **r.SkyAtmosphere.AerialPerspectiveLUT.FastApplyOnOpaque** to **0**.
      + On the Sky Atmosphere component, use the quality slider **Trace Sample Count Scale** to adjust the number of samples used. If the max range isn't enough, use the command `r.SkyAtmosphere.SampleCountMax` to choose a higher limit and manually enter a value in the property field.
      + Improve the quality of sunlight shafts by increasing the LUT sizes set with the commands **r.SkyAtmosphere.FastSkyLUT.Width** and **r.SkyAtmosphere.FastSkyLUT.Height**.
      + Improve the quality of fog on opaque and transparent surfaces by increasing the size of **r.SkyAtmosphere.AerialPerspectiveLUT.Width**.
-
-     Exercise caution when increasing this value because it is a 3D volume texture that increases memory consumption.
+     > [!WARNING]
+     >
+     > Exercise caution when increasing this value because it is a 3D volume texture that increases memory consumption.
 
 ### Volumetric Material
 
@@ -241,7 +263,9 @@ The examples below demonstrate several varieties of clouds that can be created u
 
 Your volume material has material expression input and output nodes that provide editable attributes forming the basis of your cloud material. Some of these settings have performance implications that increase or reduce the cost of the shader.
 
-It's recommended when using these expressions to parameterize the values of these expressions to quickly and easily adjust their values in a [Material Instance](https://dev.epicgames.com/documentation/unreal-engine/instanced-materials-in-unreal-engine?application_version=5.8).
+> [!TIP]
+>
+> It's recommended when using these expressions to parameterize the values of these expressions to quickly and easily adjust their values in a [Material Instance](instanced-materials-in-unreal-engine.md).
 
 ### Volumetric Cloud Material
 
@@ -257,11 +281,15 @@ Place individual clouds Blueprint Actors in your scene using the example set up 
 
 You'll find an example setup in the `/Tools/CloudCompositing/Maps` folder in the **Composite\_Cloud\_Object Level**. Take a look at the **BP\_CloudMask\_Object** and the **BP\_CloudMask\_Generator** to see how this scene is set up and the available properties you can adjust on this Actor.
 
+[Video: 1\_znxtyi94](https://dev.epicgames.com/community/api/cms/videos/1_znxtyi94/embed.html)
+
 ### Blueprint Painted Clouds
 
 Start painting clouds onto your skies using this example set up to add sparse or densely-packed clouds to your scene. This example uses a play-in-editor game mode with a simple user interface to paint clouds using your mouse cursor that can scale the brush, its intensity, and more.
 
 You'll find an example setup in the `/Tools/CloudCompositing/Maps` folder in the **Paint\_Clouds** Level. Select the **BP\_PaintClouds** Actor to explore some of the properties you can change for how your cloud is painted.
+
+[Video: 1\_b3r3bddw](https://dev.epicgames.com/community/api/cms/videos/1_b3r3bddw/embed.html)
 
 To start painting clouds, press **Play** in the main toolbar to play-in-editor. Use the following to start painting clouds in the scene:
 
@@ -285,7 +313,7 @@ The Volumetric Cloud and Sky Atmosphere components support the following platfor
 | **Volumetric Clouds** | NO | YES\*\* | YES | YES |
 
 \* Requires a skydome mesh with a material that has **Is Sky** enabled.
-\*\* To achieve acceptable performance on these platforms, it is recommended to evaluate cloud self shadowing using the shadow map approach instead of secondary tracing mentioned in the [Volume Ray Marching and Shadows Maps](https://dev.epicgames.com/documentation/unreal-engine/volumetric-cloud-component-in-unreal-engine?application_version=5.8#volumeraymarchingandshadowmaps) section.
+\*\* To achieve acceptable performance on these platforms, it is recommended to evaluate cloud self shadowing using the shadow map approach instead of secondary tracing mentioned in the [Volume Ray Marching and Shadows Maps](volumetric-cloud-component-in-unreal-engine.md#volumeraymarchingandshadowmaps) section.
 
 ### Controlling Cloud Tracing Quality
 
@@ -298,9 +326,9 @@ The cloud system performs a number of traces through the volume material. The qu
 For different platforms, it's important to strike a balance between performance and quality. The **Cloud Tracing** properties enable you to scale the tracing quality of key cloud attributes, like clouds in reflections, shadowing samples for clouds and clouds in reflections, and the distance from the camera that cloud shadowing should stop.
 
 ![The Cloud Tracing properties](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6eb3d9ee-7d8e-4361-b88d-7abe93f70745/performance-tracing-quality-properties.png)
-
-
-Each of these properties has its own console command that can be set individually per-platform using the Device Profiles configuration (\*.ini) file. This provides a broad level of flexibility when setting target scalability across different platforms.
+> [!TIP]
+>
+> Each of these properties has its own console command that can be set individually per-platform using the Device Profiles configuration (\*.ini) file. This provides a broad level of flexibility when setting target scalability across different platforms.
 
 ### Optimizing your Volume Cloud Material
 
@@ -333,7 +361,9 @@ While ray marching the atmosphere, a cloud material sample is taken in two steps
    2. The values can be accessed using the **Volumetric Advanced Input** node, which avoids computing the conservative density values that have already been evaluated in Step 1.
 3. Otherwise, if the Conservative Density of X is equal to or less than 0, the more expensive material evaluation is skipped and goes to the next sample.
 
-Unreal Engine doesn't support dynamic branching in its material graph. The ConservativeDensity input enables dynamic branching to skip the more expensive material evaluation that can happen. When Unreal Engine natively supports dynamic branching in materials, inputs like this will be obsolete and let technical artists make decisions for what can be dynamically skipped.
+> [!NOTE]
+>
+> Unreal Engine doesn't support dynamic branching in its material graph. The ConservativeDensity input enables dynamic branching to skip the more expensive material evaluation that can happen. When Unreal Engine natively supports dynamic branching in materials, inputs like this will be obsolete and let technical artists make decisions for what can be dynamically skipped.
 
 ### Ray Tracing and Volumetric Clouds
 

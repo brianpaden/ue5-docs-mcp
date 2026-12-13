@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
+Set up a simple deployment for Virtual Assets in your project.
+
 This guide explains how to virtualize a small sample or test project.
 
 ## 1. Required Setup
 
-This guide does not require a specific platform or template project, and you can follow along with any Unreal Engine project. However, your project must be set up to use **Perforce** as source control, and you need to set up the **in-editor check-in workflow**. For more information about Perforce setup, refer to [Using Perforce as Source Control](https://dev.epicgames.com/documentation/unreal-engine/using-perforce-as-source-control-for-unreal-engine?application_version=5.8) and [Source Control Inside Unreal Editor](https://dev.epicgames.com/documentation/unreal-engine/using-source-control-in-the-unreal-editor?application_version=5.8).
+This guide does not require a specific platform or template project, and you can follow along with any Unreal Engine project. However, your project must be set up to use **Perforce** as source control, and you need to set up the **in-editor check-in workflow**. For more information about Perforce setup, refer to [Using Perforce as Source Control](using-perforce-as-source-control-for-unreal-engine.md) and [Source Control Inside Unreal Editor](using-source-control-in-the-unreal-editor.md).
 
-You also need to set up a **shared Derived Data Cache (DDC)** for your project to act as your fast cache storage. For more information, refer to [Derived Data Cache (DDC)](https://dev.epicgames.com/documentation/unreal-engine/using-derived-data-cache-in-unreal-engine?application_version=5.8).
+You also need to set up a **shared Derived Data Cache (DDC)** for your project to act as your fast cache storage. For more information, refer to [Derived Data Cache (DDC)](using-derived-data-cache-in-unreal-engine.md).
 
 ## 2. Config File Setup
 
@@ -38,7 +40,7 @@ This enables virtualization for all currently-supported assets. These settings h
 * **CacheStorageHierarchy** sets DDCCache as your fast cache storage backend. If your project can find bulk data payloads here, it will prefer pulling that data from this source.
 * **PersistentStorageHierarchy** sets SourceControlCache as the persistent storage backend. This is a location where your project is guaranteed to find bulk data payloads if all other backends fail.
 
-Refer to the [Backend Graphs](https://dev.epicgames.com/documentation/unreal-engine/backend-graphs-for-virtual-assets-in-unreal-engine?application_version=5.8) page for more details about defining backends for your project.
+Refer to the [Backend Graphs](backend-graphs-for-virtual-assets-in-unreal-engine.md) page for more details about defining backends for your project.
 
 ## 3. Virtualize a Package
 
@@ -55,7 +57,9 @@ The **Unreal Virtualization Tool** can also submit change lists. The source code
 | ClientSpecName | The name of the workspace to submit from. |
 | Changelist | The changelist to virtualize and submit. |
 
-Normally you should not virtualize assets without submitting them. However, this tool makes it possible by adding `-NoSubmit` to the command line. The packages in the changelist will be virtualized, but the changelist itself will not be submitted.
+> [!NOTE]
+>
+> Normally you should not virtualize assets without submitting them. However, this tool makes it possible by adding `-NoSubmit` to the command line. The packages in the changelist will be virtualized, but the changelist itself will not be submitted.
 
 ## 4. Validate Your Virtualized Package
 
@@ -79,6 +83,6 @@ This console command can take either a full path or a package path, and it will 
 
 Now that you have a basic implementation of Virtual Assets in place, you can configure it to suit your project's needs. The following pages provide more information about the ways you can customize your setup:
 
-* [Virtual Assets Overview](https://dev.epicgames.com/documentation/unreal-engine/overview-of-virtual-assets-in-unreal-engine?application_version=5.8) has guidelines about how to configure and deploy Virtual Asset support in your project.
-* [Backend Graphs for Virtual Assets](https://dev.epicgames.com/documentation/unreal-engine/backend-graphs-for-virtual-assets-in-unreal-engine?application_version=5.8) provides information about setting up Virtualization Graphs.
-* [Debugging Virtual Assets](https://dev.epicgames.com/documentation/unreal-engine/debugging-virtual-assets-in-unreal-engine?application_version=5.8) explains how to output information about Virtual Assets for troubleshooting and debugging.
+* [Virtual Assets Overview](overview-of-virtual-assets-in-unreal-engine.md) has guidelines about how to configure and deploy Virtual Asset support in your project.
+* [Backend Graphs for Virtual Assets](backend-graphs-for-virtual-assets-in-unreal-engine.md) provides information about setting up Virtualization Graphs.
+* [Debugging Virtual Assets](debugging-virtual-assets-in-unreal-engine.md) explains how to output information about Virtual Assets for troubleshooting and debugging.

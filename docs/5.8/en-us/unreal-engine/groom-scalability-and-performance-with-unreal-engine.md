@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
+Learn about using scalability options for you grooms and optimizing them for your projects.
+
 This page contains information on scalability and performance options you can use with grooms.
 
 ## Geometry Scalability
 
 Strands geometry offers natural hair motion and looks, but it needs an allocated performance budget and is not supported on all platforms. When Strands geometry is not possible, grooms can rely on Groom cards (imported or generated with the Hair Card Generator plugin) and groom meshes. A given level of detail (LOD) can be set up to have both strands and card / meshes geometry, allowing graceful switching from one or the other depending on platform support and scalability settings.
 
-You can find more information about what platforms grooms support on the [Groom Platforms Support](https://dev.epicgames.com/documentation/unreal-engine/groom-platform-support-in-unreal-engine?application_version=5.8) page.
+You can find more information about what platforms grooms support on the [Groom Platforms Support](groom-platform-support-in-unreal-engine.md) page.
 
 For more information on generating groom cards, see the [Hair Card Generator](https://dev.epicgames.com/documentation/404) page.
 
@@ -50,7 +52,9 @@ When the groom binding is set to **Rigid** (and has no simulation or RBF), no in
 
 By default, non-visible grooms casting shadow will be updated and voxelized in order to cast "up-to-date" shadows. The interpolation and voxelization of these non-visible grooms can be disabled with `r.HairStrands.Shadow.CastShadowWhenNonVisible` which will save some interpolation cost.
 
-Using the console command `r.HairStrands.Shadow.CastShadowWhenNonVisible` could be a sensible option if the groom's shadow is barely noticeable.
+> [!TIP]
+>
+> Using the console command `r.HairStrands.Shadow.CastShadowWhenNonVisible` could be a sensible option if the groom's shadow is barely noticeable.
 
 ## Shadowing
 
@@ -80,7 +84,9 @@ During the rasterization the console command `r.Shadow.Virtual.SMRT.SamplesPerRa
 * When using **Multi-Sample Anti-Aliasing** (MSAA) technique (default), the number of sub-pixel samples can vary from 1 to 8 (set to 4 by default).
 * You can opt-in for a **Per-Pixel Linked List** (PPLL) technique for larger sub-pixel count (up to 32), which allows finer transparency results. This technique stores a long list of samples per pixel.
 
-  This option is very expensive and should only be used for linear media, and precomputed cinematics.
+  > [!WARNING]
+  >
+  > This option is very expensive and should only be used for linear media, and precomputed cinematics.
 
 ## Environment Lighting
 
@@ -91,7 +97,9 @@ For environment lighting, hair can use two techniques for trading quality over s
 
 Small scale occlusion is enabled with `r.HairStands.SkyLighting.ScreenTraceOcclusion` for accounting fine detail occlusion. For example, having a close up on eyelashes.
 
-Often, ambient occlusion cast by hair is really soft and barely noticeable, but can have significant cost. You can disable this ambient occlusion with `r.HairStrands.SkyAO 0`
+> [!TIP]
+>
+> Often, ambient occlusion cast by hair is really soft and barely noticeable, but can have significant cost. You can disable this ambient occlusion with `r.HairStrands.SkyAO 0`
 
 ## Ray Tracing
 

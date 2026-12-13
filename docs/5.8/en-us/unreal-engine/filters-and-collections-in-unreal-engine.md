@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use filters and Collections to sort and group Assets within the Content Browser.
+
 **Filters** and **Collections** are two different ways to sort and group Assets inside the Content Browser. There are a few key differences between them:
 
 * Filters **automatically** show or hide Assets in the Asset View. You can have multiple filters active at the same time, and toggle them on or off individually. Filters are saved locally and shared across projects.
@@ -32,7 +34,9 @@ Click a filter to add it to the **Filters** area. You can also add all filters u
 * A minus sign (**-**) means only some filters in that category are enabled.
 * An empty checkbox means no filters in that category are enabled.
 
-Filters are additive, which means that any new filters you add will increase the number of possible Assets that display in the Asset View. For example, if you start by selecting the **Static Mesh** filter, you will only see Static Meshes. If you then select the **Blueprint** filter, you will see Static Meshes and Blueprints.
+> [!TIP]
+>
+> Filters are additive, which means that any new filters you add will increase the number of possible Assets that display in the Asset View. For example, if you start by selecting the **Static Mesh** filter, you will only see Static Meshes. If you then select the **Blueprint** filter, you will see Static Meshes and Blueprints.
 
 You can also create **custom filters** from the drop-down menu. Go to **Custom Filter > Create New Filter**, then enter the following information in the window that appears:
 
@@ -40,7 +44,7 @@ You can also create **custom filters** from the drop-down menu. Go to **Custom F
 
 * **Filter Label**: Give your filter a name. Filter names must be unique.
 * **Color**: Use the color wheel to select the color that this filter will use in the Filters area of the Content Browser.
-* **Filter String**: Enter the criteria for the Assets shown by this filter. You can use [advanced search operators](https://dev.epicgames.com/documentation/unreal-engine/advanced-search-syntax-in-unreal-engine?application_version=5.8).
+* **Filter String**: Enter the criteria for the Assets shown by this filter. You can use [advanced search operators](advanced-search-syntax-in-unreal-engine.md).
 
 ### Disabling Filters
 
@@ -55,7 +59,9 @@ In this example, the Level and Material filters are enabled, and the AnimBP and 
 
 ### Deleting Custom Filters
 
-Deleting a custom filter using this workflow does **not** have a confirmation dialog and cannot be undone.
+> [!WARNING]
+>
+> Deleting a custom filter using this workflow does **not** have a confirmation dialog and cannot be undone.
 
 To delete a custom filter, follow these steps:
 
@@ -73,8 +79,8 @@ Right-clicking a filter in the **Filters** area opens a context menu with the fo
 | **Enable Only This: [Filter Name]** | Disables all other filters except for the currently selected one. |
 | **Enable All Filters** | Enables all filters. |
 | **Disable All Filters** | Disables all filters. Note that this doesn't remove any filters from the Search and Filters bar. |
-| **Remove All Filters** | Removes all filters from the Search and Filters bar.  This operation cannot be undone. |
-| **Remove All But This: [Filter Name]** | Removes all filters except for the currently selected one from the Search and Filters bar.  This operation cannot be undone. |
+| **Remove All Filters** | Removes all filters from the Search and Filters bar.  [!WARNING]  This operation cannot be undone. |
+| **Remove All But This: [Filter Name]** | Removes all filters except for the currently selected one from the Search and Filters bar.  [!WARNING]  This operation cannot be undone. |
 
 ### Using the Recently Opened Filter
 
@@ -116,7 +122,9 @@ To create a new Collection, follow these steps:
    | **Local Collection** | Local Collections are only available on your local machine. |
 3. Enter a name for your new Collection, then press **Enter**.
 
-You can create child Collections by right-clicking a Collection, then selecting **New** from the context menu that appears and following steps 1-3 outlined above.
+> [!TIP]
+>
+> You can create child Collections by right-clicking a Collection, then selecting **New** from the context menu that appears and following steps 1-3 outlined above.
 
 ### Adding Assets to Collections
 
@@ -125,10 +133,14 @@ You can add one or more Assets to a Collection by using one of the following met
 * Click the Asset to select it, then drag it into a Collection.
 * Right-click the Asset. Then, from the context menu, select **Manage Collections**, and click the Collection you want to add the Asset to.
 
-  Collections the Asset already belongs to will have a check mark next to their name.
+  > [!TIP]
+  >
+  > Collections the Asset already belongs to will have a check mark next to their name.
 * Click the Asset to select it, then enable the check mark next to the Collection you want to add the Asset to.
 
-  If the Asset is already a part of that Collection, the check mark next to the Collection will already be enabled. In this case, clearing the check mark will **remove** the Asset from that Collection.
+  > [!NOTE]
+  >
+  > If the Asset is already a part of that Collection, the check mark next to the Collection will already be enabled. In this case, clearing the check mark will **remove** the Asset from that Collection.
 
 If you add an Asset to a Collection that has a parent Collection, the Asset will also be added to the parent Collection.
 
@@ -138,10 +150,14 @@ You can remove Assets from a Collection by using one of the following methods:
 
 * Right-click the Asset. Then, from the context menu, select **Manage Collections**, and click the Collection you want to remove the Asset from.
 
-  Collections the Asset already belongs to will have a check mark next to their name.
+  > [!TIP]
+  >
+  > Collections the Asset already belongs to will have a check mark next to their name.
 * Click the Asset to select it, then disable the check mark next to the Collection you want to remove the Asset from.
 
-If you select an Asset in a Collection and press **Delete**, you can delete the Asset entirely. You will get a prompt verifying that this is what you want to do, but keep in mind that deleting an Asset means it is **completely** removed from your project. To simply remove an Asset from a Collection, always use one of the methods described above.
+> [!WARNING]
+>
+> If you select an Asset in a Collection and press **Delete**, you can delete the Asset entirely. You will get a prompt verifying that this is what you want to do, but keep in mind that deleting an Asset means it is **completely** removed from your project. To simply remove an Asset from a Collection, always use one of the methods described above.
 
 ### Renaming and Deleting Collections
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Framework for lightweight, module-centric tests.
+
 **Low-Level Tests (LLTs)** is a testing framework for lightweight, module-centric tests in Unreal Engine (UE). Low-Level Tests are written with the Catch2 test framework. You can build and execute Low-Level Tests for all platforms supported by UE. Low-Level Tests include the following test types:
 
 - **Explicit**: Self-contained tests defined by a module and target pair.
@@ -25,7 +27,7 @@ You can write Low-Level Tests with either of the following test paradigms:
 
 ## Why Use Low-Level Tests
 
-What sets Low-Level Tests apart from other UE test frameworks is their minimality with respect to compilation and runtime resources. LLTs are made to work with various UE features, including: [UObjects](https://dev.epicgames.com/documentation/unreal-engine/objects-in-unreal-engine?application_version=5.8), [assets](https://dev.epicgames.com/documentation/unreal-engine/working-with-assets-in-unreal-engine?application_version=5.8), [engine components](https://dev.epicgames.com/documentation/unreal-engine/basic-components-in-unreal-engine?application_version=5.8), and more. Low-Level Tests in Unreal Engine are written with Catch2 — a modern C++ test framework — extended to include test grouping and lifecycle events, as well as other features that work well with the modular architecture of Unreal Engine.
+What sets Low-Level Tests apart from other UE test frameworks is their minimality with respect to compilation and runtime resources. LLTs are made to work with various UE features, including: [UObjects](objects-in-unreal-engine.md), [assets](working-with-assets-in-unreal-engine.md), [engine components](basic-components-in-unreal-engine.md), and more. Low-Level Tests in Unreal Engine are written with Catch2 — a modern C++ test framework — extended to include test grouping and lifecycle events, as well as other features that work well with the modular architecture of Unreal Engine.
 
 ## Guide to Low-Level Tests Documentation
 
@@ -37,9 +39,9 @@ Below is an overview of what this documentation covers. Common to all use cases 
 
 The areas covered in the Unreal Engine Low-Level Test Documentation include:
 
-- [Types of Low-Level Tests](https://dev.epicgames.com/documentation/unreal-engine/types-of-low-level-tests-in-unreal-engine?application_version=5.8)
-- [Write Low-Level Tests](https://dev.epicgames.com/documentation/unreal-engine/write-low-level-tests-in-unreal-engine?application_version=5.8)
-- [Build and Run Low-Level Tests](https://dev.epicgames.com/documentation/unreal-engine/build-and-run-low-level-tests-in-unreal-engine?application_version=5.8)
+- [Types of Low-Level Tests](types-of-low-level-tests-in-unreal-engine.md)
+- [Write Low-Level Tests](write-low-level-tests-in-unreal-engine.md)
+- [Build and Run Low-Level Tests](build-and-run-low-level-tests-in-unreal-engine.md)
 
 ### Catch2 Documentation
 
@@ -81,16 +83,16 @@ Most tests are not unit tests because they are very restrictive in how they shou
 
 Learn more about explicit tests and how to structure them in your Unreal Engine code.
 
-- [Related Document](en-us/unreal-engine/types-of-low-level-tests-in-unreal-engine.md)
+- [Types of Low-Level Tests](types-of-low-level-tests-in-unreal-engine.md) — Determine which type of test is best for your use case.
 
 ### Write Low-Level Tests
 
 Learn how to write Low-Level Tests with Catch2 in Unreal Engine, including general guidelines and best practices.
 
-- [Related Document](en-us/unreal-engine/write-low-level-tests-in-unreal-engine.md)
+- [Write Low-Level Tests](write-low-level-tests-in-unreal-engine.md) — Learn how to write Low-Level Tests in Unreal Engine, including naming conventions and best practices.
 
 ### Build and Run Low-Level Tests
 
 Learn to build and run Low-Level Tests in Unreal Engine with Visual Studio, Unreal Build Tool, and BuildGraph.
 
-- [Related Document](en-us/unreal-engine/build-and-run-low-level-tests-in-unreal-engine.md)
+- [Build and Run Low-Level Tests](build-and-run-low-level-tests-in-unreal-engine.md) — Learn about the different ways to build and run Low-Level Tests.

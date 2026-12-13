@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the IMG Media section of the Unreal Engine Project Settings.
+
 ## IMG Media
 
 ### General

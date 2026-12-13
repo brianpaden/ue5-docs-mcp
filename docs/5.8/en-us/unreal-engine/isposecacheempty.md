@@ -1,6 +1,6 @@
 # Is Pose Cache Empty
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/IsPoseCacheEmpty
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/isposecacheempty
 
 > Application Version: 5.8
 

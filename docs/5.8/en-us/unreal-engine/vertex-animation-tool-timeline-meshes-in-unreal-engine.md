@@ -1,8 +1,10 @@
 # Vertex Animation Tool - Timeline Meshes
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/vertex-animation-tool---timeline-meshes-in-unreal-engine
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/vertex-animation-tool-timeline-meshes-in-unreal-engine
 
 > Application Version: 5.8
+
+User guide for the 3Ds Max Vertex Animation tool set.
 
 In the following section we will cover how you can use the 3Ds Max Animation Timeline in conjunction with the Vertex Animation tools to create a 2D Texture that stores the position of vertices in any given 3D mesh.
 
@@ -15,6 +17,8 @@ In the following section we will cover how you can use the 3Ds Max Animation Tim
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/67359098-8af8-4db5-92bc-45db52c2c3ff/vat_teapot_bendmod_00.png)
 3. Now enable **Auto Key** and then move the **Time Slider** to **10** and set the **Angle** on the **Bend Modifier** to **-50** and then move the **Time Slider** to **25** and set the Bend **Angle** to **50**. Finally move the **Time Slider** to **35** and then set the Bend **Angle** to **0**. Once all of that has been completed make sure to turn off **Auto Key** to ensure that you do not place any extra keys by accident.
+
+   [Video: 1\_a72bxk9s](https://dev.epicgames.com/community/api/cms/videos/1_a72bxk9s/embed.html)
 4. With the Teapot now bending, open up the Vertex Animation Tools, if not already open, and set the **Animation Options** to **Animated Meshes** and the **Anim End** to **35**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/95899fc2-18df-4492-aa9a-567fc10db304/vat_tool_settings_setup.png)
@@ -27,18 +31,24 @@ In the following section we will cover how you can use the 3Ds Max Animation Tim
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6bfe971d-bd0e-448a-8beb-ba85b906e3ed/vat_output_textures.png)
 6. With the Textures now created go back to 3Ds Max and select the Teapot mesh with "**\_MorphExport**" added to the name and export it as a .FBX file to the same folder that the Textures where exported to. Name the mesh "**SM\_Teapot\_Bend\_00**" and in the FBX options make sure that **Smoothing Groups** are enabled and leave all other setting with the default values.
 
+   [Video: 1\_wrf3hsgo](https://dev.epicgames.com/community/api/cms/videos/1_wrf3hsgo/embed.html)
+
 ## Unreal Engine Content Setup
 
 Once all of the content has been exported from 3Ds Max it is now time to import and set that content up so that it will work correctly inside Unreal Engine. Please keep in mind that each and every step listed below **MUST BE** completed exactly how it is described below or you run the risk of things not working correctly inside Unreal Engine.
 
 ### Texture Import & Setup
 
-If you are unfamiliar with the Unreal Engine Texture Import process please read the **[Textures](https://dev.epicgames.com/documentation/unreal-engine/textures-in-unreal-engine?application_version=5.8)** documentation for more information.
+> [!TIP]
+>
+> If you are unfamiliar with the Unreal Engine Texture Import process please read the **[Textures](textures-in-unreal-engine.md)** documentation for more information.
 
 The first thing that needs to be completed is that both Textures that were exported from 3Ds Max need to be imported into Unreal Engine.
 To do select each Texture from its export location in Windows Explorer and drag them into the Content Browser, releasing the left mouse button to trigger the import process.
 When you do this, you will be prompted with a warning message about the Textures not being a power of 2 resulting in the Texture not working with Streaming or Mip Mapping.
 Press the **Yes** button to dismiss the prompt and continue with the import process.
+
+[Video: 1\_0mmxr0iw](https://dev.epicgames.com/community/api/cms/videos/1_0mmxr0iw/embed.html)
 
 Once each Texture has been imported, they then need to be setup in a very specific manner to ensure that they work correctly.
 The first Texture to setup is the .EXR Texture that contains the vertices position data.
@@ -72,7 +82,9 @@ Now that the Textures have been imported and setup, it is now time to import and
 Import the Teapot Static Mesh in the same way the Texture were imported by first selecting the Teapot Static Mesh in Windows Explorer and then dragging it into the Content Browser and releasing the Left Mouse Button to trigger the import process.
 When you do this the following dialogue box will be displayed. From this dialogue make sure that the following options are set / disabled.
 
-If you are unfamiliar with how to import Static Meshes into Unreal Engine please check out the **[Importing Assets Directly](https://dev.epicgames.com/documentation/unreal-engine/importing-assets-directly-into-unreal-engine?application_version=5.8)** document for more information about this.
+> [!TIP]
+>
+> If you are unfamiliar with how to import Static Meshes into Unreal Engine please check out the **[Importing Assets Directly](importing-assets-directly-into-unreal-engine.md)** document for more information about this.
 
 * Disable the **Auto Generate Collision** option.
 * Disable the **Remove Degenerates** option.
@@ -96,10 +108,14 @@ With the Static Mesh now set up correctly, make sure to press the **Apply Change
 
 Now that all of the required content has been imported and properly setup, it is now time to create a that can Material use the content.
 
-If you are unfamiliar with how Materials work inside Unreal Engine please refer to the **[Materials](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-materials?application_version=5.8)** documentation for more information.
+> [!TIP]
+>
+> If you are unfamiliar with how Materials work inside Unreal Engine please refer to the **[Materials](unreal-engine-materials.md)** documentation for more information.
 
 1. First create a new **Materia**l by **Right-Clicking** with the Mouse and then choosing the **Material** option that is under the **Create Basic Asset** section. Name the Material **MAT\_Vertex\_Animation**.
 2. Next open up the **MAT\_Vertex\_Animation** Material and locate the two Textures that were imported into the Content Browser in the previous step. Select both **Texture**s and then **Drag** them from the Content Browser and Drop them into the Material Graph.
+
+   [Video: 1\_rx8yk5ee](https://dev.epicgames.com/community/api/cms/videos/1_rx8yk5ee/embed.html)
 3. Then select the **Main Material Node** and in **Details Panel** search for **Num Customized UVs**. When you located the **Num Customized UVs** input, input a value of **4**. You should now see four new inputs on the Main Material Node with Customized UV and then a number starting at 0 going to 3.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f73ca9be-44f9-4835-97f5-dae967ab6e4e/vat_cus_uvs.png)
@@ -110,15 +126,21 @@ If you are unfamiliar with how Materials work inside Unreal Engine please refer 
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9f133b5f-166c-4a2d-b891-b7086343e599/vat_add_const.png)
 6. Now it is time to add the Material Function that powers the effect. To do this **Right-Click** with the Mouse inside the Material Graph and then from the menu that is displayed, type **MS** to show the Maxscript Material Functions. Then click on the **MS\_VertexAnimationTools\_MorphTargets** Material Function with the mouse to add it to the Material Graph.
+
+   [Video: 1\_cbt9gzqk](https://dev.epicgames.com/community/api/cms/videos/1_cbt9gzqk/embed.html)
 7. With all the required Textures and Material Function now added to the Material Graph, we can now begin to connect everything together but first, select both Texture Samplers and convert them to **Texture Objects** by **Right-Clicking** on one of the Textures and selecting the **Convert To Texture Object** option.
+
+   [Video: 1\_xma53xhr](https://dev.epicgames.com/community/api/cms/videos/1_xma53xhr/embed.html)
 8. Next connect the output from the Normal Texture Object to the **Morph Normal(T2d)** input. Then connect the .EXR Texture Object to the **Morph Texture (T2d)** input. Finally connect the outputs of the **MS\_VertexAnimationTools\_MorphTargets** Material Function to the related inputs on the Main Material node.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/33a9a98e-fe9c-4501-9f3b-98ed2dcc11ad/vat_wired_up.png)
 9. Now add another Constant Parameter to the Material Graph by holding down the **1** key on the Keyboard and then clicking in the Material Graph with the **Left Mouse Button** to place the node in the Material Graph. Once the Constant Node has been added set its value to 51 and connect it to the **Number of Morph Targets** input on the **MS\_VertexAnimationTools\_MorphTargets** Material Function.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9cf63a0e-b122-4706-bf27-7b0d505f8842/vat_num_morph_targets.png)
-
-
-   The number that is used for the **Number of Morph Targets** input comes from the Y value of the .EXR and Normal Textures. Make sure to always use the number that comes from the Texture as using any other number could result in your effect not working the same in Unreal Engine as it did in 3Ds Max.
+   > [!NOTE]
+   >
+   > The number that is used for the **Number of Morph Targets** input comes from the Y value of the .EXR and Normal Textures. Make sure to always use the number that comes from the Texture as using any other number could result in your effect not working the same in Unreal Engine as it did in 3Ds Max.
 10. Once everything has been connected press the **Apply** button to compile the Material and then press the **Save** button to save your work and once that is completed closed down the Material Graph Editor.
 11. From the **Content Browser** select the Teapot mesh that was imported and drag it from the Content Browser into the level. Then once the Teapot mesh is in the level, select the Material that was created, **MAT\_Vertex\_Animation**, and apply it to the Teapot mesh by dragging it from the Content Browser on to the Teapot mesh that is placed in the level.
+
+    [Video: 0\_apkczusb](https://dev.epicgames.com/community/api/cms/videos/0_apkczusb/embed.html)

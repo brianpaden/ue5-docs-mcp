@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Describes the controls and settings that Datasmith adds to the 3ds Max ribbon when you install the Datasmith Exporter for 3ds Max plugin.
+
 ## The 3ds Max Ribbon
 
 When you install the Datasmith 3ds Max Exporter plugin, it adds a Datasmith tab to the 3ds Max ribbon (see [Using the Ribbon](https://knowledge.autodesk.com/support/3ds-max/getting-started/caas/CloudHelp/cloudhelp/2021/ENU/3DSMax-Basics/files/GUID-F2C0C6D6-968E-40F1-9474-5A7FC44FBC06-htm.html) in the 3ds Max documentation). You can access all of the Datasmith tools and settings for 3ds Max from the ribbon.
@@ -12,18 +14,18 @@ When you install the Datasmith 3ds Max Exporter plugin, it adds a Datasmith tab 
 
 The Datasmith tab of the 3ds Max ribbon
 
-1. [Direct Link Panel](https://dev.epicgames.com/documentation/unreal-engine/the-datasmith-3ds-max-ui-for-exporting-to-unreal-engine?application_version=5.8#directlinkpanel)
-2. [File Export Panel](https://dev.epicgames.com/documentation/unreal-engine/the-datasmith-3ds-max-ui-for-exporting-to-unreal-engine?application_version=5.8#fileexportpanel)
-3. [Settings Panel](https://dev.epicgames.com/documentation/unreal-engine/the-datasmith-3ds-max-ui-for-exporting-to-unreal-engine?application_version=5.8#settingspanel)
-4. [Tools Panel](https://dev.epicgames.com/documentation/unreal-engine/the-datasmith-3ds-max-ui-for-exporting-to-unreal-engine?application_version=5.8#toolspanel)
+1. [Direct Link Panel](the-datasmith-3ds-max-ui-for-exporting-to-unreal-engine.md#directlinkpanel)
+2. [File Export Panel](the-datasmith-3ds-max-ui-for-exporting-to-unreal-engine.md#fileexportpanel)
+3. [Settings Panel](the-datasmith-3ds-max-ui-for-exporting-to-unreal-engine.md#settingspanel)
+4. [Tools Panel](the-datasmith-3ds-max-ui-for-exporting-to-unreal-engine.md#toolspanel)
 
 ### Direct Link Panel
 
 | Option | Description |
 | --- | --- |
-| Synchronize | Pushes the 3ds Max scene or selection to the local Direct Link cache directory.  Unreal Engine, and any other destination applications, monitors the cache, and updates the imported scene when it detects a change.  You can change the location of the Direct Link cache directory. For details, see [Change the Direct Link Cache Directory](https://dev.epicgames.com/documentation/unreal-engine/using-direct-link-to-synchronize-3ds-max-and-unreal-engine?application_version=5.8#changethedirectlinkcachedirectory). |
+| Synchronize | Pushes the 3ds Max scene or selection to the local Direct Link cache directory.  Unreal Engine, and any other destination applications, monitors the cache, and updates the imported scene when it detects a change.  You can change the location of the Direct Link cache directory. For details, see [Change the Direct Link Cache Directory](using-direct-link-to-synchronize-3ds-max-and-unreal-engine.md#changethedirectlinkcachedirectory). |
 | Toggle Auto Sync | When enabled, Datasmith automatically pushes the 3ds Max scene to the Direct Link cache whenever you make a change.  Unreal Engine re-imports the scene whenever it detects a change to the cache. |
-| Connections | Opens the [Datasmith Direct Link Connection Status window](https://dev.epicgames.com/documentation/unreal-engine/the-datasmith-3ds-max-ui-for-exporting-to-unreal-engine?application_version=5.8#thedatasmithdirectlinkconnectionstatuswindow). |
+| Connections | Opens the [Datasmith Direct Link Connection Status window](the-datasmith-3ds-max-ui-for-exporting-to-unreal-engine.md#thedatasmithdirectlinkconnectionstatuswindow). |
 
 ### File Export Panel
 
@@ -31,7 +33,7 @@ The Datasmith tab of the 3ds Max ribbon
 | --- | --- |
 | Export | Exports the 3ds Max Scene to a `.udatasmith` file that you can import into Unreal Engine, or an Unreal Engine-based application such as Twinmotion, or an Unreal Engine runtime application. Datasmith only exports visible objects. |
 | Export Selected | Exports currently selected objects in the 3ds Max scene to a `.udatasmith` file that you can import into Unreal Engine, or an Unreal Engine-based application such as Twinmotion, or an Unreal Engine runtime application. Datasmith only exports visible objects. |
-| Animated Transforms | Specifies how the Datasmith exporter handles objects with animated 3D transforms.   * **Current Frame Only**: Datasmith exports objects in the scene as they appear in the current frame, without any animation data. * **Active Time Segment**: Datasmith exports animation data for any objects whose 3D transforms are animated in the active time segment in the 3ds Max timeline.   The Datasmith importer converts animation data into a [Level Sequence](https://dev.epicgames.com/documentation/unreal-engine/creating-level-sequences-with-dynamic-transforms-in-unreal-engine?application_version=5.8), which you can use to play back the animations in Unreal Engine. |
+| Animated Transforms | Specifies how the Datasmith exporter handles objects with animated 3D transforms.   * **Current Frame Only**: Datasmith exports objects in the scene as they appear in the current frame, without any animation data. * **Active Time Segment**: Datasmith exports animation data for any objects whose 3D transforms are animated in the active time segment in the 3ds Max timeline.   The Datasmith importer converts animation data into a [Level Sequence](creating-level-sequences-with-dynamic-transforms-in-unreal-engine.md), which you can use to play back the animations in Unreal Engine. |
 
 ### Settings Panel
 
@@ -44,16 +46,18 @@ The Datasmith tab of the 3ds Max ribbon
 
 | Option | Description |
 | --- | --- |
-| Messages | Opens the [Datasmith Messages window](https://dev.epicgames.com/documentation/unreal-engine/the-datasmith-3ds-max-ui-for-exporting-to-unreal-engine?application_version=5.8#thedatasmithmessageswindow). |
-| Add Datasmith Attributes Modifier | Applies a Datasmith Attributes Modifier to currently selected objects.  Datasmith Attributes Modifiers provide options to customize the way Datasmith exports specific objects.For details, see [Per-Object Conversion Settings](https://dev.epicgames.com/documentation/unreal-engine/datasmith-per-object-conversion-settings-for-exporting-to-unreal-engine?application_version=5.8). |
+| Messages | Opens the [Datasmith Messages window](the-datasmith-3ds-max-ui-for-exporting-to-unreal-engine.md#thedatasmithmessageswindow). |
+| Add Datasmith Attributes Modifier | Applies a Datasmith Attributes Modifier to currently selected objects.  Datasmith Attributes Modifiers provide options to customize the way Datasmith exports specific objects.For details, see [Per-Object Conversion Settings](https://dev.epicgames.com/documentation/unreal-engine/datasmith-perobject-conversion-settings-for-exporting-to-unreal-engine?application_version=5.8). |
 
 ## The Datasmith Direct Link Connection Status Window
 
 The Datasmith Direct Link Connection Status window lists connections between the current instance of 3ds Max and instances of Unreal Engine or another Unreal Engine-based application such as Twinmotion.
 
-Hover over any item in the list to display a tooltip with additional information about the connection.
+> [!TIP]
+>
+> Hover over any item in the list to display a tooltip with additional information about the connection.
 
-The Connection Status window also has options for setting the Direct Link cache directory. For details, see [Change the Direct Link Cache Directory](https://dev.epicgames.com/documentation/unreal-engine/using-direct-link-to-synchronize-3ds-max-and-unreal-engine?application_version=5.8#changethedirectlinkcachedirectory).
+The Connection Status window also has options for setting the Direct Link cache directory. For details, see [Change the Direct Link Cache Directory](using-direct-link-to-synchronize-3ds-max-and-unreal-engine.md#changethedirectlinkcachedirectory).
 
 ![The Datasmith Direct Link Connection Status window](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ac47138b-b234-416a-b0c3-ab91d0047501/datasmith-direct-link-connection-status.png "The Datasmith Direct Link Connection Status window")
 

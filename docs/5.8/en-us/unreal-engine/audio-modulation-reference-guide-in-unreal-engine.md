@@ -4,71 +4,17 @@
 
 > Application Version: 5.8
 
+A reference guide for Audio Modulation.
+
 The **Audio Modulation** plugin provides dynamic control over floating-point audio parameters, such as volume and pitch, from the **Component** and **Blueprint** systems.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Audio Modulation plugin is disabled by default. To enable it, follow these steps:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "ordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "Select <strong>Edit &gt; Plugins</strong> to open the <strong>Plugin</strong> panel.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "Use the search bar to find the plugin.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "Enable the corresponding checkbox.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "Restart the Unreal Editor.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The Audio Modulation plugin is disabled by default. To enable it, follow these steps:
+>
+> 1. Select **Edit > Plugins** to open the **Plugin** panel.
+> 2. Use the search bar to find the plugin.
+> 3. Enable the corresponding checkbox.
+> 4. Restart the Unreal Editor.
 
 ## Asset Types
 
@@ -76,13 +22,13 @@ There are five different asset types that provide Audio Modulation's functionali
 
 | Asset Type | Description |
 | --- | --- |
-| [Modulation Parameters](https://dev.epicgames.com/documentation/unreal-engine/audio-modulation-reference-guide-in-unreal-engine?application_version=5.8#modulation-parameters) | Parameters that provide context for how a modulation value normalizes, displays, and mixes with other values. |
-| [Control Buses](https://dev.epicgames.com/documentation/unreal-engine/audio-modulation-reference-guide-in-unreal-engine?application_version=5.8#control-buses) | Connectors that reference a Modulation Parameter. |
-| [Control Bus Mixes](https://dev.epicgames.com/documentation/unreal-engine/audio-modulation-reference-guide-in-unreal-engine?application_version=5.8#control-bus-mixes) | Modulators that can apply multiple Control Bus values at once. |
-| [Parameter Patches](https://dev.epicgames.com/documentation/unreal-engine/audio-modulation-reference-guide-in-unreal-engine?application_version=5.8#parameter-patches) | Hybrid connector-modulators that remap multiple Control Bus values into a single output value. |
-| [Modulation Generators](https://dev.epicgames.com/documentation/unreal-engine/audio-modulation-reference-guide-in-unreal-engine?application_version=5.8#modulation-generators) | Hybrid connector-modulators that generate values over time. |
+| [Modulation Parameters](audio-modulation-reference-guide-in-unreal-engine.md#modulation-parameters) | Parameters that provide context for how a modulation value normalizes, displays, and mixes with other values. |
+| [Control Buses](audio-modulation-reference-guide-in-unreal-engine.md#control-buses) | Connectors that reference a Modulation Parameter. |
+| [Control Bus Mixes](audio-modulation-reference-guide-in-unreal-engine.md#control-bus-mixes) | Modulators that can apply multiple Control Bus values at once. |
+| [Parameter Patches](audio-modulation-reference-guide-in-unreal-engine.md#parameter-patches) | Hybrid connector-modulators that remap multiple Control Bus values into a single output value. |
+| [Modulation Generators](audio-modulation-reference-guide-in-unreal-engine.md#modulation-generators) | Hybrid connector-modulators that generate values over time. |
 
-You can use these assets to create the foundation for your modulation pipeline before attaching it to an endpoint [Modulation Destination](https://dev.epicgames.com/documentation/unreal-engine/audio-modulation-reference-guide-in-unreal-engine?application_version=5.8#modulation-destinations).
+You can use these assets to create the foundation for your modulation pipeline before attaching it to an endpoint [Modulation Destination](audio-modulation-reference-guide-in-unreal-engine.md#modulation-destinations).
 
 To create an Audio Modulation asset, follow these steps:
 
@@ -100,67 +46,14 @@ Each Modulation Parameter has the following base properties (in addition to othe
 
 There are several built-in Modulation Parameter classes to support a variety of use cases, including volume mixing and frequency manipulation.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Audio Modulation plugin includes ready-made Modulation Parameter assets for the most common parameters, such as Volume and Pitch.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "To view them in the <strong>Content Browser</strong>, follow these steps:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "ordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "Click the <strong>Settings</strong> button.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "Enable <strong>Show Engine Content</strong> and <strong>Show Plugin Content</strong>.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "Navigate to <strong>All/Engine/Plugins/Audio Modulation Content</strong>.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> The Audio Modulation plugin includes ready-made Modulation Parameter assets for the most common parameters, such as Volume and Pitch.
+>
+> To view them in the **Content Browser**, follow these steps:
+>
+> 1. Click the **Settings** button.
+> 2. Enable **Show Engine Content** and **Show Plugin Content**.
+> 3. Navigate to **All/Engine/Plugins/Audio Modulation Content**.
 
 #### About Modulation Values
 
@@ -192,24 +85,8 @@ For more detailed information, see the [Audio Modulation C++ API Reference](http
 - Used by Control Bus Mixes and Modulation Generators to modulate.
 - Referenced and remapped by Parameter Patches.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "It's generally a good idea to create a Control Bus for each category of sounds that you want to modulate. The category can be general, like sound effects (<code>CB_SFX</code>), or specific, like attack sounds (<code>CB_Attacks</code>). In this example, a sword swing sound could have both Control Buses in its modulation pipeline.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> It's generally a good idea to create a Control Bus for each category of sounds that you want to modulate. The category can be general, like sound effects (`CB_SFX`), or specific, like attack sounds (`CB_Attacks`). In this example, a sword swing sound could have both Control Buses in its modulation pipeline.
 
 #### Control Bus Properties
 
@@ -248,24 +125,8 @@ For more detailed information, see the [Audio Modulation C++ API Reference](http
 | **Duration** | When set to a value greater than or equal to 0, the Mix will start a timer when it’s activated. When the timer reaches the set Duration value, the Mix will deactivate itself. |
 | **Retrigger on Activation** | Controls the behavior when you activate a Mix which has already been activated. When set to **F****alse**, nothing happens (except the Duration timer is reset). When set to **T****rue**, the Mix returns all stages to their default values and Activates, letting the Attacks come through again. This behaves similarly to retriggering an Envelope. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The mix profile buttons provided in the Control Bus Mix <strong>Details</strong> panel are helpful for adjusting and testing your mix in <strong>Play In Editor (PIE)</strong> in real time. However, your final mix control implementation should be in Blueprint.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The mix profile buttons provided in the Control Bus Mix **Details** panel are helpful for adjusting and testing your mix in **Play In Editor (PIE)** in real time. However, your final mix control implementation should be in Blueprint.
 
 The properties on Control Bus Mixes have been updated, and some functions involving Control Bus Mixes have inputs for the new **Duration** and **Retrigger On Activate** variables:
 
@@ -278,24 +139,8 @@ The properties on Control Bus Mixes have been updated, and some functions involv
 - They transform one or more Control Bus values into a single output value.
 - You can use them to customize Control Bus value curves, which is helpful for remapping values and creating different fade effects.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Assigning a Parameter Patch with multiple Control Buses to a Modulation Destination is functionally similar to setting each of those Control Buses to the Modulation Destination individually.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Assigning a Parameter Patch with multiple Control Buses to a Modulation Destination is functionally similar to setting each of those Control Buses to the Modulation Destination individually.
 
 #### Parameter Patch Properties
 
@@ -305,7 +150,7 @@ The properties on Control Bus Mixes have been updated, and some functions involv
 | **Parameter** | The Modulation Parameter that determines how the Control Buses (in **Inputs**) mix. |
 | **Inputs** | An array of Control Bus references and associated transform information. The output of each of these **Inputs** is mixed using the Modulation Parameter patch mix function. If there are no Control Buses in the array, the patch sends the parameter's default value to attached Modulation Destinations. |
 | **Inputs > Sample-And-Hold** | If enabled, stores the Control Bus value when the Parameter Patch initializes and holds it for the patch's lifetime. |
-| **Inputs > Curve Type** | The curve to apply when remapping the Control Bus' normalized values [0.0 - 1.0]. Options include: Presets, such as Linear (Ramp In) and Sine (360 deg). **Shared**: Reference a shared **Curve** asset. **Custom**: Design a custom curve. For more information about curve editing, see [Curve Editor](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8). |
+| **Inputs > Curve Type** | The curve to apply when remapping the Control Bus' normalized values [0.0 - 1.0]. Options include: Presets, such as Linear (Ramp In) and Sine (360 deg). **Shared**: Reference a shared **Curve** asset. **Custom**: Design a custom curve. For more information about curve editing, see [Curve Editor](animation-curve-editor-in-unreal-engine.md). |
 | **Inputs > Bus** | The input Control Bus. |
 
 ### Modulation Generators
@@ -377,7 +222,7 @@ The Audio Modulation plugin provides the following MetaSound nodes:
 - **Get Modulator Value**: Returns the given modulator value, either normalized or in unit space.
 - **Mix Modulators**: Returns a mixed parameter value between two given modulators, either normalized or in unit space.
 
-For more information on the MetaSound system, see the [MetaSounds documentation](https://dev.epicgames.com/documentation/unreal-engine/metasounds-in-unreal-engine?application_version=5.8).
+For more information on the MetaSound system, see the [MetaSounds documentation](metasounds-in-unreal-engine.md).
 
 ## Audio Modulation & Concurrency
 
@@ -416,24 +261,8 @@ Most of the Blueprint functions related to Audio Modulation are under **Audio > 
 | **Add Modulation Routing** | N/A | Adds the given set of modulators to the Audio Component. This performs a logical union, so duplicate modulators will not be added. To completely overwrite existing settings, use **Set Modulation Routing.**. |
 | **Remove Modulation Routing** | N/A | Removes the given set of modulators from the Audio Component. This performs a logical subtraction of the sets, so modulators that are not in the given set will remain. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "There are helpful functions outside of the <strong>Audio &gt; Modulation</strong> group as well. In particular, the <strong>Get Modulators</strong> and <strong>Set Modulation Routing</strong> functions provide overloads for Audio Component and Synth Component and can be used to get or set a component's Modulation Destinations.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> There are helpful functions outside of the **Audio > Modulation** group as well. In particular, the **Get Modulators** and **Set Modulation Routing** functions provide overloads for Audio Component and Synth Component and can be used to get or set a component's Modulation Destinations.
 
 For more detailed information, see the [Audio Modulation Blueprint API Reference](https://docs.unrealengine.com/BlueprintAPI/Audio/Modulation/).
 
@@ -448,21 +277,5 @@ As a result, the set values in UObjects are sent to objects in the Audio Modulat
 
 When a function only modifies the UObject value, you need to call an **Update** Blueprint function to send those changes to the proxy. Also, if you call a function that does not modify the UObject value and then call a function to update the proxy, the UObject value will overwrite the proxy.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Although Audio Modulation runs on the audio render thread, it runs at block rate instead of sample rate.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Although Audio Modulation runs on the audio render thread, it runs at block rate instead of sample rate.

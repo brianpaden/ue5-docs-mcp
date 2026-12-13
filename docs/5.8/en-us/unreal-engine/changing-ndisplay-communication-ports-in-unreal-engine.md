@@ -4,15 +4,19 @@
 
 > Application Version: 5.8
 
+Describes the different communication ports nDisplay uses on each computer to communicate with other computers in the cluster.
+
 ## Network Configuration
 
 The **Network** configuration section provides settings that you can use to control timeouts and other settings related to network communication between nDisplay cluster nodes.
 
 To access the Network settings:
 
-1. Open your nDisplay Config Asset in the [nDisplay 3D Config Editor](https://dev.epicgames.com/documentation/unreal-engine/ndisplay-3d-config-editor-in-unreal-engine?application_version=5.8).
+1. Open your nDisplay Config Asset in the [nDisplay 3D Config Editor](ndisplay-3d-config-editor-in-unreal-engine.md).
 2. In the **Cluster** panel, select **Cluster** to open its **Details** panel.
 3. In the **Details** panel, edit the **Network** configuration settings.
+
+   ![Cluster Network configuration settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/55e840ba-6db2-420a-b70e-40a6970e6e2e/01-network-configuration-settings_ue5.png)
 
    Click image to expand.
 
@@ -42,8 +46,8 @@ You need to make sure you have these ports open on all computers.
 
 If you want to change the port numbers yourself, you can do so in the following locations.
 
-* **Runtime synchronization ports:** The primary node uses two ports to synchronize data with the other nodes in the cluster. To set these two ports, go to the [Cluster's settings](https://dev.epicgames.com/documentation/unreal-engine/ndisplay-3d-config-editor-in-unreal-engine?application_version=5.8#cluster).
-* **Cluster event ports:** The primary node always uses the same port to exchange cluster events with connected clients. This includes both other nodes in the nDisplay cluster, and any external applications that you write to send and retrieve cluster events. To set this port, go to the [Cluster's settings](https://dev.epicgames.com/documentation/unreal-engine/ndisplay-3d-config-editor-in-unreal-engine?application_version=5.8#cluster).
-* **Switchboard and SwitchboardListener ports:** Switchboard and SwitchboardListener both need to be configured to use the same communication port. You can specify this in the [Switchboard settings](https://dev.epicgames.com/documentation/unreal-engine/switchboard-settings-reference-for-unreal-engine?application_version=5.8).
+* **Runtime synchronization ports:** The primary node uses two ports to synchronize data with the other nodes in the cluster. To set these two ports, go to the [Cluster's settings](ndisplay-3d-config-editor-in-unreal-engine.md#cluster).
+* **Cluster event ports:** The primary node always uses the same port to exchange cluster events with connected clients. This includes both other nodes in the nDisplay cluster, and any external applications that you write to send and retrieve cluster events. To set this port, go to the [Cluster's settings](ndisplay-3d-config-editor-in-unreal-engine.md#cluster).
+* **Switchboard and SwitchboardListener ports:** Switchboard and SwitchboardListener both need to be configured to use the same communication port. You can specify this in the [Switchboard settings](switchboard-settings-reference-for-unreal-engine.md).
   In addition, you'll have to start the SwitchboardListener application on each host yourself, with the port argument. For example:
   SwitchboardListener.exe -port=2980

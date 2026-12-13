@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to modify the location, rotation, and scale of Actors in a Level.
+
 **Transforming** an actor in **Unreal Engine** refers to moving, rotating, or scaling it (in other words, adjusting the position, orientation, and / or size of the actor). This page describes how to perform each of these actions, as well as some of the commonly used keyboard shortcuts when working with actors.
 
 There are two ways to transform actors in the Unreal Editor:
@@ -11,28 +13,12 @@ There are two ways to transform actors in the Unreal Editor:
 - Manual transformation
 - Interactive transformation
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "In Unreal Engine, the vertical axis is the <strong>Z axis</strong>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> In Unreal Engine, the vertical axis is the **Z axis**.
 
 ## Manual Transformation
 
-You can do **manual transformation** through the **Transform** section of the **Details** panel. When you select one or more actors in the **Level Viewport**, you can view and edit their **Location**, **Rotation**, and **Scale** in this section. Where applicable, this section also contains [Actor mobility](https://dev.epicgames.com/documentation/unreal-engine/actor-mobility-in-unreal-engine?application_version=5.8) settings.
+You can do **manual transformation** through the **Transform** section of the **Details** panel. When you select one or more actors in the **Level Viewport**, you can view and edit their **Location**, **Rotation**, and **Scale** in this section. Where applicable, this section also contains [Actor mobility](actor-mobility-in-unreal-engine.md) settings.
 
 ![Transform section in the Unreal Enigne](https://dev.epicgames.com/community/api/documentation/image/d1064fa8-f508-4e6b-993f-53c1adfd4612)
 
@@ -64,24 +50,9 @@ A gizmo is made up of several parts that are color-coded according to which axis
 
 You can use transformation gizmos to move, rotate, or scale Actors.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Gizmos are more intuitive to use, but they can be less precise than entering coordinates manually. Use <strong>grid snapping</strong> for precise positioning when using gizmos.\nFor more information, refer to the <a data-document-id=\"3223002\" href=\"https://dev.epicgames.com/documentation/unreal-engine/actor-snapping-in-unreal-engine?application_version=5.8\">Actor Snapping</a> page.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Gizmos are more intuitive to use, but they can be less precise than entering coordinates manually. Use **grid snapping** for precise positioning when using gizmos.
+> For more information, refer to the [Actor Snapping](actor-snapping-in-unreal-engine.md) page.
 
 The gizmo takes different forms depending on what type of transformation is being performed: translation, rotation, or scale. You can choose which type of gizmo you want to use by clicking its icon on the right side of the **Level Viewport** toolbar, itself located in the upper section of the Viewport, or by using keyboard shortcuts.
 
@@ -93,43 +64,11 @@ _The Level Viewport toolbar is located in the upper section of the viewport, wit
 
 _Left to right: Shortcuts to the Selection, Translation, Rotation, and Scaling gizmos in the Level Viewport toolbar._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "With one or more actors selected, you can toggle between the different types of gizmos by pressing the <strong>Space Bar</strong> on your keyboard.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> With one or more actors selected, you can toggle between the different types of gizmos by pressing the **Space Bar** on your keyboard.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can toggle the visibility of transformation gizmos on and off from the main toolbar's <strong>Settings</strong> menu by enabling or disabling the <strong>Show Transform Widget</strong> option.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> You can toggle the visibility of transformation gizmos on and off from the main toolbar's **Settings** menu by enabling or disabling the **Show Transform Widget** option.
 
 ### Translation Gizmo
 
@@ -159,66 +98,15 @@ To duplicate an actor, hold down the **Alt** key, then click and drag a Translat
 
 _Duplicating an actor using the Translation gizmo._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can also duplicate actors by holding the Alt key while rotating an actor, but in that case the actors end up overlapping each other.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26951925,
-      "caption": "Duplicating an actor using the Rotation gizmo.",
-      "alt_text": "Alt rotation actor duplication",
-      "image": {
-        "id": 26951925,
-        "file_name": "alt-rotation-duplication.jpg",
-        "file_size": 575521,
-        "content_type": "image/jpeg",
-        "created_at": "2026-06-16T14:43:19.146+00:00",
-        "height": 1955,
-        "width": 3083,
-        "storage_key": "f7937fcb-6245-4728-bee5-58729c5b83a7",
-        "context": "documentation"
-      },
-      "storage_key": "f7937fcb-6245-4728-bee5-58729c5b83a7",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You can also duplicate actors by holding the Alt key while rotating an actor, but in that case the actors end up overlapping each other.
+>
+> ![Alt rotation actor duplication](https://dev.epicgames.com/community/api/documentation/image/f7937fcb-6245-4728-bee5-58729c5b83a7)
+>
+> _Duplicating an actor using the Rotation gizmo._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "While translating an object, you can place copies of it at your current position by tapping the Alt key.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> While translating an object, you can place copies of it at your current position by tapping the Alt key.
 
 ### Rotation Gizmo
 
@@ -244,24 +132,8 @@ You can scale an actor along two axes simultaneously in the same way you can use
 
 You can also scale an actor along all three axes, thus maintaining its original proportions. If you hover the cursor over the cube where all three axes meet, all three handles turn yellow. Dragging by that center cube scales the actor proportionally.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When you enable scale snapping, the three axes meet at a sphere, not a cube.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> When you enable scale snapping, the three axes meet at a sphere, not a cube.
 
 ![Scaling an actor proportionally.](https://dev.epicgames.com/community/api/documentation/image/ab141e2d-fb41-42dc-97a5-e685b015ab74)
 
@@ -274,9 +146,9 @@ When using the interactive transformation method, you can choose which reference
 | Transformation Mode Icon | Transformation Mode Name | Description |
 | --- | --- | --- |
 | ![World space icon](https://dev.epicgames.com/community/api/documentation/image/52274200-fd14-4082-8f16-9181ad088abf) | **World Space** | When selected, you can translate and rotate objects relative to its space in the world. |
-| ![Local space icon](https://dev.epicgames.com/community/api/documentation/image/80f9cb97-dff0-4926-adaf-06cbf75e3f8d) | **Local Space** | When selected, you can transform an object relative to itself. |
+| ![Local space icon](https://dev.epicgames.com/community/api/documentation/image/80f9cb97-dff0-4926-adaf-06cbf75e3f8d) | **Local Space** | When selected, you can transform an object relative to itself. > [!NOTE] > The Scale gizmo always uses local space only. |
 | ![Parent space icon](https://dev.epicgames.com/community/api/documentation/image/7829b48d-0713-4fa0-b4cc-dc3e8885a159) | **Parent Space** | When selected, you can translate and rotate objects relative to its parent’s axes. |
-| ![Explicit space icon](https://dev.epicgames.com/community/api/documentation/image/7818dbe0-824a-4e81-8462-57edcfb7cead) | **Explicit Space** | When selected, you can translate the object relative to its parent’s axes and rotate using gimbal axes. |
+| ![Explicit space icon](https://dev.epicgames.com/community/api/documentation/image/7818dbe0-824a-4e81-8462-57edcfb7cead) | **Explicit Space** | When selected, you can translate the object relative to its parent’s axes and rotate using gimbal axes. > [!NOTE] > This option is enabled from the Editor Preferences > Gizmos > Gizmo Interaction. Use the dropdown menu for **Additional Coordinate Systems**. > > ![Gizmo additional coordinate systems](https://dev.epicgames.com/community/api/documentation/image/aa0dfe4d-0652-4020-b24e-698d4f0aaf47) |
 
 The examples below show the difference between World, Local, Parent, and Explicit space, using identical static mesh actors.
 
@@ -336,48 +208,12 @@ When transforming actors, you typically perform your transforms from the base pi
 
 You can adjust the location of an actor's pivot temporarily by **Alt+middle-clicking** on a translation handle. You can then transform the object around the new pivot point.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The pivot point can be inside or outside an actor.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26951938,
-      "caption": "In this example, the static mesh actor rotates around an external pivot point.",
-      "alt_text": "In this example, the static mesh actor rotates around an external pivot point.",
-      "image": {
-        "id": 26951938,
-        "file_name": "move-pivot.gif",
-        "file_size": 5628702,
-        "content_type": "image/gif",
-        "created_at": "2026-06-16T14:43:21.203+00:00",
-        "height": 720,
-        "width": 1280,
-        "storage_key": "a79db12e-d328-4c0a-b3c2-a3e253158492",
-        "context": "documentation"
-      },
-      "storage_key": "a79db12e-d328-4c0a-b3c2-a3e253158492",
-      "context": "documentation",
-      "width": null,
-      "autoplay": false,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> The pivot point can be inside or outside an actor.
+>
+> ![In this example, the static mesh actor rotates around an external pivot point.](https://dev.epicgames.com/community/api/documentation/image/a79db12e-d328-4c0a-b3c2-a3e253158492)
+>
+> _In this example, the static mesh actor rotates around an external pivot point._
 
 ### Gizmos Editor Preferences
 

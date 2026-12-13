@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn how to craft your mesh terrain using modifiers, and the sculpt and paint tools.
+
 ## Level Requirements
 
 You must use **Mesh Partition** in a **World Partition level**. When creating a new level make sure to select an **Open World level**.
@@ -93,43 +95,11 @@ You can also modify or inspect other features of the mesh:
 
 ![Mesh Terrain Edit tools](https://dev.epicgames.com/community/api/documentation/image/40265bc3-44ee-4e13-9409-394c0f137d89)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Be aware of the difference between a mesh partition preview section and a mesh partition section. Mesh partition preview sections are transient and only visible in the editor viewport. You must generate compiled sections to use them with PIE or cooked games.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Be aware of the difference between a mesh partition preview section and a mesh partition section. Mesh partition preview sections are transient and only visible in the editor viewport. You must generate compiled sections to use them with PIE or cooked games.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Many of the Create and Edit tools available in Mesh Terrain mode are also available in Modeling mode under MeshPartition. Tools with the same name have the same functionality, but Mesh Terrain mode has additional tools and more comprehensive functionality.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Many of the Create and Edit tools available in Mesh Terrain mode are also available in Modeling mode under MeshPartition. Tools with the same name have the same functionality, but Mesh Terrain mode has additional tools and more comprehensive functionality.
 
 ### Convert
 
@@ -143,24 +113,8 @@ The **Convert** tool converts an existing mesh into a mesh partition section. To
 | **Existing Mega Mesh** | Adds the converted mesh to an existing mesh partition. |
 | New Mega Mesh Definition | Adds an existing mesh partition definition to the converted mesh. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can only choose one of the <b>Add</b> options for your converted mesh. They are mutually exclusive.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You can only choose one of the **Add** options for your converted mesh. They are mutually exclusive.
 
 ![Convert Tool properties](https://dev.epicgames.com/community/api/documentation/image/520e280b-50fd-446c-a7c8-5ef298a4bfdd)
 
@@ -247,7 +201,7 @@ The **Merge** tool merges two or more existing mesh partition sections into one 
 
 | Property | Description |
 | --- | --- |
-| **Weld Edges** | When enabled, the seams between merged sections are removed. Enabled by default. |
+| **Weld Edges** | When enabled, the seams between merged sections are removed. Enabled by default. > [!NOTE] > There's currently no use case for disabling this feature, so we recommend leaving it enabled. |
 
 ![Merge Tool properties](https://dev.epicgames.com/community/api/documentation/image/e5d7037d-2a09-46e1-8d32-2ffd1b831780)
 
@@ -261,7 +215,7 @@ The **Resection** tool gives you a way to evenly separate one or more existing m
 
 | Property | Description |
 | --- | --- |
-| **Weld Edges** | When enabled, the seams between merged sections are removed. Enabled by default. |
+| **Weld Edges** | When enabled, the seams between merged sections are removed. Enabled by default. > [!NOTE] > There's currently no use case for disabling this feature, so we recommend leaving it enabled. |
 | **Layout** | Defines whether to split the resectioned mesh into sections along the X, Y, or Z axes, defined individually per axis. |
 
 ![Mesh Partition Resection Tool options](https://dev.epicgames.com/community/api/documentation/image/b8026f64-7aad-4916-8f73-23e95aea2a8e)
@@ -274,24 +228,8 @@ Click **Accept** on the confirmation pop-up message to finalize the resection.
 
 The **Edit Pivot** tool gives you a way to modify a mesh partition's pivot point and associated transformation gizmos. To use it, select one or more mesh partition sections, then click the tool in the Edit menu. If you selected multiple meshes, the initial pivot point is the shared pivot for all selected meshes. You are presented with the **Edit Pivot** properties.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This tool modifies the selected static mesh asset, not just the mesh partition. If you don't want to modify the original asset, duplicate it in the Content Browser first.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> This tool modifies the selected static mesh asset, not just the mesh partition. If you don't want to modify the original asset, duplicate it in the Content Browser first.
 
 | Property | Description |
 | --- | --- |
@@ -315,24 +253,8 @@ When you are done editing the pivot point, click **Accept** to finalize the chan
 
 The **Bake Transform** tool gives you a way to make scale and rotation transformations permanent for meshes you select. To do so, select the mesh partition sections you transformed, then click the tool in the Edit menu. You are presented with the **Bake Transform** properties.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This tool modifies the selected static mesh asset, not just the mesh partition. If you don't want to modify the original asset, duplicate it in the Content Browser first.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> This tool modifies the selected static mesh asset, not just the mesh partition. If you don't want to modify the original asset, duplicate it in the Content Browser first.
 
 | Property | Definition |
 | --- | --- |
@@ -411,7 +333,7 @@ To build a compiled mesh partition, proceed as follows:
 
 ## Assign a Mesh Partition Definition
 
-As explained in the [Mesh Partition Definition documentation](https://dev.epicgames.com/documentation/unreal-engine/mesh-partition-definition-in-unreal-engine?application_version=5.8), a definition holds an important configuration setting for your mesh partition actor. Here is how to assign one to your actor:
+As explained in the [Mesh Partition Definition documentation](mesh-partition-definition-in-unreal-engine.md), a definition holds an important configuration setting for your mesh partition actor. Here is how to assign one to your actor:
 
 1. In your level, select your **mesh partition actor**.
 2. In the **Details** panel, find the **Mesh Partition Definition** setting, then assign your MPD\_<name> asset from the Content Browser.
@@ -570,24 +492,8 @@ When you use a **WaterBodyLake** or **WaterBodyRiver** actor, add a correspondin
 
 Find the terrain section in the Water Body component to configure the terraforming effect of your lakes and rivers.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Not all the terrain carving functionality from the water landscape integration has been translated yet.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Not all the terrain carving functionality from the water landscape integration has been translated yet.
 
 ![Water body mesh terrain settings](https://dev.epicgames.com/community/api/documentation/image/86c19938-8bda-4595-84f0-f2154237c0a8)
 

@@ -4,13 +4,19 @@
 
 > Application Version: 5.8
 
-All container images that are included with Unreal Engine have prebuilt versions available for download from GitHub Container Registry. It is only necessary to build the images from source if you want to create development images for a custom version of Unreal Engine or to make modifications to the image source code.
+How to build the Linux container images that ship with Unreal Engine from source.
+
+> [!TIP]
+>
+> All container images that are included with Unreal Engine have prebuilt versions available for download from GitHub Container Registry. It is only necessary to build the images from source if you want to create development images for a custom version of Unreal Engine or to make modifications to the image source code.
 
 ## Requirements
 
-To build the Linux container images that are included with Unreal Engine, your computer will need to meet the hardware and software requirements listed in the Linux containers section of the [Hardware and Software Requirements](https://dev.epicgames.com/documentation/unreal-engine/hardware-and-software-requirements-for-container-deployments-in-unreal-engine?application_version=5.8) page.
+To build the Linux container images that are included with Unreal Engine, your computer will need to meet the hardware and software requirements listed in the Linux containers section of the [Hardware and Software Requirements](hardware-and-software-requirements-for-container-deployments-in-unreal-engine.md) page.
 
-Building the Linux container images from source under Windows is not supported. Although it is possible to build the images using either Docker Desktop or WSL2 under Windows 10 and Windows 11, this process requires additional configuration and troubleshooting to function correctly, and Epic Games does not provide support for doing so. Instead, you should build the Linux container images under Linux, either installed in a virtual machine or directly on the host machine.
+> [!WARNING]
+>
+> Building the Linux container images from source under Windows is not supported. Although it is possible to build the images using either Docker Desktop or WSL2 under Windows 10 and Windows 11, this process requires additional configuration and troubleshooting to function correctly, and Epic Games does not provide support for doing so. Instead, you should build the Linux container images under Linux, either installed in a virtual machine or directly on the host machine.
 
 ## Installing Docker
 
@@ -28,7 +34,9 @@ Docker is the recommended tool for building and running the container images tha
 
 ## Building the Images for an Official Engine Release
 
-If you have downloaded the Unreal Engine source code from GitHub then you will need to run `Setup.sh` from the root of the source tree to download the engine's binary dependencies, just as you would when building the engine from source. If you do not perform this step, then the files required for building container images will be missing.
+> [!NOTE]
+>
+> If you have downloaded the Unreal Engine source code from GitHub then you will need to run `Setup.sh` from the root of the source tree to download the engine's binary dependencies, just as you would when building the engine from source. If you do not perform this step, then the files required for building container images will be missing.
 
 Navigate to the following subdirectory of the Unreal Engine source code:
 
@@ -47,11 +55,13 @@ To build the Linux container images for a given release of the Unreal Engine, ru
 	./build.sh ENGINE_RELEASE
 ```
 
-This will build both the runtime images for Linux and the development images for Linux, followed by images for specific use cases such as [Pixel Streaming](https://dev.epicgames.com/documentation/unreal-engine/pixel-streaming-in-unreal-engine?application_version=5.8). The development images will take the longest to build, since they download the Unreal Engine source code from GitHub and create an [Installed Build](https://dev.epicgames.com/documentation/unreal-engine/installed-build-reference-guide-for-unreal-engine?application_version=5.8) of the Engine.
+This will build both the runtime images for Linux and the development images for Linux, followed by images for specific use cases such as [Pixel Streaming](pixel-streaming-in-unreal-engine.md). The development images will take the longest to build, since they download the Unreal Engine source code from GitHub and create an [Installed Build](installed-build-reference-guide-for-unreal-engine.md) of the Engine.
 
 ## Building the Images for a Custom Version of the Engine
 
-The build scripts only support retrieving the Unreal Engine source code from Git. Other version control systems such as Perforce are not supported. It is possible to use other version control systems by manually modifying the Dockerfiles for the development images but Epic Games does not provide support for doing so.
+> [!NOTE]
+>
+> The build scripts only support retrieving the Unreal Engine source code from Git. Other version control systems such as Perforce are not supported. It is possible to use other version control systems by manually modifying the Dockerfiles for the development images but Epic Games does not provide support for doing so.
 
 The build scripts for the Linux container images support specifying a custom Git repository and branch from which to retrieve the Unreal Engine source code instead of using the official GitHub repository. Custom repositories might include GitHub forks of the official Unreal Engine repository or private repositories stored on on-premises Git servers maintained by an organization for internal use.
 

@@ -28,9 +28,11 @@ site/
 GUIDE_BOOK.md
 GUIDE_INDEX.md
 mkdocs.yml
-rag-index.db
+*.db
 *.db-wal
 *.db-shm
+docs/*/raw/
+reports/
 
 # Tool caches
 .mypy_cache/

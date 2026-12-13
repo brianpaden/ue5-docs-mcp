@@ -4,19 +4,25 @@
 
 > Application Version: 5.8
 
+This page describes the various localization tools available in Unreal Engine.
+
 ## The Localization Dashboard
 
 The **Localization Dashboard** in **Unreal Engine (UE)** is a tool that takes care of managing your localization targets. While it's still classed as experimental, it is stable and is used internally for all of our projects. It is the recommended way to manage **Localization Targets**, and can be accessed through the **Tools** menu in the editor.
 
 The Dashboard will create a **Game** Localization Target for you by default, and unless your project is particularly complex, this is probably the only Localization Target you need. You can use the **Gather Text** settings to specify where your source code and Assets can be found, and you can use the **Cultures** settings to specify which languages you are going to localize your project for. This includes setting your **Native** culture to the language you author your content in.
 
-If you add a new Localization Target, make sure you specify an appropriate loading policy for it (typically **Game**). If you don't, the Localization Target does not get loaded at runtime.
+> [!NOTE]
+>
+> If you add a new Localization Target, make sure you specify an appropriate loading policy for it (typically **Game**). If you don't, the Localization Target does not get loaded at runtime.
 
 Once your Localization Target is set up, you can use the toolbar under the **Cultures** section to **Gather**, **Export**, **Import**, and **Compile** your project texts. This is a process that can be run iteratively over time as new translations become available, or as new source text is added.
 
-Once you run these actions, you will find some INI files in your `Config/Localization` folder. These are generated each time those actions are run using the Dashboard, and do not need to be submitted to source control unless you plan to [automate your localization](https://dev.epicgames.com/documentation/unreal-engine/localization-tools-in-unreal-engine?application_version=5.8#automatinglocalization) pipeline.
+Once you run these actions, you will find some INI files in your `Config/Localization` folder. These are generated each time those actions are run using the Dashboard, and do not need to be submitted to source control unless you plan to [automate your localization](localization-tools-in-unreal-engine.md#automatinglocalization) pipeline.
 
-Currently the Localization Dashboard and localization commandlets (which form the localization pipeline) have two completely different configuration layouts for a Localization Target (with the Localization Dashboard generating the commandlet version).
+> [!NOTE]
+>
+> Currently the Localization Dashboard and localization commandlets (which form the localization pipeline) have two completely different configuration layouts for a Localization Target (with the Localization Dashboard generating the commandlet version).
 
 ## Translation Editor
 
@@ -39,16 +45,20 @@ When the Translation Picker is active, it will show a floating window near your 
 Localizable text (in other words, text that has an identity and has also been gathered and compiled into a LocRes file) will show an inline editable text field that can be used to spot-fix the current translation.
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e78bdb17-2dad-4889-b974-1694465caaab/loctools-01.png)
 
-The ability to edit a translation inline was broken in Unreal Engine versions 4.13 - 4.21, but it has been fixed for Unreal Engine version 4.22.
+> [!NOTE]
+>
+> The ability to edit a translation inline was broken in Unreal Engine versions 4.13 - 4.21, but it has been fixed for Unreal Engine version 4.22.
 
 ## Automating Localization
 
 Localization automation is available by using the Localize script of the **Unreal Automation Tool** (UAT). This script provides a way to run various parts of the localization pipeline, and you can use it to generate nightly localization updates for your products, as well as to interface with your external localization provider. This script is currently hard-coded for a **Win64 Development Editor** build.
 
-Prior to Unreal Engine version 4.22:
-
-* This script was named **Localise**. This name still exists as an alias.
-* `OneSky` was the default value for the `LocalizationProvider` argument. If you are not using a localization provider, you will have to set this argument to an empty string.
+> [!NOTE]
+>
+> Prior to Unreal Engine version 4.22:
+>
+> * This script was named **Localise**. This name still exists as an alias.
+> * `OneSky` was the default value for the `LocalizationProvider` argument. If you are not using a localization provider, you will have to set this argument to an empty string.
 
 A basic invocation, without an external localization provider, for an in-source build (a project within the Unreal Engine root folder) would look like this:
 

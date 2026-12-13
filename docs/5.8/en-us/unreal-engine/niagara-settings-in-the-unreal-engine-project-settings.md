@@ -4,18 +4,20 @@
 
 > Application Version: 5.8
 
+Reference for the Niagara section of the Unreal Engine Project Settings.
+
 ## Niagara
 
 ### Niagara
 
 | **Setting** | **Description** |
 | --- | --- |
-| **Additional Parameter Types** | If enabled, you can save a struct of parameters into the project. You can then reuse your struct in different Niagara scripts.  Create a struct Asset through the **Content Browser**: right-click in an empty area, then select **Blueprints > Structure**. |
+| **Additional Parameter Types** | If enabled, you can save a struct of parameters into the project. You can then reuse your struct in different Niagara scripts.  [!TIP]  Create a struct Asset through the **Content Browser**: right-click in an empty area, then select **Blueprints > Structure**. |
 | **Additional Payload Types** | If enabled, you can save a payload struct in your project. A payload is also a struct of parameters, but with the additional ability to perform read and write events on it. |
 | **Additional Parameter Enums** | Save an enum into your project for reuse in different Niagara scripts. |
 | **Show Convertible Inputs in Stack** | If enabled, the "link input" menu will also show variables of different types, as long as there is a conversion script for them. |
 | **Systems Support Large World Coordinates** | If enabled, active effects rebase the simulation positions to not lose precision.  If you don't need this setting, disable it to skip unnecessary rebasing calculations. |
-| **Enforce strict type checks in the graph** | If enabled, types like positions and vectors can't be assigned to each other without an explicit conversion step.  If disabled, type checks are loosened and some types can be implicitly converted into each other.  Don't disable this when working with large world coordinates. |
+| **Enforce strict type checks in the graph** | If enabled, types like positions and vectors can't be assigned to each other without an explicit conversion step.  If disabled, type checks are loosened and some types can be implicitly converted into each other.  [!NOTE]  Don't disable this when working with large world coordinates. |
 | **Default Effect Type** | Default effect type to use for effects that don't define their own.  Can be `null`. |
 | **Position Pin Type Color** | Position pin type color.  The other pin colors are defined in the general editor settings. |
 

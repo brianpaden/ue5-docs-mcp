@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This page describes Safe Zones, which are designed to keep the UI from displaying somewhere the player can't see.
+
 **Safe Zone** widgets are an essential part of developing a game user interface (UI) that can run on a lot of different devices. Safe zones are designed to keep the UI from displaying somewhere that it can technically use but the player can't see, such as the edge of a TV display or under the notch and home bar of the iPhoneX. The UMG Designer enables you to test the resolution (or rotation) of the device with your UI and applied Safe Zone widgets.
 
 When you add a **Safe Zone** widget to the **Designer** , the widget will scale any other widgets that are made children of it from the **Hierarchy** panel. These child widgets will scale and adjust anytime there is an "unsafe" zone.
@@ -16,7 +18,7 @@ In this example, a 1080p display has a **Uniform Safe Zone** area of 0.9 (red) f
 
 ## Setting and Testing Safe Zone Resolutions
 
-In UMG (or for [Play-in-Editor](https://dev.epicgames.com/documentation/unreal-engine/ineditor-testing-play-and-simulate-in-unreal-engine?application_version=5.8) settings), the screen sizes chosen are now linked with [Device Profiles](https://dev.epicgames.com/documentation/unreal-engine/setting-up-device-profiles-in-unreal-engine?application_version=5.8) which also takes into account the [Mobile Content Scale Factor](https://dev.epicgames.com/documentation/unreal-engine/performance-guidelines-for-mobile-devices-in-unreal-engine?application_version=5.8#mobilecontentscalefactor), meaning that the final resolution and DPI scale will change based on the selected device.
+In UMG (or for [Play-in-Editor](ineditor-testing-play-and-simulate-in-unreal-engine.md) settings), the screen sizes chosen are now linked with [Device Profiles](setting-up-device-profiles-in-unreal-engine.md) which also takes into account the [Mobile Content Scale Factor](performance-guidelines-for-mobile-devices-in-unreal-engine.md#mobilecontentscalefactor), meaning that the final resolution and DPI scale will change based on the selected device.
 
 To test the screen resolution of a device, use the UMG **Designer** viewport to select the **Screen Size** dropdown and select from the listed devices.
 
@@ -43,16 +45,16 @@ DPI Scale
 For non-uniform safe zones, you can use the **Flip** button to simulate device rotation for Landscape mode.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/de3df761-fc72-4a65-8fe9-9c520bd96f9d/deviceflipbutton.png)
+> [!NOTE]
+>
+> This option is only available on some devices and only for Landscape view mode.
 
-
-This option is only available on some devices and only for Landscape view mode.
-
-When previewing TVs and Monitors from the list, if you've set a [debug title safe zone](https://dev.epicgames.com/documentation/unreal-engine/setting-up-tv-safe-zone-debugging-in-unreal-engine?application_version=5.8) that is less than 1, the **Uniform Safe Zone** will display that size. The debug safe zone area is represented by the red area around the canvas widgets.
+When previewing TVs and Monitors from the list, if you've set a [debug title safe zone](setting-up-tv-safe-zone-debugging-in-unreal-engine.md) that is less than 1, the **Uniform Safe Zone** will display that size. The debug safe zone area is represented by the red area around the canvas widgets.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bf2299c3-2e1d-42c7-801a-0eabf0b706a8/uniformsafezone.png)
-
-
-The **Debug Safe Zone** mode is on by default in UMG which enables the red "unsafe" zone area to be represented.
+> [!NOTE]
+>
+> The **Debug Safe Zone** mode is on by default in UMG which enables the red "unsafe" zone area to be represented.
 
 For some devices, there are now custom "unsafe" zones represented within the Designer graph. These are used to represent hardware or software specific areas of the device that take up screen real estate, such as the iPhoneX where these zones represent the notch and home bar sections of the screen.
 

@@ -4,11 +4,12 @@
 
 > Application Version: 5.8
 
+Creating events that can be bound and added to the Event Dispatcher's events list.
+
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a529244d-0c1e-4915-8893-4eedf393fcc7/dispatcher_event.png)
 
-
 Using the **Event** option on the Event Dispatcher's menu creates a custom event with the correct
-signature so that it can be bound to the Event Dispatcher. While the event node appears similar to a [Custom Event node](https://dev.epicgames.com/documentation/unreal-engine/custom-events-in-unreal-engine?application_version=5.8), without being connected to a **Bind** node,
+signature so that it can be bound to the Event Dispatcher. While the event node appears similar to a [Custom Event node](custom-events-in-unreal-engine.md), without being connected to a **Bind** node,
 this event will never be triggered when the **Call [EventDispatcherName]** node is executed.
 
 ## Creating Event Dispatcher Event Nodes
@@ -39,8 +40,10 @@ Selecting **Assign** from either the Event Dispatcher menu or the context menu w
 ### In Level Blueprints
 
 A special type of Event Dispatcher event can be set up in the Level Blueprint, and it is the one case where an event is automatically bound to the Event Dispatcher. These events are created
-with the same steps as the default events such as **OnClicked** or **OnOverlap** events. The [Level Blueprint documentation](https://dev.epicgames.com/documentation/unreal-engine/level-blueprint-in-unreal-engine?application_version=5.8#addingevents) provides
+with the same steps as the default events such as **OnClicked** or **OnOverlap** events. The [Level Blueprint documentation](level-blueprint-in-unreal-engine.md#addingevents) provides
 a walkthrough for this process.
 
-These particular events are unique, and are automatically bound at the start of gameplay. As a result, an **Unbind All** node executed at any point will unbind these events as well. It is possible to rebind them,
-however, by wiring their delegate pins to **Bind Event** nodes that are executed at other points in gameplay.
+> [!NOTE]
+>
+> These particular events are unique, and are automatically bound at the start of gameplay. As a result, an **Unbind All** node executed at any point will unbind these events as well. It is possible to rebind them,
+> however, by wiring their delegate pins to **Bind Event** nodes that are executed at other points in gameplay.

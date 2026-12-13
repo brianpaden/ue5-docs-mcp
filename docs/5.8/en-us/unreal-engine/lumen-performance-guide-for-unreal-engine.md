@@ -4,17 +4,19 @@
 
 > Application Version: 5.8
 
+Scalability options for Lumen Global Illumination and Reflections.
+
 Lumen targets 30 and 60 frames per second (fps) on consoles with 8ms and 4ms frame budgets at 1080p for global illumination and reflections on opaque and translucent materials, and volumetric fog. The engine uses preconfigured Scalability settings to control Lumen's target FPS. The **Epic** scalability level targets 30 fps. The **High** scalability level targets 60 fps on current-generation consoles, aside from Nintendo's Switch 2. The Medium global illumination scalability level targets Switch 2 and lower-end PCs.
 
-Lumen relies on [Temporal Upsampling](https://dev.epicgames.com/documentation/unreal-engine/dynamic-resolution-in-unreal-engine?application_version=5.5) with Unreal Engine 5's [Temporal Super Resolution](https://dev.epicgames.com/documentation/unreal-engine/temporal-super-resolution-in-unreal-engine?application_version=5.8) (TSR) for 4k output. Lumen and other features use a lower internal resolution (1080p) that is upsampled by TSR. This gives better final image quality than running Lumen natively at 4k resolution with significantly lower quality settings.
+Lumen relies on [Temporal Upsampling](dynamic-resolution-in-unreal-engine.md) with Unreal Engine 5's [Temporal Super Resolution](temporal-super-resolution-in-unreal-engine.md) (TSR) for 4k output. Lumen and other features use a lower internal resolution (1080p) that is upsampled by TSR. This gives better final image quality than running Lumen natively at 4k resolution with significantly lower quality settings.
 
 ## Scalability Settings
 
 Lumen quality is set by the Global Illumination and Reflections quality groups. Each lower level costs approximately half of the level above it, while providing the best quality possible for that cost.
 
-You can find the Scalability settings in the Level Editor viewport toolbar, under **Performance & Scalability > Viewport Scalability**. In-game, control the Scalability settings with GameUserSettings and the graphics settings menus (see the [Lyra](https://dev.epicgames.com/documentation/unreal-engine/lyra-sample-game-in-unreal-engine?application_version=5.8) project for an example). The console variables `sg.GlobalIlluminationQuality` and `sg.ReflectionQuality` can also be used.
+You can find the Scalability settings in the Level Editor viewport toolbar, under **Performance & Scalability > Viewport Scalability**. In-game, control the Scalability settings with GameUserSettings and the graphics settings menus (see the [Lyra](lyra-sample-game-in-unreal-engine.md) project for an example). The console variables `sg.GlobalIlluminationQuality` and `sg.ReflectionQuality` can also be used.
 
-- **Cinematic** scalability level targets [Movie Render Queue](https://dev.epicgames.com/documentation/unreal-engine/movie-render-pipeline-in-unreal-engine?application_version=5.8#movie-render-queue).
+- **Cinematic** scalability level targets [Movie Render Queue](movie-render-pipeline-in-unreal-engine.md#movie-render-queue).
 - **Epic** scalability level targets a 30 fps console budget.
 - **High** scalability level targets a 60 fps console budget.
 - **Medium** scalability level targets 60 fps on Switch 2 and medium spec PC.
@@ -28,20 +30,11 @@ By default, Unreal Engine targets 30 fps on consoles. To target 60 fps, set the 
 
 A PlayStation 5 Device Profile targeting 60 fps would look like:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "config",
-  "title": "",
-  "code_preview": "[PS5 DeviceProfile]\n    ; Set Lumen GI and reflection quality to High, targeting 60 fps\n    +CVars=sg.GlobalIlluminationQuality=2\n    +CVars=sg.ReflectionQuality=2",
-  "lines_of_code": 4,
-  "id": 233634,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzM2MzQsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo0Mjo0NSswMDowMCJ9--967b56e53715668bfc3e3d7af9026e56f77263ebb5b77bfd7196a1617e5563a5",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```ini
+[PS5 DeviceProfile]
+    ; Set Lumen GI and reflection quality to High, targeting 60 fps
+    +CVars=sg.GlobalIlluminationQuality=2
+    +CVars=sg.ReflectionQuality=2
 ```
 
 ## Lumen Lite
@@ -71,7 +64,7 @@ Low Quality Level
 
 ### Software Ray Tracing
 
-[Software Ray Tracing](https://dev.epicgames.com/documentation/unreal-engine/lumen-technical-details-in-unreal-engine?application_version=5.8#software-ray-tracing) is the fastest tracing method in Lumen and we recommend it for games which cannot afford Hardware Ray Tracing or as a fallback for GPUs which don't support Hardware Ray Tracing.
+[Software Ray Tracing](lumen-technical-details-in-unreal-engine.md#software-ray-tracing) is the fastest tracing method in Lumen and we recommend it for games which cannot afford Hardware Ray Tracing or as a fallback for GPUs which don't support Hardware Ray Tracing.
 
 In this configuration Lumen traces a single merged Global Distance Field. Tracing the global distance field makes tracing independent from the number of instances and their overlap with other instances. It's also a great fit for content with a large amount of overlapping instances.
 
@@ -79,24 +72,8 @@ Global Distance Field update performance is still dependent on the number of ins
 
 Global Distance Field caches movable and static objects separately. It’s important to correctly set up component mobility, as moving static actors will invalidate static cache, which can be very expensive. `r.GlobalDistanceField.Debug.LogModifiedPrimitives` can be used to debug, which static actors are being moved at runtime.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Disable <b>Affects Distance Field Lighting</b> in component or set <b>Distance Field Resolution Scale</b> to <b>0</b> in the static mesh editor in order to remove individual distance field instances from rendering in the distance field scene. Removing less important instances that don't have a major impact on global illumination or reflections can help to optimize Global Distance Field update performance.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Disable **Affects Distance Field Lighting** in component or set **Distance Field Resolution Scale** to **0** in the static mesh editor in order to remove individual distance field instances from rendering in the distance field scene. Removing less important instances that don't have a major impact on global illumination or reflections can help to optimize Global Distance Field update performance.
 
 ### Hardware Ray Tracing
 
@@ -112,89 +89,27 @@ Use `Stat SceneRendering` to check how many instances are visible in the ray tra
 
 The ray tracing scene culling settings are the most powerful tool for controlling how many ray tracing instances are in the scene. Ray tracing culling is enabled by default to simplify its setup, but additional changes can be made to the **DefaultEngine.ini** configuration file found in the `[Your Project Name]\Config\` folder.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "config",
-  "title": "",
-  "code_preview": "[SystemSettings]\n    r.RayTracing.Culling=3\n    r.RayTracing.Culling.Radius=15000\n    r.RayTracing.Culling.Angle=0.5",
-  "lines_of_code": 4,
-  "id": 233635,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzM2MzUsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo0Mjo0NSswMDowMCJ9--bb3b76a1eccf957ccca838b903b078627ba8164de20d8fa4a507d4e0131c8250",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```ini
+[SystemSettings]
+    r.RayTracing.Culling=3
+    r.RayTracing.Culling.Radius=15000
+    r.RayTracing.Culling.Angle=0.5
 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can remove Individual instances from the ray tracing scene by disabling <strong>Visible In Ray Tracing</strong> on the actor in the level.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "See the <a data-document-id=\"4596165\" href=\"https://dev.epicgames.com/documentation/unreal-engine/ray-tracing-performance-guide-in-unreal-engine?application_version=5.7\">Ray Tracing Performance Guide</a>&nbsp;for detailed information on Hardware Ray Tracing performance, including performance counters and debug views.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> You can remove Individual instances from the ray tracing scene by disabling **Visible In Ray Tracing** on the actor in the level.
+>
+> See the [Ray Tracing Performance Guide](ray-tracing-performance-guide-in-unreal-engine.md) for detailed information on Hardware Ray Tracing performance, including performance counters and debug views.
 
-**Far Field** provides aggressive culling without compromising global illumination and reflection distance. After the ray tracing scene radius, all rays use the far field traces to extend global illumination and reflections at a cheaper cost. [Lumen Technical Details](https://dev.epicgames.com/documentation/unreal-engine/lumen-technical-details-in-unreal-engine?application_version=5.8) provides information on how to set up Far Field.
+**Far Field** provides aggressive culling without compromising global illumination and reflection distance. After the ray tracing scene radius, all rays use the far field traces to extend global illumination and reflections at a cheaper cost. [Lumen Technical Details](lumen-technical-details-in-unreal-engine.md) provides information on how to set up Far Field.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Increasing ray tracing scene culling coupled with Far Field helps you to optimize and scale down Lumen Hardware Ray Tracing performance.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Increasing ray tracing scene culling coupled with Far Field helps you to optimize and scale down Lumen Hardware Ray Tracing performance.
 
 Hardware Ray Tracing performance depends on how much the meshes in the scene overlap. Large meshes that overlap the entire scene are a performance issue, such as a skybox. These meshes should have **Visible In Ray Tracing** disabled. You can also save tracing costs on grass meshes, and kit-bashed meshes with multiple layers of intersecting combined meshes.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To keep scenes performant with Hardware Ray Tracing, you must keep overlapping meshes to a reasonable level.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> To keep scenes performant with Hardware Ray Tracing, you must keep overlapping meshes to a reasonable level.
 
 **Hit Lighting for Reflections** provides improved reflection quality. It evaluates materials and lighting at every hit point, but is expensive for games. We don't recommend using it for games unless materials are trivial and optimized with **Ray Tracing Quality Switch** nodes. On consoles, you can limit the number of BVH traversal iterations and terminate long and expensive rays early using `r.Lumen.HardwareRayTracing.MaxIterations`. Terminated rays are treated as fully occluded with zero radiance causing over-occlusion. This setting is useful to finetune performance and avoid performance issues caused by parts of the scene with lots of overlapping geometry.
 
@@ -210,24 +125,8 @@ Foliage has an independent roughness threshold. Any pixel with materials **Two S
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/77d591a2-9a20-4568-9a48-54d78ca65350)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Reflections on foliage are often hard to see. Without compromising quality, it's possible to achieve some significant performance wins by setting the foliage max roughness threshold to 0.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Reflections on foliage are often hard to see. Without compromising quality, it's possible to achieve some significant performance wins by setting the foliage max roughness threshold to 0.
 
 ### Lumen Reflection Downsample Factor
 
@@ -239,20 +138,10 @@ There is also a middle ground option for Downsample Checkerboard that you can en
 
 Reflection costs can be more aggressively scaled down by replacing Lumen Reflections with **Screen Space Reflections** (SSR). You can do this by setting `r.Lumen.Reflections.Allow=0`. For example, you can save 1 ms on Xbox Series S by adding the following to the `XSXDeviceProfiles.ini` file.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "config",
-  "title": "",
-  "code_preview": "[XSX_Lockhart DeviceProfile]\n    ; Use SSR in lieu of Lumen reflections for perf\n    +CVars=r.Lumen.Reflections.Allow=0",
-  "lines_of_code": 3,
-  "id": 233636,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzM2MzYsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo0Mjo0NSswMDowMCJ9--d8036aebffee760c293941c68ffc5ab1812d76ed44bf83f6c69535dbc327101f",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```ini
+[XSX_Lockhart DeviceProfile]
+    ; Use SSR in lieu of Lumen reflections for perf
+    +CVars=r.Lumen.Reflections.Allow=0
 ```
 
 The example below demonstrates how Lumen Global Illumination provides rough specular even when Lumen Reflections is disabled.
@@ -265,24 +154,8 @@ Some performance increase from Lumen Reflections is gained by reusing rays trace
 
 **Lumen Scene Lighting** updates the surface cache's direct and indirect lighting, which is used for lighting ray hits both for global illumination and for reflections. Performance depends on the fraction of surface cache updated every frame. Speed up updates can be set separately for direct lighting using `r.LumenScene.DirectLighting.UpdateFactor`, and for indirect lighting, using `r.LumenScene.Radiosity.UpdateFactor`.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Lumen Scene Lighting selects a small subset of the most important lights per surface cache tile, which makes its performance less sensitive to the total number of lights in the scene. The number of lights per tile can be controlled by <code>r.LumenScene.DirectLighting.MaxLightsPerTile</code>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Lumen Scene Lighting selects a small subset of the most important lights per surface cache tile, which makes its performance less sensitive to the total number of lights in the scene. The number of lights per tile can be controlled by `r.LumenScene.DirectLighting.MaxLightsPerTile`.
 
 ### Lumen World Space Radiance Cache
 
@@ -298,24 +171,8 @@ The second main performance control is the number of probes to be updated per fr
 
 The main performance control here is probe spacing (`r.Lumen.ScreenProbeGather.DownsampleFactor`) and resolution of screen space probes (`r.Lumen.ScreenProbeGather.TracingOctahedronResolution`). Increasing probe spacing will reduce the quality of indirect shadows and blur indirect lighting. Decreasing screen probe resolution will reduce indirect lighting directionality and quality of rough reflections.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Indirect lighting integration can be optionally run at half-resolution using <code class=\"inline-code\">r.Lumen.ScreenProbeGather.IntegrateDownsampleFactor 2</code>. This will greatly speedup integration, but can cause extra noise and soften normals, so it’s not enabled by default by any of the default scalability or device presets.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Indirect lighting integration can be optionally run at half-resolution using `r.Lumen.ScreenProbeGather.IntegrateDownsampleFactor 2`. This will greatly speedup integration, but can cause extra noise and soften normals, so it’s not enabled by default by any of the default scalability or device presets.
 
 ### Profiling Lumen
 
@@ -331,24 +188,8 @@ Lumen is divided into three passes:
 
 For a more detailed performance breakdown, use the `ProfileGPU` command. You can also use third-party profiling tools like RenderDoc.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Lumen is using Async Compute, running in parallel with other workloads. In order to measure Lumen individuality, it's recommended to disable it with the console command <code>r.Lumen.AsyncCompute 0</code>. See the next section for more details about Async Compute.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Lumen is using Async Compute, running in parallel with other workloads. In order to measure Lumen individuality, it's recommended to disable it with the console command `r.Lumen.AsyncCompute 0`. See the next section for more details about Async Compute.
 
 ## Async Compute
 
@@ -358,57 +199,20 @@ Lumen uses **Async Compute** on consoles. This allows the GPU to overlap Lumen's
 
 Async Compute is pre-configured for common workloads, but in some cases non-default settings can be faster. One of these cases which we encountered is when the **Lumen Screen Probe Gather** pass can't overlap with the **Lumen Reflections** pass due to large amounts of direct lighting or shadow map work on the graphics queue. In this case, it may be beneficial to run the Lumen entirely as an async compute pass. You can do this by setting the following:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "config",
-  "title": "",
-  "code_preview": "r.LumenScene.Lighting.AsyncCompute=1\nr.Lumen.DiffuseIndirect.AsyncCompute=1\nr.Lumen.Reflections.AsyncCompute=1",
-  "lines_of_code": 3,
-  "id": 233637,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzM2MzcsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo0Mjo0NSswMDowMCJ9--4c41f6e2cf0a7ad3b942cb59fedeef86c68b3e859e8063513e23cc8cb0431517",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```ini
+r.LumenScene.Lighting.AsyncCompute=1
+r.Lumen.DiffuseIndirect.AsyncCompute=1
+r.Lumen.Reflections.AsyncCompute=1
 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Async Compute makes Lumen overlap with other rendering passes. This makes profiling harder since timings will include not only the cost of Lumen, but also the cost of other workloads which overlap with it. When profiling Lumen individually, disable Async Compute.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Async Compute makes Lumen overlap with other rendering passes. This makes profiling harder since timings will include not only the cost of Lumen, but also the cost of other workloads which overlap with it. When profiling Lumen individually, disable Async Compute.
 
 ## Scalability Reference
 
 The default engine scalability and per-platform device profiles contain individual Lumen settings. These are useful as a reference for important and up-to-date renderer performance scalability settings. Also, they are a good starting point for custom scalability settings. We recommend using the default scalability levels to achieve 30 fps or 60 fps, but also for a consistent look between levels. You can take a look at these scalability settings in either of these files:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "config",
-  "title": "",
-  "code_preview": "[Engine Root]\\Engine\\Config\\BaseScalability.ini\n[Engine Root]\\Engine\\Platforms\\[Console Name]\\Config\\Base[ConsoleName]DeviceProfiles.ini",
-  "lines_of_code": 2,
-  "id": 233638,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzM2MzgsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo0Mjo0NSswMDowMCJ9--4f5505da466d39f2bd7f1741cbe715514d99eef184719225770b388e73d48fa1",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```ini
+[Engine Root]\Engine\Config\BaseScalability.ini
+[Engine Root]\Engine\Platforms\[Console Name]\Config\Base[ConsoleName]DeviceProfiles.ini
 ```

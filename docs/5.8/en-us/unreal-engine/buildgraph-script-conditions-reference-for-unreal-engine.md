@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn syntax to write BuildGraph script conditions.
+
 If you want to build logical complexity into your **BuildGraph** scripts, you need to work with **conditionals**. The following section introduces you to how BuildGraph conditions are written, including a list of conditional operators.
 
 ## Conditions
@@ -33,4 +35,6 @@ A list of operators is specified below:
 | `x and y` | Evaluates to `true` if both atoms are `true`. | 3 |
 | `x or y` | Evaluates to `true` if either `x` is `true`, `y` is `true`, or both atoms are `true`. | 4 |
 
-The `'<'` and `'>'` characters must be escaped as `"<"` and `">"` in XML.
+> [!NOTE]
+>
+> The `'<'` and `'>'` characters must be escaped as `"<"` and `">"` in XML.

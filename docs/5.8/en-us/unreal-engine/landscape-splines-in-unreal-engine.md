@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Splines for carving Landscape, modifying blendmask and deforming meshes into roads.
+
 **Landscape Splines** provide a powerful toolset for creating roads, paths, fences, and other long, contiguous features that conform naturally to the landscape. Using the spline system, you can define smooth, adjustable curves that automatically deform the terrain and apply meshes along the path. The Landscape Spline system is procedural and editable. You can adjust, move, or reshape spline control points at any time in a non-destructive editing workflow.
 
 ## Creating a Spline
@@ -33,24 +35,8 @@ If you enable **Auto-Rotate Always Forward**, after you release the cursor, the 
 4. In the **Landscape Spline Meshes** section, under **Spline Meshes**, if there is no element, click the **plus** icon to add one. ![Add Mesh](https://dev.epicgames.com/community/api/documentation/image/19deab3e-5b8e-40cb-9526-742452e33384)
 5. Expand the element you just added. Next to **Mesh**, click the **Assign** arrow icon to assign the selected Static Mesh. ![Mesh Added](https://dev.epicgames.com/community/api/documentation/image/4929e6bf-19e7-4390-bb0f-ad773095f4d4)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can also assign a Static Mesh to an individual control point by selecting that control point and assigning the Static Mesh in the <strong>Details</strong> panel, in the <strong>Mesh</strong> section.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> You can also assign a Static Mesh to an individual control point by selecting that control point and assigning the Static Mesh in the **Details** panel, in the **Mesh** section.
 
 ## Editing a Spline
 

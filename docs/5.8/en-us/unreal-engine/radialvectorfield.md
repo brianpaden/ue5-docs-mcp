@@ -1,8 +1,10 @@
 # RadialVectorField
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/RadialVectorField
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/radialvectorfield
 
 > Application Version: 5.8
+
+RadialVectorField (v1) RadialVector Field Dataflow node
 
 ### Description
 

@@ -1,6 +1,6 @@
 # SimulationProxiesTerminal
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SimulationProxiesTerminal
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/simulationproxiesterminal
 
 > Application Version: 5.8
 

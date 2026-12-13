@@ -4,9 +4,13 @@
 
 > Application Version: 5.8
 
+An in-depth look at the various inputs available on a Material and how they are used.
+
 This page documents all the available inputs on the Main Material Node. By feeding data (by way of constants, parameters, and textures) into these inputs, you can define the surface properties of your Material and create an almost infinite variety of physical surfaces.
 
-Not all inputs are required for every Material, and some Material types require inputs that are not visible on the Main Material Node by default.
+> [!NOTE]
+>
+> Not all inputs are required for every Material, and some Material types require inputs that are not visible on the Main Material Node by default.
 
 ## Inputs and Material Properties
 
@@ -92,7 +96,9 @@ Without using the Anisotropic and Tangent inputs, materials have an isotropic re
 
 The anisotropic response is controllable using a value between -1.0 and 1.0, where a value of 0 has no anisotropic effect.
 
-Anisotropic materials are enabled by default but can be disabled using the console command `r.AnisotropicMaterials.` When enabled, anisotropy works with supported Gen5 platforms, and when scalabiltiy settings are High, Epic, or Cinematic.
+> [!NOTE]
+>
+> Anisotropic materials are enabled by default but can be disabled using the console command `r.AnisotropicMaterials.` When enabled, anisotropy works with supported Gen5 platforms, and when scalabiltiy settings are High, Epic, or Cinematic.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/dc26c6c3-b17c-46f0-aafb-5482a8cffe28/ani0.png)
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7f4781d8-00f6-4d49-95a0-05c55cb5044a/ani1.png)
@@ -120,7 +126,7 @@ Values greater than 1 are allowed as HDR lighting is supported.
 
 ## Opacity
 
-The Opacity input is enabled when the [Translucent Blend Mode](https://dev.epicgames.com/documentation/unreal-engine/material-blend-modes-in-unreal-engine?application_version=5.8#translucent) is selected, typically for Translucent, Additive, and Modulated Materials.
+The Opacity input is enabled when the [Translucent Blend Mode](material-blend-modes-in-unreal-engine.md#translucent) is selected, typically for Translucent, Additive, and Modulated Materials.
 
 * 0.0 represents a completely transparent Material.
 * 1.0 represents a fully opaque Material.
@@ -145,7 +151,7 @@ The **Opacity Mask Clip Value** property allows you to set the value at which cl
 * Pixels with a value greater than 0.5 on the Opacity Mask become fully opaque.
 * Pixels with a value lower than 0.5 on the Opacity Mask become fully transparent.
 
-See the [Masked Blend Mode documentation](https://dev.epicgames.com/documentation/unreal-engine/material-blend-modes-in-unreal-engine?application_version=5.8#masked) for more details.
+See the [Masked Blend Mode documentation](material-blend-modes-in-unreal-engine.md#masked) for more details.
 
 ## Normal
 
@@ -163,15 +169,21 @@ Typically, normal maps are often created from high-resolution modeling packages.
 
 The World Position Offset input allows a Material to manipulate the vertices of a mesh in world space. This is useful for making objects move, change shape, rotate, and a variety of other effects. World Position Offset is often used for subtle, ambient animation.
 
+[Video: 1\_hddj6s9g](https://dev.epicgames.com/community/api/cms/videos/1_hddj6s9g/embed.html)
+
 The above network causes the sphere to grow and shrink along its vertex normals with a sinusoidal period of one second.
 
-When using World Position Offset to expand your object beyond its original bounds, keep in mind that the renderer still uses those original bounds. This means that you may see culling and shadowing errors. You may go into the properties of a mesh and set its **Scale Bounds** property to compensate, though this has a draw on performance and may lead to shadowing errors.
+> [!WARNING]
+>
+> When using World Position Offset to expand your object beyond its original bounds, keep in mind that the renderer still uses those original bounds. This means that you may see culling and shadowing errors. You may go into the properties of a mesh and set its **Scale Bounds** property to compensate, though this has a draw on performance and may lead to shadowing errors.
 
 ## Subsurface Color
 
-The **Subsurface Color** input is only enabled when the [Shading Model](https://dev.epicgames.com/documentation/unreal-engine/subsurface-shading-model-in-unreal-engine?application_version=5.8) property is set to Subsurface. This input allows you to add a color to your Material to simulate shifts in color when light passes through the surface.
+The **Subsurface Color** input is only enabled when the [Shading Model](subsurface-shading-model-in-unreal-engine.md) property is set to Subsurface. This input allows you to add a color to your Material to simulate shifts in color when light passes through the surface.
 
 For example, human skin shaders often use a red Subsurface Color to simulate blood beneath the surface. Subsurface skin effects are most noticeable in extremities like the tip of the nose, fingers or earlobes when backlit by a strong light source.
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c0d19020-60c8-440c-ac80-682ef43825d7/subsurface.png)
 
 ## Custom Data
 
@@ -203,7 +215,9 @@ When the hair shading model is selected, three inputs are enabled on the Main Ma
 * **Tangent:** This input replaces the **Normal** input and is used to control the normal direction along the U and V texture coordinates.
 * **Backlit:** This input controls the amount of backlighting that affects this hair material.
 
-For an example of hair set up using this Shading Model, see the [Digital Humans](https://docs.unrealengine.com/4.27/en-US/samples-and-tutorials/) documentation and sample project available on the Epic Games Launcher in the **Learn** tab.
+> [!NOTE]
+>
+> For an example of hair set up using this Shading Model, see the [Digital Humans](https://docs.unrealengine.com/4.27/en-US/samples-and-tutorials/) documentation and sample project available on the Epic Games Launcher in the **Learn** tab.
 
 ## Cloth
 
@@ -226,16 +240,22 @@ The **Eye** Shading Model is designed to simulate that of an eye's surface.
 
 The Eye Material Instance below has been set up to expose artistic cotnrol over the different biological parts of the eye shader that can be found in the [Digital Humans](https://docs.unrealengine.com/4.27/en-US/samples-and-tutorials/) sample project.
 
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b744f1ab-7eed-4523-9035-42b2ff0d035f/eyeshaderproperties.png)
+
 Click image for full size.
 
 The Eye Shading Model adds two additional inputs to the Main Material node:
 
 * **Iris Mask:** This helps control the index of refraction and depth of the iris.
 
-  In the Material **M\_EyeRefractive** in the Digital Humans sample project, see the **IOR** and **Depth Scale** parameters.
+  > [!NOTE]
+  >
+  > In the Material **M\_EyeRefractive** in the Digital Humans sample project, see the **IOR** and **Depth Scale** parameters.
 * **Iris Distance:** This controls the concavity of the refracted iris.
 
-  In the Material **M\_EyeRefractive** in the Digital Humans sample project, see the **Iris Concavity Scale** and **Iris Concavity Power** parameters.
+  > [!NOTE]
+  >
+  > In the Material **M\_EyeRefractive** in the Digital Humans sample project, see the **Iris Concavity Scale** and **Iris Concavity Power** parameters.
 
 ## Clear Coat
 
@@ -255,9 +275,9 @@ The Clear Coat Shading Model enables two new Material inputs on the Main Materia
 The **Ambient Occlusion** input is used to help simulate the self-shadowing that happens within the crevices of a surface. Generally this input will be connected to an ambient occlusion texture map of some kind, which is often created within 3D modeling packages such as Maya, 3ds Max, or Zbrush.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/477c6d9c-8cbc-4612-a41d-2dd599815a77/normalnetwork.png)
-
-
-Note that this input relies on light sources using **Static** or **Stationary** mobility to generate built lighting. This material input is silently ignored when its Material is used in conjunction with any **Movable** light sources.
+> [!NOTE]
+>
+> Note that this input relies on light sources using **Static** or **Stationary** mobility to generate built lighting. This material input is silently ignored when its Material is used in conjunction with any **Movable** light sources.
 
 ## Refraction
 
@@ -289,7 +309,9 @@ In this comparison, using Pixel Depth Offset with the DitherTemporalAA Material 
 
 ## Shading Model
 
-This input requires you to select the **From Material Expression** Shading Model in the Material **Details** panel.
+> [!NOTE]
+>
+> This input requires you to select the **From Material Expression** Shading Model in the Material **Details** panel.
 
 The **Shading Models** input enables you to use logic in your Material Graph to select from a list of available Shading Models to use for part of your Material. This input is useful when you have a single object that needs to use multiple shading models, like Clear Coat and Default Lit. This can reduce the number of Materials required, in turn, saving performance and draw calls. All of this can be driven by logic in your Material using the Shading Model expression node and some texture masks.
 
@@ -303,6 +325,6 @@ Using this example, when A is greater than B, the resulting shading model is **D
 
 ![A <= B: Uses Clear Coat | B = 0.5](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9b8ea0e7-3fec-4622-b879-ac4e72e50ab6/perpixel_if_b.png)
 
-
-
-For more information and examples of this inputs usage, see the [From Material Expression](https://dev.epicgames.com/documentation/unreal-engine/from-material-expression-shading-model-in-unreal-engine?application_version=5.8) page.
+> [!NOTE]
+>
+> For more information and examples of this inputs usage, see the [From Material Expression](from-material-expression-shading-model-in-unreal-engine.md) page.

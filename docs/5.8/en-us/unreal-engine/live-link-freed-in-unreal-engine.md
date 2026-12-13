@@ -1,8 +1,10 @@
 # Live Link FreeD
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/live-link-freed--in-unreal-engine
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/live-link-freed-in-unreal-engine
 
 > Application Version: 5.8
+
+Add tracking and camera data through Live Link with the FreeD protocol, commonly used for camera tracking and Pan, Tilt, Zoom (PTZ) cameras.
 
 Live Link supports the FreeD data protocol, which is a commonly used protocol for camera tracking with 8 axes of data from the transform position, rotation, and lens. The FreeD protocol is supported by some specific Pan, Tilt, Zoom (PTZ) cameras, such as the Panasonic AW-UE150 and the Sony BRC-X1000, and can be a cost-effective way to add tracking data to your projects.
 
@@ -20,29 +22,37 @@ We recommend referring to your camera manual for details on how it supports Free
 
 Follow these steps to set up camera tracking with **Live Link FreeD**.
 
-1. Enable both the [Live Link plugin](https://dev.epicgames.com/documentation/unreal-engine/live-link-in-unreal-engine?application_version=5.8) and the **Live Link FreeD** plugins.
+1. Enable both the [Live Link plugin](live-link-in-unreal-engine.md) and the **Live Link FreeD** plugins.
 
    ![Live Link FreeD plugin](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5c31b986-d214-4b02-b54c-2423c8534156/freed-plugin.png)
 2. Go to **Window > Live Link** to open the **Live Link** window.
 3. Select **Source > LiveLinkFreeD Source** and enter the **IP Address** and **Port Number** for the camera you're connecting. The default Port Number is 40000.
 
-
-
-   Not all cameras are set up the same. Refer to your camera's manual for how to connect to it and configure network parameters.
-
-   For some cameras, you will need to enable camera data over UDP, which sometimes is referred to as FreeD data. If the camera is set up to send camera data over UDP to the PC, the IP Address must be set to 0.0.0.0 and the appropriate port number.
+   ![IP address and port](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ea9c1625-d0c0-483d-85b0-7db1eaa7d5ba/ipaddress-port.png)
+   > [!NOTE]
+   >
+   > Not all cameras are set up the same. Refer to your camera's manual for how to connect to it and configure network parameters.
+   >
+   > For some cameras, you will need to enable camera data over UDP, which sometimes is referred to as FreeD data. If the camera is set up to send camera data over UDP to the PC, the IP Address must be set to 0.0.0.0 and the appropriate port number.
 4. Once the source is added and the camera is connected, the camera will appear as a Subject.
 
+   ![Camera Subject](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9baec77b-ce31-4e90-a832-c36e341f6782/camera-subject.png)
+   > [!TIP]
+   >
+   > If a Subject doesn't appear, then the camera wasn't set up properly. Check the IP Address, the Port Number, and the settings on the camera for troubleshooting.
 
-
-   If a Subject doesn't appear, then the camera wasn't set up properly. Check the IP Address, the Port Number, and the settings on the camera for troubleshooting.
-
-
-
-   The FreeD protocol associates an ID with the camera which can't be modified in UE. Some cameras do have an interface to set their ID, however. Since Live Link requires Subjects to have unique names, it's important to make sure you have unique IDs when you're using multiple cameras with Live Link.
+   > [!NOTE]
+   >
+   > The FreeD protocol associates an ID with the camera which can't be modified in UE. Some cameras do have an interface to set their ID, however. Since Live Link requires Subjects to have unique names, it's important to make sure you have unique IDs when you're using multiple cameras with Live Link.
 5. Verify the engine is receiving camera data by selecting **View Options > Show Frame Data**.
+
+   ![Live Link View Options Show Frame Data](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/dc482c98-4e15-457d-8d79-eef95f2f3039/show-frame-data.png)
 6. Add a Cine Camera (or other Camera Actor) to the Level.
+
+   ![Add a Cine Camera Actor to level](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ce65ba96-9b2d-4a98-b377-757a0562670b/add-camera-actor.png)
 7. Select your Camera Actor in the **World Outliner** to open its **Details** panel.
+
+   ![Select the Camera Actor in the World Outliner](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d17f10f4-8c49-4df3-bb23-855baa4dda30/select-camera-actor.png)
 8. In the **Details** panel, choose **Add Component**. Search for and select **Live Link Controller**.
 
    ![Add Live Link Controller Component](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3b3a33bd-0162-4b49-ab9e-6cd58aa3afe6/live-link-controller-component.png)
@@ -63,13 +73,15 @@ The incoming data is in binary format so the Plugin handles how to interpret the
 
 In the Live Link window, under the Subject section, select **FreeD** and modify the **Source** settings. The following table provides further details on the settings.
 
+![Live Link FreeD settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/33183ebb-0a98-4ef0-afbb-4f42376a5a0c/freed-settings.png)
+
 | Setting | Description |
 | --- | --- |
 | Send Extra Meta Data | When enabled, the camera sends additional information per frame. This option can affect performance slightly. |
 | Default Config | Customized configurations are provided for some camera brands. The following are the available options:   * Generic * Panasonic * Sony * stYpe * Mosys * Ncam   The Generic option doesn't change any of the settings so you will need to modify them for your camera. |
-| Focus Distance Encoder Data | Focus distance data from the camera. See [Encoder Data Settings](https://dev.epicgames.com/documentation/unreal-engine/live-link-freed--in-unreal-engine?application_version=5.8#encoderdatasettings) for details on the settings in this section. |
-| Focal Length Encoder Data | Focal length data from the camera. See [Encoder Data Settings](https://dev.epicgames.com/documentation/unreal-engine/live-link-freed--in-unreal-engine?application_version=5.8#encoderdatasettings) for details on the settings in this section. |
-| User Defined Encoder Data | Other data from the camera, typically aperture data. The FreeD spec refers to this as User Defined. See [Encoder Data Settings](https://dev.epicgames.com/documentation/unreal-engine/live-link-freed--in-unreal-engine?application_version=5.8#encoderdatasettings) for details on the settings in this section. |
+| Focus Distance Encoder Data | Focus distance data from the camera. See [Encoder Data Settings](live-link-freed-in-unreal-engine.md#encoderdatasettings) for details on the settings in this section. |
+| Focal Length Encoder Data | Focal length data from the camera. See [Encoder Data Settings](live-link-freed-in-unreal-engine.md#encoderdatasettings) for details on the settings in this section. |
+| User Defined Encoder Data | Other data from the camera, typically aperture data. The FreeD spec refers to this as User Defined. See [Encoder Data Settings](live-link-freed-in-unreal-engine.md#encoderdatasettings) for details on the settings in this section. |
 
 #### Encoder Data Settings
 
@@ -95,4 +107,6 @@ With your Camera Actor selected, go to its **Details** panel, and under the **Cu
 * Set **Lens Settings > Min Focal Length** and **Lens Settings > Max Focal Length** to match the focal length range on your physical camera lens.
 * Set **Lens Settings > Min FStop** and **Lens Settings > Max FStop** to match the aperture range on your physical camera lens.
 
-There's no way to set the max focus distance on the Camera. You can set the **Focus Settings > Manual Focus Distance** on the Camera Actor. This focus distance is a constant in the engine.
+> [!NOTE]
+>
+> There's no way to set the max focus distance on the Camera. You can set the **Focus Settings > Manual Focus Distance** on the Camera Actor. This focus distance is a constant in the engine.

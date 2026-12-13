@@ -1,6 +1,6 @@
 # Get Physics Solver Space Motion
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetPhysicsSolverSpaceMotion
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getphysicssolverspacemotion
 
 > Application Version: 5.8
 

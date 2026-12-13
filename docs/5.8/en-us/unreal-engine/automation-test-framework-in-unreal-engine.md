@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
+Overview of the automation system used for unit testing, feature testing, and content stress testing.
+
 The **Automation System** is built on top of the **Functional Testing Framework**, which is designed to do gameplay level testing, which works by performing one or more automated tests. Most tests that are written will be functional tests, low-level core or **Editor** tests that need to be written for using the **Automation Framework** system. These tests that are written can be broken down into the following categories depending on their purpose or function:
 
 | Test Type | Description |
 | --- | --- |
 | **Unit** | API level verification tests. See `TimespanTest.cpp` or `DateTimeTest.cpp` for examples of these. |
 | **Feature** | System-level tests that verify such things as PIE, in-game stats, and changing resolution. See `EditorAutomationTests.cpp` or `EngineAutomationTests.cpp` for examples of these. |
-| **Smoke** | Smoke tests are just considered a speed promise by the implementer. They are intended to be fast so they can run *every time* the Editor, game, or commandlet starts. They are also selected by default in the [UI](https://dev.epicgames.com/documentation/unreal-engine/automation-system-user-guide-in-unreal-engine?application_version=5.8). [REGION:warning] All Smoke tests are intended to complete within 1 second. Only mark Unit Tests or fast Feature Tests as Smoke Tests. [/REGION] |
+| **Smoke** | Smoke tests are just considered a speed promise by the implementer. They are intended to be fast so they can run *every time* the Editor, game, or commandlet starts. They are also selected by default in the [UI](automation-system-user-guide-in-unreal-engine.md#user-interface). [REGION:warning] All Smoke tests are intended to complete within 1 second. Only mark Unit Tests or fast Feature Tests as Smoke Tests. [/REGION] |
 | **Content Stress** | More thorough testing of a particular system to avoid crashes, such as loading all maps or loading and compiling all Blueprints. See `EditorAutomationTests.cpp` or `EngineAutomationTests.cpp` for examples of these. |
 | **Screenshot Comparison** | This enables your QA testing to quickly compare screenshots to identify potential rendering issues between versions or builds. |
 
@@ -23,19 +25,19 @@ The Automation Test Framework is:
 - Built directly in C++.
 - Not associated with the `UObject` environment.
 - Designed to function directly in Unreal Engine's core modules.
-- Relies on Unreal Engine systems to work properly, so it is not ideal for pure unit testing. See [Low-Level Tests](https://dev.epicgames.com/documentation/unreal-engine/lowlevel-tests-in-unreal-engine?application_version=5.8) for more information on pure unit testing.
+- Relies on Unreal Engine systems to work properly, so it is not ideal for pure unit testing. See [Low-Level Tests](lowlevel-tests-in-unreal-engine.md) for more information on pure unit testing.
 
 ## Interfaces
 
 Several interfaces are built on the framework to make writing tests easier, depending on your goals.
 
-- [Automation Spec](https://dev.epicgames.com/documentation/unreal-engine/automation-spec-in-unreal-engine?application_version=5.8): Supports Behavior Driven Design (BDD) methodology.
-- [Automation Driver](https://dev.epicgames.com/documentation/unreal-engine/automation-driver-in-unreal-engine?application_version=5.8): Supports user input simulation.
-- [Functional Testing](https://dev.epicgames.com/documentation/unreal-engine/functional-testing-in-unreal-engine?application_version=5.8): Supports Level testing with Blueprint.
-- [Screenshot Comparison Tool](https://dev.epicgames.com/documentation/unreal-engine/screenshot-comparison-tool-in-unreal-engine?application_version=5.8): Supports screenshot capture and comparison.
-- [FBX Test Builder](https://dev.epicgames.com/documentation/unreal-engine/fbx-test-builder-in-unreal-engine?application_version=5.8): Supports FBX file testing.
-- [Editor Testing with Blueprint](https://dev.epicgames.com/documentation/unreal-engine/write-editor-tests-with-utility-blueprints-in-unreal-engine?application_version=5.8): Create Editor tests with Blueprints.
-- [Editor Testing with Python](https://dev.epicgames.com/documentation/unreal-engine/write-editor-tests-with-python-in-unreal-engine?application_version=5.8): Create Editor tests with Python.
+- [Automation Spec](automation-spec-in-unreal-engine.md): Supports Behavior Driven Design (BDD) methodology.
+- [Automation Driver](automation-driver-in-unreal-engine.md): Supports user input simulation.
+- [Functional Testing](functional-testing-in-unreal-engine.md): Supports Level testing with Blueprint.
+- [Screenshot Comparison Tool](screenshot-comparison-tool-in-unreal-engine.md): Supports screenshot capture and comparison.
+- [FBX Test Builder](fbx-test-builder-in-unreal-engine.md): Supports FBX file testing.
+- [Editor Testing with Blueprint](write-editor-tests-with-utility-blueprints-in-unreal-engine.md): Create Editor tests with Blueprints.
+- [Editor Testing with Python](write-editor-tests-with-python-in-unreal-engine.md): Create Editor tests with Python.
 - [CQTest](https://github.com/EpicGames/UnrealEngine/tree/ue5-main/Engine/Plugins/Tests/CQTest): Supports test syntax simplification for asynchronous execution and provides test fixtures.
 
 ## Tests in Plugins
@@ -66,8 +68,8 @@ Epic Games follows the following guidelines for our automation testing:
 ## Running Automation Tests
 
 1. Open any project.
-2. Enable the [Plugins](https://dev.epicgames.com/documentation/unreal-engine/automation-test-framework-in-unreal-engine?application_version=5.8) available to use for testing and restart the Editor.
-3. In the Editor, go to **Window** > **Test Automation**.
+2. Enable the [Plugins](automation-test-framework-in-unreal-engine.md) available to use for testing and restart the Editor.
+3. In the Editor, go to **Window** > **Test Automation**. > [!NOTE] > For this menu option to be visible, you must first enable at least one [automation tests plugin](automation-test-framework-in-unreal-engine.md).
 4. In the Automation tab of the Sessions Frontend under the **Test Name** column, enable the following: Editor Project System
 5. In the Automation tab toolbar, click the **Start Tests** button. As the tests complete, you can follow the progress in the Test Name window.
 
@@ -75,4 +77,6 @@ Epic Games follows the following guidelines for our automation testing:
 
 The **Automation System** provides the ability to perform Unit Testing, Feature Testing, and Content Stress Testing using the power of the **Unreal Message Bus** to increase stability.
 
-- [Related Document](en-us/unreal-engine/automation-test-framework-in-unreal-engine.md)
+- [Setting up an Automation Test Report Server](setting-up-an-automation-test-report-server.md) — Instructions for setting up an Automation Test Report Server.
+- [Automation System User Guide](automation-system-user-guide-in-unreal-engine.md) — A guide to using the Automation System for Running Tests.
+- [Gauntlet Automation Framework](gauntlet-automation-framework-in-unreal-engine.md) — A framework to run sessions of projects in Unreal Engine that perform tests and validate results.

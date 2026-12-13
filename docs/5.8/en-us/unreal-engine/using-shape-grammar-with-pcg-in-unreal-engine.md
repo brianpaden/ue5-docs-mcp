@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An introduction to using Shape Grammar with the Procedural Content Generation Framework.
+
 Unreal Engine’s **Procedural Content Generation Framework** provides technical artists and designers with a powerful set of tools for creating procedural content. In the context of procedural content generation, a **Shape Grammar** is a set of rules that defines how content should be generated and structured. In a grammar, user-defined symbols called **Modules** represent assets and are combined together in a string to create more complex structures.
 
 ![Fence Generator Created Using Shape Grammar](https://dev.epicgames.com/community/api/documentation/image/11213d13-aa46-46fd-8845-484a85d7abe6)
@@ -129,24 +131,8 @@ This node has the following options:
 
 The **Subdivide Spline** node subdivides a spline based on the selected grammar and module information. Modules are placed so that both ends fall on the spline.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Tight corners might be underestimated and produce incorrect results.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Tight corners might be underestimated and produce incorrect results.
 
 ![Subdivide Spline Node](https://dev.epicgames.com/community/api/documentation/image/de85c5bc-91fa-4665-b2d3-e9a157d67f88)
 
@@ -211,47 +197,15 @@ This node has the following options:
 | --- | --- |
 | **Operation** | Defines the operation the node will perform. This dropdown contains the following options: **Reverse**: Reverses the spline points regardless of their initial orientation. **Force Clockwise**: Reverses the spline points if they are counter clockwise. **Force Counter Clockwise**: Reverses the spline points if they are clockwise. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This can be a destructive operation with spline components, as some of the user data that defines the spline’s curves may be lost in the process.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This can be a destructive operation with spline components, as some of the user data that defines the spline’s curves may be lost in the process.
 
 #### Primitive Cross-Section
 
 The **Primitive Cross-Section** node assists with transforming a set of primitive cross-sections into a spline. This node requires the **Procedural Content Generation Framework (PCG) Geometry Script Interop** plugin.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This node&nbsp;is part of the Procedural Content Generation Framework (PCG) Geometry Script Interop plugin, which is in Beta and disabled by default.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> This node is part of the Procedural Content Generation Framework (PCG) Geometry Script Interop plugin, which is in Beta and disabled by default.
 
 ![Primitive Cross-Section Node](https://dev.epicgames.com/community/api/documentation/image/69cf44cb-440b-4c4c-a516-35019175ecf5)
 

@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-The **Strands** panel in the [Groom Asset Editor](https://dev.epicgames.com/documentation/unreal-engine/groom-asset-editor-user-guide-in-unreal-engine?application_version=5.8) is where you can configure settings for the strand geometry that makes up your groom. Each groom is divided into groups, and each group has its own properties and settings.
+Configure settings for strand geometry.
+
+The **Strands** panel in the [Groom Asset Editor](groom-asset-editor-user-guide-in-unreal-engine.md) is where you can configure settings for the strand geometry that makes up your groom. Each groom is divided into groups, and each group has its own properties and settings.
 
 ![Groom Asset Editor Strands Properties Panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2594ad69-877d-4ac6-8bbd-3c77e88b6a65/groom-strands-panel.png)
 

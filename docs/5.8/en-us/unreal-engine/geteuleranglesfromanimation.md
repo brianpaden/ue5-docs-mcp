@@ -1,6 +1,6 @@
 # Get Euler Angles From Animation
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetEulerAnglesFromAnimation
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/geteuleranglesfromanimation
 
 > Application Version: 5.8
 

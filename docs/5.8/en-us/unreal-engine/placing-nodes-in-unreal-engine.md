@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Illustrates the methods in which you can add nodes to Blueprints.
+
 On this page, you will learn how you can place nodes on your graphs in Blueprints.
 
 ## Drag-and-Drop
@@ -22,7 +24,7 @@ You can also drag in any **Functions** or **Macros** you have created into your 
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/398a3a84-242f-4727-8736-851c8f72df19/addingnodes7.png)
 
-* See [Functions](https://dev.epicgames.com/documentation/unreal-engine/functions-in-unreal-engine?application_version=5.8) or [Macros](https://dev.epicgames.com/documentation/unreal-engine/macros-in-unreal-engine?application_version=5.8) for more information.
+* See [Functions](functions-in-unreal-engine.md) or [Macros](macros-in-unreal-engine.md) for more information.
 
 There are some special context actions that become available when dragging in an **Event Dispatcher** as illustrated below.
 
@@ -30,7 +32,7 @@ There are some special context actions that become available when dragging in an
 
 You can select the action you wish to perform from the context menu that appears when dragging in an Event Dispatcher.
 
-* See [Event Dispatchers](https://dev.epicgames.com/documentation/unreal-engine/event-dispatchers-in-unreal-engine?application_version=5.8) for more information.
+* See [Event Dispatchers](event-dispatchers-in-unreal-engine.md) for more information.
 
 ## Context Menu Search
 
@@ -66,4 +68,4 @@ Above we can set the character's Max Walk Speed by searching for **Set Max Walk*
 
 You can also use **Keyboard Shortcuts** to place (and work with) nodes, increasing your productivity.
 
-* See [Blueprint Editor Cheat Sheet](https://dev.epicgames.com/documentation/unreal-engine/blueprint-editor-cheat-sheet-in-unreal-engine?application_version=5.8) for more information.
+* See [Blueprint Editor Cheat Sheet](blueprint-editor-cheat-sheet-in-unreal-engine.md) for more information.

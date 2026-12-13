@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of Audio Insight's audio analysis and visualization tools.
+
 The **Submixes**, **Audio Buses**, **Signal Flow**, and **Audio Meters** tabs show how individual sounds get routed and combined into your final mix. Submixes and Audio Buses list the routing groups in your project, the Signal Flow graph maps how sounds actually flow between them in real time, and Audio Meters shows the resulting signal levels for whatever you've selected.
 
 ## Submixes

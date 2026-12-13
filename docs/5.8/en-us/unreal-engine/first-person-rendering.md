@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of the native first-person rendering system.
+
 Native first-person rendering supports functionality often required when creating experiences using a first-person camera perspective, such as being able to render only certain objects with a field of view that differs from the one rendering the rest of the scene. For example, rendering things like the character's hands and arms or weapons are ideal for first person rendering so that they don’t clip with (protrude into) walls as you get close to them.
 
 The First Person rendering offers the following features:
@@ -11,10 +13,10 @@ The First Person rendering offers the following features:
 - Render first person primitives with a custom field of view (FOV).
 - Apply a scaling factor to first person primitives to effectively shrink them closer towards the camera, making it possible to avoid most cases where first person geometry would intersect, often called clipping, with the scene. This enables first person primitives to always render on top of the scene.
 - Includes a complete shadowing solution where first person geometry receives scene shadows, it casts shadows on itself, and players can see their own shadow being cast onto the scene.
-- Has integration with [Hardware Ray Tracing](https://dev.epicgames.com/documentation/unreal-engine/hardware-ray-tracing-in-unreal-engine?application_version=5.5) (HWRT) whereby players can see themselves reflected in the scene, and they can cast ray-traced shadows.
+- Has integration with [Hardware Ray Tracing](hardware-ray-tracing-in-unreal-engine.md) (HWRT) whereby players can see themselves reflected in the scene, and they can cast ray-traced shadows.
 - Integration with materials: Per-vertex control over the first person effect. This optional output allows for interpolating between world space and what is considered first person space. It is useful when there is a need to have some parts of the geometry be in world space to connect with the world, such as having the characters feet on the ground. Use the material graph to query first person rendering parameters and to transform arbitrary positions from world space into first person space.
 
-- It works on most primitive types. This includes static meshes, skinned meshes, and [Niagara Particle Effects](https://dev.epicgames.com/documentation/unreal-engine/creating-visual-effects-in-niagara-for-unreal-engine?application_version=5.8).
+- It works on most primitive types. This includes static meshes, skinned meshes, and [Niagara Particle Effects](creating-visual-effects-in-niagara-for-unreal-engine.md).
 
 ## First Person Rendering Implementation
 
@@ -53,67 +55,21 @@ Currently, first person self-shadowing is implemented with screen space tracing.
 
 Below are examples with a Directional light that has enabled First Person Self Shadow.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26059378,
-  "caption_left": "First Person Self-Shadow: Disabled",
-  "image_right_id": 26059379,
-  "caption_right": "First Person Self-Shadow: Enabled",
-  "image_left": {
-    "id": 26059378,
-    "file_name": "FP_SelfShadow_OFF.png",
-    "file_size": 1549322,
-    "content_type": "image/png",
-    "created_at": "2025-09-12T13:25:01.787+00:00",
-    "height": 783,
-    "width": 1434,
-    "storage_key": "9121ea25-b546-4b88-8056-7f5d1b2d669d",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26059379,
-    "file_name": "FP_SelfShadow_On.png",
-    "file_size": 1524641,
-    "content_type": "image/png",
-    "created_at": "2025-09-12T13:25:01.991+00:00",
-    "height": 783,
-    "width": 1434,
-    "storage_key": "974f5960-a47b-4a39-acdb-a05b35b10369",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "9121ea25-b546-4b88-8056-7f5d1b2d669d",
-  "image_right_storage_key": "974f5960-a47b-4a39-acdb-a05b35b10369",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![First Person Self-Shadow: Disabled](https://dev.epicgames.com/community/api/documentation/image/9121ea25-b546-4b88-8056-7f5d1b2d669d)
+
+_First Person Self-Shadow: Disabled_
+
+![First Person Self-Shadow: Enabled](https://dev.epicgames.com/community/api/documentation/image/974f5960-a47b-4a39-acdb-a05b35b10369)
+
+_First Person Self-Shadow: Enabled_
 
 First Person Self-Shadow is currently (as of 5.6) controlled with console variables. This was done to make it easier to control the effect in maps with many lights. The effect only actually costs performance if the light overlaps the first person geometry, so assuming there are little to no overlapping lights, it’s fine to enable it on all local lights. However, this means of controlling the feature might change in the future.To set up First Person Self-Shadow, follow these steps:
 
 1. Set `r.FirstPerson.SelfShadow` to **`1`**. This enables the feature on shadow casting lights (Cast Dynamic Shadows) as determined by the following console variable:
 2. Set `r.FirstPerson.SelfShadow.LightTypes` to: `0`, enabling First Person Self-Shadow only on directional lights `1`, enabling it on local lights only `2`, enabling it on all lights (local and directional)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Enabling <b>First Person Self Shadow</b> does have some small impact on performance. Having many overlapping lights with it enabled might affect performance negatively. Be mindful of the light sources you’re enabling this on. For additional info on limitations of this feature, see the <a data-anchor-id=\"18211\" data-document-id=\"3962921\" href=\"https://dev.epicgames.com/documentation/unreal-engine/first-person-rendering?application_version=5.8#limitations-and-notes\">Limitations</a> section below. ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Enabling **First Person Self Shadow** does have some small impact on performance. Having many overlapping lights with it enabled might affect performance negatively. Be mindful of the light sources you’re enabling this on. For additional info on limitations of this feature, see the [Limitations](first-person-rendering.md#limitations-and-notes) section below.
 
 #### First Person World Space Representation Shadows
 
@@ -139,7 +95,7 @@ The steps to do this can be broken up into two categories:
 Follow these steps to set up the camera and its first person components:
 
 1. Create a new **Camera** actor.
-2. In the Details panel, click **Add** and select a desired **Primitive** component (Static Mesh, Skeletal Mesh, Particle System, and so on) to add to this actor. ![Add a primitive component.](https://dev.epicgames.com/community/api/documentation/image/7afba4fe-5c40-4f8a-9674-5e26bd8385ef) With the Primitive component selected, use the **Details** panel to locate the property **First Person Primitive Type** under **Rendering > Advanced** properties. Use the dropdown selection to set it to **First Person**. ![Set the First Person Primitive Type to First Person.](https://dev.epicgames.com/community/api/documentation/image/c51abd72-6d18-4e63-bcad-d2b026ecdad4) In the Details panel, click on the **Camera Component** and check the boxes next to **Enable First Person Field Of View** and **Enable First Person Scale** under **Camera Options** properties. ![Enable First Person Field of View and First Person Scale on the Camera Component.](https://dev.epicgames.com/community/api/documentation/image/2eef1abc-f602-4ed1-a915-33d14d86476c)
+2. In the Details panel, click **Add** and select a desired **Primitive** component (Static Mesh, Skeletal Mesh, Particle System, and so on) to add to this actor. ![Add a primitive component.](https://dev.epicgames.com/community/api/documentation/image/7afba4fe-5c40-4f8a-9674-5e26bd8385ef) > [!NOTE] > While this is not necessary, it’s considered a good idea to do so because it ensures that the camera is the owner of the first person primitives, which is an important property for more advanced setups where the flags for **Owner No See** and **Only Owner See** are required. With the Primitive component selected, use the **Details** panel to locate the property **First Person Primitive Type** under **Rendering > Advanced** properties. Use the dropdown selection to set it to **First Person**. ![Set the First Person Primitive Type to First Person.](https://dev.epicgames.com/community/api/documentation/image/c51abd72-6d18-4e63-bcad-d2b026ecdad4) In the Details panel, click on the **Camera Component** and check the boxes next to **Enable First Person Field Of View** and **Enable First Person Scale** under **Camera Options** properties. ![Enable First Person Field of View and First Person Scale on the Camera Component.](https://dev.epicgames.com/community/api/documentation/image/2eef1abc-f602-4ed1-a915-33d14d86476c)
 
 With the **Camera Component** selected, you can observe the results in the camera preview window in the bottom-right corner of the editor viewport.
 
@@ -153,24 +109,8 @@ When you’ve enabled the Camera Component properties for **Enable First Person 
 
 _First Person Field of View and First Person Scale camera settings._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "These settings will work for this camera on any primitives that have had their <b>First Person Primitive Type</b> set to <b>First Person</b>. Otherwise the camera will see them in World Space. Use the Camera Preview window in the viewport to inspect the changes. The editor viewport still shows any First Person primitive as unchanged. This is because the implicit camera used for the viewport does not have the first person properties set up. ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> These settings will work for this camera on any primitives that have had their **First Person Primitive Type** set to **First Person**. Otherwise the camera will see them in World Space. Use the Camera Preview window in the viewport to inspect the changes. The editor viewport still shows any First Person primitive as unchanged. This is because the implicit camera used for the viewport does not have the first person properties set up.
 
 You can adjust the **First Person Field of View** value to change the horizontal field of view (in degrees) of any primitives this First person camera renders. When you adjust the field of view slider, you can observe the primitive’s field of view changing in the camera preview window.
 
@@ -182,24 +122,8 @@ You can adjust the **First Person Scale** value to scale down “first person”
 
 When adjusting the scale for a proper setup with your camera and primitives, you should find a scale value that is small enough to not cause clipping with the scene but that is big enough to not disappear because of the Near Clip Plane. In practice, it is often sufficient to scale down the first person geometry only as much as is required for it to be contained in the player bounds.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Depending on your content and setup, it may be necessary to adjust the Near Clip Plane’s default value for the editor. You can adjust this in the project settings under <b>Engine &gt; General</b> settings with the <b>Near Clip Plane</b>, but this does adjust it globally for the entire project.  ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Depending on your content and setup, it may be necessary to adjust the Near Clip Plane’s default value for the editor. You can adjust this in the project settings under **Engine > General** settings with the **Near Clip Plane**, but this does adjust it globally for the entire project.
 
 [Video: V_Y31AzM](https://dev.epicgames.com/community/api/cms/videos/V_Y31AzM/embed.html)
 
@@ -215,13 +139,13 @@ All of these features require a suitable representation of the first person prim
 
 #### First Person Geometry
 
-First Person geometry should include a mesh for the lower body and legs. This mesh can either be completely in World Space or could use an interpolation gradient in the material to have the feet fully in World Space, and the rest of the body in First Person space (see the [Integration with Materials](https://dev.epicgames.com/documentation/unreal-engine/first-person-rendering?application_version=5.8#integration-with-materials) section below).
+First Person geometry should include a mesh for the lower body and legs. This mesh can either be completely in World Space or could use an interpolation gradient in the material to have the feet fully in World Space, and the rest of the body in First Person space (see the [Integration with Materials](first-person-rendering.md#integration-with-materials) section below).
 
 This setup alone will improve realism as players can now see their own legs when looking down in First Person view.
 
 #### Set Up of First Person Components and Their World Space Representations
 
-In the [Basic Setup of a First Person Camera](https://dev.epicgames.com/documentation/unreal-engine/first-person-rendering?application_version=5.8#basic-setup-of-a-first-person-camera), the components you want seen by only the first person camera have their **First Person Primitive Type** set to **First Person**. For any geometry you want to be seen in world space by features like hardware raytraced reflections or other players in multiplayer games, you can set the primitive type to **World Space Representation**, and this ensures they can cast shadows onto the world and have player representation in ray-traced reflections.
+In the [Basic Setup of a First Person Camera](first-person-rendering.md#basic-setup-of-a-first-person-camera), the components you want seen by only the first person camera have their **First Person Primitive Type** set to **First Person**. For any geometry you want to be seen in world space by features like hardware raytraced reflections or other players in multiplayer games, you can set the primitive type to **World Space Representation**, and this ensures they can cast shadows onto the world and have player representation in ray-traced reflections.
 
 In the scene below, there are two immediate things to be aware of when setting a component to **World Space Representation**:
 
@@ -328,24 +252,8 @@ With the node selected, use the **Details** panel to set the **Scene Texture Id*
 
 _IsFirstPerson Scene Texture ID_
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "  For additional info, see the <a data-anchor-id=\"18211\" data-document-id=\"3962921\" href=\"https://dev.epicgames.com/documentation/unreal-engine/first-person-rendering?application_version=5.8#limitations-and-notes\">Limitations</a> section below.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For additional info, see the [Limitations](first-person-rendering.md#limitations-and-notes) section below.
 
 ## Limitations and Notes
 
@@ -361,4 +269,4 @@ The **First Person Template** is setup to use native First Person rendering. Yo
 
 [Video: V_NV8CV0](https://dev.epicgames.com/community/api/cms/videos/V_NV8CV0/embed.html)
 
-For more information on this template, see [First Person Template](https://dev.epicgames.com/documentation/unreal-engine/first-person-template-in-unreal-engine?application_version=5.5).
+For more information on this template, see [First Person Template](first-person-template-in-unreal-engine.md).

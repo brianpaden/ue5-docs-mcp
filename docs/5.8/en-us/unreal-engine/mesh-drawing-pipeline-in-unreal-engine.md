@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Guide to adding custom mesh passes and understanding Unreal Engine's mesh drawing performance characteristics.
+
 The information contained in this page is targeted at programmers who want to add custom mesh passes, or want to understand Unreal Engine's mesh drawing performance characteristics.
 
 The **Mesh Drawing Pipeline** is based around a concept of retained mode, where all scene draws are prepared in advance instead of building them every frame. It also features aggressive caching and draw call merging in order to exploit properties of Static Meshes which change infrequently and can be reused across frames.
@@ -64,7 +66,9 @@ Shader Bindings fall into a few categories:
 * Primitive bindings
 * Pass specific bindings which change between draws.
 
-Note that setting different bindings per-draw prevents draw call merging. Also, setting loose parameters — shader parameters that are not in a Uniform Buffer — prevents draw call merging, forcing slow constant buffer updates between draws.
+> [!NOTE]
+>
+> Note that setting different bindings per-draw prevents draw call merging. Also, setting loose parameters — shader parameters that are not in a Uniform Buffer — prevents draw call merging, forcing slow constant buffer updates between draws.
 
 Since each `FMeshPassProcessor` must go through `BuildMeshDrawCommands()` to call the pass shader's `GetShaderBindings()`, we need a mechanism to pass arbitrary data from the `FMeshPassProcessor` to the `GetShaderBindings()` call. This is accomplished with the `ShaderElementData` parameter to `BuildMeshDrawCommands()`.
 
@@ -100,7 +104,9 @@ There are three ways to use a `FMeshPassProcessor` for drawing:
 | **Manual Pass** | Using a manual pass where `FParallelMeshDrawCommandPass` is stored as a variable in an arbitrary class. This is used when there are a variable number of passes each frame (for example, shadow depth pass). This type of pass cannot cache commands at `FScene::AddToScene` time, but still gets the benefit of pass set up and dispatch happening in a task. |
 | **`DrawDynamicMeshPass`** | This is used for immediate mode drawing and is the slowest, but most convenient approach. Pass set up and dispatch happen immediately within the caller thread. |
 
-Note that the renderer has not been made extensible to plugins at this time, and with the exception `DrawDynamicMeshPass`, adding a new pass requires changing renderer module code.
+> [!NOTE]
+>
+> Note that the renderer has not been made extensible to plugins at this time, and with the exception `DrawDynamicMeshPass`, adding a new pass requires changing renderer module code.
 
 ### FParallelMeshDrawCommandPass
 
@@ -195,7 +201,9 @@ To achieve good performance with this caching scheme, it's important to put data
 
 `FMeshDrawCommand` is not responsible for maintaining the lifetime of any of the resources it references, so special care must be taken with cached mesh draw commands to invalidate the commands which might reference a particular resource. For example, when recreating a Uniform Buffer referenced by a cached mesh draw command will cause a crash when traversing the cached mesh draw commands for rendering. The Uniform Buffer should either be updated or the cached mesh draw commands must be invalidated.
 
-`VALIDATE_UNIFORM_BUFFER_LIFETIME` can be used to track down cases where a Uniform Buffer is deleted which is still referenced by a cached mesh draw command.
+> [!TIP]
+>
+> `VALIDATE_UNIFORM_BUFFER_LIFETIME` can be used to track down cases where a Uniform Buffer is deleted which is still referenced by a cached mesh draw command.
 
 ## Draw Call Merging
 
@@ -231,7 +239,9 @@ Certain edge cases also prevent merging:
 
 To investigate dynamic instancing efficiency in a level, use the **r.MeshDrawCommands.LogDynamicInstancingStats 1** console command and inspect the output in the log.
 
-Note that the **Depth Prepass** and **Shadow Depth** passes achieve higher merging efficiency because they frequently override with the default material's shaders when possible.
+> [!NOTE]
+>
+> Note that the **Depth Prepass** and **Shadow Depth** passes achieve higher merging efficiency because they frequently override with the default material's shaders when possible.
 
 ## Mesh Drawing Parallelism
 

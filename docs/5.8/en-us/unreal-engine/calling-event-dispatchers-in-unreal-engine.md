@@ -4,8 +4,9 @@
 
 > Application Version: 5.8
 
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5e622ac7-36e9-42c9-97b3-d85493c9c53b/event_dispatcher_call_node.png)
+Calling the Event Dispatcher executes all of the currently bound events in the events list.
 
+![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5e622ac7-36e9-42c9-97b3-d85493c9c53b/event_dispatcher_call_node.png)
 
 Calling an Event Dispatcher with a **Call** node causes all of the events bound to the Event Dispatcher to fire. You can have more than one **Call** node for each Event Dispatcher, and you can also
 call the Event Dispatcher in both Blueprint Classes and Level Blueprints.
@@ -29,7 +30,7 @@ call the Event Dispatcher in both Blueprint Classes and Level Blueprints.
 
 ## Calling in Level Blueprints
 
-1. [Add a reference](https://dev.epicgames.com/documentation/unreal-engine/level-blueprint-in-unreal-engine?application_version=5.8#referencingactors) to the Actor in your level you would like to call the Event Dispatcher for.
+1. [Add a reference](level-blueprint-in-unreal-engine.md#referencingactors) to the Actor in your level you would like to call the Event Dispatcher for.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/650738cb-fef5-4cb1-b728-70006287d461/target_step1.png)
 2. Drag off of the output pin of the reference node and release to show the context menu.

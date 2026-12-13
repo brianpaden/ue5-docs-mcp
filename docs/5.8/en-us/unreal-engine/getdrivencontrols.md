@@ -1,6 +1,6 @@
 # Get Driven Controls
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetDrivenControls
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getdrivencontrols
 
 > Application Version: 5.8
 

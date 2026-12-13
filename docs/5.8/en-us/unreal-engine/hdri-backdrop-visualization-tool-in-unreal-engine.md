@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A Blueprint tool to quickly set up product visualization using an HDR image projection with real-time lighting and shadowing.
+
 It's often desirable to showcase a model in a visually rich context with minimal effort, and using a High Dynamic Range (HDR) image as a backdrop is a common technique to achieve this.The key benefits of using an HDR image as a backdrop for product visualization is that it's relatively quick to set up, it's customizable, and provides beautiful illumination and reflections. However, using an HDR image as a background is not sufficient on its own. For the result to be plausible, there needs to be a fake ground plane that acts as a shadow catcher to ground the object in the HDR image's environment when being lit, creating consistency between the place object for visualization with the background.
 
 The **HDRI Backdrop** Actor enables you to do all of this and more, improving your product visualization workflow. It automatically handles the following:
@@ -26,15 +28,15 @@ Before you can use this Asset, you need to enable the **HDRI Backdrop** Plugin f
 
 ## Workflow
 
-1. Import a spherical HDR image that uses latitude and longitude into the **Content Browser**. You can do this by using the Import Button, Right-Click context menu, or Drag-and-Drop methods.
+1. Import a spherical HDR image that uses latitude and longitude into the **Content Browser**. You can do this by using the Import Button, Right-Click context menu, or Drag-and-Drop methods. > [!NOTE] > Once imported, be sure to set the appropriate **Maximum Texture Size** and **Mip Gen Settings** for the HDR image in the Texture Editor. For additional information, see the [HDR Image Setup](hdri-backdrop-visualization-tool-in-unreal-engine.md#hdr-image-setup) section of this page. > [!TIP] > Use [HDRI Haven's](https://hdrihaven.com) site to download some interesting HDR images for free, or you can use some of the ones available that work well with the HDRI Backdrop Actor. Use the Content Browser's **View Options** to enable **Show Engine Content** and **Show Plugin Content** to display **Cubemap** Assets available for use. The HDRI Backdrop plugin includes several in its `HDRIBackdrop Content/Textures` folder.
 2. Click the **File** in the **Main** menu panel and select **New Level**. Then, in the **New Level** window, select **Empty Level**. ![Image](https://dev.epicgames.com/community/api/documentation/image/ce2f4ab5-e065-4447-b3cd-cc944bd2fe02)
 3. In the **Place Actors** panel under **Lights**, click and drag the **HDRI Backdrop** asset into the **Level Viewport**. ![Image](https://dev.epicgames.com/community/api/documentation/image/653a99de-6bdb-49e2-b546-d9124afecf70)
-4. With the HDRI Backdrop asset selected in your level, use the **Details** panel to set the following: ![Image](https://dev.epicgames.com/community/api/documentation/image/ca116493-6b78-46fa-b882-62be9ecdf0a0) *Click image for full size.* **Cubemap:** Choose a cubemap from the available options or drag one from the **Content Browser** onto this slot. **Size:** Adjust the value here to set the size of the mesh that the HDR image is being projected onto. **Projection Center:** Select the 3D gizmo to move the projection center to match your camera placement and adjust as needed to reduce skewing and stretching of the HDR image on the backdrop.
+4. With the HDRI Backdrop asset selected in your level, use the **Details** panel to set the following: ![Image](https://dev.epicgames.com/community/api/documentation/image/ca116493-6b78-46fa-b882-62be9ecdf0a0) *Click image for full size.* **Cubemap:** Choose a cubemap from the available options or drag one from the **Content Browser** onto this slot. > [!TIP] > Use the **Mesh** assignment parameter to select an appropriate mesh when using cubemaps that don't display well with a dome or spherical shaped mesh, such as a warehouse or boxed style space. **Size:** Adjust the value here to set the size of the mesh that the HDR image is being projected onto. **Projection Center:** Select the 3D gizmo to move the projection center to match your camera placement and adjust as needed to reduce skewing and stretching of the HDR image on the backdrop. > [!NOTE] > See the [HDRI Backdrop Settings](hdri-backdrop-visualization-tool-in-unreal-engine.md#hdri-backdrop-settings) section of this page for further details about these and other settings you can adjust.
 5. Optionally, add a **Light Source** and set it to **Movable** if you want dynamic shadows in your visualization. ![Image](https://dev.epicgames.com/community/api/documentation/image/00eb4abb-c29f-41b7-b30c-856527b76105) *Click image for full size.*
 
 ### HDR Image Setup
 
-When you import an HDR image as an Unreal Asset, it isn't modified by the HDRI Backdrop Actor. You need to manually apply several settings in the [Texture Editor](https://dev.epicgames.com/documentation/unreal-engine/texture-asset-editor-in-unreal-engine?application_version=5.8) first.
+When you import an HDR image as an Unreal Asset, it isn't modified by the HDRI Backdrop Actor. You need to manually apply several settings in the [Texture Editor](texture-asset-editor-in-unreal-engine.md) first.
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/d2b7d82e-1294-4404-b938-4e10d378a63f)
 
@@ -44,77 +46,19 @@ When you import an HDR image as an Unreal Asset, it isn't modified by the HDRI B
 2. The **Mip Gen Settings** should be set to **NoMipmaps** to use the full quality.
 3. The **Maximum Texture Size** should match the larger resolution value of the imported HDR image — 4096 in this example.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you do not change these values, your HDR image will not appear correctly. It will have low resolution and look muddy.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> If you do not change these values, your HDR image will not appear correctly. It will have low resolution and look muddy.
 
 ### HDR Image Backdrop Mesh Setup
 
 Not all HDR images are created equal and may require their own custom geometry to project onto. In the Editor, there are several backdrop meshes to choose from, in addition to the HDR images provided.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Before you can see the available Static Meshes in the asset selection drop-down window, you must first use the <strong>Settings</strong> to enable <strong>Show Engine Content</strong> and <strong>Show Plugin Content</strong>.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 27104238,
-      "caption": "",
-      "alt_text": "",
-      "image": {
-        "id": 27104238,
-        "file_name": "08-hdri-content-browser-section.png",
-        "file_size": 49127,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T23:09:08.628+00:00",
-        "height": 450,
-        "width": 650,
-        "storage_key": "e7d28558-ec98-43d2-a370-13967b2a1a1c",
-        "context": "documentation"
-      },
-      "storage_key": "e7d28558-ec98-43d2-a370-13967b2a1a1c",
-      "context": "documentation",
-      "width": 700,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "<em>Click image for full size.</em>",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Before you can see the available Static Meshes in the asset selection drop-down window, you must first use the **Settings** to enable **Show Engine Content** and **Show Plugin Content**.
+>
+> ![Image](https://dev.epicgames.com/community/api/documentation/image/e7d28558-ec98-43d2-a370-13967b2a1a1c)
+>
+> *Click image for full size.*
 
 Use the asset selection box next to **Mesh** to choose an environment mesh to project the HDR image onto. This can be any Static Mesh, such as custom geometry you've created or one of the three that are provided in the engine.
 
@@ -140,7 +84,7 @@ The following settings can be set, enabled, and adjusted from the **Details** pa
 | Property | Description |
 | --- | --- |
 | **Cubemap** | Assign an imported HDR image that will be projected onto the ground and backdrop, and is used by the built-in Sky Light source. |
-| **Intensity** | Sets the intensity of the embedded Sky Light and how emissive the backdrop HDR image is. Higher values result in brighter ambient lighting being samples from the HDR image (cd/m2). |
+| **Intensity** | Sets the intensity of the embedded Sky Light and how emissive the backdrop HDR image is. Higher values result in brighter ambient lighting being samples from the HDR image (cd/m2). > [!NOTE] > Note that the physical lighting units are measured in cd/m2, like the Sky Light or Emissive Materials. Sun and Sky sources have that range in the thousands of units, which it does hand-in-hand with physical cameras where the Exposure Value (EV) are in the range of EV100:14 (see the "Sunny 16" rule). However, with the HDRI Backdrop asset, it is not required to use physically correct values, but you may need to set the EV to something significantly lower than the EV100:14. It's also worth noting that some HDR images range from 0 to 5.0 or greater than 5 cd/m2 while others are ranging from 0 to 100K units. This means that when you swap HDR images, there may be a noticeable difference in brightness changing. |
 | **Size** | Sets the size (in meters) of the mesh used to project the HDR image. It controls the diameter of the backdrop mesh and should be adjusted based on the HDR image used, the horizon height, and the content in the scene. For most exterior scenes, a typical size should be approximately 100 meters. |
 | **Projection Center** | Defines the projection point of the HDR image. |
 | **Lighting Distance Factor** | Specifies the ground area that will be affected by lighting and shadows. Lit areas will have slightly different shading depending on the intensity and other lighting parameters in the scene. This enables the lit area range to blend smoothly around the camera to reduce shading differences with the background HDR projection. |
@@ -166,75 +110,29 @@ Or, you can manually enter these values in the transform text boxes (however, fo
 
 You can add your own lighting to your scene and adjust any of the parameters, however, there may be instances where the lighting and shadow intensity differs from the backdrop. The **Lighting Distance Factor** enables you to define the ground area around the camera to blend the scene's lighting and shadows to reduce these differences.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27104247,
-  "caption_left": "Lighting Distance Factor: 0",
-  "image_right_id": 27104248,
-  "caption_right": "Lighting Distance Factor: 0.5 (Default)",
-  "image_left": {
-    "id": 27104247,
-    "file_name": "17-hdri-lighting-dist-factor-0.png",
-    "file_size": 961607,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T23:09:09.179+00:00",
-    "height": 706,
-    "width": 1000,
-    "storage_key": "db85716b-51c7-4f38-96e4-c357a3531a0f",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27104248,
-    "file_name": "18-hdri-lighting-dist-factor-1.png",
-    "file_size": 955663,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T23:09:09.257+00:00",
-    "height": 706,
-    "width": 1000,
-    "storage_key": "ea0fd345-c283-482f-8f3c-5e4e5325a99f",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "db85716b-51c7-4f38-96e4-c357a3531a0f",
-  "image_right_storage_key": "ea0fd345-c283-482f-8f3c-5e4e5325a99f",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Lighting Distance Factor: 0](https://dev.epicgames.com/community/api/documentation/image/db85716b-51c7-4f38-96e4-c357a3531a0f)
+
+_Lighting Distance Factor: 0_
+
+![Lighting Distance Factor: 0.5 (Default)](https://dev.epicgames.com/community/api/documentation/image/ea0fd345-c283-482f-8f3c-5e4e5325a99f)
+
+_Lighting Distance Factor: 0.5 (Default)_
 
 The **Lighting Distance Factor** value is a percentage of the Dome's **Size** value. A typical value would be around 0.5, or a little higher. Artifacts can happen if this is not used carefully. When set too high, a horizontal line will appear at the backdrop edge, and lower values will help to resolve these artifacts.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "In instances where compositing shadows and ambient occlusion (AO) on the backdrop is not needed, you can set the value to 0.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> In instances where compositing shadows and ambient occlusion (AO) on the backdrop is not needed, you can set the value to 0.
 
 ## Additional Notes
 
 Below are some additional notes and suggestions when working with the HDRI Backdrop asset:
 
-- **Interaction with the Sky Light Actor** When adding the HDRI Backdrop to your scene, it creates a dynamic [Sky Light](https://dev.epicgames.com/documentation/unreal-engine/sky-lights-in-unreal-engine?application_version=5.8) as a sub-component. If a regular Sky Light exists, it should be deleted. Otherwise, the scene will have multiple Sky Lights which will affect performance, quality, and the desired result in the scene.
-- **HDR Image Stretching** To achieve the best result with minimal stretching, the Camera should be placed and looking around the origin of the projection. Adjusting the [Projection Center](https://dev.epicgames.com/documentation/unreal-engine/hdri-backdrop-visualization-tool-in-unreal-engine?application_version=5.8#projection-center) reduces the stretching in favor of relative scaling.
-- **Ray Tracing Features** The HDRI Backdrop works with all of Unreal Engine's light types along with supported [Hardware Ray Tracing](https://dev.epicgames.com/documentation/unreal-engine/hardware-ray-tracing-in-unreal-engine?application_version=5.8) features. The HDRI Backdrop Blueprint includes a Sky Light component by default with **Cast Ray Traced Shadows** enabled, which is the prerequisite to do proper image-based lighting (IBL) with ray tracing. Also, keep in mind that additional Ray Tracing features can be enabled and set in a Post Process Volume, when adding one to your scene. For example, you can control ray traced Translucency, along with the Lumen Global Illumination and Lumen Reflections settings, which use hardware ray tracing when it's enabled for the project.
+- **Interaction with the Sky Light Actor** When adding the HDRI Backdrop to your scene, it creates a dynamic [Sky Light](sky-lights-in-unreal-engine.md) as a sub-component. If a regular Sky Light exists, it should be deleted. Otherwise, the scene will have multiple Sky Lights which will affect performance, quality, and the desired result in the scene.
+- **HDR Image Stretching** To achieve the best result with minimal stretching, the Camera should be placed and looking around the origin of the projection. Adjusting the [Projection Center](hdri-backdrop-visualization-tool-in-unreal-engine.md#projection-center) reduces the stretching in favor of relative scaling.
+- **Ray Tracing Features** The HDRI Backdrop works with all of Unreal Engine's light types along with supported [Hardware Ray Tracing](hardware-ray-tracing-in-unreal-engine.md) features. The HDRI Backdrop Blueprint includes a Sky Light component by default with **Cast Ray Traced Shadows** enabled, which is the prerequisite to do proper image-based lighting (IBL) with ray tracing. Also, keep in mind that additional Ray Tracing features can be enabled and set in a Post Process Volume, when adding one to your scene. For example, you can control ray traced Translucency, along with the Lumen Global Illumination and Lumen Reflections settings, which use hardware ray tracing when it's enabled for the project.
 - **Intensity, HDR Content, and Exposure** The HDR image is fed into and driven by a Sky Light. The content of the HDR image will greatly affect the brightness of the scene. The HDRI Backdrop asset doesn't attempt to perform normalizations of the pixel values in the HDR image to provide a *stable* intensity regardless of its content. This means that when you switch between different HDR images, you will need to adjust the Intensity since this is not handled automatically. However, this may be added in a future release.
-- **High Precision Normals** Changing this G Buffer format option encodes the `Default` format at 16 bits per-channel. It produces higher quality reflections along smooth, high-poly geometry. When using the default format, you may see artifacts that present themselves as wavy reflections across these smooth, reflective surfaces. In the **Project Settings** under **Rendering > Optimizations**, use the **GBuffer Format** dropdown to select **High Precision Normals**.
-- **Reflection Capture Resolution** Changing this value enables you to have high quality reflections from Cubemaps and HDR images projected onto the skydome and Reflection Capture Actors in the scene. In the **Project Settings** under the **Rendering > Reflections** category, set a power of 2 value for your desired **Reflection Capture Resolution**. This resolution will automatically apply to all reflection captures placed in your scene. For the **Sky Light**, you can set the maximum resolution value you want to use.
+- **High Precision Normals** Changing this G Buffer format option encodes the `Default` format at 16 bits per-channel. It produces higher quality reflections along smooth, high-poly geometry. When using the default format, you may see artifacts that present themselves as wavy reflections across these smooth, reflective surfaces. In the **Project Settings** under **Rendering > Optimizations**, use the **GBuffer Format** dropdown to select **High Precision Normals**. ![High Precision Normals: Disabled](https://dev.epicgames.com/community/api/documentation/image/96613379-5f2d-4934-b12b-464d423ca107) _High Precision Normals: Disabled_ ![High Precision Normals: Enabled](https://dev.epicgames.com/community/api/documentation/image/e86d95eb-254d-4cb6-a0c6-330d4dab1718) _High Precision Normals: Enabled_
+- **Reflection Capture Resolution** Changing this value enables you to have high quality reflections from Cubemaps and HDR images projected onto the skydome and Reflection Capture Actors in the scene. In the **Project Settings** under the **Rendering > Reflections** category, set a power of 2 value for your desired **Reflection Capture Resolution**. This resolution will automatically apply to all reflection captures placed in your scene. For the **Sky Light**, you can set the maximum resolution value you want to use. ![Reflection Capture Resolution: 128 (Default)](https://dev.epicgames.com/community/api/documentation/image/c5eba770-8a50-4003-9101-bfbde7bc9cc6) _Reflection Capture Resolution: 128 (Default)_ ![Reflection Capture Resolution: 1024](https://dev.epicgames.com/community/api/documentation/image/16fbfa6d-baa0-44d1-b1b8-1cecbc9c204a) _Reflection Capture Resolution: 1024_
 
 ## Additional Resources
 

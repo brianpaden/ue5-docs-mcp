@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-This page contains information about profilng tools specifically designed for VR projects and devices. For general performance troubleshooting and information, you can use [Unreal Insights](https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.8) to gather details about the performance of your project.
+Internal and external tools you can use for profiling your Unreal Engine VR project
+
+This page contains information about profilng tools specifically designed for VR projects and devices. For general performance troubleshooting and information, you can use [Unreal Insights](unreal-insights-in-unreal-engine.md) to gather details about the performance of your project.
 
 ## Oculus Performance Head-Up Display
 

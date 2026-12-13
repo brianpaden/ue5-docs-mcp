@@ -4,12 +4,14 @@
 
 > Application Version: 5.8
 
+Spawn temporary Actors, lights, and other objects in your scene by using Spawnables.
+
 In Sequencer, you can choose to either reference an Actor that currently exists in the scene, referred to as a **Possessable**, or spawn a new Actor, referred to as a **Spawnable**. This document provides an overview of these concepts and how you can use them in your scenes.
 
 #### Prerequisites
 
-- You have an understanding of **[Sequencer](https://dev.epicgames.com/documentation/unreal-engine/how-to-make-movies-in-unreal-engine?application_version=5.8)** and its **[Interface](https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-toolbar-in-unreal-engine?application_version=5.8)**.
-- You know how to create and use **[Tracks](https://dev.epicgames.com/documentation/unreal-engine/sequencer-track-list-in-unreal-engine?application_version=5.5)**.
+- You have an understanding of **[Sequencer](how-to-make-movies-in-unreal-engine.md)** and its **[Interface](sequencer-cinematic-toolbar-in-unreal-engine.md)**.
+- You know how to create and use **[Tracks](sequencer-track-list-in-unreal-engine.md)**.
 
 ## Possessable and Spawnables
 
@@ -31,7 +33,7 @@ There are two methods for spawning Actors: dragging actors and adding an Actor.
 
 If you have an existing Actor that isn't in **Sequencer** and you want to turn it into a **Spawnable**, add it to **Sequencer** as a **Possessable** and then convert the Actor into a **Spawnable**.
 
-You can create a **Spawnable** by dragging it into Sequencer. Drag an Actor from the **[Content Browser](https://dev.epicgames.com/documentation/unreal-engine/content-browser-in-unreal-engine?application_version=5.5)**, **[Outliner](building-virtual-worlds/level-editor/world-outliner)**, or **[Place Actors](https://dev.epicgames.com/documentation/unreal-engine/placing-actors-in-unreal-engine?application_version=5.8)** panels into an open area in Sequencer Outliner.
+You can create a **Spawnable** by dragging it into Sequencer. Drag an Actor from the **[Content Browser](content-browser-in-unreal-engine.md)**, **[Outliner](building-virtual-worlds/level-editor/world-outliner)**, or **[Place Actors](placing-actors-in-unreal-engine.md)** panels into an open area in Sequencer Outliner.
 
 ![Drag actor from Content Browser to Sequencer](https://dev.epicgames.com/community/api/documentation/image/542c4b17-08c5-4479-8932-62c99f72181c)
 
@@ -47,24 +49,8 @@ To convert a **Possessable** to a **Spawnable**, follow these steps:
 2. In Sequencer, click **Track > Add Actor to Sequencer > Add '{name of selected actor}'**. This action adds the Actor to Sequencer but it is not a Spawnable yet.
 3. Right-click the Actor in Sequencer and select **Convert to Spawnable**.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "A Spawnable Actor can be converted back to Possessable. When this happens, the Actor is re-created in your level and the track binds to it, removing the Spawnable Actor.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> A Spawnable Actor can be converted back to Possessable. When this happens, the Actor is re-created in your level and the track binds to it, removing the Spawnable Actor.
 
 #### Identify Spawnables in Sequencer
 
@@ -84,8 +70,8 @@ Spawnable Actors have various properties that control their behavior and interac
 
 | Property Name | Description |
 | --- | --- |
-| **Spawned Object Owner** | Specifies which Level Sequence owns the Actor, which also determines the automatic spawn behavior. **This Sequence** is the default setting which causes the Actor to be spawned and destroyed for the duration of the current sequence only. **Root Sequence** causes the Actor to spawn and despawn for the duration of the master sequence, if one is being used. This causes the Actor to be spawned and destroyed outside the bounds of the current sequence. **External** causes the Actor to spawn at the start of the sequence, but it will not be destroyed at the end. You can instead destroy the Actor through Blueprints by using **[Sequencer Tags and Groups](https://dev.epicgames.com/documentation/unreal-engine/cinematic-tags-and-groups-in-unreal-engine?application_version=5.8)**. |
-| **Spawnable Level** | Specifies which Level the Actor will spawn into. This list is determined by what Levels exist in your **[Levels](https://dev.epicgames.com/documentation/unreal-engine/levels-in-unreal-engine?application_version=5.8)** window. |
+| **Spawned Object Owner** | Specifies which Level Sequence owns the Actor, which also determines the automatic spawn behavior. **This Sequence** is the default setting which causes the Actor to be spawned and destroyed for the duration of the current sequence only. **Root Sequence** causes the Actor to spawn and despawn for the duration of the master sequence, if one is being used. This causes the Actor to be spawned and destroyed outside the bounds of the current sequence. **External** causes the Actor to spawn at the start of the sequence, but it will not be destroyed at the end. You can instead destroy the Actor through Blueprints by using **[Sequencer Tags and Groups](cinematic-tags-and-groups-in-unreal-engine.md)**. |
+| **Spawnable Level** | Specifies which Level the Actor will spawn into. This list is determined by what Levels exist in your **[Levels](levels-in-unreal-engine.md)** window. > [!NOTE] > You cannot specify the World Partition or Data Layers. |
 | **Change Class** | This option provides a way to change which class is being spawned, while preserving any Sequencer tracks already added to this Spawnable. This does not preserve any non-Sequencer data such as object properties. |
 | **Continuously Respawn** | When enabled, the Actor is checked every tick to ensure that it still exists (based on the status of the Spawn track). The Actor respawns in the event that an external destroy event did destroy it. |
 | **Evaluate Tracks When Not Spawned** | When enabled, all tracks from this Actor will still be evaluated even if the Actor is not spawned. This is useful if the Actor requires any preprocessing before being spawned. |
@@ -103,21 +89,5 @@ Instead of placing several lights in your Level that have to be manually enabled
 
 ![Lighting scenes](https://dev.epicgames.com/community/api/documentation/image/e1318929-d6ac-4e89-b64e-07ee8eaf07b8)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This workflow can also be used for any temporary Actor, such as particles so that it can create an instance of it.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This workflow can also be used for any temporary Actor, such as particles so that it can create an instance of it.

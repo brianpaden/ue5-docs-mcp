@@ -1,6 +1,6 @@
 # SetMaterialTexture2DParameter
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SetMaterialTexture2DParameter
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setmaterialtexture2dparameter
 
 > Application Version: 5.8
 

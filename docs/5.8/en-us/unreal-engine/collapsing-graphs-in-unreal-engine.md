@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Collapsing nodes to a new Graph, a Function, or a Macro.
+
 This page covers several ways in which you can collapse your **Blueprint** graphs into a single node, into a **Function** or into a **Macro** which can help clean up any large graphs you may have by consolidating them into a linked graph.
 
 ## Collapsing Nodes
@@ -76,7 +78,7 @@ Below are the steps you can take to collapse your nodes to a Function.
    Here we are calling the **Remove Energy** Function whenever F is pressed.
 5. You can revert this collapsing by **Right-clicking** on the Function and selecting the **Expand Node** option.
 
-For more information about Using or Calling Functions, see the [Functions](https://dev.epicgames.com/documentation/unreal-engine/functions-in-unreal-engine?application_version=5.8) documentation.
+For more information about Using or Calling Functions, see the [Functions](functions-in-unreal-engine.md) documentation.
 
 ## Collapsing to Macro
 
@@ -101,4 +103,4 @@ See below for steps on collapsing nodes to a Macro.
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f6d0c6cd-5a76-41e6-91bd-ffdaa80d731e/collapsemacro5.png)
 4. By **Right-clicking** on your Macro, you can select **Expand Node** to revert the collapsing of the nodes.
 
-For more information about Macros, see the [Macros](https://dev.epicgames.com/documentation/unreal-engine/macros-in-unreal-engine?application_version=5.8) documentation.
+For more information about Macros, see the [Macros](macros-in-unreal-engine.md) documentation.

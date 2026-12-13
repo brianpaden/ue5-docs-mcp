@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A collection of features, tools, and information about using the water rendering and meshing system.
+
 The Water system enables you to create rivers, lakes, and oceans that all interact and work together with your Landscape terrains using a spline-based workflow. The Water system unifies the shading and mesh rendering pipeline, with surfaces that support physics interactions and fluid simulation with gameplay, such as ripples caused by footsteps or the wake behind a boat moving through the water.
 
 ## Enabling the Water System Plugin and Content
@@ -16,24 +18,8 @@ To enable the Water system, use **Edit > Plugins** to open the **Plugins** brows
 
 _Click image for full size._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Restart the editor for changes to take effect.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Restart the editor for changes to take effect.
 
 ### Additional Water Plugin Content
 
@@ -47,24 +33,8 @@ _Click image for full size._
 
 _Click image for full size._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you do not see this folder in your Content Browser, select <strong>View Options</strong> (located in the bottom-right) and check the boxes next to <strong>Show Engine Content</strong> and <strong>Show Plugin Content</strong>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> If you do not see this folder in your Content Browser, select **View Options** (located in the bottom-right) and check the boxes next to **Show Engine Content** and **Show Plugin Content**.
 
 In this folder, there are example maps and content to try on your own, such as:
 
@@ -74,19 +44,19 @@ In this folder, there are example maps and content to try on your own, such as:
 
 ## Getting Started
 
-- [Related Document](en-us/unreal-engine/water-meshing-system-and-surface-rendering-in-unreal-engine.md)
+- [Water Meshing System and Surface Rendering](water-meshing-system-and-surface-rendering-in-unreal-engine.md) — An overview of how surface meshes and materials are used to render water.
 
-- [Related Document](en-us/unreal-engine/water-body-actors-in-unreal-engine.md)
+- [Water Body Actors](water-body-actors-in-unreal-engine.md) — A look at the various water bodies available and how to use them to build worlds with the water system.
 
 ## Essentials
 
-- [Related Document](en-us/unreal-engine/simulating-waves-using-the-water-waves-asset-in-unreal-engine.md)
+- [Simulating Waves Using The Water Waves Asset](simulating-waves-using-the-water-waves-asset-in-unreal-engine.md) — An overview of how to use the Water Waves Asset to drive wave simulation.
 
-- [Related Document](en-us/unreal-engine/water-buoyancy-component-in-unreal-engine.md)
+- [Water Buoyancy Component](water-buoyancy-component-in-unreal-engine.md) — A look at how to set up and use the Buoyancy Component to make objects float along water surfaces.
 
-- [Related Document](en-us/unreal-engine/single-layer-water-shading-model-in-unreal-engine.md)
+- [Single Layer Water Shading Model](single-layer-water-shading-model-in-unreal-engine.md) — An overview of the Single Layer Water Material shading model used to render physically based water surfaces.
 
-- [Related Document](en-us/unreal-engine/water-debugging-and-scalability-options-in-unreal-engine.md)
+- [Water Debugging and Scalability Options](water-debugging-and-scalability-options-in-unreal-engine.md) — A look at how you can debug and scale water to fit your project's needs.
 
 ## Additional Resources
 

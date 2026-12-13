@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Describes how to use Blueprints in the editor to automate content production tasks.
+
 Blueprints help create runtime gameplay for your project, but you can also use them to develop actions and tools that interact with your project content. You can run Blueprint graphs on demand in the editor to work with assets, layout content in your level, trigger actions in the editor user interface (UI), or even extend the editor with custom UI panels.
 
 This page describes some basics of using Blueprints to script and automate the Unreal Editor.
@@ -16,7 +18,9 @@ You can use several techniques to set up and trigger your Blueprint code.
 
 Editor Utility Widgets are UMG widgets that the Unreal Editor can render in the same dockable panel used for all other tools in the editor UI. This approach is best if you need a rich UI to control your Blueprint. You can take advantage of all the visual styling options of UMG, combined with the rich scripting control of Blueprints. This is the most flexible and powerful option, but also quite simple to get started with, and is recommended for most editor scripting work.
 
-For more information on how to create an Editor Utility Widget and open it in the editor, see [Editor Utility Widgets](https://dev.epicgames.com/documentation/unreal-engine/editor-utility-widgets-in-unreal-engine?application_version=5.8).
+For more information on how to create an Editor Utility Widget and open it in the editor, see [Editor Utility Widgets](editor-utility-widgets-in-unreal-engine.md).
+
+- [Editor Utility Widgets](editor-utility-widgets-in-unreal-engine.md) — An overview and usage instructions for Editor Utility Widgets.
 
 ### Editor Utility Blueprints
 
@@ -24,19 +28,25 @@ Editor Utility Blueprints are a specialized class that is intended for logic tha
 
 One built-in use case for these classes is to support *scripted actions*. Scripted actions are graphs that you trigger from the context menu that appears when you right-click an Actor in the Level or an Asset in the Content Browser.
 
-For more information, see [Scripted Actions](https://dev.epicgames.com/documentation/unreal-engine/scripted-actions-in-unreal-engine?application_version=5.8).
+For more information, see [Scripted Actions](scripted-actions-in-unreal-engine.md).
+
+- [Scripted Actions](scripted-actions-in-unreal-engine.md) — Create Blueprints that you can invoke by right-clicking an Asset in the Content Browser or an Actor in the Level.
 
 ### Call in Editor
 
 When you create a custom event or a function in a Blueprint class, you can mark that event or function as callable in the editor. If you place an instance of that Blueprint class in a Level and select it, you can trigger your custom event or function in the **Details** panel. This approach is best to use anytime you need a Blueprint graph to work both at runtime and in the editor.
 
-For more information, see [Calling Blueprints in the Editor](https://dev.epicgames.com/documentation/unreal-engine/calling-blueprints-in-the-unreal-editor?application_version=5.8).
+For more information, see [Calling Blueprints in the Editor](calling-blueprints-in-the-unreal-editor.md).
+
+- [Calling Blueprints in the Editor](calling-blueprints-in-the-unreal-editor.md) — Describes how to call Blueprint events and functions on Actors while working in the Editor.
 
 ### Startup Objects
 
 You can identify specific Editor Utility Widget classes and Editor Utility Blueprint classes in your Project as startup objects. Each time the editor loads up your Project, it automatically creates an instance of each of these startup objects and invokes a pre-defined function. This is a good option if you need a Blueprint class to always carry out certain actions when your Project is loaded, or if you need to always bind Blueprint logic to events that happen as you work on your Project content in the editor.
 
-For more information, see [Running Blueprints at Editor Startup](https://dev.epicgames.com/documentation/unreal-engine/running-blueprints-at-unreal-editor-startup?application_version=5.8).
+For more information, see [Running Blueprints at Editor Startup](running-blueprints-at-unreal-editor-startup.md).
+
+- [Running Blueprints at Editor Startup](running-blueprints-at-unreal-editor-startup.md) — Describes how to define Blueprint functions that the editor invokes when it starts up.
 
 ## Accessing Editor-Only Blueprint Nodes
 
@@ -49,18 +59,22 @@ For example, if you use a Blueprint class that derives from a parent class that 
 | Editor Scripting nodes for the Actor class | Editor Scripting nodes for the EditorUtilityActor class |
 | Actor class | EditorUtilityActor class |
 
-If you've installed the Editor Scripting Utilities plugin, this is where you'll find the functions it exposes for working with Static Meshes and other kinds of Assets. See [Scripting and Automating the Editor](https://dev.epicgames.com/documentation/unreal-engine/scripting-and-automating-the-unreal-editor?application_version=5.8).
+> [!TIP]
+>
+> If you've installed the Editor Scripting Utilities plugin, this is where you'll find the functions it exposes for working with Static Meshes and other kinds of Assets. See [Scripting and Automating the Editor](scripting-and-automating-the-unreal-editor.md).
 
 ## Editor Utility Subsystem
 
-At startup, the Unreal Editor initializes a subsystem that is intended specifically for managing the behavior of the editor's scripting features. For example, this subsystem handles things like spawning and cleaning up [Startup Objects](https://dev.epicgames.com/documentation/unreal-engine/running-blueprints-at-unreal-editor-startup?application_version=5.8), and handling the creation and destruction of new editor panels for [Editor Utility Widgets](https://dev.epicgames.com/documentation/unreal-engine/editor-utility-widgets-in-unreal-engine?application_version=5.8).
+At startup, the Unreal Editor initializes a subsystem that is intended specifically for managing the behavior of the editor's scripting features. For example, this subsystem handles things like spawning and cleaning up [Startup Objects](running-blueprints-at-unreal-editor-startup.md), and handling the creation and destruction of new editor panels for [Editor Utility Widgets](editor-utility-widgets-in-unreal-engine.md).
 
 You can also use the Editor Utility Subsystem in your own C++ or Blueprint code. For example, you could retrieve the Editor Utility Subsystem and call its `SpawnAndRegisterTab()` method to programmatically open up a new panel in the editor UI that hosts an instance of an Editor Utility Widget class in your Project.
 
-For more information about subsystems and how to access and use them in C++, Blueprint, and Python, see [Programming Subsystems](https://dev.epicgames.com/documentation/unreal-engine/programming-subsystems-in-unreal-engine?application_version=5.8).
+For more information about subsystems and how to access and use them in C++, Blueprint, and Python, see [Programming Subsystems](programming-subsystems-in-unreal-engine.md).
 
 ## Scriptable Tools System
 
 The **Scriptable Tools** system provides functions and an editor mode to create custom interactive tools. The Scriptable Tools system plugin exposes the **Interactive Tools Framework** to Blueprint, providing creators and technical artists the means to design tools.
 
-For more information, see [Scriptable Tools System](https://dev.epicgames.com/documentation/unreal-engine/scriptable-tools-system-in-unreal-engine?application_version=5.8).
+For more information, see [Scriptable Tools System](scriptable-tools-system-in-unreal-engine.md).
+
+- [Scriptable Tools System](scriptable-tools-system-in-unreal-engine.md) — Overview of the Scriptable Tools system and editor mode to create custom interactive tools.

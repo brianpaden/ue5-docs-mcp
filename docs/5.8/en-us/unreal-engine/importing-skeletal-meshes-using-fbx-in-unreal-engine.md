@@ -4,13 +4,17 @@
 
 > Application Version: 5.8
 
+Learn how to import skeletal meshes.
+
 Windows
 macOS
 Linux
 
 We can import static meshes into Unreal Engine from external 3D modeling applications, such as **3DS Max**, **Maya** or **Blender**. Although we're using 3DS Max and Maya to illustrate this lesson's goal, you can import **skeletal meshes** into Unreal Engine from any 3D modeling application with a save feature.
 
-Before getting started: Please make sure you have access to a 3D modeling application.
+> [!NOTE]
+>
+> Before getting started: Please make sure you have access to a 3D modeling application.
 
 ## Goals
 
@@ -24,7 +28,9 @@ After going through this guide, you'll know:
 * How to import skeletal meshes into Unreal Editor.
 * How to verify that skeletal meshes were imported properly.
 
-The Unreal Engine FBX import pipeline uses **FBX 2020.2**. Using a different version during export may result in incompatibilities.
+> [!WARNING]
+>
+> The Unreal Engine FBX import pipeline uses **FBX 2020.2**. Using a different version during export may result in incompatibilities.
 
 Autodesk Maya
 Autodesk 3ds Max
@@ -42,8 +48,6 @@ Skeletal meshes can be exported individually or multiple meshes can be exported 
 3. Choose the location and name for the FBX file to export the mesh(es) to and set the appropriate options in the **FBX Export** dialog and then click the ![maya_export_button.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/09d01e10-a9ee-4269-a8c1-7b5b068b741b/maya_export_button.jpg) button to create the FBX file containing the mesh(es).
 
    ![maya_export_3.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/76afa621-6fa7-482c-893b-7cc5c5b1be92/maya_export_3.jpg)
-
-
 
 1. Select the mesh(es) and bones to be exported in the viewport.
 
@@ -70,14 +74,18 @@ Skeletal meshes can be exported individually or multiple meshes can be exported 
 3. Click **Open** to begin importing the FBX file you want to import to your project.
 4. Update the appropriate settings in the **FBX Import Options** dialog.
 
-   Default settings should be sufficient when importing a mesh that doesn't share an existing skeleton. Refer to our [FBX Import Options Reference](https://dev.epicgames.com/documentation/unreal-engine/fbx-import-options-reference-in-unreal-engine?application_version=5.8) for detailed information on all of the settings.
+   > [!NOTE]
+   >
+   > Default settings should be sufficient when importing a mesh that doesn't share an existing skeleton. Refer to our [FBX Import Options Reference](fbx-import-options-reference-in-unreal-engine.md) for detailed information on all of the settings.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/29aeca3e-1402-46d1-81cd-74ee5a2cba9d/fbxskeletalmeshdialog_windows.png)
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ffcb2cbd-b178-49c3-b1b7-2aed1df71eb8/fbxskeletalmeshdialog_mac.png)
 
    There are two import buttons available to us in the FBX Importer. The first option we have is the Import button, allowing us to import the currently selected FBX file with our specified settings. The second option we have is the Import All button, allowing us to import all of the currently selected FBX files with our specified settings.
 
-   For more information on the settings available to us in the FBX Importer, go to the [FBX Import Options Reference](https://dev.epicgames.com/documentation/unreal-engine/fbx-import-options-reference-in-unreal-engine?application_version=5.8) page.
+   > [!NOTE]
+   >
+   > For more information on the settings available to us in the FBX Importer, go to the [FBX Import Options Reference](fbx-import-options-reference-in-unreal-engine.md) page.
 5. Clicking **Import** or **Import All** adds your meshes to the project.
 
    1. If the **Skeletal Mesh** being imported shares an existing skeleton, click the **Select Skeleton** dropdown menu and select the skeleton asset from the list.
@@ -90,6 +98,8 @@ Skeletal meshes can be exported individually or multiple meshes can be exported 
 ## Verifying Imported Skeletal Meshes
 
 Double-click the imported mesh to view it in **Persona**.
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/af7800e3-1418-4f45-b5ec-cfd6882de3ba/verify_persona.png)
 
 *Verify that the asset imported properly by viewing it in **Persona**.*
 

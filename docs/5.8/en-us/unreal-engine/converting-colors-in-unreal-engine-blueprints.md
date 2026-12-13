@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
-You can apply [OpenColorIO](https://dev.epicgames.com/documentation/unreal-engine/color-management-with-opencolorio-in-unreal-engine?application_version=5.8) (**OCIO**) color transformations with **Blueprints** on any input texture, including a **MediaTexture** that plays back a video source, and get the converted results in a **RenderTarget**. This page shows how to use the **Apply Color Space Transform** Blueprint function in your project.
+Apply color transformation using Blueprints with OpenColorIO in Unreal Engine
+
+You can apply [OpenColorIO](color-management-with-opencolorio-in-unreal-engine.md) (**OCIO**) color transformations with **Blueprints** on any input texture, including a **MediaTexture** that plays back a video source, and get the converted results in a **RenderTarget**. This page shows how to use the **Apply Color Space Transform** Blueprint function in your project.
 
 ## Prerequisites
 
 You must set up the following in your project to complete the sections below:
 
-* An **OpenColorIO Configuration Asset**. Refer to the [OpenColorIO Quick Start](https://dev.epicgames.com/documentation/unreal-engine/opencolorio-quick-start-for-unreal-engine?application_version=5.8) for steps on creating this Asset.
+* An **OpenColorIO Configuration Asset**. Refer to the [OpenColorIO Quick Start](opencolorio-quick-start-for-unreal-engine.md) for steps on creating this Asset.
 * A **Blueprint Class**, created from a **Blueprint Actor** that has an **Event Tick**.
 
 ## Using the Apply Color Space Transform Function

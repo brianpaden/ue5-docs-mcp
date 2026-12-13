@@ -1,8 +1,10 @@
 # Spawn Bone
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SpawnBone
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/spawnbone
 
 > Application Version: 5.8
+
+Adds a new bone to the hierarchy Note: This node only runs as part of the construction event.
 
 ### Description
 

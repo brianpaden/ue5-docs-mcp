@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use Control Rig to manage USD animations directly in Unreal Editor.
+
 The **USD Importer** can use **Control Rig** to bake and directly manipulate skeletal animation from opened USD Stages. It can then save and maintain changes to the animation in the USD file. This guide walks you through this workflow and provides a reference for some of its configuration options.
 
 ## Overview
@@ -16,17 +18,21 @@ When you bind a Control Rig to your SkelRoot prim in the **USD Stage** window, t
 
 As a result, the Control Rig has one keyframe for each individual frame of animation, and it effectively assumes control of the animation. Any changes can then be saved out to the USD file, which preserves animation data between sessions. This reduces the amount of busywork needed to quickly edit animations in-engine.
 
-For information about how to reduce the number of automatically generated keyframes from this process, refer to the section on [Reducing Keyframes](https://dev.epicgames.com/documentation/unreal-engine/using-control-rig-with-usd-files-in-unreal-engine?application_version=5.8#reducingkeyframes) below.
+> [!TIP]
+>
+> For information about how to reduce the number of automatically generated keyframes from this process, refer to the section on [Reducing Keyframes](using-control-rig-with-usd-files-in-unreal-engine.md#reducingkeyframes) below.
 
 ## 1. Required Setup
 
 To use the USD Importer, you need to enable the **USD Importer** plugin in the **Edit** > **Plugins** menu. Restart the editor after enabling the plugin.
 
+![The USD Importer plugin in the plugins menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c141a67e-33f3-48f5-8d3f-b7c5059c355a/usd-importer-plugin.png)
+
 Click to enlarge image.
 
 This guide uses a new project created using the **Third-Person template**. This includes the Unreal Engine mannequin models and the `CR_Mannequin_Body` control rig. Both of these are available in the `Content/Mannequins` folder in the **Content Browser**.
 
-This guide uses these assets to provide an example, but they are not necessary to follow these instructions. You can follow along with any Skeletal Mesh as long as you have already created a Control Rig for that mesh. For more information on using Control Rigs, refer to the [Control Rig](https://dev.epicgames.com/documentation/unreal-engine/control-rig-in-unreal-engine?application_version=5.8) documentation.
+This guide uses these assets to provide an example, but they are not necessary to follow these instructions. You can follow along with any Skeletal Mesh as long as you have already created a Control Rig for that mesh. For more information on using Control Rigs, refer to the [Control Rig](control-rig-in-unreal-engine.md) documentation.
 
 ## 2. Export a USD File
 
@@ -40,6 +46,8 @@ To take advantage of the USD Stage's functionality for setting up Control Rigs, 
 
    Click to enlarge image.
 3. In the export dialog, select **Universal Scene Description file (\*.usda)** as the file type, then click **Save**.
+
+   ![Saving a USDA file](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8be6d726-9bf8-4e21-9161-c42ec1ba4fd2/saving-a-usda.png)
 
    Click to enlarge image.
 4. In the **USD Export Options** dialog, click **Export**.
@@ -55,6 +63,8 @@ Now that you have a USD file for your animation, you can open it using the USD S
    ![Open the USD Stage window from Window > Virtual Production](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4671d8e1-1ea7-4331-9cab-827168a66f42/usd-stage-window.png)
 2. In the USD Stage window, click **File** > **Open**, then select the `.usda` file for your animation and click **Open** in the open file dialog.
 
+   ![Open a USD file in the USD Stage](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/27534ae7-a5b6-4da7-850b-f6ca0f0848ae/open-usd-stage.png)
+
    Click to enlarge image.
 
    The model appears at the world's origin.
@@ -69,7 +79,7 @@ Now that you have a USD file for your animation, you can open it using the USD S
    ![The Sequencer asset in the USD Stage Actor's details panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b2544996-7b8b-48cb-a28a-8b194bc74510/usd-stage-actor.png)
 6. Click the newly created **Control Rig** track in the **Sequencer** track list.
 
-   * In this example, the Control Rig is called `CR_Mannequin_Body`.
+   * In this example, the Control Rig is called `CR_Mannequin_Body`.![Control Rig track in the Sequencer track list](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8c524b10-516a-44f1-b343-1f03a6eb0de7/control-rig-mannequin.png)
 
    Click to enlarge image.
 
@@ -88,5 +98,7 @@ The **Use FKControlRig** setting disables your selected Control Rig asset and in
 ### Reduce Keyframes
 
 To reduce the number of auto-generated keyframes, enable the **Control Rig key reduction** setting in the Integrations panel. This removes keyframes similar to previous keyframes, relying on the system to tween the animation between the keyframes that remain. You can use the **Control Rig key reduction tolerance** setting to change the keyframe reduction sensitivity. The higher you make this value, the more aggressively it will reduce keyframes.
+
+![Key reduction optionsin the USD Stage window](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e6c6ae63-7443-47c7-a012-c7e7092ddd65/key-reduction-options.png)
 
 Click to enlarge image.

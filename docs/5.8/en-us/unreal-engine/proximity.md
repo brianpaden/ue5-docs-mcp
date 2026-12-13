@@ -1,6 +1,6 @@
 # Proximity
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/Proximity
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/proximity
 
 > Application Version: 5.8
 

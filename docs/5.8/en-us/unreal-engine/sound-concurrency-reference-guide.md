@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A reference guide for Sound Concurrency assets.
+
 Playing too many sounds at the same time can result in high resource consumption and poor performance. **Sound Concurrency** assets are one of the primary tools you can use to handle that problem. With a Sound Concurrency asset, you can limit how many sounds play simultaneously and what to do when that limit is reached. You can assign these rules to individual sounds, groups of sounds, or all sounds within a project.
 
 ### Creating Sound Concurrency Assets
@@ -27,7 +29,9 @@ You can edit the properties of the Sound Concurrency by double-clicking it in th
 | **Resolution Rule** | Sets the behavior to follow when **Max Count** has been reached:   * **Prevent New**: Prevent any new sounds from starting. * **Stop Oldest**: Stop the oldest playing sound. * **Stop Farthest Then Prevent New**: Stop the farthest sound. If all sounds are the same distance, prevent new sounds from starting. * **Stop Farthest Then Oldest**: Stop the farthest sound. If all sounds are the same distance, stop the oldest sound instead. * **Stop Lowest Priority**: Stop the lowest priority sound. If all sounds have the same priority, stop the oldest sound instead. * **Stop Quietest**: Stop the quietest sound. * **Stop Lowest Priority Then Prevent New**: Stop the lowest priority sound. If all sounds have the same priority, prevent new sounds from starting. |
 | **Retrigger Time** | The wait time (in seconds) between playing sounds. The sounds rejected by this setting ignore virtualization settings. |
 
-All active components count towards **Max Count**, not just actively playing sounds. This can affect systems that can remain active without playing any audio, such as synthesizers. It can also affect **Source Buses** as they take up two spots within your **Max Count**: one for the original source and one for the bus. This is true even if the source is set to **Output to Bus Only** because it is still an active component.
+> [!NOTE]
+>
+> All active components count towards **Max Count**, not just actively playing sounds. This can affect systems that can remain active without playing any audio, such as synthesizers. It can also affect **Source Buses** as they take up two spots within your **Max Count**: one for the original source and one for the bus. This is true even if the source is set to **Output to Bus Only** because it is still an active component.
 
 ##### Volume Scaling
 
@@ -39,7 +43,9 @@ All active components count towards **Max Count**, not just actively playing sou
 | **Duck Time** | The time (in seconds) to duck using the **Volume Scale**. |
 | **Recover Time** | The time (in seconds) to recover from volume scaling. |
 
-To avoid thrashing sounds, **Volume Scale** is applied after **Stop Quietest** rules are evaluated.
+> [!NOTE]
+>
+> To avoid thrashing sounds, **Volume Scale** is applied after **Stop Quietest** rules are evaluated.
 
 ##### Voice Stealing
 
@@ -78,7 +84,9 @@ You can use the same Sound Concurrency across multiple sound source assets. If y
 
 You can specify multiple Sound Concurrency assets within a **Concurrency Set**. The source must fulfill all of the rules in the set before it can play.
 
-If a **Concurrency Set** has multiple Sound Concurrency assets with fulfilled rules that stop active sounds, one sound per group will be stopped to make room for the new sound.
+> [!NOTE]
+>
+> If a **Concurrency Set** has multiple Sound Concurrency assets with fulfilled rules that stop active sounds, one sound per group will be stopped to make room for the new sound.
 
 ![Override Concurrency](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8f91a237-dcf2-477d-9a99-53303b6529d3/override_concurrency.png)
 

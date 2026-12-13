@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of working with Components in Blueprints inside the Components Window.
+
 A **Component** is a piece of functionality that can be added to an Actor.
 
 When you add a Component to an Actor, the Actor can use the functionality that the Component provides. For example:
@@ -14,12 +16,13 @@ When you add a Component to an Actor, the Actor can use the functionality that t
 
 Components must be attached to an Actor and can't exist by themselves.
 
-For more information on Components, please see the [Components Overview](https://dev.epicgames.com/documentation/unreal-engine/components-in-unreal-engine?application_version=5.8) documentation.
+> [!NOTE]
+>
+> For more information on Components, please see the [Components Overview](components-in-unreal-engine.md) documentation.
 
 ## Components Window
 
 With an understanding of Components, the **Components** window inside the **Blueprint Editor** allows you to add Components to your Blueprint. This provides a means of adding collision geometry via CapsuleComponents, BoxComponents, or SphereComponents, adding rendered geometry in the form of StaticMeshComponents or SkeletalMeshComponents, controlling movement using MovementComponents, etc. The Components added in the Components list can also be assigned to instance variables providing access to them in the graphs of this or other Blueprints.
-
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6da79f18-bdc3-4588-9d20-e9f624bd1686/components_pane.png)
 
@@ -37,31 +40,31 @@ To add a Component to a Blueprint from the **Components** window:
 Components can also be added by dragging-and-dropping assets from the **Content Browser** into the **Components** window.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c2879955-6702-497a-92d2-b7266ac450bf/drag_asset_components_list.png)
-
-
-Assets this method applies to include: StaticMeshes, SoundCues, SkeletalMeshes, and ParticleSystems.
+> [!NOTE]
+>
+> Assets this method applies to include: StaticMeshes, SoundCues, SkeletalMeshes, and ParticleSystems.
 
 ## Removing Components
 
 To remove a Component from the **Components** window, **Right-click** on the Component's name and select **Delete**.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/639de036-1d86-47f1-b271-884c5ea8ce17/delete_component.png)
-
-
-You can also select the Component in the window and press the **Delete** key to remove it as well.
+> [!TIP]
+>
+> You can also select the Component in the window and press the **Delete** key to remove it as well.
 
 ## Transforming Components
 
 Components, when added to an instance in your level, are placed by default at the location of that instance. However, they can be Transformed, Rotated, and Scaled as necessary in either the **Details** panel or the **Viewport** similar to the method in which you can [Transform Actors](https://dev.epicgames.com/documentation/404).
 
-You can select Components for transformation either by clicking on their name in the **Components** window or by clicking directly on the Component in the **Viewport**. When Transforming, Rotating, and Scaling your Components in the **Viewport**, hold **Shift** to enable snapping. This snapping requires that snapping be enabled in the **Level Editor** and uses the **Snap Grid** settings from the **Level Editor** (see [Actor Snapping](https://dev.epicgames.com/documentation/unreal-engine/actor-snapping-in-unreal-engine?application_version=5.8) for more information on Grid Snapping).
+You can select Components for transformation either by clicking on their name in the **Components** window or by clicking directly on the Component in the **Viewport**. When Transforming, Rotating, and Scaling your Components in the **Viewport**, hold **Shift** to enable snapping. This snapping requires that snapping be enabled in the **Level Editor** and uses the **Snap Grid** settings from the **Level Editor** (see [Actor Snapping](actor-snapping-in-unreal-engine.md) for more information on Grid Snapping).
 
 Exact values can also be entered for **Location**, **Rotation**, and **Scale** in the **Details** panel for your selected component.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b6089ad5-c41f-4916-b269-c07e885d5c27/transform_details.png)
-
-
-Transforming, Rotating, or Scaling a parent component will propagate the transformation down to all child components as well.
+> [!NOTE]
+>
+> Transforming, Rotating, or Scaling a parent component will propagate the transformation down to all child components as well.
 
 ## Component Assets
 
@@ -131,7 +134,9 @@ To change the name of these variables:
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bedfd675-3917-46a9-885d-5a0954932e1b/new_component_details.png)
 2. Enter a new name for the component in the **Variable Name** field in the **Details** panel and confirm by pressing **Enter**.
 
-   You can quickly rename a Component by selecting it in the **Components** window then pressing **F2**.
+   > [!TIP]
+   >
+   > You can quickly rename a Component by selecting it in the **Components** window then pressing **F2**.
 
 ## Component Events and Functions
 
@@ -163,7 +168,9 @@ Events and Functions can also be added for a Component from the **Event Graph** 
 
    If the component has any associated events or functions, they will be listed at the top.
 
-   Not all Components have associated events. For instance, a PointLightComponent only has functions.
+   > [!NOTE]
+   >
+   > Not all Components have associated events. For instance, a PointLightComponent only has functions.
 
    You can also **Right-click** on the Component in the **My Blueprint** window to access the **Add Event** context menu.
 

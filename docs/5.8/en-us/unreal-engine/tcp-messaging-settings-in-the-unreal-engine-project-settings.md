@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the TCP Messaging section of the Unreal Engine Project Settings.
+
 ## TCP Messaging
 
 ### Transport

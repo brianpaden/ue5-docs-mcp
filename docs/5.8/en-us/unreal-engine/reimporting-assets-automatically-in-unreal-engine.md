@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This document outlines how to the auto-reimport functionality of UE4 works, and how to set it up to get the most out of the feature.
+
 Auto reimporting in Unreal Engine allows you to work in your external content creation package and have any saved changes automatically reflected inside Unreal Engine without any user input. This can be a huge productivity win where you are iterating on a particular asset, and need to see the changes reflected in your game immediately.
 
 UE monitors a set of user-defined folders for changes to source content files. Where a file has changed, and that file was used to import an asset in your game, Unreal Engine will automatically reimport the changed file into its dependent asset(s).

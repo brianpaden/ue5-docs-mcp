@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This document provides reference information for modules in the System Update group.
+
 **System Update** modules are called in every frame, per system. Modules in this section should update new values for this frame. Modules are executed in order from the top to the bottom of the stack.
 
 Each of the module types in the System Update group has its own section in this document, with tables that describe how that module functions. Keep in mind that you can create custom modules for any part of a Niagara system or emitter. The ones listed here are just the ones that are automatically included with Unreal Engine 4.
@@ -33,7 +35,9 @@ Selecting this item from the **Add** (Plus sign icon) menu places a **Set Parame
 
 When you select **Set Specific Parameter**, you select from the parameters listed. This adds a **Set Parameter** module to the System Update group.
 
-Some of these parameters can be set or modified in other modules. Some are only set using a Set Variable module.
+> [!NOTE]
+>
+> Some of these parameters can be set or modified in other modules. Some are only set using a Set Variable module.
 
 | Parameter | Description |
 | --- | --- |
@@ -75,9 +79,9 @@ When you select **Create New Parameter**, you select from the parameters listed.
 | **Mesh Tri Coordinate** | **Struct** | This is a simple struct containing a triangle index along with a barycentric coordinate on the face of that triangle. |
 | **Neighbor Grid 3D** | **Data Interface** | This is used with simulation stages. It enables the user to read or write to a 3D array of data, and then iterate over each pixel in the volume during a simulation stage. |
 | **Niagara ID** | **Struct** | This is a two-part struct used to track particles. It allows fast access to this particle's data. It is always unique among currently living particles, but will be reused after the particle dies. **AcquireTag** is a unique tag for when this ID was acquired. It allows us to differentiate between particles when one dies and another particle reuses the dead particle's index. |
-| **Occlusion Query** | **Data Interface** | This adds a new Occlusion Query data interface module to the emitter. The data interface is used to read depth buffer occlusion information. This can only be used with GPU emitters. |
+| **Occlusion Query** | **Data Interface** | This adds a new Occlusion Query data interface module to the emitter. The data interface is used to read depth buffer occlusion information.  [!NOTE] This can only be used with GPU emitters. |
 | **Quat** | **Primitive** | This creates a quaternion variable, used to represent rotations. |
-| **Simple Counter** | **Data Interface** | This adds a new Simple Counter data interface module to the emitter. This data interface enables you to increment a thread-safe counter. This can only be used with CPU emitters. |
+| **Simple Counter** | **Data Interface** | This adds a new Simple Counter data interface module to the emitter. This data interface enables you to increment a thread-safe counter.  [!NOTE] This can only be used with CPU emitters. |
 | **Particle Attribute Reader** | **Data Interface** | This adds a new Particle Attribute Reader data interface to the emitter. The data interface can be used to query particle payload values from other emitters, and can sometimes be easier to use than Events. |
 | **Spawn Info** | **Struct** | This is a structure used in spawning to specify the **Count** of particles to create, **InterpStartDt** or offset from the current frame begin time to start spawning, **IntervalDt** defining the time gap between particles being spawned, and **SpawnGroup** allowing spawned particles to belong to different categories. |
 | **Vector** | **Primitive** | This creates a three-channel set of floats. |

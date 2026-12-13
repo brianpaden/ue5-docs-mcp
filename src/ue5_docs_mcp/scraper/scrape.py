@@ -6,6 +6,7 @@ import json
 import re
 import threading
 import time
+from collections.abc import Sequence
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from pathlib import Path
@@ -22,9 +23,10 @@ from ue5_docs_mcp.scraper.client import (
 )
 from ue5_docs_mcp.scraper.deps import require_scrape_deps
 from ue5_docs_mcp.scraper.render import (
-    block_to_markdown,
+    RenderContext,
     normalize_ws,
     rel_markdown_path,
+    render_document,
     safe_file_segment,
 )
 
@@ -50,6 +52,8 @@ class ScrapeOptions:
     skip_existing: bool = True
     workers: int = 1
     save_toc: bool = True
+    save_raw: bool = False
+    raw_only: bool = False
 
 
 @dataclass
@@ -101,7 +105,9 @@ class _PageContext:
     app_slug: str
     app_version: str
     out_dir: Path
-    hash_to_relpath: dict[str, str]
+    hash_to_slug: dict[str, str]
+    slug_set: set[str]
+    toc_children: dict[str, list[tuple[str, str]]]
     rate_limiter: RateLimiter
     opts: ScrapeOptions
 
@@ -117,6 +123,36 @@ def process_entry(
     page_path = entry.get("page_path") or f"{ctx.locale}/{ctx.app_slug}/{slug}"
     rel_file = rel_markdown_path(page_path, ctx.locale, ctx.app_slug, slug)
     source_url = f"{BASE_DOC_URL}/{page_path}"
+    raw_dest = ctx.out_dir / "raw" / f"{Path(rel_file).stem}.json"
+
+    if ctx.opts.raw_only:
+        if ctx.opts.skip_existing and raw_dest.is_file():
+            return (
+                True,
+                True,
+                (slug, source_url, raw_dest.relative_to(ctx.out_dir).as_posix()),
+                None,
+            )
+
+        doc, err, attempts = fetch_document_with_retries(
+            scraper=scraper,
+            page_path=page_path,
+            app_version=ctx.app_version,
+            retries=max(0, ctx.opts.retries),
+            retry_backoff=ctx.opts.retry_backoff,
+            rate_limiter=ctx.rate_limiter,
+            max_backoff=ctx.opts.max_backoff,
+        )
+        if doc is None:
+            failure = {"path": page_path, "error": err or "Unknown error", "attempts": attempts}
+            return False, False, None, failure
+
+        raw_dest.parent.mkdir(parents=True, exist_ok=True)
+        raw_dest.write_text(
+            json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+        )
+        title = normalize_ws(doc.get("title") or entry.get("title") or slug)
+        return True, False, (title, source_url, raw_dest.relative_to(ctx.out_dir).as_posix()), None
 
     dest = ctx.out_dir / rel_file
     if ctx.opts.skip_existing and dest.exists():
@@ -138,14 +174,27 @@ def process_entry(
         failure = {"path": page_path, "error": err or "Unknown error", "attempts": attempts}
         return False, False, None, failure
 
+    if ctx.opts.save_raw:
+        raw_dest.parent.mkdir(parents=True, exist_ok=True)
+        raw_dest.write_text(
+            json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+        )
+
     title = normalize_ws(doc.get("title") or entry.get("title") or slug)
-    rendered = [block_to_markdown(block, ctx.hash_to_relpath) for block in doc.get("blocks") or []]
-    body = "\n\n".join(b for b in rendered if b and b.strip())
-    md_content = (
-        f"# {title}\n\n"
-        f"> Source: {source_url}\n\n"
-        f"> Application Version: {ctx.app_version or 'default'}\n\n"
-        f"{body}\n"
+    leaf_slug = Path(rel_file).stem
+    render_ctx = RenderContext(
+        hash_to_slug=ctx.hash_to_slug,
+        slug_set=ctx.slug_set,
+        toc_children=ctx.toc_children,
+        current_slug=leaf_slug,
+        source_url=source_url,
+    )
+    md_content = render_document(
+        doc,
+        page_path=page_path,
+        app_version=ctx.app_version,
+        ctx=render_ctx,
+        fallback_title=title,
     )
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(md_content, encoding="utf-8")
@@ -194,16 +243,41 @@ def _load_or_fetch_toc(
     return toc
 
 
+def _entry_slug(e: Entry, locale: str, app_slug: str) -> str:
+    slug = safe_file_segment(e.get("slug") or "")
+    page_path = e.get("page_path") or f"{locale}/{app_slug}/{slug}"
+    return Path(rel_markdown_path(page_path, locale, app_slug, slug)).stem
+
+
 def _build_hash_map(all_entries: list[Entry], locale: str, app_slug: str) -> dict[str, str]:
-    hash_to_relpath: dict[str, str] = {}
+    hash_to_slug: dict[str, str] = {}
     for e in all_entries:
-        slug = safe_file_segment(e.get("slug") or "")
-        page_path = e.get("page_path") or f"{locale}/{app_slug}/{slug}"
         if e.get("document_hash_id"):
-            hash_to_relpath[e["document_hash_id"]] = rel_markdown_path(
-                page_path, locale, app_slug, slug
-            )
-    return hash_to_relpath
+            hash_to_slug[e["document_hash_id"]] = _entry_slug(e, locale, app_slug)
+    return hash_to_slug
+
+
+def _build_toc_children(
+    nodes: list[Entry], locale: str, app_slug: str
+) -> dict[str, list[tuple[str, str]]]:
+    children: dict[str, list[tuple[str, str]]] = {}
+
+    def walk(items: list[Entry]) -> None:
+        for node in items or []:
+            parent_slug = _entry_slug(node, locale, app_slug)
+            sub = node.get("sub_entries") or []
+            if sub:
+                children[parent_slug] = [
+                    (
+                        normalize_ws(str(c.get("title") or c.get("slug") or "Untitled")),
+                        _entry_slug(c, locale, app_slug),
+                    )
+                    for c in sub
+                ]
+                walk(sub)
+
+    walk(nodes)
+    return children
 
 
 def _write_reports(
@@ -342,12 +416,15 @@ def run_scrape(opts: ScrapeOptions) -> ScrapeResult:
     elif opts.max_pages > 0:
         entries = entries[: opts.max_pages]
 
+    slug_set = {_entry_slug(e, locale, app_slug) for e in all_entries}
     ctx = _PageContext(
         locale=locale,
         app_slug=app_slug,
         app_version=app_version,
         out_dir=out_dir,
-        hash_to_relpath=_build_hash_map(all_entries, locale, app_slug),
+        hash_to_slug=_build_hash_map(all_entries, locale, app_slug),
+        slug_set=slug_set,
+        toc_children=_build_toc_children(toc.get("entries") or [], locale, app_slug),
         rate_limiter=rate_limiter,
         opts=opts,
     )
@@ -407,11 +484,17 @@ def run_scrape(opts: ScrapeOptions) -> ScrapeResult:
                 idx, entry = future_map[future]
                 record(idx, entry.get("page_path") or entry.get("slug") or "", future.result())
 
-    pending_path = _write_reports(opts, out_dir, app_version, total, successes, failures)
-    print(
-        f"Done. Exported {len(successes)} pages to {out_dir}. "
-        f"Failures: {len(failures)}. Pending report: {pending_path}"
-    )
+    if opts.raw_only:
+        print(
+            f"Done. Cached {len(successes)} raw document(s) in {out_dir / 'raw'}. "
+            f"Failures: {len(failures)}."
+        )
+    else:
+        pending_path = _write_reports(opts, out_dir, app_version, total, successes, failures)
+        print(
+            f"Done. Exported {len(successes)} pages to {out_dir}. "
+            f"Failures: {len(failures)}. Pending report: {pending_path}"
+        )
     return ScrapeResult(
         out_dir=out_dir,
         app_version=app_version,
@@ -419,3 +502,104 @@ def run_scrape(opts: ScrapeOptions) -> ScrapeResult:
         exported=len(successes),
         failures=len(failures),
     )
+
+
+def render_from_raw(docs_dir: Path, *, slugs: Sequence[str] | None = None) -> int:
+    """Re-render Markdown files offline from ``<docs_dir>/raw/*.json``."""
+    require_scrape_deps()
+
+    docs_dir = docs_dir.resolve()
+    raw_dir = docs_dir / "raw"
+    if not raw_dir.is_dir():
+        raise FileNotFoundError(
+            f"Raw JSON directory not found: {raw_dir}. Run `ue5-docs scrape --raw-only` first."
+        )
+
+    toc_tree_path = docs_dir / "toc-tree.json"
+    start_path = DEFAULT_START_PATH
+    app_version = ""
+    toc_entries: list[Entry] = []
+    if toc_tree_path.is_file():
+        toc_data = json.loads(toc_tree_path.read_text(encoding="utf-8"))
+        start_path = str(toc_data.get("start_path") or DEFAULT_START_PATH)
+        app_version = str(toc_data.get("application_version") or "")
+        toc_entries = list(toc_data.get("entries") or [])
+
+    parts = [p for p in start_path.strip("/").split("/") if p]
+    locale = parts[0] if len(parts) >= 2 else "en-us"
+    app_slug = parts[1] if len(parts) >= 2 else "unreal-engine"
+
+    all_entries = collect_entries(toc_entries)
+    hash_to_slug = _build_hash_map(all_entries, locale, app_slug)
+    toc_children = _build_toc_children(toc_entries, locale, app_slug)
+    slug_to_page_path = {
+        _entry_slug(e, locale, app_slug): (
+            e.get("page_path") or f"{locale}/{app_slug}/{_entry_slug(e, locale, app_slug)}"
+        )
+        for e in all_entries
+    }
+
+    ue_dir = docs_dir / locale / app_slug
+    ue_dir.mkdir(parents=True, exist_ok=True)
+    slug_set = {p.stem.lower() for p in raw_dir.glob("*.json")} | {
+        p.stem.lower() for p in ue_dir.glob("*.md")
+    }
+
+    if slugs:
+        target_files = [raw_dir / f"{safe_file_segment(s)}.json" for s in slugs]
+        missing = [p for p in target_files if not p.is_file()]
+        if missing:
+            raise FileNotFoundError(f"Raw JSON file(s) not found: {missing[0]}")
+    else:
+        target_files = sorted(raw_dir.glob("*.json"))
+
+    rendered_pages: list[tuple[str, str]] = []
+    base_ctx = RenderContext(
+        hash_to_slug=hash_to_slug,
+        slug_set=slug_set,
+        toc_children=toc_children,
+    )
+
+    for raw_file in target_files:
+        slug = raw_file.stem
+        doc = json.loads(raw_file.read_text(encoding="utf-8"))
+        page_path = slug_to_page_path.get(slug) or f"{locale}/{app_slug}/{slug}"
+        page_ctx = RenderContext(
+            hash_to_slug=base_ctx.hash_to_slug,
+            slug_set=base_ctx.slug_set,
+            toc_children=base_ctx.toc_children,
+            current_slug=slug,
+            source_url=f"{BASE_DOC_URL}/{page_path}",
+            unknown_types=base_ctx.unknown_types,
+        )
+        md_content = render_document(
+            doc,
+            page_path=page_path,
+            app_version=app_version,
+            ctx=page_ctx,
+            fallback_title=slug,
+        )
+        rel_file = f"{locale}/{app_slug}/{slug}.md"
+        (docs_dir / rel_file).write_text(md_content, encoding="utf-8")
+        title = normalize_ws(str(doc.get("title") or slug))
+        rendered_pages.append((title, rel_file))
+
+    if not slugs and rendered_pages:
+        index_lines = [
+            "# Unreal Engine Docs Export",
+            "",
+            f"- Start path: `{start_path}`",
+            f"- Application version: `{app_version}`",
+            f"- Pages exported: `{len(rendered_pages)}`",
+            "- Failures: `0`",
+            "",
+            "## Pages",
+            "",
+        ]
+        index_lines.extend(f"- [{title}]({rel})" for title, rel in rendered_pages)
+        (docs_dir / "INDEX.md").write_text("\n".join(index_lines), encoding="utf-8")
+
+    print(f"Rendered {len(rendered_pages)} Markdown page(s) offline from {raw_dir}")
+    if base_ctx.unknown_types:
+        print(f"  Unknown block types encountered: {dict(base_ctx.unknown_types)}")
+    return len(rendered_pages)

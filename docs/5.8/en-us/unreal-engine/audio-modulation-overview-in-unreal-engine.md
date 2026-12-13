@@ -4,14 +4,18 @@
 
 > Application Version: 5.8
 
+An overview of the Audio Modulation system.
+
 The **Audio Modulation** plugin provides dynamic control over floating-point audio parameters, such as volume and pitch, from the **Component** and **Blueprint** systems.
 
-The Audio Modulation plugin is disabled by default. To enable it, follow these steps:
-
-1. Select **Edit > Plugins** to open the **Plugin** panel.
-2. Use the search bar to find the plugin.
-3. Enable the corresponding checkbox.
-4. Restart the Unreal Editor.
+> [!NOTE]
+>
+> The Audio Modulation plugin is disabled by default. To enable it, follow these steps:
+>
+> 1. Select **Edit > Plugins** to open the **Plugin** panel.
+> 2. Use the search bar to find the plugin.
+> 3. Enable the corresponding checkbox.
+> 4. Restart the Unreal Editor.
 
 ## Purpose
 
@@ -44,17 +48,21 @@ With Audio Modulation, those physical concepts apply to audio assets and compone
   + Submixes
   + Source Effects (BitCrusher and Chorus only)
 
-Technically, the destination audio objects are not Modulation Destinations themselves; rather they **have** Modulation Destinations.
+> [!NOTE]
+>
+> Technically, the destination audio objects are not Modulation Destinations themselves; rather they **have** Modulation Destinations.
 
 Once a connector links a modulator to a destination, the system works automatically and reacts in real time. Specifically, when a destination object instantiates, the destination object activates all of its connectors and modulators.
 
-You can activate your connectors and modulators manually by instantiating them in Blueprint. Manual lifetime management may require more diligence, but it can be helpful when you want information passed through your modulation pipeline, regardless of any active Modulation Destinations.
+> [!TIP]
+>
+> You can activate your connectors and modulators manually by instantiating them in Blueprint. Manual lifetime management may require more diligence, but it can be helpful when you want information passed through your modulation pipeline, regardless of any active Modulation Destinations.
 
-For detailed information on Audio Modulation asset types, Blueprint API, and more, see the [Audio Modulation Reference Guide](https://dev.epicgames.com/documentation/unreal-engine/audio-modulation-reference-guide-in-unreal-engine?application_version=5.8).
+For detailed information on Audio Modulation asset types, Blueprint API, and more, see the [Audio Modulation Reference Guide](audio-modulation-reference-guide-in-unreal-engine.md).
 
 ## Examples
 
 See the following pages for implementation-specific details:
 
-* [Audio Modulation Quick Start Guide](https://dev.epicgames.com/documentation/unreal-engine/audio-modulation-quick-start-guide?application_version=5.8) - A quick guide on getting started with Audio Modulation.
-* [Lyra Sample Game](https://dev.epicgames.com/documentation/unreal-engine/lyra-sample-game-in-unreal-engine?application_version=5.8) - A sample game project that features Audio Modulation.
+* [Audio Modulation Quick Start Guide](audio-modulation-quick-start-guide.md) - A quick guide on getting started with Audio Modulation.
+* [Lyra Sample Game](lyra-sample-game-in-unreal-engine.md) - A sample game project that features Audio Modulation.

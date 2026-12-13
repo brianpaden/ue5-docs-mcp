@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Information about how quality, latency, and resiliency are achieved in Pixel Streaming while additionally giving guidance about cases where optimizing for either image quality, latency, or resiliency is more important than a balanced stream.
+
 We made the default Pixel Streaming configuration to balance image quality, latency, and resiliency of the stream under the assumption that it will be deployed on the internet and consumed by users in a variety of network conditions. If this assumption matches your use case then you should not need to modify your Pixel Streaming configuration. However, Pixel Streaming is a flexible technology and can be used in many other use cases. This guide intends to inform the reader about how quality, latency, and resiliency are achieved in Pixel Streaming while additionally giving guidance about cases where optimizing for either image quality, latency, or resiliency is more important than a balanced stream.
 
 ## WebRTC
@@ -14,28 +16,12 @@ In the case of Pixel Streaming the WebRTC participants are the Unreal Engine app
 
 However, we have exposed a number of parameters in Pixel Streaming that allow users who have specific requirements around image quality, latency, and resiliency to favor one of those.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Note that any prioritization of one of these does impact the other two, it is your decision if these tradeoffs are acceptable in your use case. In the following sections we will give guidance on how to:",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Note that any prioritization of one of these does impact the other two, it is your decision if these tradeoffs are acceptable in your use case. In the following sections we will give guidance on how to:
 
-1. [Maintain image quality despite network conditions](https://dev.epicgames.com/documentation/unreal-engine/stream-tuning-guide?application_version=5.8#maintain-image-quality-despite-network-conditions)
-2. [Achieve the lowest possible latency](https://dev.epicgames.com/documentation/unreal-engine/stream-tuning-guide?application_version=5.8)
-3. [Make the stream resilient to poor network conditions](https://dev.epicgames.com/documentation/unreal-engine/stream-tuning-guide?application_version=5.8)
+1. [Maintain image quality despite network conditions](stream-tuning-guide.md#maintain-image-quality-despite-network-conditions)
+2. [Achieve the lowest possible latency](stream-tuning-guide.md)
+3. [Make the stream resilient to poor network conditions](stream-tuning-guide.md)
 
 ## Image Quality
 
@@ -49,31 +35,10 @@ This system produces highly compressed images (that is, blocky and pixelated) wh
 
 ### Maintain Image Quality Despite Network Conditions
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Due to Pixel Streaming now supporting multiple video codecs (each with different QP ranges), we have changed the older “QP” parameter to a new “Quality” parameter in 5.5. This new parameter will automatically scale to the correct QP range depending on the selected codec, allowing ease of use and easier understanding/control of your stream quality.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Furthermore, the old QP parameter was “lower value = higher quality”. With the new Quality parameter, a higher value = higher quality.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Due to Pixel Streaming now supporting multiple video codecs (each with different QP ranges), we have changed the older “QP” parameter to a new “Quality” parameter in 5.5. This new parameter will automatically scale to the correct QP range depending on the selected codec, allowing ease of use and easier understanding/control of your stream quality.
+>
+> Furthermore, the old QP parameter was “lower value = higher quality”. With the new Quality parameter, a higher value = higher quality.
 
 To maintain image quality, use `-PixelStreamingEncoderMinQuality=N` and `-PixelStreamingEncoderMaxQuality=N` (where N is an integer between 1 and 100, inclusive).
 
@@ -88,47 +53,15 @@ In Pixel Streaming the codecs we use have a varying QP range unique to each code
 - VP8: 0-63
 - VP9: 0-63
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Larger QP values result in more aggressive quantization, yielding smaller file sizes but potentially lower quality, whilst smaller QP values preserve more detail but increase file size.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Larger QP values result in more aggressive quantization, yielding smaller file sizes but potentially lower quality, whilst smaller QP values preserve more detail but increase file size.
 
 By default we do not restrict this QP range, which means the video stream encoder can select an appropriate QP based on the target bitrate that WebRTC has passed it. However, in the case where we have an application that must never produce poor imagery (for example, a luxury product configurator) then we may wish to restrict the QP range that the encoder can use.
 
 The Pixel Streaming Quality parameter will automatically scale each codec's respective QP value to the correct range, relative to the Quality parameter value. For example, setting Quality to 60, will set a QP value of 20 for H264.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If MaxQuality is restricted such that the bitrate produced exceeds network conditions or the -PixelStreamingWebRTCMaxBitrate then the streamed frame rate will be reduced as frames are dropped.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If MaxQuality is restricted such that the bitrate produced exceeds network conditions or the -PixelStreamingWebRTCMaxBitrate then the streamed frame rate will be reduced as frames are dropped.
 
 You can control the Pixel Streaming video encoder Quality with a launch argument by using:
 
@@ -137,134 +70,19 @@ You can control the Pixel Streaming video encoder Quality with a launch argument
 
 Typically, MinQuality is the only parameter you will need to change to bound the image quality. The MinQuality suitable for your application requires some experimentation as it depends on how compressible your application visuals are (particularly in the presence of movement). However, in our experience a MinQuality of 60 is acceptable for most users that want to put an upper bound on how much compression they are willing to accept.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Transmitted bitrate and Quality can be tracked using the in-page <code>settings\"/\"stats panel</code> that Pixel Streaming ships with or by using <code>chrome://webrtc-internals</code> in Chromium-based browsers or about:webrtc in Firefox.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Transmitted bitrate and Quality can be tracked using the in-page `settings"/"stats panel` that Pixel Streaming ships with or by using `chrome://webrtc-internals` in Chromium-based browsers or about:webrtc in Firefox.
 
 The following images illustrate the impact that MaxQuality has on image quality and bitrate:
 
-```json
-{
-  "type": "sequence_slider",
-  "caption": "MaxQuality impact on image quality and bitrate",
-  "images": [
-    {
-      "image_id": 26374355,
-      "storage_key": "992b7ab6-9f6e-407e-9eef-5a3212393f3f",
-      "context": "documentation",
-      "image": {
-        "id": 26374355,
-        "file_name": "Quality1.JPG",
-        "file_size": 543885,
-        "content_type": "image/jpeg",
-        "created_at": "2026-01-09T18:37:43.065+00:00",
-        "height": 1284,
-        "width": 2285,
-        "storage_key": "992b7ab6-9f6e-407e-9eef-5a3212393f3f",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 26374356,
-      "storage_key": "9eb66aec-a759-49ff-a957-85d1de98c07c",
-      "context": "documentation",
-      "image": {
-        "id": 26374356,
-        "file_name": "Quality21.JPG",
-        "file_size": 707102,
-        "content_type": "image/jpeg",
-        "created_at": "2026-01-09T18:37:43.224+00:00",
-        "height": 1285,
-        "width": 2286,
-        "storage_key": "9eb66aec-a759-49ff-a957-85d1de98c07c",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 26374357,
-      "storage_key": "ab55216c-1d3d-444f-81ce-cb19226e110c",
-      "context": "documentation",
-      "image": {
-        "id": 26374357,
-        "file_name": "Quality41.JPG",
-        "file_size": 879518,
-        "content_type": "image/jpeg",
-        "created_at": "2026-01-09T18:37:43.445+00:00",
-        "height": 1284,
-        "width": 2286,
-        "storage_key": "ab55216c-1d3d-444f-81ce-cb19226e110c",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 26374358,
-      "storage_key": "475e6a02-fcda-470e-ac94-ca81e3db719f",
-      "context": "documentation",
-      "image": {
-        "id": 26374358,
-        "file_name": "Quality60.JPG",
-        "file_size": 911253,
-        "content_type": "image/jpeg",
-        "created_at": "2026-01-09T18:37:43.711+00:00",
-        "height": 1284,
-        "width": 2287,
-        "storage_key": "475e6a02-fcda-470e-ac94-ca81e3db719f",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 26374359,
-      "storage_key": "f6b84583-677e-4b04-a298-62b76f0b25ac",
-      "context": "documentation",
-      "image": {
-        "id": 26374359,
-        "file_name": "Quality80.JPG",
-        "file_size": 934755,
-        "content_type": "image/jpeg",
-        "created_at": "2026-01-09T18:37:44.018+00:00",
-        "height": 1286,
-        "width": 2287,
-        "storage_key": "f6b84583-677e-4b04-a298-62b76f0b25ac",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 26374360,
-      "storage_key": "cffbe65b-6e21-43ad-99aa-6c33e98ca157",
-      "context": "documentation",
-      "image": {
-        "id": 26374360,
-        "file_name": "Quality90.JPG",
-        "file_size": 946195,
-        "content_type": "image/jpeg",
-        "created_at": "2026-01-09T18:37:44.172+00:00",
-        "height": 1286,
-        "width": 2287,
-        "storage_key": "cffbe65b-6e21-43ad-99aa-6c33e98ca157",
-        "context": "documentation"
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+_MaxQuality impact on image quality and bitrate_
+
+1. ![Step 1](https://dev.epicgames.com/community/api/documentation/image/743bbbf9-673c-4e0a-bc1f-d773349591d1)
+2. ![Step 2](https://dev.epicgames.com/community/api/documentation/image/2ab14c0d-b19c-4dca-98bd-b5c4d1bea51d)
+3. ![Step 3](https://dev.epicgames.com/community/api/documentation/image/2c143e68-7b78-419e-8af9-b8c91abdc9c7)
+4. ![Step 4](https://dev.epicgames.com/community/api/documentation/image/17a040e0-7898-4ef7-a2a6-1d0fb1918478)
+5. ![Step 5](https://dev.epicgames.com/community/api/documentation/image/a160c964-c3c5-483b-b1f9-6b7b4da3d8b0)
+6. ![Step 6](https://dev.epicgames.com/community/api/documentation/image/4c48c5b9-1aef-4fc7-8883-152f5b073c9f)
 
 We highlight that the relationship between Quality and bitrate is logarithmic, meaning the change in Quality, for example a change between a Quality of 96 and 95, represents a much larger difference in bitrate than a change in Quality between 61 and 60.
 
@@ -286,24 +104,8 @@ To minimize latency you may want to adjust the following factors; however, be aw
 | Disable audio. | If you don't need audio, save bandwidth by disabling its transmission with `-PixelStreamingWebRTCDisableReceiveAudio` and `-PixelStreamingWebRTCDisableTransmitAudio`. |
 | Disable motion blur or scene complexity. | Disabling motion blur or any effect that increases visual complexity can, in some scenes, significantly decrease encoding complexity, thus resulting in a lower bitrate. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "In general, the biggest latency reductions will come from geographic proximity and the quality of the network between the Pixel Streaming application and the user.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> In general, the biggest latency reductions will come from geographic proximity and the quality of the network between the Pixel Streaming application and the user.
 
 ### Resiliency
 
@@ -318,24 +120,8 @@ Video stream resiliency in Pixel Streaming can be increased by adjusting the fol
 | Encoder keyframe interval | Sending keyframes allows the stream and decoder to recover after heavy data loss. The interval keyframes are sent on can be controlled using `-PixelStreaming.Encoder.KeyframeInterval`. Keyframes do take more bandwidth than normal frames, so if packet loss is occurring due to network saturation sending more keyframes may not help. |
 | Encoder intraframe refresh | Video stream recovery information can be encoded across multiple frame slices. This information makes the stream more resilient in the presence of data loss; however, this does take more bandwidth for the entire stream and introduces a scanline type artifact when stream recovery occurs. This option is only available on NVIDIA GPUs at this time, and you can enable it in Pixel Streaming using `-NVENCIntraRefreshPeriodFrames=N` and `-NVENCIntraRefreshCountFrames=M` (where N is how many frames before sending intraframe refresh again and M is how many frames to encode with intraframe refresh data This option is removed in Pixel Streaming 2). |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Generally, stream resiliency is mostly impacted by network quality and the amount of data transmitted. Therefore, if it is acceptable for your Pixel Streaming application to trade decreased quality for increased resiliency, then reducing the amount of data transmitted by leaving the Quality range unrestricted or by reducing your application resolution are also viable options.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Generally, stream resiliency is mostly impacted by network quality and the amount of data transmitted. Therefore, if it is acceptable for your Pixel Streaming application to trade decreased quality for increased resiliency, then reducing the amount of data transmitted by leaving the Quality range unrestricted or by reducing your application resolution are also viable options.
 
 ### Coupled and Decoupled Mode
 
@@ -360,7 +146,7 @@ The following are additional suggestions we have to optimize your application fo
 - The presence of color banding artifacts can be greatly reduced by adding a post process introducing film grain into your scene, however; bandwidth will be increased.
 - If you can afford extra latency and you are not supporting multiple peers per Pixel Streaming application then you may wish to experiment with the VP8/VP9 software encoders using `-PixelStreamingEncoderCodec=` as they produce better quality encodings for the same bitrate as the H.264 encoders.
 - To achieve many Pixel Streaming applications running on a single GPU (multi-tenancy) your application will have to be profiled heavily or you may have to accept a reduced frame rate/resolution.
-- If you intend to run your application at scale in the cloud, it will be much simpler and cheaper if your Unreal application is built for Linux due to the greater support of Linux by technologies like Kubernetes.
+- If you intend to run your application at scale in the cloud, it will be much simpler and cheaper if your Unreal Engine application is built for Linux due to the greater support of Linux by technologies like Kubernetes.
 
 ## Achieving Optimum Performance in One-to-One Streams
 
@@ -376,7 +162,7 @@ Before discussing the optimum setup for one-to-one streaming, we must define met
 
 To achieve optimal latency, you should use the following architecture: **direct peer-to-peer** (no SFU or media server), and the Pixel Streaming instance should be as geographically close to the user as possible.
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/e292f6f3-640c-4c4e-bd99-449b4b1b37f1)
+![Image](https://dev.epicgames.com/community/api/documentation/image/44868755-7edb-4817-b50f-bf1586607226)
 
 The diagram above illustrates the optimal Pixel Streaming configuration for low latency. The end user is directly connected to the Pixel Streaming instance over UDP.
 
@@ -428,24 +214,8 @@ User network connections:
 - **0.5-1.5 megabit/s:** The user will have a pixelated experience;
 - **0-0.5 megabit/s:** Likely unusable.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "These depend on the target for video quality, latency, and robustness.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> These depend on the target for video quality, latency, and robustness.
 
 ### Factors Contributing to Poor Quality Stream
 
@@ -462,7 +232,7 @@ Several factors can contribute to a poor quality stream. However, some of the mo
 
 ## WebRTC Optimization Triangle
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/3e72c758-c967-4e90-9e72-b4c37b4344e2)
+![Image](https://dev.epicgames.com/community/api/documentation/image/441cf0bb-f563-4469-9a2c-32bfe1c5dfd8)
 
 In some streaming scenarios, the stream settings may need to be optimized to better cater for the desired outcome.
 
@@ -472,48 +242,26 @@ By default, Pixel Streaming is trying to offer the best balance between these co
 
 ### Optimizing for Low Latency at the Cost of Quality and Robustness
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/de0269aa-3895-43d8-a637-1e9bf9e88293)
+![Image](https://dev.epicgames.com/community/api/documentation/image/66622713-02e6-4d3f-b86f-3ac8cc130269)
 
 In a local streaming case, for example, VCam Pixel Streaming, it might be beneficial to optimize the stream for low latency and trade out robustness and video quality. This can be achieved via these parameters:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "-PixelStreamingEncoderTargetBitrate=10000000\n-PixelStreamingWebRTCDisableFrameDropper\n-PixelStreamingWebRTCVideoPacingFactor=100",
-  "lines_of_code": 3,
-  "id": 154066,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTQwNjYsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0NTo1MSswMDowMCJ9--2d2027cd49f9dd8642e442f3f4808f0c8490579f6f214d35bd0b264223448fd1",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+-PixelStreamingEncoderTargetBitrate=10000000
+-PixelStreamingWebRTCDisableFrameDropper
+-PixelStreamingWebRTCVideoPacingFactor=100
 ```
 
 In this example, we are locking the bitrate to target 10 megabit/s despite the network conditions, disabling frame dropping to always send a frame despite congestion, and setting a lenient value in the video pacer to accept this large amount of packets. This allows us to send packets without delay despite network conditions, ensuring minimal latency. This configuration would not be advisable over the internet, where the network speed is more restricted, and dropping frames and pacing packets helps achieve a smooth experience in varying network conditions.
 
 ### Optimizing for Quality at the Cost of Latency and Robustness
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/e3036d25-b97f-452c-94de-e5420cb66aca)
+![Image](https://dev.epicgames.com/community/api/documentation/image/cc06a39b-fe9f-433b-be67-e89322305491)
 
 In a different streaming scenario, where the stream provider targets a certain visual fidelity no matter what, for example, for a luxury product configurator, it might be beneficial to optimize for quality and trade out latency and robustness. This can be achieved by using the following configuration:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "-PixelStreamingEncoderMinQuality=70",
-  "lines_of_code": 1,
-  "id": 154067,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTQwNjcsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0NTo1MSswMDowMCJ9--d3aa1656d4e9519e346faa6520f6704231433852d9f5edfb3f91f07087052724",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+-PixelStreamingEncoderMinQuality=70
 ```
 
 This configuration limits the maximum compression the encoder will produce (lower values result in less compressed images), directly translating to a guaranteed minimum video quality. However, if the consumer’s network connection cannot handle this bitrate, they will experience freezing and added latency.

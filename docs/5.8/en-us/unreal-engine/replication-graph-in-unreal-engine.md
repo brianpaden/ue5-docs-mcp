@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of the Replication Graph feature and Replication Graph Nodes.
+
 The **Replication Graph** Plugin is a system for network replication in multiplayer games that is designed to scale well with large numbers of players and replicated Actors. As an example, Epic's own [Fortnite Battle Royale](https://www.epicgames.com/fortnite) starts each game with 100 connected players and about 50,000 replicated Actors. The standard network replication strategy, which is to require each replicated Actor to determine whether or not it should send an update to each connected client, performs poorly in cases like this and will bottleneck the server's CPU. Solutions like dividing Actors into staggered groups, or simply updating less frequently, might mitigate the issue, but will also degrade the client experience by decreasing update frequency. The Replication Graph eliminates the need for Actors to evaluate each connected client individually, solving the CPU performance issue without sacrificing the client experience.
 
 ## Structure
@@ -19,7 +21,9 @@ You can configure your project to use a custom **Replication Driver** (the paren
 * Specifying a Replication Driver class in the "DefaultEngine.ini" file.
 * Binding a function that returns an instance of your Replication Driver class to the default Replication Driver's creation Delegate.
 
-The ShooterGame project is a good example of how to set up and implement a Replication Graph. However, note that Replication Graph is disabled on console builds because it does not currently work in splitscreen games.
+> [!NOTE]
+>
+> The ShooterGame project is a good example of how to set up and implement a Replication Graph. However, note that Replication Graph is disabled on console builds because it does not currently work in splitscreen games.
 
 ### Configuration (.ini) Files
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A look at how to use the Texture Asset Editor with various types of textures.
+
 The **Texture Asset Editor** provides a means for you to preview a **Texture Asset** and edit its properties, such as previewing specific color channels, making color adjustments directly in the Editor, modifying compression properties, and much more. Texture Assets are often used in combination with the Material Editor but can be used directly with some components in Unreal Engine, such as applying a cubemap to a Sky Light.
 
 ## Types of Textures Assets
@@ -28,9 +30,9 @@ When you open a Texture Asset, the **Texture Asset Editor** will look similar to
 
 The interface includes the following:
 
-1. [Toolbar](https://dev.epicgames.com/documentation/unreal-engine/texture-asset-editor-in-unreal-engine?application_version=5.8#toolbar)
-2. [Viewport](https://dev.epicgames.com/documentation/unreal-engine/texture-asset-editor-in-unreal-engine?application_version=5.8#viewport)
-3. Settings Panels: [Details Panel](https://dev.epicgames.com/documentation/unreal-engine/texture-asset-editor-in-unreal-engine?application_version=5.8) [Oodle Panel](https://dev.epicgames.com/documentation/unreal-engine/texture-asset-editor-in-unreal-engine?application_version=5.8) [Platform panel](https://dev.epicgames.com/documentation/unreal-engine/texture-asset-editor-in-unreal-engine?application_version=5.8#additional-notes)
+1. [Toolbar](texture-asset-editor-in-unreal-engine.md#toolbar)
+2. [Viewport](texture-asset-editor-in-unreal-engine.md#viewport)
+3. Settings Panels: [Details Panel](texture-asset-editor-in-unreal-engine.md) [Oodle Panel](texture-asset-editor-in-unreal-engine.md) [Platform panel](texture-asset-editor-in-unreal-engine.md#additional-notes)
 
 ### Toolbar
 
@@ -59,24 +61,8 @@ Texture assets that are a cubemap, texture array, or volume texture include the 
 
 [Video: 1_ymtmmlud](https://dev.epicgames.com/community/api/cms/videos/1_ymtmmlud/embed.html)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The face of the cubemap displayed matches the DDS orientation and order: Positive X, Negative X, Positive Y, Negative Y, Positive Z, Negative Z.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The face of the cubemap displayed matches the DDS orientation and order: Positive X, Negative X, Positive Y, Negative Y, Positive Z, Negative Z.
 
 ### 3D View
 
@@ -191,7 +177,7 @@ The **Compression** category provides configurable settings for quality that aff
 
 #### Texture Settings
 
-The **Texture** category provides configurable settings for handling the texture asset which can affect its appearance and usage in materials or optimization methods, like [Texture Streaming](https://dev.epicgames.com/documentation/unreal-engine/texture-streaming-in-unreal-engine?application_version=5.8).
+The **Texture** category provides configurable settings for handling the texture asset which can affect its appearance and usage in materials or optimization methods, like [Texture Streaming](texture-streaming-in-unreal-engine.md).
 
 ![Texture Asset Editor details texture settings.](https://dev.epicgames.com/community/api/documentation/image/288f6c3a-a4da-4853-88aa-81a17a2fb4a0)
 
@@ -209,7 +195,7 @@ The **Texture** category provides configurable settings for handling the texture
 | **Flip Green Channel** | When enabled, the texture's green channel will be inverted. This is useful for some normal maps. |
 | **Filter** | The texture filtering mode to use when sampling this texture. Choose from: Nearest Bi-linear Tri-linear Texture Group (default) |
 | **Mip Load Options** | Choose how the texture mips should be loaded with: **Default** falls back to the LODGroup settings. **All Mips** load all mips in the texture. **Only First Mip** loads only the first mip in the texture. |
-| **Normalize after making Mips** | This setting affects normal maps only. It normalizes colors in normal maps after mip generation for better and sharper quality. When mip maps are made for normal maps, the normals are blended together, which has a tendency to make them shorter (unnormalized). When you put them into an encoding, such as BC5, that drops components, you should normalize them before dropping components. Failing to do this means that the normal detail goes away in mip maps, making them flatter or softer in the distance mip levels. This setting does not affect the top mip level, only lower mip levels. Turning this on should make normal maps in the distance look shaper (more correct). |
+| **Normalize after making Mips** | This setting affects normal maps only. It normalizes colors in normal maps after mip generation for better and sharper quality. When mip maps are made for normal maps, the normals are blended together, which has a tendency to make them shorter (unnormalized). When you put them into an encoding, such as BC5, that drops components, you should normalize them before dropping components. Failing to do this means that the normal detail goes away in mip maps, making them flatter or softer in the distance mip levels. > [!NOTE] > The softening at distances is different from intentional softening which you can do using the composite normal to roughness transform. This setting does not affect the top mip level, only lower mip levels. Turning this on should make normal maps in the distance look shaper (more correct). |
 | **sRGB Use Legacy Gamma** | When enabled, it uses a simplified legacy gamma space, such as pow(color, 1/2.2), for converting from FColor to FLinearColor, if doing sRGB. |
 | **Source Color Settings** | Texture color management settings for source encoding and color space. **Encoding Override:** The source encoding of the texture, exposing more options than just sRGB. **Color Space:** The source color space of this texture. **RGBA Chromaticity Coordinate:** The individual color channel chromaticity coordinate of the source color space. Can be specified individually for the red, green, blue, and white channels. **Chromatic Adaptation Method:** The method applied if the source white point differs from the working color space white point. |
 | **Virtual Texture Streaming** | Enable if you are streaming this texture using Virtual Texturing. |
@@ -271,24 +257,8 @@ The top-most section of the Oodle panel displays information about how the textu
 
 The **Try Encodings** provide a means for you to experiment with various texture encoding settings to see how they affect this specific texture.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "These changes are visible while playing in the editor but are not saved or used once the Texture Asset Editor is closed. For these changes to be permanent, you need to update the settings in the <strong>Project Settings</strong>. Some settings are not configurable per-texture, such as Effort and Universal Tiling.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> These changes are visible while playing in the editor but are not saved or used once the Texture Asset Editor is closed. For these changes to be permanent, you need to update the settings in the **Project Settings**. Some settings are not configurable per-texture, such as Effort and Universal Tiling.
 
 ![Texture Asset Editor Oodle Try Encodings settings.](https://dev.epicgames.com/community/api/documentation/image/75179d09-825d-4700-951a-9c22c3aa650b)
 
@@ -296,31 +266,15 @@ The **Try Encodings** provide a means for you to experiment with various texture
 | --- | --- |
 | **Enabled** | If checked, allows you to experiment with Oodle Rate Distortion Optimization (RDO) compression settings to visualize results. |
 | **RDO Lambda** | The Rate Distortion Optimization (RDO) lambda to encode for experimentation. 0 disables RDO entirely. 1 is the largest file size, and 100 is the smallest. |
-| **Effort** | The encoding effort to try. Effort controls how much CPU time is spent on finding better results. See the [Oodle Texture documentation](https://dev.epicgames.com/documentation/unreal-engine/using-oodle-in-unreal-engine?application_version=5.8) for more information. |
-| **Universal Tiling** | The universal tiling to try. See the [Oodle texture documentation](https://dev.epicgames.com/documentation/unreal-engine/using-oodle-in-unreal-engine?application_version=5.8) for more information. |
+| **Effort** | The encoding effort to try. Effort controls how much CPU time is spent on finding better results. See the [Oodle Texture documentation](using-oodle-in-unreal-engine.md) for more information. |
+| **Universal Tiling** | The universal tiling to try. See the [Oodle texture documentation](using-oodle-in-unreal-engine.md) for more information. |
 
 #### On-disk Sizes
 
 The **On-disk Sizes** shows the benefits of RDO encoding for your texture by pulling the compression settings for your project and using those to compress the texture bits in a manner **similar to** how it happens during actual packaging of your project.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This is not exact! However, when combined with the <strong>Try Encodings</strong> section settings, it gives you an idea of the scale of benefits you can expect for different RDO lambda values.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This is not exact! However, when combined with the **Try Encodings** section settings, it gives you an idea of the scale of benefits you can expect for different RDO lambda values.
 
 ![Texture Asset Editor Oodle On-disk Sizes settings.](https://dev.epicgames.com/community/api/documentation/image/ca3e6e7d-b601-48e6-ba2f-b7bef3654db8)
 
@@ -364,24 +318,8 @@ Texture Format is the underlying texture encoder used and the requested pixel f
 
 _For this platform, the top mip will be dropped (X), the next 5 will be streamed (S), and the remainder will be inline (I). Optional mips would be indicated with an "O"._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Due to platform alignment requirements and / or block sizes of the underlying pixel formats, the sizes might not be what you expect. This is especially noticeable for inline mips and packed mip tails, as the entire mip tail must be inline.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Due to platform alignment requirements and / or block sizes of the underlying pixel formats, the sizes might not be what you expect. This is especially noticeable for inline mips and packed mip tails, as the entire mip tail must be inline.
 
 ## Additional Notes
 
@@ -394,7 +332,7 @@ Consider the following when using BC6 and BC7 compression for your textures:
 - We recommend using HDR Compressed (BC6) and BC7 since they have good best-fit mappings for mobile targets that don't support them natively. For example, BC6 will map to RGBA16F and BC7 will map to ASTC 4x4 which is not natively supported.
 - HDR Compressed/BC6H is high quality and should be used instead of uncompressed HDR (RGBA16F) except where quality dictates. HDR compressed is 8x smaller in GPU memory than HDR (RGBA16F).
 - BC7 is higher quality than BC1 (AutoDXT) and takes 2x as many bytes for RGB (non-alpha) images. BC7 is a good choice for images that do not encode well in BC1, such as when there are unrelated mask images packed into different color channels.
-- BC7 with alpha (RGBA) takes the same number of bytes as BC3 (AutoDXT with alpha, also called DXT5). It can be higher quality at the same size in GPU memory.
+- BC7 with alpha (RGBA) takes the same number of bytes as BC3 (AutoDXT with alpha, also called DXT5). It can be higher quality at the same size in GPU memory. > [!NOTE] > We do not recommend changing existing BC3 usage habits to BC7 at this time, but it is an option for specific textures that could benefit from doing so.
 
 #### Non-Power of 2 Mip Maps
 
@@ -410,7 +348,7 @@ Consider the following Import and Export options for textures:
 
 - Importing and exporting supports a variety of pixel formats and usually stores the imported pixels losslessly in the UASSET (without conversion). Import HDR either imports the image as a 2D texture or a LatLong Cubemap. Export gives you output formats that can store the texture data without any conversion. If you're not sure, use the DDS export output format since it stores all the Unreal Engine UASSET formats natively.
 - You can import a JPEG, store it as a JPEG in the TextureSource, and export the original JPEG back out losslessly. It will be lossless in the sense that you get the same JPEG back out, but no additional loss is created as a result. You retain the original lossiness of the JPEG format before import.
-- You can import textures up to 32768 x 32768 (without UDIM) as [Virtual Textures](https://dev.epicgames.com/documentation/unreal-engine/virtual-texturing-in-unreal-engine?application_version=5.8).
+- You can import textures up to 32768 x 32768 (without UDIM) as [Virtual Textures](virtual-texturing-in-unreal-engine.md).
 
 #### Texture Arrays
 
@@ -418,24 +356,8 @@ You can make Texture Arrays from source images of varied formats and sizes (they
 
 #### Fast and Final Encode
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This mainly impacts the Oodle Texture RDO, which makes textures more compressible in packages.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This mainly impacts the Oodle Texture RDO, which makes textures more compressible in packages.
 
 The Oodle Texture encoding includes two sets of options and speed levels with **Fast** and **Final**. For many projects, the Final level encode is set to RDO encode, which is used for cooking. The Fast encode is non-RDO. In the editor, Final RDO textures are loaded if they are available, such as from a shared DDC or a cook, but newly imported textures are encoded with the Fast non-RDO option for speed. If you work with an existing texture which was Final encoded and you modify it, it changes to Fast encoded. This may cause it to visually change as you are no longer seeing the RDO encoding.
 

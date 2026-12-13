@@ -1,178 +1,201 @@
-# LLM Integration Guide — UE5 Docs
+# LLM & Agent Integration Guide — UE5 Docs
 
-This guide explains how to use the versioned Unreal Engine documentation corpus (`docs/<version>/`, ~3,600 pages per version) with LLMs, AI code assistants, and RAG pipelines.
+This guide covers configuring the `ue5-docs` MCP server, agent skills, and repository instructions across every major AI coding agent, plus dual-MCP setups with Unreal Engine 5.8+ and standalone RAG pipelines.
 
----
-
-## Option 1 — MCP Server (Best Option)
-
-The bundled MCP server gives your assistant hybrid keyword + semantic search over every local UE version, without flooding the context window.
-
-### Setup
-
-```bash
-git clone https://github.com/CharlieCardenasToledo/ue5-docs-mcp.git
-cd ue5-docs-mcp
-uv sync
-uv run ue5-docs index --version 5.8          # build the local hybrid RAG index
-claude mcp add --scope user ue5-docs -- uv run --directory "$PWD" ue5-docs serve
-```
-
-For Antigravity, Cursor, or other clients, see the config table in the [README](README.md#register-the-mcp-server).
-
-### What Claude can do after setup
-
-```
-# Claude will automatically call search_docs and get_doc as needed:
-"How does the Gameplay Ability System handle attribute changes?"
-"Show me the C++ API for UCharacterMovementComponent"
-"What are the replication modes for Actor Network Dormancy?"
-```
-
-Claude searches the index, finds the relevant pages, reads them, and answers — without you manually copying documentation.
+> Replace `/path/to/ue5-docs-mcp` (e.g. `C:/repos/ue5-docs-mcp` on Windows) with the path to your local clone. Make sure you have run `uv sync && uv run ue5-docs index --version 5.8` first.
 
 ---
 
-## Option 2 — Unreal MCP + Docs MCP (Dual Server Setup)
+## 1. Agent & Editor MCP Configurations
 
-> **Available from Unreal Engine 5.8**
+Because `uv run --directory /path/to/ue5-docs-mcp ue5-docs serve` runs inside this repo's virtual environment and automatically locates `docs/<version>/`, you can use `ue5-docs` from **any** Unreal Engine project or workspace on your machine.
 
-Epic Games added a built-in MCP server to the Unreal Editor (plugin: **Unreal MCP**). When combined with this project's documentation server, Claude can:
+To pin a specific UE release for a project, append `"--default-version", "5.8"` (or `"5.7"`, `"5.9"`) to `args`.
 
-1. **Look up documentation** (our server) — *"What parameters does SpawnActor take?"*
-2. **Execute actions in the editor** (Unreal's server) — *"Spawn a PointLight at position (100, 200, 0)"*
+### Antigravity
 
-### Setup
+- **Option A — Global MCP config** (`~/.gemini/config/mcp_config.json`, `%USERPROFILE%\.gemini\config\mcp_config.json` on Windows):
+  ```json
+  {
+    "mcpServers": {
+      "ue5-docs": {
+        "command": "uv",
+        "args": ["run", "--directory", "/path/to/ue5-docs-mcp", "ue5-docs", "serve"]
+      }
+    }
+  }
+  ```
+- **Option B — Plugin bundle** (bundles MCP + the `ue5-docs` skill as one toggleable unit):
+  Copy [`plugins/ue5-docs/`](plugins/ue5-docs/) to `~/.gemini/config/plugins/ue5-docs/`, update the `--directory` path in `mcp_config.json`, and inspect under **Additional Options (...) > MCP Servers** / Customizations.
+- **Standalone skill:** Copy [`.agents/skills/ue5-docs/`](.agents/skills/ue5-docs/) into `~/.gemini/config/skills/ue5-docs/` (or your Unreal project's `.agents/skills/ue5-docs/`).
 
-**Step 1 — Enable the Unreal MCP plugin in your project**
+### Gemini CLI
 
-In the Unreal Editor: *Edit → Plugins → search "MCP" → Enable "Unreal MCP" → Restart*
-
-**Step 2 — Generate the client config**
-
-In the Output Log or console:
-```
-ModelContextProtocol.GenerateClientConfig ClaudeCode
-```
-
-This creates an `.mcp.json` in your project root.
-
-**Step 3 — Add our docs server to `.mcp.json`**
+Add to `~/.gemini/settings.json` (global) or `.gemini/settings.json` (project-local):
 
 ```json
 {
   "mcpServers": {
-    "unreal-editor": {
-      "url": "http://127.0.0.1:8000/mcp"
-    },
     "ue5-docs": {
-      "type": "stdio",
       "command": "uv",
-      "args": ["run", "--directory", "/path/to/ue5-docs-mcp", "ue5-docs", "serve", "--default-version", "5.8"]
+      "args": ["run", "--directory", "/path/to/ue5-docs-mcp", "ue5-docs", "serve"]
     }
   }
 }
 ```
 
-**Step 4 — Open Claude Code in your Unreal project directory**
+Gemini CLI automatically reads [`GEMINI.md`](GEMINI.md) and discovers skills in `.agents/skills/`.
 
-Claude now has both:
-- Documentation lookup (our server, every local UE version)
-- Editor control (Unreal's server — spawn actors, set materials, run tests, etc.)
+### Claude Code
 
-### Example dual-server workflow
+- **CLI one-liner (global across all projects):**
+  ```bash
+  claude mcp add --scope user ue5-docs -- uv run --directory /path/to/ue5-docs-mcp ue5-docs serve
+  ```
+- **Per-repo `.mcp.json`** (see [`.mcp.json.template`](.mcp.json.template)):
+  ```json
+  {
+    "mcpServers": {
+      "ue5-docs": {
+        "type": "stdio",
+        "command": "uv",
+        "args": ["run", "--directory", "/path/to/ue5-docs-mcp", "ue5-docs", "serve"]
+      }
+    }
+  }
+  ```
+- **Skills & instructions:** Claude Code reads [`CLAUDE.md`](CLAUDE.md) (and [`AGENTS.md`](AGENTS.md) if referenced). To install the skill globally for Claude Code, copy [`.agents/skills/ue5-docs/`](.agents/skills/ue5-docs/) to `~/.claude/skills/ue5-docs/`.
 
-```
-You: "Add a Niagara particle system to the scene with fire-like settings"
+### GitHub Copilot (VS Code)
 
-Claude:
-  1. Calls search_docs("Niagara particle system setup") → finds the relevant docs
-  2. Reads get_doc("niagara-overview") → understands the API
-  3. Calls Unreal editor MCP → spawns and configures the Niagara component
-```
+VS Code's MCP configuration uses `.vscode/mcp.json` (or User Settings `mcp.json`) with the **`"servers"`** key (note the schema difference from `"mcpServers"`):
 
-### Unreal MCP server tools (built-in UE5.8+)
-
-| Tool | Description |
-|------|-------------|
-| `list_toolsets` | List available tool categories |
-| `describe_toolset` | Get parameter schemas for a toolset |
-| `call_tool` | Execute any editor tool |
-| Custom via Python | `@toolset_registry.tool_call` decorator |
-| Custom via C++ | `meta = (AICallable)` UFUNCTION metadata |
-
-**Connection:** `http://127.0.0.1:8000/mcp` (loopback only, no auth)
-
----
-
-## Option 3 — AI Code Assistants (Cursor, GitHub Copilot, Cline)
-
-Index a version folder (e.g. `docs/5.8`) as a workspace source:
-
-1. Open your Unreal project in **Cursor**
-2. Add `ue5-docs-mcp/docs/5.8` as a secondary workspace folder
-3. Use `@Codebase` or `@Folders` when asking questions
-4. The AI indexes all `.md` files and uses them as precise context
-
-Works with any editor that supports workspace-level AI indexing.
-
----
-
-## Option 4 — Custom GPTs / Claude Projects / NotebookLM
-
-For a no-code "Unreal Engine Expert":
-
-1. Zip a version folder: `zip -r ue5-docs-5.8.zip docs/5.8/en-us/`
-2. Upload to your platform:
-   - **Claude Projects** — upload the ZIP, create a project
-   - **Custom GPTs (OpenAI)** — upload under Knowledge
-   - **Google NotebookLM** — upload as a source
-3. The platform extracts Markdown files and builds an automatic RAG index
-
-**Token budget note:**
-- `GUIDE_BOOK.md` ≈ 7–8 million tokens (too large for most models directly; generate with `uv run ue5-docs guide --mode book --version 5.8`)
-- Individual files average ~2,000 tokens (perfect for chunking)
-- `GUIDE_INDEX.md` is lightweight — feed it first, then request specific pages
-
----
-
-## Option 5 — Custom RAG Pipeline (LangChain / LlamaIndex)
-
-> [!TIP]
-> The bundled `ue5-docs index` already builds a local hybrid index (SQLite FTS5 + `sqlite-vec`, `BAAI/bge-small-en-v1.5` via fastembed) with no API keys required. The example below is only for bringing the corpus into your own stack.
-
-```python
-from langchain_community.document_loaders import DirectoryLoader
-from langchain_text_splitters import MarkdownHeaderTextSplitter
-from langchain_community.vectorstores import Chroma
-from langchain_openai import OpenAIEmbeddings
-
-# Load all Markdown files for one UE version
-loader = DirectoryLoader("./docs/5.8", glob="**/*.md", show_progress=True)
-docs = loader.load()
-
-# Split by Markdown headers (preserves semantic boundaries)
-splitter = MarkdownHeaderTextSplitter(
-    headers_to_split_on=[("#", "H1"), ("##", "H2"), ("###", "H3")]
-)
-chunks = [chunk for doc in docs for chunk in splitter.split_text(doc.page_content)]
-
-# Embed and store
-vectorstore = Chroma.from_documents(
-    documents=chunks,
-    embedding=OpenAIEmbeddings(model="text-embedding-3-small"),
-    persist_directory="./ue5-vectordb",
-)
-
-# Query
-results = vectorstore.similarity_search("How does UGameplayAbility handle cooldowns?", k=5)
+```json
+{
+  "servers": {
+    "ue5-docs": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--directory", "/path/to/ue5-docs-mcp", "ue5-docs", "serve"]
+    }
+  }
+}
 ```
 
+Copilot automatically picks up [`.github/copilot-instructions.md`](.github/copilot-instructions.md) and [`AGENTS.md`](AGENTS.md).
+
+### Cursor
+
+Add to `~/.cursor/mcp.json` (global) or `<project>/.cursor/mcp.json` (per-repo):
+
+```json
+{
+  "mcpServers": {
+    "ue5-docs": {
+      "command": "uv",
+      "args": ["run", "--directory", "/path/to/ue5-docs-mcp", "ue5-docs", "serve"]
+    }
+  }
+}
+```
+
+Cursor automatically reads [`AGENTS.md`](AGENTS.md) and discovers skills in `.agents/skills/`.
+
+### Windsurf
+
+Add to `~/.codeium/windsurf/mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "ue5-docs": {
+      "command": "uv",
+      "args": ["run", "--directory", "/path/to/ue5-docs-mcp", "ue5-docs", "serve"]
+    }
+  }
+}
+```
+
+### OpenAI Codex CLI
+
+Add to `~/.codex/config.toml` (or `<project>/.codex/config.toml`):
+
+```toml
+[mcp_servers.ue5-docs]
+command = "uv"
+args = ["run", "--directory", "/path/to/ue5-docs-mcp", "ue5-docs", "serve"]
+```
+
+Codex CLI reads [`AGENTS.md`](AGENTS.md) and discovers skills in `.agents/skills/`.
+
 ---
 
-## Tips for Prompting
+## 2. Shared Streamable HTTP Mode (Optional)
 
-- **Use the index first**: Feed `GUIDE_INDEX.md` to a large-context model and ask it to identify which files are relevant before you load them
-- **Cite sources**: Each file starts with `> Source: https://dev.epicgames.com/...` — ask the LLM to cite this URL in its answers
-- **Class names beat descriptions**: Search `"UAbilitySystemComponent"` rather than `"ability component class"`
-- **Version pinning**: All files include `> Application Version: 5.x`, and every MCP tool accepts `version="5.7"` / `"5.8"` to query a specific release
+If you run multiple IDEs/agents at once and want the ONNX embedding model loaded once in memory instead of per stdio process:
+
+```bash
+uv run --directory /path/to/ue5-docs-mcp ue5-docs serve --transport streamable-http --port 8080
+```
+
+Then configure your clients to connect to `http://127.0.0.1:8080/mcp`:
+
+```json
+{
+  "mcpServers": {
+    "ue5-docs": {
+      "url": "http://127.0.0.1:8080/mcp"
+    }
+  }
+}
+```
+
+*(For VS Code `.vscode/mcp.json`, place `"ue5-docs": { "type": "http", "url": "http://127.0.0.1:8080/mcp" }` under `"servers"`.)*
+
+---
+
+## 3. Using MCP Tools, Resources & Prompts
+
+| Feature | How to use it |
+| ------- | ------------- |
+| **Hybrid search** | `search_docs(query="How does Lumen handle translucency?", mode="hybrid")` |
+| **Exact C++ symbol lookup** | `search_docs(query="SpawnActorDeferred", mode="keyword")` |
+| **Section-scoped search** | `search_docs(query="dormancy states", section="Networking")` |
+| **Heading jump** | `get_doc(slug="unreal-engine-actor-lifecycle", section="Deferred Spawn")` |
+| **Cross-version diff** | `compare_doc_versions(slug="lumen-global-illumination-and-reflections-in-unreal-engine", version_a="5.7", version_b="5.8")` |
+| **Browse ToC** | `list_sections(parent="Rendering", depth=2)` |
+| **Check installed versions** | `list_versions()` |
+| **MCP Resources** | `ue5://versions`, `ue5://toc/{version}`, `ue5://docs/{version}/{slug}` |
+| **MCP Prompts** | `explain_ue_topic`, `compare_ue_versions`, `ue_cpp_api_lookup` |
+
+---
+
+## 4. Dual Server Setup: Docs + Unreal Editor (UE 5.8+)
+
+Epic Games added a built-in MCP server to the Unreal Editor (plugin: **Unreal MCP**). Combining it with `ue5-docs` lets an agent look up exact UE 5.8 APIs and then act in the live editor:
+
+1. In Unreal Editor: *Edit → Plugins → search "MCP" → Enable "Unreal MCP" → Restart*.
+2. In the Output Log: `ModelContextProtocol.GenerateClientConfig ClaudeCode` (creates `.mcp.json` in your UE project).
+3. Add `ue5-docs` alongside `unreal-editor` (see [`.mcp.json.template`](.mcp.json.template)):
+   ```json
+   {
+     "mcpServers": {
+       "unreal-editor": {
+         "url": "http://127.0.0.1:8000/mcp"
+       },
+       "ue5-docs": {
+         "type": "stdio",
+         "command": "uv",
+         "args": ["run", "--directory", "/path/to/ue5-docs-mcp", "ue5-docs", "serve", "--default-version", "5.8"]
+       }
+     }
+   }
+   ```
+
+---
+
+## 5. Other Offline Workflows (No MCP Required)
+
+- **Workspace Folder Indexing (Cursor / Copilot / Cline):** Add `ue5-docs-mcp/docs/5.8` as a secondary workspace folder and reference it with `@Folders`.
+- **NotebookLM / Claude Projects / Custom GPTs:** Zip `docs/5.8/en-us/` (`zip -r ue5-docs-5.8.zip docs/5.8/en-us/`) and upload as knowledge, or generate a hierarchical overview with `uv run ue5-docs guide --mode index --version 5.8`.
+- **Custom RAG Pipeline:** The built-in `ue5-docs index` already handles header-aware chunking (`rag/chunker.py`), `BAAI/bge-small-en-v1.5` ONNX embeddings, and SQLite FTS5 + `sqlite-vec` with zero API keys. If you prefer LangChain/LlamaIndex, load `./docs/5.8/en-us/unreal-engine/*.md` directly—every file includes `# Title`, `> Source: ...`, and `> Application Version: ...`.

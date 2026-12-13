@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Shows how you can copy the pose from one Skeletal Mesh to another Skeletal Mesh using the Copy Pose From Mesh Animation Blueprint node.
+
 When working with animated characters, there may be times when you want to apply the same animation data to an entirely different character. Using the **Copy Pose From Mesh** Animation Blueprint node and a little bit of Blueprint Visual Scripting, you can reference a Skeletal Mesh Component and copy whatever pose is being used to another Animation Blueprint for a different Skeletal Mesh.
 
 In this how-to, we use the Copy Pose From Mesh node to copy the player's animations onto another Skeletal Mesh.
@@ -48,6 +50,8 @@ In this how-to, we use the Copy Pose From Mesh node to copy the player's animati
 ## End Result
 
 When you play in the Editor, the non-playable character will play the same animations as your player character.
+
+[Video: 0\_jbz3mb7q](https://dev.epicgames.com/community/api/cms/videos/0_jbz3mb7q/embed.html)
 
 As you move around, the other character in the level will copy your animation pose even though that character has no logic or State Machine driving the different poses. While this example copies the player, it is possible to set up a non-playable character (NPC) with AI and a State Machine driving animations, then have another NPC that has no logic copy the pose through the Copy Pose From Mesh node to mimic the same behavior and logic.
 

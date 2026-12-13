@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Explanation of what Physics Sub-Stepping is and when to use it.
+
 By using physics **Sub-stepping** you can get physics simulations that are more accurate and stable, however, this comes at the expense of performance. The most noticeable improvement will be with the ragdoll jitter and other complex physical assets.
 
 ## Enabling Sub-Stepping
@@ -11,9 +13,9 @@ By using physics **Sub-stepping** you can get physics simulations that are more 
 Sub-stepping can be turned on in the **Edit** > **Project Setting** > **Physics** tab:
 
 ![Sub-stepping Enabled](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/785902db-d863-462d-8f31-fe63c72e344d/sub-stepping-enabled.png)
-
-
-This feature is still a work in progress and is not fully supported by APEX Destruction. It is also currently not supported on mobile devices. However, we are working towards this as it can greatly improve the look and feel.
+> [!NOTE]
+>
+> This feature is still a work in progress and is not fully supported by APEX Destruction. It is also currently not supported on mobile devices. However, we are working towards this as it can greatly improve the look and feel.
 
 | Property | Description |
 | --- | --- |

@@ -1,6 +1,6 @@
 # RecomputeNormalsInGeometryCollection
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/RecomputeNormalsInGeometryCollection
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/recomputenormalsingeometrycollection
 
 > Application Version: 5.8
 

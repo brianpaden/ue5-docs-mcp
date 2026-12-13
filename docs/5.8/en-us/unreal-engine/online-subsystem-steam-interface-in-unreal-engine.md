@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of Online Subsystem Steam, including how to set up your project for distribution on Valve's Steam platform.
+
 Windows
 macOS
 Linux
@@ -12,7 +14,7 @@ Contributors: Valve
 
 The **Online Subsystem Steam API** enables you to ship Unreal Engine (UE) applications to [Valve's Steam platform](https://partner.steamgames.com/).
 The main purpose of the **Steam** module is to help you distribute your application with a set of features (such as matchmaking and leaderboards) to Steam users.
-Additionally, the Steam module implements several of the interfaces being exposed by the [Online Subsystem](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-in-unreal-engine?application_version=5.8), supporting most of what is offered by the Steamworks Software Development Kit (SDK).
+Additionally, the Steam module implements several of the interfaces being exposed by the [Online Subsystem](online-subsystem-in-unreal-engine.md), supporting most of what is offered by the Steamworks Software Development Kit (SDK).
 
 Some of the available Steam Interfaces include:
 
@@ -24,7 +26,9 @@ Some of the available Steam Interfaces include:
 * SharedCloud
 * External UI
 
-Reference our [Online Subsystem Steam API Reference](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/OnlineSubsystemSteam/FOnlineSubsystemSteam?application_version=5.8) for a more complete listing of currently available Steam Interfaces.
+> [!NOTE]
+>
+> Reference our [Online Subsystem Steam API Reference](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/OnlineSubsystemSteam/FOnlineSubsystemSteam?application_version=5.8) for a more complete listing of currently available Steam Interfaces.
 
 ## Meeting Valve's Requirements
 
@@ -36,15 +40,21 @@ Please contact [Valve](http://www.valvesoftware.com/contact/) and reference thei
 If your application meets Valve's requirements, go ahead and download the latest version of the [Steamworks SDK](https://partner.steamgames.com/).
 Once you have downloaded your desired SDK version, unzip and copy the SDK to `../Engine/Source/ThirdParty/Steamworks/Steam<VERSION>/sdk` where `<VERSION>` is the SDK version number. For example, if you are using Steamworks Version 1.53, the `<VERSION>` is `v153`.
 
-If you're updating your project's Steamworks SDK, make sure to update the `SteamVersionNumber` in your `Steamworks.build.cs` file, which is located in the project directory. Updating this value also updates the path for your Steamworks SDK so Unreal Engine uses the correct SDK version.
-
-Click image to expand.
+> [!NOTE]
+>
+> If you're updating your project's Steamworks SDK, make sure to update the `SteamVersionNumber` in your `Steamworks.build.cs` file, which is located in the project directory. Updating this value also updates the path for your Steamworks SDK so Unreal Engine uses the correct SDK version.
+>
+> ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8949615a-b724-42bd-b786-11452eea52aa/steamworks-build.png)
+>
+> Click image to expand.
 
 ## Setting up the Steamworks SDK
 
 Using Steam against the precompiled version of the engine should only require copying some of the dynamically linked libraries from Valve's SDK into the appropriate folders. If you intend to recompile the engine against the source, putting the SDK in the right place is required as well. Now, copy the relevant redistributable files from the `/redistributable_bin/` directory of the SDK to the following locations:
 
-Some of the 64 bit libraries can be found in your Steam client directory (at the time of this writing, Valve didn't include all of the libraries in the SDK).
+> [!NOTE]
+>
+> Some of the 64 bit libraries can be found in your Steam client directory (at the time of this writing, Valve didn't include all of the libraries in the SDK).
 
 `/YourUnrealEnginePath/Engine/Binaries/ThirdParty/Steamworks/Steam[Current Version]/Win64`
  *`steam_api64.dll`* `steamclient64.dll`
@@ -54,9 +64,9 @@ Some of the 64 bit libraries can be found in your Steam client directory (at the
  *`steam_api.dll`* `steamclient.dll`
  *`tier0_s.dll`* `vstdlib_s.dll`
 
-Both `tier0_s.dll` and `vstdlib_s.dll` files are only required when explicitly linking against them using the "-force\_steamclient\_link" flag for dedicated server builds. Client builds never need these files.
-
-
+> [!NOTE]
+>
+> Both `tier0_s.dll` and `vstdlib_s.dll` files are only required when explicitly linking against them using the "-force\_steamclient\_link" flag for dedicated server builds. Client builds never need these files.
 
 In UE version 4.22 and earlier:
 `/YourUnrealEnginePath/EngineOrGameFolder/Binaries/Mac/YourGame.app/Contents/MacOS`
@@ -68,9 +78,9 @@ Starting in UE version 4.23, Mac users must also run the following command:
 
 install\_name\_tool -id @rpath/libsteam\_api.dylib /redistributable\_bin/osx32/libsteam\_api.dylib
 
-
-
-Linux users must link and ship the following files alongside the executable.
+> [!NOTE]
+>
+> Linux users must link and ship the following files alongside the executable.
 
 `/YourUnrealEnginePath/Engine/Binaries/ThirdParty/Steamworks/Steam[Current Version]/i686-unknown-linux-gnu/libsteam_api.so`
 \* redistibutable\_bin/linux32/libsteam\_api.so
@@ -88,8 +98,10 @@ Additionally, the file should not be included in any Steam images.
 If you open `steam_appid.txt`, you'll see a **SteamDevAppId** entry, which is a field that hints your application's ID to Steam.
 This makes it unnecessary to launch the game using the Steam client (although it must be running).
 
-If you want to test your application, you can use a **SteamDevAppId** of `480`, which is a test App ID that is shared by all developers.
-Although you can test most Steam Interfaces with the aforementioned test App ID, your application will need a Steam App ID before being shipped.
+> [!TIP]
+>
+> If you want to test your application, you can use a **SteamDevAppId** of `480`, which is a test App ID that is shared by all developers.
+> Although you can test most Steam Interfaces with the aforementioned test App ID, your application will need a Steam App ID before being shipped.
 
 ### Shipping Builds
 
@@ -98,7 +110,9 @@ Additionally, using Steam DRM (see the Steamworks SDK) should further protect th
 
 ## Configuring your Application's Settings
 
-If you're creating a new project using the **Unreal Project Browser**, **Online Subsystem** settings shouldn't exist in `DefaultEngine.ini`; however, if you're modifying one of our Sample Projects, the **Online Subsystem** settings might already exist.
+> [!NOTE]
+>
+> If you're creating a new project using the **Unreal Project Browser**, **Online Subsystem** settings shouldn't exist in `DefaultEngine.ini`; however, if you're modifying one of our Sample Projects, the **Online Subsystem** settings might already exist.
 
 Now that you've set up the Steamworks SDK for your application (along with setting up the Steam App ID), you're ready to configure your application's settings to use Online Subsystem Steam.
 
@@ -148,7 +162,9 @@ If you are using Sessions in your game, add the following under `OnlineSubsystem
 
 If you are using Lobbies, you do not need to set this value.
 
-You need to enable the `bInitServerOnClient` setting for users to be able to create and join sessions. If you do not enable this setting, the Steam online subsystem will not initialize correctly. The Create Session Blueprint node and equivalent C++ functions will not work, and you will not be able to join sessions.
+> [!NOTE]
+>
+> You need to enable the `bInitServerOnClient` setting for users to be able to create and join sessions. If you do not enable this setting, the Steam online subsystem will not initialize correctly. The Create Session Blueprint node and equivalent C++ functions will not work, and you will not be able to join sessions.
 
 ### End Result
 
@@ -190,14 +206,16 @@ To set up a server instance, make sure the `bUsesPresence` flag is `false`. Dedi
 
 | UE Macro | Steam Name | Description |
 | --- | --- | --- |
-| `UE_PROJECT_STEAMPRODUCTNAME` | `STEAMPRODUCTNAME` | Valve recommends that this be a build ID, although it is typical to use your AppID (as a string), or a light product name without any extra symbols.  Changing this field, such as when updating your build ID, will cause Steam to ignore all active servers with the old name for matchmaking purposes, and will require you to modify your tool information in the partner backend. |
+| `UE_PROJECT_STEAMPRODUCTNAME` | `STEAMPRODUCTNAME` | Valve recommends that this be a build ID, although it is typical to use your AppID (as a string), or a light product name without any extra symbols.  [!NOTE]  Changing this field, such as when updating your build ID, will cause Steam to ignore all active servers with the old name for matchmaking purposes, and will require you to modify your tool information in the partner backend. |
 | `UE_PROJECT_STEAMGAMEDIR` | `STEAMGAMEDIR` | This is usually the folder name of your game, and cannot contain spaces or symbols. It is not required for this to be a folder name at all, as long as it is a name without spaces or symbols. |
 | `UE_PROJECT_STEAMGAMEDESC` | `STEAMGAMEDESC` | Valve recommends that you set this as the full name of your product. |
 | `UE_PROJECT_STEAMSHIPPINGID` | N/A | To launch outside of Steam in UE version 4.22 and higher, this macro must contain the product's Steam ID. |
 
-In UE version 4.22, you can specify these values in your game's `Target.cs` file. You can also write the Steam ID into a build by defining `UE_PROJECT_STEAMSHIPPINGID`. All build configurations require this, and you cannot launch outside of Steam without it.
-
-For versions before 4.22, edit `OnlineSessionAsyncServerSteam.cpp` so that it contains your game's values.
+> [!NOTE]
+>
+> In UE version 4.22, you can specify these values in your game's `Target.cs` file. You can also write the Steam ID into a build by defining `UE_PROJECT_STEAMSHIPPINGID`. All build configurations require this, and you cannot launch outside of Steam without it.
+>
+> For versions before 4.22, edit `OnlineSessionAsyncServerSteam.cpp` so that it contains your game's values.
 
 For information about distributing a dedicated server build, please refer to [Steam's partner documentation](https://partner.steamgames.com/doc/sdk/uploading/distributing_gs).
 
@@ -218,7 +236,9 @@ To enable SteamAuth, add the following to "DefaultEngine.ini", or to the platfor
 
 Once enabled, the Steam Online Subsystem interface (SteamOSS) function, `GetAuthInterface`, can be used to access SteamAuth functionality.
 
-Enabling SteamAuth will cause the application to run authentication procedures (against the Steam service) for all joining players. By default, SteamAuth will kick players who fail this check, but this behavior can be overridden.
+> [!NOTE]
+>
+> Enabling SteamAuth will cause the application to run authentication procedures (against the Steam service) for all joining players. By default, SteamAuth will kick players who fail this check, but this behavior can be overridden.
 
 ### SteamAuth Delegates
 
@@ -245,7 +265,7 @@ In versions prior to 4.22, modify `SocketSubsystemSteam.cpp` where the `Register
 
 ### Module Setup
 
-Make sure to include the Unreal Engine Steam module as part of your project (see [Unreal Build Tool Target Files](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-build-tool-target-reference?application_version=5.8) for additional help).
+Make sure to include the Unreal Engine Steam module as part of your project (see [Unreal Build Tool Target Files](unreal-engine-build-tool-target-reference.md) for additional help).
 Specifically, adding the following line in the constructor for `mygame.build.cs` should be enough to make sure that the Steam module is built along with your game.
 
 ```

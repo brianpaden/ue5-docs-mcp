@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of the Enhanced Input Plugin.
+
 For **Unreal Engine 5** (UE5) projects that require more advanced input features, like complex input handling or runtime control remapping, **Enhanced Input** provides developers with an upgrade path and backward compatibility from the default input system from **Unreal Engine 4** (UE4).
 
 This implements features like radial dead zones, chorded actions, contextual input, and prioritization, as well as the ability to extend your own filtering and processing of raw input data in an **Asset**-based environment.
@@ -36,7 +38,9 @@ Input Actions can be different value types that will determine their behavior.
 
 You should use bool actions for inputs that have an on or off state. This is the equivalent of the older Action mappings in the legacy input system. For controls like gamepad thumbstick values, you can use 2D axis actions to hold the X and Y value of the thumbstick position. You can use the 3D axis to hold more complex data, such as motion controller information.
 
-As an example, a "pick up item" Action might only need an on / off state, indicating whether or not the user wants the character to pick something up, while a "walk" Action might require a 2D axis to describe the direction and speed at which the user wants the character to walk.
+> [!NOTE]
+>
+> As an example, a "pick up item" Action might only need an on / off state, indicating whether or not the user wants the character to pick something up, while a "walk" Action might require a 2D axis to describe the direction and speed at which the user wants the character to walk.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cbfec54a-8c36-44f8-ac0d-c232d7612436/image_2.png)
 

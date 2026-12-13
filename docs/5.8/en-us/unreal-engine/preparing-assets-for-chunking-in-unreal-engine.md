@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to divide assets into chunks and cook them into packaging files
+
 **Unreal Engine (UE)** can deliver assets outside of the main executable of your applications in the form of packaging files. To do this, you need to organize your assets into chunks, groups of asset files that are recognized by the cooking process. This tutorial shows you how to organize assets into chunks in the **Unreal Editor**. When you have finished, you will have a sample project that will produce packaging files you can deliver with a patching system.
 
 ## Recommended Assets
@@ -14,7 +16,7 @@ For this guide, the following assets are used: **Crunch**, **Boris**, and **Khai
 
 ## Required Setup
 
-Before proceeding any further, you should review the [Setting Up the ChunkDownloader Plugin](https://dev.epicgames.com/documentation/unreal-engine/setting-up-the-chunkdownloader-plugin-in-unreal-engine?application_version=5.8).
+Before proceeding any further, you should review the [Setting Up the ChunkDownloader Plugin](setting-up-the-chunkdownloader-plugin-in-unreal-engine.md).
 
 As described in reference quide, you need:
 
@@ -29,7 +31,9 @@ As described in reference quide, you need:
 
 Now that you have enabled chunking and set up your plugins, you need to organize your assets and package them into chunks.
 
-For more information about the chunking process, refer to [Cooking and Chunking](https://dev.epicgames.com/documentation/404).
+> [!NOTE]
+>
+> For more information about the chunking process, refer to [Cooking and Chunking](https://dev.epicgames.com/documentation/404).
 
 1. Right-click inside the **ParagonBoris** folder, navigate to **Create Advanced Asset > Miscellaneous**, then create a new **Data Asset**.
 
@@ -37,9 +41,9 @@ For more information about the chunking process, refer to [Cooking and Chunking]
 2. Choose **PrimaryAssetLabel** as the base class for the new Data Asset.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a5455d3a-8246-41d9-9851-dfe2ea115f02/03_primaryassetlabel.png)
-
-
-   You can create subclasses of PrimaryAssetLabel in C++ to add extra metadata. If you create subclasses for PrimaryAssetLabel in Blueprint, they will not work for chunking purposes.
+   > [!TIP]
+   >
+   > You can create subclasses of PrimaryAssetLabel in C++ to add extra metadata. If you create subclasses for PrimaryAssetLabel in Blueprint, they will not work for chunking purposes.
 3. Name the new Primary Asset Label **Label\_Boris**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9fa496e6-e409-4425-8d78-58d8fc25f980/04_labelborisasset.png)

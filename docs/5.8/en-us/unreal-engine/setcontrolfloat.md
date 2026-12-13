@@ -1,6 +1,6 @@
 # Set Control Float
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetControlFloat
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setcontrolfloat
 
 > Application Version: 5.8
 

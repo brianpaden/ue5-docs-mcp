@@ -4,109 +4,25 @@
 
 > Application Version: 5.8
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 181,
-  "excerpt_assignment_id": 4405,
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "A <strong>Spot Light</strong> emits light from a single point in a cone shape. Users are given two cones to shape the light - the <strong>Inner Cone Angle</strong> and <strong>Outer Cone Angle</strong>. Within the Inner Cone Angle, the light achieves full brightness. As you go from the extent of the inner radius to the extents of the Outer Cone Angle, a falloff takes place, creating a penumbra, or softening around the Spot Light's disc of illumination. The Radius of the light defines the length of the cones. More simply, this will work like a flash light or stage can light.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Like other lights, a Spot Light can be set to one of three Mobility settings:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "<strong>Static</strong> - (pictured left) which means that the light cannot be changed in game. This is the fastest method for rendering and allows for baked lighting.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "<strong>Stationary</strong> - (also pictured left) which means the light will only have its shadowing and bounced lighting from static geometry baked by Lightmass, all other lighting will be dynamic. This setting also allows for the light to change color and intensity in game, but, it does not move and allows partial baked lighting.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "<strong>Moveable</strong> - (pictured left) which means the light is totally dynamic and allows for dynamic shadowing. This is the slowest in terms of rendering but allows for the most flexibility during gameplay.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "JZ9",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+The basics of understanding spot lights.
+
+A **Spot Light** emits light from a single point in a cone shape. Users are given two cones to shape the light - the **Inner Cone Angle** and **Outer Cone Angle**. Within the Inner Cone Angle, the light achieves full brightness. As you go from the extent of the inner radius to the extents of the Outer Cone Angle, a falloff takes place, creating a penumbra, or softening around the Spot Light's disc of illumination. The Radius of the light defines the length of the cones. More simply, this will work like a flash light or stage can light.
+
+Like other lights, a Spot Light can be set to one of three Mobility settings:
+
+- **Static** - (pictured left) which means that the light cannot be changed in game. This is the fastest method for rendering and allows for baked lighting.
+- **Stationary** - (also pictured left) which means the light will only have its shadowing and bounced lighting from static geometry baked by Lightmass, all other lighting will be dynamic. This setting also allows for the light to change color and intensity in game, but, it does not move and allows partial baked lighting.
+- **Moveable** - (pictured left) which means the light is totally dynamic and allows for dynamic shadowing. This is the slowest in terms of rendering but allows for the most flexibility during gameplay.
 
 Two examples of a **Spot Light** placed inside a level are shown below demonstrating how to determine the light radius and cone effectors:
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27101844,
-  "caption_left": "Spot Light without its Cone showing",
-  "image_right_id": 27101846,
-  "caption_right": "Spot Light with Cone showing",
-  "image_left": {
-    "id": 27101844,
-    "file_name": "SpotLightNocone.png",
-    "file_size": 853326,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T18:04:55.898+00:00",
-    "height": 750,
-    "width": 1100,
-    "storage_key": "bd3769cf-1607-4855-b0af-ddf19bd89566",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27101846,
-    "file_name": "SpotLightCone.png",
-    "file_size": 918876,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T18:04:56.157+00:00",
-    "height": 750,
-    "width": 1100,
-    "storage_key": "008e8d0b-5f38-4fa5-a136-c1cd24babb2a",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "bd3769cf-1607-4855-b0af-ddf19bd89566",
-  "image_right_storage_key": "008e8d0b-5f38-4fa5-a136-c1cd24babb2a",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Spot Light without its Cone showing](https://dev.epicgames.com/community/api/documentation/image/c6af6b28-78cc-4a4b-b4b0-49ead4246c8a)
+
+_Spot Light without its Cone showing_
+
+![Spot Light with Cone showing](https://dev.epicgames.com/community/api/documentation/image/1d1ec593-0080-46b5-b22e-56af0d384f50)
+
+_Spot Light with Cone showing_
 
 On the left a Spot Light without its cones showing light radius, on the right the same Spot Light with its cone effectors showing.
 
@@ -170,12 +86,12 @@ The **Light** category holds the settings you'll change most: how bright the lig
 
 ### Light Profiles
 
-Light profiles use IES data, measured from real-world light fixtures, to shape how light spreads from the light. For more information, see [IES Light Profiles](https://dev.epicgames.com/documentation/unreal-engine/using-ies-light-profiles-in-unreal-engine?application_version=5.8).
+Light profiles use IES data, measured from real-world light fixtures, to shape how light spreads from the light. For more information, see [IES Light Profiles](using-ies-light-profiles-in-unreal-engine.md).
 
 | Property | Description |
 | --- | --- |
-| **IES Texture** | The IES "Texture" used for the light profile. IES files are ASCII though Unreal represents them as textures, they are not image files. |
-| **Use IES Intensity** | If *false*, it will use the Intensity of the light to determine how much light to produce. If *true*, it will use the IES files brightness in Lumens (usually much larger than default values on lights in Unreal). |
+| **IES Texture** | The IES "Texture" used for the light profile. IES files are ASCII though Unreal Engine represents them as textures, they are not image files. |
+| **Use IES Intensity** | If *false*, it will use the Intensity of the light to determine how much light to produce. If *true*, it will use the IES files brightness in Lumens (usually much larger than default values on lights in Unreal Engine). |
 | **IES Intensity Scale** | Scale for IES brightness contribution, as they can seriously blow out a scene. |
 
 ### Lightmass
@@ -190,7 +106,7 @@ These settings control how Lightmass treats this light when you build lighting. 
 
 ### Light Function
 
-A light function uses a material to filter the light's intensity, for example to make a light flicker or to project a pattern. For more information, see [Light Functions](https://dev.epicgames.com/documentation/unreal-engine/using-light-functions-in-unreal-engine?application_version=5.8).
+A light function uses a material to filter the light's intensity, for example to make a light flicker or to project a pattern. For more information, see [Light Functions](using-light-functions-in-unreal-engine.md).
 
 | Property | Description |
 | --- | --- |

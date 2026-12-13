@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Outlines different types of Rendering Components, including Particle Systems, Decals, and Billboards.
+
 ## Atmospheric Fog Component
 
 **AtmosphericFogComponents** are used to create fogging effects such as clouds or ambient fog in a level. There are several settings that can be adjusted for this Component that can affect how the effect is generated in your level when placed.
@@ -37,7 +39,7 @@ Inside the level, you can manipulate the fog sheet by selecting the **BillboardC
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d06a6694-89fa-47f3-a6e8-6411fedf3809/billboard2.png)
 
-For an example of how this Fog Sheet was created, see the [Fog Sheet and Light Beams](https://dev.epicgames.com/documentation/unreal-engine/samples-and-tutorials-for-unreal-engine?application_version=5.8) documentation.
+For an example of how this Fog Sheet was created, see the [Fog Sheet and Light Beams](samples-and-tutorials-for-unreal-engine.md) documentation.
 
 ## Material Billboard Component
 
@@ -59,9 +61,9 @@ A **DecalComponent** is a material that is rendered onto the surface of a mesh (
 
 There are several pages you can refer to for more information on working with Decals.
 
-* See [Decal Actor User Guide](https://dev.epicgames.com/documentation/unreal-engine/decal-actors-in-unreal-engine?application_version=5.8).
-* See [1.1 - Basic Decal](https://dev.epicgames.com/documentation/unreal-engine/content-examples-sample-project-for-unreal-engine?application_version=5.8).
-* See [Decals Content Examples](https://dev.epicgames.com/documentation/unreal-engine/content-examples-sample-project-for-unreal-engine?application_version=5.8#decalsmap).
+* See [Decal Actor User Guide](decal-actors-in-unreal-engine.md).
+* See [1.1 - Basic Decal](content-examples-sample-project-for-unreal-engine.md).
+* See [Decals Content Examples](content-examples-sample-project-for-unreal-engine.md#decalsmap).
 
 ## Instanced Static Mesh Component
 
@@ -82,21 +84,21 @@ Through script we could state that the spark effect is off by default, but activ
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/39987321-75a4-4faa-b6ca-871b948e9359/particle2.png)
 
-See [**Cascade Particle Systems**](https://dev.epicgames.com/documentation/unreal-engine/creating-visual-effects-in-niagara-for-unreal-engine?application_version=5.8) for more information.
+See [**Cascade Particle Systems**](creating-visual-effects-in-niagara-for-unreal-engine.md) for more information.
 
 ## Post Process Component
 
 **PostProcessComponets** enable Post Process controls for **Blueprints**. It will use a parent `UShapeComponent` to provide volume data if available. This type of Component could be used to shift the tone of your level, when Post Process Settings are applied to it. For example suppose you defined a default Post Process Setting to use for your game, when the player is damaged (or potentially killed), you could through script change the settings to a black/white tone for the **Scene Color Tint**.
 
-For more information see the [**Post Processing Content Examples**](https://dev.epicgames.com/documentation/unreal-engine/content-examples-sample-project-for-unreal-engine?application_version=5.8) or [**Post Process Effects**](https://dev.epicgames.com/documentation/unreal-engine/post-process-effects-in-unreal-engine?application_version=5.8) documentation.
+For more information see the [**Post Processing Content Examples**](content-examples-sample-project-for-unreal-engine.md) or [**Post Process Effects**](post-process-effects-in-unreal-engine.md) documentation.
 
 ## Scene Capture 2D Component
 
-The **SceneCapture2DComponent** is used to capture a "snapshot" of the scene from a single plane and feed it to a Render Target. There are settings for controlling the **Field of View** when capturing as well as specifying the **Render Target** texture (among other settings). An example of using this would be in the case of creating a mirror (shown below) or security camera view on a monitor (see [**Security Camera Switcher Button**](https://dev.epicgames.com/documentation/unreal-engine/samples-and-tutorials-for-unreal-engine?application_version=5.8).)
+The **SceneCapture2DComponent** is used to capture a "snapshot" of the scene from a single plane and feed it to a Render Target. There are settings for controlling the **Field of View** when capturing as well as specifying the **Render Target** texture (among other settings). An example of using this would be in the case of creating a mirror (shown below) or security camera view on a monitor (see [**Security Camera Switcher Button**](samples-and-tutorials-for-unreal-engine.md).)
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/70363fb8-1f16-4417-a937-a8a0ca813024/2drender.png)
 
-Above we have created a **Blueprint** with a **SceneCapture2DComponent** and assigned a **Render Target** texture which was then used as a **Material** that we applied to the piece of geometry in the level. For more information, see [**Scene Capture 2D Content Example**](https://dev.epicgames.com/documentation/unreal-engine/content-examples-sample-project-for-unreal-engine?application_version=5.8).
+Above we have created a **Blueprint** with a **SceneCapture2DComponent** and assigned a **Render Target** texture which was then used as a **Material** that we applied to the piece of geometry in the level. For more information, see [**Scene Capture 2D Content Example**](content-examples-sample-project-for-unreal-engine.md).
 
 ## Scene Capture Cube Component
 
@@ -104,7 +106,7 @@ A **SceneCaptureCubeComponent** is used to capture a "snapshot" of the scene fro
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d60f0774-2620-4afb-9684-806a70312fbf/scene-capture-cube.png)
 
-In most instances the **SceneCapture2DComponent** should accomplish most of your scene capturing needs, however in the event that you need a 3D capture of an environment you could use this type of Component. Be aware of your usage however as these are very expensive performance wise and should only be used when absolutely necessary. See the [**Reflections**](https://dev.epicgames.com/documentation/unreal-engine/samples-and-tutorials-for-unreal-engine?application_version=5.8) for more information on the different the methods that can be used to create reflections in your levels.
+In most instances the **SceneCapture2DComponent** should accomplish most of your scene capturing needs, however in the event that you need a 3D capture of an environment you could use this type of Component. Be aware of your usage however as these are very expensive performance wise and should only be used when absolutely necessary. See the [**Reflections**](samples-and-tutorials-for-unreal-engine.md) for more information on the different the methods that can be used to create reflections in your levels.
 
 ## Spline Mesh Component
 
@@ -116,7 +118,7 @@ While you specify the vectors for the position and tangent on the Component itse
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/79c594b1-9705-4ae0-8fdf-05f929de67bd/splinemesh2.png)
 
-Above we can move the **Start Transform** and **End Transform** independently of moving the entire Actor, allowing us to stretch or rotate it as we desire. This example and setup can be found inside the [**Blueprint Splines Content Examples**](https://dev.epicgames.com/documentation/unreal-engine/content-examples-sample-project-for-unreal-engine?application_version=5.8) Content Examples map.
+Above we can move the **Start Transform** and **End Transform** independently of moving the entire Actor, allowing us to stretch or rotate it as we desire. This example and setup can be found inside the [**Blueprint Splines Content Examples**](content-examples-sample-project-for-unreal-engine.md) Content Examples map.
 
 ## Text Render Component
 

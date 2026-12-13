@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Information for graphics programmers working with the threaded renderer.
+
 ## Rendering thread
 
 In Unreal Engine, the entire renderer operates in its own thread that is a frame or two behind the game thread.

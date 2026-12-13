@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+World Bookmarks are used to help project organization and navigation within large open worlds.
+
 ## Overview
 
 In Unreal Engine, viewport bookmarks and **World Bookmarks** serve different purposes. Viewport bookmarks (Ctrl+0 to Ctrl+9) store camera positions in the Level Editor viewport so you can jump between them. World Bookmarks are assets that capture the state of the editor, including the world, the camera, the loaded World Partition regions and Location Volumes, Data Layer states, and the Actor Editor Context, so you can return to a working context later or share it with your team.
@@ -29,47 +31,15 @@ A bookmark captures the editor state at the moment you create it, so set up that
 
 1. From the main menu, select **Window > World Partition > World Bookmarks**.
 2. In the **World Bookmarks** panel, click **+**. ![World Bookmark window with the plus sign button in the upper right of the window.](https://dev.epicgames.com/community/api/documentation/image/041e5007-70f9-429f-bc51-80a2e4108168)
-3. Select or create a folder for the bookmark and click **Save**. The new bookmark appears in that folder and is selected in the World Bookmarks panel. ![Image of the World Bookmark icon in a folder in the Content Browser.](https://dev.epicgames.com/community/api/documentation/image/a90548ed-cbbd-4c83-a1dc-01494f2e99c7)
+3. Select or create a folder for the bookmark and click **Save**. The new bookmark appears in that folder and is selected in the World Bookmarks panel. > [!TIP] > World Bookmarks are assets, so you can move, rename, delete, and share them like other assets. ![Image of the World Bookmark icon in a folder in the Content Browser.](https://dev.epicgames.com/community/api/documentation/image/a90548ed-cbbd-4c83-a1dc-01494f2e99c7)
 
 You can also create a bookmark from the Content Browser with **Add > World > Bookmark**, or by right-clicking a folder in the World Bookmarks panel and selecting **Create Bookmark**. In the Content Browser, double-clicking a bookmark opens it in the asset editor rather than loading it; to load it from there, right-click the bookmark and select **Load Bookmark**.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If the level is unsaved or Play In Editor is running, the editor can’t capture the state and creates an empty bookmark. Save the level, then right-click the bookmark and select <b>Update Bookmark</b> to capture the current editor state. Use Update Bookmark any time you want to recapture an existing bookmark.&nbsp;&nbsp;",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If the level is unsaved or Play In Editor is running, the editor can’t capture the state and creates an empty bookmark. Save the level, then right-click the bookmark and select **Update Bookmark** to capture the current editor state. Use Update Bookmark any time you want to recapture an existing bookmark.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "World Bookmarks are assets, so you can move, rename, delete, and share them like other assets.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> World Bookmarks are assets, so you can move, rename, delete, and share them like other assets.
 
 ## World Bookmark Settings
 
@@ -146,44 +116,16 @@ You can also capture and restore World Bookmarks as text. Enter these commands i
 
 `WorldBookmark.Restore` restores a bookmark from an argument created with `WorldBookmark.Capture`. For example:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "WorldBookmark.Restore BMAMgBAAD5AAAAeJyFj9FOwjAUhl9l6TV0hbWOcbc0w5sJi0S9MMbUrjFLSk/TVsWQvbsdKIGg8a75z/ef83WHfBBBeTR/3KFnroX3S7FRaI7StXSdDemdcUroqsUP4HRbtV0Atx46aIQ+hmhgr2MnXXTOh0Y5D4Y3TXojrD/Nqq3YWK1ijH9NUT/6T6GU8fhBgYMJahvOfcTFfD/hoLWSoQMTly7BDOhLaa3+vFy4MjWI+Kfg3tSfQrV6V/pQwydvHiknzpXkPqtBiu/7OZ3mOKPJeMYoxaRI2IxleMqO7C2EH3ac5ZgVyYRMML1KCCbkSC1W96V51dGqIP1T/wVQI52J======================================================",
-  "lines_of_code": 1,
-  "id": 233897,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzM4OTcsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMDozMiswMDowMCJ9--bb5a66e12b3d725e45f031baee66570def0368b50f76dd6623a5a0b501b0aa6b",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+WorldBookmark.Restore BMAMgBAAD5AAAAeJyFj9FOwjAUhl9l6TV0hbWOcbc0w5sJi0S9MMbUrjFLSk/TVsWQvbsdKIGg8a75z/ef83WHfBBBeTR/3KFnroX3S7FRaI7StXSdDemdcUroqsUP4HRbtV0Atx46aIQ+hmhgr2MnXXTOh0Y5D4Y3TXojrD/Nqq3YWK1ijH9NUT/6T6GU8fhBgYMJahvOfcTFfD/hoLWSoQMTly7BDOhLaa3+vFy4MjWI+Kfg3tSfQrV6V/pQwydvHiknzpXkPqtBiu/7OZ3mOKPJeMYoxaRI2IxleMqO7C2EH3ac5ZgVyYRMML1KCCbkSC1W96V51dGqIP1T/wVQI52J======================================================
 ```
 
 `WorldBookmark.RestoreFromClipboard` restores a bookmark from the argument currently in your clipboard.
 
 Restoring from the console skips the World Bookmarks panel’s confirmation when the bookmark belongs to a different world and goes straight to the prompt to save unsaved packages.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "There is a known issue where loaded regions restored from a text argument lose their vertical extent, because the export writes each region’s maximum Z as its minimum Z. When region height matters, share the bookmark asset instead of the text.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> There is a known issue where loaded regions restored from a text argument lose their vertical extent, because the export writes each region’s maximum Z as its minimum Z. When region height matters, share the bookmark asset instead of the text.
 
 ## Best Practices
 

@@ -1,6 +1,6 @@
 # Set Curve Value
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetCurveValue
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setcurvevalue
 
 > Application Version: 5.8
 

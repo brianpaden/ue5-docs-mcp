@@ -4,15 +4,17 @@
 
 > Application Version: 5.8
 
+The Common User plugin provides a common interface between C++, Blueprint Scripting, and the Online Subsystem(OSS) or other online backends.
+
 # Common User Plugin
 
-The **Common User** plugin provides a common interface between C++, Blueprint Scripting, and the [Online Subsystem](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-in-unreal-engine?application_version=5.8) (**OSS**) or other online backends. It is distributed as part of the Lyra Starter Game and as a standalone plugin that can be used in any project.
+The **Common User** plugin provides a common interface between C++, Blueprint Scripting, and the [Online Subsystem](online-subsystem-in-unreal-engine.md) (**OSS**) or other online backends. It is distributed as part of the Lyra Starter Game and as a standalone plugin that can be used in any project.
 
 ## Design Philosophy
 
 OSS was designed to be a generic interface for accessing platform-specific functions such as login, authentication and multiplayer sessions. It provides a standard interface that can be called from general Unreal Engine code to do a variety of operations. Because it is a generic and flexible library, it does not provide direct support for the high level flow of a typical gameplay session. Common User is an optional plugin that provides utility functions that help support features like an engagement screen, game controller handling, and hosting multiplayer games.
 
-The features of Common User are exposed using [Engine Subsystems](https://dev.epicgames.com/documentation/unreal-engine/programming-subsystems-in-unreal-engine?application_version=5.8) that can be called from C++ or Blueprint. The Lyra Starter Game provides an example of how to use these features and integrate them into a game. Common User works with the existing OSS in addition to other systems like the experimental **Online Services Interface**. Because it is defined in a game plugin, it can be modified or subclassed to work with proprietary online systems.Common User will be updated to support many game-related online features such as Leaderboards and Achievements. It currently provides support for the core operations(Login, Authentication, and Sessions) required to ship a commercial multiplayer game on multiple platforms.
+The features of Common User are exposed using [Engine Subsystems](programming-subsystems-in-unreal-engine.md) that can be called from C++ or Blueprint. The Lyra Starter Game provides an example of how to use these features and integrate them into a game. Common User works with the existing OSS in addition to other systems like the experimental **Online Services Interface**. Because it is defined in a game plugin, it can be modified or subclassed to work with proprietary online systems.Common User will be updated to support many game-related online features such as Leaderboards and Achievements. It currently provides support for the core operations(Login, Authentication, and Sessions) required to ship a commercial multiplayer game on multiple platforms.
 
 ## Installing the Plugin
 
@@ -20,40 +22,48 @@ To install the plugin into your game:
 
 1. Acquire the content and source code of the Lyra Starter Game from our **Unreal Engine Github**, or the Learn Tab on the Unreal Engine Launcher.
 
-   Common User is not designed to be used in a Blueprint-only project.
+   > [!WARNING]
+   >
+   > Common User is not designed to be used in a Blueprint-only project.
 
-
-
-   If you have access to platforms that are not included in the public release of the engine, you will need to use the version of the sample that includes those platforms.
+   > [!NOTE]
+   >
+   > If you have access to platforms that are not included in the public release of the engine, you will need to use the version of the sample that includes those platforms.
 2. Navigate to the `c:Lyra/Plugins` folder located on your system, then copy the CommonUser folder into your game project's folder.
 3. In the editor, navigate to the Toolbar and click **Edit > Plugins**, then from the Plugin browser search for and enable the **Common User** plugin.
 
    ![common-user-plugin-setup](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bac3748f-ccd5-4316-8959-2b29bcfb74d2/commonuserplugin.png)
-
-
-   You will need to enable any platform-specific online service plugins required for your project.
+   > [!TIP]
+   >
+   > You will need to enable any platform-specific online service plugins required for your project.
 4. Recompile your project to enable the subsystems.
 5. Observe the `.ini` files located in the `c:Lyra/Config` and the `c:Lyra/Platforms/PlatformName/Config` folders, then copy any values that you wish to use with your own .ini files.
 
-   The settings and comments located in the Lyra config files can be used as a general guide for setting up your own project config settings, and the in-editor **Project Settings** can be used to commit some of the changes. See the [Lyra Scalability and Device Profiles](https://dev.epicgames.com/documentation/unreal-engine/scalability-and-device-profiles-in-lyra-sample-game-for-unreal-engine?application_version=5.8) for more information.
+   > [!TIP]
+   >
+   > The settings and comments located in the Lyra config files can be used as a general guide for setting up your own project config settings, and the in-editor **Project Settings** can be used to commit some of the changes. See the [Lyra Scalability and Device Profiles](scalability-and-device-profiles-in-lyra-sample-game-for-unreal-engine.md) for more information.
 6. Blueprints will now have access to the Common User subsystems. To enable support for C++, you need to add CommonUser to the PrivateDependencyModuleNames section of your ModuleName.Build.cs file.
 
-   See [Unreal Engine Modules](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-modules?application_version=5.8) for additional documentation.
+   > [!NOTE]
+   >
+   > See [Unreal Engine Modules](unreal-engine-modules.md) for additional documentation.
 
 ## Using the Online Services Plugin
 
-By default, the Common User plugin uses the existing [Online Subsystem](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-in-unreal-engine?application_version=5.8) plugin.
+By default, the Common User plugin uses the existing [Online Subsystem](online-subsystem-in-unreal-engine.md) plugin.
 
-The Online Subsystem plugin is actively being replaced by the Online Services plugin (OSSv2) which provides improvements in asynchronous commands and error handling.
+> [!NOTE]
+>
+> The Online Subsystem plugin is actively being replaced by the Online Services plugin (OSSv2) which provides improvements in asynchronous commands and error handling.
 
-The [Online Services](https://dev.epicgames.com/documentation/unreal-engine/online-services-in-unreal-engine?application_version=5.8) plugin is a beta feature, therefore the initial release of the Common User plugin does not use it by default. To swap the plugin to use the new interface, you can modify the `CommonUser.Build.cs` and change the `bUseOnlineSubsystemV1` boolean to the value of false, then navigate to the game's `Config/DefaultEngine.ini` config file, and add the following line.
+The [Online Services](online-services-in-unreal-engine.md) plugin is a beta feature, therefore the initial release of the Common User plugin does not use it by default. To swap the plugin to use the new interface, you can modify the `CommonUser.Build.cs` and change the `bUseOnlineSubsystemV1` boolean to the value of false, then navigate to the game's `Config/DefaultEngine.ini` config file, and add the following line.
 
 ```
 [/Script/Engine.OnlineEngineInterface]
 bUseOnlineServicesV2=true
 ```
 
-This enables the build dependencies required to use the new interface. To use [Online Services EOS](https://dev.epicgames.com/documentation/unreal-engine/online-services-eos-plugins-in-unreal-engine?application_version=5.8), you need to disable Online Subsystem EOS in any config file containing the section `[OnlineSubsystemEOS]`.
+This enables the build dependencies required to use the new interface. To use [Online Services EOS](online-services-eos-plugins-in-unreal-engine.md), you need to disable Online Subsystem EOS in any config file containing the section `[OnlineSubsystemEOS]`.
 
 For example, in the `Lyra/Config/Custom/EOS/DefaultEngine.ini` file, you should set the `bEnabled` boolean value to `false`.
 
@@ -73,7 +83,7 @@ Lyra interacts with the Common User plugin in both C++ and Blueprint. Below are 
 * Multiple Widgets like **W\_LyraStartup** access the CommonUserSubsystem directly and use functions or async nodes to handle user operations.
 * The **LyraUserFacingExperienceDefinition**(`ULyraUserFacingExperienceDefinition`) class describes how to launch a game session with menu options that are standard with a multiplayer FPS. It is used by Widgets like **W\_HostSessionScreen** to create a session description that is passed into the CommonSessionSubsystem to host or join a game session.
 
-The Lyra Starter Game is designed to be a working example of the [Epic Online Services](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-eos-plugin-in-unreal-engine?application_version=5.8) (EOS) subsystem. By default, Lyra uses the Null subsystem, which only supports multiplayer in the editor or on local area networks. To enable support for EOS, you can either use the LyraGameEOS target when creating a packaged build or add the following option to your command line:
+The Lyra Starter Game is designed to be a working example of the [Epic Online Services](online-subsystem-eos-plugin-in-unreal-engine.md) (EOS) subsystem. By default, Lyra uses the Null subsystem, which only supports multiplayer in the editor or on local area networks. To enable support for EOS, you can either use the LyraGameEOS target when creating a packaged build or add the following option to your command line:
 
 ```
 -customconfig=EOS
@@ -127,7 +137,9 @@ A state machine is built into the Common User subsystem that keeps track of whic
 These functions are used in the Lyra menu widgets(**W\_LyraStartup**) and C++, to show an explicit engagement screen on multi-user platforms, or attempt to automatically log in user\_0 on controller\_0 for PC and Mobile platforms.
 This is done by calling the ShouldWaitForStartInput function, however if you are creating a single player game, you may want to always show an engagement screen. An explicit login for online play is requested in widgets like **W\_ExperieceSelectionScreen** that can start online sessions.
 
-There is no controller parameter for this online login because the user should have already completed local initialization.
+> [!NOTE]
+>
+> There is no controller parameter for this online login because the user should have already completed local initialization.
 
 ### Other Operations
 
@@ -142,9 +154,9 @@ The Common User Subsystem provides other useful functions that you can use to qu
 
 ## Common Session Subsystem
 
-The **Common Session Subsystem**(**UCommonSessionSubsystem**) is designed to provide a simple interface to access online features that include creating, searching, and joining online Gameplay sessions. The OSS [Session Interface](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-session-interface-in-unreal-engine?application_version=5.8) provides platform-independent wrappers for operations that can interact with a platform's native matchmaking interface and a cross platform system like EOS.
+The **Common Session Subsystem**(**UCommonSessionSubsystem**) is designed to provide a simple interface to access online features that include creating, searching, and joining online Gameplay sessions. The OSS [Session Interface](online-subsystem-session-interface-in-unreal-engine.md) provides platform-independent wrappers for operations that can interact with a platform's native matchmaking interface and a cross platform system like EOS.
 Depending on the game and platform, a multiplayer session may be physically hosted by a dedicated server or by a player who is also playing the game. Player-hosted(listen) servers are run on a console or user-owned PC that must be accessed by using a form of Peer-to-Peer(P2P) NAT traversal(like EOS).
-The goal for all multiplayer gameplay sessions is to connect two instances of the game together so they can use all features of the [Unreal Engine Networking](https://dev.epicgames.com/documentation/unreal-engine/networking-overview-for-unreal-engine?application_version=5.8) system. However, before connecting the two instances, intermediate structures(known as Lobbies or Sessions depending on the situation) need to be created and queried.
+The goal for all multiplayer gameplay sessions is to connect two instances of the game together so they can use all features of the [Unreal Engine Networking](networking-overview-for-unreal-engine.md) system. However, before connecting the two instances, intermediate structures(known as Lobbies or Sessions depending on the situation) need to be created and queried.
 
 ### Requesting Session Initialization
 
@@ -167,5 +179,5 @@ Lyra interacts with the Common Session subsystem in several Widget Blueprints:
 
 These Widgets rely on assets from the LyraUserFacingExperienceDefinition class located in your `c:Lyra/Source/LyraGame/GameModes` directory. This class defines the types of specific Maps and Gameplay modes that can be used in the game. The Lyra source code also includes checks to ensure that sessions are properly cleaned up in memory when a player leaves a game or has login failures.
 
-Both the CommonSession Subsystem and Lyra are designed to search and create P2P hosted sessions that use the EOS [Lobby interface](https://dev.epicgames.com/docs/services/en-US/GameServices/Lobbies/index.html) (when support is enabled as described above.) It works with the local sessions that are created while testing [multiplayer in the editor](https://dev.epicgames.com/documentation/unreal-engine/play-in-editor-multiplayer-options-in-unreal-engine?application_version=5.8) with the [Null subsystem](https://dev.epicgames.com/documentation/404).
+Both the CommonSession Subsystem and Lyra are designed to search and create P2P hosted sessions that use the EOS [Lobby interface](https://dev.epicgames.com/docs/services/en-US/GameServices/Lobbies/index.html) (when support is enabled as described above.) It works with the local sessions that are created while testing [multiplayer in the editor](play-in-editor-multiplayer-options-in-unreal-engine.md) with the [Null subsystem](https://dev.epicgames.com/documentation/404).
 To enable full support for other online backends In the initial release of the plugin, you may need to change some of the options passed to the internal session objects like FOnlineSessionSearch.

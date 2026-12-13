@@ -4,74 +4,19 @@
 
 > Application Version: 5.8
 
+Explanations for the available View Modes within the viewports.
+
 ![Viewmode Header](https://dev.epicgames.com/community/api/documentation/image/ae606e1e-1ee6-4de0-a103-7ae5188e0051)
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 1929,
-  "excerpt_assignment_id": 2728,
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Unreal Editor viewports have a large number of visualization modes to help you see the type of data being processed in your scene, as well as to diagnose any errors or unexpected results. The more common view modes have their own hotkeys, but all can be accessed from the viewport within the <strong>View Mode</strong> menu.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 25777817,
-      "caption": "Click image for full size.",
-      "alt_text": "Viewmode Menu",
-      "image": {
-        "id": 25777817,
-        "file_name": "02-viewmode-menu.png",
-        "file_size": 186118,
-        "content_type": "image/png",
-        "created_at": "2025-07-03T18:58:21.168+00:00",
-        "height": 397,
-        "width": 528,
-        "storage_key": "f0b875c4-9e6f-4dde-828c-3a66f34d7cfe",
-        "context": "documentation"
-      },
-      "storage_key": "f0b875c4-9e6f-4dde-828c-3a66f34d7cfe",
-      "context": "documentation",
-      "width": 300,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 25777818,
-      "caption": "Click image for full size.",
-      "alt_text": "Viewmodes Submenu Button",
-      "image": {
-        "id": 25777818,
-        "file_name": "03-viewmodes-sub-menu-button.png",
-        "file_size": 99471,
-        "content_type": "image/png",
-        "created_at": "2025-07-03T18:58:21.465+00:00",
-        "height": 842,
-        "width": 431,
-        "storage_key": "eb151b7a-b4f4-463f-84d2-ecd8caadad7b",
-        "context": "documentation"
-      },
-      "storage_key": "eb151b7a-b4f4-463f-84d2-ecd8caadad7b",
-      "context": "documentation",
-      "width": 300,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "0Za",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+The Unreal Editor viewports have a large number of visualization modes to help you see the type of data being processed in your scene, as well as to diagnose any errors or unexpected results. The more common view modes have their own hotkeys, but all can be accessed from the viewport within the **View Mode** menu.
+
+![Viewmode Menu](https://dev.epicgames.com/community/api/documentation/image/f0b875c4-9e6f-4dde-828c-3a66f34d7cfe)
+
+_Click image for full size._
+
+![Viewmodes Submenu Button](https://dev.epicgames.com/community/api/documentation/image/eb151b7a-b4f4-463f-84d2-ecd8caadad7b)
+
+_Click image for full size._
 
 ## Lit
 
@@ -173,56 +118,28 @@ The view mode uses a color spectrum to indicate how expensive the scene is. Gree
 
 **+ShaderComplexityColors** is defined in the `BaseEngine.ini` file and is linearly interpolated (lerped) based on the total number of instructions for a given pixel.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "+ShaderComplexityColors=(R=0.0,G=1.0,B=0.127,A=1.0)  \n+ShaderComplexityColors=(R=0.0,G=1.0,B=0.0,A=1.0)  \n+ShaderComplexityColors=(R=0.046,G=0.52,B=0.0,A=1.0)  \n+ShaderComplexityColors=(R=0.215,G=0.215,B=0.0,A=1.0)  \n+ShaderComplexityColors=(R=0.52,G=0.046,B=0.0,A=1.0)  \n+ShaderComplexityColors=(R=0.7,G=0.0,B=0.0,A=1.0)  \n+ShaderComplexityColors=(R=1.0,G=0.0,B=0.0,A=1.0)  \n+ShaderComplexityColors=(R=1.0,G=0.0,B=0.5,A=1.0)  \n+ShaderComplexityColors=(R=1.0,G=0.9,B=0.9,A=1.0)",
-  "lines_of_code": 9,
-  "id": 163122,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNjMxMjIsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMDozNCswMDowMCJ9--1e2d9a4c31b889d62a359c32cbf1ed05844b4052b9852fbc898761e426fa98c0",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
++ShaderComplexityColors=(R=0.0,G=1.0,B=0.127,A=1.0)  
++ShaderComplexityColors=(R=0.0,G=1.0,B=0.0,A=1.0)  
++ShaderComplexityColors=(R=0.046,G=0.52,B=0.0,A=1.0)  
++ShaderComplexityColors=(R=0.215,G=0.215,B=0.0,A=1.0)  
++ShaderComplexityColors=(R=0.52,G=0.046,B=0.0,A=1.0)  
++ShaderComplexityColors=(R=0.7,G=0.0,B=0.0,A=1.0)  
++ShaderComplexityColors=(R=1.0,G=0.0,B=0.0,A=1.0)  
++ShaderComplexityColors=(R=1.0,G=0.0,B=0.5,A=1.0)  
++ShaderComplexityColors=(R=1.0,G=0.9,B=0.9,A=1.0)
 ```
 
 **MaxPixelShaderAdditiveComplexityCount** is set to a default range of 2000, however, this value can be changed in the `BaseEngine.ini` file to help with the optimization of materials in your project.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "MaxPixelShaderAdditiveComplexityCount=2000",
-  "lines_of_code": 1,
-  "id": 163123,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNjMxMjMsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMDozNCswMDowMCJ9--92011e3395d596ab89f9c878e7a3f0d4ba79f7eec9e6350d11a8d51c5251e9be",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+MaxPixelShaderAdditiveComplexityCount=2000
 ```
 
 **MaxES3PixelShaderAdditiveComplexityCount** defines the range in the ES3 Preview Mode and is set to a default range of 800.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "MaxES3PixelShaderAdditiveComplexityCount=800",
-  "lines_of_code": 1,
-  "id": 163124,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNjMxMjQsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMDozNCswMDowMCJ9--9006b0ed8b003e1675861e84315203c3a5d2d88820c767e603af60e2e2ba8f8d",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+MaxES3PixelShaderAdditiveComplexityCount=800
 ```
 
 These Colors can be modified in the `BaseEngine.ini` file. The max pixel shader additive complexity count variables can also be overridden in your project's `DefaultEngine.ini` file.
@@ -249,24 +166,8 @@ View Mode Hotkey: **Alt + 0**
 | --- | --- | --- |
 | Less than ideal texel density | Ideal texel density | Max or greater than ideal texel density |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Skeletal Meshes will appear in light brown and are not considered in this calculation.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Skeletal Meshes will appear in light brown and are not considered in this calculation.
 
 ## Reflections
 
@@ -327,40 +228,19 @@ _Click image for full size._
 | **Color** | ![LOD Coloration_0](https://dev.epicgames.com/community/api/documentation/image/83ec2d4e-681b-49f3-8f59-aa0d445d7354) | ![LOD Coloration_1](https://dev.epicgames.com/community/api/documentation/image/e3936c03-c976-498f-bfbb-7fdc7ffcc1d4) | ![LOD Coloration_2](https://dev.epicgames.com/community/api/documentation/image/340bd008-dde8-407a-8731-d8ec6593ec4d) | ![LOD Coloration_3](https://dev.epicgames.com/community/api/documentation/image/12e1e13b-ee38-496e-abce-8ae0560e6287) | ![LOD Coloration_4](https://dev.epicgames.com/community/api/documentation/image/72ca4369-e32d-4d28-8621-ebb9bf52fc7b) | ![LOD Coloration_5](https://dev.epicgames.com/community/api/documentation/image/f8722f17-f46d-4c02-b116-8e1449cdb4a3) | ![LOD Coloration_6](https://dev.epicgames.com/community/api/documentation/image/565b189f-1c76-4c75-8a10-73bd6d712f9e) | ![LOD Coloration_7](https://dev.epicgames.com/community/api/documentation/image/17ebe058-cbff-4098-ada2-849e828eb95f) |
 | **LOD Primitive Color** | **0** | **1** | **2** | **3** | **4** | **5** | **6** | **7** |
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "+LODColorationColors=(R=1.0,G=1.0,B=1.0,A=1.0)     \n+LODColorationColors=(R=1.0,G=0.0,B=0.0,A=1.0)     \n+LODColorationColors=(R=0.0,G=1.0,B=0.0,A=1.0)     \n+LODColorationColors=(R=0.0,G=0.0,B=1.0,A=1.0)     \n+LODColorationColors=(R=1.0,G=1.0,B=0.0,A=1.0)     \n+LODColorationColors=(R=1.0,G=0.0,B=1.0,A=1.0)     \n+LODColorationColors=(R=0.0,G=1.0,B=1.0,A=1.0)     \n+LODColorationColors=(R=0.5,G=0.0,B=0.5,A=1.0)",
-  "lines_of_code": 8,
-  "id": 163125,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNjMxMjUsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMDozNCswMDowMCJ9--de2884ddb06fc377d78cf97ce3fd513a47b7370bc34a03c05ddc0324ab23d366",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
++LODColorationColors=(R=1.0,G=1.0,B=1.0,A=1.0)     
++LODColorationColors=(R=1.0,G=0.0,B=0.0,A=1.0)     
++LODColorationColors=(R=0.0,G=1.0,B=0.0,A=1.0)     
++LODColorationColors=(R=0.0,G=0.0,B=1.0,A=1.0)     
++LODColorationColors=(R=1.0,G=1.0,B=0.0,A=1.0)     
++LODColorationColors=(R=1.0,G=0.0,B=1.0,A=1.0)     
++LODColorationColors=(R=0.0,G=1.0,B=1.0,A=1.0)     
++LODColorationColors=(R=0.5,G=0.0,B=0.5,A=1.0)
 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "By default the engine uses only four LODs, but this can be extended in the source code.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> By default the engine uses only four LODs, but this can be extended in the source code.
 
 ## HLOD Coloration
 
@@ -377,20 +257,14 @@ _Click image for full size._
 | **Color** | ![LOD Coloration_3](https://dev.epicgames.com/community/api/documentation/image/797cf27c-ed99-45fb-bc82-2b43845d88d3) | ![LOD Coloration_4](https://dev.epicgames.com/community/api/documentation/image/d56e1aa1-3c35-477b-b34c-621c3ad3b258) | ![LOD Coloration_7](https://dev.epicgames.com/community/api/documentation/image/91cf2fe7-b465-480b-9fb2-43187bfde72a) | ![LOD Coloration_6](https://dev.epicgames.com/community/api/documentation/image/dfaaa790-9d51-4c47-97db-52209a025d98) | ![LOD Coloration_8](https://dev.epicgames.com/community/api/documentation/image/61181b45-df94-4779-8ea6-86ab11e8695b) |
 | **HLOD Primitive Color** | **0** | **1** | **2** | **3** | **4** |
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "+HLODColorationColors=(R=1.0,G=1.0,B=1.0,A=1.0)  //white (not part of HLOD)   \n+HLODColorationColors=(R=0.0,G=1.0,B=0.0,A=1.0)  //green (part of HLOD but being drawn outside of it)   \n+HLODColorationColors=(R=0.0,G=0.0,B=1.0,A=1.0)  //blue (HLOD level 0)   \n+HLODColorationColors=(R=1.0,G=1.0,B=0.0,A=1.0)  //yellow (HLOD level 1)   \n+HLODColorationColors=(R=1.0,G=0.0,B=1.0,A=1.0)  //purple   \n+HLODColorationColors=(R=0.0,G=1.0,B=1.0,A=1.0)  //cyan   \n+HLODColorationColors=(R=0.5,G=0.5,B=0.5,A=1.0)  //grey",
-  "lines_of_code": 7,
-  "id": 163126,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNjMxMjYsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMDozNCswMDowMCJ9--bdf70dc8729aa1f8f23092ba939742f43d897fb72c3c427edb68c3eea1ff8c94",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
++HLODColorationColors=(R=1.0,G=1.0,B=1.0,A=1.0)  //white (not part of HLOD)   
++HLODColorationColors=(R=0.0,G=1.0,B=0.0,A=1.0)  //green (part of HLOD but being drawn outside of it)   
++HLODColorationColors=(R=0.0,G=0.0,B=1.0,A=1.0)  //blue (HLOD level 0)   
++HLODColorationColors=(R=1.0,G=1.0,B=0.0,A=1.0)  //yellow (HLOD level 1)   
++HLODColorationColors=(R=1.0,G=0.0,B=1.0,A=1.0)  //purple   
++HLODColorationColors=(R=0.0,G=1.0,B=1.0,A=1.0)  //cyan   
++HLODColorationColors=(R=0.5,G=0.5,B=0.5,A=1.0)  //grey
 ```
 
 ## Buffer Visualization
@@ -399,7 +273,7 @@ _Click image for full size._
 
 _Click image for full size._
 
-The **Buffer Visualization** area offers you access to individual buffers within the graphics card, which can help you diagnose problems how your scenes look. In order to make the most out of the buffer visualization modes, it will help to understand the basics of [Material Inputs](https://dev.epicgames.com/documentation/unreal-engine/material-inputs-in-unreal-engine?application_version=5.8) and [Material Properties](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-properties?application_version=5.8).
+The **Buffer Visualization** area offers you access to individual buffers within the graphics card, which can help you diagnose problems how your scenes look. In order to make the most out of the buffer visualization modes, it will help to understand the basics of [Material Inputs](material-inputs-in-unreal-engine.md) and [Material Properties](unreal-engine-material-properties.md).
 
 ### Buffer Overview
 
@@ -456,43 +330,13 @@ The **Shading Model** mode shows value of the Shading Model property for each Ma
 
 ### Material AO
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26457089,
-  "caption_left": "Scene in Lit Mode (Game View On)",
-  "image_right_id": 26457090,
-  "caption_right": "Scene in Buffer Material AO Mode (Game View On)",
-  "image_left": {
-    "id": 26457089,
-    "file_name": "24-scene-in-lit-mode.png",
-    "file_size": 1709783,
-    "content_type": "image/png",
-    "created_at": "2026-02-19T21:22:09.060+00:00",
-    "height": 804,
-    "width": 1334,
-    "storage_key": "b3f6897d-3a59-4d95-878c-13f2196dc9b6",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26457090,
-    "file_name": "25-scene-in-buffer-material-ambient-occlusion.png",
-    "file_size": 888328,
-    "content_type": "image/png",
-    "created_at": "2026-02-19T21:22:09.238+00:00",
-    "height": 804,
-    "width": 1334,
-    "storage_key": "208f73b6-d814-4a52-9681-f31b63b958c6",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "b3f6897d-3a59-4d95-878c-13f2196dc9b6",
-  "image_right_storage_key": "208f73b6-d814-4a52-9681-f31b63b958c6",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Scene in Lit Mode (Game View On)](https://dev.epicgames.com/community/api/documentation/image/b3f6897d-3a59-4d95-878c-13f2196dc9b6)
+
+_Scene in Lit Mode (Game View On)_
+
+![Scene in Buffer Material AO Mode (Game View On)](https://dev.epicgames.com/community/api/documentation/image/208f73b6-d814-4a52-9681-f31b63b958c6)
+
+_Scene in Buffer Material AO Mode (Game View On)_
 
 - View Mode Hotkey: **None (Menu only by default)**
 
@@ -512,43 +356,13 @@ Note: Materials should generally have Metallic values of 0 or 1, not in between.
 
 ### Opacity
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26457091,
-  "caption_left": "Scene in Lit Mode",
-  "image_right_id": 26457092,
-  "caption_right": "Scene in Buffer Material Opacity Mode (Game View On)",
-  "image_left": {
-    "id": 26457091,
-    "file_name": "27-scene-in-lit-mode.png",
-    "file_size": 1709783,
-    "content_type": "image/png",
-    "created_at": "2026-02-19T21:22:09.478+00:00",
-    "height": 804,
-    "width": 1334,
-    "storage_key": "b9ef67a3-6cf3-4c87-b427-0389f07f987a",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26457092,
-    "file_name": "28-scene-in-buffer-material-opacity-mode.png",
-    "file_size": 409574,
-    "content_type": "image/png",
-    "created_at": "2026-02-19T21:22:09.718+00:00",
-    "height": 804,
-    "width": 1334,
-    "storage_key": "a4047d66-8beb-4566-924a-b12903915773",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "b9ef67a3-6cf3-4c87-b427-0389f07f987a",
-  "image_right_storage_key": "a4047d66-8beb-4566-924a-b12903915773",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Scene in Lit Mode](https://dev.epicgames.com/community/api/documentation/image/b9ef67a3-6cf3-4c87-b427-0389f07f987a)
+
+_Scene in Lit Mode_
+
+![Scene in Buffer Material Opacity Mode (Game View On)](https://dev.epicgames.com/community/api/documentation/image/a4047d66-8beb-4566-924a-b12903915773)
+
+_Scene in Buffer Material Opacity Mode (Game View On)_
 
 - View Mode Hotkey: **None (Menu only by default)**
 

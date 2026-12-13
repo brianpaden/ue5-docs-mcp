@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Scalability options, properties, and console variables.
+
 The Scalability settings provide a way for you to adjust the quality of various features in order to maintain the best performance for your game on different platforms and hardware.
 
 ## Scalability Settings
@@ -20,24 +22,8 @@ Unreal Engine can render a scene in lower resolution and scale the image up to t
 
 _Left: 50% no AA, Middle: 50% with AA, Right: 100% (no resolution scale) with AA_
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Having a softer input image helps the up-sampling step. This means this scalability options benefits from another scalability option: the anti-aliasing quality.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Having a softer input image helps the up-sampling step. This means this scalability options benefits from another scalability option: the anti-aliasing quality.
 
 You can access this setting with the **r.ScreenPercentage** console variable. It takes in a value from 10-100 with -1 also equaling 100%.
 
@@ -76,9 +62,9 @@ The **Scalability Groups > Post Processing** option adjusts the quality of the p
 
 | sg.PostProcessQuality 0 | sg.PostProcessQuality 1 |
 | --- | --- |
-|   |   |
+| ```ini r.MotionBlurQuality=0 r.BlurGBuffer=0 r.AmbientOcclusionLevels=0 r.AmbientOcclusionRadiusScale=1.7 r.DepthOfFieldQuality=0 ``` <!-- truncated: 9 of 25 lines --> — see [source](scalability-reference-for-unreal-engine.md) | ```ini r.MotionBlurQuality=3 r.BlurGBuffer=0 r.AmbientOcclusionLevels=1 r.AmbientOcclusionRadiusScale=1.7 r.DepthOfFieldQuality=1 ``` <!-- truncated: 9 of 25 lines --> — see [source](scalability-reference-for-unreal-engine.md) |
 | sg.PostProcessQuality 2 | sg.PostProcessQuality 3 |
-|   |   |
+| ```ini r.MotionBlurQuality=3 r.BlurGBuffer=-1 r.AmbientOcclusionLevels=2 r.AmbientOcclusionRadiusScale=1.5 r.DepthOfFieldQuality=2 ``` <!-- truncated: 9 of 25 lines --> — see [source](scalability-reference-for-unreal-engine.md) | ```ini r.MotionBlurQuality=4 r.BlurGBuffer=-1 r.AmbientOcclusionLevels=3 r.AmbientOcclusionRadiusScale=1.0 r.DepthOfFieldQuality=2 ``` <!-- truncated: 9 of 25 lines --> — see [source](scalability-reference-for-unreal-engine.md) |
 
 ## Shadows - sg.ShadowQuality
 
@@ -90,9 +76,9 @@ The **Scalability Groups > Shadows** option adjusts the quality of dynamic shado
 
 | sg.ShadowQuality 0 | sg.ShadowQuality 1 |
 | --- | --- |
-|   |   |
+| ```ini r.LightFunctionQuality=0 r.ShadowQuality=0 r.Shadow.CSM.MaxCascades=1 r.Shadow.MaxResolution=512 r.Shadow.RadiusThreshold=0.06 ``` <!-- truncated: 9 of 13 lines --> — see [source](scalability-reference-for-unreal-engine.md) | ```ini r.LightFunctionQuality=1 r.ShadowQuality=2 r.Shadow.CSM.MaxCascades=1 r.Shadow.MaxResolution=1024 r.Shadow.RadiusThreshold=0.05 ``` <!-- truncated: 9 of 13 lines --> — see [source](scalability-reference-for-unreal-engine.md) |
 | sg.ShadowQuality 2 | sg.ShadowQuality 3 |
-|   |   |
+| ```ini r.LightFunctionQuality=1 r.ShadowQuality=5 r.Shadow.CSM.MaxCascades=2 r.Shadow.MaxResolution=1024 r.Shadow.RadiusThreshold=0.04 ``` <!-- truncated: 9 of 13 lines --> — see [source](scalability-reference-for-unreal-engine.md) | ```ini r.LightFunctionQuality=1 r.ShadowQuality=5 r.Shadow.CSM.MaxCascades=4 r.Shadow.MaxResolution=1024 r.Shadow.RadiusThreshold=0.03 ``` <!-- truncated: 9 of 13 lines --> — see [source](scalability-reference-for-unreal-engine.md) |
 
 ## Textures - sg.TextureQuality
 
@@ -104,28 +90,12 @@ The texture quality also affects the texture filtering mode (**r.MaxAnisotropy**
 
 | sg.TextureQuality 0 | sg.TextureQuality 1 |
 | --- | --- |
-|   |   |
+| ```ini r.Streaming.MipBias=2.5 r.MaxAnisotropy=0 r.Streaming.PoolSize=200 ``` | ```ini r.Streaming.MipBias=1 r.MaxAnisotropy=2 r.Streaming.PoolSize=400 ``` |
 | sg.TextureQuality 2 | sg.TextureQuality 3 |
-|   |   |
+| ```ini r.Streaming.MipBias=0 r.MaxAnisotropy=4 r.Streaming.PoolSize=700 ``` | ```ini r.Streaming.MipBias=0 r.MaxAnisotropy=8 r.Streaming.PoolSize=1000 ``` |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The effect of this feature is heavily dependent on your game and hardware. If you do not have many textures, to the point where loading and using the full resolution mip maps does not use all of the memory pool Unreal Engine has devoted to textures, you will not actually see a difference between high and low settings (outside of the change to the Anisotropy settings).",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The effect of this feature is heavily dependent on your game and hardware. If you do not have many textures, to the point where loading and using the full resolution mip maps does not use all of the memory pool Unreal Engine has devoted to textures, you will not actually see a difference between high and low settings (outside of the change to the Anisotropy settings).
 
 ## Effects - sg.EffectsQuality
 
@@ -133,9 +103,9 @@ The **Scalability Groups >  Effects** option adjusts the quality of many differ
 
 | sg.EffectsQuality 0 | sg.EffectsQuality 1 |
 | --- | --- |
-|   |   |
+| ```ini r.TranslucencyLightingVolumeDim=24 r.RefractionQuality=0 r.SSR=0 r.SceneColorFormat=3 r.DetailMode=0 ``` <!-- truncated: 9 of 13 lines --> — see [source](scalability-reference-for-unreal-engine.md) | ```ini r.TranslucencyLightingVolumeDim=32 r.RefractionQuality=0 r.SSR=0 r.SceneColorFormat=3 r.DetailMode=1 ``` <!-- truncated: 9 of 13 lines --> — see [source](scalability-reference-for-unreal-engine.md) |
 | sg.EffectsQuality 2 | sg.EffectsQuality 3 |
-|   |   |
+| ```ini r.TranslucencyLightingVolumeDim=48 r.RefractionQuality=2 r.SSR=0 r.SceneColorFormat=3 r.DetailMode=1 ``` <!-- truncated: 9 of 13 lines --> — see [source](scalability-reference-for-unreal-engine.md) | ```ini r.TranslucencyLightingVolumeDim=64 r.RefractionQuality=2 r.SSR.Quality=1 r.SceneColorFormat=4 r.DetailMode=2 ``` <!-- truncated: 9 of 13 lines --> — see [source](scalability-reference-for-unreal-engine.md) |
 
 ## Detail Mode
 
@@ -145,20 +115,8 @@ Each placed Actor has a Detail Mode property in the Rendering category. This set
 
 The scalability mode can be changed from the console:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "config",
-  "title": "",
-  "code_preview": "r.DetailMode 1",
-  "lines_of_code": 1,
-  "id": 116220,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMTYyMjAsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMToyNSswMDowMCJ9--539d23b07edf7b14834ff0cc2187999648abca0bc46182e1636b4482a93868da",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```ini
+r.DetailMode 1
 ```
 
 The cvar values map to the settings for the Detail Mode property as follows:
@@ -181,24 +139,11 @@ Materials can use the **Quality Switch** Material Expression node to disable som
 
 Setting the **Material Quality Level** to Low or High determines which expressions get evaluated for this material (the low or high pin). The default pin fills in either high or low (or both) if they have no inputs. This material contains two reasonably high-cost Perlin noise operations when set to high:
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "\nThis example is to demonstrate the <b>Material Switch Node</b>. The \n<b>Noise</b> nodes are expensive making them good for this example, but they \nshould be used sparingly as there are cheaper ways to create this \neffect.\n\n",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This example is to demonstrate the **Material Switch Node**. The
+> **Noise** nodes are expensive making them good for this example, but they
+> should be used sparingly as there are cheaper ways to create this
+> effect.
 
 ![Material Quality Level settings example](https://dev.epicgames.com/community/api/documentation/image/d22bf5ee-1bb2-4549-b72a-55746c6dac9b)
 
@@ -208,24 +153,8 @@ _left: Material Quality Level set to low, right: Material Quality Level set to h
 
 _left: Material Quality Level set to low, right: Material Quality Level set to high. Shader Complexity mode shows that the high quality material is more costly than other shaders, with darker greens meaning more costly shaders._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Using the quality switch causes more shaders to be compiled (shader permutation).",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Using the quality switch causes more shaders to be compiled (shader permutation).
 
 This feature is not for distance LOD as you cannot have two quality levels at the same time. The feature can be used to reduce:
 
@@ -245,35 +174,21 @@ Skeletal meshes can have static Level of Details models. Using the console varia
 
 The **Scalability Groups > Foliage** option adjusts how many foliage meshes are rendered at one time in accordance with the settings found in the `BaseScalability.ini` file located in the folder at `[UE_InstallPath]/Engine/Config`. The **Low** setting equates to *FoliageQuality* 0 and **Epic** to *FoliageQuality* 3.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "\nFor Foliage Static Meshes to work with the Scalability settings you must\n enable the Enable Density Scaling option. You can read more about how \nto set this up in the<a data-document-id=\"3225236\" href=\"https://dev.epicgames.com/documentation/unreal-engine/foliage-mode-in-unreal-engine?application_version=5.8\">Foliage Mode</a> documentation.\n\n\n\n",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For Foliage Static Meshes to work with the Scalability settings you must
+> enable the Enable Density Scaling option. You can read more about how
+> to set this up in the[Foliage Mode](foliage-mode-in-unreal-engine.md) documentation.
 
 | FoliageQuality 0 | FoliageQuality 1 |
 | --- | --- |
-|   |   |
+| ```ini [FoliageQuality@0] foliage.DensityScale=0 grass.DensityScale=0 ``` | ```ini [FoliageQuality@1] foliage.DensityScale=0.4 grass.DensityScale=0.4 ``` |
 | FoliageQuality 2 | FoliageQuality 3 |
-|   |   |
+| ```ini [FoliageQuality@2] foliage.DensityScale=0.8 grass.DensityScale=0.8 ``` | ```ini [FoliageQuality@3] foliage.DensityScale=1.0 grass.DensityScale=1.0 ``` |
 
 ## Customizing Scalability Settings
 
 You can customize any of the Scalability Settings used in your Unreal Engine project. In the following example we will add and the change the Scalability Settings for the Foliage by doing the following:
 
 - Go to your projects Config folder and create a new `.ini` file called `DefaultScalability.ini`. ![Create a new ini file](https://dev.epicgames.com/community/api/documentation/image/22bcfb62-39f5-4096-9ffe-88f2fe7dd420)
-- Open up the newly created `DefaultScalability.ini` file and add the following lines of code to it.
+- Open up the newly created `DefaultScalability.ini` file and add the following lines of code to it. ```ini [FoliageQuality@0] foliage.DensityScale=.25 grass.DensityScale=.25 [FoliageQuality@1] foliage.DensityScale=0.50 grass.DensityScale=0.50 [FoliageQuality@2] foliage.DensityScale=0.75 ``` <!-- truncated: 10 of 15 lines --> — see [source](scalability-reference-for-unreal-engine.md)
 - Save the file and now when the Scalability settings for **Foliage** are changed, the amount of Foliage and Landscape Grass Static Meshes that are spawned will be reduced or increased based on which setting was picked.

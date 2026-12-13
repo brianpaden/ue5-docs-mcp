@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of methods available for selecting Actors in the Level Editor viewport.
+
 Selecting Actors, while simple in nature, is an important part of the level-editing process. The ability to quickly and easily select the Actors that you want to work with enhances productivity and speeds up the design process.
 
 This page details the different ways to select Actors in Unreal Engine.
@@ -20,7 +22,9 @@ Selected Actors are highlighted in the Viewport. In this example, the table is s
 
 When you select multiple Actors, you can transform them as a group, and you can modify their properties simultaneously in the **Details** panel.
 
-When you have two or more Actors selected, you can add them to a group to make it easier to re-select them or change their properties at the same time. For more information, refer to the [Grouping Actors](https://dev.epicgames.com/documentation/unreal-engine/grouping-actors-in-unreal-engine?application_version=5.8) page.
+> [!TIP]
+>
+> When you have two or more Actors selected, you can add them to a group to make it easier to re-select them or change their properties at the same time. For more information, refer to the [Grouping Actors](grouping-actors-in-unreal-engine.md) page.
 
 ## Selecting Actors in the World Outliner
 
@@ -37,7 +41,9 @@ In addition, you can select multiple Actors in the following ways:
 
   ![Selecting multiple Actors in the World Outliner](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4d0cfcb1-9dd7-4cca-aba0-a06b9e67d9a2/select-actors-ctrl.gif)
 
-Selecting any Actor in the **World Outliner** also selects it in the viewport, and vice versa.
+> [!NOTE]
+>
+> Selecting any Actor in the **World Outliner** also selects it in the viewport, and vice versa.
 
 ## Marquee Selection (Click-And-Drag)
 
@@ -59,7 +65,9 @@ The following table shows the possible keyboard combinations for marquee selecti
 
 The **Select** menu in the Unreal Editor's menu bar brings up some advanced selection techniques.
 
-The options available in this submenu vary depending on the type of Actor you select. For example, if you have a Static Mesh selected, you will see different options than if you have a Blueprint selected.
+> [!TIP]
+>
+> The options available in this submenu vary depending on the type of Actor you select. For example, if you have a Static Mesh selected, you will see different options than if you have a Blueprint selected.
 
 The table below details some of the common options found within the **Select** submenu.
 

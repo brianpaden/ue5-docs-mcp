@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An editor window that combines common atmospheric lighting components in one place where they can be created and edited for a Level.
+
 The **Environment Light Mixer** is an editor window where you can create and edit a Level's environment lighting components for sky, clouds, atmosphere lights, sky lighting, and height fog. For designers and artists, it's a single window that enables you to edit these components quickly and choose the level of property detail you want access to.
 
 ![An overview of the Environment Light Mixer Window](https://dev.epicgames.com/community/api/documentation/image/13a9d86e-5a01-4b06-8c59-5c7ced2e8b53)
@@ -24,8 +26,8 @@ The Environment Light Mixer's interface is comprised of two primary elements:
 
 *Click image for full size.*
 
-1. [Toolbar](https://dev.epicgames.com/documentation/unreal-engine/environment-light-mixer-in-unreal-engine?application_version=5.8#toolbar)
-2. [Components Panels](https://dev.epicgames.com/documentation/unreal-engine/environment-light-mixer-in-unreal-engine?application_version=5.8)
+1. [Toolbar](environment-light-mixer-in-unreal-engine.md#toolbar)
+2. [Components Panels](environment-light-mixer-in-unreal-engine.md)
 
 ### Toolbar
 
@@ -43,10 +45,10 @@ When you open the Environment Light Mixer window, if you are starting from an em
 
 *Click image for full size.*
 
-1. [Sky Light](https://dev.epicgames.com/documentation/unreal-engine/sky-lights-in-unreal-engine?application_version=5.8)
-2. [Atmosphere Light (a Directional Light with Atmosphere Sun Light enabled)](https://dev.epicgames.com/documentation/unreal-engine/directional-lights-in-unreal-engine?application_version=5.8)
-3. [Sky Atmosphere](https://dev.epicgames.com/documentation/unreal-engine/sky-atmosphere-component-in-unreal-engine?application_version=5.8)
-4. [Volumetric Cloud](https://dev.epicgames.com/documentation/unreal-engine/volumetric-cloud-component-in-unreal-engine?application_version=5.8)
+1. [Sky Light](sky-lights-in-unreal-engine.md)
+2. [Atmosphere Light (a Directional Light with Atmosphere Sun Light enabled)](directional-lights-in-unreal-engine.md)
+3. [Sky Atmosphere](sky-atmosphere-component-in-unreal-engine.md)
+4. [Volumetric Cloud](volumetric-cloud-component-in-unreal-engine.md)
 
 If any of these components is added from the Place Actors panel or already exists in the scene, the list will automatically reflect what is not currently added. Likewise, when you remove a component from the scene, the create button becomes available again in the toolbar.
 
@@ -77,6 +79,6 @@ Below are examples of the amount of properties shown for the Directional Light u
 
 The **Components Panels** lists any of the components available in the Toolbar to add to your scene. It includes components for Sky Atmosphere, Volumetric Clouds, a Directional Light, a Sky Light, and Exponential Height Fog.
 
-By default, the properties displayed for each component are limited to their **Minimal** set but can be extended to show more using the [details](https://dev.epicgames.com/documentation/unreal-engine/environment-light-mixer-in-unreal-engine?application_version=5.8) dropdown in the toolbar.
+By default, the properties displayed for each component are limited to their **Minimal** set but can be extended to show more using the [details](environment-light-mixer-in-unreal-engine.md) dropdown in the toolbar.
 
 ![The Components Panels](https://dev.epicgames.com/community/api/documentation/image/3acc79c6-8844-4fec-83e9-132439992fa4)

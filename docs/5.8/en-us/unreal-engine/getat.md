@@ -1,6 +1,6 @@
 # GetAt
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetAt
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getat
 
 > Application Version: 5.8
 

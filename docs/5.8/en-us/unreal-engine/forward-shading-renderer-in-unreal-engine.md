@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Describes the advantages of using the Forward Shading Renderer.
+
 By default, Unreal Engine uses a Deferred Renderer as it provides the most versatility and grants access to more rendering features.
 However, there are some trade-offs in using the Deferred Renderer that might not be right for all VR experiences.
 **Forward Rendering** provides a faster baseline, with faster rendering passes, which may lead to better performance on VR platforms.
@@ -44,10 +46,10 @@ Below an example is given with Temporal AA enabled versus 4X MSAA enabled.
 
 ![With 4X MSAA](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2c417b2c-074e-411a-9de4-cbfcfcb7de54/msaa.png)
 
-
-
-You can use the console variable `r.MSAACount` to control how many MSAA samples are computed for every pixel. `r.MSAACount 1` disables MSAA.
-Assigning `r.MSAACount 0` will fall back to using Temporal AA, which allows for convenient toggling between Anti-Aliasing methods.
+> [!NOTE]
+>
+> You can use the console variable `r.MSAACount` to control how many MSAA samples are computed for every pixel. `r.MSAACount 1` disables MSAA.
+> Assigning `r.MSAACount 0` will fall back to using Temporal AA, which allows for convenient toggling between Anti-Aliasing methods.
 
 ## Performance and Features
 
@@ -66,7 +68,7 @@ The Forward Renderer works by culling lights and Reflection Captures to a frustu
 Dynamic Shadows for Stationary Lights are computed beforehand and packed into channels of a screen-space shadow mask, leveraging the existing limit of 4 overlapping Stationary Lights.
 
 Be sure to use Unreal Engine's profilingp tools to gauge the performance of your game when switching from the Deferred Renderer to the Forward Renderer.
-You will want to pay special attention to profiling GPU to see where GPU cost is going, as well as using the [Stat Commands](https://dev.epicgames.com/documentation/unreal-engine/stat-commands-in-unreal-engine?application_version=5.8) to aid with your profiling efforts.
+You will want to pay special attention to profiling GPU to see where GPU cost is going, as well as using the [Stat Commands](stat-commands-in-unreal-engine.md) to aid with your profiling efforts.
 
 ### Supported Features
 

@@ -1,6 +1,6 @@
 # Distance From Plane Float Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/DistanceFromPlaneFloatSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/distancefromplanefloatsampler
 
 > Application Version: 5.8
 

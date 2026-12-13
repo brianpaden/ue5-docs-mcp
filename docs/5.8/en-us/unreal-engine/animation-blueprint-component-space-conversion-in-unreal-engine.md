@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
-Animation Blueprint nodes on the **AnimGraph** calculate and generate new poses that drive animations in either the **Local Space** or a **Component Space**. Animation poses generated in **Local space** calculate bone transforms relative to the bones **parent bone**. Animation poses generated in **Component Space** calculate bone transforms relative to the [Skeletal Mesh Component](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-assets-in-unreal-engine?application_version=5.8) of your character.
+Animation nodes that convert poses between local and component space.
+
+Animation Blueprint nodes on the **AnimGraph** calculate and generate new poses that drive animations in either the **Local Space** or a **Component Space**. Animation poses generated in **Local space** calculate bone transforms relative to the bones **parent bone**. Animation poses generated in **Component Space** calculate bone transforms relative to the [Skeletal Mesh Component](skeletal-mesh-assets-in-unreal-engine.md) of your character.
 
 ![space conversion nodes overview](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5272723f-6dff-4128-a342-cc744055c264/overview.png)
 
 The **Convert Spaces** nodes available in the **AnimGraph** of Animation Blueprints provides the ability to convert poses between **local** and **component** space.
 
-When working with poses in an Animation Blueprint, most nodes will operate within Local Space, indicated with **white** pose input and output pins. However, certain [blend nodes](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-blend-nodes-in-unreal-engine?application_version=5.8) and all [skeletal controls nodes](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-skeletal-controls-in-unreal-engine?application_version=5.8), operate in **Component Space**, indicated with **blue** pose input and output.
+When working with poses in an Animation Blueprint, most nodes will operate within Local Space, indicated with **white** pose input and output pins. However, certain [blend nodes](animation-blueprint-blend-nodes-in-unreal-engine.md) and all [skeletal controls nodes](animation-blueprint-skeletal-controls-in-unreal-engine.md), operate in **Component Space**, indicated with **blue** pose input and output.
 
 To use nodes that operate within Component Space, poses must first be converted to Component Space using the Local to Component conversion node.
 

@@ -1,6 +1,6 @@
 # Set Physics Body Update Kinematic From Simulation
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetPhysicsBodyUpdateKinematicFromSimulation
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setphysicsbodyupdatekinematicfromsimulation
 
 > Application Version: 5.8
 

@@ -4,7 +4,11 @@
 
 > Application Version: 5.8
 
+Guide to the Landscape Copy Tool available for modifying Landscapes.
+
 **Landscape Gizmos** are editor-only Actors that are similar to volumes in that they define a specified area. Their purpose is to hold height and layer data for an area of a Landscape so that it can be copied to another location on the Landscape or exported for use in a different Landscape or heightmap generator (World Machine, Terresculptor,...).
+
+[Video: 0\_3fsbid33](https://dev.epicgames.com/community/api/cms/videos/0_3fsbid33/embed.html)
 
 ## Accessing the Gizmo Tool
 
@@ -19,7 +23,9 @@
 
 Selecting the Gizmo brush creates a temporary Gizmo Actor. You can use the transformation tools to manipulate this Actor as you would any other, to define the area of the Landscape you want to copy.
 
-For more information about the transformation tools, see .
+> [!NOTE]
+>
+> For more information about the transformation tools, see .
 
 You can also modify the Gizmo Actor's properties in the **Details** panel.
 
@@ -78,9 +84,9 @@ In order to copy a portion of a Landscape, the data for that area must be copied
 
 ## Pasting from the Gizmo
 
-Pasting data from a Gizmo makes it possible to transfer parts of a Landscape from one location to another. The data can either be [pasted](https://dev.epicgames.com/documentation/unreal-engine/landscape-copy-tool-in-unreal-engine?application_version=5.8#pastingdata) completely to create an identical feature, or it can be painted to the new location using brush strokes and strength settings to partially transfer the feature.
+Pasting data from a Gizmo makes it possible to transfer parts of a Landscape from one location to another. The data can either be [pasted](landscape-copy-tool-in-unreal-engine.md#pastingdata) completely to create an identical feature, or it can be painted to the new location using brush strokes and strength settings to partially transfer the feature.
 
-Before data can be pasted from a Gizmo, it must first be [copied](https://dev.epicgames.com/documentation/unreal-engine/landscape-copy-tool-in-unreal-engine?application_version=5.8#copyingdata) to a Gizmo.
+Before data can be pasted from a Gizmo, it must first be [copied](landscape-copy-tool-in-unreal-engine.md#copyingdata) to a Gizmo.
 
 **To paste Gizmo data:**
 
@@ -105,12 +111,16 @@ Heightmap data can be imported from and exported to the Gizmo through the **Gizm
 1. Click the browse for file button ( ![import_filebrowse.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/837260e2-8335-4b7b-b5f9-98ea6627d478/import_filebrowse.png)) and select the heightmap file (16-bit raw file) you want to import to the Gizmo.  
    ![Importing external Gizmo data](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/965f844b-ad55-43e9-969f-6d0bf41ec1db/gizmo_import_file.png)
 
-   Since the import process uses the .raw file format, there is no way to correctly determine which dimension is which. UE4 will populate a dropdown menu with several different sizes that can be accessed by clicking the down arrow shown above. You may need to try a few different sizes before you find the one that works for your Landscape.
+   > [!NOTE]
+   >
+   > Since the import process uses the .raw file format, there is no way to correctly determine which dimension is which. UE4 will populate a dropdown menu with several different sizes that can be accessed by clicking the down arrow shown above. You may need to try a few different sizes before you find the one that works for your Landscape.
 2. If you want to import layer weight information as well, press the Add Layer button ( ![import_layeradd.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/260e6171-ff84-4b08-a6dc-f785c7a80c9e/import_layeradd.png)) to add as many layers as desired.  
    ![Importing Layer weight data](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/29f77267-fab8-4055-961b-a745be267c6c/gizmo_import_layerfields.png)
 3. Select the layer weightmap file (8-bit raw file) to import for each layer. The file and layer name will be filled in. The layer name uses the name of the file by default. Change the layer name if needed. Enabling the **No Import** checkbox will prevent any individual layer information from being imported.
 
-   The Layer Name must match the name of a layer that exists on the Landscape or the import will fail.
+   > [!NOTE]
+   >
+   > The Layer Name must match the name of a layer that exists on the Landscape or the import will fail.
 
    ![Layer name must match exactly what is in the file](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/243f6a0f-aef9-442f-8fb8-08bfa5630644/gizmo_import_layerfile.png)
 4. Once the heightmap and any layers are selected, press the **Import to Gizmo** button to import the data to the Gizmo.  
@@ -122,7 +132,7 @@ Heightmap data can be imported from and exported to the Gizmo through the **Gizm
 
 **To Export Gizmo Data:**
 
-1. With the Gizmo populated with data (see [Copying to the Gizmo](https://dev.epicgames.com/documentation/unreal-engine/landscape-copy-tool-in-unreal-engine?application_version=5.8#copyingdata)), press the **Export Gizmo Data** button to export the Gizmo data to a file. Enabling the **Gizmo copy/paste all layers** checkbox at the top of the Gizmo options will export the heightmap and all layers' weight data to files.
+1. With the Gizmo populated with data (see [Copying to the Gizmo](landscape-copy-tool-in-unreal-engine.md#copyingdata)), press the **Export Gizmo Data** button to export the Gizmo data to a file. Enabling the **Gizmo copy/paste all layers** checkbox at the top of the Gizmo options will export the heightmap and all layers' weight data to files.
 2. Choose a location and name for the heightmap file.  
    ![Exporting Heightmap file](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b7859277-2ed0-44d6-9b07-9610fce20dbb/export_file.png)
 3. If exporting layers, choose locations and filenames for each exported layer.  

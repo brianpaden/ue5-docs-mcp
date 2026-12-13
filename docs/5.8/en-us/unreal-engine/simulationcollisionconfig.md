@@ -1,8 +1,10 @@
 # SimulationCollisionConfig
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SimulationCollisionConfig
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/simulationcollisionconfig
 
 > Application Version: 5.8
+
+SimulationCollisionConfig (v1) Chaos Cloth Asset Simulation Collision Config Node
 
 ### Description
 

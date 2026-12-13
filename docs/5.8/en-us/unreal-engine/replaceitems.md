@@ -1,6 +1,6 @@
 # Replace Items
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/ReplaceItems
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/replaceitems
 
 > Application Version: 5.8
 

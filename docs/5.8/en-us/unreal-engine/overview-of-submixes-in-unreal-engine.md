@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of submixes and how to use them.
+
 A **submix** is a **DSP (digital signal processing) graph** that is always running, even when no audio is being sent.
 
 A fundamental component of the audio renderer in **Unreal Engine**, submixes have a dual purpose:
@@ -27,6 +29,8 @@ A submix can be created directly in the Content Browser, much like other sound-r
 
 Double-click a submix asset to open the **Submix Graph Editor**.
 
+![Submix Graph Editor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/07c483bd-6697-48bb-bcea-ca8c3c7be075/02-the-submix-graph-editor.png)
+
 Click image for full size.
 
 You can connect submixes into a graph structure and set the output of one submix as the input to another submix.
@@ -36,17 +40,21 @@ You can connect submixes into a graph structure and set the output of one submix
 To create a new submix from within the graph editor, drag an output or input pin into the graph, then name the new submix (names cannot contain spaces.) The new submix will be added to the Content Browser.
 
 ![A Submix with Multiple Inputs](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/501dcf49-46c2-48ef-a590-b47d6aca9ace/04-multiple-inputs-sound-submix.png "A Submix with Multiple Inputs")
-
-
-A submix can have multiple inputs but only one output.
+> [!NOTE]
+>
+> A submix can have multiple inputs but only one output.
 
 ### The Master Submix
 
 The **Master Submix** parameters are set from Project Settings (**Edit > Project Settings > Engine > Audio > Mix**):
 
+![The Master Submix Parameters](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4b0887cc-7312-43b5-aadd-e8f8df49a4cf/05-set-master-submix-parameters.png)
+
 Click image for full size.
 
 Double-click the **submix** icon to access the **Master Submix** properties.
+
+![Master Submix Default Properties](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f02fca24-585f-4a7a-839a-256447ead98c/06-master-submix-default-properties.png)
 
 Click image for full size.
 
@@ -84,6 +92,8 @@ There are several ways to send sound sources to a submix:
 
 To play a sound source on a submix, or to send its generated audio to a submix, assign the new submix asset to the **Submix** property on the sound source. The Submix property on sound assets is considered the **base submix** of the sound, and 100% of the audio is sent to that submix.
 
+![Manually Set Up a Submix Send](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/30f614ac-72b1-4422-b37a-7332c763ec8e/09-manually-set-up-a-submix-send.png)
+
 Click image for full size.
 
 Properties:
@@ -107,9 +117,11 @@ Properties:
 
 Submix sends can also be set using **Attenuation** settings. This is a convenient way to set up submix sends on large numbers of assets from one place. Since submix sends can send their audio based on distance to the listener, it makes sense to use this where distance attenuation is also defined.
 
+![Send to Submixes Using Sound Attenuation](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/86ffb686-f9ad-4dc7-ab88-476d035ee875/10-send-to-submixes-with-sound-attenuation.png)
+
 Click image for full size.
 
-For more on this method, see [Sound Attenuation](https://dev.epicgames.com/documentation/unreal-engine/sound-attenuation-in-unreal-engine?application_version=5.8).
+For more on this method, see [Sound Attenuation](sound-attenuation-in-unreal-engine.md).
 
 ### Send Dynamically to Submixes in Blueprint
 
@@ -123,11 +135,13 @@ To set a Submix Send you will need:
 * **Submix**: The submix where audio will be sent.
 * **Send Level**: The amount of audio to send, as a % of total volume.
 
-Also see [Blueprint APIs and Submixes](https://dev.epicgames.com/documentation/unreal-engine/overview-of-submixes-in-unreal-engine?application_version=5.8#blueprintapisandsubmixes) later in this document.
+Also see [Blueprint APIs and Submixes](overview-of-submixes-in-unreal-engine.md#blueprintapisandsubmixes) later in this document.
 
 ### Send to Submixes using Audio Volume
 
 Audio Volume supports sending audio to submixes in a similar way to how sends are set up directly on sound sources. The primary difference is that the submix send is based on its location relative to the audio volume geometry.
+
+![Send to Submixes using Audio Volume](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3ef4efba-ae84-4106-8bd9-0f16b782e592/12-send-to-submixes-using-audio-volume.png)
 
 Click image for full size.
 
@@ -143,6 +157,8 @@ Audio Volume also supports **Submix Override,** depending on the Listener Locati
 
 While in the **Graph Editor**, the **Property Details** panel displays for the selected submix in the submix graph.
 
+![Submix Properties](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/36a67ac0-c0c2-43cf-a7f0-153d0532b8f4/14-master-submix-default-properties.png)
+
 Click image for full size.
 
 Properties:
@@ -151,14 +167,16 @@ Properties:
 * **Submix Effect Chain**: This is an array of submix effects through which the mixed submix audio will be fed. These effects are implemented with the **Synthesis and DSP Effects** plugin. Other Unreal Engine plugins can also extend the list of submix effects available.
 * **Ambisonics Plugin Settings**: This property allows plugins to optionally allow a submix to encode audio sources sent to it as an ambisonic soundfield. These settings define the soundfield encoding properties.
 
-  The only settings type this property will accept is for Oculus Ambisonics Settings (when the Oculus Plugin is enabled). For more information on soundfields, see [Native Soundfield Ambisonics Rendering](https://dev.epicgames.com/documentation/unreal-engine/native-soundfield-ambisonics-rendering-in-unreal-engine?application_version=5.8).
+  > [!NOTE]
+  >
+  > The only settings type this property will accept is for Oculus Ambisonics Settings (when the Oculus Plugin is enabled). For more information on soundfields, see [Native Soundfield Ambisonics Rendering](native-soundfield-ambisonics-rendering-in-unreal-engine.md).
 * **Parent Submix**: The parent to the selected submix. The parent submix receives the rendered output as input.
 * **Child Submixes**: An array of child submixes that feed their audio as input into the selected submix.
 * **Envelope Follower**: A DSP algorithm that outputs the amplitude of an audio signal that has been smoothed over time. Attack Time values define how quickly the algorithm reacts to increasing amplitude (**attack**) and decreasing amplitudes (**release**).
 
 Deriving the amplitude of an audio signal using an envelope follower is significantly more effective than using the raw audio data because audio signals can be significantly faster (for example, 48,000 samples per second) than game frames (for example, 60 frames per second).
 
-Submixes also have a [Blueprint API](https://dev.epicgames.com/documentation/unreal-engine/overview-of-submixes-in-unreal-engine?application_version=5.8#blueprintapisandsubmixes) that allows a Blueprint to receive an amplitude envelope for audio rendered in a submix. These properties define how the envelope follower behaves.
+Submixes also have a [Blueprint API](overview-of-submixes-in-unreal-engine.md#blueprintapisandsubmixes) that allows a Blueprint to receive an amplitude envelope for audio rendered in a submix. These properties define how the envelope follower behaves.
 
 * **Submix Level**: Controls the overall volume levels for the submix. The values in this category can be optionally set to display linear volume gain (such as **0.0** to **1.0**), or decibels (**-120 dB** to **0 dB**). The decibel is a common volume measurement that accounts for the fact that volume is perceived logarithmically.
 * **Output Volume**: Controls the overall output volume for the whole submix in both dry and wet channels. It is not recommended that you mix game volume using this property, but it can be useful for tweaking the volume in a submix.
@@ -179,13 +197,15 @@ The general requirement for non-soundfield submix effects is that they are able 
 A **Submix Effect Preset** is an asset that exists in the Content Browser and is hooked up to a Submix Effect Chain. To create a Submix Effect Preset, right-click in the Content Browser, then select **Audio > Effects > Submix Effect Preset**. This will give you a class picker where you can select the effect you want to create a preset asset for.
 
 ![Pick a Submix Effect Class](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/dfe4255f-f47c-43c0-a7bb-b81c5530a6d0/16-pick-submix-effect-class.png "Pick a Submix Effect Class")
-
-
-Plugins will automatically extend the options available in the **Pick Submix Effect Class** list.
+> [!NOTE]
+>
+> Plugins will automatically extend the options available in the **Pick Submix Effect Class** list.
 
 ## Blueprint APIs and Submixes
 
 Submixes can be very useful in **Blueprints**. For example, you can reference a submix in a Blueprint by creating a **Sound Submix Variable** reference.
+
+![Reference a Submix Effect in Blueprint](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8d296442-606c-4b66-9097-7556ed354ad3/17-reference-a-submix-in-a-blueprint.png)
 
 Click image for full size.
 
@@ -232,6 +252,8 @@ Submixes support the retrieval of real-time analysis in a Blueprint either throu
 ### Envelope Following Analysis
 
 **Add Envelope Follower Delegate** is called when new envelope data is available on the submix.
+
+![Add Envelope Follower Delegate](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/58c117f7-cf9c-4ae8-ac22-9c75a3428fa7/22-add-envelope-follower-delegate.png)
 
 Click image for full size.
 
@@ -308,9 +330,13 @@ Properties:
 * **Submix Effect Preset Chain**: An array of submix effect presets.
 * **Fade Time Sec**: The cross-fade time of the submix effect chain. This will fade from the current effect chain to the new effect chain override.
 
-Setting a Submix Effect Chain Override can also be done via [Audio Volumes](https://dev.epicgames.com/documentation/unreal-engine/audio-volumes-in-unreal-engine?application_version=5.8).
-
-Click image for full size.
+> [!NOTE]
+>
+> Setting a Submix Effect Chain Override can also be done via [Audio Volumes](audio-volumes-in-unreal-engine.md).
+>
+> ![Add Volume Submix Override](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/793bd444-98a7-4097-bb1f-cad5b8e64c09/35-setting-a-submix-effect-chain-override-via-audio-volumes.png)
+>
+> Click image for full size.
 
 **Clear Submix Effect Chain Override** clears any submix effect chain overrides that are set.
 

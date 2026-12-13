@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn to open Audio Insights and start monitoring a live PIE session.
+
 Audio Insights is enabled by default in UE. To disable or re-enable it, go to **Edit > Plugins** in the main menu, and search for the **Audio Insights**, **Audio Insights Runtime**, and **Audio Modulation Insights** plugins.
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/e10b02c2-237c-4cc6-bff4-39b8eeccf459)

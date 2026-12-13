@@ -1,8 +1,10 @@
 # UnionIntArrays
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/UnionIntArrays
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/unionintarrays
 
 > Application Version: 5.8
+
+UnionIntArrays (v1) Union Int Arrays Dataflow Node
 
 ### Description
 

@@ -4,28 +4,44 @@
 
 > Application Version: 5.8
 
+Product documentation including reference and guides for Unreal Engine 5
+
 In the following How - To we, will take a look at using the **Spatial Sampling Distance** override parameter to manually adjust the feature minimum size that the system captures when it re-meshes all the Objects (before it simplifies).
 
 ## Steps
 
 1. First, inside of any Unreal Engine 5 (UE5) level, select a few Static Meshes to work with.
 
+   ![Select a few Static Meshes](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3bfa7d2f-7b5b-4b23-9746-55f85044ecdf/01-a-few-static-meshes.png)
+
    Click image for full size.
 2. With the Static Meshes still selected open up the **Merge Actors** tool by going to  **Tools.**  Then from the displayed list, select the **Merge Actors** tool.
+
+   ![Merge Actors tool](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/01afb58d-81ee-4718-961c-cca2c16efc99/02-merge-actors-tool.png)
 
    Click image for full size.
 3. When the Merge Actors tool opens, click on the **2nd** icon to access the **Proxy Geometry** tools. Then under **Proxy Settings**, expand the **Material Settings** section.
 
+   ![Proxy Geometry tools](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5dd17b42-b2a8-4b73-beff-2b868cc390c7/03-simplify.png)
+
    Click image for full size.
 4. Locate the **Override Spatial Sampling Distance** parameter and click on the box next to its name to enable it.
+
+   ![Override Spatial Sampling Distance](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2ad8e7fa-593e-4ba5-b873-8c6e993e57ec/04-override-spatial-sampling-distance.png)
 
    Click image for full size.
 5. Set the value of Override Spatial Sampling Distance to 100 and then press the **Merge Actors** button.
 
+   ![Merge Actors](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/79875696-4346-4ec7-b525-5baed4da5e4d/05-merge-actors.png)
+
    Click image for full size.
 
-   By default, the system computes a guess at this size based on the bounding box of the geometry and the requested **Screen Size**. If you look in the **Window > Developer Tool > Output Log**, you will see that the actual number used by the system will be written out. The larger this number is, the less simplification will be performed. The smaller the number is, more simplification will be performed.
+   > [!NOTE]
+   >
+   > By default, the system computes a guess at this size based on the bounding box of the geometry and the requested **Screen Size**. If you look in the **Window > Developer Tool > Output Log**, you will see that the actual number used by the system will be written out. The larger this number is, the less simplification will be performed. The smaller the number is, more simplification will be performed.
 6. Specify a name and location for the newly created Static Mesh and then press the **Save** button to begin the Proxy Geometry creation process.
+
+   ![Newly created Static Mesh](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5f0b42f9-a51b-48d9-b9e1-6d1afe12d695/06-newly-created-static-mesh.png)
 
    Click image for full size.
 

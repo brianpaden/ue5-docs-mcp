@@ -1,6 +1,6 @@
 # SimulationMaxDistanceConfig
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SimulationMaxDistanceConfig
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/simulationmaxdistanceconfig
 
 > Application Version: 5.8
 

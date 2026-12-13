@@ -1,6 +1,6 @@
 # AuthorSceneCollisionCandidates
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/AuthorSceneCollisionCandidates
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/authorscenecollisioncandidates
 
 > Application Version: 5.8
 

@@ -1,8 +1,10 @@
 # StartsWith
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/StartsWith
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/startswith
 
 > Application Version: 5.8
+
+Tests whether this name starts with given name Tests whether this string starts with given string
 
 ### Description
 

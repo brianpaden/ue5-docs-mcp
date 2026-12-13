@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This is an overview of the Region Selection tool.
+
 The **Region Selection** tool selects specific areas of a Landscape. The tool uses the standard landscape brush settings to help select portions of the landscape actor. This selection can be used to fit a Landscape gizmo to a particular area, or to act as a mask when copying data to/pasting data from a gizmo.
 
 ## Using the Region Selection Tool
@@ -26,43 +28,13 @@ Use the following controls to paint areas that can be used for selection by doin
 | **Left Mouse Button** | Adds to the selected region. |
 | **Shift + Left Mouse Button** | Removes from the selected region. |
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26368794,
-  "caption_left": "Without Selection",
-  "image_right_id": 26368795,
-  "caption_right": "With Selection",
-  "image_left": {
-    "id": 26368794,
-    "file_name": "01-without-selection.png",
-    "file_size": 1000189,
-    "content_type": "image/png",
-    "created_at": "2026-01-08T18:11:30.312+00:00",
-    "height": 752,
-    "width": 904,
-    "storage_key": "d494ff73-4251-4c02-8a5f-29447df8d976",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26368795,
-    "file_name": "02-with-selection.png",
-    "file_size": 968600,
-    "content_type": "image/png",
-    "created_at": "2026-01-08T18:11:30.537+00:00",
-    "height": 752,
-    "width": 904,
-    "storage_key": "182f9d5d-cbae-45a4-9383-b9d5e84e1462",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "d494ff73-4251-4c02-8a5f-29447df8d976",
-  "image_right_storage_key": "182f9d5d-cbae-45a4-9383-b9d5e84e1462",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Without Selection](https://dev.epicgames.com/community/api/documentation/image/d494ff73-4251-4c02-8a5f-29447df8d976)
+
+_Without Selection_
+
+![With Selection](https://dev.epicgames.com/community/api/documentation/image/182f9d5d-cbae-45a4-9383-b9d5e84e1462)
+
+_With Selection_
 
 In this example, an area has been painted for selection that can then be used for masking layers, or with the Copy/Paste tool.
 

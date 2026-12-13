@@ -4,16 +4,18 @@
 
 > Application Version: 5.8
 
-The **Sequencer Editor** is the main interface you can use to edit [Level Sequences assets](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-sequencer-movie-tool-overview?application_version=5.8), in order to create cinematic content in **Unreal Engine**.
+An overview of the Sequence Editor's user interface, tools, and options.
+
+The **Sequencer Editor** is the main interface you can use to edit [Level Sequences assets](unreal-engine-sequencer-movie-tool-overview.md), in order to create cinematic content in **Unreal Engine**.
 
 The following document provides an overview of the Sequencer Editor's user Interface, tools, and properties.
 
 ![sequencer editor overview with highlights](https://dev.epicgames.com/community/api/documentation/image/4fae29f8-a06e-46a8-8825-38fd79949801)
 
-1. [Toolbar](https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-editor-unreal-engine?application_version=5.5#toolbar)
-2. [Outliner](https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-editor-unreal-engine?application_version=5.5#outliner)
-3. [Timeline](https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-editor-unreal-engine?application_version=5.5#timeline)
-4. [Playback Controls](https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-editor-unreal-engine?application_version=5.5#playback-controls)
+1. [Toolbar](sequencer-cinematic-editor-unreal-engine.md#toolbar)
+2. [Outliner](sequencer-cinematic-editor-unreal-engine.md#outliner)
+3. [Timeline](sequencer-cinematic-editor-unreal-engine.md#timeline)
+4. [Playback Controls](sequencer-cinematic-editor-unreal-engine.md#playback-controls)
 
 ## Toolbar
 
@@ -21,824 +23,27 @@ The Sequencer Editor Toolbar contains a suite of tools, options and settings you
 
 ![sequencer toolbar overview with highlights](https://dev.epicgames.com/community/api/documentation/image/9183e3c2-43eb-4fa3-a663-f6cbbc7e36c5)
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 2727,
-  "excerpt_assignment_id": 2643,
-  "blocks": [
-    {
-      "type": "enhanced_table",
-      "widths": null,
-      "rows": [
-        [
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Name",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Icon",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Description",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<a data-document-id=\"3231539\" href=\"https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-toolbar-in-unreal-engine?application_version=5.8\">World</a>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "image",
-              "image_id": 26395362,
-              "caption": "",
-              "alt_text": "sequencer world",
-              "image": {
-                "id": 26395362,
-                "file_name": "World.png",
-                "file_size": 751,
-                "content_type": "image/png",
-                "created_at": "2026-01-19T19:24:27.430+00:00",
-                "height": 25,
-                "width": 24,
-                "storage_key": "dc5caa23-d662-4f46-9e8a-f33f95c24a36",
-                "context": "documentation"
-              },
-              "storage_key": "dc5caa23-d662-4f46-9e8a-f33f95c24a36",
-              "context": "documentation",
-              "width": null,
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Lists information on the current world context, Level Sequence Actor, and playback realm. It contains options for specifying whether you want your sequence to autobind to Play In Editor (PIE), Simulation, or other runtime sessions.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Save</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "image",
-              "image_id": 26395363,
-              "caption": "",
-              "alt_text": "sequencer save",
-              "image": {
-                "id": 26395363,
-                "file_name": "Save.png",
-                "file_size": 281,
-                "content_type": "image/png",
-                "created_at": "2026-01-19T19:24:27.618+00:00",
-                "height": 25,
-                "width": 24,
-                "storage_key": "1eefd7cc-eb88-4f34-85df-853b00128fc8",
-                "context": "documentation"
-              },
-              "storage_key": "1eefd7cc-eb88-4f34-85df-853b00128fc8",
-              "context": "documentation",
-              "width": null,
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Saves the current sequence and any subscenes or shots.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Find in Content Browser</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "image",
-              "image_id": 26395364,
-              "caption": "",
-              "alt_text": "sequencer find",
-              "image": {
-                "id": 26395364,
-                "file_name": "FindCB.png",
-                "file_size": 814,
-                "content_type": "image/png",
-                "created_at": "2026-01-19T19:24:27.696+00:00",
-                "height": 25,
-                "width": 24,
-                "storage_key": "bf37f8bc-8f92-405c-a0aa-6a5b6c1702f9",
-                "context": "documentation"
-              },
-              "storage_key": "bf37f8bc-8f92-405c-a0aa-6a5b6c1702f9",
-              "context": "documentation",
-              "width": null,
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Locates the current sequence's Level Sequence asset in the Content Browser.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<a data-document-id=\"3231539\" href=\"https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-toolbar-in-unreal-engine?application_version=5.8\">Create Camera</a>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "image",
-              "image_id": 26395365,
-              "caption": "",
-              "alt_text": "sequencer camera",
-              "image": {
-                "id": 26395365,
-                "file_name": "Camera.png",
-                "file_size": 838,
-                "content_type": "image/png",
-                "created_at": "2026-01-19T19:24:27.793+00:00",
-                "height": 25,
-                "width": 24,
-                "storage_key": "52b93f05-a804-4d5b-9b92-1b5940186aa6",
-                "context": "documentation"
-              },
-              "storage_key": "52b93f05-a804-4d5b-9b92-1b5940186aa6",
-              "context": "documentation",
-              "width": null,
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Creates a new <strong><a data-document-id=\"3231737\" href=\"https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8\">Cine Camera Actor</a></strong>. A new <strong><a data-document-id=\"3231594\" href=\"https://dev.epicgames.com/documentation/unreal-engine/cinematic-camera-cut-track-in-unreal-engine?application_version=5.8\">Camera Cut Track</a></strong> will also be created and will reference this camera if one had not already been created.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<a data-document-id=\"3231539\" href=\"https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-toolbar-in-unreal-engine?application_version=5.8\">Render</a>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "image",
-              "image_id": 26395366,
-              "caption": "",
-              "alt_text": "sequencer render",
-              "image": {
-                "id": 26395366,
-                "file_name": "Render.png",
-                "file_size": 767,
-                "content_type": "image/png",
-                "created_at": "2026-01-19T19:24:27.918+00:00",
-                "height": 25,
-                "width": 24,
-                "storage_key": "7359ff39-ee0a-4abc-8d7d-f30933b5a58b",
-                "context": "documentation"
-              },
-              "storage_key": "7359ff39-ee0a-4abc-8d7d-f30933b5a58b",
-              "context": "documentation",
-              "width": null,
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Opens the <strong><a href=\"animating-characters-and-objects/Sequencer/Overview/RenderMovieSettings\"></a></strong> Settings dialog, or the <strong><a href=\"animating-characters-and-objects/Sequencer/movie-render-pipeline#movierenderqueue\">Movie Render Queue</a></strong> if its plugin is enabled.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<a data-document-id=\"3231539\" href=\"https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-toolbar-in-unreal-engine?application_version=5.8\">Director Blueprint</a>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "image",
-              "image_id": 26395367,
-              "caption": "",
-              "alt_text": "sequencer director",
-              "image": {
-                "id": 26395367,
-                "file_name": "DirectorBP.png",
-                "file_size": 711,
-                "content_type": "image/png",
-                "created_at": "2026-01-19T19:24:27.990+00:00",
-                "height": 25,
-                "width": 24,
-                "storage_key": "fd2fee70-e35a-4ec3-b9b8-3534e9670e3f",
-                "context": "documentation"
-              },
-              "storage_key": "fd2fee70-e35a-4ec3-b9b8-3534e9670e3f",
-              "context": "documentation",
-              "width": null,
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Opens the Director Blueprint for this sequence, from which <strong><a data-document-id=\"3231545\" href=\"https://dev.epicgames.com/documentation/unreal-engine/cinematic-event-track-in-unreal-engine?application_version=5.8\">Event Track</a></strong> logic can be accessed.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<a data-document-id=\"3231539\" href=\"https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-toolbar-in-unreal-engine?application_version=5.8\">Actions</a>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "image",
-              "image_id": 26395368,
-              "caption": "",
-              "alt_text": "sequencer actions",
-              "image": {
-                "id": 26395368,
-                "file_name": "Actions.png",
-                "file_size": 614,
-                "content_type": "image/png",
-                "created_at": "2026-01-19T19:24:28.071+00:00",
-                "height": 25,
-                "width": 24,
-                "storage_key": "d8b0d06e-04a0-41b7-9d4f-feb727e323f3",
-                "context": "documentation"
-              },
-              "storage_key": "d8b0d06e-04a0-41b7-9d4f-feb727e323f3",
-              "context": "documentation",
-              "width": null,
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Lists various sequence editor actions such as saving, import/export, baking, and selection editing.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<a data-document-id=\"3231539\" href=\"https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-toolbar-in-unreal-engine?application_version=5.8\">View Options</a>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "image",
-              "image_id": 26395369,
-              "caption": "",
-              "alt_text": "sequencer view options",
-              "image": {
-                "id": 26395369,
-                "file_name": "View.png",
-                "file_size": 753,
-                "content_type": "image/png",
-                "created_at": "2026-01-19T19:24:28.182+00:00",
-                "height": 25,
-                "width": 24,
-                "storage_key": "49a637c6-35d5-4a8a-94ab-1dc61d84e4c9",
-                "context": "documentation"
-              },
-              "storage_key": "49a637c6-35d5-4a8a-94ab-1dc61d84e4c9",
-              "context": "documentation",
-              "width": null,
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Lists various sequence view options.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<a data-document-id=\"3231539\" href=\"https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-toolbar-in-unreal-engine?application_version=5.8\">Playback Options</a>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "image",
-              "image_id": 26395370,
-              "caption": "",
-              "alt_text": "sequencer playback options",
-              "image": {
-                "id": 26395370,
-                "file_name": "Playback.png",
-                "file_size": 394,
-                "content_type": "image/png",
-                "created_at": "2026-01-19T19:24:28.231+00:00",
-                "height": 25,
-                "width": 24,
-                "storage_key": "c1072739-d497-4cb7-bf75-5e08aa27d982",
-                "context": "documentation"
-              },
-              "storage_key": "c1072739-d497-4cb7-bf75-5e08aa27d982",
-              "context": "documentation",
-              "width": null,
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Lists various playback options such as playrate, start/end times, and playhead behavior.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<a data-document-id=\"3231539\" href=\"https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-toolbar-in-unreal-engine?application_version=5.8\">Keyframe Options</a>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "image",
-              "image_id": 26395371,
-              "caption": "",
-              "alt_text": "sequencer keyframe options",
-              "image": {
-                "id": 26395371,
-                "file_name": "Keying.png",
-                "file_size": 526,
-                "content_type": "image/png",
-                "created_at": "2026-01-19T19:24:28.296+00:00",
-                "height": 25,
-                "width": 24,
-                "storage_key": "7f634ee6-8154-46f0-90b7-a30b2dd91bcb",
-                "context": "documentation"
-              },
-              "storage_key": "7f634ee6-8154-46f0-90b7-a30b2dd91bcb",
-              "context": "documentation",
-              "width": null,
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Lists settings for Auto Key transform keyframing behavior, and what default tangents are created.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<a data-document-id=\"3231539\" href=\"https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-toolbar-in-unreal-engine?application_version=5.8\">Auto Key</a>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "image",
-              "image_id": 26395372,
-              "caption": "",
-              "alt_text": "sequencer autokey",
-              "image": {
-                "id": 26395372,
-                "file_name": "Autokey.png",
-                "file_size": 756,
-                "content_type": "image/png",
-                "created_at": "2026-01-19T19:24:28.358+00:00",
-                "height": 25,
-                "width": 24,
-                "storage_key": "ebeaa4ec-51e6-483a-ac39-a718afc452e9",
-                "context": "documentation"
-              },
-              "storage_key": "ebeaa4ec-51e6-483a-ac39-a718afc452e9",
-              "context": "documentation",
-              "width": null,
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Enables Autokey mode, where keyframes are automatically created whenever a property or transform changes.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<a data-document-id=\"3231539\" href=\"https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-toolbar-in-unreal-engine?application_version=5.8\">Edit Options</a>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "image",
-              "image_id": 26395373,
-              "caption": "",
-              "alt_text": "sequencer edit options",
-              "image": {
-                "id": 26395373,
-                "file_name": "Edits.png",
-                "file_size": 543,
-                "content_type": "image/png",
-                "created_at": "2026-01-19T19:24:28.416+00:00",
-                "height": 25,
-                "width": 24,
-                "storage_key": "48d756c5-0538-40e1-974f-c36f0a4a9415",
-                "context": "documentation"
-              },
-              "storage_key": "48d756c5-0538-40e1-974f-c36f0a4a9415",
-              "context": "documentation",
-              "width": null,
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Lists settings for how edits from the Details panel are interpreted by Sequencer when using Auto Key.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<a data-document-id=\"3231539\" href=\"https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-toolbar-in-unreal-engine?application_version=5.8\">Snapping</a>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "image",
-              "image_id": 26395374,
-              "caption": "",
-              "alt_text": "sequencer snapping",
-              "image": {
-                "id": 26395374,
-                "file_name": "Snapping.png",
-                "file_size": 677,
-                "content_type": "image/png",
-                "created_at": "2026-01-19T19:24:28.496+00:00",
-                "height": 25,
-                "width": 24,
-                "storage_key": "e8e50238-8312-46bd-a3c6-be3d7282f0d0",
-                "context": "documentation"
-              },
-              "storage_key": "e8e50238-8312-46bd-a3c6-be3d7282f0d0",
-              "context": "documentation",
-              "width": null,
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Enables snapping. The dropdown menu next to this lists options for setting snapping rules for keyframes, sections, and the timeline.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<a data-document-id=\"3231539\" href=\"https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-toolbar-in-unreal-engine?application_version=5.8\">Frames Per Second</a>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "image",
-              "image_id": 26395375,
-              "caption": "",
-              "alt_text": "sequencer fps",
-              "image": {
-                "id": 26395375,
-                "file_name": "PlaybackOptions.png",
-                "file_size": 832,
-                "content_type": "image/png",
-                "created_at": "2026-01-19T19:24:28.582+00:00",
-                "height": 25,
-                "width": 59,
-                "storage_key": "0c206d89-4346-49c9-bc74-3d3ba82bea2e",
-                "context": "documentation"
-              },
-              "storage_key": "0c206d89-4346-49c9-bc74-3d3ba82bea2e",
-              "context": "documentation",
-              "width": null,
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Lists settings for various Frames Per Second (FPS) targets at runtime. Also contains options to enable the runtime to lock to the chosen frame rate.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<a data-document-id=\"3231539\" href=\"https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-toolbar-in-unreal-engine?application_version=5.8\">Curve Editor</a>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "image",
-              "image_id": 26395376,
-              "caption": "",
-              "alt_text": "sequencer curve editor",
-              "image": {
-                "id": 26395376,
-                "file_name": "CurveEditor.png",
-                "file_size": 564,
-                "content_type": "image/png",
-                "created_at": "2026-01-19T19:24:28.639+00:00",
-                "height": 25,
-                "width": 24,
-                "storage_key": "502793cc-5899-4338-bb55-dbb51548ce3c",
-                "context": "documentation"
-              },
-              "storage_key": "502793cc-5899-4338-bb55-dbb51548ce3c",
-              "context": "documentation",
-              "width": null,
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Opens the <strong><a data-document-id=\"3231544\" href=\"https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8\">Curve Editor</a></strong> which is used for fine tuning of animation keyframes and tangents.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<a data-document-id=\"3231539\" href=\"https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-toolbar-in-unreal-engine?application_version=5.8\">Breadcrumbs</a>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "image",
-              "image_id": 26395377,
-              "caption": "",
-              "alt_text": "sequencer breadcrumbs",
-              "image": {
-                "id": 26395377,
-                "file_name": "Breadcrumbs.png",
-                "file_size": 3436,
-                "content_type": "image/png",
-                "created_at": "2026-01-19T19:24:28.717+00:00",
-                "height": 25,
-                "width": 210,
-                "storage_key": "b8b6bfcb-cd15-4563-b81c-e9561d9a2a45",
-                "context": "documentation"
-              },
-              "storage_key": "b8b6bfcb-cd15-4563-b81c-e9561d9a2a45",
-              "context": "documentation",
-              "width": null,
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Displays the current sequence name, and is used to navigate master sequences and shots.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Lock</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "image",
-              "image_id": 26395378,
-              "caption": "",
-              "alt_text": "sequencer lock",
-              "image": {
-                "id": 26395378,
-                "file_name": "Lock.png",
-                "file_size": 392,
-                "content_type": "image/png",
-                "created_at": "2026-01-19T19:24:28.800+00:00",
-                "height": 25,
-                "width": 25,
-                "storage_key": "e42accf1-0fe4-488f-983b-5e0e90db20ad",
-                "context": "documentation"
-              },
-              "storage_key": "e42accf1-0fe4-488f-983b-5e0e90db20ad",
-              "context": "documentation",
-              "width": null,
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Locks the entire sequence to prevent editing.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "j1L4",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+| Name | Icon | Description |
+| --- | --- | --- |
+| [World](sequencer-cinematic-toolbar-in-unreal-engine.md) | ![sequencer world](https://dev.epicgames.com/community/api/documentation/image/dc5caa23-d662-4f46-9e8a-f33f95c24a36) | Lists information on the current world context, Level Sequence Actor, and playback realm. It contains options for specifying whether you want your sequence to autobind to Play In Editor (PIE), Simulation, or other runtime sessions. |
+| **Save** | ![sequencer save](https://dev.epicgames.com/community/api/documentation/image/1eefd7cc-eb88-4f34-85df-853b00128fc8) | Saves the current sequence and any subscenes or shots. |
+| **Find in Content Browser** | ![sequencer find](https://dev.epicgames.com/community/api/documentation/image/bf37f8bc-8f92-405c-a0aa-6a5b6c1702f9) | Locates the current sequence's Level Sequence asset in the Content Browser. |
+| [Create Camera](sequencer-cinematic-toolbar-in-unreal-engine.md) | ![sequencer camera](https://dev.epicgames.com/community/api/documentation/image/52b93f05-a804-4d5b-9b92-1b5940186aa6) | Creates a new **[Cine Camera Actor](cinematic-cameras-in-unreal-engine.md)**. A new **[Camera Cut Track](cinematic-camera-cut-track-in-unreal-engine.md)** will also be created and will reference this camera if one had not already been created. |
+| [Render](sequencer-cinematic-toolbar-in-unreal-engine.md) | ![sequencer render](https://dev.epicgames.com/community/api/documentation/image/7359ff39-ee0a-4abc-8d7d-f30933b5a58b) | Opens the Settings dialog, or the **[Movie Render Queue](animating-characters-and-objects/Sequencer/movie-render-pipeline#movierenderqueue)** if its plugin is enabled. |
+| [Director Blueprint](sequencer-cinematic-toolbar-in-unreal-engine.md) | ![sequencer director](https://dev.epicgames.com/community/api/documentation/image/fd2fee70-e35a-4ec3-b9b8-3534e9670e3f) | Opens the Director Blueprint for this sequence, from which **[Event Track](cinematic-event-track-in-unreal-engine.md)** logic can be accessed. |
+| [Actions](sequencer-cinematic-toolbar-in-unreal-engine.md) | ![sequencer actions](https://dev.epicgames.com/community/api/documentation/image/d8b0d06e-04a0-41b7-9d4f-feb727e323f3) | Lists various sequence editor actions such as saving, import/export, baking, and selection editing. |
+| [View Options](sequencer-cinematic-toolbar-in-unreal-engine.md) | ![sequencer view options](https://dev.epicgames.com/community/api/documentation/image/49a637c6-35d5-4a8a-94ab-1dc61d84e4c9) | Lists various sequence view options. |
+| [Playback Options](sequencer-cinematic-toolbar-in-unreal-engine.md) | ![sequencer playback options](https://dev.epicgames.com/community/api/documentation/image/c1072739-d497-4cb7-bf75-5e08aa27d982) | Lists various playback options such as playrate, start/end times, and playhead behavior. |
+| [Keyframe Options](sequencer-cinematic-toolbar-in-unreal-engine.md) | ![sequencer keyframe options](https://dev.epicgames.com/community/api/documentation/image/7f634ee6-8154-46f0-90b7-a30b2dd91bcb) | Lists settings for Auto Key transform keyframing behavior, and what default tangents are created. |
+| [Auto Key](sequencer-cinematic-toolbar-in-unreal-engine.md) | ![sequencer autokey](https://dev.epicgames.com/community/api/documentation/image/ebeaa4ec-51e6-483a-ac39-a718afc452e9) | Enables Autokey mode, where keyframes are automatically created whenever a property or transform changes. |
+| [Edit Options](sequencer-cinematic-toolbar-in-unreal-engine.md) | ![sequencer edit options](https://dev.epicgames.com/community/api/documentation/image/48d756c5-0538-40e1-974f-c36f0a4a9415) | Lists settings for how edits from the Details panel are interpreted by Sequencer when using Auto Key. |
+| [Snapping](sequencer-cinematic-toolbar-in-unreal-engine.md) | ![sequencer snapping](https://dev.epicgames.com/community/api/documentation/image/e8e50238-8312-46bd-a3c6-be3d7282f0d0) | Enables snapping. The dropdown menu next to this lists options for setting snapping rules for keyframes, sections, and the timeline. |
+| [Frames Per Second](sequencer-cinematic-toolbar-in-unreal-engine.md) | ![sequencer fps](https://dev.epicgames.com/community/api/documentation/image/0c206d89-4346-49c9-bc74-3d3ba82bea2e) | Lists settings for various Frames Per Second (FPS) targets at runtime. Also contains options to enable the runtime to lock to the chosen frame rate. |
+| [Curve Editor](sequencer-cinematic-toolbar-in-unreal-engine.md) | ![sequencer curve editor](https://dev.epicgames.com/community/api/documentation/image/502793cc-5899-4338-bb55-dbb51548ce3c) | Opens the **[Curve Editor](animation-curve-editor-in-unreal-engine.md)** which is used for fine tuning of animation keyframes and tangents. |
+| [Breadcrumbs](sequencer-cinematic-toolbar-in-unreal-engine.md) | ![sequencer breadcrumbs](https://dev.epicgames.com/community/api/documentation/image/b8b6bfcb-cd15-4563-b81c-e9561d9a2a45) | Displays the current sequence name, and is used to navigate master sequences and shots. |
+| **Lock** | ![sequencer lock](https://dev.epicgames.com/community/api/documentation/image/e42accf1-0fe4-488f-983b-5e0e90db20ad) | Locks the entire sequence to prevent editing. |
 
-Refer to [Sequence Editor toolbar](https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-toolbar-in-unreal-engine?application_version=5.8) for more information about Sequencer's toolbar.
+Refer to [Sequence Editor toolbar](sequencer-cinematic-toolbar-in-unreal-engine.md) for more information about Sequencer's toolbar.
 
 ## Outliner
 
@@ -846,19 +51,19 @@ The Sequencer Editor's Outliner contains a list of the Level Sequence asset's tr
 
 ![sequencer outliner overview with highlights](https://dev.epicgames.com/community/api/documentation/image/30e697d1-4fa4-4701-b6db-84a323350bf7)
 
-Refer to [Sequencer Tracks](https://dev.epicgames.com/documentation/unreal-engine/sequencer-track-list-in-unreal-engine?application_version=5.5) for more information about different types of tracks.
+Refer to [Sequencer Tracks](sequencer-track-list-in-unreal-engine.md) for more information about different types of tracks.
 
 ## Timeline
 
 The Sequencer's Timeline is a non-linear editing environment that represents the entire playable region of your Level Sequence asset. The Timeline includes horizontal regions for each Track, and can include assets, keyframes and timeline controls.
 
-The playback range of your Level Sequence asset is contained within **Start** (Green) and **End** (Red) markers. The current location of your playback is indicated by the [Playhead](https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-editor-unreal-engine?application_version=5.5#playhead).
+The playback range of your Level Sequence asset is contained within **Start** (Green) and **End** (Red) markers. The current location of your playback is indicated by the [Playhead](sequencer-cinematic-editor-unreal-engine.md#playhead).
 
 ![sequencer overview with highlights](https://dev.epicgames.com/community/api/documentation/image/8db0e44f-a6d1-43cc-b2d1-3ffc50f04d94)
 
 ### Navigation
 
-To navigate your Level Sequence asset in the Sequencer Editor, you can [pan](https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-editor-unreal-engine?application_version=5.5#panning) and [zoom](https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-editor-unreal-engine?application_version=5.5#zooming) within the timeline.
+To navigate your Level Sequence asset in the Sequencer Editor, you can [pan](sequencer-cinematic-editor-unreal-engine.md#panning) and [zoom](sequencer-cinematic-editor-unreal-engine.md#zooming) within the timeline.
 
 #### Panning
 
@@ -872,31 +77,10 @@ Dragging the middle area of the slider pans, while dragging the left/right margi
 
 [Video: V_axy6oN](https://dev.epicgames.com/community/api/cms/videos/V_axy6oN/embed.html)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Range Slider is enabled by default and can be disabled from the <strong>View Options</strong> dropdown in the Sequencer toolbar.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Image",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The Range Slider is enabled by default and can be disabled from the **View Options** dropdown in the Sequencer toolbar.
+>
+> Image
 
 Holding the right mouse button and dragging along the timeline enables panning horizontally and vertically.
 
@@ -932,7 +116,7 @@ The playhead displays the current time in the sequence and is one of the main co
 
 ![sequencer playhead](https://dev.epicgames.com/community/api/documentation/image/4ea8f932-a876-42e4-9342-886dc180b02d)
 
-You can **Left Mouse Button** (**LMB**)drag the playhead to change the current time in the sequence, and preview changes in the viewport. This is commonly referred to as "scrubbing". See [Scrubbing Responsiveness](https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-editor-unreal-engine?application_version=5.8#scrubbing-responsiveness) and [Synchronous Scrubbing](https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-editor-unreal-engine?application_version=5.8#synchronous-scrubbing) below for more information.
+You can **Left Mouse Button** (**LMB**)drag the playhead to change the current time in the sequence, and preview changes in the viewport. This is commonly referred to as "scrubbing". See [Scrubbing Responsiveness](sequencer-cinematic-editor-unreal-engine.md#scrubbing-responsiveness) and [Synchronous Scrubbing](sequencer-cinematic-editor-unreal-engine.md#synchronous-scrubbing) below for more information.
 
 [Video: V_xePSCW](https://dev.epicgames.com/community/api/cms/videos/V_xePSCW/embed.html)
 
@@ -959,47 +143,10 @@ You can also right-click the playhead or anywhere on the time bar to reveal addi
 | **Delete All Marks** | Remove all custom marks from the sequence. |   |
 | **Locked** | When enabled, all marks will be locked, which prevents marks from being edited allowing you to scrub the timeline slider freely. |   |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Playhead time indicator can display with an <strong>asterisk</strong> (*) if the current time is on a sub-frame or in-between frame. This can happen if <a data-document-id=\"3231539\" href=\"https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-toolbar-in-unreal-engine?application_version=5.8\">snapping</a> is disabled.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26395506,
-      "caption": "",
-      "alt_text": "sequencer sub frames asterisk",
-      "image": {
-        "id": 26395506,
-        "file_name": "Asterix.png",
-        "file_size": 29735,
-        "content_type": "image/png",
-        "created_at": "2026-01-19T20:14:32.687+00:00",
-        "height": 260,
-        "width": 791,
-        "storage_key": "330ed548-b33d-439a-a39f-978652b414c7",
-        "context": "documentation"
-      },
-      "storage_key": "330ed548-b33d-439a-a39f-978652b414c7",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The Playhead time indicator can display with an **asterisk** (\*) if the current time is on a sub-frame or in-between frame. This can happen if [snapping](sequencer-cinematic-toolbar-in-unreal-engine.md) is disabled.
+>
+> ![sequencer sub frames asterisk](https://dev.epicgames.com/community/api/documentation/image/330ed548-b33d-439a-a39f-978652b414c7)
 
 #### Scrubbing Responsiveness
 
@@ -1012,24 +159,8 @@ Seeking a specific location and scrubbing along a track in Sequencer are both as
 
 For convenience, Media Sections display media player and media file information directly in the Sequencer UI. This provides visual confirmation of the media player in use for playback.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Certain GOP codecs (H.264 in the screenshot below) might cause slow scrubbing performance; a yellow warning message is shown in such cases.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Certain GOP codecs (H.264 in the screenshot below) might cause slow scrubbing performance; a yellow warning message is shown in such cases.
 
 ![Codec warning message in Sequencer UI](https://dev.epicgames.com/community/api/documentation/image/bfaf05ac-00d9-48a6-a317-723f31921f62)
 
@@ -1037,24 +168,8 @@ For convenience, Media Sections display media player and media file information 
 
 For use-cases where you need perfect frame alignment while scrubbing, for example when animating in Sequencer against reference video footage, you can enable the **Synchronous Scrubbing** Sequencer media track option. It aligns the video and animation frames exactly where the playhead is located, which ensures perfect alignment at some editor scrubbing responsiveness cost. This option is disabled by default to favor speed and responsiveness.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This setting only affects scrubbing, it has no impact on playback which is always frame accurate.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This setting only affects scrubbing, it has no impact on playback which is always frame accurate.
 
 ![Synchronous Scrubbing](https://dev.epicgames.com/community/api/documentation/image/181c1ed1-d593-47e5-a1b4-0e2aa8c9ac78)
 
@@ -1104,8 +219,8 @@ Use these properties to observe and set Custom Frame Mark behavior when creating
 | **Label** | Sets a name for the Custom Frame Mark. The value set will be visible in the Sequencer Timeline at the top of the Mark flag. |
 | **Comment** | Adds comments associated with the custom mark. |
 | **Color** | Sets a custom color for the Mark flag in the Sequencer Timeline. |
-| **Is Determinism Fence?** | When enabled, the Mark is treated as a **Determinism Fence**, which ensures that all Sequencer Components are evaluated at the Mark's location in the Sequencer Timeline. Determinism Fences cannot be crossed with a single evaluation, and force the evaluation to be conducted in two separate parts, ensuring an accurate evaluation of all present Sequencer components. |
-| **Add Mark** | Creates a new custom mark at the timecode your cursor is at. |
+| **Is Determinism Fence?** | When enabled, the Mark is treated as a **Determinism Fence**, which ensures that all Sequencer Components are evaluated at the Mark's location in the Sequencer Timeline. Determinism Fences cannot be crossed with a single evaluation, and force the evaluation to be conducted in two separate parts, ensuring an accurate evaluation of all present Sequencer components. > [!TIP] > It is recommended to add Marks, with the **Is Determinism Fence** property enabled, to important frames in your Level Sequence, in order to ensure accurate playback at runtime. |
+| **Add Mark** | Creates a new custom mark at the timecode your cursor is at. > [!NOTE] > Only one custom mark can exist per level sequence frame. |
 | **Delete Mark** | Deletes the currently selected mark. |
 | **Delete All Marks** | Deletes all custom marks within the level sequence asset. |
 
@@ -1119,7 +234,7 @@ Buttons for toggling playing, pausing, and other playback-related functions are 
 
 | Icon | Description |
 | --- | --- |
-| ![sequencer record button take recorder](https://dev.epicgames.com/community/api/documentation/image/cc94a050-e237-4998-9d39-1694ec05e5e8) | Records the motion of a selected actor in the Sequencer Outliner, using **Take Recorder**. |
+| ![sequencer record button take recorder](https://dev.epicgames.com/community/api/documentation/image/cc94a050-e237-4998-9d39-1694ec05e5e8) | Records the motion of a selected actor in the Sequencer Outliner, using **Take Recorder**. > [!WARNING] > In order to use this playback control, you must install the Take Recorder plugin. For more information, see the [Take Recorder](take-recorder-in-unreal-engine.md) documentation. |
 | ![Image](https://dev.epicgames.com/community/api/documentation/image/3bb153c8-ed46-4fd7-9815-57305b61d04a) | Sets the start time of the sequence to the current location of the playhead. |
 | ![Image](https://dev.epicgames.com/community/api/documentation/image/6e7afc35-7521-4196-b982-b2c6e4a74d07) | Jumps to the start of the sequence. |
 | ![Image](https://dev.epicgames.com/community/api/documentation/image/978d84c3-fd2f-4772-a96c-f316508665cb) | Jumps to the previous keyframe in the selected track. |

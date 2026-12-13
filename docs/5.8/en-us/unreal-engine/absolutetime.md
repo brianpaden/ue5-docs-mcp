@@ -1,6 +1,6 @@
 # Absolute Time
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/AbsoluteTime
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/absolutetime
 
 > Application Version: 5.8
 

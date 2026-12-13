@@ -1,8 +1,10 @@
 # Make Articulation Drive Data
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/MakeArticulationDriveData
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/makearticulationdrivedata
 
 > Application Version: 5.8
+
+Helper to simplify creation of drive data for a typical articulation (i.e. no linear drive, but with an angular drive)
 
 ### Description
 

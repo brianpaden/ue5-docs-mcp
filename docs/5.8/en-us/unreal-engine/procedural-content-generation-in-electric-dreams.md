@@ -4,12 +4,14 @@
 
 > Application Version: 5.8
 
+Learn how Electric Dreams incorporates traditional and procedural workflows in Unreal Engine.
+
 The **Electric Dreams Environment** incorporates both traditional and procedural workflows directly within Unreal Engine using the **Procedural Content Generation** framework (PCG). This page discusses the PCG framework in the context of the Electric Dreams demo with a description of important pieces that you can find in the sample, including:
 
-* [Tools](https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-in-electric-dreams?application_version=5.8#tools)
-* [Custom Nodes and Subgraphs](https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-in-electric-dreams?application_version=5.8#customnodesandsubgraphs)
+* [Tools](procedural-content-generation-in-electric-dreams.md#tools)
+* [Custom Nodes and Subgraphs](procedural-content-generation-in-electric-dreams.md#customnodesandsubgraphs)
 
-To learn more about the Procedural Content Generation framework in Unreal Engine, see our [Procedural Content Generation framework](https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-framework-in-unreal-engine?application_version=5.8) documentation.
+To learn more about the Procedural Content Generation framework in Unreal Engine, see our [Procedural Content Generation framework](procedural-content-generation-framework-in-unreal-engine.md) documentation.
 
 ## Tools
 
@@ -21,7 +23,7 @@ This section describes the tools used to produce the Electric Dreams Environment
 
 The **Level to PCG Asset Utility** exports all static meshes, hierarchical instanced static meshes (HISM), and instanced static meshes (ISM) within a selected Level to a [PCG Settings](https://dev.epicgames.com/documentation/404) asset. The data is stored as PCG [Point Data](https://dev.epicgames.com/documentation/404). In particular, the data is a point cloud of all the exported visuals with their transforms, mesh and material soft object paths, actor tags, and actor scene hierarchy information as [attributes](https://dev.epicgames.com/documentation/404).
 
-The resulting [PCG Settings](https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-in-electric-dreams?application_version=5.8#pcgsettings) asset can be added as an instanced node to any [PCG Graph](https://dev.epicgames.com/documentation/404). This PCG [Point Data](https://dev.epicgames.com/documentation/404) can then be processed by any procedural rule (PCG Graph) to be augmented and/or spawned.
+The resulting [PCG Settings](procedural-content-generation-in-electric-dreams.md#pcgsettings) asset can be added as an instanced node to any [PCG Graph](https://dev.epicgames.com/documentation/404). This PCG [Point Data](https://dev.epicgames.com/documentation/404) can then be processed by any procedural rule (PCG Graph) to be augmented and/or spawned.
 
 #### Setup
 
@@ -38,19 +40,29 @@ To use the Level to PGG Asset Utility workflow, follow these steps:
 1. Select a Level in the **Content Browser**.
 2. Right-click and select the **Scripted Asset Action > PCG - Level To PCG Settings**.
 
+   ![Level to PCG Asset Utility](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c830d300-95ba-49f5-a37a-ef6d006cb597/level-to-pcg.png)
+
    Click image to expand.
 
-   If the selected level is [World Partitioned](https://dev.epicgames.com/documentation/unreal-engine/world-partition-in-unreal-engine?application_version=5.8) or [One File Per Actor](https://dev.epicgames.com/documentation/unreal-engine/one-file-per-actor-in-unreal-engine?application_version=5.8) (OFPA) you'll first need to open it in the editor and load its content. For non-OFPA levels, it can be done directly from the content browser without opening the level in the editor.
+   > [!NOTE]
+   >
+   > If the selected level is [World Partitioned](world-partition-in-unreal-engine.md) or [One File Per Actor](one-file-per-actor-in-unreal-engine.md) (OFPA) you'll first need to open it in the editor and load its content. For non-OFPA levels, it can be done directly from the content browser without opening the level in the editor.
 3. The previous step creates a **PCG Settings** asset next to the selected Level file using the level name with a "\_PCG" suffix appended to the level name. If a [PCG Settings](https://dev.epicgames.com/documentation/404) asset with this name already exists, the existing asset is updated instead of creating a new one.
 4. Drag and drop the **PCG Setting** file from the **Content Browser** directly into your **PCG Graph** as an **Instanced** node.
 5. In the **PCG Graph**, connect the asset node's **Points** output to the source input of a **Copy Points** node and target the sets of points to which the source points should be copied onto.
 
-   In the copy points node, set the Attribute Inheritance to Source Only to speed up processing when possible.
+   > [!TIP]
+   >
+   > In the copy points node, set the Attribute Inheritance to Source Only to speed up processing when possible.
 6. Connect the **Copy Points** output to a **Static Mesh Spawner** node with its **Mesh Selector Type** set to "PCGMeshSelectorByAttribute" and its **Attribute Name** set to "Mesh".
+
+   ![Material Overrides in Static Mesh Spawner](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/50c65535-bd16-4454-99f1-3c07b92a7cb1/material-overrides.png)
 
    Click image to expand.
 
-   By Attribute Material Overrides can be activated with "Material" as the value for Index0 if material overrides were used on the exported visuals.
+   > [!NOTE]
+   >
+   > By Attribute Material Overrides can be activated with "Material" as the value for Index0 if material overrides were used on the exported visuals.
 
 You can also use the exported **Actor Tags** attributes to filter points using the **Point Filter** node in the [PCG Graph](https://dev.epicgames.com/documentation/404). Examples of *tag filtering* use cases include:
 
@@ -125,6 +137,8 @@ A default reference level is assigned when the editor utility widget is run. The
 
 This default can be customized by changing the assigned level in the widget construction script.
 
+![Change Default Reference Level](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/add5543a-d756-4bca-a0f0-9fdf3545087b/default-reference-level.png)
+
 Click image to expand.
 
 ###### Set Reference Level
@@ -164,11 +178,13 @@ The following [PCG Graphs](https://dev.epicgames.com/documentation/404) use thes
 
 #### How to Use
 
+![Typical use of Hierarchy nodes in a PCG Graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/06a482fa-aaf1-4302-a3e3-adc5ec3121ec/hierarchy-graph.png)
+
 Typical use of Hierarchy nodes in a PCG Graph. (Click image to expand.)
 
 Typical use of the hierarchy nodes in the [PCG Graph](https://dev.epicgames.com/documentation/404) follows these steps:
 
-1. The **Level to PCG asset utility** converts a level to a [PCG Settings](https://dev.epicgames.com/documentation/404) asset containing PCG Points with associated scene hierarchy information stored as metadata [attributes](https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-in-electric-dreams?application_version=5.8#pcgattribute).
+1. The **Level to PCG asset utility** converts a level to a [PCG Settings](https://dev.epicgames.com/documentation/404) asset containing PCG Points with associated scene hierarchy information stored as metadata [attributes](procedural-content-generation-in-electric-dreams.md#pcgattribute).
 2. The **SG\_CopyPointsWithHierarchy** subgraph duplicates the [PCG Settings](https://dev.epicgames.com/documentation/404) assets at multiple locations using target point transforms, similar to what the **Copy Points** node does, but also maintaining and offsetting hierarchy attributes values so that parenting information becomes unique to each copy of the original asset's points.
 3. **Point Filter** nodes select points by attributes.
 4. **Transform Points** nodes with the **ApplyToAttributes** option transform selected points' relative transform attributes.
@@ -176,6 +192,8 @@ Typical use of the hierarchy nodes in the [PCG Graph](https://dev.epicgames.com/
 6. The **ApplyHierarchy** node applies the relative transform attributes, combined with the parent transforms, to the points.
 
 ##### Hierarchy Attributes Produced by a PCG Settings Node
+
+![Hierarchy attributes of FallenTree PCG Settings asset](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5b48dacb-9140-4294-a45f-6df2d2e5206b/hierarchy-pcg-settings.png)
 
 View of the Hierarchy attributes of the FallenTree PCG Settings asset. (Click image to expand.)
 
@@ -186,7 +204,7 @@ When exporting level actors to [PCG Settings](https://dev.epicgames.com/document
 | **ActorIndex** | int | Unique identifier of the point. |
 | **ParentActorIndex** | int | Unique identifier of the point's parent point. |
 | **HierarchyDepth** | int | How deep the point is in the parenting hierarchy. In other words, how many parents a point has between itself and the root point. |
-| **RelativeTransform** | transform | The offset transform between the point and its parent in the source level of the [PCG Settings](https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-in-electric-dreams?application_version=5.8#pcgsettings) asset. |
+| **RelativeTransform** | transform | The offset transform between the point and its parent in the source level of the [PCG Settings](procedural-content-generation-in-electric-dreams.md#pcgsettings) asset. |
 
 A dummy point represents the hierarchy root point with the following metadata attributes:
 
@@ -199,7 +217,11 @@ All points that have no parent specified in the source level hierarchy are paren
 
 ##### Hierarchy Attributes Transformed by SG\_CopyPointsWithHierarchy
 
+![Indicies produced for each copy of a PCG Asset](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ed884ea0-84eb-4a55-8095-51d2caf19904/hierarchy-sg-copy.png)
+
 Actor and Parent Actor Indices produced for each copy of the PCG Asset produced by SG\_CopyPointsWithHierarchy. Note the 6 different root points ActorIndex values. (Click image to expand.)
+
+![Copy Points with Hierarchy subgraph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4eeed0f6-346f-4bd8-9e21-aceb1b7f87da/sg-copy-subgraph.png)
 
 SG\_CopyPointsWithHierarchy subgraph. (Click image to expand.)
 
@@ -224,6 +246,8 @@ Points filtering in PCGDemo\_Ditch, using the Clutter attribute to randomly remo
 Points filtering in PCGDemo\_Ditch, using the RotZ attribute to randomly rotate points in a hierarchy.
 
 In the two images above, points are selected by tag, either filtered out or rotated, then merged back with points that were not selected by the **Point Filter**. This **Merge** operation is important because it ensures that all points, transformed or not, stay in the same data stream and can be processed together later when applying the final point transformations.
+
+![Relative Transform Attribute](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bbc25766-ef65-45ec-932c-73bb44673a07/relative-transform.png)
 
 Click image to expand.
 
@@ -266,6 +290,8 @@ The content file path for the Flat Area Detector subgraph is: `/Game/PCG/Graphs/
 
 To use the Flat Area Detector as a node in a [PCG Graph](https://dev.epicgames.com/documentation/404), drag and drop this graph from the **Content Browser** into the **PCG Graph** editor:
 
+![Flat Area Detector Graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e6c68d79-12c4-4f3d-a9bb-f29d3d4d84c3/flat-area-graph.png)
+
 Click image to expand.
 
 ##### Description of Node Pins
@@ -283,6 +309,8 @@ The **DiscardPointsInBumpyAreas** node has the following pins and descriptions:
 | **Out** | Points | The set of remaining points that passed the HeightThreshold and NormalThreshold tests. |
 
 #### Subgraph Overview
+
+![Discard Points Graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f36e2836-1a78-4bec-905a-05e29296eda6/discard-points-graph.png)
 
 Click image to expand.
 
@@ -310,9 +338,13 @@ The flattened points, represented by the blue wireframes in the images above, ar
 
 The four sample points are projected to the surface taking into account position and orientation. The difference between these projected points and the blue wireframe is then computed. This difference node outputs the points that are outside the plane.
 
-Enabling the Debug state of these three nodes displays the blue wireframe, the four sample points in green, and the sample points that are not intersecting with the blue plane (visually, the blue wireframe) in red as seen in the images above.
+> [!TIP]
+>
+> Enabling the Debug state of these three nodes displays the blue wireframe, the four sample points in green, and the sample points that are not intersecting with the blue plane (visually, the blue wireframe) in red as seen in the images above.
 
 ##### Estimate the Variance of the Sample Points Orientation
+
+![Normal Variance Test](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e35c3652-0ff3-46cc-9205-5003e2af8284/normal-variance.png)
 
 Click image to expand.
 
@@ -324,9 +356,13 @@ Next, the variance of the sample points orientation is estimated. A point is cre
 
 The image on the left represents a Normal Threshold value of -300, pushing down the blue solid plane along its up vector. The image on the right represents a Normal Threshold of -10. Using this value, the intersection now outputs a point shown as a red axis tripod. This demonstrates how to use Normal Threshold value to control the output of the intersection based on the variance of the sample points orientation.
 
-Parallel sample points/planes only intersect with the solid blue point at a Normal Threshold value of 0.
+> [!NOTE]
+>
+> Parallel sample points/planes only intersect with the solid blue point at a Normal Threshold value of 0.
 
 ##### Final Point Filtering
+
+![Final Point Filtering](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ff7c9081-93d2-46a3-8022-ba5b7b017d7b/final-filtering.png)
 
 Click image to expand.
 
@@ -352,6 +388,8 @@ The content file path for the LookAt custom node is: `/Game/PCG/Assets/PCGCustom
 #### How to Use
 
 The LookAt node iterates through a single point data input and expects a vector3 attribute as per point look at target coordinates.
+
+![Rotate Fog Cards with Look At](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1b32a0b2-44b7-4bee-9b53-f3e4fbe189d2/rotate-fog-cards.png)
 
 Click image to expand.
 

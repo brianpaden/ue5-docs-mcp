@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of Logging for Network Games.
+
 ## Logging for Networked Games
 
 **Client** and **Server** logs are important for identifying and debugging networking issues. While many networking logs fall into the **LogNet** category, we recommend checking log categories that are more closely related to specific systems to provide greater insight into any issues.
@@ -25,114 +27,48 @@ You can enable these log categories and adjust their verbosity by the following 
 
 Pass the `LogCmds` command line argument:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "-LogCmds=&quot;&lt;LOG_CATEGORY&gt; &lt;LOG_VERBOSITY&gt;&quot;",
-  "lines_of_code": 1,
-  "id": 59777,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo1OTc3NywidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjM3OjEzKzAwOjAwIn0=--bbfd5dd37692c3c568595850c68898e6aa548ed3cc35492c8e1510bb6204efce",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+-LogCmds="<LOG_CATEGORY> <LOG_VERBOSITY>"
 ```
 
 For example, to set `LogNetTraffic` to `VeryVerbose`:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "-LogCmds=&quot;LogNetTraffic VeryVerbose&quot;",
-  "lines_of_code": 1,
-  "id": 59778,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo1OTc3OCwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjM3OjEzKzAwOjAwIn0=--d4a3ba5bee143732462e15a93fc687234ec407195e6800bc5bf40f3559823ce1",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+-LogCmds="LogNetTraffic VeryVerbose"
 ```
 
 ### Console Command
 
 Use the `Log` console command:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "Log &lt;LOG_CATEGORY&gt; &lt;LOG_VERBOSITY&gt;",
-  "lines_of_code": 1,
-  "id": 59779,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo1OTc3OSwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjM3OjEzKzAwOjAwIn0=--a270093e81e63eeb28805ccbc8c472f6c192b8d8d7d21a98418409284b2ec58d",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+Log <LOG_CATEGORY> <LOG_VERBOSITY>
 ```
 
 For example, to set `LogNetTraffic` to `Verbose`:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "Log LogNetTraffic Verbose",
-  "lines_of_code": 1,
-  "id": 59780,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo1OTc4MCwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjM3OjEzKzAwOjAwIn0=--2013aa236e174bac1b5bbf9c56daf2ff1e651feb117c5b50f940e0ea14cfc75d",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+Log LogNetTraffic Verbose
 ```
 
 ### Engine Configuration
 
 Set them in your project's `DefaultEngine.ini.`:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "[Core.Log]\n&lt;LOG_CATEGORY1&gt;=&lt;LOG_VERBOSITY1&gt;\n&lt;LOG_CATEGORY2&gt;=&lt;LOG_VERBOSITY2&gt;\n...",
-  "lines_of_code": 4,
-  "id": 59781,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo1OTc4MSwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjM3OjEzKzAwOjAwIn0=--3aade421012671128563af8ad0ca4804bf74166dd9cda564ba9271a88be01c46",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+[Core.Log]
+<LOG_CATEGORY1>=<LOG_VERBOSITY1>
+<LOG_CATEGORY2>=<LOG_VERBOSITY2>
+...
 ```
 
 For example, to set multiple categories to different verbosities:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "[Core.Log]\nLogNetPackageMap=Log\nLogNetTraffic=Verbose\nLogRep=VeryVerbose",
-  "lines_of_code": 4,
-  "id": 59782,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo1OTc4MiwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjM3OjEzKzAwOjAwIn0=--2d5a552b9281956cf1beaca2c6cf19e2db9347e0b34c174e1369b65bc9c18da9",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+[Core.Log]
+LogNetPackageMap=Log
+LogNetTraffic=Verbose
+LogRep=VeryVerbose
 ```
 
 ## Helpful Errors
@@ -146,21 +82,5 @@ When reading logs, the following list can be useful for determining what kind of
 
 The command-line argument `-LogTrace=<PARTIAL_LOG_LINE>` performs stack traces from partial log message strings. For example: `-LogTrace=UNetConnection::Close` will produce a stack trace whenever `UNetConnection::Close` is printed to the logs. The command-line argument `-DumpRPCs` provides the capability to dump RPCs and their parameters, which can be useful for tracking what RPCs are being sent and their parameters.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "LogTrace and DumpRPCs both require <strong>NetcodeUnitTest</strong> to be enabled.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> LogTrace and DumpRPCs both require **NetcodeUnitTest** to be enabled.

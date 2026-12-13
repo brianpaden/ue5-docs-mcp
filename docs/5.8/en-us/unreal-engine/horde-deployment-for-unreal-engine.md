@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of deploying Horde for use with Unreal Engine.
+
 Horde is designed to be scalable and can be deployed in many different configurations depending on need. This page describes the system architecture of Horde, the various components that make it up, and the external services that it interfaces with.
 
 ## Components
@@ -14,10 +16,10 @@ Horde requires the following components:
   + A web frontend for Horde written in Typescript using React. The dashboard can be hosted by the regular Horde Server or a separate web server.
 * **Horde Server**
   + The core server code, written in C# / ASP.NET. It can be deployed in isolation or as a horizontally scaled service with multiple instances behind a load balancer. Supported on Windows and Linux.
-  + See: [Deployment > Server](https://dev.epicgames.com/documentation/unreal-engine/horde-server-for-unreal-engine?application_version=5.8)
+  + See: [Deployment > Server](horde-server-for-unreal-engine.md)
 * **Horde Agent**
   + Software that runs on worker machines and executes tasks assigned to it by the Horde server. Written in C# / NET. Supported on Windows, Mac, and Linux.
-  + See: [Deployment > Agent](https://dev.epicgames.com/documentation/unreal-engine/horde-agent-deployment-for-unreal-engine?application_version=5.8)
+  + See: [Deployment > Agent](horde-agent-deployment-for-unreal-engine.md)
 * **MongoDB** database (or compatible)
   + A document database used to track and persist Horde state, such as jobs, users, agents, and so on. Unless configured otherwise, Horde will automatically create a local MongoDB database on startup.
   + Standalone or hosted instances of MongoDB are available from [MongoDB, Inc](https://www.mongodb.com/). Compatible hosted products are also available from Amazon ([DocumentDB](https://aws.amazon.com/documentdb/)) and Microsoft ([Azure CosmosDB](https://azure.microsoft.com/en-us/products/cosmos-db/)).
@@ -31,10 +33,10 @@ Horde requires the following components:
 
 * **Slack**
   + Horde supports sending notifications to [Slack](https://www.slack.com/) out of the box, though other backends can be supported through the `INotificationSink` interface.
-  + See: [Deployment > Integrations > Slack](https://dev.epicgames.com/documentation/unreal-engine/horde-integrations-for-unreal-engine?application_version=5.8#slack)
+  + See: [Deployment > Integrations > Slack](horde-integrations-for-unreal-engine.md#slack)
 * **Perforce**
   + Horde supports Perforce for revision control in a CI setting and supports reading configuration data directly from it.
-  + See: [Deployment > Integrations > Perforce](https://dev.epicgames.com/documentation/unreal-engine/horde-integrations-for-unreal-engine?application_version=5.8#perforce)
+  + See: [Deployment > Integrations > Perforce](horde-integrations-for-unreal-engine.md#perforce)
 * **Jira**
   + Horde has a system for tracking and triaging build health issues but can interface with an external issue service if desired. Horde ships with support for [Jira](https://www.atlassian.com/software/jira), though you can implement other backends through the the `IExternalIssueService` interface.
 
@@ -46,9 +48,9 @@ Epic Games' internal deployment of Horde is hosted on AWS and consists of the fo
 
 * Amazon Load Balancer for SSL termination and routing
 * 2 Linux containers serving the dashboard managed by Amazon ECS (0.25 vCPU, 0.5GB RAM each)
-* 10 Horde Server instances configured with the 'Server' [runmode](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#runmode-enum), running in Linux containers managed by Amazon ECS (4 vCPU, 16GB RAM each)
+* 10 Horde Server instances configured with the 'Server' [runmode](horde-settings-for-unreal-engine.md#runmode-enum), running in Linux containers managed by Amazon ECS (4 vCPU, 16GB RAM each)
   + These instances handle lightweight user-facing requests.
-* 2 Horde Server instances configured with the 'Worker' [runmode](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#runmode-enum), running in Linux containers managed by Amazon ECS (4 vCPU, 16GB RAM each)
+* 2 Horde Server instances configured with the 'Worker' [runmode](horde-settings-for-unreal-engine.md#runmode-enum), running in Linux containers managed by Amazon ECS (4 vCPU, 16GB RAM each)
   + These instances handle heavier scheduled tasks, such as replicating Perforce metadata, reading and updating config state, and starting scheduled jobs.
 * Amazon DocumentDB (compatible with MongoDB)
 * Amazon ElastiCache (compatible with Redis)

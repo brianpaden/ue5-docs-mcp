@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A guide for setting up a modular vehicle with the Chaos Modular Vehicle System.
+
 This guide explains how to set up a modular vehicle for simulation in the Chaos Physics Solver.
 
 The individual assets that make up a modular vehicle are as follows:
@@ -74,7 +76,9 @@ Now that you have created the Modular Vehicle Blueprint, open it in the Blueprin
    ![The Details panel for a Geometry Collection component](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5d0dea51-52a5-4fb8-8ab1-f8f8a6b4455b/wheel-details.png)
 3. In the **Details** panel, under **Chaos Physics** > **Clustering**, enable **Force Update Active Transforms**. If you don’t do this, then pieces that fall off the vehicle will follow the main actor around once they come to rest. This is due to an optimisation that will stop updating the transforms when the object is not moving. Ordinarily this is fine if the geometry collection has its own actor, however here we are parented to a shared moving actor.
 
-When using one wheel model for the entire vehicle, you might want to flip the wheels on one side of the vehicle for the wheels to look correct. This involves adding a 180 backdegree rotation to the Z rotation axis. This flipping of the axes will also require a change in the next step of this guide, when you set up of the simulation components associated with these parts.
+> [!NOTE]
+>
+> When using one wheel model for the entire vehicle, you might want to flip the wheels on one side of the vehicle for the wheels to look correct. This involves adding a 180 backdegree rotation to the Z rotation axis. This flipping of the axes will also require a change in the next step of this guide, when you set up of the simulation components associated with these parts.
 
 ## Add Simulation Components to the Geometry Collections
 

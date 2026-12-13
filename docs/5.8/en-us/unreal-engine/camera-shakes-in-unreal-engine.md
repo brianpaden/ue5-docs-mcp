@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
+Create camera shake effects in Unreal Engine.
+
 You can add a camera shake effect to your cameras using Unreal Engine's Camera Shake Blueprints. This guide provides an overview of how to create a **CameraShakeBase** Blueprint, the type of shakes that are available, and how to play them in Sequencer, Blueprints, and Camera Shake Sources.
 
 #### Prerequisites
 
-* You have an understanding of **[Sequencer](https://dev.epicgames.com/documentation/unreal-engine/how-to-make-movies-in-unreal-engine?application_version=5.8)** and know how to **[Create Camera Animation](https://dev.epicgames.com/documentation/unreal-engine/how-to-animate-cinematic-cameras-in-unreal-engine?application_version=5.8)**.
-* You have an understanding of **[Blueprints Visual Scripting](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8)**.
-* If you are using custom sequence-based shakes, then you must have an understanding of **[Template Sequences](https://dev.epicgames.com/documentation/unreal-engine/template-sequences-in-unreal-engine?application_version=5.8)**.
+* You have an understanding of **[Sequencer](how-to-make-movies-in-unreal-engine.md)** and know how to **[Create Camera Animation](how-to-animate-cinematic-cameras-in-unreal-engine.md)**.
+* You have an understanding of **[Blueprints Visual Scripting](blueprints-visual-scripting-in-unreal-engine.md)**.
+* If you are using custom sequence-based shakes, then you must have an understanding of **[Template Sequences](template-sequences-in-unreal-engine.md)**.
 * If you want to test camera shakes in gameplay, you can create a project using the **[Third Person Template](https://dev.epicgames.com/documentation/404)**.
 
 ## Camera Shake Creation
@@ -30,7 +32,7 @@ Camera shake assets have the following base details:
 | Name | Description |
 | --- | --- |
 | **Single Instance** | Enabling this will allow only a single instance of this shake to play at a time. Subsequent attempts to play this shake will restart it, instead of layering it additively. |
-| **Root Shake Pattern** | The [**Shake Type**](https://dev.epicgames.com/documentation/unreal-engine/camera-shakes-in-unreal-engine?application_version=5.8#rootshakepatterntypes) to use. |
+| **Root Shake Pattern** | The [**Shake Type**](camera-shakes-in-unreal-engine.md#rootshakepatterntypes) to use. |
 
 ## Root Shake Pattern Types
 
@@ -76,13 +78,13 @@ When you select **Wave Oscillator Camera Shake Pattern** for your **Root Shake P
 
 ![wave oscillator camera shake pattern details](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d8cf3fd7-a42e-47b0-8c83-145407eb20ae/wavedetails.png)
 
-The properties of **Location**, **Rotation**, **FOV**, and **Timing** for Sinusoidal Wave noise are the same as [**Perlin Noise**](https://dev.epicgames.com/documentation/unreal-engine/camera-shakes-in-unreal-engine?application_version=5.8#perlinnoise). However, when an axis is expanded, there is an additional property called **Initial Offset Type** from which you can specify if you want your waveform to begin at **Zero** or at a **Random** point along the curve.
+The properties of **Location**, **Rotation**, **FOV**, and **Timing** for Sinusoidal Wave noise are the same as [**Perlin Noise**](camera-shakes-in-unreal-engine.md#perlinnoise). However, when an axis is expanded, there is an additional property called **Initial Offset Type** from which you can specify if you want your waveform to begin at **Zero** or at a **Random** point along the curve.
 
 ![sine wave initial offset](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/318b5271-42aa-401f-ba2b-8ad8e7506ec9/waveoffset.png)
 
 ### Sequence Shake
 
-Sequence shakes generates shakes using camera animation contained within [**Camera Animation Sequences**](https://dev.epicgames.com/documentation/unreal-engine/template-sequences-in-unreal-engine?application_version=5.8#cameraanimationsequence). Sequence noise is useful in cases where you want full control over the camera's shake style and behavior.
+Sequence shakes generates shakes using camera animation contained within [**Camera Animation Sequences**](template-sequences-in-unreal-engine.md#cameraanimationsequence). Sequence noise is useful in cases where you want full control over the camera's shake style and behavior.
 
 ![sequence shake graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/071271cb-4414-4de2-9319-1618d3476b49/cenoise.png)
 
@@ -92,14 +94,16 @@ When you select **Sequence Camera Shake Pattern** for your **Root Shake Pattern*
 
 | Name | Description |
 | --- | --- |
-| **Sequence** | Specifies your [**Camera Animation Sequence Asset**](https://dev.epicgames.com/documentation/unreal-engine/template-sequences-in-unreal-engine?application_version=5.8#cameraanimationsequence). |
+| **Sequence** | Specifies your [**Camera Animation Sequence Asset**](template-sequences-in-unreal-engine.md#cameraanimationsequence). |
 | **Play Rate** | The speed of the shake effect. A value of 1 is normal speed, values less than 1 will play the shake slower, and values higher than 1 will play faster. |
 | **Scale** | A multiplier applied to the shake intensity. A value of 1 is normal intensity, values less than 1 will be less intense and values higher than 1 will be more intense. |
 | **Blend In/Out Time** | **Blend In/Out Time** controls the length of a linear blend at the start and end of the shake. A value of 0 means no blending will occur. |
 | **Random Segment Duration** | The duration of the random segment used if **Random Segment** is enabled. |
 | **Random Segment** | Enabling this will start playing the shake at a random point in the camera animation sequence. You must also set a value in the **Random Segment Duration** property to define a new length for the shake. This is useful if you have a very long camera shake animation and want to play random smaller segments from it. |
 
-Unlike in typical **Template Sequence** workflows, when creating a Camera Animation Sequence for use as a camera shake pattern, you do not need to set the section to additive.
+> [!NOTE]
+>
+> Unlike in typical **Template Sequence** workflows, when creating a Camera Animation Sequence for use as a camera shake pattern, you do not need to set the section to additive.
 
 ### Composite
 
@@ -153,15 +157,15 @@ Right-clicking the shake section and navigating to the **Properties** menu will 
 You can also play shakes from Blueprints using the **Start Camera Shake** node. The node contains parameters for specifying the **Shake**, **Scale**, and **Play Space**.
 
 ![start camera shake blueprint node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/78846e41-72fc-4fbb-a395-4ec60974fe96/shakebp1.png)
-
-
-The Start Camera Shake function requires a **Player Controller** or a **Camera Shake Source Component** as the target.
+> [!NOTE]
+>
+> The Start Camera Shake function requires a **Player Controller** or a **Camera Shake Source Component** as the target.
 
 ## Camera Shake Source
 
 The **Camera Shake Source** triggers camera shakes based on the camera's proximity to a location. It also contains controls for the size and radius of the shake influence. You can add it as an **Actor** in your Level, or as a **Component** in Blueprints.
 
-To add a **Camera Shake Source Actor** to your Level, drag it from the **[Place Actors](https://dev.epicgames.com/documentation/unreal-engine/placing-actors-in-unreal-engine?application_version=5.8)** panel into your Level.
+To add a **Camera Shake Source Actor** to your Level, drag it from the **[Place Actors](placing-actors-in-unreal-engine.md)** panel into your Level.
 
 ![camera shake source actor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/acc1c11b-8ca1-4e7c-9860-21de194e31da/addsourceactor.png)
 
@@ -192,7 +196,7 @@ Now when you play the game and approach the source point, you should see the sha
 
 ### Camera Shake Previewer
 
-The Camera Shake Previewer can be used to preview [**Camera Shake Sources**](https://dev.epicgames.com/documentation/unreal-engine/camera-shakes-in-unreal-engine?application_version=5.8#camerashakesource) in the editor without needing to start the game or simulation.
+The Camera Shake Previewer can be used to preview [**Camera Shake Sources**](camera-shakes-in-unreal-engine.md#camerashakesource) in the editor without needing to start the game or simulation.
 
 To open the previewer, navigate to Unreal Editor's main menu and select **Window > Camera Shake Previewer**.
 

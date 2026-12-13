@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Tools and configuration options for the Unreal VCam app.
+
 The **Tools** menu includes configurable settings and toggles that let you adjust how you interact with the Live Link-enabled device and the virtual camera in the Unreal Engine scene.
 
 To open the Tools menu, tap the **Wrench** icon on the right side of the screen.
@@ -16,14 +18,14 @@ The **Tools** menu includes the following settings:
 
 | Icon | Dial Name / Action | Description |
 | --- | --- | --- |
-| ![Takes Browser icon](https://dev.epicgames.com/community/api/documentation/image/75be7a59-4391-45cb-a8a8-f3a9b19c3a3e) | [Takes Browser](https://dev.epicgames.com/documentation/unreal-engine/unreal-vcam-tools-and-configuration-in-unreal-engine?application_version=5.8) | Opens the Virtual Camera’s Takes Browser, where you can search for and open level sequences for review or recording. |
-| ![Scale and Gain icon](https://dev.epicgames.com/community/api/documentation/image/84b78c15-07f2-4e68-9e21-ff6120b37bcd) | [Scale and Gain Settings](https://dev.epicgames.com/documentation/unreal-engine/unreal-vcam-tools-and-configuration-in-unreal-engine?application_version=5.8) | Contains settings to configure how movement of the Live Link-enabled device works with the Unreal Engine scene. This includes how sensitive the movement of the device is in a physical space and the sensitivity of the joystick movement. |
+| ![Takes Browser icon](https://dev.epicgames.com/community/api/documentation/image/75be7a59-4391-45cb-a8a8-f3a9b19c3a3e) | [Takes Browser](unreal-vcam-tools-and-configuration-in-unreal-engine.md) | Opens the Virtual Camera’s Takes Browser, where you can search for and open level sequences for review or recording. |
+| ![Scale and Gain icon](https://dev.epicgames.com/community/api/documentation/image/84b78c15-07f2-4e68-9e21-ff6120b37bcd) | [Scale and Gain Settings](unreal-vcam-tools-and-configuration-in-unreal-engine.md) | Contains settings to configure how movement of the Live Link-enabled device works with the Unreal Engine scene. This includes how sensitive the movement of the device is in a physical space and the sensitivity of the joystick movement. |
 | ![Hold icon](https://dev.epicgames.com/community/api/documentation/image/be0b81e5-6ab0-465c-a82d-8d2220f7b4bd) | **Hold** | Toggles whether the virtual camera's location and rotation is frozen. This is useful for repositioning your physical live link-enabled devices without losing your virtual camera's position in the scene. |
 | ![Zero to Stage icon](https://dev.epicgames.com/community/api/documentation/image/a6c346c0-987b-4c23-b245-5663fa31e220) | **Zero To Stage** | Removes any offsets to the virtual camera’s tracked location. This puts the camera back into tracking space. |
 | ![Zero to Parent icon](https://dev.epicgames.com/community/api/documentation/image/8a79e118-8e02-4f0d-994f-31ecc8174950) | **Zero to Parent** | Snaps the virtual camera onto its parent with an effective relative location of (0,0,0). If the virtual camera has no parent, this snaps to the world origin. |
 | ![Local Space Flight Mode icon](https://dev.epicgames.com/community/api/documentation/image/c43a694c-de3c-4df8-81c6-306625a01c47) | **Local Space Flight Mode** | When enabled, this makes the forward joystick movement follow the forward direction of the camera instead of the world. When in Local Space Flight Mode, looking up or down moves the camera in that direction when you push a joystick forward. When disabled, the camera can freely look around the scene but move forward without moving in the direction the camera is pointed. |
 | ![Kill Roll icon](https://dev.epicgames.com/community/api/documentation/image/07435ed6-270b-4370-89e4-3fc064667c93) | **Kill Roll** | Toggles whether the virtual camera rotation along the X-axis is disabled, keeping the camera level when moving around while the Live Link-connected device is moving in a physical space. |
-| ![Spline Mode icon](https://dev.epicgames.com/community/api/documentation/image/b539b04f-5415-4a1b-a1e1-74ce84fe5796) | [Spline Mode](https://dev.epicgames.com/documentation/unreal-engine/unreal-vcam-tools-and-configuration-in-unreal-engine?application_version=5.8) | When enabled, you can create and edit your own Rig Rails from the Unreal VCam app. |
+| ![Spline Mode icon](https://dev.epicgames.com/community/api/documentation/image/b539b04f-5415-4a1b-a1e1-74ce84fe5796) | [Spline Mode](unreal-vcam-tools-and-configuration-in-unreal-engine.md) | When enabled, you can create and edit your own Rig Rails from the Unreal VCam app. |
 | ![Tile Offset icon](https://dev.epicgames.com/community/api/documentation/image/c1ca2d25-b779-4b78-8050-c1cbd5bd78b8) | **Tile Offset** | Applies an arbitrary offset to the Tilt of the virtual camera. This makes holding shot angles more comfortable. When enabled, the Tilt HUD value will display a + symbol. ![Tile offset enabled HUD display](https://dev.epicgames.com/community/api/documentation/image/8ec9bda2-7566-4bf7-9ac9-47389a4e1d64) |
 | ![Bookmark Browser icon](https://dev.epicgames.com/community/api/documentation/image/5104fec6-c63e-46dd-a856-7f99802f52b9) | **Bookmark Browser** | Opens the Virtual Camera Bookmark Browser. |
 | ![Multi User Replication](https://dev.epicgames.com/community/api/documentation/image/4f3a8938-b875-4703-abd9-1b119d234812) | **Multi User Replication** | Sets the current client as the author of the Virtual Camera in Multi User. Changes made from this client propagate to others, while changes from others are overridden from this client. |
@@ -152,24 +154,8 @@ You can tap the magnifier icon on the lower right corner to open Takes Browser f
 
 Pressing down on the screen with 2 fingers and dragging enables teleportation of the VCam for faster movement around the scene. While 2 fingers are held down, a blue landing zone indicator is displayed where you are touching. Moving your fingers causes the landing zone to follow your fingers. Upon releasing your fingers, the Virtual Camera teleports to the location indicated by the landing zone.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Teleportation can only detect surfaces with collision.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Teleportation can only detect surfaces with collision.
 
 ### Sequencer and Bookmarks Settings
 
@@ -188,9 +174,9 @@ The bottom-most section of the Virtual Camera actor includes quick reference to 
 | ![Remove Bookmark icon](https://dev.epicgames.com/community/api/documentation/image/291caaa4-9749-41fd-9039-e20a40ec4c37) | **Remove Bookmark** | Tap this to remove the currently selected bookmark from the Unreal VCam app. This button removes the bookmark scene actor from your Unreal Engine project. |
 | ![The Current/Select Bookmark button](https://dev.epicgames.com/community/api/documentation/image/9f31c659-9258-434e-9aef-638966635586) | **Current/Select Bookmark** | Displays the most recently loaded bookmark. Tapping this brings up the Bookmark Browser. |
 | Section 2 |   |   |
-| ![Scale icon](https://dev.epicgames.com/community/api/documentation/image/30ac08f9-9106-4c64-b912-54c2502258e8) | **Scale** | Displays the current scales applied to device movement. For more information, see [Virtual Camera Movement with Scale and Gain Settings](https://dev.epicgames.com/documentation/unreal-engine/controlling-a-virtual-camera-actor-using-live-link-in-unreal-engine?application_version=5.5). |
-| ![Stabilization icon](https://dev.epicgames.com/community/api/documentation/image/f8f0ba86-5cda-4620-b48a-948a24ed6d37) | **Stabilization** | Displays the amount of stabilization applied to the virtual camera's rotation and location movement. Higher values give more stabilization to movement at the cost of responsiveness creating smoother camera movement. Lower values give less stabilization and are more responsive, which creates rougher camera movement. For more information, see [Virtual Camera Stabilization](https://dev.epicgames.com/documentation/unreal-engine/controlling-a-virtual-camera-actor-using-live-link-in-unreal-engine?application_version=5.5). |
-| ![Orientation icon](https://dev.epicgames.com/community/api/documentation/image/a3f8a722-6e72-4fd4-8fde-24af455eb5e1) | **Tilt, Pan, Roll Orientation** | Displays the virtual camera's rotational position. For more information, see [Virtual Camera Movement with Scale and Gain Settings](https://dev.epicgames.com/documentation/unreal-engine/controlling-a-virtual-camera-actor-using-live-link-in-unreal-engine?application_version=5.5). |
+| ![Scale icon](https://dev.epicgames.com/community/api/documentation/image/30ac08f9-9106-4c64-b912-54c2502258e8) | **Scale** | Displays the current scales applied to device movement. For more information, see [Virtual Camera Movement with Scale and Gain Settings](controlling-a-virtual-camera-actor-using-live-link-in-unreal-engine.md). |
+| ![Stabilization icon](https://dev.epicgames.com/community/api/documentation/image/f8f0ba86-5cda-4620-b48a-948a24ed6d37) | **Stabilization** | Displays the amount of stabilization applied to the virtual camera's rotation and location movement. Higher values give more stabilization to movement at the cost of responsiveness creating smoother camera movement. Lower values give less stabilization and are more responsive, which creates rougher camera movement. For more information, see [Virtual Camera Stabilization](controlling-a-virtual-camera-actor-using-live-link-in-unreal-engine.md). |
+| ![Orientation icon](https://dev.epicgames.com/community/api/documentation/image/a3f8a722-6e72-4fd4-8fde-24af455eb5e1) | **Tilt, Pan, Roll Orientation** | Displays the virtual camera's rotational position. For more information, see [Virtual Camera Movement with Scale and Gain Settings](controlling-a-virtual-camera-actor-using-live-link-in-unreal-engine.md). |
 | Section 3 |   |   |
 | ![Timeline icon](https://dev.epicgames.com/community/api/documentation/image/1448a053-a341-4992-9e8b-77d5452c9302) | **Timeline** | Displays the timeline for the currently loaded Sequence in the Unreal Editor. To move the slider to a different frame within the Sequence, drag your finger along the timeline. |
 | ![Sequencer Playback Controls icon](https://dev.epicgames.com/community/api/documentation/image/e8e2effb-0dfd-46f9-98fd-d8077fe3cd5f) | **Sequencer Playback Controls** | The playback controls function similarly to standard media playback applications with play, skip frame, skip to beginning and end frames, and so on. For more information, see [Sequencer Cinematic Editor](animating-characters-and-objects\Sequencer). |
@@ -198,7 +184,7 @@ The bottom-most section of the Virtual Camera actor includes quick reference to 
 | ![Slate icon](https://dev.epicgames.com/community/api/documentation/image/e7224838-a5b7-4f3a-b625-0a7d31e9c12c) | **Slate** | Displays the slate name to be used for the next recording. This can be tapped to bring up the on screen keyboard, allowing the slate name to be edited |
 | ![Take number icon](https://dev.epicgames.com/community/api/documentation/image/4a946fb0-a4b2-4c6b-9be2-c30e81f59d67) | **Take** | Displays the take number of the next recording. This can be tapped to bring up the on screen keyboard, allowing the take number to be edited. |
 | ![Sequencer Frame Counter icon](https://dev.epicgames.com/community/api/documentation/image/13327eee-a928-45c0-9b96-73ccc9086551) | **Sequencer Frame Counter** | Displays the current frame number the timeline is reading. |
-| ![Take Recorder icon](https://dev.epicgames.com/community/api/documentation/image/051ce78c-e649-4ebf-9a00-71395f56027f) | **Take Recorder** | Tap this to open Take Recorder and start recording of gameplay, live performance, and other sources directly into Unreal Engine. For more details, see [Take Recorder](https://dev.epicgames.com/documentation/unreal-engine/take-recorder-in-unreal-engine?application_version=5.8) and [Using Take Recorder](https://dev.epicgames.com/documentation/unreal-engine/record-gameplay-in-unreal-engine?application_version=5.8). |
+| ![Take Recorder icon](https://dev.epicgames.com/community/api/documentation/image/051ce78c-e649-4ebf-9a00-71395f56027f) | **Take Recorder** | Tap this to open Take Recorder and start recording of gameplay, live performance, and other sources directly into Unreal Engine. For more details, see [Take Recorder](take-recorder-in-unreal-engine.md) and [Using Take Recorder](record-gameplay-in-unreal-engine.md). |
 | ![Recording Time Scale icon](https://dev.epicgames.com/community/api/documentation/image/3f32fac0-9a56-4f44-bab1-30ce2a127424) | **Recording Time Scale** | Use this to set the current time scale for the recording. For example, recording at 0.5x plays the pending take back at half speed. When reviewed, your camera move is sped up 2x to match the original speed of the sequence. |
 | ![Open Last Take icon](https://dev.epicgames.com/community/api/documentation/image/ec2eae14-6ac7-49ea-b306-27b4ce2fe089) | **Open Last Take** | Tap the thumbnail to open the last recorded take in Take Viewer. |
 
@@ -283,7 +269,7 @@ This mode offers the following controls:
 | ![Spline Mode Select icon](https://dev.epicgames.com/community/api/documentation/image/b6b291ee-5564-4baf-b9cb-17c90708397c) | Mode | Tapping an option in this segmented control switches the current operating mode between **RigRail** selection mode, **Edit** mode, and **Drive** mode. In **RigRail** selection mode, the blue spline icon is highlighted. |
 | ![Active RigRail icon](https://dev.epicgames.com/community/api/documentation/image/2817feb3-d2e0-449d-84f3-5cf052b16387) | Active RigRail | This dropdown indicates the currently selected RigRail. This is the RigRail that is acted upon by all other editing, attachments, and driving tools. To change the current selection, expand the drop-down and select a new RigRail. |
 | ![New RigRail icon](https://dev.epicgames.com/community/api/documentation/image/31d18bce-c511-4fbe-a844-b3624eb04f57) | New RigRail | Tapping this creates a new RigRail, and sets it to the current selection. |
-| ![Delete RigRail icon](https://dev.epicgames.com/community/api/documentation/image/def4b86c-7e2b-4d6b-a5b8-aee5a427c66c) | Delete RigRail | Pressing this deletes the currently selected RigRail. To confirm deletion, hold the button until the red time indicator has completed a full circle. Releasing anytime before this cancels the action. |
+| ![Delete RigRail icon](https://dev.epicgames.com/community/api/documentation/image/def4b86c-7e2b-4d6b-a5b8-aee5a427c66c) | Delete RigRail | Pressing this deletes the currently selected RigRail. To confirm deletion, hold the button until the red time indicator has completed a full circle. Releasing anytime before this cancels the action. > [!NOTE] > This is a destructive action that fully deletes the CineCameraRigRail from the scene. |
 | ![Attach icon](https://dev.epicgames.com/community/api/documentation/image/2c1599fd-7b60-4adc-a94c-943ddb58cd03) | Attach | Toggling this attaches/detaches the virtual camera from the currently selected RigRail. |
 | ![Attach Axes icon](https://dev.epicgames.com/community/api/documentation/image/ddbff53d-8a18-4ea3-babd-c6ccea2e5d18) | Attach Axes | This dropdown offers controls for axis inheritance from the RigRail to the Virtual Camera. |
 
@@ -301,7 +287,7 @@ This mode offers the following controls:
 | --- | --- | --- |
 | ![Edit Mode Select icon](https://dev.epicgames.com/community/api/documentation/image/a624d75c-9761-4b58-a19a-59f926f55ccd) | Mode | Tapping an option in this segmented control switches the current operating mode between **RigRail** selection mode, **Edit** mode, and **Drive** mode. In **Edit** mode, the blue pencil icon is highlighted. |
 | ![Current Point icon](https://dev.epicgames.com/community/api/documentation/image/15f193a6-1197-4463-ba83-95a5dd9f67b0) | Current Point | This stepper displays the current position of the mount along the spline and the current point of editing. Tapping the forward and backward arrow jumps to the next or previous point, respectively. Interacting with the stepper in any way brings up a slider, which can be used to scrub along the RigRail. |
-| ![Delete Current Point icon](https://dev.epicgames.com/community/api/documentation/image/46c1faa6-46d2-45e6-b40c-8fdbe31d43ca) | Delete Current Point | Pressing this deletes the currently selected Point. To confirm deletion, hold the button until the red time indicator has completed a full circle. Releasing anytime before this cancels the action. If the icon is grayed out, the current value of the stepper is between points. |
+| ![Delete Current Point icon](https://dev.epicgames.com/community/api/documentation/image/46c1faa6-46d2-45e6-b40c-8fdbe31d43ca) | Delete Current Point | Pressing this deletes the currently selected Point. To confirm deletion, hold the button until the red time indicator has completed a full circle. Releasing anytime before this cancels the action. If the icon is grayed out, the current value of the stepper is between points. > [!NOTE] > This is a destructive action that fully deletes the point. |
 | ![Add Point icon](https://dev.epicgames.com/community/api/documentation/image/33a54c95-993e-4366-9f70-5d4403011a04) | Add Point | Pressing this adds a new point to the RigRail with the current transform and camera parameters of the virtual camera. The position along spline value ascribed to this point is contextual to your current position value: If the current value *n* of the stepper is at the end of the RigRail, the value is *n+1.* If the current value *n* is at a point and not at the end, the value is between the current value and the next point. For example, if you press this on point 1 when there is a point 2, this creates a point with position 1.5. If the current value *n* is not at a point, the position value is *n.* |
 | ![The Update Point icon](https://dev.epicgames.com/community/api/documentation/image/7f149bad-6d08-496d-9348-c670dc4e20b5) | Update Point | Updates the currently selected point using the current transform and camera parameters of the virtual camera. |
 | ![Attach icon](https://dev.epicgames.com/community/api/documentation/image/ba89c4bf-23a9-4986-b7e3-2561d2ddb63b) | Attach | Toggling this attaches/detaches the virtual camera from the currently selected RigRail. |
@@ -427,57 +413,20 @@ When you use Take Recorder with the Unreal VCam app, be aware of these things:
 - The **Take Recorder** window automatically opens in Unreal Engine (if not already open) when a recording is started.
 - When you start a recording, the current Level Sequence plays automatically.
 - After recording a take, you can click **Review the last recording** button in the Take Recorder window to see the shot. This plays back the shot and hides the virtual camera HUD. Exiting review mode unhides the virtual camera HUD.
-- All recorded takes are saved as **Sequencer Clips**. Saving the clip replaces the Virtual Camera actor with a [Cine Camera actor](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8), since virtual cameras are used to animate the camera and record its settings and movements.
+- All recorded takes are saved as **Sequencer Clips**. Saving the clip replaces the Virtual Camera actor with a [Cine Camera actor](cinematic-cameras-in-unreal-engine.md), since virtual cameras are used to animate the camera and record its settings and movements.
 
 When the Virtual Camera is active, it displays the current **Timecode**, **Slate**, and **Sequence Frame** in the HUD. This data is derived from the Take Recorder window, and displays the same information across the Unreal Editor and the Live Link-connected device.
 
 For more information about using Take Recorder in a project, see:
 
-- [Take Recorder](https://dev.epicgames.com/documentation/unreal-engine/take-recorder-in-unreal-engine?application_version=5.8)
-- [Using Take Recorder](https://dev.epicgames.com/documentation/unreal-engine/record-gameplay-in-unreal-engine?application_version=5.8)
-- [Multi-User Take Recorder](https://dev.epicgames.com/documentation/unreal-engine/multi-user-take-recorder-in-unreal-engine?application_version=5.8)
+- [Take Recorder](take-recorder-in-unreal-engine.md)
+- [Using Take Recorder](record-gameplay-in-unreal-engine.md)
+- [Multi-User Take Recorder](multi-user-take-recorder-in-unreal-engine.md)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "In previous releases, the VCam actor used a separate CineCameraActor for recording, rather than recording on the VCam actor itself. If you prefer the previous workflow with the record camera, you can enable <b>Use Legacy Record Camera Workflow</b> in the following modifiers, and re-activate VCam.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26056260,
-      "caption": "",
-      "alt_text": "The VCam actor",
-      "image": {
-        "id": 26056260,
-        "file_name": "image.png",
-        "file_size": 76887,
-        "content_type": "image/png",
-        "created_at": "2025-09-11T19:09:19.071+00:00",
-        "height": 618,
-        "width": 594,
-        "storage_key": "71d7947e-ce81-4b0d-8673-1c8d26bb71d0",
-        "context": "documentation"
-      },
-      "storage_key": "71d7947e-ce81-4b0d-8673-1c8d26bb71d0",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> In previous releases, the VCam actor used a separate CineCameraActor for recording, rather than recording on the VCam actor itself. If you prefer the previous workflow with the record camera, you can enable **Use Legacy Record Camera Workflow** in the following modifiers, and re-activate VCam.
+>
+> ![The VCam actor](https://dev.epicgames.com/community/api/documentation/image/71d7947e-ce81-4b0d-8673-1c8d26bb71d0)
 
 ## VCam Photos
 

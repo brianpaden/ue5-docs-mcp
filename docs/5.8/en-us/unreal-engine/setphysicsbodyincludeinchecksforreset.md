@@ -1,6 +1,6 @@
 # Set Physics Body Include In Checks For Reset
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetPhysicsBodyIncludeInChecksForReset
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setphysicsbodyincludeinchecksforreset
 
 > Application Version: 5.8
 

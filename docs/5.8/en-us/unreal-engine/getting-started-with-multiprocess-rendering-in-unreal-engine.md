@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn how to set up multi-process rendering.
+
 ## Getting Started
 
 A Multi-Process nDisplay config, whether created from scratch or by converting an existing one, will have the following:
@@ -16,7 +18,7 @@ This guide will outline each of these setup aspects in more detail.
 
 If you would like to learn about creating a new config from scratch, check out the In-Camera VFX Quick Start documentation linked below:
 
-- [In-Camera VFX Quick Start](https://dev.epicgames.com/documentation/unreal-engine/in-camera-vfx-quick-start-for-unreal-engine?application_version=5.8)
+- [In-Camera VFX Quick Start](https://dev.epicgames.com/documentation/unreal-engine/incamera-vfx-quick-start-for-unreal-engine?application_version=5.8)
 
 ## Setting up the Regular Onscreen nDisplay Node
 
@@ -89,7 +91,7 @@ This config can be found in the Content Browser under **Content > InCamVFXBP > n
 
 ## Running Multi-Process with Switchboard
 
-Once the Multi-Process nDisplay config has been added, both the offscreen and onscreen nodes show as separate devices in Switchboard. [Learn more about Switchboard in Unreal Engine here.](https://dev.epicgames.com/documentation/unreal-engine/switchboard-in-unreal-engine?application_version=5.8)
+Once the Multi-Process nDisplay config has been added, both the offscreen and onscreen nodes show as separate devices in Switchboard. [Learn more about Switchboard in Unreal Engine here.](switchboard-in-unreal-engine.md)
 
 Connection is required for each node, but only a single instance of the switchboard listener is required per machine.
 Both onscreen and offscreen nodes should be launched and run simultaneously. This is best achieved via the Start All Connected nDisplay Devices button.

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Extend and customize the Control Rig Rigging process using Python scripting.
+
 Use [Python scripting](https://dev.epicgames.com/documentation/404) in Control Rig to automate workflows and create tools for the rigging process. You can also use the **Control Rig Python Log** to reverse-engineer commands and copy scripts to share to other projects.
 
 This document provides an overview of Python scripting in Control Rig, the Control Rig Python Log, and a few scripting examples.
@@ -50,7 +52,9 @@ The Control Rig Graph has been implemented using the **Model - View - Controller
 | **ControlRigBlueprint** | The asset containing the Graph, the Controller, Compiler and VM. |
 | **Factory** | An object responsible for creating and importing new objects. This is used throughout the Unreal Editor to create assets. |
 
-Python is enabled from the **Python Editor Script Plugin**, which itself is enabled by default in Unreal Engine. The plugin also automatically enables when the **Control Rig Plugin** is enabled, as it is a dependency.
+> [!NOTE]
+>
+> Python is enabled from the **Python Editor Script Plugin**, which itself is enabled by default in Unreal Engine. The plugin also automatically enables when the **Control Rig Plugin** is enabled, as it is a dependency.
 
 ### Accessing Control Rig
 

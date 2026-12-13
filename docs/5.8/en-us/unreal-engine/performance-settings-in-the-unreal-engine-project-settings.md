@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the Performance Settings section of the Unreal Engine Project Settings.
+
 ## Performance
 
 ### Viewport Resolution

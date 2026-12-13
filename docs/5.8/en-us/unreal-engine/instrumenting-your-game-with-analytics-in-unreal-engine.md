@@ -4,7 +4,11 @@
 
 > Application Version: 5.8
 
-The instructions below are from an earlier version of Unreal Engine. iOS Apsalar is no longer available in UE5. However, these instructions should still be applicable to other analytics frameworks.
+Using in-game analytics to track player engagement and find balance issues.
+
+> [!WARNING]
+>
+> The instructions below are from an earlier version of Unreal Engine. iOS Apsalar is no longer available in UE5. However, these instructions should still be applicable to other analytics frameworks.
 
 The first step in capturing player retention data is to register an analytics provider for your game. This is done via your project's `DefaultEngine.ini` file. You must register a default provider. Optionally, you can register different providers and account details for different build types of your game (development, testing, and production). The sections below are an example of configuring the Apsalar plugin:
 
@@ -28,7 +32,7 @@ The first step in capturing player retention data is to register an analytics pr
 
 The `[Analytics]` section is the default one used and is where you should set the name of the default provider module. In the case above, it is set to the IOSApsalar plugin that is part of the 4.5 release. The `ApiKey` and `ApiSecret` fields come from the Apsalar website. Once you create an account, they will give you a key and secret to use.
 
-Once you have it configured for your project, you are ready to start recording analytics events. To get just the basic player retention data, you need to create a session when the game starts up and end it when it is no longer in the foreground. This can be done using the lines of code shown below, or by using the [Blueprint analytics plugin](https://dev.epicgames.com/documentation/unreal-engine/blueprint-analytics-plugin-for-unreal-engine?application_version=5.8):
+Once you have it configured for your project, you are ready to start recording analytics events. To get just the basic player retention data, you need to create a session when the game starts up and end it when it is no longer in the foreground. This can be done using the lines of code shown below, or by using the [Blueprint analytics plugin](blueprint-analytics-plugin-for-unreal-engine.md):
 
 ```
 	FAnalytics::Get().GetDefaultConfiguredProvider()->StartSession();

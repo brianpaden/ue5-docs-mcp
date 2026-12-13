@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn what has changed between the existing replication systems and Iris.
+
 **Iris** maintains backward compatibility with Unreal Engine’s (UE) generic replication system as much as possible. However, you might need to make changes to your gameplay code to accommodate key differences between the two systems.
 
 One of Iris's key design principles is to minimize the number of interactions between the replication system and gameplay code. To accomplish this, Iris reduces the number of virtual function calls. These virtual function calls from the generic system are replaced with explicit calls to API functions through the Iris replication system.
@@ -17,14 +19,16 @@ The following table lists:
 
 | **Existing Replication Feature** | **Changed in Iris** | **Iris Replication Feature** |
 | --- | --- | --- |
-| [Dormancy](https://dev.epicgames.com/documentation/unreal-engine/actor-network-dormancy-in-unreal-engine?application_version=5.8) |  |  |
+| [Dormancy](actor-network-dormancy-in-unreal-engine.md) |  |  |
 | [Priority](https://dev.epicgames.com/documentation/404) | ✓ | Iris Prioritization |
-| [Property Replication](https://dev.epicgames.com/documentation/unreal-engine/replicate-actor-properties-in-unreal-engine?application_version=5.8) |  |  |
+| [Property Replication](replicate-actor-properties-in-unreal-engine.md) |  |  |
 | [Relevancy](https://dev.epicgames.com/documentation/404) | ✓ | Iris Filtering |
 | [Remote Procedure Calls](https://dev.epicgames.com/documentation/404) |  |  |
-| [Subobject Replication](https://dev.epicgames.com/documentation/unreal-engine/replicating-uobjects-in-unreal-engine?application_version=5.8) | ✓ | [Iris Subobject Replication](https://dev.epicgames.com/documentation/unreal-engine/migrate-to-iris-in-unreal-engine?application_version=5.8#subobjectreplication) |
+| [Subobject Replication](replicating-uobjects-in-unreal-engine.md) | ✓ | [Iris Subobject Replication](migrate-to-iris-in-unreal-engine.md#subobjectreplication) |
 
-Anything in the above table that is not checked as Changed in Iris works as it does in the generic replication system.
+> [!NOTE]
+>
+> Anything in the above table that is not checked as Changed in Iris works as it does in the generic replication system.
 
 ## Push Model
 
@@ -32,7 +36,7 @@ Iris aims to be fully push-based. It is possible to use Iris without push model 
 
 ## Replicated Properties
 
-Replicated properties work as they do in the generic replication system. For more information about how replicated properties work in UE, see the [Replicate Actor Properties](https://dev.epicgames.com/documentation/unreal-engine/replicate-actor-properties-in-unreal-engine?application_version=5.8) documentation.
+Replicated properties work as they do in the generic replication system. For more information about how replicated properties work in UE, see the [Replicate Actor Properties](replicate-actor-properties-in-unreal-engine.md) documentation.
 
 ## Remote Procedure Calls
 
@@ -73,7 +77,7 @@ MyDerivedObject.cpp
 	#endif // UE_WITH_IRIS
 ```
 
-For more information about replicated subobjects, see the [Replicated Subobjects](https://dev.epicgames.com/documentation/unreal-engine/replicating-uobjects-in-unreal-engine?application_version=5.8) documentation.
+For more information about replicated subobjects, see the [Replicated Subobjects](replicating-uobjects-in-unreal-engine.md) documentation.
 
 ## Custom Network Serializers
 
@@ -103,4 +107,4 @@ Iris supports Unreal Engine listen servers. Using a listen server, a game instan
 
 ## Differences Specific to Replication Graph
 
-The [Replication Graph](https://dev.epicgames.com/documentation/unreal-engine/replication-graph-in-unreal-engine?application_version=5.8) plugin is a network replication system built upon nodes containing lists of persistent objects to replicate. Iris does not support replication graph. Iris and Replication Graph are separate systems, and the network driver can only use one or the other. Iris does not have a concept of a node in the same sense of replication graph to control when and where actors are replicated. Instead, the new network object filters and prioritizers are intended as a replacement for replication graph’s functionality. For more information, see the Filtering and Prioritization documentation.
+The [Replication Graph](replication-graph-in-unreal-engine.md) plugin is a network replication system built upon nodes containing lists of persistent objects to replicate. Iris does not support replication graph. Iris and Replication Graph are separate systems, and the network driver can only use one or the other. Iris does not have a concept of a node in the same sense of replication graph to control when and where actors are replicated. Instead, the new network object filters and prioritizers are intended as a replacement for replication graph’s functionality. For more information, see the Filtering and Prioritization documentation.

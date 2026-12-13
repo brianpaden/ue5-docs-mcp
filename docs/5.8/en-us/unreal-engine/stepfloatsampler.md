@@ -1,6 +1,6 @@
 # Step Float Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/StepFloatSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/stepfloatsampler
 
 > Application Version: 5.8
 

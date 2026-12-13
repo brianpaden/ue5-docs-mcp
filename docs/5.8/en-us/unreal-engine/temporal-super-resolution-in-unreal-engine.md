@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-**Temporal Super Resolution** (TSR) is a platform-agnostic [Temporal Upscaler](https://dev.epicgames.com/documentation/unreal-engine/temporal-upscalers-in-unreal-engine?application_version=5.8) that enables Unreal Engine to render beautiful 4K images. Images come at a fraction of the cost by amortizing some of the costly rendering calculating across many frames. TSR does this by rendering a lower internal resolution than what Temporal Anti-Aliasing Upsampling (TAAU) in Unreal Engine 4 could do.
+A high-level overview of the Anti Aliasing options available in Unreal Engine.
+
+**Temporal Super Resolution** (TSR) is a platform-agnostic [Temporal Upscaler](temporal-upscalers-in-unreal-engine.md) that enables Unreal Engine to render beautiful 4K images. Images come at a fraction of the cost by amortizing some of the costly rendering calculating across many frames. TSR does this by rendering a lower internal resolution than what Temporal Anti-Aliasing Upsampling (TAAU) in Unreal Engine 4 could do.
 
 TSR provides a native high-quality upsampling technique to meet the demand of next-generation games. It realizes the possibilities needed with the fidelity and details required by [Nanite](https://dev.epicgames.com/documentation/404) geometry while rendering frames at much lower resolutions to accommodate enough performance for [Lumen](https://dev.epicgames.com/documentation/404).
 
@@ -14,9 +16,9 @@ The comparison below demonstrates the quality and performance differences betwee
 
 ![4k frames rendered at 1080p resolution. Frame Time: 33.37 ms](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5cc31808-34a8-45c3-a7c0-f75f254dda06/7-tsr-2.png)
 
-
-
-These images are both 4K images. If you want to compare their fully uncompressed resolution, right-click on each and save them to your computer.
+> [!TIP]
+>
+> These images are both 4K images. If you want to compare their fully uncompressed resolution, right-click on each and save them to your computer.
 
 Temporal Super Resolution has the following properties:
 
@@ -39,7 +41,9 @@ TSR is available on desktop renderers across all desktop hardware that supports 
 * Mac Metal SM5 and SM6
 * PlayStation 5 and Xbox Series S | X
 
-TSR's upscaling quality and behavior is strictly identical across all supported platforms. However, TSR has been specifically optimized for AMD RDNA GPUs used in PlayStation 5 and Xbox Series S | X consoles, taking advantage of 16-bit types and packed instructions.
+> [!NOTE]
+>
+> TSR's upscaling quality and behavior is strictly identical across all supported platforms. However, TSR has been specifically optimized for AMD RDNA GPUs used in PlayStation 5 and Xbox Series S | X consoles, taking advantage of 16-bit types and packed instructions.
 
 ## TSR Scalability
 
@@ -55,9 +59,9 @@ Take for example the comparison below where TSR is enabled and disabled where yo
 
 ![Temporal Super Resolution Disabled](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1079a5d4-7031-4a92-abc6-747bee02167f/tsr-comp-2.png)
 
-
-
-These examples used a screen percentage of 61 and their secondary upscale (`r.Test.SecondaryUpscaleOverride`) is set to 4 for the TSR enabled screenshot.
+> [!NOTE]
+>
+> These examples used a screen percentage of 61 and their secondary upscale (`r.Test.SecondaryUpscaleOverride`) is set to 4 for the TSR enabled screenshot.
 
 The rendering resolution of the frame is controlled by **Screen Percentage**. This controls how much information is available each frame, with the rest of the information needed to converge depending on the remaining parts of the frame to be rendered. TSR is dependent on both the resolution of the frame being rendered and the frame rate. Both of which contribute to how fast details can accumulate. A major implication of this behavior is that TSR can be affected by more than just the GPU limiting frame rate, like when the frame is bound by the CPU, or when VSync on non-variable refresh rate monitors is used.
 
@@ -108,11 +112,11 @@ You can use the TSR frame rate statistics to help identify what may affect TSR's
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1885a0cc-0a54-4656-8aa9-2c4381ddecb0/tsr-scalability-gpu-stats.png)
 
-With the GPU stats displayed, you can override the **Screen Percentage**, in the Viewport Options menu, to see the difference in performance when rendering at **100** versus **50** percent screen percentage. This can give you an idea of how the upscaled display resolution will impact performance in your project. The examples below show this comparison using the [Valley of the Ancient](https://dev.epicgames.com/documentation/unreal-engine/valley-of-the-ancient-sample-game-for-unreal-engine?application_version=5.8) sample project.
+With the GPU stats displayed, you can override the **Screen Percentage**, in the Viewport Options menu, to see the difference in performance when rendering at **100** versus **50** percent screen percentage. This can give you an idea of how the upscaled display resolution will impact performance in your project. The examples below show this comparison using the [Valley of the Ancient](valley-of-the-ancient-sample-game-for-unreal-engine.md) sample project.
 
 |  |  |
 | --- | --- |
-|  |  |
+| Image | Image |
 | ~0.79ms at r.ScreenPercentage=100 | ~0.43ms at r.ScreenPercentage=50 |
 
 Click image for full size.
@@ -130,9 +134,9 @@ TSR's GPU cost scales with the screen resolution being rendered with Screen Perc
 The graph below shows how the screen's rendering resolution and anti-aliasing quality determines the type of upscaling TSR does. Lower screen percentages require extreme upscaling but are more cost effective in the end. Whereas, any screen percentage above 100% with a **High** scalability level or greater is super-sampled and the GPU goes up from there.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/606d25e8-ef8d-42f4-9121-25bdf6350c42/tsr-aa-scalabilitygroup-graph.png)
-
-
-Extreme upscaling with any screen percentage lower than 50% should only be considered when targeting a display resolution of greater than 4K, or exceptional occasions with dynamic resolution on console platforms.
+> [!NOTE]
+>
+> Extreme upscaling with any screen percentage lower than 50% should only be considered when targeting a display resolution of greater than 4K, or exceptional occasions with dynamic resolution on console platforms.
 
 TSR is controlled with the **Anti-Aliasing (TSR)** scalability group found in the **Scalability Groups** rollout that is located under the **Settings > Engine Scalability Settings**.
 
@@ -165,11 +169,11 @@ r.TSR.RejectionAntiAliasingQuality=2
 r.TSR.Resurrection=1
 ```
 
-You can use a GPU debugger, such as Unreal Engine's GPU Profiler, [DumpGPU](https://dev.epicgames.com/documentation/unreal-engine/gpudump-viewer-tool-in-unreal-engine?application_version=5.8), or a third-party debugger to inspect TSR's anti-aliasing grouping. The selected **AntiAlaisingQuality** group includes the rendering and display resolutions on the draw event found under **Scene > PostProcessing > TemporalSuperResolution**.
+You can use a GPU debugger, such as Unreal Engine's GPU Profiler, [DumpGPU](gpudump-viewer-tool-in-unreal-engine.md), or a third-party debugger to inspect TSR's anti-aliasing grouping. The selected **AntiAlaisingQuality** group includes the rendering and display resolutions on the draw event found under **Scene > PostProcessing > TemporalSuperResolution**.
 
 |  |  |
 | --- | --- |
-|  |  |
+| Image | Image |
 | GPU Profiler | DumpGPU Viewer |
 
 Click image for full size.
@@ -206,11 +210,13 @@ Optimizations for motion blur are combined for three times the motion blur GPU p
 * Motion Blur Half and Quarter Resolutions:
   + TSR and motion blur can output half or quarter resolution. This is important for Gaussian depth of field, Convolution Bloom, Lens Flare, Eye Adaptation (Auto Exposure), and Local Exposure that all run after the Motion Blur pass.
 
-The **Post Process Quality** scalability group scales some of the mentioned motion blur values. You can see how these are set in the **BaseScalability.ini** configuration file located in **[Your Engine Root]/Engine/Config** folder.
+> [!NOTE]
+>
+> The **Post Process Quality** scalability group scales some of the mentioned motion blur values. You can see how these are set in the **BaseScalability.ini** configuration file located in **[Your Engine Root]/Engine/Config** folder.
 
 ## Tools for Debugging Temporal Super Resolution
 
-TSR's primary advantage is that it is purely an image processing technique. This means any inputs and outputs are visible images, making it clear to see with the built-in visualizer, [DumpGPU Viewer](https://dev.epicgames.com/documentation/unreal-engine/gpudump-viewer-tool-in-unreal-engine?application_version=5.8), or more commonly known platform GPU debugging tools, such as [RenderDoc](https://dev.epicgames.com/documentation/unreal-engine/using-renderdoc-with-unreal-engine?application_version=5.8) and [PIX](https://help.pix.online/Windows).
+TSR's primary advantage is that it is purely an image processing technique. This means any inputs and outputs are visible images, making it clear to see with the built-in visualizer, [DumpGPU Viewer](gpudump-viewer-tool-in-unreal-engine.md), or more commonly known platform GPU debugging tools, such as [RenderDoc](using-renderdoc-with-unreal-engine.md) and [PIX](https://help.pix.online/Windows).
 
 ### Visualize Temporal Upscaler Inputs and Outputs
 
@@ -222,7 +228,7 @@ You can enable this show flag in the viewport under **Show > Visualize** and sel
 
 The Temporal Upscaler visualization mode with Anti-Aliasing (TSR) group quality set to High
 
-For more information, see [Temporal Upscaler](https://dev.epicgames.com/documentation/unreal-engine/temporal-upscalers-in-unreal-engine?application_version=5.8).
+For more information, see [Temporal Upscaler](temporal-upscalers-in-unreal-engine.md).
 
 ### Visualize TSR
 
@@ -255,7 +261,7 @@ The Temporal Super Resolution show flag provides an overview of different visual
 
 ### DumpGPU Viewer
 
-[DumpGPU](https://dev.epicgames.com/documentation/unreal-engine/gpudump-viewer-tool-in-unreal-engine?application_version=5.8) is a built-in platform-agnostic intermediary GPU resources viewer. DumpGPU is well-suited to diagnose TSR artifacts over many frames because TSR is mostly image processing. With some minimal setup, you can use DumpGPU directly in the console (`) to inspect TSR's intermediary render targets. To do this, you can use the following commands:
+[DumpGPU](gpudump-viewer-tool-in-unreal-engine.md) is a built-in platform-agnostic intermediary GPU resources viewer. DumpGPU is well-suited to diagnose TSR artifacts over many frames because TSR is mostly image processing. With some minimal setup, you can use DumpGPU directly in the console (`) to inspect TSR's intermediary render targets. To do this, you can use the following commands:
 
 | Console Command | Description | Value to Use |
 | --- | --- | --- |
@@ -282,13 +288,13 @@ r.DumpGPU.CameraCut=1
 With TSR's intermediary render targets to inspect, you can step through frames forwards and backwards to see how an artifact evolves over the captured frames.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e2ade036-dcad-4386-bd9a-893cad8e3211/tsr-dump-viewer-output.png)
+> [!TIP]
+>
+> You can speed up the dump GPU streaming to fit the renderer's internal render targets to your rendering resolution by entering `r.ResetRenderTargetsExtent` into the console. This is useful to do when changing the rendering resolution with screen percentage. Also, note that when Dynamic Resolution is enabled, the rendering resolution can be locked with `r.DynamicRes.TestScreenPercentage`, but the internal render targets size is still controlled by `r.DynamicRes.MaxScreenPercentage`.
 
-
-You can speed up the dump GPU streaming to fit the renderer's internal render targets to your rendering resolution by entering `r.ResetRenderTargetsExtent` into the console. This is useful to do when changing the rendering resolution with screen percentage. Also, note that when Dynamic Resolution is enabled, the rendering resolution can be locked with `r.DynamicRes.TestScreenPercentage`, but the internal render targets size is still controlled by `r.DynamicRes.MaxScreenPercentage`.
-
-
-
-If you're submitting bug reports or requesting assistance with TSR issues to Epic, a compressed 7-zip (\*.7z) file is best suited to compress the dump directory for uploading the files.
+> [!TIP]
+>
+> If you're submitting bug reports or requesting assistance with TSR issues to Epic, a compressed 7-zip (\*.7z) file is best suited to compress the dump directory for uploading the files.
 
 ## The Components of TSR
 
@@ -310,7 +316,9 @@ The sections that follow will look at these individual algorithms listed above a
 
 ### TSR History
 
-This is mandatory on all TSR anti-aliasing scalability, but is customizable with `r.TSR.History.*` console commands.
+> [!NOTE]
+>
+> This is mandatory on all TSR anti-aliasing scalability, but is customizable with `r.TSR.History.*` console commands.
 
 TSR accumulates details over time. The aggregated integration of these rendered details over time is done in the history at display resolution. TSR also includes some additional data hidden in the history that is specific to TSR's internal algorithm.
 
@@ -321,9 +329,9 @@ Details collected in frames rendered over time are accumulated to make up the TS
 When using the TSR visualization mode, the amount of detail being accumulated in the history is shown in the top-left corner with the **Accumulated Sample Count** input. The more green the image is, the more details it has accumulated. Areas in red don't have enough pixels being accumulated, whereas the areas in green have reached their highest number of samples per-history. The number of samples per-history can be adjusted to suit your needs with `r.TSR.History.SampleCount`.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f56392ec-3c25-4e0e-9878-25ad566309f6/tsr-history-temporalupscaler-vis.png)
-
-
-To view the **Accumulated Sample Count** input full screen. Use the console command `r.TSR.Visualize 0”. For more information on the TSR visualization options, see the [Visualize TSR](https://dev.epicgames.com/documentation/unreal-engine/temporal-super-resolution-in-unreal-engine?application_version=5.8#visualizetsr) section of this page.
+> [!TIP]
+>
+> To view the **Accumulated Sample Count** input full screen. Use the console command `r.TSR.Visualize 0”. For more information on the TSR visualization options, see the [Visualize TSR](temporal-super-resolution-in-unreal-engine.md#visualizetsr) section of this page.
 
 The **History Update** is the most expensive pass in TSR's total GPU cost because the history is rendered at display resolution.
 
@@ -335,11 +343,15 @@ TSR's History Update includes selectable permutations with the console command `
 
 Example showing TSR UpdateHistory with Anti-Aliasing scalability quality set to “High” as viewed in the GPUDump viewer.
 
-To fight history reprojection blur when `r.TSR.History.ScreenPercentage=100`, you'll want to accelerate detail accumulation again with `r.TSR.Velocity.WeightClampingSampleCount`. For example, games of a competitive nature, such as Fortnite, can benefit by sacrificing some image stability during movement in favor of sharpness by lowering `r.TSR.Velocity.WeightClampingSampleCount` from 4.0 (default) to 2.0 in the project's DefaultEngine.ini configuration file.
+> [!TIP]
+>
+> To fight history reprojection blur when `r.TSR.History.ScreenPercentage=100`, you'll want to accelerate detail accumulation again with `r.TSR.Velocity.WeightClampingSampleCount`. For example, games of a competitive nature, such as Fortnite, can benefit by sacrificing some image stability during movement in favor of sharpness by lowering `r.TSR.Velocity.WeightClampingSampleCount` from 4.0 (default) to 2.0 in the project's DefaultEngine.ini configuration file.
 
 #### TSR Nyquist-Shannon History
 
-This is enabled by default on **Epic** and **Cinematic** TSR anti-aliasing scalability levels. It's controllable with the console variable `r.TSR.History.ScreenPercentage`.
+> [!NOTE]
+>
+> This is enabled by default on **Epic** and **Cinematic** TSR anti-aliasing scalability levels. It's controllable with the console variable `r.TSR.History.ScreenPercentage`.
 
 TSR reprojects the previous frame's history that has the geometric and texture detail already aggregated into an ready-to-use image — the same as any other temporal upscaler in the market — which works well in theory.
 
@@ -361,15 +373,19 @@ Blurring during history reprojection is something that temporal upscalers are kn
 
 Graph showing the history screen percentage at 200% and its effect on TSR's total GPU cost.
 
-If you're concerned about the project's frame budget being too costly, you can use a **High** (or lower) engine scalability group since the **Epic** anti-aliasing scalability carries a higher GPU cost.
+> [!TIP]
+>
+> If you're concerned about the project's frame budget being too costly, you can use a **High** (or lower) engine scalability group since the **Epic** anti-aliasing scalability carries a higher GPU cost.
 
-
-
-The Nyquist-Shannon history setup has been used in Epic's own demos going back as far as the [“Troll” demo from Goodbye Kansas and Deep Forest Films](https://www.youtube.com/watch?v=Qjt_MqEOcGM) in 2019 using Unreal Engine 4.22 with Temporal Anti-Aliasing (TAA). It has been a proven method for our projects that use temporal upscalers.
+> [!NOTE]
+>
+> The Nyquist-Shannon history setup has been used in Epic's own demos going back as far as the [“Troll” demo from Goodbye Kansas and Deep Forest Films](https://www.youtube.com/watch?v=Qjt_MqEOcGM) in 2019 using Unreal Engine 4.22 with Temporal Anti-Aliasing (TAA). It has been a proven method for our projects that use temporal upscalers.
 
 ### Parallax Disocclusion
 
-This is mandatory on all TSR anti-aliasing scalability groups.
+> [!NOTE]
+>
+> This is mandatory on all TSR anti-aliasing scalability groups.
 
 TSR has a **Parallax Disocclusion** heuristic that helps reduce artifacts that happen from areas of the frame becoming visible from behind areas of the frame closer to the camera. Take for example the camera panning in the scene below and the building in the far distance become visible from behind the building that is closer. This type of disocclusion can cause artifacts to appear as the building in the distance needs to accumulate detail from the frames to stabilize the image.
 
@@ -397,7 +413,7 @@ Use the following TSR visualization to investigate these types of issues. You ca
 
 #### Animation World Position Offset
 
-Materials with parameters that are animated present a problem for TSR and other temporal accumulations of the renderer, such as a material using World Position Offset (WPO) with [vertex animation](https://dev.epicgames.com/documentation/unreal-engine/vertex-animation-tool-in-unreal-engine?application_version=5.8). For these types of materials, the WPO needs to evaluate the current and previous frame in order to retrieve proper motion vectors. Because the previous frame evaluation of WPO logic only has the current frame's value, the previous frame result ends up being incorrect. For materials that draw velocity, it's important that they specify the value of what the previous frame was.
+Materials with parameters that are animated present a problem for TSR and other temporal accumulations of the renderer, such as a material using World Position Offset (WPO) with [vertex animation](vertex-animation-tool-in-unreal-engine.md). For these types of materials, the WPO needs to evaluate the current and previous frame in order to retrieve proper motion vectors. Because the previous frame evaluation of WPO logic only has the current frame's value, the previous frame result ends up being incorrect. For materials that draw velocity, it's important that they specify the value of what the previous frame was.
 
 The **Previous Frame Switch** material node solves this problem by providing a way to generate correction motion vectors that work with TSR and motion blur. This node correctly adds motion blur on vertex animation and allows for TSR to reproject the object correctly in the process. While materials that are only a function of time already work without modification, they cannot account for other variables, such as material parameters that can affect the animation at runtime. The Previous Frame Switch node solves these types of problems by tracking how these parameters change in the material.
 
@@ -408,11 +424,13 @@ Some additional things to consider:
 * The project setting **Output velocities due to vertex deformation** allows for materials using WPO to use double-evaluation for current and previous frames. This outputs velocities during the velocity pass even when the actor has not moved. This setting is enabled by default.
 * If the project setting **Velocity Pass** is set to **Write after base pass**, there can be a performance cost incurred due to additional draw calls. Performance cost can be higher if many objects are using WPO, such as a forest of trees.
 
-For more information on setup and using this expression, see the “Previous Frame Switch” section of [Utility Material Expressions](https://dev.epicgames.com/documentation/unreal-engine/utility-material-expressions-in-unreal-engine?application_version=5.8).
+For more information on setup and using this expression, see the “Previous Frame Switch” section of [Utility Material Expressions](utility-material-expressions-in-unreal-engine.md).
 
 ### Shading Rejection
 
-This is mandatory on all TSR anti-aliasing scalability groups, but is customizable with `r.TSR.ShadingRejection.*` console variables.
+> [!NOTE]
+>
+> This is mandatory on all TSR anti-aliasing scalability groups, but is customizable with `r.TSR.ShadingRejection.*` console variables.
 
 TSR's **Shading Rejection** heuristic is the process of deciding how much the current frame matches what was in the previous frame and whether it should be reused or rejected altogether.
 
@@ -421,15 +439,17 @@ TSR's **Shading Rejection** heuristic is the process of deciding how much the cu
 The inputs of the shading rejection are viewable in the **Temporal Upscaler** visualization mode and are **Scene Color** and **AfterDOF Translucency Color** and **Color A**. The output, or how much of a frame must be rejected, is shown in the **Temporal Super Resolution** visualization mode with **History Rejection** and **History Clamp**.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8220807f-ef4f-4d7e-a9f3-00ae44fceb0b/tsr-shading-rejection-2.png)
-
-
-The history update running at display resolution (or even higher resolution with the Nyquist-Shannon histories) becomes simplistic in principle, solely doing integration of details over time. It is also conveniently fast.
-
-![](tsr-shading-rejection-3.png)(w:800)
+> [!NOTE]
+>
+> The history update running at display resolution (or even higher resolution with the Nyquist-Shannon histories) becomes simplistic in principle, solely doing integration of details over time. It is also conveniently fast.
+>
+> ![](tsr-shading-rejection-3.png)(w:800)
 
 ### TSR and Translucency
 
-This is mandatory on all TSR anti-aliasing scalability groups.
+> [!NOTE]
+>
+> This is mandatory on all TSR anti-aliasing scalability groups.
 
 Translucency is a particular issue for TSR to handle because there can be any number of arbitrary layers blended on top of one another. By default, translucent materials never draw velocities, or at most they draw one. This leads to their edges looking less sharp than they should otherwise be because TSR doesn't know exactly how they move.
 
@@ -451,7 +471,7 @@ If you open the output from a DumpGPU, translucency passes are found under **Sce
 
 |  |  |
 | --- | --- |
-|  |  |
+| Image | Image |
 | DumpGPU Output Example 1 | DumpGPU Output Example 2 |
 
 Click image for full size.
@@ -460,7 +480,7 @@ Where the DumpGPU command can take a while to dump all of your frame information
 
 |  |  |
 | --- | --- |
-|  |  |
+| Image | Image |
 | DumpGPU Output Example 1 | DumpGPU Output Example 2 |
 
 Click image for full size.
@@ -478,13 +498,15 @@ Translucency sometimes requires manual adjustment to get the desired effect. For
 |  |  |
 | With BeforeDOF | Without BeforeDOF |
 
-We strongly recommend that you only adjust the Translucency Pass in a material if you are sure of your intent. Changing this setting can have an effect on the look of your translucent materials as well as incur some unforeseen performance cost. We recommend using the default **AfterDOF**.
-
-Should you need to adjust the values, the console variable takes a float value between 0 and 1 where:
-
-* 0.0 sets to 1x the focal distance
-* 0.5 sets to 2x the focal distance
-* 1.0 sets to 100x the focal distance
+> [!WARNING]
+>
+> We strongly recommend that you only adjust the Translucency Pass in a material if you are sure of your intent. Changing this setting can have an effect on the look of your translucent materials as well as incur some unforeseen performance cost. We recommend using the default **AfterDOF**.
+>
+> Should you need to adjust the values, the console variable takes a float value between 0 and 1 where:
+>
+> * 0.0 sets to 1x the focal distance
+> * 0.5 sets to 2x the focal distance
+> * 1.0 sets to 100x the focal distance
 
 #### Outputting Translucency Velocities in Materials
 
@@ -529,9 +551,11 @@ In the examples below, the Opacity Mask Clip Value can make a difference in how 
 
 ### TSR with Post Process Materials
 
-Identical behavior between TSR and other anti-aliasing techniques.
+> [!NOTE]
+>
+> Identical behavior between TSR and other anti-aliasing techniques.
 
-The flexibility offered by [post process materials](https://dev.epicgames.com/documentation/unreal-engine/post-process-materials-in-unreal-engine?application_version=5.8) includes its own conditional limitations because TSR happens in the middle of the post-processing chain. Materials are inserted at different locations in the scene color and on the after depth of field translucency.
+The flexibility offered by [post process materials](post-process-materials-in-unreal-engine.md) includes its own conditional limitations because TSR happens in the middle of the post-processing chain. Materials are inserted at different locations in the scene color and on the after depth of field translucency.
 
 Materials can be inserted into scene color in different locations with a post process material. You can use the **Blendable Location** material setting to specify where the post process material location to modify the scene color should reside.
 
@@ -554,15 +578,19 @@ The chart below can help outline which of the locations is being executed, when 
 The **Temporal Upscaler** visualization mode is a useful way to get a better understanding of these views and where they fall in the pipeline. Specifically, the **vis SceneColor**, **vis Translucency.AfterDOF.Color**, **vis Translucency.AfterDOF.Color A**, and **vis TSR.Output**.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f48e245b-343b-43a1-a39c-f483e98ef86f/tsr-post-process-material-3.png)
-
-
-You can use the command `DumpGPU` to output a log dump of the GPU. When opening the log in the DumpGPU Viewer, you can search your materials name to verify what the inputs and output of your post process material looks like. If you want a more constrained and faster dump log, you can constrain the log to only dump the post processing portion with `r.DumpGPU.Root *PostProcessing*`.
-
-Click image for full size.
+> [!TIP]
+>
+> You can use the command `DumpGPU` to output a log dump of the GPU. When opening the log in the DumpGPU Viewer, you can search your materials name to verify what the inputs and output of your post process material looks like. If you want a more constrained and faster dump log, you can constrain the log to only dump the post processing portion with `r.DumpGPU.Root *PostProcessing*`.
+>
+> ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/507f216f-eb6e-4a49-85ed-6b841f5cc9c4/tsr-post-process-material-4.png)
+>
+> Click image for full size.
 
 ### Spatial Anti-Aliaser
 
-This is enabled by default on Medium, High, Epic, and Cinematic TSR anti-aliasing scalability groups. You can control its quality with the console command `r.TSR.RejectionAntiAliasingQuality`.
+> [!NOTE]
+>
+> This is enabled by default on Medium, High, Epic, and Cinematic TSR anti-aliasing scalability groups. You can control its quality with the console command `r.TSR.RejectionAntiAliasingQuality`.
 
 There are times when TSR can only end up with a single frame's worth of data to work with, like when there's a camera cut, or when a new new object appears or changes on screen. For this reason, TSR has a built-in spatial anti-aliaser algorithm to automatically provide better anti-aliasing for areas of the image that need it most.
 
@@ -585,15 +613,17 @@ Once set, you can use the console command `r.TSR.RejectionAntiAliasingQuality` t
 The **Temporal Super Resolution** visualization mode includes a **Spatial Anti-Aliasing** view in the bottom-left corner. You can view it full screen by entering the console command `r.TSR.Visualize 6`.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2860a33e-b67c-48d8-a3cd-e57e7f4ca2e7/tsr-spatial-antialiaser-3.png)
-
-
-The algorithm in charge of the aliasing detection in the neighborhood is a Fast Approximate Anti-Aliasing (FXAA) style algorithm doing a horizontal or vertical search across the frame. This algorithm can improve the quality of what is currently in the frame but it cannot create information it doesn't have. The sole purpose of this algorithm is to cheaply hide the areas of the frame where not enough details have accumulated during the short amount of time that details continue accumulated based on the history convergence rate.
-
-You can learn more about this in the [Understanding the Caveats of Temporal Accumulation of Details](https://dev.epicgames.com/documentation/unreal-engine/temporal-super-resolution-in-unreal-engine?application_version=5.8#understandingthecaveatsoftemporalaccumulationofdetails) section of this page.
+> [!NOTE]
+>
+> The algorithm in charge of the aliasing detection in the neighborhood is a Fast Approximate Anti-Aliasing (FXAA) style algorithm doing a horizontal or vertical search across the frame. This algorithm can improve the quality of what is currently in the frame but it cannot create information it doesn't have. The sole purpose of this algorithm is to cheaply hide the areas of the frame where not enough details have accumulated during the short amount of time that details continue accumulated based on the history convergence rate.
+>
+> You can learn more about this in the [Understanding the Caveats of Temporal Accumulation of Details](temporal-super-resolution-in-unreal-engine.md#understandingthecaveatsoftemporalaccumulationofdetails) section of this page.
 
 ### TSR Flickering Temporal Analysis
 
-This is enabled by default on High, Epic, and Cinematic TSR anti-aliasing scalability groups. You can control its quality with the console command `r.TSR.ShadingRejection.Flickering`.
+> [!NOTE]
+>
+> This is enabled by default on High, Epic, and Cinematic TSR anti-aliasing scalability groups. You can control its quality with the console command `r.TSR.ShadingRejection.Flickering`.
 
 An important factor in delivering good image quality is maintaining stability over time. The amount of detail that Nanite produces can be a challenge for temporal integration.
 
@@ -614,7 +644,9 @@ You can compare the two captures in the table below by looking at how much grazi
 |  |  |
 | Without Shading Rejection (r.TSR.ShadingRejection.Flickering 0) | With Shading Rejection and increased flickering period. (r.TSR.ShadingRejection.Flickering 1) |
 
-Each of these captures were at 60 Hz using the Epic anti-aliasing scalability group. The capture on the right also increases the default flickering shading rejection period from 2 (default) to 3 with the console command `r.TSR.ShadingRejection.Flickering.Period`.
+> [!NOTE]
+>
+> Each of these captures were at 60 Hz using the Epic anti-aliasing scalability group. The capture on the right also increases the default flickering shading rejection period from 2 (default) to 3 with the console command `r.TSR.ShadingRejection.Flickering.Period`.
 
 The core issue that happens with these types of artifacts is that details are lost. This can happen even when anti-aliasing is disabled, like the screenshot below.
 
@@ -678,11 +710,11 @@ Both the Moire pattern and temporal history causality dilemma comes from the amo
 Alternatively, you can also find it in the DumpGPU viewer. Search for “TSR” and select **TSR MeasureFlickeringLuma** to inspect its output.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e112ba45-0d63-42d1-a4ae-f22fa303a942/tsr-flickering-luminance-2.png)
-
-
-The TSR MeasureFlickeringLuma pass primarily converts the scene color into low dynamic range (LDR) luminance. While this could be done in the last lighting pass, it's not due to the large amount of code paths Unreal Engine supports in the renderer. Instead it is kept as a standalone pass.
-
-As you prepare to ship your game, you can use this as a way to see what code paths are being used and optimize by disabling any that aren't being used. For example, you can disable baked static lighting if you're only using dynamic lighting.
+> [!NOTE]
+>
+> The TSR MeasureFlickeringLuma pass primarily converts the scene color into low dynamic range (LDR) luminance. While this could be done in the last lighting pass, it's not due to the large amount of code paths Unreal Engine supports in the renderer. Instead it is kept as a standalone pass.
+>
+> As you prepare to ship your game, you can use this as a way to see what code paths are being used and optimize by disabling any that aren't being used. For example, you can disable baked static lighting if you're only using dynamic lighting.
 
 This snapshot is helpful for TSR to know whether any other effects within the scene color should or shouldn't be considered flickering, such as fog, clouds, single layer water, pre-distortion translucency, and distortion. This is achieved by comparing the scene color with the TSR flickering luma snapshot.
 
@@ -704,7 +736,9 @@ All of this input allows for the anti-flickering heuristic to quickly focus in o
 
 CitySample, 5.4, r.TSR.ShadingRejection.Flickering.Period=3, r.TSR.Visualize=7
 
-For performance reasons, the temporal analysis of flickering is only monitoring the luminance of pixels. This keeps its cost to a third of what it could be when compared to monitoring each color channel. This means that the heuristic might still let some flickering through that doesn't cause much flicker on luminance but does with chromatic elements of the frame.
+> [!NOTE]
+>
+> For performance reasons, the temporal analysis of flickering is only monitoring the luminance of pixels. This keeps its cost to a third of what it could be when compared to monitoring each color channel. This means that the heuristic might still let some flickering through that doesn't cause much flicker on luminance but does with chromatic elements of the frame.
 
 #### Effects of Frame Rate
 
@@ -736,11 +770,13 @@ Following these steps to fine-tune anti-flickering for your project:
 
 Once you've locked in these settings in the editor, you can copy them to your **DefaultEngine.ini** file in **[Your Project's Root]/Config** folder for consistent behavior across your editor and targeted platforms.
 
-While this anti-flickering behavior is enabled by default, you can opt out of it by setting `r.TSR.ShadingRejection.Flickering.AdjustToFrameRate` to 0. We strongly advise against this in the interest of visual effects, though.
+> [!NOTE]
+>
+> While this anti-flickering behavior is enabled by default, you can opt out of it by setting `r.TSR.ShadingRejection.Flickering.AdjustToFrameRate` to 0. We strongly advise against this in the interest of visual effects, though.
 
 #### Anti-Aliasing with Movement and Changing Resolution
 
-Moire patterns that happen between pixel grids and Nanite geometry are going to move based on the rendering resolution, as previously mentioned in the [Moire Patterns](https://dev.epicgames.com/documentation/unreal-engine/temporal-super-resolution-in-unreal-engine?application_version=5.8#moirepatterns) section of this page. Moire patterns also depend on where the object lies in the frame relative to the camera.
+Moire patterns that happen between pixel grids and Nanite geometry are going to move based on the rendering resolution, as previously mentioned in the [Moire Patterns](temporal-super-resolution-in-unreal-engine.md#moirepatterns) section of this page. Moire patterns also depend on where the object lies in the frame relative to the camera.
 
 For example, in the scene below, notice how the flickering location of the building changes when the screen percentage is changed from 60% to 90%. It is also worth noting that nothing else in this scene has moved.
 
@@ -788,7 +824,9 @@ This setting encodes any primitive using the material in the velocity buffer tha
 
 ### History Resurrection
 
-This is enabled by default on Medium, High, Epic, and Cinematic TSR anti-aliasing scalability groups. You can control its quality with the `r.TSR.Resurrection.*` console variables.
+> [!NOTE]
+>
+> This is enabled by default on Medium, High, Epic, and Cinematic TSR anti-aliasing scalability groups. You can control its quality with the `r.TSR.Resurrection.*` console variables.
 
 TSR's history resurrection is the process of deciding whether to use the immediate previous frame or an earlier “resurrected” frame from the history that better matches details in the current frame. This process is an effort to stabilize the image to limit, or even prevent, noise and ghosting artifacts from happening. These ghosting artifacts happen because of previously accumulated details being discarded for various reasons, such as occlusion, changes with shading, and objects going outside of the frame. When these details show up again, TSR has to reaccumulate their details, in turn causing ghosting artifacts.
 
@@ -809,7 +847,9 @@ You can compare the results of history resurrection when it's toggled off and on
 |  |  |
 | TSR Resurrection Disabled | TSR Resurrection Enabled |
 
-Use the console command `r.TSR.Visualize 0` to view the Accumulated Samples input at full size in the viewport.
+> [!NOTE]
+>
+> Use the console command `r.TSR.Visualize 0` to view the Accumulated Samples input at full size in the viewport.
 
 The Temporal Super Resolution visualization mode's **Resurrection Mask** and **Resurrected Frame** input shows areas of the frame that are colored for the resurrection mask (green) of the current and previous frames, and pixels where resurrection is impossible (pink) because they are outside the bounds of the resurrected frame.
 
@@ -843,17 +883,17 @@ The following are some ways you can go about troubleshooting ghosting issues in 
 
   Sometimes, detecting motion vector issues can be caused by subtle translucency effects (like clouds) that overwrite velocity in the material settings. You can check this by using the console command `r.Translucency.Velocity 0` to disable velocity for translucent materials to quickly check if this is the case.
 
-  You can check if world position offset (WPO) is based on any animated material parameters, and if that's the case, check that the Previous Frame Switch node is fed the previous frame's value. You can learn about this setup in a material by seeing [Utility Material Expressions](https://dev.epicgames.com/documentation/unreal-engine/utility-material-expressions-in-unreal-engine?application_version=5.8).
+  You can check if world position offset (WPO) is based on any animated material parameters, and if that's the case, check that the Previous Frame Switch node is fed the previous frame's value. You can learn about this setup in a material by seeing [Utility Material Expressions](utility-material-expressions-in-unreal-engine.md).
 
   Motion vector computation lacks automatic velocity vectors for per-instance transform motion.
 * **Is ghosting caused by TSR's Flickering Temporal Analysis?**
 
   Before investigating the flickering temporal analysis, you should be entirely sure that motion vectors are correct. Otherwise, you could be misled that the flickering temporal analysis is the cause of ghosting.
 
-  Use the Temporal Super Resolution visualization mode and look for red areas of the frame where ghosting is occurring. If it's an opaque material with shader animation, like texture panning, make sure the material setting **Has Pixel Animation** is set. For more information about this, see the [Materials with Pixel Animation](https://dev.epicgames.com/documentation/unreal-engine/temporal-super-resolution-in-unreal-engine?application_version=5.8#materialswithpixelanimation) section of this page.
+  Use the Temporal Super Resolution visualization mode and look for red areas of the frame where ghosting is occurring. If it's an opaque material with shader animation, like texture panning, make sure the material setting **Has Pixel Animation** is set. For more information about this, see the [Materials with Pixel Animation](temporal-super-resolution-in-unreal-engine.md#materialswithpixelanimation) section of this page.
 * **Is the object causing ghosting artifacts translucent?**
 
-  Use the Temporal Upscaler visualization mode and verify the object is in the **Translucency.AfterDOF.Color** input view. TSR's shading rejection is less forgiving with After DOF translucency, which is the default for all materials. This is because they don't draw velocity by default and are impossible to reproject correctly. For more information about this, see the [TSR and Translucency](https://dev.epicgames.com/documentation/unreal-engine/temporal-super-resolution-in-unreal-engine?application_version=5.8#tsrandtranslucency) section of this page.
+  Use the Temporal Upscaler visualization mode and verify the object is in the **Translucency.AfterDOF.Color** input view. TSR's shading rejection is less forgiving with After DOF translucency, which is the default for all materials. This is because they don't draw velocity by default and are impossible to reproject correctly. For more information about this, see the [TSR and Translucency](temporal-super-resolution-in-unreal-engine.md#tsrandtranslucency) section of this page.
 
 |  |  |
 | --- | --- |
@@ -862,7 +902,7 @@ The following are some ways you can go about troubleshooting ghosting issues in 
 
 ## Temporal Super Resolution Frequently Asked Questions
 
-For some commonly asked questions and answers on the topics discussed in this page, see the [Temporal Super Resolution Frequently Asked Questions](https://dev.epicgames.com/documentation/unreal-engine/temporal-super-resolution-frequently-asked-questions-for-unreal-engine?application_version=5.8).
+For some commonly asked questions and answers on the topics discussed in this page, see the [Temporal Super Resolution Frequently Asked Questions](temporal-super-resolution-frequently-asked-questions-for-unreal-engine.md).
 
 ## Console Variables
 
@@ -881,9 +921,9 @@ For some commonly asked questions and answers on the topics discussed in this pa
 | `r.TSR.History.ScreenPercentage` | The resolution multiplier of the history of TSR based on the output resolution. Increasing the resolution adds runtime cost to TSR but allows it to maintain a better sharpness and stability with the details stored in history throughout the reprojection. By default, the value is set to 200 because a particular property relying on the [NyQuist-Shannon sampling theorem](https://en.wikipedia.org/wiki/Nyquist-Shannon_sampling_theorem) is used that establishes a sufficient condition for the sample rate of the accumulated details in the history. As a result, only values between 100 and 200 are supported. This value is controlled with the Anti-Aliasing scalability group. Epic and Cinematic quality levels use 200, while all others use 100. |
 | `r.TSR.History.UpdateQuality` | Selects shader permutation of the quality of the update of the history in the TSRHistoryUpdate pass. This is currently driven by the `sg.AntiAliasingQuality` scalability group. For details about what each group offers, see `DIM_UPDATE_QUALITY` in **TSRUpdateHistory.usf** to make any customizations. |
 | `r.TSR.RejectionAntiAliasingQuality` | Controls the quality of TSR's built-in spatial anti-aliasing technology when the history needs to be rejected. While this is not critical when the rendering resolution is not much lower than the display resolution, this technique is essential to hiding lower rendering resolution because of two reasons: the screen space size of aliasing is inverse proportional to the rendering resolution, and rendering at a lower resolution means needing more frames to reach at least 1 rendered pixel per display. By default, this option is enabled for all Anti-Aliasing scalability groups except the Low scalability group. |
-| `r.TSR.Resurrection` | Allows for TSR to resurrect previously discarded details from many frames ago. TSR looks at the immediate previous frame or one from the history that is a good match for the current frame to reproject its details to stabilize the image. To learn how TSR's resurrection works, see the [History Rejection](https://dev.epicgames.com/documentation/unreal-engine/temporal-super-resolution-in-unreal-engine?application_version=5.8#historyrejection) section of this page. |
-| `r.TSR.Resurrection.PersistentFrameCount` | Configures the number of persistent frames to record to the history for future history resurrection. Increasing the number of frames stored in history resurrection will increase the entire TSR history. This must be an even number greater than or equal to 2. (Default is 2). To learn how TSR's resurrection works, see the [History Rejection](https://dev.epicgames.com/documentation/unreal-engine/temporal-super-resolution-in-unreal-engine?application_version=5.8#historyrejection) section of this page. |
-| `r.TSR.Resurrection.PersistentFrameInterval` | Configures (in number of frames) how often persistent frames should be recorded in history for future history resurrection. This has no implication on the memory footprint of the TSR history. This must be an odd number greater or equal to 1. Use the TSR visualization and `r.TSR.Visualize 5` to tune this parameter to your content. (Default is 31). To learn how TSR's resurrection works, see the [History Rejection](https://dev.epicgames.com/documentation/unreal-engine/temporal-super-resolution-in-unreal-engine?application_version=5.8#historyrejection) section of this page. |
+| `r.TSR.Resurrection` | Allows for TSR to resurrect previously discarded details from many frames ago. TSR looks at the immediate previous frame or one from the history that is a good match for the current frame to reproject its details to stabilize the image. To learn how TSR's resurrection works, see the [History Rejection](temporal-super-resolution-in-unreal-engine.md#historyrejection) section of this page. |
+| `r.TSR.Resurrection.PersistentFrameCount` | Configures the number of persistent frames to record to the history for future history resurrection. Increasing the number of frames stored in history resurrection will increase the entire TSR history. This must be an even number greater than or equal to 2. (Default is 2). To learn how TSR's resurrection works, see the [History Rejection](temporal-super-resolution-in-unreal-engine.md#historyrejection) section of this page. |
+| `r.TSR.Resurrection.PersistentFrameInterval` | Configures (in number of frames) how often persistent frames should be recorded in history for future history resurrection. This has no implication on the memory footprint of the TSR history. This must be an odd number greater or equal to 1. Use the TSR visualization and `r.TSR.Visualize 5` to tune this parameter to your content. (Default is 31). To learn how TSR's resurrection works, see the [History Rejection](temporal-super-resolution-in-unreal-engine.md#historyrejection) section of this page. |
 | `r.TSR.ShadingRejection.ExposureOffset` | The shading rejection needs to have a representative idea of how bright a linear color pixel ends up displayed to the user. And shading rejection detects when a color has changed to become visible in the backbuffer by comparing to what is in `MeasureBackBufferLDRQuantizationError`. It is important to have TSR's `MeasureBackBufferLDRQuantizationError` distributed uniformly across the range of color intensities, otherwise it could disregard some subtle VFX that causes ghosting.  This variable adjusts the exposure of the linear color space solely in TSR's rejection heuristic. High values lift the shadow's LDR intensity, meaning that `MeasureBackBufferLDRQuantizationError` is decreased in these shadows and increased in the highlights.  The best way to verify this is to look at Temporal Upscaler visualization mode's TSR.Flickering.Luminance input, or in the DumpGPU viewer with TGB Linear [0;1] source color space against the Tonemapper's output in sRGB source color space. |
 | `r.TSR.ShadingRejection.Flickering` | Instability in TSR's output comes from instability of the shading rejection the majority of the time. This can happen for different reasons, such as:   * The most common source of instability is the Moire pattern between structured geometry and the rendering pixel grid changing every frame due to the offset of the jittering pixel grid offset. * Another source is with extreme geometric complexity due to temporal history's chick-and-egg problem that cannot be overcome by other mechanisms in place in TSR's RejectionHistory pass — like, how can the history be identical to a rendered frame if the amount of details available in the frame is not already in the history? Or, how can the history accumulate details if the history is too different from the rendered frame?   When enabled, this heuristic monitors the luminance of the frame right before any translucency drawing stored in TSR.Moire.Luma resource evolves over successive frames. If flickering is constantly detected regularly happening above the threshold defined by `r.TSR.ShadingRejection.Flickering` console variable, the heuristic attempts to stabilize the image by letting ghosting happen within the luminance boundary tied to the amplitude of flickering. A caveat of this heuristic is that any opaque geometry with an incorrect motion vector can make a pixel look identical to flickering causing this heuristic to initiate and leaving undesired ghosting effects on affected geometry. When this happens, you should verify how the motion vector looks through the `VisualizeMotionBlur` show flag and how these motion vectors are able to reproject the previous frame with `VisualizeReprojection` show flag. Use the console variable `r.TSR.ShadingRejection.Flickering.Period` to control the frame frequency at which a pixel is considered to be flickering and needs stabilizing. For instance, if the flickering period is set to 3, any pixel that changes luminance equal to this or more per frame is considered flickering.  Another caveat of determining what is considered a flickering pixel versus an animated pixel is that flickering happens regardless of frame rate, whereas visual effects that are/should be based on time and are therefore independent of the frame rate. This can mean that a visual effect that looks smooth at 60 frames per second might appear to "flicker" at lower frame rates, like 24 fps. To avoid ghosting with artist-authored visual effects, the console variable `r.TSR.ShadingRejection.Flickering.AdjustToFrameRate` (enabled by default) looks for changes that drop below the one set by `r.TSR.ShadingRejection.Flickering.FrameRateCap`. While `r.TSR.ShadingRejection.Flickering` is controlled based on scalability settings to turn this heuristic on or off depending on lower or higher end GPUs. You could also set this console variable in your project's **DefaultEngine.ini** for consistency across all platforms.  By default, this console variable is enabled in the Anti-Aliasing scalability group for High, Epic, and Cinematic levels. |
 | `r.TSR.ShadingRejection.Flickering.AdjustToFrameRate` | Whether the flickering period settings (`r.TSR.ShadingRejection.Flickering.Period`) should adjust to the frame rate when lower than this frame rate cap. see `r.TSR.ShadingRejection.Flickering` for more details. |
@@ -895,5 +935,5 @@ For some commonly asked questions and answers on the topics discussed in this pa
 | `r.TSR.Velocity.WeightClampingPixelSpeed` | Defines the output pixel velocity at which the high frequencies of the history gets their contributing weight clamped. It's basically to lerp the effect of `r.TSR.Velocity.WeightClampingSampleCount` when the pixel velocity gets smaller than `r.TSR.Velocity.WeightClampingPixelSpeed`. |
 | `r.TSR.Velocity.WeightClampingSampleCount` | The number of samples to count to in the history pixel to clamp history when the output velocity is reached by `r.TSR.Velocity.WeightClampingPixelSpeed`. Higher values means higher stability on movement but at the expense of additional blur due to successive convolution of each history reprojection. You can visualize the number of samples in TSR history with the console command `r.TSR.History.Metadata`. Note that this clamps the sample count in pixel history, not the output pixel. Therefore, lower values, by design, are less noticeable with higher TSR screen percentage (`r.TSR.History.ScreenPercentage`). This is done so that increasing it unilaterally and automatically gives more temporal stability while maintaining sharpness of detail reprojection at the expense of extra runtime costs regardless of this setting. For instance, a story-driven game might prefer to keep this setting at 4.0 for a "cinematic" look whereas a competitive game like Fortnite would prefer to lower that to something like 2.0. (Default is 4.0f.) |
 | `r.TSR.Visualize` | Use this variable with one of the following values to view different visualization inputs that make up the Temporal Super Resolution visualization mode's inputs.   * **-2** displays an overview grid VisualizeTSR visualization regardless of how the show flag is set in the viewport's Show menu. * **-1** displays the overview grid of VisualizeTSR based on how the show flag is set in the viewport's Show menu. * **0** shows the number of accumulated samples in history. * **1** shows parallax disocclusion based on depth and velocity buffers. * **2** shows the mask where the history is rejected. * **3** shows the mask where the history is clamped. * **4** shows the mask where the history is resurrected. * **5** shows the mask where the history is resurrected in the resurrected frame. * **6** shows the mask where spatial anti-aliasing is being computed. * **7** shows the mask where the flickering temporal analysis heuristic is taking effect. |
-| `r.TSR.WaveOps` | Whether to use wave ops in the shading rejection heuristics to speed up convolutions. The shading rejection heuristic optimization can be hard for the shader compiler, causing them to become corrupt or show quality loss.  This optimization is currently disabled on SPIR-V platforms (mainly Vulkan and Metal) due to adding to compilation time in the SPIR-V backend with DXC, which can take longer to start the editor. |
+| `r.TSR.WaveOps` | Whether to use wave ops in the shading rejection heuristics to speed up convolutions. The shading rejection heuristic optimization can be hard for the shader compiler, causing them to become corrupt or show quality loss.  [!NOTE]  This optimization is currently disabled on SPIR-V platforms (mainly Vulkan and Metal) due to adding to compilation time in the SPIR-V backend with DXC, which can take longer to start the editor. |
 | `r.TSR.WaveSize` | Overrides the WaveSize to use.   * **0:** Automatic (default) * **16:** WaveSizeOps 16 * **32:** WaveSizeOps 32 * **64:** WaveSizeOps 64 |

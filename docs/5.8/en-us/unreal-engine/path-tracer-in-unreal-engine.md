@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
+Learn about the Path Tracer and how you can use it to render high quality images for final shots and ground truth comparisons against the real-time rendered scenes.
+
 The Path Tracer is a progressive, hardware-accelerated rendering mode that mitigates the disadvantages of real-time features with physically correct and compromise-free global illumination, reflection and refraction of materials, and more. It shares the ray tracing architecture built into Unreal Engine, with minimal to no additional setup required to achieve clean, photoreal renders.
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/5dbea467-d732-4782-87bd-c71d0f01af2f)
 
 _"Virtual tour in Unreal Engine" by ARCHVYZ. Design by Toledano Architects._
 
-The Path Tracer uses the same ray-tracing architecture as other ray-tracing features, such as [Real-Time Ray Tracing](https://dev.epicgames.com/documentation/unreal-engine/hardware-ray-tracing-in-unreal-engine?application_version=5.8) and [GPU Lightmass](https://dev.epicgames.com/documentation/unreal-engine/gpu-lightmass-global-illumination-in-unreal-engine?application_version=5.8), making it ideal for [ground truth comparisons](https://dev.epicgames.com/documentation/unreal-engine/path-tracer-in-unreal-engine?application_version=5.8) and production renders. The Path Tracer only uses geometry and material present in the scene to render its unbiased result, and does not share the same ray-tracing code that has been developed to work well for real-time rendering.
+The Path Tracer uses the same ray-tracing architecture as other ray-tracing features, such as [Real-Time Ray Tracing](hardware-ray-tracing-in-unreal-engine.md) and [GPU Lightmass](gpu-lightmass-global-illumination-in-unreal-engine.md), making it ideal for [ground truth comparisons](path-tracer-in-unreal-engine.md) and production renders. The Path Tracer only uses geometry and material present in the scene to render its unbiased result, and does not share the same ray-tracing code that has been developed to work well for real-time rendering.
 
 ## Benefits of the Path Tracer
 
@@ -31,7 +33,7 @@ _"Virtual tour in Unreal Engine" by ARCHVYZ. Design by Toledano Architects._
 
 ## Enabling the Path Tracer in Your Project
 
-The Path Tracer requires [Hardware Ray Tracing](https://dev.epicgames.com/documentation/unreal-engine/hardware-ray-tracing-in-unreal-engine?application_version=5.8) to be enabled for the project. The following system requirements must be met and these settings must be enabled.
+The Path Tracer requires [Hardware Ray Tracing](hardware-ray-tracing-in-unreal-engine.md) to be enabled for the project. The following system requirements must be met and these settings must be enabled.
 
 System Requirements:
 
@@ -45,46 +47,14 @@ Project Settings:
 - Platforms > Windows > Targeted RHIs > Default RHI: **DirectX 12**
 - Platforms > Windows > D3D12 Targeted Shader Formats: Include **Shader Model 6 (SM6)**
 - Engine > Rendering > Hardware Ray Tracing: Enable **Support Hardware Ray Tracing**
-- Engine > Rendering > Hardware Ray Tracing: Enable **Path Tracing**
+- Engine > Rendering > Hardware Ray Tracing: Enable **Path Tracing** > [!NOTE] > Unreal Engine 5 introduced settings that control the creation of path tracer specific shader permutations for materials. Projects which do not plan to use the path tracer at all can disable this setting to reduce shader compilation time.
 - Engine > Rendering > Skinning: Set **Skin Cache Shader Support** to an option that includes skin cache shaders
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When Support Hardware Ray Tracing is enabled for the project, a pop-up window asks you to enable the skin cache if it is not already enabled. Accepting it updates <strong>Skin Cache Shader Support</strong>. This is required to support hardware ray tracing and path tracing features.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> When Support Hardware Ray Tracing is enabled for the project, a pop-up window asks you to enable the skin cache if it is not already enabled. Accepting it updates **Skin Cache Shader Support**. This is required to support hardware ray tracing and path tracing features.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Restart the engine for changes to take effect.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Restart the engine for changes to take effect.
 
 ## Using the Path Tracer in the Level Editor
 
@@ -102,24 +72,8 @@ The Path Tracer can be used interactively and will quickly start to display pixe
 
 ## Using the Path Tracer with Movie Render Queue
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This section goes into details about using the Movie Render Queue to generate a path-traced rendered output. For general usage and workflow information, see <a data-anchor-id=\"16220\" data-document-id=\"3954535\" href=\"https://dev.epicgames.com/documentation/unreal-engine/movie-render-pipeline-in-unreal-engine?application_version=5.8#movie-render-queue\">Movie Render Queue</a> before proceeding.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This section goes into details about using the Movie Render Queue to generate a path-traced rendered output. For general usage and workflow information, see [Movie Render Queue](movie-render-pipeline-in-unreal-engine.md#movie-render-queue) before proceeding.
 
 The **Movie Render Queue** (or MRQ) is useful for production pipelines when producing high-quality rendered outputs. When combined with the Path Tracer, it allows for substantially higher quality renders than could be achieved otherwise.
 
@@ -131,10 +85,10 @@ The **Path Tracer** module enables the Path Tracer to be used to output rendered
 
 MRQ also contains other settings modules that provide additional controls and options for achieving higher-quality renders.
 
-- The [High Resolution](https://dev.epicgames.com/documentation/unreal-engine/cinematic-rendering-image-quality-settings-in-unreal-engine?application_version=5.8) module provides settings to render frames as separate tiles that can be combined to render higher single frame resolutions than would otherwise be possible. Individual tiles can use up to the largest resolution supported by your graphics card (for example, 7680x4320 for RTX 3080 cards).
-- The [Anti-aliasing](https://dev.epicgames.com/documentation/unreal-engine/cinematic-rendering-image-quality-settings-in-unreal-engine?application_version=5.8) module provides specific settings to adjust the sample counts per pixel and for better motion blur quality. This module provides warm-up times that can be required for level-loading and visual effects to render the scene accurately. **Temporal Sample Count** interpolates several rendered frames at slightly offset instances in time, improving motion blur quality. This accumulation of samples happens after denoising occurs, helping stabilize residual artifacts from individual spatial passes. However, if **Reference Motion Blur** is enabled, all temporal samples will be taken before denoising. In this case, we recommend leaving Spatial Samples at 1 and driving all sampling through Temporal samples to maximize motion blur quality. **Spatial Sample Count** sets the number of samples per pixel to use per temporal sample. Increasing the samples per pixel, decreases noise present in each render pass while increasing the time needed to render each frame. The Post Process Volume samples per pixel setting is ignored when using MRQ.
-- The [Console Variables](https://dev.epicgames.com/documentation/unreal-engine/cinematic-rendering-image-quality-settings-in-unreal-engine?application_version=5.8) module enables you to add any console variables that are relevant to your rendered frames. This includes overrides for quality, or toggling of some settings that would be relevant to the Path Tracer.
-- The [Output](https://dev.epicgames.com/documentation/unreal-engine/cinematic-rendering-image-quality-settings-in-unreal-engine?application_version=5.8) module provides settings to configure the output directory, file name, image resolution, and the start / end frames you want to render.
+- The [High Resolution](cinematic-rendering-image-quality-settings-in-unreal-engine.md) module provides settings to render frames as separate tiles that can be combined to render higher single frame resolutions than would otherwise be possible. Individual tiles can use up to the largest resolution supported by your graphics card (for example, 7680x4320 for RTX 3080 cards).
+- The [Anti-aliasing](cinematic-rendering-image-quality-settings-in-unreal-engine.md#anti-aliasing) module provides specific settings to adjust the sample counts per pixel and for better motion blur quality. This module provides warm-up times that can be required for level-loading and visual effects to render the scene accurately. **Temporal Sample Count** interpolates several rendered frames at slightly offset instances in time, improving motion blur quality. This accumulation of samples happens after denoising occurs, helping stabilize residual artifacts from individual spatial passes. However, if **Reference Motion Blur** is enabled, all temporal samples will be taken before denoising. In this case, we recommend leaving Spatial Samples at 1 and driving all sampling through Temporal samples to maximize motion blur quality. **Spatial Sample Count** sets the number of samples per pixel to use per temporal sample. Increasing the samples per pixel, decreases noise present in each render pass while increasing the time needed to render each frame. The Post Process Volume samples per pixel setting is ignored when using MRQ. > [!NOTE] > The total number of samples taken per pixel is the product of the spatial and temporal sample counts. Spreading the samples across both spatial and temporal can produce better results in some cases. For example, if you want to use 16 samples per pixel, you could apply 4 samples to spatial and 4 to temporal, or 16 to spatial and 1 to temporal, or 1 to spatial and 16 to temporal. Which is best depends mainly on the quality of motion blur desired. For stills, we recommend using all spatial samples (1 temporal) and for animations, we recommend using 1 spatial sample with many temporal samples with reference motion blur turned on.
+- The [Console Variables](cinematic-rendering-image-quality-settings-in-unreal-engine.md) module enables you to add any console variables that are relevant to your rendered frames. This includes overrides for quality, or toggling of some settings that would be relevant to the Path Tracer.
+- The [Output](cinematic-rendering-image-quality-settings-in-unreal-engine.md#output) module provides settings to configure the output directory, file name, image resolution, and the start / end frames you want to render.
 
 ### Path Tracer Post Process Volume Settings
 
@@ -150,10 +104,10 @@ _Path Tracer Post Process Volume Settings_
 | --- | --- |
 | **Max. Bounces** | Sets the maximum possible number of light bounces rays should travel before being terminated. |
 | **Samples Per Pixel** | Sets the number of samples used per pixel for convergence. A higher number of samples reduces noise of the rendered image. |
-| **Max Path Intensity** | Sets the maximum exposure allowed for path tracing in order to reduce [firefly artifacts](https://en.wikipedia.org/wiki/Fireflies_computer_graphics) from occurring. Adjusting the exposure to a higher value than the scene's exposure helps mitigate these artifacts. (See the [Additional Information](https://dev.epicgames.com/documentation/unreal-engine/path-tracer-in-unreal-engine?application_version=5.8#additional-information) section of this page for more details and an example of this type of artifact). |
+| **Max Path Intensity** | Sets the maximum exposure allowed for path tracing in order to reduce [firefly artifacts](https://en.wikipedia.org/wiki/Fireflies_computer_graphics) from occurring. Adjusting the exposure to a higher value than the scene's exposure helps mitigate these artifacts. (See the [Additional Information](path-tracer-in-unreal-engine.md#additional-information) section of this page for more details and an example of this type of artifact). |
 | **Emissive Materials** | Should materials with Emissive Color set contribute to the lighting of the scene? When disabled, such colors will still be visible to camera rays, but will not emit light into the scene. This can be used to quickly decide if some contributions are double-counted such as with light fixtures that have modelled geo but are also represented by local light sources. For more fine-grained control, a **PathTracingRayTypeSwitch** node can be used inside the material. |
 | **Reference Depth Of Field** | Enables reference-quality depth of field, which replaces the post-process effect. This mode can correctly handle translucent surfaces, volumetrics and hair geometry. |
-| **Reference Atmosphere** | Enables path tracing in the atmosphere instead of baking the Sky Atmosphere contribution into the skylight. Any Sky Light component present in the scene is automatically ignored when this setting is enabled. Refer to the [Reference Atmosphere](https://dev.epicgames.com/documentation/unreal-engine/path-tracer-in-unreal-engine?application_version=5.8#reference-atmosphere) section of this page. |
+| **Reference Atmosphere** | Enables path tracing in the atmosphere instead of baking the Sky Atmosphere contribution into the skylight. Any Sky Light component present in the scene is automatically ignored when this setting is enabled. Refer to the [Reference Atmosphere](path-tracer-in-unreal-engine.md#reference-atmosphere) section of this page. |
 | **Denoiser** | This toggle uses the currently loaded denoiser plugin on the last sample to remove noise from the rendered output. By default, the NNE Denoiser plugin is used. This toggle has no effect on the rendered output if the denoiser plugin is not enabled. |
 | **Lighting Components** | This section contains a number of checkboxes which can be used to limit the calculation of certain light paths, enabling selective output of the image. This can be used to decompose the image into multiple passes which will be guaranteed to add back up to the beauty later on. The checkboxes are **Emissive**, **Diffuse**, **Indirect Diffuse**, **Specular**, **Indirect Specular**, **Volume**, and **Indirect Volume**. To control bounce lighting from emissive materials, use **Emissive Materials** instead. You might want to turn off this property to prevent double-counting illumination of surfaces that are also represented by actual light sources, or to reduce noise from small emitters. For example, having an emissive material representing a small light bulb while also using a point or spot light source to illuminate the area would be double-counted in this case. |
 
@@ -175,24 +129,8 @@ This process makes it easier to set up unique Lighting Component configurations 
 
 To run out multiple Lighting Component Renders, the shot must be called multiple times in MRQ — once for each desired pass configuration. Each item in the queue would need to reference a different Movie Pipeline Configuration, each of which calls a different custom event for setting up the Lighting Component (like the example below).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This setup requires the render to run multiple times, but keep in mind that the Path Tracer does have early outs, so there isn't a direct linear scale on render times while rendering multiple lighting component configurations.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This setup requires the render to run multiple times, but keep in mind that the Path Tracer does have early outs, so there isn't a direct linear scale on render times while rendering multiple lighting component configurations.
 
 ![MRQ Lighting Component Renders](https://dev.epicgames.com/community/api/documentation/image/8bb42288-a37b-41e0-8c30-94bc05c4c93e)
 
@@ -212,47 +150,15 @@ The following are some of the current limitations of path tracing in Unreal Engi
 - **Dynamic Scene Elements** The Path Tracer works by having the renderer accumulate samples over time. This is ideal for static scenes and less so for dynamic scenes that include elements such as moving lights, animated skinned meshes, and visual effects. These types of elements do not invalidate path tracing in the editor and appear as blurred, or streaking artifacts in the frame. This only appears when working in the editor and is remedied by using the Movie Render Queue to render out final elements. Capturing a high resolution screenshot (see below) at a resolution different from the viewport is another way to work around this issue because it takes all samples without letting the engine tick time forward.
 - **Path Tracing Material Quality Switch Nodes** Optimizing materials for path tracing features by reducing their complexity using the **PathTracingQualitySwitch** node reduces complexity or workarounds used in standard materials. Since runtime is not a concern, compromises to the material are not needed. Using these nodes helps provide a compromise-free result without duplicating the material.
 - **Ray Tracing Material Quality Switch Nodes** Optimizing material for ray tracing features by reducing their complexity using the **Ray Tracing Quality Switch** node helps reduce their costs at runtime. This allows Unreal Engine's ray tracing features to use a simpler material compared to the deferred renderer. Since the Path Tracer is intended for high quality output, it uses the **Normal** port of these Switch nodes, despite being based on ray tracing. To control the behavior of materials specifically for the Path Tracer, use the **PathTracingQualitySwitch** node instead.
-- **HDRIBackdrop is not compatible with the Path Tracer** The current implementation of the HDRIBackdrop component leads to double-counted illumination in the Path Tracer and disables importance sampling of the HDRI lighting. It is recommended to use a Sky Light with a specified texture and setting the path tracer console variable `r.PathTracing.VisibleLights 2` to make the backdrop appear.
+- **HDRIBackdrop is not compatible with the Path Tracer** The current implementation of the HDRIBackdrop component leads to double-counted illumination in the Path Tracer and disables importance sampling of the HDRI lighting. It is recommended to use a Sky Light with a specified texture and setting the path tracer console variable `r.PathTracing.VisibleLights 2` to make the backdrop appear. > [!NOTE] > This does not provide a shadow-catching ground plane.
 
 ## Supported Features of the Path Tracer
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The limitations of the Path Tracer are either limitations of the current implementation or features that aren't planned for support. This list of features intends to give you an idea of what is currently supported with this current release. It is not a comprehensive list of all supported features / properties of the engine.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The limitations of the Path Tracer are either limitations of the current implementation or features that aren't planned for support. This list of features intends to give you an idea of what is currently supported with this current release. It is not a comprehensive list of all supported features / properties of the engine.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Path Tracer shares the same code used with <a data-document-id=\"4987128\" href=\"https://dev.epicgames.com/documentation/unreal-engine/hardware-ray-tracing-in-unreal-engine?application_version=5.8\">Real-Time Ray Tracing</a> features of Unreal Engine. In general, if a feature is supported by real-time ray tracing then it should be supported by the Path Tracer.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> The Path Tracer shares the same code used with [Real-Time Ray Tracing](hardware-ray-tracing-in-unreal-engine.md) features of Unreal Engine. In general, if a feature is supported by real-time ray tracing then it should be supported by the Path Tracer.
 
 | Feature Name | Supported? | Additional Notes |
 | --- | --- | --- |
@@ -276,10 +182,10 @@ The following are some of the current limitations of path tracing in Unreal Engi
 | **Rect Light** | Yes |   |
 | Lighting Features/Properties |   |   |
 | **Emissive Materials** | Yes | Emissive parts that are small can introduce a lot of noise to the rendered scene. They can also cause double-counted lighting if the emissive parts have a light associated with them. Use the **Emissive Materials** checkbox in the Post Process Volume settings to disable them, or use the console variable `r.PathTracing.EnableEmissive 0`. |
-| **Sky Atmosphere** | Yes | Requires a Sky Light in the scene which has **Real Time Capture** enabled on the component. Or, enabling the Post Process Volume setting **Reference Atmosphere**, which path traces the atmosphere instead of baking the Sky Atmosphere contribution into the Sky Light. Any Sky Light present in the scene is automatically ignored when this setting is enabled. Refer to the [Fog and Atmosphere](https://dev.epicgames.com/documentation/unreal-engine/path-tracer-in-unreal-engine?application_version=5.8#fog-and-atmosphere-volumetrics) section of this page. |
+| **Sky Atmosphere** | Yes | Requires a Sky Light in the scene which has **Real Time Capture** enabled on the component. Or, enabling the Post Process Volume setting **Reference Atmosphere**, which path traces the atmosphere instead of baking the Sky Atmosphere contribution into the Sky Light. Any Sky Light present in the scene is automatically ignored when this setting is enabled. Refer to the [Fog and Atmosphere](path-tracer-in-unreal-engine.md#fog-and-atmosphere-volumetrics) section of this page. |
 | **Volumetric Clouds** | Partially | Similar to Sky Atmosphere, this will either be captured by a skylight, or be represented natively when using **Reference Atmosphere** mode in the post process settings under Path Tracer Settings section. |
-| **Exponential Height Fog** | Yes | Requires **Volumetric Fog** setting to be enabled. Not all controls are supported since some have non-physical meaning. Refer to the [Fog and Atmosphere](https://dev.epicgames.com/documentation/unreal-engine/path-tracer-in-unreal-engine?application_version=5.8#fog-and-atmosphere-volumetrics) section of this page. |
-| **Volumetric Fog** | Yes | Must be enabled the on Exponential Height Fog component. Refer to the [Fog and Atmosphere](https://dev.epicgames.com/documentation/unreal-engine/path-tracer-in-unreal-engine?application_version=5.8#fog-and-atmosphere-volumetrics) section of this page. |
+| **Exponential Height Fog** | Yes | Requires **Volumetric Fog** setting to be enabled. Not all controls are supported since some have non-physical meaning. Refer to the [Fog and Atmosphere](path-tracer-in-unreal-engine.md#fog-and-atmosphere-volumetrics) section of this page. |
+| **Volumetric Fog** | Yes | Must be enabled the on Exponential Height Fog component. Refer to the [Fog and Atmosphere](path-tracer-in-unreal-engine.md#fog-and-atmosphere-volumetrics) section of this page. |
 | **IES Profiles** | Yes |   |
 | **Light Functions** | Yes | Also supports colored light functions when `r.PathTracing.LightFunctionColor` is enabled. |
 | Post Processing |   |   |
@@ -301,16 +207,16 @@ The following are some of the current limitations of path tracing in Unreal Engi
 | **Thin Translucent** | Yes |   |
 | **From Material Expression** | Yes |   |
 | Material Features |   |   |
-| **Substrate Materials** | Yes | Initial support is implemented. [Substrate](https://dev.epicgames.com/documentation/unreal-engine/substrate-materials-in-unreal-engine?application_version=5.5) is experimental and still actively being developed. |
-| **Sparse Volume Textures** | Partially | Initial support has been added. For information on setting up and using them, see [Sparse Volume Textures](https://dev.epicgames.com/documentation/unreal-engine/sparse-volume-textures-in-unreal-engine?application_version=5.8). |
-| **Heterogeneous Volumes** | Partially | Initial support added. Sky Atmosphere not yet supported. For more information, see [Heterogeneous Volumes](https://dev.epicgames.com/documentation/unreal-engine/heterogeneous-volumes-in-unreal-engine?application_version=5.8). |
-| **Colored Shadows** | Yes | Can be achieved with the **Thin Translucent** or solid glass. See the [Glass Rendering with the Path Tracer](https://dev.epicgames.com/documentation/unreal-engine/path-tracer-in-unreal-engine?application_version=5.8#glass-rendering-with-the-path-tracer) and [Color Absorption](https://dev.epicgames.com/documentation/unreal-engine/path-tracer-in-unreal-engine?application_version=5.8#color-absorption) sections of this page. |
+| **Substrate Materials** | Yes | Initial support is implemented. [Substrate](substrate-materials-in-unreal-engine.md) is experimental and still actively being developed. |
+| **Sparse Volume Textures** | Partially | Initial support has been added. For information on setting up and using them, see [Sparse Volume Textures](sparse-volume-textures-in-unreal-engine.md). |
+| **Heterogeneous Volumes** | Partially | Initial support added. Sky Atmosphere not yet supported. For more information, see [Heterogeneous Volumes](heterogeneous-volumes-in-unreal-engine.md). |
+| **Colored Shadows** | Yes | Can be achieved with the **Thin Translucent** or solid glass. See the [Glass Rendering with the Path Tracer](path-tracer-in-unreal-engine.md#glass-rendering-with-the-path-tracer) and [Color Absorption](path-tracer-in-unreal-engine.md#color-absorption) sections of this page. |
 | **Translucent Shadows** | Yes |   |
 | **Refraction** | Yes |   |
 | **Decals** | Yes | Both DecalActors and Mesh decals are supported. |
 | **Anisotropy** | Yes |   |
 | System Support |   |   |
-| **Multiple GPU** | Yes | Requires a GPU that supports NVIDIA NvLink / SLI. Refer to [Enabling Rendering using Multiple GPUs](https://dev.epicgames.com/documentation/unreal-engine/path-tracer-in-unreal-engine?application_version=5.8#enabling-support-for-multiple-gp-us) section of this page. |
+| **Multiple GPU** | Yes | Requires a GPU that supports NVIDIA NvLink / SLI. Refer to [Enabling Rendering using Multiple GPUs](path-tracer-in-unreal-engine.md#enabling-support-for-multiple-gp-us) section of this page. |
 | **Sequencer Movie Render Queue** | Yes |   |
 | **Orthographic Camera** | Yes |   |
 | **Per Instance Custom Data** | Yes |   |
@@ -333,13 +239,13 @@ The default values clamps fireflies fairly aggressively and should not need to b
 
 ### Denoising Options
 
-When rendering frames with the path tracer interactively through the viewport, [Movie Render Graph](https://dev.epicgames.com/documentation/unreal-engine/movie-render-pipeline-in-unreal-engine?application_version=5.8#movie-render-graph), or with [Movie Render Queue](https://dev.epicgames.com/documentation/unreal-engine/movie-render-pipeline-in-unreal-engine?application_version=5.8#movie-render-queue) which will all have a bit of noise present in the frame. One way of reducing noise is by using a denoising algorithm to stabilize the end results, producing cleaner images with less noise.
+When rendering frames with the path tracer interactively through the viewport, [Movie Render Graph](movie-render-pipeline-in-unreal-engine.md#movie-render-graph), or with [Movie Render Queue](movie-render-pipeline-in-unreal-engine.md#movie-render-queue) which will all have a bit of noise present in the frame. One way of reducing noise is by using a denoising algorithm to stabilize the end results, producing cleaner images with less noise.
 
 The path tracer enables denoising through the **Post Process Volume** settings when **Denoiser** is enabled under the **Path Tracing** section.
 
 There are two plugins available by default:
 
-- **[NNE Denoise](https://dev.epicgames.com/documentation/unreal-engine/nne-denoiser-in-unreal-engine?application_version=5.8)** is the default implementation. It is based on the same network as Intel's Open Image Denoise but runs it on the GPU for improved performance. This is the default and recommended option.
+- **[NNE Denoise](nne-denoiser-in-unreal-engine.md)** is the default implementation. It is based on the same network as Intel's Open Image Denoise but runs it on the GPU for improved performance. This is the default and recommended option.
 - [NFOR Denoiser](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/NFORDenoise?application_version=5.6) is a denoiser optimized for animation rendering. It takes into account neighboring frames and can produce more stable results than the default denoiser when rendering animation sequences through Movie Render Queue.
 
 In addition, there is also support for the following third-party denoising libraries:
@@ -349,43 +255,13 @@ In addition, there is also support for the following third-party denoising libra
 
 This is an comparative example with and without denoising applied to the frame:
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27102015,
-  "caption_left": "Without Denoising Applied",
-  "image_right_id": 27102016,
-  "caption_right": "With Denoising Applied",
-  "image_left": {
-    "id": 27102015,
-    "file_name": "Denoiser_Off.png",
-    "file_size": 4110125,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T18:15:49.316+00:00",
-    "height": 1040,
-    "width": 1920,
-    "storage_key": "cdeb16d0-5026-46e6-b72a-3209f4005596",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27102016,
-    "file_name": "Denoiser_On.png",
-    "file_size": 2857378,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T18:15:49.489+00:00",
-    "height": 1040,
-    "width": 1920,
-    "storage_key": "64ab453f-5153-4ee2-b9a2-d3820a755381",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "cdeb16d0-5026-46e6-b72a-3209f4005596",
-  "image_right_storage_key": "64ab453f-5153-4ee2-b9a2-d3820a755381",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Without Denoising Applied](https://dev.epicgames.com/community/api/documentation/image/cdeb16d0-5026-46e6-b72a-3209f4005596)
+
+_Without Denoising Applied_
+
+![With Denoising Applied](https://dev.epicgames.com/community/api/documentation/image/64ab453f-5153-4ee2-b9a2-d3820a755381)
+
+_With Denoising Applied_
 
 #### NNE Denoiser
 
@@ -393,7 +269,7 @@ The NNEDenoiser plugin is enabled by default.
 
 This denoiser is a generic denoiser plugin with which arbitrary neural denoiser networks can be imported and run on different NNE runtimes. It comes with different versions of Intel's Open Image Denoiser (fast, balanced and high quality, each with and without alpha) that can run on either CPU or GPU. The default is set to the balanced preset with alpha that runs on GPU, providing interactive denoising at decent quality.
 
-For more information on how to change the preset or add and enable your own neural denoiser, see [NNE Denoiser](https://dev.epicgames.com/documentation/unreal-engine/nne-denoiser-in-unreal-engine?application_version=5.8).
+For more information on how to change the preset or add and enable your own neural denoiser, see [NNE Denoiser](nne-denoiser-in-unreal-engine.md).
 
 #### Open Image Denoise Plugin
 
@@ -401,24 +277,8 @@ This denoiser runs on the CPU and is not designed for interactive denoising, but
 
 #### Optix Denoise Plugin
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This plugin is experimental",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> This plugin is experimental
 
 The **OptixDenoise** plugin must be enabled for your project from the **Plugins** browser.
 
@@ -443,7 +303,7 @@ In the Level, select the skybox Actor and use the **Details** panel to disable *
 
 ![Disable Shadows on SkyBox Mesh](https://dev.epicgames.com/community/api/documentation/image/00c00dd6-6430-4745-8b25-3dc5f25edb3b)
 
-Alternatively, lighting contributions from the [Sky Atmosphere](https://dev.epicgames.com/documentation/unreal-engine/sky-atmosphere-component-in-unreal-engine?application_version=5.8) and [Volumetric Clouds](https://dev.epicgames.com/documentation/unreal-engine/volumetric-cloud-component-in-unreal-engine?application_version=5.8) systems can be captured by enabling **Real Time Capture** mode on the Sky Light. Because of this limitation for capturing skyboxes, Sky Atmosphere, and Volumetric Clouds for skylighting representation, their resolutions are dependent on the Sky Light **Cubemap Resolution**.
+Alternatively, lighting contributions from the [Sky Atmosphere](sky-atmosphere-component-in-unreal-engine.md) and [Volumetric Clouds](volumetric-cloud-component-in-unreal-engine.md) systems can be captured by enabling **Real Time Capture** mode on the Sky Light. Because of this limitation for capturing skyboxes, Sky Atmosphere, and Volumetric Clouds for skylighting representation, their resolutions are dependent on the Sky Light **Cubemap Resolution**.
 
 |   |   |
 | --- | --- |
@@ -458,43 +318,13 @@ The Path Tracer supports volumetrics from Sky Atmosphere and Exponential Height 
 
 When **Reference Atmosphere** is enabled in the Post Process Volume settings, the Sky Atmosphere lighting is computed volumetrically, giving more realistic results. While in this mode, any Sky Light in the scene is automatically ignored as the sky lighting is only influenced by local and Directional Light sources. The path tracer represents the planet as a very large sphere so that the correct shadowing is present, and so that the ground color is properly reflected in the bounced lighting onto the sky from all directions.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27102017,
-  "caption_left": "Path-traced scene without Reference Atmosphere",
-  "image_right_id": 27102018,
-  "caption_right": "Path-traced scene with Reference Atmosphere",
-  "image_left": {
-    "id": 27102017,
-    "file_name": "ref-atmos-2a.png",
-    "file_size": 2012279,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T18:15:49.665+00:00",
-    "height": 875,
-    "width": 1611,
-    "storage_key": "a9d27cb6-0387-4f13-af40-041246015e8d",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27102018,
-    "file_name": "ref-atmos-2b.png",
-    "file_size": 2019359,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T18:15:49.825+00:00",
-    "height": 875,
-    "width": 1611,
-    "storage_key": "64a31096-3143-4b27-925c-c9fb48980092",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "a9d27cb6-0387-4f13-af40-041246015e8d",
-  "image_right_storage_key": "64a31096-3143-4b27-925c-c9fb48980092",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Path-traced scene without Reference Atmosphere](https://dev.epicgames.com/community/api/documentation/image/a9d27cb6-0387-4f13-af40-041246015e8d)
+
+_Path-traced scene without Reference Atmosphere_
+
+![Path-traced scene with Reference Atmosphere](https://dev.epicgames.com/community/api/documentation/image/64a31096-3143-4b27-925c-c9fb48980092)
+
+_Path-traced scene with Reference Atmosphere_
 
 Additional notes for using Reference Atmosphere:
 
@@ -519,11 +349,11 @@ Not all controls are supported as some of the parameters have non-physical meani
 
 ### Rendering of Heterogeneous Volumes
 
-Heterogeneous volumes are rendered using either the Niagara Fluids plugin or by instancing Heterogeneous Volume actors in the scene that use a [Sparse Volume Texture](https://dev.epicgames.com/documentation/unreal-engine/sparse-volume-textures-in-unreal-engine?application_version=5.8) material.
+Heterogeneous volumes are rendered using either the Niagara Fluids plugin or by instancing Heterogeneous Volume actors in the scene that use a [Sparse Volume Texture](sparse-volume-textures-in-unreal-engine.md) material.
 
 ![Example of a path-traced heterogeneous volume generated from a Niagara fluids particle system.](https://dev.epicgames.com/community/api/documentation/image/a05476d4-5c98-408e-a863-9f592a1a4b3d)
 
-For more information on rendering heterogeneous volumes with the path tracer, see [Heterogenous Volumes](https://dev.epicgames.com/documentation/unreal-engine/heterogeneous-volumes-in-unreal-engine?application_version=5.8) and [Sparse Volume Textures](https://dev.epicgames.com/documentation/unreal-engine/sparse-volume-textures-in-unreal-engine?application_version=5.8).
+For more information on rendering heterogeneous volumes with the path tracer, see [Heterogenous Volumes](heterogeneous-volumes-in-unreal-engine.md) and [Sparse Volume Textures](sparse-volume-textures-in-unreal-engine.md).
 
 ### Direct Visibility of Light Sources
 
@@ -531,24 +361,8 @@ Non-punctual light sources, such as Point Lights with a source radius, Rect Ligh
 
 Skylighting paired with skybox geometry and static, or specified, cubemaps are not typically seen by camera rays. This can be modified by setting the console variable `r.PathTracing.VisibleLights 1`.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "All light sources are visible in reflections and refractions regardless of if the visible lights console variable is enabled. This ensures that they are seen by all possible ray paths. However, in some cases, this might cause unexpected behavior. For example, a Rect Light placed directly behind a glass window will be visible and will block the view through the window, which is only the case for true refraction, when the index of refraction is not equal to 1.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> All light sources are visible in reflections and refractions regardless of if the visible lights console variable is enabled. This ensures that they are seen by all possible ray paths. However, in some cases, this might cause unexpected behavior. For example, a Rect Light placed directly behind a glass window will be visible and will block the view through the window, which is only the case for true refraction, when the index of refraction is not equal to 1.
 
 ### Glass Rendering with the Path Tracer
 
@@ -573,381 +387,33 @@ Let's now examine how we can achieve greater control over the glass shading by c
 
 Here is an example of the independent control of Specularity vs. Refraction:
 
-```json
-{
-  "type": "sequence_slider",
-  "caption": "Drag the slider to see specularity changes to the glass material. Specular values are from 0 to 1.0 in 0.1 increments. These changes are equal to IOR values between 1.0 to 1.789.",
-  "images": [
-    {
-      "image_id": 27102025,
-      "storage_key": "26cf3be3-6926-40d4-93fc-1e986ec76387",
-      "context": "documentation",
-      "image": {
-        "id": 27102025,
-        "file_name": "ls-sphererender-spec-ior-000.png",
-        "file_size": 242968,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T18:15:50.862+00:00",
-        "height": 512,
-        "width": 512,
-        "storage_key": "26cf3be3-6926-40d4-93fc-1e986ec76387",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 27102026,
-      "storage_key": "e1c089c3-faa3-4896-9173-ccd874dbaee5",
-      "context": "documentation",
-      "image": {
-        "id": 27102026,
-        "file_name": "ls-sphererender-spec-ior-001.png",
-        "file_size": 280116,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T18:15:50.966+00:00",
-        "height": 512,
-        "width": 512,
-        "storage_key": "e1c089c3-faa3-4896-9173-ccd874dbaee5",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 27102027,
-      "storage_key": "ecdd47ec-347d-4ef4-b97a-c773ddaa6684",
-      "context": "documentation",
-      "image": {
-        "id": 27102027,
-        "file_name": "ls-sphererender-spec-ior-002.png",
-        "file_size": 289209,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T18:15:51.039+00:00",
-        "height": 512,
-        "width": 512,
-        "storage_key": "ecdd47ec-347d-4ef4-b97a-c773ddaa6684",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 27102028,
-      "storage_key": "f708dc9b-e2a9-4e02-9ca4-db7bbb6bdec6",
-      "context": "documentation",
-      "image": {
-        "id": 27102028,
-        "file_name": "ls-sphererender-spec-ior-003.png",
-        "file_size": 288085,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T18:15:51.123+00:00",
-        "height": 512,
-        "width": 512,
-        "storage_key": "f708dc9b-e2a9-4e02-9ca4-db7bbb6bdec6",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 27102029,
-      "storage_key": "6563961d-c129-4c5b-96c0-4498c5a40c89",
-      "context": "documentation",
-      "image": {
-        "id": 27102029,
-        "file_name": "ls-sphererender-spec-ior-004.png",
-        "file_size": 294809,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T18:15:51.211+00:00",
-        "height": 512,
-        "width": 512,
-        "storage_key": "6563961d-c129-4c5b-96c0-4498c5a40c89",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 27102030,
-      "storage_key": "3dfd6fa1-5e4d-4341-8a47-c9fc62b70025",
-      "context": "documentation",
-      "image": {
-        "id": 27102030,
-        "file_name": "ls-sphererender-spec-ior-005.png",
-        "file_size": 302082,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T18:15:51.283+00:00",
-        "height": 512,
-        "width": 512,
-        "storage_key": "3dfd6fa1-5e4d-4341-8a47-c9fc62b70025",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 27102031,
-      "storage_key": "3a972763-8884-495a-9221-8ab8857d8938",
-      "context": "documentation",
-      "image": {
-        "id": 27102031,
-        "file_name": "ls-sphererender-spec-ior-006.png",
-        "file_size": 307976,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T18:15:51.355+00:00",
-        "height": 512,
-        "width": 512,
-        "storage_key": "3a972763-8884-495a-9221-8ab8857d8938",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 27102032,
-      "storage_key": "3cf2cf7b-2d68-4b27-9d93-c06ca009d77a",
-      "context": "documentation",
-      "image": {
-        "id": 27102032,
-        "file_name": "ls-sphererender-spec-ior-007.png",
-        "file_size": 313318,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T18:15:51.414+00:00",
-        "height": 512,
-        "width": 512,
-        "storage_key": "3cf2cf7b-2d68-4b27-9d93-c06ca009d77a",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 27102033,
-      "storage_key": "86d3d325-c75d-47e4-9a22-d7307b6694af",
-      "context": "documentation",
-      "image": {
-        "id": 27102033,
-        "file_name": "ls-sphererender-spec-ior-008.png",
-        "file_size": 321032,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T18:15:51.475+00:00",
-        "height": 512,
-        "width": 512,
-        "storage_key": "86d3d325-c75d-47e4-9a22-d7307b6694af",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 27102034,
-      "storage_key": "318403ac-c345-4523-97e9-b0e11390df69",
-      "context": "documentation",
-      "image": {
-        "id": 27102034,
-        "file_name": "ls-sphererender-spec-ior-009.png",
-        "file_size": 328081,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T18:15:51.590+00:00",
-        "height": 512,
-        "width": 512,
-        "storage_key": "318403ac-c345-4523-97e9-b0e11390df69",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 27102035,
-      "storage_key": "d7efee8b-f7ee-443d-bf18-e8bb83de559f",
-      "context": "documentation",
-      "image": {
-        "id": 27102035,
-        "file_name": "ls-sphererender-spec-ior-010.png",
-        "file_size": 333875,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T18:15:51.722+00:00",
-        "height": 512,
-        "width": 512,
-        "storage_key": "d7efee8b-f7ee-443d-bf18-e8bb83de559f",
-        "context": "documentation"
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+_Drag the slider to see specularity changes to the glass material. Specular values are from 0 to 1.0 in 0.1 increments. These changes are equal to IOR values between 1.0 to 1.789._
 
-```json
-{
-  "type": "sequence_slider",
-  "caption": "Drag the slider to see specularity changes to the glass material. Specular values are from 0 to 1.0 in 0.1 increments.",
-  "images": [
-    {
-      "image_id": 27102036,
-      "storage_key": "c2e6cca9-e516-4d8c-ac00-096a5aaf1f80",
-      "context": "documentation",
-      "image": {
-        "id": 27102036,
-        "file_name": "ls-sphererender-v2-000.png",
-        "file_size": 237027,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T18:15:51.841+00:00",
-        "height": 512,
-        "width": 512,
-        "storage_key": "c2e6cca9-e516-4d8c-ac00-096a5aaf1f80",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 27102037,
-      "storage_key": "204d279d-05b8-4172-8c99-85b5079f8193",
-      "context": "documentation",
-      "image": {
-        "id": 27102037,
-        "file_name": "ls-sphererender-v2-001.png",
-        "file_size": 264077,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T18:15:52.030+00:00",
-        "height": 512,
-        "width": 512,
-        "storage_key": "204d279d-05b8-4172-8c99-85b5079f8193",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 27102038,
-      "storage_key": "1b1eb928-66ca-459a-b67a-ed746c359dde",
-      "context": "documentation",
-      "image": {
-        "id": 27102038,
-        "file_name": "ls-sphererender-v2-002.png",
-        "file_size": 276203,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T18:15:52.100+00:00",
-        "height": 512,
-        "width": 512,
-        "storage_key": "1b1eb928-66ca-459a-b67a-ed746c359dde",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 27102039,
-      "storage_key": "bdd160f3-f4b4-40d5-81af-4706e4518cc1",
-      "context": "documentation",
-      "image": {
-        "id": 27102039,
-        "file_name": "ls-sphererender-v2-003.png",
-        "file_size": 285874,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T18:15:52.165+00:00",
-        "height": 512,
-        "width": 512,
-        "storage_key": "bdd160f3-f4b4-40d5-81af-4706e4518cc1",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 27102040,
-      "storage_key": "d1ec9329-9000-4e69-b201-25c64c16eb0b",
-      "context": "documentation",
-      "image": {
-        "id": 27102040,
-        "file_name": "ls-sphererender-v2-004.png",
-        "file_size": 291693,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T18:15:52.261+00:00",
-        "height": 512,
-        "width": 512,
-        "storage_key": "d1ec9329-9000-4e69-b201-25c64c16eb0b",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 27102041,
-      "storage_key": "13e6f042-7f5f-43bd-b990-5de17c1eaedf",
-      "context": "documentation",
-      "image": {
-        "id": 27102041,
-        "file_name": "ls-sphererender-v2-005.png",
-        "file_size": 296738,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T18:15:52.384+00:00",
-        "height": 512,
-        "width": 512,
-        "storage_key": "13e6f042-7f5f-43bd-b990-5de17c1eaedf",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 27102042,
-      "storage_key": "1f72710b-4472-4670-b3bc-af9546da8870",
-      "context": "documentation",
-      "image": {
-        "id": 27102042,
-        "file_name": "ls-sphererender-v2-006.png",
-        "file_size": 301840,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T18:15:52.448+00:00",
-        "height": 512,
-        "width": 512,
-        "storage_key": "1f72710b-4472-4670-b3bc-af9546da8870",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 27102043,
-      "storage_key": "208377b8-9eba-4cca-a644-9e968ae980c8",
-      "context": "documentation",
-      "image": {
-        "id": 27102043,
-        "file_name": "ls-sphererender-v2-007.png",
-        "file_size": 306305,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T18:15:52.505+00:00",
-        "height": 512,
-        "width": 512,
-        "storage_key": "208377b8-9eba-4cca-a644-9e968ae980c8",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 27102044,
-      "storage_key": "77957a21-ff3e-41bf-80ff-6d058ad621df",
-      "context": "documentation",
-      "image": {
-        "id": 27102044,
-        "file_name": "ls-sphererender-v2-008.png",
-        "file_size": 309962,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T18:15:52.570+00:00",
-        "height": 512,
-        "width": 512,
-        "storage_key": "77957a21-ff3e-41bf-80ff-6d058ad621df",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 27102045,
-      "storage_key": "4183d83e-3ac0-415c-ba5a-b0e5b1d30985",
-      "context": "documentation",
-      "image": {
-        "id": 27102045,
-        "file_name": "ls-sphererender-v2-009.png",
-        "file_size": 313618,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T18:15:52.662+00:00",
-        "height": 512,
-        "width": 512,
-        "storage_key": "4183d83e-3ac0-415c-ba5a-b0e5b1d30985",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 27102046,
-      "storage_key": "b8cc46ec-630f-41bc-a86d-d3736753e4ef",
-      "context": "documentation",
-      "image": {
-        "id": 27102046,
-        "file_name": "ls-sphererender-v2-010.png",
-        "file_size": 316939,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T18:15:52.723+00:00",
-        "height": 512,
-        "width": 512,
-        "storage_key": "b8cc46ec-630f-41bc-a86d-d3736753e4ef",
-        "context": "documentation"
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+1. ![Step 1](https://dev.epicgames.com/community/api/documentation/image/26cf3be3-6926-40d4-93fc-1e986ec76387)
+2. ![Step 2](https://dev.epicgames.com/community/api/documentation/image/e1c089c3-faa3-4896-9173-ccd874dbaee5)
+3. ![Step 3](https://dev.epicgames.com/community/api/documentation/image/ecdd47ec-347d-4ef4-b97a-c773ddaa6684)
+4. ![Step 4](https://dev.epicgames.com/community/api/documentation/image/f708dc9b-e2a9-4e02-9ca4-db7bbb6bdec6)
+5. ![Step 5](https://dev.epicgames.com/community/api/documentation/image/6563961d-c129-4c5b-96c0-4498c5a40c89)
+6. ![Step 6](https://dev.epicgames.com/community/api/documentation/image/3dfd6fa1-5e4d-4341-8a47-c9fc62b70025)
+7. ![Step 7](https://dev.epicgames.com/community/api/documentation/image/3a972763-8884-495a-9221-8ab8857d8938)
+8. ![Step 8](https://dev.epicgames.com/community/api/documentation/image/3cf2cf7b-2d68-4b27-9d93-c06ca009d77a)
+9. ![Step 9](https://dev.epicgames.com/community/api/documentation/image/86d3d325-c75d-47e4-9a22-d7307b6694af)
+10. ![Step 10](https://dev.epicgames.com/community/api/documentation/image/318403ac-c345-4523-97e9-b0e11390df69)
+11. ![Step 11](https://dev.epicgames.com/community/api/documentation/image/d7efee8b-f7ee-443d-bf18-e8bb83de559f)
+
+_Drag the slider to see specularity changes to the glass material. Specular values are from 0 to 1.0 in 0.1 increments._
+
+1. ![Step 1](https://dev.epicgames.com/community/api/documentation/image/c2e6cca9-e516-4d8c-ac00-096a5aaf1f80)
+2. ![Step 2](https://dev.epicgames.com/community/api/documentation/image/204d279d-05b8-4172-8c99-85b5079f8193)
+3. ![Step 3](https://dev.epicgames.com/community/api/documentation/image/1b1eb928-66ca-459a-b67a-ed746c359dde)
+4. ![Step 4](https://dev.epicgames.com/community/api/documentation/image/bdd160f3-f4b4-40d5-81af-4706e4518cc1)
+5. ![Step 5](https://dev.epicgames.com/community/api/documentation/image/d1ec9329-9000-4e69-b201-25c64c16eb0b)
+6. ![Step 6](https://dev.epicgames.com/community/api/documentation/image/13e6f042-7f5f-43bd-b990-5de17c1eaedf)
+7. ![Step 7](https://dev.epicgames.com/community/api/documentation/image/1f72710b-4472-4670-b3bc-af9546da8870)
+8. ![Step 8](https://dev.epicgames.com/community/api/documentation/image/208377b8-9eba-4cca-a644-9e968ae980c8)
+9. ![Step 9](https://dev.epicgames.com/community/api/documentation/image/77957a21-ff3e-41bf-80ff-6d058ad621df)
+10. ![Step 10](https://dev.epicgames.com/community/api/documentation/image/4183d83e-3ac0-415c-ba5a-b0e5b1d30985)
+11. ![Step 11](https://dev.epicgames.com/community/api/documentation/image/b8cc46ec-630f-41bc-a86d-d3736753e4ef)
 
 #### Thin Translucency Shading Model
 
@@ -974,24 +440,8 @@ To add this feature to the solid glass examples above, you can add a small addit
 
 ![Color Absoprtion material example.](https://dev.epicgames.com/community/api/documentation/image/cd23f3e7-be9c-4741-8edf-b87fecf04aba)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When setting a RGB color, values close to <strong>1</strong> will not demonstrate absorption.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> When setting a RGB color, values close to **1** will not demonstrate absorption.
 
 The example material above uses **Transmittance Color** to control the amount of absorption that is happening. The specified color is normalized to be reached after a distance of 100 units. To change this distance, use the following formula `Transmittance Color = Color^(100/Distance)`.
 
@@ -1010,62 +460,16 @@ The Unreal Engine 5 implementation of Energy Conservation is used to reduce the 
 
 You can turn on **Enable Energy Conservation on Material** in the Project Settings under the Engine > Rendering > Materials section.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To preserve backwards compatibility this feature is currently disabled by default. In a future release of the engine, this feature is expected to be enabled by default.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> To preserve backwards compatibility this feature is currently disabled by default. In a future release of the engine, this feature is expected to be enabled by default.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27102019,
-  "caption_left": "Energy Conservation: Disabled",
-  "image_right_id": 27102020,
-  "caption_right": "Energy Conservation: Enabled",
-  "image_left": {
-    "id": 27102019,
-    "file_name": "glass-wedge-roughness-ec-off.png",
-    "file_size": 554861,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T18:15:49.995+00:00",
-    "height": 352,
-    "width": 1749,
-    "storage_key": "e61e9f82-685e-4955-adc9-263dad062765",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27102020,
-    "file_name": "glass-wedge-roughness-ec-on.png",
-    "file_size": 545376,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T18:15:50.126+00:00",
-    "height": 352,
-    "width": 1749,
-    "storage_key": "2e01c7fc-2c07-41e2-8763-83dcca77242a",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "e61e9f82-685e-4955-adc9-263dad062765",
-  "image_right_storage_key": "2e01c7fc-2c07-41e2-8763-83dcca77242a",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Energy Conservation: Disabled](https://dev.epicgames.com/community/api/documentation/image/e61e9f82-685e-4955-adc9-263dad062765)
+
+_Energy Conservation: Disabled_
+
+![Energy Conservation: Enabled](https://dev.epicgames.com/community/api/documentation/image/2e01c7fc-2c07-41e2-8763-83dcca77242a)
+
+_Energy Conservation: Enabled_
 
 #### Approximate Caustics
 
@@ -1079,83 +483,23 @@ _Click image for full size._
 
 Because caustics generally take a long time to converge to a noise-free result, the Path Tracer reduces image noise by approximating the caustics that would be present in the image using the console command `r.PathTracing.ApproximateCaustics 1`. This variable is enabled by default.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27102021,
-  "caption_left": "Approximate Caustics: Disabled",
-  "image_right_id": 27102022,
-  "caption_right": "Approximate Caustics: Enabled",
-  "image_left": {
-    "id": 27102021,
-    "file_name": "PT_ApproximateCaustics_1.png",
-    "file_size": 829871,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T18:15:50.247+00:00",
-    "height": 581,
-    "width": 900,
-    "storage_key": "9954bd00-4ff3-46cc-abce-760fc58d2a04",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27102022,
-    "file_name": "PT_ApproximateCaustics_0.png",
-    "file_size": 830202,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T18:15:50.390+00:00",
-    "height": 581,
-    "width": 900,
-    "storage_key": "9e4cc0dc-383e-4f66-b6d5-11452308fc5c",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "9954bd00-4ff3-46cc-abce-760fc58d2a04",
-  "image_right_storage_key": "9e4cc0dc-383e-4f66-b6d5-11452308fc5c",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Approximate Caustics: Disabled](https://dev.epicgames.com/community/api/documentation/image/9954bd00-4ff3-46cc-abce-760fc58d2a04)
+
+_Approximate Caustics: Disabled_
+
+![Approximate Caustics: Enabled](https://dev.epicgames.com/community/api/documentation/image/9e4cc0dc-383e-4f66-b6d5-11452308fc5c)
+
+_Approximate Caustics: Enabled_
 
 Another element to consider is the difference between refractive caustics and approximate caustics. By using the denoiser, it is possible to preview how the caustics would appear given enough time to converge, whereas the approximate caustics gives a production-ready image in much shorter time.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27102023,
-  "caption_left": "Refractive Caustics | Approximate Caustics: Disabled",
-  "image_right_id": 27102024,
-  "caption_right": "Refractive Caustics | Approximate Caustics: Enabled",
-  "image_left": {
-    "id": 27102023,
-    "file_name": "RefractiveCaustics_Approximate.png",
-    "file_size": 750668,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T18:15:50.558+00:00",
-    "height": 523,
-    "width": 900,
-    "storage_key": "73934743-a93d-4c3b-a2e4-bce22067b071",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27102024,
-    "file_name": "RefractiveCaustics_Traced.png",
-    "file_size": 727125,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T18:15:50.715+00:00",
-    "height": 523,
-    "width": 900,
-    "storage_key": "37bdb93a-ec8a-4c20-9679-0792db520e6d",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "73934743-a93d-4c3b-a2e4-bce22067b071",
-  "image_right_storage_key": "37bdb93a-ec8a-4c20-9679-0792db520e6d",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Refractive Caustics | Approximate Caustics: Disabled](https://dev.epicgames.com/community/api/documentation/image/73934743-a93d-4c3b-a2e4-bce22067b071)
+
+_Refractive Caustics | Approximate Caustics: Disabled_
+
+![Refractive Caustics | Approximate Caustics: Enabled](https://dev.epicgames.com/community/api/documentation/image/37bdb93a-ec8a-4c20-9679-0792db520e6d)
+
+_Refractive Caustics | Approximate Caustics: Enabled_
 
 ### Rough Light Transmission and Reflections
 
@@ -1163,113 +507,14 @@ The Path Tracer is unique in that it allows for the rendering of rough transmiss
 
 In the examples below, the roughness value of the glass material varies to demonstrate the approximate caustics, roughness of the reflection, and the effect it has on the translucent shadow being cast.
 
-```json
-{
-  "type": "sequence_slider",
-  "caption": "Drag the slider to see the glass material change from no roughness to some roughness. Roughness values are from 0 to 0.2",
-  "images": [
-    {
-      "image_id": 27102047,
-      "storage_key": "fd470217-3bb0-4f30-baa5-f2aa290a8bb5",
-      "context": "documentation",
-      "image": {
-        "id": 27102047,
-        "file_name": "1_0.0.png",
-        "file_size": 881730,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T18:15:52.883+00:00",
-        "height": 582,
-        "width": 1063,
-        "storage_key": "fd470217-3bb0-4f30-baa5-f2aa290a8bb5",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 27102048,
-      "storage_key": "d630d328-0283-41de-97a1-0c757dc9f121",
-      "context": "documentation",
-      "image": {
-        "id": 27102048,
-        "file_name": "2_0.025.png",
-        "file_size": 882148,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T18:15:53.046+00:00",
-        "height": 582,
-        "width": 1063,
-        "storage_key": "d630d328-0283-41de-97a1-0c757dc9f121",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 27102049,
-      "storage_key": "681bdb50-804d-4743-a78c-e3aecc2cbd82",
-      "context": "documentation",
-      "image": {
-        "id": 27102049,
-        "file_name": "3_0.05.png",
-        "file_size": 871795,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T18:15:53.228+00:00",
-        "height": 582,
-        "width": 1063,
-        "storage_key": "681bdb50-804d-4743-a78c-e3aecc2cbd82",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 27102050,
-      "storage_key": "46bd0522-5ec0-4973-99c6-45a7e62ab64f",
-      "context": "documentation",
-      "image": {
-        "id": 27102050,
-        "file_name": "4_0.1.png",
-        "file_size": 858430,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T18:15:53.419+00:00",
-        "height": 582,
-        "width": 1063,
-        "storage_key": "46bd0522-5ec0-4973-99c6-45a7e62ab64f",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 27102051,
-      "storage_key": "61ae4de4-f27f-44e3-b349-c5b3f45b0211",
-      "context": "documentation",
-      "image": {
-        "id": 27102051,
-        "file_name": "5_0.15.png",
-        "file_size": 850831,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T18:15:53.575+00:00",
-        "height": 582,
-        "width": 1063,
-        "storage_key": "61ae4de4-f27f-44e3-b349-c5b3f45b0211",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 27102052,
-      "storage_key": "43c6c24f-75be-460e-a4d3-bc057f6453ba",
-      "context": "documentation",
-      "image": {
-        "id": 27102052,
-        "file_name": "6_0.2.png",
-        "file_size": 850831,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T18:15:53.760+00:00",
-        "height": 582,
-        "width": 1063,
-        "storage_key": "43c6c24f-75be-460e-a4d3-bc057f6453ba",
-        "context": "documentation"
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+_Drag the slider to see the glass material change from no roughness to some roughness. Roughness values are from 0 to 0.2_
+
+1. ![Step 1](https://dev.epicgames.com/community/api/documentation/image/fd470217-3bb0-4f30-baa5-f2aa290a8bb5)
+2. ![Step 2](https://dev.epicgames.com/community/api/documentation/image/d630d328-0283-41de-97a1-0c757dc9f121)
+3. ![Step 3](https://dev.epicgames.com/community/api/documentation/image/681bdb50-804d-4743-a78c-e3aecc2cbd82)
+4. ![Step 4](https://dev.epicgames.com/community/api/documentation/image/46bd0522-5ec0-4973-99c6-45a7e62ab64f)
+5. ![Step 5](https://dev.epicgames.com/community/api/documentation/image/61ae4de4-f27f-44e3-b349-c5b3f45b0211)
+6. ![Step 6](https://dev.epicgames.com/community/api/documentation/image/43c6c24f-75be-460e-a4d3-bc057f6453ba)
 
 ### Ray Type Switch Material Node
 
@@ -1312,7 +557,7 @@ Post-process material buffers include additional outputs for use with the path t
 
 DBuffer material expressions are useful in setting up decal materials that provide a wider response than just translucent and alpha composite blend modes. These nodes read texture data from the DBuffer directly into the material graph, providing customizable flexibility for your decal materials, such as recreating an approximation of legacy behavior or more complex lighting interactions.
 
-For more information about using these expressions in materials, see the “DBuffer Material Expressions” section of [Decal Materials](https://dev.epicgames.com/documentation/unreal-engine/decal-materials-in-unreal-engine?application_version=5.8).
+For more information about using these expressions in materials, see the “DBuffer Material Expressions” section of [Decal Materials](decal-materials-in-unreal-engine.md).
 
 ## Useful Console Variables
 
@@ -1362,29 +607,13 @@ The Path Tracer can be invoked at runtime on supported hardware and platforms us
 
 Windows tries to maintain system responsiveness by limiting the amount of time a GPU kernel can take. For a resource intensive process, such as brute force path tracing, this limit can be hit more frequently, particularly on lower end GPUs or when light simulation becomes too complex to finish in a reasonable time.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The engine exposes a few console variables to control the amount of work performed at once, though these variables can reduce overall performance if set incorrectly. It's recommended to keep watch on overall performance with the <code>stat gpu</code> command.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> The engine exposes a few console variables to control the amount of work performed at once, though these variables can reduce overall performance if set incorrectly. It's recommended to keep watch on overall performance with the `stat gpu` command.
 
 - `r.PathTracing.DispatchSize` controls the maximum width and height in pixels for the path-traced render. If this value is lower than your viewport or image resolution, the render may take place in several steps, which increases the amount of times Windows can verify that the GPU is still responsive. The default is 2048.
 - `r.PathTracing.FlushDispatch` controls how frequently to flush the command list during the path tracing process. Setting this to 1 gives Windows more chances to verify the GPU is still responsive. By default, this is set to 2.
 
-In extreme cases, it may be difficult to maintain good performance while avoiding crashes. In such cases, it is possible to change the Windows Timeout limit itself. See [How to Fix a GPU Driver Crash](https://dev.epicgames.com/documentation/unreal-engine/dealing-with-a-gpu-crash-when-using-unreal-engine?application_version=5.8).
+In extreme cases, it may be difficult to maintain good performance while avoiding crashes. In such cases, it is possible to change the Windows Timeout limit itself. See [How to Fix a GPU Driver Crash](dealing-with-a-gpu-crash-when-using-unreal-engine.md).
 
 For scenes containing hair, it is possible for acceleration structure (BLAS) timeouts to occur. In this case, try lowering the value of `r.HairStrands.RaytracingProceduralSplits` to **1** or **2**.
 
@@ -1398,28 +627,12 @@ There is experimental support for native path tracing of Nanite-enabled meshes w
 
 The path tracer also supports the Nanite-enabled meshes Fallback Mesh for representation. The Fallback Mesh uses a percentage of the source mesh's triangles for representation but leads to Nanite-enabled meshes having lower detail in the scene. Increase the Fallback Mesh's detail in the Static Mesh Editor by adjusting the **Fallback Triangle Percent** and **Fallback Relative Error** parameters.
 
-For more information on configuring these settings, see the [Fallback Mesh section of the Nanite documentation](https://dev.epicgames.com/documentation/unreal-engine/nanite-virtualized-geometry-in-unreal-engine?application_version=5.5#fallback-mesh).
+For more information on configuring these settings, see the [Fallback Mesh section of the Nanite documentation](nanite-virtualized-geometry-in-unreal-engine.md#fallback-mesh).
 
 ### Enabling Support for Multiple GPUs
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Requires Windows 10 version 2004 or newer to use multiple GPUs.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Requires Windows 10 version 2004 or newer to use multiple GPUs.
 
 Computing lighting with multiple GPUs (mGPU) is supported through NVIDIA's Scalable Link Interface (SLI) technology that links multiple NVIDIA GPUs together. This improves the amount of processing power that is needed to render scenes using core Hardware Ray Tracing features, such as the Path Tracer and GPU Lightmass.
 

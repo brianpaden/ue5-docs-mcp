@@ -4,14 +4,18 @@
 
 > Application Version: 5.8
 
-The **Blueprint Header View** converts Unreal Engine [Blueprint Classes](https://dev.epicgames.com/documentation/unreal-engine/blueprint-class-assets-in-unreal-engine?application_version=5.8) and [Blueprint Structs](https://dev.epicgames.com/documentation/unreal-engine/blueprint-struct-variables-in-unreal-engine?application_version=5.8) to C++ code.
+The Blueprint Header View is an editor tool to provide you a method to convert Unreal Engine Blueprint Classes,Components and Variables.
+
+The **Blueprint Header View** converts Unreal Engine [Blueprint Classes](blueprint-class-assets-in-unreal-engine.md) and [Blueprint Structs](blueprint-struct-variables-in-unreal-engine.md) to C++ code.
+
+![blueprint-header-view](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/86fef725-4966-4193-abe4-872729b83afc/blueprintheaderview.png)
 
 During the conversion process, the Blueprint Header View creates C++-style declarations for the following elements of your Blueprint:
 
-* [Variables](https://dev.epicgames.com/documentation/unreal-engine/blueprint-variables-in-unreal-engine?application_version=5.8)
-* [Functions](https://dev.epicgames.com/documentation/unreal-engine/functions-in-unreal-engine?application_version=5.8)
-* [Actor components](https://dev.epicgames.com/documentation/unreal-engine/basic-components-in-unreal-engine?application_version=5.8)
-* [Event dispatchers](https://dev.epicgames.com/documentation/unreal-engine/event-dispatchers-in-unreal-engine?application_version=5.8)
+* [Variables](blueprint-variables-in-unreal-engine.md)
+* [Functions](functions-in-unreal-engine.md)
+* [Actor components](basic-components-in-unreal-engine.md)
+* [Event dispatchers](event-dispatchers-in-unreal-engine.md)
 
 ## Use the Blueprint Header View
 

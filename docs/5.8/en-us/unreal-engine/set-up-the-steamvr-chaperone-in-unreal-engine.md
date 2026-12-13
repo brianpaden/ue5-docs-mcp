@@ -4,11 +4,15 @@
 
 > Application Version: 5.8
 
+Setting up the SteamVR Chaperone system in Unreal Engine.
+
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0cd298c1-ff0f-4c62-a793-002705a3947c/svrchaperone_hero_image.png)
 
 The SteamVR Chaperone component is used to display to the user where the soft and hard bounds of the VR interaction area are. In the following How - To we will take a look at how to add the SteamVR Chaperone to any UE4 VR Pawn.
 
-It is **NOT** possible nor advisable to disable the Chaperone system from inside UE4. You can, however, adjust how UE4 will react to the user getting close to the boundaries.
+> [!WARNING]
+>
+> It is **NOT** possible nor advisable to disable the Chaperone system from inside UE4. You can, however, adjust how UE4 will react to the user getting close to the boundaries.
 
 ## Steps
 
@@ -25,6 +29,8 @@ To add the SteamVR Chaperone system to your UE4 player pawn, you will need to do
 ## End Result
 
 Now, launch your project in VR and put on your Vive HMD and when you approach the bounds of your VR interaction area you should see something similar to the following video:
+
+[Video: 0\_trbqzue8](https://dev.epicgames.com/community/api/cms/videos/0_trbqzue8/embed.html)
 
 ## UE4 Project Downloads
 

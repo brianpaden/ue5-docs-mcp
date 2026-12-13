@@ -4,63 +4,28 @@
 
 > Application Version: 5.8
 
+Get up and running streaming an Unreal Engine application from one computer to other computers and mobile devices on the same network.
+
 Follow the steps below to stream the rendered output from your Unreal Engine project over your local network to browsers and mobile devices.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The images for the steps on this page illustrate the procedure using a project built from the <strong>Third-Person Blueprint</strong> template. However, the same steps should work for any Unreal Engine project.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The images for the steps on this page illustrate the procedure using a project built from the **Third-Person Blueprint** template. However, the same steps should work for any Unreal Engine project.
 
 ## Prerequisites
 
-- **Check your OS and hardware:** The Pixel Streaming plugin can only encode video on computers running Windows, Linux, or Mac operating systems, with certain specific types of GPU hardware. For details, see the [Pixel Streaming Reference](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-pixel-streaming-reference?application_version=5.8).
-- **Open network ports:** Make sure you have the following network ports open for communication on your local network: 80, 8888. If you need to change these defaults, see the [Pixel Streaming Reference](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-pixel-streaming-reference?application_version=5.8).
+- **Check your OS and hardware:** The Pixel Streaming plugin can only encode video on computers running Windows, Linux, or Mac operating systems, with certain specific types of GPU hardware. For details, see the [Pixel Streaming Reference](unreal-engine-pixel-streaming-reference.md).
+- **Open network ports:** Make sure you have the following network ports open for communication on your local network: 80, 8888. If you need to change these defaults, see the [Pixel Streaming Reference](unreal-engine-pixel-streaming-reference.md).
 - **Stop other web servers:** If your computer is running any other Web servers, stop them for now.
-- **IP addresses:** You'll need to know the IP address of your computer if you intend to test Pixel Streaming over the Internet. It's a good idea to get started with Pixel Streaming within a LAN or VPN first, which means you can use `localhost` or `127.0.0.1` as your Pixel Streaming IP address. If you are trying to connect from a machine on a different network, you'll likely need to configure your signalling server to use a STUN / TURN server. See the [Pixel Streaming Reference](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-pixel-streaming-reference?application_version=5.8) for details on how to configure your signalling server with `peerConnectionOptions` that specify a STUN / TURN server.
+- **IP addresses:** You'll need to know the IP address of your computer if you intend to test Pixel Streaming over the Internet. It's a good idea to get started with Pixel Streaming within a LAN or VPN first, which means you can use `localhost` or `127.0.0.1` as your Pixel Streaming IP address. If you are trying to connect from a machine on a different network, you'll likely need to configure your signalling server to use a STUN / TURN server. See the [Pixel Streaming Reference](unreal-engine-pixel-streaming-reference.md) for details on how to configure your signalling server with `peerConnectionOptions` that specify a STUN / TURN server.
 
 ## 1 - Prepare Your Unreal Engine Application
 
 In this step, you will create a standalone executable file for your project.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Pixel Streaming Plugin only works when you run your project as a packaged application, or when you launch it from the Unreal Editor using the <strong>Standalone Game</strong> option.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "The procedure below shows how to set this up for both scenarios.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The Pixel Streaming Plugin only works when you run your project as a packaged application, or when you launch it from the Unreal Editor using the **Standalone Game** option.
+>
+> The procedure below shows how to set this up for both scenarios.
 
 1. Open your project in the Unreal Editor.
 2. From the main menu in the Unreal Editor, select **Edit > Plugins**.
@@ -76,24 +41,8 @@ In this step, you will create a standalone executable file for your project.
 12. When the packaging process is finished, go to the folder that you selected in step 10 above. You'll find a folder called `Windows` with contents similar to the following: ![Packaged output](https://dev.epicgames.com/community/api/documentation/image/990712e3-9315-4552-ac6e-1170b7486a06)
 13. Every time you start your packaged application, you need to pass it the same command-line flags set in step 8 above. One way to do this is to set up a shortcut: On the **Shortcut** tab of the **Shortcut Properties** window, append the text `-PixelStreamingURL=ws://127.0.0.1:8888` at the end of the **Target** field, and click **OK**. ![Command line parameters](https://dev.epicgames.com/community/api/documentation/image/bcd495e7-7402-43c3-abb4-46a409a589b2) Press **Alt** and drag your `.exe` file to create a new shortcut in the same folder (or anywhere else you like on your computer). ![Create a shortcut](https://dev.epicgames.com/community/api/documentation/image/66720618-7b65-4924-8b23-f8bcdce0f795) Right-click the shortcut and choose **Properties** from the context menu. ![Shortcut properties](https://dev.epicgames.com/community/api/documentation/image/d66c75d3-9b59-4b52-b891-4eaa7af8ee24) On the Shortcut tab of the **Shortcut Properties** window, append the text `-PixelStreamingURL=ws://127.0.0.1:8888` at the end of the **Target** field, and click **OK**. ![Add-to-target-field](https://dev.epicgames.com/community/api/documentation/image/2a1148dc-4231-4786-99dd-7fc505bf9105)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Once you've got the Pixel Streaming system up and running, you may want to add the <code>-RenderOffScreen</code> command-line parameter. If your Unreal Engine application window ever gets accidentally minimized, the Pixel Streaming input stream may stop working. <code>-RenderOffScreen</code> avoids this possibility by running the application in a headless mode without any visible window.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Once you've got the Pixel Streaming system up and running, you may want to add the `-RenderOffScreen` command-line parameter. If your Unreal Engine application window ever gets accidentally minimized, the Pixel Streaming input stream may stop working. `-RenderOffScreen` avoids this possibility by running the application in a headless mode without any visible window.
 
 ### End Result
 
@@ -109,71 +58,24 @@ There are a few ways to access the Pixel Streaming infrastructure.
 2. Use `git clone --branch UEX.Y https://github.com/EpicGamesExt/PixelStreamingInfrastructure.git` in your preferred terminal (make sure you have git installed). Replace UEX.Y with your desired branch, such as 5.7.
 3. Navigate to `\Engine\Plugins\Media\PixelStreaming\Resources\WebServers` and run the `get_ps_servers` command (make sure to use the `.bat` script for Windows and `.sh` script for Linux or Mac accordingly). This will automatically pull the relevant branch of the Pixel Streaming infrastructure into that folder.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For more information about the Pixel Streaming frontend and web server changes, see <a href=\"https://github.com/EpicGamesExt/PixelStreamingInfrastructure\">Pixel Streaming Infrastructure</a>",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For more information about the Pixel Streaming frontend and web server changes, see [Pixel Streaming Infrastructure](https://github.com/EpicGamesExt/PixelStreamingInfrastructure)
 
 ## 3 - Start the Servers
 
 In this step, you will start the web services that will help to establish peer-to-peer connections between your Unreal Engine application and clients' browsers. If you have not done the previous step, you will not have access to these servers.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The following steps assume you are using Windows. However, Linux and Mac both use the same process except that you run the scripts in the <code>SignallingWebServer\\platform_scripts\\bash</code> folder instead.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The following steps assume you are using Windows. However, Linux and Mac both use the same process except that you run the scripts in the `SignallingWebServer\platform_scripts\bash` folder instead.
 
 1. In the location you pulled the Pixel Streaming Infrastructure, find the location of the Signalling Server under the folder `SignallingWebServer`. ![Image](https://dev.epicgames.com/community/api/documentation/image/587f60ef-90b1-475b-8294-e2f16fa73150)
 2. To prepare for the Signalling Server, start by opening PowerShell as Administrator and running `SignallingWebServer\platform_scripts\cmd\setup.bat`. This will install all the required dependencies.
-3. Start the Signalling Server by running `SignallingWebServer\platform_scripts\cmd\start_with_stun.bat`. When the server has started and is ready to accept connections, you'll see the following lines in the console window:
-4. Now, start the Unreal Engine application from the shortcut that you created in the previous section. Or, if you prefer to launch your application from the command line, execute the following command:
+3. Start the Signalling Server by running `SignallingWebServer\platform_scripts\cmd\start_with_stun.bat`. When the server has started and is ready to accept connections, you'll see the following lines in the console window: ```cpp WebSocket listening to Streamer connections on :8888 WebSocket listening to Players connections on :80 Http listening on *: 80 ```
+4. Now, start the Unreal Engine application from the shortcut that you created in the previous section. Or, if you prefer to launch your application from the command line, execute the following command: ```cpp MyPixelStreamingApplication.exe -PixelStreamingURL=ws://127.0.0.1:8888 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For convenience, when you package your Unreal Engine application, these servers are also copied to the folder that contains your packaged executable. You'll find them under the <em>Engine</em> sub-folder, at the same paths indicated above. You can launch the servers from there instead of launching them from your Unreal Engine installation folder.<br>\nHowever, remember that if you need to modify any files in these folders, particularly the player page or configuration file for the Signalling and Web Server, you should modify them in the original location. If you modify them in your package folder, your changes may be overwritten the next time you package your application.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> For convenience, when you package your Unreal Engine application, these servers are also copied to the folder that contains your packaged executable. You'll find them under the *Engine* sub-folder, at the same paths indicated above. You can launch the servers from there instead of launching them from your Unreal Engine installation folder.  
+> However, remember that if you need to modify any files in these folders, particularly the player page or configuration file for the Signalling and Web Server, you should modify them in the original location. If you modify them in your package folder, your changes may be overwritten the next time you package your application.
 
 ### End Result
 
@@ -183,24 +85,8 @@ When the Unreal Engine application connects to the Signalling and Web Server, yo
 
 This means that you now have the Unreal Engine application running with the Pixel Streaming plugin enabled, and the frontend Signalling and Web Server is ready to route connecting clients to the Unreal Engine application.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If necessary, you can stop and restart the Unreal Engine application and the Signalling and Web Server independently. As long as they're both running at the same time, they should be able to reconnect automatically.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> If necessary, you can stop and restart the Unreal Engine application and the Signalling and Web Server independently. As long as they're both running at the same time, they should be able to reconnect automatically.
 
 At this point, you have everything you need set up and working on your computer. All that's left is to connect a browser.
 
@@ -212,7 +98,7 @@ In this step, you'll connect Web browsers running on multiple different devices 
 2. In the address bar, navigate to `http://127.0.0.1`. This IP address of the local machine, so the request should be served by the Signalling Server: ![Connect to the localhost](https://dev.epicgames.com/community/api/documentation/image/919b491e-79d4-46d3-ac72-274acce636a8)
 3. Click the page to connect, then click again on the Play button to start the stream.
 4. You'll now be connected to your application, and you should see the rendered output streaming into the middle of the player Web page: ![Media streaming to localhost](https://dev.epicgames.com/community/api/documentation/image/0216da99-2857-42f3-bcb6-947012848a5c) The default player page is already set up to forward keyboard, mouse, and touchscreen input to the Unreal Engine, so you can control the application and navigate around exactly the way you would if you were controlling the app directly.
-5. Click the **Add (+)** button at the left of the window to expand some built-in options for controlling the stream. For a breakdown of the options available, please refer to the repository here: <https://github.com/EpicGamesExt/PixelStreamingInfrastructure>
+5. Click the **Add (+)** button at the left of the window to expand some built-in options for controlling the stream. For a breakdown of the options available, please refer to the repository here: <https://github.com/EpicGamesExt/PixelStreamingInfrastructure> > [!TIP] > To see how frontend controls are implemented, study the contents of [Frontend/](https://github.com/EpicGamesExt/PixelStreamingInfrastructure/tree/master/Frontend)
 6. Now, find other computers and/or mobile devices in your network. Repeat the same steps, but instead of using `http://127.0.0.1`, direct the browser to the IP address of the computer running the Unreal Engine application and the Signalling Server. ![Media streaming to remote host](https://dev.epicgames.com/community/api/documentation/image/e65c6f6c-ab6b-44c7-be91-b6c41c2a8c54)
 
 ### End Result
@@ -230,8 +116,8 @@ By default, all connected devices share control over the Unreal Engine applicati
 
 The steps above walk you through a relatively simple setup that uses a single server host and a default player page. With a little more effort, you can take the Pixel Streaming system much farther. For example:
 
-- You can completely redesign the player HTML page to meet the needs of your project. Control who can send input to the Unreal Engine application, and even create HTML5 UI elements on the page that emit custom gameplay events to the Unreal Engine. For details, see [Customizing the Player Web Page](https://dev.epicgames.com/documentation/unreal-engine/customizing-the-player-web-page-in-unreal-engine?application_version=5.8). For a working example, see the [Pixel Streaming Demo](https://dev.epicgames.com/documentation/unreal-engine/pixel-streaming-sample-project-for-unreal-engine?application_version=5.8) available in the **Learn** tab of the Epic Games Launcher.
-- If you need to provide Pixel Streaming services over the open Internet, or across subnets, you will likely need to do some more advanced network configuration. Or, you may prefer to have each connecting client stream content from a separate instance of the Unreal Engine, or through a separate player page that offers different controls. For details on topics like these, see the [Hosting and Networking Guide](https://dev.epicgames.com/documentation/unreal-engine/hosting-and-networking-guide-for-pixel-streaming-in-unreal-engine?application_version=5.8).
-- Each component of the Pixel Streaming system has a number of configuration properties that you can use to control encoding resolution, screen size, IP addresses and communication ports, and more. For information on all these properties and how to set them, see the [Pixel Streaming Reference](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-pixel-streaming-reference?application_version=5.8).
-- To check out new experimental features in Pixel Streaming, see the [Experimental Pixel Streaming Features](https://dev.epicgames.com/documentation/unreal-engine/experimental-pixel-streaming-features?application_version=5.8) page.
-- The [Stream Tuning Guide](https://dev.epicgames.com/documentation/unreal-engine/stream-tuning-guide?application_version=5.8) page can help provide extra control over your stream quality and settings.
+- You can completely redesign the player HTML page to meet the needs of your project. Control who can send input to the Unreal Engine application, and even create HTML5 UI elements on the page that emit custom gameplay events to the Unreal Engine. For details, see [Customizing the Player Web Page](customizing-the-player-web-page-in-unreal-engine.md). For a working example, see the [Pixel Streaming Demo](pixel-streaming-sample-project-for-unreal-engine.md) available in the **Learn** tab of the Epic Games Launcher.
+- If you need to provide Pixel Streaming services over the open Internet, or across subnets, you will likely need to do some more advanced network configuration. Or, you may prefer to have each connecting client stream content from a separate instance of the Unreal Engine, or through a separate player page that offers different controls. For details on topics like these, see the [Hosting and Networking Guide](hosting-and-networking-guide-for-pixel-streaming-in-unreal-engine.md).
+- Each component of the Pixel Streaming system has a number of configuration properties that you can use to control encoding resolution, screen size, IP addresses and communication ports, and more. For information on all these properties and how to set them, see the [Pixel Streaming Reference](unreal-engine-pixel-streaming-reference.md).
+- To check out new experimental features in Pixel Streaming, see the [Experimental Pixel Streaming Features](experimental-pixel-streaming-features.md) page.
+- The [Stream Tuning Guide](stream-tuning-guide.md) page can help provide extra control over your stream quality and settings.

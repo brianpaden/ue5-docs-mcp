@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+The math expression node allows you to type in a math expression and builds the appropriate sub-graph to create that expression.
+
 To create a Math Expression node, **Right-click** in the graph and select **Add Math Expression...** from the context menu.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8bf686b6-9dce-487b-bf4c-63e287764fe9/addmathexpression.png)
@@ -82,8 +84,10 @@ Certain functions have multiple names that are commonly used. To account for tha
 * Power aliases: power, pow
 * Trig arc functions (asin/arcsin, acos/arccos, etc.)
 
-Since you are typing in functions rather than connecting pins, make sure to enter the correct number and type of parameters. The Math Expression node will display an error if
-there is a mismatch.
+> [!NOTE]
+>
+> Since you are typing in functions rather than connecting pins, make sure to enter the correct number and type of parameters. The Math Expression node will display an error if
+> there is a mismatch.
 
 ## Basic Struct Types
 

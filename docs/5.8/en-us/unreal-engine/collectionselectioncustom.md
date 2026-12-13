@@ -1,6 +1,6 @@
 # CollectionSelectionCustom
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/CollectionSelectionCustom
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/collectionselectioncustom
 
 > Application Version: 5.8
 

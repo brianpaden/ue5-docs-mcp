@@ -4,7 +4,11 @@
 
 > Application Version: 5.8
 
-You can find similar information in video format in the Developer Community site by watching the [Chaos Destruction - Fields](https://dev.epicgames.com/community/learning/tutorials/xdYp/chaos-destruction-fields) tutorials.
+Overview of the Physics Fields in Unreal Engine.
+
+> [!NOTE]
+>
+> You can find similar information in video format in the Developer Community site by watching the [Chaos Destruction - Fields](https://dev.epicgames.com/community/learning/tutorials/xdYp/chaos-destruction-fields) tutorials.
 
 **Chaos Fields** use a region of space to control properties of a physics simulation. There are three primary types of fields — Anchor Fields, Strain / Force Fields, and Sleep / Disable Fields.
 
@@ -17,6 +21,8 @@ You can find similar information in video format in the Developer Community site
 Unreal Engine comes with pre-built Chaos Fields that can be used as-is, or modified by opening them in the **Blueprint Editor**.
 
 To find them, click **Settings > Show Engine Content** in the **Content Browser**.
+
+![Click Settings - Show Engine Content](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a4f8d897-df73-4d30-b820-c75c21db0129/destruction-fields-1.png)
 
 Go to **Engine > Content > EditorResources > FieldNodes** to find the available Chaos Fields.
 
@@ -31,6 +37,8 @@ In this section you will create a Geometry Collection so you can learn to use th
    ![Select the Fracture mode from the Select Mode dropdown](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/37d69636-3b2c-4cb0-a888-db9af7b63297/destruction-fields-3.png)
 
    This opens the **Fracture Mode** panels that contain all the tools for fracturing your mesh.
+
+   ![Fracture Mode suite of tools in the editor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2c5432cd-cc12-4ecd-8df4-b654335584c7/destruction-fields-4.png)
 2. In the **Generate** section, click **New** to create a new **Geometry Collection**.
 
    ![Click New to create a new Geometry Collection](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/accd96fb-82ef-4f85-8cc2-1efb1b76abfa/destruction-fields-5.png)
@@ -46,16 +54,20 @@ In this section you will create a Geometry Collection so you can learn to use th
 
    ![The Static Mesh is replaced with the Geometry Collection in the level](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/90c3eb79-b0dc-4dbd-9ad0-7fd0b0e838f9/destruction-fields-8.png)
 
-   See the [Geometry Collections User Guide](https://dev.epicgames.com/documentation/unreal-engine/geometry-collections-user-guide?application_version=5.8) to learn more about creating Geometry Collections.
+   See the [Geometry Collections User Guide](geometry-collections-user-guide.md) to learn more about creating Geometry Collections.
 4. Use the Fracturing tools to fracture the Geometry Collection. In the example below, we used the **Slice** and **Uniform Voronoi** tools to create 4 Levels in the **Fracture Hierarchy**.
 
-   See the [Fracturing Geometry Collections User Guide](https://dev.epicgames.com/documentation/unreal-engine/fracturing-geometry-collections-user-guide?application_version=5.8) to learn more about fracturing Geometry Collections.
+   ![Use the Fracturing tools to fracture the Geometry Collection](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/17c44481-8e05-4a5d-a0d8-086a34cffb77/destruction-fields-9.png)
+
+   See the [Fracturing Geometry Collections User Guide](fracturing-geometry-collections-user-guide.md) to learn more about fracturing Geometry Collections.
 
 ## The Anchor Field
 
 Anchor Fields set any Geometry Collection bone that falls within its volume to **Static** during the simulation.
 
 Drag `FS_AnchorField_Generic`to the level and overlap it with a corner of the Geometry Collection.
+
+![Drag FS_AnchorField_Generic to the level and overlap it with a corner of the Geometry Collection](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/70f0b165-f67c-41ee-aa24-26c16a11feb5/destruction-fields-10.png)
 
 Select the Geometry Collection and go to the **Details** panel. Scroll down to the **Chaos Physics** section and expand the **Initialization Fields** array. Click the **Index [0]** dropdown and select `FS_AnchorField_Generic`from the list.
 
@@ -67,6 +79,7 @@ Go to the **Clustering** section and disable the **Enable Clustering** checkbox.
 
 Click the **Play Mode** menu button and select **Selected Viewport** or **Simulate** to see the results.
 
+![Click the Play Mode menu button and select Selected Viewport or Simulate](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/03eb5727-cb58-44db-885a-49ba1450b81d/destruction-fields-13.png)
 ![The bones on the corner stay anchored in place during the simulation](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/692f5e7c-35e0-47f6-b0d6-476e54a4809c/destruction-fields-anchor-1.gif)
 
 You can add as many Anchor Fields as you want by following the steps above. In the example below, we added Anchor Field to the top right corner.
@@ -102,6 +115,8 @@ Sleeping bodies can be reawakened when they collide with an active object. Disab
 This type of field also has a **Kill** option, in addition to Sleep and Disable. This option ignores the Threshold value and immediately stops the body from simulating and removes it from the simulation once it overlaps the Field's volume.
 
 Drag **FS\_SleepDisable\_Generic** into the Level and place it as seen below.
+
+![Drag FS_SleepDisable_Generic into the Level](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/543a1fce-f94b-44b5-8803-8e9d100f38d3/destruction-fields-15.png)
 
 Go to the **Details** panel and scroll down to the **Default** section. Here you can specify the **Threshold** value the field uses to apply its effect. You can also specify the **Field Behavior, Falloff Shape**, and whether you want to show the **Debug** information.
 
@@ -197,9 +212,9 @@ In this example, we applied a **Linear falloff** with a **Max** value of **2**:
 
 ![This Field has a Linear falloff with a Max value of 2](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3fe71b5b-b475-42cd-9284-596e2e0a8ff7/destruction-fields-20.png)
 ![This Field has a falloff with a Max value of 2](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/417b4991-598f-4c06-8f9c-7f28638058f8/destruction-fields-fsfield-5.gif)
-
-
-For performance reasons, we recommend avoiding using falloff with external strain. However, external strain falloff can be useful when combined with internal strain to achieve specific effects.
+> [!NOTE]
+>
+> For performance reasons, we recommend avoiding using falloff with external strain. However, external strain falloff can be useful when combined with internal strain to achieve specific effects.
 
 ### Internal Strain
 
@@ -286,9 +301,9 @@ The `FS_MasterField` comes with options to apply force or velocity within its vo
 Applying force is more realistic, as it takes into account each object's mass during the simulation. To adjust a Geometry Collection's mass, open the **Geometry Collection asset** from the **Content Browser** and go to the **Collision** section. Enter the desired amount for **Mass**.
 
 ![Open the Geometry Collection asset, go to the Collision section and enter the desired amount for Mass](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/205cc300-6168-4309-9ebb-368e2a9784ec/destruction-fields-30.png)
-
-
-Keep in mind that for Geometry Collections, the **Mass** value under the **Physics** section will not be used by the Field. Instead, only the settings in the Geometry Collection asset itself will be considered.
+> [!NOTE]
+>
+> Keep in mind that for Geometry Collections, the **Mass** value under the **Physics** section will not be used by the Field. Instead, only the settings in the Geometry Collection asset itself will be considered.
 
 If you are applying force to a Static Mesh or Skeletal Mesh, set the object's mass by going to the **Details** panel and scrolling down to the **Physics** section. Enable **Simulate Physics** and enter the **Mass** value.
 

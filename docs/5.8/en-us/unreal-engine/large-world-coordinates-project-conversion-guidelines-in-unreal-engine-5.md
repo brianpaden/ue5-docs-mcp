@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This document serves as a guide to convert your UE4 Projects to UE5 with minimal precision loss.
+
 **Large World Coordinates** (**LWC**) is designed to slot into your existing project seamlessly. You can import your project into **Unreal Engine 5** and follow this guide for conversion, however, it is possible that a limited set of issues may arise. In source code, variant types have a typedef alias that will default to the double type which matches the original **Unreal Engine 4**(UE4) name. Your existing code will be recompiled to support doubles automatically.
 
 ## Modified Aliased Types
@@ -30,7 +32,9 @@ The table below displays the following types that have been converted to variant
 | FDualQuat | FDualQuat4f | FDualQuat4d |
 | FRay | FRay3f | FRay3d |
 
-To maintain compatibility in the future we do not recommend using the variant types unless absolutely necessary. Instead, you should use the original versions listed in the alias above, and only use the explicit float and double types in instances where you need to ensure a particular type.
+> [!WARNING]
+>
+> To maintain compatibility in the future we do not recommend using the variant types unless absolutely necessary. Instead, you should use the original versions listed in the alias above, and only use the explicit float and double types in instances where you need to ensure a particular type.
 
 If you want to cast between variants, then you must do this explicitly. For example:
 
@@ -46,7 +50,9 @@ If you want to cast between variants, then you must do this explicitly. For exam
 
 FMath functionality has been extended to support doubles. This includes support for standard mathematical operations on the new types.
 
-This includes vectorization support from the VectorRegister located in the UnrealMathSSE.h/UnrealMathNeon.h directory which adds VectorRegister4f and VectorRegister4d types.
+> [!NOTE]
+>
+> This includes vectorization support from the VectorRegister located in the UnrealMathSSE.h/UnrealMathNeon.h directory which adds VectorRegister4f and VectorRegister4d types.
 
 ## Experimenting with Large Worlds
 
@@ -68,7 +74,9 @@ Alternatively, you can set the global value of `UE_USE_UE4_WORLD_MAX` to enable 
 
 This will set the `WORLD_MAX` value to approximately 88 million km.
 
-This value may change before future releases of Unreal Engine and may exhibit stability issues that will continually be optimized throughout the development of Unreal Engine 5.
+> [!WARNING]
+>
+> This value may change before future releases of Unreal Engine and may exhibit stability issues that will continually be optimized throughout the development of Unreal Engine 5.
 
 # Code Compile Errors
 
@@ -92,7 +100,9 @@ FVector should be declared as:
 
 Please refer to `Engine/Source/Runtime/Core/Public/CoreFwd.h` for examples of proper `UE_DECLARE_LWC_TYPE` usage per type.
 
- Forward declaration of variant types is unnecessary for any file that includes a generated.h, or CoreMinimal.h. 
+> [!NOTE]
+>
+> Forward declaration of variant types is unnecessary for any file that includes a generated.h, or CoreMinimal.h.
 
 ### Error: C2027/C2371
 
@@ -102,7 +112,9 @@ If your project is generating C2027/C2371 errors for an FVector or other variant
 
 You may observe warnings similar to the one above if you're calling multi-argument FMath functions that contain a mix of variant type, floating-point, or constant arguments.
 
-It is important that you **do not ignore function resolution ambiguity warnings** as they may be indicating an underlying loss of precision occurring in your program.
+> [!WARNING]
+>
+> It is important that you **do not ignore function resolution ambiguity warnings** as they may be indicating an underlying loss of precision occurring in your program.
 
 You can correct precision errors by passing explicit template arguments, casting mismatched types, or modifying constants to match the desired type.
 
@@ -118,7 +130,9 @@ Converting between float and double variant types in code requires explicit cast
 
 As an example, you may need to account for this behavior when passing an FVector3f into a function that requires a FVector4. The FVector3f should be cast to the FVector, this enables the implicit cast from an FVector to an FVector4 to complete the conversion.
 
-Explicit casting applies to similar types in internal systems. For example, a Chaos FVec3 to an FVector3f.
+> [!NOTE]
+>
+> Explicit casting applies to similar types in internal systems. For example, a Chaos FVec3 to an FVector3f.
 
 ## Shader Parameters
 
@@ -136,7 +150,9 @@ These can be a result of bulk serializing a struct that contains a type that was
 	MyArray.BulkSerialize(Ar, Ar.UEVer() < EUnrealEngineObjectUE5Version::LARGE_WORLD_COORDINATES);
 ```
 
-We recommend you ensure your archive has an up-to-date version.
+> [!NOTE]
+>
+> We recommend you ensure your archive has an up-to-date version.
 
 # Precision Issues
 
@@ -156,7 +172,9 @@ You can add the following to your project's build.cs file:
 
 While this may generate a considerable number of warnings in a large codebase, it is invaluable for detecting and fixing situations that may lead to a loss of precision.
 
-Some Engine header files will generate unsafe typecast warnings at present. These will be fixed in a future release.
+> [!NOTE]
+>
+> Some Engine header files will generate unsafe typecast warnings at present. These will be fixed in a future release.
 
 ### By Single File or Code Block
 
@@ -213,7 +231,9 @@ A refined approach would be to update your float types to double across your cod
 
 Code that accesses type components directly may require refactoring to avoid precision loss.
 
-A converted UE4 project that intends to stay within the float bounds (~10.5KM from the origin) may experience a precision loss, however it may not negatively affect your project.
+> [!NOTE]
+>
+> A converted UE4 project that intends to stay within the float bounds (~10.5KM from the origin) may experience a precision loss, however it may not negatively affect your project.
 
 ## Bulk Serialization of Variant Types
 
@@ -240,13 +260,17 @@ The term "float" specifically refers to a single precision float, whereas a "dou
 
 From the perspective of a Blueprint user, there's no difference between a single or double precision type, these pins can be connected without any explicit cast nodes. Nonetheless, Unreal Engine may need to perform either a narrowing or widening conversion in these instances. The Blueprint compiler will automatically analyze a Blueprint graph for any potential floating-point conversions. If any are detected, the compiler will automatically insert a cast operation into the underlying code. This works for containers as well.
 
-Developers do not have to do any special fixes with their older Blueprint content to take advantage of Large World Coordinates. By default, Unreal Engine automatically converts float pins to use double precision. If any pins were used for single precision floats in native C++ code, then it ensures that those pins continue to represent single precision floats. This includes native C++ properties, function parameters, and the parameters of any Blueprint functions that are bound to native C++ delegates.
+> [!NOTE]
+>
+> Developers do not have to do any special fixes with their older Blueprint content to take advantage of Large World Coordinates. By default, Unreal Engine automatically converts float pins to use double precision. If any pins were used for single precision floats in native C++ code, then it ensures that those pins continue to represent single precision floats. This includes native C++ properties, function parameters, and the parameters of any Blueprint functions that are bound to native C++ delegates.
 
 ### Exposing UFUNCTION Property Specifiers Expecting Float Values
 
 Any method marked with a UFUNCTION Property Specifier that contains a float data value risks introducing imprecision, because the Blueprint Float value is cast to the lower precision float. It is important to audit any existing UFUNCTION property. This helps to determine if switching the parameters or return values to double may be necessary to avoid precision issues in the future. Switching between float and double types is safe to do at any time, and in either direction.
 
-This applies to any K2 nodes that you may have constructed or exposed in code.
+> [!NOTE]
+>
+> This applies to any K2 nodes that you may have constructed or exposed in code.
 
 # Plugins - Guidelines for Published Plugin Authors
 
@@ -270,4 +294,4 @@ To ensure the correct precision for intermediate calculations using core type co
 
 # LWC Rendering Overview
 
-New HLSL types were introduced along with Large World Coordinates and can be found in the LargeWorldCoordinates.ush file. Refer to the [LWC Rendering Doc](https://dev.epicgames.com/documentation/unreal-engine/large-world-coordinates-rendering-in-unreal-engine-5?application_version=5.8) for additional information on how to convert your shader code to UE5.
+New HLSL types were introduced along with Large World Coordinates and can be found in the LargeWorldCoordinates.ush file. Refer to the [LWC Rendering Doc](large-world-coordinates-rendering-in-unreal-engine-5.md) for additional information on how to convert your shader code to UE5.

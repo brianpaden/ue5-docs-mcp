@@ -1,8 +1,10 @@
 # AccumulateAdd
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/AccumulateAdd
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/accumulateadd
 
 > Application Version: 5.8
+
+Adds a value over time over and over again Adds a vector over time over and over again
 
 ### Description
 

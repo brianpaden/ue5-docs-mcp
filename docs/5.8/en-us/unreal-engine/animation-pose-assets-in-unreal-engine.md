@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-In **Unreal Engine**, animation **Pose assets** are stored [skeletal mesh](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-assets-in-unreal-engine?application_version=5.8) poses that you can use in your project, as an animation target or reference point.
+Describes the Animation Pose Asset which can be used to drive animation through weighted curve data.
+
+In **Unreal Engine**, animation **Pose assets** are stored [skeletal mesh](skeletal-mesh-assets-in-unreal-engine.md) poses that you can use in your project, as an animation target or reference point.
 
 ![animation pose asset in content browser](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0f4f89e0-96ac-4a18-9006-64b72799689c/contentbowser.png)
 
@@ -14,11 +16,11 @@ Pose assets save the position of the mesh geometry as well as the skeleton data.
 
 There are many ways to create an animation Pose asset.
 
-While working in the [Skeleton Editor](https://dev.epicgames.com/documentation/unreal-engine/skeleton-editor-in-unreal-engine?application_version=5.8), [skeletal mesh editor](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-editor-in-unreal-engine?application_version=5.8), or the [animation sequence editor](https://dev.epicgames.com/documentation/unreal-engine/animation-sequence-editor-in-unreal-engine?application_version=5.8), you can create a pose asset, using the **create asset** button in the [animation editor](https://dev.epicgames.com/documentation/unreal-engine/animation-editors-in-unreal-engine?application_version=5.8) **Toolbar** to save the current skeletal mesh position as an animation Pose asset.
+While working in the [Skeleton Editor](skeleton-editor-in-unreal-engine.md), [skeletal mesh editor](skeletal-mesh-editor-in-unreal-engine.md), or the [animation sequence editor](animation-sequence-editor-in-unreal-engine.md), you can create a pose asset, using the **create asset** button in the [animation editor](animation-editors-in-unreal-engine.md) **Toolbar** to save the current skeletal mesh position as an animation Pose asset.
 
 ![create a pose asset with the create asset button in the animation editors](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/286e3932-06e8-41d0-b089-da5db66d3d21/creatassetbutton.png)
 
-You can also create an animation Pose asset from an entire [animation sequence](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8) by **right-clicking** the asset in the **Content Browser** and selecting **Create > Create PoseAsset** from the context menu.
+You can also create an animation Pose asset from an entire [animation sequence](animation-sequences-in-unreal-engine.md) by **right-clicking** the asset in the **Content Browser** and selecting **Create > Create PoseAsset** from the context menu.
 
 ![create a pose asset in the content browser by right clicking and slecting create pose asset in the context menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cec1a416-d4ed-4732-9bd1-2fc800152d0b/createposeasset.png)
 
@@ -26,7 +28,7 @@ After selecting **Create PoseAsset**, the Create Pose Asset window will open, wh
 
 ![select the animation sequence to generate a pose asset](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7ce24b0d-70be-45fb-b6d4-3b8ce64af69a/poseassetwindow.png)
 
-When generating a Pose asset from an entire **animation sequence**, Unreal Engine will create a pose for each frame of animation. The generated poses will then be accessible using [animation curves](https://dev.epicgames.com/documentation/unreal-engine/animation-curves-in-unreal-engine?application_version=5.8) present in the Pose Asset.
+When generating a Pose asset from an entire **animation sequence**, Unreal Engine will create a pose for each frame of animation. The generated poses will then be accessible using [animation curves](animation-curves-in-unreal-engine.md) present in the Pose Asset.
 
 You can sequentially input any desired names for the generated pose curves by typing a name on a new line for each curve or frame of animation, in the **[OPTIONAL] Pose Names** field.
 
@@ -47,3 +49,7 @@ Pose assets can be used in many ways to animate characters.
 ### Pose Blender
 
 You can use the **Pose Blender** and **Pose Driver** animation blueprint nodes, to control the playback and blending of animation Pose assets to animate characters at runtime.
+
+- [Pose Blender](pose-blender-in-unreal-engine.md) — How to playback Pose Asset curves using the Pose Blender and Pose by Name Animation Blueprint nodes.
+
+- [Pose Driver](pose-driver-in-unreal-engine.md) — Describes how to use the Pose Driver to drive Pose Asset or Curve values based on a bone's movement.

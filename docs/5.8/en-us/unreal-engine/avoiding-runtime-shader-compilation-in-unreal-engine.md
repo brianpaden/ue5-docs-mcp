@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Compile shaders and GPU states ahead of time to reduce load times and hitches in your application.
+
 Before the GPU can draw anything, the graphics driver needs the shaders and GPU state for that draw in a form it can run. Older graphics APIs, such as **Direct3D 11**, set GPU state through dozens of separate calls right before each draw. More recent graphics APIs, such as **Direct3D 12 (D3D12)**, **Vulkan**, and **Metal**, package this state into **Pipeline State Objects (PSOs)** so the GPU can switch states more quickly.
 
 PSOs make rendering more efficient, but creating a new PSO on demand can take 100 or more milliseconds, because the driver has to compile its shaders and configure every parameter. If this happens the first time something appears on screen, players see a hitch. If it happens during startup, players see long load times.
@@ -39,7 +41,7 @@ Unreal Engine has three approaches to compiling shaders and PSOs ahead of time. 
 
 PSO precaching is the main system for avoiding PSO hitches and is enabled by default. When a component loads, Unreal Engine collects all the PSOs it could need to render, based on its materials, vertex factories, and the mesh passes it can be drawn in, then compiles them asynchronously. Certain global shader PSOs are also precached at engine startup.
 
-For more information, see [PSO Precaching](https://dev.epicgames.com/documentation/unreal-engine/pso-precaching-for-unreal-engine?application_version=5.8).
+For more information, see [PSO Precaching](pso-precaching-for-unreal-engine.md).
 
 ### Bundled PSO Cache
 
@@ -51,7 +53,7 @@ A bundled PSO cache is a list of PSOs recorded from running your application, th
 
 On later runs, the application compiles the PSOs in the cache before the rendering code needs them. When PSO precaching is enabled, a bundled cache is often not necessary, but it can cover PSOs that precaching misses.
 
-For more information, see [Creating a Bundled PSO Cache](https://dev.epicgames.com/documentation/unreal-engine/manually-creating-bundled-pso-caches-in-unreal-engine?application_version=5.8).
+For more information, see [Creating a Bundled PSO Cache](manually-creating-bundled-pso-caches-in-unreal-engine.md).
 
 ### Advanced Shader Delivery
 
@@ -59,7 +61,7 @@ DirectX Advanced Shader Delivery (ASD) moves shader compilation out of the game.
 
 The SODB can include all compute shaders in your build and the graphics PSOs from a PSO cache. Graphics PSOs are only included through a PSO cache, so the quality of your bundled PSO cache determines how much of the graphics workload ASD covers. ASD works alongside PSO precaching and bundled PSO caches and does not replace them. Stores only provide PSDBs for supported GPU families and a limited set of recent drivers, so keep PSO precaching and your bundled PSO cache set up for players that ASD does not cover.
 
-For more information, see [Generating a State Object Database for Advanced Shader Delivery](https://dev.epicgames.com/documentation/unreal-engine/generating-a-state-object-database-for-advanced-shader-delivery?application_version=5.8).
+For more information, see [Generating a State Object Database for Advanced Shader Delivery](generating-a-state-object-database-for-advanced-shader-delivery.md).
 
 ## Choosing an Approach
 
@@ -69,4 +71,6 @@ For more information, see [Generating a State Object Database for Advanced Shade
 
 ## Pages in This Section
 
-- [Related Document](en-us/unreal-engine/avoiding-runtime-shader-compilation-in-unreal-engine.md)
+- [PSO Precaching](pso-precaching-for-unreal-engine.md) — Use PSO precaching to automatically collect and compile PSOs.
+- [Creating a Bundled PSO Cache](manually-creating-bundled-pso-caches-in-unreal-engine.md) — Manually create and bundle a PSO cache with your game.
+- [Generating a State Object Database for Advanced Shader Delivery](generating-a-state-object-database-for-advanced-shader-delivery.md) — Generate a State Object Database from your cooked build to enable stores to precompile its shaders ahead of time.

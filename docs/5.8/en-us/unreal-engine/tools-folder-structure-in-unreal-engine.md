@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+A reference guide for organizing your In-Camera VFX project's Tools files in the Content Browser.
+
 ![The recommended Tools folder structure in the Content Browser](https://dev.epicgames.com/community/api/documentation/image/84f3d997-949a-4fea-ae5e-d302ac35a546)
 
-The **Tools** folder contains custom [Blueprints](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8) and widgets, [Level Snapshot](https://dev.epicgames.com/documentation/unreal-engine/level-snapshots-in-unreal-engine?application_version=5.8) Filters and Presets, and [Remote Control](https://dev.epicgames.com/documentation/unreal-engine/remote-control-for-unreal-engine?application_version=5.8) Presets. The following list describes each tool.
+The **Tools** folder contains custom [Blueprints](blueprints-visual-scripting-in-unreal-engine.md) and widgets, [Level Snapshot](level-snapshots-in-unreal-engine.md) Filters and Presets, and [Remote Control](remote-control-for-unreal-engine.md) Presets. The following list describes each tool.
 
 - Blueprint Tool A: Separate folder per-Stage blueprint used, containing it's source: BP\_Tool *or* WBP\_WidgetTool — The principle Blueprint. Enums - Related enumerations used in the Blueprint. E\_(Description) Structs - Related structures used in the Blueprint. F\_(Description) SubBlueprints - Only present if any sub-blueprints are used. BP\_(Description) SubWidgets - Only present if any sub-widget blueprints are used. WBP\_(Description)
 - Remote Control: Remote control presets used RCP\_(Description)

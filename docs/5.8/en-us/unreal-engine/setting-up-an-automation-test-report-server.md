@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Instructions for setting up an Automation Test Report Server.
+
 The **Automation System** provides a way to run tests of various systems in **Unreal Engine**, but it has some limitations for providing visibility of data that can hamper its use for distributed testing. The Automation System can generate an HTML report instead of a log file, but over time these reports have become more complex, and if the HTML report is not self-contained locally, you cannot open it directly on a modern web browser.
 
 As a solution to this limitation, you can use an **Automation Test Report Server** to output test results to a shared drive. You can then connect to the server to read the report.
@@ -20,9 +22,11 @@ To set up an Automation Test Report Server, you must have the following prerequi
 
 If you do not have these prerequisites installed, you will encounter errors.
 
-You can perform this setup process on a local host, but because you cannot share a local host, you will need to set it up with a valid DNS and IP address for the server to be accessible remotely.
-
-Setting up a web domain and address is beyond the scope of this documentation. Use whatever solution is most appropriate to meet your requirements.
+> [!NOTE]
+>
+> You can perform this setup process on a local host, but because you cannot share a local host, you will need to set it up with a valid DNS and IP address for the server to be accessible remotely.
+>
+> Setting up a web domain and address is beyond the scope of this documentation. Use whatever solution is most appropriate to meet your requirements.
 
 ## Steps
 
@@ -35,7 +39,7 @@ In the instructions below, replace the placeholder sections as follows:
 
 ### Install the HTTP Server
 
-1. Make sure you have installed all the needed [prerequisites](https://dev.epicgames.com/documentation/unreal-engine/setting-up-an-automation-test-report-server?application_version=5.8#prerequisites).
+1. Make sure you have installed all the needed [prerequisites](setting-up-an-automation-test-report-server.md#prerequisites).
 2. Open a command prompt window.
 3. Make sure `%USERPROFILE%\AppData\Roaming\npm` is in your command prompt path.
 4. Run the following command:
@@ -88,7 +92,7 @@ In the instructions below, replace the placeholder sections as follows:
 
    For example, if you output to something like: `C:\http_server\local\mypath`, then the url should be: `http://localhost:8080/mypath`.
 3. The web server will provide a list of files. Any reports output to the correct directory will be visible immediately.
-4. If you provide a [session name](https://dev.epicgames.com/documentation/unreal-engine/setting-up-an-automation-test-report-server?application_version=5.8#sessions) and move `Index.html` and `index.json` (normally found in the target directory) along with the directory, you can access the results of a specific test session by name.
+4. If you provide a [session name](setting-up-an-automation-test-report-server.md#sessions) and move `Index.html` and `index.json` (normally found in the target directory) along with the directory, you can access the results of a specific test session by name.
 5. When you finish reviewing results, you can close the command prompt and shut down the server.
 
 ### Setting Up Seperate Test Sessions

@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-With the **Loot At** [Animation Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8) node, you can drive a bone's rotation to follow a point of reference.
+Describes how the Look At control can be used to specify a bone to trace or follow another bone.
+
+With the **Loot At** [Animation Blueprint](animation-blueprints-in-unreal-engine.md) node, you can drive a bone's rotation to follow a point of reference.
 
 ![look at skeletal control animation blueprint node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/90169f08-88b2-420c-b1a2-718e19e8a55f/lookat.png)
 
@@ -27,7 +29,7 @@ Here you can reference a list of the Look At node's properties.
 | **Use Look Up Axis** | When enabled, the **Bound Bone** will be pointed towards the **Look Up Axis**. |
 | **Interpolation Type** | Select the interpolation type when factoring the modified motion. Options include:  **Linear**: Blends along a linear trajectory. **Cubic**: Blends along a cubic trajectory. **Sinusoidal**: Blends along a sine wave trajectory. **Ease in Out Exponent 2**: Blends in and then out, along a squared trajectory. **Ease in Out Exponent 3**: Blends in and then out, along a cubed trajectory. **Ease in Out Exponent 4**: Blends in and then out, along a quartic trajectory. **Ease in Out Exponent 5**: Blends in and then out, along a quintic trajectory. |
 | **Look Up Axis** | When **Use Look Up Axis** is enabled, set the axis to align the **Bone to Modify** with the **Look at Target**. You can also enable **In Local Space**, to factor the axis in local space. When **In Local Space** is disabled, the axis will be factored in world space. |
-| **Look at Clamp** | Set a clamp to limit the angles the **Bound Bone** can rotate on the **X**, **Y**, and **Z** axes.  Since the axis used as the **Look at Axis** is occupied, only the other axis will be used when clamping. For example, if the **Look at Axis** is **Z**, only **X**, **Y** degree of clamp will be used. |
+| **Look at Clamp** | Set a clamp to limit the angles the **Bound Bone** can rotate on the **X**, **Y**, and **Z** axes.  [!NOTE]  Since the axis used as the **Look at Axis** is occupied, only the other axis will be used when clamping. For example, if the **Look at Axis** is **Z**, only **X**, **Y** degree of clamp will be used. |
 | **Interpolation Time** | Set the duration of time, in seconds, to perform the interpolation using the **Interpolation Type**. |
 | **Interpolation Trigger Threshold** | Set the threshold to trigger the interpolation in seconds. |
 | **Look at Target** | Set a bone from the character's skeleton to use as the target socket to look at. |

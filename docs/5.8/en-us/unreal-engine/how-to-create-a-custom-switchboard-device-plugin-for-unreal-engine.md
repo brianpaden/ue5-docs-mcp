@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-Depending on your project's needs and the devices you are using, you may need to add or extend the device functionality in [Switchboard](https://dev.epicgames.com/documentation/unreal-engine/switchboard-in-unreal-engine?application_version=5.8). This page covers creating your own device plugin in Python. With some C++ knowledge, it is possible to extend the listener to accept more types of messages but this is not covered here.
+Create your own device plugin with Python to control your device remotely from Switchboard
+
+Depending on your project's needs and the devices you are using, you may need to add or extend the device functionality in [Switchboard](switchboard-in-unreal-engine.md). This page covers creating your own device plugin in Python. With some C++ knowledge, it is possible to extend the listener to accept more types of messages but this is not covered here.
 
 The following instructions step through how to create a new device plugin, **SampleDevice**, for Switchboard that you can use as a starting point.
 

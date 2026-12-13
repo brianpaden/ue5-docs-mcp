@@ -4,13 +4,19 @@
 
 > Application Version: 5.8
 
+Learn how Components can enable Pawns to interact with physics, use particle effects, and more.
+
 This tutorial will show you how to create **Components**, put them into a hierarchy, control them during gameplay, and use them to move your **Pawn** around a world that contains solid objects.
+
+[Video: 1\_r4vli06i](https://dev.epicgames.com/community/api/cms/videos/1_r4vli06i/embed.html)
 
 ## 1. Creating and Attaching Components
 
-If you are new to **Unreal Engine**, you might want to read our [Programming Quick Start](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-cpp-quick-start?application_version=5.8) first. For this tutorial, it is assumed that you are familiar with creating a project and adding C++ code to it, as well as configuring input in Unreal Editor.
-
-If you are unfamiliar with creating your own Pawn class or configuring input, the [Player Input tutorial](https://dev.epicgames.com/documentation/unreal-engine/quick-start-guide-to-player-input-in-unreal-engine-cpp?application_version=5.8) might be a good place to start.
+> [!TIP]
+>
+> If you are new to **Unreal Engine**, you might want to read our [Programming Quick Start](unreal-engine-cpp-quick-start.md) first. For this tutorial, it is assumed that you are familiar with creating a project and adding C++ code to it, as well as configuring input in Unreal Editor.
+>
+> If you are unfamiliar with creating your own Pawn class or configuring input, the [Player Input tutorial](quick-start-guide-to-player-input-in-unreal-engine-cpp.md) might be a good place to start.
 
 1. Begin by creating a new C++ project with starter content, named `HowTo_Components`. The first thing we need to add to this project is a customized Pawn that will hold our Components, move around our level, and collide with solid objects. For this tutorial, name it `CollidingPawn`.
 
@@ -61,7 +67,9 @@ If you are unfamiliar with creating your own Pawn class or configuring input, th
    		
    ```
 
-   Hard-coding Asset paths, like the Static Mesh for the sphere in this example, is not generally considered a best practice; we would usually create the Component in the constructor, make it editable, then create a Blueprint Asset in Unreal Editor and set up the Static Mesh Asset there. However, it is possible to do this directly in code, and could be faster for programmers debugging or building new features.
+   > [!NOTE]
+   >
+   > Hard-coding Asset paths, like the Static Mesh for the sphere in this example, is not generally considered a best practice; we would usually create the Component in the constructor, make it editable, then create a Blueprint Asset in Unreal Editor and set up the Static Mesh Asset there. However, it is possible to do this directly in code, and could be faster for programmers debugging or building new features.
 6. We can now attach an inactive Particle System Component to our hierarchy. We can manipulate this Component in code, and will later set up an input to turn it on or off. Notice that the Particle System Component is attached directly to the Static Mesh Component, not to the root. It is also slightly offset from the bottom-center of the mesh so that it will be more visible during play.
 
    ```
@@ -261,9 +269,9 @@ Our new Pawn now has a collection of useful Components attached to it, and is re
    Typing "movement" into the search bar can help narrow the list quickly.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ca22a142-0beb-44d6-808c-bcab386b51a8/chooseparentclass2.png)
-
-
-   Pawn Movement Components have some powerful, built-in features to help with common physics functionality, and are a good way to share movement code between many Pawn types. Using Components to separate functionality is a good practice to reduce clutter as your project grows and your Pawns become more complex.
+   > [!TIP]
+   >
+   > Pawn Movement Components have some powerful, built-in features to help with common physics functionality, and are a good way to share movement code between many Pawn types. Using Components to separate functionality is a good practice to reduce clutter as your project grows and your Pawns become more complex.
 
    Since we called our Pawn class `CollidingPawn`, let's call this `CollidingPawnMovementComponent`.
 
@@ -312,13 +320,15 @@ We have just defined our input configuration and created a custom Pawn Movement 
 
    This code will move our Pawn smoothly around the world, sliding off of surfaces where appropriate. There is no gravity applied to our Pawn, and its maximum speed is hard-coded to 150 **Unreal Units** per second.
 
-   This `TickComponent` function makes use of a few of the powerful features offered by the `UPawnMovementComponent` class.
-
-   * `ConsumeInputVector` reports and clears the value of a built-in variable that we will use to store our movement inputs.
-   * `SafeMoveUpdatedComponent uses Unreal Engine physics to move our Pawn Movement Component while respecting solid barriers.
-   * `SlideAlongSurface` handles the calculations and physics involved with sliding smoothly along collision surfaces like walls and ramps when a move results in a collision, rather than simply stopping in place and sticking to the wall or ramp.
-
-   There are more features included in Pawn Movement Components that are worthy of examination, but they are not needed for the scope of this tutorial. Looking at other classes, such as **Floating Pawn Movement**, **Spectator Pawn Movement**, or **Character Movement Component**, could provide additional usage examples and ideas.
+   > [!NOTE]
+   >
+   > This `TickComponent` function makes use of a few of the powerful features offered by the `UPawnMovementComponent` class.
+   >
+   > * `ConsumeInputVector` reports and clears the value of a built-in variable that we will use to store our movement inputs.
+   > * `SafeMoveUpdatedComponent uses Unreal Engine physics to move our Pawn Movement Component while respecting solid barriers.
+   > * `SlideAlongSurface` handles the calculations and physics involved with sliding smoothly along collision surfaces like walls and ramps when a move results in a collision, rather than simply stopping in place and sticking to the wall or ramp.
+   >
+   > There are more features included in Pawn Movement Components that are worthy of examination, but they are not needed for the scope of this tutorial. Looking at other classes, such as **Floating Pawn Movement**, **Spectator Pawn Movement**, or **Character Movement Component**, could provide additional usage examples and ideas.
 
 With our Pawn Movement Component's behavior defined, we can now write the code that will tie it all together in our customized Pawn class.
 
@@ -515,7 +525,9 @@ With our Pawn Movement Component's behavior defined, we can now write the code t
             #include "CollidingPawnMovementComponent.h"
    ```
 
-   Be sure that the last header file included is the one ending with "generated.h"; you can encounter compiler errors if it is not.
+   > [!WARNING]
+   >
+   > Be sure that the last header file included is the one ending with "generated.h"; you can encounter compiler errors if it is not.
 
    Creating a Pawn Movement Component and associating it with our Pawn is simple. At the bottom of `ACollidingPawn::ACollidingPawn`, we can add this code:
 
@@ -525,7 +537,9 @@ With our Pawn Movement Component's behavior defined, we can now write the code t
         OurMovementComponent->UpdatedComponent = RootComponent;
    ```
 
-   Unlike the other Components we've seen so far, we don't need to attach this Component to our own Component hierarchy. This is because our other Components are all types of **Scene Components**, which inherently require physical locations. **Movement Controllers**, however, are not Scene Components and do not represent physical objects, so the concept of existing at a physical location or being physically attached to another Component does not apply to them.
+   > [!NOTE]
+   >
+   > Unlike the other Components we've seen so far, we don't need to attach this Component to our own Component hierarchy. This is because our other Components are all types of **Scene Components**, which inherently require physical locations. **Movement Controllers**, however, are not Scene Components and do not represent physical objects, so the concept of existing at a physical location or being physically attached to another Component does not apply to them.
 3. Pawns have a function called `GetMovementComponent` that is used to enable other classes in the engine to access the Pawn Movement Component that the Pawn is currently using. We will need to override that function so that it returns our custom Pawn Movement Component. In the class definition in `CollidingPawn.h`, we need to add:
 
    ```

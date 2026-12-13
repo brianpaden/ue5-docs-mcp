@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Using the TSubclassOf template class to provide type safety.
+
 **TSubclassOf** is a template class that provides UClass type safety. For instance, let's imagine that you are creating a projectile class that allows the designer to specify the damage type. You could just create a UPROPERTY of type UClass and hope the designer always assigns a class derived from UDamageType or you could use the TSubclassOf template to enforce the choice. The sample code below illustrates the difference:
 
 ```

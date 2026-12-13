@@ -1,6 +1,6 @@
 # Set Physics Control Target Velocity Multipliers
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetPhysicsControlTargetVelocityMultipliers
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setphysicscontroltargetvelocitymultipliers
 
 > Application Version: 5.8
 

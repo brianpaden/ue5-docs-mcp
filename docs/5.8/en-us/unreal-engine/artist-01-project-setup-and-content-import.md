@@ -4,21 +4,23 @@
 
 > Application Version: 5.8
 
+Setting up your project and importing content.
+
 As you start to follow this course, you’ll need to know a few things in order to follow along and make sure you have everything you need to complete the tasks. You’ll go over the list of things you’ll need and walk through the steps to import the content you’ll need later in this course as well. Finally, you’ll be reminded of some good practices for keeping your project organized so that it’s easier to quickly locate assets and work with others in a collaborative way.
 
 ## Before You Begin
 
 Before you get started with this project, here are some things to keep in mind and be aware of:
 
-- Install the Epic Games Launcher and Unreal Engine. For more information, see [Install Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/install-unreal-engine?application_version=5.8).
+- Install the Epic Games Launcher and Unreal Engine. For more information, see [Install Unreal Engine](install-unreal-engine.md).
 - This project and its content were developed and written using **Unreal Engine 5.6**. This will not prevent you from using the content you download if you’re using a later version of the engine. Also, it shouldn’t prevent you from following the steps in this series, even though some parts (like material nodes) may look a little different.
-- Familiarizing yourself with the Unreal Editor’s interface. You can start by checking out these pages: [Unreal Editor Interface](https://dev.epicgames.com/documentation/unreal-engine/unreal-editor-interface?application_version=5.8) [Viewport Controls](https://dev.epicgames.com/documentation/unreal-engine/viewport-controls-in-unreal-engine?application_version=5.8) [Viewport Toolbar](https://dev.epicgames.com/documentation/unreal-engine/viewport-toolbar?application_version=5.8)
+- Familiarizing yourself with the Unreal Editor’s interface. You can start by checking out these pages: [Unreal Editor Interface](unreal-editor-interface.md) [Viewport Controls](viewport-controls-in-unreal-engine.md) [Viewport Toolbar](viewport-toolbar.md)
 
-This course picks up where the [Design a Puzzle Adventure Game](https://dev.epicgames.com/documentation/unreal-engine/design-a-puzzle-adventure-game-in-unreal-engine?application_version=5.8) left off using the same project. Using the project will be required for some parts of this course. If you did not complete that course or want to start fresh with the project, see the next section where you’ll download the project to use as a starting point for this course.
+This course picks up where the [Design a Puzzle Adventure Game](design-a-puzzle-adventure-game-in-unreal-engine.md) left off using the same project. Using the project will be required for some parts of this course. If you did not complete that course or want to start fresh with the project, see the next section where you’ll download the project to use as a starting point for this course.
 
 ## Download the Starter Project
 
-This tutorial series is a small part of an ongoing series where you’ll build out a game focusing on different aspects of game development, from coding to design to art and beyond. This part of the series picks up where [Designing a Puzzle Adventure Game](https://dev.epicgames.com/documentation/unreal-engine/design-a-puzzle-adventure-game-in-unreal-engine?application_version=5.8) left off.
+This tutorial series is a small part of an ongoing series where you’ll build out a game focusing on different aspects of game development, from coding to design to art and beyond. This part of the series picks up where [Designing a Puzzle Adventure Game](design-a-puzzle-adventure-game-in-unreal-engine.md) left off.
 
 The Adventure Design project contains the following parts that will be useful for this course as you’ll edit and add to them to bring artistic design together with gameplay design in this course:
 
@@ -26,68 +28,22 @@ The Adventure Design project contains the following parts that will be useful fo
 - A player character with a built-in HUD that can take damage from level hazards.
 - A blocked out level with multiple rooms, points of interest, and hazards.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can continue using your project from the previous course, or you can follow the steps below to start with a clean project. If you're made changes to your project to your project different from the original course direction, you may want to start with a clean project below in order to follow along.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You can continue using your project from the previous course, or you can follow the steps below to start with a clean project. If you're made changes to your project to your project different from the original course direction, you may want to start with a clean project below in order to follow along.
 
 Download the following files required to follow along with different parts of this course:
 
-```json
-{
-  "type": "attachment",
-  "attachment_id": 44980,
-  "caption": "Adventure Designer Example Project",
-  "attachment": {
-    "id": 44980,
-    "file_name": "adventuredesigner.zip",
-    "file_size": 80824626,
-    "content_type": "application/zip",
-    "created_at": "2026-06-24T17:40:51.091+00:00",
-    "original_url": "https://d1iv7db44yhgxn.cloudfront.net/documentation/attachments/762b0a99-4278-4fa9-8c16-42934ca807d6/adventuredesigner.zip"
-  },
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+[Download: adventuredesigner.zip (77.1 MB)](https://d1iv7db44yhgxn.cloudfront.net/documentation/attachments/762b0a99-4278-4fa9-8c16-42934ca807d6/adventuredesigner.zip)
+
+_Adventure Designer Example Project_
 
 (Download size: 73.4 MB)
 
 - This zip file contains the game project from the end of the Design a Puzzle Adventure Game course.
 
-```json
-{
-  "type": "attachment",
-  "attachment_id": 44981,
-  "caption": "Artist Track Content Pack",
-  "attachment": {
-    "id": 44981,
-    "file_name": "artist-track-content-pack.zip",
-    "file_size": 1127050,
-    "content_type": "application/zip",
-    "created_at": "2026-06-24T17:41:03.505+00:00",
-    "original_url": "https://d1iv7db44yhgxn.cloudfront.net/documentation/attachments/980f41e0-b343-4ad3-bd34-02d91623f6fc/artist-track-content-pack.zip"
-  },
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+[Download: artist-track-content-pack.zip (1.1 MB)](https://d1iv7db44yhgxn.cloudfront.net/documentation/attachments/980f41e0-b343-4ad3-bd34-02d91623f6fc/artist-track-content-pack.zip)
+
+_Artist Track Content Pack_
 
 (Download size: 1.07 MB) (Last Updated: 11/17/2025)
 
@@ -99,7 +55,7 @@ Once downloaded, you can extract their files to a folder location of your choosi
 
 After downloading and extracting the project files, follow these steps:
 
-1. Open the **Epic Games Launcher** and start the Engine. ![Image](https://dev.epicgames.com/community/api/documentation/image/c8ba6a8e-565e-4b4e-bc61-c47d1fdb5461)
+1. Open the **Epic Games Launcher** and start the Engine. > [!NOTE] > The [Designing a Puzzle Adventure Game](design-a-puzzle-adventure-game-in-unreal-engine.md) was built using Unreal Engine 5.6. You can choose to use 5.6 or a later version of the engine with these project files. You’ll be prompted with the **Convert Project** dialog box. Use the **Open a copy** option to create a copy of the project. ![Image](https://dev.epicgames.com/community/api/documentation/image/c8ba6a8e-565e-4b4e-bc61-c47d1fdb5461)
 2. In the **Project Browser**, select **Open a Project** and navigate to the location of the root folder where you extracted the project.
 3. Select `AdventureDesigner.uproject` and open it. ![Image](https://dev.epicgames.com/community/api/documentation/image/e349316f-e5f0-47a8-8959-4df34894425e)
 
@@ -137,7 +93,7 @@ Let’s look at some ways you can continue this good practice as you continue to
 
 Anytime you’re creating assets in the engine or importing them into the **Content Browser**, you should strive to keep them well-organized so that you can locate them easily while working. This also helps anyone you’re working with find the assets they need, whether it’s a large or small project.
 
-We recommend following these guidelines mentioned in our [Recommended Asset Naming Conventions](https://dev.epicgames.com/documentation/unreal-engine/recommended-asset-naming-conventions-in-unreal-engine-projects?application_version=5.8) when thinking about how you organize and name content for your projects.
+We recommend following these guidelines mentioned in our [Recommended Asset Naming Conventions](recommended-asset-naming-conventions-in-unreal-engine-projects.md) when thinking about how you organize and name content for your projects.
 
 Throughout this series, you’ll be asked to create folders and new assets that you’ll use. We’ll use these naming conventions and organizational methods.
 
@@ -155,34 +111,18 @@ Throughout a lot of this course, you’ll learn about different aspects of devel
 
 With this in mind, you’ll create something in this course you can use but also know that there are resources available that you can download other assets from to help with the development of your project. These can range from textures, sounds, and materials to entire projects-worth of content for you to explore and integrate into your own.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "With each of these resources, there is free and paid content you can explore. To learn how you can migrate content from one project to another, see <a data-document-id=\"3222908\" href=\"https://dev.epicgames.com/documentation/unreal-engine/migrating-assets-in-unreal-engine?application_version=5.8\">Migrating Assets</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> With each of these resources, there is free and paid content you can explore. To learn how you can migrate content from one project to another, see [Migrating Assets](migrating-assets-in-unreal-engine.md).
 
-- Related Document
+- [Fab in Unreal Engine](fab-window-in-unreal-engine.md) — Access Fab directly from within Unreal Engine
 
-- [Related Document](en-us/unreal-engine/samples-and-tutorials-for-unreal-engine.md)
+- [Samples and Tutorials](samples-and-tutorials-for-unreal-engine.md) — Links to various example scenes, sample games, and tutorials.
 
-- [Related Document](en-us/unreal-engine/engine-feature-examples-for-unreal-engine.md)
+- [Engine Feature Examples](engine-feature-examples-for-unreal-engine.md) — Full scenes demonstrating particular features or approaches to specific challenges.
 
-- [Related Document](en-us/unreal-engine/content-examples-sample-project-for-unreal-engine.md)
+- [Content Examples](content-examples-sample-project-for-unreal-engine.md) — Sample project that demonstrates specific concepts and techniques to use in Unreal Engine.
 
-- [Related Document](en-us/unreal-engine/free-epic-games-content-for-unreal-engine.md)
+- [Free Epic Games Content](free-epic-games-content-for-unreal-engine.md) — Companion documentation for free content distributed by Epic in Fab.
 
 ## Next Up
 
@@ -192,4 +132,4 @@ In the next section, you’ll get an introduction to different types of lights a
 
 If you are comfortable with where you are in setting up the project, you can proceed to the Light a Scene tutorial:
 
-- [Related Document](en-us/unreal-engine/artist-02-light-a-scene.md)
+- [Light a Scene](artist-02-light-a-scene.md) — Learn to light your level and set the mood with Spot Lights, Point Lights, and Rect Lights.

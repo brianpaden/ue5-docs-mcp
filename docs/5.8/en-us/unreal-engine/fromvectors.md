@@ -1,6 +1,6 @@
 # From Vectors
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/FromVectors
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/fromvectors
 
 > Application Version: 5.8
 

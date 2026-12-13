@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Create another layer of gameplay with moving platforms, exploding mines, and rotating obstacles.
+
 Add more gameplay to your 3D platformer by creating different obstacles, such as a moving platform, exploding mines, and a rotating obstacle that sends you back to the start or a checkpoint.
 
 [Video: V_9QcSZy](https://dev.epicgames.com/community/api/cms/videos/V_9QcSZy/embed.html)

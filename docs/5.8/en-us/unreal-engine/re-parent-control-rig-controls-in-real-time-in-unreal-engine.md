@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Dynamically re-parent your Controls when animating with Control Rig.
+
 When animating, there may be cases where you want to change the transform space on Controls to suit different circumstances, such as hands contacting and moving with parts of the body or other objects. Depending on your rig complexity, this can be a difficult problem to solve as it requires you to create preset constraint systems within your Controls.
 
 With **Control Rig Space Switching**, you can easily and dynamically re-parent your Controls to other rig elements in order to suit your animation needs. Spaces can be pre-defined within the **Control Rig Asset**, or created within **Sequencer**, providing you flexibility.
@@ -12,20 +14,20 @@ This document provides an overview of Space Switching within Sequencer and Contr
 
 #### Prerequisites
 
-* You have created a **Control Rig Asset**. Refer to the [Control Rig Quick Start](https://dev.epicgames.com/documentation/unreal-engine/how-to-create-control-rigs-in-unreal-engine?application_version=5.8) page for information on how to do this.
-* Space Switching when animating is accessed through the [Animation Mode](https://dev.epicgames.com/documentation/unreal-engine/animation-editor-mode-in-unreal-engine?application_version=5.8) panel, therefore you need to enable **Animation Mode**.
-* Space Switching is mainly dependent on using Control Rig within **Sequencer**, therefore you need a [basic knowledge](https://dev.epicgames.com/documentation/unreal-engine/how-to-make-movies-in-unreal-engine?application_version=5.8) of Sequencer.
+* You have created a **Control Rig Asset**. Refer to the [Control Rig Quick Start](how-to-create-control-rigs-in-unreal-engine.md) page for information on how to do this.
+* Space Switching when animating is accessed through the [Animation Mode](animation-editor-mode-in-unreal-engine.md) panel, therefore you need to enable **Animation Mode**.
+* Space Switching is mainly dependent on using Control Rig within **Sequencer**, therefore you need a [basic knowledge](how-to-make-movies-in-unreal-engine.md) of Sequencer.
 
 ## Space Switching in Sequencer
 
-Space Switching when animating a Control Rig is accessed through the **Animation** panel when [Animation Mode](https://dev.epicgames.com/documentation/unreal-engine/animation-editor-mode-in-unreal-engine?application_version=5.8) is enabled. Click **Spaces** within the panel to reveal the Space Switching interface.
+Space Switching when animating a Control Rig is accessed through the **Animation** panel when [Animation Mode](animation-editor-mode-in-unreal-engine.md) is enabled. Click **Spaces** within the panel to reveal the Space Switching interface.
 
 ![animation spaces](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c0d7853b-19cb-4c06-ac64-b323b2867211/spacesoverview.png)
-
-
-You can also press **Tab** when your cursor is on the **Viewport** to open a temporary **Spaces** menu.
-
-![tab spaces menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2a584072-44fb-4dff-bba7-b35ffd351a99/tabhotkey.gif)
+> [!NOTE]
+>
+> You can also press **Tab** when your cursor is on the **Viewport** to open a temporary **Spaces** menu.
+>
+> ![tab spaces menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2a584072-44fb-4dff-bba7-b35ffd351a99/tabhotkey.gif)
 
 ### Parent and World Space
 
@@ -41,16 +43,16 @@ Clicking **World** will change the transform space of the selected control to be
 
 ### Custom Spaces
 
-Any [Control, Bone, or Null](https://dev.epicgames.com/documentation/unreal-engine/controls-bones-and-nulls-in-control-rig-in-unreal-engine?application_version=5.8) can also be used as a transform space, which makes space switching more versatile as you can dynamically re-parent Controls to other Controls.
+Any [Control, Bone, or Null](controls-bones-and-nulls-in-control-rig-in-unreal-engine.md) can also be used as a transform space, which makes space switching more versatile as you can dynamically re-parent Controls to other Controls.
 
 ![custom transform space](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6b953a5b-006e-48a3-910d-b246ac25c465/customspace1.gif)
 
 To add a custom space for your selected Controls, click **Add (+)** in the Spaces **header menu**, then select your **rig element**. This will add it to the spaces list as a selectable space.
 
 ![add custom space](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c6654385-5c26-459a-b7ed-db202846e5b6/customspace2.png)
-
-
-Although you can select either Bones, Controls, or Nulls as a custom space, we recommend that you typically select **Controls** in order to avoid cyclical rig errors in the re-parenting.
+> [!NOTE]
+>
+> Although you can select either Bones, Controls, or Nulls as a custom space, we recommend that you typically select **Controls** in order to avoid cyclical rig errors in the re-parenting.
 
 ### Keyframing Space Switching
 
@@ -60,7 +62,7 @@ When you select different spaces, it will automatically create a **space Keyfram
 
 ![keyframe transform space switch](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5ab81007-e156-499e-b017-14227c69dfad/keyframe1.gif)
 
-When Controls switch spaces, they occupy the local space of that new parent. Because of this, their local spatial coordinates become different from what they were before. In this way, space switching occurs over a single frame. This can be visualized by viewing the keyframes in the [Curve Editor](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8).
+When Controls switch spaces, they occupy the local space of that new parent. Because of this, their local spatial coordinates become different from what they were before. In this way, space switching occurs over a single frame. This can be visualized by viewing the keyframes in the [Curve Editor](animation-curve-editor-in-unreal-engine.md).
 
 ![transform space switch curve editor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0b7c0593-7013-4375-9669-b942aaca84b3/keyframe2.png)
 
@@ -83,7 +85,7 @@ To bake your selected Controls, click **Bake…** in the Spaces menu, which will
 | --- | --- |
 | **Start Frame** | The start frame in Sequencer to define the range of baking. |
 | **End Frame** | The end frame in Sequencer to define the range of baking. |
-| **Reduce Keys** | Enable this to run a [Simplify](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8#simplify) process after the baking process occurs, which removes redundant keyframes based on a tolerance amount. |
+| **Reduce Keys** | Enable this to run a [Simplify](animation-curve-editor-in-unreal-engine.md#simplify) process after the baking process occurs, which removes redundant keyframes based on a tolerance amount. |
 | **Tolerance** | The higher the **Tolerance** value, the more the filtered curve is allowed to deviate from the original, which causes more keyframes to be removed if **Reduce Keys** is enabled. |
 
 ### Settings and Preferences

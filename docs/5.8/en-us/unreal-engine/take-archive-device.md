@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of the Take Archive device provided by Capture Manager.
+
 The **Take Archive** device enables the ingest of arbitrary video, audio, depth, and calibration data identified using a take metadata file (`.cptake`). You can use the device for more control over how the data is represented and handle incompatible take content that does not with the other **Capture Manager** devices.
 
 This device is backwards compatible with takes created for use with Capture Manager and **MetaHuman Animator** in **Unreal Engine** 5.5 and earlier.
@@ -17,20 +19,14 @@ This device is backwards compatible with takes created for use with Capture Mana
 
 The Take Archive device expects the **Take Directory** to contain one or more `.cptake` metadata files alongside their referenced media files. Media file paths inside the `.cptake` can be absolute or relative to the directory containing the `.cptake` file itself.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "console_output",
-  "title": "",
-  "code_preview": "+-- take_1\n|   +-- top.mov\n|   |-- bot.mov\n|   \\-- metadata.cptake\n|\n|-- metadata.cptake\n\\-- take_2.mov",
-  "lines_of_code": 7,
-  "id": 187895,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODc4OTUsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozODo1NSswMDowMCJ9--5c268b71a9988eb7070fbad74fda65474ce4f5ee8c587570379b851101363ed8",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```text
++-- take_1
+|   +-- top.mov
+|   |-- bot.mov
+|   \-- metadata.cptake
+|
+|-- metadata.cptake
+\-- take_2.mov
 ```
 
 ## Take Metadata Files (.cptake)
@@ -44,21 +40,20 @@ The current schema version is **4.2**. Earlier versions are supported for backwa
 
 Below is a minimal example `.cptake` file for a mono video take:
 
-```json
+```text
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "console_output",
-  "title": "",
-  "code_preview": "{\n  &quot;Version&quot;: {\n    &quot;Major&quot;: 4,\n    &quot;Minor&quot;: 2\n  },\n  &quot;UniqueId&quot;: &quot;2b42db4d-11e5-49ab-8a4d-a78212345597&quot;,\n  &quot;TakeNumber&quot;: 1,\n  &quot;Slate&quot;: &quot;MySlateName&quot;,\n  &quot;Device&quot;: {\n    &quot;Name&quot;: &quot;MyDeviceName&quot;,\n",
-  "lines_of_code": 21,
-  "id": 187896,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODc4OTYsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozODo1NSswMDowMCJ9--7eb5679d613630306b371cd328202015a521b7111278262561762d9f0b95670b",
-  "settings": {
-    "is_hidden": false
-  }
-}
+  "Version": {
+    "Major": 4,
+    "Minor": 2
+  },
+  "UniqueId": "2b42db4d-11e5-49ab-8a4d-a78212345597",
+  "TakeNumber": 1,
+  "Slate": "MySlateName",
+  "Device": {
+    "Name": "MyDeviceName",
 ```
+
+<!-- truncated: 10 of 21 lines --> — see [source](take-archive-device.md)
 
 ### Supported Device types
 
@@ -67,24 +62,8 @@ The supported device types compatible with MetaHuman Animator are:
 - StereoHMC
 - iPhone
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If converting a <b>Live Link Face</b> take into the <code class=\"inline-code\">.cptake</code> format, set the <code class=\"inline-code\">Model </code>to the numerical component of the <code class=\"inline-code\">deviceModel</code>found in the original <code class=\"inline-code\">take.json</code> file. For example, if the <code class=\"inline-code\">deviceModel</code>in the <code class=\"inline-code\">take.json</code> file is <code class=\"inline-code\">iPhone14</code>,<code class=\"inline-code\">3</code>, set <code class=\"inline-code\">Model</code>in the new <code class=\"inline-code\">.cptake</code> metadata file to <code class=\"inline-code\">14</code>,<code class=\"inline-code\">3</code>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If converting a **Live Link Face** take into the `.cptake` format, set the `Model` to the numerical component of the `deviceModel`found in the original `take.json` file. For example, if the `deviceModel`in the `take.json` file is `iPhone14`,`3`, set `Model`in the new `.cptake` metadata file to `14`,`3`.
 
 ### Supported Formats
 
@@ -130,4 +109,4 @@ The supported `Format` values for a `Calibration` section are:
 
 ## References
 
-- [Related Document](en-us/unreal-engine/cptake-reference-in-unreal-engine.md)
+- [.cptake Reference](cptake-reference-in-unreal-engine.md) — Learn more about the required properties and types recognized values, and validation rules used by Capture Manager for .cptake files.

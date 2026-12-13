@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Functions for handling vertex manipulation using world position offset.
+
 The WorldPositionOffset category contains special functions for applying manipulating vertices of a mesh by using the world position offset input. These functions can be chained together for additive effects.
 
 ## SimpleGrassWind
@@ -21,11 +23,15 @@ The **SimpleGrassWind** function applies a basic wind operator to foliage, givin
 
 This is what the effect looks like in motion.
 
+[Video: 1\_1886sjg3](https://dev.epicgames.com/community/api/cms/videos/1_1886sjg3/embed.html)
+
 ## SplineThicken
 
 The **SplineThicken** function serves as a way to make very thin polygons look thicker at render time. This is perfect for cables, hair, grass, and other such objects.
 
-Objects using this function should be extremely thin and have a normalized UV layout. Objects should be imported with "Remove Degenerate Triangles" disabled.
+> [!NOTE]
+>
+> Objects using this function should be extremely thin and have a normalized UV layout. Objects should be imported with "Remove Degenerate Triangles" disabled.
 
 | Inputs | Description |
 | --- | --- |
@@ -65,6 +71,8 @@ The **CameraOffset** function is great to assist with depth sorting, as it allow
 
 When the Offset parameter in this graph is overidden in the Material Instance Editor, the sphere is moved toward or away from the camera.
 
+[Video: 1\_70exog6l](https://dev.epicgames.com/community/api/cms/videos/1_70exog6l/embed.html)
+
 ## ObjectPivotPoint
 
 The **ObjectPivotPoint** function returns the object's pivot point in world space. This is not compatible with the pixel shader.
@@ -76,6 +84,8 @@ The **ObjectPivotPoint** function returns the object's pivot point in world spac
 ![Object Pivot Point](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8e5ea297-e077-44e4-9136-30f321450714/object-pivot-graph.png)
 
 This graph uses the **Object Pivot Point** function with some minimal logic to scale an object from its pivot point using a scalar parameter in the Material Instance Editor. You can see the result in the demonstration below:
+
+[Video: V\_IrmmIv](https://dev.epicgames.com/community/api/cms/videos/V_IrmmIv/embed.html)
 
 ## ObjectScale
 
@@ -90,11 +100,15 @@ The **ObjectScale** function returns the object's XYZ scale together and seperat
 
 In the video below, the **ScaleXYZ** output is used as a multiplier for the Emissive input. When the size of the sphere is increased, the emissive value also increases and the sphere glows brighter.
 
+[Video: 1\_dqx38rgj](https://dev.epicgames.com/community/api/cms/videos/1_dqx38rgj/embed.html)
+
 ## PivotAxis
 
 The **PivotAxis** function creates a common pivot location on arbitrary axes. This is helpful for creating flag motion. Instead of using a single pivot point near the top of the flag, use a shared Z point and unique X and Y location data to create a more realistic connection along the object's width.
 
-This shader node only supports uniform scaling. Also, the rotate about axis axis and the pivot axis/pos should not coincide.
+> [!NOTE]
+>
+> This shader node only supports uniform scaling. Also, the rotate about axis axis and the pivot axis/pos should not coincide.
 
 | Inputs | Description |
 | --- | --- |
@@ -117,6 +131,8 @@ The **RotateAboutWorldAxis\_cheap** function cheaply rotates objects around worl
 | **Z-Axis** | Cheaply rotates the object around the world Z-axis. |
 
 The video below shows an example Material which rotates a cube about its own pivot point. Note how the axis of rotation changes when each of the three output pins are used.
+
+[Video: 1\_avx9k27u](https://dev.epicgames.com/community/api/cms/videos/1_avx9k27u/embed.html)
 
 ## StaticMeshMorphTargets
 

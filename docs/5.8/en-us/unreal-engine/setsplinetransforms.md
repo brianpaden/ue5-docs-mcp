@@ -1,6 +1,6 @@
 # Set Spline Transforms
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetSplineTransforms
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setsplinetransforms
 
 > Application Version: 5.8
 

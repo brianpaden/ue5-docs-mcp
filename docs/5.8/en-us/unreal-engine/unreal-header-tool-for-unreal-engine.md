@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Unreal Header Tool (UHT) is a custom parsing and code-generation tool supporting the UObject system.
+
 ## Overview of Unreal Header Tool
 
 **Unreal Header Tool (UHT)** is a custom parsing and code generation tool for Unreal Engine. UHT parses and generates code for Unreal Engine's (UE) **UObject** system. Code compilation in Unreal Engine happens in two phases:
@@ -13,11 +15,11 @@
 
 This page has information about:
 
-- [Run UHT from Command-Line](https://dev.epicgames.com/documentation/unreal-engine/unreal-header-tool-for-unreal-engine?application_version=5.8)
-- [Common Issues Running UHT](https://dev.epicgames.com/documentation/unreal-engine/unreal-header-tool-for-unreal-engine?application_version=5.8)
-- [Extending UHT with Custom Script Generators](https://dev.epicgames.com/documentation/unreal-engine/unreal-header-tool-for-unreal-engine?application_version=5.8)
-- [UHT Command-Line Reference](https://dev.epicgames.com/documentation/unreal-engine/unreal-header-tool-for-unreal-engine?application_version=5.8)
-- [Links to More Related Information](https://dev.epicgames.com/documentation/unreal-engine/unreal-header-tool-for-unreal-engine?application_version=5.8)
+- [Run UHT from Command-Line](unreal-header-tool-for-unreal-engine.md)
+- [Common Issues Running UHT](unreal-header-tool-for-unreal-engine.md)
+- [Extending UHT with Custom Script Generators](unreal-header-tool-for-unreal-engine.md)
+- [UHT Command-Line Reference](unreal-header-tool-for-unreal-engine.md)
+- [Links to More Related Information](unreal-header-tool-for-unreal-engine.md)
 
 ## Run Unreal Header Tool
 
@@ -29,63 +31,27 @@ This section explains how to run UHT manually.
 
 UHT can be run in two different ways as:
 
-- [Internal UBT Command](https://dev.epicgames.com/documentation/unreal-engine/unreal-header-tool-for-unreal-engine?application_version=5.8)
-- [UHT Development Command](https://dev.epicgames.com/documentation/unreal-engine/unreal-header-tool-for-unreal-engine?application_version=5.8)
+- [Internal UBT Command](unreal-header-tool-for-unreal-engine.md)
+- [UHT Development Command](unreal-header-tool-for-unreal-engine.md)
 
 #### Internal UBT Command
 
 UBT uses the following command-line internally. UBT scans all header files looking for UHT keywords, then generates a manifest file containing all the modules and source files that UHT needs to parse.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "RunUBT -Mode=UnrealHeaderTool &quot;&lt;PROJECT_FILE&gt;&quot; &quot;&lt;MANIFEST_FILE&gt;&quot; …",
-  "lines_of_code": 1,
-  "id": 226270,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMjYyNzAsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0MzoxNiswMDowMCJ9--b519218a2f669cbc6bcbfbdaa784ece017ade8342f5d60b1d4838a9e3e26cb88",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+RunUBT -Mode=UnrealHeaderTool "<PROJECT_FILE>" "<MANIFEST_FILE>" …
 ```
 
 #### UHT Development Commands
 
 You can use the following command-lines during UHT development or when running other exports. Instead of relying on a previously existing manifest file, UHT performs the same scanning UBT normally does, then generates the manifest automatically. UHT uses the same target specification as UBT when run in this mode.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "RunUBT -Mode=UnrealHeaderTool &quot;-Target=&lt;TARGET&gt; &lt;PLATFORM&gt; &lt;CONFIGURATION&gt;&quot; …",
-  "lines_of_code": 1,
-  "id": 226271,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMjYyNzEsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0MzoxNiswMDowMCJ9--04bfadde704b5e479bb638d4bc894e96b92854ae898883bcaaf2f6a1d33621a1",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+RunUBT -Mode=UnrealHeaderTool "-Target=<TARGET> <PLATFORM> <CONFIGURATION>" …
 ```
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "RunUBT -Mode=UnrealHeaderTool &quot;-Target=&lt;TARGET&gt; &lt;PLATFORM&gt; &lt;CONFIGURATION&gt; -Project=\\&quot;&lt;PROJECT_FILE&gt;\\&quot;&quot; …",
-  "lines_of_code": 1,
-  "id": 226272,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMjYyNzIsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0MzoxNiswMDowMCJ9--6e6a504f4a3257cda20a9054532790670e465792dd3f3f1ab8c6285acbd20c08",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+RunUBT -Mode=UnrealHeaderTool "-Target=<TARGET> <PLATFORM> <CONFIGURATION> -Project=\"<PROJECT_FILE>\"" …
 ```
 
 #### Logging Options
@@ -163,20 +129,8 @@ When adding an exporter, the attribute must contain the following settings:
 
 For an example, see the example in `ScriptGenerator.cs` located in `Engine\Plugins\ScriptPlugin\Source\ScriptGeneratorUbtPlugin`:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "[UhtExporter(Name=&quot;ScriptPlugin&quot;, Description=&quot;Generic Script Plugin Generator&quot;, Options=UhtExporterOptions.Default, ModuleName=&quot;ScriptPlugin&quot;)]",
-  "lines_of_code": 1,
-  "id": 226273,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMjYyNzMsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0MzoxNiswMDowMCJ9--32ec43bbec315d57527b4578ab13f630890e58a149c62380f9c2121515f21d13",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+[UhtExporter(Name="ScriptPlugin", Description="Generic Script Plugin Generator", Options=UhtExporterOptions.Default, ModuleName="ScriptPlugin")]
 ```
 
 There are other options which are either not required or reserved for Epic exporters. For example, the `Description` option in the sample above is not a required option.
@@ -197,24 +151,8 @@ The following attributes define important elements in UHT:
 | `UhtLocTextDefaultValue` | Default values for `LOCTEXT` macros. |
 | `UhtEngineClass` | Associates C# classes with different engine types. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "It is possible to add new specifiers, validators, and default values since they do not require code generation changes. Adding new engine types, property types, or keywords should be approached cautiously, as adding any of these requires a large number of changes to the engine to properly implement.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> It is possible to add new specifiers, validators, and default values since they do not require code generation changes. Adding new engine types, property types, or keywords should be approached cautiously, as adding any of these requires a large number of changes to the engine to properly implement.
 
 ## UHT Command-Line Reference
 
@@ -253,12 +191,12 @@ The following attributes define important elements in UHT:
 
 ### Unreal Engine Reflection System
 
-For more information about the Unreal Engine Reflection System, including UObjects and their associated metadata specifiers, see the [Unreal Engine Reflection System](https://dev.epicgames.com/documentation/unreal-engine/reflection-system-in-unreal-engine?application_version=5.8) documentation.
+For more information about the Unreal Engine Reflection System, including UObjects and their associated metadata specifiers, see the [Unreal Engine Reflection System](reflection-system-in-unreal-engine.md) documentation.
 
-- [Related Document](en-us/unreal-engine/reflection-system-in-unreal-engine.md)
+- [Unreal Engine Reflection System](reflection-system-in-unreal-engine.md) — Information for programmers developing Objects to be used with Unreal Engine.
 
 ### Unreal Build Tool
 
-For more information about the Unreal Engine build process and customizing your builds, see the [Unreal Build Tool](https://dev.epicgames.com/documentation/unreal-engine/unreal-build-tool-in-unreal-engine?application_version=5.8) documentation.
+For more information about the Unreal Engine build process and customizing your builds, see the [Unreal Build Tool](unreal-build-tool-in-unreal-engine.md) documentation.
 
-- [Related Document](en-us/unreal-engine/unreal-build-tool-in-unreal-engine.md)
+- [UnrealBuildTool](unreal-build-tool-in-unreal-engine.md) — UnrealBuildTool (UBT) manages the process of building Unreal Engine source code across a variety of build configurations.

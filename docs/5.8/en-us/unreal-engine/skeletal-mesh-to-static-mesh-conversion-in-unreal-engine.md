@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-When creating splash-screens, screenshots, or other in-game static versions characters, it can be helpful to non-destructively convert a posed [Skeletal Mesh](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-assets-in-unreal-engine?application_version=5.8) assets to [Static Mesh](https://dev.epicgames.com/documentation/unreal-engine/static-meshes?application_version=5.8), in order to preserve its position and reduce the render cost of the still objects.
+Learn how to convert Skeletal Meshes to Static Meshes.
+
+When creating splash-screens, screenshots, or other in-game static versions characters, it can be helpful to non-destructively convert a posed [Skeletal Mesh](skeletal-mesh-assets-in-unreal-engine.md) assets to [Static Mesh](static-meshes.md), in order to preserve its position and reduce the render cost of the still objects.
 
 The following document will provide an example workflow of how to pose and convert a **Skeletal Mesh** asset to a **Static Mesh** asset in Unreal Engine.
 
@@ -14,7 +16,7 @@ The following document will provide an example workflow of how to pose and conve
 
 ## Posing Skeletal Meshes
 
-To begin posing a Character in Unreal Engine, open the Skeletal Mesh asset in the [Skeletal Mesh Editor](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-editor-in-unreal-engine?application_version=5.8).
+To begin posing a Character in Unreal Engine, open the Skeletal Mesh asset in the [Skeletal Mesh Editor](skeletal-mesh-editor-in-unreal-engine.md).
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e7832a4e-03bd-4264-93b8-fd08c26fa118/skelmesheditor.png)
 
@@ -42,15 +44,19 @@ You can now use your converted Static Mesh in your project.
 
 After converting your Skeletal Mesh to a Static Mesh you can safely reposition your mesh to its reference pose by re-importing your Skeletal Mesh's `.fbx` source file using the **Reimport Base Mesh** button in the Skeletal Mesh Editor's **toolbar** or by manually reverting your manipulation edits using **Ctrl** + **Z**.
 
-If you do not revert your bone manipulation edits, your Skeletal Mesh's Animation Sequences will not play properly.
+> [!WARNING]
+>
+> If you do not revert your bone manipulation edits, your Skeletal Mesh's Animation Sequences will not play properly.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1273300b-b1f0-4ecd-b294-0693f6942604/reimport.png)
 
-You can also save posed Skeletal Meshes as [Animation Sequences](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8) and [Pose assets](https://dev.epicgames.com/documentation/unreal-engine/animation-pose-assets-in-unreal-engine?application_version=5.8) for other more dynamic use cases using the Create Asset button in the Skeletal Mesh Editor's toolbar.
+You can also save posed Skeletal Meshes as [Animation Sequences](animation-sequences-in-unreal-engine.md) and [Pose assets](animation-pose-assets-in-unreal-engine.md) for other more dynamic use cases using the Create Asset button in the Skeletal Mesh Editor's toolbar.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b383fea7-71ae-4030-aefc-eded6c24fc7a/createasset.png)
 
 For more information about using saved Skeletal Mesh poses, see the following documentation:
+
+- [Animation Pose Assets](animation-pose-assets-in-unreal-engine.md) — Describes the Animation Pose Asset which can be used to drive animation through weighted curve data.
 
 ## Converting Multiple Skeletal & Static Meshes
 
@@ -62,6 +68,6 @@ You can also convert a group of Static or Skeletal mesh objects, that have been 
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a9ee9bf8-0b4b-4901-8de9-4d12a2e56f99/staticscene.gif)
 
-You can also convert groups of game objects to a single Static Mesh during **Play In Editor** (**PIE**), and other simulation modes within the editor, such as recorded gameplay segments using the [Rewind Debugger](https://dev.epicgames.com/documentation/unreal-engine/animation-rewind-debugger-in-unreal-engine?application_version=5.8) to save more dynamic gameplay snapshots.
+You can also convert groups of game objects to a single Static Mesh during **Play In Editor** (**PIE**), and other simulation modes within the editor, such as recorded gameplay segments using the [Rewind Debugger](animation-rewind-debugger-in-unreal-engine.md) to save more dynamic gameplay snapshots.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a71bb24e-8693-48ce-8bcc-305a13d2a0e4/pie.gif)

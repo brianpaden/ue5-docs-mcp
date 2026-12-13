@@ -4,14 +4,16 @@
 
 > Application Version: 5.8
 
-The Collab Viewer Template comes with some pre-set content so that you can get started with it right away—see the [Quick Start](https://dev.epicgames.com/documentation/unreal-engine/collab-viewer-template-quick-start-in-unreal-engine?application_version=5.8) for step-by-step instructions. However, once you're familiar with the collaborative review experience, you'll want to get your own content working inside that experience.
+Describes how to get your own models into the Collab Viewer Template.
+
+The Collab Viewer Template comes with some pre-set content so that you can get started with it right away—see the [Quick Start](collab-viewer-template-quick-start-in-unreal-engine.md) for step-by-step instructions. However, once you're familiar with the collaborative review experience, you'll want to get your own content working inside that experience.
 
 This page describes how to do some of the most common related tasks:
 
-* Getting your own 3D models into the template, and setting them up to be compatible with the built-in navigation modes. See [Using Your Own 3D Models](https://dev.epicgames.com/documentation/unreal-engine/adding-your-own-content-to-the-collab-viewer-in-unreal-engine?application_version=5.8#usingyourown3dmodels).
-* Controlling how the content behaves with the interaction tools built in to the Collab Viewer Template. See [Controlling Transform and XRay Behavior](https://dev.epicgames.com/documentation/unreal-engine/adding-your-own-content-to-the-collab-viewer-in-unreal-engine?application_version=5.8#controllingtransformandxraybehavior).
-* Changing the Collab Viewer Template to start in a different Level from the one that contains the default pre-set content. See [Changing the Starting Level](https://dev.epicgames.com/documentation/unreal-engine/adding-your-own-content-to-the-collab-viewer-in-unreal-engine?application_version=5.8#changingthestartinglevel).
-* Loading your own Datasmith content at runtime. See [Loading Datasmith Files at Runtime](https://dev.epicgames.com/documentation/unreal-engine/adding-your-own-content-to-the-collab-viewer-in-unreal-engine?application_version=5.8#loadingdatasmithfilesatruntime).
+* Getting your own 3D models into the template, and setting them up to be compatible with the built-in navigation modes. See [Using Your Own 3D Models](adding-your-own-content-to-the-collab-viewer-in-unreal-engine.md#usingyourown3dmodels).
+* Controlling how the content behaves with the interaction tools built in to the Collab Viewer Template. See [Controlling Transform and XRay Behavior](adding-your-own-content-to-the-collab-viewer-in-unreal-engine.md#controllingtransformandxraybehavior).
+* Changing the Collab Viewer Template to start in a different Level from the one that contains the default pre-set content. See [Changing the Starting Level](adding-your-own-content-to-the-collab-viewer-in-unreal-engine.md#changingthestartinglevel).
+* Loading your own Datasmith content at runtime. See [Loading Datasmith Files at Runtime](adding-your-own-content-to-the-collab-viewer-in-unreal-engine.md#loadingdatasmithfilesatruntime).
 
 ## Using Your Own 3D Models
 
@@ -33,35 +35,51 @@ Getting your own content to work inside the default Level in the Collab Viewer T
 3. Make sure that each surface you want players to be able to walk on or teleport to has a collision mesh set up for it.  
    Depending on how you import your content, you may be able to do this in the 3D design application you use to model the geometry. Otherwise, you can do this by opening your Static Mesh in the Static Mesh Editor, and using the tools in the **Collision** menu.
 
+   ![Collision options in the Static Mesh Editor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/dd747a52-b9bc-46c1-b165-983b4f9e0810/02-collision-box_ue5.png)
+
    Click image to expand.
 
-   See also [Setting up Collisions with Static Meshes](https://dev.epicgames.com/documentation/unreal-engine/setting-up-collisions-with-static-meshes-in-unreal-engine?application_version=5.8), or [Setting up Collisions with Static Meshes in Blueprint and Python](https://dev.epicgames.com/documentation/unreal-engine/setting-up-collisions-with-static-meshes-in-blueprints-and-python-in-unreal-engine?application_version=5.8) if you want to automate the collision setup.
+   See also [Setting up Collisions with Static Meshes](setting-up-collisions-with-static-meshes-in-unreal-engine.md), or [Setting up Collisions with Static Meshes in Blueprint and Python](setting-up-collisions-with-static-meshes-in-blueprints-and-python-in-unreal-engine.md) if you want to automate the collision setup.
 
-   As an alternative, you can use **Blocking Volumes** to add invisible box-shaped collision volumes into the Level. This is a simple way to get collisions working in your Level without the need to modify your Static Meshes. However, since these volumes aren't attached to your Static Meshes, you may need to move them by hand if you move the geometry in your Level around.
+   > [!TIP]
+   >
+   > As an alternative, you can use **Blocking Volumes** to add invisible box-shaped collision volumes into the Level. This is a simple way to get collisions working in your Level without the need to modify your Static Meshes. However, since these volumes aren't attached to your Static Meshes, you may need to move them by hand if you move the geometry in your Level around.
 4. Make sure you have at least one **Player Start** Actor in the Level. If you need more, you can drag more **Player Start** Actors from the **Basic** tab of the **Place Actors** panel into the Viewport.
+
+   ![Dragging and dropping a Player Start](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/19539eca-473f-4cc6-8ef6-f06f3863790d/03-place-player-start_ue5.png)
 
    Click image to expand.
 
    When a new person joins the session, they start at the position of a randomly selected **Player Start** Actor. You should have at least one **Player Start** Actor in your Level, wherever it makes sense for new people to begin. You'll probably want to place the Actors just above a walkable surface, so that if a player switches to Walk mode they won't fall through the surface.
 
-   It's a good idea to add a few of these Actors around the same location, so that new people are less likely to overlap the exact location of other players when they join the session.
+   > [!TIP]
+   >
+   > It's a good idea to add a few of these Actors around the same location, so that new people are less likely to overlap the exact location of other players when they join the session.
 5. Make sure that each surface you want players to be able to teleport to has a Nav Mesh by including it in a Nav Mesh Bounds Volume. The default persistent Level has one already that you can resize to cover your 3D models, or you can create your own. You can have as many of these volumes as you need for your Level.  
    To create a Nav Mesh:
    1. If your Level doesn't already have a Nav Mesh Bounds Volume, add one by dragging it into the Viewport from the **Volumes** tab of the **Place Actors** panel.
+
+      ![Dragging and dropping a Nav Mesh Bounds Volume](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/beca1945-0a3a-405b-99b7-dfceae724a25/04-add-nav-mesh_ue5.png)
 
       Click image to expand.
    2. Select the Nav Mesh Bounds Volume in the Viewport or the **Outliner**, and move its Transform gizmo in the Viewport to the approximate center of the area you want to cover.
    3. In the **Details** panel, use the **Brush Settings** to change the size and shape of the volume.
 
+      ![Nav Mesh Bounds Volume brush settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/09f0b0e2-db93-4a07-b7b4-9037ff39fecc/05-brush-settings_ue5.png)
+
       Click image to expand.
    4. Click the **Build** icon in the Toolbar to rebuild pre-calculated data for your Level, or select **Build > Navigation > Build Paths** to rebuild only the navigation data.
+
+      ![Build Paths](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/23277aa4-4a32-4a73-b14c-4ba2e4a2738f/06-build-path_ue5.png)
 
       Click image to expand.
    5. Press **P** to see the generated Nav Mesh and verify that it covers the areas you're expecting. It is rendered as a green surface that hovers slightly above the collision meshes that intersect the volume.
 
+      ![Nav Mesh visualization](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cedfec11-607a-4a78-974f-1448931b7934/06-1-nav-mesh-visualization.png)
+
       Click image to expand.
 6. Build your lighting if necessary.
-7. Repackage and redistribute your Project as instructed in the [Quick Start](https://dev.epicgames.com/documentation/unreal-engine/collab-viewer-template-quick-start-in-unreal-engine?application_version=5.8) page.
+7. Repackage and redistribute your Project as instructed in the [Quick Start](collab-viewer-template-quick-start-in-unreal-engine.md) page.
 
 ### End Result
 
@@ -78,19 +96,27 @@ You can influence the behavior of the Transform and Xray interactions at runtime
 
     For example, in this case all the parts of the transmission are parented to **Building\_Parent**: the large flat foundation Actor.
 
+    ![Sample content parent-child hierarchy](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/07db127f-646e-4f86-8126-b2ebcb801b8d/07-building-parent_ue5.png)
+
     Click image to expand.
 
     Therefore, at runtime, moving the foundation Actor also moves its child Actors. However, you can still move each child Actor on its own. The next time you move the parent, the children keep their new offsets.
+
+    [Video: 1\_vz5abpq3](https://dev.epicgames.com/community/api/cms/videos/1_vz5abpq3/embed.html)
 
     Resetting a child Actor to its original position resets it to its original offset from the parent Actor, not its original position and rotation in world space. Resetting a parent Actor to its original position moves all of its children so that they keep their current offset from the parent.
   + When you use the Xray Isolate interaction mode, and you select an object in the scene, all other objects that are in the same hierarchy as the selected object are automatically hidden.
 
     For example, in the case of the default scene content, all the objects that make up the main building are under a single top-level parent in the hierarchy. Therefore, when you use Xray Isolate to select any part of the building, all other parts of the building are hidden—that is, all Actors that are parented under the same top-level **Building\_Parent** item.
 
+    ![A building Actor isolated](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/65d0e981-4e99-45db-8952-113ae71ae967/isolate-xray-building-part.png)
+
     Click image to expand.
 
     The trees and exterior terrain are unaffected, because they are not under the **Building\_Parent** hierarchy.
 * The **Simulate Physics** setting must be off for any Actor that you want to be able to interact with using either the Xray or Transform command. You'll find this in the **Details** panel under the **Physics** section.
+
+  ![Disable Simulate Physics](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3a00a412-78c1-4df0-ac92-86cbb0fa076e/08-enable-simulate-physics_ue5.png)
 
   Click image to expand.
 
@@ -104,14 +130,22 @@ To set the starting Level for the Collab Viewer:
 
 1. Find the **Widget\_MainMenu** Asset in the **Content Browser**, in the *CollaborativeViewer/UMG/MainMenu* folder.
 
+   ![Main Menu widget](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/19e8fb8b-8d46-4347-b978-54fe5980f131/09-widget-main-menu_ue5.png)
+
    Click image to expand.
 2. Double-click the Asset to open it, and click **Graph** to open the Widget Blueprint view.
+
+   ![Graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bf7986bb-229c-4ce3-8364-fbbb15d251f5/10-open-widget_ue5.png)
 
    Click image to expand.
 3. Find the group labeled **Commit user selections**. Within this group, find a subgroup named **Begin hosting a session**.
 
+   ![Begin hosting a session](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7436db55-d439-4d99-9ee8-c76ce53568d4/11-begin-hosting-session_ue5.png)
+
    Click image to expand.
 4. Change the **Level Name** input on the **OpenLevel** node to the name of the Level you want viewers to start in when they connect to a session.
+
+   ![OpenLevel node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d3c85f05-431e-4734-b7da-ff2b49dfc11f/12-change-level-name_ue5.png)
 
    Click image to expand.
 5. **Compile** and **Save** the widget, then repackage your Project.
@@ -122,11 +156,17 @@ The next time you start your Project and complete the main menu, you will start 
 
 ## Loading Datasmith Files at Runtime
 
-This feature is considered experimental. Currently, it will only function for the single player application, and will be disabled on multiplayer.
+> [!WARNING]
+>
+> This feature is considered experimental. Currently, it will only function for the single player application, and will be disabled on multiplayer.
 
 You can now load a Datasmith file at runtime. At the moment, it is limited to the `.udatasmith` file format.
 
+![Interaction menu showing datasmith option](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/90757062-ac3a-4da3-8c6a-088e00facd27/datasmith.png)
+
 Datasmith runtime loading from the main menu.
+
+![Datasmith sources at runtime](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9e13b1cb-fe72-4829-b877-586b4daff739/datasmith-sources.png)
 
 The pop-up window to select a file to import in the Collab Viewer.
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of Audio Insight's audio analysis and visualization tools.
+
 The Modulation Dashboard is a consolidated view of Unreal Engine's Audio Modulation system that displays a live window of all active modulator asset values, including Control Buses, Parameter Patches, Generators, and Control Bus Mixes, along with their bypass states, contributing modulators, and the connections between them. This dashboard is enabled using the Audio Modulation Insights plugin.
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/3a8a3118-a7f8-4a61-a9b1-ca87a7bf4d41)

@@ -4,15 +4,19 @@
 
 > Application Version: 5.8
 
+Example of how you can use Sequencer's Event Track to fire off Events in Blueprint.
+
 When playing a cinematic through **Sequencer**, there may be instances when you want to trigger an **Event** that initiates some scripted functionality.
 Perhaps at a certain point in your cinematic you want a door to open, or have a particle effect to spawn and effect the Player in some way. With the **Event Track** you can key the exact frame in the cinematic where you want to call the Event.
 
 You can add Events through a Sequencer track without needing to access the Blueprint. You can add multiple Events to an object, or add multiple object bindings to a single Event.
-If you open the Blueprint, you can also add multiple Parameters to one Event. For more detailed information, refer to [Event Track Overview](https://dev.epicgames.com/documentation/unreal-engine/cinematic-event-track-in-unreal-engine?application_version=5.8).
+If you open the Blueprint, you can also add multiple Parameters to one Event. For more detailed information, refer to [Event Track Overview](cinematic-event-track-in-unreal-engine.md).
 
 In this guide, we use several Event Tracks to print text to the screen indicating our character is dead. At the same time, we disable player movement and simulate physics on the character.
 
-For this guide we are using the **Blueprint Third Person Template** project.
+> [!NOTE]
+>
+> For this guide we are using the **Blueprint Third Person Template** project.
 
 ## Setting up the Character
 
@@ -68,10 +72,14 @@ With the character set up, we can add Events so the character becomes disabled a
    This setting causes the character to collide into objects rather than fall through them. Even though we don't need to access the Blueprint to create Events, we do need the Blueprint to add onto Events, such as in this case.
 10. When you press **Play** you can run around in the viewport until the 150 second mark where the character dies and the text prints to the upper left corner of the viewport.
 
-If the **Mouse Control** label appears in the upper left corner, you will not be able to see the text easily. To toggle this off, go to *Editor Preferences* > *Level Editor* > *Play*, and uncheck **Show Mouse Control Label**.
+> [!NOTE]
+>
+> If the **Mouse Control** label appears in the upper left corner, you will not be able to see the text easily. To toggle this off, go to *Editor Preferences* > *Level Editor* > *Play*, and uncheck **Show Mouse Control Label**.
 
 ## End Result
 
 When you play in the Editor, after a few moments, text will appear in the upper-left corner of the window and the character will fall to the ground with your ability to move disabled.
+
+[Video: 0\_e0davkph](https://dev.epicgames.com/community/api/cms/videos/0_e0davkph/embed.html)
 
 Adding an Event Track to an Object within Sequencer creates an Object Binding where you can call Events, Functions or access properties of the Object that you are bound to. Event Tracks can also be used to execute script within the Level Blueprint, UI Widget Blueprints, or communicate with multiple Blueprints through a Blueprint Interface.

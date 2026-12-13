@@ -1,6 +1,6 @@
 # CompareFloat
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/CompareFloat
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/comparefloat
 
 > Application Version: 5.8
 

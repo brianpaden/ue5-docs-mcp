@@ -1,6 +1,6 @@
 # Set Driven Controls
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetDrivenControls
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setdrivencontrols
 
 > Application Version: 5.8
 

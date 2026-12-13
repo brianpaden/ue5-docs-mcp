@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Information regarding the ASIS Blueprint and C++ API for a list of useful functions and static members.
+
 Below is a listing of functions and static members of `UAndroidSingleInstanceServiceBPLibrary` (category **AndroidSingleInstanceService**) that are callable from Blueprint and C++.
 
 ## Events

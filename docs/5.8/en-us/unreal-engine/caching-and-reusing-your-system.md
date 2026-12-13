@@ -4,17 +4,25 @@
 
 > Application Version: 5.8
 
+Learn how to cache and reuse your Niagara system in Unreal Engine.
+
 ## Determinism
 
 You will have noticed that the system is erratic when being scrubbed backward. This is because the system has to reset from the beginning of the Life Cycle track and run up to the current frame. Each time it resets the random values are different.
 
 Each Niagara Emitter can be switched to be deterministic. This causes the random seed to be the same each time the system resets.
 
+[Video: V\_TqldEn](https://dev.epicgames.com/community/api/cms/videos/V_TqldEn/embed.html)
+
 More important than being able to scrub backward and forward, determinism allows you to re-render your shot over and over again in a predictable way. If no parameters or inputs to a system have been changed, the system should be expected to produce the same results each time it runs. This is critical when reviewing shots in a production environment when seeking approval through multiple iterations.
+
+![Determinism in Niagara](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d28db47c-5b9b-4c88-9107-f83a38e3f33a/niagara-determinism.png)
 
 ## Caching Niagara Simulations
 
 As of Unreal Engine 5.2 we are able to **cache** Niagara simulations to a **Niagara Sim Cache** asset from Sequencer. To enable this feature make sure the **Niagara Sim Caching plugin** is loaded. A tutorial on Caching Niagara simulations can be [found here](https://dev.epicgames.com/community/learning/tutorials/7B3y/unreal-engine-caching-niagara-fluids-with-sequencer).
+
+[Video: V\_1xfjxX](https://dev.epicgames.com/community/api/cms/videos/V_1xfjxX/embed.html)
 
 ### Niagara Simulation Cache Asset
 
@@ -29,6 +37,8 @@ You have the option to create your own Niagara Simulation Cache for each simulat
 3. From Sequencer, right click the cache track and go to the track properties menu.
 4. Change the Sim Cache parameter to point to your new asset.
 
+[Video: V\_W9Qt9I](https://dev.epicgames.com/community/api/cms/videos/V_W9Qt9I/embed.html)
+
 ### Cache Tracks and Temporal Samples
 
 When using Temporal Samples in Movie Render Queue (MRQ), the time at which the scene is evaluated is subdivided through the shutter open time. If you choose 9 temporal samples the final image will be a composite of 9 separate renders. Each of the 9 renders is created from a slightly different point in time. For this to work, your scene actors need to evaluate at much smaller time steps than just on the whole frames.
@@ -36,6 +46,8 @@ When using Temporal Samples in Movie Render Queue (MRQ), the time at which the s
 Caching involves storing the state of your simulation for each frame of the cache. Only whole frames are stored. If we rendered the cache using Temporal Samples we would have to render the same data over and over again, as we only have the data on whole frames.
 
 To combat this, the caching system stores extra data to allow point data to be interpolated or extrapolated to positions off the whole frame. This allows a Temporal Sample to render your simulation at an appropriate position for the samples time.
+
+[Video: V\_D2B3hE](https://dev.epicgames.com/community/api/cms/videos/V_D2B3hE/embed.html)
 
 Interpolation is the process where positions and quaternions are interpolated between the current frame's data and the surrounding frame's data. This is the most reliable method but is only possible if a particle exists on the surrounding frames.
 
@@ -53,8 +65,12 @@ To create complexity we often use very similar FX assets to populate a shot. Rat
 
 Each instance of an asset has a Random Seed Offset parameter on its component. This can be used to create variations of the same system while maintaining determinism.
 
+[Video: V\_kpo1q8](https://dev.epicgames.com/community/api/cms/videos/V_kpo1q8/embed.html)
+
 ## User Parameters
 
 Niagara supports User Parameters. These are parameters which are promoted to the Niagara System instance in the level. As a result variations can be defined of the same underlying Niagara System.
 
 Sequencer supports User Parameters as tracks. The track associated with a User Parameter can be added to the Niagara Component track in sequencer and keyed for variations over time if needed.
+
+[Video: V\_FBWJg9](https://dev.epicgames.com/community/api/cms/videos/V_FBWJg9/embed.html)

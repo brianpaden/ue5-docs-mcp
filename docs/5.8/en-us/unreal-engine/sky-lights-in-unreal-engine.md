@@ -4,40 +4,26 @@
 
 > Application Version: 5.8
 
+The basics of understanding sky lighting.
+
 The Sky Light captures the distant parts of your level and applies that to the scene as a light. That means the sky's appearance and its lighting/reflections will match, even if your sky is
-coming from the atmosphere, or layered clouds on top of a skybox, or distant mountains. You can also manually specify a cubemap to use. To light and preview a scene with an HDR image, see [HDRI Backdrop Visualization Tool](https://dev.epicgames.com/documentation/unreal-engine/hdri-backdrop-visualization-tool-in-unreal-engine?application_version=5.8).
+coming from the atmosphere, or layered clouds on top of a skybox, or distant mountains. You can also manually specify a cubemap to use. To light and preview a scene with an HDR image, see [HDRI Backdrop Visualization Tool](hdri-backdrop-visualization-tool-in-unreal-engine.md).
 
 ## Scene Capture
 
 The Sky Light will only capture the scene under certain circumstances:
 
 - For **Static Sky Lights**, updates automatically happen when building lighting.
-- For **Stationary** or **Movable Sky Lights**, updates happen once on load and only updates further when **Recapture** is called unless the [Real Time Capture](https://dev.epicgames.com/documentation/unreal-engine/sky-lights-in-unreal-engine?application_version=5.8) feature is enabled. Both are accessible via the **Details** panel, and you can call the **Recapture Sky** Blueprint node in-game. Changing any Sky Light property in the editor also recaptures it. ![Image](https://dev.epicgames.com/community/api/documentation/image/659e83c5-af32-49a8-b594-b6677fa95f95) *Details panel Sky Light Recapture button*
+- For **Stationary** or **Movable Sky Lights**, updates happen once on load and only updates further when **Recapture** is called unless the [Real Time Capture](sky-lights-in-unreal-engine.md) feature is enabled. Both are accessible via the **Details** panel, and you can call the **Recapture Sky** Blueprint node in-game. Changing any Sky Light property in the editor also recaptures it. ![Image](https://dev.epicgames.com/community/api/documentation/image/659e83c5-af32-49a8-b594-b6677fa95f95) *Details panel Sky Light Recapture button*
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you change the texture that the skybox is using, it will not automatically know to update. You'll be required to use one of the methods above for it to update.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If you change the texture that the skybox is using, it will not automatically know to update. You'll be required to use one of the methods above for it to update.
 
 A Sky Light should be used instead of the Ambient Cubemap to represent the sky's light because Sky Lights support local shadowing, which prevents indoor areas from getting lit by the sky.
 
 ## Mobility
 
-Similarly to other [Light Types](https://dev.epicgames.com/documentation/unreal-engine/light-types-and-their-mobility-in-unreal-engine?application_version=5.8), the Sky Light can be set to one of the following **Mobilities**:
+Similarly to other [Light Types](light-types-and-their-mobility-in-unreal-engine.md), the Sky Light can be set to one of the following **Mobilities**:
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/17be716e-1323-44d0-8c8b-512d72f37593)
 
@@ -52,87 +38,26 @@ Similarly to other [Light Types](https://dev.epicgames.com/documentation/unreal-
 A Sky Light set to **Static** will be baked completely into the lightmap for static objects in the level and therefore costs nothing. When edits are made to the light's properties, the changes will not be visible
 until lighting has been rebuilt for the level.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When using a Static Sky Light, only Actors and Lights in the level that have their mobility set to <strong>Static</strong> or <strong>Stationary</strong> will be captured and used for lighting. Furthermore, only the emissive contribution\nof Materials can be captured with a Static Sky Light in order to avoid a feedback loop. For this reason, make sure any skybox has a Material that is set to <strong>Unlit</strong>. If your project supports ray tracing or mesh distance fields, a Static Sky Light is still captured at runtime, because Lumen and ray tracing effects use it.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> When using a Static Sky Light, only Actors and Lights in the level that have their mobility set to **Static** or **Stationary** will be captured and used for lighting. Furthermore, only the emissive contribution
+> of Materials can be captured with a Static Sky Light in order to avoid a feedback loop. For this reason, make sure any skybox has a Material that is set to **Unlit**. If your project supports ray tracing or mesh distance fields, a Static Sky Light is still captured at runtime, because Lumen and ray tracing effects use it.
 
 ### Stationary Skylight
 
-A Sky Light with **Stationary Mobility** gets baked shadowing from **Lightmass**. Once you place a Stationary Sky Light in your level, you have to rebuild lighting once to get the baked shadowing. You can then change the sky light as much as you want without rebuilding. The Sky Light shadowing that **Lightmass** bakes stores directional occlusion information in what is called a [Bent Normal](https://dev.epicgames.com/documentation/unreal-engine/sky-lights-in-unreal-engine?application_version=5.8). Stationary Sky Lights require **Support Stationary Skylight** to be enabled in the Project Settings, which it is by default.
+A Sky Light with **Stationary Mobility** gets baked shadowing from **Lightmass**. Once you place a Stationary Sky Light in your level, you have to rebuild lighting once to get the baked shadowing. You can then change the sky light as much as you want without rebuilding. The Sky Light shadowing that **Lightmass** bakes stores directional occlusion information in what is called a [Bent Normal](sky-lights-in-unreal-engine.md). Stationary Sky Lights require **Support Stationary Skylight** to be enabled in the Project Settings, which it is by default.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Only components and lights with <strong>Static</strong> or <strong>Stationary Mobility</strong> will be captured and used for lighting with a Stationary Sky Light.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Only components and lights with **Static** or **Stationary Mobility** will be captured and used for lighting with a Stationary Sky Light.
 
 Like all types of **Stationary Lights**, the color of the direct lighting can be changed at runtime through **Blueprint** or **Sequencer**. However the indirect lighting is baked into the lightmap and cannot be modified at runtime. The amount of indirect lighting can be controlled by **Indirect Lighting Intensity**.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27104161,
-  "caption_left": "Direct Lighting Only",
-  "image_right_id": 27104162,
-  "caption_right": "Direct Lighting and Diffuse GI computed for a Stationary Sky Light",
-  "image_left": {
-    "id": 27104161,
-    "file_name": "0Original.jpg",
-    "file_size": 561351,
-    "content_type": "image/jpeg",
-    "created_at": "2026-11-09T23:03:05.826+00:00",
-    "height": 929,
-    "width": 1367,
-    "storage_key": "a84480dd-a3af-4e51-9336-f1b0c982c12b",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27104162,
-    "file_name": "0SkyLightGI.jpg",
-    "file_size": 568928,
-    "content_type": "image/jpeg",
-    "created_at": "2026-11-09T23:03:05.899+00:00",
-    "height": 929,
-    "width": 1367,
-    "storage_key": "bd699b32-a7a5-4af0-adfa-b02406fbe0e0",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "a84480dd-a3af-4e51-9336-f1b0c982c12b",
-  "image_right_storage_key": "bd699b32-a7a5-4af0-adfa-b02406fbe0e0",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Direct Lighting Only](https://dev.epicgames.com/community/api/documentation/image/a84480dd-a3af-4e51-9336-f1b0c982c12b)
+
+_Direct Lighting Only_
+
+![Direct Lighting and Diffuse GI computed for a Stationary Sky Light](https://dev.epicgames.com/community/api/documentation/image/bd699b32-a7a5-4af0-adfa-b02406fbe0e0)
+
+_Direct Lighting and Diffuse GI computed for a Stationary Sky Light_
 
 ### Movable Sky Light
 
@@ -140,24 +65,8 @@ A Sky Light set to **Movable** does not use any form of precomputation. It captu
 
 #### Distance Field Ambient Occlusion
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This feature requires that <a data-document-id=\"4987116\" href=\"https://dev.epicgames.com/documentation/unreal-engine/mesh-distance-fields-in-unreal-engine?application_version=5.8\">Mesh Distance Fields</a> be enabled in the project settings.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This feature requires that [Mesh Distance Fields](mesh-distance-fields-in-unreal-engine.md) be enabled in the project settings.
 
 Shadowing for a Movable Sky Light is provided by [Distance Field Ambient Occlusion](https://dev.epicgames.com/documentation/unreal-engine/distance-field-ambient-occlusion-in-unreal-engine?application_version=5.8) from Signed Distance Field Volumes
 that are generated around each rigid object. Distance Field Ambient Occlusion supports dynamic scene changes where the rigid meshes can be moved or hidden, and it will affect the occlusion. Its settings are in the Sky Light's **Distance Field Ambient Occlusion** category. Most of them are only editable when the Sky Light is Movable and **Cast Shadows** is enabled. When Lumen Global Illumination is enabled, Lumen computes the sky light's occlusion itself and Distance Field Ambient Occlusion isn't used.
@@ -166,91 +75,29 @@ that are generated around each rigid object. Distance Field Ambient Occlusion su
 
 *Click image for full size.*
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Check out the <a data-document-id=\"4987167\" href=\"https://dev.epicgames.com/documentation/unreal-engine/using-distance-field-ambient-occlusion-in-unreal-engine?application_version=5.8\">How to use Distance Field Ambient Occlusion</a> page for more information and examples.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Check out the [How to use Distance Field Ambient Occlusion](using-distance-field-ambient-occlusion-in-unreal-engine.md) page for more information and examples.
 
 ## Precomputed (Static or Stationary) Sky Light
 
 When using baked lighting with a Static or Stationary Sky Light, the lighting and shadowing data will be stored in lightmaps. Baked lighting requires **Allow Static Lighting** to be enabled in the Project Settings. The sections below discuss some of these features supported by
-[Lightmass](https://dev.epicgames.com/documentation/unreal-engine/global-illumination-in-unreal-engine?application_version=5.8).
+[Lightmass](global-illumination-in-unreal-engine.md).
 
 ### Improved Static Sky Light Directionality
 
 Prior to Unreal Engine 4.18, Static Sky Lights used to be represented by Lightmass with a 3rd Order Spherical Harmonic which didn't capture the detail that could be present in a sunrise or sunset.
 A filtered cubemap is used now which results in a higher resolution by default. Lightmass will also select the appropriate mip of the cubemap texture based on the size of the Final Gather rays to avoid any aliasing.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To see an example of this type of interaction, go to <strong>Engine Content</strong> &gt; <strong>MapTemplates</strong> &gt; <strong>Sky</strong> and select <strong>SunsetAmbientCubemap</strong> as it will show a great example.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> To see an example of this type of interaction, go to **Engine Content** > **MapTemplates** > **Sky** and select **SunsetAmbientCubemap** as it will show a great example.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27104163,
-  "caption_left": "Third Order Spherical Harmonic | (Before)",
-  "image_right_id": 27104164,
-  "caption_right": "Filtered Cubemap | (After)",
-  "image_left": {
-    "id": 27104163,
-    "file_name": "SkyLight_2.png",
-    "file_size": 749048,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T23:03:05.965+00:00",
-    "height": 605,
-    "width": 1121,
-    "storage_key": "55228c85-dcd8-4d1d-abc1-3d11d72dedb9",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27104164,
-    "file_name": "SkyLight_1.png",
-    "file_size": 725258,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T23:03:06.049+00:00",
-    "height": 605,
-    "width": 1121,
-    "storage_key": "d9c3a246-d8ed-4711-87e1-4a6019d89eed",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "55228c85-dcd8-4d1d-abc1-3d11d72dedb9",
-  "image_right_storage_key": "d9c3a246-d8ed-4711-87e1-4a6019d89eed",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Third Order Spherical Harmonic | (Before)](https://dev.epicgames.com/community/api/documentation/image/55228c85-dcd8-4d1d-abc1-3d11d72dedb9)
+
+_Third Order Spherical Harmonic | (Before)_
+
+![Filtered Cubemap | (After)](https://dev.epicgames.com/community/api/documentation/image/d9c3a246-d8ed-4711-87e1-4a6019d89eed)
+
+_Filtered Cubemap | (After)_
 
 The biggest difference can be seen in heavily occluded scenes with a Sky Light cubemap that has a lot of brightness and color variations.
 
@@ -270,64 +117,18 @@ The smaller the opening, the more directional sky lighting will become.
 For Stationary Sky Lights, static and stationary lighting is baked separately from movable using Lightmass to store directional information in what is called a **Bent Normal**. This is
 the direction from the texel to the most un-occluded source of ambient light. Areas that are mostly occluded use this direction for sky lighting instead of the surface normal, which improves quality in cracks.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27104165,
-  "caption_left": "Static Sky Light Ambient Occlusion Only",
-  "image_right_id": 27104166,
-  "caption_right": "Stationary Sky Light with Bent Normal",
-  "image_left": {
-    "id": 27104165,
-    "file_name": "1SkyLightAOOnly.png",
-    "file_size": 1142710,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T23:03:06.118+00:00",
-    "height": 1000,
-    "width": 1346,
-    "storage_key": "d3a0420c-7cb3-4e12-a716-59d49d7bd4ed",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27104166,
-    "file_name": "1SkyLightBentNormal.png",
-    "file_size": 1108068,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T23:03:06.192+00:00",
-    "height": 1000,
-    "width": 1346,
-    "storage_key": "764d0f9b-ed4d-42a7-9a12-ca40620a32ea",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "d3a0420c-7cb3-4e12-a716-59d49d7bd4ed",
-  "image_right_storage_key": "764d0f9b-ed4d-42a7-9a12-ca40620a32ea",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Static Sky Light Ambient Occlusion Only](https://dev.epicgames.com/community/api/documentation/image/d3a0420c-7cb3-4e12-a716-59d49d7bd4ed)
+
+_Static Sky Light Ambient Occlusion Only_
+
+![Stationary Sky Light with Bent Normal](https://dev.epicgames.com/community/api/documentation/image/764d0f9b-ed4d-42a7-9a12-ca40620a32ea)
+
+_Stationary Sky Light with Bent Normal_
 
 *The first image shows Sky Light with Ambient Occlusion only. The second image shows Sky Light with Bent Normal occlusion. Notice how surfaces in cracks 'agree' on where the lighting is coming from.*
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For additional information visit the <a data-document-id=\"3226769\" href=\"https://dev.epicgames.com/documentation/unreal-engine/bent-normal-maps-in-unreal-engine?application_version=5.8\">Bent Normal Map</a> page.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For additional information visit the [Bent Normal Map](bent-normal-maps-in-unreal-engine.md) page.
 
 ### Multiple Light Bounces
 
@@ -337,65 +138,19 @@ Multiple bounces of indirect light from Sky Lights is supported by adjusting the
 
 *Setting for the number of sky light bounces to use.*
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27104167,
-  "caption_left": "Number of Bounces: 1",
-  "image_right_id": 27104168,
-  "caption_right": "Number of Bounces: 10",
-  "image_left": {
-    "id": 27104167,
-    "file_name": "SkyLight_4.png",
-    "file_size": 697189,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T23:03:06.282+00:00",
-    "height": 635,
-    "width": 1089,
-    "storage_key": "10711dab-1b72-49eb-8f8d-8a358e0218fd",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27104168,
-    "file_name": "SkyLight_3.png",
-    "file_size": 775906,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T23:03:06.351+00:00",
-    "height": 635,
-    "width": 1089,
-    "storage_key": "0812f1b1-5c64-42fd-89c2-886d3c667973",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "10711dab-1b72-49eb-8f8d-8a358e0218fd",
-  "image_right_storage_key": "0812f1b1-5c64-42fd-89c2-886d3c667973",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Number of Bounces: 1](https://dev.epicgames.com/community/api/documentation/image/10711dab-1b72-49eb-8f8d-8a358e0218fd)
+
+_Number of Bounces: 1_
+
+![Number of Bounces: 10](https://dev.epicgames.com/community/api/documentation/image/0812f1b1-5c64-42fd-89c2-886d3c667973)
+
+_Number of Bounces: 10_
 
 For multiple Sky Light bounces to be noticeable, your Materials need to have a high diffuse value in most cases. For example, with a diffuse value of .18 (18% grey), the second sky light bounce will only contribute
 18^3 = 0.006 of the light's emitted energy, which is very subtle. With a diffuse value of 0.5, the second skylight bounce will contribute 0.125 of the light's emitted energy and be noticeable.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Each added bounce increases non-distributed build times, so use with care when not using <a data-document-id=\"4987158\" href=\"https://dev.epicgames.com/documentation/unreal-engine/unreal-swarm-in-unreal-engine?application_version=5.8\">Swarm distribution</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Each added bounce increases non-distributed build times, so use with care when not using [Swarm distribution](unreal-swarm-in-unreal-engine.md).
 
 ## Real Time Capture
 
@@ -409,9 +164,9 @@ This mode is available when the Sky Light's mobility is set to Stationary or Mov
 
 This mode supports the following components for captured reflections and shadowing:
 
-- [Sky Atmosphere](https://dev.epicgames.com/documentation/unreal-engine/sky-atmosphere-component-in-unreal-engine?application_version=5.8)
-- [Volumetric Clouds](https://dev.epicgames.com/documentation/unreal-engine/volumetric-cloud-component-in-unreal-engine?application_version=5.8)
-- [Exponential Height Fog](https://dev.epicgames.com/documentation/unreal-engine/exponential-height-fog-in-unreal-engine?application_version=5.8)
+- [Sky Atmosphere](sky-atmosphere-component-in-unreal-engine.md)
+- [Volumetric Clouds](volumetric-cloud-component-in-unreal-engine.md)
+- [Exponential Height Fog](exponential-height-fog-in-unreal-engine.md)
 - Sky Dome Meshes with an unlit material tagged as **IsSky**
 
 These are some additional things to keep in mind when using this mode:
@@ -428,114 +183,17 @@ These are some additional things to keep in mind when using this mode:
 
 The quality of reflections captured by the Sky Light is set by the property **Cubemap Resolution**. It uses power of two values (such as, 64, 128, 256, and so on) to specify a texture resolution for the captured scene.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Keep in mind that higher resolution values increase quality at the cost of performance. The specified value is applied to the highest cubemap mip (a texture's level of detail).",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Keep in mind that higher resolution values increase quality at the cost of performance. The specified value is applied to the highest cubemap mip (a texture's level of detail).
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 2981,
-  "excerpt_assignment_id": 4464,
-  "blocks": [
-    {
-      "type": "sequence_slider",
-      "caption": "Drag the slider to see decreased (64), default (128), and increased (256) skylight cubemap resolutions being used.",
-      "images": [
-        {
-          "image_id": 27102936,
-          "storage_key": "9aa15077-fcd0-4fd6-a154-58292e3fd6c3",
-          "context": "documentation",
-          "image": {
-            "id": 27102936,
-            "file_name": "SL_CuebmapQuality_64.png",
-            "file_size": 563910,
-            "content_type": "image/png",
-            "created_at": "2026-11-09T21:56:43.771+00:00",
-            "height": 542,
-            "width": 1000,
-            "storage_key": "9aa15077-fcd0-4fd6-a154-58292e3fd6c3",
-            "context": "documentation"
-          }
-        },
-        {
-          "image_id": 27102937,
-          "storage_key": "06239a7d-2d7a-4f36-9a8c-0d76ec3a0084",
-          "context": "documentation",
-          "image": {
-            "id": 27102937,
-            "file_name": "SL_CuebmapQuality_128.png",
-            "file_size": 598923,
-            "content_type": "image/png",
-            "created_at": "2026-11-09T21:56:44.030+00:00",
-            "height": 542,
-            "width": 1000,
-            "storage_key": "06239a7d-2d7a-4f36-9a8c-0d76ec3a0084",
-            "context": "documentation"
-          }
-        },
-        {
-          "image_id": 27102938,
-          "storage_key": "fa3d0da3-2890-4e5f-b5af-bc298f2a8385",
-          "context": "documentation",
-          "image": {
-            "id": 27102938,
-            "file_name": "SL_CuebmapQuality_256.png",
-            "file_size": 598294,
-            "content_type": "image/png",
-            "created_at": "2026-11-09T21:56:44.142+00:00",
-            "height": 542,
-            "width": 1000,
-            "storage_key": "fa3d0da3-2890-4e5f-b5af-bc298f2a8385",
-            "context": "documentation"
-          }
-        }
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "Jgvq",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+_Drag the slider to see decreased (64), default (128), and increased (256) skylight cubemap resolutions being used._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Note that <a data-document-id=\"4987174\" href=\"https://dev.epicgames.com/documentation/unreal-engine/screen-space-reflections-in-unreal-engine?application_version=5.8\">Screen Space Reflections</a> (SSR) has been disabled in these shots. Reflections are only the result of the Sky Light.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+1. ![Step 1](https://dev.epicgames.com/community/api/documentation/image/9aa15077-fcd0-4fd6-a154-58292e3fd6c3)
+2. ![Step 2](https://dev.epicgames.com/community/api/documentation/image/06239a7d-2d7a-4f36-9a8c-0d76ec3a0084)
+3. ![Step 3](https://dev.epicgames.com/community/api/documentation/image/fa3d0da3-2890-4e5f-b5af-bc298f2a8385)
+
+> [!NOTE]
+> Note that [Screen Space Reflections](screen-space-reflections-in-unreal-engine.md) (SSR) has been disabled in these shots. Reflections are only the result of the Sky Light.
 
 ### Time Slicing Optimization
 
@@ -543,29 +201,13 @@ Real Time Capture mode utilizes a performance optimization called **Time Slicing
 
 Distributing a single frame's capture over multiple frames has the benefit of keeping real time skylight capture within an affordable budget for your project, because time slicing is only as expensive as its most costly frame. It also means you can look for opportunities to push quality in other areas, such as the quality of the sky or clouds, because you have a little bit of room in the frame budget.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Time slicing is enabled by default, but can be set using the console variable <code>r.SkyLight.RealTimeReflectionCapture.TimeSlice</code>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Time slicing is enabled by default, but can be set using the console variable `r.SkyLight.RealTimeReflectionCapture.TimeSlice`.
 
 ## Shadowing from Movable Objects
 
-Soft shadowing from movable objects onto the environment can be achieved using [Capsule Shadows](https://dev.epicgames.com/documentation/unreal-engine/capsule-shadows-in-unreal-engine?application_version=5.8) for Skeletal Meshes or
-[Distance Field Indirect Shadowing](https://dev.epicgames.com/documentation/unreal-engine/using-distance-field-indirect-shadows-in-unreal-engine?application_version=5.8) for rigid meshes. These require a separate setup to work properly.
+Soft shadowing from movable objects onto the environment can be achieved using [Capsule Shadows](capsule-shadows-in-unreal-engine.md) for Skeletal Meshes or
+[Distance Field Indirect Shadowing](using-distance-field-indirect-shadows-in-unreal-engine.md) for rigid meshes. These require a separate setup to work properly.
 
 ## Properties
 

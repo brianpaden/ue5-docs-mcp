@@ -1,6 +1,6 @@
 # Get Combined Pose
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetCombinedPose
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getcombinedpose
 
 > Application Version: 5.8
 

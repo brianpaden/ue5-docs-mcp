@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Tutorials providing step-by-step instructions working with the Rift and Unreal Engine.
+
 The Oculus How To's contain step-by-step guides that will walk you through how to use UE4 and the Oculus Rift together.
 
 ## Beginner

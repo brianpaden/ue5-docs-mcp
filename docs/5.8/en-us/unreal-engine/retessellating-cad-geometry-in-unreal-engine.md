@@ -4,22 +4,24 @@
 
 > Application Version: 5.8
 
-When you use the Datasmith importer to bring a scene into the Unreal Editor from a supported CAD file that contains surfaces defined by parametric curves, Datasmith tessellates the surfaces of those scene objects into triangular meshes. At the time you import your file, you provide settings that control the fidelity of the resulting triangular meshes to the original parametric surfaces. You can read more about these settings under [Using Datasmith with CAD File Formats](https://dev.epicgames.com/documentation/unreal-engine/importing-cad-files-into-unreal-engine-using-datasmith?application_version=5.8#tessellation). Datasmith uses the import settings you provide at the time you import your CAD file to tessellate all geometry in the scene.
+How to change tessellation settings for individual Static Mesh Assets imported by Datasmith from CAD files.
+
+When you use the Datasmith importer to bring a scene into the Unreal Editor from a supported CAD file that contains surfaces defined by parametric curves, Datasmith tessellates the surfaces of those scene objects into triangular meshes. At the time you import your file, you provide settings that control the fidelity of the resulting triangular meshes to the original parametric surfaces. You can read more about these settings under [Using Datasmith with CAD File Formats](importing-cad-files-into-unreal-engine-using-datasmith.md#tessellation). Datasmith uses the import settings you provide at the time you import your CAD file to tessellate all geometry in the scene.
 
 In addition, after your initial import, you can override the values of the tessellation quality settings for individual Static Mesh Assets that you select. This helps you to import your overall scene at one level of detail—typically a low level of detail that tessellates all the objects in the scene relatively quickly. Then, after importing, you can retessellate selected Assets with different quality settings—typically higher levels of detail that provide better visual results for important scene objects. This way, you can achieve a balance between import speed, model complexity, and visual quality that fits the unique needs of each Project's content.
 
-The effect is very similar to the ability to reimport individual Static Mesh Assets in a Datasmith Scene, as described in [About the Datasmith Reimport Process](https://dev.epicgames.com/documentation/unreal-engine/datasmith-reimport-workflow-in-unreal-engine?application_version=5.8). However, the difference is that when you *reimport* a scene element, Datasmith opens the original CAD scene file, re-reads the geometry data for the selected object from the file, then tessellates that newly imported geometry. When you *retessellate* the geometry instead, Datasmith does not reopen the original scene file at all. It applies the new tessellation settings to the last imported geometry for the selected Static Mesh Asset. Therefore, retessellating tends to be faster than reimporting, and you can do it even when the original CAD source file is unavailable.
+The effect is very similar to the ability to reimport individual Static Mesh Assets in a Datasmith Scene, as described in [About the Datasmith Reimport Process](datasmith-reimport-workflow-in-unreal-engine.md). However, the difference is that when you *reimport* a scene element, Datasmith opens the original CAD scene file, re-reads the geometry data for the selected object from the file, then tessellates that newly imported geometry. When you *retessellate* the geometry instead, Datasmith does not reopen the original scene file at all. It applies the new tessellation settings to the last imported geometry for the selected Static Mesh Asset. Therefore, retessellating tends to be faster than reimporting, and you can do it even when the original CAD source file is unavailable.
 
 To retessellate individual Static Mesh Assets:
 
 1. Select the Static Mesh Assets that you want to retessellate in the **Content Browser**, in the **Geometries** folder next to your Datasmith Scene Asset.
 2. Right-click any Asset that you have selected, and choose the **Datasmith > Retessellate** option from the context menu.
-3. Set new values for the tessellation settings described on the [Using Datasmith with CAD File Formats](https://dev.epicgames.com/documentation/unreal-engine/importing-cad-files-into-unreal-engine-using-datasmith?application_version=5.8#tessellation) page.
+3. Set new values for the tessellation settings described on the [Using Datasmith with CAD File Formats](importing-cad-files-into-unreal-engine-using-datasmith.md#tessellation) page.
 
    ![Retessellation options](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fbf243e2-439f-43ec-8806-e08d26be40b8/retessellate-options.png "Retessellation options")
-
-
-   This window only contains the settings that control geometry tessellation, not any other settings that you usually set when you import a Datasmith file. If you need to change other import settings, use the **Reimport** option to reimport the selected Asset from its original CAD scene file.
+   > [!NOTE]
+   >
+   > This window only contains the settings that control geometry tessellation, not any other settings that you usually set when you import a Datasmith file. If you need to change other import settings, use the **Reimport** option to reimport the selected Asset from its original CAD scene file.
 4. Click **Import**.
 
 The retessellation process uses the new values to recompute the triangular mesh for the selected Static Mesh Asset or Assets, but leaves all other Assets in the Datasmith Scene unchanged.
@@ -28,11 +30,11 @@ The retessellation process uses the new values to recompute the triangular mesh 
 
 ![After retessellation: low tolerance, more triangles](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1bd03260-70d7-4278-bd94-eb18260cea17/retessellation-after.png)
 
-
-
-If you don't see the **Retessellate** option in the context menu, one or more of the Assets you selected were not tessellated at the time they were originally imported. This typically means that the CAD file already contained a triangular mesh for the Asset, rather than a parametric surface. The Datasmith importer simply brought in that existing triangular mesh, and has no original parametric surface data to use as a basis for retessellation.
-
-If this is the case, and if you need to *simplify* the geometry of the Static Mesh, you can do so using other tools provided by the Unreal Editor: the [Proxy Geometry Tool](https://dev.epicgames.com/documentation/unreal-engine/proxy-geometry-tool-in-unreal-engine?application_version=5.8), [Levels of Detail](https://dev.epicgames.com/documentation/unreal-engine/creating-and-using-lods-in-unreal-engine?application_version=5.8), and so on. However, you won't be able to *increase* the detail of the Static Mesh geometry.
+> [!TIP]
+>
+> If you don't see the **Retessellate** option in the context menu, one or more of the Assets you selected were not tessellated at the time they were originally imported. This typically means that the CAD file already contained a triangular mesh for the Asset, rather than a parametric surface. The Datasmith importer simply brought in that existing triangular mesh, and has no original parametric surface data to use as a basis for retessellation.
+>
+> If this is the case, and if you need to *simplify* the geometry of the Static Mesh, you can do so using other tools provided by the Unreal Editor: the [Proxy Geometry Tool](proxy-geometry-tool-in-unreal-engine.md), [Levels of Detail](creating-and-using-lods-in-unreal-engine.md), and so on. However, you won't be able to *increase* the detail of the Static Mesh geometry.
 
 ## Retessellation Rule
 

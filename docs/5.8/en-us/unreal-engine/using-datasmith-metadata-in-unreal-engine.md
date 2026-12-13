@@ -4,40 +4,39 @@
 
 > Application Version: 5.8
 
+Get custom metadata about Assets into Unreal Engine, and use Blueprint and Python scripting to work with that metadata in the Editor and at runtime.
+
 The Datasmith importer can automatically bring in **metadata** about the objects it handles: information that you set up for those objects in your 3D design or CAD application. Metadata is most often used to store real-world information about the mechanical part or architectural element that the asset represents, such as the cost of the piece, the material it's made of, physical properties like its weight or insulation efficiency, or usage information like the maximum torque to apply to a part. You can also use metadata to store any other kind of information about an Asset that you might need for your Project.
 
 Having this metadata available in the Unreal Editor and Unreal Engine can help you in two ways:
 
-* **In your asset pipeline:** You can use metadata when you're importing Assets and setting up your Levels to help distinguish different kinds of Assets and Actors that need different processing. For example:
-  + You could use metadata during the Datasmith import process to identify certain kinds of Assets that you won't need in your final scene, so that you can skip importing them.
-  + After import, you could use it to identify Actors in your Level that you want to merge, join, or replace, or whose Materials you want to replace.
-* **At runtime in your game:** You can use metadata at runtime to show users selected information about your Actors that comes from your source design tool. For example:
-  + If the objects in your Level have BIM data that contains information about their structural properties, you might want to visualize that information in your interactive experience when the player selects those objects in the scene.
-  + Or, if your project is a product configurator that allows the player to choose between different design options, you might want your gameplay logic to calculate and show a running total of the cost of the player's current choices based on the cost metadata assigned to the visible Assets.
+- **In your asset pipeline:** You can use metadata when you're importing Assets and setting up your Levels to help distinguish different kinds of Assets and Actors that need different processing. For example: You could use metadata during the Datasmith import process to identify certain kinds of Assets that you won't need in your final scene, so that you can skip importing them. After import, you could use it to identify Actors in your Level that you want to merge, join, or replace, or whose Materials you want to replace.
+- **At runtime in your game:** You can use metadata at runtime to show users selected information about your Actors that comes from your source design tool. For example: If the objects in your Level have BIM data that contains information about their structural properties, you might want to visualize that information in your interactive experience when the player selects those objects in the scene. Or, if your project is a product configurator that allows the player to choose between different design options, you might want your gameplay logic to calculate and show a running total of the cost of the player's current choices based on the cost metadata assigned to the visible Assets.
 
-This page describes how to get metadata into Unreal through the Datasmith import process, and how access it in your scripts both in the Editor and at runtime.
+This page describes how to get metadata into Unreal Engine through the Datasmith import process, and how access it in your scripts both in the Editor and at runtime.
 
 ## Metadata Sources
 
 Datasmith currently imports metadata from the following design tools:
 
-* [Autodesk 3ds Max](https://dev.epicgames.com/documentation/unreal-engine/how-datasmith-translates-3ds-max-content-for-unreal-engine?application_version=5.8#metadata)
-* [Autodesk Revit](https://dev.epicgames.com/documentation/unreal-engine/using-datasmith-with-revit-in-unreal-engine?application_version=5.8#metadata)
-* [Dassault Systèmes Solidworks](https://dev.epicgames.com/documentation/unreal-engine/using-datasmith-with-solidworks-in-unreal-engine?application_version=5.8#metadata)
-* [Trimble SketchUp Pro](https://dev.epicgames.com/documentation/unreal-engine/using-datasmith-with-sketchup-pro-in-unreal-engine?application_version=5.8#metadata)
-* [Maxon Cinema 4D](https://dev.epicgames.com/documentation/unreal-engine/using-datasmith-with-cinema-4d-in-unreal-engine?application_version=5.8#userdata)
-* [IFC 2x3 files](https://dev.epicgames.com/documentation/unreal-engine/importing-ifc-files-into-unreal-engine-using-datasmith?application_version=5.8#metadata)
-* [Graphisoft Archicad](https://dev.epicgames.com/documentation/unreal-engine/using-datasmith-with-archicad-in-unreal-engine?application_version=5.8#metadataandclassifications)
-* [Autodesk Navisworks](https://dev.epicgames.com/documentation/unreal-engine/using-datasmith-with-navisworks-in-unreal-engine?application_version=5.8#navisworksmetadata)
-* [McNeel Rhinoceros (Rhino)](https://dev.epicgames.com/documentation/unreal-engine/using-datasmith-with-rhino-in-unreal-engine?application_version=5.8#rhinometadata)
+- [Autodesk 3ds Max](working-with-content/datasmith/software-interop-guides/3ds-max/translate-3ds-max-content/#metadata)
+- [Autodesk Revit](using-datasmith-with-revit-in-unreal-engine.md#metadata)
+- [Dassault Systèmes Solidworks](using-datasmith-with-solidworks-in-unreal-engine.md#metadata)
+- [Trimble SketchUp Pro](using-datasmith-with-sketchup-pro-in-unreal-engine.md#metadata)
+- [Maxon Cinema 4D](using-datasmith-with-cinema-4d-in-unreal-engine.md)
+- [IFC 2x3 files](working-with-content/datasmith/file-format-interop-guides/ifc-files/#metadata)
+- [Graphisoft Archicad](using-datasmith-with-archicad-in-unreal-engine.md)
+- [Autodesk Navisworks](using-datasmith-with-navisworks-in-unreal-engine.md)
+- [McNeel Rhinoceros (Rhino)](using-datasmith-with-rhino-in-unreal-engine.md)
 
-Datasmith currently only handles metadata on geometry, not other kinds of scene objects like lights or cameras.
+> [!NOTE]
+> Datasmith currently only handles metadata on geometry, not other kinds of scene objects like lights or cameras.
 
 ## Viewing Metadata in Unreal Editor
 
 After the Datasmith import process is complete, you can view the metadata for any Static Mesh Actor in your Level in its **Details** panel, under the **Asset User Data** section:
 
-![Viewing Datasmith metadata in Unreal](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b80112d9-6eb0-4ce9-ac77-4f2a5f19476e/datasmith_metadata_in_editor.png "Viewing Datasmith metadata in Unreal")
+![Viewing Datasmith metadata in Unreal Engine](https://dev.epicgames.com/community/api/documentation/image/2983cb37-039c-4ea5-a9af-a1ab8bc1fb6f)
 
 Datasmith metadata is currently read-only in the Editor.
 
@@ -45,21 +44,21 @@ Datasmith metadata is currently read-only in the Editor.
 
 There are multiple different ways to access the metadata associated with your scene objects. Which one you should use depends on whether you need to access the metadata during the Datasmith import process, or after the import has finished.
 
-All metadata keys and values are stored as strings in Unreal Engine, regardless of their original type in your design or CAD application. For example, if you set a metadata value in 3ds Max as a Boolean value like `true` or as a number like `312`, they will be strings when you read them back in a script within Unreal. If you need the values to be Booleans or numbers, use a Blueprint conversion node like **Utilities > String > String to Int** or **String to Float**, or built-in Python string parsing functions like `int()` or `float()`.
+> [!NOTE]
+> All metadata keys and values are stored as strings in Unreal Engine, regardless of their original type in your design or CAD application. For example, if you set a metadata value in 3ds Max as a Boolean value like `true` or as a number like `312`, they will be strings when you read them back in a script within Unreal Engine. If you need the values to be Booleans or numbers, use a Blueprint conversion node like **Utilities > String > String to Int** or **String to Float**, or built-in Python string parsing functions like `int()` or `float()`.
 
 ### Accessing Metadata During Import
 
-If you need to access your metadata *during* the Datasmith import process—for example, to identify certain meshes that you want to filter out before generating Unreal Assets for your scene—you can read the metadata from the Datasmith Scene. For background information on how to run a script during the input process, see [Customizing the Datasmith Import Process](https://dev.epicgames.com/documentation/unreal-engine/customizing-the-datasmith-import-process-in-unreal-engine?application_version=5.8).
+If you need to access your metadata *during* the Datasmith import process—for example, to identify certain meshes that you want to filter out before generating Unreal Engine Assets for your scene—you can read the metadata from the Datasmith Scene. For background information on how to run a script during the input process, see.
 
 You'll find the metadata attached to *mesh actor elements* in the Datasmith Scene.
 
-Blueprints
-Python
-
+### Blueprint
 
 The nodes you'll need are under **Datasmith > Scene** and **Datasmith > Element**.
 
-To reach these nodes, you need to disable the **Context Sensitive** checkbox in the context menu, or find the nodes you need in the Palette.
+> [!NOTE]
+> To reach these nodes, you need to disable the **Context Sensitive** checkbox in the context menu, or find the nodes you need in the Palette.
 
 | Node | Description |
 | --- | --- |
@@ -71,17 +70,21 @@ To reach these nodes, you need to disable the **Context Sensitive** checkbox in 
 
 For the nodes above that return a Datasmith Metadata Element object, you can get the keys and values from the metadata object by using **Datasmith > Element > Get Properties**, **Get Property** and **Get Property Count**:
 
-![Datasmith Metadata Element](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6a4cd36c-3ab5-4184-ad86-6532111688d9/pre_import_get_properties_from_md.png "Datasmith Metadata Element")
+![Datasmith Metadata Element](https://dev.epicgames.com/community/api/documentation/image/a5ed9f8e-d233-44f3-811a-0c618bd6bd74)
 
 **Example usage**
 
 This example shows how you could use the values assigned to a metadata key to identify geometry that you know you won't need in your Project, and to remove it from your Datasmith Scene before creating Static Mesh Assets:
 
+![Datasmith metadata usage example](https://dev.epicgames.com/community/api/documentation/image/c031c196-72a7-4808-85a2-531a06425a6e)
 
+_Datasmith metadata usage example_
+
+### Python
 
 During the Datasmith import process, you can get to the metadata about your scene objects through the `unreal.DatasmithSceneElement` object. For details on the following functions, see the [Python API Reference](https://api.unrealengine.com/INT/PythonAPI/).
 
-|  |
+|   |
 | --- |
 | `get_all_metadata(object_class)` Retrieves an array of all metadata objects recorded for all objects in the Datasmith Scene. |
 | `get_all_objects_and_values_for_key(key, object_class)` Retrieves a list of all objects in the Datasmith Scene that have a specified key. You'll also get a list of all values recorded for that key across all those objects. |
@@ -93,8 +96,8 @@ During the Datasmith import process, you can get to the metadata about your scen
 
 This example shows how you could use the values assigned to a metadata key to identify geometry that you know you won't need in your Project, and to remove it from your Datasmith Scene before creating Static Mesh Assets:
 
-```
-    key_name = "name"
+```cpp
+key_name = "name"
     remove_keyword = "Clutch"
     meshes_to_skip = set([])
     # Get all scene elements that have the "name" key.
@@ -104,26 +107,15 @@ This example shows how you could use the values assigned to a metadata key to id
     # Iterate through them looking for ones whose value matches a keyword
     for index, value in enumerate(values):
         if remove_keyword in value:
-            print("removing actor named: " + value)
-            # Remove the mesh actor element from the scene, and put the mesh element in a list to remove later
-            mesh_actor = objects[index]
-            mesh = mesh_actor.get_mesh_element()
-            meshes_to_skip.add(mesh)
-            ds_scene_in_memory.remove_mesh_actor(mesh_actor)
-    # Remove all the meshes we don't need to import.
-    for mesh in meshes_to_skip:
-        mesh_name = mesh.get_element_name()
-        print("removing mesh named " + mesh_name)
-        ds_scene_in_memory.remove_mesh(mesh)
 ```
+
+<!-- truncated: 10 of 21 lines --> — see [source](using-datasmith-metadata-in-unreal-engine.md)
 
 ### Accessing Metadata After Import
 
-When the import process finalizes your Datasmith Scene into Unreal Assets and Actors, it also applies the metadata from each mesh element in the Datasmith Scene to all the Actors in the Level that represent instances of that Static Mesh Asset. You can then use Blueprint or Python to retrieve the metadata for any or all of the Static Mesh Actors in your Level.
+When the import process finalizes your Datasmith Scene into Unreal Engine Assets and Actors, it also applies the metadata from each mesh element in the Datasmith Scene to all the Actors in the Level that represent instances of that Static Mesh Asset. You can then use Blueprint or Python to retrieve the metadata for any or all of the Static Mesh Actors in your Level.
 
-Blueprints
-Python
-
+### Blueprint
 
 The following nodes access metadata for one specific Actor. These have very little impact on performance, so you can use them anytime, even at runtime in your project. If you want to visualize the imported metadata for one or more selected objects in your scene—say, in a callout or a menu in your project's runtime UI—these are the nodes you'll want to use in your runtime Blueprint graphs.
 
@@ -146,9 +138,13 @@ You'll find these nodes under the **Editor Scripting > Datasmith User Data** cat
 
 The **Get Datasmith User Data** and **Get All Datasmith User Data** nodes above return Datasmith User Data Object References. This object has one variable you can access, called Metadata, which is a map of all the key-value pairs that make up the object's Datasmith metadata. To work with this kind of object, drag off the output pin and select **Variables > Get Metadata**:
 
-![Datasmith User Data Object References](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bc09a58a-0ca0-4840-a8dc-f05c9954d34f/post_import_get_metadata_node.png "Datasmith User Data Object References")
+![Datasmith User Data Object References](https://dev.epicgames.com/community/api/documentation/image/f154a5b5-ed73-4d63-8bc6-01c15857b1ff)
 
 This gives you the keys and values as a map. You can then use the utility nodes in the **Utilities > Map** category to work with the data. For example, this graph iterates through all the keys one by one, and retrieves the value associated with each key:
+
+![Iterate through the Map](https://dev.epicgames.com/community/api/documentation/image/38e95004-ced9-4eb6-9182-3a31bb72cb51)
+
+_Iterate through the Map_
 
 For more information about Blueprint Map nodes, see the [Blueprint API Reference](https://docs.unrealengine.com/BlueprintAPI/Utilities/Map/).
 
@@ -156,21 +152,25 @@ For more information about Blueprint Map nodes, see the [Blueprint API Reference
 
 This section shows a simplified example of how you could visualize your asset metadata at runtime for an object that the player selects in the Level.
 
-![Metadata in a UMG widget](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e8af3e73-20cf-4407-abf4-370f0244104e/post_import_bp_result.png "Metadata in a UMG widget")
+![Metadata in a UMG widget](https://dev.epicgames.com/community/api/documentation/image/87295107-4da0-469c-ba42-b8623182ebb4)
 
 The text is written by a UMG widget that contains two text fields, each bound to a string variable. In the Blueprint graph for the widget, a custom action extracts two items of Datasmith metadata from an Actor that you pass in a custom event, and saves those items to the bound variables.
 
-![UMG widget Event Graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cad208d8-fcb9-400a-8ed8-6a329f6f6f84/post_import_bp_ui.png "UMG widget Event Graph")
+![UMG widget Event Graph](https://dev.epicgames.com/community/api/documentation/image/fb63459b-f96b-4bc4-80ba-303d6ec919aa)
 
 The following Level Blueprint shows an example of how to add a widget like this when play begins, and how to feed it with the Actor under the cursor every time the user presses a mouse button.
 
-For more information about building user interfaces in UMG, see [the UMG UI Designer Quick Start Guide](https://dev.epicgames.com/documentation/unreal-engine/umg-ui-designer-quick-start-guide-in-unreal-engine?application_version=5.8) and the surrounding sections.
+![Set up and update the UMG widget](https://dev.epicgames.com/community/api/documentation/image/0f77ed2c-fcb5-461c-ade5-35f2699e6a4a)
 
+_Set up and update the UMG widget_
 
+For more information about building user interfaces in UMG, see [the UMG UI Designer Quick Start Guide](umg-ui-designer-quick-start-guide-in-unreal-engine.md) and the surrounding sections.
+
+### Python
 
 After the Datasmith import process is done, you can access metadata for all Actors or selected Actors using the `unreal.DatasmithContentLibrary` class. For details on the following functions, see the [Python API Reference](https://api.unrealengine.com/INT/PythonAPI/).
 
-|  |
+|   |
 | --- |
 | `get_all_datasmith_user_data(object_class)` Retrieves the full list of all metadata objects for all Actors in the current Level. |
 | `get_all_objects_and_values_for_key(key, object_class)` Retrieves a list of all Actors in the current Level that have a specified key in their Datasmith metadata. You'll also get a list of all values recorded for that key across all those objects. |
@@ -182,8 +182,8 @@ After the Datasmith import process is done, you can access metadata for all Acto
 
 In Python scripts that you run inside the Unreal Editor, you can use Datasmith metadata after import to identify Static Mesh Actors in your Level that you want to apply certain special processing to.
 
-```
-    import unreal
+```cpp
+import unreal
     new_actor_name = "Exterior Walls"
     metadata_key = "Type"
     metadata_value = "Wall: Exterior"
@@ -193,12 +193,6 @@ In Python scripts that you run inside the Unreal Editor, you can use Datasmith m
     for actor in all_actors:
         # Retrieve the value of this Actor's Datasmith metadata for the key set above, if any
         actor_value = unreal.DatasmithContentLibrary.get_datasmith_user_data_value_for_key(actor, metadata_key)
-        # If the key exists, and its value contains a keyword set above, add the Actor to a list
-        if actor_value and metadata_value in actor_value:
-            print("found a matching actor: " + actor_value)
-            meshes_to_join.add(actor)
-    # Join all Actors that were found above into a single Actor with many components
-    options = unreal.EditorScriptingJoinStaticMeshActorsOptions(destroy_source_actors=True, new_actor_label=new_actor_name, rename_components_from_source=True)
-    unreal.EditorLevelLibrary.join_static_mesh_actors(meshes_to_join, options)
-    print "Merged all actors!"
 ```
+
+<!-- truncated: 10 of 18 lines --> — see [source](using-datasmith-metadata-in-unreal-engine.md)

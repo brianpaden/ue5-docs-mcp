@@ -1,6 +1,6 @@
 # Get Transform Array
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetTransformArray
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/gettransformarray
 
 > Application Version: 5.8
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of the Console Manager and implementation details for creating console variables.
+
 A **Console Command** is a string sent to the engine, often typed in by the user at the in-game console, that the engine recognizes and can react to in some way. For example, a console commands can trigger a console / log response, change a variables internal state, and so on. A **Console Variable** can be used to store state information that can be viewed or changed through the console. The in-game console supports auto-completion and enumeration for console commands and console variables that have been registered with the **Console Manager**. The console manager also provides a registry for you to see all registered console commands and console variables as well as information about their purpose. For these reasons, you should avoid the old `Exec` interface and instead define and register your console variables and console commands through the console manager.
 
 ## What is a Console Variable?
@@ -18,9 +20,9 @@ A Console Variable is a variable of a simple data type (for example, `float`, `i
 
 ## Console Variable and Console Command Reference
 
-For a list of available console variables, see the [Console Variable Reference](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-console-variables-reference?application_version=5.8) page.
+For a list of available console variables, see the [Console Variable Reference](unreal-engine-console-variables-reference.md) page.
 
-For a list of available console commands, see the [Console Command Reference](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-console-commands-reference?application_version=5.8) page.
+For a list of available console commands, see the [Console Command Reference](unreal-engine-console-commands-reference.md) page.
 
 ## Creating / Registering a Console Variable
 
@@ -41,7 +43,9 @@ All Console Variables are registered when the engine is created. The following e
 
 Here we register a Console Variable of the type `int32`, with the name `r.RefractionQuality`, the default value of `2` and some multi-line help text and flags. The help text is shown when the user types "?" after the Console Variable's name. The names and descriptions of flags available (from the `EConsoleVariableFlags` enumerated type) can be found on the [`EConsoleVariableFlags` API Reference page.](https://dev.epicgames.com/documentation/404).
 
-There are other entries in the `EConsoleVariableFlags` enumerated type, but all other flags are intended for internal use only.
+> [!NOTE]
+>
+> There are other entries in the `EConsoleVariableFlags` enumerated type, but all other flags are intended for internal use only.
 
 If needed, you also can generate a console variable inside a function:
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to import and use Paper 2D Sprites in Unreal Engine.
+
 Paper 2D's primary asset type is called a **Sprite**. Sprites are static 2-dimensional textures that you can use to represent characters or objects, when developing projects in **Unreal Engine**.
 
 ![sprite example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fdde2050-0cba-494a-9fc1-fae866b82410/bigsprite.png)
@@ -11,15 +13,15 @@ Paper 2D's primary asset type is called a **Sprite**. Sprites are static 2-dimen
 Sprites often come in the form of a **Sprite Sheet**, or a single image file that contains many variations of the sprite, that you can use to animate characters and objects.
 
 ![sprite sheet example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e850e834-31a7-42b8-9560-fe7dbf0cb640/bigspritesheet.png)
-
-
-You can download any of the example sprites found on this document by Right-clicking the images and selecting save as from the context menu. You can then use these image files in your own projects or as example content.
-
-See the Example Content section for a single image file containing all of the example sprites used in this document.
+> [!NOTE]
+>
+> You can download any of the example sprites found on this document by Right-clicking the images and selecting save as from the context menu. You can then use these image files in your own projects or as example content.
+>
+> See the Example Content section for a single image file containing all of the example sprites used in this document.
 
 ![example flipbook character animation running](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ad6591ba-65b0-4dba-97ee-e3b4f6cbad6f/run.gif)
 
-For more information on animating sprites, see the [Flipbook](https://dev.epicgames.com/documentation/unreal-engine/paper-2d-flipbooks-in-unreal-engine?application_version=5.8) documentation.
+For more information on animating sprites, see the [Flipbook](paper-2d-flipbooks-in-unreal-engine.md) documentation.
 
 #### Tiles
 
@@ -28,6 +30,8 @@ For more information on animating sprites, see the [Flipbook](https://dev.epicga
 ![example tile image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f37a1e38-d1f6-46fa-a656-f3af77a7eae8/tilemap.png)
 
 For more information on Tile Sets and Tile Maps, see the Tile documentation.
+
+- [Paper 2D Tile Sets / Tile Maps](paper-2d-tile-sets-and-tile-maps-in-unreal-engine.md) — Overview of how to create Tile Sets and Tile Maps for use within Paper 2D.
 
 ## Importing Sprites
 
@@ -49,11 +53,11 @@ In order to preserve the low resolution look of Sprites, you can apply a Paper 2
 You can apply the Paper 2D Texture Settings by **Right-clicking** the Texture asset in the **Content Browser** and navigating in the context menu to **Sprite Actions > Apply Paper 2D Import Settings**.
 
 ![apply paper 2d texture settings to texture asset](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/589ba65a-7bf4-408e-a968-e9560e0fc900/applypaper2dsections.png)
-
-
-The Paper 2D Texture Setting, removes **Mipmaps**, sets the **Filter** to **Nearest**, and uses the **Editor Icon** as the **Compression Setting**. You can modify the default Paper 2D Texture Settings in the **Paper 2D - Import** section of the **Project Settings**.
-
-You can also apply other **Materials** to Sprites to alter their appearance, color and lighting behaviors.
+> [!NOTE]
+>
+> The Paper 2D Texture Setting, removes **Mipmaps**, sets the **Filter** to **Nearest**, and uses the **Editor Icon** as the **Compression Setting**. You can modify the default Paper 2D Texture Settings in the **Paper 2D - Import** section of the **Project Settings**.
+>
+> You can also apply other **Materials** to Sprites to alter their appearance, color and lighting behaviors.
 
 You can now convert the texture asset into an individual sprite by **right-clicking** the asset and selecting **Sprite Actions > Create Sprite**. A new Sprite asset will be created using the naming convention: `NameOfTextureAsset_Sprite`.
 
@@ -63,24 +67,28 @@ You can now convert the texture asset into an individual sprite by **right-click
 
 If you are importing a Sprite Sheet containing many animation frames of a single character or object, you can extract each individual frame as its own sprite by **right-clicking** the texture asset and selecting **Sprite Actions > Extract Sprites** to open the **Extract Sprites** panel.
 
-The naming convention for sprites is important for **Flipbook** implementation, so it's best to decide upon a name **before** extracting sprites from a Sprite Sheet to not encounter errors later. You can name the set of extracted sprites by using the **Naming Template** property in the **Extract Sprites** window.
+> [!NOTE]
+>
+> The naming convention for sprites is important for **Flipbook** implementation, so it's best to decide upon a name **before** extracting sprites from a Sprite Sheet to not encounter errors later. You can name the set of extracted sprites by using the **Naming Template** property in the **Extract Sprites** window.
 
 ![extract sprites window](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/440dad99-7a09-429b-b64d-96b9a9aabaf7/extractspriteswindow.png)
 
 With the **Sprite Extract Mode** setting, you can choose how to separate the sprites within the sprite sheet. Using **Auto**, Unreal Engine will outline groups of pixels that are surrounded by a transparent background or alpha layer. In instances where this feature is not automatically detecting the proper grouping of sprites, your sprite sheet does not contain a transparent background or alpha spacing in between sprints, or you want uniform sprite sizes, you can set the **Sprite Extract Mode** to **Grid**.
 
-When using **Grid** as the **Sprite Extract Mode** it is important to use a Sprite Sheet that has a uniform sizing and distribution of the sprites for the extraction process.
-
-It is also helpful to know the size of the individual sprites in X and Y pixel-length to, and if there is a uniform spacing between sprites.
+> [!NOTE]
+>
+> When using **Grid** as the **Sprite Extract Mode** it is important to use a Sprite Sheet that has a uniform sizing and distribution of the sprites for the extraction process.
+>
+> It is also helpful to know the size of the individual sprites in X and Y pixel-length to, and if there is a uniform spacing between sprites.
 
 ![grid settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/da3f7915-8314-4f51-a7f5-d5f1e4057320/gridsettings.png)
 
 With the **Naming Template** property you can define the naming convention with which your sprites will be named. The field outside the curly brackets (**{}**) will be consistent for each generated sprite. Within the curly brackets a number will be generated starting with the **Naming Start Index** property value, and will increase by 1 for each subsequent sprite. When extracting sprites, the first sprite will be recognized as the top left most box, then proceeding left to right, and returning to the left for each new row.
 
 ![demo extraction grid diagram](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ec2acb4f-c224-4dd6-9ae1-e6cb65c105bf/demoextraction.png)
-
-
-This naming convention is important to consider, especially when creating a Flipbook using a set of sprites. When creating a flipbook from a selected group of sprites, Unreal Engine will automatically organize the sprites in alpha-numerical order. The order can be changed later, but is most conveniently set up during sprite extraction.
+> [!NOTE]
+>
+> This naming convention is important to consider, especially when creating a Flipbook using a set of sprites. When creating a flipbook from a selected group of sprites, Unreal Engine will automatically organize the sprites in alpha-numerical order. The order can be changed later, but is most conveniently set up during sprite extraction.
 
 After making all adjustments to the sizing and properties of your sprites, select **Extract** to create unique sprite assets from each outlined box.
 
@@ -109,21 +117,21 @@ Here you can reference the Extract Sprites properties and their descriptions.
 
 ## Example Content
 
-Here you can download and use the example sprites used in this document. To save the image file, right-click the image and select save as from the context menu. The image file will need to be converted to a `.png` file format, and you must add an alpha layer to remove the background. You can then import the image file, using the method detailed in the [Import Sprites](https://dev.epicgames.com/documentation/unreal-engine/how-to-import-and-use-paper-2d-sprites-in-unreal-engine?application_version=5.8#importingsprite) section.
+Here you can download and use the example sprites used in this document. To save the image file, right-click the image and select save as from the context menu. The image file will need to be converted to a `.png` file format, and you must add an alpha layer to remove the background. You can then import the image file, using the method detailed in the [Import Sprites](how-to-import-and-use-paper-2d-sprites-in-unreal-engine.md#importingsprite) section.
 
 ![manny sprite sheet example conent](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ceb05a49-fad9-4ff4-9031-7f9750e5e66f/mannyspritesheet.png)
-
-
-If extracting sprites from the provided sprite sheet using the **Grid Sprite Extract Mode**, each sprite is **95 pixels** by **95 Pixels** that you can use as the **Cell Width** and **Cell Height** properties to extract uniformly sized sprites from the sprite sheet.
-
-The sprite sheet does not contain spacing between sprites.
-
-The sprite sheet cotains the following frames of animation in extraction order:
-
-| Animation | Frame Count |
-| --- | --- |
-| **Idle** | 4 |
-| **Run** | 10 |
-| **Jump Start** | 5 |
-| **Jump Loop** | 1 |
-| **Jump Land** | 7 |
+> [!NOTE]
+>
+> If extracting sprites from the provided sprite sheet using the **Grid Sprite Extract Mode**, each sprite is **95 pixels** by **95 Pixels** that you can use as the **Cell Width** and **Cell Height** properties to extract uniformly sized sprites from the sprite sheet.
+>
+> The sprite sheet does not contain spacing between sprites.
+>
+> The sprite sheet cotains the following frames of animation in extraction order:
+>
+> | Animation | Frame Count |
+> | --- | --- |
+> | **Idle** | 4 |
+> | **Run** | 10 |
+> | **Jump Start** | 5 |
+> | **Jump Loop** | 1 |
+> | **Jump Land** | 7 |

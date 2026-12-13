@@ -1,6 +1,6 @@
 # From Axis And Angle
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/FromAxisAndAngle
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/fromaxisandangle
 
 > Application Version: 5.8
 

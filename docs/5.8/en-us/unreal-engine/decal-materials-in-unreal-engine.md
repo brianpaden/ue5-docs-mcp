@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of decal materials and how to use them in your projects.
+
 Decals are a material type that can make local modifications to a scene by projecting the characteristics of the material, such as its base color, roughness, and normals, onto geometry in the level. This includes being able to project directly onto static and skeletal meshes using the Decal Actor or a decal mesh.
 
 Decals are most commonly used to break up repetition and to add grime and damage to an underlying surface. The example below shows decals placed to add damage to a tileable wall texture.
@@ -19,7 +21,9 @@ Unreal Engine uses two methods to project decals onto meshes.
 
 DBuffer Decals are enabled by default in the Project Settings for all Unreal Engine 5 projects and are considered the default method of decal application. Unreal Engine automatically infers whether to use the DBuffer or GBuffer pass depending on the platform being rendered on. Materials using the the **Deferred Decal** Material Domain is rendered in whichever decal pass is appropriate for the project and platform.
 
-Substrate and the DBuffer Material Expressions require DBuffer Decals to be enabled to render correctly. For more information and context, see [DBuffer Decal Platform and Feature Support](https://dev.epicgames.com/documentation/unreal-engine/decal-materials-in-unreal-engine?application_version=5.8#dbufferdecalplatformandfeaturesupport).
+> [!WARNING]
+>
+> Substrate and the DBuffer Material Expressions require DBuffer Decals to be enabled to render correctly. For more information and context, see [DBuffer Decal Platform and Feature Support](decal-materials-in-unreal-engine.md#dbufferdecalplatformandfeaturesupport).
 
 ## Using Decals
 
@@ -38,11 +42,13 @@ Decal Materials are defined by setting their:
 * **Material Domain:** Deferred Decal
 * **Blend Mode:** Translucent or Alpha Composite
 
-The [Modulate](https://dev.epicgames.com/documentation/unreal-engine/material-blend-modes-in-unreal-engine?application_version=5.8#modulate) blend mode is not supported with DBuffer Decals but does not cause compilation errors either. If Modulate is selected, the material compiles successfully, but the Blend Mode silently falls back to a Translucent blend mode.
+> [!NOTE]
+>
+> The [Modulate](material-blend-modes-in-unreal-engine.md#modulate) blend mode is not supported with DBuffer Decals but does not cause compilation errors either. If Modulate is selected, the material compiles successfully, but the Blend Mode silently falls back to a Translucent blend mode.
 
-
-
-If your material requires additional blending options, see the [DBuffer Material Expressions](https://dev.epicgames.com/documentation/unreal-engine/decal-materials-in-unreal-engine?application_version=5.8#dbuffermaterialexpressions) section of this page.
+> [!TIP]
+>
+> If your material requires additional blending options, see the [DBuffer Material Expressions](decal-materials-in-unreal-engine.md#dbuffermaterialexpressions) section of this page.
 
 ### Decal Actors
 
@@ -78,7 +84,7 @@ Decal Actors have the following properties:
 | **Fade in Start Delay** | Time in seconds to wait before fading in the decal. |
 | **Destroy Owner After Fade** | When enabled, the owning actor is automatically destroyed after fading out. |
 | **Decal Size** | The decal size in local space. |
-| **Decal Color** | A way to set the [BaseColor](https://dev.epicgames.com/documentation/unreal-engine/material-inputs-in-unreal-engine?application_version=5.8#basecolor) of a decal. You can access this color in a Material graph using the Decal Color node. |
+| **Decal Color** | A way to set the [BaseColor](material-inputs-in-unreal-engine.md#basecolor) of a decal. You can access this color in a Material graph using the Decal Color node. |
 
 ### Mesh Decals
 
@@ -112,7 +118,9 @@ This example shows a decal material projected onto a surface of a material that 
 
 The **Decal Response** property of the receiving material determines which attributes of the decal projection are displayed on the receiving surface. You can set this in the material **Details** panel under **Material > Advanced**.
 
-All materials default response are set to **Color Normal Roughness**.
+> [!NOTE]
+>
+> All materials default response are set to **Color Normal Roughness**.
 
 ![Decal Response property](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4e224c1d-f5e8-40ae-b228-d52b8d63c328/decal-response-property.png)
 
@@ -139,11 +147,13 @@ In the example below, there are three decals that overlap each other. Blue is se
 
 ## DBuffer Material Expressions
 
-For proper results, use these material expressions in the graph of the material that receives the decal and not the decal material itself that is applied to a Decal Actor.
+> [!WARNING]
+>
+> For proper results, use these material expressions in the graph of the material that receives the decal and not the decal material itself that is applied to a Decal Actor.
 
 Materials using the DBuffer Decal material domain only support Translucent and Alpha Composite blend modes. This can be limiting for the types of decal materials you want to create. The **DBuffer Material Expressions** allow for custom blending logic when added to the receiving material's logic.
 
-These DBuffer material expression provide access to each of the three DBuffer textures that can make up a [decal response](https://dev.epicgames.com/documentation/unreal-engine/decal-materials-in-unreal-engine?application_version=5.8#decalresponse) — BaseColor, WorldNormal, and Roughness. These nodes read texture data from the DBuffer directly into the material graph, providing customizable flexibility for your decal materials, such as recreating an approximation of legacy stain decal behavior in Unreal Engine 4 (UE4).
+These DBuffer material expression provide access to each of the three DBuffer textures that can make up a [decal response](decal-materials-in-unreal-engine.md#decalresponse) — BaseColor, WorldNormal, and Roughness. These nodes read texture data from the DBuffer directly into the material graph, providing customizable flexibility for your decal materials, such as recreating an approximation of legacy stain decal behavior in Unreal Engine 4 (UE4).
 
 ![DBuffer Texture Expression](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b983f358-3959-4550-abe8-d8d400105849/dbuffer-expressions.png)
 
@@ -154,9 +164,9 @@ To specify which DBuffer texture the material expression reads from, select the 
 In addition to the DBuffer material expressions, there is the **ApplyDBuffer** material function that is useful for applying DBuffer material expressions directly to Material Attributes. It replicates the logic automatically applied by the DBuffer Decal Response property.
 
 ![Apply DBuffer Material Function](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0ff779d6-d0ab-4e56-8302-d0aeeac0d3f4/apply-dbuffer-function.png)
-
-
-You can prevent double application of the decal when using the ApplyDBuffer node in your logic by setting the Decal Response setting to **None**.
+> [!TIP]
+>
+> You can prevent double application of the decal when using the ApplyDBuffer node in your logic by setting the Decal Response setting to **None**.
 
 ### Recreating Legacy Behavior
 
@@ -164,7 +174,9 @@ With **DBuffer** material expressions, it's possible to create approximations of
 
 Below is an example of the Stain decal blend mode in Unreal Engine 4 (left) compared with one recreated in Unreal Engine 5 using the DBuffer material expressions (right).
 
-Visual differences between these two is due in part to lighting differences between Unreal Engine 4 and Unreal Engine 5. Both of these examples are dynamically lit by a directional light and skylight.
+> [!NOTE]
+>
+> Visual differences between these two is due in part to lighting differences between Unreal Engine 4 and Unreal Engine 5. Both of these examples are dynamically lit by a directional light and skylight.
 
 ![DBuffer Stain Blending](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1df43e98-66f9-42a2-b14a-cc52481bd9e1/stain-blending-example.png)
 
@@ -173,11 +185,11 @@ Left, stain decal in Unreal Engine 4; Right, approximation of stain decal in Unr
 The graph below shows a starting point for recreating the legacy look of the Stain decal blend mode.
 
 ![Stain Material Graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e739c114-8987-4611-8494-e8a9cbc1da6c/stain-material-graph.png)
-
-
-Any material using a DBuffer material expression should set its Decal Response to **None** to prevent double application, which can cause the decal to look incorrect.
-
-![Decal Response None](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4f89d685-0163-4374-999c-7fbd3ce4f653/decal-response-none.png)
+> [!NOTE]
+>
+> Any material using a DBuffer material expression should set its Decal Response to **None** to prevent double application, which can cause the decal to look incorrect.
+>
+> ![Decal Response None](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4f89d685-0163-4374-999c-7fbd3ce4f653/decal-response-none.png)
 
 The primary limitation of this method is that DBuffer decals must be sorted, and only one can be displayed on the surface at any given time. Overlapping DBuffer decals do not blend together. This becomes more apparent when decals overlap.
 
@@ -191,32 +203,32 @@ Screen coverage and material complexity are the biggest factors in the cost of r
 
 A big factor in using DBuffer decals as part of the raster render path is that they require depth prepass to be active in the scene. In practice, for higher end platforms this isn't much of an issue because systems like Virtual Textures, Nanite, and Lumen all use the depth prepass. If any of these are being used in your project, there's no penalty to using DBuffer decals.
 
-When it comes to optimizing performance of DBuffer decals, it's best to only enable the DBuffer decal response for materials which actually need to receive decals, which includes enabling the channels in the receiving material that are actually being used (see [Decal Response](https://dev.epicgames.com/documentation/unreal-engine/decal-materials-in-unreal-engine?application_version=5.8#decalresponse)). Each material which utilizes the DBuffer has additional code to do so which in turn adds to the complexity of the material.
+When it comes to optimizing performance of DBuffer decals, it's best to only enable the DBuffer decal response for materials which actually need to receive decals, which includes enabling the channels in the receiving material that are actually being used (see [Decal Response](decal-materials-in-unreal-engine.md#decalresponse)). Each material which utilizes the DBuffer has additional code to do so which in turn adds to the complexity of the material.
 
 There can also be some cost associated with reprojecting the previous frame's normals, but only for the sampling and reprojection of the pixels touched by any decals.
 
-[Mesh decals](https://dev.epicgames.com/documentation/unreal-engine/decal-materials-in-unreal-engine?application_version=5.8#meshdecals) present a significant cost when rendered with the Path Tracer because of the expense of maintaining and tracing another acceleration structure (or TLAS) for the decals, as well as the additional cost of sorting the decal projection prior to tracing the TLAS. As a general rule, the cost of decals increases with their coverage on screen.
+[Mesh decals](decal-materials-in-unreal-engine.md#meshdecals) present a significant cost when rendered with the Path Tracer because of the expense of maintaining and tracing another acceleration structure (or TLAS) for the decals, as well as the additional cost of sorting the decal projection prior to tracing the TLAS. As a general rule, the cost of decals increases with their coverage on screen.
 
 For example, the [ICVFX Production Test](https://www.fab.com/listings/17ce3d9c-0843-48ff-96d6-3f49a7163dbd) sample project called "The Origin" makes extensive use of mesh decals and costs ~30% more to render a frame than a more constrained scenario that could be much lower. You can toggle decals on and off from the Show options in the viewport in conjunction with the `stat gpu` command to see their costs.
 
 |  |  |
 | --- | --- |
-|  |  |
+| The Origin decals off | The Origin decals on |
 | Decals off (~32ms/sample) | Decals on (~44ms/sample) |
 
 ## Additional Information and Limitations
 
 ### DBuffer Decal Platform and Feature Support
 
-DBuffer decals are enabled by default in Unreal Engine 5 projects but can still be forced off on some platforms where they are not supported, such as mobile. This can affect materials that have been authored using the [Dbuffer Material Expressions](https://dev.epicgames.com/documentation/unreal-engine/decal-materials-in-unreal-engine?application_version=5.8#dbuffermaterialexpressions).This can also be problematic for features that require DBufer decals to be enabled, such as [Substrate](https://dev.epicgames.com/documentation/404).
+DBuffer decals are enabled by default in Unreal Engine 5 projects but can still be forced off on some platforms where they are not supported, such as mobile. This can affect materials that have been authored using the [Dbuffer Material Expressions](decal-materials-in-unreal-engine.md#dbuffermaterialexpressions).This can also be problematic for features that require DBufer decals to be enabled, such as [Substrate](https://dev.epicgames.com/documentation/404).
 
 If your project will support multiple platforms, you'll want to author materials with this in mind. One way to do this is to use the **Feature Level Switch** material node to simplify material graphs for lower-end rendering paths without having to have separate materials for these paths.
 
 ### Mobile Compatibility with DBuffer Decals
 
-Mobile platforms do not support DBuffer decal rendering. Mobile forward shading (OpenGL ES 3.2, Metal, Vulkan, and Nintento Switch) does not support GBuffer decal rendering either, and instead approximates decals by applying the BaseColor and Emissive to the lit scene color. When [Mobile deferred shading](https://dev.epicgames.com/documentation/unreal-engine/using-the-mobile-deferred-shading-mode-in-unreal-engine?application_version=5.8) is used, GBuffer decals are used, with the exception that ambient occlusion is not supported.
+Mobile platforms do not support DBuffer decal rendering. Mobile forward shading (OpenGL ES 3.2, Metal, Vulkan, and Nintento Switch) does not support GBuffer decal rendering either, and instead approximates decals by applying the BaseColor and Emissive to the lit scene color. When [Mobile deferred shading](using-the-mobile-deferred-shading-mode-in-unreal-engine.md) is used, GBuffer decals are used, with the exception that ambient occlusion is not supported.
 
-For more information about decal support on mobile render paths, see [Mobile Rendering Features](https://dev.epicgames.com/documentation/unreal-engine/mobile-rendering-features-in-unreal-engine?application_version=5.8).
+For more information about decal support on mobile render paths, see [Mobile Rendering Features](mobile-rendering-features-in-unreal-engine.md).
 
 #### Mobile Compatibility with Substrate Decals
 
@@ -242,7 +254,7 @@ Normal reprojection is primarily used when applying a decal based on the facing 
 
 ### Stain Blend Mode
 
-As mentioned with the example in the [Recreating Legacy Behavior](https://dev.epicgames.com/documentation/unreal-engine/decal-materials-in-unreal-engine?application_version=5.8#recreatinglegacybehavior), it's possible to recreate the look and application of the Stain decal blend mode in Unreal Engine 4 when using [DBuffer Material Expressions](https://dev.epicgames.com/documentation/unreal-engine/decal-materials-in-unreal-engine?application_version=5.8#dbuffermaterialexpressions) but not entirely because there is no accounting for overlapping decals. .
+As mentioned with the example in the [Recreating Legacy Behavior](decal-materials-in-unreal-engine.md#recreatinglegacybehavior), it's possible to recreate the look and application of the Stain decal blend mode in Unreal Engine 4 when using [DBuffer Material Expressions](decal-materials-in-unreal-engine.md#dbuffermaterialexpressions) but not entirely because there is no accounting for overlapping decals. .
 
 However, if you're migrating a project from Unreal Engine 4 to Unreal Engine 5, DBuffer decals do not support the Stain blend mode. Instead, they fallback to the default blend mode. DBuffer decals lerp between color values such that `(OutputColor = SourceAlpha + Dest(1-Alpha))`. Whereas the Stain blend mode was a multiplication operation that looked like `(OutColor = SourceAlpha + Dest)`.
 

@@ -1,6 +1,6 @@
 # Find Items with Metadata
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/FindItemswithMetadata
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/finditemswithmetadata
 
 > Application Version: 5.8
 

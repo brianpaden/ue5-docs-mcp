@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Online subsystems for managing player identity.
+
 Connecting to game sessions and interacting with other players over the Internet usually requires logging in to a registered account on a third-party online service.
 These services can be run by social media sites, hardware platform owners, or gaming services.
 In Unreal Engine (UE), the **Identity Interface** handles account-related interactions with these services, providing the ability to authenticate users and obtain access tokens.
@@ -17,43 +19,13 @@ To generate account credentials automatically, or from command-line arguments, t
 Once the online service responds, whether the login attempt succeeds or fails, the `FOnLoginCompleteDelegate` will be called.
 In addition, the `FOnLoginStatusChangedDelegate` will be called whenever login status for a specific local player changes.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Each local user logs in separately.\nThis is especially important in games with local multiplayer, so that players can compete online, earn scores for leaderboards, invite friends, and earn achievements under their own individual account names.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Each local user logs in separately.
+> This is especially important in games with local multiplayer, so that players can compete online, earn scores for leaderboards, invite friends, and earn achievements under their own individual account names.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If a call to <code>Login</code> fails, the <a data-document-id=\"3228275\" href=\"https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-external-ui-interface-in-unreal-engine?application_version=5.8\">ExternalUI interface</a> can help by giving the user a chance to log in manually through the online service's built-in user interface.\nNot all online platforms use <code>FOnlineAccountCredentials</code> as part of their authentication process; in some cases, the built-in user interface may be the only supported way to log in.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> If a call to `Login` fails, the [ExternalUI interface](online-subsystem-external-ui-interface-in-unreal-engine.md) can help by giving the user a chance to log in manually through the online service's built-in user interface.
+> Not all online platforms use `FOnlineAccountCredentials` as part of their authentication process; in some cases, the built-in user interface may be the only supported way to log in.
 
 ### Logout
 
@@ -68,24 +40,10 @@ To find the player's current status, use the `GetLoginStatus` function.
 Since login status is determined based on the most recent communication with the online service, there are no delegates to bind.
 However, if you are waiting for a specific status change, such as the player logging in, and don't want to poll this function periodically, binding `FOnLoginStatusChangedDelegate` can help.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "On some systems, users can reassign physical input devices to different players, which will change their local player index values within the Unreal Engine.\nThis can switch the local user index values of logged-in users without actually changing any user's login status.\nThe <code>OnControllerPairingChanged</code> delegate will be called in this case, providing the controller's index and the <code>FUniqueNetId</code> values of the users involved.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> On some systems, users can reassign physical input devices to different players, which will change their local player index values within the Unreal Engine.
+> This can switch the local user index values of logged-in users without actually changing any user's login status.
+> The `OnControllerPairingChanged` delegate will be called in this case, providing the controller's index and the `FUniqueNetId` values of the users involved.
 
 ## Player Identification And Information
 
@@ -94,48 +52,16 @@ However, if you are waiting for a specific status change, such as the player log
 Within Unreal Engine's networking environment, an opaque `FUniqueNetId` value is associated with a local player automatically upon a successful login attempt.
 In addition to being used throughout Unreal Engine's networking code, it also serves as an abstraction for the proprietary identity data types of each online service.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you need to replicate a user's <code>FUniqueNetId</code>, <a data-document-id=\"3612679\" href=\"https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/FUniqueNetIdRepl?application_version=5.5\">FUniqueNetIdRepl</a> provides a <code>ToString</code> method that converts an <code>FUniqueNetId</code> to a replication-safe string, which can then be converted back by <code>CreateUniquePlayerId</code>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> If you need to replicate a user's `FUniqueNetId`, [FUniqueNetIdRepl](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/FUniqueNetIdRepl?application_version=5.5) provides a `ToString` method that converts an `FUniqueNetId` to a replication-safe string, which can then be converted back by `CreateUniquePlayerId`.
 
 The Identity Interface has a few functions that can bridge the gap between these different systems and identity types.
 You can retrieve a player's `FUniqueNetId` either by calling `CreateUniquePlayerId` with that player's service-specific identity, or through `GetUniquePlayerId`, called with the player's local user index.
 Using the player's `FUniqueNetId`, you can call `GetPlatformUserIdFromUniqueNetId` to get the player's service-specific identity (of type `FPlatformUserId`), although this should not be needed in most cases.
 All of these functions use locally-available information, and thus there are no delegates or callbacks involved.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The <code>GetSponsorUniquePlayerId</code> will return the sponsoring player's <code>FUniqueNetId</code>, but this function is only implemented for the Xbox Live service.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The `GetSponsorUniquePlayerId` will return the sponsoring player's `FUniqueNetId`, but this function is only implemented for the Xbox Live service.
 
 ### User Account Information
 

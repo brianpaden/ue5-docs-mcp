@@ -1,6 +1,6 @@
 # GetClothAsset
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/GetClothAsset
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getclothasset
 
 > Application Version: 5.8
 

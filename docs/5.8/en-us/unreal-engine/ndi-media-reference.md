@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Describes the options and settings exposed by the NDI Media Framework components.
+
 This page describes the options and settings exposed on NDI Media Framework assets. Using NDI Media Source and Media Output assets requires enabling the NDI Media plugin, and you also need an NDI source. See the [NDI documentation](https://ndi.video/) for more information.
 
 ## NDI Media Source
@@ -14,24 +16,8 @@ Each NDI Media Source asset you create exposes the following Configuration dropd
 
 The settings described here are available in the Configuration dropdown menu accessible at the top of the NDI Media Source Details panel. By default, only the Device is configurable, and all the other settings are determined automatically by the NDI stream.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Do not disable the <b>Auto </b>checkbox, as the settings shown are intended for use with capture cards and are nonfunctional class defaults for NDI that do not represent actual stream settings.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Do not disable the **Auto** checkbox, as the settings shown are intended for use with capture cards and are nonfunctional class defaults for NDI that do not represent actual stream settings.
 
 ![NDI Configuration dropdown menu](https://dev.epicgames.com/community/api/documentation/image/be546521-1dd9-4ab1-a627-5aa0a1595c67)
 
@@ -43,24 +29,8 @@ The settings described here are available in the Configuration dropdown menu acc
 
 The settings in the Details panel shown under **NDI > Configuration** are always greyed-out, as they are set through the Configuration dropdown menu. For NDI, only the device name is used. The other settings show default values that are nonfunctional for NDI.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Media Source Details panel settings are shared for NDI and all capture cards, so some of the settings are nonfunctional. Check carefully what settings are appropriate for your NDI setup.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The Media Source Details panel settings are shared for NDI and all capture cards, so some of the settings are nonfunctional. Check carefully what settings are appropriate for your NDI setup.
 
 ![NDI Media Source asset Detail panel](https://dev.epicgames.com/community/api/documentation/image/b96b5c6e-4b5c-42a3-bd2b-cda9b445dd0f)
 
@@ -88,9 +58,9 @@ The settings in the Details panel shown under **NDI > Configuration** are always
 | **Override Source Encoding** | Enable this field to override the source encoding. Select the override encoding from the dropdown menu. |
 | **Override Source Color Space** | Enable this field to override the source color space. Select the override color space from the dropdown menu. |
 | Video - Color Conversion Settings |   |
-| **Configuration Source** | Use this property to define your OCIO configuration. See the [OCIO documentation](https://dev.epicgames.com/documentation/unreal-engine/color-management-with-opencolorio-in-unreal-engine?application_version=5.8) for more information. |
-| **Transform Source** | Use this property to define your OCIO transform source. See the [OCIO documentation](https://dev.epicgames.com/documentation/unreal-engine/color-management-with-opencolorio-in-unreal-engine?application_version=5.8) for more information. |
-| **Transform Destination** | Use this property to define your OCIO transform destination. See the [OCIO documentation](https://dev.epicgames.com/documentation/unreal-engine/color-management-with-opencolorio-in-unreal-engine?application_version=5.8) for more information. |
+| **Configuration Source** | Use this property to define your OCIO configuration. See the [OCIO documentation](color-management-with-opencolorio-in-unreal-engine.md) for more information. |
+| **Transform Source** | Use this property to define your OCIO transform source. See the [OCIO documentation](color-management-with-opencolorio-in-unreal-engine.md) for more information. |
+| **Transform Destination** | Use this property to define your OCIO transform destination. See the [OCIO documentation](color-management-with-opencolorio-in-unreal-engine.md) for more information. |
 | Video - Advanced |   |
 | **Max Num Video Frame Buffer** | Sets the maximum number of frames of video data Unreal Engine stores in memory at any given time. If the input video jumps or hitches, you can try raising this value. |
 | Audio |   |
@@ -111,7 +81,7 @@ The settings in the Details panel shown under **NDI > Configuration** are always
 | Debug |   |
 | **Sample Evaluation Type** | Latest - Displays the received sample as soon as possible. This does not use any of the time-based synchronization techniques and shows the latest available frame. Platform Time - The displayed sample is synchronized based on the platform time. Timecode - Synchronize based on the timecode. Requires a timecode provider set either in the Media Profile or the Project settings. |
 | **Log Drop Frame** | When enabled, Unreal Engine prints a message to its output log every time it detects a dropped frame in the input feed. |
-| **Burn Frame Timecode** | When enabled, the engine embeds the timecode of each frame into the captured video. You can use this to check that the timecode for each frame of input matches the values you're expecting. See [Timecode Texel Encoding](https://dev.epicgames.com/documentation/unreal-engine/timecode-and-genlock-in-unreal-engine?application_version=5.8#timecode-texel-encoding) . |
+| **Burn Frame Timecode** | When enabled, the engine embeds the timecode of each frame into the captured video. You can use this to check that the timecode for each frame of input matches the values you're expecting. See [Timecode Texel Encoding](timecode-and-genlock-in-unreal-engine.md#timecode-texel-encoding) . |
 
 ## NDI Media Output
 
@@ -119,24 +89,8 @@ Each NDI Media Output asset you create exposes the following Details panel setti
 
 ### NDI Media Output Details Panel Settings
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Media Source Details panel settings are shared for NDI and all capture cards, so some of the settings will be nonfunctional. Check carefully what settings are appropriate for your NDI source.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The Media Source Details panel settings are shared for NDI and all capture cards, so some of the settings will be nonfunctional. Check carefully what settings are appropriate for your NDI source.
 
 ![NDI Media Output asset Details panel](https://dev.epicgames.com/community/api/documentation/image/b6d0c3a6-4778-4155-92c2-1a79e0909ff5)
 
@@ -157,6 +111,6 @@ Each NDI Media Output asset you create exposes the following Details panel setti
 | **Audio Sample Rate** | The number of audio samples per second sent to the NDI source. The value must match the engine’s audio sample rate. |
 | **Send Audio Only if Receivers Connected** | When enabled, audio is not converted and sent if there are no connected receivers. When disabled, audio is converted and sent regardless of whether there are connected receivers or not. |
 | Synchronization |   |
-| **Wait for Sync Event** | When enabled, it locks the render thread to the NDI frame rate. |
+| **Wait for Sync Event** | When enabled, it locks the render thread to the NDI frame rate. > [!WARNING] > This setting functions very differently from the similarly-named setting for capture cards like AJA and Blackmagic. Don't confuse them. |
 | Output - Advanced |   |
 | **Number of Texture Buffers** | Sets the number of buffers used to transfer each frame image from the GPU to main thread memory. Lower values are more likely to cause a bottleneck on the GPU side as it waits for each transfer to complete; larger numbers are more likely to increase latency. |

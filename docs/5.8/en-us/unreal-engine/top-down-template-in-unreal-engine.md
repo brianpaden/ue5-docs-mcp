@@ -4,15 +4,17 @@
 
 > Application Version: 5.8
 
+An introduction to the Top Down game template in Unreal Engine.
+
 When you create a new project, Unreal Engine gives you a list of templates you can choose from. These templates contain some ready-to-use assets, such as level geometry, a character you can control, and simple character animations. Many tutorials use one of these templates as a starting point.
 
-In a Top Down game, the player sees the game from a camera behind and above the character at a greater distance than for a [third-person game](https://dev.epicgames.com/documentation/unreal-engine/third-person-template-in-unreal-engine?application_version=5.8). In some types of top-down games, the player controls the character using a mouse or a touchscreen to move the character. In other top down games, the player uses a keyboard or gamepad. In this template, you click and hold the mouse down to move the character in a direction for the basic (non-variant) project.
+In a Top Down game, the player sees the game from a camera behind and above the character at a greater distance than for a [third-person game](third-person-template-in-unreal-engine.md). In some types of top-down games, the player controls the character using a mouse or a touchscreen to move the character. In other top down games, the player uses a keyboard or gamepad. In this template, you click and hold the mouse down to move the character in a direction for the basic (non-variant) project.
 
 ## Creating a Top Down Project
 
-Launching Unreal Engine opens the Project Browser window, where you can choose to open an existing Unreal project or create something new. To create a top-down game project, select the **Games** category on the left, and then select the **Top Down** template.
+Launching Unreal Engine opens the Project Browser window, where you can choose to open an existing Unreal Engine project or create something new. To create a top-down game project, select the **Games** category on the left, and then select the **Top Down** template.
 
-![Creating a new Top Down project in Unreal Engine.](https://dev.epicgames.com/community/api/documentation/image/c1bec625-812c-42ba-aa21-4f8f0226d435)
+![Creating a new Top Down project in Unreal Engine.](https://dev.epicgames.com/community/api/documentation/image/5569234a-c0e3-4435-b240-4a5ea361807a)
 
 When the **Top Down** template is selected, there are several additional settings you can configure in the panel on the right side of the project browser window to set up the Top Down project. You can configure the following settings:
 
@@ -30,7 +32,7 @@ To try out the level, click **Play** in the **Main Toolbar**. When using the bas
 
 The **Top Down** template includes a set of variants to choose from located in the Variants dropdown menu. Variants give you a way to build different gameplay styles. The Top Down template includes variants for **Strategy** and **Twin Stick** gameplay.
 
-![The Variant options for the Top Down template.](https://dev.epicgames.com/community/api/documentation/image/b7739bba-0803-4fbe-89d8-62541d9b2af7)
+![The Variant options for the Top Down template.](https://dev.epicgames.com/community/api/documentation/image/ed0dee09-325b-4a46-92ab-c36133edadb6)
 
 | Variant Name | Description |
 | --- | --- |
@@ -38,13 +40,13 @@ The **Top Down** template includes a set of variants to choose from located in t
 | **Strategy** | A template of a top-down strategy game with the following contents: Multiple characters (units) that can be selected and moved around the level. A level with basic geometry such as ramps, platforms, and rooms with roofs. A cursor effect that plays when the player clicks a spot on the level. A material applied to the roofs that lets the player see into the rooms with roofs. Cubes that units can have physics interactions with. A camera that can be moved and zoomed in and out. A UI that shows how many units are selected. |
 | **Twin Stick** | A template of a top-down twin stick shooter game with the following contents: A playable character that can move, shoot projectiles, and use bombs. A level with basic geometry. AI opponents that approach the player and can be destroyed for points. A multiplier that grows as the player destroys enemies. A UI that shows the player's score, multiplier, and number of bombs. |
 
-For a deeper dive into the features of these variants, see [Game Template Variants](https://dev.epicgames.com/documentation/unreal-engine/variants-in-game-templates?application_version=5.8).
+For a deeper dive into the features of these variants, see [Game Template Variants](variants-in-game-templates.md).
 
 ### Strategy Variant
 
 The **Strategy** variant features an orthographic camera and multiple characters (or units) that can be selected and moved as a group. The units can interact with the cubes while moving, and can stand near automatic doors to open them. Some objects, such as roofs (colored blue) over structures use a special material allowing for the camera to see behind them and what is inside this area.
 
-![The Strategy variant of the Top Down template.](https://dev.epicgames.com/community/api/documentation/image/576ba78d-2558-4620-b929-e1fbf07a935d)
+![The Strategy variant of the Top Down template.](https://dev.epicgames.com/community/api/documentation/image/c74f6e2d-ca0a-46e5-a663-f69c1996cb6e)
 
 #### Camera
 
@@ -54,9 +56,9 @@ The logic for the camera can be found in **BP\_StrategyPlayerController** and **
 
 In this Blueprint, you can select the **Camera** component and change settings for its orthographic projection under the **Camera Settings** in the **Details** panel.
 
-![The Camera Settings in the Details panel.](https://dev.epicgames.com/community/api/documentation/image/6c161622-4a42-4d1f-8d8d-96a47c216ccb)
+![The Camera Settings in the Details panel.](https://dev.epicgames.com/community/api/documentation/image/783f1af6-f985-48be-8069-79b8cc76cb0a)
 
-To learn more about this projection mode and its settings, see [Orthographic Camera](https://dev.epicgames.com/documentation/unreal-engine/orthographic-camera-in-unreal-engine?application_version=5.8).
+To learn more about this projection mode and its settings, see [Orthographic Camera](orthographic-camera-in-unreal-engine.md).
 
 #### Units
 
@@ -74,7 +76,7 @@ Because the material is set up using parameters and variables, you can create a 
 
 [Video: V_OtH2Jd](https://dev.epicgames.com/community/api/cms/videos/V_OtH2Jd/embed.html)
 
-To learn more about materials and material instances to use their variables and parameters, see [Instanced Materials](https://dev.epicgames.com/documentation/unreal-engine/instanced-materials-in-unreal-engine?application_version=5.8).
+To learn more about materials and material instances to use their variables and parameters, see [Instanced Materials](instanced-materials-in-unreal-engine.md).
 
 #### User Interface
 
@@ -84,19 +86,19 @@ The Strategy variant has a UI element that shows how many units the player has s
 
 The **Twin Stick** variant features a player character that can aim in any direction and fire projectiles and bombs, as well as simple AI opponents that follow the player and can be destroyed. Destroying the enemies gives the player points, and as the player destroys more enemies in succession, they gain a multiplier that applies to the points they gain. The multiplier goes down over time if the player stops destroying enemies.
 
-![The Twin Stick variant of the Top Down template.](https://dev.epicgames.com/community/api/documentation/image/4b3e5a1e-d1a2-4cc6-818c-569ff02b3c46)
+![The Twin Stick variant of the Top Down template.](https://dev.epicgames.com/community/api/documentation/image/dd7ab241-3d89-47a7-8a57-c2746a0a0570)
 
 #### Projectiles and Bombs
 
 In the Twin Stick variant, the player character can fire projectiles and use bombs that destroy the enemies in the level. Projectiles are fired by pressing the **F** key, clicking the **left mouse button**, or pressing the **right trigger** on a controller. Projectiles are aimed using the **mouse** or the **right thumbstick** on a controller. Bombs appear in the level as spheres, and can be collected when the player character touches them. Bombs can be used by pressing the **G** key, clicking the **right mouse button**, or pressing the **left trigger** on a controller.
 
-When a projectile hits an enemy, a particle effect is spawned. The particle visual effect is created using a [Niagara](https://dev.epicgames.com/documentation/unreal-engine/creating-visual-effects-in-niagara-for-unreal-engine?application_version=5.8) system.
+When a projectile hits an enemy, a particle effect is spawned. The particle visual effect is created using a [Niagara](creating-visual-effects-in-niagara-for-unreal-engine.md) system.
 
 The blueprints for the projectiles and bombs are located in the the `Content/Variant_TwinStick/Blueprints` folder. The mesh for projectiles and bombs is located in the `Content/Variant_TwinStick` folder.
 
 #### Enemies
 
-The enemies in the Twin Stick variant spawn from the corners of the play area and move towards the player. When the player character touches an enemy, the player character is pushed back some distance away from the enemy. The player can destroy the enemies by hitting them with projectiles or bombs. When an enemy is hit with a projectile or a bomb, it explodes, which is done using a [Chaos Physics](https://dev.epicgames.com/documentation/unreal-engine/physics-in-unreal-engine?application_version=5.8) geometry collection.
+The enemies in the Twin Stick variant spawn from the corners of the play area and move towards the player. When the player character touches an enemy, the player character is pushed back some distance away from the enemy. The player can destroy the enemies by hitting them with projectiles or bombs. When an enemy is hit with a projectile or a bomb, it explodes, which is done using a [Chaos Physics](physics-in-unreal-engine.md) geometry collection.
 
 The blueprints for the enemies are located in the `Content/Variant_TwinStick/Blueprints/AI` folder, and the meshes are located in the `Content/Variant_TwinStick/Meshes` folder.
 
@@ -140,13 +142,13 @@ In the Twin Stick variant, the level, **Lvl\_TwinStick**, is located in the `Con
 
 Now that you have a playable level, you can start to import your own content and make changes to the game. Or, you can use the assets provided in the Content Browser with this project to build it out by dragging and dropping these assets into the level and placing them where you want.
 
-For more instructions on how to populate your level, see [Level Designer Quick Start](https://dev.epicgames.com/documentation/unreal-engine/level-designer-quick-start-in-unreal-engine?application_version=5.8).
+For more instructions on how to populate your level, see [Level Designer Quick Start](level-designer-quick-start-in-unreal-engine.md).
 
 ## What's Next?
 
 Now that you've gone through the basics of creating a top-down experience, here are some other things you can try:
 
-- Populate your level with content and props from [Fab](https://dev.epicgames.com/documentation/unreal-engine/fab-window-in-unreal-engine?application_version=5.3). You can build a variety of indoor and outdoor environments.
-- Create or modify the in-game heads-up display (HUD) with [Unreal Motion Graphics (UMG)](https://dev.epicgames.com/documentation/unreal-engine/umg-editor-reference-for-unreal-engine?application_version=5.8).
-- Use [Niagara](https://dev.epicgames.com/documentation/unreal-engine/creating-visual-effects-in-niagara-for-unreal-engine?application_version=5.8) to add or change visual effects in your game.
-- Add or build upon existing AI characters using [StateTrees](https://dev.epicgames.com/documentation/unreal-engine/overview-of-state-tree-in-unreal-engine?application_version=5.8) or [Behavior Trees](https://dev.epicgames.com/documentation/unreal-engine/behavior-trees-in-unreal-engine?application_version=5.8).
+- Populate your level with content and props from [Fab](fab-window-in-unreal-engine.md). You can build a variety of indoor and outdoor environments.
+- Create or modify the in-game heads-up display (HUD) with [Unreal Motion Graphics (UMG)](umg-editor-reference-for-unreal-engine.md).
+- Use [Niagara](creating-visual-effects-in-niagara-for-unreal-engine.md) to add or change visual effects in your game.
+- Add or build upon existing AI characters using [StateTrees](overview-of-state-tree-in-unreal-engine.md) or [Behavior Trees](behavior-trees-in-unreal-engine.md).

@@ -4,28 +4,16 @@
 
 > Application Version: 5.8
 
+An introduction to Procedural Content Generation using GPU Execution and how to use it with your PCG workflow.
+
 The **Procedural Content Generation Framework (PCG)** is a toolset for creating your own procedural content and tools inside Unreal Engine. **PCG GPU Processing** provides technical artists and designers with the ability to send many PCG processing tasks directly to the GPU to free up resources on the CPU.
 
-PCG GPU processing is efficient for a variety of tasks, such as point processing, [Runtime Generation](https://dev.epicgames.com/documentation/unreal-engine/using-pcg-generation-modes-in-unreal-engine?application_version=5.8#using-runtime-generation), and [static mesh spawning](https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-framework-node-reference-in-unreal-engine?application_version=5.5#spawner).
+PCG GPU processing is efficient for a variety of tasks, such as point processing, [Runtime Generation](using-pcg-generation-modes-in-unreal-engine.md#using-runtime-generation), and [static mesh spawning](procedural-content-generation-framework-node-reference-in-unreal-engine.md#spawner).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "\nGPU processing is currently available on a <a data-anchor-id=\"16988\" data-document-id=\"4500885\" href=\"https://dev.epicgames.com/documentation/unreal-engine/using-pcg-with-gpu-processing-in-unreal-engine?application_version=5.6#supported-nodes\">small number of nodes</a>, \nincluding the Copy Points and Static Mesh Spawner, as well as a new \nCustom HLSL node has been added which can be scripted using the <a href=\"https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl\">HLSL language</a>. Additional nodes that support GPU Execution will be available in the future.\n\n",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> GPU processing is currently available on a [small number of nodes](using-pcg-with-gpu-processing-in-unreal-engine.md#supported-nodes),
+> including the Copy Points and Static Mesh Spawner, as well as a new
+> Custom HLSL node has been added which can be scripted using the [HLSL language](https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl). Additional nodes that support GPU Execution will be available in the future.
 
 Nodes that are set to target the GPU are labeled with **GPU** in the PCG Graph. A subset of connected GPU nodes executes together on the GPU efficiently and is called a **Compute Graph**.
 
@@ -36,7 +24,7 @@ Nodes that are set to target the GPU are labeled with **GPU** in the PCG Graph. 
 | 1 | Transferring data between the CPU and GPU. These points represent a performance cost. |
 | 2 | GPU execution nodes that are executed together. |
 
-Targeting the GPU may give performance increases over CPU execution when there are enough points in the data to fully utilize the GPU hardware. Additionally, a sequence of connected GPU nodes with a GPU-enabled Static Mesh Spawner node provides a fast path for [static mesh spawning](https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-framework-node-reference-in-unreal-engine?application_version=5.5#spawner).
+Targeting the GPU may give performance increases over CPU execution when there are enough points in the data to fully utilize the GPU hardware. Additionally, a sequence of connected GPU nodes with a GPU-enabled Static Mesh Spawner node provides a fast path for [static mesh spawning](procedural-content-generation-framework-node-reference-in-unreal-engine.md#spawner).
 
 It is important to note that there is a CPU cost for transferring data between the CPU and GPU, and for preparing a compute graph for execution. Therefore the optimal way to use the GPU execution feature is to group GPU-enabled nodes together, and minimize how much data is transferred into and out of each compute graph.
 
@@ -54,37 +42,21 @@ The following guidelines are recommended for authoring efficient runtime PCG gra
 
 The Custom HLSL node can be used for arbitrary data processing tasks to be scripted via user created HLSL source code. The source code is injected into a compute shader and executed over data elements in parallel on GPU hardware.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This node provides low level access to GPU hardware and is available for advanced users.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This node provides low level access to GPU hardware and is available for advanced users.
 
 | **Option** | **Description** |
 | --- | --- |
-| **Kernel Type** | Selects a preset for the behavior of the node. The available options are documented in the [Custom HLSL Node Kernel Types](https://dev.epicgames.com/documentation/unreal-engine/using-pcg-with-gpu-processing-in-unreal-engine?application_version=5.6#custom-hlsl-node-kernel-types) section below. |
+| **Kernel Type** | Selects a preset for the behavior of the node. The available options are documented in the [Custom HLSL Node Kernel Types](using-pcg-with-gpu-processing-in-unreal-engine.md#custom-hlsl-node-kernel-types) section below. |
 | **Input Pins** | Defines the data that is taken as input. Opening the rollout provides the following options: **Label**: Name displayed on the input pin. **Usage**: Not relevant for the Custom HLSL node. **Allowed Types**: Defines the data type that this input will accept. **Allow Multiple Data**: Provides for multiple data on the same pin, if checked. Used with only certain data types. **Allow Multiple Connections**: Currently disabled for all GPU node input pins. **Pin Status**: Not relevant for Custom HLSL node. **Tooltip**: Defines the tooltip displayed to users. |
-| **Output Pins** | Defines the data that is output from the node. Contains the same options as the Input Pins, with additional options for setting up the output data. These are covered in the section [Pin Setup](https://dev.epicgames.com/documentation/unreal-engine/using-pcg-with-gpu-processing-in-unreal-engine?application_version=5.6#pin-setup) below. |
+| **Output Pins** | Defines the data that is output from the node. Contains the same options as the Input Pins, with additional options for setting up the output data. These are covered in the section [Pin Setup](using-pcg-with-gpu-processing-in-unreal-engine.md#pin-setup) below. |
 | **Kernel Source Override** | Used to replace your **Shader Source** field with a UComputeSource asset. |
 | **Additional Sources** | Allows referencing additional UComputeSource assets to be bundled with your Custom HLSL node. |
 | **Mute Unwritten Pin Data Errors** | Mutes warnings on output pins with potentially uninitialized data. |
 | **Seed** | Defines the seed value used to drive random generation. |
 | **Dump Cooked HLSL** | Prints the cooked HLSL data into the log when it is generated for debugging. |
 | **Dump Data Descriptions** | Prints the data descriptions of the input and output data into the log when it is generated for debugging. |
-| **Print Shader Debug Values** | Provides simple debug logging from shader code. Covered in the [Debugging Custom HLSL](https://dev.epicgames.com/documentation/unreal-engine/using-pcg-with-gpu-processing-in-unreal-engine?application_version=5.6#debugging-custom-hlsl) section below. |
+| **Print Shader Debug Values** | Provides simple debug logging from shader code. Covered in the [Debugging Custom HLSL](using-pcg-with-gpu-processing-in-unreal-engine.md#debugging-custom-hlsl) section below. |
 | **Trigger Render Captu****r****e** | If a GPU debugger is attached and the graph is currently being debugged, then the next execution of the graph will trigger a scoped render capture of the dispatch of the kernels associated with this node. |
 
 ### HLSL Source Editor
@@ -180,21 +152,20 @@ In the example below, a **Point Processor** is used to apply a sine wave-based h
 
 The following code is added to the **Shader Source** field of HLSL Source Editor window:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "hlsl",
-  "title": "",
-  "code_preview": "// Get the position of the incoming point from input pin ‘In’.\nfloat3 Position = In_GetPosition(In_DataIndex, ElementIndex);\n\n// Compute a sine wave with amplitude 500cm and wavelength 400cm.\nconst float Wave = 500.0f * sin(Position.x / 400.0f);\n\n// Add the wave to the Z coordinate of the point’s position.\nPosition.z += Wave;\n\n// Write the offset position to the output point on pin ‘Out’.\n",
-  "lines_of_code": 11,
-  "id": 232764,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzI3NjQsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMDoxOSswMDowMCJ9--17b0ac8d6bdd91a5595cc249a1b0641d162b4fc3ed76fcd1682fdc10d61c25fb",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```hlsl
+// Get the position of the incoming point from input pin ‘In’.
+float3 Position = In_GetPosition(In_DataIndex, ElementIndex);
+
+// Compute a sine wave with amplitude 500cm and wavelength 400cm.
+const float Wave = 500.0f * sin(Position.x / 400.0f);
+
+// Add the wave to the Z coordinate of the point’s position.
+Position.z += Wave;
+
+// Write the offset position to the output point on pin ‘Out’.
 ```
+
+<!-- truncated: 10 of 11 lines --> — see [source](using-pcg-with-gpu-processing-in-unreal-engine.md)
 
 ![Height offset using a sine wave](https://dev.epicgames.com/community/api/documentation/image/880f2069-4062-491c-9ed9-320c47085aff)
 
@@ -206,21 +177,20 @@ In the example below, a Point Generator is used to create a grid of points, and 
 
 The following code is added to the **Shader Source** field of **HLSL Source Editor** window:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "hlsl",
-  "title": "",
-  "code_preview": "// Get PCG Component bounds.\nconst float3 BoundsMin = GetComponentBoundsMin();\nconst float3 BoundsMax = GetComponentBoundsMax();\n\n// Get the current point position in a 2D grid, based on the \n// number of points and the component bounds.\nfloat3 Position = CreateGrid2D(ElementIndex, NumPoints, BoundsMin, BoundsMax);\nPosition.z += InHeight_GetFloat(0, 0, &#39;GridHeight&#39;);\n\n// Set the point&#39;s position.\n",
-  "lines_of_code": 11,
-  "id": 232765,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzI3NjUsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMDoxOSswMDowMCJ9--d89d077b3286a73e94db70f834537d510864e465a3537bbca7f7b2276a2e719a",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```hlsl
+// Get PCG Component bounds.
+const float3 BoundsMin = GetComponentBoundsMin();
+const float3 BoundsMax = GetComponentBoundsMax();
+
+// Get the current point position in a 2D grid, based on the 
+// number of points and the component bounds.
+float3 Position = CreateGrid2D(ElementIndex, NumPoints, BoundsMin, BoundsMax);
+Position.z += InHeight_GetFloat(0, 0, 'GridHeight');
+
+// Set the point's position.
 ```
+
+<!-- truncated: 10 of 11 lines --> — see [source](using-pcg-with-gpu-processing-in-unreal-engine.md)
 
 Attributes can be accessed in shader code using the provided Get and Set functions, and querying the attribute by name by wrapping it in apostrophes. For example, ‘GridHeight’.
 
@@ -242,42 +212,24 @@ In the example below, the shader code performs the following operations:
 
 Downstream of the Custom HLSL node is a **Static Mesh Spawner** with GPU execution enabled and the mesh attribute set to `MeshPath`.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "On the GPU attributes of type String, Name, Soft Object Path, Soft Class Path become <code class=\"inline-code\">StringKeys</code>, which uniquely identify each string.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> On the GPU attributes of type String, Name, Soft Object Path, Soft Class Path become `StringKeys`, which uniquely identify each string.
 
 The following code is added to the **Shader Source** field of **HLSL Source** window:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "hlsl",
-  "title": "",
-  "code_preview": "// Get generation volume bounds\nconst float3 BoundsMin = GetComponentBoundsMin();\nconst float3 BoundsMax = GetComponentBoundsMax();\n\n// Compute a position on a 2D grid within the volume.\nfloat3 Pos = CreateGrid2D(ElementIndex, NumPoints, BoundsMin, BoundsMax);\n\n// Initialize the random seed from the position.\nuint Seed = ComputeSeedFromPosition(Pos);\n\n",
-  "lines_of_code": 30,
-  "id": 232766,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzI3NjYsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMDoxOSswMDowMCJ9--84706984d8c4bf278b20a4cd72656450a29119230032999d6a3279096374c4d7",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```hlsl
+// Get generation volume bounds
+const float3 BoundsMin = GetComponentBoundsMin();
+const float3 BoundsMax = GetComponentBoundsMax();
+
+// Compute a position on a 2D grid within the volume.
+float3 Pos = CreateGrid2D(ElementIndex, NumPoints, BoundsMin, BoundsMax);
+
+// Initialize the random seed from the position.
+uint Seed = ComputeSeedFromPosition(Pos);
 ```
+
+<!-- truncated: 9 of 30 lines --> — see [source](using-pcg-with-gpu-processing-in-unreal-engine.md)
 
 ![Spawning random meshes on a landscape](https://dev.epicgames.com/community/api/documentation/image/ef301b62-243c-4932-b72c-afade27434e6)
 
@@ -314,24 +266,8 @@ The system needs to know prior to GPU execution how many attributes will be pack
 
 ### Component-less Spawning Via FastGeo
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The FastGeo spawning path is Experimental.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> The FastGeo spawning path is Experimental.
 
 Rather than using actor components to spawn primitives, we have Experimental support for spawning primitives via FastGeo components. These are simpler and more compact than actor components, and require significantly less Game Thread time for setup and tear down.
 
@@ -341,10 +277,10 @@ To enable this path, enable the experimental PCGFastGeoInterop plugin, and enabl
 
 The following nodes currently support GPU execution:
 
-- Attribute Partition
+- Attribute Partition > [!NOTE] > Currently only supports partitioning on attributes of type String, Soft Object Path or Soft Class Path.
 - Copy Points
 - Cull Points Outside Actor Bounds
-- Custom HLSL
+- Custom HLSL > [!NOTE] > CPU execution not supported.
 - Data Count
 - Normal to Density
 - Static Mesh Spawner
@@ -386,46 +322,29 @@ A common use case is scattering assets on a landscape, and a few paths exist for
 
 PCG supports sampling **Landscape Grass Layers** from a specified Landscape material to support runtime procedural generation workflows.
 
-1. Set up your Landscape material with a **Landscape Grass Output** node. For more information on setting up a Landscape material, see [Landscape Materials](https://dev.epicgames.com/documentation/unreal-engine/landscape-materials-in-unreal-engine?application_version=5.8). ![Landscape material with a landscape grass output node](https://dev.epicgames.com/community/api/documentation/image/64539e5b-695a-4406-a07b-3232a99ee833)
+1. Set up your Landscape material with a **Landscape Grass Output** node. For more information on setting up a Landscape material, see [Landscape Materials](landscape-materials-in-unreal-engine.md). ![Landscape material with a landscape grass output node](https://dev.epicgames.com/community/api/documentation/image/64539e5b-695a-4406-a07b-3232a99ee833)
 2. Connect your landscape data into a **Generate Grass Maps** node. Select your desired grass types directly using override or through exclusion.
 3. Sample your grass map textures. You can sample by index or by the automatically assigned data labels. The following code is added to the **Shader Source** field of **HLSL Source Editor** window:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "float3 Min = GetComponentBoundsMin();\nfloat3 Max = GetComponentBoundsMax();\n\nfloat3 Position = CreateGrid2D(ElementIndex, NumPoints, Min, Max);\nuint Seed = ComputeSeedFromPosition(Position);\nPosition.xy += (float2(FRand(Seed), FRand(Seed)) - 0.5) * 45.0;\nPosition.z = LS_GetHeight(Position);\n\nfloat Density = FRand(Seed);\nfloat Thresh = GrassMaps_SampleWorldPos(&#39;GSM_PCGGrass1&#39;, Position.xy).x;\n",
-  "lines_of_code": 21,
-  "id": 232767,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzI3NjcsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMDoxOSswMDowMCJ9--9c37d9b2b394bb43f0f58cf17afa2b89b3e7be23fd9cc43d8fb3897ed55c20ca",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+float3 Min = GetComponentBoundsMin();
+float3 Max = GetComponentBoundsMax();
+
+float3 Position = CreateGrid2D(ElementIndex, NumPoints, Min, Max);
+uint Seed = ComputeSeedFromPosition(Position);
+Position.xy += (float2(FRand(Seed), FRand(Seed)) - 0.5) * 45.0;
+Position.z = LS_GetHeight(Position);
+
+float Density = FRand(Seed);
+float Thresh = GrassMaps_SampleWorldPos('GSM_PCGGrass1', Position.xy).x;
 ```
+
+<!-- truncated: 10 of 21 lines --> — see [source](using-pcg-with-gpu-processing-in-unreal-engine.md)
 
 ![Generate grass maps node](https://dev.epicgames.com/community/api/documentation/image/ec46d711-a4fa-4516-838b-7c7561bc33de)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you plan to sample your grass map textures only on the GPU, you can toggle <b>Skip Readback to CPU</b> in the PCG Graph for significant performance improvements.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> If you plan to sample your grass map textures only on the GPU, you can toggle **Skip Readback to CPU** in the PCG Graph for significant performance improvements.
 
 ![Generate grass maps - skip Readback to CPU](https://dev.epicgames.com/community/api/documentation/image/ee9f0ca0-e834-49a0-a284-6b7a57ef3782)
 
@@ -449,40 +368,23 @@ Virtual textures can be sampled from Landscape data to improve the performance o
 
 To sample Landscape data using virtual textures, make sure **Sample Virtual Textures** is toggled on in the **Get Landscape Data** node settings. This gives the ability to the **Landscape Data** node to use any virtual textures provided through the corresponding **Landscape Material**.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This only affects GPU sampling.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
+> [!NOTE]
+> This only affects GPU sampling.
+
+```hlsl
+// Get Position and Height
+float3 Position = CreateGrid2D(ElementIndex, NumPoints, GetComponentBoundsMin(), GetComponentBoundsMax());
+Position.z = A_GetHeight(Position);
+
+// Get Normal and Orientation
+const float3 Normal = A_GetNormal(Position);
+const FQuat Orientation = QuatFromNormal(Normal);
+
+// Get Base Color
+const float3 BaseColor = A_GetBaseColor(Position);
 ```
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "hlsl",
-  "title": "",
-  "code_preview": "// Get Position and Height\nfloat3 Position = CreateGrid2D(ElementIndex, NumPoints, GetComponentBoundsMin(), GetComponentBoundsMax());\nPosition.z = A_GetHeight(Position);\n\n// Get Normal and Orientation\nconst float3 Normal = A_GetNormal(Position);\nconst FQuat Orientation = QuatFromNormal(Normal);\n\n// Get Base Color\nconst float3 BaseColor = A_GetBaseColor(Position);\n",
-  "lines_of_code": 15,
-  "id": 232768,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzI3NjgsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMDoxOSswMDowMCJ9--98c34352690b0fd7ace85ceeb45db96148316a19109a06a05b2878d0931fab3b",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+<!-- truncated: 10 of 15 lines --> — see [source](using-pcg-with-gpu-processing-in-unreal-engine.md)
 
 ![Landscape data generated using virtual textures](https://dev.epicgames.com/community/api/documentation/image/d5ec53b0-4080-46d8-b100-9406822d928d)
 
@@ -490,21 +392,20 @@ To sample Landscape data using virtual textures, make sure **Sample Virtual Text
 
 To sample a virtual texture, query the world for runtime virtual texture components. Each one will produce a virtual texture data, tagged with a data label for the runtime virtual texture asset.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "float3 Position = CreateGrid2D(ElementIndex, NumPoints, GetComponentBoundsMin(), GetComponentBoundsMax());\n\n// Sample virtual textures\nbool bInsideVolume;\nfloat3 BaseColor;\nfloat Specular;\nfloat Roughness;\nfloat WorldHeight;\nfloat3 Normal;\nfloat Displacement;\n",
-  "lines_of_code": 19,
-  "id": 232769,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzI3NjksInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMDoxOSswMDowMCJ9--66118314d42ac92dde02c2d1a062248b1158df58f778942cfa6f76c59195313f",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+float3 Position = CreateGrid2D(ElementIndex, NumPoints, GetComponentBoundsMin(), GetComponentBoundsMax());
+
+// Sample virtual textures
+bool bInsideVolume;
+float3 BaseColor;
+float Specular;
+float Roughness;
+float WorldHeight;
+float3 Normal;
+float Displacement;
 ```
+
+<!-- truncated: 10 of 19 lines --> — see [source](using-pcg-with-gpu-processing-in-unreal-engine.md)
 
 ![Virtual texture data](https://dev.epicgames.com/community/api/documentation/image/18c3a514-8e78-4b51-9ddc-97dcf0b3d55f)
 

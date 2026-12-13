@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of the Proxy Geometry system in Unreal Engine 4.
+
 ## Proxy Geometry Tool
 
 The goal of the Proxy Geometry tool is to help reduce the runtime rendering cost of Static Meshes and their corresponding Materials and Textures. The Proxy Geometry tool achieves this by combining multiple Static Meshes and their corresponding Materials into one single Static Mesh with one single set of Textures and Materials that still matches the original Static Mesh's shape and look but with a reduced number of triangles. This reduced result can be used as a proxy for the original geometry in cases were the difference in quality is either acceptable or not appreciable, for example structures that are distant from the camera.
@@ -38,4 +40,6 @@ The Proxy Geometry Tool will also generate a new set of Textures that correspond
 
 The first time the proxy system processes an item of geometry, a shader cache on the game thread is populated, incurring a one-time cost.  This means that subsequent iterations (For example, changing some parameter and rebuilding that proxy) can be much faster.  When comparing against the existing 3rd party options, a 2x to 3x speed improvement is seen with this new system on modest spatial sized geometry clusters, but on very large geometry the time to completion is similar.
 
-Please note that the above information on speed improvements only relates to generating proxies inside of the UE4 Editor, not their use in game. In game performance benefits from the use of proxies will depend on quantities such as the final polygon count and texture sizes.
+> [!NOTE]
+>
+> Please note that the above information on speed improvements only relates to generating proxies inside of the UE4 Editor, not their use in game. In game performance benefits from the use of proxies will depend on quantities such as the final polygon count and texture sizes.

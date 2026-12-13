@@ -1,6 +1,6 @@
 # Switch Enum
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SwitchEnum
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/switchenum
 
 > Application Version: 5.8
 

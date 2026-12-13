@@ -1,8 +1,10 @@
 # MakeQuaternion
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/MakeQuaternion
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/makequaternion
 
 > Application Version: 5.8
+
+MakeQuaternion (v1) Make Quaternion Dataflow Node
 
 ### Description
 

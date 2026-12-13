@@ -4,283 +4,43 @@
 
 > Application Version: 5.8
 
+Material expressions that perform various utility operations on one or more inputs.
+
 **Utility Material Expressions** are nodes that can affect Materials in a number of different ways than one might be used to. For example the **GIReplace** node will replace an object's indirect bounce color with a given value you input, while the Linear Interpolate node will help blend between two textures based on an Alpha input. On the following page you will find detailed descriptions for all of the Utility expressions are available in the Material Editor.
 
 ## AntialiasedTextureMask
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 687,
-  "excerpt_assignment_id": 3819,
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The <strong>AntialiasedTextureMask</strong> expression provides a method for you to create a Material using a soft (anti-aliased) transition mask. The mask can be used to blend between two complex Material properties or to fade out an alpha blended Material (works well with SoftMasked). ",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Specify a texture with the mask specified in one channel (red, green, blue, or alpha), set the used channel in the expression and specify the comparison value. Assuming the channel stores a grayscale value in the range 0 = black to 1 = white the comparison function defines if the resulting mask should be 0 or 1. This expression is a parameter, allowing the <strong>Texture</strong> property to be overridden by child MaterialInstances.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_table",
-      "widths": [
-        "25.8842%",
-        "74.1158%"
-      ],
-      "rows": [
-        [
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Item",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Description",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Properties",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": " ",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Threshold</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Specifies the value used as the cutoff point in pixel coverage. Pixel coverage values less than this become black; values greater become white.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Channel</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Specifies the channel of the Texture to use as the mask.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Texture</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Specifies the mask texture to use.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Inputs",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": " ",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>UVs</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Takes in texture coordinates to apply to the texture mask.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "<strong>Pseudo code:</strong>",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "code_snippet",
-      "description": "",
-      "snippet_type": "cpp_programming",
-      "title": "",
-      "code_preview": "Result = 1\n    if TextureLookup &lt; Threshold then Result = 0",
-      "lines_of_code": 2,
-      "id": 39386,
-      "url_signature": "eyJzbmlwcGV0X2lkIjozOTM4NiwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjMyOjE0KzAwOjAwIn0=--d2c4467bf8f06116f2399d338f1f682e1880f8cb062c91a1a13d4ac8137ec700",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "The actual implementation is quite a bit more complicated as it tries to return values between 0 and 1 depending on the actual pixel coverage to avoid aliasing.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Example (this tiny 128x128 texture, uncompressed for best quality):",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 24514660,
-      "caption": "",
-      "alt_text": "ULogoLowBlurred.png",
-      "image": {
-        "id": 24514660,
-        "file_name": "ULogoLowBlurred.png",
-        "file_size": 6675,
-        "content_type": "image/png",
-        "created_at": "2025-04-16T22:02:23.232+00:00",
-        "height": 128,
-        "width": 128,
-        "storage_key": "9ff5c452-c621-4c1d-b04c-27c111a7f94f",
-        "context": "documentation"
-      },
-      "storage_key": "9ff5c452-c621-4c1d-b04c-27c111a7f94f",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Was used as a normal texture (left top) and used with the described material expression (bottom right):",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 24514661,
-      "caption": "",
-      "alt_text": "AAMasked_Demo.png",
-      "image": {
-        "id": 24514661,
-        "file_name": "AAMasked_Demo.png",
-        "file_size": 24361,
-        "content_type": "image/png",
-        "created_at": "2025-04-16T22:02:23.490+00:00",
-        "height": 256,
-        "width": 256,
-        "storage_key": "09c91591-a784-4be8-8651-4d2ab6ea06c5",
-        "context": "documentation"
-      },
-      "storage_key": "09c91591-a784-4be8-8651-4d2ab6ea06c5",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "The technique works best in magnification and with blurred input content. Compression hurts the quality a lot so try to use uncompressed low resolution textures.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "v2N",
-  "settings": {
-    "is_hidden": false
-  }
-}
+The **AntialiasedTextureMask** expression provides a method for you to create a Material using a soft (anti-aliased) transition mask. The mask can be used to blend between two complex Material properties or to fade out an alpha blended Material (works well with SoftMasked).
+
+Specify a texture with the mask specified in one channel (red, green, blue, or alpha), set the used channel in the expression and specify the comparison value. Assuming the channel stores a grayscale value in the range 0 = black to 1 = white the comparison function defines if the resulting mask should be 0 or 1. This expression is a parameter, allowing the **Texture** property to be overridden by child MaterialInstances.
+
+| Item | Description |
+| --- | --- |
+| Properties |   |
+| **Threshold** | Specifies the value used as the cutoff point in pixel coverage. Pixel coverage values less than this become black; values greater become white. |
+| **Channel** | Specifies the channel of the Texture to use as the mask. |
+| **Texture** | Specifies the mask texture to use. |
+| Inputs |   |
+| **UVs** | Takes in texture coordinates to apply to the texture mask. |
+
+**Pseudo code:**
+
+```cpp
+Result = 1
+    if TextureLookup < Threshold then Result = 0
 ```
+
+The actual implementation is quite a bit more complicated as it tries to return values between 0 and 1 depending on the actual pixel coverage to avoid aliasing.
+
+Example (this tiny 128x128 texture, uncompressed for best quality):
+
+![ULogoLowBlurred.png](https://dev.epicgames.com/community/api/documentation/image/9ff5c452-c621-4c1d-b04c-27c111a7f94f)
+
+Was used as a normal texture (left top) and used with the described material expression (bottom right):
+
+![AAMasked_Demo.png](https://dev.epicgames.com/community/api/documentation/image/09c91591-a784-4be8-8651-4d2ab6ea06c5)
+
+The technique works best in magnification and with blurred input content. Compression hurts the quality a lot so try to use uncompressed low resolution textures.
 
 ## BlackBody
 
@@ -290,26 +50,7 @@ The **BlackBody** expression simulates the effects of [black body radiation](htt
 
 ## BumpOffset
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 688,
-  "excerpt_assignment_id": 3820,
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<strong>BumpOffset</strong> is the Unreal Engine 4 term for what is commonly known as 'Parallax Mapping'.  The Bump Offset expression allows a material to give the illusion of depth without the need for additional geometry.  BumpOffset materials use a grayscale <em>heightmap</em> to give depth information.  The brighter the value in the heightmap, the more 'popped out' the material will be; these areas will parallax (shift) as a camera moves across the surface.  Darker areas in the heightmap are 'further away' and will shift the least.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "eMz",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+**BumpOffset** is the Unreal Engine 4 term for what is commonly known as 'Parallax Mapping'. The Bump Offset expression allows a material to give the illusion of depth without the need for additional geometry. BumpOffset materials use a grayscale *heightmap* to give depth information. The brighter the value in the heightmap, the more 'popped out' the material will be; these areas will parallax (shift) as a camera moves across the surface. Darker areas in the heightmap are 'further away' and will shift the least.
 
 | Item | Description |
 | --- | --- |
@@ -354,43 +95,13 @@ The **DepthFade** expression is used to hide unsightly seams that take place whe
 | **Opacity** | Takes in the existing opacity for the object prior to the depth fade. |
 | **FadeDistance** | World space distance over which the fade should take place. |
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27051969,
-  "caption_left": "Without Depth Fade",
-  "image_right_id": 27051970,
-  "caption_right": "With Depth Fade",
-  "image_left": {
-    "id": 27051969,
-    "file_name": "depth-fade-slider-01.png",
-    "file_size": 777024,
-    "content_type": "image/png",
-    "created_at": "2026-10-20T23:47:00.555+00:00",
-    "height": 664,
-    "width": 1159,
-    "storage_key": "1d2fc6a8-c173-4599-b8d7-40321c9e1abc",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27051970,
-    "file_name": "depth-fade-slider-02.png",
-    "file_size": 788734,
-    "content_type": "image/png",
-    "created_at": "2026-10-20T23:47:00.744+00:00",
-    "height": 664,
-    "width": 1159,
-    "storage_key": "c08d1207-696d-4b2c-b898-7d532d710370",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "1d2fc6a8-c173-4599-b8d7-40321c9e1abc",
-  "image_right_storage_key": "c08d1207-696d-4b2c-b898-7d532d710370",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Without Depth Fade](https://dev.epicgames.com/community/api/documentation/image/1d2fc6a8-c173-4599-b8d7-40321c9e1abc)
+
+_Without Depth Fade_
+
+![With Depth Fade](https://dev.epicgames.com/community/api/documentation/image/c08d1207-696d-4b2c-b898-7d532d710370)
+
+_With Depth Fade_
 
 The Material network for this example is pictured below.
 
@@ -400,43 +111,13 @@ The Material network for this example is pictured below.
 
 The **Depth of Field Function** expression is designed to give artists control over what happens to a Material when it is being blurred by Depth of Field. It outputs a value between 0-1 such that 0 represents "in focus" and 1 represents "completely blurred." This is useful for interpolating between sharp and blurry versions of a texture, for instance. The Depth input allows for the existing results from the scene's Depth of Field calculations to be overridden by other calculations.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27051971,
-  "caption_left": "Blended Colors",
-  "image_right_id": 27051972,
-  "caption_right": "Blending regular and blurred textures",
-  "image_left": {
-    "id": 27051971,
-    "file_name": "DepthOfFieldFunction_Color.png",
-    "file_size": 1254081,
-    "content_type": "image/png",
-    "created_at": "2026-10-20T23:47:00.905+00:00",
-    "height": 977,
-    "width": 1618,
-    "storage_key": "4fc09e70-206f-468a-9226-b8e9bdccf20a",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27051972,
-    "file_name": "DepthOfFieldFunction_Texture.png",
-    "file_size": 1434922,
-    "content_type": "image/png",
-    "created_at": "2026-10-20T23:47:01.077+00:00",
-    "height": 977,
-    "width": 1618,
-    "storage_key": "2940e78f-2527-48d1-97f8-fa728fef05d3",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "4fc09e70-206f-468a-9226-b8e9bdccf20a",
-  "image_right_storage_key": "2940e78f-2527-48d1-97f8-fa728fef05d3",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Blended Colors](https://dev.epicgames.com/community/api/documentation/image/4fc09e70-206f-468a-9226-b8e9bdccf20a)
+
+_Blended Colors_
+
+![Blending regular and blurred textures](https://dev.epicgames.com/community/api/documentation/image/2940e78f-2527-48d1-97f8-fa728fef05d3)
+
+_Blending regular and blurred textures_
 
 ![Depth of Field function](https://dev.epicgames.com/community/api/documentation/image/b7e60211-83d7-4428-b094-8fbec2988c07)
 
@@ -444,372 +125,45 @@ _Click image for full size view._
 
 ## Desaturation
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 689,
-  "excerpt_assignment_id": 3821,
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The <strong>Desaturation</strong> expression desaturates its input, or converts the colors of its input into shades of gray, based a certain percentage.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_table",
-      "widths": [
-        "28.9389%",
-        "71.0611%"
-      ],
-      "rows": [
-        [
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Item",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Description",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Properties",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": " ",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Luminance Factors</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Specifies the amount that each channel contributes to the desaturated color. This is what controls that green is brighter than red which is brighter than blue when desaturated.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Inputs",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": " ",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Fraction</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Specifies the amount of desaturation to apply to the input. Percent can range from 0.0 (full original color, no desaturation) to 1.0 (fully desaturated).",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 24514662,
-      "caption": "",
-      "alt_text": "Desaturation Example",
-      "image": {
-        "id": 24514662,
-        "file_name": "desaturation.png",
-        "file_size": 310993,
-        "content_type": "image/png",
-        "created_at": "2025-04-16T22:02:24.082+00:00",
-        "height": 436,
-        "width": 1102,
-        "storage_key": "1123c67c-3d78-429e-8a30-d917472004b4",
-        "context": "documentation"
-      },
-      "storage_key": "1123c67c-3d78-429e-8a30-d917472004b4",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "callout",
-      "callout_type": "note",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "content": "<strong>Programmers:</strong> Define desaturated color <code>D</code>, input color <code>I</code> and luminance factor <code>L</code>.  The output will be <code>O = (1 - Percent)*( D.dot( I )) + Percent * I</code>",
-          "settings": {
-            "is_hidden": false
-          }
-        }
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "bMm",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+The **Desaturation** expression desaturates its input, or converts the colors of its input into shades of gray, based a certain percentage.
+
+| Item | Description |
+| --- | --- |
+| Properties |   |
+| **Luminance Factors** | Specifies the amount that each channel contributes to the desaturated color. This is what controls that green is brighter than red which is brighter than blue when desaturated. |
+| Inputs |   |
+| **Fraction** | Specifies the amount of desaturation to apply to the input. Percent can range from 0.0 (full original color, no desaturation) to 1.0 (fully desaturated). |
+
+![Desaturation Example](https://dev.epicgames.com/community/api/documentation/image/1123c67c-3d78-429e-8a30-d917472004b4)
+
+> [!NOTE]
+> **Programmers:** Define desaturated color `D`, input color `I` and luminance factor `L`. The output will be `O = (1 - Percent)*( D.dot( I )) + Percent * I`
 
 ## Distance
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 690,
-  "excerpt_assignment_id": 3822,
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The <strong>Distance</strong> expression computes the (Euclidian) distance between two points/colors/positions/vectors and outputs the resulting value. This works on one, two, three and four component vectors, but both inputs to the expression must have the same number of channels.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_table",
-      "widths": [
-        "23.7942%",
-        "76.2058%"
-      ],
-      "rows": [
-        [
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Item",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Description",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Inputs",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": " ",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>A</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Takes in a value or vector of any length.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>B</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Takes in a value or vector of any length.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "sequence_slider",
-      "caption": "Note how the color changes as the camera distance increases.",
-      "images": [
-        {
-          "image_id": 24514663,
-          "storage_key": "c64edd57-f128-4f51-80ac-21d48bcb68a5",
-          "context": "documentation",
-          "image": {
-            "id": 24514663,
-            "file_name": "distance-01.png",
-            "file_size": 354783,
-            "content_type": "image/png",
-            "created_at": "2025-04-16T22:02:24.505+00:00",
-            "height": 602,
-            "width": 1545,
-            "storage_key": "c64edd57-f128-4f51-80ac-21d48bcb68a5",
-            "context": "documentation"
-          }
-        },
-        {
-          "image_id": 24514664,
-          "storage_key": "bee45474-c093-4977-8c80-798e7ab9bfe3",
-          "context": "documentation",
-          "image": {
-            "id": 24514664,
-            "file_name": "distance-02.png",
-            "file_size": 311535,
-            "content_type": "image/png",
-            "created_at": "2025-04-16T22:02:24.702+00:00",
-            "height": 602,
-            "width": 1545,
-            "storage_key": "bee45474-c093-4977-8c80-798e7ab9bfe3",
-            "context": "documentation"
-          }
-        }
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "<strong>Pseudo code:</strong>",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "code_snippet",
-      "description": "",
-      "snippet_type": "cpp_programming",
-      "title": "",
-      "code_preview": "Result = length (A - B)",
-      "lines_of_code": 1,
-      "id": 39387,
-      "url_signature": "eyJzbmlwcGV0X2lkIjozOTM4NywidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjMyOjE0KzAwOjAwIn0=--2c5365b09b0aaad2e2c9d0e8fe226b910931d1f2ad71652aa150f949f1e344bc",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "<strong>Low level HLSL code:</strong>",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "code_snippet",
-      "description": "",
-      "snippet_type": "cpp_programming",
-      "title": "",
-      "code_preview": "float Result = sqrt (dot (A-B, A-B))",
-      "lines_of_code": 1,
-      "id": 39388,
-      "url_signature": "eyJzbmlwcGV0X2lkIjozOTM4OCwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjMyOjE0KzAwOjAwIn0=--52a9a68abd86cd18565ed96b20c9391e183332b2206ce16f3231e179c981036f",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "z2G",
-  "settings": {
-    "is_hidden": false
-  }
-}
+The **Distance** expression computes the (Euclidian) distance between two points/colors/positions/vectors and outputs the resulting value. This works on one, two, three and four component vectors, but both inputs to the expression must have the same number of channels.
+
+| Item | Description |
+| --- | --- |
+| Inputs |   |
+| **A** | Takes in a value or vector of any length. |
+| **B** | Takes in a value or vector of any length. |
+
+_Note how the color changes as the camera distance increases._
+
+1. ![Step 1](https://dev.epicgames.com/community/api/documentation/image/c64edd57-f128-4f51-80ac-21d48bcb68a5)
+2. ![Step 2](https://dev.epicgames.com/community/api/documentation/image/bee45474-c093-4977-8c80-798e7ab9bfe3)
+
+**Pseudo code:**
+
+```cpp
+Result = length (A - B)
+```
+
+**Low level HLSL code:**
+
+```cpp
+float Result = sqrt (dot (A-B, A-B))
 ```
 
 ## DistanceFieldGradient
@@ -817,24 +171,8 @@ _Click image for full size view._
 The **DistanceFieldGradient** Material Expression node, when normalized, outputs the X,Y,Z direction an object would move with in the distance field.
 This makes the Distance Field Gradient Material Expression node well-suited for Materials that need to simulate the flow of liquids.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<strong>Generate Mesh Distance Fields</strong> must be enabled in <strong>Project Settings</strong> under <strong>Rendering</strong> for this expression to work correctly.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> **Generate Mesh Distance Fields** must be enabled in **Project Settings** under **Rendering** for this expression to work correctly.
 
 | Item | Description |
 | --- | --- |
@@ -867,24 +205,8 @@ _Click image for full size view._
 The **Distance To Nearest Surface** Material Expression node allows Materials to sample any point in the levels Global Distance Field.
 This Material Expression works by outputting the signed distance in world space units from the distance field to the nearest occluders in the scene.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<strong>Generate Mesh Distance Fields</strong> must be enabled in <strong>Project Settings</strong> under <strong>Rendering</strong> for this expression to work correctly.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> **Generate Mesh Distance Fields** must be enabled in **Project Settings** under **Rendering** for this expression to work correctly.
 
 | Item | Description |
 | --- | --- |
@@ -903,165 +225,17 @@ What the Distance To Nearest Surface is doing is telling the Material to only co
 
 ## FeatureLevelSwitch
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 691,
-  "excerpt_assignment_id": 3823,
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The <strong>Feature Level Switch</strong> node allows you to make simplified materials for lower powered devices.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "<strong>Example Usage</strong>: You might have a material with 10 textures overlapping and complex math, but just a single static texture for mobile (feature level ES2).",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_table",
-      "widths": [
-        "22.8296%",
-        "77.1704%"
-      ],
-      "rows": [
-        [
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Inputs",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Description",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Default</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "The default Feature Level.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>ES2</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Feature Level defined by the core capabilities of OpenGL ES2.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>ES3.1</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Feature Level defined by the capabilities of Metal-level devices.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>SM4</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Feature Level defined by the core capabilities of DX10 Shader Model 4.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>SM5</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Feature Level defined by the core capabilities of DX11 Shader Model 5.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "5VR",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+The **Feature Level Switch** node allows you to make simplified materials for lower powered devices.
+
+**Example Usage**: You might have a material with 10 textures overlapping and complex math, but just a single static texture for mobile (feature level ES2).
+
+| Inputs | Description |
+| --- | --- |
+| **Default** | The default Feature Level. |
+| **ES2** | Feature Level defined by the core capabilities of OpenGL ES2. |
+| **ES3.1** | Feature Level defined by the capabilities of Metal-level devices. |
+| **SM4** | Feature Level defined by the core capabilities of DX10 Shader Model 4. |
+| **SM5** | Feature Level defined by the core capabilities of DX11 Shader Model 5. |
 
 ## Fresnel
 
@@ -1075,134 +249,21 @@ The **Fresnel** expression calculates a falloff based on the dot product of the 
 | Inputs |   |
 | **ExponentIn** | Specifies the how quickly the output value falls off. Larger values mean tighter or quicker falloff. If used, value will always supersede the Exponent property value. |
 | **Base Reflect Fraction** | Specifies the fraction of specular reflection the surface is viewed from straight on. A value of 1 effectively disables the Fresnel effect. If used, value will always supersede the Exponent property value. |
-| **Normal** | Takes in a three-channel vector value representing the normal of the surface, in world space. To see the results of a normal map applied to the surface of the Fresnel object, connect the normal map to the Normal input of the material, then connect a [PixelNormalWS](https://dev.epicgames.com/documentation/unreal-engine/vector-material-expressions-in-unreal-engine?application_version=5.8) expression to this input on the Fresnel. If no normal is specified, the tangent normal of the mesh is used. |
+| **Normal** | Takes in a three-channel vector value representing the normal of the surface, in world space. To see the results of a normal map applied to the surface of the Fresnel object, connect the normal map to the Normal input of the material, then connect a [PixelNormalWS](vector-material-expressions-in-unreal-engine.md) expression to this input on the Fresnel. If no normal is specified, the tangent normal of the mesh is used. |
 
 ![Fresnel Example](https://dev.epicgames.com/community/api/documentation/image/4524c41f-917b-4a69-bd95-ce72848b62cc)
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 692,
-  "excerpt_assignment_id": 3824,
-  "blocks": [
-    {
-      "type": "header",
-      "content": "GIReplace",
-      "level": 2,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "<strong>GIReplace</strong> allows artists to specify a different, usually simpler, expression chain when the material is being used for GI.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "<strong>Example Usage</strong>: Lightmass static GI and LPV dynamic GI use it.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_table",
-      "widths": null,
-      "rows": [
-        [
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Inputs",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Description",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Default</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "The default GI.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>StaticIndirect</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Used for baked indirect lighting.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>DynamicIndirect</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Used for dynamic indirect lighting.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "y2x",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+## GIReplace
+
+**GIReplace** allows artists to specify a different, usually simpler, expression chain when the material is being used for GI.
+
+**Example Usage**: Lightmass static GI and LPV dynamic GI use it.
+
+| Inputs | Description |
+| --- | --- |
+| **Default** | The default GI. |
+| **StaticIndirect** | Used for baked indirect lighting. |
+| **DynamicIndirect** | Used for dynamic indirect lighting. |
 
 ## LightmassReplace
 
@@ -1215,255 +276,24 @@ The **LightmassReplace** expression simply passes through the Realtime input whe
 
 ## LinearInterpolate
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 693,
-  "excerpt_assignment_id": 3825,
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The <strong>LinearInterpolate</strong> expression blends between two input value(s) based on a third input value used as a mask. This can be thought of as a mask to define transitions between two textures, like a layer mask in Photoshop.  The intensity of the mask Alpha determines the ratio of color to take from the two input values.  If Alpha is 0.0, the first input is used.  If Alpha is 1.0, the second input is used.  If Alpha is between 0.0 and 1.0, the output is a blend between the two inputs. ",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Keep in mind that the blend happens per channel.  So, if Alpha is an RGB color, Alpha's red channel value defines the blend between A and B's red channels <strong>independently</strong> of Alpha's green channel, which defines the blend between A and B's green channels.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_table",
-      "widths": [
-        "26.3666%",
-        "73.6334%"
-      ],
-      "rows": [
-        [
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Item",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Description",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Properties",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": " ",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Const A</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "The value mapped to 0.0. Only used if the A input is unconnected.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Const B</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "The value mapped to 1.0. Only used if the B input is unconnected.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Const Alpha</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Takes in the value to use as the mask alpha. Only used if the Alpha input is unconnected.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Inputs",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": " ",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>A</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Takes in the value(s) mapped to 0.0.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>B</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Takes in the value(s) mapped to 1.0.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Alpha</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Takes in the value to use as the mask alpha.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "<strong>Programmers:</strong> LinearInterpolate does a per-channel lerp between A and B based on the parametric value Alpha.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 24514665,
-      "caption": "",
-      "alt_text": "Lerp Example",
-      "image": {
-        "id": 24514665,
-        "file_name": "lerp-expression.png",
-        "file_size": 183436,
-        "content_type": "image/png",
-        "created_at": "2025-04-16T22:02:25.933+00:00",
-        "height": 451,
-        "width": 1136,
-        "storage_key": "bb7d87b0-52d0-439f-95a5-c803230f69ce",
-        "context": "documentation"
-      },
-      "storage_key": "bb7d87b0-52d0-439f-95a5-c803230f69ce",
-      "context": "documentation",
-      "width": 900,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "q2v",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+The **LinearInterpolate** expression blends between two input value(s) based on a third input value used as a mask. This can be thought of as a mask to define transitions between two textures, like a layer mask in Photoshop. The intensity of the mask Alpha determines the ratio of color to take from the two input values. If Alpha is 0.0, the first input is used. If Alpha is 1.0, the second input is used. If Alpha is between 0.0 and 1.0, the output is a blend between the two inputs.
+
+Keep in mind that the blend happens per channel. So, if Alpha is an RGB color, Alpha's red channel value defines the blend between A and B's red channels **independently** of Alpha's green channel, which defines the blend between A and B's green channels.
+
+| Item | Description |
+| --- | --- |
+| Properties |   |
+| **Const A** | The value mapped to 0.0. Only used if the A input is unconnected. |
+| **Const B** | The value mapped to 1.0. Only used if the B input is unconnected. |
+| **Const Alpha** | Takes in the value to use as the mask alpha. Only used if the Alpha input is unconnected. |
+| Inputs |   |
+| **A** | Takes in the value(s) mapped to 0.0. |
+| **B** | Takes in the value(s) mapped to 1.0. |
+| **Alpha** | Takes in the value to use as the mask alpha. |
+
+**Programmers:** LinearInterpolate does a per-channel lerp between A and B based on the parametric value Alpha.
+
+![Lerp Example](https://dev.epicgames.com/community/api/documentation/image/bb7d87b0-52d0-439f-95a5-c803230f69ce)
 
 ## Noise
 
@@ -1490,55 +320,15 @@ The **Noise** expression creates a procedural noise field, giving you control ov
 
 ## Previous Frame Switch
 
-The **Previous Frame Switch** Material Expression assists with the implementation of complex [vertex animations](https://dev.epicgames.com/documentation/unreal-engine/vertex-animation-tool-in-unreal-engine?application_version=5.8) in Materials by providing a way to generate correct motion vectors which work correctly with Temporal AA and Motion Blur.
+The **Previous Frame Switch** Material Expression assists with the implementation of complex [vertex animations](vertex-animation-tool-in-unreal-engine.md) in Materials by providing a way to generate correct motion vectors which work correctly with Temporal AA and Motion Blur.
 
 Materials that are only a function of time already work without modification, however, they cannot account for other variables, such as Material Parameters, that can affect the animation at runtime. The Previous Frame Switch Material Expression provides a means to solve these problems manually by tracking how these parameters change. For example, in Blueprints they could manually provide expressions for motion vector generation that is caused by changes in World Position Offset between frames.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Velocities from vertex deformation must be enabled in <strong>Project Settings</strong> under <strong>Rendering</strong> for this expression to work.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "4.24 and later versions use <strong>Accurate velocities from Vertex Deformation</strong>",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "4.25 and future versions use <strong>Output velocities due to vertex deformation</strong>",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Velocities from vertex deformation must be enabled in **Project Settings** under **Rendering** for this expression to work.
+>
+> - 4.24 and later versions use **Accurate velocities from Vertex Deformation**
+> - 4.25 and future versions use **Output velocities due to vertex deformation**
 
 | Item | Description |
 | --- | --- |
@@ -1578,168 +368,18 @@ The **QualitySwitch** expression allows for the use of different expression netw
 
 ## RotateAboutAxis
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 694,
-  "excerpt_assignment_id": 3826,
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The <strong>RotateAboutAxis</strong> expression rotates a three-channel vector input given the rotation axis, a point on the axis, and the angle to rotate. This node outputs the Delta to the rotated position, not the fully rotated position itself. This makes it a useful and easy way to input the result into the World Position Offset input for simple rotations.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_table",
-      "widths": [
-        "36.3344%",
-        "63.6656%"
-      ],
-      "rows": [
-        [
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Inputs",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Description",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>NormalizedRotationAxis</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Takes in a normalized (0-1) vector which represents the axis about which the object will rotate.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>RotationAngle</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "The angle of rotation. A value of 1 equals a full 360-degree rotation.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>PivotPoint</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Takes in the three-channel vector representing the pivot point about which the object will rotate.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Position</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Takes in the three-channel vector representing the position of the object.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 24514666,
-      "caption": "",
-      "alt_text": "Rotate About Axis",
-      "image": {
-        "id": 24514666,
-        "file_name": "rotate-about-axis.png",
-        "file_size": 184497,
-        "content_type": "image/png",
-        "created_at": "2025-04-16T22:02:26.346+00:00",
-        "height": 514,
-        "width": 1116,
-        "storage_key": "bbee1724-00c1-404e-82df-a7563aeb799d",
-        "context": "documentation"
-      },
-      "storage_key": "bbee1724-00c1-404e-82df-a7563aeb799d",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "In the above example, the preview plane would appear to spin on its vertical axis.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "Rox",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+The **RotateAboutAxis** expression rotates a three-channel vector input given the rotation axis, a point on the axis, and the angle to rotate. This node outputs the Delta to the rotated position, not the fully rotated position itself. This makes it a useful and easy way to input the result into the World Position Offset input for simple rotations.
+
+| Inputs | Description |
+| --- | --- |
+| **NormalizedRotationAxis** | Takes in a normalized (0-1) vector which represents the axis about which the object will rotate. |
+| **RotationAngle** | The angle of rotation. A value of 1 equals a full 360-degree rotation. |
+| **PivotPoint** | Takes in the three-channel vector representing the pivot point about which the object will rotate. |
+| **Position** | Takes in the three-channel vector representing the position of the object. |
+
+![Rotate About Axis](https://dev.epicgames.com/community/api/documentation/image/bbee1724-00c1-404e-82df-a7563aeb799d)
+
+In the above example, the preview plane would appear to spin on its vertical axis.
 
 ## SphereMask
 
@@ -1754,49 +394,10 @@ The **SphereMask** expression outputs a mask value based on a distance calculati
 | **A** | Takes in the value representing the position of the point to check. |
 | **B** | Takes in the value representing the center of the sphere. |
 
-```json
-{
-  "type": "sequence_slider",
-  "caption": "The node outputs a value of 1 until the camera passes beyond a certain distance, after which it outputs 0.",
-  "images": [
-    {
-      "image_id": 27051975,
-      "storage_key": "ec1dc86b-67ad-4b60-8710-3c02c9f9b480",
-      "context": "documentation",
-      "image": {
-        "id": 27051975,
-        "file_name": "sphere-mask-01.png",
-        "file_size": 173757,
-        "content_type": "image/png",
-        "created_at": "2026-10-20T23:47:01.580+00:00",
-        "height": 418,
-        "width": 853,
-        "storage_key": "ec1dc86b-67ad-4b60-8710-3c02c9f9b480",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 27051976,
-      "storage_key": "4af85ea5-aa86-44fb-8333-c68370580832",
-      "context": "documentation",
-      "image": {
-        "id": 27051976,
-        "file_name": "sphere-mask-02.png",
-        "file_size": 157263,
-        "content_type": "image/png",
-        "created_at": "2026-10-20T23:47:01.732+00:00",
-        "height": 418,
-        "width": 853,
-        "storage_key": "4af85ea5-aa86-44fb-8333-c68370580832",
-        "context": "documentation"
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+_The node outputs a value of 1 until the camera passes beyond a certain distance, after which it outputs 0._
+
+1. ![Step 1](https://dev.epicgames.com/community/api/documentation/image/ec1dc86b-67ad-4b60-8710-3c02c9f9b480)
+2. ![Step 2](https://dev.epicgames.com/community/api/documentation/image/4af85ea5-aa86-44fb-8333-c68370580832)
 
 ## Thin Translucent
 
@@ -1808,901 +409,65 @@ _Click image for full size._
 
 When creating a tinted glass material, a white specular highlight and tinted background are needed. These are rendered in a single pass with a physically based shader that accounts for light bounces from the air into the glass and the glass into the air.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27051973,
-  "caption_left": "Standard Translucent Shading Model",
-  "image_right_id": 27051974,
-  "caption_right": "Thin Translucent Shading Model",
-  "image_left": {
-    "id": 27051973,
-    "file_name": "Transparency.png",
-    "file_size": 1006413,
-    "content_type": "image/png",
-    "created_at": "2026-10-20T23:47:01.254+00:00",
-    "height": 575,
-    "width": 1000,
-    "storage_key": "79d39c18-f86d-492e-9c8a-661429f9f1b3",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27051974,
-    "file_name": "ThinTransparency.png",
-    "file_size": 1019242,
-    "content_type": "image/png",
-    "created_at": "2026-10-20T23:47:01.420+00:00",
-    "height": 575,
-    "width": 1000,
-    "storage_key": "b8ac441b-f690-410a-89ad-15fb0b121b45",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "79d39c18-f86d-492e-9c8a-661429f9f1b3",
-  "image_right_storage_key": "b8ac441b-f690-410a-89ad-15fb0b121b45",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Standard Translucent Shading Model](https://dev.epicgames.com/community/api/documentation/image/79d39c18-f86d-492e-9c8a-661429f9f1b3)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Enable Thin Translucent material output by setting the following in the Material Details panel:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "<strong>Blend Mode:</strong> Translucent",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "<strong>Shading Model:</strong> Thin Translucent",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "<strong>Lighting Mode:</strong> Surface ForwardShading",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+_Standard Translucent Shading Model_
+
+![Thin Translucent Shading Model](https://dev.epicgames.com/community/api/documentation/image/b8ac441b-f690-410a-89ad-15fb0b121b45)
+
+_Thin Translucent Shading Model_
+
+> [!NOTE]
+> Enable Thin Translucent material output by setting the following in the Material Details panel:
+>
+> - **Blend Mode:** Translucent
+> - **Shading Model:** Thin Translucent
+> - **Lighting Mode:** Surface ForwardShading
 
 ## Vector Noise
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 695,
-  "excerpt_assignment_id": 3827,
-  "blocks": [
-    {
-      "type": "image",
-      "image_id": 24514667,
-      "caption": "",
-      "alt_text": "",
-      "image": {
-        "id": 24514667,
-        "file_name": "Vector_Noise_Example.png",
-        "file_size": 521749,
-        "content_type": "image/png",
-        "created_at": "2025-04-16T22:02:26.892+00:00",
-        "height": 356,
-        "width": 1372,
-        "storage_key": "faf9d63f-cd92-4fa5-ac47-6f5d60120dd2",
-        "context": "documentation"
-      },
-      "storage_key": "faf9d63f-cd92-4fa5-ac47-6f5d60120dd2",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "The Vector Noise Material expression adds several more 3D or 4D vector noise results to use in your Materials. Due to the run-time expense of these functions, it is recommended that once a look is developed with them, all or part of the computation be baked into a Texture using the Render Targets feature.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "These Material graph Expressions allow procedural looks to be developed in the engine on final assets, providing an alternative to creating procedurally generated Textures with an external tool. Inside the Vector Noise Material Expression, you will find the following Vector Noise types.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_table",
-      "widths": null,
-      "rows": [
-        [
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Image",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Item",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Description",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "image",
-              "image_id": 24514668,
-              "caption": "",
-              "alt_text": "Cellnoise",
-              "image": {
-                "id": 24514668,
-                "file_name": "Cellnoise.png",
-                "file_size": 448198,
-                "content_type": "image/png",
-                "created_at": "2025-04-16T22:02:27.130+00:00",
-                "height": 839,
-                "width": 832,
-                "storage_key": "6b4711eb-41cd-421c-8be7-3eba44813edb",
-                "context": "documentation"
-              },
-              "storage_key": "6b4711eb-41cd-421c-8be7-3eba44813edb",
-              "context": "documentation",
-              "width": 128,
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Cellnoise</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Returns a random color for each cell in a 3D grid (i.e. from the mathematical floor operation applied to the node input). The results are always consistent for a given position, so can provide a reliable way to add randomness to a Material. This Vector Noise function is extremely cheap to compute, so it is not necessary to bake it into a Texture for performance.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "image",
-              "image_id": 24514669,
-              "caption": "",
-              "alt_text": "Perlin 3D noise",
-              "image": {
-                "id": 24514669,
-                "file_name": "VectorNoise.png",
-                "file_size": 863118,
-                "content_type": "image/png",
-                "created_at": "2025-04-16T22:02:27.368+00:00",
-                "height": 839,
-                "width": 832,
-                "storage_key": "c440bc87-d793-4dd8-b059-d148f9dd22a9",
-                "context": "documentation"
-              },
-              "storage_key": "c440bc87-d793-4dd8-b059-d148f9dd22a9",
-              "context": "documentation",
-              "width": 128,
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Perlin 3D Noise</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Returns a random color for each cell in a 3D grid (i.e. from the mathematical floor operation applied to the node input). The results are always consistent for a given position, so can provide a reliable way to add randomness to a Material. This Vector Noise function is extremely cheap to compute, so it is not necessary to bake it into a Texture for performance.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "image",
-              "image_id": 24514670,
-              "caption": "",
-              "alt_text": "Perlin Gradient",
-              "image": {
-                "id": 24514670,
-                "file_name": "GradientNoise.png",
-                "file_size": 1009060,
-                "content_type": "image/png",
-                "created_at": "2025-04-16T22:02:27.612+00:00",
-                "height": 839,
-                "width": 832,
-                "storage_key": "8a6f6175-6e59-4b60-9577-4c9d9fcdcdfb",
-                "context": "documentation"
-              },
-              "storage_key": "8a6f6175-6e59-4b60-9577-4c9d9fcdcdfb",
-              "context": "documentation",
-              "width": 128,
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Perlin Gradient</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Computes the analytical 3D gradient of a scalar Perlin Simplex Noise. The output is four channels, where the first three (RGB) are the gradient, and the fourth (A) is the scalar noise. This noise type is useful for bumps on a surface or for flow maps.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "image",
-              "image_id": 24514671,
-              "caption": "",
-              "alt_text": "Perlin Curl",
-              "image": {
-                "id": 24514671,
-                "file_name": "CurlNoise.png",
-                "file_size": 1044598,
-                "content_type": "image/png",
-                "created_at": "2025-04-16T22:02:27.992+00:00",
-                "height": 839,
-                "width": 832,
-                "storage_key": "7ffc20b6-b50d-4d83-9a50-c1e87d6b356b",
-                "context": "documentation"
-              },
-              "storage_key": "7ffc20b6-b50d-4d83-9a50-c1e87d6b356b",
-              "context": "documentation",
-              "width": 128,
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Perlin Curl</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Computes the analytical 3D curl of a vector Perlin Simplex Noise (aka Curl Noise). The output is a 3D signed curl vector and is useful for fluid or particle flow.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "image",
-              "image_id": 24514672,
-              "caption": "",
-              "alt_text": "Voronoi Noise",
-              "image": {
-                "id": 24514672,
-                "file_name": "VoronoiNoise.png",
-                "file_size": 629879,
-                "content_type": "image/png",
-                "created_at": "2025-04-16T22:02:28.252+00:00",
-                "height": 839,
-                "width": 832,
-                "storage_key": "ae0c1ff3-1ccf-497f-8b94-64a520d6f045",
-                "context": "documentation"
-              },
-              "storage_key": "ae0c1ff3-1ccf-497f-8b94-64a520d6f045",
-              "context": "documentation",
-              "width": 128,
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Voronoi</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Computes the same Voronoi noise as the scalar Noise material node. The scalar Voronoi noise scatters seed points in 3D space and returns the distance to the closest one. The Vector Noise version returns the location of the closest seed point in RGB, and the distance to it in A. Especially coupled with Cellnoise, this can allow some randomized behavior per Voronoi cell.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Below is a simple stone bed Material using the distance component of the Voronoi Vector Noise to modulate some surface bumps and blend moss into the cracks. The seed position together with Vector Noise &gt; Cellnoise is used to change the color and bump height per rock.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 24514673,
-      "caption": "",
-      "alt_text": "Stone blend example",
-      "image": {
-        "id": 24514673,
-        "file_name": "Stone_Example.png",
-        "file_size": 1297227,
-        "content_type": "image/png",
-        "created_at": "2025-04-16T22:02:28.519+00:00",
-        "height": 485,
-        "width": 1000,
-        "storage_key": "8c5f4711-87a7-41fc-a2bc-3a61581b6fd3",
-        "context": "documentation"
-      },
-      "storage_key": "8c5f4711-87a7-41fc-a2bc-3a61581b6fd3",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "The derivative-based operations <strong>Perlin Curl</strong> and <strong>Perlin Gradient</strong> can be added together in octaves, just as regular Perlin noise can. For derivatives of more complex expressions, it is necessary to compute the gradient of the result of the expression. To help with this, place the expression to compute into a Material Function and use it with the following helper nodes.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_table",
-      "widths": null,
-      "rows": [
-        [
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Item",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Description",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Prepare3DDeriv</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Uses positions offset in a tetrahedral pattern to compute 3D derivatives. Evaluate the same 3D function at each offset position produced by this function, then feed the resulting values into Compute3DDeriv.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Compute3DDeriv</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Uses positions offset in a tetrahedral pattern to compute 3D derivatives. Use with Prepare3DDeriv.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>GradFrom3DDeriv</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Computes 3D gradient vector from result of Prepare3DDeriv/Compute3DDeriv.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>CurlFrom3DDeriv</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Computes curl of a 3D vector field from result of Prepare3DDeriv/Compute3DDeriv.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "callout",
-      "callout_type": "note",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "content": "These helper Material Functions use four evaluations of the base expression spaced in a tetrahedral pattern to approximate these derivative-based operations.",
-          "settings": {
-            "is_hidden": false
-          }
-        }
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Below you will find descriptions of the various noise functions you will find in the Vector Noise Material Expression.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_table",
-      "widths": null,
-      "rows": [
-        [
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Item",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Description",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Properties",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": " ",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Function</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "enhanced_list",
-              "style": "unordered",
-              "items": [
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<strong>Cellnoise</strong>: Random color for each integer grid cell in 3D space. About 10 instructions.",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<strong>Perlin 3D Noise</strong>: Computational Perlin noise with 3D output, each channel output ranges from -1 to 1. About 83 instructions if only the red channel is used, 125 instructions if all three channels are used.",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<strong>Perlin Gradient</strong>: Computes the gradient of a Perlin noise function. RGB output contains the gradient vector, A is the scalar noise. About 106 instructions.",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<strong>Perlin Curl</strong>: Computes a 3D curl noise. The output is the mathematical curl of Perlin 3D Noise. About 162 instructions.",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ],
-                [
-                  {
-                    "type": "paragraph",
-                    "content": "<strong>Voronoi</strong>: The same algorithm and instruction counts as the Voronoi function in the <em>Noise</em> expression, but RGB is the location of the closest seed point in each Voronoi cell, and A is the distance to that seed point.",
-                    "settings": {
-                      "is_hidden": false
-                    }
-                  }
-                ]
-              ],
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Quality</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "A look/performance setting. Lower values are faster but may look worse, higher values are slower but may look better.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Tiling</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "For noise functions that support it this allows noise to tile. This is more expensive, but useful when baking noise into a seamless wrapping texture.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Tile Size</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "When tiling, how often should the noise repeat. For Perlin noise variants, the Tile Size must be a multiple of three.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Inputs",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Position</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Allows the texture size to be adjusted via a 3D vector.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "<strong>Cell Noise</strong> Material Example:",
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "image",
-            "image_id": 24514674,
-            "caption": "Click image for full size.",
-            "alt_text": "Cell Noise",
-            "image": {
-              "id": 24514674,
-              "file_name": "cell-noise.png",
-              "file_size": 200792,
-              "content_type": "image/png",
-              "created_at": "2025-04-16T22:02:28.718+00:00",
-              "height": 352,
-              "width": 979,
-              "storage_key": "1d03940e-2b89-42a3-85b6-7b96de633cb7",
-              "context": "documentation"
-            },
-            "storage_key": "1d03940e-2b89-42a3-85b6-7b96de633cb7",
-            "context": "documentation",
-            "width": 800,
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "<strong>Perlin Gradient</strong>  Material Example:",
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "image",
-            "image_id": 24514675,
-            "caption": "Click image for full size.",
-            "alt_text": "Perlin Gradient",
-            "image": {
-              "id": 24514675,
-              "file_name": "perlin-gradient.png",
-              "file_size": 363643,
-              "content_type": "image/png",
-              "created_at": "2025-04-16T22:02:28.910+00:00",
-              "height": 519,
-              "width": 1375,
-              "storage_key": "6018011f-b419-49db-8e37-dae36dea81a8",
-              "context": "documentation"
-            },
-            "storage_key": "6018011f-b419-49db-8e37-dae36dea81a8",
-            "context": "documentation",
-            "width": 800,
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "<strong>Voronoi</strong>  Material Example:",
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "image",
-            "image_id": 24514676,
-            "caption": "Click image for full size.",
-            "alt_text": "Voronoi Noise",
-            "image": {
-              "id": 24514676,
-              "file_name": "voronoi-material.png",
-              "file_size": 531017,
-              "content_type": "image/png",
-              "created_at": "2025-04-16T22:02:29.092+00:00",
-              "height": 571,
-              "width": 1906,
-              "storage_key": "8c46f32b-2269-4b25-ac78-1de7e8e81b6c",
-              "context": "documentation"
-            },
-            "storage_key": "8c46f32b-2269-4b25-ac78-1de7e8e81b6c",
-            "context": "documentation",
-            "width": 800,
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "P0J",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Image](https://dev.epicgames.com/community/api/documentation/image/faf9d63f-cd92-4fa5-ac47-6f5d60120dd2)
+
+The Vector Noise Material expression adds several more 3D or 4D vector noise results to use in your Materials. Due to the run-time expense of these functions, it is recommended that once a look is developed with them, all or part of the computation be baked into a Texture using the Render Targets feature.
+
+These Material graph Expressions allow procedural looks to be developed in the engine on final assets, providing an alternative to creating procedurally generated Textures with an external tool. Inside the Vector Noise Material Expression, you will find the following Vector Noise types.
+
+| Image | Item | Description |
+| --- | --- | --- |
+| ![Cellnoise](https://dev.epicgames.com/community/api/documentation/image/6b4711eb-41cd-421c-8be7-3eba44813edb) | **Cellnoise** | Returns a random color for each cell in a 3D grid (i.e. from the mathematical floor operation applied to the node input). The results are always consistent for a given position, so can provide a reliable way to add randomness to a Material. This Vector Noise function is extremely cheap to compute, so it is not necessary to bake it into a Texture for performance. |
+| ![Perlin 3D noise](https://dev.epicgames.com/community/api/documentation/image/c440bc87-d793-4dd8-b059-d148f9dd22a9) | **Perlin 3D Noise** | Returns a random color for each cell in a 3D grid (i.e. from the mathematical floor operation applied to the node input). The results are always consistent for a given position, so can provide a reliable way to add randomness to a Material. This Vector Noise function is extremely cheap to compute, so it is not necessary to bake it into a Texture for performance. |
+| ![Perlin Gradient](https://dev.epicgames.com/community/api/documentation/image/8a6f6175-6e59-4b60-9577-4c9d9fcdcdfb) | **Perlin Gradient** | Computes the analytical 3D gradient of a scalar Perlin Simplex Noise. The output is four channels, where the first three (RGB) are the gradient, and the fourth (A) is the scalar noise. This noise type is useful for bumps on a surface or for flow maps. |
+| ![Perlin Curl](https://dev.epicgames.com/community/api/documentation/image/7ffc20b6-b50d-4d83-9a50-c1e87d6b356b) | **Perlin Curl** | Computes the analytical 3D curl of a vector Perlin Simplex Noise (aka Curl Noise). The output is a 3D signed curl vector and is useful for fluid or particle flow. |
+| ![Voronoi Noise](https://dev.epicgames.com/community/api/documentation/image/ae0c1ff3-1ccf-497f-8b94-64a520d6f045) | **Voronoi** | Computes the same Voronoi noise as the scalar Noise material node. The scalar Voronoi noise scatters seed points in 3D space and returns the distance to the closest one. The Vector Noise version returns the location of the closest seed point in RGB, and the distance to it in A. Especially coupled with Cellnoise, this can allow some randomized behavior per Voronoi cell. |
+
+Below is a simple stone bed Material using the distance component of the Voronoi Vector Noise to modulate some surface bumps and blend moss into the cracks. The seed position together with Vector Noise > Cellnoise is used to change the color and bump height per rock.
+
+![Stone blend example](https://dev.epicgames.com/community/api/documentation/image/8c5f4711-87a7-41fc-a2bc-3a61581b6fd3)
+
+The derivative-based operations **Perlin Curl** and **Perlin Gradient** can be added together in octaves, just as regular Perlin noise can. For derivatives of more complex expressions, it is necessary to compute the gradient of the result of the expression. To help with this, place the expression to compute into a Material Function and use it with the following helper nodes.
+
+| Item | Description |
+| --- | --- |
+| **Prepare3DDeriv** | Uses positions offset in a tetrahedral pattern to compute 3D derivatives. Evaluate the same 3D function at each offset position produced by this function, then feed the resulting values into Compute3DDeriv. |
+| **Compute3DDeriv** | Uses positions offset in a tetrahedral pattern to compute 3D derivatives. Use with Prepare3DDeriv. |
+| **GradFrom3DDeriv** | Computes 3D gradient vector from result of Prepare3DDeriv/Compute3DDeriv. |
+| **CurlFrom3DDeriv** | Computes curl of a 3D vector field from result of Prepare3DDeriv/Compute3DDeriv. |
+
+> [!NOTE]
+> These helper Material Functions use four evaluations of the base expression spaced in a tetrahedral pattern to approximate these derivative-based operations.
+
+Below you will find descriptions of the various noise functions you will find in the Vector Noise Material Expression.
+
+| Item | Description |
+| --- | --- |
+| Properties |   |
+| **Function** | **Cellnoise**: Random color for each integer grid cell in 3D space. About 10 instructions. **Perlin 3D Noise**: Computational Perlin noise with 3D output, each channel output ranges from -1 to 1. About 83 instructions if only the red channel is used, 125 instructions if all three channels are used. **Perlin Gradient**: Computes the gradient of a Perlin noise function. RGB output contains the gradient vector, A is the scalar noise. About 106 instructions. **Perlin Curl**: Computes a 3D curl noise. The output is the mathematical curl of Perlin 3D Noise. About 162 instructions. **Voronoi**: The same algorithm and instruction counts as the Voronoi function in the *Noise* expression, but RGB is the location of the closest seed point in each Voronoi cell, and A is the distance to that seed point. |
+| **Quality** | A look/performance setting. Lower values are faster but may look worse, higher values are slower but may look better. |
+| **Tiling** | For noise functions that support it this allows noise to tile. This is more expensive, but useful when baking noise into a seamless wrapping texture. |
+| **Tile Size** | When tiling, how often should the noise repeat. For Perlin noise variants, the Tile Size must be a multiple of three. |
+| Inputs |   |
+| **Position** | Allows the texture size to be adjusted via a 3D vector. |
+
+- **Cell Noise** Material Example: ![Cell Noise](https://dev.epicgames.com/community/api/documentation/image/1d03940e-2b89-42a3-85b6-7b96de633cb7)
+- **Perlin Gradient** Material Example: ![Perlin Gradient](https://dev.epicgames.com/community/api/documentation/image/6018011f-b419-49db-8e37-dae36dea81a8)
+- **Voronoi** Material Example: ![Voronoi Noise](https://dev.epicgames.com/community/api/documentation/image/8c46f32b-2269-4b25-ac78-1de7e8e81b6c)

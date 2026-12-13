@@ -1,6 +1,6 @@
 # VectorArrayNormalize
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/VectorArrayNormalize
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/vectorarraynormalize
 
 > Application Version: 5.8
 

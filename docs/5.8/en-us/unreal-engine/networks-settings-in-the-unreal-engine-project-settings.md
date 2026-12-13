@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Network Settings section of the Unreal Engine Project Settings.
+
 ## Network
 
 ### Libcurl

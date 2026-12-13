@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn about the MoverComponents, movement modes, and more.
+
 This document covers Mover's features and high-level concepts to help you better understand the plugin.
 
 ## MoverComponent
@@ -34,7 +36,9 @@ The **default character movement set** is a collection of modes and mechanisms i
 
 The default character movement set is included with the Mover plugin as a bridge for devs who are used to CMC.
 
-The methods outlined for this movement set are only one approach to designing movement. If it suits your project, you can replace any or all of it. Other approaches might involve many specialized modes that derive from a single type, but have a high degree of configurability.
+> [!NOTE]
+>
+> The methods outlined for this movement set are only one approach to designing movement. If it suits your project, you can replace any or all of it. Other approaches might involve many specialized modes that derive from a single type, but have a high degree of configurability.
 
 ## Other Movement Influences
 
@@ -50,7 +54,9 @@ Instant effects cover certain mechanics that instantly change the movement simul
 
 Mover supports navigation through **NavMoverComponent** and a **NavWalking** movement mode in the default movement set. The NavMoverComponent is added to the actor in addition to your Mover component.
 
-Reciprocal Velocity Obstacles (RVO) avoidance is not yet supported.
+> [!NOTE]
+>
+> Reciprocal Velocity Obstacles (RVO) avoidance is not yet supported.
 
 ## Composable Inputs and State
 

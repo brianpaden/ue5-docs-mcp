@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn how to create procedural music with MetaSounds.
+
 # Creating Procedural Music with MetaSounds
 
 **MetaSound** is a high-performance audio system providing audio designers with complete control over a Digital Signal Processing (DSP) graph to generate sound sources.
@@ -12,9 +14,11 @@ This guide teaches you how to create a gameplay-driven procedural music system u
 
 ## Prerequisites
 
-This guide requires a project with player character movement support, such as the [First Person Template](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-templates-reference?application_version=5.8) project.
+This guide requires a project with player character movement support, such as the [First Person Template](unreal-engine-templates-reference.md) project.
 
 ## 1 - Create the Music MetaSound
+
+![MetaSound Graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e75872d2-aabc-4f2b-898d-5fcb534059af/ms_graph.png)
 
 Click image for full size.
 
@@ -54,7 +58,9 @@ Build the Tempo and Rhythm section to control the timing of the music with Trigg
 7. Select all of the nodes except the **On Play Input** node, right-click one of the selected nodes, and select **Create Comment From Selection**.
 8. Name the comment box "Tempo and Rhythm."
 
-You can change the color of a selected comment box in the **Details** panel.
+> [!TIP]
+>
+> You can change the color of a selected comment box in the **Details** panel.
 
 ### 1.3 - Melody Generation
 
@@ -262,11 +268,15 @@ Add collision response events for each of the zones.
 
 ### 2.4 - Build Trigger Events
 
+![Blueprint Graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cf88b5aa-eec1-47c2-8328-c9b47b51a53e/bp_graph.png)
+
 Click image for full size.
 
 Attach nodes to each event to control the music.
 
-You might need to turn off the **Context Sensitive** filter located at the top-right of the search context menu to find the **Set Float Parameter (Audio)** and **Execute Trigger Parameter** nodes used below.
+> [!NOTE]
+>
+> You might need to turn off the **Context Sensitive** filter located at the top-right of the search context menu to find the **Set Float Parameter (Audio)** and **Execute Trigger Parameter** nodes used below.
 
 1. On the **On Component Begin Overlap (Trigger\_BPM)** node, drag off the **Exec Output (>)** pin, and create a **Set Float Parameter (Audio)** node.
 2. On the **Set Float Parameter** node:

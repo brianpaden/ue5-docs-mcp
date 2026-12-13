@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn how to create a runtime module for your game from scratch.
+
 **Unreal Engine (UE) Modules** are a useful way to organize your code, improve your project's build times, and configure its loading and unloading processes for systems and code. This guide will cover the steps necessary to implement a new runtime module from scratch in C++. This module will be separate from the **primary module** for your project.
 
 The module in this example is named **ModuleTest**.
@@ -22,18 +24,7 @@ First, you need to set up directories to contain the module and its code.
 
 Your directory structure should resemble this:
 
-* MyProject
-  + Source
-    - MyProject.Target.cs
-    - MyProjectEditor.Target.cs
-    - MyProject (Primary game module folder)
-      * Private
-      * Public
-      * MyProject.Build.cs
-      * Other C++ classes in your game module
-    - **ModuleTest**
-      * **Private**
-      * **Public**
+- MyProject Source MyProject.Target.cs MyProjectEditor.Target.cs MyProject (Primary game module folder) Private Public MyProject.Build.cs Other C++ classes in your game module **ModuleTest** **Private** **Public**
 
 ## Create the Build.cs File
 
@@ -41,37 +32,8 @@ When **Unreal Build Tool (UBT)** looks through your project's directories for de
 
 To set up your `Build.cs` file, follow these steps:
 
-1. Create a file called `ModuleTest.Build.cs` in your module's root directory. Open this file and add the following code:
-
-   ModuleTest.Build.cs
-
-   ```
-        using UnrealBuildTool;
-
-        public class ModuleTest: ModuleRules
-        {
-                public ModuleTest(ReadOnlyTargetRules Target) : base(Target)
-                {
-
-                }
-        }
-   ```
-
-   This will make your module visible to the Unreal build system.
-2. Edit the constructor so that it reads as follows:
-
-   ModuleTest.Build.cs
-
-   ```
-        public ModuleTest(ReadOnlyTargetRules Target) : base(Target)
-        {
-
-            PrivateDependencyModuleNames.AddRange(new string[] {"Core", "CoreUObject", "Engine"});
-
-        }
-   ```
-
-   This will add the `Core`, `CoreUObject`, and `Engine` modules as private dependencies for your module. This will make several classes available to this module for later steps in this guide.
+1. Create a file called `ModuleTest.Build.cs` in your module's root directory. Open this file and add the following code: ModuleTest.Build.cs ```cpp using UnrealBuildTool; public class ModuleTest: ModuleRules { public ModuleTest(ReadOnlyTargetRules Target) : base(Target) { } } ``` This will make your module visible to the Unreal Engine build system.
+2. Edit the constructor so that it reads as follows: ModuleTest.Build.cs ```cpp public ModuleTest(ReadOnlyTargetRules Target) : base(Target) { PrivateDependencyModuleNames.AddRange(new string[] {"Core", "CoreUObject", "Engine"}); } ``` This will add the `Core`, `CoreUObject`, and `Engine` modules as private dependencies for your module. This will make several classes available to this module for later steps in this guide.
 
 Now when you add code to this module's folders, that code will be discovered both when UBT builds the project and whenever you generate your IDE project files.
 
@@ -81,18 +43,8 @@ While the `Build.cs` file makes your module discoverable to UBT, your module als
 
 Fortunately, Unreal Engine includes macros that can streamline this process for most common implementations. To make a quick implementation file, follow these steps:
 
-1. Navigate to your module's root directory and open the `Private` folder. Create a new file called `ModuleTestModule.cpp` inside this folder. It is not necessary to make a `.h` file for this class.
-
-   [ModuleName]Module is the typical naming convention for module implementation files in Unreal Engine source code. This is useful for keeping track of them in a large codebase.
-2. Inside `ModuleTestModule.cpp`, add the following code:
-
-   ModuleTestModule.cpp
-
-   ```
-        #include "Modules/ModuleManager.h"
-
-        IMPLEMENT_MODULE(FDefaultModuleImpl, ModuleTest);
-   ```
+1. Navigate to your module's root directory and open the `Private` folder. Create a new file called `ModuleTestModule.cpp` inside this folder. It is not necessary to make a `.h` file for this class. > [!TIP] > [ModuleName]Module is the typical naming convention for module implementation files in Unreal Engine source code. This is useful for keeping track of them in a large codebase.
+2. Inside `ModuleTestModule.cpp`, add the following code: ModuleTestModule.cpp ```cpp #include "Modules/ModuleManager.h" IMPLEMENT_MODULE(FDefaultModuleImpl, ModuleTest); ```
 
 This provides a default implementation for your module that makes it available to C++ code.
 
@@ -104,73 +56,29 @@ You can create more detailed implementations by manually writing the class for y
 
 After defining and implementing your module, the process to compile it is very simple.
 
-1. Right-click `MyProject.uproject` and click **Generate Visual Studio Files** to regenerate your IDE solution. This will ensure that your new module becomes visible in your IDE and within Unreal Editor.
-
-   Any time you re-organize your module's code or change the contents of its `Build.cs` file, you should regenerate your IDE solution to make sure it stays up to date.
-2. Compile your project in Visual Studio. Your new module will be compiled alongside it.
-
-   Any time you add a new module manually, change your module's directory structure, move or rename C++ files, or change your module's dependencies, you should regenerate your project files to update your Visual Studio solution, then compile your project again.
-
-   Although you can compile your project while Unreal Editor is running, sometimes you will need to close Unreal Editor, then restart it after compiling for major changes or new classes to take effect.
+1. Right-click `MyProject.uproject` and click **Generate Visual Studio Files** to regenerate your IDE solution. This will ensure that your new module becomes visible in your IDE and within Unreal Editor. > [!NOTE] > Any time you re-organize your module's code or change the contents of its `Build.cs` file, you should regenerate your IDE solution to make sure it stays up to date.
+2. Compile your project in Visual Studio. Your new module will be compiled alongside it. Any time you add a new module manually, change your module's directory structure, move or rename C++ files, or change your module's dependencies, you should regenerate your project files to update your Visual Studio solution, then compile your project again. > [!NOTE] > Although you can compile your project while Unreal Editor is running, sometimes you will need to close Unreal Editor, then restart it after compiling for major changes or new classes to take effect.
 
 ### Compile Only Your Module
 
 To compile only your module and not your entire project, execute the following command from your UE root directory:
 
-```
-	Engine\Build\BatchFiles\Build.bat -Target="<PROJECT_NAME> <PLATFORM> <BUILD_STATE>" -Module="<MODULE_NAME>" -Project="<PATH_TO_UPROJECT>"
+```cpp
+Engine\Build\BatchFiles\Build.bat -Target="<PROJECT_NAME> <PLATFORM> <BUILD_STATE>" -Module="<MODULE_NAME>" -Project="<PATH_TO_UPROJECT>"
 ```
 
 For example, to build the Core module as part of the `LyraEditor` project on Windows, execute:
 
-```
-	Engine\Build\BatchFiles\Build.bat -Target="LyraEditor Win64 Development" -Module="Core" -Project="Samples\Games\Lyra\Lyra.uproject"
+```cpp
+Engine\Build\BatchFiles\Build.bat -Target="LyraEditor Win64 Development" -Module="Core" -Project="Samples\Games\Lyra\Lyra.uproject"
 ```
 
 ## Include Your Module In Your Project
 
 Your module should be able to compile, but to use any code from your module in your project, you need to register it with your `.uproject file`, then make a dependency for your game's primary module.
 
-1. Open the `MyProject` root directory, then open `MyProject.uproject` in a text editor and edit your "Modules" list as follows:
-
-   MyProject.uproject
-
-   ```
-        "Modules": [
-
-                {
-
-                    "Name": "MyProject",
-
-                    "Type": "Runtime",
-
-                    "LoadingPhase": "Default"
-
-                },
-
-                {
-
-                    "Name": "ModuleTest",
-
-                    "Type": "Runtime"
-
-                }
-
-            ]
-   ```
-
-   You can use this list entry to configure which **Loading Phase** it will load up on and its **Type**. This example is a runtime module, so it can be used when the project is running as a standalone application or in the editor.
-
-   By comparison, Editor modules can only run in the editor. It also uses the **Default** loading phase, which initializes after game modules are loaded. Depending on the specifics of your module, you might need to use earlier loading phases to make sure other modules that depend on it don't throw errors looking for unloaded code.
-2. Navigate to your `MyProject/Source` folder, then open the `MyProject.Build.cs` file. Add `ModuleTest` to your `PublicDependencyModuleNames` list. It should as follows:
-
-   MyProject.Build.cs
-
-   ```
-        PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "ModuleTest" });
-   ```
-
-   Now it will be possible to include code from your module in your primary game module.
+1. Open the `MyProject` root directory, then open `MyProject.uproject` in a text editor and edit your "Modules" list as follows: MyProject.uproject ```cpp "Modules": [ { "Name": "MyProject", "Type": "Runtime", "LoadingPhase": "Default" ``` <!-- truncated: 9 of 21 lines --> — see [source](how-to-make-a-gameplay-module-in-unreal-engine.md) You can use this list entry to configure which **Loading Phase** it will load up on and its **Type**. This example is a runtime module, so it can be used when the project is running as a standalone application or in the editor. By comparison, Editor modules can only run in the editor. It also uses the **Default** loading phase, which initializes after game modules are loaded. Depending on the specifics of your module, you might need to use earlier loading phases to make sure other modules that depend on it don't throw errors looking for unloaded code.
+2. Navigate to your `MyProject/Source` folder, then open the `MyProject.Build.cs` file. Add `ModuleTest` to your `PublicDependencyModuleNames` list. It should as follows: MyProject.Build.cs ```cpp PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "ModuleTest" }); ``` Now it will be possible to include code from your module in your primary game module.
 
 ## 7. Add Code to Your Module
 
@@ -181,19 +89,9 @@ These steps will guide you through using the New Class Wizard to add code to a m
 1. Open your project in Unreal Editor.
 2. In the Content Browser, click **Add**, then click **New C++ Class**.
 3. Choose **Actor** as the parent class, then click **Next**.
-4. Locate the dropdown next to the **Name** field. It should read **MyProject (Runtime)** by default. Click this dropdown, then change it to **ModuleTest (Runtime)**.
-
-   If you do not see MyModule (Runtime) as an option, review the previous sections to ensure you followed the steps correctly.
-5. Name the class **ModuleActorBase**, set the **Class Type** to **Public**, then click **Create Class**.
-
-   Your class's `.h` and `.cpp` files will open automatically in your IDE. Your class's `.cpp` file will be added to your module's `Private` folder, while its `.h` file will be added to the `Public` folder.
-6. Open `ModuleActorBase.cpp`, then add the following line to the `AModuleActorBase::BeginPlay` function:
-
-   ModuleActorBase.cpp
-
-   ```
-        GEngine->AddOnScreenDebugMessage(0, 5.0f, FColor::Blue, TEXT("Hello, world!"));
-   ```
+4. Locate the dropdown next to the **Name** field. It should read **MyProject (Runtime)** by default. Click this dropdown, then change it to **ModuleTest (Runtime)**. > [!NOTE] > If you do not see MyModule (Runtime) as an option, review the previous sections to ensure you followed the steps correctly.
+5. Name the class **ModuleActorBase**, set the **Class Type** to **Public**, then click **Create Class**. Your class's `.h` and `.cpp` files will open automatically in your IDE. Your class's `.cpp` file will be added to your module's `Private` folder, while its `.h` file will be added to the `Public` folder.
+6. Open `ModuleActorBase.cpp`, then add the following line to the `AModuleActorBase::BeginPlay` function: ModuleActorBase.cpp ```cpp GEngine->AddOnScreenDebugMessage(0, 5.0f, FColor::Blue, TEXT("Hello, world!")); ```
 7. Save your code and compile your module.
 
 This class defines a simple Actor that outputs an on-screen debug message when the game starts. You can test this by using the **Place Actors** tool in Unreal Editor.

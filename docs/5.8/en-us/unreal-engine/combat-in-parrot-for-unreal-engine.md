@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How combat works in the Parrot game.
+
 ## Combat
 
 Combat is less of a discrete system and more of an abstract one - It is the complex interaction of several different systems working together, and the complexity of the implementation is heavily dependent on the complexity of the design.

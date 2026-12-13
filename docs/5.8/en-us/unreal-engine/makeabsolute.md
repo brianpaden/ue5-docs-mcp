@@ -1,6 +1,6 @@
 # Make Absolute
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/MakeAbsolute
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/makeabsolute
 
 > Application Version: 5.8
 

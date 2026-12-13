@@ -4,30 +4,16 @@
 
 > Application Version: 5.8
 
+How to render Static Mesh or Actor Foliage on the surfaces of other geometry for creating ground cover effects.
+
 **Foliage Mode** is a set of tools that enables you to quickly paint or erase sets of **Static Meshes** or **Actor Foliage** on filter-enabled Actors and geometry. Using this mode, it is possible to populate a large outdoor environment with foliage in a short amount of time.
 
 ![Foliage Cottage](https://dev.epicgames.com/community/api/documentation/image/d972d48e-cfff-499e-825a-49062d12597c)
 
 _Foliage can quickly add detail to any outdoor environment._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For examples of the <strong>Foliage</strong> tool in action, see the <strong>Foliage</strong> section of the <strong>Landscapes Content Examples</strong> project.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For examples of the **Foliage** tool in action, see the **Foliage** section of the **Landscapes Content Examples** project.
 
 ## Foliage Edit Mode
 
@@ -127,7 +113,7 @@ _Click image for full size._
 | Mesh List | Area in which Static Meshes and Actor Foliage used as foliage are placed. Placing the mouse pointer over a foliage type displays a checkbox that enables or disables that foliage type when using a tool. Clicking one or more foliage types displays their details in the Foliage Details located below the Mesh List area. |
 | Foliage Details | Area displaying the details of the selected foliage types. Contains a variety of properties for customizing the behavior of the Static Mesh or Actor Foliage. |
 
-For more information on adding foliage types to the Mesh List, see [Adding Foliage to a Landscape Actor](https://dev.epicgames.com/documentation/unreal-engine/foliage-mode-in-unreal-engine?application_version=5.8)
+For more information on adding foliage types to the Mesh List, see [Adding Foliage to a Landscape Actor](foliage-mode-in-unreal-engine.md)
 
 ### Culling Settings
 
@@ -141,24 +127,8 @@ The example Material below multiplies the Material mask by the fading factor to 
 
 _Click image for full size._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Nanite-enabled meshes are not affected by culling distance and instance fading.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Nanite-enabled meshes are not affected by culling distance and instance fading.
 
 ### LOD Settings
 
@@ -189,177 +159,18 @@ You can now control the density of the foliage being rendered during runtime wit
 
 Below, you can see the density of the Foliage changes as the `foliage.DensityScale` setting is set to 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0.
 
-```json
-{
-  "type": "sequence_slider",
-  "caption": "Drag the slider to adjust the foliage.DensityScale setting from 0.1 to 1.0.",
-  "images": [
-    {
-      "image_id": 24500148,
-      "storage_key": "06466f5e-ccce-4a3c-9407-00d6009b4478",
-      "context": "documentation",
-      "image": {
-        "id": 24500148,
-        "file_name": "foliage-culling-1.png",
-        "file_size": 723236,
-        "content_type": "image/png",
-        "created_at": "2025-04-11T18:38:04.833+00:00",
-        "height": 555,
-        "width": 1292,
-        "storage_key": "06466f5e-ccce-4a3c-9407-00d6009b4478",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 24500149,
-      "storage_key": "d0713382-21e0-48b9-b7f1-7505dbd6419b",
-      "context": "documentation",
-      "image": {
-        "id": 24500149,
-        "file_name": "foliage-culling-2.png",
-        "file_size": 725118,
-        "content_type": "image/png",
-        "created_at": "2025-04-11T18:38:05.053+00:00",
-        "height": 555,
-        "width": 1292,
-        "storage_key": "d0713382-21e0-48b9-b7f1-7505dbd6419b",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 24500150,
-      "storage_key": "4238d539-edc0-4f21-a439-c7fd9f660b87",
-      "context": "documentation",
-      "image": {
-        "id": 24500150,
-        "file_name": "foliage-culling-3.png",
-        "file_size": 732191,
-        "content_type": "image/png",
-        "created_at": "2025-04-11T18:38:05.245+00:00",
-        "height": 555,
-        "width": 1292,
-        "storage_key": "4238d539-edc0-4f21-a439-c7fd9f660b87",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 24500151,
-      "storage_key": "17a76ec6-3724-4da2-9548-45bc25e96b46",
-      "context": "documentation",
-      "image": {
-        "id": 24500151,
-        "file_name": "foliage-culling-4.png",
-        "file_size": 743230,
-        "content_type": "image/png",
-        "created_at": "2025-04-11T18:38:05.413+00:00",
-        "height": 555,
-        "width": 1292,
-        "storage_key": "17a76ec6-3724-4da2-9548-45bc25e96b46",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 24500152,
-      "storage_key": "41acf8b5-99c6-4675-9241-20408e1d1ced",
-      "context": "documentation",
-      "image": {
-        "id": 24500152,
-        "file_name": "foliage-culling-5.png",
-        "file_size": 756698,
-        "content_type": "image/png",
-        "created_at": "2025-04-11T18:38:05.695+00:00",
-        "height": 555,
-        "width": 1292,
-        "storage_key": "41acf8b5-99c6-4675-9241-20408e1d1ced",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 24500153,
-      "storage_key": "9c2fb2a4-1dcd-4185-ad4e-639d772f48e3",
-      "context": "documentation",
-      "image": {
-        "id": 24500153,
-        "file_name": "foliage-culling-6.png",
-        "file_size": 761632,
-        "content_type": "image/png",
-        "created_at": "2025-04-11T18:38:05.882+00:00",
-        "height": 555,
-        "width": 1292,
-        "storage_key": "9c2fb2a4-1dcd-4185-ad4e-639d772f48e3",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 24500154,
-      "storage_key": "dfea7114-746d-473d-8593-f87977fdd993",
-      "context": "documentation",
-      "image": {
-        "id": 24500154,
-        "file_name": "foliage-culling-7.png",
-        "file_size": 769460,
-        "content_type": "image/png",
-        "created_at": "2025-04-11T18:38:06.006+00:00",
-        "height": 555,
-        "width": 1292,
-        "storage_key": "dfea7114-746d-473d-8593-f87977fdd993",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 24500155,
-      "storage_key": "d7d4282a-1cfb-4802-a86d-57a0e7c3b6e2",
-      "context": "documentation",
-      "image": {
-        "id": 24500155,
-        "file_name": "foliage-culling-8.png",
-        "file_size": 774196,
-        "content_type": "image/png",
-        "created_at": "2025-04-11T18:38:06.206+00:00",
-        "height": 555,
-        "width": 1292,
-        "storage_key": "d7d4282a-1cfb-4802-a86d-57a0e7c3b6e2",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 24500156,
-      "storage_key": "edd81433-07f5-4484-a53b-1d51f77b75bf",
-      "context": "documentation",
-      "image": {
-        "id": 24500156,
-        "file_name": "foliage-culling-9.png",
-        "file_size": 777718,
-        "content_type": "image/png",
-        "created_at": "2025-04-11T18:38:06.418+00:00",
-        "height": 555,
-        "width": 1292,
-        "storage_key": "edd81433-07f5-4484-a53b-1d51f77b75bf",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 24500157,
-      "storage_key": "f229ff2f-acf1-4a7a-ba48-42dac49c4495",
-      "context": "documentation",
-      "image": {
-        "id": 24500157,
-        "file_name": "foliage-culling-10.png",
-        "file_size": 802779,
-        "content_type": "image/png",
-        "created_at": "2025-04-11T18:38:06.607+00:00",
-        "height": 555,
-        "width": 1292,
-        "storage_key": "f229ff2f-acf1-4a7a-ba48-42dac49c4495",
-        "context": "documentation"
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+_Drag the slider to adjust the foliage.DensityScale setting from 0.1 to 1.0._
+
+1. ![Step 1](https://dev.epicgames.com/community/api/documentation/image/06466f5e-ccce-4a3c-9407-00d6009b4478)
+2. ![Step 2](https://dev.epicgames.com/community/api/documentation/image/d0713382-21e0-48b9-b7f1-7505dbd6419b)
+3. ![Step 3](https://dev.epicgames.com/community/api/documentation/image/4238d539-edc0-4f21-a439-c7fd9f660b87)
+4. ![Step 4](https://dev.epicgames.com/community/api/documentation/image/17a76ec6-3724-4da2-9548-45bc25e96b46)
+5. ![Step 5](https://dev.epicgames.com/community/api/documentation/image/41acf8b5-99c6-4675-9241-20408e1d1ced)
+6. ![Step 6](https://dev.epicgames.com/community/api/documentation/image/9c2fb2a4-1dcd-4185-ad4e-639d772f48e3)
+7. ![Step 7](https://dev.epicgames.com/community/api/documentation/image/dfea7114-746d-473d-8593-f87977fdd993)
+8. ![Step 8](https://dev.epicgames.com/community/api/documentation/image/d7d4282a-1cfb-4802-a86d-57a0e7c3b6e2)
+9. ![Step 9](https://dev.epicgames.com/community/api/documentation/image/edd81433-07f5-4484-a53b-1d51f77b75bf)
+10. ![Step 10](https://dev.epicgames.com/community/api/documentation/image/f229ff2f-acf1-4a7a-ba48-42dac49c4495)
 
 ### Using Foliage with World Partition
 

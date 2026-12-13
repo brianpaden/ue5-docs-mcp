@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Describes how to install the Datasmith Solidworks Exporter plugin, how to get Solidworks content into Unreal Engine, and how Datasmith coverts Solidworks content.
+
 This page describes how to install the Datasmith Solidworks Exporter plugin, how to get Solidworks content into Unreal Engine using Datasmith, and how Datasmith imports scenes from Solidworks into Unreal Engine.
 
 ## Download and install the Solidworks Exporter Plugin
@@ -18,12 +20,13 @@ To see what versions of Solidworks the plugin supports, see .
 
 Before you install the Solidworks Exporter plugin:
 
-* Uninstall any previous versions of the plugin from your machine.
-* Make sure that Solidworks is not running on your machine.
+- Uninstall any previous versions of the plugin from your machine.
+- Make sure that Solidworks is not running on your machine.
 
 To install the plugin, open the installer and follow the instructions.
 
-If the plugin installer detects multiple versions of Solidworks on your machine, and at least one of these versions is supported, it will install the export plugin for all of the Solidworks versions it detects.
+> [!NOTE]
+> If the plugin installer detects multiple versions of Solidworks on your machine, and at least one of these versions is supported, it will install the export plugin for all of the Solidworks versions it detects.
 
 ### Uninstall the Solidworks Exporter Plugin
 
@@ -33,58 +36,57 @@ To uninstall the plugin, locate it in the Windows **Control Panel**, and remove 
 
 You can get Solidworks content into Unreal Engine in the following ways:
 
-* Export a Solidworks scene as a `.udatasmith` file, and import it into Unreal Engine.
-* Use Direct Link to preview changes to your Solidworks scene in Unreal Engine in real time.
+- Export a Solidworks scene as a `.udatasmith` file, and import it into Unreal Engine.
+- Use Direct Link to preview changes to your Solidworks scene in Unreal Engine in real time.
 
 ### Export Content From Solidworks
 
 To export Solidworks content as a `.udatasmith` file, you need to:
 
-1. [Install the **Solidworks Exporter** Plugin](https://dev.epicgames.com/documentation/unreal-engine/using-datasmith-with-solidworks-in-unreal-engine?application_version=5.8#installthesolidworksexporterplugin).
+1. [Install the Solidworks Exporter Plugin](using-datasmith-with-solidworks-in-unreal-engine.md).
 2. In Solidworks, load the scene you want to export.
-3. From the main toolbar, open the Save menu (floppy disk icon), and select Save As.
+3. From the main toolbar, open the Save menu (floppy disk icon), and select Save As. ![Save As button in Solidworks](https://dev.epicgames.com/community/api/documentation/image/26995808-e7ec-471c-9c5b-4db14cbd2ea9)
+4. In the **Save As** window, set **Save as type** to **Unreal Engine (`*.udatasmith`)**.
 
-   ![Save As button in Solidworks](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b76604f6-69aa-480c-8dc1-b09f9618b516/solidworks-saveas.png)
-4. In the **Save As** window, set **Save as type** to **Unreal (`*.udatasmith`)**.
+Datasmith saves your scene as a `.udatasmith` file that you can import into Unreal Engine. For details, see [Importing Datasmith Content into Unreal Engine](importing-datasmith-content-into-unreal-engine.md).
 
-Datasmith saves your scene as a `.udatasmith` file that you can import into Unreal Engine. For details, see [Importing Datasmith Content into Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/importing-datasmith-content-into-unreal-engine?application_version=5.8).
-
-If you need to perform additional cleaning, merging, or other modifications to Solidworks data during the import process, you can use Dataprep. For details, see [Dataprep Import Customization](https://dev.epicgames.com/documentation/unreal-engine/dataprep-import-customization-in-unreal-engine?application_version=5.8).
+> [!TIP]
+> If you need to perform additional cleaning, merging, or other modifications to Solidworks data during the import process, you can use Dataprep. For details, see .
 
 ### Preview Solidworks Content with Direct Link
 
 Instead of manually re-importing a Solidworks scene into Unreal Engine every time you make a change, you can set up a Datasmith DirectLink between Solidworks and Unreal Engine to preview changes to your scene in real time. When you set up a Direct Link, the Unreal Engine preview updates whenever you make a change to the scene in Solidworks.
 
-For more information, see [Using Datasmith Direct Link](https://dev.epicgames.com/documentation/unreal-engine/using-datasmith-direct-link-in-unreal-engine?application_version=5.8).
+For more information, see [Using Datasmith Direct Link](using-datasmith-direct-link-in-unreal-engine.md).
 
-In Solidworks, Datasmith Direct Link is available from the Unreal tab of the main toolbar.
+In Solidworks, Datasmith Direct Link is available from the Unreal Engine tab of the main toolbar.
 
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/19c8373d-0359-4e30-89be-f3f10c8d4f03/datasmith-solidworks-tab.png "Datasmith tools in Solidworks")
+![Image](https://dev.epicgames.com/community/api/documentation/image/dc69c238-6ade-4935-92ea-a38ee0ff5836)
 
-
-You must [Install the **Solidworks Exporter** Plugin](https://dev.epicgames.com/documentation/unreal-engine/using-datasmith-with-solidworks-in-unreal-engine?application_version=5.8#installthesolidworksexporterplugin) to access Datasmith features, including DirectLink, in Solidworks.
+> [!NOTE]
+> You must [Install the Solidworks Exporter Plugin](using-datasmith-with-solidworks-in-unreal-engine.md) to access Datasmith features, including DirectLink, in Solidworks.
 
 ## How Datasmith Imports Content from Solidworks
 
-This section describes what happens when you use Datasmith to convert and import objects from Solidworks scenes into elements in an Unreal Engine Project. Datasmith follows the process outlined in the [Datasmith Overview](https://dev.epicgames.com/documentation/unreal-engine/datasmith-plugins-overview?application_version=5.8) and [About the Datasmith Import Process](https://dev.epicgames.com/documentation/unreal-engine/datasmith-import-process-in-unreal-engine?application_version=5.8), but adds some special translation behavior that is specific to Solidworks.
+This section describes what happens when you use Datasmith to convert and import objects from Solidworks scenes into elements in an Unreal Engine Project. Datasmith follows the process outlined in the [Datasmith Overview](working-with-content/datasmith/Overview/) and About the Datasmith Import Process, but adds some special translation behavior that is specific to Solidworks.
 
 ### Solidworks Feature Support
 
 The Datasmith Solidworks exporter supports the following features:
 
-* Product structure
-* Solid geometry
-* Textures and materials
-* Display states
-* Configurations
-* Metadata
+- Product structure
+- Solid geometry
+- Textures and materials
+- Display states
+- Configurations
+- Metadata
 
 The following features are **not** supported.
 
-* Animations
-* Lights
-* Cameras
-* Construction geometry: points, curves, planes
+- Animations
+- Lights
+- Cameras
+- Construction geometry: points, curves, planes
 
 ### Converted Entities
 

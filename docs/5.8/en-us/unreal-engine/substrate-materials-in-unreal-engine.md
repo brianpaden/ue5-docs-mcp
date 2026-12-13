@@ -4,15 +4,17 @@
 
 > Application Version: 5.8
 
+Topics and reference about using the Substrate Materials framework.
+
 **Substrate** is Unreal Engine 5's approach to authoring materials, which replaces the fixed suite of shading models and blend modes, such as Default Lit and Clear Coat, with a more expressive and modular framework.
 
 ## Getting Started
 
-- [Related Document](en-us/unreal-engine/overview-of-substrate-materials-in-unreal-engine.md)
+- [Substrate Materials Overview](overview-of-substrate-materials-in-unreal-engine.md) — An overview of the Substrate Materials framework for principled BSDF-based material authoring.
 
 ## Programmer Guides
 
-- [Related Document](en-us/unreal-engine/programming-with-substrate-gbuffer-formats.md)
+- [Programming with Substrate GBuffer Formats](programming-with-substrate-gbuffer-formats.md) — An overview for programmers using Substrates GBuffer formats in their shader code.
 
 ## Developer's Blog
 

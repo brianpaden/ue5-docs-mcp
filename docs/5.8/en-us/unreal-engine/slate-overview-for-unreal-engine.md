@@ -4,8 +4,9 @@
 
 > Application Version: 5.8
 
-![Unreal Editor is built with the Slate UI framework](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/55a37f40-54b1-4e36-8c1c-580b2bb61dcf/editor.png)
+Overview of the cross-platform Slate UI framework.
 
+![Unreal Editor is built with the Slate UI framework](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/55a37f40-54b1-4e36-8c1c-580b2bb61dcf/editor.png)
 
 **Slate** is a completely custom and platform agnostic user interface framework that is designed to make building the user interfaces for tools and applications such as Unreal Editor, or in-game user interfaces, fun and efficient. It combines a declarative syntax with the ability to easily design, lay out, and style components that allows for easily creating and iterating on UIs.
 

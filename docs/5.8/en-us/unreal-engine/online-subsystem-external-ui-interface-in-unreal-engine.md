@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of the external UI interface
+
 Some online services, especially those which run on proprietary devices such as game consoles, have built-in, standardized user interfaces that they bring up whenever certain operations are launched.
 For example, adding a friend, sending an invitation to join a match, or registering a credit card may bring up a game-independent form, overlay, screen, or workflow that the user must navigate to access that feature.
 This is generally done to ensure that certain sensitive interactions are always handled the same way, and are controlled by the company that owns the online service, rather than individual third-party developers.
@@ -45,7 +47,7 @@ Changes made by the user through the external Friends list UI will still result 
 ### Sending an Invitation
 
 To display the built-in UI that provides a list of friends to invite to a game session, call `ShowInviteUI` with the name of the session.
-For more information, refer to the [Sessions and Matchmaking](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-session-interface-in-unreal-engine?application_version=5.8) page.
+For more information, refer to the [Sessions and Matchmaking](online-subsystem-session-interface-in-unreal-engine.md) page.
 
 ### Sending a Message to Another User
 
@@ -56,7 +58,7 @@ A provided `FShowSendMessageParams` parameter will initialize the interface.
 ### Viewing Achievements
 
 The `ShowAchievementsUI` function, called with the local user's index, will bring up the built-in interface to review the specified local user's unlocked achievements and compare them with other users.
-To manage a user's Achievements, use the [Achievements Interface](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-achievements-interface-in-unreal-engine?application_version=5.8).
+To manage a user's Achievements, use the [Achievements Interface](online-subsystem-achievements-interface-in-unreal-engine.md).
 
 ### Creating or Upgrading an Account
 
@@ -75,5 +77,7 @@ When the store UI closes, your provided delegate (of type `FOnShowStoreUIClosedD
 If your game sends users to an external website, you can use `ShowWebURL` to open the site within the system's default browser, and `CloseWebURL` to close the site when the game determines that the user no longer needs to view the site.
 When the site closes, either by user or as the result of a call to `CloseWebURL`, the `FOnShowWebUrlClosedDelegate` that was provided to the `ShowWebURL` function will be called.
 
-When calling `ShowWebURL`, you can specify much more than just the URL to open.
-See the API page for [`FShowWebUrlParams`](https://api.unrealengine.com/INT/API/Plugins/OnlineSubsystem/Interfaces/FShowWebUrlParams/index.html) for further information.
+> [!NOTE]
+>
+> When calling `ShowWebURL`, you can specify much more than just the URL to open.
+> See the API page for [`FShowWebUrlParams`](https://api.unrealengine.com/INT/API/Plugins/OnlineSubsystem/Interfaces/FShowWebUrlParams/index.html) for further information.

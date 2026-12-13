@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Information on required updates for Unreal Engine on Linux.
+
 We’ve updated Unreal Engine 5.7 for Linux to use SDL3 build 3.2.10.  This document gives more information on this change and what to expect.
 
 ## Compiling and Required Code Changes
@@ -65,20 +67,8 @@ Depending on which version of Linux and your X11 Window manager you might need t
 
 With SDL3, we added support for toggling the `norelativemousemode` using an Environment variable.  When running UE-based applications over services like NiceDCV and Teradici, UE requires you start the application with the command line flag `-norelativemousemode`. With SDL3 you can also set this option by using the environment variable `UE_NORELATIVEMOUSEMODE` which you can set in your`.bashrc` file, for example:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "shell",
-  "title": "",
-  "code_preview": "export UE_NORELATIVEMOUSEMODE=1",
-  "lines_of_code": 1,
-  "id": 130144,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMzAxNDQsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0NTo1NyswMDowMCJ9--735b1feef5c9bea23d7805b27ddf813071e0fe8128fb5ab4a435cde1895419b5",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```bash
+export UE_NORELATIVEMOUSEMODE=1
 ```
 
 Users not using a remote desktop application shouldn’t need this, but if you needed `-norelativemousemode` before, the environment variable support makes it much easier to set.
@@ -101,4 +91,5 @@ Using SDL3, it’s more of a shadow outline
 
 ![SDL3 window border](https://dev.epicgames.com/community/api/documentation/image/6b392cd3-bbf7-4640-b855-c8357c5230e8)
 
-- Related Document
+- [Motion Design Quick Start Guide](motion-design-quickstart-guide-in-unreal-engine.md) — Get started working with Motion Design.
+- [Your First Graphic with Motion Design](your-first-graphic-with-motion-design-in-unreal-engine.md) — Learn how to create your first graphic using Motion Design.

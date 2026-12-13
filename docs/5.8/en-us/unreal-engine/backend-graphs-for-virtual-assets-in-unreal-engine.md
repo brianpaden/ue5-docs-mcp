@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use backend graphs to customize how your projects implement Virtual Assets.
+
 The Virtual Assets system stores bulk data payloads for assets in a *backend*, typically a source control repository, **Derived Data Cache (DDC)**, or some other form of remote storage. When users need to edit a Virtual Asset, the system pulls the bulk data from the backend and loads it on their computer. However, all backend solutions have their own balance of speed, storage space, reliability, and practicality.
 
 To get the best of all possible solutions, the Virtual Assets system uses **backend graphs** to look for files in multiple backends, using each type of backend for a different type of storage. Faster backends can contain temporary caches for frequently-used files, while slower ones can be used for long-term, persistent storage. This guide acts as a reference for how to configure backend graphs for your own projects so that you can tailor your project's use of virtual assets to optimize the process of running pulls.

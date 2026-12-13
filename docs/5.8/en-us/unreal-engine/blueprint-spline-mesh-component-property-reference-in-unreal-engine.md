@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Contains a reference of all properties available in the editor for Blueprint Spline Mesh Components.
+
 This page contains a reference listing of properties available on **Blueprint Spline Mesh Components**. The properties displayed will be slightly different if the **Blueprint Spline Mesh Component** is selected in the **Blueprint Editor**, is a **Root Component**, or if the component is selected in the **Level Editor**.
 
 ## Properties
@@ -42,8 +44,6 @@ This page contains a reference listing of properties available on **Blueprint Sp
 | --- | --- |
 | **Element #** | Once a **Static Mesh** has been specified in the **Static Mesh Property**, a number of additional **Material Properties** will appear. These will be named based on the **Material IDs** applied to the **Static Mesh**. |
 
-
-
 ### Spline Mesh
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/207bf603-6376-4473-b7af-a29d7eb9238e/splinemeshcat.png)
@@ -72,8 +72,6 @@ This page contains a reference listing of properties available on **Blueprint Sp
 | **Smooth Interp Roll Scale** | If true, will use smooth interpolation (ease in/out) for Scale, Roll, and Offset along this section of spline. |
 | **Spline Boundary Min** | Minimum coordinate along the spline forward axis which corresponds to start of spline. |
 | **Spline Boundary Max** | Maximum coordinate along the spline forward axis which corresponds to end of spline. |
-
-
 
 ### Spline
 
@@ -111,7 +109,7 @@ This page contains a reference listing of properties available on **Blueprint Sp
 | **Max Angular Velocity** | The maximum angular velocity for this instance. |
 | **Sleep Family** | The set of values used in considering when to put this body to sleep. Normal, Sensitive, Custom. |
 | **Inertia Tensor Scale** | Per-instance scaling of inertia (larger values mean more difficulty rotating) |
-| **Walkable Slope Override** | Custom walkable slope setting for this body. See the **[Walkable Slope](https://dev.epicgames.com/documentation/unreal-engine/walkable-slope-in-unreal-engine?application_version=5.8)** documentation for usage information. |
+| **Walkable Slope Override** | Custom walkable slope setting for this body. See the **[Walkable Slope](walkable-slope-in-unreal-engine.md)** documentation for usage information. |
 | **Walkable Slope Behavior** | Behavior of this surface (whether we affect the walkable slope). |
 | **Walkable Slope Angle** | Override a walkable slope, applying the rules of the Walkable Slope Behavior. |
 | **Custom Sleep Threshold Multiplier** | If the Sleep Family is set to **Custom**, multiply the natural sleep threshold by this amount. A higher number will cause the body to sleep sooner. |
@@ -129,7 +127,7 @@ This page contains a reference listing of properties available on **Blueprint Sp
 | --- | --- |
 | **Never Needs Cooked Collision Data** | To do chaos this is to opt out of CreatePhysicsMeshes for certain meshes. Better a long term mesh is not to call CreatePhysicsMesh until is known there is a mesh instance that needs it. |
 | **Collision Complexity** | Collision Trace behavior - by default, it will keep simple (convex) and complex (per-poly) separate. |
-| **Collision Responses** | See the [Collision Response Reference](https://dev.epicgames.com/documentation/unreal-engine/collision-response-reference-in-unreal-engine?application_version=5.8) documentation for more information. |
+| **Collision Responses** | See the [Collision Response Reference](collision-response-reference-in-unreal-engine.md) documentation for more information. |
 | **Simulation Generates Hit Events** | Should 'Hit' events fire when this object collides during physics simulation. |
 | **Phys Material Override** | Allows you to override the PhysicalMaterial to use for simple collision on this body. |
 
@@ -173,8 +171,6 @@ This page contains a reference listing of properties available on **Blueprint Sp
 | **Indirect Lighting Cache Quality** | Quality of indirect lighting for Movable primitives. |
 | **Single Sample Shadow From Stationary Lights** | Whether the whole component should be shadowed as one from stationary lights, which makes shadow receiving much cheaper. |
 | **Lighting Channels** | Channels that this component should be in. |
-
-
 
 ### Rendering
 

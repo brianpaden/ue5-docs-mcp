@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use Input Actions to add a sprint mechanic to the player character's move set.
+
 In this part of the tutorial, you will modify the Player Blueprint to add the ability to sprint while moving by holding down a specific key. You'll learn about Unreal Engine's **Enhanced Input System**, the recommended system for receiving input from the player. You'll use this system to:
 
 - Create an **Input Action** that defines what input triggers the sprint movement.
@@ -20,7 +22,7 @@ Sprinting is a popular feature that is available in most games across many genre
 
 ## Before You Begin
 
-Make sure you understand these topics covered in the previous section of the [Design a Puzzle Adventure](https://dev.epicgames.com/documentation/unreal-engine/design-a-puzzle-adventure-game-in-unreal-engine?application_version=5.8):
+Make sure you understand these topics covered in the previous section of the [Design a Puzzle Adventure](design-a-puzzle-adventure-game-in-unreal-engine.md):
 
 - Blueprint basics like adding nodes, functions, and events.
 
@@ -40,7 +42,7 @@ The Input Action is what the player character blueprint listens for before it ex
 
 Later, you will bind the Input Action to a specific key, also known as **mapping**, by using an **Input Mapping Context** asset that already exists in the project.
 
-Here is a diagram showing the relationship between the different assets used in the Enhanced Input System. For more information, see the [Enhanced Input](https://dev.epicgames.com/documentation/unreal-engine/enhanced-input-in-unreal-engine?application_version=5.8) documentation.
+Here is a diagram showing the relationship between the different assets used in the Enhanced Input System. For more information, see the [Enhanced Input](enhanced-input-in-unreal-engine.md) documentation.
 
 ![Enhanced Input Asset Diagram](https://dev.epicgames.com/community/api/documentation/image/0d84a222-aff3-4c3a-b922-6c1ae27486c7)
 
@@ -54,7 +56,7 @@ To create an **Input Action** asset for a new sprint move, follow these steps:
 
 1. Go to the Content Browser and navigate to the Input > Actions folder. In this folder, you will see the Input Action assets related to Jump, Look, MouseLook, and Move.
 2. Right-click in the **Content Browser** and go to **Input** and create an **Input Action** asset.
-3. Name this asset `IA_Sprint`. ![Input Action Asset](https://dev.epicgames.com/community/api/documentation/image/9cb4211d-8939-4820-8ac0-3f29b165c236)
+3. Name this asset `IA_Sprint`. ![Input Action Asset](https://dev.epicgames.com/community/api/documentation/image/9cb4211d-8939-4820-8ac0-3f29b165c236) > [!NOTE] > The naming convention is our way of defining that this is an Input Action file, but it’s not required to be named this way.
 4. Double-click `IA_Sprint` to open it. An Input Action is a Data Asset and it opens in a new window with a Details panel.
 
 ### Input Action Types
@@ -85,24 +87,8 @@ The action uses **Down** instead of **Hold** because **Down** triggers immediat
 
 **Hold** can be useful for actions like heavy-attack abilities, where you have to charge your attack before releasing the key. You can find out more about each selection by hovering your mouse over them to read the tooltips.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Expand a trigger to see its <b>Actuation Threshold</b>, or how far an input must be pressed or moved before the action triggers. A keyboard key has an actuation of 0 when not pressed and 1 when pressed. Gamepad controls can also have fractional values between 0-1 if their inputs are partially pressed.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Expand a trigger to see its **Actuation Threshold**, or how far an input must be pressed or moved before the action triggers. A keyboard key has an actuation of 0 when not pressed and 1 when pressed. Gamepad controls can also have fractional values between 0-1 if their inputs are partially pressed.
 
 Now, your Input Action asset is set up. You have a name for the action, `IA_Sprint`, and you have defined what triggers the action (pressing a key or button down). Next, you'll use an Input Mapping Context to define what key triggers the action.
 
@@ -112,7 +98,7 @@ An Input Mapping Context asset collects the Input Action assets assigned to it, 
 
 To map a key to the IA\_Sprint action, follow these steps:
 
-1. Return to the Content Browser. From the Input > Actions folder, go up one level to the Input folder. Here, you will see two Input Mapping Context assets, `IMC_Default` and `IMC_MouseLook`.
+1. Return to the Content Browser. From the Input > Actions folder, go up one level to the Input folder. Here, you will see two Input Mapping Context assets, `IMC_Default` and `IMC_MouseLook`. > [!NOTE] > IMC stands for Input Mapping Context.
 2. Double click on **`IMC_Default`** to open it in a new editor window with a Details panel. `IMC_Default` is the Input Mapping Context asset we use in this project for the player’s default abilities, like moving and jumping.
 3. In the **Mappings** section, expand the **Mappings** list, which reveals three entries: **IA\_Jump**, **IA\_Move**, and **IA\_Look**. These are the Input Actions you saw earlier in the **Input** > **Actions** folder.
 4. Next to **Mappings**, click **Add** (**+**) to add an additional entry to the list.
@@ -122,24 +108,8 @@ To map a key to the IA\_Sprint action, follow these steps:
 
 After defining the `IA_Sprint` Input Action key, you now have an Input Action that triggers when the player keeps that key pressed down, and that action is mapped to the **Caps Lock** key.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Some key mappings (Shift, Ctrl, Alt, etc) are used by Unreal Editor and therefore may not work when testing your game in PIE mode. If using one of these mappings, you’ll need to test in standalone mode or use a different key during development and then switch to the desired key before packaging your game. Key mappings that are usually safe in PIE mode include letter and number keys, arrow keys, Caps Lock, Enter, Backspace, Page Up/Down, and Home/End.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Some key mappings (Shift, Ctrl, Alt, etc) are used by Unreal Editor and therefore may not work when testing your game in PIE mode. If using one of these mappings, you’ll need to test in standalone mode or use a different key during development and then switch to the desired key before packaging your game. Key mappings that are usually safe in PIE mode include letter and number keys, arrow keys, Caps Lock, Enter, Backspace, Page Up/Down, and Home/End.
 
 ## Modify the Player Blueprint to Sprint
 
@@ -179,31 +149,10 @@ This functionality sets the value of the **DefaultMovementSpeed** variable you c
 
 _Example Graph Setup_
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you select the <b>Character Movement</b> component and look in the Details panel in the <b>Character Movement: Walking</b> section, you can see that the default <b>Max Walk Speed</b> is 600 cm/s.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "The <b>Character Movement </b>component contains many properties that control how the character moves, and you can use and change any of these at runtime with blueprint logic.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> If you select the **Character Movement** component and look in the Details panel in the **Character Movement: Walking** section, you can see that the default **Max Walk Speed** is 600 cm/s.
+>
+> The **Character Movement** component contains many properties that control how the character moves, and you can use and change any of these at runtime with blueprint logic.
 
 ### Define Sprint Action Behavior
 
@@ -243,4 +192,4 @@ You can also continue adding new inputs and behaviors if you would like to expan
 
 Now that you have successfully added all of your player character’s mechanics and functionality, you are ready to finish the level. In the final module of this series, you will add the finishing touches to your level using all the elements you have constructed so far.
 
-- [Related Document](en-us/unreal-engine/designer-10-complete-the-level-in-unreal-engine.md)
+- [Complete the Level](designer-10-complete-the-level-in-unreal-engine.md) — Finish the level by completing the gameplay loop and configuring an end state for the player.

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Find and add thematic visual elements to your level using asset packs from the FAB Marketplace.
+
 Discover visual assets to dress up your level using the FAB Marketplace.
 
 [Video: V_1prW2W](https://dev.epicgames.com/community/api/cms/videos/V_1prW2W/embed.html)

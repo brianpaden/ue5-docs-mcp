@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-Lyra's **Input Settings System** was designed to resolve many common issues with input configuration setups experienced in games. It is based on the [Enhanced Input system](https://dev.epicgames.com/documentation/unreal-engine/enhanced-input-in-unreal-engine?application_version=5.8).
+An overview of how Lyra uses its Input Settings system to solve many common input configuration setups.
+
+Lyra's **Input Settings System** was designed to resolve many common issues with input configuration setups experienced in games. It is based on the [Enhanced Input system](enhanced-input-in-unreal-engine.md).
 
 ## UGameFeatureAction\_AddInputConfig
 

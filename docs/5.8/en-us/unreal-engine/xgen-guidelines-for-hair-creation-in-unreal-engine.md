@@ -4,9 +4,13 @@
 
 > Application Version: 5.8
 
-This guide will show you how to set up a groom for import from Maya's [legacy XGen hair creation system](http://help.autodesk.com/view/MAYAUL/2018/ENU/?guid=GUID-C6324505-BD4F-4FD2-B340-CF99158D4819) for importing into Unreal Engine with a set of supported attributes outlined in the [Alembic for Grooms Specification](https://dev.epicgames.com/documentation/unreal-engine/using-alembic-for-grooms-in-unreal-engine?application_version=5.8) documentation.
+Describes guidelines for exporting grooms as Alembic files for use with Unreal Engine.
 
-Maya 2018.6 was used in creation of assets for this guide.
+This guide will show you how to set up a groom for import from Maya's [legacy XGen hair creation system](http://help.autodesk.com/view/MAYAUL/2018/ENU/?guid=GUID-C6324505-BD4F-4FD2-B340-CF99158D4819) for importing into Unreal Engine with a set of supported attributes outlined in the [Alembic for Grooms Specification](using-alembic-for-grooms-in-unreal-engine.md) documentation.
+
+> [!NOTE]
+>
+> Maya 2018.6 was used in creation of assets for this guide.
 
 ## Converting Legacy XGen Descriptions
 
@@ -96,7 +100,9 @@ for groom_group_id, group_name in enumerate(groups):
 
 When creating the guide attributes for your groom, only the curves tagged as **guide** are used for simulation in Unreal Engine. If there are no guides specified in the Alembic file, a percentage of the interpolated hairs will be internally tagged as guides during the import process into Unreal Engine.
 
-When importing a groom with no guides, the percentage of interpolated hairs that are tagged as guides can be set using the [Groom Import Options](https://dev.epicgames.com/documentation/unreal-engine/importing-grooms-into-unreal-engine?application_version=5.8). By default, only 10% of the number of hairs will be used as guides.
+> [!TIP]
+>
+> When importing a groom with no guides, the percentage of interpolated hairs that are tagged as guides can be set using the [Groom Import Options](importing-grooms-into-unreal-engine.md). By default, only 10% of the number of hairs will be used as guides.
 
 Use the following script when creating your guide attributes:
 
@@ -129,7 +135,7 @@ for curve in curves:
 
 #### Groom\_Width Attribute
 
-For Maya, the width value has a special behavior, unlike other DCC applications that can follow the [Alembic for Grooms Specification](https://dev.epicgames.com/documentation/unreal-engine/using-alembic-for-grooms-in-unreal-engine?application_version=5.8) to retrieve them and use them to build the groom.
+For Maya, the width value has a special behavior, unlike other DCC applications that can follow the [Alembic for Grooms Specification](using-alembic-for-grooms-in-unreal-engine.md) to retrieve them and use them to build the groom.
 
 Maya can export width values directly on the curves so that there's no need to export a custom `groom_width` attribute; the importer converts those values into that attribute automatically. Should the `groom_wdith` attribute be present with the groom during import into Unreal Engine, it is not overwritten. If `groom_wdith` is not specified, or cannot be converted from width values, the builder will fal back on a value of 1 centimeter.
 
@@ -137,7 +143,9 @@ Maya can export width values directly on the curves so that there's no need to e
 
 1. In Maya, select the Guides and Group\_ID curves that you want to export.
 
-   Each node needs to have a unique name.
+   > [!NOTE]
+   >
+   > Each node needs to have a unique name.
 2. While in the **Modeling** menu set, use the main menu to click the **Cache** dropdown, then select **Alembic Cache > Export Selection to Alembic**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ac53eb6c-6d0e-4203-afbd-b72dd6defac0/exporttoalembic_exportselection.png)
@@ -173,8 +181,9 @@ The following steps and included script can help you set up your own XGen hair t
    * hair\_file
    * curve\_top\_group
    * uv\_mesh
-
-   You can download the script below [here](https://epicgames.box.com/shared/static/46my2x1sueuc6hlt09ous9czx4o8fhjz.zip).
+   > [!NOTE]
+   >
+   > You can download the script below [here](https://epicgames.box.com/shared/static/46my2x1sueuc6hlt09ous9czx4o8fhjz.zip).
 
    ```
     from maya import cmds
@@ -298,11 +307,13 @@ The following steps and included script can help you set up your own XGen hair t
 6. In Unreal Engine, create a new Material using the **Hair** Shading Model. In the material graph, add a **Hair Attributes** expression and plug the **Root UV** into the **UV** input of the Texture Sample.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f3e6dbec-3203-4d29-ae31-dca854f068e2/hairuv_4_xgen.png)
-
-
-   The `groom_root_uv` attribute specifies per hair the underlying mesh UV which it is attached to. This attribute is optional, and if not specified, a root UV is automatically generated in the engine using a spherical mapping.
+   > [!NOTE]
+   >
+   > The `groom_root_uv` attribute specifies per hair the underlying mesh UV which it is attached to. This attribute is optional, and if not specified, a root UV is automatically generated in the engine using a spherical mapping.
 7. Drag your imported hair Alembic file into the level from the Content Browser, and assign your hair material to it. You should end up with something like this:
 
-   Make sure that your hair Alembic file in the level has a width greater than 0.
+   > [!NOTE]
+   >
+   > Make sure that your hair Alembic file in the level has a width greater than 0.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5238c8e4-9ce7-472e-b63c-4be4414f10d3/hairuv_5_xgen.png)

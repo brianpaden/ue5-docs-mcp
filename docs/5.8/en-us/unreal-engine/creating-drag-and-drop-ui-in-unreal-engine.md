@@ -4,16 +4,22 @@
 
 > Application Version: 5.8
 
+Shows how you can create drag and droppable UI widgets with UMG.
+
 There may be instances in your project where you want your players to be able to interact with UI elements by dragging and dropping them onscreen. This could be to customize interface layouts (positioning health bars or unit frames) or interacting with gameplay systems like inventory screens (adding/removing items around). With UMG you can create these types of interactions with the **DragAndDropOperation** node and override some of the inherited Blueprint Functions based on your method of interaction.
 
 In this example, we take a look at how a player can drag and reposition a health bar on screen with the Left Mouse Button. At the end of this guide, you will have a UI widget that you can drag around inside the viewport and drop at a new location.
+
+[Video: 1\_gfmergn2](https://dev.epicgames.com/community/api/cms/videos/1_gfmergn2/embed.html)
 
 ## 1 - Project Setup
 
 Before we get started, there are a couple assets that we need to create as part of our project setup. In this example, the element in our HUD that we want to drag and drop is the **HealthBar**.
 To do this, we will create a **DragWidget** in the same shape as our Health Bar rather than dragging the actual Health Bar around. This separates the Health Bar programming from the drag and drop function.
 
-For this how-to guide, we are using the **Blueprint Third Person** template project.
+> [!NOTE]
+>
+> For this how-to guide, we are using the **Blueprint Third Person** template project.
 
 1. In the **Content Browser**, create three **Widget Blueprints** called: **DragWidget**, **HealthBar**, and **HUD**.
 
@@ -92,14 +98,18 @@ This step enables us to determine if the player is dragging the Left Mouse Butto
    This converts the absolute coordinates of the Health Bar widget to local space by getting the screen position where the mouse button registered a button down key press. This stores the location as a variable so we can determine where on the widget the player actually clicked and where it gets dropped.
 5. Right-click the **Return Value** of the **Absolute to Local** node, and select **Promote to Variable**. Name the variable **Drag Offset**.
 
+   ![BP script of the OnMouseButtonDown override](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4e1a3a21-b880-4a4e-aeff-c1ba19635641/ue5_1-16-onmousebuttondown-bp-script-2.png)
+
    *Click for full view.*
 
-   Don't worry if you see an error on the On Mouse Button Down node. Once we complete the function it will go away.
+   > [!NOTE]
+   >
+   > Don't worry if you see an error on the On Mouse Button Down node. Once we complete the function it will go away.
 6. Right-click in the graph and add a **Detect Drag if Pressed** node. Set the **Drag Key** to **Left Mouse Button**.
 7. Finish connecting the remaining pins.
    * Connect **Mouse Event** to **Pointer Event**.
    * Connect the **Return Value** pins from **Detect Drag if Pressed** to **Return Node**
-   * Connect the **Exec** pins across the four nodes.
+   * Connect the **Exec** pins across the four nodes.![BP script of the OnMouseButtonDown override](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/79adff84-7a90-423b-96b2-df8ab2f109a8/ue5_1-17-onmousebuttondown-bp-script-3.png)
 
    *Click for full view.*
 
@@ -131,6 +141,8 @@ In this step, we determine what happens when the player is, in fact, dragging th
    * **Self** to **Widget Reference**
    * **Dragged Widget** to **Default Drag Visual**
    * **Drag Offset** to **Drag Offset**
+
+     ![BP script of the OnDragDetected override](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/01593143-ec8c-4b13-b5d2-82882b5d3abd/ue5_1-22-ondragdetected-bp-script-3.png)
 
    *Click for full view.*
 
@@ -166,10 +178,14 @@ Here we set up our main **HUD** Widget Blueprint and override what happens when 
    This checks which type of operation is being performed as part of the **OnDrop** function. If it is **Widget Drag** we get the **WidgetReference** (which we passed through as the widget being dragged), as well as the **DragOffset** (or position in which we started the drag from).
 6. From the **My Geometry** pin, add an **Absolute to Local** node. From the **Pointer Event** pin, add a **GetScreenSpacePosition** node.
 
+   ![BP script of the OnDrop override](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/19cf9c11-49a6-476a-b729-f07328346c51/ue5_1-28-ondrop-bp-script-2.png)
+
    *Click for full view.*
 
    This will tell us the position in 2D space where we released the Left Mouse Button to drop the widget. We will use this minus the **DragOffset** to determine where we should place the widget when it is dropped.
 7. Add a **Subtract** node and subtract the **DragOffset** from the the **Return Value** of **Absolute to Local**.
+
+   ![BP script of the OnDrop override](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/94d194fa-046f-4edc-a50c-48ab07fa1af0/ue5_1-29-ondrop-bp-script-3.png)
 
    *Click for full view.*
 8. Right-click and add **Remove from Parent**, **Add to Viewport**, and **Set Position in Viewport** nodes. Connect the **Exec** pins across all 3 modes in the order listed above, and connect the **Set Position in Viewport** node to the **Return Node**.
@@ -178,11 +194,11 @@ Here we set up our main **HUD** Widget Blueprint and override what happens when 
    * **Widget Reference** pin to **Target** pin on all 3 nodes.
    * **Return Value** pin from the **Vector2D - Vector 2D** node to the **Position** pin.
    * Uncheck **Remove DPIScale**
-   * Check **Return Value**
+   * Check **Return Value**![BP script of the OnDrop override](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f03a3588-c563-4ad7-9342-0b04207885d5/ue5_1-30-ondrop-bp-script-4.png)
 
    *Click for full view.*
 
-   We uncheck **Remove DPIScale** and check the **Return Value** because we do not need to remove the [DPI Scaling](https://dev.epicgames.com/documentation/unreal-engine/dpi-scaling-in-unreal-engine?application_version=5.8). We already handled this function, so we return as true. With this script, we first remove the existing Health Bar widget before re-adding it to the screen in the new location relative to our Drag Offset.
+   We uncheck **Remove DPIScale** and check the **Return Value** because we do not need to remove the [DPI Scaling](dpi-scaling-in-unreal-engine.md). We already handled this function, so we return as true. With this script, we first remove the existing Health Bar widget before re-adding it to the screen in the new location relative to our Drag Offset.
 10. **Compile** and **Save** the **HUD** Widget Blueprint.
 
     ![Compile and Save the HUD Blueprint](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5b81834c-33e3-4921-ba03-cd9fb45aec8e/ue5_1-31-compile-save-hud-widget.png)
@@ -212,6 +228,8 @@ In this step, we configure the **DragWidget**, which is the visual widget we wil
 5. In the **Event Graph**, off of **Event Construct**, add a **Cast to HealthBar** node. Drag in the **Widget Reference** and connect it to the **Object** pin.
 6. From the **As Health Bar** pin, add a **Get Desired Size** node. Connect the Return Value pin to a **Break Vector 2D** node.
 
+   ![BP script of the DragWidget Blueprint](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5418162d-1d1d-45cd-92cb-be7f113c56e3/ue5_1-36-dragwidget-bp-script-1.png)
+
    *Click for full view.*
 
    This gives us the size of our Health Bar and we can set the Size Box to the same size. We could have manually entered the overrides; however, if we change the size of our Health Bar we would then also have to change it here.
@@ -221,6 +239,8 @@ In this step, we configure the **DragWidget**, which is the visual widget we wil
    * **Widget Size** to both **Target** pins
    * Break Vector 2D **X** to **In Height Override**
    * Break Vector 2D **Y** to **In Width Override**
+
+     ![BP script of the DragWidget Blueprint](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/00273a37-1ad8-46ca-b53d-eec4e97fb63e/ue5_1-37-dragwidget-bp-script-2.png)
 
    *Click for full view.*
 9. **Compile** and **Save** the **DragWidget** Blueprint.
@@ -233,6 +253,8 @@ Lastly, we need to add the **HUD** Widget Blueprint to the viewpoint in the **Ch
 
 1. In the **Content Browser** under **Content/ThirdPerson/Blueprints**, open the **BP-ThirdPersonCharacter** Blueprint.
 2. Off the **Event Begin Play** node, add a **Create Widget** node and set the **Class** to **HUD**. Create an **Add to Viewport** node connect it to **SET Show Mouse Cursor**. Add a **Get Player Controller** node and connect the **Return Value** to the **SET Target**.
+
+   ![BP script of the Character Blueprint](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/11882cd3-9ffb-4bd3-9608-5507445c82fa/ue5_1-38-character-bp-script.png)
 
    *Click for full view.*
 3. **Compile** and **Save** the **BP\_ThirdPersonCharacter** Blueprint.

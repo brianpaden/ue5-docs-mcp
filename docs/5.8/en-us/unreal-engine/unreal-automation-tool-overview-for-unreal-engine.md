@@ -4,11 +4,15 @@
 
 > Application Version: 5.8
 
+A host program and a set of utility libraries that enable you to script unattended processes related to Unreal Engine.
+
 **Automation Tool** is a host program and a set of utility libraries you can use to script unattended processes related to **Unreal Engine (UE)** when using C#. Internally, we use Automation Tool for a variety of tasks, including building, cooking, and running games, running automation tests, and scripting other operations to be executed on our build farm.
 
 The source code for Automation Tool, and various scripts that run under it, can be found under `Engine/Source/Programs/AutomationTool`.
 
-While we provide this tool as a courtesy, the level of support we can provide is limited.
+> [!WARNING]
+>
+> While we provide this tool as a courtesy, the level of support we can provide is limited.
 
 ## How Automation Tool Works
 
@@ -16,7 +20,9 @@ While we provide this tool as a courtesy, the level of support we can provide is
 
 When run, Automation Tool finds all automation projects (saved as Visual Studio C# projects with an `.Automation.csproj` extension), compiles them, and then uses reflection to find the appropriate command to be executed. Those commands are implemented as classes derived from the `BuildCommand` base class, and are identified by the class name.
 
-To learn more, read how to [add an automation project](https://dev.epicgames.com/documentation/unreal-engine/create-an-automation-project-in-unreal-engine?application_version=5.8).
+> [!NOTE]
+>
+> To learn more, read how to [add an automation project](create-an-automation-project-in-unreal-engine.md).
 
 ### Running Automation Tool
 

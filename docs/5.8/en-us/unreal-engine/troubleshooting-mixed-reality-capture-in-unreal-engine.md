@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Troubleshooting tips when working with Mixed Reality Capture.
+
 This page provides troubleshooting information for Mixed Reality Capture (MRC).
 
 ## Flickering During Captures
@@ -16,7 +18,7 @@ If you see this kind of behavior, you can change the render target resize rule t
 
 ## Capture Not Displaying on Spectator Screen
 
-The MRC framework uses the [Virtual Reality Spectator Screen](https://dev.epicgames.com/documentation/unreal-engine/virtual-reality-spectator-screen-in-unreal-engine?application_version=5.8) to display the composited scene. This means the Mixed Reality capture will only be displayed when running in Virtual Reality. If your project also uses the spectator screen, then you need to conditionally guard where you use them. There are MRC methods to help with this:
+The MRC framework uses the [Virtual Reality Spectator Screen](virtual-reality-spectator-screen-in-unreal-engine.md) to display the composited scene. This means the Mixed Reality capture will only be displayed when running in Virtual Reality. If your project also uses the spectator screen, then you need to conditionally guard where you use them. There are MRC methods to help with this:
 
 **Get Mixed Reality Capture Texture**  
 Returns the Capture Texture, or a nullptr if there isn't one.
@@ -34,6 +36,8 @@ Toggles whether the capture system is sending the capture texture to the spectat
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8494d0fc-f944-4c7a-9db6-594668447424/03-set-mixed-reality_ue5.png "03-set-mixed-reality_ue5.png")
 
 **An Example of Using the MRC Methods**
+
+![04-bleprint-example_ue5.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/92a3dddd-366b-4738-87ab-fe7f0a4f39a2/04-bleprint-example_ue5.png)
 
 Click image to expand.
 

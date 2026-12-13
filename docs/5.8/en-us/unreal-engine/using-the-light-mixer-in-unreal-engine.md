@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+Editor window that displays all lights in the scene in a compact tabular format for rapid inspection and editing.
+
 The **Light Mixer** provides a dedicated interface tailored to the creative requirements for lighting. Artists can isolate lights, change their visibility, and have relevant settings readily available to achieve a desired look. Lights can also be grouped into collections for quicker access to groups of lights.
 
-The Light Mixer focuses on management of standard [Light Types](https://dev.epicgames.com/documentation/unreal-engine/light-types-and-their-mobility-in-unreal-engine?application_version=5.8) and is complementary to the [Environment Light Mixer](https://dev.epicgames.com/documentation/unreal-engine/environment-light-mixer-in-unreal-engine?application_version=5.8), which focuses on environment lighting components, such as sky, clouds, atmosphere lights, and skylight.
+The Light Mixer focuses on management of standard [Light Types](light-types-and-their-mobility-in-unreal-engine.md) and is complementary to the [Environment Light Mixer](environment-light-mixer-in-unreal-engine.md), which focuses on environment lighting components, such as sky, clouds, atmosphere lights, and skylight.
 
 The Light Mixer panel displays all the lights that exist in the currently loaded Level and its sub-levels. It even shows lights that are components of existing scene Actors or inside Blueprints. You can specify which light parameters you want to display in the panel and change their values directly within this panel.
 
@@ -20,8 +22,8 @@ The **Light Mixer** interface consists of these elements:
 
 ![Light Mixer Interface](https://dev.epicgames.com/community/api/documentation/image/f5f9c082-eae9-4de9-88e7-3676afd09d26)
 
-1. [Toolbar](https://dev.epicgames.com/documentation/unreal-engine/using-the-light-mixer-in-unreal-engine?application_version=5.8#toolbar)
-2. [Light Mixer Panel](https://dev.epicgames.com/documentation/unreal-engine/using-the-light-mixer-in-unreal-engine?application_version=5.8)
+1. [Toolbar](using-the-light-mixer-in-unreal-engine.md#toolbar)
+2. [Light Mixer Panel](using-the-light-mixer-in-unreal-engine.md)
 
 ### Toolbar
 
@@ -78,24 +80,8 @@ Use the **Search Filter** at the top of the Light Mixer panel to filter lights o
 
 ![Light Mixer Search Filter](https://dev.epicgames.com/community/api/documentation/image/71f3a189-e8d3-4b28-90b7-015b47c2a572)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For large scenes with many lights, filtering lights with search can speed up workflows.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> For large scenes with many lights, filtering lights with search can speed up workflows.
 
 ### Selecting Multiple Lights
 
@@ -144,24 +130,8 @@ The right-click **Context Menu** looks and works similarly to the one used in th
 
 ![Light Mixer panel component context menu.](https://dev.epicgames.com/community/api/documentation/image/f011a3bc-afd0-4331-b62c-03fd5b7d5503)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "One additional option provided by the Context Menu is to <strong>Select or Add Collection</strong>, which you can read about in the <a data-document-id=\"4987145\" href=\"https://dev.epicgames.com/documentation/unreal-engine/using-the-light-mixer-in-unreal-engine?application_version=5.8\">Light Collections</a> section below.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> One additional option provided by the Context Menu is to **Select or Add Collection**, which you can read about in the [Light Collections](using-the-light-mixer-in-unreal-engine.md) section below.
 
 ### Edit Options
 
@@ -180,7 +150,7 @@ There are two ways to reparent one or more lights:
 
 ## Light Collections
 
-[Collections](https://dev.epicgames.com/documentation/unreal-engine/filters-and-collections-in-unreal-engine?application_version=5.8) serve as a way to organize Assets into groups into non-destructive user-defined sets. In the Light Mixer panel, you can use this same workflow to make a collection of lights to speed up lighting workflows by organizing and isolating lights that you frequently change for easier access.
+[Collections](filters-and-collections-in-unreal-engine.md) serve as a way to organize Assets into groups into non-destructive user-defined sets. In the Light Mixer panel, you can use this same workflow to make a collection of lights to speed up lighting workflows by organizing and isolating lights that you frequently change for easier access.
 
 All the lights in the scene automatically belong to a default light collection called **All**. This particular collection category doesn't appear until another collection is created.
 
@@ -227,24 +197,8 @@ Right-click the tab of any Light Collection to **Delete**, **Duplicate**, or **R
 
 ![Light Mixer light collection right-click options to delete, duplicate, and rename.](https://dev.epicgames.com/community/api/documentation/image/d9bfb802-5c76-44fe-8605-5dbb1f96a111)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The <strong>All</strong> Light Collection is the only one that cannot be deleted, duplicated, or renamed. Right-clicking it will not expose these options.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The **All** Light Collection is the only one that cannot be deleted, duplicated, or renamed. Right-clicking it will not expose these options.
 
 ### Reordering Light Collections
 
@@ -252,24 +206,8 @@ Reorder Light Collections by left-clicking and dragging them to a new position.
 
 [Video: 1_ozbfs90b](https://dev.epicgames.com/community/api/cms/videos/1_ozbfs90b/embed.html)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The <strong>All</strong> Light Collection is the only one that cannot be reordered.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The **All** Light Collection is the only one that cannot be reordered.
 
 ## Customizing Light Mixer
 
@@ -292,24 +230,8 @@ You can add and remove light attributes by moving the mouse over any **Column** 
 - **Remove** a column for the selected attribute by disabling the checkbox next to a Light attribute that has an enabled checkbox.
 - **Search** for a particular attribute by starting to type when the attribute list is open. A search filter will replace the menu and then only display results that match your search terms.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Currently, when you add any attribute columns to the Light Mixer panel, columns are added in the order in which they appear in the list. Column placement will be configurable in a future release.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Currently, when you add any attribute columns to the Light Mixer panel, columns are added in the order in which they appear in the list. Column placement will be configurable in a future release.
 
 ## Lights as Components
 

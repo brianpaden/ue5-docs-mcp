@@ -1,8 +1,10 @@
 # GetTextureAssetFromPath
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/GetTextureAssetFromPath
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/gettextureassetfrompath
 
 > Application Version: 5.8
+
+GetTextureAssetFromPath (v1) Get a texture asset from a path
 
 ### Description
 

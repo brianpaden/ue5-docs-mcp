@@ -1,6 +1,6 @@
 # Disable Collision Between
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/DisableCollisionBetween
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/disablecollisionbetween
 
 > Application Version: 5.8
 

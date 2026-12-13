@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use the Common Bound Action Bar to automatically display a list of button hints for your UI.
+
 User Interfaces can map Input Actions to onscreen buttons. For example, an options menu with multiple tabs may use the left and right shoulder buttons on a gamepad to toggle between multiple tabs. Interactions such as these are highly contextual, therefore, CommonUI includes a widget called the **Common Bound Action Bar**, which shows all Input Actions in your currently active UI in a single, easily referenced location. Typically, this widget is placed across the bottom of the screen.
 
 ### How the CommonBoundActionBar / NavBar Works
@@ -16,7 +18,9 @@ However, `UCommonUIActionRouterBase` is a local player subsystem, which means it
 
 Not all actions are added to the action bar, nor do they have to be. `FBindUIActionArgs::bDisplayInActionBar` determines if an Input Action will get added to the action bar. This is exposed in Blueprints through the **Display In Action Bar** setting, and you can also access it with `UCommonUserWidget::bDisplayInActionBar` in C++.
 
-As a possible workaround, you can enable Ticking while paused for the Actor or local player who owns player interactions or your UI. You can also make subclasses of widgets and set those to be tickable when paused.
+> [!NOTE]
+>
+> As a possible workaround, you can enable Ticking while paused for the Actor or local player who owns player interactions or your UI. You can also make subclasses of widgets and set those to be tickable when paused.
 
 ## Implement the CommonBoundActionBar in Your UI
 
@@ -33,18 +37,22 @@ To set up the Common Bound Action Bar:
    ![Composition of a simple Common Bound Action Button](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e6c2bc1b-59dc-41bc-96da-5011368e0ca4/textactionname.png)
 4. Name your Common Text Widget "**Text\_ActionName**". `UCommonBoundActionButton` binds the text widget to the InputAction's text based on this specific name.
 
-   If you do not rename your Common Text Widget to "Text\_ActionName", your Blueprint will fail to compile.
+   > [!WARNING]
+   >
+   > If you do not rename your Common Text Widget to "Text\_ActionName", your Blueprint will fail to compile.
 5. Add your CommonBoundActionButton to the **Action Button Class** for your CommonBoundActionBar.
 
    ![Setting the Action Button Class in the CommonBoundActionBar's Details pannel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f329c0e3-b30a-4925-b06c-813fe68a6a15/actionbuttonclass.png)
 6. Select the CommonUI widgets in your UI whose actions you want to display in the CommonBoundActionBar, then set **Display in Action Bar** to **true**. In C++, this is represented with `bDisplayInActionBar`.
 
    ![The Display In Action Bar setting in the widget's Details panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/11726cca-2744-4911-88b1-5a99ffcdde6d/displayinactionbar.png)
-
-
-   `bDisplayInActionBar` is a member of `UCommonUserWidget` and its derived classes, like `UCommonButtonBase`. Like Input Actions themselves, it is not available in base UMG's library of widgets.
+   > [!NOTE]
+   >
+   > `bDisplayInActionBar` is a member of `UCommonUserWidget` and its derived classes, like `UCommonButtonBase`. Like Input Actions themselves, it is not available in base UMG's library of widgets.
 7. Make sure that the widgets containing the Input Actions you want to display are **Activated**. This means that either the widgets themselves must be Activatable Widgets, or they must be children of an Activatable Widget.
 
-Activatable Widgets start in a deactivated state by default. You can call `UCommonUserWidget::Activate` to manually activate these widgets, or you can use the **Auto Activate** setting (UCommonActivatableWidget::bAutoActivate) to make them self-Activate on being added to the Viewport.
+> [!NOTE]
+>
+> Activatable Widgets start in a deactivated state by default. You can call `UCommonUserWidget::Activate` to manually activate these widgets, or you can use the **Auto Activate** setting (UCommonActivatableWidget::bAutoActivate) to make them self-Activate on being added to the Viewport.
 
 When playing, assuming the widgets containing your actions are activated, the actions should display in the navigation bar.

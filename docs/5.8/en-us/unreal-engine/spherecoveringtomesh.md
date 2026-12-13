@@ -1,6 +1,6 @@
 # Sphere Covering to Mesh
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SphereCoveringtoMesh
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/spherecoveringtomesh
 
 > Application Version: 5.8
 

@@ -4,11 +4,17 @@
 
 > Application Version: 5.8
 
+Creating and setting up a new Global shader via a Plugin.
+
 The Unreal Engine Plugin system enables anyone to add a wide range of new functionality without the need to recompile and distribute the entire engine. In the following How - To we will recreate the Lens Distortion global shader plugin to demonstrate how you would go about implementing a global shader that is controllable via Blueprints.
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ea5f1405-39ce-48b8-b632-7d4de74c5f2f/ht_hero_image.png)
 
 Click for full image.
 
-For this example, we will be re-creating the existing Lens Distortion plugin that can be found in **Engine\Plugins\Compositing\LensDistortion** to a new Plugin called **Foo** to demonstrate how you would implement this workflow.
+> [!NOTE]
+>
+> For this example, we will be re-creating the existing Lens Distortion plugin that can be found in **Engine\Plugins\Compositing\LensDistortion** to a new Plugin called **Foo** to demonstrate how you would implement this workflow.
 
 The Shaders in Plugins Quick Start will walk you through creating and using global shader as a Plugin.
 
@@ -23,17 +29,25 @@ Before you can start creating a new Plugin for Unreal Engine you will first need
 3. When the project has finished compiling, press the **F5** key inside Visual Studio to launch the ShadersInPlugins project in the Unreal Engine Editor.
 4. Once the Unreal Engine Editor has finished loading, open up the **Plugins** manager by going to **Edit** > **Plugins** and then click on the **New Plugin** option that is on the lower right-hand side of the Plugin window to bring up the New Plugin creation window.
 
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9d7224a5-6e40-4653-82aa-8ade4f64cf67/ht_shadersinplugins_02.png)
+
    Click for full image.
 5. From the **New Plugin** window, select the **Blank** plugin and then input the name **Foo** for the name and keeping all of the settings as default. When all of that is completed, press the **Create Plugin** button to create all of the initial required content for the plugin.
+
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3f2d1444-eb62-4fba-b650-473d4aa1dd39/ht_shadersinplugins_03.png)
 
    Click for full image.
 6. When that is completed, shut down Unreal Engine and Visual Studio and then go to the **Plugins** > **Foo** plugin folder that was created inside your project folder.
 7. Inside the Foo plugins folder, add a new folder called **Shaders** and then inside of that folder, create a new folder called **Private**.
 
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9e230b5a-1a23-49c8-84bd-f27e43ea2937/ht_shadersinplugins_04.png)
+
    Click for full image.
 8. Inside of the Private folder, create a new text file and call it **MyShader.USF** and then copy and paste the following HLSL code into this file, saving the file when completed.
 
-   Make sure that you change the file extension to **.USF** or Unreal Engine will not understand that this is a shader file.
+   > [!NOTE]
+   >
+   > Make sure that you change the file extension to **.USF** or Unreal Engine will not understand that this is a shader file.
 
    ```
         // Copyright 1998-2018 Epic Games, Inc. All Rights Reserved.
@@ -200,7 +214,9 @@ Before you can start creating a new Plugin for Unreal Engine you will first need
    ```
 10. Next, go to **Plugins\Foo\Source\Foo** and create a new folder called, **Classes** and then copy both the **LensDistortionAPI.h** and **LensDistortionBlueprintLibrary.h** files from **Engine\Plugins\Compositing\LensDistortion** to this newly created folder.
 
-    The files that we will be copying can be found in **Engine\Plugins\Compositing\LensDistortion**.
+    > [!NOTE]
+    >
+    > The files that we will be copying can be found in **Engine\Plugins\Compositing\LensDistortion**.
 
     * Classes - Create New Folder
 
@@ -217,7 +233,9 @@ Before you can start creating a new Plugin for Unreal Engine you will first need
     ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b9a6bc53-5307-435a-839e-2d7dd2af7683/ht_shadersinplugins_07.png)
 13. Reopen your Visual Studio solution and then go to Foo > Classes and open up the **LensDistortionAPI.h** file. Inside this file replace **FLensDistortionCameraModel** with **FFooCameraModel**.
 
-    You should replace FLensDistortionCameraModel with FFooCameraModel **four** times in this file.
+    > [!NOTE]
+    >
+    > You should replace FLensDistortionCameraModel with FFooCameraModel **four** times in this file.
 
     ```
              // Copyright 1998-2018 Epic Games, Inc. All Rights Reserved.
@@ -323,7 +341,9 @@ Before you can start creating a new Plugin for Unreal Engine you will first need
     ```
 14. Next, open up the **LensDistortionBlueprintLibrary.h** file. This file controls how this node will show up in Blueprints so not only do we need to replace **FLensDistortionCameraModel** with **FFooCameraModel**, we also need to change the **Category = "Lens Distortion"** to **Category = "Foo | Lens Distortion"**.
 
-    You should replace FLensDistortionCameraModel with FFooCameraModel **six** times in this file.
+    > [!NOTE]
+    >
+    > You should replace FLensDistortionCameraModel with FFooCameraModel **six** times in this file.
 
     ```
          // Copyright 1998-2018 Epic Games, Inc. All Rights Reserved.
@@ -395,7 +415,9 @@ Before you can start creating a new Plugin for Unreal Engine you will first need
     * **FLensDistortionCameraModel** with **FFooCameraModel**
     * **ULensDistortionBlueprintLibrary** with **UFooBlueprintLibrary**
 
-      You should replace FLensDistortionCameraModel with FFooCameraModel **two** times and ULensDistortionBlueprintLibrary with UFooBlueprintLibrary **four** times.
+      > [!NOTE]
+      >
+      > You should replace FLensDistortionCameraModel with FFooCameraModel **two** times and ULensDistortionBlueprintLibrary with UFooBlueprintLibrary **four** times.
 
       ```
             // Copyright 1998-2018 Epic Games, Inc. All Rights Reserved.
@@ -436,7 +458,9 @@ Before you can start creating a new Plugin for Unreal Engine you will first need
       ```
 16. Next, in the **Private** folder open up the **LensDistortionRendering.cpp** file and replace **FLensDistortionCameraModel** with **FFooCameraModel**
 
-    You should replace FLensDistortionCameraModel with FFooCameraModel **six** times in this file.
+    > [!NOTE]
+    >
+    > You should replace FLensDistortionCameraModel with FFooCameraModel **six** times in this file.
 
     ```
              // Copyright 1998-2018 Epic Games, Inc. All Rights Reserved.
@@ -887,10 +911,12 @@ Before you can start creating a new Plugin for Unreal Engine you will first need
 22. Inside of the Plugins manager, scroll down to the bottom and look for the **Project** section and in this section, you should see your Plugin.
 
     ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ac3b5e4d-198f-4042-9cfe-409800129ccd/ht_shadersinplugins_09.png)
-
-
-    If your plug is not enabled, enable it by clicking on the checkmark box next to its name and re-start the Unreal Engine editor.
+    > [!NOTE]
+    >
+    > If your plug is not enabled, enable it by clicking on the checkmark box next to its name and re-start the Unreal Engine editor.
 23. To check to make sure everything is there, open up the Level Blueprint and right - click in the Event Graph inputting **Foo** into the search box. Once that is complete, you should now see all of the items that were added to the Foo Camera category.
+
+    ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4c1f6231-76fd-4f58-82e9-92cf002b389e/ht_shadersinplugins_10.png)
 
     Click for full image.
 
@@ -909,6 +935,8 @@ With the Plugin now verified to be working, in the following section you will be
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4fa9a8e7-cce3-4a29-944e-107869a29005/ht_shadersinplugins_12.png)
 3. Open up MAT\_RT Material and then add the RT\_00 Render Target to the Material Graph, connecting its output to the Base Color input on the Main Material Node, pressing the **Apply** and **Save** button when done.
+
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4210d4c2-04b9-48b7-ac94-b72c0db78417/ht_shadersinplugins_13.png)
 
    Click for full image.
 4. Next, open up the DrawUVDisToRenderTarget Blueprint and create/add the following variables and nodes to the Event Graph.
@@ -931,16 +959,26 @@ With the Plugin now verified to be working, in the following section you will be
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cdcc3771-c752-4a90-9899-47d8da9bfc41/ht_shadersinplugins_14.png)
 5. To easily demonstrate how the Draw UVDisplacement to Render Target will warp the supplied render target, you will need to setup your up Blueprint so that the values input into the **K1** and **K2** inputs on the Draw UVDisplacement to Render Target node can be increase or decrease by the press of a button. To accomplish this, setup the nodes in the Event Graph so that they match the following image:
 
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fe47063d-2269-411a-91bd-9f79a9cd82eb/ht_shadersinplugins_15.png)
+
    Click for full image.
 
-   Do not forget to input your Render Target into the **Output Render Target** or you will not see anything happen.
+   > [!NOTE]
+   >
+   > Do not forget to input your Render Target into the **Output Render Target** or you will not see anything happen.
 6. With the required Blueprint logic now setup, make sure to **Compile** and **Save** your Blueprint and then drag your Blueprint from the **Content Browser** into a **level**. When completed, select the Blueprint and under **Input** change the **Auto Receive Input** from **Disabled** to **Player 0**.
+
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1131e2c8-b083-4e94-87fd-4327b0e34502/ht_shadersinplugins_16.png)
 
    Click for full image.
 7. Next, select the floor and duplicate it by pressing **CTRL + W** and then rotate it **-90 degrees** in the **X** axis then drag the Material **MAT\_RT** onto it so you can see the effect the of the Draw UVDisplacement to Render Target.
 
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4fa179e7-27db-4ac4-aced-439e14d1f8d3/ht_shadersinplugins_17.png)
+
    Click for full image.
 8. With everything now setup, press the **Play** button and then press the **W** and **S** keys to warp the Render Target that was input into the Draw UVDisplacement to Render Target node like in the following video.
+
+   [Video: https://www.youtube.com/watch?v=VCMGiSTM3-s](https://www.youtube.com/watch?v=VCMGiSTM3-s)
 
 ### End Result
 

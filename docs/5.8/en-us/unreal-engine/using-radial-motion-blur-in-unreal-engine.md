@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This page describes how to set up Radial Motion Blur in a Material.
+
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/aa268dc3-aaeb-436d-ad52-8ef296c414e9/perbonemotionblurtopicimage-1.png "PerBoneMotionBlurTopicImage-1.png")
 
 The standard **Motion Blur** that Unreal Engine supports assumes that a point on an object's surface moves in a straight line from frame to frame, and then uses information from where that point was located during the previous frame to apply the blur effect.
@@ -19,6 +21,8 @@ This tutorial will walk you through the process of setting up the Radial Motion 
 ## Required Setup
 
 This tutorial requires assets found in the **Content Examples** sample project. If you do not already have this sample project, download and install it from the **Learn** tab in the Epic Games Launcher.
+
+![Epic Games Launcher Learn tab](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a0967264-ac9f-4f20-b693-56ce478f74fd/launcher-feature-samples.png)
 
 Click for full image.
 
@@ -38,17 +42,21 @@ To use the Radial Motion Blur Material in your own project, you can right-click 
 
 ![Migrate Assets tool](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1c345804-e40c-4808-a2e3-25f7b8f1e3ba/migrating-assets.png)
 
-The Migrate Assets tool will automatically include both MI\_RadialMotionBlur and the base RadialMotionBlur Material in the migration. For more information on this topic, see the guide on [Migrating Assets](https://dev.epicgames.com/documentation/unreal-engine/migrating-assets-in-unreal-engine?application_version=5.8).
+The Migrate Assets tool will automatically include both MI\_RadialMotionBlur and the base RadialMotionBlur Material in the migration. For more information on this topic, see the guide on [Migrating Assets](migrating-assets-in-unreal-engine.md).
 
 ## Steps
 
 1. Make sure the Unreal Editor is closed. Inside your project folder, navigate to the **Config** folder and locate **DefaultEngine.ini**.
+
+   ![DefaultEngine file location](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d0cc5752-05aa-4cc8-8453-194ed719d543/default-engine-location.png)
 
    Click image to enlarge.
 2. Open **DefaultEngine.ini** with a text editor, and in the **[/Script/Engine.RendererSettings]** section add **r.CustomDepth=3**.
 
    ![Custom Depth 3](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0fe6a8ee-750d-4dfa-b37b-bdf24bccd573/custom-depth-three.png)
 3. Radial Motion Blur requires two **Static Meshes**: The mesh that you want to apply the Radial Motion Blur to, and a "dummy" mesh that will cover it. The dummy Mesh needs to not only cover the object that will be blurred, it also needs to completely cover the space that it will sweep through while rotating, and it should wrap around that swept space as tightly as possible without intersecting with the original object's geometry.
+
+   ![Motion Blur dummy Mesh setup](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/77379497-1a6a-41a1-bb89-b8f0cfed4ade/perbonemotionblur_blurobject.png)
 
    Click image to enlarge.
 
@@ -57,17 +65,25 @@ The Migrate Assets tool will automatically include both MI\_RadialMotionBlur and
    ![SM_Wheel Static Mesh location](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/281ded06-c79c-42c9-8b89-c5d2fe4c4b24/sm-wheel-content-browser.png)
 4. Create a new **StaticMeshActor** by dragging **SM\_Wheel** into the scene.
 
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ad4691c8-7918-41f6-8656-064beddec9f8/drag-wheel-into-scene.png)
+
    Click image to enlarge.
 5. In the **Details Panel** for this StaticMeshActor, click the **Create Blueprint from Selection** button to create a new Blueprint based on this Actor. Name the Blueprint **BP\_StaticMesh\_MotionBlur** and save it to your **Blueprints** folder. The Static Mes is converted to a Blueprint Actor type and the **Blueprint Editor** will automatically open.
 
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a8a909ac-2717-469c-b185-c552665e83a2/create-blueprint-from-selection.png)
+
    Click image to enlarge.
 6. In the **Blueprint Editor**, locate the **Components Panel** and select the **StaticMeshComponent** for your Mesh. Then, in the **Details Panel**, expand the **Advanced** section under **Rendering**. Set **Render Custom Depth Pass** to True, then set **Custom Depth Stencil Value** to 5.
+
+   ![Blueprint Editor render settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/49fe11b8-b7cb-46e8-b9f1-d01188bc580a/blueprint-editor-render-settings.png)
 
    Click for full image.
 7. In the **Components Panel**, click the **Add Component** button. Select **Static Mesh** in the drop-down list to add a new StaticMeshComponent as a child of the base Mesh. Re-name this Mesh "**MotionBlur Mesh**".
 
    ![Add Static Mesh component](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/db2d172f-8b89-4f1b-a279-923678129872/add-static-mesh-component.png)
 8. In the **Details Panel**, set the Static Mesh for your MotionBlur Mesh to **SM\_Wheel\_Blur**. Rotate it **90°** on the x-axis so that it fits over the base Mesh. In the Materials section, ensure that it has the **MI\_RadialMotionBlur** Material Instance applied.
+
+   ![Static Mesh details panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8a344611-aa1f-4aad-96be-78c4331df146/sm-wheel-blur-mesh.png)
 
    Click for full image.
 
@@ -97,9 +113,6 @@ The following two image sequences show how the visuals of the Radial Blur ar
 
 This Angle parameter is used to control the intensity of the Radial Blur. The higher it is, the faster the object will look like it is rotating.
 
-
-
-
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1567630e-562a-46af-91ef-095fa964d5cb/rimradius_0.png)
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2fb57b87-447c-4c4f-a32a-78038922e238/rimradius_20.png)
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0d585e7f-17b8-44de-936e-d7c597b9749d/rimradius_25.png)
@@ -112,4 +125,4 @@ You can reuse this new Actor type that you've created to make all kinds of objec
 
 ![Radial Motion Blur on multiple shapes](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bd5b6c17-f1db-42d2-bd03-6cbb7d3a7267/motionblur_othershapes.png)
 
-Finally, if you want different objects to have different settings, create new Material Instances based on the **RadialMotionBlur** Material and give them the desired settings accordingly. For more information about how to create Material Instances, see the guide on [Creating and Using Material Instances](https://dev.epicgames.com/documentation/unreal-engine/creating-and-using-material-instances-in-unreal-engine?application_version=5.8).
+Finally, if you want different objects to have different settings, create new Material Instances based on the **RadialMotionBlur** Material and give them the desired settings accordingly. For more information about how to create Material Instances, see the guide on [Creating and Using Material Instances](creating-and-using-material-instances-in-unreal-engine.md).

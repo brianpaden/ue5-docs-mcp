@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+The Active Timer system allows Slate to enter a Sleep state when no UI needs to update.
+
 Slate is an "immediate mode" UI framework, meaning it redraws the entire UI each frame. This is great for very dynamic interfaces that are rich with graphics and animations, but results in unnecessary processor usage when nothing in the UI needs to change. Using the Active Timer system in Slate allows it to enter a Sleep state when no UI needs to update. The Active Timer feature should be utilized when working on editor UI, but not when working on UI for a game with a real-time viewport.
 
 Slate sleeps whenever both of the following are true for a given frame:
@@ -42,17 +44,19 @@ There are three methods that can be used to unregister an active timer.
 * Pass the `FActiveTimerHandle` that was returned by `SWidget::RegisterActiveTimer()` to `SWidget::UnRegisterActiveTick()`.
 * Destroy the widget that the active timer is registered under.
 
-Currently active timers are an all-or-nothing situation, so if a single active timer needs to execute, all of Slate will be ticked. Furthermore, there is no limit to the number of active timers
-a widget can have registered concurrently. This can be extremely useful, but also introduces the possibility of duplicate registrations. To prevent them, track registration status in one of the
-following ways:
-
-* Keep a flag in the widget to track whether the active timer is registered.
-
-  + Search for `bIsActiveTimerRegistered` in the UE4 codebase for examples.
-* Store a weak pointer to the `FActiveTimerHandle` returned by `RegisterActiveTimer()` and only register when it's invalid.
-
-  + Search for `TWeakPtr<FActiveTimerHandle> ActiveTimerHandle` in the UE4 codebase for examples.
-  + To save memory, only use this method if the active timer ever needs to be explicitly unregistered.
+> [!NOTE]
+>
+> Currently active timers are an all-or-nothing situation, so if a single active timer needs to execute, all of Slate will be ticked. Furthermore, there is no limit to the number of active timers
+> a widget can have registered concurrently. This can be extremely useful, but also introduces the possibility of duplicate registrations. To prevent them, track registration status in one of the
+> following ways:
+>
+> * Keep a flag in the widget to track whether the active timer is registered.
+>
+>   + Search for `bIsActiveTimerRegistered` in the UE4 codebase for examples.
+> * Store a weak pointer to the `FActiveTimerHandle` returned by `RegisterActiveTimer()` and only register when it's invalid.
+>
+>   + Search for `TWeakPtr<FActiveTimerHandle> ActiveTimerHandle` in the UE4 codebase for examples.
+>   + To save memory, only use this method if the active timer ever needs to be explicitly unregistered.
 
 ## Common Use Cases
 
@@ -61,18 +65,22 @@ For the following common use cases, here are some suggested active timer setups:
 * **When triggering some action:**
 
   + Register an active timer w/ period 0 that always returns `EActiveTimerReturnType::Stop`.
-* **When performing some sort of animation or interpolation that is not controlled by an [FCurveSequence](https://dev.epicgames.com/documentation/unreal-engine/slate-ui-sleeping-and-active-timers-in-unreal-engine?application_version=5.8#fcurvesequenceandactivetimers):**
+* **When performing some sort of animation or interpolation that is not controlled by an [FCurveSequence](slate-ui-sleeping-and-active-timers-in-unreal-engine.md#fcurvesequenceandactivetimers):**
 
   1. When inertial scrolling begins, register an active timer with period 0 to update the scroll each frame.
   2. Until the destination is reached, return `EActiveTimerReturnType::Continue`.
   3. Upon reaching the target destination, return `EActiveTimerReturnType::Stop` to unregister.
 
-     An example of this is inertial scrolling; see `SScrollBox` for an example.
+     > [!TIP]
+     >
+     > An example of this is inertial scrolling; see `SScrollBox` for an example.
 * **When taking action after a delay, like opening a different sub-menu, or docking a tab:**
 
   + Register with a positive non-zero delay
 
-    The period on an active timer cannot be changed once registered. To "reset" the delay before execution, the active timer must be explicitly unregistered and re-registered.
+    > [!NOTE]
+    >
+    > The period on an active timer cannot be changed once registered. To "reset" the delay before execution, the active timer must be explicitly unregistered and re-registered.
 * **When performing an action periodically and indefinitely:**
 
   + Register with a positive non-zero period and just keep returning `EActiveTimerReturnType::Continue`.

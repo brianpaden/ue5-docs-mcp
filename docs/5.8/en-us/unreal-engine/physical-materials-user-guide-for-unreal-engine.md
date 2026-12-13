@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Guide to the creation and application of Physical Materials in Unreal Engine.
+
 This document will cover the creation and usage of **Physical Materials** as well as enabling or editing **Surface Types** for your project.
 
 ## Creation
@@ -21,7 +23,7 @@ This document will cover the creation and usage of **Physical Materials** as wel
 
    ![Click Save](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/542b825b-6f0b-48b9-8337-093831157cf9/icon-save-asset-40x.png)
 
-See the [Physical Material Reference](https://dev.epicgames.com/documentation/unreal-engine/physical-materials-reference-for-unreal-engine?application_version=5.8) for information on the properties of the Physical Material.
+See the [Physical Material Reference](physical-materials-reference-for-unreal-engine.md) for information on the properties of the Physical Material.
 
 ### Surface Type
 
@@ -71,8 +73,10 @@ If specific Physics Bodies need differing Physical Materials, you can then adjus
 The default behavior for Physics interactions with Skeletal Meshes is to only interact with its associated Physics Asset, so the Skeletal Mesh's material's Physical Material will
 not be used.
 
-With Physics Assets, though you are setting the Simple Collision Physical Material, when you trace against a Physics Asset, you will need to do a complex trace and the complex trace
-will return the Physical Material listed in the Simple Collision Physical Material property of the hit Physics Body.
+> [!NOTE]
+>
+> With Physics Assets, though you are setting the Simple Collision Physical Material, when you trace against a Physics Asset, you will need to do a complex trace and the complex trace
+> will return the Physical Material listed in the Simple Collision Physical Material property of the hit Physics Body.
 
 ### Static Mesh
 

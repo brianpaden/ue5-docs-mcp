@@ -1,6 +1,6 @@
 # Sphere Trace By Object Types
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SphereTraceByObjectTypes
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/spheretracebyobjecttypes
 
 > Application Version: 5.8
 

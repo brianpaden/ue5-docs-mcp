@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This page describes how to configure UGS for deployment as a studio.
+
 This page describes how to configure **UnrealGameSync (UGS)** for deployment as a studio.
 
 ## Orientation
@@ -16,8 +18,8 @@ The UnrealGameSync solution consists of the following projects:
 | --- | --- |
 | **UnrealGameSync** | The main program. |
 | **UnrealGameSyncLauncher** | Launcher for UGS, which automatically updates the main program executable when a new version is available. |
-| **MetadataServer** | REST API that deploys alongside UGS to enable its full feature set, including commenting on builds, voting on build health and marking bad builds, and displaying **Continuous Integration System (CIS)** results submitted by PostBadgeStatus.  The Metadata Server must be deployed to the Windows Server machine with IIS 7.0 or higher and .NET 4.6.2 installed. |
-| **Installer** | MSI installer for UnrealGameSyncLauncher. This is typically used to get the launcher on developer machines, which can then automatically update and run the program from Perforce.  Requires Wix 3.8 to build. |
+| **MetadataServer** | REST API that deploys alongside UGS to enable its full feature set, including commenting on builds, voting on build health and marking bad builds, and displaying **Continuous Integration System (CIS)** results submitted by PostBadgeStatus.  [!NOTE]  The Metadata Server must be deployed to the Windows Server machine with IIS 7.0 or higher and .NET 4.6.2 installed. |
+| **Installer** | MSI installer for UnrealGameSyncLauncher. This is typically used to get the launcher on developer machines, which can then automatically update and run the program from Perforce.  [!NOTE]  Requires Wix 3.8 to build. |
 | **PostBadgeStatus** | Utility to push build results to a MetadataServer instance. |
 
 ## Configuration
@@ -29,7 +31,7 @@ These settings are:
 | Setting | Description |
 | --- | --- |
 | `ApiUrl` | URL of a running instance of the metadata service (see below) used to surface information to developers. |
-| `DefaultDepotPath` | The default Perforce depot path that UnrealGameSyncLauncher should sync UnrealGameSync executables from.  See below for how this folder should be laid out. |
+| `DefaultDepotPath` | The default Perforce depot path that UnrealGameSyncLauncher should sync UnrealGameSync executables from.  [!NOTE]  See below for how this folder should be laid out. |
 | `bSendTelemetry` | Whether to post telemetry about build times to the metadata service. |
 
 ## Auto-Update
@@ -40,7 +42,9 @@ A rarely updated launcher application is manually installed on each developers m
 
 No workspace is required for these files to be synced; they are fetched from the Perforce server in a stateless way.
 
-Wix 3.8 is required to build the installer.
+> [!NOTE]
+>
+> Wix 3.8 is required to build the installer.
 
 The path that UnrealGameSyncLauncher uses to update the application is specified by the `DefaultDepotPath` variable compiled into the application via `DeploymentSettings.cs` (link above). This folder should be laid out as follows (example for `DefaultDepotPath = "//depot/UnrealGameSync"`):
 
@@ -54,7 +58,9 @@ The path that UnrealGameSyncLauncher uses to update the application is specified
 `//depot/UnrealGameSync/`**UnstableRelease/UnrealGameSync.pdb**
 `//depot/UnrealGameSync/`**UnstableRelease/Ionic.Zip.Reduced.dll**
 
-There are two copies of UnrealGameSync checked in — one under the "Release" folder, and a second under the "UnstableRelease" folder.
+> [!NOTE]
+>
+> There are two copies of UnrealGameSync checked in — one under the "Release" folder, and a second under the "UnstableRelease" folder.
 
 The executable under the `Release` folder is used by default, but the `UnstableRelease` folder can be used to distribute test builds to users that opt in to it via the **Application Settings** dialog in UGS, or by holding down the shift key while starting the launcher.
 
@@ -70,11 +76,15 @@ UGS can communicate with a web service to share information between team members
 
 The metadata service is implemented with ASP.NET and requires setting up a MySql instance for the database backend.
 
-It is recommended to host an IIS instance with the MetadataServer and the database backend on separate machines, as the database process should (ideally) be available to consume all available machine resources — however, this is not necessary.
+> [!TIP]
+>
+> It is recommended to host an IIS instance with the MetadataServer and the database backend on separate machines, as the database process should (ideally) be available to consume all available machine resources — however, this is not necessary.
 
 ### Setting up the MySql Backend
 
-Before continuing, note that the minimum requirement is [MySQL 8.0](https://dev.mysql.com/doc/relnotes/mysql/8.0/en/).
+> [!NOTE]
+>
+> Before continuing, note that the minimum requirement is [MySQL 8.0](https://dev.mysql.com/doc/relnotes/mysql/8.0/en/).
 
 To set up the MySql backend, perform the following steps:
 
@@ -87,12 +97,17 @@ To set up the MySql backend, perform the following steps:
    3. **Authentication Method**: Use Strong Password Encryption
    4. For **Accounts** and **Roles**:
       1. Pick a root username and password.
-         Do not lose the password because this is the master account to the database.
+         > [!NOTE]
+         >
+         > Do not lose the password because this is the master account to the database.
       2. Add another user as a service account that your IIS instance will use to connect.
-         Do not use the root account.
+         > [!NOTE]
+         >
+         > Do not use the root account.
    5. **Windows Service** (assuming the installation is on a Windows machine): You can leave these options alone.
-
-   Install MySql Workbench on your local workstation: <https://dev.mysql.com/downloads/workbench/>. With MySQL Workbench, you can view and manipulate the database. Also, you can perform administrative tasks such as backups and restores.
+   > [!TIP]
+   >
+   > Install MySql Workbench on your local workstation: <https://dev.mysql.com/downloads/workbench/>. With MySQL Workbench, you can view and manipulate the database. Also, you can perform administrative tasks such as backups and restores.
 
 #### Troubleshooting
 
@@ -108,11 +123,15 @@ Start MySQL server from the command-line and run:
 	mysql > SET GLOBAL sql_mode=(SELECT_REPLACE(@@sql_mode, 'ONLY_FULL_GROUP_BY', ''));
 ```
 
-If you are a Windows user experiencing difficulty running MySQL server from the command-line, read the MySQL 8.0 Reference Manual, [Starting MySQL from the Windows Command Line](https://dev.mysql.com/doc/refman/8.0/en/windows-start-command-line.html).
+> [!NOTE]
+>
+> If you are a Windows user experiencing difficulty running MySQL server from the command-line, read the MySQL 8.0 Reference Manual, [Starting MySQL from the Windows Command Line](https://dev.mysql.com/doc/refman/8.0/en/windows-start-command-line.html).
 
 ###### Method 2: Modifying the Option File
 
-**Required:** If you do not know how to use MySQL options files, read the MySQL 8.0 Reference Manual, [Using Option Files](https://dev.mysql.com/doc/refman/8.0/en/option-files.html).
+> [!NOTE]
+>
+> **Required:** If you do not know how to use MySQL options files, read the MySQL 8.0 Reference Manual, [Using Option Files](https://dev.mysql.com/doc/refman/8.0/en/option-files.html).
 
 1. Locate and open the `my.cnf` option file.
 2. Run this query to check `sql_mode`:
@@ -134,13 +153,17 @@ If you are a Windows user experiencing difficulty running MySQL server from the 
    		
    ```
 
-   Note that the statement does not include the `ONLY_FULL_GROUP_BY` value.
+   > [!NOTE]
+   >
+   > Note that the statement does not include the `ONLY_FULL_GROUP_BY` value.
 5. Restart the MySQL server.
 
-For additional information, check out these MySQL 8.0 Reference Manual sections:
-
-* Server [SQL Modes](https://dev.mysql.com/doc/refman/8.0/en/sql-mode.html)
-* MySQL [Handling of GROUP BY](https://dev.mysql.com/doc/refman/8.0/en/group-by-handling.html)
+> [!NOTE]
+>
+> For additional information, check out these MySQL 8.0 Reference Manual sections:
+>
+> * Server [SQL Modes](https://dev.mysql.com/doc/refman/8.0/en/sql-mode.html)
+> * MySQL [Handling of GROUP BY](https://dev.mysql.com/doc/refman/8.0/en/group-by-handling.html)
 
 ### Setting up the Metadata Service
 
@@ -157,7 +180,9 @@ To set up the metadata service, perform the following steps:
    		
    ```
 
-   `service_account_username` and `service_account_password` are the account credentials entered during the MySql setup process.
+   > [!NOTE]
+   >
+   > `service_account_username` and `service_account_password` are the account credentials entered during the MySql setup process.
 4. The database is seeded automatically the first time the site is launched.
 
 To verify that the server is configured correctly, open `servername.com/api/latest` in a web browser. You should see something like this:
@@ -170,7 +195,9 @@ To verify that the server is configured correctly, open `servername.com/api/late
 	</LatestData>
 ```
 
-To ensure that the database initializes properly, the site will terminate if it cannot be created or found. If you deploy your site and receive a 404 error, this is likely the reason. Check your connection string and if on separate instances, the IIS instance can communicate with the database.
+> [!NOTE]
+>
+> To ensure that the database initializes properly, the site will terminate if it cannot be created or found. If you deploy your site and receive a 404 error, this is likely the reason. Check your connection string and if on separate instances, the IIS instance can communicate with the database.
 
 ## Integrating with your Build Process
 
@@ -206,10 +233,12 @@ The command-line syntax for `PostBadgeStatus` is as follows:
 
 You can add a project logo to be displayed in UGS by placing a `Build\UnrealGameSync.png` file in the directory containing your project. The image will be scaled to a height of 126 pixels.
 
-We recommend pixel dimensions of 200x126.
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/72bc0fe0-71c1-483d-bbca-3360ac16f932/brandpxdim.png "BrandPxDim.png")
-
-*Feel free to download this reference image.*
+> [!TIP]
+>
+> We recommend pixel dimensions of 200x126.
+> ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/72bc0fe0-71c1-483d-bbca-3360ac16f932/brandpxdim.png "BrandPxDim.png")
+>
+> *Feel free to download this reference image.*
 
 ### Project Config Files
 
@@ -259,7 +288,9 @@ The following settings are available:
   		
   ```
 
-  Icons are supported using `:icon:` syntax; however, `:alert:` is the only icon that is currently available.
+  > [!NOTE]
+  >
+  > Icons are supported using `:icon:` syntax; however, `:alert:` is the only icon that is currently available.
 * Customize the size and arrangement of badges in the CIS column:
 
   ```
@@ -278,11 +309,13 @@ The following settings are available:
   		
   ```
 
-  + `UniqueId` should be a randomly generated GUID.
-  + `Name` displays in the UGS UI.
-  + `Paths` can be separated by semicolons.
-
-  To modify existing category settings, specify its `GUID`, which is in the `DefaultSyncCategories` array in `.../UnrealGameSync/Workspace.cs`. By default, UGS will append your specified paths to the existing list, but setting `Clear=true` will replace it.
+  > [!NOTE]
+  >
+  > + `UniqueId` should be a randomly generated GUID.
+  > + `Name` displays in the UGS UI.
+  > + `Paths` can be separated by semicolons.
+  >
+  > To modify existing category settings, specify its `GUID`, which is in the `DefaultSyncCategories` array in `.../UnrealGameSync/Workspace.cs`. By default, UGS will append your specified paths to the existing list, but setting `Clear=true` will replace it.
 
 ### Precompiled Binaries
 
@@ -320,4 +353,6 @@ Additional information about using `BuildEditorAndTools.xml` can be found in the
 
 ### Sync Filters
 
-To learn more about this feature, read this reference about [Sync Filters](https://dev.epicgames.com/documentation/unreal-engine/unreal-game-sync-filters-for-unreal-engine?application_version=5.8).
+> [!NOTE]
+>
+> To learn more about this feature, read this reference about [Sync Filters](unreal-game-sync-filters-for-unreal-engine.md).

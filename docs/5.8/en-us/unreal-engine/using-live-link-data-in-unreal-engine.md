@@ -4,59 +4,29 @@
 
 > Application Version: 5.8
 
+Provides an overview of the features available for using Live Link to stream data to Actors.
+
 **Live Link** provides users with the ability to stream various types of data from a variety of sources and apply that data directly to Actors within their level. To improve these workflows, **Unreal Engine** uses several features designed to streamline the process of applying Live Link data to the Actors in your level.
 
 - **Live Link Presets** save your source settings for later use.
 - The **LiveLink Controller Component** enables using LiveLink controllers. These simplify applying Live Link information to your Actors and several Blueprint nodes have been added to facilitate gathering this data.
 - The **LiveLink Skeletal Animation Component** exposes the **OnLiveLinkUpdated** event node which retrieves information on Subjects and Sources every time Live Link updates, and can perform a number of other functions through Blueprint.
 
-For more information on enabling Live Link and setting up your connections, please see the [Live Link Plugin](https://dev.epicgames.com/documentation/unreal-engine/live-link-in-unreal-engine?application_version=5.8) documentation.
+For more information on enabling Live Link and setting up your connections, please see the [Live Link Plugin](live-link-in-unreal-engine.md) documentation.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Prior to Unreal Engine version 4.23, the <strong>LiveLink Skeletal Animation Component</strong> was called the <strong>Live Link Component</strong>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Prior to Unreal Engine version 4.23, the **LiveLink Skeletal Animation Component** was called the **Live Link Component**.
 
 ## Live Link Presets
 
-Unreal Engine obtains Live Link data from a variety of sources created in the [Live Link Connection](https://dev.epicgames.com/documentation/unreal-engine/live-link-in-unreal-engine?application_version=5.8) window. Once created, these sources can be saved as **Presets** and accessed via Blueprints using the **Apply to Client** node.
+Unreal Engine obtains Live Link data from a variety of sources created in the [Live Link Connection](live-link-in-unreal-engine.md) window. Once created, these sources can be saved as **Presets** and accessed via Blueprints using the **Apply to Client** node.
 
-![Live Link apply to client node](https://dev.epicgames.com/community/api/documentation/image/645ab61f-d308-4efb-9043-77ab21e28015)
+![Live Link apply to client node](https://dev.epicgames.com/community/api/documentation/image/df689c63-2cfd-4c0c-995d-2f4355f1c943)
 
 Using this node, a Live Link preset can load when your application launches.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Live Link presets can also be activated via the Presets button in the Live Link panel or in the Project Settings by setting the <strong>Default Live Link Preset</strong> in the <strong>Plugins - Live Link</strong> section of the menu. A preset may also be applied via command line using 'LiveLink.Preset.Apply Preset=/Game/Folder/MyLiveLinkPreset.MyLiveLinkPreset'.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Live Link presets can also be activated via the Presets button in the Live Link panel or in the Project Settings by setting the **Default Live Link Preset** in the **Plugins - Live Link** section of the menu. A preset may also be applied via command line using 'LiveLink.Preset.Apply Preset=/Game/Folder/MyLiveLinkPreset.MyLiveLinkPreset'.
 
 ## Live Link Components
 
@@ -64,11 +34,11 @@ Using this node, a Live Link preset can load when your application launches.
 
 When you add a Live Link Skeletal Animation Component to an Actor Blueprint from the **Components** panel, it doesn't get parented to other Components. It sits inside your Blueprint and gives you access to the **On Live Link Updated Event**.
 
-![Live Link component details panel](https://dev.epicgames.com/community/api/documentation/image/d8d637b5-fb27-49c2-a384-045ea87cd84e)
+![Live Link component details panel](https://dev.epicgames.com/community/api/documentation/image/196eec0b-ea82-468d-81b2-12d331abaa3a)
 
 The On Live Link Updated event is triggered any time the Component is updated, including inside the Editor.
 
-![On Live Link Updated node](https://dev.epicgames.com/community/api/documentation/image/3aa4fc55-dedf-459d-a20d-afb03dbd4345)
+![On Live Link Updated node](https://dev.epicgames.com/community/api/documentation/image/c7fd1744-0ff9-44da-906b-eb51f2f328e6)
 
 The On Live Link Updated node effectively takes the place of your **Tick Event**, but it runs inside the Editor as well. For example, if you want to drive some data live inside the Editor, this node will support that.
 
@@ -76,7 +46,7 @@ The On Live Link Updated node effectively takes the place of your **Tick Event**
 
 The Live Link Controller Component is a component that sits inside of your character Blueprint and provides the ability to use Live Link Controllers. These controllers automatically fetch data from your Live Link subject and apply it to a corresponding component in your Actor via a Live Link Controller.
 
-![Live Link component controller](https://dev.epicgames.com/community/api/documentation/image/f4132bae-9edf-4839-b8db-ed5c2e0237b3)
+![Live Link component controller](https://dev.epicgames.com/community/api/documentation/image/cbd7aa27-5181-4efb-9e16-163f08e81a75)
 
 ## Using a Live Link Controller
 
@@ -92,7 +62,7 @@ See below for details on the different Live Link controllers.
 
 The Transform controller quickly captures and applies transform data from a Live Link subject to an Actor in your level.
 
-![Live Link transform controller](https://dev.epicgames.com/community/api/documentation/image/a8fb77ce-e1de-4b19-bf01-c85549a954c5)
+![Live Link transform controller](https://dev.epicgames.com/community/api/documentation/image/bb15f9ac-41ba-4614-bcb4-f3d2ea5a024d)
 
 This controller provides the following options:
 
@@ -107,7 +77,7 @@ This controller provides the following options:
 
 The Camera controller applies camera settings and movement data directly from a Live Link subject with the camera role to a Camera Actor in your level.
 
-![Live Link camera controller](https://dev.epicgames.com/community/api/documentation/image/75297823-f45c-457c-945a-5b9013f7fd75)
+![Live Link camera controller](https://dev.epicgames.com/community/api/documentation/image/e881a209-a022-41de-bdd7-2210abf07fdf)
 
 Camera settings that can be animated include:
 
@@ -122,7 +92,7 @@ Camera settings that can be animated include:
 
 The Light controller applies Light settings directly from a Live Link subject with the Light role to a Light Actor in your level.
 
-![Live Link light controller](https://dev.epicgames.com/community/api/documentation/image/445c0f07-7cad-4829-a212-72b4439dd931)
+![Live Link light controller](https://dev.epicgames.com/community/api/documentation/image/08760597-a6dd-4ff6-9d1c-175262ad1c32)
 
 Light settings that can be animated include:
 
@@ -135,55 +105,23 @@ Light settings that can be animated include:
 - Soft radius for light source shape (for pointlight and spotlight).
 - Length of light source shape (for pointlight and spotlight).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Additional controllers may be added or created using external plugins. For more information on external Plugins, please see our <a data-document-id=\"3234479\" href=\"https://dev.epicgames.com/documentation/unreal-engine/plugins-in-unreal-engine?application_version=5.8\">Plugin</a> documentation.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Additional controllers may be added or created using external plugins. For more information on external Plugins, please see our [Plugin](plugins-in-unreal-engine.md) documentation.
 
 ### Applying a Controller to an Actor
 
 Applying a Live Link Controller begins with adding the Live Link Controller component to your Actor:
 
-![Applying a Live Link controller to a cube static mesh actor](https://dev.epicgames.com/community/api/documentation/image/1ef2c47c-cc58-44cc-a560-9a84003f2dd4)
+![Applying a Live Link controller to a cube static mesh actor](https://dev.epicgames.com/community/api/documentation/image/dc118297-e047-45f9-a448-0ccb5f08766d)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This section requires that you have connected to a Live Link source. For more information on connecting to your source, please see our <a data-document-id=\"3231189\" href=\"https://dev.epicgames.com/documentation/unreal-engine/live-link-in-unreal-engine?application_version=5.8\">Live Link Plugin</a> documentation.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This section requires that you have connected to a Live Link source. For more information on connecting to your source, please see our [Live Link Plugin](live-link-in-unreal-engine.md) documentation.
 
 Use the following steps to add the component through the **Details** panel:
 
 1. Select the **Actor** in your level.
 2. In the **Details** panel click the **+ Add Component** button and search for the **Live Link Controller** component.
-3. Once added, select the component from the component list and open the **Subject Representation** drop down menu. Select the subject from the list that you want to use as the source of data for this Actor. Unreal will select the **Component to Control** for you based on your selection. This can be adjusted if needed.
+3. Once added, select the component from the component list and open the **Subject Representation** drop down menu. Select the subject from the list that you want to use as the source of data for this Actor. Unreal Engine will select the **Component to Control** for you based on your selection. This can be adjusted if needed.
 
 With the controller set up, your Actor will begin receiving data from the selected Live Link subject automatically.
 
@@ -195,7 +133,7 @@ Live Link data can be accessed via a variety of Blueprint nodes.
 
 There are times when you will need to get a list of Subjects to use with the **Evaluate Live Link Frame** node. When this happens, you can use **Get Live Link Subjects**:
 
-![get live link subjects Blueprint node](https://dev.epicgames.com/community/api/documentation/image/6d530389-0636-4dc3-91c5-020f2bbd81ef)
+![get live link subjects Blueprint node](https://dev.epicgames.com/community/api/documentation/image/44127755-ed84-4930-b145-843462c8ab01)
 
 This returns an array of Subjects that the Evaluate Live Link Frame function will find valid.
 
@@ -205,7 +143,7 @@ Calling the Evaluate Live Link Frame function enables you to get the Live Link d
 
 The example below shows data being accessed directly from the data structure pin.
 
-![evaluate live link frame Blueprint node with connected output](https://dev.epicgames.com/community/api/documentation/image/b8156fda-142c-4d18-9041-d220919064c0)
+![evaluate live link frame Blueprint node with connected output](https://dev.epicgames.com/community/api/documentation/image/01773810-82fd-41d4-a709-2d6db99cd0b7)
 
 ### Using Data from Evaluate Live Link Frame
 
@@ -224,37 +162,37 @@ Evaluate Live Link Frame opens the way to using several Blueprint functions to e
 
 The **Get Basic Data** node returns the base structure of the Subject that is stored in the current Subject frame.
 
-![get basic data Blueprint node](https://dev.epicgames.com/community/api/documentation/image/36090a0e-4878-441e-a376-6f123d7b3d07)
+![get basic data Blueprint node](https://dev.epicgames.com/community/api/documentation/image/f98d37a9-55ef-4f09-9acf-44f6e29fc79b)
 
 ### Get Curves
 
 The **Get Curves** function enables you to get all the Blend Shapes or Animated Curves and returns a Map of the Name to Value for each entry.
 
-![get curves node](https://dev.epicgames.com/community/api/documentation/image/af01b6bf-e08b-4a07-84d9-37055a1ffc23)
+![get curves node](https://dev.epicgames.com/community/api/documentation/image/e74713a0-390e-4af9-a397-fa76bf80faa5)
 
 You could use a **Find** and enter a Name to retrieve the value of a curve (or use the boolean to determine if it was found or not).
 
-![find map node](https://dev.epicgames.com/community/api/documentation/image/895eba09-69d5-4b9d-846c-aae1b58bc8e7)
+![find map node](https://dev.epicgames.com/community/api/documentation/image/91110e5e-6702-4e01-a189-1557af44d522)
 
 ### Get Metadata
 
 The **Get Metadata** function returns the Subject Metadata structure stored in the Subject Frame which you can break apart to retrieve information:
 
-![get metadata node](https://dev.epicgames.com/community/api/documentation/image/abc31aec-e2a6-4ef6-8abf-5cad3e74221b)
+![get metadata node](https://dev.epicgames.com/community/api/documentation/image/4884415a-6edf-4bb2-b1df-267bb5448f12)
 
 String Metadata is a Map to named strings on the subject, for example you may want to pass through the type of an object being streamed as a named string. Also included with the metadata is the **Scene Timecode** and **Scene Framerate**, whose structures you can break to obtain the information you need.
 
 | Output | Description |
 | --- | --- |
 | **String Metadata** | A map of named strings used to provide additional information about a frame or subject, for example "Type": "Camera". |
-| **Scene Timecode** | Timecode value associated with the current frame. |
+| **Scene Timecode** | Timecode value associated with the current frame. > [!NOTE] > This is not guaranteed to be unique, for example editing a single frame in MotionBuilder will result in that frame's timecode being sent for multiple frames. |
 | **Scene Framerate** | Corresponding Framerate to the Scene Timecode. |
 
 ### Get Root Transform
 
 The **Get Root Transform** function will return the Root Transform for the Subject Frame as a Live Link Transform (or the identity if there are no transforms).
 
-![get root transform node](https://dev.epicgames.com/community/api/documentation/image/38381b17-1581-4f69-9974-76fd55c82fd1)
+![get root transform node](https://dev.epicgames.com/community/api/documentation/image/49425b1b-8d27-421d-a902-648b04e662bd)
 
 This returns a Live Link Transform instead of a standard Transform as you can call additional functions on it (outlined below):
 
@@ -272,23 +210,23 @@ This returns a Live Link Transform instead of a standard Transform as you can ca
 
 The **Get Transform By Index** function returns the Live Link Transform stored in a Subject Frame at a specified index (the function returns an Identity Transform if the Transform Index is invalid).
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/c917d728-e0f4-4fb4-8c6e-14c5df1b2506)
+![Image](https://dev.epicgames.com/community/api/documentation/image/1618f504-bb05-4623-92dc-ccdafbafefb1)
 
 ### Get Transform by Name
 
 The **Get Transform by Name** function is similar to **Get Transform by Index** but takes in Transform Name data.
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/69cd7265-7e64-4c26-99da-b816233fb08c)
+![Image](https://dev.epicgames.com/community/api/documentation/image/14a1aa61-e224-40e1-aa5c-0989d4027d41)
 
 ### Number of Transforms
 
 The **Number of Transforms** function returns the number of Transforms within the Subject Frame.
 
-![number of transforms node](https://dev.epicgames.com/community/api/documentation/image/4727e834-7ff7-47ac-bade-394d85726ebf)
+![number of transforms node](https://dev.epicgames.com/community/api/documentation/image/994bd293-28db-480a-b58f-8ce228229d82)
 
 One use case for this would be to use it in conjunction with the **Get Transform By Index** to loop through and retrieve each of your Live Link Transforms (similar to the example below):
 
-![loopong through transforms Blueprint section](https://dev.epicgames.com/community/api/documentation/image/8dfc35d9-187c-4d80-a7d6-7b28baea2140)
+![loopong through transforms Blueprint section](https://dev.epicgames.com/community/api/documentation/image/b3fd834f-e83a-4654-baa5-4a5dafd40d9b)
 
 _Click image for full view._
 
@@ -296,15 +234,15 @@ _Click image for full view._
 
 The **Get Transform Names** function returns an array of names for all the transforms in a frame.
 
-![get transform names node](https://dev.epicgames.com/community/api/documentation/image/adfd289e-9a6f-4e5d-be4b-30127f83598b)
+![get transform names node](https://dev.epicgames.com/community/api/documentation/image/0d079a11-199d-442b-93bf-dc921f5f4e92)
 
 ## Applying a Live Link Preset with Blueprints
 
 A common use of Blueprints with Live Link is to use the **Apply to Client** node to assign a Live Link preset to a Skeletal Mesh at runtime:
 
-![Apply to client node](https://dev.epicgames.com/community/api/documentation/image/ee1a543d-65ce-4f0d-8852-a17fbf82056a)
+![Apply to client node](https://dev.epicgames.com/community/api/documentation/image/d3741fae-ce09-4081-bf45-b5b085c7cdca)
 
-1. Start by creating your Live Link preset in the Live Link Panel. For more information on presets, please see our [Live Link Plugin](https://dev.epicgames.com/documentation/unreal-engine/live-link-in-unreal-engine?application_version=5.8) documentation.
+1. Start by creating your Live Link preset in the Live Link Panel. For more information on presets, please see our [Live Link Plugin](live-link-in-unreal-engine.md) documentation.
 2. In your character blueprint, create a reference to your preset by making a new variable and setting the **Variable Type** to **Live Link Preset** in the **Details** panel.
 3. Compile your Blueprint and set the default value of your new variable to your saved Live Link Preset.
 4. Drag your variable into your Blueprint and choose **Get** from the menu.

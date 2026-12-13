@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Describes how you can export FBX files from Sequencer and import FBX files to Sequencer.
+
 This page describes how you can export a scene from Sequencer as an FBX file and make alterations to that file inside a third-party application like 3ds Max or Maya.
 Once satisfied with your changes, you can then import the FBX file back into your Sequencer scene in Unreal Engine 4 (UE4) along with your updated changes.
 
@@ -30,6 +32,8 @@ First, determine which Level Sequence to export.
 
 1. In the clip below, we pick the shot we want to alter and open it up. We then go into the **General Options** and choose **Export**. We have a Master Track that includes **shot0040\_001** so we open that particular Level Sequence to export it.
 
+   [Video: 0\_0lorrswh](https://dev.epicgames.com/community/api/cms/videos/0_0lorrswh/embed.html)
+
    Upon performing the FBX Export process, you will be shown the **FBX Export Options** window where you can define how to export your content.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/33670749-c2b1-4171-9237-1449b517c0c5/fbxexportoptions4-24.png)
@@ -54,14 +58,22 @@ The default setting is to **Export Local Time** (checked). To export by Master T
 Once we have an exported FBX from Sequencer, we open our third-party application to import it so we can start editing.
 
 1. Before we import our FBX into Maya, we set our working units for **Time** to match our **Time Rate** used in Unreal Engine.
+
+   [Video: 0\_dg5y1r69](https://dev.epicgames.com/community/api/cms/videos/0_dg5y1r69/embed.html)
 2. We then import our FBX into Maya and set up our scene so that we can begin making edits. After importing:
    1. Set the Perspective under **Panel** to use the camera **shotCamA** in our scene.
    2. Hide any elements obstructing the view (such as the god ray mesh) by pressing **Ctrl + H** with it selected.
    3. Then, under **View** we **Select Camera** to display the properties and keyframes for **shotCamA**, which we can then begin to edit.
+
+   [Video: 0\_2so4qwif](https://dev.epicgames.com/community/api/cms/videos/0_2so4qwif/embed.html)
 3. Next, we make edits to the movement of our camera. Below, we select the **Translation** and **Rotation** properties of our **shotCamA**. Then, right-click and select **Break Connections**.
    We then pick a new starting point for the camera to be in, to start our scene, pressing the **S** key to keyframe the new position.
    We scrub ahead slightly and move the camera to the ending position. Press the **S** key again to keyframe the end position so that our camera moves along a new path.
+
+   [Video: 0\_49jjxtro](https://dev.epicgames.com/community/api/cms/videos/0_49jjxtro/embed.html)
 4. With our changes in place, we then export our scene using **Export Selection** from the **File** menu. During the export process from Maya, we first change the export type to **FBX export**. Then, under **Advanced Options** and **Axis Conversion**, we change the **Up Axis** to follow the Z-axis to allow for a compatible import into Unreal Engine. Future versions of the engine may address this so that you do not have to convert the axis, but you will need to do this for now to avoid any importing problems.
+
+   [Video: 0\_oe6sef4m](https://dev.epicgames.com/community/api/cms/videos/0_oe6sef4m/embed.html)
 
 ### Importing to Sequencer
 
@@ -69,17 +81,21 @@ Now that we have an edited version in FBX format we can import it and the change
 
 1. Inside our **shot0040\_001** that we wanted to edit, we right-click on our **shotCamA** and select **Import**. This will take the transform data inside the FBX and apply it to the selected object in Unreal Engine. This can be useful if you want to apply the same transform data to multiple objects inside your scene.1.
 
+   [Video: 0\_d3lwf040](https://dev.epicgames.com/community/api/cms/videos/0_d3lwf040/embed.html)
+
    Upon importing our FBX we are presented with the **Import FBX** window.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/41e63636-a948-49ad-9452-05c2d02b5c3d/importfbx.png)
 
    This (if enabled) allows you to **Force Front XAxis** which will convert the scene from the FBX coordinate system to UE4 coordinate system with front X axis instead of -Y. If cameras do not already exist in the Level, go ahead and enable the **Create Cameras** option.
 
-   You can also import the FBX from the **General Options** window instead of using the right-click method.
-
-   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b8cb8fd6-bd91-434f-889c-36894cfa0095/importoption.png)
-
-   When choosing this method, Unreal Engine will try to match the names of your objects. For example, we have **shotCamA** in both our FBX file and our Sequence so it will apply the data from the FBX file to that object inside Unreal Engine.
+   > [!TIP]
+   >
+   > You can also import the FBX from the **General Options** window instead of using the right-click method.
+   >
+   > ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b8cb8fd6-bd91-434f-889c-36894cfa0095/importoption.png)
+   >
+   > When choosing this method, Unreal Engine will try to match the names of your objects. For example, we have **shotCamA** in both our FBX file and our Sequence so it will apply the data from the FBX file to that object inside Unreal Engine.
 
 In our example, we only applied Transform changes to our camera. However, we could have keyframed new values for our **Focal Length** to produce a different looking shot as well.
 

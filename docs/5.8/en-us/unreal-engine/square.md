@@ -1,8 +1,10 @@
 # Square
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/Square
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/square
 
 > Application Version: 5.8
+
+Square (v1) Square ( A \* A )
 
 ### Description
 

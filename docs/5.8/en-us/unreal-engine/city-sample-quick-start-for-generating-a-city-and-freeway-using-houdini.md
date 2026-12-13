@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A guide using Houdini with City Sample source files to generate your own procedural city in Unreal Engine.
+
 The City Sample project is a technical demonstration of how you can use procedurally generated data from SideFX's Houdini Engine in Unreal Engine 5 to create a working simulated world. The City Sample uses the data generated from Houdini to populate assets, drive simulations for artificial intelligence, traffic, and audio, and much more.
 
 This guide is part one of a two-part series that walks you through the process of creating your own city with a road network and freeway system in Houdini Engine using Epic-developed tools.
@@ -23,7 +25,7 @@ In this guide, you'll learn how to:
   + We recommend you use version 18.5.532 since it's the version used to develop the City Sample project.
   + You need to run Houdini once to generate the startup files necessary for the Required Houdini Project Setup.
 * At least 2 gigabytes (GB) of free hard disk space to extract the data and generate small-sized cities. For bigger cities, you can expect to use from 5 to 10 GB of space.
-* Refer to the [City Sample Recommended System Specifications](https://dev.epicgames.com/documentation/unreal-engine/city-sample-project-unreal-engine-demonstration?application_version=5.8#recommendedsystemspecifications).
+* Refer to the [City Sample Recommended System Specifications](city-sample-project-unreal-engine-demonstration.md#recommendedsystemspecifications).
 * Download the [City Sample](https://www.fab.com/listings/4898e707-7855-404b-af0e-a505ee690e68) Unreal Engine 5 project through the Epic Games Launcher.
 
 ### Additional Notes about this guide
@@ -54,9 +56,9 @@ Before you can effectively use Houdini to start generating your city, you first 
    Your edit should look like:
 
    ![Edit Houdini Environment file](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0b94cd6b-a365-4482-8ba3-5a12d8790074/1-edit-houdini-environment-file.png)
-
-
-   Be sure to replace the file path with the one you used while extracting the Houdini source files. Also, it is important to use forward slashes (/) in the folder path like the example above. Windows defaults to using backslashes ().
+   > [!NOTE]
+   >
+   > Be sure to replace the file path with the one you used while extracting the Houdini source files. Also, it is important to use forward slashes (/) in the folder path like the example above. Windows defaults to using backslashes ().
 6. **Save** the **houdini.env** file.
 7. Start **Houdini**.
 
@@ -91,20 +93,22 @@ This step has you starting by defining the shape of your city using a Houdini Ge
    With the **Curve** node selected, **left-click** in the viewport to place points that make up your city shape. To give you an idea of size, the Small City in the City Sample project is approximately 1 kilometer (km) wide, and the Big City is approximately 5 km wide.
 
    ![Draw curve points for city shape](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/219253b5-b3c7-4ff4-a4d8-292fcbc8f220/2-drawing-the-curve-shape.gif)
-
-
-   We recommend using a **Top** view when drawing the city shape, and use a large enough area.
+   > [!TIP]
+   >
+   > We recommend using a **Top** view when drawing the city shape, and use a large enough area.
 3. In the **Network** panel, use the right-click context menu to add a **City Layout** node to the graph. Connect the output of the **Curve** node to the first input of the **City Layout** node in the graph. This generates a street layout using the drawn curve points.
 
    ![Connect Curve to City Layout](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e8468910-3d1d-4ac5-858f-33682e79e6a4/3-add-a-city-layout-operator.png)
-
-
-   If the **City\_Layout** operator is not visible in the context menu, refer to [Step 1: Required Houdini Project Setup](https://dev.epicgames.com/documentation/unreal-engine/city-sample-quick-start-for-generating-a-city-and-freeway-using-houdini?application_version=5.8#step1-requiredhoudiniprojectsetup) to ensure the files and paths are set up properly for your project.
+   > [!NOTE]
+   >
+   > If the **City\_Layout** operator is not visible in the context menu, refer to [Step 1: Required Houdini Project Setup](city-sample-quick-start-for-generating-a-city-and-freeway-using-houdini.md#step1-requiredhoudiniprojectsetup) to ensure the files and paths are set up properly for your project.
 
    Once the inputs are connected, the layout of the city is contained within the drawn curve shape. You can re-select the Curve node at any time and drag the points around until you achieve the desired shape of your city layout. The output is automatically updated in the viewport.
 
    ![Adjust curve points for city shape](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/78dc09e7-69bd-4320-ac5e-0766cf5cafe6/2-adjust-curve-points.gif)
 4. In the **Network** pane, select the **City Layout** (1) node in the graph. Using the text field for **City Name** (2), give your city a name. For the purposes of this guide, the name is "MyCity."
+
+   ![Give your city a name](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b552d1d8-7633-47c2-bb46-8b28fd1a7ee2/3-naming-city-layout.png)
 
    Click image for full size.
 5. **Save** the scene to your source folder created earlier in this guide and give it a name. For example, `D:/CitySampleSource/MyCity/MyCity.hip`.
@@ -123,10 +127,12 @@ In this step, you will create one or more splines to define major roadways throu
 2. Connect the **Curve** (1) to the **second input (Arterial Splines)** of the **City Layout** (2) node.
 
    ![Connect arterial curve to City Layout](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5edefa38-688d-4386-a475-8609e16218d9/4-connect-curve-to-arteries-input.png)
-
-
-   Re-selecting the second **Curve** node and moving either of its two points will automatically adjust the layout of the city.
+   > [!TIP]
+   >
+   > Re-selecting the second **Curve** node and moving either of its two points will automatically adjust the layout of the city.
 3. [Optional] Add additional Curves to create additional arterial splines. Wire both **Curves** to a **Merge** node, then wire the **Merge** node to the **second input** of the **City Layout** node. The example below uses two curves and represents what is used throughout the rest of this guide.
+
+   ![Using multiple road arteries for the City Layout](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8f27cd67-e996-4344-b3b6-4fc3d31b4302/4-second-arterial-spline-added.png)
 
    Click image for full size.
 4. [Optional] Make adjustments to the shape of the city by selecting the **Curve** node used to define the city shape. Select its points and move them as needed.
@@ -137,7 +143,9 @@ With splines defining the major roadways and creating a more natural look and fl
 
 Look at adjusting the **density** to change the subdivision grid used as a base for creating the road lines. Adjust the **angle** property to create city streets that have a more natural and consistent flow.
 
-Before moving onto the next step, ensure that your layout and road network appear without error. Adding multiple arteries or having a unique city shape could cause issues. Look for signs of issues and make adjustments accordingly.
+> [!WARNING]
+>
+> Before moving onto the next step, ensure that your layout and road network appear without error. Adding multiple arteries or having a unique city shape could cause issues. Look for signs of issues and make adjustments accordingly.
 
 ## Step 5 - Adjusting Road Network Options
 
@@ -145,11 +153,12 @@ In this step, you will continue refining the city by making adjustments to its r
 
 1. In the **Network** pane, select the **City Layout** node (1). In the pane (2) above the Network pane, you can modify the details and properties of the node.
 
+   ![Select City Layout Node for access to City Layout Properties.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8c5b3a66-c455-437a-9b44-8b8d03c09b8b/5-select-city-layout-node.png)
+
    Click image for full size.
 2. In the **City Layout** properties pane in the **preview\_options** section, enable the checkbox for **full preview**. This property enables a more accurate preview of the network with all the clean up that happens down the graph, but it also requires more computing power thus reducing interactivity.
 
    ![City Layout enable Full Preview option](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e1a7d45f-28ac-486e-a29f-e01f9c42f473/5-enable-full-preview-checkbox.png)
-
 
    ![Full Preview disabled](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/267e03c0-e1ff-4b5b-8032-70b0165dfa35/5-full-preview-disabled.png)
 
@@ -157,15 +166,15 @@ In this step, you will continue refining the city by making adjustments to its r
 3. Click the **Road Network Options** tab to adjust properties of the generated road network. It is important to adjust these properties to ensure a smooth road network for traffic flow in the city by occluded intersections, or having roads that are too short or too close to one another.
 
    ![City layout Road Network Options](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/738501bc-64c8-408d-9540-78f09e0ab453/5-road-network-options.png)
-
-
-   Be mindful of not creating one-way roads. You should not have any through streets, and use road length minimums to ensure good traffic flow.
+   > [!WARNING]
+   >
+   > Be mindful of not creating one-way roads. You should not have any through streets, and use road length minimums to ensure good traffic flow.
 
 In the examples below, the city is using multiple arterial splines to define major roadways, effectively splitting the city into four quadrants. This includes roads that travel in different directions for each quadrant but also creates areas where multiple roads meet at intersections. Explore using the Road Network Properties to merge city blocks and city streets along the major through roads.
 
 |  |  |
 | --- | --- |
-|  |  |
+| Default Road Network Options | Adjusted Road network Options |
 | Road Network: Default Settings | Road Network: Adjusted Block Percent and Fuse Factor |
 
 Click images for full size.
@@ -193,9 +202,9 @@ Now that your city is taking shape with multiple arterial roadways, zones can be
 5. [Optional] Repeat the previous steps to add additional zones and use a **Merge** node to wire them to the **City Layout** node.
 
    ![Multiple City zones defined](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8ef3e3b6-6b27-4b5f-909d-64fc26c569a7/6-multiple-city-zones-defined.png)
-
-
-   With the **City Layout** node selected, enable **preview\_zones** under the **preview\_options** section to display the defined City Zones.
+   > [!TIP]
+   >
+   > With the **City Layout** node selected, enable **preview\_zones** under the **preview\_options** section to display the defined City Zones.
 
 For the purposes of this guide, two zones are defined within the city. One that has more high-rise skyscrapers and primarily takes up one quadrant of the city and another with slightly less height split between two quadrants. Later in this guide, you will generate the building volumes that populate the city. These zones help define the look of your cityscape.
 
@@ -208,11 +217,11 @@ In this step, you will learn how you can add a freeway path to your own city wit
 1. In the **Network** pane, use the right-click context menu to add a **Curve** node. In the **Viewport**, click points where you want the freeway path to go.
 
    ![Freeway path curve](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/23791e15-b8c6-44ee-a4fb-0496e23c6391/7-curve-freeway-path.png)
-
-
-   Optionally, you can use **Polywire** and **Merge** nodes to better visualize the freeway path over the city layout. With the **Polywire** node selected, use the properties to set the **Wire Radius** to a high enough value that it makes the path easy to see.
-
-   ![Freeway Path polywire combined](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/09e2fa1c-3438-4e87-8015-f2e4bb547190/7-curve-freeway-path-polywire-combined.png)
+   > [!TIP]
+   >
+   > Optionally, you can use **Polywire** and **Merge** nodes to better visualize the freeway path over the city layout. With the **Polywire** node selected, use the properties to set the **Wire Radius** to a high enough value that it makes the path easy to see.
+   >
+   > ![Freeway Path polywire combined](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/09e2fa1c-3438-4e87-8015-f2e4bb547190/7-curve-freeway-path-polywire-combined.png)
 2. Use the right-click context menu to add a **Freeway Util Curve Attribute** operator to the graph.
 
    ![Select the Freeway Path Attributes node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fecba8b5-ac1b-4b70-91b1-34ec80b4c063/7-add-freeway-curve-attributes-node.png)
@@ -222,8 +231,9 @@ In this step, you will learn how you can add a freeway path to your own city wit
    ![freeway path node attributes](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/72f1256d-c64e-46c1-a511-0cc46130daf0/7-freeway-path-node-attributes.png)
    1. **Number of Lanes:** You can set it to 4 or 6 lanes.
    2. **Closed:** Enable the checkbox for any freeway path you want to be a closed loop.
-
-   When choosing a freeway path that does not loop on itself, ensure its bounds connect to the arterial roadways (red) and that it runs within the continuity of the road.
+   > [!WARNING]
+   >
+   > When choosing a freeway path that does not loop on itself, ensure its bounds connect to the arterial roadways (red) and that it runs within the continuity of the road.
 
 Once you have finished setting your freeway path or loop, you can remove the **Merge** and **Polywire** nodes from the graph, as they are for visualization and are no longer needed. Wire the **Curve** node to the **Freeway Util Curve Attributes** node to finish the set up.
 
@@ -244,18 +254,18 @@ Now that you have done a lot of the foundational work for your city, defining it
 3. Wire the second output of the **City Layout** node (1) to the first input of the **City Processor** node (2).
 
    ![Connect City Layout to City Processor in the graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bd6c2923-3687-42f5-950c-36c17d889656/8-connect-city-layout-to-city-processor.png)
-
-
-   You can ignore the warning on the City Processor node as it will be resolved in the next step.
+   > [!NOTE]
+   >
+   > You can ignore the warning on the City Processor node as it will be resolved in the next step.
 4. Wire the **Freeway Util Curve Attributes** node (1) to the second input of the **City Processor** node (2).
 
    ![Connect Freeway path to City Processor in graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d6807529-e4ba-4be5-bcc9-6eb4df2def0d/8-connect-freeway-path-to-city-processor.png)
 5. Set Houdini back to **Auto Update** mode, which triggers the City Processor node to cook the input data.
 
    ![Enable Auto Update mode](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b7cdd3c2-c7d9-479b-a2ad-ff1c4032969b/8-set-to-auto-update-mode.png)
-
-
-   Re-enabling **Auto Update** mode triggers processing of the City Processor, which can take several minutes to complete.
+   > [!WARNING]
+   >
+   > Re-enabling **Auto Update** mode triggers processing of the City Processor, which can take several minutes to complete.
 
 Once processing completes, you can preview your generated city based on all the input data from the previous steps.
 
@@ -269,14 +279,22 @@ Now that the city has been processed and takes into account the various data fro
 
 1. In the **Network** pane, double-click on the **City Processor** node to open its network graph, then access the **Freeway** part of the graph.
 
+   ![Open City Processor graph and look for Freeway Graphs](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7e69f654-0b62-4782-90ca-718a878b3f6f/9-1-city-processor-graph.png)
+
    Click image for full size.
 2. In the graph in the commented (blue) section named **FREEWAY OUTPUT**, look for the **FREEWAY** node. Right-click it and select **Allow Editing of Contents** from the context menu.
+
+   ![Enable Freeway to allow editing of contents in graphs](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/64e1f4dd-3007-4503-ac20-a293ca96b372/9-allow-editing-of-freeway-node.png)
 
    Click image for full size.
 3. Double-click to open the **FREEWAY** node to see its network of nodes. Look to the left side under the blue notes called **Process Freeway, Connections and Ramp** for the **connections\_blank** node.
 
+   ![Open Connections Blank graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2412ac4b-4e72-4c86-8364-d195704fe0b6/9-3-freeway-to-connections-blank.png)
+
    Click image for full size.
 4. Double-click the **connections\_blank** node to access its network of nodes. Locate the **all\_connections** node and double-click it to open its graph.
+
+   ![Open All Connections graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3b978f2c-a15f-40a0-a89d-de4393a7821f/9-4-connection-blank-to-all-connections.png)
 
    Click image for full size.
 5. Click **Display** on the **ROAD\_REFERENCE** node.
@@ -290,6 +308,8 @@ Now that the city has been processed and takes into account the various data fro
    ![Preview Mode Connection Set 1](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/47e81378-c1b2-46b6-895b-55d71c22d41f/9-set-preview-mode-connection-set-1.png)
 8. In the properties window, click the **plus (+)** button next to the **Connections property**. This adds a curve used to connect the freeway path to a street.
 
+   ![Freeway Path Add Connection](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/54a11667-56e9-4c11-a2f5-bbb38a50e245/9-freeway-add-connections.png)
+
    Click image for full size.
 9. Click **Edit Curve 0**.
 
@@ -297,9 +317,9 @@ Now that the city has been processed and takes into account the various data fro
 10. With the **Handle** tool enabled, click two points: one close to the freeway path and the second on the street you want to connect to. You can make adjustments to the two points by holding **Ctrl + left-click** for street connections, or holding **Shift + left-click** for freeway connections.
 
     ![Connect Freeway path to City Streets](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9f2fcccb-203c-45bc-9430-573f23f539d7/9-freeway-path-connection-street.gif)
-
-
-    Ensure the streets and connections have the same number of lanes. Change this using the **Number of Lanes** slider for the added Connection curve.
+    > [!NOTE]
+    >
+    > Ensure the streets and connections have the same number of lanes. Change this using the **Number of Lanes** slider for the added Connection curve.
 
     When clicking the final point in place, you should see a result similar to the image below.
 
@@ -319,6 +339,8 @@ In this step, you will learn where these settings live and make adjustments as y
 
 1. In the **Network** pane, open the **City Processor** node. In its network graph, examine **3. LOTS** (orange) and select the **City\_Lot\_Processor** node (yellow circle).
 
+   ![City Lot Processor Graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9e5343c1-fda9-4ca5-84c1-a4a664b15153/10-city-lot-processor.png)
+
    Click image for full size.
 2. With the **City\_Lot\_Processor** node selected, look at the properties pane where you can select the **LOTS** and **BUILDINGS** tabs.
 
@@ -328,7 +350,9 @@ You can use the City Lot Processor properties to make adjustments to the lots an
 
 Explore the settings found in each of these panels and try out different variations for your own city.
 
-Changing these properties causes the buildings volumes and lots around the city to regenerate. Each change will complete its regeneration before another than can be made. If your city is large, it can take more than several minutes to complete the regeneration process.
+> [!WARNING]
+>
+> Changing these properties causes the buildings volumes and lots around the city to regenerate. Each change will complete its regeneration before another than can be made. If your city is large, it can take more than several minutes to complete the regeneration process.
 
 |  |  |
 | --- | --- |
@@ -364,7 +388,7 @@ PDG is used to improve the processing speed, depending on your machine and numbe
 
 In this final step, you now have processed and exported all the data necessary to move onto the second part of this series of guides where you can import your city's Houdini data into Unreal Engine using the City Sample project.
 
-Follow along with the [City Sample: Generating a City and Freeway in Unreal Engine 5](https://dev.epicgames.com/documentation/unreal-engine/city-sample-quick-start-for-generating-a-city-and-freeway-in-unreal-engine-5?application_version=5.8) to complete development of your own city and see it come together in Unreal Engine.
+Follow along with the [City Sample: Generating a City and Freeway in Unreal Engine 5](city-sample-quick-start-for-generating-a-city-and-freeway-in-unreal-engine-5.md) to complete development of your own city and see it come together in Unreal Engine.
 
 ![Generated City in UE5](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7a336c85-9c04-43b7-96ec-35a706a07b68/11-city-shot.png)
 
@@ -374,9 +398,9 @@ Now that you've finished generating all the data and files necessary to fully re
 
 Below are some suggestions you can explore on your own:
 
-* Revisit [Step 3](https://dev.epicgames.com/documentation/unreal-engine/city-sample-quick-start-for-generating-a-city-and-freeway-using-houdini?application_version=5.8#step3-startingthecitycreationprocessbydefiningthecityshape) and explore creating various shapes and sizes for your city with different spline shapes.
-* Revisit [Step 4](https://dev.epicgames.com/documentation/unreal-engine/city-sample-quick-start-for-generating-a-city-and-freeway-using-houdini?application_version=5.8#step4-creatingthecityarteries) and add multiple arterial roadways to your city. Use these to create interesting shapes and zones for your city.
-* Revisit [Step 5](https://dev.epicgames.com/documentation/unreal-engine/city-sample-quick-start-for-generating-a-city-and-freeway-using-houdini?application_version=5.8#step5-adjustingroadnetworkoptions) and explore the settings within the City Layout node. You can experiment with changing settings under the City Layout Options, Road Network Options, and Road Network Sizes for your city.
-* Revisit [Step 6](https://dev.epicgames.com/documentation/unreal-engine/city-sample-quick-start-for-generating-a-city-and-freeway-using-houdini?application_version=5.8#step6-drawcityzoneandadjustcityscape) to set up and draw different zone types around the city. This is useful for creating areas with high rise buildings, and areas with moderately sized buildings. Use the Zone Shape graph to define the shape of the curve for each zone.
-* Revisit [Step 7](https://dev.epicgames.com/documentation/unreal-engine/city-sample-quick-start-for-generating-a-city-and-freeway-using-houdini?application_version=5.8#step7-drawingthefreewaypaththroughthecity) to experiment with different types of freeway layouts, such as drawing multiple freeways and having a closed loop freeway. This guide only demonstrates a single linear freeway. Use the Freeway Util Curve Attribute node to set whether the freeway should be closed and try using multiple connected freeways that use four and six lanes.
-* Revisit [Step 10](https://dev.epicgames.com/documentation/unreal-engine/city-sample-quick-start-for-generating-a-city-and-freeway-using-houdini?application_version=5.8#step10-adjustthecityscapeandbuildingsvolume) and look at the City Lot Processor properties where you can experiment with different Lot and Buildings settings. For Lots, you can set distances that lots should be from freeways, their minimum size, control how sidewalks are affected, and more. For Buildings, you have finer control over building heights, lot size between roads, applying a noise amount to vary building sizes outside of specified zones set up in Step 6, and much more. Experiment with different settings but be aware that each change will be automatically processed and updated in the Houdini viewport, which can take a few moments to several minutes to complete.
+* Revisit [Step 3](city-sample-quick-start-for-generating-a-city-and-freeway-using-houdini.md#step3-startingthecitycreationprocessbydefiningthecityshape) and explore creating various shapes and sizes for your city with different spline shapes.
+* Revisit [Step 4](city-sample-quick-start-for-generating-a-city-and-freeway-using-houdini.md#step4-creatingthecityarteries) and add multiple arterial roadways to your city. Use these to create interesting shapes and zones for your city.
+* Revisit [Step 5](city-sample-quick-start-for-generating-a-city-and-freeway-using-houdini.md#step5-adjustingroadnetworkoptions) and explore the settings within the City Layout node. You can experiment with changing settings under the City Layout Options, Road Network Options, and Road Network Sizes for your city.
+* Revisit [Step 6](city-sample-quick-start-for-generating-a-city-and-freeway-using-houdini.md#step6-drawcityzoneandadjustcityscape) to set up and draw different zone types around the city. This is useful for creating areas with high rise buildings, and areas with moderately sized buildings. Use the Zone Shape graph to define the shape of the curve for each zone.
+* Revisit [Step 7](city-sample-quick-start-for-generating-a-city-and-freeway-using-houdini.md#step7-drawingthefreewaypaththroughthecity) to experiment with different types of freeway layouts, such as drawing multiple freeways and having a closed loop freeway. This guide only demonstrates a single linear freeway. Use the Freeway Util Curve Attribute node to set whether the freeway should be closed and try using multiple connected freeways that use four and six lanes.
+* Revisit [Step 10](city-sample-quick-start-for-generating-a-city-and-freeway-using-houdini.md#step10-adjustthecityscapeandbuildingsvolume) and look at the City Lot Processor properties where you can experiment with different Lot and Buildings settings. For Lots, you can set distances that lots should be from freeways, their minimum size, control how sidewalks are affected, and more. For Buildings, you have finer control over building heights, lot size between roads, applying a noise amount to vary building sizes outside of specified zones set up in Step 6, and much more. Experiment with different settings but be aware that each change will be automatically processed and updated in the Houdini viewport, which can take a few moments to several minutes to complete.

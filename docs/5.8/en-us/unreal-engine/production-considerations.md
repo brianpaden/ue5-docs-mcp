@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn about production considerations when rendering your Niagara systems.
+
 ## Production Considerations
 
 In most cases, you will not be working in isolation. Other artists will need to check out the files you are using. This can result in work stoppages as you wait for the files you need to be released back to you.
@@ -25,3 +27,5 @@ Spawnable actors can be created by either:
 
 * Converting a Possessable actor to Spawnable.
 * Dragging an asset from the Content Browser directly into Sequencer.
+
+[Video: V\_ZcvOBz](https://dev.epicgames.com/community/api/cms/videos/V_ZcvOBz/embed.html)

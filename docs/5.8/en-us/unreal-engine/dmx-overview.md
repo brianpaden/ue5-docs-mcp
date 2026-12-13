@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
+Overview of the DMX Plugin, which enables Unreal Engine use for live events and permanent digital installations.
+
 ## What is DMX?
 
 [DMX](https://en.wikipedia.org/wiki/DMX512) stands for "Digital Multiplex" and is a standard for digital communication networks commonly used in the Live Events space to control simple to complex stage lighting and effects. It was originally intended as a standardized method for controlling light dimmers, which, prior to DMX512, had employed various incompatible proprietary protocols. It soon became the primary method for linking controllers (such as a lighting console) to dimmers and special effects devices such as fog machines and intelligent lights.
 
 DMX has also expanded to uses in non-theatrical interior and architectural lighting, at scales ranging from strings of Christmas lights to electronic billboards. DMX can now be used to control almost anything, reflecting its popularity in theaters and venues. DMX is used throughout the industry to control various devices such as lighting fixtures, lasers, smoke machines, mechanical devices, among many others.
 
-Now, in the context of Virtual Production, DMX is gaining momentum and being used both ways. First, to control and trigger events in Unreal using a lighting desk. Second, to drive large sets of DMX enabled lighting fixtures and devices, for example, through the means of the Pixel Mapping tool where the generated image and pixels are used to drive fixtures RGB values. Finally, another important use-case to highlight is high quality previs of DMX powered shows, projects and virtual production setup, inside UE.
+Now, in the context of Virtual Production, DMX is gaining momentum and being used both ways. First, to control and trigger events in Unreal Engine using a lighting desk. Second, to drive large sets of DMX enabled lighting fixtures and devices, for example, through the means of the Pixel Mapping tool where the generated image and pixels are used to drive fixtures RGB values. Finally, another important use-case to highlight is high quality previs of DMX powered shows, projects and virtual production setup, inside UE.
 
 ## Protocols
 
@@ -22,7 +24,7 @@ Art-Net and sACN are network protocols allowing to aggregate and send DMX data o
 
 DMX can be thought of as a package of digital information that is being sent from one location (our source) to a different location (or destination). Each package is created at some source with specific information that should be received and read by some recipients. Each packet is structured in a very intentional way and if you would like to know more about how this works on the hardware level, please read the **[ESTA standards](https://tsp.esta.org/tsp/documents/docs/ANSI-ESTA_E1-11_2008R2018.pdf)**. For our purposes, we are only concerned with the contained data. Each package contains an array of 512 bytes, each of which has a value that ranges from 0-255.
 
-![DMX data structure](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e4d0202e-24c5-41f1-8f67-b825f9389902/dmx-data.png)
+![DMX data structure](https://dev.epicgames.com/community/api/documentation/image/25bdb070-56dd-4a13-a628-138b3f9f1554)
 
 Each byte is commonly referred to as a **Channel**. A transmitted package consisting of 512 channels is commonly referred to as a **Universe**.
 
@@ -32,12 +34,12 @@ Using Unreal Engine, you can control your fixtures directly using DMX over ether
 
 You can also use UE to work with a lighting console, either interpreting and passing along DMX instructions sent by a lighting console for connected DMX fixtures, or sending DMX data about a scene rendered in UE to a lighting console.
 
-![Fixtures networked to a computer acting as a DMX console](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ca2e2b95-c9f3-4017-8331-7ef28194fb84/console-organization.png)
+![Fixtures networked to a computer acting as a DMX console](https://dev.epicgames.com/community/api/documentation/image/540acd90-222a-4229-a8a8-c1894162db4d)
 
-Here, Unreal Engine would be running on the computer acting as the source of the DMX data.
-To view the image source, click here.
+*Here, Unreal Engine would be running on the computer acting as the source of the DMX data.*
 
-Support for USB interfaces is not implemented in this Engine version.
+> [!NOTE]
+> Support for USB interfaces is not implemented in this Engine version.
 
 ## DMX Fixtures
 
@@ -49,7 +51,7 @@ Fixture manufacturers give the user different mode options so that they can cate
 
 Each mode contains a set of attributes. Attributes are responsible for telling the hardware how to respond to the received DMX data. In most cases, you can find all attributes for a particular fixture outlined in the fixture manual provided with the device.
 
-![DMX light fixtures](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d7b39136-e9f0-4108-b251-6bd65d513228/dmx-light-fixtures.png "DMX light fixtures")
+![DMX light fixtures](https://dev.epicgames.com/community/api/documentation/image/b1018821-4e02-4939-90ea-73c6dfdc1a1c)
 
 ## Signal Communication
 
@@ -59,9 +61,9 @@ Once you command UE to distribute a DMX packet, UE locates the proper universe a
 
 Below you can see an overview of the signal hierarchy and data usage.
 
-![The logical organization of a DMX network](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/82ec3773-b235-49c9-9dbd-933e758d65a6/dmx-network-org.png)
+![The logical organization of a DMX network](https://dev.epicgames.com/community/api/documentation/image/d3d81847-2607-4f42-a6a0-c67cd7020555)
 
-| **Name** | **Description** |
+| Name | Description |
 | --- | --- |
 | Universe | Each universe can contain many fixtures daisy-chained together up to 512-bytes each. |
 | Fixture | Each fixture occupies one or more addresses inside a universe. |
@@ -76,7 +78,7 @@ You can do this by assigning each fixture at a specific starting address in a un
 
 See the example below:
 
-![Address ranges in an example universe.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/eef7fdc2-6d4d-44fb-b9bc-ef4ae2c7ff6f/universe-addresses.png)
+![Address ranges in an example universe.](https://dev.epicgames.com/community/api/documentation/image/c776f64d-7723-4815-948b-b75df7ff2279)
 
 **Fixture 2** current mode = 8ChannelMode (contains **8** attributes)
 
@@ -115,20 +117,21 @@ To overcome the channel restriction of DMX while still using its structure, ethe
 
 Art-Net is a royalty-free communications protocol for transmitting the DMX512-A lighting control protocol and Remote Device Management (RDM) protocol over UDP. It is used to communicate between "nodes" (for example, intelligent lighting instruments) and a "server" (a lighting desk or general-purpose computer running lighting control software, in this case UE).
 
-More detailed information about the Art-Net protocol can be found on the [Art-Net site](https://art-net.org.uk/structure/the-technology/).
+> [!NOTE]
+> More detailed information about the Art-Net protocol can be found on the [Art-Net site](https://art-net.org.uk/structure/the-technology/).
 
 ### sACN
 
 Streaming Architecture for Control Networks(sACN) is a standard protocol developed by ESTA to efficiently transmit DMX universe data over the network. It is comparable to Art-Net in many aspects. One advantage it offers is the multicast option allowing very easy configuration. sACN is a popular protocol for controlling large numbers of RGB LEDs.
 
-# Protocol Integration
+### Protocol Integration
 
 In the Unreal Engine DMX Plugin, cross-platform support for both receiving and sending DMX data through sACN and Art-Net protocol variants is included. Since both Art-Net and sACN are UDP network protocols, Unreal Engine's pre-existing network messaging features now natively implement each protocol built on top of the Unreal Engine architecture.
 
 For this plugin, the most recent version of the Art-Net protocol, Art-Net 4, is integrated. Art-Net 4 has a theoretical limit of 32,768 universes or Port-Addresses (that is, 32 kiloverses) as opposed to Art-Net 3's universe limit of 256.
 
-For the full Art-Net 4 protocol specification, you can find the official documentation [here](https://artisticlicence.com/WebSiteMaster/User%20Guides/art-net.pdf).
+> [!NOTE]
+> For the full Art-Net 4 protocol specification, you can find the official documentation [here](https://artisticlicence.com/WebSiteMaster/User%20Guides/art-net.pdf).
 
-
-
-For published documentation on the sACN protocol visit this [link](https://tsp.esta.org/tsp/documents/published_docs.php).
+> [!NOTE]
+> For published documentation on the sACN protocol visit this [link](https://tsp.esta.org/tsp/documents/published_docs.php).

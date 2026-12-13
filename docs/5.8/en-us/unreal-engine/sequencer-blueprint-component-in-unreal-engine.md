@@ -4,10 +4,14 @@
 
 > Application Version: 5.8
 
-This is an experimental feature that is currently undergoing development. Some aspects may not work as expected or may change in future revisions.
+Describes how you can embed Sequences within Actor Blueprints using an Actor Sequence Component.
 
-When working with and creating [Sequences](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-sequencer-movie-tool-overview?application_version=5.8), there may be situations where you want to reuse the functionality of a Sequence in other places or instances.
-With the **Actor Sequence Plugin** and **Actor Sequence Component**, it is possible to embed Sequences directly into an Actor [Blueprint](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8).
+> [!WARNING]
+>
+> This is an experimental feature that is currently undergoing development. Some aspects may not work as expected or may change in future revisions.
+
+When working with and creating [Sequences](unreal-engine-sequencer-movie-tool-overview.md), there may be situations where you want to reuse the functionality of a Sequence in other places or instances.
+With the **Actor Sequence Plugin** and **Actor Sequence Component**, it is possible to embed Sequences directly into an Actor [Blueprint](blueprints-visual-scripting-in-unreal-engine.md).
 This enables reuse of Sequences by binding the animations to the Blueprint instance and triggering them automatically or through the **Event Graph** of the Blueprint.
 Additionally, you can add an Actor Sequence Component to any Actor in the world to add animations to a single instance of an Actor.
 
@@ -19,15 +23,17 @@ The Blueprint can then be placed in any level or duplicated and the embedded Seq
 
 ## Steps
 
-For this how-to guide, we are using the **Blueprint Third Person Template** with **Starter Content** enabled.
+> [!NOTE]
+>
+> For this how-to guide, we are using the **Blueprint Third Person Template** with **Starter Content** enabled.
 
 1. With your project open, from the **Edit** menu select **Plugins**.
 2. From the **Plugins** menu, under **Built-in**, enable the **Actor Sequence Editor** option and restart the editor when prompted.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ed902a74-8344-4975-84da-5b1df513be97/actorsequence02.png)
-
-
-   You may see the **Experimental** confirmation dialog window when enabling the Actor Sequence Editor, click **Yes** to proceed.
+   > [!NOTE]
+   >
+   > You may see the **Experimental** confirmation dialog window when enabling the Actor Sequence Editor, click **Yes** to proceed.
 3. Create a new **Blueprint** of the **Actor** type can call it **Light\_BP**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a648dc86-527f-40d8-aa10-7c147b87eeb1/actorsequence03.png)
@@ -117,6 +123,8 @@ For this how-to guide, we are using the **Blueprint Third Person Template** with
 ## End Result
 
 When you play in the level, you will see that the lights you placed start rotating and changing colors playing the embedded Sequence.
+
+[Video: 0\_s5rq7elv](https://dev.epicgames.com/community/api/cms/videos/0_s5rq7elv/embed.html)
 
 Since the Sequence is embedded within the Actor Blueprint, it has no dependencies and can play in any level or can be duplicated without any issues.
 

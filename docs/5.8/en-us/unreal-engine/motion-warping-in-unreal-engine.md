@@ -4,16 +4,18 @@
 
 > Application Version: 5.8
 
+An in depth look at Motion Warping for animations in Unreal Engine.
+
 **Motion Warping** is a feature where you can dynamically adjust a character's root motion to align to targets. This document will show you how to create the Motion Warping logic in your character blueprint, assign Motion Warping windows within animation montages, and link them to named positions.
 
 #### Prerequisites
 
-* You must enable the **Motion Warping** plugin. For more information regarding Plugins and how to Install them, see: [Working With Plugins](https://dev.epicgames.com/documentation/unreal-engine/working-with-plugins-in-unreal-engine?application_version=5.8).
+* You must enable the **Motion Warping** plugin. For more information regarding Plugins and how to Install them, see: [Working With Plugins](working-with-plugins-in-unreal-engine.md).
 
 ![motion warping plugin](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/39d66fcc-bd88-4fa5-9b22-e4c39c84e28e/plugin.png)
 
-* Motion Warping utilizes [Blueprint](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8) and [Animation Montage](https://dev.epicgames.com/documentation/unreal-engine/animation-montage-in-unreal-engine?application_version=5.8) workflows. Therefore you should have an understanding of these features.
-* You have a [Character Blueprint](https://dev.epicgames.com/documentation/unreal-engine/setting-up-a-character-in-unreal-engine?application_version=5.8), [Input Controls](https://dev.epicgames.com/documentation/unreal-engine/input-in-unreal-engine?application_version=5.8), and [Animations](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8) in your project that you can create gameplay examples with.
+* Motion Warping utilizes [Blueprint](blueprints-visual-scripting-in-unreal-engine.md) and [Animation Montage](animation-montage-in-unreal-engine.md) workflows. Therefore you should have an understanding of these features.
+* You have a [Character Blueprint](setting-up-a-character-in-unreal-engine.md), [Input Controls](input-in-unreal-engine.md), and [Animations](animation-sequences-in-unreal-engine.md) in your project that you can create gameplay examples with.
 
 ## Motion Warping Overview
 

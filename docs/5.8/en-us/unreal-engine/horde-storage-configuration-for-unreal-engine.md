@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of Horde Storage.
+
 ## Introduction
 
 Many features use Horde's storage system within the server. In many respects, the storage layer functions as an immutable content-addressable store (i.e. items are stored and retrieved via a hash of their content), though the on-disk representation consists of data packed into larger bundles stored with unique identifiers in a more familiar location-based storage backend.
@@ -18,15 +20,15 @@ This design intends to support a massive range of payload sizes by splitting lar
 
 Storage is partitioned into several non-overlapping namespaces, each of which can be configured to use a different backend. Permissions to access content in storage is normally controlled at the namespace level, though some higher-level systems (e.g. logs, artifacts) expose custom endpoints over underlying storage namespaces which provide their own permissions model that does not require direct access to the backing namespace.
 
-Namespaces and backends are configured through the `Storage` section of the [globals.json](https://dev.epicgames.com/documentation/unreal-engine/horde-schema-for-unreal-engine?application_version=5.8#globals) file.
+Namespaces and backends are configured through the `Storage` section of the [globals.json](horde-schema-for-unreal-engine.md#globals) file.
 
 ### Namespaces
 
-Namespaces configure permissions and garbage collection policies for a logical storage partition. They also specify a [backend](https://dev.epicgames.com/documentation/unreal-engine/horde-storage-configuration-for-unreal-engine?application_version=5.8#backends) to use for storing the actual data.
+Namespaces configure permissions and garbage collection policies for a logical storage partition. They also specify a [backend](horde-storage-configuration-for-unreal-engine.md#backends) to use for storing the actual data.
 
 Multiple namespaces may use the same storage backend by setting the `Prefix` property to append a prefix to any stored files.
 
-Settings for namespaces are described in the [globals.json](https://dev.epicgames.com/documentation/unreal-engine/horde-schema-for-unreal-engine?application_version=5.8#namespaceconfig) schema.
+Settings for namespaces are described in the [globals.json](horde-schema-for-unreal-engine.md#namespaceconfig) schema.
 
 ### Backends
 
@@ -37,7 +39,7 @@ Horde supports several storage backends, as well as local on-disk and in-memory 
 * AWS S3 Object Store
 * Azure Blob Store
 
-Settings for backends are described in the [globals.json](https://dev.epicgames.com/documentation/unreal-engine/horde-schema-for-unreal-engine?application_version=5.8#backendconfig) schema.
+Settings for backends are described in the [globals.json](horde-schema-for-unreal-engine.md#backendconfig) schema.
 
 ### Well-known Namespaces
 
@@ -52,4 +54,4 @@ Certain subsystems in Horde use well-known namespace names, which can be configu
 
 ## References
 
-* [Glossary](https://dev.epicgames.com/documentation/unreal-engine/horde-glossary-for-unreal-engine?application_version=5.8)
+* [Glossary](horde-glossary-for-unreal-engine.md)

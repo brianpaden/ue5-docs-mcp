@@ -1,8 +1,10 @@
 # Item Name Search
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/ItemNameSearch
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/itemnamesearch
 
 > Application Version: 5.8
+
+Creates an item array based on a name search. The name search is case sensitive.
 
 ### Description
 

@@ -1,6 +1,6 @@
 # Replace
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Replace
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/replace
 
 > Application Version: 5.8
 

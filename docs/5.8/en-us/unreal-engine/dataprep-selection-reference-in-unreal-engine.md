@@ -4,11 +4,15 @@
 
 > Application Version: 5.8
 
+Details on the ways you can filter and select scene elements in Dataprep steps.
+
 This page describes each of the **Select By** blocks that you can use in the Visual Dataprep system to identify scene elements that you want to carry out operations on.
 
-Each type of **Select By** block offers a different set of criteria that you can fill in. When the Visual Dataprep system carries out each action in your Dataprep graph, it at first assumes that all operations defined in that action should apply to all Actors and all Assets in the imported scene. However, if your action contains any of the **Select By** blocks described on this page, the Visual Dataprep system checks each of those scene elements to see if it matches the criteria you've set up in the **Select By** block. If the scene element doesn't satisfy your criteria, the Visual Dataprep system removes that element from the list of scene elements it applies operations to for the current action. For more background information, see [Dataprep Import Customization](https://dev.epicgames.com/documentation/unreal-engine/dataprep-import-customization-in-unreal-engine?application_version=5.8).
+Each type of **Select By** block offers a different set of criteria that you can fill in. When the Visual Dataprep system carries out each action in your Dataprep graph, it at first assumes that all operations defined in that action should apply to all Actors and all Assets in the imported scene. However, if your action contains any of the **Select By** blocks described on this page, the Visual Dataprep system checks each of those scene elements to see if it matches the criteria you've set up in the **Select By** block. If the scene element doesn't satisfy your criteria, the Visual Dataprep system removes that element from the list of scene elements it applies operations to for the current action. For more background information, see [Dataprep Import Customization](dataprep-import-customization-in-unreal-engine.md).
 
-For information about the operations you can carry out on the scene elements identified by your **Select By** criteria, see [Dataprep Operation Reference](https://dev.epicgames.com/documentation/unreal-engine/dataprep-operation-reference-in-unreal-engine?application_version=5.8).
+> [!NOTE]
+>
+> For information about the operations you can carry out on the scene elements identified by your **Select By** criteria, see [Dataprep Operation Reference](dataprep-operation-reference-in-unreal-engine.md).
 
 ## Select By Condition
 
@@ -20,6 +24,8 @@ Use the **Is Class Of** block to select a scene element only if its Class after 
 
 This filter can select Assets, Actors, and Components.
 
+![Is Class Of](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f463d4f6-dd17-4d93-bebe-88af8e705140/is-class-of.png)
+
 Click image for full size.
 
 | Setting | Description |
@@ -29,9 +35,13 @@ Click image for full size.
 
 ### Jacketing / Select Hidden
 
-This filter requires you to enable the **Dataprep Geometry Operations** plugin.
+> [!NOTE]
+>
+> This filter requires you to enable the **Dataprep Geometry Operations** plugin.
 
 Use the **Jacketing / Select Hidden** filter to select elements that are inside of one or several Actors that you previously selected.
+
+![Jacketing / Select Hidden](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/49e6dfd0-be39-4c5f-967b-71655b8fa161/jacketing.png)
 
 Click image for full size.
 
@@ -44,13 +54,17 @@ Click image for full size.
 
 **Select By Float** blocks select scene elements only if some numeric property of those scene elements is **Less Than**, **Greater Than**, or **Is Nearly Equal** to a given threshold value.
 
-**Select By Float** blocks consider two numbers to be **Is Nearly Equal** if the difference between them is less than `0.0001`.
+> [!TIP]
+>
+> **Select By Float** blocks consider two numbers to be **Is Nearly Equal** if the difference between them is less than `0.0001`.
 
 ### Bounding Volume
 
 Use the **Bounding Volume** block to select a scene element only if it has extents in 3D space (and therefore a bounding box), and only if the total volume of that bounding box satisfies the comparison you specify in the settings.
 
 This filter can select Assets, Actors, and Components.
+
+![Bounding Volume](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/54408992-eb55-4cff-b9fc-fca2a9ae8e43/bounding-volume.png)
 
 Click image for full size.
 
@@ -71,6 +85,8 @@ Use the **Triangle Count** block to select only the Static Mesh Actors and Stati
 
 This filter can select Assets, Actors, and Components.
 
+![Triangle Count](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5bc2ddad-331a-414f-8eca-c7fc62e7a24d/by-triangle-count.png)
+
 Click image for full size.
 
 | Setting | Description |
@@ -85,6 +101,8 @@ For example, if a Static Mesh Actor or Asset has 2000 triangles, this block woul
 Use the **Vertex Count** block to select only the Static Mesh Actors and Static Mesh Assets whose number of vertices satisfies the comparison you specify in the settings.
 
 This filter can select Assets, Actors, and Components.
+
+![Vertex Count](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9ca7727c-cdbb-43b7-ad99-968d18e57499/by-vertex-count.png)
 
 Click image for full size.
 
@@ -101,6 +119,8 @@ For example, if a Static Mesh Actor or Asset has 5000 vertices, this block would
 
 All string conditions can use either a single string or an array of strings. To toggle between these two options, click the **Switch to Single / Switch to Array** button. For string arrays, the filter will return any objects (Actors, Assets, and / or Components, depending on filter limitations) that match **at least** one of the array elements.
 
+![Switching between a string and an array of strings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9e295727-386e-4ad4-8c10-8c985d179a67/string-filters.png)
+
 Click image for full size.
 
 These blocks offer three string comparisons:
@@ -108,7 +128,7 @@ These blocks offer three string comparisons:
 | Setting | Description |
 | --- | --- |
 | **Contains** | The comparison is successful if the string you provide is contained in its entirety anywhere within the value of the string property of the scene element being considered. You can't use any wildcards in this type of comparison; `*` and `?` characters are treated literally. |
-| **Matches Wildcard** | The comparison is successful if the entire length of the string you provide matches the entire length of the string property of the scene element being considered, using the following wildcard characters:   * An asterisk (`*`) in the pattern can stand in for any number of characters in the string property. * A question mark (`?`) in the pattern can stand in for zero or one characters in the string property.   The pattern must match the whole length of the string. If you want to provide a partial string that might occur anywhere within the value of the string property you are comparing against, start and end your string pattern with an asterisk (`*`). For example, if the string property value is `MyActorName`, then the pattern `A*tor` will not match, but `*A*tor*` will. |
+| **Matches Wildcard** | The comparison is successful if the entire length of the string you provide matches the entire length of the string property of the scene element being considered, using the following wildcard characters:   * An asterisk (`*`) in the pattern can stand in for any number of characters in the string property. * A question mark (`?`) in the pattern can stand in for zero or one characters in the string property.   [!NOTE]  The pattern must match the whole length of the string. If you want to provide a partial string that might occur anywhere within the value of the string property you are comparing against, start and end your string pattern with an asterisk (`*`). For example, if the string property value is `MyActorName`, then the pattern `A*tor` will not match, but `*A*tor*` will. |
 | **Exact Match** | The comparison is only successful if the string you provide is an exact match for the value of the string property of the scene element being considered. It must be the same length, and it must contain the same set of characters all in the same order. |
 
 ### Actor Label
@@ -117,11 +137,13 @@ Use the **Actor Label** block to select Actors in the Dataprep preview scene —
 
 This filter can only select Actors and Assets.
 
+![Actor Label](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/53546fb1-63be-485f-b336-e854ea4e1cee/actor-label.png)
+
 Click image for full size.
 
 | Setting | Description |
 | --- | --- |
-| **Dropdown Menu** | The type of string comparison you want to carry out between the Actor's label and the string you provide. See [Select By String](https://dev.epicgames.com/documentation/unreal-engine/dataprep-selection-reference-in-unreal-engine?application_version=5.8#selectbystring) above for details. |
+| **Dropdown Menu** | The type of string comparison you want to carry out between the Actor's label and the string you provide. See [Select By String](dataprep-selection-reference-in-unreal-engine.md#selectbystring) above for details. |
 | **Actor Label (String) Box** | The string pattern you want to test against the Actor's label. |
 
 ### Metadata Value
@@ -130,21 +152,25 @@ Use the **Metadata Value** block to select Actors in the Dataprep preview scene 
 
 This filter can select Assets, Actors, and Components.
 
+![Metadata Value](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/eb857345-a6ea-4a87-907d-5c0d2a2da347/metadata-value.png)
+
 Click image for full size.
 
 | Setting | Description |
 | --- | --- |
-| **Dropdown Menu** | The type of string comparison you want to carry out between the Actor's Datasmith Metadata value and the string you provide. See [Select By String](https://dev.epicgames.com/documentation/unreal-engine/dataprep-selection-reference-in-unreal-engine?application_version=5.8#selectbystring) above for details. |
+| **Dropdown Menu** | The type of string comparison you want to carry out between the Actor's Datasmith Metadata value and the string you provide. See [Select By String](dataprep-selection-reference-in-unreal-engine.md#selectbystring) above for details. |
 | Metadata (String) Box | The string pattern you want to test against the Actor's Datasmith Metadata value. |
 | **Key Box** | The name of the key that you want to look for in the Actor's Datasmith Metadata. |
 
 For example, suppose that you have an Actor that is assigned the following set of Datasmith Metadata after import:
 
+![Datasmith Metadata](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b83ff99f-708e-488f-9487-29a9bf05f3f5/datasmithuserdata-metadatakey.png)
+
 Click image for full size.
 
 If you set the **Key** value to **Category**, you could select this Actor by choosing the **Contains** operation and setting the string pattern in the third column to `Floor` or `Floors`.
 
-For more about Datasmith Metadata, see [Using Datasmith Metadata](https://dev.epicgames.com/documentation/unreal-engine/using-datasmith-metadata-in-unreal-engine?application_version=5.8).
+For more about Datasmith Metadata, see [Using Datasmith Metadata](using-datasmith-metadata-in-unreal-engine.md).
 
 ### Object Name
 
@@ -152,11 +178,13 @@ Use the **Object Name** block to select Assets — that is, Static Meshes, Textu
 
 This filter can select Assets, Actors, and Components.
 
+![Object Name](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/91b88981-fe4d-44a8-8ebd-e62cf714ae04/object-name.png)
+
 Click image for full size.
 
 | Setting | Description |
 | --- | --- |
-| **Dropdown Menu** | The type of string comparison you want to carry out between the scene element's name and the string you provide. See [Select By String](https://dev.epicgames.com/documentation/unreal-engine/dataprep-selection-reference-in-unreal-engine?application_version=5.8#selectbystring) above for details. |
+| **Dropdown Menu** | The type of string comparison you want to carry out between the scene element's name and the string you provide. See [Select By String](dataprep-selection-reference-in-unreal-engine.md#selectbystring) above for details. |
 | **Object Name (String) Box** | The string pattern you want to test against the object's name. |
 
 ### Actor Layer
@@ -165,11 +193,13 @@ Use the **Actor Layer** block to select Actors in the Dataprep preview scene—t
 
 This filter can only select Actors.
 
+![Actor Layer](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8992964b-d1e2-4ca2-b993-c452d5e026c5/layer.png)
+
 Click image for full size.
 
 | Setting | Description |
 | --- | --- |
-| **Dropdown Menu** | The type of string comparison you want to carry out between the Actor's Layer and the string you provide. See [Select By String](https://dev.epicgames.com/documentation/unreal-engine/dataprep-selection-reference-in-unreal-engine?application_version=5.8#selectbystring) above for details. |
+| **Dropdown Menu** | The type of string comparison you want to carry out between the Actor's Layer and the string you provide. See [Select By String](dataprep-selection-reference-in-unreal-engine.md#selectbystring) above for details. |
 | **Actor Label (String) Box** | The string pattern you want to test against the Actor's Layer. |
 
 ### Tag Value
@@ -178,17 +208,21 @@ Use the **Tag Value** block to select a scene element only if it possesses the A
 
 This filter can select Assets, Actors, and Components.
 
+![Has Actor Tag](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5dcd6b58-0a84-4fa0-b385-0b75abd5caf0/has-actor-tag.png)
+
 Click image for full size.
 
 | Setting | Description |
 | --- | --- |
-| **Dropdown Menu** | The type of string comparison you want to carry out between the Actor's label and the string you provide. See [Select By String](https://dev.epicgames.com/documentation/unreal-engine/dataprep-selection-reference-in-unreal-engine?application_version=5.8#selectbystring) above for details. |
-| **Tag (String) Box** | The name of the tag that you want to look for.  Only Actors that have a tag that exactly matches this value will be selected. |
+| **Dropdown Menu** | The type of string comparison you want to carry out between the Actor's label and the string you provide. See [Select By String](dataprep-selection-reference-in-unreal-engine.md#selectbystring) above for details. |
+| **Tag (String) Box** | The name of the tag that you want to look for.  [!NOTE]  Only Actors that have a tag that exactly matches this value will be selected. |
 
 For example, if your Actor is imported with the following set of tags:
+
+![Actor Tags list showing technical information from 3ds Max](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/77d8d0a2-8358-499e-966b-1ad8a8d3f37d/tags-list.png)
 
 Click image for full size.
 
 You could select this Actor in your **Actor Tag** block by setting the value of the **Key** setting to `Max.superclassof: GeometryClass`, `Max.classof: EditablePolyMesh`, `Max.handle: 407`, or any other value shown in the list above.
 
-For more information on the Actor tags imported by Datasmith, see [About the Datasmith Import Process](https://dev.epicgames.com/documentation/unreal-engine/datasmith-import-process-in-unreal-engine?application_version=5.8#metadata).
+For more information on the Actor tags imported by Datasmith, see [About the Datasmith Import Process](https://dev.epicgames.com/documentation/404).

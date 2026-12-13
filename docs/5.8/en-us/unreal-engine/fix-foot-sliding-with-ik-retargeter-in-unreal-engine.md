@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-When using the [IK Retargeter](https://dev.epicgames.com/documentation/404) to retarget animation between different characters, the target character may exhibit noticeable feet sliding. This can occur if leg lengths and stances between the source and target characters are very different, causing leg retargeting to be imperfect. To resolve this, you can use **Speed Planting** workflows which pin [IK Goals](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-in-unreal-engine?application_version=5.8#ikgoals) in place when they should not be moving.
+Use Speed Planting workflows to resolve feet sliding problems when retargeting between very different characters.
+
+When using the [IK Retargeter](https://dev.epicgames.com/documentation/404) to retarget animation between different characters, the target character may exhibit noticeable feet sliding. This can occur if leg lengths and stances between the source and target characters are very different, causing leg retargeting to be imperfect. To resolve this, you can use **Speed Planting** workflows which pin [IK Goals](ik-rig-in-unreal-engine.md#ikgoals) in place when they should not be moving.
 
 |  |  |
 | --- | --- |
@@ -15,16 +17,16 @@ This document provides instructions on how to use Speed Planting to resolve foot
 
 #### Prerequisites
 
-* You have retargeted animations from one character to another using the IK Retargeter. Refer to the [Retargeting Bipeds with IK Rig](https://dev.epicgames.com/documentation/unreal-engine/retargeting-bipeds-with-ik-rig-in-unreal-engine?application_version=5.8) page for how to do this.
-* You are familiar with creating [Full Body IK](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-solvers-in-unreal-engine?application_version=5.8#fullbodyik) solvers in IK Rig.
+* You have retargeted animations from one character to another using the IK Retargeter. Refer to the [Retargeting Bipeds with IK Rig](retargeting-bipeds-with-ik-rig-in-unreal-engine.md) page for how to do this.
+* You are familiar with creating [Full Body IK](ik-rig-solvers-in-unreal-engine.md#fullbodyik) solvers in IK Rig.
 
 ## Source Animation Setup
 
-The first step for setting up Speed Planting is to create [Animation Curves](https://dev.epicgames.com/documentation/unreal-engine/animation-curves-in-unreal-engine?application_version=5.8) in the source animation that will define the speed of each foot bone throughout the animation. You can do this using [Animation Data Modifiers](https://dev.epicgames.com/documentation/unreal-engine/animation-modifiers-in-unreal-engine?application_version=5.8) to generate the curve so that it produces accurate motion data quickly. The intent of this step is to use Animation Curve data to determine at what point during the animation the feet should be planted.
+The first step for setting up Speed Planting is to create [Animation Curves](animation-curves-in-unreal-engine.md) in the source animation that will define the speed of each foot bone throughout the animation. You can do this using [Animation Data Modifiers](animation-modifiers-in-unreal-engine.md) to generate the curve so that it produces accurate motion data quickly. The intent of this step is to use Animation Curve data to determine at what point during the animation the feet should be planted.
 
 ### Animation Data Modifier
 
-In your source [Animation Sequence](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8), from the main menu, go to **Window > Animation Data Modifiers**.
+In your source [Animation Sequence](animation-sequences-in-unreal-engine.md), from the main menu, go to **Window > Animation Data Modifiers**.
 
 ![open animation data modifiers](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e17fbb54-cf73-4ee1-91f2-076feeda440a/setup1.png)
 
@@ -46,16 +48,16 @@ Once your Animation Data Modifiers are set up, click **Apply All Modifiers** to 
 
 ![apply all modifiers](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c05260e3-6e2e-4ecb-ac81-d7baec3d0bbb/setup4.png)
 
-Double-click the curve track to open the [Curve Editor](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8) where you can see more detailed information about it. Select or hover your cursor over the keyframes to see the values. This information can be used to determine the threshold of speed at which the foot should be planted. In most cases, this means that the lower flat parts of the curve are where the foot is stationary, whereas the peaks are where it is in motion.
+Double-click the curve track to open the [Curve Editor](animation-curve-editor-in-unreal-engine.md) where you can see more detailed information about it. Select or hover your cursor over the keyframes to see the values. This information can be used to determine the threshold of speed at which the foot should be planted. In most cases, this means that the lower flat parts of the curve are where the foot is stationary, whereas the peaks are where it is in motion.
 
 ![check curve editor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5fcbea49-4c4c-440a-9d6b-dcff00ffeb78/setup5.png)
-
-
-Because you modified this Animation Sequence and the [Skeleton](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8) (due to creating a new curve), make sure you save both Assets now.
+> [!NOTE]
+>
+> Because you modified this Animation Sequence and the [Skeleton](skeletons-in-unreal-engine.md) (due to creating a new curve), make sure you save both Assets now.
 
 ## IK Rig Setup
 
-Continuing the setup process, you must now create IK Goals and Solvers for the leg chains on the target character. This example uses a [Full Body IK (FBIK)](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-solvers-in-unreal-engine?application_version=5.8#fullbodyik) solver, however depending on your character, you could choose other kinds of [IK Rig Solvers](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-solvers-in-unreal-engine?application_version=5.8). This step is required in order to pin the legs using IK when they become stationary during the animation.
+Continuing the setup process, you must now create IK Goals and Solvers for the leg chains on the target character. This example uses a [Full Body IK (FBIK)](ik-rig-solvers-in-unreal-engine.md#fullbodyik) solver, however depending on your character, you could choose other kinds of [IK Rig Solvers](ik-rig-solvers-in-unreal-engine.md). This step is required in order to pin the legs using IK when they become stationary during the animation.
 
 ### Create FBIK
 
@@ -97,9 +99,9 @@ In this example, to resolve rotational stiffness for some leg bones, bone settin
   + **Preferred Angles**: 0, 0, 45
 
 ![fbik preferred angles](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bc459191-985d-4ff2-b74c-b0bd2319501d/fbiksettings2.png)
-
-
-Depending on your character's needs, there may be other bone settings required to ensure your FBIK solver functions correctly, such as **Stiffness**, **Limits**, and **Mass Multiplier**. Refer to the **Full Body IK** section of the [Solvers](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-solvers-in-unreal-engine?application_version=5.8) page for more information.
+> [!NOTE]
+>
+> Depending on your character's needs, there may be other bone settings required to ensure your FBIK solver functions correctly, such as **Stiffness**, **Limits**, and **Mass Multiplier**. Refer to the **Full Body IK** section of the [Solvers](ik-rig-solvers-in-unreal-engine.md) page for more information.
 
 ## Speed Planting in IK Retargeter
 
@@ -118,6 +120,6 @@ Do this for all necessary leg chains on your target character.
 
 ## Final Result
 
-Now when you play animations in the retargeter, you should see better feet planting for your target character. You can now [export](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-in-unreal-engine?application_version=5.8#previewanimationandexport) the retargeted animation to a new Animation Sequence.
+Now when you play animations in the retargeter, you should see better feet planting for your target character. You can now [export](ik-rig-in-unreal-engine.md#previewanimationandexport) the retargeted animation to a new Animation Sequence.
 
 ![final result](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d00b8717-cfa8-4b86-816d-db1b58498ef8/speed3.gif)

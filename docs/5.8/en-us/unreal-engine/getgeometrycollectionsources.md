@@ -1,6 +1,6 @@
 # GetGeometryCollectionSources
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/GetGeometryCollectionSources
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getgeometrycollectionsources
 
 > Application Version: 5.8
 

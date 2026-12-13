@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-This document is a high-level overview of the lifecycle of an [Actor](https://dev.epicgames.com/documentation/unreal-engine/actors-in-unreal-engine?application_version=5.8), which includes:
+What actually happens when an Actor is loaded or spawned, and eventually dies.
+
+This document is a high-level overview of the lifecycle of an [Actor](actors-in-unreal-engine.md), which includes:
 
 - How an Actor is instantiated or spawned into the level, including how the Actor is initialized.
 - How an Actor is marked PendingKill and then removed or destroyed through Garbage Collection.
@@ -16,7 +18,7 @@ This document is a high-level overview of the lifecycle of an [Actor](https://de
 
 ## Load from Disk
 
-The Load From Disk path occurs for any Actor that is already in the level, like when [UEngine::LoadMap](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/Engine/UEngine/LoadMap?application_version=5.5) occurs, or when [level streaming](https://dev.epicgames.com/documentation/unreal-engine/level-streaming-in-unreal-engine?application_version=5.8) calls [UWorld::AddToWorld](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/Engine/UWorld/AddToWorld?application_version=5.5).
+The Load From Disk path occurs for any Actor that is already in the level, like when [UEngine::LoadMap](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/Engine/UEngine/LoadMap?application_version=5.5) occurs, or when [level streaming](level-streaming-in-unreal-engine.md) calls [UWorld::AddToWorld](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/Engine/UWorld/AddToWorld?application_version=5.5).
 
 1. Actors in a package/level are loaded from disk.
 2. The serialized Actor calls [PostLoad](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/UObject/UObject/PostLoad?application_version=5.5) after it has finished loading from disk. Any custom versioning and fixup behavior should be implemented here. PostLoad is mutually exclusive with [AActor::PostActorCreated](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/AActor/PostActorCreated?application_version=5.5).
@@ -64,24 +66,8 @@ You can destroy Actors in several ways, but the way they are removed from the wo
 
 Regardless of how this happens, the Actor will be marked `RF_PendingKill` so that UE de-allocates it from memory during the next garbage collection cycle. Also, rather than checking for pending kill manually, consider using an `FWeakObjectPtr<AActor>` as it is cleaner.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Actors may not necessarily be destroyed when their EndPlay is called. For example, if <code>s.ForceGCAfterLevelStreamedOut</code> is <code>false</code> and a sublevel is quickly reloaded then an Actor's EndPlay would be called, but the actor may be \"resurrected\" and would be the exact same actor that previously existed along with its local variables that were not re-initialized to its defaults",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Actors may not necessarily be destroyed when their EndPlay is called. For example, if `s.ForceGCAfterLevelStreamedOut` is `false` and a sublevel is quickly reloaded then an Actor's EndPlay would be called, but the actor may be "resurrected" and would be the exact same actor that previously existed along with its local variables that were not re-initialized to its defaults
 
 - [AActor::OnDestroyed](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/AActor?application_version=5.5) - This is a legacy response to Destroy. We recommend you move any logic here to EndPlay as it is called by level transition and other game cleanup functions.
 
@@ -97,7 +83,7 @@ The following functions are called on the object during its destruction:
 
 ### Advanced Garbage Collection
 
-The [Garbage Collection](https://dev.epicgames.com/documentation/unreal-engine/unreal-object-handling-in-unreal-engine?application_version=5.8) process in **Unreal Engine** builds clusters of objects that are all destroyed together. **Clustering** reduces the total time and overall memory churn associated with garbage collection compared to deleting objects indivudally.
+The [Garbage Collection](unreal-object-handling-in-unreal-engine.md) process in **Unreal Engine** builds clusters of objects that are all destroyed together. **Clustering** reduces the total time and overall memory churn associated with garbage collection compared to deleting objects indivudally.
 As an object loads, it may create subobjects. By combining the object and its subobjects into a single cluster for the garbage collector, the engine can delay freeing the resources used by the cluster until the entire object is ready to be freed, and can then free all of the resources at once.
 
 Garbage collection does not need to be configured or modified at all for most projects, but there are some specific cases in which the "clustering" behavior of the garbage collector can be altered to improve efficiency in the following ways:

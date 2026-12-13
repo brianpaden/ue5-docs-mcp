@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A detection system that deals with sub-pixel geometry to improve image stability.
+
 Temporal Super Resolution (TSR) tries to balance ghosting and flickering when shading changes between frames. While effective for most surfaces, the rejection is overly aggressive on sub-pixel geometry — thin structures like Nanite foliage, hair, and fine mesh edges that only partially cover a pixel. The result is flickering.
 
 This happens because the partially-covered pixel’s color oscillates between foreground and background as the jitter pattern shifts. Neighbor clamping rejects the history each frame rather than allowing it to converge when the current frame’s bounding box is totally different from the history. The flickering also becomes patchy when it fails since TSR also uses a cascading chain of manual 3x3 convolution operators.
@@ -54,24 +56,8 @@ The max relaxation weight each sub-pixel coverage contributes is set by `r.TSR.T
 
 _Temporal Stability with Thin Geometry Detection on Foliage._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Because of the max relaxation weight, when there are both sub-pixel geometries and highly dynamic changing lighting and shadows, the relaxation would prefer higher stability.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Because of the max relaxation weight, when there are both sub-pixel geometries and highly dynamic changing lighting and shadows, the relaxation would prefer higher stability.
 
 ## Edge and Line Detection
 
@@ -157,7 +143,7 @@ Below are the pass location options available:
 
 | Console Variable | Description | Default Value |
 | --- | --- | --- |
-| `r.TSR.ThinGeometryDetection` | Define if we should perform another pass to detect thin geometries (sub-pixel in frame buffer) either due to sampling algorithm before TSR or the geometry being too thin (Default = 0). When enabled thin geometry pixels will relax history rejection based on the types. Edge line: single pixel line over non foliage (Red in `r.TSR.Visualize 15`) Cluster hole region: foliage pixels with partial coverage against background material (Green) Other: no history relaxation (Yellow). | 0 |
+| `r.TSR.ThinGeometryDetection` | Define if we should perform another pass to detect thin geometries (sub-pixel in frame buffer) either due to sampling algorithm before TSR or the geometry being too thin (Default = 0). When enabled thin geometry pixels will relax history rejection based on the types. Edge line: single pixel line over non foliage (Red in `r.TSR.Visualize 15`) Cluster hole region: foliage pixels with partial coverage against background material (Green) Other: no history relaxation (Yellow). > [!NOTE] > When Nanite Foliage is enabled in the Project Settings, this option is enabled by default, and a value < 0 must be used to disable it. | 0 |
 | `r.TSR.ThinGeometryDetection.AntiFlickering` | Thin geometry detection can sometimes fail. Whether the anti-flickering logic considers the thin geometry detection pass. | 1 |
 | `r.TSR.ThinGeometryDetection.Coverage. MaxRelaxationWeight` | The max history clamping box relaxation weight due to thin geometry detection (0 to 1) | 0.037 |
 | `r.TSR.ThinGeometryDetection.Coverage. MinKeepLineContrast` | The minimum luminance contrast needed to keep a detected intensity line after normalization | 0.3 |

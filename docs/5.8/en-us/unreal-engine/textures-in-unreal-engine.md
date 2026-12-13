@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Topics that discuss how and where texture assets are used.
+
 **Textures** are image assets that are primarily used in Materials but can also be directly applied outside of Materials, like when using an texture for a heads up display (HUD).
 
 For Materials, textures are mapped to surfaces which the Material is applied to. Textures can be used for a variety of calculations within a Material by being applied directly to an input (such as, Base Color), used as a mask, or using the RGBA values for other calculations.
@@ -44,7 +46,7 @@ The **Texture Graph Editor** provides artists a node-based interface to procedur
 
 You can combine texture graphs with Blueprints, materials, and material functions for unique workflows that are only possible within Unreal Engine. The editor works in conjunction with the Texture Asset Editor, which provides additional controls for managing the texture asset.
 
-For more information, see [Getting started with Texture Graph](https://dev.epicgames.com/documentation/unreal-engine/getting-started-with-texture-graph-in-unreal-engine?application_version=5.8).
+For more information, see [Getting started with Texture Graph](getting-started-with-texture-graph-in-unreal-engine.md).
 
 ## Texture Asset Editor
 
@@ -54,16 +56,16 @@ The **Texture Asset Editor** is a standalone window where you can view and edit 
 
 From this editor window, you can view the texture and its color channels. The **Details** panel provides additional information about the imported texture along with a set of properties to configure the texture. This includes being able to set the compression, adjust brightness and saturation, set level of detail, and much more.
 
-For more information, see [Texture Asset Editor](https://dev.epicgames.com/documentation/unreal-engine/texture-asset-editor-in-unreal-engine?application_version=5.8).
+For more information, see [Texture Asset Editor](texture-asset-editor-in-unreal-engine.md).
 
 ## Texture Workflows and Optimizations
 
 The following topics details some common workflows and optimizations you do with textures in your projects.
 
-- [Related Document](en-us/unreal-engine/getting-started-with-texture-graph-in-unreal-engine.md)
+- [Getting Started with Texture Graph](getting-started-with-texture-graph-in-unreal-engine.md) — Fundamentals of the Texture Graph Editor and asset to procedurally create textures.
 
-- [Related Document](en-us/unreal-engine/texture-format-support-and-settings-in-unreal-engine.md)
+- [Texture Format Support and Settings](texture-format-support-and-settings-in-unreal-engine.md) — Reference for supported texture formats and file types and their configuration.
 
-- [Related Document](en-us/unreal-engine/texture-streaming-in-unreal-engine.md)
+- [Texture Streaming](texture-streaming-in-unreal-engine.md) — System for loading and unloading textures into and out of memory during gameplay.
 
-- [Related Document](en-us/unreal-engine/virtual-texturing-in-unreal-engine.md)
+- [Virtual Texturing](virtual-texturing-in-unreal-engine.md) — An overview of the available virtual texturing methods in Unreal Engine.

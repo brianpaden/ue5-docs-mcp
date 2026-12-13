@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+Learn how to replicate UObjects.
+
 Actors are the primary class that replicate properties and events over a network connection in Unreal Engine (UE). However, you might want to replicate a more lightweight `UObject`-derived class in your gameplay code. UE can replicate these objects as subobjects of an owning actor or actor component.
 
 ## Replicating Objects as Actor Subobjects
 
-A *subobject* of a class is an object that is accessed through an owning object, most often an actor or actor component. You can create a subobject statically in the owning object's constructor with `CreateDefaultSubobject<T>` or dynamically at runtime with `NewObject<T>`. For more information about object creation, see the [Objects](https://dev.epicgames.com/documentation/unreal-engine/objects-in-unreal-engine?application_version=5.8#uobjectcreation) documentation.
+A *subobject* of a class is an object that is accessed through an owning object, most often an actor or actor component. You can create a subobject statically in the owning object's constructor with `CreateDefaultSubobject<T>` or dynamically at runtime with `NewObject<T>`. For more information about object creation, see the [Objects](objects-in-unreal-engine.md#uobjectcreation) documentation.
 
 There are two different ways to replicate subobjects in UE:
 
@@ -27,7 +29,9 @@ The method you should use depends in part on the replication system you are usin
 | Replication Graph | ✔ | ✔ |
 | Iris Replication System |  | ✔ |
 
-Unreal Engine will trigger an ensure statement if you are not using the registered subobjects list (`net.SubObjects.DefaultUseSubObjectReplicationList=0`) while Iris is enabled (`net.Iris.UseIrisReplication=1`) .
+> [!WARNING]
+>
+> Unreal Engine will trigger an ensure statement if you are not using the registered subobjects list (`net.SubObjects.DefaultUseSubObjectReplicationList=0`) while Iris is enabled (`net.Iris.UseIrisReplication=1`) .
 
 ### Default Versus Dynamic
 
@@ -39,7 +43,7 @@ You create a default subobject in the owning object's constructor with `CreateDe
 
 You do not need to replicate a reference to the subobject since the object exists on both the server and the client.
 
-The subobject starts replicating its properties when you call `ReplicateSubobject` or `AddReplicatedSubObject` on the object and it is registered. You can still reference the object over the network even if the subobject is not replicating its properties yet since it is [stably named](https://dev.epicgames.com/documentation/unreal-engine/replicate-actor-properties-in-unreal-engine?application_version=5.8#stablynamedobjects) relative to its outer object.
+The subobject starts replicating its properties when you call `ReplicateSubobject` or `AddReplicatedSubObject` on the object and it is registered. You can still reference the object over the network even if the subobject is not replicating its properties yet since it is [stably named](replicate-actor-properties-in-unreal-engine.md#stablynamedobjects) relative to its outer object.
 
 #### Dynamic Subobject Replication
 
@@ -49,13 +53,13 @@ The owning actor on the server uses a replicated object reference to the subobje
 
 The subobject starts replicating its properties when you call `ReplicateSubobject` or `AddReplicatedSubObject`on the object and it is registered. When the server replicates the subobject in either of these two ways with `ReplicateSubObject` or `AddReplicatedSubObject` and the client receives the subobject's bunch, the client automatically creates the object and reads in its replicated properties. At this point, the replicated reference is now valid and properties replicate as normal between the server and client copies of the replicated subobject. Additionally, if there are any unmapped references to this object, they update to point to this new, valid object.
 
-For more information, see the [Replicate Object References](https://dev.epicgames.com/documentation/unreal-engine/replicate-actor-properties-in-unreal-engine?application_version=5.8#replicateobjectreferences) documentation.
+For more information, see the [Replicate Object References](replicate-actor-properties-in-unreal-engine.md#replicateobjectreferences) documentation.
 
 ## Required Setup
 
 Regardless of the method you use to replicate actor subobjects, there are several steps to replicate objects that both of these methods have in common.
 
-The `AActor`-derived and `UObject`-derived classes contained in the [Resources](https://dev.epicgames.com/documentation/unreal-engine/replicating-uobjects-in-unreal-engine?application_version=5.8#resources) section of this page serve as the assumed starting point for the following guides. This guide and the resources assume you want to replicate an object `UMyObject` defined in the file `MyObject.h` and an actor `AMyActor` defined in the file `MyActor.h`. To prepare your actor and object for replication, follow these steps:
+The `AActor`-derived and `UObject`-derived classes contained in the [Resources](replicating-uobjects-in-unreal-engine.md#resources) section of this page serve as the assumed starting point for the following guides. This guide and the resources assume you want to replicate an object `UMyObject` defined in the file `MyObject.h` and an actor `AMyActor` defined in the file `MyActor.h`. To prepare your actor and object for replication, follow these steps:
 
 1. In your `MyObject.h` file, add the following:
    * Define the `GetLifetimeReplicatedProps` virtual function override.
@@ -128,9 +132,11 @@ The `AActor`-derived and `UObject`-derived classes contained in the [Resources](
                      DOREPLIFETIME(AMyActor, MyActorSubobject)
                  }
        ```
-   * Create your object as a default subobject in your actor's constructor or at runtime in your gameplay code as described in the [Default Versus Dynamic](https://dev.epicgames.com/documentation/unreal-engine/replicating-uobjects-in-unreal-engine?application_version=5.8#defaultversusdynamic) section.
+   * Create your object as a default subobject in your actor's constructor or at runtime in your gameplay code as described in the [Default Versus Dynamic](replicating-uobjects-in-unreal-engine.md#defaultversusdynamic) section.
 
-For more information about replicated properties, `GetLifetimeReplicatedProps`, and `DOREPLIFETIME` replication macros, see the [Replicate Actor Properties](https://dev.epicgames.com/documentation/unreal-engine/replicate-actor-properties-in-unreal-engine?application_version=5.8) documentation.
+> [!TIP]
+>
+> For more information about replicated properties, `GetLifetimeReplicatedProps`, and `DOREPLIFETIME` replication macros, see the [Replicate Actor Properties](replicate-actor-properties-in-unreal-engine.md) documentation.
 
 At this point, even though the actor contains a replicated object reference, the server does not replicate the object to connected clients since the object is not registered with either `ReplicateSubobject` or `AddReplicatedSubObject`.
 
@@ -140,7 +146,7 @@ The registered subobjects list is a newer method to replicate actor subobjects. 
 
 To use the registered subobjects list rather than the `ReplicateSubobjects` virtual function, set `bReplicateUsingRegisteredSubObjectList` to true in your actor's or actor component's constructor.
 
-The following section outlines the steps to replicate actor subobjects with the registered subobjects list using the same MyActor and MyObject classes as in the [Replicate Subobjects Function](https://dev.epicgames.com/documentation/unreal-engine/replicating-uobjects-in-unreal-engine?application_version=5.8#replicatesubobjectsfunction) section.
+The following section outlines the steps to replicate actor subobjects with the registered subobjects list using the same MyActor and MyObject classes as in the [Replicate Subobjects Function](replicating-uobjects-in-unreal-engine.md#replicatesubobjectsfunction) section.
 
 #### Steps to Use Registered Subobjects List
 
@@ -207,7 +213,9 @@ To implement `RegisterReplicationFragments` for your `UObject`-derived class, fo
             #endif // UE_WITH_IRIS
    ```
 
-You must implement `RegisterReplicationFragments` for any object interfacing with the Iris replication system. Any class inherited from `AActor` implements this function automatically, but any object not inherited from `AActor` must manually implement this function.
+> [!TIP]
+>
+> You must implement `RegisterReplicationFragments` for any object interfacing with the Iris replication system. Any class inherited from `AActor` implements this function automatically, but any object not inherited from `AActor` must manually implement this function.
 
 ## Replicate Subobjects Function
 
@@ -258,7 +266,9 @@ To replicate an instance of MyObject as a subobject of MyActor with the virtual 
 
 When you spawn an instance of `MyActor` on the server, the actor replicates to all clients, including the `MyActorSubobject` and its replicated fields. This process works similarly if you want to replicate an actor component.
 
-If you want to construct your subobject directly in your actor's constructor, use `AActor::CreateDefaultSubobject` instead of `AActor::NewObject`. To learn more about object creation in UE, see the [UObject Creation](https://dev.epicgames.com/documentation/unreal-engine/objects-in-unreal-engine?application_version=5.8#uobjectcreation) documentation.
+> [!NOTE]
+>
+> If you want to construct your subobject directly in your actor's constructor, use `AActor::CreateDefaultSubobject` instead of `AActor::NewObject`. To learn more about object creation in UE, see the [UObject Creation](objects-in-unreal-engine.md#uobjectcreation) documentation.
 
 ## Complex Replication Conditions
 
@@ -312,9 +322,9 @@ To replicate an object as a subobject of an actor component, the owning actor co
 
 If you use the registered subobjects list, the server must maintain a copy of the registered subobjects list. We also recommend that you maintain a registered subobject list locally for all actors and actor components on client machines. This is particularly important if your project records replays on clients as actors on clients temporarily switch to a local authority role when recording the actor into a replay. As a result, any actors that record for a replay should maintain their subobject list on the client regardless of their local network role.
 
-If the subobject is a replicated property, managing the subobject list on client machines is easier if you specify the subobject as a [replicated using property](https://dev.epicgames.com/documentation/unreal-engine/replicate-actor-properties-in-unreal-engine?application_version=5.8#addareplicatedusingproperty) with an associated replication notification. Clients use the replication notification to identify when the subobject has changed so you can remove the old subobject pointer and add a new pointer to the updated subobject.
+If the subobject is a replicated property, managing the subobject list on client machines is easier if you specify the subobject as a [replicated using property](replicate-actor-properties-in-unreal-engine.md#addareplicatedusingproperty) with an associated replication notification. Clients use the replication notification to identify when the subobject has changed so you can remove the old subobject pointer and add a new pointer to the updated subobject.
 
-Removing a subobject from the registered subobject list on the server results in none of the object's replicated properties being sent to client machines. However, the subobject pointer is still [net-referenceable](https://dev.epicgames.com/documentation/unreal-engine/replicate-actor-properties-in-unreal-engine?application_version=5.8#guidelinesfornetworkobjectreferences) until the garbage collector [marks the object as garbage](https://dev.epicgames.com/documentation/unreal-engine/objects-in-unreal-engine?application_version=5.8#destroyingobjects). Once the server detects that the object is invalid, the server notifies clients to delete the subobject locally on the next update.
+Removing a subobject from the registered subobject list on the server results in none of the object's replicated properties being sent to client machines. However, the subobject pointer is still [net-referenceable](replicate-actor-properties-in-unreal-engine.md#guidelinesfornetworkobjectreferences) until the garbage collector [marks the object as garbage](objects-in-unreal-engine.md#destroyingobjects). Once the server detects that the object is invalid, the server notifies clients to delete the subobject locally on the next update.
 
 ## Debugging
 
@@ -327,7 +337,9 @@ You can use the following console variables to debug your use of subobjects in y
 | `net.SubObjects.DetectDeprecatedReplicatedSubObjects` | If enabled, trigger an ensure statement if a `ReplicateSubObjects` function is still implemented in a class that is using the registered subobject list. | false: disabled (default), true: enabled |
 | `net.SubObjects.LogAllComparisonErrors` | If enabled, log all errors detected by `net.SubObjects.CompareWithLegacy`. If disabled, only the first ensure triggered is logged. | 0: disabled (default), 1: enabled |
 
-For a list of all networking console variables and commands, see the [Console Commands for Network Debugging](https://dev.epicgames.com/documentation/unreal-engine/console-commands-for-network-debugging-in-unreal-engine?application_version=5.8) documentation.
+> [!TIP]
+>
+> For a list of all networking console variables and commands, see the [Console Commands for Network Debugging](console-commands-for-network-debugging-in-unreal-engine.md) documentation.
 
 ## Resources
 

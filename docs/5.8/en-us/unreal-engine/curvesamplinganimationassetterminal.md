@@ -1,6 +1,6 @@
 # CurveSamplingAnimationAssetTerminal
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/CurveSamplingAnimationAssetTerminal
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/curvesamplinganimationassetterminal
 
 > Application Version: 5.8
 

@@ -4,12 +4,14 @@
 
 > Application Version: 5.8
 
+Learn common Python scripting commands and features used with Sequencer.
+
 [Python scripting](https://dev.epicgames.com/documentation/404) can be used to automate and control various parts of **Sequencer**. This document provides an overview of the main ways to use Python with Sequencer, and examples of general Sequencer scripting.
 
 #### Prerequisites
 
 * You have some experience with [Python scripting in Unreal Engine](https://dev.epicgames.com/documentation/404).
-* You have an understanding of how to use [Sequencer](https://dev.epicgames.com/documentation/unreal-engine/cinematics-and-movie-making-in-unreal-engine?application_version=5.8).
+* You have an understanding of how to use [Sequencer](cinematics-and-movie-making-in-unreal-engine.md).
 
 ## Sequencer Python Terms
 
@@ -209,10 +211,10 @@ For binding in selected\_bindings:
 
 ### Creating Tracks and Sections
 
-You can also add [Tracks](https://dev.epicgames.com/documentation/404) and [Sections](https://dev.epicgames.com/documentation/unreal-engine/creating-animation-keyframes-in-unreal-engine?application_version=5.8#sections) through Python scripting, with each track type informing the section type. For example:
+You can also add [Tracks](https://dev.epicgames.com/documentation/404) and [Sections](creating-animation-keyframes-in-unreal-engine.md#sections) through Python scripting, with each track type informing the section type. For example:
 
-* [Transform Tracks](https://dev.epicgames.com/documentation/unreal-engine/cinematic-transform-and-property-tracks-in-unreal-engine?application_version=5.8#transformtrack) are defined as `unreal.MovieScene3DTransformTrack` and their sections use `unreal.MovieScene3DTransformSection`.
-* [Skeletal Mesh Animation Tracks](https://dev.epicgames.com/documentation/unreal-engine/cinematic-animation-track-in-unreal-engine?application_version=5.8) are defined as `unreal.MovieSceneSkeletalAnimationTrack` and their sections use `unreal.MovieSceneSkeletalAnimationSection`.
+* [Transform Tracks](cinematic-transform-and-property-tracks-in-unreal-engine.md#transformtrack) are defined as `unreal.MovieScene3DTransformTrack` and their sections use `unreal.MovieScene3DTransformSection`.
+* [Skeletal Mesh Animation Tracks](cinematic-animation-track-in-unreal-engine.md) are defined as `unreal.MovieSceneSkeletalAnimationTrack` and their sections use `unreal.MovieSceneSkeletalAnimationSection`.
 
 To add Tracks and Sections, use the following commands:
 

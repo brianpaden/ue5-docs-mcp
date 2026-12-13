@@ -4,11 +4,15 @@
 
 > Application Version: 5.8
 
+Shows how you can place Actors such as props, lights, and cameras into your Level.
+
 An **Actor** is any object that can be placed into a **Level**, from **Static Meshes** that create your game's environment, to sounds, cameras, player characters, and so on. This page will show you how to place these Actors into your Level so you can bring your world to life.
 
 Placing an Actor into your Level creates an **instance** of the object the Actor is based on.
 
-Adding Actors to your Level also adds them to the **World Outliner**, which is located in the upper-right corner of the Unreal Editor by default. Refer to the [World Outliner](https://dev.epicgames.com/documentation/unreal-engine/outliner-in-unreal-engine?application_version=5.8) documentation for more information.
+> [!TIP]
+>
+> Adding Actors to your Level also adds them to the **World Outliner**, which is located in the upper-right corner of the Unreal Editor by default. Refer to the [World Outliner](outliner-in-unreal-engine.md) documentation for more information.
 
 ## Required Setup
 
@@ -17,6 +21,8 @@ Before you can follow the workflows described on this page, you must create a ne
 ## Using the Place Actors Panel
 
 This section will show you how to place Actors from the **Place Actors** panel. To open this panel, from the main menu, go to **Window > Place Actor**. The Place Actors panel will open at the left-hand side of the Unreal Editor window.
+
+![The Place Actors panel in the Unreal Editor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bd48ecaf-d68c-4bda-8e76-9a6e466e54fa/place-actors-panel.png)
 
 The Place Actors panel in the Unreal Editor. Click the image for full size.
 
@@ -52,7 +58,7 @@ Use these tabs to quickly switch between Actor categories.
 | **Shapes** | Simple primitives (cube, sphere, cylinder, cone, and plane). |
 | **Cinematic** | A cinematic camera and related Actors that you can use to simulate real-world camera movement. |
 | **Visual Effects** | Volumes that visually affect part of all of your Level in some way, such as fog, post-processing, and reflections. |
-| **Geometry** | Geometry brushes you can use to quickly block out or prototype a level.  Use the Add or Subtract radio buttons to change whether the brush adds geometry to the Level or removes existing geometry. |
+| **Geometry** | Geometry brushes you can use to quickly block out or prototype a level.  [!TIP]  Use the Add or Subtract radio buttons to change whether the brush adds geometry to the Level or removes existing geometry. |
 | **Volumes** | All placeable Volume types. |
 | **All Classes** | All placeable Actors. |
 
@@ -60,13 +66,17 @@ Use these tabs to quickly switch between Actor categories.
 
 This view shows all Assets that correspond to the search or filters you selected.
 
-An **Asset** is any piece of content within an Unreal Engine project. All Actors are Assets.
+> [!TIP]
+>
+> An **Asset** is any piece of content within an Unreal Engine project. All Actors are Assets.
 
 ## Placing Actors Using the Context Menu
 
 This section will show you how to place Actors through a **context menu**. A context menu is any menu that opens when you right-click inside Unreal Engine.
 
 You will select the Actor you want to place from the [Content Browser](https://dev.epicgames.com/documentation/404). The fastest way to open an instance of the Content Browser is to click the **Content Drawer** button in the lower-left corner of the Unreal Editor window. If you want this instance to persist when it loses focus (when you click away from it), click the **Dock in Editor** button in its upper-right corner.
+
+![The Content Browser in the Unreal Editor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/25158317-fa31-4561-933d-8d268fba42ed/content-browser.png)
 
 The Content Browser in the Unreal Editor. Click the image for full size.
 
@@ -76,6 +86,8 @@ To place an Actor from the Content Browser, follow the steps below:
 2. Left-click the **Asset** to select it.
 3. With the **Asset** still selected, right-click anywhere in the **Level Viewport** to open the context menu.
 4. Click the **Asset** under the **Place Actor** section.
+
+![Placing an Actor from the Content Browser into a Level using the context menu.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/84001531-65ec-4bd1-977a-97486ecb1351/place-actors-context-menu.png)
 
 Placing an Actor from the Content Browser into a Level using the context menu. Click the image for full size.
 
@@ -120,9 +132,11 @@ To place an Actor from the Class Viewer, follow these steps:
 
 1. Open the **Class Viewer**. From the main menu, go to **Tools > Class Viewer**.
 
-   Any Actor that can be placed in the level will be tinted blue in this window.
+   > [!TIP]
+   >
+   > Any Actor that can be placed in the level will be tinted blue in this window.
 2. Select the **Asset** you want to place, then drag it into the **Level Viewport**.
 
 ![Placing an Actor from the Class Viewer using drag-and-drop](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/98477981-af3f-44a6-94f8-837e589b83c3/place-actor-class-viewer.gif)
 
-For more information, refer to the [Class Viewer](https://dev.epicgames.com/documentation/unreal-engine/class-viewer-in-unreal-engine?application_version=5.8) page.
+For more information, refer to the [Class Viewer](class-viewer-in-unreal-engine.md) page.

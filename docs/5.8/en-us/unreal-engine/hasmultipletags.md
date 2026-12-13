@@ -1,6 +1,6 @@
 # Has Multiple Tags
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/HasMultipleTags
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/hasmultipletags
 
 > Application Version: 5.8
 

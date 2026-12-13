@@ -4,12 +4,14 @@
 
 > Application Version: 5.8
 
+A reference for the PCG data types used with the Procedural Content Generation Framework.
+
 Data in the **Procedural Content Generation (PCG) Framework** is divided into the following types:
 
-- [Spatial Data](https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-framework-data-types-reference-in-unreal-engine?application_version=5.5#spatial-data)
-- [Composite Data](https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-framework-data-types-reference-in-unreal-engine?application_version=5.5#composite-data)
-- [Attribute Sets](https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-framework-data-types-reference-in-unreal-engine?application_version=5.5#attribute-sets)
-- [Resource Data](https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-framework-data-types-reference-in-unreal-engine?application_version=5.5)
+- [Spatial Data](procedural-content-generation-framework-data-types-reference-in-unreal-engine.md#spatial-data)
+- [Composite Data](procedural-content-generation-framework-data-types-reference-in-unreal-engine.md#composite-data)
+- [Attribute Sets](procedural-content-generation-framework-data-types-reference-in-unreal-engine.md#attribute-sets)
+- [Resource Data](procedural-content-generation-framework-data-types-reference-in-unreal-engine.md)
 
 ## Spatial Data
 

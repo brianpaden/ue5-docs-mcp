@@ -1,6 +1,6 @@
 # Sphere Trace By Profile
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SphereTraceByProfile
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/spheretracebyprofile
 
 > Application Version: 5.8
 

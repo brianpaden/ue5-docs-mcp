@@ -4,7 +4,11 @@
 
 > Application Version: 5.8
 
-Epic Games no longer supports or maintains the Panoramic Capture Plugin, and it only exists as a reference if you want to create your own solution. The plugin may not work as-is.
+Descriptions of the various properties available for use with Panoramic Capture.
+
+> [!WARNING]
+>
+> Epic Games no longer supports or maintains the Panoramic Capture Plugin, and it only exists as a reference if you want to create your own solution. The plugin may not work as-is.
 
 ## Message Log
 
@@ -21,7 +25,9 @@ If an error occurs, the **Message Log** will open automatically.
 * **Materials**: Contains the post processes used to capture the different render passes.
 * **Viewer**: Contains Blueprints to view stereoscopic stills and videos.
 
-The **Content Drawer** does not show plugin content by default. Select **Settings**, then enable **Show Engine Content** and **Show Plugin Content** to show plugin content.
+> [!NOTE]
+>
+> The **Content Drawer** does not show plugin content by default. Select **Settings**, then enable **Show Engine Content** and **Show Plugin Content** to show plugin content.
 
 ## BP\_Capture
 
@@ -35,7 +41,9 @@ The output path is configurable, but defaults to **C:\PanoramicCaptureFrames**. 
 
 In the following sections, you will find a detailed description of options and controls available for the Panoramic Capture plugin and what those options do to the image that is output. The options have been broken up into groups based on what those options do. To input a command, press the backtick or tilde key (**`**) to open up the UE5 console and then type **SP.** followed by the command you want to enter.
 
-If you want to know more about any of the settings below, check out the **StereoPanoramaManager.cpp** file for more information.
+> [!NOTE]
+>
+> If you want to know more about any of the settings below, check out the **StereoPanoramaManager.cpp** file for more information.
 
 ## Render Passes
 
@@ -91,7 +99,9 @@ The Debug Control options allow you to see and adjust how the images are capture
 | **SP.ForcedInitialYaw** | 90.0f | Yaw value for initial Camera view direction. Set ShouldOverrideInitialYaw to true to use this value. |
 | **SP.FadeStereoToZeroAtSides** | true | Fade stereo effect between left/right eye to zero at 90 degrees. |
 
-Please note that raising or lowering the value of **SP.ConcurrentCaptures** can greatly affect capture times. Set this too low and you will not be using the optimal number for parallel processing. Set this too high and you will overwhelm the GPU.
+> [!NOTE]
+>
+> Please note that raising or lowering the value of **SP.ConcurrentCaptures** can greatly affect capture times. Set this too low and you will not be using the optimal number for parallel processing. Set this too high and you will overwhelm the GPU.
 
 ## Output
 

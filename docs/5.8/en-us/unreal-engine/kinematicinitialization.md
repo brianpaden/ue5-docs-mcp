@@ -1,8 +1,10 @@
 # KinematicInitialization
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/KinematicInitialization
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/kinematicinitialization
 
 > Application Version: 5.8
+
+KinematicInitialization (v1) @todo(deprecate), rename to FKinematicConstraintDataflowNode
 
 ### Description
 

@@ -1,6 +1,6 @@
 # Get Basic Live Link Data
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetBasicLiveLinkData
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getbasiclivelinkdata
 
 > Application Version: 5.8
 

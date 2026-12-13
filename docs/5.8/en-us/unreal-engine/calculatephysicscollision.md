@@ -1,6 +1,6 @@
 # Calculate Physics Collision
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/CalculatePhysicsCollision
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/calculatephysicscollision
 
 > Application Version: 5.8
 

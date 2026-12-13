@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A wide variety of functions designed to aid in working with textures, such as reprojecting UVs, cropping, and many more.
+
 Texturing functions provide for specialized handling of texture-based actions, such as adjusting UVs of a texture, cropping textures, and many others. The following is the list of **Texturing Functions.**
 
 ## CylindricalUVs
@@ -44,7 +46,9 @@ The DetailTexturing function simplifies the process of creating detail textures 
 
 The LocalAlignedTexture function tiles a texture on an object in local space.
 
-Although this function has an input for a normal, at this time the input is nonfunctional.
+> [!NOTE]
+>
+> Although this function has an input for a normal, at this time the input is nonfunctional.
 
 | Inputs | Description |
 | --- | --- |
@@ -69,11 +73,15 @@ The ZWorldSpaceFlow function pushes a texture along the tangent space of an obje
 | **UVs (Vector2)** | Any existing UVs for the texture to control tiling. |
 | **FlowSpeed (Scalar)** | How fast the texture will flow across the surface. |
 
+[Video: 1\_ev2yia5d](https://dev.epicgames.com/community/api/cms/videos/1_ev2yia5d/embed.html)
+
 ## TextureCropping
 
 The TextureCropping function allows you to crop down a given texture to a smaller and offset location on the texture coordinate plane. This is perfect for placing a block of color on top of an emissive texture region.
 
-This function does not actually perform a true cropping operation such as one might be used to in image editing packages such as Photoshop. Rather, it remaps the existing texture to new coordinates in UV texture space, which is a lot more like scaling than cropping. However, the function is still highly useful for generating masks and adding color to texture regions.
+> [!NOTE]
+>
+> This function does not actually perform a true cropping operation such as one might be used to in image editing packages such as Photoshop. Rather, it remaps the existing texture to new coordinates in UV texture space, which is a lot more like scaling than cropping. However, the function is still highly useful for generating masks and adding color to texture regions.
 
 | Inputs | Description |
 | --- | --- |
@@ -93,7 +101,9 @@ This function does not actually perform a true cropping operation such as one mi
 
 WorldAlignedNormal takes in a normal map and aligns its texture to the world, rather than locally to the object. It also allows for scaling in world units, rather than as a percentage of the texture size.
 
-Because this function tiles the texture in world space, it is important to note that any animated objects textured in this manner will experience texture "swimming," in which the texture remains in place while the object slides underneath it.
+> [!NOTE]
+>
+> Because this function tiles the texture in world space, it is important to note that any animated objects textured in this manner will experience texture "swimming," in which the texture remains in place while the object slides underneath it.
 
 | Inputs | Description |
 | --- | --- |
@@ -108,15 +118,17 @@ Because this function tiles the texture in world space, it is important to note 
 | **Z Texture** | The result of the texture projected in world Z. |
 
 ![World Aligned Normal](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4705364a-ad7f-4683-b637-c2328e552c34/world-aligned-normal.png)
-
-
-Notice the texture is still aligned to world coordinates, even though the floor is rotated.
+> [!NOTE]
+>
+> Notice the texture is still aligned to world coordinates, even though the floor is rotated.
 
 ## WorldAlignedTexture
 
 The WorldAlignedTexture function serves as a way to tile a texture across the surface of an object in world space, independently of that object's size or rotation. This function allows you to specify the direction in which the texture will be projected, and offers scaling in world units rather than as a percentage of the texture size.
 
-Because this function tiles the texture in world space, it is important to note that any animated objects textured in this manner will experience texture "swimming," in which the texture remains in place while the object slides underneath it.
+> [!NOTE]
+>
+> Because this function tiles the texture in world space, it is important to note that any animated objects textured in this manner will experience texture "swimming," in which the texture remains in place while the object slides underneath it.
 
 | Inputs | Description |
 | --- | --- |
@@ -134,6 +146,8 @@ Because this function tiles the texture in world space, it is important to note 
 ![World Aligned Texture](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1e476a2f-c114-4516-b3c9-441ef8073357/world-aligned-texture.png)
 
 Notice the texture remains aligned to world coordinates, even when the plane is rotated.
+
+[Video: 1\_j0asyxzw](https://dev.epicgames.com/community/api/cms/videos/1_j0asyxzw/embed.html)
 
 ## 3DSandMayaUVCoordinates
 
@@ -164,6 +178,8 @@ The CustomRotator function allows you to rotate a texture. However, it stands ap
 
 Note in the video how the center of rotation changes when the **Rotation Center** values are changed in the Material Graph.
 
+[Video: 1\_p94xt4w9](https://dev.epicgames.com/community/api/cms/videos/1_p94xt4w9/embed.html)
+
 ## HeightLerp
 
 The HeightLerp function allows you perform a linear interpolation between 2 textures based on a heightmap and a transition phase value. This allows you to adjust the value along the hightmap that the lerp takes place.
@@ -186,7 +202,9 @@ The HeightLerp function allows you perform a linear interpolation between 2 text
 
 Outputs falloff results for the 3 primary world vectors based on the camera angle. Can be used to blend between textures based on direction the camera is looking.
 
-This function appears to still be in development and may not give expected results.
+> [!WARNING]
+>
+> This function appears to still be in development and may not give expected results.
 
 | Inputs | Description |
 | --- | --- |
@@ -200,9 +218,9 @@ This function appears to still be in development and may not give expected resul
 | **YZ True** | The falloff results which blend toward white as the surface aligns to the YZ plane. |
 
 ![Camera World Blend](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7fbfbe0b-b0d0-4324-9c45-0ae8b65f9c3b/camera-world-blend.png)
-
-
-Notice that the green texture blends in wherever the surface aligns to the XY plane, with red everywhere else.
+> [!NOTE]
+>
+> Notice that the green texture blends in wherever the surface aligns to the XY plane, with red everywhere else.
 
 ## LocalSpaceSurfaceMirroring
 
@@ -250,7 +268,9 @@ The TwoSidedTexturing function provides individual texture inputs for both sides
 
 The WorldCoordinate3Way function projects a texture onto the surface of an object in world coordinates. The user has control over how multiple textures blend together at the edges, and a normal map can be added to perturb the surface prior to the calculation.
 
-Because these textures are projected along world coordinates, any motion or rotation of the given object will cause the textures to "swim" along the surface.
+> [!NOTE]
+>
+> Because these textures are projected along world coordinates, any motion or rotation of the given object will cause the textures to "swim" along the surface.
 
 | Inputs | Description |
 | --- | --- |

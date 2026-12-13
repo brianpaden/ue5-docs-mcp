@@ -4,15 +4,21 @@
 
 > Application Version: 5.8
 
+Learn about the effects that can be applied through placed-volumes and cameras. These art-directed effects can define the look and feel of your scenes with coloring, tonemapping, lighting, and more.
+
 Post-processing effects enable artists and designers to define the overall look and feel of the scene through a combined selection of properties and features that affect coloring, tonemapping, lighting, and more. A special type of volume, called a **Post Process Volume**, can be added to a Level to access these features. Multiple volumes can be placed to define the look of a specific area, or it can be set to affect the entire scene.
 
 ## Using Post Process Volumes
 
 You can add a **Post Process Volume** into your Level using the **Place Actors** panel.
 
+![Placing a Post Process Volume](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b5216ef6-1017-4b78-9dbc-c1aabcefe46f/placing-post-process-volume.png)
+
 Click image for full size.
 
 Once placed in the Level, use the **Details** panel to access all the available properties and features. You'll find that they are broken up into categories for the type of feature they are and what they affect.
+
+![Post process details panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/da4e3f91-81c1-4f57-ac99-3fb9a3b65161/post-process-details-panel.png)
 
 Click image for full size.
 
@@ -30,9 +36,11 @@ The **Post Process Volume Settings** are specific settings for this placed volum
 
 Access a Post Process Volume's properties and settings by selecting one placed in the Level. The **Details** panel will list the available categories and their available properties.
 
-Unreal Engine uses some default post processing settings, even if you don't have a placed Post Process Volume in your Level. These default post process settings can be found and configured in the **Project Settings** in the **Rendering > Default Settings** section.
-
-Configuring these options can be useful for Level Editing to stabilize auto exposure or bloom before you start working on defining the look of the scene.
+> [!TIP]
+>
+> Unreal Engine uses some default post processing settings, even if you don't have a placed Post Process Volume in your Level. These default post process settings can be found and configured in the **Project Settings** in the **Rendering > Default Settings** section.
+>
+> Configuring these options can be useful for Level Editing to stabilize auto exposure or bloom before you start working on defining the look of the scene.
 
 ## Lens
 
@@ -48,10 +56,10 @@ Similar to what happens with real-world cameras, **Depth of Field** applies a bl
 
 There are two depth of field options available:
 
-* [Cinematic Depth of Field](https://dev.epicgames.com/documentation/unreal-engine/cinematic-depth-of-field-in-unreal-engine?application_version=5.8) is used for desktop and console platforms. It provides a filmic look with properties that align with those found on real-world cameras. The Post Process Volume provides some settings, but primarily the camera properties found on a [Cinematic Camera Actor](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8) should be used to control depth of field.
-* [Mobile Depth of Field](https://dev.epicgames.com/documentation/unreal-engine/mobile-depth-of-field-in-unreal-engine?application_version=5.8) is an optimized, low-cost option that works for mobile platforms. It uses gaussian blurring to set a focal region with near and far transition areas.
+* [Cinematic Depth of Field](cinematic-depth-of-field-in-unreal-engine.md) is used for desktop and console platforms. It provides a filmic look with properties that align with those found on real-world cameras. The Post Process Volume provides some settings, but primarily the camera properties found on a [Cinematic Camera Actor](cinematic-cameras-in-unreal-engine.md) should be used to control depth of field.
+* [Mobile Depth of Field](mobile-depth-of-field-in-unreal-engine.md) is an optimized, low-cost option that works for mobile platforms. It uses gaussian blurring to set a focal region with near and far transition areas.
 
-For more information, see [Depth of Field](https://dev.epicgames.com/documentation/unreal-engine/depth-of-field-in-unreal-engine?application_version=5.8)
+For more information, see [Depth of Field](depth-of-field-in-unreal-engine.md)
 
 ### Bloom
 
@@ -61,7 +69,7 @@ For more information, see [Depth of Field](https://dev.epicgames.com/documentati
 
 ![Convolution for Bloom: Disabled](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b6a15cc3-f3a6-46a2-84d6-20af5f3e447f/fftbloom_disabled.png)
 
-For more information, see [Bloom](https://dev.epicgames.com/documentation/unreal-engine/bloom-in-unreal-engine?application_version=5.8)
+For more information, see [Bloom](bloom-in-unreal-engine.md)
 
 ### Exposure and Local Exposure
 
@@ -69,9 +77,11 @@ The engine automatically controls exposure — though it's sometimes called eye 
 
 The **Exposure** category contains properties to select the type of exposure method to use and to specify how bright or dark it should allow the scene to become over a given time.
 
+[Video: 1\_h5de96jc](https://dev.epicgames.com/community/api/cms/videos/1_h5de96jc/embed.html)
+
 There is an additional control for exposure called **Local Exposure** that has its own category or properties. These properties apply local adjustments to exposure (within artist-controlled parameters) using edge-aware data structure while preserving luminance detail. This makes it particularly useful in challenging high contrast scenes, such as indoor scenes with very bright outdoors that are visible through doors and windows.
 
-For more information, see [Exposure](https://dev.epicgames.com/documentation/unreal-engine/auto-exposure-in-unreal-engine?application_version=5.8)
+For more information, see [Exposure](auto-exposure-in-unreal-engine.md)
 
 ### Chromatic Aberration
 
@@ -88,7 +98,7 @@ For more information, see [Exposure](https://dev.epicgames.com/documentation/unr
 
 ### Dirt Mask
 
-The **Dirt Mask** is a texture-driven effect that brightens up the [Bloom](https://dev.epicgames.com/documentation/unreal-engine/post-process-effects-in-unreal-engine?application_version=5.8#bloom) in defined areas of the screen. It can be useful to create a specific look of a camera lens and its imperfections, or something like dirt and dust that has gotten on the lens.
+The **Dirt Mask** is a texture-driven effect that brightens up the [Bloom](post-process-effects-in-unreal-engine.md#bloom) in defined areas of the screen. It can be useful to create a specific look of a camera lens and its imperfections, or something like dirt and dust that has gotten on the lens.
 
 ![Dirt Mask Enabled](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/95beae32-942d-4beb-998a-f2e7af1920f4/dirtmaskenabled.png)
 
@@ -104,7 +114,9 @@ The **Dirt Mask** is a texture-driven effect that brightens up the [Bloom](https
 
 A set of properties controlling the camera shutter and cinematic depth of field.
 
-Full properties and physically based properties of the camera should be set on the [Cinematic Camera Actor](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8).
+> [!NOTE]
+>
+> Full properties and physically based properties of the camera should be set on the [Cinematic Camera Actor](cinematic-cameras-in-unreal-engine.md).
 
 | Property | Description |
 | --- | --- |
@@ -124,8 +136,8 @@ The **Lens Flare** effect is an image-based technique that simulates the scatter
 | --- | --- |
 | **Intensity** | Brightness scale of the image cased lens flares. |
 | **Tint** | Tint color for the image based lens flares. |
-| **BokehSize** | Size of the lens blur (in percent of the view width) that is done with the Bokeh texture.  Performance cost is radius x radius. |
-| **Threshold** | Minimum brightness the lens flare starts having effect.  This should be as high as possible to avoid the performance cost of blurring content that is too dark to see. |
+| **BokehSize** | Size of the lens blur (in percent of the view width) that is done with the Bokeh texture.  [!NOTE]  Performance cost is radius x radius. |
+| **Threshold** | Minimum brightness the lens flare starts having effect.  [!TIP]  This should be as high as possible to avoid the performance cost of blurring content that is too dark to see. |
 | **BokehShape** | Defines the shape of the Bokeh when the image based lens flares are blurred. It cannot be blended. |
 | **Tints** | The RGB defines the lens flare color. The Alpha (A) is its position. |
 
@@ -153,11 +165,15 @@ You'll find sections for:
 * Color balance properties for global, shadows, midtones, and highlights
 * Additional miscellaneous properties, such as expanded gamut and look-up tables (Luts)
 
-For more information, see [Coloring Grading and Filmic Tonemapper](https://dev.epicgames.com/documentation/unreal-engine/color-grading-and-the-filmic-tonemapper-in-unreal-engine?application_version=5.8)
+For more information, see [Coloring Grading and Filmic Tonemapper](color-grading-and-the-filmic-tonemapper-in-unreal-engine.md)
 
 #### Additional Color Grading Topics
 
+- [Color Grading Panel](color-grading-panel-in-unreal-engine.md) — A panel dedicated to manipulating colors in your scene with actors that have color grading properties.
+
 %designing-visuals-rendering-and-graphics/post-process-effects/color-grading/look-up-tables:Topic%
+
+- [High Dynamic Range Display Output](high-dynamic-range-display-output-in-unreal-engine.md) — Overview of HDR display output options available for your projects.
 
 ### Film
 
@@ -170,10 +186,10 @@ The properties in this category enable you to set values that mimic different ty
 | **Slope** | Sets the steepness of the S-curve used for the tonemapper. Larger values make the slope steeper making the image darker, while lower values lessen the steepness making the image lighter. |
 | **Toe** | Sets dark colors of the tonemapper. |
 | **Shoulder** | Sets the bright colors of the tonemapper. |
-| **Black Clip** | Sets where the crossover happens where black colors start to cut off their value.  Ideally, this shouldn't ever need to be adjusted. |
+| **Black Clip** | Sets where the crossover happens where black colors start to cut off their value.  [!NOTE]  Ideally, this shouldn't ever need to be adjusted. |
 | **White Clip** | Sets where the crossover happens where white colors start to cut off their value. Changes to this value are subtle in most cases. |
 
-For more information, see [Coloring Grading and Filmic Tonemapper](https://dev.epicgames.com/documentation/unreal-engine/color-grading-and-the-filmic-tonemapper-in-unreal-engine?application_version=5.8)
+For more information, see [Coloring Grading and Filmic Tonemapper](color-grading-and-the-filmic-tonemapper-in-unreal-engine.md)
 
 ## Global Illumination
 
@@ -207,17 +223,19 @@ The only property available is the **Final Gather Quality** property that scales
 
 ![Baked Global Illumination | with Screen Space Global Illumination Disabled](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0d7e5524-ae1e-4977-abed-78ba96e39af6/ssgi_disabled.png)
 
-
-
-There are not any properties to adjust in the Post Process Volume settings, but you can increase the quality using console commands found under `r.SSGI.*`.
+> [!TIP]
+>
+> There are not any properties to adjust in the Post Process Volume settings, but you can increase the quality using console commands found under `r.SSGI.*`.
 
 ### Ray Tracing Global Illumination
 
-Ray Traced Global Illumination (RTGI) is deprecated and may be removed in a future release.
+> [!WARNING]
+>
+> Ray Traced Global Illumination (RTGI) is deprecated and may be removed in a future release.
 
-
-
-Requires that **Support Hardware Ray Tracing** and **DirectX 12** be enabled for the project.
+> [!NOTE]
+>
+> Requires that **Support Hardware Ray Tracing** and **DirectX 12** be enabled for the project.
 
 [Ray Tracing Global Illumination](https://dev.epicgames.com/documentation/404)
 
@@ -261,11 +279,13 @@ Lumen only has a single **Quality** property which scales the reflection noise q
 
 ### Ray Tracing Reflections
 
-Ray Tracing Reflections is deprecated and may be removed in a future release.
+> [!WARNING]
+>
+> Ray Tracing Reflections is deprecated and may be removed in a future release.
 
-
-
-Requires that **Support Hardware Ray Tracing** and **DirectX 12** be enabled for the project.
+> [!NOTE]
+>
+> Requires that **Support Hardware Ray Tracing** and **DirectX 12** be enabled for the project.
 
 [Ray Tracing Reflections](https://dev.epicgames.com/documentation/404) simulate physical light properties with multiple bounces of light on surfaces.
 
@@ -291,13 +311,15 @@ The following are general rendering features that are set and controlled by the 
 
 ![post process materail examples](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bf0519eb-1b3d-4da7-b4d1-c545e3b7eae3/post-process-materials-examples.png)
 
-For more information, see [Post Process Material](https://dev.epicgames.com/documentation/unreal-engine/post-process-materials-in-unreal-engine?application_version=5.8)
+For more information, see [Post Process Material](post-process-materials-in-unreal-engine.md)
 
 ### Ambient Cubemap
 
 The **Ambient Cubemap** lights the scene from a provided cubemap texture. The image is mapped to a sphere in the far distance (implemented as a cubemap texture with mipmaps storing pre-blurred versions of the image). The pre-blurred versions of the cubemap are computed in a way that they can be used for specular highlighting with varying glossiness (sharp versus blurry reflections), and they can be used for diffuse lighting as well. This effect is independent of the position a material is lit from. Viewer position, material roughness (for specular effects), and the material surface normal are all taken into account.
 
-The Ambient Cubemap has limited local shadowing (screen space ambient occlusion only). Use a [Sky Light](https://dev.epicgames.com/documentation/404) instead when representing the sky's lighting. The Ambient Cubemap is only intended to be used for a subtle directional ambient term (useful in games with completely dynamic lighting), or for model viewer applications. Because light comes from many directions, it cannot simply use shadowmaps for this light type. Screen Space Ambient Occlusion is applied to get contact shadows from nearby geometry.
+> [!NOTE]
+>
+> The Ambient Cubemap has limited local shadowing (screen space ambient occlusion only). Use a [Sky Light](https://dev.epicgames.com/documentation/404) instead when representing the sky's lighting. The Ambient Cubemap is only intended to be used for a subtle directional ambient term (useful in games with completely dynamic lighting), or for model viewer applications. Because light comes from many directions, it cannot simply use shadowmaps for this light type. Screen Space Ambient Occlusion is applied to get contact shadows from nearby geometry.
 
 | Property | Description |
 | --- | --- |
@@ -332,7 +354,9 @@ The **Ambient Occlusion** properties control the screen space effect called Scre
 
 ### Ray Tracing Ambient Occlusion
 
-Requires that **Support Hardware Ray Tracing** and **DirectX 12** be enabled for the project.
+> [!NOTE]
+>
+> Requires that **Support Hardware Ray Tracing** and **DirectX 12** be enabled for the project.
 
 **Ray Tracing Ambient Occlusion** (RTAO) accurately shadows areas to ground objects in the environment. Similarly to baked lighting, ambient shadowing is not screen space dependent. RTAO adds depth to the scene, producing natural looking shadowing in indirectly lit areas, such as under objects, or in corners and crevices.
 
@@ -368,11 +392,13 @@ Motion blur is visualized in the editor using the Level Viewport **Show > Visual
 
 ### Ray Tracing Translucency
 
-This feature of ray tracing is deprecated and may be removed in a future release.
+> [!WARNING]
+>
+> This feature of ray tracing is deprecated and may be removed in a future release.
 
-
-
-Requires that **Support Hardware Ray Tracing** and **DirectX 12** be enabled for the project.
+> [!NOTE]
+>
+> Requires that **Support Hardware Ray Tracing** and **DirectX 12** be enabled for the project.
 
 The Post Process Volume settings enable you to decide how you want translucency to be rendered, with traditional raster translucency or ray-traced. **Ray Tracing Translucency** uses rays to trace the path of light through translucent materials based on real-world physical properties.
 
@@ -387,6 +413,8 @@ For more information, see [Hardware Ray Tracing](https://dev.epicgames.com/docum
 The **Path Tracer** is a progressive, hardware-accelerated rendering mode that produces physically correct global illumination, reflections, refractions, and more. It shares the same ray tracing architecture as [Hardware Ray Tracing](https://dev.epicgames.com/documentation/404) to create comparable results to offline renders.
 
 When path tracing is enabled for the Level Viewport (View Modes > Path Tracing), the properties in the category enables you to configure how the path tracer accumulates samples and renders the frame.
+
+[Video: 1\_7rqnaejd](https://dev.epicgames.com/community/api/cms/videos/1_7rqnaejd/embed.html)
 
 For more information, see [Path Tracer](https://dev.epicgames.com/documentation/404)
 

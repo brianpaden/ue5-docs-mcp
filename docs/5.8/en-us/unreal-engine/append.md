@@ -1,8 +1,10 @@
 # Append
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Append
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/append
 
 > Application Version: 5.8
+
+Appends another array to the main one. Modifies the input array.
 
 ### Description
 

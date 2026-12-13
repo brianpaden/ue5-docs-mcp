@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A breakdown of the Multi-User Server user interface.
+
 A user interface was added to the **Multi-User Server** to inspect the running status of the server live. This enables operators and ICVFX stage managers to inspect, monitor, and diagnose problems during Multi-User Server operation.
 
 This has benefits over the console server, which only provided a stream of connection information over a console command, and did not provide contextual information about the running server operation.
@@ -242,9 +244,9 @@ Enhanced logging displays a detailed view of the current transfer of message bet
 Various filters are available to the left of the search bar in the Server Log panel. Click the dropdown caret icon to display the filters.
 
 ![Server Log Filters](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/680ee78d-0f92-43c6-abca-17383b63f751/server-log-filters.png)
-
-
-Once enhanced logging is enabled in a server, you cannot turn it off. Logging information is written to a CSV file found in the same directory as your server log files. Long sessions can generate very large CSV files, so you should only enable this feature when troubleshooting issues.
+> [!WARNING]
+>
+> Once enhanced logging is enabled in a server, you cannot turn it off. Logging information is written to a CSV file found in the same directory as your server log files. Long sessions can generate very large CSV files, so you should only enable this feature when troubleshooting issues.
 
 ## Muting and Deleting Transactions
 
@@ -263,9 +265,9 @@ Once the archived session is open, you can select any transaction and mute or de
 To delete a transaction, right-click it in the archived session and select **Edit** > **Delete** from the context menu.
 
 ![Delete Transaction](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5f6dd80a-311a-4e00-9966-04a69cf5b471/delete-transaction.png)
-
-
-Note that deleting a transaction is destructive and cannot be undone. Muting transactions can achieve a similar effect, but enables you to unmute at a later time. If there is any chance you will want to recover the transaction later, consider muting instead.
+> [!WARNING]
+>
+> Note that deleting a transaction is destructive and cannot be undone. Muting transactions can achieve a similar effect, but enables you to unmute at a later time. If there is any chance you will want to recover the transaction later, consider muting instead.
 
 ### Muting a Transaction
 

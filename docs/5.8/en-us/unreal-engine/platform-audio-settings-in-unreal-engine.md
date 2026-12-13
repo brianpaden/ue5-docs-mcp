@@ -4,9 +4,13 @@
 
 > Application Version: 5.8
 
+An overview of the various platform audio settings in Unreal Engine.
+
 Each platform supported by **Unreal Engine** has an **Audio** category in its **Project Settings** menu. This category contains platform-specific options for how your application manages audio, including **Audio Mixer** settings and compression settings. These values override your global audio settings. Although the Audio settings are written to different config files for each platform, all platforms have the same possible settings.
 
-For most audio settings, if you use a value of 0 or lower, that setting will be ignored in favor of the global audio settings.
+> [!NOTE]
+>
+> For most audio settings, if you use a value of 0 or lower, that setting will be ignored in favor of the global audio settings.
 
 These settings are written to each platform's `(PlatformName)Engine.ini` file alongside all other platform-specific project settings.
 
@@ -15,7 +19,7 @@ These settings are written to each platform's `(PlatformName)Engine.ini` file al
 Click **Settings > Project Settings** to open the **Project Settings** window. Go to the **Platforms** section and click on the name of your target platform. Scroll to the **Audio** category and expand it to reveal all the platform-specific audio settings.
 
 ![Click Settings - Project Settings to open the Project Settings window](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0a4f1dbd-2ae6-4a3c-99d4-feb0c97a3f45/platform-audio-settings-1.png)
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/689c415f-137e-4d1d-8b46-85e90d7e4a35/platform-audio-settings-1.png)
+![Go to the Platforms section and click on the name of your target platform](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2753c5a6-8254-4047-8fc7-a377900c8b25/platform-audio-settings-2.png)![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/689c415f-137e-4d1d-8b46-85e90d7e4a35/platform-audio-settings-1.png)
 
 The following table is a summary of each of these settings.
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+The role of UV Channels for rendering Static Meshes, and how you can work with them in the Unreal Editor.
+
 A UV Channel is a set of data within a Static Mesh that maps each of the mesh's vertices to coordinates in 2D space. These mappings define how 2D texture maps get wrapped around the 3D geometry when the mesh is rendered.
 
 You typically create and manage your UV mappings in a dedicated modeling tool—the same tool you use to create the geometry of your Static Mesh. However, the Editor does offer a few possibilities for working with the UV Channels of your models, outlined below on this page.
@@ -14,9 +16,13 @@ UV Channels have two main purposes in the Engine:
 
   For example, UV Channel 0 in this simple plane Static Mesh (shown at the top right of the following image) shows the simplest way to map the two triangles of the mesh (A and B) into texture space. When you use this UV Channel (set by the **Coordinate Index** property of the **TexCoord** node), the Material applies the full width and height of a texture to the plane.
 
+  ![Texture Mapping](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ed7ea6a2-abfa-480b-8318-d36bb2109cfa/texture-mapping-1-1.png)
+
   Click image for full size.
 
   On the other hand, the image below shows UV Channel 1, which rotates and skews the mapping between the triangles and the UV texture space. When the same image texture is applied to the Static Mesh, it changes what parts of the texture get applied to what parts of the Static Mesh.
+
+  ![Texture Mapping](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2bdd3683-53d4-433b-8e30-8c6c6db2c390/texture-mapping-2.png)
 
   Click image for full size.
 
@@ -30,13 +36,17 @@ UV Channels have two main purposes in the Engine:
 
   For example, this pillar's texture mapping UV channel maps the geometry of each of the four sides to the same overlapping areas of the texture. When you use this UV channel to apply a texture to the geometry, each of the sides uses the same parts of the texture.
 
+  ![Texture Mapping Pillar](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/78fec869-6ace-42ba-863b-ef63bd2ec319/03-texture-mapping-pillar.png)
+
   Click image for full size.
 
   However, in the object's lightmap UV, each side needs to cover its own unique area of 2D space:
 
+  ![Texture Mapping Pillar Packed](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/052ae143-6514-496c-9970-851227691343/04-texture-mapping-pillar-packed.png)
+
   Click image for full size.
 
-  For more information on lightmap UVs and how to generate them, see [Understanding Lightmapping in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/understanding-lightmapping-in-unreal-engine?application_version=5.8) and [Generating Lightmap UVs](https://dev.epicgames.com/documentation/unreal-engine/generating-lightmap-uvs-in-unreal-engine?application_version=5.8).
+  For more information on lightmap UVs and how to generate them, see [Understanding Lightmapping in Unreal Engine](understanding-lightmapping-in-unreal-engine.md) and [Generating Lightmap UVs](generating-lightmap-uvs-in-unreal-engine.md).
 
 Each Static Mesh in the Engine can have up to seven different UV Channels, so you can set up multiple different ways of wrapping textures for different Materials (or for different texture sampling nodes within a single Material).
 
@@ -48,11 +58,15 @@ In the Static Mesh Editor UI, you can list, visualize, and remove UV Channels.
 
 When you have any Static Mesh Asset open in the Static Mesh Editor, you can use the **UV** button in the Toolbar to list all the UV Channels in use by the current Static Mesh.
 
+![List UV Channels](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e1296b52-2b9c-4ac6-9043-6c2caf28f300/05-list-uv-channels.png)
+
 Click image for full size.
 
 ### Visualizing a UV Channel
 
 Select any UV Channel in the list to visualize the mapping of the mesh's triangles into 2D texture space as an overlay in the Viewport:
+
+![Visualize UV Channels](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/638fa62d-671b-4368-be07-5f3a1f7e1450/06-visualize-uv-channels.png)
 
 Click image for full size.
 
@@ -62,15 +76,23 @@ Select **None** at the top of the list to hide the UV overlay.
 
 When you have a channel selected in the list, you can remove it. Each UV Channel stores texture coordinates for each vertex as part of the Static Mesh, so you may be able to save some runtime memory by removing any mappings you don't use.
 
+![Remove selected UV channel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/acf0c18a-e450-445b-a6c4-b0629ee16ce3/07-remove-selected-uv-channel.png)
+
 Click image for full size.
+
+![Remove selected UV channel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c29059cf-d2cd-4a2d-a1fa-2db0c434560a/08-remove-selected-uv-channel-1.png)
 
 Click image for full size.
 
 All other UV Channels that were present in the list after the deleted channel are moved up one spot to fill the empty space left by the removed channel.
 
+![Remove selected UV channel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c0fee707-ace4-494d-a921-038145d9b595/09-remove-selected-uv-channel-2.png)
+
 Click image for full size.
 
-You can't delete a UV Channel if your Static Mesh Asset is set up to generate lightmap UVs, and the UV Channel you have selected is already in use as the source or destination channel for lightmap UVs. Either deactivate the **Build Settings > Generate Lightmap UVs** option, or change the **Build Settings > Source Lightmap Index** and **Build Settings > Destination Lightmap Index** settings to point to different UV Channels.
+> [!NOTE]
+>
+> You can't delete a UV Channel if your Static Mesh Asset is set up to generate lightmap UVs, and the UV Channel you have selected is already in use as the source or destination channel for lightmap UVs. Either deactivate the **Build Settings > Generate Lightmap UVs** option, or change the **Build Settings > Source Lightmap Index** and **Build Settings > Destination Lightmap Index** settings to point to different UV Channels.
 
 ### Creating UV Mappings
 
@@ -80,13 +102,15 @@ For best artistic results, you should always try to create the UV mappings for y
 
 The Unreal Editor offers two ways to create UV mappings for a Static Mesh:
 
-* [Option 1: Unwrapping the Mesh Geometry](https://dev.epicgames.com/documentation/unreal-engine/using-uv-channels-with-static-meshes-in-unreal-engine?application_version=5.8#option1:unwrappingthemeshgeometry)
-* [Option 2: Projecting the Mesh to 2D space](https://dev.epicgames.com/documentation/unreal-engine/using-uv-channels-with-static-meshes-in-unreal-engine?application_version=5.8#option2:projectingmeshgeometryintoauvchannel)
+* [Option 1: Unwrapping the Mesh Geometry](using-uv-channels-with-static-meshes-in-unreal-engine.md#option1:unwrappingthemeshgeometry)
+* [Option 2: Projecting the Mesh to 2D space](using-uv-channels-with-static-meshes-in-unreal-engine.md#option2:projectingmeshgeometryintoauvchannel)
 
-**Project Setup:**
-In order to use either of the UV channel generation methods outlined below, you must install the **UV Editor** Plugin for your Unreal Engine project.
+> [!NOTE]
+>
+> **Project Setup:**
+> In order to use either of the UV channel generation methods outlined below, you must install the **UV Editor** Plugin for your Unreal Engine project.
 
-
+![UV Editor and Static Mesh Editor Modeling Mode Plugins](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/80f0eac0-16e1-4ed5-ada2-9e948b8f065b/10-plugins.png)
 
 Click image for full size.
 
@@ -100,13 +124,21 @@ To unwrap a Static Mesh into a new UV mapping:
 
    * Right-click your Static Mesh in the **Content Browser** and select **Unwrap UV** from the context menu.
 
+     ![Unwrap UV in the Content Browser](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/717b6634-bd51-4d40-922f-bd28815b925f/11-unwrap-uv-in-the-content-browser.png)
+
      Click image for full size.
    * Open the Static Mesh that you want to generate in the Static Mesh Editor. Then, from the Toolbar of the Static Mesh Editor, select **UV > Unwrap UVs**.
 
+     ![Unwrap UV in the Static Mesh Editor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a2261cc2-6bf3-4057-8cdd-abe0f2442a4f/unwrap_mesh_editor.png)
+
      Click image for full size.
 
-     If you don't see either menu option, make sure that you have enabled the **Polygon Editing** Plugin for your project.
+     > [!TIP]
+     >
+     > If you don't see either menu option, make sure that you have enabled the **Polygon Editing** Plugin for your project.
 2. Set up parameters to control the results of the unwrapping:
+
+   ![Unwrap UV settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ecfcb347-2b70-42d7-8417-6a44833c646d/unwrap_uvs.png)
 
    Click image for full size.
 
@@ -121,28 +153,38 @@ To unwrap a Static Mesh into a new UV mapping:
 
 You can project the 3D geometry of your Static Mesh into 2D texture space using a projection volume: a plane, box, or sphere. In this approach, each face of your Static Mesh is projected outward on to the faces of the projection volume, then the projection volume is unwrapped into 2D texture space.
 
- This feature currently only handles projecting the 3D mesh to 2D, not the full projection editing capabilities found in a full-featured modeling and texturing tool. 
+> [!NOTE]
+>
+> This feature currently only handles projecting the 3D mesh to 2D, not the full projection editing capabilities found in a full-featured modeling and texturing tool.
 
 1. Open the Static Mesh that you want to generate in the Static Mesh Editor.
 
    For example, double-click the Static Mesh Asset in the **Content Browser**.
 2. In the Toolbar of the Static Mesh Editor, select **UV > Generate UVs**.
 
-   If you don't see this menu option, make sure that you enable the **Polygon Editing** Plugin for your project.
+   > [!TIP]
+   >
+   > If you don't see this menu option, make sure that you enable the **Polygon Editing** Plugin for your project.
 3. You'll see the **Generate UV** panel appear, offering a set of controls that help you control the results of the UV projection.
+
+   ![Projection Settings in the Generate UV panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ba23e727-116b-4bd4-bf44-6762157177f9/generate_uvs.png)
 
    Click image for full size.
 
    You'll also see a green volume appear around your Static Mesh in the Viewport, with a standard Unreal Editor manipulator gizmo.
 
-   If the volume and manipulator don't appear at first, toggle the **Show Gizmo** button at the bottom of the **Generate UV** panel.
+   > [!TIP]
+   >
+   > If the volume and manipulator don't appear at first, toggle the **Show Gizmo** button at the bottom of the **Generate UV** panel.
 4. In the **Projection Type** setting, choose the volume that best fits the dimensions of your Static Mesh.
 5. Adjust the size, position, and rotation of the volume to match the extents of your Static Mesh.
 
    To do this, you can use the manipulator in the Viewport or the text fields in the **Generate UV** panel. You can also use the **Fit** button to make the volume fit extents of the Static Mesh geometry automatically as a good starting point.
 6. In the **Target Channel** setting, set the index of the channel where you want to save the projected UV mapping.
 
-   Most Materials get texture coordinates from channel 0. If you're generating a UV mapping to improve the way textures map around your Static Mesh geometry, you'll typically want to set `0` in this field.
+   > [!TIP]
+   >
+   > Most Materials get texture coordinates from channel 0. If you're generating a UV mapping to improve the way textures map around your Static Mesh geometry, you'll typically want to set `0` in this field.
 7. Click **Apply** to generate the UV mapping and save it to the target channel in the Static Mesh.
 
 The following table describes all the settings in the **Generate UV** panel:
@@ -164,15 +206,18 @@ The following table describes all the settings in the **Generate UV** panel:
 
 You can also work with UV Channels in Blueprint and Python scripts that you run in the Unreal Editor. You can do everything that you can do in the Static Mesh Editor, plus you can add new channels and generate new UV mappings.
 
-**Prerequisite:** If you haven't already done so, you'll need to install the Editor Scripting Utilities Plugin. For details, see [Scripting and Automating the Editor](https://dev.epicgames.com/documentation/unreal-engine/scripting-and-automating-the-unreal-editor?application_version=5.8).
+> [!NOTE]
+>
+> **Prerequisite:** If you haven't already done so, you'll need to install the Editor Scripting Utilities Plugin. For details, see [Scripting and Automating the Editor](scripting-and-automating-the-unreal-editor.md).
 
 Blueprints
 Python
 
-
 You'll find the nodes you'll need to manage UV Channels under the **Editor Scripting > Static Mesh** category.
 
-To use these nodes, your Blueprint class must be derived from an Editor-only class, such as the **PlacedEditorUtilityBase** class. For details, see [Scripting the Editor using Blueprints](https://dev.epicgames.com/documentation/unreal-engine/scripting-the-unreal-editor-using-blueprints?application_version=5.8).
+> [!NOTE]
+>
+> To use these nodes, your Blueprint class must be derived from an Editor-only class, such as the **PlacedEditorUtilityBase** class. For details, see [Scripting the Editor using Blueprints](scripting-the-unreal-editor-using-blueprints.md).
 
 All of these functions work with a Static Mesh Asset, which you'll typically need to load by calling the **Editor Scripting > Asset Library > Load Asset** node.
 
@@ -184,6 +229,8 @@ You can use the **Get Num UV Channels** node to find out how many UV Channels cu
 
 For example:
 
+![Get the number of UV channels](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bfedd502-9230-4b8a-9abc-a027a3d61850/uv_channels_bp_list.png)
+
 Click image for full size.
 
 ### Removing a UV Channel
@@ -194,11 +241,15 @@ To remove a UV Channel, call the **Remove UV Channel** node. Pass it the Static 
 
 For example:
 
+![Remove a UV Channel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d70b28bf-eb66-44ea-aed1-fdf9b339e0d5/uv_channels_bp_remove.png)
+
 Click image for full size.
 
 All other UV Channels that were already present in the list after the specified index are moved up one spot, to fill the empty space left by the removed entry.
 
-You can't delete a UV Channel if your Static Mesh Asset is set up to generate lightmap UVs, and the UV Channel you have selected is already in use as the source or destination channel for lightmap UVs. Either deactivate the **Build Settings > Generate Lightmap UVs** option, or change the **Build Settings > Source Lightmap Index** and **Build Settings > Destination Lightmap Index** settings to point to different UV Channels.
+> [!NOTE]
+>
+> You can't delete a UV Channel if your Static Mesh Asset is set up to generate lightmap UVs, and the UV Channel you have selected is already in use as the source or destination channel for lightmap UVs. Either deactivate the **Build Settings > Generate Lightmap UVs** option, or change the **Build Settings > Source Lightmap Index** and **Build Settings > Destination Lightmap Index** settings to point to different UV Channels.
 
 ### Adding a New UV Channel
 
@@ -206,6 +257,8 @@ You can add a new UV Channel to your Static Mesh Asset by calling either of the 
 
 * **Add UV Channel** - Adds the new channel at the end of the existing list of channels.
 * **Insert UV Channel** - Adds the new channel at the index you specify, moving each other UV Channel down one number in the list. Note that the array of UV Channels can't be sparse: you can only insert a new channel at a position in the list that is next to another existing channel. For example, if there are three UV Channels in the list (indices 0, 1, and 2), you can add a new one with index 3, but not with index 4.
+
+![Add and insert a UV Channel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/09823a81-7331-4ef0-ab04-03d704003290/uv_channels_bp_add.png)
 
 Click image for full size.
 
@@ -215,8 +268,10 @@ The new mapping is empty. You'll want to fill it somehow before you use it—eit
 
 You can create new UV mappings by having the Static Mesh Editor automatically unfold and flatten the triangles that make up your Static Mesh geometry. The surface area of the triangles is automatically adjusted to preserve the adjacency of neighboring triangles, and seams are introduced anywhere the angle between adjacent surfaces crosses a threshold you set.
 
-**Project Setup:**
-In order to use the UV channel generation method outlined below, you must install the **Polygon Editing** Plugin for your Unreal Engine project.
+> [!NOTE]
+>
+> **Project Setup:**
+> In order to use the UV channel generation method outlined below, you must install the **Polygon Editing** Plugin for your Unreal Engine project.
 
 Use the **Generate Unwrapped UVs** node. You'll need to give this node:
 
@@ -226,19 +281,25 @@ Use the **Generate Unwrapped UVs** node. You'll need to give this node:
 
 For example:
 
+![Unwrap a Static Mesh into a UV Mapping](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0dfc4a1b-b210-4bb0-bbf2-978b53a05dd9/uv_channels_bp_unwrap.png)
+
 Click image for full size.
 
 ### Projecting Mesh Geometry into a UV Channel
 
 You can create new UV mappings by projecting the triangles in the Static Mesh onto a 2D plane or a simple 3D volume.
 
-Each of the nodes described below saves the UV mapping it creates into a UV Channel that you specify. This UV Channel must already exist; if it doesn't exist, the function will not create it.
+> [!NOTE]
+>
+> Each of the nodes described below saves the UV mapping it creates into a UV Channel that you specify. This UV Channel must already exist; if it doesn't exist, the function will not create it.
 
 #### Planar Projection
 
 Use the **Generate Planar UV Channel** node to project your Static Mesh geometry onto a plane. Use this kind of projection if only one side of your Static Mesh needs to have textures wrapped around it.
 
 For example:
+
+![Make a planar projection](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/acea6876-537f-47e1-b63e-0745eef122b3/uv_channels_bp_projectplane.png)
 
 Click image for full size.
 
@@ -248,6 +309,8 @@ Use the **Generate Cylindrical UV Channel** node to project your Static Mesh geo
 
 For example:
 
+![Make a cylindrical projection](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/28a05400-4290-4813-9e09-5bcb795e7919/uv_channels_bp_projectcylinder.png)
+
 Click image for full size.
 
 #### Box Projection
@@ -256,9 +319,9 @@ Use the **Generate Box UV Channel** node to project your Static Mesh geometry on
 
 For example, the following script creates a box the same approximate size as the Static Mesh, then creates a new UV mapping by projecting the geometry of the Static Mesh onto the sides of that box:
 
+![Make a box projection](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/62928497-ff70-45b5-baa8-8bf5389fca07/uv_channels_bp_projectbox.png)
+
 Click image for full size.
-
-
 
 You'll find the LOD management functions in the `unreal.EditorStaticMeshLibrary` class.
 
@@ -306,7 +369,9 @@ For example:
 
 All other UV Channels that were already present in the list after the specified index are moved up one spot, to fill the empty space left by the removed entry.
 
-You can't delete a UV Channel if your Static Mesh Asset is set up to generate lightmap UVs, and the UV Channel you have selected is already in use as the source or destination channel for lightmap UVs. Either deactivate the **\*\*Build Settings >****\*\*Generate Lightmap UVs** option, or change the **Build Settings >****Source****Lightmap Index** and **Build Settings >****Destination Lightmap Index** settings to point to different UV Channels.
+> [!NOTE]
+>
+> You can't delete a UV Channel if your Static Mesh Asset is set up to generate lightmap UVs, and the UV Channel you have selected is already in use as the source or destination channel for lightmap UVs. Either deactivate the **\*\*Build Settings >****\*\*Generate Lightmap UVs** option, or change the **Build Settings >****Source****Lightmap Index** and **Build Settings >****Destination Lightmap Index** settings to point to different UV Channels.
 
 ### Adding a New UV Channel
 
@@ -342,8 +407,10 @@ The new mapping is empty. You'll want to fill it somehow before you use it—eit
 
 You can create new UV mappings by having the Static Mesh Editor automatically unfold and flatten the triangles that make up your Static Mesh geometry. The surface area of the triangles is automatically adjusted to preserve the adjacency of neighboring triangles, and seams are introduced anywhere the angle between adjacent surfaces crosses a threshold you set.
 
-**Project Setup:**
-In order to use the UV channel generation method outlined below, you must install the **Polygon Editing** Plugin for your Unreal Engine project.
+> [!NOTE]
+>
+> **Project Setup:**
+> In order to use the UV channel generation method outlined below, you must install the **Polygon Editing** Plugin for your Unreal Engine project.
 
 Use the `unreal.UVGenerationFlattenMapping.generate_flatten_mapping_u_vs()` function. Pass it:
 
@@ -374,7 +441,9 @@ You can create new UV mappings by projecting the triangles in the Static Mesh on
 
 This is currently only exposed in the Unreal Editor scripting APIs, not in the UI of the Static Mesh Editor. However, the process and the settings required by the API are easier to understand if you are already familiar with visual tools for mesh projection, such as those in 3ds Max. See the [UVW Map Modifier](http://help.autodesk.com/view/3DSMAX/2019/ENU/?guid=GUID-78327298-4741-470C-848D-4C3618B18FCA) in the 3ds Max Help for background.
 
-Each of the functions described below saves the UV mapping it creates into a UV Channel that you specify. This UV Channel must already exist; if it doesn't exist, the function will not create it.
+> [!NOTE]
+>
+> Each of the functions described below saves the UV mapping it creates into a UV Channel that you specify. This UV Channel must already exist; if it doesn't exist, the function will not create it.
 
 #### Planar Projection
 

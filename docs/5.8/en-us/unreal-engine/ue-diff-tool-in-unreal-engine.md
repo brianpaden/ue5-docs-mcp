@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of using the UE Diff tool in Unreal Engine
+
 Manually tracking bugs and dissecting features can be challenging with large, complex files. Traditionally, diffed files are textual text-based. However, with **Assets** and **Blueprints**, a textual representation would not be constructive. That's why we crafted the UE diff tool.
 The UE Diff Tool compares assets in Unreal Engine. It supports:
 
@@ -14,12 +16,14 @@ The UE Diff Tool compares assets in Unreal Engine. It supports:
 
 When you diff an asset or two different assets, two files are compared. The differences between the two files are highlighted, making them easier to spot.
 
-  
-
-Not all asset types are supported. The currently supported types:
-
-* Blueprints
-* Blueprint adjacent types.
+> [!WARNING]
+>
+>   
+>
+> Not all asset types are supported. The currently supported types:
+>
+> * Blueprints
+> * Blueprint adjacent types.
 
 ## Anatomy of the Diff Tool
 

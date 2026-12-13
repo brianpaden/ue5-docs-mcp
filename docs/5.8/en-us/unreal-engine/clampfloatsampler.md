@@ -1,8 +1,10 @@
 # Clamp Float Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/ClampFloatSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/clampfloatsampler
 
 > Application Version: 5.8
+
+Clamp Float Sampler (v1) Output an Clamp float sampler
 
 ### Description
 

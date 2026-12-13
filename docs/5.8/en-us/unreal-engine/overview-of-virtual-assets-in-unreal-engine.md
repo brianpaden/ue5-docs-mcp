@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn about how Virtual Assets work and the benefits of using them in your project.
+
 As projects grow larger and reach later stages of development, both the size and number of assets increase. This results in several common pain points:
 
 - Syncing large projects from source control takes increasingly longer amounts of time for all developers. This potentially creates a high opportunity cost for syncing a new workspace.
@@ -17,14 +19,14 @@ This guide provides an overview of how Virtual Assets work and how to use them i
 
 ## How Virtual Assets Work
 
-Many asset types store large amounts of unstructured data that is often not needed by every user when running the editor. The virtualized asset system can remove this rarely used data from the asset's package file (`.uasset`) and store it elsewhere on a shared network device where the data can be downloaded by the editor on demand instead. This is the [Derived Data Cache (DDC)](https://dev.epicgames.com/documentation/unreal-engine/using-derived-data-cache-in-unreal-engine?application_version=5.8).
+Many asset types store large amounts of unstructured data that is often not needed by every user when running the editor. The virtualized asset system can remove this rarely used data from the asset's package file (`.uasset`) and store it elsewhere on a shared network device where the data can be downloaded by the editor on demand instead. This is the [Derived Data Cache (DDC)](using-derived-data-cache-in-unreal-engine.md).
 
 ![Diagram showing asset data passing through the virtualization process](https://dev.epicgames.com/community/api/documentation/image/90fe0d37-606d-4670-9ccc-696e917239a6)
 
 _How asset data is virtualized._
 
 For example, 
-a [Texture](https://dev.epicgames.com/documentation/unreal-engine/textures-in-unreal-engine?application_version=5.8) only needs a thumbnail image and editor properties (such as coordinates and scale) to appear in the Content Drawer. The raw texture data (which makes up the vast majority of the package file) is used to generate the runtime texture data seen in the viewport window, which is stored in the DDC. If the system can load the runtime texture data from the DDC, then it doesn't need to load or access the raw texture data. So, in the case of textures, the raw texture data is what ends up virtualized.
+a [Texture](textures-in-unreal-engine.md) only needs a thumbnail image and editor properties (such as coordinates and scale) to appear in the Content Drawer. The raw texture data (which makes up the vast majority of the package file) is used to generate the runtime texture data seen in the viewport window, which is stored in the DDC. If the system can load the runtime texture data from the DDC, then it doesn't need to load or access the raw texture data. So, in the case of textures, the raw texture data is what ends up virtualized.
 
 ![Using virtualized asset data at runtime.](https://dev.epicgames.com/community/api/documentation/image/5c533bd2-0d7d-4133-9c49-9eed36a1c0a2)
 
@@ -64,44 +66,29 @@ Virtual Assets work well if your users have reasonable access to a shared data c
 
 Unreal Editor cannot continue execution after failing to pull a payload because of the high risk of data corruption. Instead, the user is presented with the option of retrying the pull operation or quiting the editor.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "We don't recommend the virtual assets system if your team does not have access to reliable internet connections.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> We don't recommend the virtual assets system if your team does not have access to reliable internet connections.
 
 ## How to Deploy Virtual Assets
 
 Virtual Assets are currently disabled by default. You can enable them by adding the following properties in your project's `DefaultEngine.ini` file:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "DefaultEngine.ini",
-  "code_preview": "[Core.ContentVirtualization]\n\tSystemName=Default\n\n\t[Core.VirtualizationModule]\n\tBackendGraph=VABackendGraph_Example\n\n\t[VABackendGraph_Example]\n\tPersistentStorageHierarchy=(Entry=SourceControlCache)\n\tCacheStorageHierarchy=(Entry=DDCCache)\n\tSourceControlCache=(Type=p4SourceControl, DepotRoot=[asset location])\n",
-  "lines_of_code": 11,
-  "id": 163513,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNjM1MTMsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0Mzo0MiswMDowMCJ9--ab1071a2efc7fefa632926ae5ec171d0b0934e823133d434cc902264861798dc",
-  "settings": {
-    "is_hidden": false
-  }
-}
+**DefaultEngine.ini**
+
+```cpp
+[Core.ContentVirtualization]
+	SystemName=Default
+
+	[Core.VirtualizationModule]
+	BackendGraph=VABackendGraph_Example
+
+	[VABackendGraph_Example]
+	PersistentStorageHierarchy=(Entry=SourceControlCache)
+	CacheStorageHierarchy=(Entry=DDCCache)
+	SourceControlCache=(Type=p4SourceControl, DepotRoot=[asset location])
 ```
+
+<!-- truncated: 10 of 11 lines --> — see [source](overview-of-virtual-assets-in-unreal-engine.md)
 
 In the above example, replace "[asset location]" with the path to the location on your Perforce server where you want to store the virtualized payloads. Make sure your path is surrounded with quotation marks.
 
@@ -111,26 +98,14 @@ To check that a package is virtualized, hover over the asset in the content brow
 
 ![Hover over an asset to verify that it virtualized](https://dev.epicgames.com/community/api/documentation/image/5162023c-7a26-42a2-a565-65a08eaf2821)
 
-For more information about how to configure Virtual Assets, including the above config file, refer to the [Virtual Asset Quickstart Guide](https://dev.epicgames.com/documentation/unreal-engine/virtual-assets-quickstart-in-unreal-engine?application_version=5.8).
+For more information about how to configure Virtual Assets, including the above config file, refer to the [Virtual Asset Quickstart Guide](virtual-assets-quickstart-in-unreal-engine.md).
 
 ### How to Manually Target Files
 
 If you want to virtualize assets without having to make changes to files, use the **Unreal Virtualization Tool** to convert them. The source code for this tool is located in `Engine\Source\Programs\UnrealVirtualizationTool\`. After you compile the Unreal Virtualization Tool, run it in a command line with the following arguments:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "-ClientSpecName=[Workspace Name] -Mode=Changelist -Changelist=[Changelist Number]",
-  "lines_of_code": 1,
-  "id": 163514,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNjM1MTQsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0Mzo0MiswMDowMCJ9--16284f94deb1a71ad07d704701b954cf1df5e2b19ce3f11f4ad7c8e8f2808a3b",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+-ClientSpecName=[Workspace Name] -Mode=Changelist -Changelist=[Changelist Number]
 ```
 
 - **ClientSpecName:** the name of the workspace to submit from.
@@ -149,41 +124,26 @@ When developers pull payloads, the system looks at the backends in CacheStorageH
 
 You can define a backend graph in your `DefaultEngine.ini` file alongside the other config variables for Virtual Assets. The following is an example backend graph with placeholder names:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "DefaultEngine.ini",
-  "code_preview": "[VABackendGraph_Example]\n\tPersistentStorageHierarchy=(Entry=SourceControlCache)\n\tCacheStorageHierarchy=(Entry=DDCCache)\n\tSourceControlCache=(Type=p4SourceControl, DepotRoot=&quot;...&quot;)\n\tDDCCache=(Type=DDCBackend)",
-  "lines_of_code": 5,
-  "id": 163515,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNjM1MTUsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0Mzo0MiswMDowMCJ9--71a7274341ca71688d33f515df692ded6bea73bf5cd3fcf70fed23392cd2e889",
-  "settings": {
-    "is_hidden": false
-  }
-}
+**DefaultEngine.ini**
+
+```cpp
+[VABackendGraph_Example]
+	PersistentStorageHierarchy=(Entry=SourceControlCache)
+	CacheStorageHierarchy=(Entry=DDCCache)
+	SourceControlCache=(Type=p4SourceControl, DepotRoot="...")
+	DDCCache=(Type=DDCBackend)
 ```
 
 To target a backend graph, set the `BackendGraph` variable under `[Core.ContentVirtualization]` to the name of the graph you want to use.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "DefaultEngine.ini",
-  "code_preview": "[Core.ContentVirtualization]\n\tBackendGraph=VABackendGraph_FileSystem",
-  "lines_of_code": 2,
-  "id": 163516,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNjM1MTYsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0Mzo0MiswMDowMCJ9--20189b27572e72ce36c737388c7b0dbd16276a82e69de978a44a87e4a324d5b2",
-  "settings": {
-    "is_hidden": false
-  }
-}
+**DefaultEngine.ini**
+
+```cpp
+[Core.ContentVirtualization]
+	BackendGraph=VABackendGraph_FileSystem
 ```
 
-For more information about how to build a backend graph, refer to the [Backend Graphs for Virtual Assets](https://dev.epicgames.com/documentation/unreal-engine/backend-graphs-for-virtual-assets-in-unreal-engine?application_version=5.8) page.
+For more information about how to build a backend graph, refer to the [Backend Graphs for Virtual Assets](backend-graphs-for-virtual-assets-in-unreal-engine.md) page.
 
 ## Guidelines for Virtual Assets
 

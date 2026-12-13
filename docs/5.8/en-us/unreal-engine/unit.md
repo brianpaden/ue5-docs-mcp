@@ -1,8 +1,10 @@
 # Unit
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Unit
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/unit
 
 > Application Version: 5.8
+
+Returns the normalized quaternion Returns the normalized value
 
 ### Description
 

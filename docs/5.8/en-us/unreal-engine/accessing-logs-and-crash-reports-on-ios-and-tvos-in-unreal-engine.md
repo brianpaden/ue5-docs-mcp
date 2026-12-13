@@ -4,30 +4,16 @@
 
 > Application Version: 5.8
 
+Download and read iOS and tvOS logs and crash reports either directly from device or from TestFlight.
+
 ### Accessing iOS and tvOS Logs and Crash Reports
 
 iOS applications built with Unreal Engine produce crash logs that developers can use to debug their projects and fix code issues. However, for security reasons, the debug symbols are not available with the crash logs themselves. You will see keys and numbers, but to see names of functions or information about variables in a human-readable format, you need to match your logs to a database of symbols for your project.
 
 There are several processes for re-symbolicating your logs and reading them, depending on how you delivered your debug builds to devices. **TestFlight** is Apple's application for delivering test builds to a large number of possible devices, and it provides logs from those builds to developers. You can also obtain logs directly through USB debugging.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You need a Mac and Xcode to read logs for iOS projects. Other operating systems and IDEs will not work with the workflows on this page.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You need a Mac and Xcode to read logs for iOS projects. Other operating systems and IDEs will not work with the workflows on this page.
 
 ## 1. Accessing Logs Directly from Device
 
@@ -56,24 +42,8 @@ To generate a `.dSYM` file when you package your project, follow these steps:
 
 The `.dSYM` file for your project will appear in your project folder, under `/Binaries/iOS`.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<code>.dSYM</code> files have a timestamp showing when they were packaged. Take note of this information so you can match <code>.dSYM</code> files to the correct build.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> `.dSYM` files have a timestamp showing when they were packaged. Take note of this information so you can match `.dSYM` files to the correct build.
 
 ### Generating a .dSYSM File From a Command Line
 
@@ -89,30 +59,18 @@ To generate .dSYM file using UAT, execute the RunUAT script in a command line wi
 
 For example, the following command will generate .dSYM files for iOS devices using the arm64 architecture:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "```RunUAT.command GenerateDYSM -project=MyProject -platform=Mac -target=EngineTestEditor -config=Test -architecutre=arm64```",
-  "lines_of_code": 1,
-  "id": 60599,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo2MDU5OSwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjM3OjQ1KzAwOjAwIn0=--418f9e72bdcb46b5e8ea212726f1429af96e24729529cdad2b86cbfcfa9b2378",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+
 ```
 
 ### Extracting the Crash Report and Re-Symbolicating
 
 To obtain your crash report and re-symbolicate it so that you can read it, follow these steps:
 
-1. Obtain an `XCrashPoint`file from TestFlight. You can use the following command line input to do this.
-2. Control-click on the `.XCrashPoint` file, then click **Extract `.crash` file**. You can also export this information using the following command line input:
+1. Obtain an `XCrashPoint`file from TestFlight. You can use the following command line input to do this. ```cpp export PATH="/Applications/Xcode.app/Contents/SharedFrameworks/DVTFoundation.framework/Versions/A/Resources:$PATH" ```
+2. Control-click on the `.XCrashPoint` file, then click **Extract `.crash` file**. You can also export this information using the following command line input: ```cpp export PATH="/Applications/Xcode.app/Contents/SharedFrameworks/DVTFoundation.framework/Versions/A/Resources:$PATH" ```
 3. Open XCode, then look at the **terminal**. Use it to navigate to your Xcode `.package`.
-4. Use the symbolicatecrash tool by running the following command line:
+4. Use the symbolicatecrash tool by running the following command line: ```cpp export DEVELOPER_DIR="/Applications/Xcode.app/Contents/Developer" cp -i /Applications/Xcode.app/Contents/SharedFrameworks/DVTFoundation.framework/Versions/A/Resources/symbolicatecrash ././symbolicatecrash unsymbolicated.crash symbols.dSYM > symbolicated.crash ```
 
 The above instructions use default directories. Use the locations of your `.crash` and `.dSYM` files when you run these command lines.
 

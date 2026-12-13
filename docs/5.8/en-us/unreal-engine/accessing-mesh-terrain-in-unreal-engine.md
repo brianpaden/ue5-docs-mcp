@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn how to set up your project to use Mesh Terrain, and access the features in the editor.
+
 ### Enable Mesh Partition Plugins
 
 To use Mesh Terrain you must enable these plugins:
@@ -42,24 +44,8 @@ In addition, the modifiers show a count that reflects the time to calculate the 
 
 Next to the time is the "Build To" slider bar. You can slide the bar up or down to control how much of the layer stack gets built. This can be useful when you are working on a layer and you want to hide any other modifiers on top for quicker iterations.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Selecting a modifier from this panel selects the modifier component and not the root of the parent actor.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Selecting a modifier from this panel selects the modifier component and not the root of the parent actor.
 
 ![Mesh Partition Settings in the Tools menu](https://dev.epicgames.com/community/api/documentation/image/d079983b-c98f-4286-a75c-c516bd302b49)
 

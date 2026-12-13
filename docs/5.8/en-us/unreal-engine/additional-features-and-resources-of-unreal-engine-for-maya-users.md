@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A brief overview of additional features of Unreal Engine and useful resources for Maya users.
+
 Unreal Engine has many features not covered throughout this introductory guide and it has many resources available to learn from for many different types of users.
 
 ## Niagara Visual Effects
@@ -24,10 +26,10 @@ Niagara includes the following features:
 
 For more information to get started using Niagara in your projects, see the following topics:
 
-- [Niagara Overview](https://dev.epicgames.com/documentation/unreal-engine/overview-of-niagara-effects-for-unreal-engine?application_version=5.8)
-- [Niagara Key Concepts](https://dev.epicgames.com/documentation/unreal-engine/key-concepts-in-niagara-effects-for-unreal-engine?application_version=5.8)
-- [Niagara Quick Start](https://dev.epicgames.com/documentation/unreal-engine/quick-start-for-niagara-effects-in-unreal-engine?application_version=5.8)
-- [Creating Visual Effects in Niagara](https://dev.epicgames.com/documentation/unreal-engine/creating-visual-effects-in-niagara-for-unreal-engine?application_version=5.8)
+- [Niagara Overview](overview-of-niagara-effects-for-unreal-engine.md)
+- [Niagara Key Concepts](key-concepts-in-niagara-effects-for-unreal-engine.md)
+- [Niagara Quick Start](quick-start-for-niagara-effects-in-unreal-engine.md)
+- [Creating Visual Effects in Niagara](creating-visual-effects-in-niagara-for-unreal-engine.md)
 
 ## Physics System
 
@@ -47,7 +49,7 @@ Chaos physics is built to support these features:
 
 [Video: V_5NvSXu](https://dev.epicgames.com/community/api/cms/videos/V_5NvSXu/embed.html)
 
-For more information on Unreal Engine’s physics system, see [Chaos Physics](https://dev.epicgames.com/documentation/unreal-engine/physics-in-unreal-engine?application_version=5.8).
+For more information on Unreal Engine’s physics system, see [Chaos Physics](physics-in-unreal-engine.md).
 
 ## Motion Design
 
@@ -55,7 +57,7 @@ For more information on Unreal Engine’s physics system, see [Chaos Physics](ht
 
 [Video: V_wDt0ch](https://dev.epicgames.com/community/api/cms/videos/V_wDt0ch/embed.html)
 
-To learn more about this, see [Motion Design](https://dev.epicgames.com/documentation/unreal-engine/motion-design-in-unreal-engine?application_version=5.8).
+To learn more about this, see [Motion Design](motion-design-in-unreal-engine.md).
 
 ## MetaHuman Creator
 
@@ -80,7 +82,7 @@ The **Plugins** browser is where you’ll manage these for your project. You can
 
 ![Plugins](https://dev.epicgames.com/community/api/documentation/image/a7d297f2-9a59-41cd-bd6c-1f4548dbf769)
 
-For additional information about using plugins and this window, see [Plugins](https://dev.epicgames.com/documentation/unreal-engine/plugins-in-unreal-engine?application_version=5.8).
+For additional information about using plugins and this window, see [Plugins](plugins-in-unreal-engine.md).
 
 ## Additional Resources
 
@@ -106,7 +108,7 @@ You can find plenty of Epic-created content, such as sample projects and asset p
 
 To learn more about Fab and its integration in Unreal Engine, see the following topics:
 
-- [Fab in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/fab-window-in-unreal-engine?application_version=5.3)
+- [Fab in Unreal Engine](fab-window-in-unreal-engine.md)
 - [Fab.com Marketplace](http://fab.com/)
 - [Fab Community and Documentation](https://dev.epicgames.com/community/fab)
 
@@ -132,7 +134,7 @@ When loading up the project, all content topics are broken out into their own le
 
 ![Content Examples](https://dev.epicgames.com/community/api/documentation/image/6d5cede0-af2f-4044-962a-293c05551c01)
 
-To learn more about this sample project and how you can use it to learn more about the features of Unreal Engine, see [Content Examples](https://dev.epicgames.com/documentation/unreal-engine/content-examples-sample-project-for-unreal-engine?application_version=5.8).
+To learn more about this sample project and how you can use it to learn more about the features of Unreal Engine, see [Content Examples](content-examples-sample-project-for-unreal-engine.md).
 
 ### Epic Developer Community
 

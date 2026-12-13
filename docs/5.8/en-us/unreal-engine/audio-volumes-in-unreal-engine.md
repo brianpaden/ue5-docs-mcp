@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of the Audio Volume Actor settings.
+
 With the **Audio Volume Actor**, you can define areas within a Blueprint map that can be used to process sounds, then use these settings to apply reverb effects, set volumes, define the zones affected, emulate occlusion on a sound, and define the shape of the sound volume.
 
 ## Transform
@@ -53,7 +55,9 @@ You can use the **Reverb** settings to turn audio volume on or off, select a rev
 
 Select the **Brush Shape** for the audio volume that would provide best coverage for the area. The remaining settings below Brush Shape change based on the shape chosen.
 
-You can use **Geometry Editing mode** to alter any of the shapes provided to create bespoke (customized) shapes that better fit specific areas within your Level. Some brush shapes can be set to hollow, and while this *can* work (for instance, when the audio volume only has an effect between the interior and exterior walls), it is not recommended for general audio use. The **Brush Editor** was primarily designed to build geometry for level designers, so some of the available shapes may be impractical for audio use.
+> [!NOTE]
+>
+> You can use **Geometry Editing mode** to alter any of the shapes provided to create bespoke (customized) shapes that better fit specific areas within your Level. Some brush shapes can be set to hollow, and while this *can* work (for instance, when the audio volume only has an effect between the interior and exterior walls), it is not recommended for general audio use. The **Brush Editor** was primarily designed to build geometry for level designers, so some of the available shapes may be impractical for audio use.
 
 ## Brush Shapes
 

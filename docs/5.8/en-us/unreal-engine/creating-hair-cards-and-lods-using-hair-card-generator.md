@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-This tutorial explains how to create hair cards and LODs from a groom using the [Hair Card Generator](https://dev.epicgames.com/documentation/unreal-engine/hair-card-generator-for-grooms-in-unreal-engine?application_version=5.8) with Dataflow. This tutorial uses **Hair\_M\_UpdoMessyBun** as an example asset.
+This tutorial explains how to create hair cards and LODs from a groom using the Hair Card Generator plugin.
+
+This tutorial explains how to create hair cards and LODs from a groom using the [Hair Card Generator](hair-card-generator-for-grooms-in-unreal-engine.md) with Dataflow. This tutorial uses **Hair\_M\_UpdoMessyBun** as an example asset.
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/1b46bcd4-1e2b-4964-8a17-79bb69ffdc34)
 

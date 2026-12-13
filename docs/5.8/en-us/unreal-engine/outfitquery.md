@@ -1,6 +1,6 @@
 # OutfitQuery
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/OutfitQuery
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/outfitquery
 
 > Application Version: 5.8
 

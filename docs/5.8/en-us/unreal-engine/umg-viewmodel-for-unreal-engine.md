@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use Viewmodel to populate your custom user interfaces with data
+
 Typically, UI developers break backend data and visual design into separate systems. This makes the process of building the user interface (UI) less destructive and more efficient, as designers can change the visual presentation without breaking the code behind the UI, and programmers can focus on data and systems without needing a completed frontend. The **Viewmodel** plugin provides a medium for this workflow by introducing Viewmodel assets and **View Bindings**.
 
 ## Workflow
@@ -39,24 +41,8 @@ You can create a Viewmodel in Blueprint by extending the **MVVMViewModelBase** c
 
 ![Select MVVMViewModelBase for your Blueprint class](https://dev.epicgames.com/community/api/documentation/image/578747d3-8fdd-445a-9bf7-6cd7fd24a3b5)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can also create a Viewmodel by implementing the <code>INotifyFieldValueChanged</code> interface in C++.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You can also create a Viewmodel by implementing the `INotifyFieldValueChanged` interface in C++.
 
 #### Viewmodel Variables in Blueprint
 
@@ -83,7 +69,7 @@ For example, you can create a Getter function that returns the percentage of a c
 
 ![Example of a Getter that converts Current Health and Max Health to a percentile](https://dev.epicgames.com/community/api/documentation/image/3ac674f8-fc20-4d9c-9187-f1939887d4fc)
 
-You have to trigger your FieldNotify functions from a FieldNotify variable when it changes. See [Use a FieldNotify Variable to Trigger Other FieldNotifies](https://dev.epicgames.com/documentation/unreal-engine/umg-viewmodel-for-unreal-engine?application_version=5.8) for more information.
+You have to trigger your FieldNotify functions from a FieldNotify variable when it changes. See [Use a FieldNotify Variable to Trigger Other FieldNotifies](umg-viewmodel-for-unreal-engine.md) for more information.
 
 Getter and Setter utility functions in your Viewmodel can perform other operations and handle derived values. For example, if you have a Viewmodel that tracks a player's health, you might need to display it in text as an integer even though your gameplay logic treats it as a float, and you will need to convert it to a percentage if you are using it in a ProgressBar widget.
 
@@ -109,24 +95,8 @@ Now when you change your target variable, any FieldNotify functions you have tie
 
 You can create a Viewmodel in C++ by implementing the `INotifyFieldValueChanged` interface. You can also extend the class `UMVVMViewModelBase`, which implements it by default. Viewmodels are `UObjects` that depend on FieldNotify variables and functions to broadcast changes to widgets that are bound to them.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Unlike in Blueprint, in C++ you need to manually call FieldNotify broadcasts.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Unlike in Blueprint, in C++ you need to manually call FieldNotify broadcasts.
 
 The Viewmodel system uses the same access rights as Blueprint. The variables and functions need to be accessible in Blueprint to be accessed by the Viewmodel system.
 
@@ -155,21 +125,19 @@ If you create custom Getter or Setter functions, do not make them `UFUNCTIONS`, 
 
 Since C++ does not force the user to call the Getter or Setter functions, the variables should be protected or private to prevent user mistakes.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "protected:\n\n\t  /**\n\t   * The variable can be accessed from the viewmodel system and can be written to. Enable TwoWay.\n\t   * FieldNotify enabled the OneWay binding mode (enable notification).\n\t   * It&#39;s protected in cpp (force the user to use the Getter/Setter).\n\t   * It&#39;s public in Blueprint\n\t   * Blueprint/ViewBindings/... will use the Getter/Setter.\n\t   */\n\n",
-  "lines_of_code": 25,
-  "id": 51820,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo1MTgyMCwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjQwOjU3KzAwOjAwIn0=--a99b72033265ea2d439e652df60f551534d6c898317ddced776b5895a99bb16f",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+protected:
+
+	  /**
+	   * The variable can be accessed from the viewmodel system and can be written to. Enable TwoWay.
+	   * FieldNotify enabled the OneWay binding mode (enable notification).
+	   * It's protected in cpp (force the user to use the Getter/Setter).
+	   * It's public in Blueprint
+	   * Blueprint/ViewBindings/... will use the Getter/Setter.
+	   */
 ```
+
+<!-- truncated: 9 of 25 lines --> — see [source](umg-viewmodel-for-unreal-engine.md)
 
 #### Functions with FieldNotifies
 
@@ -185,21 +153,20 @@ Functions can be useful if you want a widget bound to values that are derived or
 
 For example, the following function is a FieldNotify for returning the percent value of a character's current health divided by their maximum health:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "UFUNCTION(BlueprintPure, FieldNotify)\n\n\t\tfloat GetHealthPercent() const\n\t\t{\n\t\t\t//Check to avoid dividing by zero\n\n\t\t\tif (MaxHealth != 0)\n\t\t\t{\n\t\t\t\treturn (float) CurrentHealth / (float) MaxHealth;\n\t\t\t}\n",
-  "lines_of_code": 15,
-  "id": 51821,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo1MTgyMSwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjQwOjU3KzAwOjAwIn0=--aa546ad087bb690ea54fd7dc1d28841c89b58c09e393d824618d810d0f5b793c",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+UFUNCTION(BlueprintPure, FieldNotify)
+
+		float GetHealthPercent() const
+		{
+			//Check to avoid dividing by zero
+
+			if (MaxHealth != 0)
+			{
+				return (float) CurrentHealth / (float) MaxHealth;
+			}
 ```
+
+<!-- truncated: 10 of 15 lines --> — see [source](umg-viewmodel-for-unreal-engine.md)
 
 You need to manually notify that `GetHealthPercent` changed when `CurrentHealth` or `MaxHealth` changed.
 
@@ -220,21 +187,20 @@ The `BROADCAST_FIELD_VALUE_CHANGED` macros can take either the variable itself, 
 
 The following code snippet is an example of a Viewmodel class using the above concepts. GetHealthPercent is defined as a separate function from the Getters and Setters, but the Setters call it in addition to notifying when the variables themselves are changed.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "UCLASS(BlueprintType)\n\tclass UVMCharacterHealth : public UMVVMViewModelBase\n\t{\n\tGENERATED_BODY()\n\n\tprivate:\n\tUPROPERTY(BlueprintReadWrite, FieldNotify, Setter, Getter, meta=(AllowPrivateAccess))\n\t\tint32 CurrentHealth;\n\t\t\n\t\tUPROPERTY(BlueprintReadWrite, FieldNotify, Setter, Getter, meta=(AllowPrivateAccess))\n",
-  "lines_of_code": 55,
-  "id": 51822,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo1MTgyMiwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjQwOjU3KzAwOjAwIn0=--16c1f65fa69da843d69051130a4a0b70005f3fd17bd6f5bf6b9e5f18bf6df5ee",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+UCLASS(BlueprintType)
+	class UVMCharacterHealth : public UMVVMViewModelBase
+	{
+	GENERATED_BODY()
+
+	private:
+	UPROPERTY(BlueprintReadWrite, FieldNotify, Setter, Getter, meta=(AllowPrivateAccess))
+		int32 CurrentHealth;
+		
+		UPROPERTY(BlueprintReadWrite, FieldNotify, Setter, Getter, meta=(AllowPrivateAccess))
 ```
+
+<!-- truncated: 10 of 55 lines --> — see [source](umg-viewmodel-for-unreal-engine.md)
 
 ### Add a Viewmodel to a Widget
 
@@ -263,24 +229,8 @@ Viewmodels do not necessarily have a one-to-one relationship with widgets. There
 
 The **Create Instance** creation method automatically creates a new instance of the Viewmodel for each unique instance of the widget. This means, if you have several copies of the same widget in the viewport, and you change the Viewmodel variables for one of them, only that widget will update, while all the other copies will remain the same. Similarly, if you create multiple different widgets that use the same Viewmodel, none of those widgets will be aware of changes to each other's information. The other methods below are useful for when you want multiple widgets to reference the same data. You also have the option to set the viewmodel after its creation.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can assign the viewmodel after the Initialize callback in C++ or during the Initialize callback in Blueprint. The system will only create a new instance if the viewmodel was not set. Viewmodel creation is done between the PreConstruct and the Construct event.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You can assign the viewmodel after the Initialize callback in C++ or during the Initialize callback in Blueprint. The system will only create a new instance if the viewmodel was not set. Viewmodel creation is done between the PreConstruct and the Construct event.
 
 #### Manual
 
@@ -294,41 +244,13 @@ Once you have assigned your Viewmodel, you can update it whenever you want to up
 
 The **Property Path** creation method provides an alternative that is potentially cleaner and requires less code support. Instead of other classes reaching inside the widget to set its Viewmodel reference, the widget reaches out with a series of function calls and references to fetch the Viewmodel. The Property Path field in the editor expects a series of member names separated by periods, and it assumes that the starting point for calling these functions is `Self`. In other words, it always starts at the widget you are editing.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Do not manually specify <code>Self</code> in your Property Paths, as the Property Path field already assumes you are starting with a reference to <code>Self</code>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Do not manually specify `Self` in your Property Paths, as the Property Path field already assumes you are starting with a reference to `Self`.
 
 As an example, the following field gets the owning player controller of the widget, then gets a Viewmodel on the vehicle it is currently controlling:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "GetPlayerController.Vehicle.ViewModel",
-  "lines_of_code": 1,
-  "id": 51823,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo1MTgyMywidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjQwOjU3KzAwOjAwIn0=--8ba697e2ffb2ca5c565dcfe4799f05cdb422fd2f4d7908aff727df4126aa8458",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+GetPlayerController.Vehicle.ViewModel
 ```
 
 You can also call functions you define in your Blueprint, which can help condense the logic for your Property Paths and provide extra flexibility. For example, the following function gets the Character Health Viewmodel from the character who owns the widget:
@@ -337,20 +259,8 @@ You can also call functions you define in your Blueprint, which can help condens
 
 You can then use this function's name as the Property Path:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "GetHealthViewModel",
-  "lines_of_code": 1,
-  "id": 51824,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo1MTgyNCwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjQwOjU3KzAwOjAwIn0=--8d8b13287e412a6728398dc635ad41c53d2ba8c772a3c3f9a96ba94b3ded6258",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+GetHealthViewModel
 ```
 
 #### Global Viewmodel Collection
@@ -399,77 +309,14 @@ To use View Bindings in the Details Panel, select the widget you want to add a b
 
 ![Add a binding through the Details Panel using the binding drop-down](https://dev.epicgames.com/community/api/documentation/image/8859af2c-5b8a-4e71-90e1-5d240f96ac31)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To avoid confusion, disable the legacy binding system. To do this, go into <strong>Project Settings</strong> &gt; <strong>Editor &gt; Widget Designer (Team) </strong>and set the <strong>Property Binding Rule </strong>to <strong>Prevent</strong>. This will remove the option to bind traditional properties to your widgets' parameters.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 25711269,
-      "caption": "",
-      "alt_text": "Disable the legacy binding system in the Project Settings mennu",
-      "image": {
-        "id": 25711269,
-        "file_name": "DisableLegacyBinding.png",
-        "file_size": 13904,
-        "content_type": "image/png",
-        "created_at": "2025-06-03T18:10:06.954+00:00",
-        "height": 154,
-        "width": 669,
-        "storage_key": "db225e79-f061-41a0-abd4-4f4a42cdfce8",
-        "context": "documentation"
-      },
-      "storage_key": "db225e79-f061-41a0-abd4-4f4a42cdfce8",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "You can also disable Details Panel bindings for Viewmodels by disabling <strong>Allow Binding from Detail View</strong> in the <strong>Plugins</strong> &gt; <strong>Model View Viewmodel</strong> section. You can still use the View Binding menu to bind Viewmodel variables.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 25711270,
-      "caption": "",
-      "alt_text": "Disable all bindings in the Details Panel",
-      "image": {
-        "id": 25711270,
-        "file_name": "DisableDetailsBindings.png",
-        "file_size": 9953,
-        "content_type": "image/png",
-        "created_at": "2025-06-03T18:10:07.067+00:00",
-        "height": 117,
-        "width": 576,
-        "storage_key": "427155d8-f8f5-489f-88dd-f62a0da3cc7e",
-        "context": "documentation"
-      },
-      "storage_key": "427155d8-f8f5-489f-88dd-f62a0da3cc7e",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> To avoid confusion, disable the legacy binding system. To do this, go into **Project Settings** > **Editor > Widget Designer (Team)** and set the **Property Binding Rule** to **Prevent**. This will remove the option to bind traditional properties to your widgets' parameters.
+>
+> ![Disable the legacy binding system in the Project Settings mennu](https://dev.epicgames.com/community/api/documentation/image/db225e79-f061-41a0-abd4-4f4a42cdfce8)
+>
+> You can also disable Details Panel bindings for Viewmodels by disabling **Allow Binding from Detail View** in the **Plugins** > **Model View Viewmodel** section. You can still use the View Binding menu to bind Viewmodel variables.
+>
+> ![Disable all bindings in the Details Panel](https://dev.epicgames.com/community/api/documentation/image/427155d8-f8f5-489f-88dd-f62a0da3cc7e)
 
 #### Using the View Binding Menu
 
@@ -483,24 +330,8 @@ Click **+ Add Widget** to add an entry to the View Binding list.
 
 Any Viewmodel you have added in the Viewmodels window is eligible for bindings.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "In the current version of Unreal Engine, if you bind a Viewmodel with the View Bindings menu, then reassign it with the Details panel, the binding might become invalid. To fix this, you should delete the binding from the View Bindings menu, then reassign it.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> In the current version of Unreal Engine, if you bind a Viewmodel with the View Bindings menu, then reassign it with the Details panel, the binding might become invalid. To fix this, you should delete the binding from the View Bindings menu, then reassign it.
 
 ### Configure Your View Binding
 
@@ -557,24 +388,10 @@ The available bind directions are as follows:
 | One Way to Viewmodel | The binding applies only from the widget to the Viewmodel. Any time either the user or your code changes the selected property in the widget, it applies that change to the Viewmodel property. Typical examples include user-edited text fields or graphics options. |
 | Two Way | The binding applies in both directions. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "All bindings are executed once, between the PreConstruct and the Construct event.\nIf the Bind direction is TwoWay, then only the OneWay binding will be executed.\nIf a viewmodel value changes, with a SetViewmodel, all bindings that include that viewmodel will be executed.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> All bindings are executed once, between the PreConstruct and the Construct event.
+> If the Bind direction is TwoWay, then only the OneWay binding will be executed.
+> If a viewmodel value changes, with a SetViewmodel, all bindings that include that viewmodel will be executed.
 
 ### Using Conversion Functions
 

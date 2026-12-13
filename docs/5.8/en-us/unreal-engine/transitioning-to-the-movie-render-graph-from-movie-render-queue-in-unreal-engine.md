@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
+Learn about the Movie Render Graph feature in Unreal Engine.
+
 ## Introduction
 
 Unreal Engine's Movie Render Graph is node-based tool for creating high-quality render output. It is designed to be powerful, flexible, and more accessible than Movie Render Queue. This guide provides an overview of how to transition to using MRG when you are already familiar with MRQ.
 
 ## Example Content
 
-A simple example Movie Render Graph is available in the [Meerkat Sample project](https://dev.epicgames.com/documentation/unreal-engine/meerkat-sample-project-for-unreal-engine?application_version=5.8).
+A simple example Movie Render Graph is available in the [Meerkat Sample project](meerkat-sample-project-for-unreal-engine.md).
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ea1c03d1-fd23-4e1c-8250-508673714d55/image_0.png)
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5d4172ed-b20c-4bd2-b181-d1ba790c1189/image_1.png)

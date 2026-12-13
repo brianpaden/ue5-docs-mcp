@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of Universal Scene Description (USD) and how to use it in Unreal Engine.
+
 Films, games, and other 3D graphic productions often generate, store, and transmit a great deal of data. This data can come from a variety of softwares (such as Unreal Engine, Maya, Houdini, or Blender) from within the art pipeline that each have their own proprietary form of scene description.
 
 The **Universal Scene Description (USD)** interchange format is an open-source format developed by Pixar to address the need to robustly and scalably interchange and augment arbitrary 3D scenes that may be composed of many elemental assets. USD not only provides a rich toolset for reading, writing, editing, and rapidly previewing 3D geometry and shading, but it also provides for the interchange of elemental assets (for example, models) or animations.
@@ -18,6 +20,8 @@ USD provides a common language for moving significant amounts of data between mu
 
 Unreal Engine provides USD support through the **USD Stage** panel and bi-directional **Python** workflows.
 
+![USD Stage Panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/94315115-f05b-4fac-b5de-cd055a4d5723/5-0-010-usd-stage-panel.png)
+
 The USD Stage window. Click image for full size.
 
 Rather than converting USD data into native Unreal Engine Assets like Static Meshes and Materials, the USD Stage workflow works natively with your USD data. This makes it faster to get your USD data into Unreal Engine, gives you a clearer view of how your USD content was originally structured, and handles live updates as you make changes to the source USD file on disk.
@@ -31,12 +35,12 @@ The USD Stage provides the following functionality:
 * Support for Textures with USD Preview Surfaces.
 * Support for Materials with PreviewSurface and DisplayColor.
 * Support for USD Plugins such as Alembic and Custom path Resolver.
-* USD features supported at runtime. For more information, see [USD Runtime Support](https://dev.epicgames.com/documentation/unreal-engine/universal-scene-description-in-unreal-engine?application_version=5.8#usdruntimesupport).
+* USD features supported at runtime. For more information, see [USD Runtime Support](universal-scene-description-in-unreal-engine.md#usdruntimesupport).
 * Loads `.usd`, `.usda`, `.usdc`, and `.usdz` formats.
 
 For more general information on Universal Scene Description, see Pixar's [Introduction to USD](https://graphics.pixar.com/usd/docs/index.html).
 
-For more information on working with the Python workflow, see [Python Scripting](https://dev.epicgames.com/documentation/unreal-engine/universal-scene-description-in-unreal-engine?application_version=5.8#pythonscripting).
+For more information on working with the Python workflow, see [Python Scripting](universal-scene-description-in-unreal-engine.md#pythonscripting).
 
 ## Supported Actions
 
@@ -53,6 +57,8 @@ Content that is displayed on the USD Stage (**Static Meshes**, **Skeletal Meshes
 
 Animations stored within a USD file are accessible using the associated Level Sequence found in the **Properties** panel of the **USDStageActor**.
 
+![USD Animation Track](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b6cedfb0-06a7-4374-8e75-1e5196f9de5d/5-0-020-usd-level-sequence-in-sequencer.png)
+
 Open the Level Sequence by selecting the USD Level Stage and double-clicking the Sequence in the Properties panel.
 Click image for full size.
 
@@ -63,6 +69,8 @@ Through the **USD Stage** generated **Level Sequence**, you can bind to an Actor
 ### USD Runtime Support
 
 Unreal Engine supports the loading of USD files at runtime through calling the Set Root Layer Blueprint node on a USD Stage Actor inside the Level.
+
+![USD Set Root Layer node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c41d458e-1115-4a45-9611-fbe3751424cf/5-0-030-usd-set-root-layer.png)
 
 The Set Root Layer node. Click on image for full size.
 
@@ -119,19 +127,21 @@ Multi-user Editing is supported by many USD Stage operations, including the foll
 * Toggling visibility.
 * Opening, closing, or changing the current stage.
 
-To enable multi-user support for your USD project, enable the **USD Multi-User synchronization** plugin. To find out more about how to work with Plugins, see [Working with Plugins](https://dev.epicgames.com/documentation/unreal-engine/working-with-plugins-in-unreal-engine?application_version=5.8)
+To enable multi-user support for your USD project, enable the **USD Multi-User synchronization** plugin. To find out more about how to work with Plugins, see [Working with Plugins](working-with-plugins-in-unreal-engine.md)
 
 USD multi-user editing synchronizes the **Root Layer** property of the USD Stage for each client, ensuring that all users have the same USD files. This is done by having each client open the same USD stage locally, spawning assets and components on their own system, and then only synchronizing the operations done to those assets.
 
 During a multi-user editing session, it is important for all users to access the USD files using the same file path. To make certain that each client can access the same files, we recommend that the target USD files are stored within the project folder and managed using source control.
 
-For more information on Multi-User Editing in Unreal Engine, see [Multi-User Editing in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/multi-user-editing-in-unreal-engine?application_version=5.8).
+For more information on Multi-User Editing in Unreal Engine, see [Multi-User Editing in Unreal Engine](multi-user-editing-in-unreal-engine.md).
 
-It is not possible to undo prim deletion during a multi-user session.
+> [!WARNING]
+>
+> It is not possible to undo prim deletion during a multi-user session.
 
 ## Enabling the USD Import Plugin
 
-To begin working with a USD file in the Unreal Editor, you will need to enable the **USD Importer** plugin from the **Plugins** menu. To find out more about how to work with Plugins, see [Working with Plugins](https://dev.epicgames.com/documentation/unreal-engine/working-with-plugins-in-unreal-engine?application_version=5.8)
+To begin working with a USD file in the Unreal Editor, you will need to enable the **USD Importer** plugin from the **Plugins** menu. To find out more about how to work with Plugins, see [Working with Plugins](working-with-plugins-in-unreal-engine.md)
 
 After the editor restarts, you will see a new **USD Stage** option listed under the **Window > Virtual Production** menu in the Level Editor.
 
@@ -144,6 +154,8 @@ New USD Actors available in the Place Actors panel.
 ## Using USD in Unreal Engine
 
 Working with USD content in Unreal Engine begins with the USD Stage Editor and the USD Stage Actor.
+
+![USD Stage layout](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/98d90aea-6023-4b42-8ab7-2b5c57cd3682/5-0-050-usd-stage-layout.png)
 
 The USD Stage panel.
 
@@ -159,17 +171,21 @@ A USD Stage Actor acts as a container for the contents of a loaded USD file and 
 
 Saving changes made to your USD stage using the **File > Save** menu in the USD Stage Editor writes those changes back to your USD file.
 
-For more information on working with the USD Stage, see [USD Stage Editor Quick Start](https://dev.epicgames.com/documentation/unreal-engine/usd-stage-editor-quick-start-in-unreal-engine?application_version=5.8).
+For more information on working with the USD Stage, see [USD Stage Editor Quick Start](usd-stage-editor-quick-start-in-unreal-engine.md).
 
-Unreal Engine does not automatically create lightmaps for assets loaded on the USD Stage when a USD file is opened. This can result in a completely black scene when static lighting is built.
+> [!NOTE]
+>
+> Unreal Engine does not automatically create lightmaps for assets loaded on the USD Stage when a USD file is opened. This can result in a completely black scene when static lighting is built.
 
 ## Python Scripting
 
 Python scripting with USD provides a flexible way to perform a variety of actions such as batch operations and scene edits that may be difficult or time consuming to do using the user interface. Operations such as hiding or editing the attributes of a large number of prims can be automated quickly using a flexible Python script launched from the **Output Log** panel.
 
-Prior to using Python, you must enable the **Python Editor Script** plugin. To find out more about plugins, see [Working with Plugins](https://dev.epicgames.com/documentation/unreal-engine/working-with-plugins-in-unreal-engine?application_version=5.8).
+Prior to using Python, you must enable the **Python Editor Script** plugin. To find out more about plugins, see [Working with Plugins](working-with-plugins-in-unreal-engine.md).
 
 You can then use the Output Log located at the bottom of the Level Editor to execute python scripts. You can also open the Output Log as its own panel from **Window > Output Log**.
+
+![Output Log window](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b02d24c0-fab9-4c0d-8ace-213a63afb27a/5-0-060-output-log-python.png)
 
 Click image for full size.
 
@@ -367,5 +383,7 @@ Follow these steps to execute the script from the **Output Log**:
 
    Where `"C:/path/to/root_layer.usda"` is the path to your USD file.
 
-   The sample above contains the default path to the Unreal Engine install. Be sure to update the path if you did not install your version of Unreal Engine in the default location.
+   > [!TIP]
+   >
+   > The sample above contains the default path to the Unreal Engine install. Be sure to update the path if you did not install your version of Unreal Engine in the default location.
 4. Press **Enter** to execute the command.

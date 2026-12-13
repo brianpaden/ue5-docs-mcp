@@ -35,6 +35,9 @@ scrape = [
     "cloudscraper>=1.2.71",
     "markdownify>=0.11.6",
 ]
+browser = [
+    "playwright>=1.45",
+]
 
 [project.scripts]
 ue5-docs = "ue5_docs_mcp.cli:main"
@@ -93,7 +96,7 @@ warn_return_any = true
 strict_equality = true
 
 [[tool.mypy.overrides]]
-module = ["cloudscraper.*", "markdownify.*", "fastembed.*", "sqlite_vec.*"]
+module = ["cloudscraper.*", "markdownify.*", "fastembed.*", "sqlite_vec.*", "playwright.*"]
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]

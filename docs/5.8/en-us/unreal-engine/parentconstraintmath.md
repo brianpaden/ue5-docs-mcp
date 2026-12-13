@@ -1,6 +1,6 @@
 # Parent Constraint Math
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/ParentConstraintMath
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/parentconstraintmath
 
 > Application Version: 5.8
 

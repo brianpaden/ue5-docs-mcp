@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A guide on how to quickly add and play videos inside your game levels with the Media Framework tools.
+
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/72b5f8f0-6449-443c-b027-8f12fb884c95/00-final-result.png)
 
 *At the end of this guide, you will have a TV playing content in your level that you can turn on or off when standing next to them and pressing a key.*
@@ -12,7 +14,9 @@
 
 In the Media Framework Quick Start guide, we walk through setting up a television (TV) that can play videos inside your level. We also set the TV up with Blueprints so the content on the TV can be turned on with the press of a button. We also expose the Media Framework variables so that we can quicly change the content that is played on the TV through the **Details** panel. If you are new to the Media Framework tools, or want to know how to play videos on Static Meshes inside your levels, this guide is for you.
 
-This guide includes some setup using [Materials](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-materials?application_version=5.8) and [Blueprints](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8) to achieve the effect of a video playing on a TV. Some prior knowledge of these topics is recommended but not required.
+> [!NOTE]
+>
+> This guide includes some setup using [Materials](unreal-engine-materials.md) and [Blueprints](blueprints-visual-scripting-in-unreal-engine.md) to achieve the effect of a video playing on a TV. Some prior knowledge of these topics is recommended but not required.
 
 ### Objectives
 
@@ -39,16 +43,20 @@ After going through this tutorial, developers will know the following:
 4. Add a **Texture Object Parameter** and name it **TV\_Texture**, then connect to the **Texture Sample** through the **Tex** pin.
 5. For the **TV\_Texture** Param Tex Object, change the **Texture** to a new **Media Texture** and call it **MediaPlayer\_01\_Video**.
 
+   ![New Media Texture](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/61d5eb20-21d5-4f13-91b8-61008fa8483a/03-new-media-texture_ue5.png)
+
    Click image to expand.
 6. Click the magnifying glass icon to browse to and open the **MediaPlayer\_01\_Video** asset.
 
    ![Open Media Player asset](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0a456c63-b2c7-4b36-a8ff-547f7d7591e6/04-media-player-01-video_ue5.png "Open Media Player asset")
-
-
-   If you are using a Texture Sample or Texture Object with the **Electra Media Player**, set the **Sampler Type** to **Color**.
-
-   ![Set the Sampler Type](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1552cbd1-b618-4b9f-aa96-b95c3e6701c4/05-samler-type-color_ue5.png "Set the Sampler Type")
+   > [!NOTE]
+   >
+   > If you are using a Texture Sample or Texture Object with the **Electra Media Player**, set the **Sampler Type** to **Color**.
+   >
+   > ![Set the Sampler Type](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1552cbd1-b618-4b9f-aa96-b95c3e6701c4/05-samler-type-color_ue5.png "Set the Sampler Type")
 7. Click the **Media Player** drop-down menu and create a **Media Player** asset called **MyMediaPlayer**.
+
+   ![Create a new Media Player](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7ca68d9a-d5fe-4e2b-9748-62c698cc811b/06-new-media-player_ue5.png)
 
    Click image to expand.
 
@@ -57,17 +65,25 @@ After going through this tutorial, developers will know the following:
    ![Click OK](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b8421f7f-ec0d-470e-b40e-cf009768a664/07-media-texture-asset_ue5.png)
 8. Open your **MyMediaPlayer** asset, then double-click the **Sample Video** file and the video will start playing.
 
+   ![Double click the Sample Video](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2997c29f-e9f3-45b2-8fce-70f3717284aa/08-media-player_ue5.png)
+
    Click image to expand.
 9. In the **M\_TV\_Inst** Material, add a **TexCoord** with **VTiling** set to **2.0** and connected to the **UVs** pin of the **Texture Sample**.
 
+   ![Add a TexCoord](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fdcf89cd-89fe-4ba3-a013-2bbefe5d92e7/09-tex-coord-vtilling_ue5.png)
+
    Click image to expand.
 10. Add another **TextureSample** with the **Texture** set to the **T\_TV\_M2** asset.
+
+    ![Add a Texture Sample](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e1934f93-4080-4bec-ad2c-960ad01d145a/10-texture-sample-t-tv_ue5.png)
 
     Click image to expand.
 11. Add a **LinearInterpolate** node with the **Texture** from the previous step connect to the **Alpha** through the **Green** channel.
 
     ![Add a LinearInterpolate](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/67a294b0-33b7-4325-bafa-f65e104b9751/11-texture-sample-lerp_ue5.png "Add a LinearInterpolate")
 12. Connect the remaining pins as shown below.
+
+    ![Connect nodes](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a6d604a8-0cf6-43eb-b2a5-fca6b5d72279/12-blueprint-lerp_ue5.png)
 
     Click image to expand.
 
@@ -78,6 +94,8 @@ We've set up the Material that will play back our Media using a **Media Player**
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d3c676f7-1192-40df-961e-e58858448c9c/13-tv-settings_ue5.png)
 
 To preivew, you can open the Media Player asset and double-click the Media Source, at which point, the media will play on the Static Mesh TV in the Viewport.
+
+![Play Media on the Static Mesh TV](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fba3d333-dff5-4940-b907-8251e9de5e68/14-two-screens-tv_ue5.png)
 
 Click image to expand.
 
@@ -96,13 +114,19 @@ In this step, we create a Blueprint that uses the TV Static Mesh and the remaini
    ![Add Component](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fbc10f0f-3e75-4778-9ca0-b2b31e4c7cc7/17-add-static-mesh_ue5.png "Add Component")
 4. In the **Details** panel for the **Static Mesh**, assign the **SM\_TV** as the **Static Mesh** to use.
 
+   ![Assign Static Mesh](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/43c6aeb0-672b-4a62-8b67-5876c9383b8c/18-static-mesh-tv_ue5.png)
+
    Click image to expand.
 5. Add a **Box Collision** component, then resize and move the box infront of the TV as shown below.
+
+   ![Add Box Collision](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1a44b70d-9f7b-4f4c-a45b-74c74ba32a6f/19-box-collision_ue5.png)
 
    Click image to expand.
 
    We are going to use the Box Collision to indicate when the player is infront of the TV and can turn it on (we don't want to be able to turn on the TV while standing behind it).
 6. Add a **MediaSound** component and assign the **MyMediaPlayer** asset in the **Details** panel for the **Media Player** property.
+
+   ![Add Media Sound](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/caf7b864-f723-442b-a8d8-8ea1fbb93639/20-media-sound_ue5.png)
 
    Click image to expand.
 
@@ -121,6 +145,8 @@ In this final step, we add the scripted functionality that enables the player to
 
 1. On the **Event Graph** of the TV Blueprint, use a **Get Player Controller**, **Enable Input** and **Disable Input** connected as shown below.
 
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1a4d80e5-804f-4296-962e-0d9736c5ac4d/22-player-blueprint_ue5.png)
+
    Click image to expand.
 2. Right-click in the graph and add a **P** Keyboard Event (or your desired key press) and connect **Pressed** to a **FlipFlop** node.
 
@@ -134,7 +160,9 @@ In this final step, we add the scripted functionality that enables the player to
 
    By default, Media Players are set to **Play on Open** which will play the media whenever it is opened.
 
-   For Media Players that have **Play on Open** disabled, you can use a **Play** node followed by an **Open Source** call.
+   > [!NOTE]
+   >
+   > For Media Players that have **Play on Open** disabled, you can use a **Play** node followed by an **Open Source** call.
 5. Promote **Media Source** to a variable and call it **SourceToOpen**.
 6. In the **Variables** list, click the eye icon on both variables to make them **Instance Editable** and connect as shown below.
 
@@ -143,6 +171,8 @@ In this final step, we add the scripted functionality that enables the player to
 
    ![Add a Close node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2c757772-3fb8-4191-8adb-be7cf3ff637a/27-close-target_ue5.png "Add a Close node")
 8. Drag the **TV\_BP** into the Level, then in the **Details** panel, assign the **MyMediaPlayer** and **Opening Demo** assets.
+
+   ![Assign assets](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/36a525d3-182a-4746-9751-07f989915671/28-tv-bp-details_ue5.png)
 
    Click image to expand.
 
@@ -158,10 +188,12 @@ In this final step, we add the scripted functionality that enables the player to
 
 When playing in the Level and approaching the TV, pressing the P button will start playing the assigned media. Pressing P again will stop playback.
 
+[Video: 1\_o143s750](https://dev.epicgames.com/community/api/cms/videos/1_o143s750/embed.html)
+
 ## 4 - On Your Own!
 
 Here are some additional things to try with your project using the Media Framework tools:
 
-* Enable the player to [control playback](https://dev.epicgames.com/documentation/unreal-engine/control-video-playback-with-blueprints-in-unreal-engine?application_version=5.8) of the TV.
-* Use a [Media Playlist](https://dev.epicgames.com/documentation/unreal-engine/using-media-playlists-in-unreal-engine?application_version=5.8) as a Media Source and allow the player to "change the channels" for the TV.
+* Enable the player to [control playback](control-video-playback-with-blueprints-in-unreal-engine.md) of the TV.
+* Use a [Media Playlist](using-media-playlists-in-unreal-engine.md) as a Media Source and allow the player to "change the channels" for the TV.
 * Add a second TV Blueprint to the level with its own Media Player, Media Sound, and Media Source Assets.

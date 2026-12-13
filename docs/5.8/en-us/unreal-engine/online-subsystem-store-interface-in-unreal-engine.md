@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+Online subsystems for describing and filtering offers for in-game purchases.
+
 Two interfaces power your game's ability to support user purchases: The **Store Interface**, which provides the ability to make offers to your users, and the **Purchase Interface**, which enables users to accept these offers.
 With the Store Interface, the game can retrieve offers from the online service, place them into categories, filter them, and manage them on an individual basis.
-To execute a purchase, use the [Purchase Interface](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-purchase-interface-in-unreal-engine?application_version=5.8).
+To execute a purchase, use the [Purchase Interface](online-subsystem-purchase-interface-in-unreal-engine.md).
 
 An offer (class [FOnlineStoreOffer](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/OnlineSubsystem/Interfaces/FOnlineStoreOffer?application_version=5.5)) contains all necessary data about anything a user can purchase through the game.
 This includes information like the description, the price, and the release and expiration dates.
@@ -35,21 +37,7 @@ The "query" functions retrieve data about categories and offers into the Store I
 To access this data, call `GetCategories` for the category cache, or `GetOffers` for the offer cache.
 If you have a known offer ID, the `GetOffer` function will return information about the corresponding (cached) offer.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "These functions all act on the local cache, so they do not have a callback.\nHowever, they will only be useful if the cache has been populated.\nThese functions will not update the cache, so any live changes to categories or offers on the online service's store will not be reflected.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> These functions all act on the local cache, so they do not have a callback.
+> However, they will only be useful if the cache has been populated.
+> These functions will not update the cache, so any live changes to categories or offers on the online service's store will not be reflected.

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to use the georeferencing plugin to associate locations in a UE4 level map with locations in physical space
+
 **Georeferencing** means to associate an environment with locations in physical space. The term is commonly used in the geographic information systems field to describe the process of associating a physical map or raster image of a map with spatial locations. Once the environment has been georeferenced, Unreal Engine can express actual geographic coordinates (such as latitude/longitude or UTM coordinates).
 
 #### Prerequisites
@@ -36,7 +38,9 @@ A geographic CRS uses polar coordinates to express the location of one point on 
 | --- | --- |
 | Geographic CRS representation | * Latitude = Elevation in degrees to the Equator * Longitude = Azimuth in degrees to the Prime Meridian (Greenwich) * Altitude = Height in meters to the reference ellipsoid.   Angles are expressed in decimal degrees, or DMS (Degrees, Minutes, Seconds). |
 
-There are, in fact, two kinds of latitude definitions; when the datum is not a sphere, local normal to the ellipsoid model is involved, which makes for more complex calculations, but that is out of scope here.
+> [!NOTE]
+>
+> There are, in fact, two kinds of latitude definitions; when the datum is not a sphere, local normal to the ellipsoid model is involved, which makes for more complex calculations, but that is out of scope here.
 
 ### Geocentric CRS
 
@@ -100,7 +104,7 @@ Unreal Engine comes with a **Georeferencing** plugin that you can use to define 
 Consider these two different cases:
 
 * **Flat Planet**: Your Unreal Engine environment is small enough to be approximated by a flat ground surface (smaller than some hundreds of km). In that case, you can model the ground in a *projected mode*, and define all coordinates in a projected CRS with one simple translation offset.
-* **Round Planet**: Your Unreal Engine environment is so big that you need to take into account the planet curvature (this is almost certainly the case if you are using the [Large World Coordinates](https://dev.epicgames.com/documentation/unreal-engine/large-world-coordinates-in-unreal-engine-5?application_version=5.8) feature). In that case, your environment geometry can cover the whole planet, with a spherical or ellipsoidal shape. In this case, there are two ways to place your origin: at the center of the planet shape, or at any point on the surface. In the latter case, Unreal Engine assumes the Z-axis is pointing up, and normal to the ellipsoid at this point.
+* **Round Planet**: Your Unreal Engine environment is so big that you need to take into account the planet curvature (this is almost certainly the case if you are using the [Large World Coordinates](large-world-coordinates-in-unreal-engine-5.md) feature). In that case, your environment geometry can cover the whole planet, with a spherical or ellipsoidal shape. In this case, there are two ways to place your origin: at the center of the planet shape, or at any point on the surface. In the latter case, Unreal Engine assumes the Z-axis is pointing up, and normal to the ellipsoid at this point.
 
 These cases can be illustrated by the image below.
 
@@ -123,7 +127,9 @@ For the Georeferencing plugin, we chose the following default axes conventions:
 
 If you prefer to use another convention, you will have to perform a coordinate swap before invoking the Georeferencing functions.
 
-Unreal Engine automatically handles the World Origin offset shifting you activate when you use World Composition or when you perform a manual rebasing.
+> [!NOTE]
+>
+> Unreal Engine automatically handles the World Origin offset shifting you activate when you use World Composition or when you perform a manual rebasing.
 
 ### Setting up the Georeferencing System
 
@@ -163,10 +169,12 @@ From the **Place Actors** panel, find the **Geo Referencing System Actor**, drag
 | Origin Longitude | Origin east-west coordinate when using Geographic CRS coordinates. |
 | Origin Altitude | Origin up-down coordinate when using Geographic CRS coordinates. |
 
-Using invalid strings for the CRS projection identifications will generate an error message. Make sure you are using a correct CRS definition as defined on <https://epsg.io/>.
-
-![Editor error message](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bc30426e-5955-4799-8633-334b7464f7e3/crs-error-1.png)
-![Log error message](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ff03b240-72c9-4257-85fd-c33957697a29/crs-error-2.png)
+> [!WARNING]
+>
+> Using invalid strings for the CRS projection identifications will generate an error message. Make sure you are using a correct CRS definition as defined on <https://epsg.io/>.
+>
+> ![Editor error message](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bc30426e-5955-4799-8633-334b7464f7e3/crs-error-1.png)
+> ![Log error message](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ff03b240-72c9-4257-85fd-c33957697a29/crs-error-2.png)
 
 In the screenshot below, the geometry is flat, then modeled in a projected CRS. The EPSG Code 32617 is for UTM North Zone 17, and the coordinates correspond to a location near Epic Games HQ. EPSG:4326 is the WGS84 ellipsoid, meaning that all geographic coordinates in latitude, longitude, and altitude will be defined in relation accordingly.
 
@@ -176,7 +184,7 @@ For floating point accuracy reasons, these origin values have to be integers to 
 
 When **Round Planet** is selected, an extra checkbox is displayed to set up your origin location.
 
-* If you check **Origin at Planet Center**, it means that you are using the ECEF case. The origin is explicitly defined at the planet center as [described previously](https://dev.epicgames.com/documentation/unreal-engine/georeferencing-a-level-in-unreal-engine?application_version=5.8#planetcases), and no further information is required.
+* If you check **Origin at Planet Center**, it means that you are using the ECEF case. The origin is explicitly defined at the planet center as [described previously](georeferencing-a-level-in-unreal-engine.md#planetcases), and no further information is required.
 * Otherwise, you can set the **Level Origin** at an arbitrary location on the ellipsoid using the CRS of your choice.
 
 ![Origin at Planet Center enabled](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ff50e8ec-4ba5-4484-bf84-349df34cb0eb/image_8.png)![Origin at Planet Center disabled](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3085ad76-6d2f-4166-9fc0-6d011bc17b09/image_9.png)
@@ -192,18 +200,20 @@ In order to convert coordinates, you need to access the Georeferencing system, t
 The possible conversions are explained in the picture below.
 
 ![Conversion paths](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d5c45f54-4b0d-407d-baa8-7e8304d30fe7/image_13.png)
-
-
-It is important you remember the Georeferencing system works in double precision, and cannot directly expose the coordinates in the Blueprint system that only support single precision floating values. The system outputs specific structures (`FCartesianCoordinates`, `FGeographicCoordinates`), and we recommend using these structures during all computations, then getting their float approximations at the final step.
+> [!NOTE]
+>
+> It is important you remember the Georeferencing system works in double precision, and cannot directly expose the coordinates in the Blueprint system that only support single precision floating values. The system outputs specific structures (`FCartesianCoordinates`, `FGeographicCoordinates`), and we recommend using these structures during all computations, then getting their float approximations at the final step.
 
 **Unreal Engine CRS** is your level coordinate system. Every Actor has its coordinates in `FVector` variables. The first step is for you to transform these coordinates into a Georeferenced CRS, but still using Cartesian coordinates, (ECEF or Projected), depending on your case. You then have the ability to convert this location to geographic coordinates.
 
-When you transform Unreal Engine coordinates into Projected or ECEF coordinates, the computation path depends on the Flat Planet / Round Planet property.
-
-For example, if you are on a Round Planet and ask for an **Engine to Projected** conversion, it first converts the coordinates to ECEF (basic translation), then to Projected (complex projection). These intermediate steps are illustrated by the Green and Red circular arrows.
-That means, if you are interested in getting the geographic coordinates only, the optimal path for performance will be **UE > ECEF > Geographic** if you are on a Round Planet, and **UE > Projected > Geographic** on a Flat Planet.
-
-![Optimal Blueprint paths for conversions](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ba9c84d9-86c7-4a82-b1f3-5e6bf8ab21fd/image_14.png)
+> [!TIP]
+>
+> When you transform Unreal Engine coordinates into Projected or ECEF coordinates, the computation path depends on the Flat Planet / Round Planet property.
+>
+> For example, if you are on a Round Planet and ask for an **Engine to Projected** conversion, it first converts the coordinates to ECEF (basic translation), then to Projected (complex projection). These intermediate steps are illustrated by the Green and Red circular arrows.
+> That means, if you are interested in getting the geographic coordinates only, the optimal path for performance will be **UE > ECEF > Geographic** if you are on a Round Planet, and **UE > Projected > Geographic** on a Flat Planet.
+>
+> ![Optimal Blueprint paths for conversions](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ba9c84d9-86c7-4a82-b1f3-5e6bf8ab21fd/image_14.png)
 
 ### Obtaining Values
 

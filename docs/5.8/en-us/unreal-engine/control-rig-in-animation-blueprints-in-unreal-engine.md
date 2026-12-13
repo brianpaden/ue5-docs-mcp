@@ -4,12 +4,14 @@
 
 > Application Version: 5.8
 
-**Control Rigs** can be referenced within [Animation Blueprints](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8) in order to build animation blueprint logic that interacts with controls and variables. Typically you may want to use Control Rigs in this way to achieve procedural gameplay control of certain Control Rig features, such as ground alignment or other arbitrary contact points.
+Procedurally affect your Control Rig by using it in Animation Blueprints.
+
+**Control Rigs** can be referenced within [Animation Blueprints](animation-blueprints-in-unreal-engine.md) in order to build animation blueprint logic that interacts with controls and variables. Typically you may want to use Control Rigs in this way to achieve procedural gameplay control of certain Control Rig features, such as ground alignment or other arbitrary contact points.
 
 #### Prerequisites
 
-* You have created a **Control Rig Asset** for a **Skeletal Mesh**. See the **[Control Rig Quick Start](https://dev.epicgames.com/documentation/unreal-engine/how-to-create-control-rigs-in-unreal-engine?application_version=5.8)** page for information on how to do this.
-* You have created an **Animation Blueprint Asset** for the same Skeletal Mesh. See the **[Animation Blueprints](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8)** page for information on how to do this.
+* You have created a **Control Rig Asset** for a **Skeletal Mesh**. See the **[Control Rig Quick Start](how-to-create-control-rigs-in-unreal-engine.md)** page for information on how to do this.
+* You have created an **Animation Blueprint Asset** for the same Skeletal Mesh. See the **[Animation Blueprints](animation-blueprints-in-unreal-engine.md)** page for information on how to do this.
 
 ## Control Rig Blueprint Node
 
@@ -30,10 +32,10 @@ The Control Rig Animation Blueprint node has the following specific properties:
 | **Set Initial Transform From Mesh** | Overrides the initial transforms from the Control Rig with the initial transform from the Skeletal Mesh. |
 | **Reset Input Pose to Initial** | Enabling this causes the pose to reset to the initial pose prior to evaluation. |
 | **Transfer Input Pose** | Enables bone transform information to be read by the Control Rig node when data is connected to its **Source** pin. |
-| **Transfer Input Curves** | Enables [Animation Curve](https://dev.epicgames.com/documentation/unreal-engine/animation-curves-in-unreal-engine?application_version=5.8) information to be read by the Control Rig node when data is connected to its **Source** pin. |
+| **Transfer Input Curves** | Enables [Animation Curve](animation-curves-in-unreal-engine.md) information to be read by the Control Rig node when data is connected to its **Source** pin. |
 | **Transfer Pose in Global Space** | Enables the incoming pose to be evaluated in **Global** space, as opposed to **Local** space if this is disabled.  Transferring a pose in global space guarantees a global pose match, while local space ensures a match of the local transforms. In general, transforms only differ if the skeleton hierarchy differs between the Control Rig skeleton and the Animation Blueprint skeleton. Disabling this can also improve performance. |
 | **Input Bones to Transfer** | A list of bones to transfer when data is connected to its **Source** pin. When bones are added to this list, only those bones are transferred. If no bones are listed, then all bones are transferred. |
-| **Input** | If the Control Rig contains **Variables**, they can be exposed as pins on the node by enabling **Use Pin**, or controlled by [Animation Curves](https://dev.epicgames.com/documentation/unreal-engine/animation-curves-in-unreal-engine?application_version=5.8) by selecting a curve from the Use Curve dropdown menu if the variable is a **Float**.  Transform input data for all Controls can also be exposed here by enabling **Use Pin** on the control entry. |
+| **Input** | If the Control Rig contains **Variables**, they can be exposed as pins on the node by enabling **Use Pin**, or controlled by [Animation Curves](animation-curves-in-unreal-engine.md) by selecting a curve from the Use Curve dropdown menu if the variable is a **Float**.  Transform input data for all Controls can also be exposed here by enabling **Use Pin** on the control entry. |
 | **Control Rig Class** | The Control Rig class to use for this node. |
 
 ## Accessing Variables and Controls
@@ -44,7 +46,7 @@ Variables can be exposed by ensuring they are instance-editable by clicking the 
 
 ![control rig animation blueprint variable](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/729fee3f-ca7e-472a-9c05-1e2d2bf530db/exposevar.png)
 
-For **Float** type variables, you can instead specify for those to be driven with [Animation Curves](https://dev.epicgames.com/documentation/unreal-engine/animation-curves-in-unreal-engine?application_version=5.8) by clicking the dropdown menu next to **Use Curve** and selecting an **AnimCurve**.
+For **Float** type variables, you can instead specify for those to be driven with [Animation Curves](animation-curves-in-unreal-engine.md) by clicking the dropdown menu next to **Use Curve** and selecting an **AnimCurve**.
 
 ![control rig animation blueprint animation curve](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a4364ed4-23f9-4c6e-84d5-81dedc9f6812/usecurve.png)
 

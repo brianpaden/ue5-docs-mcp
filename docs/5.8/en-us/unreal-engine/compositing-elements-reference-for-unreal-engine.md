@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Product documentation including reference and guides for Unreal Engine
+
 Elements are the individual building blocks used to construct a composite. Each Element represents either a layer of a comp, or the comp itself. They are level actors individually responsible for rendering a piece of the composited scene.
 
 ![Composure Window](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c2f3f9c4-3e5e-4b16-8b82-b402751028c1/ue5_01-composure-window.png "Composure Window")
@@ -45,7 +47,9 @@ Change the Element's **Matte Type** property to invert the mask.
 
 The Advanced Elements are available via the **All Classes** toggle in the **New Element** dialog. These additional Elements were created via Blueprints, and can be modified to suit specific use cases.
 
-For the Advanced Elements to be listed, your first have to load their respective Blueprints. You can find the Advanced Element Blueprints in the content browser under the Composure Plugin's Blueprints/CompositingElements folder (make sure your content browser is set to view Engine and Plugin content).
+> [!NOTE]
+>
+> For the Advanced Elements to be listed, your first have to load their respective Blueprints. You can find the Advanced Element Blueprints in the content browser under the Composure Plugin's Blueprints/CompositingElements folder (make sure your content browser is set to view Engine and Plugin content).
 
 ### Texture Element
 

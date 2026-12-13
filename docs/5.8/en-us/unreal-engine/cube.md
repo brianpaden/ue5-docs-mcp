@@ -1,8 +1,10 @@
 # Cube
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/Cube
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/cube
 
 > Application Version: 5.8
+
+Cube (v1) Cube ( A \* A \* A )
 
 ### Description
 

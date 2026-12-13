@@ -1,6 +1,6 @@
 # Wrap
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Wrap
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/wrap
 
 > Application Version: 5.8
 

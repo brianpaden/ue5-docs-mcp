@@ -1,6 +1,6 @@
 # MakeVector2
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/MakeVector2
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/makevector2
 
 > Application Version: 5.8
 

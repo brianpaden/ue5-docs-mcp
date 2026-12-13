@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-**Morph Targets** provide a way to deform a mesh from its base form towards a *target* form. Generally, these are used with SkeletalMeshes as part of the Animation system; however, using the `StaticMeshMorpher.ms` maxscript and the **StaticMeshMorphTarget** [Material Function](https://dev.epicgames.com/documentation/unreal-engine/material-functions-in-unreal-engine?application_version=5.8), StaticMeshes also have the ability to be setup for deformation using morph targets.
+Deforming a StaticMesh using morph targets and WorldPositionOffset.
+
+**Morph Targets** provide a way to deform a mesh from its base form towards a *target* form. Generally, these are used with SkeletalMeshes as part of the Animation system; however, using the `StaticMeshMorpher.ms` maxscript and the **StaticMeshMorphTarget** [Material Function](designing-visuals-rendering-and-graphics/materials/material-functions), StaticMeshes also have the ability to be setup for deformation using morph targets.
 
 This method performs the deformation by using multiple UV channels, vertex colors, and the WorldPositionOffset. The offsets of the vertices for each morph target are stored as vertex colors in a UV channel. The StaticMeshMorphTarget Material Function then extracts these and makes them available within the Material. By passing them to the WorldPositionOffset input of the material, the vertices of the mesh can be transformed to the positions of the vertices in the morph target.
 
@@ -18,16 +20,17 @@ The `StaticMeshMorpher.ms` maxscript is located in your build at `UE/Engine/Extr
 2. Navigate to the location of the `StaticMeshMorpher.ms` maxscript in your build and open it.
 3. The script's interface is displayed and ready to be used.
 
-The script can also be bound to a key combination or added to a custom menu to make running it faster and easier.
+> [!TIP]
+> The script can also be bound to a key combination or added to a custom menu to make running it faster and easier.
 
 ## Creating Morph Targets
 
 Morph targets require multiple instances of the same mesh with their vertices transformed. For example,
 a melting ball of ice could have three forms:
 
-|  |  |  |
+|   |   |   |
 | --- | --- | --- |
-| Game Model | Morph target 1 | Morph target 1 |
+| ![Game Model](https://dev.epicgames.com/community/api/documentation/image/a0eda069-77b5-4b45-8476-e8d7a3bc33ef) | ![Morph target 1](https://dev.epicgames.com/community/api/documentation/image/f8f57b8d-9707-4a4f-8595-c56d2ada1d9b) | ![Morph target 1](https://dev.epicgames.com/community/api/documentation/image/82cced40-4c6f-4116-80eb-4293e3f46b8a) |
 | Game Model | Morph Target 1 | Morph Target 2 |
 
 The morph targets are packed into UV channels 2 and 3 (assuming two morph targets are being packed),
@@ -35,20 +38,12 @@ and the normals for morph target 1 can also be stored in the mesh's vertex color
 
 **To pack morph targets:**
 
-1. Press the ![Pick Game Mesh](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4663e09f-a4db-49be-a6a4-dd2a1010709f/button_pick_gamemesh.png) button and then select the game model mesh in the scene.
-
-   ![Game Mesh Selected](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9af3156a-9677-487b-93da-81cf1d1ede92/game_mesh_selected.png)
-2. Press the ![Pick Morph Target 1](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6fa63785-e05a-4e88-b45d-c2ad3f680059/button_pick_morph1.png) button and then select the mesh for the first morph target in the scene.
-
-   ![Morph Target 2 Selected](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/68daa295-7338-4f5c-a731-e09e0ada95a1/morph_1_selected.png)
-3. Repeat the process above for the second morph target in the scene, if one exists.
-
-   ![Morph Target 2 Selected](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/378e911c-6bfd-4acf-9ae9-e9c17cc57a41/morph_2_selected.png)
+1. Press the button and then select the game model mesh in the scene. ![Game Mesh Selected](https://dev.epicgames.com/community/api/documentation/image/f5a6d810-8bed-4b90-9960-109a5b1851cf)
+2. Press the button and then select the mesh for the first morph target in the scene. ![Morph Target 2 Selected](https://dev.epicgames.com/community/api/documentation/image/eef89cc3-cc91-46bd-b957-a7615a1cf63d)
+3. Repeat the process above for the second morph target in the scene, if one exists. ![Morph Target 2 Selected](https://dev.epicgames.com/community/api/documentation/image/26a4a6ca-0cc8-4254-a911-9457b25182ba)
 4. Check the **Store Morph 1 Normals** checkbox if desired.
-5. Press the ![Pack Morph Targets](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/525903f8-4c77-41d2-9972-e58b2ff53ea6/button_pack_morphs.png) button to begin the process of packing the morph targets into the UV channels.
-
-   ![Morph Packing Progress](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e13ce350-56c2-47f0-ae5b-1b07ae3310f4/processing_progress.png)
-6. The mesh can be exported from 3dsMax and imported into Unreal normally. See **[FBX Static Mesh Pipeline](https://dev.epicgames.com/documentation/unreal-engine/fbx-static-mesh-pipeline-in-unreal-engine?application_version=5.8)** for details on this process.
+5. Press the button to begin the process of packing the morph targets into the UV channels. ![Morph Packing Progress](https://dev.epicgames.com/community/api/documentation/image/08aae497-0392-40bd-987b-0e2e64bd7400)
+6. The mesh can be exported from 3dsMax and imported into Unreal Engine normally. See for details on this process.
 
 ## Material Setup
 
@@ -58,8 +53,8 @@ In order to allow for *morphing* between the base mesh and the morph targets, on
 
 An example setup (only the morph network) is shown here:
 
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e9997b5b-7a9d-447b-96e7-a8e17ca3a5aa/morph_material_setup.png)
+![Image](https://dev.epicgames.com/community/api/documentation/image/25a5627a-fc8f-4e86-ba76-db61ca72bc20)
 
 The result as the *Time* parameter in the network above goes from 0 to 1 is shown below:
 
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/02ae37d0-cbf0-4c1c-926e-4d86942fd5a5/morph_result.png)
+![Image](https://dev.epicgames.com/community/api/documentation/image/682388cd-2ed0-486d-bc4f-809fdd1dd033)

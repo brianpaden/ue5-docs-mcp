@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A look at the various water bodies available and how to use them to build worlds with the water system.
+
 You can use **Water Body Actors** to define the location and shape of the water surface and their transitions in the level. Water bodies are made up of water mesh tiles that are managed by the **Water Mesh Actor**. This actor sets the quality and properties of all water bodies. You can set the water mesh actor up to cover the area where you want water bodies rendered. When you do so, Unreal Engine automatically generates the needed mesh. Rendering all the water bodies as a single water tile mesh allows for smooth and seamless transitions between them.
 
 Water Bodies also determine wave movement and shading of the water surface, as well as the underwater post-processing. Each water body contains information about its depth and flow. You can query these for gameplay usage. For example, you can create physics interactions with the water's surface.
@@ -23,7 +25,7 @@ To add a Water Body Actor to your Level:
 
 ![Placing a water body in the level.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a23e37f4-f994-4920-afe0-5cf5609a3c61/water-body-placement.png)
 
-Water bodies automatically work with [Landscape Terrain](https://dev.epicgames.com/documentation/unreal-engine/landscape-outdoor-terrain-in-unreal-engine?application_version=5.8) to carve out the terrain beneath them using a Landscape Brush. The Landscape Brush only edits the landscape layer when the Landscape has **Enable Edit Layers** checked.
+Water bodies automatically work with [Landscape Terrain](landscape-outdoor-terrain-in-unreal-engine.md) to carve out the terrain beneath them using a Landscape Brush. The Landscape Brush only edits the landscape layer when the Landscape has **Enable Edit Layers** checked.
 
 |  |  |
 | --- | --- |
@@ -32,9 +34,13 @@ Water bodies automatically work with [Landscape Terrain](https://dev.epicgames.c
 
 Water Bodies include their own underwater post-processing that happens when the camera moves below the water's surface. This enables you to define the look of water with a subset of the standard post-process settings.
 
+[Video: V\_Mdi9TM](https://dev.epicgames.com/community/api/cms/videos/V_Mdi9TM/embed.html)
+
 ### Ocean Water Body
 
 The **Ocean Water Body** is defined by a closed loop spline that forms a shoreline and renders water out to a far distance from those spline points. The spline points all have the same height placement in the level.
+
+[Video: V\_3skbef](https://dev.epicgames.com/community/api/cms/videos/V_3skbef/embed.html)
 
 Water Bodies are limited by how far they can reach, or their largest **Extent Size**. However, Ocean Water Bodies can reach this without completely filling the level, leaving a gap between the horizon line and the water depending on the perspective of the camera. **Water Zone** Actors provide an option to fill that gap with a simplified mesh and water material.
 
@@ -62,7 +68,9 @@ To change the size of the extent:
 
 By default, the **Water\_FarMesh** material is assigned to the **Far Distance Material** slot. This material matches the default water materials used by the other water bodies ensuring that it will have a consistent look.
 
-For consistency, when you adjust the color or other properties of your ocean water material, make sure to make the same changes to the **Water\_FarMesh** material. Doing so ensures they blend together in the distance.
+> [!NOTE]
+>
+> For consistency, when you adjust the color or other properties of your ocean water material, make sure to make the same changes to the **Water\_FarMesh** material. Doing so ensures they blend together in the distance.
 
 You can use **Far Distance Mesh Extent** to set how far (in world units) the Far Distance Mesh should extend beyond the Ocean Water Body. Make sure to use a large enough value that the mesh completely fills any gaps between the edge of the Ocean Water Body and the horizon line.
 
@@ -70,9 +78,13 @@ You can use **Far Distance Mesh Extent** to set how far (in world units) the Far
 
 The **Lake Water Body** is defined by its closed loop, which forms the lake and carves out the landscape beneath it. Each of its spline points is limited to having all points reside at the same height, unlike river spline points.
 
+[Video: V\_R1cl63](https://dev.epicgames.com/community/api/cms/videos/V_R1cl63/embed.html)
+
 ### River Water Body
 
 The **River Water Body** is defined by its open spline with starting and ending points. Rivers carve out the landscape beneath them along the path of the spline. Rivers allow spline points to have varying heights. They do not drive surface motion using waves. Instead, rivers use velocity from the individual points along the spline to drive motion. The velocity is written to a flow map that visually drives the flow of water along the surface in the direction the spline is going.
+
+[Video: V\_JiIqUa](https://dev.epicgames.com/community/api/cms/videos/V_JiIqUa/embed.html)
 
 River Water Bodies act as connections between other water bodies. At the points where lakes and oceans intersect a river, you can use a transitional material to automatically blend them together seamlessly.
 
@@ -80,11 +92,15 @@ River Water Bodies act as connections between other water bodies. At the points 
 
 ### Custom Water Body
 
-The **Water Body Custom** uses a Static Mesh with the same water material used by other Water Bodies. It also uses the same meshing system with some added flexibility for customization, such as creating a water surface for a pool. The primary difference is that custom water bodies do not use the [Water Mesh Actor](https://dev.epicgames.com/documentation/unreal-engine/water-meshing-system-and-surface-rendering-in-unreal-engine?application_version=5.8) and therefore do not automatically carve out the terrain. Custom water bodies can use a **Wave Source** from a [Water Wave Asset](https://dev.epicgames.com/documentation/unreal-engine/simulating-waves-using-the-water-waves-asset-in-unreal-engine?application_version=5.8) and underwater post-processing.
+The **Water Body Custom** uses a Static Mesh with the same water material used by other Water Bodies. It also uses the same meshing system with some added flexibility for customization, such as creating a water surface for a pool. The primary difference is that custom water bodies do not use the [Water Mesh Actor](water-meshing-system-and-surface-rendering-in-unreal-engine.md) and therefore do not automatically carve out the terrain. Custom water bodies can use a **Wave Source** from a [Water Wave Asset](simulating-waves-using-the-water-waves-asset-in-unreal-engine.md) and underwater post-processing.
+
+[Video: V\_ILadFI](https://dev.epicgames.com/community/api/cms/videos/V_ILadFI/embed.html)
 
 ### Island Water Body
 
 The **Island Water Body** creates islands based on a spline and includes similar terraforming controls to other water bodies. Their only purpose is to affect the landscape underneath them, to make sure that a given piece of land is always above water. Their terraforming is applied after all other water bodies.
+
+[Video: V\_eTT8Vn](https://dev.epicgames.com/community/api/cms/videos/V_eTT8Vn/embed.html)
 
 ## Water Body Properties
 
@@ -98,7 +114,9 @@ The **Selected Points** category enables you to cycle through any of the current
 
 When a single or all spline points are selected, their properties are displayed below, showing their location, rotation, and type.
 
-Each Water Body has its own [Water](https://dev.epicgames.com/documentation/unreal-engine/water-body-actors-in-unreal-engine?application_version=5.8#water) category of settings that relate to the spline points. These include settings for the velocity and audio intensity. River Water Bodies also include settings for depth and river width. The Depth values are fed to the [Curve](https://dev.epicgames.com/documentation/unreal-engine/water-body-actors-in-unreal-engine?application_version=5.8#curvesettings) controls of the water body.
+[Video: V\_0bKUcJ](https://dev.epicgames.com/community/api/cms/videos/V_0bKUcJ/embed.html)
+
+Each Water Body has its own [Water](water-body-actors-in-unreal-engine.md#water) category of settings that relate to the spline points. These include settings for the velocity and audio intensity. River Water Bodies also include settings for depth and river width. The Depth values are fed to the [Curve](water-body-actors-in-unreal-engine.md#curvesettings) controls of the water body.
 
 |  |  |
 | --- | --- |
@@ -134,7 +152,9 @@ Water splines have the same features as generic splines. They have additional ma
 
   ![River Water Body velocity visualization.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/be6d09b0-7746-42dc-b2f4-306f949df20c/water-watersplinevis-depth.gif)
 
-You can set a global scale in the Project Settings, under the **Plugins > Water Editor** settings.
+> [!NOTE]
+>
+> You can set a global scale in the Project Settings, under the **Plugins > Water Editor** settings.
 
 ### Water
 
@@ -160,7 +180,9 @@ This index is automatically used in the default **Water\_Material** to calculate
 
 The **Terrain** category contains settings that change how the Water Body carves the terrain around the water.
 
-For Water Bodies to interact with terrain, the Landscape must have **Enable Edit Layers** checked.
+> [!NOTE]
+>
+> For Water Bodies to interact with terrain, the Landscape must have **Enable Edit Layers** checked.
 
 #### Curve Settings
 
@@ -174,7 +196,7 @@ The **Curve Settings** define the shape of the surface that is carved under the 
 | **Use Curve Channel** | Toggles the carved surface under the water effect on and off. |
 | **Elevation Curve Asset** | Use a Curve Asset to change how the landscape is carved below the water surface. |
 | **Channel Edge Offset** | An offset from the edge of the water to where the curve starts. |
-| **Channel Depth** | Sets the depth of Lake Water Bodies only.  For River Water Bodies, depth is set per spline point. |
+| **Channel Depth** | Sets the depth of Lake Water Bodies only.  [!TIP]  For River Water Bodies, depth is set per spline point. |
 | **Curve Ramp Width** | The width of the curve (in world units). |
 
 An **Elevation Curve Asset** is defined within a 0 to 1 range on both the X and Y axis. The Y axis represents the water's depth, and is multiplied with the Depth value set on each spline point. The default curve is a simple S curve that works for most cases.
@@ -186,7 +208,9 @@ An **Elevation Curve Asset** is defined within a 0 to 1 range on both the X and 
 
 The bottom-left corner of the curve is at 0,0. This is where the shoreline is located and the upper-right corner of the curve represents the maximum water depth.
 
-For the Depth value that you set on River Water Body spline points to be accurate, you must keep the Y value at **1**.
+> [!NOTE]
+>
+> For the Depth value that you set on River Water Body spline points to be accurate, you must keep the Y value at **1**.
 
 #### Water Heightmap Settings
 
@@ -195,7 +219,7 @@ For the Depth value that you set on River Water Body spline points to be accurat
 | **Blend Mode** | Choose between one of the following blend modes:   * **Alpha Blend:** Affects the height map of the landscape terrain both upwards and downwards. * **Min:** Limits the brush to only lowering the landscape terrain. * **Max:** Limits the brush to only raising the landscape terrain. * **Adaptive:** Performs an additive blend using a flat Z height as the input. This is useful when you want to preserve underlying detail or ramps that you have added. |
 | **Invert Shape** | Flips the carved shape inside out so that if you were carving a lake, it would now become an island. |
 | Falloff Settings |  |
-| **Falloff Mode** | Choose between Angle and Width based falloff for the selected Water Body. See [Falloff Settings](https://dev.epicgames.com/documentation/unreal-engine/water-body-actors-in-unreal-engine?application_version=5.8#falloffsettings). |
+| **Falloff Mode** | Choose between Angle and Width based falloff for the selected Water Body. See [Falloff Settings](water-body-actors-in-unreal-engine.md#falloffsettings). |
 | **Falloff Angle** | The angle at which the Water Body blends with the terrain beneath it. |
 | **Falloff Width** | The width (in world units) of falloff from the Water Body's edge to the terrain. |
 | **Edge Offset** | Applies a flat offset to the edge of the Water Body before the specified falloff begins. It can create a flat shoreline around a Waterbody. |
@@ -312,8 +336,8 @@ The Wave category contains the following:
 | --- | --- |
 | **Wave Attenuation Water Depth** | The depth at which waves start to attenuate, or reduce their force. Waves attenuate the more shallow the water is, and this property determines how shallow the water must be for waves to start attenuating. A value of 0 makeswaves not attenuate based on depth. |
 | **Max Wave Height Offset** | This value adds an offset to the automatically calculated max wave height bounds. This offset can help in cases where the automatically calculated max height bounds don't match your waves, like if the water surface is manually altered through the material with World Position Offset or some other means. |
-| **Waves Source** | Provides a selection of algorithms for generating waves. The default algorithm is for Gerstner Waves. You can also assign a [Water Wave Asset](https://dev.epicgames.com/documentation/unreal-engine/simulating-waves-using-the-water-waves-asset-in-unreal-engine?application_version=5.8) with your own wave generator that replaces the Gerstner Waves source. |
-| **Water Waves Asset** | Assign a custom [Water Wave Asset](https://dev.epicgames.com/documentation/unreal-engine/simulating-waves-using-the-water-waves-asset-in-unreal-engine?application_version=5.8) when **Waves Source** is set to `Water Waves Asset Reference`. |
+| **Waves Source** | Provides a selection of algorithms for generating waves. The default algorithm is for Gerstner Waves. You can also assign a [Water Wave Asset](simulating-waves-using-the-water-waves-asset-in-unreal-engine.md) with your own wave generator that replaces the Gerstner Waves source. |
+| **Water Waves Asset** | Assign a custom [Water Wave Asset](simulating-waves-using-the-water-waves-asset-in-unreal-engine.md) when **Waves Source** is set to `Water Waves Asset Reference`. |
 
 ### Rendering
 
@@ -323,7 +347,9 @@ The **Rendering** category is where all Materials are applied to the Water Body,
 
 The properties table below covers water-related properties.
 
-Not all properties are displayed that fall under the **Rendering > Advanced** category. Only the ones directly related to water bodies.
+> [!NOTE]
+>
+> Not all properties are displayed that fall under the **Rendering > Advanced** category. Only the ones directly related to water bodies.
 
 | Property | Description |
 | --- | --- |
@@ -338,11 +364,13 @@ Not all properties are displayed that fall under the **Rendering > Advanced** ca
 | **Actor Hidden in Game** | When enabled, the Actor is only rendered in the Editor and not while in the game. |
 | **Editor Billboard Scale** | Sets the scale to apply to any billboard component in the Editor. |
 | Advanced Properties |  |
-| **Underwater Post Process Settings** | See [Underwater Post Process Settings](https://dev.epicgames.com/documentation/unreal-engine/water-body-actors-in-unreal-engine?application_version=5.8#underwaterpostprocesssettings) below. |
+| **Underwater Post Process Settings** | See [Underwater Post Process Settings](water-body-actors-in-unreal-engine.md#underwaterpostprocesssettings) below. |
 | **Shape Dilation** | Distance by which to expand the water body geometry in the water info texture. This can help alleviate artifacts created by having low-resolution water information. |
 | **Always Generate Water Mesh Tiles** | When true, the water mesh always generates tiles for this water body. For example, this can be useful to generate water tiles even when the water material is invalid, for the case where "empty" water tiles are actually desirable. |
 
-Water Bodies have their own default surface material and underwater post-process materials already assigned. You can create your own *water* materials for use with Water Bodies, but we recommend that you use the default water material as a starting point.
+> [!NOTE]
+>
+> Water Bodies have their own default surface material and underwater post-process materials already assigned. You can create your own *water* materials for use with Water Bodies, but we recommend that you use the default water material as a starting point.
 
 River Water Bodies contain two additional material assignment slots for transition materials for **River to Lake** and **River to Ocean**. These transition materials enable the seamless blending of rivers into other Water Body types that it connects to.
 
@@ -366,13 +394,15 @@ The **Underwater Post Process Settings** apply post-processing when the camera g
 | **Priority** | Specifies the priority of this Water Body's underwater post-processing. In cases where water bodies overlap, the one with the highest priority overrides the lower priority ones. If two or more overlapping volumes have the same priority, the order is undefined. |
 | **Blend Radius** | Sets the radius (in world units) around the water body used for blending. It creates a transitional area where the volume renders. |
 | **Blend Weight** | The amount of influence this Water Body's underwater post process has. A value of 1 has a full effect.A value of 0 has no effect. |
-| **Post Process Settings** | These settings define the look of your underwater post process. The underwater post process includes many of the settings found in the Post Process Volume. For property definitions and examples, see [Post Process Effects](https://dev.epicgames.com/documentation/unreal-engine/post-process-effects-in-unreal-engine?application_version=5.8). |
+| **Post Process Settings** | These settings define the look of your underwater post process. The underwater post process includes many of the settings found in the Post Process Volume. For property definitions and examples, see [Post Process Effects](post-process-effects-in-unreal-engine.md). |
 
 ## Water Body Exclusion Volume
 
 You can use Water Body Exclusion Volumes to create cavities in any kind of Water Body. This creates underwater zones where gameplay can act as if it was not underwater. For example, you could have an underwater base or tunnel where players can walk as normal.
 
-Like [Geometry Brushes](https://dev.epicgames.com/documentation/unreal-engine/geometry-brush-actors-in-unreal-engine?application_version=5.8), these volumes can be placed using the **Place Actors** panel. You can edit their shapes when the Level Editor has its **Mode** set to **Brush Editing**.
+Like [Geometry Brushes](geometry-brush-actors-in-unreal-engine.md), these volumes can be placed using the **Place Actors** panel. You can edit their shapes when the Level Editor has its **Mode** set to **Brush Editing**.
+
+[Video: V\_tZfviR](https://dev.epicgames.com/community/api/cms/videos/V_tZfviR/embed.html)
 
 For Water Body Exclusion Volumes to work, you must set which Water Bodies they must ignore by choosing **Exclude All Overlapping Water Bodies** or by adding them to the **Water Bodies to Exclude** array.
 

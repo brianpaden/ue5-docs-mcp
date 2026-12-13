@@ -1,6 +1,6 @@
 # Get Items In Module
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetItemsInModule
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getitemsinmodule
 
 > Application Version: 5.8
 

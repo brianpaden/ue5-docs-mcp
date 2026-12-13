@@ -1,6 +1,6 @@
 # Get Tags
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetTags
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/gettags
 
 > Application Version: 5.8
 

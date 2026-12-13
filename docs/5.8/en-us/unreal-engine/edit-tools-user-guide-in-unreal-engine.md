@@ -4,13 +4,19 @@
 
 > Application Version: 5.8
 
-You can find similar information in video format in the Epic Developer Community site by watching the [Fracture and Clustering](https://dev.epicgames.com/community/learning/tutorials/k84m/chaos-destruction-fracture-and-clustering) tutorials.
+Overview of the Edit Panel included with the Fracture Mode.
+
+> [!NOTE]
+>
+> You can find similar information in video format in the Epic Developer Community site by watching the [Fracture and Clustering](https://dev.epicgames.com/community/learning/tutorials/k84m/chaos-destruction-fracture-and-clustering) tutorials.
 
 The **Fracture Mode** comes with editing tools that provide the ability to remove unwanted bones (fractured pieces) from the Geometry Collection hierarchy, as well as hide and unhide specific bones. These tools present a workflow improvement when working with complex fracturing of Geometry Collections.
 
 In this guide you will learn how to use the available tools in the **Edit** panel.
 
-Before learning about the Edit Tools, you should know how to create Geometry Collections and fracture them. If you are not familiar with the process, refer to the [Geometry Collections User Guide](https://dev.epicgames.com/documentation/unreal-engine/chaos-destruction-key-concepts-in-unreal-engine?application_version=5.8) and the [Fracturing User Guide](https://dev.epicgames.com/documentation/unreal-engine/fracturing-geometry-collections-user-guide?application_version=5.8).
+> [!NOTE]
+>
+> Before learning about the Edit Tools, you should know how to create Geometry Collections and fracture them. If you are not familiar with the process, refer to the [Geometry Collections User Guide](chaos-destruction-key-concepts-in-unreal-engine.md) and the [Fracturing User Guide](fracturing-geometry-collections-user-guide.md).
 
 ## Fracture a Geometry Collection
 
@@ -21,6 +27,8 @@ In this section, you will create and fracture a Geometry Collection so you can l
    ![Create a Geometry Collection from a Static Mesh Actor in your Level](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d7223aa0-3341-461c-8190-b01fa1aef667/destruction-cluster-6.png)
 2. Fracture the Geometry Collection by using one of the available methods included. In the example below, we used the **Slice** tool to fracture the Geometry Collection into 8 pieces.
 
+   ![Fracture the Geometry Collection by using one of the available methods included](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/288d1a83-e1ed-4b30-a133-ddb3f61c412b/destruction-cluster-7.png)
+
    Click the image for full size.
 
 ## Use the Edit Tools
@@ -30,6 +38,8 @@ In this section, you will create and fracture a Geometry Collection so you can l
 The **Prune** tool is used to remove any selected bones (fractured pieces) from the fracture hierarchy.
 
 Select one or more bones in the viewport or the hierarchy.
+
+![Select one or more bones in the viewport or the hierarchy](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/227a6d41-20a5-4139-849d-7deafce9af25/destruction-edit-1.png)
 
 Click the image for full size.
 
@@ -48,7 +58,6 @@ The **Visibility** tools are used to temporarily hide selected bones from the vi
 Click **Hide** in the **Edit** category to hide all selected Bones.
 
 ![Click Hide in the Edit category to hide all selected Bones](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d9c22d7d-d663-49ad-afd0-00ce7a9fd41a/destruction-edit-7.png)
-
 
 ![Showing all bones](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/48437433-a85b-4e57-92e6-304721b6766c/destruction-edit-4a.png)
 

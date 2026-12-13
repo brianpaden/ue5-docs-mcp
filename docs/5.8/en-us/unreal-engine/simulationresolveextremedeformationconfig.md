@@ -1,6 +1,6 @@
 # SimulationResolveExtremeDeformationConfig
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SimulationResolveExtremeDeformationConfig
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/simulationresolveextremedeformationconfig
 
 > Application Version: 5.8
 

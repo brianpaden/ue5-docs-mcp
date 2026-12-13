@@ -1,8 +1,10 @@
 # RadialIntMaskField
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/RadialIntMaskField
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/radialintmaskfield
 
 > Application Version: 5.8
+
+RadialIntMaskField (v1) RadialIntMask Field Dataflow node
 
 ### Description
 

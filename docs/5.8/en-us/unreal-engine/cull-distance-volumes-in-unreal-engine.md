@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of setting up and using volumes to cull Actors in a Level based on distances and size.
+
 **Cull Distance Volumes** are a useful optimization tool that defines what distance to draw (or make visible) any Actor within the volume. These volumes store any number of size and distance combinations called **Cull Distance Pairs**. These are mapped to the bounds of an Actor (along its longest dimension) and then assigned to that Actor instance in the level. Cull Distance Volumes are most useful for optimizing large outdoor levels that have detailed interiors. The interiors can be culled when they are small enough to be considered unimportant.
 
 ## Setup and Usage
@@ -28,15 +30,19 @@ Use the dropdown next to each array element to insert, delete, or duplicate a Cu
 * **Delete** removes an existing Cull Distance pair element from the list.
 * **Duplicate** copies the selected Cull Distance pair to a new array element below.
 
-You can have as many or as few Cull Distance array elements as you'd like and there is no requirement that they be in sequential order for them to work properly.
+> [!NOTE]
+>
+> You can have as many or as few Cull Distance array elements as you'd like and there is no requirement that they be in sequential order for them to work properly.
 
 ## Example Scene and Setup
 
 In this example using the Infinity Blades Grasslands project, a few Cull Distance pairs have been set up to cull different sized objects from the camera's position.
 
+[Video: 0\_wifv1w99](https://dev.epicgames.com/community/api/cms/videos/0_wifv1w99/embed.html)
 
-
-The values used here are an extreme example to quickly see how the Cull Distance pairs are working with Actors in the level. Additional pair values and testing would improve the "popping" visible in the example.
+> [!NOTE]
+>
+> The values used here are an extreme example to quickly see how the Cull Distance pairs are working with Actors in the level. Additional pair values and testing would improve the "popping" visible in the example.
 
 The following values have been used for the demonstration that define a few Cull Distances and Sizes:
 

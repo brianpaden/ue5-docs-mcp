@@ -1,6 +1,6 @@
 # KinematicSkeletonConstraint
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/KinematicSkeletonConstraint
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/kinematicskeletonconstraint
 
 > Application Version: 5.8
 

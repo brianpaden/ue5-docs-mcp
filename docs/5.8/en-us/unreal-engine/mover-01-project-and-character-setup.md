@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Set up a new C++ project, the Mover plugin, and a player Pawn that functions with a Character Mover Component.
+
 To get started, you need a project and a character with a moveset that allows them to smoothly maneuver through a parkour-style obstacle course.
 
 You’ll base your character off an existing example Pawn provided in the Mover plugin. This sample demonstrates several traversal abilities such as vaulting, dashing, double jumping, and crouching, and includes Blueprint logic that connects player input to those movement behaviors. You’ll use the sample Pawn as a foundation, using some of its included actions as well as building new actions from scratch with the Mover system.
@@ -20,24 +22,8 @@ To create a new game project from a template, follow these steps:
 4. Name your project. This tutorial uses `ParkourGame` as the project name.
 5. Click **Create**.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You’ll be working with reflected types in this tutorial, so remember to disable <b>Live Coding</b> in Unreal Editor for a more stable coding experience.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You’ll be working with reflected types in this tutorial, so remember to disable **Live Coding** in Unreal Editor for a more stable coding experience.
 
 To add Mover to your project, follow these steps:
 
@@ -49,7 +35,7 @@ To add Mover to your project, follow these steps:
 To add the Mover plugin to your `.Build.cs` file, follow these steps:
 
 1. In Visual Studio, in the solution’s **Games > ProjectName > Source > ProjectName** folder, open your project’s `.Build.cs` file. It should be in **Games > ProjectName > Source > ProjectName**.
-2. In `PublicDependencyModuleNames`, add: `Mover` `CableComponent` (used in the Grappling Hook Movement Mode) `GameplayTags` (UCommonLegacyMovementsettings uses Gameplay Tags internally)
+2. In `PublicDependencyModuleNames`, add: `Mover` `CableComponent` (used in the Grappling Hook Movement Mode) `GameplayTags` (UCommonLegacyMovementsettings uses Gameplay Tags internally) ```cpp PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput", "AIModule", "StateTreeModule", "GameplayStateTreeModule", "UMG", ``` <!-- truncated: 10 of 15 lines --> — see [source](mover-01-project-and-character-setup.md)
 3. Save the file and close Visual Studio (VS).
 4. In Unreal Editor, go to **Tools > Refresh Visual Studio Project**.
 5. Open your project in Visual Studio again and rebuild the project.
@@ -73,28 +59,12 @@ To modify the Pawn to be first-person, follow these steps:
 
 1. In the **Components** panel, keep **BP\_ParkourPawn** selected.
 2. In the Details panel, turn on these settings to enable strafing: In the **Aiming** section, enable **Should Strafe** to prevent the Pawn from rotating to match its direction of movement. ![Should Strafe property in the Details panel](https://dev.epicgames.com/community/api/documentation/image/1fec09aa-3bde-47b5-ab44-ba8a37f88c93) In the **Pawn** section, enable **Use Controller Rotation Yaw** to make the character always face the camera’s direction.
-3. In the **Component** panel, select **SpringArm**. ![The Pawn's Components panel, with SpringArm highlighted.](https://dev.epicgames.com/community/api/documentation/image/1381000e-0059-49ff-a0a7-7dd70f6a489e)
+3. In the **Component** panel, select **SpringArm**. ![The Pawn's Components panel, with SpringArm highlighted.](https://dev.epicgames.com/community/api/documentation/image/1381000e-0059-49ff-a0a7-7dd70f6a489e) > [!TIP] > A Spring Arm Component is an adjustable, collision-aware camera boom that maintains a set distance between the camera and mesh.
 4. This Pawn is set up with a third-person camera, but the parkour game should be played in first person. In the **Details** panel, adjust the following settings to convert the setup from third-person to a first-person perspective: In the **Transform** section, set **Location** to **-2.0, 30.0, 165.0**. In the **Camera** section, set **Target Arm Length** to **0.0**. In the **Camera Settings** section, enable **Use Pawn Control Rotation** so the camera follows the player’s look input instead of inheriting rotation from the parent component. ![Details panel with Location, Target Arm Length, and Use Pawn Control Rotation properties highlighted.](https://dev.epicgames.com/community/api/documentation/image/47999ce9-2b8f-4744-b526-64da8bfb1e48)
 5. Save and compile your Blueprint.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Because <b>AnimatedMannyPawnExtended</b> is a third-person character adapted for this tutorial series, the shortened Spring Arm creates a first-person view but causes the camera to clip through walls when the player presses against one. If you continue working on your project after completing this series, you can replace the character with a dedicated first-person character.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Because **AnimatedMannyPawnExtended** is a third-person character adapted for this tutorial series, the shortened Spring Arm creates a first-person view but causes the camera to clip through walls when the player presses against one. If you continue working on your project after completing this series, you can replace the character with a dedicated first-person character.
 
 Instead of a CharacterMovementComponent you may have worked with in other projects, this character uses an ExtendedCharacterMoverComponent which is part of the Mover plugin.
 
@@ -122,7 +92,7 @@ To set up your Game Mode and project settings with the correct default classes,
 4. Return to the main level editor, go to **Edit > Project Settings**.
 5. In the left panel, in the **Project** section, select **Maps & Modes**.
 6. Set the **Default GameMode** to your new GameMode Blueprint. Ensure the asset you select has the **BP** prefix. Close Project Settings. ![The Default GameMode dropdown list in Project Settings.](https://dev.epicgames.com/community/api/documentation/image/2c01d192-a830-4443-a7c2-0672508d8c36)
-7. Next to the level’s **Details** panel, click the **World Settings** panel. In the **Game Mode** section, set the **GameMode Override** to **None** so the template level’s settings don’t override your default Game Mode. ![World Settings tab highlighting the GameMode Override option.](https://dev.epicgames.com/community/api/documentation/image/461cf4ea-d4a3-4294-815c-3aa267d8074d)
+7. Next to the level’s **Details** panel, click the **World Settings** panel. In the **Game Mode** section, set the **GameMode Override** to **None** so the template level’s settings don’t override your default Game Mode. ![World Settings tab highlighting the GameMode Override option.](https://dev.epicgames.com/community/api/documentation/image/461cf4ea-d4a3-4294-815c-3aa267d8074d) > [!TIP] > If you don’t see the **World Setting** panel, go to the **Window** menu and select **World Settings**.
 8. Save your level.
 
 ## Set Up Player Input
@@ -142,24 +112,8 @@ Your character comes with some of these actions, and you’ll implement the rest
 
 First, you’ll set up Input Action assets for each move the player can perform in the game.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For more information about the Enhanced Input system, see <a data-document-id=\"3229202\" href=\"https://dev.epicgames.com/documentation/unreal-engine/enhanced-input-in-unreal-engine?application_version=5.8\">Enhanced Input</a> or the <a data-document-id=\"4776603\" href=\"https://dev.epicgames.com/documentation/unreal-engine/module-2-create-a-flashlight-with-enhanced-input?application_version=5.8\">Create a Flashlight with Enhanced Input</a> tutorial.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For more information about the Enhanced Input system, see [Enhanced Input](enhanced-input-in-unreal-engine.md) or the [Create a Flashlight with Enhanced Input](module-2-create-a-flashlight-with-enhanced-input.md) tutorial.
 
 To duplicate and modify existing Input Actions, follow these steps:
 
@@ -198,318 +152,23 @@ To set up a new Input Mapping Context with your actions, follow these steps:
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/d757288f-ee5b-410f-a466-b7c8cf9c6dbd)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can choose your own key mappings for your character’s actions. However, some key mappings (<b>Shift</b>, <b>Ctrl</b>, <b>Alt</b>, etc.) are used by Unreal Editor and therefore may not work when testing your game in the viewport or Play-in-Editor (PIE) mode. If using one of these mappings, test in standalone mode or use a different key during development and then switch to the desired key before packaging your game. Key mappings that are usually safe in PIE mode include letter and number keys, arrow keys, <b>Caps Lock</b>, <b>Enter</b>, <b>Backspace</b>, <b>Page Up</b>, <b>Page Down</b>, <b>Home</b>, and <b>End</b>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You can choose your own key mappings for your character’s actions. However, some key mappings (**Shift**, **Ctrl**, **Alt**, etc.) are used by Unreal Editor and therefore may not work when testing your game in the viewport or Play-in-Editor (PIE) mode. If using one of these mappings, test in standalone mode or use a different key during development and then switch to the desired key before packaging your game. Key mappings that are usually safe in PIE mode include letter and number keys, arrow keys, **Caps Lock**, **Enter**, **Backspace**, **Page Up**, **Page Down**, **Home**, and **End**.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you’d like to add gamepad support to your game, add these control bindings to your IMC:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_table",
-      "widths": null,
-      "rows": [
-        [
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Acton Mapping",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Key Value",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Triggers/Modifiers",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "IA_ParkourMove",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Gamepad Left Thumbstick",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Modifiers: Dead Zone, Swizzle Input Axis Values (YXZ)",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [],
-          [
-            {
-              "type": "paragraph",
-              "content": "Gamepad D-pad Up",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Modifiers: Swizzle Input Axis Values (ZYX)",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [],
-          [
-            {
-              "type": "paragraph",
-              "content": "Gamepad D-pad Down",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Modifiers: Negate, Swizzle Input Axis Values (ZYX)",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "IA_ParkourLook",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Gamepad Right Thumbstick 2D-Axis",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Modifiers: Negate",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "IA_ParkourJump",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Gamepad Face Button Bottom",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "None",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "IA_GrapplingHook",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Gamepad Right Trigger (Digital)",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "None",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "IA_Sprint",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Gamepad Left Trigger (Digital)",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "None",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [],
-          [
-            {
-              "type": "paragraph",
-              "content": "Gamepad Left Thumbstick Button",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "None",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "IA_Dash",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Gamepad Face Button Left",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "None",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If you’d like to add gamepad support to your game, add these control bindings to your IMC:
+>
+> | Acton Mapping | Key Value | Triggers/Modifiers |
+> | --- | --- | --- |
+> | IA\_ParkourMove | Gamepad Left Thumbstick | Modifiers: Dead Zone, Swizzle Input Axis Values (YXZ) |
+> |   | Gamepad D-pad Up | Modifiers: Swizzle Input Axis Values (ZYX) |
+> |   | Gamepad D-pad Down | Modifiers: Negate, Swizzle Input Axis Values (ZYX) |
+> | IA\_ParkourLook | Gamepad Right Thumbstick 2D-Axis | Modifiers: Negate |
+> | IA\_ParkourJump | Gamepad Face Button Bottom | None |
+> | IA\_GrapplingHook | Gamepad Right Trigger (Digital) | None |
+> | IA\_Sprint | Gamepad Left Trigger (Digital) | None |
+> |   | Gamepad Left Thumbstick Button | None |
+> | IA\_Dash | Gamepad Face Button Left | None |
 
 ### Add Actions to the Pawn
 
@@ -531,47 +190,10 @@ To make your Pawn use the new mapping context and input actions, follow these st
 
 In the main level editor, play the game and ensure your character can move, look around, and jump.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To test actions with Unreal Engine-reserved keyboard keys like <b>Ctrl</b>, play your level in Standalone Game mode. Or, in your IMC, temporarily assign a different key to the action for testing.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 27018874,
-      "caption": "",
-      "alt_text": "",
-      "image": {
-        "id": 27018874,
-        "file_name": "image.png",
-        "file_size": 69966,
-        "content_type": "image/png",
-        "created_at": "2026-09-09T20:28:15.432+00:00",
-        "height": 250,
-        "width": 460,
-        "storage_key": "6439c46a-a099-41cf-b13c-4a44d4aede36",
-        "context": "documentation"
-      },
-      "storage_key": "6439c46a-a099-41cf-b13c-4a44d4aede36",
-      "context": "documentation",
-      "width": 550,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> To test actions with Unreal Engine-reserved keyboard keys like **Ctrl**, play your level in Standalone Game mode. Or, in your IMC, temporarily assign a different key to the action for testing.
+>
+> ![Image](https://dev.epicgames.com/community/api/documentation/image/6439c46a-a099-41cf-b13c-4a44d4aede36)
 
 [Video: V_IBtKHu](https://dev.epicgames.com/community/api/cms/videos/V_IBtKHu/embed.html)
 
@@ -581,4 +203,4 @@ If you press **Spacebar** twice, the character performs a double jump. Press **C
 
 Now that your character is set up with all of its actions, you can start adding logic to implement more character actions. First, you’ll use Mover to create a Movement Modifier that makes the Pawn sprint.
 
-- [Related Document](en-us/unreal-engine/mover-02-sprint-movement-modifier.md)
+- [Sprint Movement Modifier](mover-02-sprint-movement-modifier.md) — Build a Movement Modifier with Mover in C++ that changes the character’s movement to sprinting speed.

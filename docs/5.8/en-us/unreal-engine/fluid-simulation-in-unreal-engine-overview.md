@@ -1,8 +1,10 @@
 # Fluid Simulation Overview
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/fluid-simulation-in-unreal-engine---overview
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/fluid-simulation-in-unreal-engine-overview
 
 > Application Version: 5.8
+
+Overview of Fluid Simulation in Unreal Engine.
 
 Unreal Engine 5 includes a set of tools for simulating fluid effects in real time.
 
@@ -75,7 +77,9 @@ Note that there are several similarities between liquid and gas simulations, so 
 
 All the fluid simulators are accessible from the Niagara Editor, and make use of a variety of Niagara features.
 
-To learn more about the Niagara VFX System, visit the [documentation](https://dev.epicgames.com/documentation/unreal-engine/creating-visual-effects-in-niagara-for-unreal-engine?application_version=5.8).
+> [!NOTE]
+>
+> To learn more about the Niagara VFX System, visit the [documentation](creating-visual-effects-in-niagara-for-unreal-engine.md).
 
 ### Grid Data Interfaces
 

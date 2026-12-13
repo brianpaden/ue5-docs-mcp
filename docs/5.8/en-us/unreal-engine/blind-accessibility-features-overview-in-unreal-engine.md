@@ -4,15 +4,19 @@
 
 > Application Version: 5.8
 
+How to use Unreal Engine's built-in text-to-speech plugins to make your interfaces more accessible.
+
 Visual interfaces can pose significant barriers for people who find it hard to see them. There are a number of strategies you can use to make your interfaces more accessible, including size and contrast, but there's one in particular that is essential for people with no vision: **text-to-speech**.
 
 This means the visual information about your interfaces is communicated by synthesized speech, ideally covering both the text within the interface and also information about types of interface element and what state they're in.
 
 This functionality is standard in other industries and rapidly spreading in game development. It is useful for blind gamers, gamers with low vision (e.g. wanting to save their eye strain for gameplay), and people with some cognitive conditions, and can help to meet some areas of CVAA compliance too.
 
-CVAA is accessibility legislation that applies to all games for sale in the USA that have voice, text, and/or video chat functionality.
-
-To learn more about the legal requirements of CVAA, refer to the [Demystifying CVAA](https://igda-gasig.org/what-and-why/demystifying-cvaa/) page on the IGDA Game Accessibility SIG (IGDA-GASIG) website.
+> [!TIP]
+>
+> CVAA is accessibility legislation that applies to all games for sale in the USA that have voice, text, and/or video chat functionality.
+>
+> To learn more about the legal requirements of CVAA, refer to the [Demystifying CVAA](https://igda-gasig.org/what-and-why/demystifying-cvaa/) page on the IGDA Game Accessibility SIG (IGDA-GASIG) website.
 
 **Unreal Engine 5** provides three plugins to assist developers in complying with CVAA requirements for blind users. These plugins are:
 
@@ -26,7 +30,9 @@ Text to speech (TTS) is a software technology that is used to provide auditory o
 
 Unreal Engine's **Text To Speech** plugin provides basic functionality that supports accessibility for blind users by vocalizing text strings in your project. For example, you can use this plugin to read out the label, type and of an interface element (for example, "volume, slider, 30%"), or to vocalize the incoming messages in a text chat for an online game.
 
-Currently, the TTS plugin only supports English across all platforms. We plan to support additional languages in the future.
+> [!NOTE]
+>
+> Currently, the TTS plugin only supports English across all platforms. We plan to support additional languages in the future.
 
 ## Screen Reader Plugin
 
@@ -44,7 +50,7 @@ Features of this plugin include:
 
 When this plugin is enabled, the Text To Speech plugin is automatically enabled as well.
 
-If you are using [Slate](https://dev.epicgames.com/documentation/unreal-engine/slate-overview-for-unreal-engine?application_version=5.8) to implement your UI, consider using the Slate Screen Reader plugin instead.
+If you are using [Slate](slate-overview-for-unreal-engine.md) to implement your UI, consider using the Slate Screen Reader plugin instead.
 
 ## Slate Screen Reader Plugin
 
@@ -79,11 +85,13 @@ Use the information below to choose the right accessibility plugin for your proj
 * If you use Slate as your UI solution, use the **Slate Screen Reader** plugin.
 * If you use a UI solution other than Slate, you may need to implement your own custom screen reader. Use the **Screen Reader** plugin as a base framework for this.
 
-You can refer to the Slate Screen Reader plugin for a sample implementation to guide your own custom screen reader development.
+> [!NOTE]
+>
+> You can refer to the Slate Screen Reader plugin for a sample implementation to guide your own custom screen reader development.
 
 ## Enabling the Plugins
 
-You can enable all three plugins from the main menu (**Edit > Plugins**). If you need more information about how to enable plugins, refer to the [Working with Plugins](https://dev.epicgames.com/documentation/unreal-engine/working-with-plugins-in-unreal-engine?application_version=5.8) page.
+You can enable all three plugins from the main menu (**Edit > Plugins**). If you need more information about how to enable plugins, refer to the [Working with Plugins](working-with-plugins-in-unreal-engine.md) page.
 
 Before you can enable the **Screen Reader** and **Slate Screen Reader** plugins, you need to enable accessibility features for your project and / or Unreal Engine installation.
 

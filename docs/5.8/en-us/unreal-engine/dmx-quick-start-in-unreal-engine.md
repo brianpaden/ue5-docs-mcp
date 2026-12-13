@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Get started using the DMX workflow to manage live events and digital installations.
+
 This Quick Start guide describes how to use the basic DMX features to help you get started creating your own visual installation or live event using Unreal Engine.
 
 ## Enabling the DMX Plugins
@@ -32,8 +34,8 @@ The following are optional plugins that provide extra features and functionality
 
 When you look at the DMX section under **Edit > Project Settings**, you will see we categorized them in two sections.
 
-* [Communication Settings](https://dev.epicgames.com/documentation/unreal-engine/dmx-quick-start-in-unreal-engine?application_version=5.8#communicationsettings)
-* [Fixture Settings](https://dev.epicgames.com/documentation/unreal-engine/dmx-quick-start-in-unreal-engine?application_version=5.8#fixturesettings)
+* [Communication Settings](dmx-quick-start-in-unreal-engine.md#communicationsettings)
+* [Fixture Settings](dmx-quick-start-in-unreal-engine.md#fixturesettings)
 
 ![The DMX project settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c2bf707f-7213-4b26-9663-b08c017faf6d/dmx-project-settings.png)
 
@@ -49,9 +51,9 @@ Most of the Ports settings function the same way for both input and output ports
 | --- | --- |
 | Port Name | Define a custom name for easy identification. |
 | Protocol Name | Choose between Art-Net or sACN. |
-| Auto Complete Network Interface Card IP Address | Automatically selects an appropriate IP address. [See below for details.](https://dev.epicgames.com/documentation/unreal-engine/dmx-quick-start-in-unreal-engine?application_version=5.8#autoip) |
+| Auto Complete Network Interface Card IP Address | Automatically selects an appropriate IP address. [See below for details.](dmx-quick-start-in-unreal-engine.md#autoip) |
 | Network Interface Card IP Address | Specify the IP of the particular network adapter you are using. |
-| Local Universe Start | The ID number for the first Universe where Unreal Engine should start listening or writing.  We start at Universe 1 for both supported protocols. Should you want to send to Universe 0, this is only possible for Art-Net and you can achieved this by setting the External Universe Start to 0. |
+| Local Universe Start | The ID number for the first Universe where Unreal Engine should start listening or writing.  [!NOTE]  We start at Universe 1 for both supported protocols. Should you want to send to Universe 0, this is only possible for Art-Net and you can achieved this by setting the External Universe Start to 0. |
 | Amount of Universes | How many Universes to set up. |
 | Extern Universe Start | An offset value you can apply to Universes externally. For example, a value of 100 here would mean that Universe 1 was numbered as Universe 100 in the external output. |
 
@@ -89,7 +91,7 @@ The following properties are unique to the Output Ports settings.
 | --- | --- |
 | Communication Type | Provides a choice between broadcast and unicast output. |
 | Input into Engine | Enabling this checkbox sends the output internally to Unreal Engine as well. This does not show as input in the Activity Monitor. |
-| Delay | Adds a time delay to output. [See below for details.](https://dev.epicgames.com/documentation/unreal-engine/dmx-quick-start-in-unreal-engine?application_version=5.8#outputdelay) |
+| Delay | Adds a time delay to output. [See below for details.](dmx-quick-start-in-unreal-engine.md#outputdelay) |
 
 ##### Output delay
 

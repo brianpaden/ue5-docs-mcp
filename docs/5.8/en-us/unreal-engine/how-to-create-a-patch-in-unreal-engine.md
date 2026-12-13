@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This page describes how to create a patch for an existing project.
+
 ![Banner Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/91ce550e-c124-4904-a49f-8989585f7acf/create-patch-banner.png)
 
 During patching, the **Unreal Engine** (UE) compares all the content post-cook to the originally released cooked content, and uses that to determine what is included in a patch. The smallest piece of content is a single package (like a `.ulevel` or `.uasset`), so if anything changes in a package then the entire package will be included in the patch. The method you use to get the patch's **PAK** (`.pak`) file to the users will depend on your distribution platforms, but this procedure will allow you to create a much smaller PAK file that just contains the updated content.
@@ -16,7 +18,9 @@ You can patch a project you have previously released using a versioned release. 
 
 There are several methods for patching projects created in Unreal Engine. The method used here is **platform-agnostic**, meaning it technically can be used for any platform. However, the only two platforms that you would intentionally use this method with are **Windows** and **Xbox** One. Other platforms have specific patching methods. You can find documentation on these platform-specific methods in the section for the platform you are planning to develop for.
 
-This method can eventually use a lot of data storage, because this method keeps all old files, and merely points the game to the newest files that exist. Platform-specific methods often use less space.
+> [!NOTE]
+>
+> This method can eventually use a lot of data storage, because this method keeps all old files, and merely points the game to the newest files that exist. Platform-specific methods often use less space.
 
 ## How to Create a Patch Using the Project Launcher
 
@@ -59,9 +63,9 @@ Follow these steps to customize your new Launch Profile.
 3. In the **Cook** section, click the dropdown and select **By the Book**. This gives you options for **Cooked Platforms**, **Cooked Cultures**, and **Cooked Maps**. Check the Cook settings for your project.
 
    ![Set Cook section](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/170abe5b-a400-4828-b270-2f9985b31dc5/ue5_1-06-set-cook-section.png "Set Cook section")
-
-
-   The Cook settings determine which content in your project is cooked for this patch, and that content is then compared to the original package file.
+   > [!TIP]
+   >
+   > The Cook settings determine which content in your project is cooked for this patch, and that content is then compared to the original package file.
 4. Click the arrow to expand **Release/DLC/Patching Settings**.
 
    ![Open Release/DLC/Patching Settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b7f3a5c2-c3fe-449c-9941-8ec638dd5c1b/ue5_1-07-open-patching-settings.png "Open Release/DLC/Patching Settings")
@@ -82,9 +86,9 @@ Follow these steps to customize your new Launch Profile.
 9. In the **Deploy** section, click the dropdown and select **Do Not Deploy**.
 
    ![Set Deploy section](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/886c95b4-ae1d-4cdb-82c5-896daf3566f7/ue5_1-12-set-deploy-section.png "Set Deploy section")
-
-
-   Select **Do Not Deploy** to test the patch. When you have tested your patch and are ready to build a shipping version, follow the steps in this section and just choose a different Deploy method.
+   > [!NOTE]
+   >
+   > Select **Do Not Deploy** to test the patch. When you have tested your patch and are ready to build a shipping version, follow the steps in this section and just choose a different Deploy method.
 
 ### Launch the Test Version of the Patch
 
@@ -104,9 +108,9 @@ Follow these steps to customize your new Launch Profile.
 ### Create and Customize a Launch Profile for Shipping the Patch
 
 1. Create a new Custom Launch Profile using the **Plus** (**+**) button. This profile is for shipping your patch, so type a **Name** and **Description** to make that clear.
-2. Follow steps 1-11 in the [Customize the Launch Profile](https://dev.epicgames.com/documentation/unreal-engine/how-to-create-a-patch-in-unreal-engine?application_version=5.8#customizethelaunchprofile) section. If needed, change the custom settings if your test version was significantly different from what you want to ship.
+2. Follow steps 1-11 in the [Customize the Launch Profile](how-to-create-a-patch-in-unreal-engine.md#customizethelaunchprofile) section. If needed, change the custom settings if your test version was significantly different from what you want to ship.
 3. In the **Deploy** section, click the dropdown and select the deployment option you want to use.
-4. When you've finished making the Shipping Launch Profile, follow the steps in the [Launch the Test Version of the Patch](https://dev.epicgames.com/documentation/unreal-engine/how-to-create-a-patch-in-unreal-engine?application_version=5.8#launchthetestversionofthepatch) section.
+4. When you've finished making the Shipping Launch Profile, follow the steps in the [Launch the Test Version of the Patch](how-to-create-a-patch-in-unreal-engine.md#launchthetestversionofthepatch) section.
 
 ## How to Create a Patch Using the Command Line
 
@@ -120,7 +124,9 @@ Example:
 	BuildCookRun <normalbuildcookrunarguments> -build -cook -stage -pak -createreleaseversion=1.0
 ```
 
-This will save a build in the `<ProjectPath>\Releases\1.0\` directory which will be required when generating the patch.
+> [!NOTE]
+>
+> This will save a build in the `<ProjectPath>\Releases\1.0\` directory which will be required when generating the patch.
 
 Once you have a numbered base build, you can create a patch that is based on that previous build. You need to use the command line parameter `-basedonreleaseversion=<releasenumber>` when creating this patch.
 

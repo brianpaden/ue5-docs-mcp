@@ -1,8 +1,10 @@
 # Random Float Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/RandomFloatSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/randomfloatsampler
 
 > Application Version: 5.8
+
+Random Float Sampler (v1) Output a Random float sampler
 
 ### Description
 

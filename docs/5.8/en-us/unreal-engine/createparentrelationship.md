@@ -1,6 +1,6 @@
 # Create Parent Relationship
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/CreateParentRelationship
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/createparentrelationship
 
 > Application Version: 5.8
 

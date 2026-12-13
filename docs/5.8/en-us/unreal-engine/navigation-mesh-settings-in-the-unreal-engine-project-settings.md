@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the Navigation Mesh section of the Unreal Engine Project Settings.
+
 ## Navigation Mesh
 
 ### Display
@@ -34,7 +36,7 @@
 | **Section** | **Description** |
 | --- | --- |
 | **Tile Generation Debug Enabled** | If set, the selected internal debug data will be kept during tile generation to be displayed with the NavMesh. |
-| **Tile Coordinate** | Selected tile will have its internal data kept.  Displaying the NavMesh using **Draw Tile Labels** shows tile coordinates. |
+| **Tile Coordinate** | Selected tile will have its internal data kept.  [!TIP]  Displaying the NavMesh using **Draw Tile Labels** shows tile coordinates. |
 | **Heightfield Solid from Rasterization** | Heightfield solid from rasterization. |
 | **Heightfield Solid Post Radius Filtering** | Heightfield solid post radius filtering. |
 | **Heightfield Solid Post Height Filtering** | Height solid post height filtering. |
@@ -71,7 +73,7 @@
 | **Sort Navigation Areas by Cost** | Controls whether Navigation Areas will be sorted by cost before application to NavMesh during NavMesh generation.  This is relevant when there are areas overlapping and you want to have area cost express area relevancy as well.  Enabling this option will result in having the area sorted by cost, but it will also increase NavMesh generation cost by a small amount. |
 | **Is World Partitioned** | In a world-partitioned map, defines whether this NavMesh is using world partitioning. |
 | **Max Simultaneous Tile Generation Jobs Count** | Sets the maximum limit for the number of asynchronous tile generators running at one time. Also used for some synchronous tasks. |
-| **Tile Number Hard Limit** | Absolute hard limit to the number of NavMesh tiles.  Be very, very careful when modifying this setting while having big maps with NavMesh.  A single, empty tile takes 176 bytes and empty tiles are allocated up front (subject to change in future releases).  `TileNumberHardLimit` is always rounded up to the closest power of 2. |
+| **Tile Number Hard Limit** | Absolute hard limit to the number of NavMesh tiles.  [!WARNING]  Be very, very careful when modifying this setting while having big maps with NavMesh.  A single, empty tile takes 176 bytes and empty tiles are allocated up front (subject to change in future releases).  [!NOTE]  `TileNumberHardLimit` is always rounded up to the closest power of 2. |
 | **Poly Ref Tile Bits** | Poly ref tile bits. |
 | **Poly Ref Nav Poly Bits** | Poly ref nav poly bits. |
 | **Poly Ref Salt Bits** | Poly ref salt bits. |
@@ -116,7 +118,7 @@
 | **Section** | **Description** |
 | --- | --- |
 | **Generate Overlap Events During Level Streaming** | If true, this Actor will generate overlap Begin / End events when spawned as part of level streaming, which includes initial level load.  You might enable this if a streaming level loads around an Actor and you want Begin / End overlap events to trigger.  See the **Update Overlaps Method During Level Streaming** setting in this section. |
-| **Update Overlaps Method During Level Streaming** | Condition for calling `UpdateOverlaps()` to initialize overlap state when loaded in during level streaming.  If set to `UseConfigDefault`, the default specified in `.ini` (displayed in `DefaultUpdateOverlapsMethodDuringLevelStreaming`) will be used.  If overlaps are not initialized, this Actor and attached Components will not have an initial state of what objects are touching it, and overlap events may only come in once one of those objects update overlaps themselves (for example, when moving).  However, if an object touching it does initialize the state, both objects will know about their touching state with each other.  This can be a potentially large performance-saving improvement during level loading and streaming, and is safe if the object and others initially overlapping it do not need the overlap state because they will not trigger overlap notifications.  You can choose from the following options:   * **Use Config Default** * **Always Update** * **Only Update Movable** * **Never Update**   If `bGenerateOverlapEventsDuringLevelStreaming` is true, overlaps are always updated in this case, but that flag determines whether the Begin / End overlap events are triggered.  See `bGenerateOverlapEventsDuringLevelStreaming`, `DefaultUpdateOverlapsMethodDuringLevelStreaming`, `GetUpdateOverlapsMethodDuringLevelStreaming()`. |
+| **Update Overlaps Method During Level Streaming** | Condition for calling `UpdateOverlaps()` to initialize overlap state when loaded in during level streaming.  If set to `UseConfigDefault`, the default specified in `.ini` (displayed in `DefaultUpdateOverlapsMethodDuringLevelStreaming`) will be used.  If overlaps are not initialized, this Actor and attached Components will not have an initial state of what objects are touching it, and overlap events may only come in once one of those objects update overlaps themselves (for example, when moving).  However, if an object touching it does initialize the state, both objects will know about their touching state with each other.  This can be a potentially large performance-saving improvement during level loading and streaming, and is safe if the object and others initially overlapping it do not need the overlap state because they will not trigger overlap notifications.  You can choose from the following options:   * **Use Config Default** * **Always Update** * **Only Update Movable** * **Never Update**   [!NOTE]  If `bGenerateOverlapEventsDuringLevelStreaming` is true, overlaps are always updated in this case, but that flag determines whether the Begin / End overlap events are triggered.  See `bGenerateOverlapEventsDuringLevelStreaming`, `DefaultUpdateOverlapsMethodDuringLevelStreaming`, `GetUpdateOverlapsMethodDuringLevelStreaming()`. |
 | **Default Update Overlaps Method During Level Streaming** | Default value taken from the config file for this class when `UseConfigDefault` is chosen for `UpdateOverlapsMethodDuringLevelStreaming`.  This allows a default to be chosen per class in the matching config.  For example, for Actor, it could be specified in `DefaultEngine.ini` as:   ``` 	[/Script/Engine.Actor] 	DefaultUpdateOverlapsMethodDuringLevelStreaming = OnlyUpdateMovable ```   Another subclass could set their default to something different, such as:   ``` 	[/Script/Engine.BlockingVolume] 	DefaultUpdateOverlapsMethodDuringLevelStreaming = NeverUpdate ```   See `UpdateOverlapsMethodDuringLevelStreaming`. |
 | **Relevant for Level Bounds** | If true, this actor's component's bounds will be included in the level's bounding box unless the Actor's class has overridden `IsLevelBoundsRelevant`. |
 

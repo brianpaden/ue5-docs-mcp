@@ -1,6 +1,6 @@
 # GetOutfitAsset
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/GetOutfitAsset
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getoutfitasset
 
 > Application Version: 5.8
 

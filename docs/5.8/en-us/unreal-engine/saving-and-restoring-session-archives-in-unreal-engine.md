@@ -4,11 +4,15 @@
 
 > Application Version: 5.8
 
+Save your session changes in an archive that you can restore at any time.
+
 At any time, you can have the Multi-User Editing server save all of the transactions made in a single session into an archive on disk. Later, you can use this archive to create a new session that contains all the same changes.
 
 The instructions on this page show how to save a session to an archive, and to restore the archive to an active session later.
 
-You'll use the controls in the **Multi-User Browser** to do this. You can open this panel by choosing **Window > Developer Tools > Multi-User Browser** from the main menu, or by activating the Toolbar button for Multi-User Editing. For more, see the [Quick Start](https://dev.epicgames.com/documentation/unreal-engine/getting-started-with-multi-user-editing-in-unreal-engine?application_version=5.8).
+> [!TIP]
+>
+> You'll use the controls in the **Multi-User Browser** to do this. You can open this panel by choosing **Window > Developer Tools > Multi-User Browser** from the main menu, or by activating the Toolbar button for Multi-User Editing. For more, see the [Quick Start](getting-started-with-multi-user-editing-in-unreal-engine.md).
 
 ## Saving a Session to an Archive
 
@@ -29,9 +33,9 @@ Follow the instructions in this section to save an active session to an archive 
 Your new archive appears in the list of sessions. It's distinguished from active sessions by its box icon, and by its lighter grey text.
 
 ![An archived session in the list of sessions](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b9a8315f-6008-4750-8baf-c22ab4376e65/03-session-list-new-archive.png "Archived session in the list of sessions")
-
-
-The server saves session archives in the `Engine\Programs\UnrealMultiUserServer\Saved\MultiUser` folder under your Unreal Engine installation folder.
+> [!TIP]
+>
+> The server saves session archives in the `Engine\Programs\UnrealMultiUserServer\Saved\MultiUser` folder under your Unreal Engine installation folder.
 
 ## Restoring an Archived Session
 
@@ -44,7 +48,9 @@ To restore a session from an archive:
 1. Make sure you have the same server running that you used to host the original session. Each server is responsible for saving its own sessions to archives locally on its own computer. That means that each server can only restore sessions that it archived.
 2. Make sure that you have the same Project open that was originally used to create the session, and make sure the state of the Project's content matches the original state of the archived session.
 
-   Remember that when you restore an archived session, just like when you join an existing session, your Project content on disk must match the state that the Project content was in at the time the session was originally created.
+   > [!NOTE]
+   >
+   > Remember that when you restore an archived session, just like when you join an existing session, your Project content on disk must match the state that the Project content was in at the time the session was originally created.
 3. Select the archive you want to restore in the **Multi-User Browser**.
 
    ![Select an archive in the sessions list](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/172f973c-fef2-4ac8-9904-5fa320324949/04-select-to-restore-archive.png "Select an archive in the sessions list")

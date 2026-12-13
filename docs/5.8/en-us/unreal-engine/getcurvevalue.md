@@ -1,6 +1,6 @@
 # Get Curve Value
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetCurveValue
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getcurvevalue
 
 > Application Version: 5.8
 

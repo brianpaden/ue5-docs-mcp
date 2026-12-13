@@ -1,8 +1,10 @@
 # SimulationPressureConfig
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SimulationPressureConfig
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/simulationpressureconfig
 
 > Application Version: 5.8
+
+SimulationPressureConfig (v1) Pressure properties configuration node.
 
 ### Description
 

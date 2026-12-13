@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
-In **Unreal Engine (UE)** the primary component for [text localization](https://dev.epicgames.com/documentation/unreal-engine/text-localization-in-unreal-engine?application_version=5.8) is the `FText` class. All user-facing text should use this class, as it supports text localization by providing the following features:
+Reference for creating, converting, comparing, and more with FText in Unreal Engine.
 
-* [Creating localized text literals.](https://dev.epicgames.com/documentation/unreal-engine/text-localization-in-unreal-engine?application_version=5.8#textliterals)
-* [Formatting Text](https://dev.epicgames.com/documentation/unreal-engine/text-localization-in-unreal-engine?application_version=5.8#textformatting) (to generate text from a placeholder pattern).
-* [Generating text from numbers.](https://dev.epicgames.com/documentation/unreal-engine/text-localization-in-unreal-engine?application_version=5.8#numericaltextgeneration)
-* [Generating text from dates and times.](https://dev.epicgames.com/documentation/unreal-engine/text-localization-in-unreal-engine?application_version=5.8#chronological)
-* [Generating derived text](https://dev.epicgames.com/documentation/unreal-engine/text-localization-in-unreal-engine?application_version=5.8#transformative), such as making text upper or lower case.
+In **Unreal Engine (UE)** the primary component for [text localization](text-localization-in-unreal-engine.md) is the `FText` class. All user-facing text should use this class, as it supports text localization by providing the following features:
+
+* [Creating localized text literals.](text-localization-in-unreal-engine.md#textliterals)
+* [Formatting Text](text-localization-in-unreal-engine.md#textformatting) (to generate text from a placeholder pattern).
+* [Generating text from numbers.](text-localization-in-unreal-engine.md#numericaltextgeneration)
+* [Generating text from dates and times.](text-localization-in-unreal-engine.md#chronological)
+* [Generating derived text](text-localization-in-unreal-engine.md#transformative), such as making text upper or lower case.
 
 `FText` also features the `AsCultureInvariant` function (or the `INVTEXT` macro), which creates non-localized, or "culture invariant" text. This is useful for things like converting a player name from an external API into something you can display in your user interface.
 
@@ -18,14 +20,14 @@ You can create a blank `FText` using either `FText::GetEmpty()`, or by using jus
 
 ## Conversion
 
-`FText` can be converted to and from `FString`. However, because `FText` contains character strings linked to localization data, while `FString` only contains a character string, these methods are inherently lossy and will discard (or fail to create) localization data. An alternative method, [Text Value Marshalling](https://dev.epicgames.com/documentation/unreal-engine/text-localization-in-unreal-engine?application_version=5.8#textvaluemarshalling) provides lossless conversion, although this method produces data more suitable for internal marshalling than human consumption.
+`FText` can be converted to and from `FString`. However, because `FText` contains character strings linked to localization data, while `FString` only contains a character string, these methods are inherently lossy and will discard (or fail to create) localization data. An alternative method, [Text Value Marshalling](text-localization-in-unreal-engine.md#textvaluemarshalling) provides lossless conversion, although this method produces data more suitable for internal marshalling than human consumption.
 
 The following conversion functions produce `FText` strings, but without localization data:
 
 | `FText` Function | Description |
 | --- | --- |
 | `AsCultureInvariant` | Creates a non-localized and culture invariant `FText` instance from an existing `FString`. |
-| `FromString` | Creates a non-localized `FText` instance from an existing `FString`.  This is identical to `AsCultureInvariant` in non-editor builds. In editor builds, this function does not flag the text as culture invariant, which means it could still become localizable if assigned to an `FText` property in a saved Asset. |
+| `FromString` | Creates a non-localized `FText` instance from an existing `FString`.  [!NOTE]  This is identical to `AsCultureInvariant` in non-editor builds. In editor builds, this function does not flag the text as culture invariant, which means it could still become localizable if assigned to an `FText` property in a saved Asset. |
 | `FromName` | Creates a non-localized `FText` instance from an existing `FName`. This is the same as calling `FromString` on the output of the `FName` parameter's `ToString` function. |
 
 To convert from `FText` to `FString`, use the `ToString` function. The resulting `FString` will hold the string data from the `FText`, but not the localization data.
@@ -60,4 +62,6 @@ To display `FText` through the HUD system with Canvas, create a new `FCanvasText
 	Canvas->DrawItem(TextItem, 10.0f, 10.0f);
 ```
 
-When using Canvas in a HUD, you must call `DrawItem` within the `DrawHUD` function, or call it in a function chain that begins with `DrawHUD`.
+> [!NOTE]
+>
+> When using Canvas in a HUD, you must call `DrawItem` within the `DrawHUD` function, or call it in a function chain that begins with `DrawHUD`.

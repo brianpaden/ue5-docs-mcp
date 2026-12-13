@@ -1,8 +1,10 @@
 # StringAppend
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/StringAppend
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/stringappend
 
 > Application Version: 5.8
+
+StringAppend (v2) Concatenates strings together to make a new string
 
 ### Description
 

@@ -4,21 +4,25 @@
 
 > Application Version: 5.8
 
-You can use **Animation Montages** (**Montages**) to combine several **Animation Sequences** into a single asset and control playback with Blueprints. You can also use Animation Montages to replicate **Root Motion** animation in [network games](https://dev.epicgames.com/documentation/unreal-engine/animation-montage-in-unreal-engine?application_version=5.8#networkgames).
+Animation Montages are animation assets that enable you to combine animations in a single asset and control playback using Blueprints.
+
+You can use **Animation Montages** (**Montages**) to combine several **Animation Sequences** into a single asset and control playback with Blueprints. You can also use Animation Montages to replicate **Root Motion** animation in [network games](animation-montage-in-unreal-engine.md#networkgames).
 
 ![demonstration of animation montage playback](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/74423179-9d8a-4f27-8cb3-ad194859509d/montagedemo.gif)
 
-In addition to building animations with multiple sequences, you can divide montages into **Montage Sections,** which can be dynamically played back in any order through logic at runtime. You can control the transitions between Montage Sections in the [Montage Sections Panel](https://dev.epicgames.com/documentation/unreal-engine/animation-montage-in-unreal-engine?application_version=5.8#montagesectionspanel) or you can set up more dynamic transition behaviors between Sections by using **Blueprints**.
+In addition to building animations with multiple sequences, you can divide montages into **Montage Sections,** which can be dynamically played back in any order through logic at runtime. You can control the transitions between Montage Sections in the [Montage Sections Panel](animation-montage-in-unreal-engine.md#montagesectionspanel) or you can set up more dynamic transition behaviors between Sections by using **Blueprints**.
 
 ![demonstration of looping sections during animation montage playback](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1d420d25-2b93-4e10-8e74-305b6e7b66ff/loopingmontagedemo.gif)
 
-For more information about using Animation Montages in Blueprints, see [Editing and Using Animation Montages in Blueprints](https://dev.epicgames.com/documentation/unreal-engine/animation-montage-editor-in-unreal-engine?application_version=5.8).
+For more information about using Animation Montages in Blueprints, see [Editing and Using Animation Montages in Blueprints](animation-montage-editor-in-unreal-engine.md).
 
 Within animation Montages, Sequences are organized into **Slot Groups** and **Slots**. Several sequences can be stored in a single Slot to produce animations and additional tracks can be created using different Slots.
 
-By default Sequences that occupy the same Slot and reside in the same Slot Group will override playback of any other sequence when triggered.
+> [!NOTE]
+>
+> By default Sequences that occupy the same Slot and reside in the same Slot Group will override playback of any other sequence when triggered.
 
-See the [Slots and Slots Groups](https://dev.epicgames.com/documentation/unreal-engine/animation-montage-in-unreal-engine?application_version=5.8#slotsandslotgroups) section below for more information on Slots.
+See the [Slots and Slots Groups](animation-montage-in-unreal-engine.md#slotsandslotgroups) section below for more information on Slots.
 
 ## Creating a Montage
 
@@ -26,11 +30,11 @@ To create a montage, right-click within the content browser then navigate to **A
 
 ![create an animation montage in the content browser](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/facf1aa5-fabc-49ab-9696-f4a6790e1755/createfromscratch.png)
 
-You can also create a Montage from an existing [Animation Sequence](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8) by **Right-Clicking** the Sequence in the **Content Browser** and selecting **Create > Create AnimMontage**.
+You can also create a Montage from an existing [Animation Sequence](animation-sequences-in-unreal-engine.md) by **Right-Clicking** the Sequence in the **Content Browser** and selecting **Create > Create AnimMontage**.
 
 ![create animation montage from an existing animation sequence](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/80672f9a-4dac-4e3d-a9f5-38728feb6a7a/createfromsequ.png)
 
-After creating an Animation Montage and opening the asset, the [Animation Sequence Editor](https://dev.epicgames.com/documentation/unreal-engine/animation-sequence-editor-in-unreal-engine?application_version=5.8) opens and populates the **Timeline** with an Animation Montage workspace.
+After creating an Animation Montage and opening the asset, the [Animation Sequence Editor](animation-sequence-editor-in-unreal-engine.md) opens and populates the **Timeline** with an Animation Montage workspace.
 
 ## Timeline
 
@@ -50,24 +54,26 @@ To create a Montage Section **Right-Click** within the top track, select **Creat
 
 ![creating an animation montage section header](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/248a9c9a-1bf4-44bd-becd-8d33d9aa4efd/createmontagesection.gif)
 
-After creating a Montage Section it appears in the [Montage Sections Panel](https://dev.epicgames.com/documentation/unreal-engine/animation-montage-in-unreal-engine?application_version=5.8#montagesectionspanel).
+After creating a Montage Section it appears in the [Montage Sections Panel](animation-montage-in-unreal-engine.md#montagesectionspanel).
 
 To remove a Section, **Right-Click** the Section header and select **Delete Montage Section**.
 
 ### Montage Track
 
-Under the Montage Track header, you can add and manage Animation Sequence tracks, organize tracks by Slot Groups or Slots, and see Timing indicators for [Notifies](https://dev.epicgames.com/documentation/unreal-engine/animation-notifies-in-unreal-engine?application_version=5.8).
+Under the Montage Track header, you can add and manage Animation Sequence tracks, organize tracks by Slot Groups or Slots, and see Timing indicators for [Notifies](animation-notifies-in-unreal-engine.md).
 
 ![montage track highlighted in the editor timeline](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/30dcfc98-1662-4aa5-b876-10b94f79d108/sequencetrack.png)
-
-
-You can switch the Sequence Track you are previewing in the Editor by opening the drop-down menu on the desired track. Then, toggle **Preview Slot** under the **Other Options** heading.
+> [!NOTE]
+>
+> You can switch the Sequence Track you are previewing in the Editor by opening the drop-down menu on the desired track. Then, toggle **Preview Slot** under the **Other Options** heading.
 
 ### Slots and Slot Groups
 
 Within Animation Montages, Animation sequences are organized and played in Slots. A Slot occupies a mesh or part of a mesh, and when an animation is placed into the Slot from the animation Montage it can then be played on the Animation Blueprint in that Slot. A Slot track is a succession of sequences that can hold any number of Animation Sequences. By using Montage Sections these sequences can be used in any order dictated by gameplay logic or player input.
 
-You should not overlap animations as Sequences will interfere with one another if they are played at the same time on the same Slot.
+> [!NOTE]
+>
+> You should not overlap animations as Sequences will interfere with one another if they are played at the same time on the same Slot.
 
 To play Sequences on different parts of your Character, animations can be divided into Slot Groups. These Slot Groups can be set up to play on separate parts of your character using the Anim Graph. For example you can use an upper body Slot and a lower body slot, to play separate animations on the upper body and lower body at the same time.
 
@@ -77,16 +83,18 @@ To change or add Slots to the Montage, click the Slot dropdown menu on the Slot 
 
 | Name | Description |
 | --- | --- |
-| **Slot name** | Exposes a menu where you can change the current Slot. If this is the topmost Slot track, then selecting a Slot that is part of a different [Slot Group](https://dev.epicgames.com/documentation/unreal-engine/animation-montage-in-unreal-engine?application_version=5.8#slotgroups) will change the Montage's Slot Group. |
+| **Slot name** | Exposes a menu where you can change the current Slot. If this is the topmost Slot track, then selecting a Slot that is part of a different [Slot Group](animation-montage-in-unreal-engine.md#slotgroups) will change the Montage's Slot Group. |
 | **New Slot** | Adds a new Slot Track using a pre-existing Slot. |
 | **Delete Slot** | Deletes the Slot. |
 | **Duplicate Slot** | Duplicates the Slot track and its contents into a new Slot track. |
 | **Preview Slot** | If you have more than one Slot track, enabling this will cause the contents of this Slot to preview in the Viewport. |
-| **Slot Manager** | Opens the [Slot Manager](https://dev.epicgames.com/documentation/unreal-engine/animation-montage-in-unreal-engine?application_version=5.8#creatingandmanagingslots) panel. |
+| **Slot Manager** | Opens the [Slot Manager](animation-montage-in-unreal-engine.md#creatingandmanagingslots) panel. |
 
-For the best results when using multiple slots, you should ensure that the timing of animations involved from end-to-end is the same length.
+> [!NOTE]
+>
+> For the best results when using multiple slots, you should ensure that the timing of animations involved from end-to-end is the same length.
 
-For more information on Slots and Slot Groups, see the [Slots](https://dev.epicgames.com/documentation/unreal-engine/animation-slots-in-unreal-engine?application_version=5.8) documentation.
+For more information on Slots and Slot Groups, see the [Slots](animation-slots-in-unreal-engine.md) documentation.
 
 ### Timing
 
@@ -104,7 +112,7 @@ Within the details panel, you can edit and manage properties of the assets conta
 
 ![highlighted details panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f91d5d99-e874-4a11-a74a-b918e312976c/detailspanel.png)
 
-For more information about using the details panel with specific Montage elements see [Editing and Using Animation Montages](https://dev.epicgames.com/documentation/unreal-engine/animation-montage-editor-in-unreal-engine?application_version=5.8)
+For more information about using the details panel with specific Montage elements see [Editing and Using Animation Montages](animation-montage-editor-in-unreal-engine.md)
 
 ## Montage Sections Panel
 
@@ -141,14 +149,16 @@ You can **right-click** the Child Montage Segment in the Slot Track and override
 In the Slot Track, you can substitute any animation for any other, even if they are of different lengths. Unreal Engine automatically adjusts the play rate, start time, and end time of the replacement animation so that it uses the same portion and runs at the same time as the original. Animations that have not been changed from the parent are shown in green, and animations that have been overridden are shown in yellow.
 
 ![replaced seqeunces will apear yellow in the timeline](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/da416d89-8bbb-4054-81bd-b44245adaf86/replacedsequence.png)
-
-
-Child montages cannot be used as parents for other child montages.
+> [!NOTE]
+>
+> Child montages cannot be used as parents for other child montages.
 
 ## Network Games
 
 When working on a project intended to be played over a network connection you can use Animation Montages to replicate Root Motion in network games. The replication process occurs by default but you first need to replicate the PlayMontage Node manually with a [RPC (Remote Procedure Call)](https://dev.epicgames.com/documentation/404).
 
-Only the replication and correction of the root motion are carried over when using a Play Montage node in a **RPC**.
+> [!NOTE]
+>
+> Only the replication and correction of the root motion are carried over when using a Play Montage node in a **RPC**.
 
-For more information on Network Projects, see the [Network Multiplayer](https://dev.epicgames.com/documentation/unreal-engine/networking-and-multiplayer-in-unreal-engine?application_version=5.8) documentation.
+For more information on Network Projects, see the [Network Multiplayer](networking-and-multiplayer-in-unreal-engine.md) documentation.

@@ -1,6 +1,6 @@
 # GetArraySize
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/GetArraySize
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getarraysize
 
 > Application Version: 5.8
 

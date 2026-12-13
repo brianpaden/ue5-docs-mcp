@@ -4,102 +4,23 @@
 
 > Application Version: 5.8
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 182,
-  "excerpt_assignment_id": 4390,
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The <strong>Directional Light</strong> simulates light that is being emitted from a source that is infinitely far away. This means that all shadows cast by this light will be parallel, making this the ideal choice for simulating sunlight. The Directional Light when placed can be set to one of three <strong>Mobility</strong> settings:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "<strong>Static</strong> - (pictured left) which means that the light cannot be changed in game. This is the fastest method for rendering and allows for baked lighting.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "<strong>Stationary</strong> - (also pictured left) which means the light will only have its shadowing and bounced lighting from static geometry baked by <strong>Lightmass</strong>, all other lighting will be dynamic. This setting also allows for the light to change color and intensity in game, but, it does not move and allows partial baked lighting.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "<strong>Moveable</strong> - (pictured left) which means the light is totally dynamic and allows for dynamic shadowing. This is the slowest in terms of rendering but allows for the most flexibility during gameplay.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "6No",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+The basics of understanding directional lights.
+
+The **Directional Light** simulates light that is being emitted from a source that is infinitely far away. This means that all shadows cast by this light will be parallel, making this the ideal choice for simulating sunlight. The Directional Light when placed can be set to one of three **Mobility** settings:
+
+- **Static** - (pictured left) which means that the light cannot be changed in game. This is the fastest method for rendering and allows for baked lighting.
+- **Stationary** - (also pictured left) which means the light will only have its shadowing and bounced lighting from static geometry baked by **Lightmass**, all other lighting will be dynamic. This setting also allows for the light to change color and intensity in game, but, it does not move and allows partial baked lighting.
+- **Moveable** - (pictured left) which means the light is totally dynamic and allows for dynamic shadowing. This is the slowest in terms of rendering but allows for the most flexibility during gameplay.
 
 Below you will see a representation of sunlight being cast through an opening in a roof.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27101253,
-  "caption_left": "Directional Light",
-  "image_right_id": 27101254,
-  "caption_right": "Directional Light Shadow Frustum",
-  "image_left": {
-    "id": 27101253,
-    "file_name": "directional_001.png",
-    "file_size": 867545,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T17:37:57.776+00:00",
-    "height": 1121,
-    "width": 770,
-    "storage_key": "696dfb93-ea6c-46c4-9098-462f548e8ea2",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27101254,
-    "file_name": "directional_002.png",
-    "file_size": 750423,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T17:37:57.839+00:00",
-    "height": 1121,
-    "width": 770,
-    "storage_key": "7fe1c8fe-3236-4339-a5a7-e9022bf0dbc6",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "696dfb93-ea6c-46c4-9098-462f548e8ea2",
-  "image_right_storage_key": "7fe1c8fe-3236-4339-a5a7-e9022bf0dbc6",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Directional Light](https://dev.epicgames.com/community/api/documentation/image/696dfb93-ea6c-46c4-9098-462f548e8ea2)
+
+_Directional Light_
+
+![Directional Light Shadow Frustum](https://dev.epicgames.com/community/api/documentation/image/7fe1c8fe-3236-4339-a5a7-e9022bf0dbc6)
+
+_Directional Light Shadow Frustum_
 
 The left image shows just the light, the right image has its **Shadow Frustum** enabled in order to see that the Directional Light is casting parallel light rays.
 
@@ -115,7 +36,7 @@ The Light category holds the settings you'll change most: how bright the light i
 
 | Property | Description |
 | --- | --- |
-| **Intensity** | Maximum illumination from the light, in lux. For more information, see [Physical Lighting Units](https://dev.epicgames.com/documentation/unreal-engine/using-physical-lighting-units-in-unreal-engine?application_version=5.8). |
+| **Intensity** | Maximum illumination from the light, in lux. For more information, see [Physical Lighting Units](using-physical-lighting-units-in-unreal-engine.md). |
 | **Light Color** | The color that the light emits. |
 | **Source Angle** | Angle subtended by a light source in degrees. Defaults to 0.5357, which is the angle for our sun. Larger values give softer shadows and broader specular highlights. |
 | **Source Soft Angle** | Angle subtended by a soft light source in degrees. |
@@ -141,7 +62,7 @@ The Light category holds the settings you'll change most: how bright the light i
 | **Contact Shadow Casting Intensity** | Intensity of the contact shadows cast by primitives with **Contact Shadow** enabled. A value of 0 casts no shadow. |
 | **Contact Shadow Non Casting Intensity** | Intensity of the contact shadows cast by primitives with **Contact Shadow** disabled. A value of 0 casts no shadow. |
 | **Cast Translucent Shadows** | Whether to cast dynamic shadows through translucent objects. |
-| **Cast Shadows from Cinematic Objects Only** | Whether the light should only cast shadows from components with **Cast Cinematic Shadow** enabled. This can be useful for setting up cinematic Movable spotlights aimed at characters and avoiding the shadow depth costs of the background. |
+| **Cast Shadows from Cinematic Objects Only** | Whether the light should only cast shadows from components with **Cast Cinematic Shadow** enabled. This can be useful for setting up cinematic Movable spotlights aimed at characters and avoiding the shadow depth costs of the background. > [!NOTE] > This option only works with dynamic shadow maps, not with static shadowing or Ray Traced Distance Field shadows. |
 | **Force Cached Shadows for Movable Primitives** | Enables cached shadows for movable primitives. |
 | **Lighting Channels** | Channels that this light should affect. |
 | **View Lighting Channels** | Controls which views this light affects. |
@@ -162,7 +83,7 @@ The Light category holds the settings you'll change most: how bright the light i
 
 ### Light Shafts
 
-Light shafts, sometimes called god rays, add screen-space rays around the light's direction through fog and atmosphere. For more information, see [Light Shafts](https://dev.epicgames.com/documentation/unreal-engine/using-light-shafts-in-unreal-engine?application_version=5.8).
+Light shafts, sometimes called god rays, add screen-space rays around the light's direction through fog and atmosphere. For more information, see [Light Shafts](using-light-shafts-in-unreal-engine.md).
 
 | Property | Description |
 | --- | --- |
@@ -189,7 +110,7 @@ These settings control how Lightmass treats this light when you build lighting. 
 
 ### Light Function
 
-A light function uses a material to filter the light's intensity, for example to project the shadows of moving clouds across a level. For more information, see [Light Functions](https://dev.epicgames.com/documentation/unreal-engine/using-light-functions-in-unreal-engine?application_version=5.8).
+A light function uses a material to filter the light's intensity, for example to project the shadows of moving clouds across a level. For more information, see [Light Functions](using-light-functions-in-unreal-engine.md).
 
 | Property | Description |
 | --- | --- |
@@ -227,7 +148,7 @@ This option is off by default, and there's no setting for it in the Details pane
 
 ### Distance Field Shadows
 
-These settings control ray traced distance field shadows, which use [Mesh Distance Fields](https://dev.epicgames.com/documentation/unreal-engine/mesh-distance-fields-in-unreal-engine?application_version=5.8) to cast soft area shadows with sharp contacts. On a directional light, they cover the distance beyond the dynamic shadow distance, which gives you cheaper shadows in the distance.
+These settings control ray traced distance field shadows, which use [Mesh Distance Fields](mesh-distance-fields-in-unreal-engine.md) to cast soft area shadows with sharp contacts. On a directional light, they cover the distance beyond the dynamic shadow distance, which gives you cheaper shadows in the distance.
 
 | Property | Description |
 | --- | --- |
@@ -238,26 +159,10 @@ These settings control ray traced distance field shadows, which use [Mesh Distan
 
 ### Atmosphere and Cloud
 
-Directional Lights support the [Sky Atmosphere](https://dev.epicgames.com/documentation/unreal-engine/sky-atmosphere-component-in-unreal-engine?application_version=5.8) and the [Volumetric Clouds](https://dev.epicgames.com/documentation/unreal-engine/volumetric-cloud-component-in-unreal-engine?application_version=5.8) features of Unreal Engine.
+Directional Lights support the [Sky Atmosphere](sky-atmosphere-component-in-unreal-engine.md) and the [Volumetric Clouds](volumetric-cloud-component-in-unreal-engine.md) features of Unreal Engine.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Additional information and demonstration can be found in the Volumetric Clouds page under the <a data-document-id=\"3224816\" href=\"https://dev.epicgames.com/documentation/unreal-engine/volumetric-cloud-component-in-unreal-engine?application_version=5.8\">Directional Light Interactions and Shadowing</a> section.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Additional information and demonstration can be found in the Volumetric Clouds page under the [Directional Light Interactions and Shadowing](volumetric-cloud-component-in-unreal-engine.md) section.
 
 | Property | Description |
 | --- | --- |

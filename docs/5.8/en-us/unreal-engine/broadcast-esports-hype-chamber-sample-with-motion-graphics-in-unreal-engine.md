@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn how to take 3D motion design to the next level with Unreal Engine's Broadcast Hype Chamber Sample.
+
 Real-time technology is becoming an increasingly important part of motion graphics and sports. Epic Games partnered with Capacity Studios to deliver a high-quality Broadcast Hype Chamber sample which demonstrates how to design, develop, and play out numerous animation elements for your esports show.
 
 Enter the Hype Chamber and learn how to drive a sports motion graphics package with advanced blueprinting and data table workflows.
@@ -19,10 +21,10 @@ By exploring this sample and this page, you'll learn about:
 To create a project with the Broadcast Hype Chamber sample, follow these steps:
 
 1. Access the [Broadcast Hype Chamber sample](https://fab.com/s/0d3553fc0080) from **Fab** and click **Add to My Library** for the project file to show in the **Epic Games Launcher**. Alternatively, you can search for the sample project using Fab in Launcher, or the Fab plugin for UE.
-2. From the **Epic Games Launcher**, go to **Unreal Engine > Library > Fab Library** to access the project.
+2. From the **Epic Games Launcher**, go to **Unreal Engine > Library > Fab Library** to access the project. > [!NOTE] > Sample projects only appear in **Fab Library** when you install the compatible engine version.
 3. Click **Create Project** and follow the on-screen instructions to download the sample and start a new project.
 
-To learn more about accessing sample content from Fab, see [Samples and Tutorials](https://dev.epicgames.com/documentation/unreal-engine/samples-and-tutorials-for-unreal-engine?application_version=5.8).
+To learn more about accessing sample content from Fab, see [Samples and Tutorials](samples-and-tutorials-for-unreal-engine.md).
 
 ## Playing Graphics and Animation
 
@@ -88,7 +90,7 @@ In **EsportsSample/\_ArtistElements/Blueprints**, double-click the **RC\_Esports
 
 ![Hype Chamber Remote Control Preset](https://dev.epicgames.com/community/api/documentation/image/fb78ad9c-0f06-47c7-a2db-fba62e287461)
 
-Launch the Remote Control Web Application to control the team graphics and text remotely by entering the URL **127.0.0.1:7000** on your local machine, or your computer's IP address with port 7000 on a second device. Refer to [Remote Control Web Application](https://dev.epicgames.com/documentation/unreal-engine/remote-control-web-application-for-unreal-engine?application_version=5.8) for more information about using the web application.
+Launch the Remote Control Web Application to control the team graphics and text remotely by entering the URL **127.0.0.1:7000** on your local machine, or your computer's IP address with port 7000 on a second device. Refer to [Remote Control Web Application](remote-control-web-application-for-unreal-engine.md) for more information about using the web application.
 
 ![Hype Chamber Remote Control Web Application](https://dev.epicgames.com/community/api/documentation/image/06b7d0b8-f0b5-461a-b904-ef921c2a88d5)
 
@@ -123,7 +125,7 @@ Follow these steps to add a new team to the selection.
 
 ## Batch Rendering with Movie Render Queue
 
-In the Content Browser, navigate to **EsportsSample/\_ArtistElements/Blueprints**. Right-click the **EUW\_VersioningUtility** [Editor Utility Widget](https://dev.epicgames.com/documentation/unreal-engine/creating-widgets-in-unreal-engine?application_version=5.8) Asset and choose **Run Editor Utility Widget**.
+In the Content Browser, navigate to **EsportsSample/\_ArtistElements/Blueprints**. Right-click the **EUW\_VersioningUtility** [Editor Utility Widget](creating-widgets-in-unreal-engine.md) Asset and choose **Run Editor Utility Widget**.
 
 The Editor Utility Widget opens in a new window.
 

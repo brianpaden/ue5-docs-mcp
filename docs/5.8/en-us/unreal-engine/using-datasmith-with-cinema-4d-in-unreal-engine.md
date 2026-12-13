@@ -4,33 +4,39 @@
 
 > Application Version: 5.8
 
-This page describes how Datasmith imports scenes from Maxon Cinema 4D into Unreal Editor. It follows the basic process outlined in the [Datasmith Overview](https://dev.epicgames.com/documentation/unreal-engine/datasmith-plugins-overview?application_version=5.8) and [About the Datasmith Import Process](https://dev.epicgames.com/documentation/unreal-engine/datasmith-import-process-in-unreal-engine?application_version=5.8), but adds some special translation behavior that is specific to Cinema 4D. If you're planning to use Datasmith to import scenes from Cinema 4D into Unreal Editor, reading this page can help you understand how your scene is translated, and how you can work with the results in Unreal Editor.
+Describes special considerations that apply only when you use Datasmith to bring scenes from Maxon Cinema 4D into the Unreal Editor.
 
-![Cinema 4D](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b7afc169-875d-45c8-a4bd-bc333a86055a/c4d-ue4-comparison-c4d.png)
+This page describes how Datasmith imports scenes from Maxon Cinema 4D into Unreal Editor. It follows the basic process outlined in the [Datasmith Overview](working-with-content/datasmith/Overview/) and About the Datasmith Import Process, but adds some special translation behavior that is specific to Cinema 4D. If you're planning to use Datasmith to import scenes from Cinema 4D into Unreal Editor, reading this page can help you understand how your scene is translated, and how you can work with the results in Unreal Editor.
 
-![Unreal Engine](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fa8aa030-1bb7-49b2-99d0-058eac010f10/c4d-ue4-comparison-ue4.png)
+![Cinema 4D](https://dev.epicgames.com/community/api/documentation/image/bc7a6d53-f610-42d9-b137-cdca784c6e0f)
+
+_Cinema 4D_
+
+![Unreal Engine](https://dev.epicgames.com/community/api/documentation/image/f8ba6d4a-27c8-452a-8165-1ba9e994eb5f)
+
+_Unreal Engine_
 
 ***Credit:** The classroom scene used on this page is courtesy of [Turbosquid](https://www.turbosquid.com/) user [scripter](https://www.turbosquid.com/Search/Artists/scripter).*
 
 ## Cinema 4D Workflow
 
-Datasmith uses a **Direct** workflow for Cinema 4D. This means that to get your Cinema 4D content into Unreal using Datasmith, you need to do the following:
+Datasmith uses a **Direct** workflow for Cinema 4D. This means that to get your Cinema 4D content into Unreal Engine using Datasmith, you need to do the following:
 
-1. In Cinema 4D, save your scene to a `.c4d` file. From the main menu in Cinema 4D, do one of the following:
-   * If you are using a more recent version of Cinema 4D, select **File > Save Project for Cineware** option.
-   * If you are using an older version you might need to select **File > Save Project for Melange** instead.
-2. In Unreal Engine, enable the **Datasmith C4D Importer** Plugin for your Project. To learn how to enable a plugin, see [Working wih Plugins](https://dev.epicgames.com/documentation/unreal-engine/working-with-plugins-in-unreal-engine?application_version=5.8).
-3. In Unreal Engine, use the Datasmith import options to import the `.c4d` file into your project. For instructions, see [Importing Datasmith Content into Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/importing-datasmith-content-into-unreal-engine?application_version=5.8).
+1. In Cinema 4D, save your scene to a `.c4d` file. From the main menu in Cinema 4D, do one of the following: If you are using a more recent version of Cinema 4D, select **File > Save Project for Cineware** option. If you are using an older version you might need to select **File > Save Project for Melange** instead.
+2. In Unreal Engine, enable the **Datasmith C4D Importer** Plugin for your Project. To learn how to enable a plugin, see [Working wih Plugins](understanding-the-basics/customizing-unreal-engine/working-with-plugins/).
+3. In Unreal Engine, use the Datasmith import options to import the `.c4d` file into your project. For instructions, see [Importing Datasmith Content into Unreal Engine](importing-datasmith-content-into-unreal-engine.md).
 
-In Cinema 4D versions prior to R22, you can configure Cinema 4D to automatically include the information Datasmith needs when you save a `.c4d` file.
-
-1. From the main menu, select **Edit > Preferences**.
-2. On the **Files** tab of the **Preferences** dialog, enable the following options:
-
-   * **Save Polygons for Melange**.
-   * **Save Animations For Melange**.
-
-Enabling these options increases the size of the files you save. If file size is a concern, or you frequently work with Cinema 4D scenes that you don't need to import into Unreal Engine, you may prefer to use the **File > Save Project for Melange** option only when you need it.
+> [!TIP]
+> In Cinema 4D versions prior to R22, you can configure Cinema 4D to automatically include the information Datasmith needs when you save a `.c4d` file.
+>
+> 1. From the main menu, select **Edit > Preferences**.
+> 2. On the **Files** tab of the **Preferences** dialog, enable the following options: **Save Polygons for Melange**. **Save Animations For Melange**.
+>
+> ![Cinema 4D Preferences dialog](https://dev.epicgames.com/community/api/documentation/image/b5193f9d-182e-41c2-831d-1820f89c8102)
+>
+> _Cinema 4D Preferences dialog_
+>
+> Enabling these options increases the size of the files you save. If file size is a concern, or you frequently work with Cinema 4D scenes that you don't need to import into Unreal Engine, you may prefer to use the **File > Save Project for Melange** option only when you need it.
 
 ## Geometry
 
@@ -42,8 +48,8 @@ To influence the granularity of the Static Mesh Assets and Actors that Datasmith
 
 For example you can do the following:
 
-* Use the **Connect Objects** command in Cinema 4D to merge two objects into a single object. See [Connect Objects](https://help.maxon.net/c4d/en-us/#html/5666.html) in the Cinema 4D documentation.
-* For more flexibility, use the **Connect Object** in Cinema 4D to combine objects that are closer than a given threshold value into a single mesh. In this case, the Datasmith importer produces a single Static Mesh Asset for the combined mesh, but the connected pieces remain separate objects in Cinema 4D. See [Connect Object](https://help.maxon.net/c4d/en-us/#html/OCONNECTOR.html) in the Cinema 4D documentation.
+- Use the **Connect Objects** command in Cinema 4D to merge two objects into a single object. See [Connect Objects](https://help.maxon.net/c4d/en-us/#html/5666.html) in the Cinema 4D documentation.
+- For more flexibility, use the **Connect Object** in Cinema 4D to combine objects that are closer than a given threshold value into a single mesh. In this case, the Datasmith importer produces a single Static Mesh Asset for the combined mesh, but the connected pieces remain separate objects in Cinema 4D. See [Connect Object](https://help.maxon.net/c4d/en-us/#html/OCONNECTOR.html) in the Cinema 4D documentation.
 
 ### Object Visibility
 
@@ -63,25 +69,25 @@ If you use instances, cloners, or arrays in your Cinema 4D scene to place copies
 
 The Unreal Engine, like most real-time renderers, automatically culls triangles that face away from the camera in order to maximize performance. However, Cinema 4D can render geometry with or without this [backface culling](https://help.maxon.net/c4d/en-us/#html/45030.html). Depending on how you set up Cinema 4D, you may not be used to taking the facing direction of your surfaces into account. If your scene contains single-sided geometry for which the surface normals of the faces point away from the typical viewing direction, that geometry may seem to disappear when viewed from certain angles in the Unreal Engine.
 
-For example, the image below shows a book that was modeled with one of its surface normals facing inward. After the scene is imported into Unreal, the front cover at first appears to be missing. In this case, flipping the normal direction of the surface makes the sides appear as they should.
+For example, the image below shows a book that was modeled with one of its surface normals facing inward. After the scene is imported into Unreal Engine, the front cover at first appears to be missing. In this case, flipping the normal direction of the surface makes the sides appear as they should.
 
-![Book in Cinema 4D](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8f169928-fbd7-46ac-bb27-51241bb2ed20/backface-compare-c4d.png)
+![Book in Cinema 4D](https://dev.epicgames.com/community/api/documentation/image/fe9d50f2-1dc3-4229-b8dc-b1c3b1cdbae8)
 
-![Book in Unreal Engine](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/994ad06a-234c-45b6-80c6-8690ce285248/backface-compare-ue4.png)
+_Book in Cinema 4D_
+
+![Book in Unreal Engine](https://dev.epicgames.com/community/api/documentation/image/b0c49a19-54b4-41e1-95a9-39d8a3402b5c)
+
+_Book in Unreal Engine_
 
 You can avoid this problem by verifying in Cinema 4D that your surfaces are facing in the direction you expect. There are a few ways you can do this. For example:
 
-* You can enable the **Options > Backface Culling** setting for your viewport. This hides all faces whose normals are pointing away from the camera, the same way they are hidden in Unreal Engine.
-* When you are in Polygons mode, selected faces show up with a yellow highlight when they are facing toward you, but a blue highlight when facng away from you.
-
-  ![Back faces are blue](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/091f9a90-3450-4f76-a842-76792ef5d0c6/backface-facingcolor.png "Back faces are blue")
-* You can configure your viewport to show vertex normals as white lines that extend from the center of each face. Choose **Options > Configure** and go to the **Attributes** panel. Make sure the **Polygon Normals** setting is enabled, and disable its **Selected Only** option to visualize the normals for all faces in the model that you have selected while you're in Polygons mode.
-
-  ![Show vertex normals on all surfaces](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/329c70a1-1791-446f-bfbf-c98ce9d65dce/viewport-attributes.png "Show vertex normals on all surfaces")
+- You can enable the **Options > Backface Culling** setting for your viewport. This hides all faces whose normals are pointing away from the camera, the same way they are hidden in Unreal Engine. ![Backface Culling option](https://dev.epicgames.com/community/api/documentation/image/ff54ebd9-7bd2-473c-87e1-e5e11b58b21b)
+- When you are in Polygons mode, selected faces show up with a yellow highlight when they are facing toward you, but a blue highlight when facng away from you. ![Back faces are blue](https://dev.epicgames.com/community/api/documentation/image/5d693237-e27b-4544-a14a-d1dc1b1b0f47)
+- You can configure your viewport to show vertex normals as white lines that extend from the center of each face. Choose **Options > Configure** and go to the **Attributes** panel. Make sure the **Polygon Normals** setting is enabled, and disable its **Selected Only** option to visualize the normals for all faces in the model that you have selected while you're in Polygons mode. ![Show vertex normals on all surfaces](https://dev.epicgames.com/community/api/documentation/image/35ec27dc-61de-4f12-8adf-d5de980b0707)
 
 When you find faces with inversed normals in Cinema 4D, you can flip them around using the **Reverse Normals** command. See the [Cinema 4D documentation](https://help.maxon.net/c4d/en-us/#html/5670.html).
 
-For a complete discussion and more possible solutions, see [Datasmith Import Process](https://dev.epicgames.com/documentation/unreal-engine/datasmith-import-process-in-unreal-engine?application_version=5.8).
+For a complete discussion and more possible solutions, see Datasmith Import Process.
 
 ## Lights
 
@@ -91,10 +97,10 @@ The following table describes how Datasmith maps Cinema 4D light types into Unre
 
 | Cinema 4D | Unreal Engine |
 | --- | --- |
-| Point light, IES light | [Point Light](https://dev.epicgames.com/documentation/404) |
-| Spot light, Target light |  |
-| Area light, PBR light | [DatasmithAreaLight Blueprint](https://dev.epicgames.com/documentation/unreal-engine/datasmith-import-process-in-unreal-engine?application_version=5.8#lights) |
-| Sun light, Infinite light |  |
+| Point light, IES light | [Point Light](building-virtual-worlds/lighting-and-shadows/light-types-and-mobility/Point) |
+| Spot light, Target light |   |
+| Area light, PBR light | DatasmithAreaLight Blueprint |
+| Sun light, Infinite light |   |
 
 ## Cameras
 
@@ -106,9 +112,9 @@ When Datasmith imports a Cinema 4D scene into Unreal Engine, it creates a hierar
 
 Possible differences include:
 
-* **Object ordering:** In Unreal Editor the **Outliner** orders Actors at each level of the hierarchy alphabetically. Actors might appear in a different order than their counterpart objects in Cinema 4D, but it does not affect their hierarchical relationships.
-* **Object names:** The names of the Actors Datasmith creates can only contain alphanumeric characters, hyphens, and underscores. If the name of a Cinema 4D object contains any other characters, Datasmith converts them to underscores automatically.
-* **Baking procedural elements:** During the import process, Datasmith bakes procedural features of the Cinema 4D scene, and replaces them with sets of static Actorsthat replicate their effects. This can affect the final hierarchy in Unreal Engine. See the next section for details.
+- **Object ordering:** In Unreal Editor the **Outliner** orders Actors at each level of the hierarchy alphabetically. Actors might appear in a different order than their counterpart objects in Cinema 4D, but it does not affect their hierarchical relationships.
+- **Object names:** The names of the Actors Datasmith creates can only contain alphanumeric characters, hyphens, and underscores. If the name of a Cinema 4D object contains any other characters, Datasmith converts them to underscores automatically.
+- **Baking procedural elements:** During the import process, Datasmith bakes procedural features of the Cinema 4D scene, and replaces them with sets of static Actorsthat replicate their effects. This can affect the final hierarchy in Unreal Engine. See the next section for details.
 
 ### How Datasmith Bakes Cinema 4D Procedural Features
 
@@ -122,61 +128,61 @@ If you use procedural features extensively in Cinema 4D, it can produce complex 
 
 When you import a Cinema 4D scene, Datasmith imports every named layer that has at least one object in it. It does not import empty layers, meaning layers in the Cinema 4D scene that have no objects in them. Datasmith assigns Level Actors it creates in Unreal Engine to the same Layer their counterpart objects are assigned to in the Cinema 4D scene.
 
-To view imported layers, use the Layers panel (see [Layers Panel](https://dev.epicgames.com/documentation/unreal-engine/layers-panel-in-unreal-engine?application_version=5.8))
+To view imported layers, use the Layers panel (see [Layers Panel](layers-panel-in-unreal-engine.md))
 
 ## Cinema 4D Materials
 
 Datasmith creates a new Material Asset in the Unreal Engine Project for each Standard Material and Physical Material in your Cinema 4D scene.
 
-The goal of these Material Assets is to respect the way you've set up the surfaces to look in Cinema 4D, while exposing properties that help you take advantage of Unreal's physically based renderer.
+The goal of these Material Assets is to respect the way you've set up the surfaces to look in Cinema 4D, while exposing properties that help you take advantage of Unreal Engine's physically based renderer.
 
 To modify a Material:
 
 1. Double-click it in the **Content Browser**. Or, select an Actor in your Level that uses the Material you want to modify, and double-click the Material in the **Details** panel.
-2. You'll open the Material Instance Editor shown below, where you can use the settings in the **Details** panel to modify the properties imported from Cinema 4D. You can also modify other built-in parameters exposed by the Unreal renderer.
+2. You'll open the Material Instance Editor shown below, where you can use the settings in the **Details** panel to modify the properties imported from Cinema 4D. You can also modify other built-in parameters exposed by the Unreal Engine renderer. ![Material Instance Editor with a Cinema 4D Material](https://dev.epicgames.com/community/api/documentation/image/ab2e4a10-9138-425d-8c60-70b4daf3fd7c)
 
-For more information about how to use the Material Instance Editor, see [Material Instance Editor UI](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-instance-editor-ui?application_version=5.8).
+For more information about how to use the Material Instance Editor, see [Material Instance Editor UI](unreal-engine-material-instance-editor-ui.md).
 
 ### Working with Material Channels
 
 When you edit a Material imported from Cinema 4D, the top of the **Details** panel lists the different types of Cinema 4D channels that Datasmith handles during the import process. If you're used to working with materials in Cinema 4D, the effect of these channels and their settings should be familiar to you already.
 
-![Material channels](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d04d28da-6df7-4034-88db-416c98f5293a/material-channels.png "Material channels")
+![Material channels](https://dev.epicgames.com/community/api/documentation/image/9d142738-e74d-4bf4-9aba-42bc7cb51e89)
 
 When a channel is activated in the top **00 Global** section, the **Details** panel also contains a section lower down where you can configure settings related specifically to that channel. These settings expose the most important properties that you can set for the corresponding channel in Cinema 4D.
 
 For example, the channels activated in the image above make additional sections appear. You can see those sections in the image below: **Color** (1), **Reflectance** (2), **Specular** (3), and **Normal** (4).
 
-![Settings for enabled channels](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/91ce079f-589e-493e-b6c1-80c31e237c23/material-channels-settings.png "Settings for enabled channels")
+![Settings for enabled channels](https://dev.epicgames.com/community/api/documentation/image/29b00f09-4085-40b7-98ae-ff8f6a6b6fbf)
 
+> [!NOTE]
+> The only exception to this rule is the Reflection Color channel. When the **Use\_ReflectionColor** setting is activated, new **Reflection Color** and **Reflection Color Strength** settings are added to the **01\_Color** group.
+>
+> ![Reflection Color settings](https://dev.epicgames.com/community/api/documentation/image/1f924fb5-118a-4573-819e-2734a5ac87ca)
 
-The only exception to this rule is the Reflection Color channel. When the **Use\_ReflectionColor** setting is activated, new **Reflection Color** and **Reflection Color Strength** settings are added to the **01\_Color** group.
-
-![Reflection Color settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ae1f02ab-7cb3-44ab-8d47-982db75250b8/material-reflectioncolor.png "Reflection Color settings")
-
-
-The values you set in the **Reflectance** channel affect multiple Material output channels in the Unreal Engine, including the [Roughness](https://dev.epicgames.com/documentation/unreal-engine/physically-based-materials-in-unreal-engine?application_version=5.8#roughness), [Metallic](https://dev.epicgames.com/documentation/unreal-engine/physically-based-materials-in-unreal-engine?application_version=5.8#metallic), and [Specular](https://dev.epicgames.com/documentation/unreal-engine/physically-based-materials-in-unreal-engine?application_version=5.8#specular) channels. Due to these complex relationships, Datasmith only translates one layer from the Cinema 4D Reflectance channel.
+> [!NOTE]
+> The values you set in the **Reflectance** channel affect multiple Material output channels in the Unreal Engine, including the [Roughness](designing-visuals-rendering-and-graphics/materials/physically-based-materials#roughness), [Metallic](designing-visuals-rendering-and-graphics/materials/physically-based-materials#metallic), and [Specular](designing-visuals-rendering-and-graphics/materials/physically-based-materials#specular) channels. Due to these complex relationships, Datasmith only translates one layer from the Cinema 4D Reflectance channel.
 
 ### Controlling Texture UVs
 
 At the bottom of the **Details** panel, you'll see settings that control the UV mapping for all channels in the Material. By changing these settings, you can change the way that the Material applies texture maps to the geometry of the Static Meshes it shades. The values you set here apply to *all* channels that use texture maps. These settings have similar effects to the offset and tiling settings for [Texture Tags](https://help.maxon.net/c4d/en-us/#html/TTEXTURE-ID_TAGPROPERTIES.html) in Cinema 4d:
 
-![Global UV settings that affect all channels with texture maps](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/320b822a-3eec-402f-9021-46c01f9db78e/material-globaluv.png "Global UV settings that affect all channels with texture maps")
+![Global UV settings that affect all channels with texture maps](https://dev.epicgames.com/community/api/documentation/image/e067e2bb-6874-4eaa-ad1c-957b2dc75e5e)
 
 Each channel that offers a texture map in its settings also has its own optional UV wrapping controls. For example, the **04\_Normal** channel accepts a normal map texture, so it also offers a setting that activates a secondary set of UV controls that apply only to the normal map texture:
 
-![Use per-channel UV settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e1b32667-5488-4b60-86f6-058cffe72e35/material-channeluv.png "Use per-channel UV settings")
+![Use per-channel UV settings](https://dev.epicgames.com/community/api/documentation/image/2e8db6f4-0ed0-42ee-a42d-9a78ea1560c9)
 
 When you enable this option, a new set of UV mapping controls are added to the channel settings:
 
-![Per-channel UV settings enabled](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e01da43e-ef17-46dc-8536-8309cdc1e880/material-channeluv-activated.png "Per-channel UV settings enabled")
+![Per-channel UV settings enabled](https://dev.epicgames.com/community/api/documentation/image/8f6a17df-a5aa-47fa-821d-b4a44ff9d2a4)
 
-
-If you customize both the general UV settings in the **UV** group and the settings for a specific channel, the effects are added together.
+> [!TIP]
+> If you customize both the general UV settings in the **UV** group and the settings for a specific channel, the effects are added together.
 
 ### Parent Materials
 
-Each Material Asset that Datasmith creates is a [Material Instance](https://dev.epicgames.com/documentation/unreal-engine/instanced-materials-in-unreal-engine?application_version=5.8). The parent of this Material Instance is always the **C4DMaster** Material that is built in to the Datasmith Plugin. You can open up this parent Material to see how each of the properties exposed in the Material Instance are wired together in the Material graph. You can also modify the parent Material to expose other properties, or to change the way the existing properties are taken into account during the shading calculations. See [Modifying a Datasmith Master Material](https://dev.epicgames.com/documentation/unreal-engine/modifying-a-datasmith-master-material-in-unreal-engine?application_version=5.8).
+Each Material Asset that Datasmith creates is a [Material Instance](designing-visuals-rendering-and-graphics/materials/material-instances). The parent of this Material Instance is always the **C4DMaster** Material that is built in to the Datasmith Plugin. You can open up this parent Material to see how each of the properties exposed in the Material Instance are wired together in the Material graph. You can also modify the parent Material to expose other properties, or to change the way the existing properties are taken into account during the shading calculations. See [Modifying a Datasmith Master Material](modifying-a-datasmith-master-material-in-unreal-engine.md).
 
 ### Material Import Limitations
 
@@ -188,22 +194,18 @@ In these cases, if you need the result in Unreal Engine to closely match what yo
 
 If your Cinema 4D scene contains any elements whose 3D transforms are animated over time, including keyframe animations, [MoGraph](https://help.maxon.net/c4d/en-us/#html/7439.html?highlight=mograph), or [Dynamics](https://help.maxon.net/c4d/en-us/#html/42854.html), Datasmith automatically imports those animated transforms into a new Level Sequence Asset. You can use the **Sequencer** Tool to play back your animation in Unreal Editor, and use Blueprint to manage interactive playback at runtime.
 
-For important details about how to work with the Level Sequences that Datasmith produces, see the Animations section of [About the Import Process](https://dev.epicgames.com/documentation/unreal-engine/datasmith-import-process-in-unreal-engine?application_version=5.8#animations).
+For important details about how to work with the Level Sequences that Datasmith produces, see the Animations section of About the Import Process.
 
 ## User Data
 
 In Cinema 4D, you can add User Data to objects in a scene by choosing **User Data > Manage User Data** in the **Attributes** panel. For more information about adding User Data in Cinema 4D, see the [Cinema 4D documentation](https://help.maxon.net/c4d/en-us/#html/5826.html).
 
-![User Data set on an object in Cinema 4D](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/636b957d-3b1b-4c6a-b51f-f6f829f7c6c2/c4d-userdata.png "User Data set on an object in Cinema 4D")
+![User Data set on an object in Cinema 4D](https://dev.epicgames.com/community/api/documentation/image/53d1f4fe-ba5b-4d09-a89e-eb0f3a06fb10)
 
-Datasmith imports User Data from Cinema 4D objects, and stores it as Datasmith Metadata on the corresponding Level Actors. You can access this metadata in the Unreal Editor using Blueprint or Python, and in the Engine at runtime using Blueprint. For more information, see [Accessing Metadata in Blueprint and Python](https://dev.epicgames.com/documentation/unreal-engine/using-datasmith-metadata-in-unreal-engine?application_version=5.8#accessingmetadatainblueprintandpython).
+Datasmith imports User Data from Cinema 4D objects, and stores it as Datasmith Metadata on the corresponding Level Actors. You can access this metadata in the Unreal Editor using Blueprint or Python, and in the Engine at runtime using Blueprint. For more information, see [Accessing Metadata in Blueprint and Python](working-with-content/datasmith/using-datasmith-metadata#accessingmetadatainblueprintandpython).
 
 A few important notes apply to the data conversion:
 
-* In Cinema 4D, you can organize User Data into hierarchical groups, but Datasmith Metadata in Unreal Engine is always a flat list of keys and values. If your User Data contains any groups, Datasmith does the following:
-
-  + flattens the hierarchy.
-  + Puts all metadata keys from all groups into a single flat list.
-  + Discards the group names.
-* Regardless of the data type you set for your User Data in Cinema 4D, the value stored in the Datasmith Metadata is always a string. Wherever possible, Datasmith converts the original data value into a string that you can parse to extract the relevant information. However, some Cinema 4D data types are not supported, such as gradients, links to other scene objects, priority values, splines, and so on.
-* Metadata key names can only contain alphanumeric characters, hyphens, and underscores. If the name of your User Data in Cinema 4D contains any other characters, Datasmith converts them to underscores automatically.
+- In Cinema 4D, you can organize User Data into hierarchical groups, but Datasmith Metadata in Unreal Engine is always a flat list of keys and values. If your User Data contains any groups, Datasmith does the following: flattens the hierarchy. Puts all metadata keys from all groups into a single flat list. Discards the group names.
+- Regardless of the data type you set for your User Data in Cinema 4D, the value stored in the Datasmith Metadata is always a string. Wherever possible, Datasmith converts the original data value into a string that you can parse to extract the relevant information. However, some Cinema 4D data types are not supported, such as gradients, links to other scene objects, priority values, splines, and so on.
+- Metadata key names can only contain alphanumeric characters, hyphens, and underscores. If the name of your User Data in Cinema 4D contains any other characters, Datasmith converts them to underscores automatically.

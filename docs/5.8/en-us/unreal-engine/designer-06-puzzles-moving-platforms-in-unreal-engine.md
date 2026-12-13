@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-In this tutorial, you’ll create logic to power a moving platform, and activate it with the gameplay objects you built in [Puzzles: Switches and Cubes](https://dev.epicgames.com/documentation/unreal-engine/designer-05-puzzles-switches-and-cubes-in-unreal-engine?application_version=5.8). You’ll also incorporate the game mechanic time into your puzzle.
+In the second part of the platformer puzzle, create the moving platforms with blueprints and learn how to debug your script.
+
+In this tutorial, you’ll create logic to power a moving platform, and activate it with the gameplay objects you built in [Puzzles: Switches and Cubes](designer-05-puzzles-switches-and-cubes-in-unreal-engine.md). You’ll also incorporate the game mechanic time into your puzzle.
 
 By using a modular workflow, you’ll be able to modify the platform's scale, movement, destination, and speed from the viewport. You’ll also be able to choose which platform any switch activates in a single click.
 
@@ -12,7 +14,7 @@ With this flexibility, you can make changes to your level and test its functiona
 
 ## Before You Begin
 
-This tutorial assumes you already have an understanding of the following topics, which are covered in the previous sections of [Design a Puzzle Adventure](https://dev.epicgames.com/documentation/unreal-engine/design-a-puzzle-adventure-game-in-unreal-engine?application_version=5.8):
+This tutorial assumes you already have an understanding of the following topics, which are covered in the previous sections of [Design a Puzzle Adventure](design-a-puzzle-adventure-game-in-unreal-engine.md):
 
 - Materials
 - Blueprints
@@ -20,7 +22,7 @@ This tutorial assumes you already have an understanding of the following topics,
 - Blueprint Interfaces
 - Play-In-Editor mode
 
-You’ll need the following assets created in [Create a Key](https://dev.epicgames.com/documentation/unreal-engine/designer-02-create-a-key-in-unreal-engine?application_version=5.8) and [Puzzles: Switches and Cubes](https://dev.epicgames.com/documentation/unreal-engine/designer-05-puzzles-switches-and-cubes-in-unreal-engine?application_version=5.8):
+You’ll need the following assets created in [Create a Key](designer-02-create-a-key-in-unreal-engine.md) and [Puzzles: Switches and Cubes](designer-05-puzzles-switches-and-cubes-in-unreal-engine.md):
 
 - `BP_Switch`
 - `BP_Cube`
@@ -76,40 +78,26 @@ To make your platform’s scale quickly customizable from within the Level Edito
 
 Your **Construction Script** graph should now look like this:
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If copying this snippet into your graph, you’ll need to connect the <b>Construction Script</b> entry node to <b>Set World Scale 3D</b>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
+> [!NOTE]
+> If copying this snippet into your graph, you’ll need to connect the **Construction Script** entry node to **Set World Scale 3D**.
+
+**Construction Script Snippet**
+
+_Blueprint graph snippet:_
+
+```text
+Begin Object Class=/Script/BlueprintGraph.K2Node_FunctionEntry Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AdventureGame/Designer/Blueprints/Platforms/BP_Platform.BP_Platform:UserConstructionScript.K2Node_FunctionEntry_0'"
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="UserConstructionScript")
+   NodeGuid=0B8EFF6A41192B33BC00F3A209857071
+   CustomProperties Pin (PinId=341688B748056C8B2E41BA869D6A2B86,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_CallFunction_0 9FC0B4EF47DC1BCB62B42DB3DA5AD9CC,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AdventureGame/Designer/Blueprints/Platforms/BP_Platform.BP_Platform:UserConstructionScript.K2Node_CallFunction_0'"
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.SceneComponent'",MemberName="SetWorldScale3D")
+   NodePosX=416
+   NodePosY=-16
 ```
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "blueprint",
-  "title": "Construction Script Snippet",
-  "code_preview": "\nBegin Object Class=/Script/BlueprintGraph.K2Node_FunctionEntry Name=&quot;K2Node_FunctionEntry_0&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_FunctionEntry&#39;/Game/AdventureGame/Designer/Blueprints/Platforms/BP_Platform.BP_Platform:UserConstructionScript.K2Node_FunctionEntry_0&#39;&quot;\n   FunctionReference=(MemberParent=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.Actor&#39;&quot;,MemberName=&quot;UserConstructionScript&quot;)\n   NodeGuid=0B8EFF6A41192B33BC00F3A209857071\n   CustomProperties Pin (PinId=341688B748056C8B2E41BA869D6A2B86,PinName=&quot;then&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;exec&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_CallFunction_0 9FC0B4EF47DC1BCB62B42DB3DA5AD9CC,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\nEnd Object\nBegin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name=&quot;K2Node_CallFunction_0&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_CallFunction&#39;/Game/AdventureGame/Designer/Blueprints/Platforms/BP_Platform.BP_Platform:UserConstructionScript.K2Node_CallFunction_0&#39;&quot;\n   FunctionReference=(MemberParent=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.SceneComponent&#39;&quot;,MemberName=&quot;SetWorldScale3D&quot;)\n   NodePosX=416\n   NodePosY=-16\n",
-  "lines_of_code": 35,
-  "id": 114748,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMTQ3NDgsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0NyswMDowMCJ9--07dd8515bb30da2c7496317a4d5ed03fd7f6966efa5214acd303117222a99f5e",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+<!-- truncated: 9 of 35 lines --> — see [source](designer-06-puzzles-moving-platforms-in-unreal-engine.md)
 
 If you go back to the blueprint’s **Viewport** tab, you’ll see the construction script applied to the platform’s new scale values.
 
@@ -152,24 +140,8 @@ Your drafted logic states that the platform requires two locations:
 
 To keep your work modular, you’ll define the start location by referencing the platform's instance. You’ll define the end location by referencing a **target point actor**.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "A <b>target point</b> is a non-rendering actor that has coordinate data. You can use target points as spawn points, to set animation paths, to guide AI movement, or to control the orientation of joints in IK rigs.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> A **target point** is a non-rendering actor that has coordinate data. You can use target points as spawn points, to set animation paths, to guide AI movement, or to control the orientation of joints in IK rigs.
 
 You’ll also need vectors to store the coordinate data from the platform instance and the target point actor, and implement it within `BP_Platform`:
 
@@ -203,21 +175,24 @@ With your variables created, you can add logic:
 
 Your **EventGraph** should now look like this:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "blueprint",
-  "title": "EventGraph Snippet",
-  "code_preview": "Begin Object Class=/Script/BlueprintGraph.K2Node_Event Name=&quot;K2Node_Event_0&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_Event&#39;/Game/AdventureGame/Designer/Blueprints/Platforms/BP_Platform.BP_Platform:EventGraph.K2Node_Event_0&#39;&quot;\n   EventReference=(MemberParent=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.Actor&#39;&quot;,MemberName=&quot;ReceiveBeginPlay&quot;)\n   bOverrideFunction=True\n   bCommentBubblePinned=True\n   NodeGuid=2C97884B43495F7123524DADDDEBC0CA\n   CustomProperties Pin (PinId=B4378DBB49FD38B37A84AF8605F7BA0F,PinName=&quot;OutputDelegate&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;delegate&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.Actor&#39;&quot;,MemberName=&quot;ReceiveBeginPlay&quot;),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n   CustomProperties Pin (PinId=53F1D24145800404E49EC28A1F78E7F1,PinName=&quot;then&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;exec&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_VariableSet_0 C1C176934F45B0FB9CC9768B1F5D8CCC,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\nEnd Object\nBegin Object Class=/Script/BlueprintGraph.K2Node_VariableSet Name=&quot;K2Node_VariableSet_0&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_VariableSet&#39;/Game/AdventureGame/Designer/Blueprints/Platforms/BP_Platform.BP_Platform:EventGraph.K2Node_VariableSet_0&#39;&quot;\n   VariableReference=(MemberName=&quot;StartLocation&quot;,MemberGuid=75B894384A43E01984343CB43EA9E1CC,bSelfContext=True)\n",
-  "lines_of_code": 56,
-  "id": 114749,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMTQ3NDksInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0NyswMDowMCJ9--a9614306b17e32d6d8e65c8d1b459ea57c2a654221b06a91cd49a129f1e023eb",
-  "settings": {
-    "is_hidden": false
-  }
-}
+**EventGraph Snippet**
+
+_Blueprint graph snippet:_
+
+```text
+Begin Object Class=/Script/BlueprintGraph.K2Node_Event Name="K2Node_Event_0" ExportPath="/Script/BlueprintGraph.K2Node_Event'/Game/AdventureGame/Designer/Blueprints/Platforms/BP_Platform.BP_Platform:EventGraph.K2Node_Event_0'"
+   EventReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveBeginPlay")
+   bOverrideFunction=True
+   bCommentBubblePinned=True
+   NodeGuid=2C97884B43495F7123524DADDDEBC0CA
+   CustomProperties Pin (PinId=B4378DBB49FD38B37A84AF8605F7BA0F,PinName="OutputDelegate",Direction="EGPD_Output",PinType.PinCategory="delegate",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveBeginPlay"),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=53F1D24145800404E49EC28A1F78E7F1,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_VariableSet_0 C1C176934F45B0FB9CC9768B1F5D8CCC,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableSet Name="K2Node_VariableSet_0" ExportPath="/Script/BlueprintGraph.K2Node_VariableSet'/Game/AdventureGame/Designer/Blueprints/Platforms/BP_Platform.BP_Platform:EventGraph.K2Node_VariableSet_0'"
+   VariableReference=(MemberName="StartLocation",MemberGuid=75B894384A43E01984343CB43EA9E1CC,bSelfContext=True)
 ```
+
+<!-- truncated: 10 of 56 lines --> — see [source](designer-06-puzzles-moving-platforms-in-unreal-engine.md)
 
 Now you can create a target point actor in your level for the Blueprint to reference:
 
@@ -254,21 +229,24 @@ To create custom events, follow these steps:
 
 Your **EventGraph** should now look like this:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "blueprint",
-  "title": "EventGraph Snippet",
-  "code_preview": "Begin Object Class=/Script/BlueprintGraph.K2Node_Event Name=&quot;K2Node_Event_0&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_Event&#39;/Game/AdventureGame/Designer/Blueprints/Platforms/BP_Platform.BP_Platform:EventGraph.K2Node_Event_0&#39;&quot;\n   EventReference=(MemberParent=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.Actor&#39;&quot;,MemberName=&quot;ReceiveBeginPlay&quot;)\n   bOverrideFunction=True\n   bCommentBubblePinned=True\n   NodeGuid=2C97884B43495F7123524DADDDEBC0CA\n   CustomProperties Pin (PinId=B4378DBB49FD38B37A84AF8605F7BA0F,PinName=&quot;OutputDelegate&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;delegate&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.Actor&#39;&quot;,MemberName=&quot;ReceiveBeginPlay&quot;),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n   CustomProperties Pin (PinId=53F1D24145800404E49EC28A1F78E7F1,PinName=&quot;then&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;exec&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_VariableSet_0 C1C176934F45B0FB9CC9768B1F5D8CCC,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\nEnd Object\nBegin Object Class=/Script/BlueprintGraph.K2Node_VariableSet Name=&quot;K2Node_VariableSet_0&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_VariableSet&#39;/Game/AdventureGame/Designer/Blueprints/Platforms/BP_Platform.BP_Platform:EventGraph.K2Node_VariableSet_0&#39;&quot;\n   VariableReference=(MemberName=&quot;StartLocation&quot;,MemberGuid=75B894384A43E01984343CB43EA9E1CC,bSelfContext=True)\n",
-  "lines_of_code": 102,
-  "id": 114750,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMTQ3NTAsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0NyswMDowMCJ9--59be207f5f6446beb6e2b209d8e54338ced93ab11f468e15baba626451a27754",
-  "settings": {
-    "is_hidden": false
-  }
-}
+**EventGraph Snippet**
+
+_Blueprint graph snippet:_
+
+```text
+Begin Object Class=/Script/BlueprintGraph.K2Node_Event Name="K2Node_Event_0" ExportPath="/Script/BlueprintGraph.K2Node_Event'/Game/AdventureGame/Designer/Blueprints/Platforms/BP_Platform.BP_Platform:EventGraph.K2Node_Event_0'"
+   EventReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveBeginPlay")
+   bOverrideFunction=True
+   bCommentBubblePinned=True
+   NodeGuid=2C97884B43495F7123524DADDDEBC0CA
+   CustomProperties Pin (PinId=B4378DBB49FD38B37A84AF8605F7BA0F,PinName="OutputDelegate",Direction="EGPD_Output",PinType.PinCategory="delegate",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveBeginPlay"),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=53F1D24145800404E49EC28A1F78E7F1,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_VariableSet_0 C1C176934F45B0FB9CC9768B1F5D8CCC,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableSet Name="K2Node_VariableSet_0" ExportPath="/Script/BlueprintGraph.K2Node_VariableSet'/Game/AdventureGame/Designer/Blueprints/Platforms/BP_Platform.BP_Platform:EventGraph.K2Node_VariableSet_0'"
+   VariableReference=(MemberName="StartLocation",MemberGuid=75B894384A43E01984343CB43EA9E1CC,bSelfContext=True)
 ```
+
+<!-- truncated: 10 of 102 lines --> — see [source](designer-06-puzzles-moving-platforms-in-unreal-engine.md)
 
 If you test your platform in PIE mode, the platform won't do anything. This is because custom events only signal an event; they need further logic to describe the platform’s movement.
 
@@ -278,8 +256,8 @@ To power your custom events, you’ll use a **Timeline** node. Within a timeline
 
 To create a timeline, follow these steps:
 
-1. Right-click in the **EventGraph**, search for and create **Add Timeline**.
-2. Name the timeline node `TM_MovePlatform`.
+1. Right-click in the **EventGraph**, search for and create **Add Timeline**. > [!NOTE] > Make sure you don’t select Add Timeline Component.
+2. Name the timeline node `TM_MovePlatform`. > [!TIP] > When you created the timeline node, a **TM\_MovePlatform** reference appears in the **Components** list of the **My Blueprint** panel. Similar to other components, you can use this reference in the graph to get or set its properties.
 3. Connect the **Exec** pin from **evMoveForward** to the **Play** pin of **TM\_MovePlatform**.
 4. Connect the **Exec** pin from **evStop** to the **Stop** pin of **TM\_MovePlatform**.
 5. Connect the **Exec** pin from **evMoveBackward** to the **Reverse** pin. ![TM-move-platform-node-connected-to-custom-event-nodes](https://dev.epicgames.com/community/api/documentation/image/12f124c7-fb9e-485a-8fb0-967e44fb503f)
@@ -298,24 +276,8 @@ Your Timeline should now look like this:
 
 To create movement, you’ll instruct the platform to incrementally set itself a new location per each game frame, along a linear path, between the start and end locations. If you’re familiar with animation software, you can think of this as tweening. To do this, you’ll use a **Lerp** (linear interpolation) node.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Lerp nodes use an alpha, like the one you created in <code class=\"inline-code\">TM_MovePlatform</code>, to incrementally blend between two values. You can use lerps to interpolate colors, materials, or in this case, locations.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Lerp nodes use an alpha, like the one you created in `TM_MovePlatform`, to incrementally blend between two values. You can use lerps to interpolate colors, materials, or in this case, locations.
 
 To create a lerp and connect it to your existing logic, follow these steps:
 
@@ -328,21 +290,24 @@ To create a lerp and connect it to your existing logic, follow these steps:
 
 Your **EventGraph** should now look like this:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "blueprint",
-  "title": "EventGraph Snippet",
-  "code_preview": "Begin Object Class=/Script/BlueprintGraph.K2Node_Event Name=&quot;K2Node_Event_0&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_Event&#39;/Game/AdventureGame/Designer/Blueprints/Platforms/BP_Platform.BP_Platform:EventGraph.K2Node_Event_0&#39;&quot;\n   EventReference=(MemberParent=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.Actor&#39;&quot;,MemberName=&quot;ReceiveBeginPlay&quot;)\n   bOverrideFunction=True\n   bCommentBubblePinned=True\n   NodeGuid=2C97884B43495F7123524DADDDEBC0CA\n   CustomProperties Pin (PinId=B4378DBB49FD38B37A84AF8605F7BA0F,PinName=&quot;OutputDelegate&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;delegate&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.Actor&#39;&quot;,MemberName=&quot;ReceiveBeginPlay&quot;),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n   CustomProperties Pin (PinId=53F1D24145800404E49EC28A1F78E7F1,PinName=&quot;then&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;exec&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_VariableSet_0 C1C176934F45B0FB9CC9768B1F5D8CCC,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\nEnd Object\nBegin Object Class=/Script/BlueprintGraph.K2Node_VariableSet Name=&quot;K2Node_VariableSet_0&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_VariableSet&#39;/Game/AdventureGame/Designer/Blueprints/Platforms/BP_Platform.BP_Platform:EventGraph.K2Node_VariableSet_0&#39;&quot;\n   VariableReference=(MemberName=&quot;StartLocation&quot;,MemberGuid=75B894384A43E01984343CB43EA9E1CC,bSelfContext=True)\n",
-  "lines_of_code": 177,
-  "id": 114751,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMTQ3NTEsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0NyswMDowMCJ9--5dd61df6b607be86a8ec73d57558b6ecba594c34a24a3222803e18a0afdb2d88",
-  "settings": {
-    "is_hidden": false
-  }
-}
+**EventGraph Snippet**
+
+_Blueprint graph snippet:_
+
+```text
+Begin Object Class=/Script/BlueprintGraph.K2Node_Event Name="K2Node_Event_0" ExportPath="/Script/BlueprintGraph.K2Node_Event'/Game/AdventureGame/Designer/Blueprints/Platforms/BP_Platform.BP_Platform:EventGraph.K2Node_Event_0'"
+   EventReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveBeginPlay")
+   bOverrideFunction=True
+   bCommentBubblePinned=True
+   NodeGuid=2C97884B43495F7123524DADDDEBC0CA
+   CustomProperties Pin (PinId=B4378DBB49FD38B37A84AF8605F7BA0F,PinName="OutputDelegate",Direction="EGPD_Output",PinType.PinCategory="delegate",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveBeginPlay"),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=53F1D24145800404E49EC28A1F78E7F1,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_VariableSet_0 C1C176934F45B0FB9CC9768B1F5D8CCC,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableSet Name="K2Node_VariableSet_0" ExportPath="/Script/BlueprintGraph.K2Node_VariableSet'/Game/AdventureGame/Designer/Blueprints/Platforms/BP_Platform.BP_Platform:EventGraph.K2Node_VariableSet_0'"
+   VariableReference=(MemberName="StartLocation",MemberGuid=75B894384A43E01984343CB43EA9E1CC,bSelfContext=True)
 ```
+
+<!-- truncated: 10 of 177 lines --> — see [source](designer-06-puzzles-moving-platforms-in-unreal-engine.md)
 
 Now you have enough logic to test your platform. In the editor’s main toolbar, click the **Play** button to enter PIE mode. At runtime, your platform should move to the end location. The platform moves fast right now so it might be hard to observe. Next, you’ll add backwards movement so the platform moves continuously when active. Later, you’ll add a variable to slow it down.
 
@@ -371,21 +336,24 @@ To create a branch node and connect it to your existing logic, follow these step
 
 Your **EventGraph** should now look like this:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "blueprint",
-  "title": "EventGraph Snippet",
-  "code_preview": "Begin Object Class=/Script/BlueprintGraph.K2Node_Event Name=&quot;K2Node_Event_0&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_Event&#39;/Game/AdventureGame/Designer/Blueprints/Platforms/BP_Platform.BP_Platform:EventGraph.K2Node_Event_0&#39;&quot;\n   EventReference=(MemberParent=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.Actor&#39;&quot;,MemberName=&quot;ReceiveBeginPlay&quot;)\n   bOverrideFunction=True\n   bCommentBubblePinned=True\n   NodeGuid=2C97884B43495F7123524DADDDEBC0CA\n   CustomProperties Pin (PinId=B4378DBB49FD38B37A84AF8605F7BA0F,PinName=&quot;OutputDelegate&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;delegate&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.Actor&#39;&quot;,MemberName=&quot;ReceiveBeginPlay&quot;),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n   CustomProperties Pin (PinId=53F1D24145800404E49EC28A1F78E7F1,PinName=&quot;then&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;exec&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_VariableSet_0 C1C176934F45B0FB9CC9768B1F5D8CCC,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\nEnd Object\nBegin Object Class=/Script/BlueprintGraph.K2Node_VariableSet Name=&quot;K2Node_VariableSet_0&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_VariableSet&#39;/Game/AdventureGame/Designer/Blueprints/Platforms/BP_Platform.BP_Platform:EventGraph.K2Node_VariableSet_0&#39;&quot;\n   VariableReference=(MemberName=&quot;StartLocation&quot;,MemberGuid=75B894384A43E01984343CB43EA9E1CC,bSelfContext=True)\n",
-  "lines_of_code": 243,
-  "id": 114752,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMTQ3NTIsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0NyswMDowMCJ9--1640d2a440d2d8f597c7c6b7f2700e4bf2feb1b6638203f01bd86d7980fe809f",
-  "settings": {
-    "is_hidden": false
-  }
-}
+**EventGraph Snippet**
+
+_Blueprint graph snippet:_
+
+```text
+Begin Object Class=/Script/BlueprintGraph.K2Node_Event Name="K2Node_Event_0" ExportPath="/Script/BlueprintGraph.K2Node_Event'/Game/AdventureGame/Designer/Blueprints/Platforms/BP_Platform.BP_Platform:EventGraph.K2Node_Event_0'"
+   EventReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveBeginPlay")
+   bOverrideFunction=True
+   bCommentBubblePinned=True
+   NodeGuid=2C97884B43495F7123524DADDDEBC0CA
+   CustomProperties Pin (PinId=B4378DBB49FD38B37A84AF8605F7BA0F,PinName="OutputDelegate",Direction="EGPD_Output",PinType.PinCategory="delegate",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveBeginPlay"),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=53F1D24145800404E49EC28A1F78E7F1,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_VariableSet_0 C1C176934F45B0FB9CC9768B1F5D8CCC,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableSet Name="K2Node_VariableSet_0" ExportPath="/Script/BlueprintGraph.K2Node_VariableSet'/Game/AdventureGame/Designer/Blueprints/Platforms/BP_Platform.BP_Platform:EventGraph.K2Node_VariableSet_0'"
+   VariableReference=(MemberName="StartLocation",MemberGuid=75B894384A43E01984343CB43EA9E1CC,bSelfContext=True)
 ```
+
+<!-- truncated: 10 of 243 lines --> — see [source](designer-06-puzzles-moving-platforms-in-unreal-engine.md)
 
 ![Yellow-platform-raising-up-to-meet-top-of-wall](https://dev.epicgames.com/community/api/documentation/image/36865abc-58e4-4f0e-9ee3-78b213c43d0e)
 
@@ -411,21 +379,24 @@ Your variable list should now look like this:
 
 Your **EventGraph** should now look like this:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "blueprint",
-  "title": "EventGraph Snippet",
-  "code_preview": "Begin Object Class=/Script/BlueprintGraph.K2Node_Event Name=&quot;K2Node_Event_0&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_Event&#39;/Game/AdventureGame/Designer/Blueprints/Platforms/BP_Platform.BP_Platform:EventGraph.K2Node_Event_0&#39;&quot;\n   EventReference=(MemberParent=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.Actor&#39;&quot;,MemberName=&quot;ReceiveBeginPlay&quot;)\n   bOverrideFunction=True\n   bCommentBubblePinned=True\n   NodeGuid=2C97884B43495F7123524DADDDEBC0CA\n   CustomProperties Pin (PinId=B4378DBB49FD38B37A84AF8605F7BA0F,PinName=&quot;OutputDelegate&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;delegate&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.Actor&#39;&quot;,MemberName=&quot;ReceiveBeginPlay&quot;),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n   CustomProperties Pin (PinId=53F1D24145800404E49EC28A1F78E7F1,PinName=&quot;then&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;exec&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_VariableSet_0 C1C176934F45B0FB9CC9768B1F5D8CCC,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\nEnd Object\nBegin Object Class=/Script/BlueprintGraph.K2Node_VariableSet Name=&quot;K2Node_VariableSet_0&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_VariableSet&#39;/Game/AdventureGame/Designer/Blueprints/Platforms/BP_Platform.BP_Platform:EventGraph.K2Node_VariableSet_0&#39;&quot;\n   VariableReference=(MemberName=&quot;StartLocation&quot;,MemberGuid=75B894384A43E01984343CB43EA9E1CC,bSelfContext=True)\n",
-  "lines_of_code": 263,
-  "id": 114908,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMTQ5MDgsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0NyswMDowMCJ9--5932c20e04d231c2dd08aa6189fc39863b21f610de96a0dc32e06288b2e98019",
-  "settings": {
-    "is_hidden": false
-  }
-}
+**EventGraph Snippet**
+
+_Blueprint graph snippet:_
+
+```text
+Begin Object Class=/Script/BlueprintGraph.K2Node_Event Name="K2Node_Event_0" ExportPath="/Script/BlueprintGraph.K2Node_Event'/Game/AdventureGame/Designer/Blueprints/Platforms/BP_Platform.BP_Platform:EventGraph.K2Node_Event_0'"
+   EventReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveBeginPlay")
+   bOverrideFunction=True
+   bCommentBubblePinned=True
+   NodeGuid=2C97884B43495F7123524DADDDEBC0CA
+   CustomProperties Pin (PinId=B4378DBB49FD38B37A84AF8605F7BA0F,PinName="OutputDelegate",Direction="EGPD_Output",PinType.PinCategory="delegate",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveBeginPlay"),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=53F1D24145800404E49EC28A1F78E7F1,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_VariableSet_0 C1C176934F45B0FB9CC9768B1F5D8CCC,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableSet Name="K2Node_VariableSet_0" ExportPath="/Script/BlueprintGraph.K2Node_VariableSet'/Game/AdventureGame/Designer/Blueprints/Platforms/BP_Platform.BP_Platform:EventGraph.K2Node_VariableSet_0'"
+   VariableReference=(MemberName="StartLocation",MemberGuid=75B894384A43E01984343CB43EA9E1CC,bSelfContext=True)
 ```
+
+<!-- truncated: 10 of 263 lines --> — see [source](designer-06-puzzles-moving-platforms-in-unreal-engine.md)
 
 Test your platform in PIE mode. It should move forwards, wait, then move backwards, wait, and repeat indefinitely.
 
@@ -435,7 +406,7 @@ Finally, you need to activate your platform through `BP_Switch`.
 
 ## Connect the Switch to the Platform
 
-The platform should only move when `BP_Switch` is activated by a player or other object. You’ll use the Blueprint interface functions you created in [Puzzles: Switches and Cubes](https://dev.epicgames.com/documentation/unreal-engine/designer-05-puzzles-switches-and-cubes-in-unreal-engine?application_version=5.8), and your `Active` boolean, to signal when the platform should move forward and stop.
+The platform should only move when `BP_Switch` is activated by a player or other object. You’ll use the Blueprint interface functions you created in [Puzzles: Switches and Cubes](designer-05-puzzles-switches-and-cubes-in-unreal-engine.md), and your `Active` boolean, to signal when the platform should move forward and stop.
 
 To make the switch’s `BPI_Interaction` messages start and stop the platform’s movement, follow these steps:
 
@@ -452,7 +423,7 @@ To make the switch’s `BPI_Interaction` messages start and stop the platform’
 
 All of the logic that powers `BP_platform` is complete. Now that you’ve done the heavy lifting, you can modify which platform(s) a switch activates, where the platform travels to and from, and the platforms scale — all from the viewport. With these settings readily available from the viewport, you can design and test your level without continuously needing to edit the Blueprints.
 
-Next, you’ll populate the switch’s array that you created in [Puzzles: Switches and Cubes](https://dev.epicgames.com/documentation/unreal-engine/designer-05-puzzles-switches-and-cubes-in-unreal-engine?application_version=5.8).
+Next, you’ll populate the switch’s array that you created in [Puzzles: Switches and Cubes](designer-05-puzzles-switches-and-cubes-in-unreal-engine.md).
 
 ### Populate the Interact Object List
 
@@ -484,7 +455,7 @@ In this section, you’ll make adjustments and add additional functionality to y
 
 As you push the cube, you might notice that it feels very light and easy to push. This sensitivity to force can pose problems when players maneuver the cube through a puzzle or as it travels on a platform.
 
-To increase the [damping](https://dev.epicgames.com/documentation/en-us/unreal-engine/physics-damping-in-unreal-engine) on the cube, follow these steps:
+To increase the [damping](physics-damping-in-unreal-engine.md) on the cube, follow these steps:
 
 1. Open `BP_Cube` in the **Blueprint Editor** and select the **Cube** static mesh.
 2. In the **Details** panel, under **Physics**, set the **Linear Damping** `0.7` and **Angular Damping** to `0.8`. This is a suggested amount and might vary depending on your project’s needs.
@@ -503,7 +474,7 @@ To adjust the platform’s speed, follow these steps.
 3. **Compile** your Blueprint.
 4. In the **Details** panel, enable **Instance Editable**, add it to the **Setup** category, and set the **Default Value** to `2.0`. This is a suggested amount that will vary depending on your level.
 5. Go to the group of nodes near the top of your graph that starts with **Event BeginPlay**.
-6. Drag out from the **Exec** pin of the **Set End Location** node. Search for and create **Set Play Rate (Timeline)**. ![Create-a-set-play-rate-timeline](https://dev.epicgames.com/community/api/documentation/image/582c8b50-f213-4844-a1d0-486e30d4a4db)
+6. Drag out from the **Exec** pin of the **Set End Location** node. Search for and create **Set Play Rate (Timeline)**. > [!TIP] > You may need to uncheck **Context Sensitive** to find this node. ![Create-a-set-play-rate-timeline](https://dev.epicgames.com/community/api/documentation/image/582c8b50-f213-4844-a1d0-486e30d4a4db)
 7. From the **Target** pin of the **Set Play Rate** node, search for and create a **Get TM Move Platform** node. ![Create-a-get-tm-move-platform-node](https://dev.epicgames.com/community/api/documentation/image/089fd9cd-7dcd-47ba-9e4e-7824ad7081db)
 8. From the **New Rate** pin of **Set Play Rate**, drag out and create a **Divide** operator node. Set its **A** value to `1.0`. ![Create-a-divide-operator-node](https://dev.epicgames.com/community/api/documentation/image/cbb85907-0188-4b05-9dc0-efd459af1a44)
 9. From the **B** pin of the **Divide** node, drag out and create **Get TimeToTarget**. ![Create-a-get-time-to-target](https://dev.epicgames.com/community/api/documentation/image/df9f0aba-5f38-4f35-a673-ebfc869b1380)
@@ -511,21 +482,24 @@ To adjust the platform’s speed, follow these steps.
 
 Your **EventGraph** should now look like this:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "blueprint",
-  "title": "EventGraph Snippet",
-  "code_preview": "Begin Object Class=/Script/BlueprintGraph.K2Node_Event Name=&quot;K2Node_Event_0&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_Event&#39;/Game/AdventureGame/Designer/Blueprints/Platforms/BP_Platform.BP_Platform:EventGraph.K2Node_Event_0&#39;&quot;\n   EventReference=(MemberParent=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.Actor&#39;&quot;,MemberName=&quot;ReceiveBeginPlay&quot;)\n   bOverrideFunction=True\n   bCommentBubblePinned=True\n   NodeGuid=2C97884B43495F7123524DADDDEBC0CA\n   CustomProperties Pin (PinId=B4378DBB49FD38B37A84AF8605F7BA0F,PinName=&quot;OutputDelegate&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;delegate&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.Actor&#39;&quot;,MemberName=&quot;ReceiveBeginPlay&quot;),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n   CustomProperties Pin (PinId=53F1D24145800404E49EC28A1F78E7F1,PinName=&quot;then&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;exec&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_VariableSet_0 C1C176934F45B0FB9CC9768B1F5D8CCC,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\nEnd Object\nBegin Object Class=/Script/BlueprintGraph.K2Node_VariableSet Name=&quot;K2Node_VariableSet_0&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_VariableSet&#39;/Game/AdventureGame/Designer/Blueprints/Platforms/BP_Platform.BP_Platform:EventGraph.K2Node_VariableSet_0&#39;&quot;\n   VariableReference=(MemberName=&quot;StartLocation&quot;,MemberGuid=75B894384A43E01984343CB43EA9E1CC,bSelfContext=True)\n",
-  "lines_of_code": 356,
-  "id": 114909,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMTQ5MDksInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0NyswMDowMCJ9--7d6aca4171e3321409dfb6b94788f0048ceda0ca816256a7e812f27d824360fd",
-  "settings": {
-    "is_hidden": false
-  }
-}
+**EventGraph Snippet**
+
+_Blueprint graph snippet:_
+
+```text
+Begin Object Class=/Script/BlueprintGraph.K2Node_Event Name="K2Node_Event_0" ExportPath="/Script/BlueprintGraph.K2Node_Event'/Game/AdventureGame/Designer/Blueprints/Platforms/BP_Platform.BP_Platform:EventGraph.K2Node_Event_0'"
+   EventReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveBeginPlay")
+   bOverrideFunction=True
+   bCommentBubblePinned=True
+   NodeGuid=2C97884B43495F7123524DADDDEBC0CA
+   CustomProperties Pin (PinId=B4378DBB49FD38B37A84AF8605F7BA0F,PinName="OutputDelegate",Direction="EGPD_Output",PinType.PinCategory="delegate",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveBeginPlay"),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=53F1D24145800404E49EC28A1F78E7F1,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_VariableSet_0 C1C176934F45B0FB9CC9768B1F5D8CCC,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableSet Name="K2Node_VariableSet_0" ExportPath="/Script/BlueprintGraph.K2Node_VariableSet'/Game/AdventureGame/Designer/Blueprints/Platforms/BP_Platform.BP_Platform:EventGraph.K2Node_VariableSet_0'"
+   VariableReference=(MemberName="StartLocation",MemberGuid=75B894384A43E01984343CB43EA9E1CC,bSelfContext=True)
 ```
+
+<!-- truncated: 10 of 356 lines --> — see [source](designer-06-puzzles-moving-platforms-in-unreal-engine.md)
 
 Test your level in PIE mode and see how that changes the interaction between the platform and the cube. The cube should now stay on the platform when it moves.
 
@@ -537,76 +511,15 @@ Because you included the `TimeToTarget` variable in the Setup category, you can 
 
 We created a puzzle for Room 1 using the switch, cube, platform, and key assets described in this tutorial. If you’d like to copy our puzzle instead of creating your own, the sections below describe how to place assets exactly where we put them. Each section highlights an insight that we uncovered during playtesting that influenced our design choices.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To copy our puzzle, your Blueprints must be named as follows: ",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "BP_Switch",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "BP_Cube",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "BP_Platform",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "BP_Key",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "If you haven't made your assets according to this tutorial, the snippet may not copy as expected.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> To copy our puzzle, your Blueprints must be named as follows:
+>
+> - BP\_Switch
+> - BP\_Cube
+> - BP\_Platform
+> - BP\_Key
+>
+> If you haven't made your assets according to this tutorial, the snippet may not copy as expected.
 
 ### The Obstacles, Cubes, and Key
 
@@ -614,85 +527,16 @@ During playtesting, we discovered that players were struggling to control the ph
 
 We also discovered that we needed a way to reset our puzzle if the player failed. Since players are likely to knock cubes off of platforms while they play, we populated key locations with more cubes to reduce the amount of backtracking needed to reset the puzzle and replace destroyed cubes.
 
-```json
-{
-  "type": "sequence_slider",
-  "caption": "Room 1 Development Sequence",
-  "images": [
-    {
-      "image_id": 26071919,
-      "storage_key": "76fd615e-74de-413f-8b00-1071491d6de5",
-      "context": "documentation",
-      "image": {
-        "id": 26071919,
-        "file_name": "64-image.png",
-        "file_size": 2552219,
-        "content_type": "image/png",
-        "created_at": "2025-09-18T21:48:41.257+00:00",
-        "height": 911,
-        "width": 2220,
-        "storage_key": "76fd615e-74de-413f-8b00-1071491d6de5",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 26071920,
-      "storage_key": "a6c50357-5dfd-41b7-9c4d-59253bb07c4b",
-      "context": "documentation",
-      "image": {
-        "id": 26071920,
-        "file_name": "65-image.png",
-        "file_size": 2569143,
-        "content_type": "image/png",
-        "created_at": "2025-09-18T21:48:49.616+00:00",
-        "height": 907,
-        "width": 2216,
-        "storage_key": "a6c50357-5dfd-41b7-9c4d-59253bb07c4b",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 26071921,
-      "storage_key": "51edccd6-cf28-4346-a1d2-f7ca94dd01df",
-      "context": "documentation",
-      "image": {
-        "id": 26071921,
-        "file_name": "66-image.png",
-        "file_size": 2621523,
-        "content_type": "image/png",
-        "created_at": "2025-09-18T21:48:57.999+00:00",
-        "height": 911,
-        "width": 2220,
-        "storage_key": "51edccd6-cf28-4346-a1d2-f7ca94dd01df",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 26071922,
-      "storage_key": "a849011d-4346-4b51-99b0-c52835a8b91c",
-      "context": "documentation",
-      "image": {
-        "id": 26071922,
-        "file_name": "67-image.png",
-        "file_size": 2595734,
-        "content_type": "image/png",
-        "created_at": "2025-09-18T21:49:05.779+00:00",
-        "height": 907,
-        "width": 2215,
-        "storage_key": "a849011d-4346-4b51-99b0-c52835a8b91c",
-        "context": "documentation"
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+_Room 1 Development Sequence_
+
+1. ![Step 1](https://dev.epicgames.com/community/api/documentation/image/76fd615e-74de-413f-8b00-1071491d6de5)
+2. ![Step 2](https://dev.epicgames.com/community/api/documentation/image/a6c50357-5dfd-41b7-9c4d-59253bb07c4b)
+3. ![Step 3](https://dev.epicgames.com/community/api/documentation/image/51edccd6-cf28-4346-a1d2-f7ca94dd01df)
+4. ![Step 4](https://dev.epicgames.com/community/api/documentation/image/a849011d-4346-4b51-99b0-c52835a8b91c)
 
 To copy the obstacles into your level follow these steps:
 
-1. Copy the snippet below by clicking **Copy Full Snippet**.
+1. Copy the snippet below by clicking **Copy Full Snippet**. **Command Line Snippet** ```shell Begin Map Begin Level Begin Actor Class=/Script/Engine.StaticMeshActor Name=StaticMeshActor_32 Archetype="/Script/Engine.StaticMeshActor'/Script/Engine.Default__StaticMeshActor'" ExportPath="/Script/Engine.StaticMeshActor'/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.StaticMeshActor_32'" Begin Object Class=/Script/Engine.StaticMeshComponent Name="StaticMeshComponent0" Archetype="/Script/Engine.StaticMeshComponent'/Script/Engine.Default__StaticMeshActor:StaticMeshComponent0'" ExportPath="/Script/Engine.StaticMeshComponent'/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.StaticMeshActor_32.StaticMeshComponent0'" End Object Begin Object Name="StaticMeshComponent0" ExportPath="/Script/Engine.StaticMeshComponent'/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.StaticMeshActor_32.StaticMeshComponent0'" StaticMesh="/Script/Engine.StaticMesh'/Game/LevelPrototyping/Meshes/SM_Cube.SM_Cube'" StaticMeshImportVersion=1 StaticMeshDerivedDataKey="STATICMESH_FD1BFC73B5510AD60DFC65F62C1E933E_228332BAE0224DD294E232B87D83948FQuadricMeshReduction_V2$2e1_6D3AF6A2$2d5FD0$2d469B$2dB0D8$2dB6D9979EE5D2_CONSTRAINED0_100100000000000000000000000100000000000080FFFFFFFFFFFFFFFFFFFFFFFF000000000000803F00000000000000803F0000803F00000000000000003D19FC1626C9B248DECA64C7201D34D790CF7B09D3C0873700000000010000000100000000000000010000000100000000000000000000000100000001000000400000000000000001000000000000000000F03F000000000000F03F000000000000F03F0000803F00000000050000004E6F6E65000C00000030000000803FFFFFFFFF0000803FFFFFFFFF0000000000000041000000000000A0420303030000000000000000_RT00_0" RelativeLocation=(X=-5940.000136,Y=1669.999995,Z=-400.499900) ``` <!-- truncated: 10 of 573 lines --> — see [source](designer-06-puzzles-moving-platforms-in-unreal-engine.md)
 2. In the Unreal Editor, click **Edit > Paste** or **Ctrl + V** in the viewport.
 
 ### The Platforms
@@ -701,7 +545,7 @@ In the same way that adding more physics cubes acted as a puzzle reset, we added
 
 To copy the obstacles into your level follow these steps:
 
-1. Copy the snippet below by clicking **Copy Full Snippet**.
+1. Copy the snippet below by clicking **Copy Full Snippet**. **Command Line Snippet** ```shell Begin Map Begin Level Begin Actor Class=/Game/AdventureGame/Designer/Blueprints/Platforms/BP_Platform.BP_Platform_C Name=BP_MovingPlatform_C_16 Archetype="/Game/AdventureGame/Designer/Blueprints/Platforms/BP_Platform.BP_Platform_C'/Game/AdventureGame/Designer/Blueprints/Platforms/BP_Platform.Default__BP_Platform_C'" ExportPath="/Game/AdventureGame/Designer/Blueprints/Platforms/BP_Platform.BP_Platform_C'/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.BP_MovingPlatform_C_16'" Begin Object Class=/Script/Engine.SceneComponent Name="DefaultSceneRoot" Archetype="/Script/Engine.SceneComponent'/Game/AdventureGame/Designer/Blueprints/Platforms/BP_Platform.BP_Platform_C:DefaultSceneRoot_GEN_VARIABLE'" ExportPath="/Script/Engine.SceneComponent'/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.BP_MovingPlatform_C_16.DefaultSceneRoot'" End Object Begin Object Class=/Script/Engine.StaticMeshComponent Name="Platform" Archetype="/Script/Engine.StaticMeshComponent'/Game/AdventureGame/Designer/Blueprints/Platforms/BP_Platform.BP_Platform_C:Platform_GEN_VARIABLE'" ExportPath="/Script/Engine.StaticMeshComponent'/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.BP_MovingPlatform_C_16.Platform'" End Object Begin Object Class=/Script/Engine.TimelineComponent Name="TM_MovePlatform" ExportPath="/Script/Engine.TimelineComponent'/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.BP_MovingPlatform_C_16.TM_MovePlatform'" End Object Begin Object Name="DefaultSceneRoot" ExportPath="/Script/Engine.SceneComponent'/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.BP_MovingPlatform_C_16.DefaultSceneRoot'" ``` <!-- truncated: 10 of 280 lines --> — see [source](designer-06-puzzles-moving-platforms-in-unreal-engine.md)
 2. In the Unreal Editor, click **Edit > Paste** or **Ctrl + V** in the viewport.
 3. Connect the platforms to the corresponding target point: `BP_Platform1` references **TargetPoint1** `BP_Platform2` references **TargetPoint2** `BP_Platform3` references **TargetPoint3** `BP_Platform4` references **TargetPoint4** `BP_Platform5` references **TargetPoint5**
 
@@ -711,7 +555,7 @@ We used the InteractObjectList array to connect some switches to multiple platfo
 
 To copy the obstacles into your level follow these steps:
 
-1. Copy the snippet below by clicking **Copy Full Snippet**.
+1. Copy the snippet below by clicking **Copy Full Snippet**. **Command Line Snippet** ```shell Begin Map Begin Level Begin Actor Class=/Game/AdventureGame/Designer/Blueprints/Activation/BP_Switch.BP_Switch_C Name=BP_ActivationPlate_C_9 Archetype="/Game/AdventureGame/Designer/Blueprints/Activation/BP_Switch.BP_Switch_C'/Game/AdventureGame/Designer/Blueprints/Activation/BP_Switch.Default__BP_Switch_C'" ExportPath="/Game/AdventureGame/Designer/Blueprints/Activation/BP_Switch.BP_Switch_C'/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.BP_ActivationPlate_C_9'" Begin Object Class=/Script/Engine.SceneComponent Name="DefaultSceneRoot" Archetype="/Script/Engine.SceneComponent'/Game/AdventureGame/Designer/Blueprints/Activation/BP_Switch.BP_Switch_C:DefaultSceneRoot_GEN_VARIABLE'" ExportPath="/Script/Engine.SceneComponent'/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.BP_ActivationPlate_C_9.DefaultSceneRoot'" End Object Begin Object Class=/Script/Engine.StaticMeshComponent Name="Switch" Archetype="/Script/Engine.StaticMeshComponent'/Game/AdventureGame/Designer/Blueprints/Activation/BP_Switch.BP_Switch_C:Switch_GEN_VARIABLE'" ExportPath="/Script/Engine.StaticMeshComponent'/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.BP_ActivationPlate_C_9.Switch'" End Object Begin Object Class=/Script/Engine.BoxComponent Name="Trigger" Archetype="/Script/Engine.BoxComponent'/Game/AdventureGame/Designer/Blueprints/Activation/BP_Switch.BP_Switch_C:Trigger_GEN_VARIABLE'" ExportPath="/Script/Engine.BoxComponent'/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.BP_ActivationPlate_C_9.Trigger'" End Object Begin Object Name="DefaultSceneRoot" ExportPath="/Script/Engine.SceneComponent'/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.BP_ActivationPlate_C_9.DefaultSceneRoot'" ``` <!-- truncated: 10 of 115 lines --> — see [source](designer-06-puzzles-moving-platforms-in-unreal-engine.md)
 2. In the Unreal Editor, click **Edit > Paste** or **Ctrl + V** in the viewport.
 3. Connect each switch to the correct platform: `BP_Switch1` references `BP_Platform1`. `BP_Switch2` references `BP_Platform2` and `BP_Platform 3`. `BP_Switch3` references `BP_Platform5`.
 
@@ -719,4 +563,4 @@ Now, test your level to make sure it’s working properly and see if you can bea
 
 ## Next Up
 
-[Create a Trap and Apply Damage](https://dev.epicgames.com/documentation/unreal-engine/designer-07-traps-and-damage-in-unreal-engine?application_version=5.8)
+[Create a Trap and Apply Damage](designer-07-traps-and-damage-in-unreal-engine.md)

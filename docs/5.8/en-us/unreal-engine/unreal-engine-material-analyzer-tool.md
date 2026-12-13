@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-The **Material Analyzer** is a developer tool that helps you identify and analyze all Materials, or [Material instances](https://dev.epicgames.com/documentation/unreal-engine/instanced-materials-in-unreal-engine?application_version=5.8), in your project. This enables you to make changes that can provide savings in shader permutations and data storage. When you select a Material or Material instance to analyze, the tool will find all descendants of that Material (or all descendants of the Material instance's parent Material). The tool also identifies all of the base property overrides, static switches, and static component mask parameters.
+This page describes how to locate and use the Material Analyzer tool.
+
+The **Material Analyzer** is a developer tool that helps you identify and analyze all Materials, or [Material instances](instanced-materials-in-unreal-engine.md), in your project. This enables you to make changes that can provide savings in shader permutations and data storage. When you select a Material or Material instance to analyze, the tool will find all descendants of that Material (or all descendants of the Material instance's parent Material). The tool also identifies all of the base property overrides, static switches, and static component mask parameters.
 
 ## Opening the Material Analyzer
 
@@ -15,6 +17,8 @@ The **Material Analyzer** is a developer tool that helps you identify and analyz
 
    ![Select Material to analyze](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1c89aa2e-a046-4b84-8867-7c25b1362c3a/select-material-to-analyze.png)
 3. The Material Analyzer tool displays a list of all instances of the Material you selected.
+
+   ![Material Analyzer instance list](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d33e7420-a9fd-46e3-a931-508e35a9cb54/material-analyzer-results.png)
 
 ## Viewing the Suggestion List
 

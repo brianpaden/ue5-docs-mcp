@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Read and update player achievements.
+
 An **achievement** is a goal or trophy, awarded outside of a game environment, unlocked or rewarded for accomplishing in-game tasks. Achievements give you a way to incentivize, challenge, and reward players. You can use them to:
 
 - Guide players through a game
@@ -15,27 +17,11 @@ The **Online Services Achievements Interface** provides you with tools to read a
 You can set up the following mechanisms to unlock achievements depending on the interface's configuration:
 
 - **Platform-service Managed**: Achievements are automatically unlocked by the platform service when associated stats reach predefined thresholds.
-- **Title-managed (automatic)**: Achievements are automatically unlocked by the title when associated stats reach predefined thresholds. See the [Configure Automatic Title-Managed Achievements](https://dev.epicgames.com/documentation/unreal-engine/achievements-interface-in-unreal-engine?application_version=5.5) section below for more information.
+- **Title-managed (automatic)**: Achievements are automatically unlocked by the title when associated stats reach predefined thresholds. See the [Configure Automatic Title-Managed Achievements](achievements-interface-in-unreal-engine.md) section below for more information.
 - **Title-managed (manual)**: Achievements are manually unlocked by the title according to title logic and the `UnlockAchievements` function.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The availability of these three options varies depending on the online service implementation/platform that you use. Consult the documentation for your particular online service implementation for more information.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The availability of these three options varies depending on the online service implementation/platform that you use. Consult the documentation for your particular online service implementation for more information.
 
 ## API Overview
 
@@ -92,44 +78,23 @@ The achievements interface communicates its functionality primarily through thre
 
 The achievements interface does not require engine configuration when achievements are either platform-service managed or title-managed and manually unlocked. You must configure the engine if your achievement progress is title-managed and you want achievements to automatically unlock when one or more stats reach a predefined threshold.
 
-For automatically-unlocking, title-managed achievements, the achievements interface works in conjunction with the [Stats Interface](https://dev.epicgames.com/documentation/unreal-engine/stats-interface-in-unreal-engine?application_version=5.5). You must configure the engine for this mechanism to set up unlock rules for achievements and establish conditions based on stats defined with stats interface configuration.
+For automatically-unlocking, title-managed achievements, the achievements interface works in conjunction with the [Stats Interface](stats-interface-in-unreal-engine.md). You must configure the engine for this mechanism to set up unlock rules for achievements and establish conditions based on stats defined with stats interface configuration.
 
 ### General Syntax
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "DefaultEngine.ini",
-  "code_preview": "[OnlineServices.Achievements]\n\tbIsTitleManaged=true\n\t!UnlockRules=ClearRules\n\t+UnlockRules=(AchievementId=&lt;AchievementId1&gt;, Conditions=((StatName=&lt;StatName&gt;, UnlockThreshold=&quot;&lt;Type&gt;:&lt;Value&gt;&quot;), ...))\n\t+UnlockRules=(AchievementId=&lt;AchievementId2&gt;, Conditions=((StatName=&lt;StatName&gt;, UnlockThreshold=&quot;&lt;Type&gt;:&lt;Value&gt;&quot;), ...))\n\t...",
-  "lines_of_code": 6,
-  "id": 149394,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNDkzOTQsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNjozNiswMDowMCJ9--ea2aeefcec47f77a835faa1a1257b53d11366603e78f4ae2e5487852aa0fcac1",
-  "settings": {
-    "is_hidden": false
-  }
-}
+**DefaultEngine.ini**
+
+```cpp
+[OnlineServices.Achievements]
+	bIsTitleManaged=true
+	!UnlockRules=ClearRules
+	+UnlockRules=(AchievementId=<AchievementId1>, Conditions=((StatName=<StatName>, UnlockThreshold="<Type>:<Value>"), ...))
+	+UnlockRules=(AchievementId=<AchievementId2>, Conditions=((StatName=<StatName>, UnlockThreshold="<Type>:<Value>"), ...))
+	...
 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For automatically-unlocking, title-managed achievements to update based on stats changes, you must set the <code>bIsTitleManaged</code> flag to <code>true</code>. This flag configures the client to listen for the Online Services Stats Interface's <code>FStatsUpdated</code> event to automatically update achievement state in response to stats changes. The <code>bIsTitleManaged</code> flag's default value is <code>false</code>. If you do not set this flag to <code>true</code>, achievements will not automatically update based on stat changes configured in the achievements definitions in <code>DefaultEngine.ini</code>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For automatically-unlocking, title-managed achievements to update based on stats changes, you must set the `bIsTitleManaged` flag to `true`. This flag configures the client to listen for the Online Services Stats Interface's `FStatsUpdated` event to automatically update achievement state in response to stats changes. The `bIsTitleManaged` flag's default value is `false`. If you do not set this flag to `true`, achievements will not automatically update based on stat changes configured in the achievements definitions in `DefaultEngine.ini`.
 
 The list of `Conditions` within `UnlockRules` contains individual condition pairs. Achievements can depend on one or more stats coupled with an `UnlockThreshold`. An achievement unlocks only after every stat in its associated `Conditions` list has met or exceeded the predefined threshold.
 
@@ -151,25 +116,26 @@ The list of `Conditions` within `UnlockRules` contains individual condition pair
 
 Below is an achievements interface example configuration with two different achievements. The first achievement is dependent on a single stat named `Total_Distance` that records the total distance a player has traveled in meters. The second achievement is dependent on three different stats to unlock: `Distance_Run`, `Distance_Swim`, and `Distance_Cycle`, all measured in meters.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "DefaultEngine.ini",
-  "code_preview": "[OnlineServices.Stats]\n\t!StatDefinitions=ClearDefinitions\n\t+StatDefinitions=(Name=Total_Distance, Id=0, ModifyMethod=Sum)\n\t+StatDefinitions=(Name=Distance_Run, Id=1, ModifyMethod=Sum)\n\t+StatDefinitions=(Name=Distance_Swim, Id=2, ModifyMethod=Sum)\n\t+StatDefinitions=(Name=Distance_Cycle, Id=3, ModifyMethod=Sum)\n\n\t[OnlineServices.Achievements]\n\tbIsTitleManaged=true\n\t!UnlockRules=ClearRules\n",
-  "lines_of_code": 12,
-  "id": 149395,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNDkzOTUsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNjozNiswMDowMCJ9--d33b0dbf3a20fa768fc4c15f65486b55afb7552dee5028e40194e58a905f26a6",
-  "settings": {
-    "is_hidden": false
-  }
-}
+**DefaultEngine.ini**
+
+```cpp
+[OnlineServices.Stats]
+	!StatDefinitions=ClearDefinitions
+	+StatDefinitions=(Name=Total_Distance, Id=0, ModifyMethod=Sum)
+	+StatDefinitions=(Name=Distance_Run, Id=1, ModifyMethod=Sum)
+	+StatDefinitions=(Name=Distance_Swim, Id=2, ModifyMethod=Sum)
+	+StatDefinitions=(Name=Distance_Cycle, Id=3, ModifyMethod=Sum)
+
+	[OnlineServices.Achievements]
+	bIsTitleManaged=true
+	!UnlockRules=ClearRules
 ```
+
+<!-- truncated: 10 of 12 lines --> — see [source](achievements-interface-in-unreal-engine.md)
 
 ## Read
 
-The purpose of the achievements interface is to read achievement definitions and state. Below is a high-level description of the steps involved in reading definitions and state. For code examples, the process of querying and getting information using any Online Services interface is very similar to the example outlined in the [Stats Interface](https://dev.epicgames.com/documentation/unreal-engine/stats-interface-in-unreal-engine?application_version=5.5) documentation to query and get stats.
+The purpose of the achievements interface is to read achievement definitions and state. Below is a high-level description of the steps involved in reading definitions and state. For code examples, the process of querying and getting information using any Online Services interface is very similar to the example outlined in the [Stats Interface](stats-interface-in-unreal-engine.md) documentation to query and get stats.
 
 ### Achievement Definition
 
@@ -183,7 +149,7 @@ The [FAchievementDefintion](https://dev.epicgames.com/documentation/unreal-engin
 
 ### Achievement State
 
-After you query and retrieve a player's achievement definitions as explained in the [Achievement Definition](https://dev.epicgames.com/documentation/unreal-engine/achievements-interface-in-unreal-engine?application_version=5.5) section, use `QueryAchievementStates` and `GetAchievementState` to read player achievement states:
+After you query and retrieve a player's achievement definitions as explained in the [Achievement Definition](achievements-interface-in-unreal-engine.md) section, use `QueryAchievementStates` and `GetAchievementState` to read player achievement states:
 
 1. [QueryAchievementStates](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/OnlineServicesInterface/Online/IAchievements/QueryAchievementStates?application_version=5.5) populates the local interface cache with achievement state information.
 2. [GetAchievementState](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/OnlineServicesInterface/Online/IAchievements/GetAchievementState?application_version=5.5) retrieves the current progress toward unlocking the achievement if it is still locked, or the unlock time if the achievement is unlocked.
@@ -196,24 +162,12 @@ For title managed achievements, the progress is a binary 0.0 (locked) or 1.0 (un
 
 Consult the `Achievements.h` header file directly for more information as needed. The Achievements Interface header file `Achievements.h` is located in the directory:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "Engine\\Plugins\\Online\\OnlineServices\\Source\\OnlineServicesInterface\\Public\\Online",
-  "lines_of_code": 1,
-  "id": 149396,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNDkzOTYsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNjozNiswMDowMCJ9--b029e2271ebb61c52355080601760a3d4609c902c78aa75e22cd3c637ef0b3c2",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+Engine\Plugins\Online\OnlineServices\Source\OnlineServicesInterface\Public\Online
 ```
 
-For instructions on how to obtain the UE source code, see our documentation on [Downloading Unreal Engine Source Code](https://dev.epicgames.com/documentation/unreal-engine/downloading-source-code-in-unreal-engine?application_version=5.8).
+For instructions on how to obtain the UE source code, see our documentation on [Downloading Unreal Engine Source Code](downloading-source-code-in-unreal-engine.md).
 
 ### Function Parameters and Return Types
 
-See the [Functions](https://dev.epicgames.com/documentation/unreal-engine/overview-of-online-services-in-unreal-engine?application_version=5.5#functions) section of the Online Services Overview page for an explanation of function parameters and return types, including how to pass parameters and processing the results when functions return.
+See the [Functions](overview-of-online-services-in-unreal-engine.md#functions) section of the Online Services Overview page for an explanation of function parameters and return types, including how to pass parameters and processing the results when functions return.

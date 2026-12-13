@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-The **Day Sequence** plugin is a collection of actors and assets you can use and create to automatically generate a 24-hour day cycle. These components make it simpler to set up a time of day system while having more artistic control over sun, moon, stars, atmosphere, and clouds from within Sequenc[er’s](https://dev.epicgames.com/documentation/unreal-engine/cinematics-and-movie-making-in-unreal-engine?application_version=5.8) tools. Day Sequences make it easier to reuse and share assets over bespoke day cycle implementation using Blueprint, keyframe structs, and custom triggers.
+A plugin to implement a time of day system with preconfigured or fully customizable components.
+
+The **Day Sequence** plugin is a collection of actors and assets you can use and create to automatically generate a 24-hour day cycle. These components make it simpler to set up a time of day system while having more artistic control over sun, moon, stars, atmosphere, and clouds from within Sequenc[er’s](cinematics-and-movie-making-in-unreal-engine.md) tools. Day Sequences make it easier to reuse and share assets over bespoke day cycle implementation using Blueprint, keyframe structs, and custom triggers.
 
 Day Sequences are designed with modularity, compatibility, and versatility in mind with their emphasis being on reuse and recombination of assets, integration into existing projects, and its overall usefulness across multiple industries and varying team sizes. Day Sequences also handle network synchronization for multiplayer games, point of interest creation using volumes to override other day sequences, and data-oriented approaches to lighting with procedural sequence creation.
 
@@ -41,7 +43,7 @@ You will see a fully lit environment with sun, atmosphere, and clouds once the *
 
 [Video: V_kJQ1LV](https://dev.epicgames.com/community/api/cms/videos/V_kJQ1LV/embed.html)
 
-To learn more about the Day Sequence Actor’s settings and how you can configure them for your project, see the [Day Sequence Actor](https://dev.epicgames.com/documentation/unreal-engine/day-sequence-time-of-day-plugin-for-unreal-engine?application_version=5.8) section of this page.
+To learn more about the Day Sequence Actor’s settings and how you can configure them for your project, see the [Day Sequence Actor](day-sequence-time-of-day-plugin-for-unreal-engine.md) section of this page.
 
 ### Setting up a Simplified Time of Day System
 
@@ -55,7 +57,7 @@ Follow these steps to get started:
 2. In the **Content Browser**, create a new **Day Sequence Collection** asset.
 3. Open your **Day Sequence Collection** asset.
 4. Under the “Day Sequence” section, click **add (+)** to create a new entry, and expand its properties.
-5. In the **Sequence** slot, assign the **DS\_24hr** Day Sequence asset provided by the Day Sequence plugin.
+5. In the **Sequence** slot, assign the **DS\_24hr** Day Sequence asset provided by the Day Sequence plugin. > [!NOTE] > If you prefer, you can create your own Day Sequence asset to have something more custom for your project, but for this setup, we’d recommend you use this one when first building a time of day system.
 6. Under the “Procedural Day Sequences” section, click **add (+)** to create a new entry. Next to **Index[0]**, use the dropdown to select **Sun Position Sequence**.
 7. **Save** and **Close** the Day Sequence Collection.
 8. Return to the level and select your **Base Day Sequence Actor** in the Outliner. Then, navigate to its **Details** panel.
@@ -114,58 +116,13 @@ You can use the **Time** slider to manually scrub through the time of day when a
 
 [Video: V_MjiAnR](https://dev.epicgames.com/community/api/cms/videos/V_MjiAnR/embed.html)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If the you’re not able to use the <strong>Time</strong> slider in the Time of Day toolbar, you should check the following to ensure the time slider is enabled:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "The Day Sequence Subsystem is aware of the Day Sequence Actor in the level (see “Setting Up a Custom Time of Day System” below).",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "The Day Sequence Actor has a valid Root Sequence, meaning that it exists and has at least 1 subsection / subsequence. Usually, this means the Day Sequence Actor has a valid collection asset.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "In the majority of cases, when the Time slider is disabled, it is because there is no Day Sequence Actor, there is a Day Sequence Actor that has no collection, or that the Day Sequence Collection is empty.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If the you’re not able to use the **Time** slider in the Time of Day toolbar, you should check the following to ensure the time slider is enabled:
+>
+> - The Day Sequence Subsystem is aware of the Day Sequence Actor in the level (see “Setting Up a Custom Time of Day System” below).
+> - The Day Sequence Actor has a valid Root Sequence, meaning that it exists and has at least 1 subsection / subsequence. Usually, this means the Day Sequence Actor has a valid collection asset.
+>
+> In the majority of cases, when the Time slider is disabled, it is because there is no Day Sequence Actor, there is a Day Sequence Actor that has no collection, or that the Day Sequence Collection is empty.
 
 ## Day Sequence Actors, Components, and Assets
 
@@ -187,7 +144,7 @@ Below is a complete list of these actors, components, and assets you can use:
 | Asset Types |   |
 | **Day Sequence Condition Tag** | These are an abstraction of a boolean condition which can be associated with a Day Sequence, and which facilitate the reuse of logic used to dynamically enable and disable Day Sequences based on arbitrary conditions (usually scalability settings). |
 | **Day Sequence Condition Set** | These are an associative container that maps condition tags to a boolean value (the condition’s “expected value”). A condition set may be *evaluated*, which is the process of evaluating each condition tag in the condition set and returning true if every condition tag evaluates to its associated expected value and is false otherwise. |
-| **Procedural Day Sequence** | This is a simple type that is an abstract representation of an arbitrary Procedural Day Sequence. These allow user-defined logic to create a Day Sequence based on a set of exposed parameters. There are three procedural sequences included that you can use as examples. These are: Sun Angle Sequence, Sun Position Sequence, and Sine Sequence. |
+| **Procedural Day Sequence** | This is a simple type that is an abstract representation of an arbitrary Procedural Day Sequence. These allow user-defined logic to create a Day Sequence based on a set of exposed parameters. There are three procedural sequences included that you can use as examples. These are: Sun Angle Sequence, Sun Position Sequence, and Sine Sequence. > [!NOTE] > Procedural Day Sequences can only be created in C++. |
 
 ### Day Sequence Actor
 
@@ -207,7 +164,7 @@ The Day Sequence Actor has the following settings:
 | **Day Sequence Collection** | This is a custom data asset that has an array of collection entries. A collection entry is composed of a Day Sequence, a bias offset, and a condition set. This asset is intended to facilitate working with groups of sequences that are tailored to particular situations and use cases. |
 | **Collection Bias** | User-defined bias to apply to sequences in an assigned Day Sequence Collection. |
 | Preview |   |
-| **Time of Day Preview** | This sets the time of day to preview in the level editor. This includes a sequence playback slider that feeds in the timeline from a Day Sequence asset. You can use this slider to scrub through the time of day cycle based on its configured settings in the “Runtime Day Cycle” category of this panel. |
+| **Time of Day Preview** | This sets the time of day to preview in the level editor. This includes a sequence playback slider that feeds in the timeline from a Day Sequence asset. You can use this slider to scrub through the time of day cycle based on its configured settings in the “Runtime Day Cycle” category of this panel. > [!NOTE] > This setting does not affect the start time of this time of day cycle at runtime, but it can be used as the initial time that the day cycle starts when the game starts if **Override Initial Time of Day** is checked in the **Time of Day** menu in the level viewport. |
 | Runtime Day Cycle |   |
 | **Sequence Update Interval** | This is how often the day cycle visuals get applied. The Day Sequence uses time sliced / budgeted evaluation for performance reasons. The higher this number is, the cheaper it is to play back the day / night cycle. However, the tradeoff is that you can get choppy visuals. When this value is higher, like around 2, you would see shadows jumping around every two seconds. The update interval is usually best when set to something in the range of 0 to 0.5. |
 | **Run Day Cycle** | Sets whether or not to run a day cycle at runtime. If unchecked, the day cycle remains fixed at the time specified by the **Initial Time of Day** settings. |
@@ -236,14 +193,14 @@ A Day Sequence Modifier Volume contains the following:
 | **Volume Shape Component** | When set, the shape components will be used for the modifier volume. Otherwise, the default Box component is used. |
 | **Bias** | User-defined bias for this post process volume. |
 | **Mode** | Determines how the modifier computes the internal blend weight. You can choose between volume and global. **Volume** blends the weight smoothly between 0.0 and 1.0 as the blend target crosses the volume boundary. **Global** uses a blend weight that is always 1.0. |
-| **Blend Amount** | Defines the region in which the effective blend weight is in the range of 0.0 to 1.0 (not inclusive). |
+| **Blend Amount** | > [!NOTE] > This option only appears when Mode is set to **Volume**. Defines the region in which the effective blend weight is in the range of 0.0 to 1.0 (not inclusive). |
 | **Blend Policy** | Determines how the modifier uses User Blend Weight to compute the effective blend weight. Choose between: **Ignored** disregards user-specified weights. The effective weight is the internally computed weight. This option removes the User Blend Weight setting. **Minimum** (default) is the effective minimum internally computed and user-specified weight to blend. **Maximum** is the effective maximum internally computed and user-specified weight to blend. **Override** is the effective user-specified weight. |
-| **User Blend Weight** | This is a user-specified blend weight. The final blend weight is determined by the Blend Policy. |
+| **User Blend Weight** | > [!NOTE] > This setting is removed when Blend Policy is set to Ignored. This is a user-specified blend weight. The final blend weight is determined by the Blend Policy. |
 | **Preview** | When enabled, you can preview this day sequence modifier in the editor by moving the camera position within its bounds. |
 | **Use Collection** | If unchecked, you can assign a Day Sequence to User Day Sequence. If checked, you can assign a Day Sequence Collection to the Day Sequence Collection slot. |
-| **User Day Sequence** | User-provided Day Sequence asset. |
-| **Day Sequence Collection** | User-provided Day Sequence Collection asset. |
-| **Smooth Blending** | When checked, the evaluation of a Day Sequence is smoothed while within a blending region of this volume. This is related to Sequence Update Interval because this temporarily overrides the update interval to be a lower value, which can be overridden with the console variable `DaySequence.UpdateIntervalOverride`. |
+| **User Day Sequence** | > [!NOTE] > Requires **Use Collection** to be unchecked. User-provided Day Sequence asset. |
+| **Day Sequence Collection** | > [!NOTE] > Requires **Use Collection** to be checked. User-provided Day Sequence Collection asset. |
+| **Smooth Blending** | When checked, the evaluation of a Day Sequence is smoothed while within a blending region of this volume. This is related to Sequence Update Interval because this temporarily overrides the update interval to be a lower value, which can be overridden with the console variable `DaySequence.UpdateIntervalOverride`. > [!WARNING] > This can be an expensive option. Use with caution. |
 | Time |   |
 | **Day / Night Cycle** | Changes the way the modifier controls the day / night cycle time when enabled. You can choose from the following options: **Default** makes no changes to the day / night cycle time. **Fixed Time** forces the day / night cycle to be fixed at a specified constant time. **Start at Specified Time** sets an initial time for the day / night cycle when the modifier is enabled. **Random Fixed Time** uses a random fixed time for the day / night cycle. **Random Start Time** starts the day / night cycle at a random time and allows it to continue from there. |
 
@@ -255,24 +212,8 @@ When setting up a Day Sequence Collection, you’ll need a **Day Sequence** asse
 
 You can create this asset type in the **Content Browser** by clicking the **Add (+)** icon and selecting **Day Sequence Collection** from the **Miscellaneous** rollout menu.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Day Sequence plugin contains an example of a Day Sequence Collection that you can explore. You can locate it in the Content Browser under <strong>Engine &gt; Plugins &gt; DaySequence Content</strong> named <strong>DSCA_24hr</strong>. This collection is used with the Sun Moon Day Sequence Actor.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> The Day Sequence plugin contains an example of a Day Sequence Collection that you can explore. You can locate it in the Content Browser under **Engine > Plugins > DaySequence Content** named **DSCA\_24hr**. This collection is used with the Sun Moon Day Sequence Actor.
 
 A Day Sequence Collection asset contains the following:
 
@@ -305,24 +246,8 @@ Each of these procedural day sequences include their own user-definable paramete
 | --- | --- | --- |
 | Sine Sequence Settings | Sun Angle Sequence Settings | Sun Position Sequence Settings |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Currently, a procedural day sequence can only be added using C++. In time, you will be able to create these types using Blueprint.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Currently, a procedural day sequence can only be added using C++. In time, you will be able to create these types using Blueprint.
 
 ### Day Sequence Assets
 
@@ -332,24 +257,8 @@ A Day Sequence is not tied to any particular actor. Instead, they animate compon
 
 You can create this type of asset in the **Content Browser** by clicking the **Add (+)** icon and selecting **Day Sequence** from the **Miscellaneous** rollout menu.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Day Sequence plugin contains an example of a Day Sequence that you can explore. You can locate it in the Content Browser under <strong>Engine &gt; Plugins &gt; DaySequence Content</strong> named <strong>DS_24hr</strong>. This collection is used with the Sun Moon Day Sequence Actor.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> The Day Sequence plugin contains an example of a Day Sequence that you can explore. You can locate it in the Content Browser under **Engine > Plugins > DaySequence Content** named **DS\_24hr**. This collection is used with the Sun Moon Day Sequence Actor.
 
 Below is an example of a Day Sequence setup to reference some of the lighting components and materials used to animate them within the time of day cycle range. These components are set up and added to the Day Sequence Actor in the level.
 

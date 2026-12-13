@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A guide to setting up and deploying SMPTE 2110 in Unreal Engine
+
 ### Setting Up SMPTE 2110 in Unreal Engine
 
 This page contains everything you need to know to set up and deploy SMPTE 2110 in Unreal Engine using Nvidia Rivermax. This guide is intended for users who require high bandwidth SMPTE 2110 functionality, including the Broadcast and Film industry.
@@ -16,24 +18,8 @@ The following are the hardware and licensing requirements to integrate SMPTE 211
 
 Rivermax is an SDK developed by NVIDIA that works with Mellanox Connect-X network cards.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Although there are other 2110 producers, Unreal Engine 5.4 SMPTE 2110 features (at the time of publication) specifically require NVIDIA Rivermax.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Although there are other 2110 producers, Unreal Engine 5.4 SMPTE 2110 features (at the time of publication) specifically require NVIDIA Rivermax.
 
 #### Supported Network Cards
 
@@ -55,31 +41,10 @@ Additionally, you need a motherboard supporting a resizable bar option, which ma
 
 To use Rivermax with Unreal Engine, we recommend you follow the deployment guide found on [the NVIDIA Rivermax website](https://developer.nvidia.com/networking/rivermax), Windows DPU Deployment (version 2.51).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Bluefield-2 cards are slowly being phased out as of August 2025, and will soon reach end of life.&nbsp;",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Bluefield 3 cards work with Rivermax version 1.41.11 and 1.60.6 (Starting from UE 5.5 and 5.6). However, they require a different version of the DPU deployment scripts, and new firmware is installed automatically with the DPU scripts using a Bluefield Bootstream (BFB) file.&nbsp;",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Bluefield-2 cards are slowly being phased out as of August 2025, and will soon reach end of life.
+>
+> Bluefield 3 cards work with Rivermax version 1.41.11 and 1.60.6 (Starting from UE 5.5 and 5.6). However, they require a different version of the DPU deployment scripts, and new firmware is installed automatically with the DPU scripts using a Bluefield Bootstream (BFB) file.
 
 #### Bluefield 2
 

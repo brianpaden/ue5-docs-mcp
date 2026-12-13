@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Material expressions that deal with depth of the pixel being rendered.
+
 ## DepthFade
 
 The **DepthFade** Material Expression is used to hide unsightly seams that occur when translucent objects intersect with opaque ones.
@@ -31,16 +33,18 @@ The **PixelDepth** Material Expression outputs the depth, or distance from the c
 
 |  |  |
 | --- | --- |
-| Pixel Depth Example |  |
+| Pixel Depth Example | PixelDepth Material Graph |
 | Result | Material Graph (Click to enlarge.) |
 
 In this example, the Material network was applied to the floor. Notice how the linear interpolation blends between the two colors as the floor recedes beyond 2048 units. A Power expression was used to boost the contrast between the two colors and yield a more meaningful visual result.
 
 ## SceneDepth
 
-The **SceneDepth** Material Expression outputs the existing scene depth. This is similar to [PixelDepth](https://dev.epicgames.com/documentation/unreal-engine/depth-material-expressions-in-unreal-engine?application_version=5.8#pixeldepth), except that PixelDepth can sample the depth only at the pixel currently being drawn, whereas SceneDepth can sample depth at **any location**.
+The **SceneDepth** Material Expression outputs the existing scene depth. This is similar to [PixelDepth](depth-material-expressions-in-unreal-engine.md#pixeldepth), except that PixelDepth can sample the depth only at the pixel currently being drawn, whereas SceneDepth can sample depth at **any location**.
 
-Only translucent materials may utilize SceneDepth.
+> [!NOTE]
+>
+> Only translucent materials may utilize SceneDepth.
 
 | Inputs | Description |
 | --- | --- |
@@ -48,7 +52,7 @@ Only translucent materials may utilize SceneDepth.
 
 |  |  |
 | --- | --- |
-| Scene Depth Example |  |
+| Scene Depth Example | Scene Depth Material Network |
 | Result | Material Graph (Click to enlarge.) |
 
 In this example, we have applied the material network to a translucent sphere. Notice how the SceneDepth node is reading the pixels behind the sphere, rather than the ones on its surface.

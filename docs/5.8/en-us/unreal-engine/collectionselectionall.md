@@ -1,6 +1,6 @@
 # CollectionSelectionAll
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/CollectionSelectionAll
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/collectionselectionall
 
 > Application Version: 5.8
 

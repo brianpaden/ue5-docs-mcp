@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Determine whether your game is connected to your platform's online services.
+
 The **Online Services** **Connectivity Interface** provides you with tools to determine whether your game is connected to your platform's backend online services.
 
 ## API Overview
@@ -34,24 +36,8 @@ Online service connection status is represented by the [EOnlineServicesConnectio
 
 You can bind `OnConnectionStatusChanged` to events to inform you when the connection status of an online service or one of its microservices changes.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The organization of an online service and the accessibility of its particular microservices varies by platform. Consult your platform's online services documentation for more information.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The organization of an online service and the accessibility of its particular microservices varies by platform. Consult your platform's online services documentation for more information.
 
 ## More Information
 
@@ -59,24 +45,12 @@ You can bind `OnConnectionStatusChanged` to events to inform you when the connec
 
 Consult the `Connectivity.h` header file directly for more information as needed. The Connectivity Interface header file `Connectivity.h` is located in the directory:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "Engine\\Plugins\\Online\\OnlineServices\\Source\\OnlineServicesInterface\\Public\\Online",
-  "lines_of_code": 1,
-  "id": 150051,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTAwNTEsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNjo0MiswMDowMCJ9--5f7ebe50bf94e8004aa741000f2535aaa568172deacf425106a7592ea52a69cf",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+Engine\Plugins\Online\OnlineServices\Source\OnlineServicesInterface\Public\Online
 ```
 
-For instructions on how to obtain the UE source code, see our documentation on [Downloading Unreal Engine Source Code](https://dev.epicgames.com/documentation/unreal-engine/downloading-source-code-in-unreal-engine?application_version=5.8).
+For instructions on how to obtain the UE source code, see our documentation on [Downloading Unreal Engine Source Code](downloading-source-code-in-unreal-engine.md).
 
 ### Function Parameters and Return Types
 
-Refer to the [Functions](https://dev.epicgames.com/documentation/unreal-engine/overview-of-online-services-in-unreal-engine?application_version=5.5#functions) section of the Online Services Overview page for an explanation of function parameters and return types, including how to pass parameters and processing the results when functions return.
+Refer to the [Functions](overview-of-online-services-in-unreal-engine.md#functions) section of the Online Services Overview page for an explanation of function parameters and return types, including how to pass parameters and processing the results when functions return.

@@ -1,8 +1,10 @@
 # Negate Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/NegateSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/negatesampler
 
 > Application Version: 5.8
+
+Negate Sampler (v1) Output an Negate float sampler
 
 ### Description
 

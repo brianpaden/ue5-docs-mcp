@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Using customized serialization code and versioning to control how Objects are loaded from Assets and Packages.
+
 **Unreal Engine (UE)** has multiple versioning systems that define and ensure compatibility between the Engine and the code and data it consumes. Versioning can be used not only to detect incompatible code or data, but also to manage custom serialization and data conversion. We will break UE versioning into three main systems: **Engine Version**, **Serialization Version**, and **Build ID**.
 
 ## Engine Version
@@ -32,7 +34,9 @@ Incompatible Engine Versions will cause the Engine to fail to load Assets. In so
 
 Assets contain the Engine Version of the Editor used to save them. By checking this value at load time, the Engine gracefully handles properties that have been added to, or removed from, serialized data via code changes. A removed field found during deserialization (such as while loading an Asset) will be unrecognized and ignored, while a newly-added field will be missing from the serialized data, but will hold its default value. Upon serializing the Asset's data to save it to disk, data for removed fields will have already been discarded, and data for newly-added fields will exist and be serialized along with all other properties. The end result of this is that, as data structures are changed over time, the serialized representations of those structures will smoothly discard obsolete fields while adding in new ones. For this reason, serialized data from any given version of the Engine will be legible only to the same or newer versions. This rule prevents data loss errors that would arise from older versions of the Engine discarding newer properties and then serializing data back to an on-disk format.
 
-Engine Versions with Changelist 0 are considered compatible with all other Engine Versions. This facilitates engine development by engineers, but should not be used to save Assets to disk. Instead, content creators should use a distributed, binary build of the Editor, so that they can work with Assets that carry accurate Engine Version data and take advantage of the protections against data loss that it provides.
+> [!NOTE]
+>
+> Engine Versions with Changelist 0 are considered compatible with all other Engine Versions. This facilitates engine development by engineers, but should not be used to save Assets to disk. Instead, content creators should use a distributed, binary build of the Editor, so that they can work with Assets that carry accurate Engine Version data and take advantage of the protections against data loss that it provides.
 
 ### Coding with Engine Version
 
@@ -46,11 +50,13 @@ The `FEngineVersion` class provides access to Engine Version information in your
 
 Compatibility is possible if the current Engine Version is the same or newer than the Engine Version being checked. For example, any 4.19 Editor build will be compatible with any 4.18 Asset, but a 4.18 Editor build will not be compatible with an Asset saved in a 4.19 build. The exception to this is that two Engine Versions are always considered compatible if either has a Changelist component of 0. This is done to support the live development environment, as code-based builds of the Engine that were not synced via Unreal Game Sync are marked as Changelist 0, creating a more permissive environment with regard to version checks. When cooking a build, however, these Assets will cause warnings, so working with "Changelist 0" Assets is not recommended.
 
-To disable warnings that appear during cooking a build with "Changelist 0" Assets, add `ZeroEngineVersionWarning=0` in the `[Core.System]` section of your project's `DefaultEngine.ini` file.
+> [!NOTE]
+>
+> To disable warnings that appear during cooking a build with "Changelist 0" Assets, add `ZeroEngineVersionWarning=0` in the `[Core.System]` section of your project's `DefaultEngine.ini` file.
 
 ### Updating the Engine Version
 
-The Engine Version of a build is controlled by the values defined within the `/Build/Build.version` file in the Engine. This file can be updated by editing it manually, by running the `UpdateLocalVersion` commandlet, or by syncing with [Unreal Game Sync](https://dev.epicgames.com/documentation/unreal-engine/unreal-game-sync-ugs-for-unreal-engine?application_version=5.8). The following fields are read from the `/Build/Build.version` file:
+The Engine Version of a build is controlled by the values defined within the `/Build/Build.version` file in the Engine. This file can be updated by editing it manually, by running the `UpdateLocalVersion` commandlet, or by syncing with [Unreal Game Sync](unreal-game-sync-ugs-for-unreal-engine.md). The following fields are read from the `/Build/Build.version` file:
 
 | Field Name | Notes |
 | --- | --- |
@@ -92,11 +98,13 @@ UObject-derived classes are subject to compatibility checks based on Engine Vers
 
 At the Engine level, a global enumerated type, `EUnrealEngineObjectUE5Version`, is used to version custom serializer functions. Whenever a custom serializer is changed, a new entry should be added into `EUnrealEngineObjectUE5Version`. Since this enumerated type is modified by Epic in official Unreal Engine releases, a parallel global enumerated type, `EUnrealEngineObjectLicenseeUEVersion`, exists for licensees to add their own Engine-level versioning. All future packages saved will have the incremented values of both enumerated types saved into the package, and serializing (and deserializing) code can perform logic with these values to determine how to read or write data.
 
-The Engine will automatically check these version values against itself, and will fail to load any package with a version number higher than that of the Engine.
+> [!NOTE]
+>
+> The Engine will automatically check these version values against itself, and will fail to load any package with a version number higher than that of the Engine.
 
-
-
-This method is not ideal for developers who have multiple teams working on different areas of the Engine. It is impossible to update the version enumeration in multiple places, and reordering the constants when merging will corrupt or invalidate Assets saved with those version numbers. Object-level serialization is recommended for developers with multiple teams writing custom serialization code.
+> [!WARNING]
+>
+> This method is not ideal for developers who have multiple teams working on different areas of the Engine. It is impossible to update the version enumeration in multiple places, and reordering the constants when merging will corrupt or invalidate Assets saved with those version numbers. Object-level serialization is recommended for developers with multiple teams writing custom serialization code.
 
 ### Object-Level Serialization and Versioning
 
@@ -157,8 +165,12 @@ In the following example, unit conversion is performed in response to a physics 
 	}
 ```
 
-Changing the `UEVer` function call to `LicenseeUEVer` will change the code to use the licensee's version number, rather than the official Epic version number. This is recommended for non-Epic users who maintain their own version of Unreal Engine.
+> [!NOTE]
+>
+> Changing the `UEVer` function call to `LicenseeUEVer` will change the code to use the licensee's version number, rather than the official Epic version number. This is recommended for non-Epic users who maintain their own version of Unreal Engine.
 
 ## Versioning of Binaries
 
-Read the [Versioning of Binaries](https://dev.epicgames.com/documentation/unreal-engine/how-to-version-binaries-in-unreal-engine?application_version=5.8) reference page to learn more.
+> [!NOTE]
+>
+> Read the [Versioning of Binaries](how-to-version-binaries-in-unreal-engine.md) reference page to learn more.

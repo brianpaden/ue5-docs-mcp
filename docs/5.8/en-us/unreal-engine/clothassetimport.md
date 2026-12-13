@@ -1,6 +1,6 @@
 # ClothAssetImport
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/ClothAssetImport
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/clothassetimport
 
 > Application Version: 5.8
 

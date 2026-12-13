@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the Chaos Solver section of the Unreal Engine Project Settings.
+
 ## Chaos Solver
 
 ### Game Instance

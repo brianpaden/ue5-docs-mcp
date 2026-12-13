@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-Synchronization across multiple nDisplay cluster nodes (PCs) is essential to avoid tearing between LED seams and to ensure the camera does not capture different rendered frames presented on the LED wall. This page describes how to set up synchronization in nDisplay with NVIDIA GPUs. Refer to [Synchronization in nDisplay](https://dev.epicgames.com/documentation/unreal-engine/synchronization-in-ndisplay-in-unreal-engine?application_version=5.8) for more details on how synchronization works in nDisplay.
+How to set up nDisplay Synchronization with NVIDIA GPUs for Virtual Production
+
+Synchronization across multiple nDisplay cluster nodes (PCs) is essential to avoid tearing between LED seams and to ensure the camera does not capture different rendered frames presented on the LED wall. This page describes how to set up synchronization in nDisplay with NVIDIA GPUs. Refer to [Synchronization in nDisplay](synchronization-in-ndisplay-in-unreal-engine.md) for more details on how synchronization works in nDisplay.
 
 At present, obtaining correct synchronization across nDisplay nodes can require some troubleshooting. We recommend that you spend time preparing your nDisplay cluster nodes with synchronization before a Virtual Production shoot.
 
@@ -21,7 +23,7 @@ You must have the following set up to complete the steps below.
 * PCs running Windows with identical specifications for each nDisplay node.
 * If your Quadro card only has a DisplayPort output but the LED processor only accepts HDMI input, then you must convert the signal. One way you can convert the signal is with an [adapter](https://nvidia.custhelp.com/app/answers/detail/a_id/4449/~/nvidia-recommended-display-adapters).
 
-Refer to [In-Camera VFX Recommended Hardware](https://dev.epicgames.com/documentation/unreal-engine/recommended-hardware-for-in-camera-vfx-in-unreal-engine?application_version=5.8) for recommendations on hardware to use for your setup.
+Refer to [In-Camera VFX Recommended Hardware](recommended-hardware-for-in-camera-vfx-in-unreal-engine.md) for recommendations on hardware to use for your setup.
 
 ## Step 1 - NVIDIA Drivers
 
@@ -31,7 +33,7 @@ You can find the recommended driver for Virtual Production on [NVIDIA's Download
 
 ## Step 2 - Machine Configuration
 
-Configure the system with [daisy-chain connections](https://dev.epicgames.com/documentation/unreal-engine/synchronization-in-ndisplay-in-unreal-engine?application_version=5.8#displaysynchronisationdemystified) that uses both **genlock** and **framelock**:
+Configure the system with [daisy-chain connections](synchronization-in-ndisplay-in-unreal-engine.md#displaysynchronisationdemystified) that uses both **genlock** and **framelock**:
 
 * An external sync source comes into the master sync card via a BNC cable for genlock
 * RJ45 cables daisy chain the remaining sync cards in the remaining nDisplay nodes for framelock.
@@ -55,7 +57,7 @@ Every display must be connected and share a common resolution, refresh rate, and
 3. (mGPU using SLI only) Navigate to **SLI and PhysX Configuration**, and select **Maximize 3D performance**.
 4. Navigate to **View system topology**, and click **EDID** to export and load an EDID on any used output ports to ensure the display information is locked and not queried again.
 
-Alternatively, you can manage EDIDs through an external hardware device such as a matrix or switcher. For more on EDIDs and what they are, refer to the [EDIDs section](https://dev.epicgames.com/documentation/unreal-engine/ndisplay-synchronization-with-nvidia-gpus-in-unreal-engine?application_version=5.8#step6-edid).
+Alternatively, you can manage EDIDs through an external hardware device such as a matrix or switcher. For more on EDIDs and what they are, refer to the [EDIDs section](ndisplay-synchronization-with-nvidia-gpus-in-unreal-engine.md#step6-edid).
 
 1. Navigate to **Set up Mosaic**, and choose **Create new Configuration** to open the **NVIDIA Mosaic set up** window.
 2. In the NVIDIA Mosaic setup window on the **Select topology** tab, select **Maximum GPU Topology**.
@@ -83,12 +85,12 @@ Follow these steps to set up the nDisplay nodes for NVIDIA synchronization:
 3. In the Details panel under **Render Sync Policy**, set **Type** to **Nvidia (2)**.
 
    ![Render Sync Policy Type set to NVIDIA (2)](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8b071f9a-7e54-4a45-86a5-29305dee59ab/nvidia-sync-policy-2.png)
-4. For each node in your cluster, either enable **Fullscreen** or set the **Window** dimensions to be the full desktop resolution. Refer to the [Windows Resolution Example](https://dev.epicgames.com/documentation/unreal-engine/ndisplay-synchronization-with-nvidia-gpus-in-unreal-engine?application_version=5.8#windowsresolutionexample) for how to set your dimensions.
+4. For each node in your cluster, either enable **Fullscreen** or set the **Window** dimensions to be the full desktop resolution. Refer to the [Windows Resolution Example](ndisplay-synchronization-with-nvidia-gpus-in-unreal-engine.md#windowsresolutionexample) for how to set your dimensions.
 5. Close the NVIDIA Control Panel if it is open.
 6. Close any virtual desktops. Applications like TeamViewer and Zoom use these.
 7. Disable desktop notifications and pop-ups, such as desktop notifications from the Epic Games Launcher.
 8. Set Windows desktop resolution scaling to 100%.
-9. Disable the fullscreen optimization for Unreal Engine on each node by using **Fix ExeFlags** from [Switchboard](https://dev.epicgames.com/documentation/unreal-engine/switchboard-in-unreal-engine?application_version=5.8). You can also do this by right-clicking the **Unreal Engine executable > Properties > Compatibility > Disable Fullscreen Optimizations**.
+9. Disable the fullscreen optimization for Unreal Engine on each node by using **Fix ExeFlags** from [Switchboard](switchboard-in-unreal-engine.md). You can also do this by right-clicking the **Unreal Engine executable > Properties > Compatibility > Disable Fullscreen Optimizations**.
 10. If launching nDisplay on the same PC as Switchboard, enable **Minimize Before Launch** in the nDisplay section of the Switchboard settings.
 
 ### Windows Resolution Example
@@ -123,7 +125,7 @@ Incorrectly configured EDIDs can halve the performance of nDisplay when using re
 
 ## Step 7 - Validating Sync and Troubleshooting
 
-Refer to [Synchronization Testing](https://dev.epicgames.com/documentation/unreal-engine/synchronization-in-ndisplay-in-unreal-engine?application_version=5.8#synchronizationtesting) for how to verify whether you have obtained a successful sync in nDisplay.
+Refer to [Synchronization Testing](synchronization-in-ndisplay-in-unreal-engine.md#synchronizationtesting) for how to verify whether you have obtained a successful sync in nDisplay.
 
 Pay attention to the Switchboard as this shows the NVIDIA driver and sync status of the nDisplay nodes. For successful sync, the **PresentMode** column in Switchboard should indicate that each node is in **Hardware Composed: Independent Flip**. If a node reports **Composed: Flip**, then check that nothing is in front of nDisplay on the node (including Windows Taskbar or Switchboard Listener).
 

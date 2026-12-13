@@ -1,6 +1,6 @@
 # Right
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Right
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/right
 
 > Application Version: 5.8
 

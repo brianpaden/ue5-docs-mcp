@@ -1,8 +1,10 @@
 # MakeLiteralInt
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/MakeLiteralInt
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/makeliteralint
 
 > Application Version: 5.8
+
+MakeLiteralInt (v2) Make an integer value
 
 ### Description
 

@@ -1,6 +1,6 @@
 # DeleteVertexTrianglePositionTargetBinding
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/DeleteVertexTrianglePositionTargetBinding
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/deletevertextrianglepositiontargetbinding
 
 > Application Version: 5.8
 

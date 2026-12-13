@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Functions designed to blend one color with another, similar to blend modes in popular image editing applications.
+
 A **Blend** is a type of function that performs mathematical calculations in the color information of a texture so that one texture can blend into another in a particular manner.
 
 Blends will always have a Base and a Blend input, both of which are Vector3. These will each take in a texture and the two will be blended in some way. The manner in which the blend takes place depends on the type of blend function used.

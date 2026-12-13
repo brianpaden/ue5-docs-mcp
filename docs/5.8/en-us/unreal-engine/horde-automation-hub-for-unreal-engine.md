@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
-The Horde Automation Hub surfaces individual and suite [Gauntlet](https://dev.epicgames.com/documentation/unreal-engine/gauntlet-automation-framework-in-unreal-engine?application_version=5.8) test results. Horde efficiently generates searchable metadata for streams, platforms, configurations, rendering apis, etc. The automation hub is used at Epic by QA, release managers, and code owners to quickly view and investigate the latest test results across platforms and streams. It provides historical data and views which drill into specific test events which can include screenshots, logging, and callstacks.
+An overview of the Horde Automation Hub.
 
-In addition to enabling Horde [build automation](https://dev.epicgames.com/documentation/unreal-engine/horde-build-automation-for-unreal-engine?application_version=5.8), the configuration required to surface test results is simply adding the `-WriteTestResultsForHorde` Gauntlet test command line argument. Please see the BuildGraph [example](https://dev.epicgames.com/documentation/unreal-engine/horde-automation-hub-for-unreal-engine?application_version=5.8#buildgraph-example) below for details.
+The Horde Automation Hub surfaces individual and suite [Gauntlet](gauntlet-automation-framework-in-unreal-engine.md) test results. Horde efficiently generates searchable metadata for streams, platforms, configurations, rendering apis, etc. The automation hub is used at Epic by QA, release managers, and code owners to quickly view and investigate the latest test results across platforms and streams. It provides historical data and views which drill into specific test events which can include screenshots, logging, and callstacks.
+
+In addition to enabling Horde [build automation](horde-build-automation-for-unreal-engine.md), the configuration required to surface test results is simply adding the `-WriteTestResultsForHorde` Gauntlet test command line argument. Please see the BuildGraph [example](horde-automation-hub-for-unreal-engine.md#buildgraph-example) below for details.
 
 ## Automation Filters
 
@@ -20,7 +22,7 @@ Test results are presented as tiles which surface relative test health based on 
 
 ![Test Results](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/653e90fb-b2ad-41d1-945c-2934cf242b09/automationhub-testresults.png)
 
-Test tiles can be expanded to view further details such as platforms and changelists, which are linked to individual [Horde CI](https://dev.epicgames.com/documentation/unreal-engine/horde-build-automation-for-unreal-engine?application_version=5.8) job steps to assist in issue investigation.
+Test tiles can be expanded to view further details such as platforms and changelists, which are linked to individual [Horde CI](horde-build-automation-for-unreal-engine.md) job steps to assist in issue investigation.
 
 ![Test Card](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/75187f40-c6eb-4f23-9350-0f011bf44701/automationhub-testpanel.png)
 
@@ -40,7 +42,7 @@ Suite tests generate test events which can be viewed to help diagnose issues. Te
 
 ## BuildGraph Example
 
-The following [**BuildGraph**](https://dev.epicgames.com/documentation/unreal-engine/buildgraph-for-unreal-engine?application_version=5.8) fragment declares:
+The following [**BuildGraph**](buildgraph-for-unreal-engine.md) fragment declares:
 
 * `HordeDeviceService` and `HordeDevicePool` properties that specify your Horde server and which device pool to use.
 * Adds a `BootTest Android` node which specifies `-WriteTestResultsForHorde` andh will automatically generate test data to be ingested by Horde, parsed to efficient meta data, and surfaces by the automation hub

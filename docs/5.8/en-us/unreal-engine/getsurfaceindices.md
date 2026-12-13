@@ -1,8 +1,10 @@
 # GetSurfaceIndices
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/GetSurfaceIndices
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getsurfaceindices
 
 > Application Version: 5.8
+
+GetSurfaceIndices (v1) Get Surface Indices Node
 
 ### Description
 

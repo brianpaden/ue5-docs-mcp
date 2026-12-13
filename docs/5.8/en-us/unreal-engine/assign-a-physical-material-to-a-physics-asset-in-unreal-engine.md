@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to assign a Physical Material to the entirety of a Physics Asset using the Physics Asset Editor.
+
 The following steps detail how to set the **Physical Material** of all **Physics Bodies** in a **Physics Asset** at once.
 
 1. Double-click a Physics Asset in the **Content Drawer** to open it in the **Physics Asset Editor**.

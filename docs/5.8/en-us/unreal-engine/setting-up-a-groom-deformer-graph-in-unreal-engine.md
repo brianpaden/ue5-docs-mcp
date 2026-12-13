@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-The [Deformer Graph](https://dev.epicgames.com/documentation/unreal-engine/deformer-graph-in-unreal-engine?application_version=5.8) is a plugin with which you can create and edit **Deformer Graph** assets that perform and customize mesh deformations for any skinned mesh in Unreal Engine.. With Deformer Graphs, you can create and modify logic that adjusts the mesh's geometry to fine-tune deformation behaviors or create entirely new deformations within the engine. Deformer Graphs are often used to fine-tune skin, fabric, and groom behaviors in motion for characters, or for one-off animations that are easier to create using deformation logic than hand-authored animations.
+Use deformer graphs to define groom behaviors with mesh deformations.
+
+The [Deformer Graph](deformer-graph-in-unreal-engine.md) is a plugin with which you can create and edit **Deformer Graph** assets that perform and customize mesh deformations for any skinned mesh in Unreal Engine.. With Deformer Graphs, you can create and modify logic that adjusts the mesh's geometry to fine-tune deformation behaviors or create entirely new deformations within the engine. Deformer Graphs are often used to fine-tune skin, fabric, and groom behaviors in motion for characters, or for one-off animations that are easier to create using deformation logic than hand-authored animations.
 
 This is an example of a groom with (left) and without a deformer "straightening" each curve.
 
@@ -17,7 +19,7 @@ This is an example of a groom with (left) and without a deformer "straightening"
 
 A deformer graph expresses the applied deformation as a graph whereby the Custom Compute Kernel node contains the code handling the deformation. The input for deformation can come from various sources, such as Scene Data, Grooms, and Guides. The graph output writes the groom's values, such as position and attributes.
 
-For a more in-depth overview of how to useDeformer Graph and familiarize yourself with its editor, see [Deformer Graph](https://dev.epicgames.com/documentation/unreal-engine/deformer-graph-in-unreal-engine?application_version=5.8).
+For a more in-depth overview of how to useDeformer Graph and familiarize yourself with its editor, see [Deformer Graph](deformer-graph-in-unreal-engine.md).
 
 The Deformer Graph has several key areas you'll want to be aware of:
 
@@ -49,7 +51,9 @@ The key elements that make up a Deformer Graph are:
 
 ### Set up a Groom Deformer Graph
 
-Using this feature requires first enabling the **Deformer Graph** plugin in the **Plugins** Browser and restarting the engine for the changes to take effect.
+> [!WARNING]
+>
+> Using this feature requires first enabling the **Deformer Graph** plugin in the **Plugins** Browser and restarting the engine for the changes to take effect.
 
 To setup a groom with a deformer graph:
 
@@ -141,6 +145,6 @@ When you compile the deformer graph, use the **Compiler Output** panel below the
 
 For additional information and examples of how to use the Deformer Graph's Shader Text Editor, see:
 
-* [Deformer Graph](https://dev.epicgames.com/documentation/unreal-engine/deformer-graph-in-unreal-engine?application_version=5.8)
-* [How to Create a Deformer Graph guide](https://dev.epicgames.com/documentation/unreal-engine/how-to-create-a-custom-deformer-graph-in-unreal-engine?application_version=5.8)
+* [Deformer Graph](deformer-graph-in-unreal-engine.md)
+* [How to Create a Deformer Graph guide](how-to-create-a-custom-deformer-graph-in-unreal-engine.md)
 * [Microsoft's High Level Shader Language reference documentation and programming guide](https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl)

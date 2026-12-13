@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-Unreal Engine stores content assets in particular formats which it uses internally, such as PNG for texture data or WAV for audio. However, this content needs to be converted to different formats for the various platforms, either because the platform uses a proprietary format, does not support the format Unreal uses to store the asset, or a more memory- or performance-effective format exists. The process of converting content from the internal format to the platform-specific format is referred to as **cooking**.
+Generating platform-specific content for assets used in the game.
+
+Unreal Engine stores content assets in particular formats which it uses internally, such as PNG for texture data or WAV for audio. However, this content needs to be converted to different formats for the various platforms, either because the platform uses a proprietary format, does not support the format the engine uses to store the asset, or a more memory- or performance-effective format exists. The process of converting content from the internal format to the platform-specific format is referred to as **cooking**.
 
 ## Cooking Content from the Command Line
 
@@ -12,20 +14,20 @@ To cook data for your game, you need to use the Cook commandlet.
 
 The basic cook is performed using the following:
 
-```
-	UnrealEditor.exe <GameName or uproject> -run=cook -targetplatform=<Plat1>+<Plat2> [-cookonthefly] [-map=<Map1>+<Map2>]
+```cpp
+UnrealEditor.exe <GameName or uproject> -run=cook -targetplatform=<Plat1>+<Plat2> [-cookonthefly] [-map=<Map1>+<Map2>]
 ```
 
 Or
 
-```
-	UnrealEditor-Cmd.exe <GameName> -run=cook -targetplatform=<Plat1>+<Plat2> [-cookonthefly] [-map=<Map1>+<Map2>]
+```cpp
+UnrealEditor-Cmd.exe <GameName> -run=cook -targetplatform=<Plat1>+<Plat2> [-cookonthefly] [-map=<Map1>+<Map2>]
 ```
 
 The commandlet must be specified via `-run=cook` and a platform to cook must also be specified. This will generate cooked data for the platform specified and saved it to the location below:
 
-```
-	<Game>/Saved/Sandboxes/Cooked-<Platform>
+```cpp
+<Game>/Saved/Sandboxes/Cooked-<Platform>
 ```
 
 ## Options

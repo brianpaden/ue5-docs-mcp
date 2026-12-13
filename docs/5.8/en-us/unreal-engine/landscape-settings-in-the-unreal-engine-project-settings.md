@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Landscape Settings section of the Unreal Engine Project Settings.
+
 ## Landscape
 
 ### Layers

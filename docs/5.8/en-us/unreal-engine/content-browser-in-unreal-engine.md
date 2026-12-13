@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-The **Content Browser** is the primary area of the Unreal Editor for creating, importing, organizing, viewing, and managing content Assets within your Unreal project. You can also use it to manage content folders and perform specific Asset operations, such as:
+A tool you can use to view, manage, and work with all of the Assets in your project.
+
+The **Content Browser** is the primary area of the Unreal Editor for creating, importing, organizing, viewing, and managing content Assets within your project. You can also use it to manage content folders and perform specific Asset operations, such as:
 
 - Browse to and interact with all of the Assets in your project.
 - Find Assets using a text filter, which you can optionally combine with more advanced filtering.
@@ -18,9 +20,9 @@ To learn more about each of these operations, refer to the Content Browser Topic
 
 There are three ways to open the Content Browser:
 
-1. From the **Window** menu in the top menu bar. ![Opening the Content Browser from the Windows menu](https://dev.epicgames.com/community/api/documentation/image/9b183462-2092-4292-9a0f-fb467a990c20)
-2. From the **Create** menu on the Main Toolbar. ![Opening the Content Browser from the Content menu](https://dev.epicgames.com/community/api/documentation/image/177c5c20-b3c8-47d2-a119-a1effce7ca1f)
-3. By clicking the **Content Drawer** button on the bottom toolbar of the editor. This opens a temporary Content Browser you can then dock to the editor window. To learn more, refer to the Content Drawer section on this page. ![Opening a Content Drawer](https://dev.epicgames.com/community/api/documentation/image/37a04274-2ed3-4f9f-9fa9-2a6f0da7823b)
+1. From the **Window** menu in the top menu bar. ![Opening the Content Browser from the Windows menu](https://dev.epicgames.com/community/api/documentation/image/b21babf8-2248-432f-8011-86808af1d3d8)
+2. From the **Create** menu on the Main Toolbar. ![Opening the Content Browser from the Content menu](https://dev.epicgames.com/community/api/documentation/image/1698e102-ea86-42d5-9ccc-2bce6d4d34db)
+3. By clicking the **Content Drawer** button on the bottom toolbar of the editor. This opens a temporary Content Browser you can then dock to the editor window. To learn more, refer to the Content Drawer section on this page. ![Opening a Content Drawer](https://dev.epicgames.com/community/api/documentation/image/182d52ac-e2bd-4ef5-a1fe-da8b45047b00)
 
 You can open up to four instances of the Content Browser at the same time. This is useful, for example, if you want to:
 
@@ -38,7 +40,7 @@ The **Content Drawer** is a special instance of the Content Browser with slightl
 
 The Content Drawer automatically minimizes when it loses focus (that is, when you click away from it). To keep it open, click the **Dock in Layout** button. This creates a new instance of the Content Browser, but you can still open a new Content Drawer.
 
-![Dock in Layout button on the Content Drawer](https://dev.epicgames.com/community/api/documentation/image/ade146d8-9bef-4053-bb28-8faff853fa2d)
+![Dock in Layout button on the Content Drawer](https://dev.epicgames.com/community/api/documentation/image/548e90a1-92c2-4b73-b059-aae019a3885f)
 
 *The Dock in Layout button on the Content Drawer.*
 
@@ -46,14 +48,14 @@ The Content Drawer automatically minimizes when it loses focus (that is, when yo
 
 To learn more about working in the Content Browser, refer to the pages below.
 
-- [Related Document](en-us/unreal-engine/content-browser-interface-in-unreal-engine.md)
+- [Content Browser Interface](content-browser-interface-in-unreal-engine.md) — Describes the Content Browser interface and functionality.
 
-- [Related Document](en-us/unreal-engine/sources-panel-reference-in-unreal-engine.md)
+- [Sources Panel Reference](sources-panel-reference-in-unreal-engine.md) — Reference for working with the Sources panel inside the Content Browser
 
-- [Related Document](en-us/unreal-engine/content-browser-settings-in-unreal-engine.md)
+- [Content Browser Settings Reference](content-browser-settings-in-unreal-engine.md) — Adjust thumbnail display, Asset filtering, and other areas of the Content Browser.
 
-- [Related Document](en-us/unreal-engine/filters-and-collections-in-unreal-engine.md)
+- [Filters and Collections](filters-and-collections-in-unreal-engine.md) — Use filters and Collections to sort and group Assets within the Content Browser.
 
-- [Related Document](en-us/unreal-engine/advanced-search-syntax-in-unreal-engine.md)
+- [Advanced Search Syntax](advanced-search-syntax-in-unreal-engine.md) — Reference for advanced search operators you can use in the Content Browser.
 
-- [Related Document](en-us/unreal-engine/semantic-search-in-unreal-engine.md)
+- [Semantic Search](semantic-search-in-unreal-engine.md) — An editor plugin that adds an AI search mode to the Content Browser.

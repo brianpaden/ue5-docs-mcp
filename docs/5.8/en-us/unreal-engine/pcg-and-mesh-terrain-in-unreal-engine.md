@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of how to use PCG with mesh terrain.
+
 It is possible to read and write mesh partitions from a PCG graph. This can be powerful and opens up many possibilities. For example:
 
 - Creating a custom erosion effect.

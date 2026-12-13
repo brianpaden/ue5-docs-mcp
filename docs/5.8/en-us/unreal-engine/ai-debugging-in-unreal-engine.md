@@ -4,9 +4,13 @@
 
 > Application Version: 5.8
 
-Once you've created an AI entity you can diagnose problems or simply view what an AI is doing at any given moment using the AI Debugging Tools. Once enabled, you can cycle between viewing [Behavior Trees](https://dev.epicgames.com/documentation/unreal-engine/behavior-trees-in-unreal-engine?application_version=5.8), the [Environment Query System (EQS)](https://dev.epicgames.com/documentation/unreal-engine/environment-query-system-in-unreal-engine?application_version=5.8), and the [AI Perception](https://dev.epicgames.com/documentation/unreal-engine/ai-perception-in-unreal-engine?application_version=5.8) systems all within the same centralized location.
+Describes the different ways in which you can debug your AI with the AI Debugging Tools.
 
-To make the most of the AI Debugging tools, you will need a **Pawn** with an **AI Controller** in your Level that is running a Behavior Tree or has an AI Perception component. When your AI is executing an EQS, it will be reflected inside the AI Debugging tool when it is running.
+Once you've created an AI entity you can diagnose problems or simply view what an AI is doing at any given moment using the AI Debugging Tools. Once enabled, you can cycle between viewing [Behavior Trees](behavior-trees-in-unreal-engine.md), the [Environment Query System (EQS)](environment-query-system-in-unreal-engine.md), and the [AI Perception](ai-perception-in-unreal-engine.md) systems all within the same centralized location.
+
+> [!NOTE]
+>
+> To make the most of the AI Debugging tools, you will need a **Pawn** with an **AI Controller** in your Level that is running a Behavior Tree or has an AI Perception component. When your AI is executing an EQS, it will be reflected inside the AI Debugging tool when it is running.
 
 ## Enabling AI Debugging
 
@@ -23,7 +27,9 @@ The following options are available while the AI Debugging Tools are enabled:
 | **Ctrl + ` (tilde key)** | Toggles the display of the HUD class being used (if applicable). |
 | **Ctrl + Tab** | Toggles the display of any Debug Messages. |
 
-The Numpad values above and their associated debug information are for the default debugger. These values can be dynamically incremented from 0-9 on a project basis based on your project needs.
+> [!NOTE]
+>
+> The Numpad values above and their associated debug information are for the default debugger. These values can be dynamically incremented from 0-9 on a project basis based on your project needs.
 
 ## Nav Mesh
 
@@ -56,22 +62,24 @@ In addition to the options above, above the Pawn in the Level, you will see the 
 
 ## Behavior Tree
 
-When the AI Debugging tools are enabled, pressing Numpad 2 will toggle the display of the [Behavior Tree](https://dev.epicgames.com/documentation/unreal-engine/behavior-trees-in-unreal-engine?application_version=5.8) information. -t
+When the AI Debugging tools are enabled, pressing Numpad 2 will toggle the display of the [Behavior Tree](behavior-trees-in-unreal-engine.md) information. -t
 
 ![Pressing Numpad 2 will toggle the display of the Behavior Tree information](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9ca45e9f-e76e-4a4e-9342-c30141d0f23c/2-behavior-tree.png)
 
 Behavior Tree debug information is split into two categories: the Behavior Tree information (left) and the Blackboard information (right). The Behavior Tree information displays the class of Behavior Tree being used and which branch of the tree is currently being executed (along with the nodes within that branch). The Blackboard debug information will display the Blackboard asset being used along with any Blackboard keys and their current values (which can be useful in determining why the AI is or is not performing an action based on the value of a key).
 
-Inside the Behavior Tree asset, you can also add **Breakpoints** similar to normal Blueprints to pause the execution of the script when reaching a given node. This can help you diagnose what is occurring at any given time within your behaviors.
+> [!TIP]
+>
+> Inside the Behavior Tree asset, you can also add **Breakpoints** similar to normal Blueprints to pause the execution of the script when reaching a given node. This can help you diagnose what is occurring at any given time within your behaviors.
 
 ## EQS
 
-You can display information about active [Environmental Queries](https://dev.epicgames.com/documentation/unreal-engine/environment-query-system-in-unreal-engine?application_version=5.8) by pressing Numpad 3 when the AI Debugging tools are enabled.
+You can display information about active [Environmental Queries](environment-query-system-in-unreal-engine.md) by pressing Numpad 3 when the AI Debugging tools are enabled.
 
 ![You can display information about active Environmental Queries by pressing Numpad 3 when the AI Debugging tools are enabled](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6ca3572e-bc48-4172-84c0-770d17bed710/environmet-query-system-debugging-image-1.png)
-
-
-The **Visual Logger** records EQS data which can also be referred to. Please see the linked page for more details.
+> [!NOTE]
+>
+> The **Visual Logger** records EQS data which can also be referred to. Please see the linked page for more details.
 
 The EQS debug information will display the current Environmental Query that is being run along with the Generator used. In the example above, we are using a Simple Grid to determine the best possible location that provides a line of sight to the Player that is nearest the enemy AI character. For this example, we are also presented with the points on our grid (represented by spheres).
 
@@ -83,11 +91,13 @@ You can also press the / (divide) key to display a detailed table breakdown that
 
 In the example image above, the gray float numbers in the right-most column are the distance in cm and the green ones are the normalized values (from what has been specified in the Test).
 
-In addition to using the AI Debugging tools, EQS provides a way to debug queries while your game is not running by using a special type of Pawn. Please see [EQS Testing Pawn](https://dev.epicgames.com/documentation/unreal-engine/environment-query-testing-pawn-in-unreal-engine?application_version=5.8) for more information.
+> [!NOTE]
+>
+> In addition to using the AI Debugging tools, EQS provides a way to debug queries while your game is not running by using a special type of Pawn. Please see [EQS Testing Pawn](environment-query-testing-pawn-in-unreal-engine.md) for more information.
 
 ## Perception
 
-At runtime with the AI Debugging tools enabled, pressing 4 on the Numpad key will display [Perception System](https://dev.epicgames.com/documentation/unreal-engine/ai-perception-in-unreal-engine?application_version=5.8) information.
+At runtime with the AI Debugging tools enabled, pressing 4 on the Numpad key will display [Perception System](ai-perception-in-unreal-engine.md) information.
 
 ![Pressing 4 on the Numpad key will display Perception System information](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/828effb8-6398-4187-bcbe-c480813b3717/perception-debug-01.png)
 
@@ -101,4 +111,6 @@ Any Senses that have been defined on the **AI Perception** Component under **Sen
 
 Above, we are debugging both Sight (green) and Hearing (yellow) Senses.
 
-You can change the debug color used for Senses on the **AI Perception** Component using the **Debug Color** property.
+> [!NOTE]
+>
+> You can change the debug color used for Senses on the **AI Perception** Component using the **Debug Color** property.

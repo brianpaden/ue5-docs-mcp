@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use deferred shading in Mobile games for more efficient dynamic lighting and improved quality.
+
 While **forward shading** processes geometry and lighting at draw time, **deferred shading** separates them into two separate passes. This separates the computation of lighting from the computation of geometry, and provides more efficient implementation for materials and advanced lighting features.
 
 The **mobile deferred shading model** provides these benefits, but also takes advantage of tile-based GPUs to reduce the performance impact on system memory and CPU. This provides better rendering quality and better performance on mobile devices that support tile memory.
@@ -35,24 +37,8 @@ Meanwhile, forward shading computes material interactions with lights and shadow
 
 Because deferred shading does not need to bind shadow and reflection textures, it also requires less graphics state management for each draw call, which provides better performance on CPU. This means the **Render Hardware Interface (****RHI)** thread does less work, which in turn frees up big cores for other threads, which causes fewer conflicts among available threads.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Deferred shading separates the processing and memory costs of lighting from the costs of rendering geometry, which makes debugging and optimization for lighting more flexible.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Deferred shading separates the processing and memory costs of lighting from the costs of rendering geometry, which makes debugging and optimization for lighting more flexible.
 
 ### Mobile Deferred Shading
 
@@ -131,24 +117,8 @@ Each mobile platform has different ways to perform shading in tile memory.
 - Mali and PowerVR use PLS extensions.
 - Adreno GPUs use the `framebuffer_fetch` extension.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Other GPUs use an immediate-mode renderer, so these tile memory techniques do not apply. In these cases, GBuffer is allocated as a regular texture in system memory and may not provide memory benefits.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Other GPUs use an immediate-mode renderer, so these tile memory techniques do not apply. In these cases, GBuffer is allocated as a regular texture in system memory and may not provide memory benefits.
 
 ### Hardware Limitations
 

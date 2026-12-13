@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+Pause Blueprint execution using Breakpoints to inspect graphs and the values of their variables.
+
 Use the Blueprint Debugger to pause the execution of your Project during **Play-In-Editor**(**PIE**) or **Simulate-In-Editor** mode. Once paused, you can step through any Blueprint or Level Blueprint graph through the use of **Breakpoints**.
 
 ## Debugging Controls
 
-The Blueprint Debugger controls become enabled in the [Toolbar](https://dev.epicgames.com/documentation/unreal-engine/toolbar-in-the-blueprints-visual-scripting-editor-for-unreal-engine?application_version=5.8) when the Project is running.
+The Blueprint Debugger controls become enabled in the [Toolbar](toolbar-in-the-blueprints-visual-scripting-editor-for-unreal-engine.md) when the Project is running.
 
 Different debugging controls will appear depending on the type of Blueprint you are debugging and the current state of the debugging session. Some controls only appear when relevant, such as when a Breakpoint is reached.
 
@@ -42,9 +44,11 @@ To enable a disabled Breakpoint, **right-click** the node and select **Enable Br
 
 Breakpoints can be created, disabled, enabled, or removed at any time, including during a debugging session. Breakpoints are saved in your Project's `.ini` files, so they will persist between Editor sessions, but will not be duplicated for other developers on your project.
 
-If a Breakpoint is placed at an invalid location, it will appear as a yellow icon with an exclamation point.
-
-Compiling the Blueprint can sometimes resolve the issue, however if it does not, hovering over the Breakpoint icon will display a warning message.
+> [!NOTE]
+>
+> If a Breakpoint is placed at an invalid location, it will appear as a yellow icon with an exclamation point.
+>
+> Compiling the Blueprint can sometimes resolve the issue, however if it does not, hovering over the Breakpoint icon will display a warning message.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/04ddf7bd-292b-4457-8a18-73d66135f600/warningbreakpoint.png "WarningBreakpoint.png")
 
@@ -65,15 +69,15 @@ A watched pin retains the value that was assigned during the most recent executi
 To begin watching a pin, right-click the pin's name in the Blueprint Graph and select **Watch this value** from the context menu. Pins that you are already watching will display **Stop watching this value** instead of **Watch this value** in the context menu.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0c4529bc-765c-4137-afd7-1a85a655ca46/watchpin.png)
-
-
-While stopped at a breakpoint, hovering over any pin will display an interactive tooltip with more immediate debug information, exactly like what you'd see in the debugger if the pin was being watched.
-
-Pins whose nodes have not yet been executed do not have debugging information available and will show a message indicating this fact rather than a data value.
-
-This is because the pin's value is only updated when the node executes its underlying code at least once.
-
-Even Blueprint variable nodes need to execute code to retrieve the variable's value and will do so only when another node attempts to access its output value.
+> [!NOTE]
+>
+> While stopped at a breakpoint, hovering over any pin will display an interactive tooltip with more immediate debug information, exactly like what you'd see in the debugger if the pin was being watched.
+>
+> Pins whose nodes have not yet been executed do not have debugging information available and will show a message indicating this fact rather than a data value.
+>
+> This is because the pin's value is only updated when the node executes its underlying code at least once.
+>
+> Even Blueprint variable nodes need to execute code to retrieve the variable's value and will do so only when another node attempts to access its output value.
 
 ## Blueprint Debugger
 
@@ -105,7 +109,9 @@ The **Call Stack** that is available during Blueprint debugging sessions is simi
 
 The Call Stack reveals the flow of execution between Blueprints visual scripting functions and native (C++) code functions. The Blueprint visual scripting function that is currently executing is listed at the top of the stack.
 
-Blueprint Macros do not show up in the Call Stack. Instead, they appear as part of the function from which they were called.
+> [!NOTE]
+>
+> Blueprint Macros do not show up in the Call Stack. Instead, they appear as part of the function from which they were called.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c8823745-fc17-485d-94d2-8c358d6f52da/activebreakpoint.png "ActiveBreakpoint.png")
 
@@ -119,7 +125,9 @@ This means that each line entry contains the name of a function that was called 
 
 This Call Stack shows a five-level recursive call into the Factorial function shown above. The function was originally called from the Actor's main Blueprint graph, which in turn was triggered by the BeginPlay Event called from native (C++) code.
 
-The Blueprint call stack can be tedious to inspect from the C++ call stack. To get a snapshot of the Blueprint call stack in your IDE, call `{,,UnrealEditor-Core}::PrintScriptCallstack()` in the Immediate window when stopped at a breakpoint. This only works in editor builds.
+> [!TIP]
+>
+> The Blueprint call stack can be tedious to inspect from the C++ call stack. To get a snapshot of the Blueprint call stack in your IDE, call `{,,UnrealEditor-Core}::PrintScriptCallstack()` in the Immediate window when stopped at a breakpoint. This only works in editor builds.
 
 ### Execution Trace
 

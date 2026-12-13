@@ -1,6 +1,6 @@
 # Angle Between
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/AngleBetween
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/anglebetween
 
 > Application Version: 5.8
 

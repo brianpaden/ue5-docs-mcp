@@ -1,8 +1,10 @@
 # OneMinus Float Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/OneMinusFloatSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/oneminusfloatsampler
 
 > Application Version: 5.8
+
+OneMinus Float Sampler (v1) Output an OneMinus float sampler
 
 ### Description
 

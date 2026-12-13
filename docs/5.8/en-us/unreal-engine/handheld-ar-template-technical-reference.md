@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-The Handheld AR Template is a starting point for creating augmented reality projects for iOS and Android devices. While the [Handheld AR Template Quickstart](https://dev.epicgames.com/documentation/unreal-engine/handheld-ar-template-quickstart-in-unreal-engine?application_version=5.8) provides the steps for setting up the template and deploying it on a mobile device, this guide will provide more technical guidance on how the template works, where its key features are implemented, and how to modify its functionality.
+A reference page for where key features of the Handheld AR Template are implemented and how they function
+
+The Handheld AR Template is a starting point for creating augmented reality projects for iOS and Android devices. While the [Handheld AR Template Quickstart](handheld-ar-template-quickstart-in-unreal-engine.md) provides the steps for setting up the template and deploying it on a mobile device, this guide will provide more technical guidance on how the template works, where its key features are implemented, and how to modify its functionality.
 
 ## Basics
 
@@ -13,13 +15,13 @@ The Handheld AR Template is displayed with two parts:
 * The feed from the user's camera.
 * The *virtual scene*, which exists in Unreal Engine's 3D world.
 
-The user's camera feed is captured automatically when they start an **AR Session**, while the virtual scene is rendered on top of that. As a representation of the user, the [Pawn](https://dev.epicgames.com/documentation/unreal-engine/player-controllers-in-unreal-engine?application_version=5.8) contains logic for interacting with objects within the virtual scene, including planes defined by the initial scan and placeable objects. A HUD is overlaid on this composited display, providing configuration options and other tools.
+The user's camera feed is captured automatically when they start an **AR Session**, while the virtual scene is rendered on top of that. As a representation of the user, the [Pawn](player-controllers-in-unreal-engine.md) contains logic for interacting with objects within the virtual scene, including planes defined by the initial scan and placeable objects. A HUD is overlaid on this composited display, providing configuration options and other tools.
 
-For more information about the user journey for the Handheld AR Template, refer to the [Handheld AR Template Quickstart](https://dev.epicgames.com/documentation/unreal-engine/handheld-ar-template-quickstart-in-unreal-engine?application_version=5.8).
+For more information about the user journey for the Handheld AR Template, refer to the [Handheld AR Template Quickstart](handheld-ar-template-quickstart-in-unreal-engine.md).
 
 ## Application Flow
 
-The Handheld AR Template opens directly to **HandheldARBlankMap** both in the Editor and on application startup. This map does not feature any Actors apart from the helper Actors used to point to documentation on mobile device setup. Its main function is to override the Game Mode to **BP\_ARGameMode** so that the application will use the [Game Framework](https://dev.epicgames.com/documentation/unreal-engine/gameplay-framework-in-unreal-engine?application_version=5.8) classes that are responsible for running the application and setting up the virtual scene.
+The Handheld AR Template opens directly to **HandheldARBlankMap** both in the Editor and on application startup. This map does not feature any Actors apart from the helper Actors used to point to documentation on mobile device setup. Its main function is to override the Game Mode to **BP\_ARGameMode** so that the application will use the [Game Framework](gameplay-framework-in-unreal-engine.md) classes that are responsible for running the application and setting up the virtual scene.
 
 ![The template project displaying HandheldARBlankMap](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e0e038f7-db61-4ac3-b974-ac439687415f/initialmap.png)
 

@@ -1,6 +1,6 @@
 # Find Items with Tag
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/FindItemswithTag
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/finditemswithtag
 
 > Application Version: 5.8
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A guide to working with SMPTE 2110 Media IO workflows in Unreal Engine
+
 This guide provides instructions for: setting up a basic streaming output, and receiving the stream on a local network using SMPTE 2110 with Nvidia Rivermax.
 
 Because Rivermax-SMPTE 2110 video streaming support is built on top of the Media IO framework, you can use it the same way you can already use serial digital interface (SDI) video streaming in and out of the engine.
@@ -44,7 +46,9 @@ Your viewport is now available for any 2110 compatible device on the local netwo
 
 Network bandwidth usage in the Windows Task Manager for your stream source.
 
-If you don’t see any activity in Task Manager, make sure that **View > Update Speed** is not set to **Paused**.
+> [!NOTE]
+>
+> If you don’t see any activity in Task Manager, make sure that **View > Update Speed** is not set to **Paused**.
 
 ## Configure to Receive the Stream
 

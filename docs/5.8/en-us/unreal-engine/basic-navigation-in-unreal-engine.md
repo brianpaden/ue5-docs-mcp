@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This guide shows how to use the Navigation System in Unreal Engine.
+
 ## Overview
 
 The **Unreal Engine Navigation System** provides pathfinding capabilities to Artificial Intelligence Agents.
@@ -53,7 +55,9 @@ In this section, you will use a **Navigation Mesh Bounds Volume** to specify the
    ![Remove the Third Person Character from the Level](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ce3a25ad-3331-4189-bf42-702b1f40759f/basic-remove-char.png)
 4. Press the **P key** on your keyboard to visualize the Navigation Mesh in your Level. As you can see from the image below, the Navigation Mesh is visualized with the color green by default.
 
-   Unreal Engine automatically generates the Navigation Mesh as soon as a Nav Mesh Bounds Volume Actor is added to the Level or is resized.
+   > [!NOTE]
+   >
+   > Unreal Engine automatically generates the Navigation Mesh as soon as a Nav Mesh Bounds Volume Actor is added to the Level or is resized.
 
    ![Press P to visualize the Navigation Mesh](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/69bc24a6-f990-4cfe-b45a-f1d1d899ea8f/basic-navmesh-visualize-a.png)
 5. Notice how the Navigation Mesh contains visual artifacts on the stairs. This can happen because the Navigation Mesh is a simplified representation of the collision in the Level. Select the **RecastNavMesh-Default** Actor in the **Outliner** window and go to the **Details** panel. Go to the **Display** section and set the **Draw Offset** value to **50**. This adjusts the height offset where the Navigation Mesh is drawn for better readability.

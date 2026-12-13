@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-Using the **Trail Controller** [Animation Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8) node, you can define a chain of bones to animate based on a delayed replication parent bone motion.
+Describes how the Trail Controller node can be used affect a chain of bones.
+
+Using the **Trail Controller** [Animation Blueprint](animation-blueprints-in-unreal-engine.md) node, you can define a chain of bones to animate based on a delayed replication parent bone motion.
 
 ![trail controller skeletal control animaiton blueprint node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0d796319-4f7f-49fc-892e-2d029fd975cd/trailcontroller.png)
 
@@ -42,11 +44,11 @@ Here you can reference a list of the Trail Controller node's Limit, Velocity and
 | **Max Delta Time** | To avoid hitches caused by stretching the chain, you can use this property to clamp the length of the delta time. For example, if you want a 30 fps trail animation playback, set this property to 0.03333f (or 1/30). |
 | **Rotation Limits** | Set the rotation limits at each joint along the chain points. The highest **Index** number represents the **Trail Bone** and **Index 0** represents the furthest bone from the **Trail Bone** in the chain.  **Limit Min**: Set the minimum range of rotation on the **X**, **Y** and **Z** axis. **Limit Max**: Set the maximum range of rotation on the **X**, **Y** and **Z** axis. |
 | **Rotation Offsets** | Set a rotational offset, in degrees, for each joint's **X**, **Y**, and **Z** axes, along the chain. The highest **Index** number represents the **Trail Bone** and **Index 0** represents the furthest bone from the **Trail Bone** in the chain. |
-| **Planer Limits** | Add and set planer limits to constrain the chain's motion from crossing a plane. After adding a planer limit with **Add (+)**, you can adjust the following properties to set up a plane limit:  **Driving Bone**: Select a bone from the character's [skeleton](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8) that will become the reference point to set the **Plane Transform** properties. **Plane Transform**: Set the planer properties, **Location**, **Rotation**, and **Scale**, to limit the chain's motion, in context to the **Driving Bone**. |
+| **Planer Limits** | Add and set planer limits to constrain the chain's motion from crossing a plane. After adding a planer limit with **Add (+)**, you can adjust the following properties to set up a plane limit:  **Driving Bone**: Select a bone from the character's [skeleton](skeletons-in-unreal-engine.md) that will become the reference point to set the **Plane Transform** properties. **Plane Transform**: Set the planer properties, **Location**, **Rotation**, and **Scale**, to limit the chain's motion, in context to the **Driving Bone**. |
 | **Stretch Limits** | Select how far the chain structure can stretch from the reference pose. A value of 0 will disable stretching, while values greater than 0 will increase the amount of stretching that is possible. |
 | **Actor Space Fake Vel** | When enabled, simulated velocity will be applied in actor-space. When disabled, simulated velocity will be applied in world-space. |
 | **Fake Velocity** | Here you can set the the simulated velocity vector that will be applied to the **Base Joint**. |
-| **Base Joint** | Here you can select a bone from the character's [skeleton](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8) to serve as the base joint that can receive a simulated velocity vector to apply motion to the chain. |
+| **Base Joint** | Here you can select a bone from the character's [skeleton](skeletons-in-unreal-engine.md) to serve as the base joint that can receive a simulated velocity vector to apply motion to the chain. |
 | **Reorient Parent to Child** | When enabled, child bones are free to rotate to preserve the structure integrity. |
 | **Last Bone Rotation Anim Alpha Blend** | This property controls the blend between the parent joint of the structure and animated pose. With a value of 0, the last joint will copy the previous joints alpha. A value of 1 will use the animated pose. |
 

@@ -1,8 +1,10 @@
 # InverseSquareRoot
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/InverseSquareRoot
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/inversesquareroot
 
 > Application Version: 5.8
+
+InverseSquareRoot (v1) Inverse Square Root ( 1 / sqrt(A) ) if A is equal to 0, returns Fallback
 
 ### Description
 

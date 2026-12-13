@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
-Using the [C++ Class Wizard](https://dev.epicgames.com/documentation/unreal-engine/using-the-cplusplus-class-wizard-in-unreal-engine?application_version=5.8), you can easily add new C++ classes to your project. After you choose the class you would like your new class to derive from, the wizard sets up the necessary header file and source file. If this is the first code you have added to the project, the project is converted to a code project, which creates the game module that contains your source code. It also lets Unreal Editor know that the game module exists, so it can load your C++ changes from Visual Studio or Xcode, and minor code changes can be compiled within Unreal Editor.
+Introductory information for gameplay programmers getting started with Unreal Engine.
+
+Using the [C++ Class Wizard](using-the-cplusplus-class-wizard-in-unreal-engine.md), you can easily add new C++ classes to your project. After you choose the class you would like your new class to derive from, the wizard sets up the necessary header file and source file. If this is the first code you have added to the project, the project is converted to a code project, which creates the game module that contains your source code. It also lets Unreal Editor know that the game module exists, so it can load your C++ changes from Visual Studio or Xcode, and minor code changes can be compiled within Unreal Editor.
 
 The LightSwitch class set up using only C++ is named LightSwitchCodeOnly, and is explained below.
 
 ## Class Setup
 
-The **LightSwitchCodeOnly** class was created by using the [C++ Class Wizard](https://dev.epicgames.com/documentation/unreal-engine/using-the-cplusplus-class-wizard-in-unreal-engine?application_version=5.8), and selecting **Actor** as the parent class.
+The **LightSwitchCodeOnly** class was created by using the [C++ Class Wizard](using-the-cplusplus-class-wizard-in-unreal-engine.md), and selecting **Actor** as the parent class.
 
 The header file, `LightSwitchCodeOnly.h`, contains the class declaration.
 
@@ -213,12 +215,14 @@ LightSwitchCodeOnly.cpp
 	}
 ```
 
-`BasicClasses.h` is referring to the name of the project that the class has been set up in.
+> [!NOTE]
+>
+> `BasicClasses.h` is referring to the name of the project that the class has been set up in.
 
-If this is the first code class you have added to a blank project, you will need to close Unreal Editor, compile the project in Visual Studio or Xcode, and then open Unreal Editor and re-open the project to ensure that the game module is created and loaded properly. Also, it is important to make sure that the **Build Configuration** matches the version of the Unreal Editor executable you are using to open the project. Read more about build configurations and compiling projects in the [Compiling Game Projects](https://dev.epicgames.com/documentation/unreal-engine/compiling-game-projects-in-unreal-engine-using-cplusplus?application_version=5.8) documentation.
+If this is the first code class you have added to a blank project, you will need to close Unreal Editor, compile the project in Visual Studio or Xcode, and then open Unreal Editor and re-open the project to ensure that the game module is created and loaded properly. Also, it is important to make sure that the **Build Configuration** matches the version of the Unreal Editor executable you are using to open the project. Read more about build configurations and compiling projects in the [Compiling Game Projects](compiling-game-projects-in-unreal-engine-using-cplusplus.md) documentation.
 
 If you are adding code to an existing C++ project, you can use the Hot Reload functionality to compile the new code within Unreal Editor.
 
 C++ classes can be extended with C++ classes as well as with Blueprint Classes - they show up after checking the **Show All Classes** checkbox in the **C++ Class Wizard** and in the **Custom Classes** section of the **Pick Parent Class** window during Blueprint Class creation.
 
-The LightSwitchCodeOnly class is in the [Class Viewer](https://dev.epicgames.com/documentation/unreal-engine/class-viewer-in-unreal-engine?application_version=5.8), and can be dragged into the level from there. For more information on placing Actors in a level using the Class Viewer, see the [Placing Actors](https://dev.epicgames.com/documentation/unreal-engine/placing-actors-in-unreal-engine?application_version=5.8) documentation.
+The LightSwitchCodeOnly class is in the [Class Viewer](class-viewer-in-unreal-engine.md), and can be dragged into the level from there. For more information on placing Actors in a level using the Class Viewer, see the [Placing Actors](placing-actors-in-unreal-engine.md) documentation.

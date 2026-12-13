@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Blueprints used for scripting level-specific events within maps.
+
 A **Level Blueprint** is a specialized type of **Blueprint** that acts as a level-wide global event graph.
 Each level in your project has its own Level Blueprint created by default that can be edited within the Unreal Editor, however new Level Blueprints
 cannot be created through the editor interface.
@@ -13,12 +15,12 @@ used to fire off sequences of actions in the form of Function Calls or Flow Cont
 Those familiar with Unreal Engine 3 should be very familiar with this concept as this is very similar
 to how Kismet worked in Unreal Engine 3.
 
-Level Blueprints also provide a control mechanism for level streaming and [Sequencer](https://dev.epicgames.com/documentation/unreal-engine/real-time-compositing-with-sequencer-in-unreal-engine?application_version=5.8) as well
+Level Blueprints also provide a control mechanism for level streaming and [Sequencer](real-time-compositing-with-sequencer-in-unreal-engine.md) as well
 as for binding events to Actors placed within the level.
 
-
-
-For more information about the Level Blueprint UI, see [Blueprint Editor Level Blueprint UI](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-editor-user-interface-for-level-blueprints-in-unreal-engine?application_version=5.8).
+> [!NOTE]
+>
+> For more information about the Level Blueprint UI, see [Blueprint Editor Level Blueprint UI](blueprints-visual-scripting-editor-user-interface-for-level-blueprints-in-unreal-engine.md).
 
 ## Default Level Blueprint
 
@@ -35,7 +37,7 @@ This opens the Level Blueprint in the **Blueprint Editor**:
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/612ebe5e-2932-4ad6-9394-71ab613e32a7/level_blueprint_editor.png)
 
-The **Blueprint Editor** only uses [Graph Editor](https://dev.epicgames.com/documentation/unreal-engine/graph-editor-for-the-blueprints-visual-scripting-editor-in-unreal-engine?application_version=5.8), **My Blueprints** panel, and **Details** panel. The **Class Defaults** panel using the **Class Defaults** ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8d985b97-2934-4abe-b60d-721ca9fee647/classdefaults_button.png) button on the menu bar.
+The **Blueprint Editor** only uses [Graph Editor](graph-editor-for-the-blueprints-visual-scripting-editor-in-unreal-engine.md), **My Blueprints** panel, and **Details** panel. The **Class Defaults** panel using the **Class Defaults** ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8d985b97-2934-4abe-b60d-721ca9fee647/classdefaults_button.png) button on the menu bar.
 
 ## Referencing Actors
 
@@ -56,6 +58,8 @@ Alternatively:
 
 1. Drag and drop an Actor from the **World Outliner** tab into a graph in the Level Blueprint.
 
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3d009596-fe6e-4d92-9d14-13862c65162c/add_reference_drag_drop.png)
+
    Click image for full view.
 
 The Actor reference node that appears can be connected to any compatible **Target** pin.
@@ -68,7 +72,7 @@ In some cases, you will not need a reference node, as you can connect an output 
 
 ## Adding Events
 
-There are two ways that [Events](https://dev.epicgames.com/documentation/unreal-engine/events-in-unreal-engine?application_version=5.8) for a specific Actor can be added to a Level Blueprint.
+There are two ways that [Events](events-in-unreal-engine.md) for a specific Actor can be added to a Level Blueprint.
 
 1. Right-click an Actor in the Level, then in the context menu under **Level Blueprint**, select the Event you wish to add.
 

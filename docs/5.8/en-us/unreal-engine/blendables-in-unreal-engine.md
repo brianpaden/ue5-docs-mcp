@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Blendables assets can be smoothly interpolated and used to affecting the rendering (post processing, fog, Ambient Cubemap, ambient occlusion).
+
 A **Blendable** is an asset that has properties which can be smoothly interpolated (blended) with other blendables. We mostly used blendables for PostProcessMaterials but the system can be used for anything that should be depending on the view (usually dependent on the camera position).
 
 ## Blendable
@@ -91,7 +93,9 @@ you get the same behavior as if you would created the object in the UI (create t
 
 Here we create an object of the type LightpropagationVolumeBlendable, get the settings and set some members with the SetMembersIn... function.
 
-At the moment you need to manually put the override flag to true (checked checkbox), otherwise the property with the same name would not get picked up.
+> [!NOTE]
+>
+> At the moment you need to manually put the override flag to true (checked checkbox), otherwise the property with the same name would not get picked up.
 
 ## Future
 

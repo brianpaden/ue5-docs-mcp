@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of how to use the Blueprint Spline Components and Blueprint Spline Mesh Components.
+
 At their core, a **Blueprint Spline Component** is just a path for you to define and use positional data. You can use it to move **Actors** (or other **Components**) around the world, or place a series of **Actors** (or other **Components**) along the spline. They are fully editable in the Blueprint Viewport and in the Level Editor, with the ability to add/remove/duplicate Spline Points, change their tangent types, and even animate them on tick. Further, they are also editable using the **Blueprint Construction Script**, taking in edits made in the Blueprint Viewport or Level Editor, and modifying them further.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4d1b2a33-d9b0-40a4-b69e-7c0a214fae51/bpsc_1.png)

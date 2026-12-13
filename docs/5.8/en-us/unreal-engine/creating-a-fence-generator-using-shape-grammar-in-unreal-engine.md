@@ -4,38 +4,24 @@
 
 > Application Version: 5.8
 
-A common use case for [Shape Grammar](https://dev.epicgames.com/documentation/unreal-engine/using-shape-grammar-with-pcg-in-unreal-engine?application_version=5.8) in Unreal Engine's [Procedural Content Generation Framework](https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-overview?application_version=5.5) is building systems. In this example, you will create a fence generator that spawns several static meshes along a spline using grammar and changes the meshes when the spline control points are altered.
+A how to guide to building a Fence Generator using Shape Grammar.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This sample uses the <a href=\"https://www.fab.com/listings/71f4143b-a429-4c8b-9ae6-8e03609cbaf4\">Privacy Fence Pack (with damaged sections)</a> pack available for free on Fab. However, this example could be made using any static meshes of your choice.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+A common use case for [Shape Grammar](using-shape-grammar-with-pcg-in-unreal-engine.md) in Unreal Engine's [Procedural Content Generation Framework](https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-overview?application_version=5.5) is building systems. In this example, you will create a fence generator that spawns several static meshes along a spline using grammar and changes the meshes when the spline control points are altered.
+
+> [!NOTE]
+> This sample uses the [Privacy Fence Pack (with damaged sections)](https://www.fab.com/listings/71f4143b-a429-4c8b-9ae6-8e03609cbaf4) pack available for free on Fab. However, this example could be made using any static meshes of your choice.
 
 ## Prerequisites
 
 This how to guide uses terms and concepts discussed in the following documentation:
 
 - [Procedural Content Generation Overview](https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-overview?application_version=5.5)
-- [Using Shape Grammar With PCG](https://dev.epicgames.com/documentation/unreal-engine/using-shape-grammar-with-pcg-in-unreal-engine?application_version=5.8)
+- [Using Shape Grammar With PCG](using-shape-grammar-with-pcg-in-unreal-engine.md)
 
 ## Project Setup
 
-1. [Create a new Project](https://dev.epicgames.com/documentation/unreal-engine/creating-a-new-project-in-unreal-engine?application_version=5.8) in Unreal Engine.
-2. [Create a new Level](https://dev.epicgames.com/documentation/unreal-engine/working-with-levels-in-unreal-engine?application_version=5.8) using the Basic level template. Save your Level.
+1. [Create a new Project](creating-a-new-project-in-unreal-engine.md) in Unreal Engine.
+2. [Create a new Level](working-with-levels-in-unreal-engine.md) using the Basic level template. Save your Level.
 3. Open **Edit > Plugins** and confirm the following plugins are active: **Procedural Content Generation Framework (PCG)** **Procedural Content Generation Framework (PCG) Geometry Script Interop**
 
 ![Activate the Plugins](https://dev.epicgames.com/community/api/documentation/image/fe3c4d50-b007-4538-b2af-66d730250eeb)

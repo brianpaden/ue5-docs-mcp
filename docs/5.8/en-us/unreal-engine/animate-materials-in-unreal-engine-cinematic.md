@@ -4,14 +4,16 @@
 
 > Application Version: 5.8
 
-In **Sequencer**, you can change and animate **Materials** on your **Actors** in a variety of ways. Change which Material is currently applied to an Actor using the **Material Switcher Track**, animate [Material Parameters](https://dev.epicgames.com/documentation/unreal-engine/instanced-materials-in-unreal-engine?application_version=5.8#materialparameterization) using the **Material Parameter Track**, or animate several Materials at once using the **Material Parameter Collection Track**.
+Animate Materials in Sequencer in various ways using Material Tracks with different features.
+
+In **Sequencer**, you can change and animate **Materials** on your **Actors** in a variety of ways. Change which Material is currently applied to an Actor using the **Material Switcher Track**, animate [Material Parameters](instanced-materials-in-unreal-engine.md#materialparameterization) using the **Material Parameter Track**, or animate several Materials at once using the **Material Parameter Collection Track**.
 
 This page provides information about the variety of ways you can animate Materials on your Actors in Sequencer.
 
 #### Prerequisites
 
-* You have an understanding of [Sequencer](https://dev.epicgames.com/documentation/unreal-engine/how-to-make-movies-in-unreal-engine?application_version=5.8) and its [Interface](https://dev.epicgames.com/documentation/404).
-* You have a basic understanding of creating [Materials](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-materials?application_version=5.8), [Material Parameters](https://dev.epicgames.com/documentation/unreal-engine/instanced-materials-in-unreal-engine?application_version=5.8#materialparameterization), and [Material Parameter Collections](https://dev.epicgames.com/documentation/unreal-engine/using-material-parameter-collections-in-unreal-engine?application_version=5.8).
+* You have an understanding of [Sequencer](how-to-make-movies-in-unreal-engine.md) and its [Interface](https://dev.epicgames.com/documentation/404).
+* You have a basic understanding of creating [Materials](unreal-engine-materials.md), [Material Parameters](instanced-materials-in-unreal-engine.md#materialparameterization), and [Material Parameter Collections](using-material-parameter-collections-in-unreal-engine.md).
 
 ## Switch Materials
 
@@ -25,7 +27,7 @@ Next, add the Material Switcher Track for this Component by clicking **Add Track
 
 ![add material element switcher](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4aa83eed-f6a6-4efe-8bb9-e8416841211c/switcher2.png)
 
-Once the tracks are added, you can [keyframe](https://dev.epicgames.com/documentation/unreal-engine/creating-animation-keyframes-in-unreal-engine?application_version=5.8) them to set materials you want to apply at a specific time. To change the assigned material, click the dropdown menu on the Material Switcher Track and select a different material.
+Once the tracks are added, you can [keyframe](creating-animation-keyframes-in-unreal-engine.md) them to set materials you want to apply at a specific time. To change the assigned material, click the dropdown menu on the Material Switcher Track and select a different material.
 
 ![material switcher change material](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5fd82df6-ecea-4b53-b6e2-f4e10210711b/switcher3.png)
 
@@ -35,7 +37,7 @@ You can now scrub or play your sequence and observe the material switching.
 
 ## Animate Material Parameters
 
-To animate specific [Material Parameters](https://dev.epicgames.com/documentation/unreal-engine/instanced-materials-in-unreal-engine?application_version=5.8#materialparameterization) over time within a material, use the **Material Parameter Track**.
+To animate specific [Material Parameters](instanced-materials-in-unreal-engine.md#materialparameterization) over time within a material, use the **Material Parameter Track**.
 
 Similar to switching Materials, you must first add the Mesh Component Track of the Actor in Sequencer. Click **Add Track (+)** on the Actor Track and select the **Mesh Component**.
 
@@ -48,22 +50,22 @@ Next, add the Material Parameter Track for this Component by clicking **Add Trac
 Once the element track is added, add a specific Material Parameter to animate. Click **Add Parameter (+)** on the **Material Element Track** then select a parameter. Add as many parameter tracks as needed for your element.
 
 ![add parameters](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/02bcb4f3-2fb1-4bba-af1d-22612d9fd9f8/param2.png)
+> [!NOTE]
+>
+> Depending on the type of parameter added, Sequencer will interface with it using compatible [Property Tracks](cinematic-transform-and-property-tracks-in-unreal-engine.md#propertytracks). For example, adding a **Vector Parameter** will create a [Color Track](cinematic-transform-and-property-tracks-in-unreal-engine.md#color)
 
-
-Depending on the type of parameter added, Sequencer will interface with it using compatible [Property Tracks](https://dev.epicgames.com/documentation/unreal-engine/cinematic-transform-and-property-tracks-in-unreal-engine?application_version=5.8#propertytracks). For example, adding a **Vector Parameter** will create a [Color Track](https://dev.epicgames.com/documentation/unreal-engine/cinematic-transform-and-property-tracks-in-unreal-engine?application_version=5.8#color)
-
-Once the parameter tracks are added, you can [keyframe](https://dev.epicgames.com/documentation/unreal-engine/creating-animation-keyframes-in-unreal-engine?application_version=5.8) them normally to animate the parameters. Afterward, scrub or play your sequence to observe the effects of the parameter changing.
+Once the parameter tracks are added, you can [keyframe](creating-animation-keyframes-in-unreal-engine.md) them normally to animate the parameters. Afterward, scrub or play your sequence to observe the effects of the parameter changing.
 
 ![animate material parameter](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/dc2a9e34-5171-4725-ab13-a65539ee781c/param3.gif)
-
-
-As you can with usual section usage, Material Parameter Sections can be [blended](https://dev.epicgames.com/documentation/unreal-engine/creating-animation-keyframes-in-unreal-engine?application_version=5.8#blending) with one another by overlapping their sections. This can be useful to blend between different preset material states, rather than directly animating them.
-
-![blend material parameter section](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c5525de7-b0e9-4c00-aecb-690472577c8b/param4.gif)
+> [!NOTE]
+>
+> As you can with usual section usage, Material Parameter Sections can be [blended](creating-animation-keyframes-in-unreal-engine.md#blending) with one another by overlapping their sections. This can be useful to blend between different preset material states, rather than directly animating them.
+>
+> ![blend material parameter section](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c5525de7-b0e9-4c00-aecb-690472577c8b/param4.gif)
 
 ## Animate Material Parameter Collections
 
-Sequencer also contains the **Material Parameter Collection Track** for animating [Material Parameter Collections](https://dev.epicgames.com/documentation/unreal-engine/using-material-parameter-collections-in-unreal-engine?application_version=5.8). Use it to directly animate any material where the collection is referenced, so Sequencer can affect multiple materials at the same time.
+Sequencer also contains the **Material Parameter Collection Track** for animating [Material Parameter Collections](using-material-parameter-collections-in-unreal-engine.md). Use it to directly animate any material where the collection is referenced, so Sequencer can affect multiple materials at the same time.
 
 To create a Material Parameter Collection track, click **Add Track (+)** in **Sequencer** and select your **Material Parameter Collection Asset** from the **Material Parameter Collection Track** menu.
 
@@ -77,6 +79,6 @@ Due to the arbitrary nature of Material Parameter Collections and how they are s
 
 ![material parameter collection material setup](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6978ab8b-d8cf-4781-b594-3761cad04690/materialsetup.png)
 
-Once the parameter tracks are added, you can [keyframe](https://dev.epicgames.com/documentation/unreal-engine/creating-animation-keyframes-in-unreal-engine?application_version=5.8) them as usual to animate the parameters. Afterward, scrub or play your sequence to observe the effects of your animated parameter collection.
+Once the parameter tracks are added, you can [keyframe](creating-animation-keyframes-in-unreal-engine.md) them as usual to animate the parameters. Afterward, scrub or play your sequence to observe the effects of your animated parameter collection.
 
 ![animate material parameter collection](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/554e3acb-e4f0-46c7-8452-369a7f05f140/collection.gif)

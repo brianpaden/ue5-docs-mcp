@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+Learn how to use C++ to attach mesh and camera components on a first-person Character.
+
 ## Before You Start
 
-Ensure you've completed the following objectives in the previous section, [Configure Character Movement](https://dev.epicgames.com/documentation/unreal-engine/coder-03-configure-character-movement-with-cplusplus-in-unreal-engine?application_version=5.8):
+Ensure you've completed the following objectives in the previous section, [Configure Character Movement](coder-03-configure-character-movement-with-cplusplus-in-unreal-engine.md):
 
 - Understand how Input Actions and Input Mapping Contexts work.
 - Set up a character with forward, backward, left, right, and jump movements.
@@ -56,7 +58,7 @@ This character also has a second **Skeletal Mesh** named **FirstPersonMesh** (al
 
 The **FirstPersonMesh** has a child **Camera Component** named **FirstPersonCamera**. This camera determines the player’s first-person view and rotates with the character as they look around. In this part of the tutorial, you’ll use C++ to instantiate a camera on your character at runtime and position it to match this camera’s position.
 
-For more information about Character components, see the [Characters Gameplay Framework documentation](https://dev.epicgames.com/documentation/unreal-engine/characters-in-unreal-engine?application_version=5.8).
+For more information about Character components, see the [Characters Gameplay Framework documentation](characters-in-unreal-engine.md).
 
 ## Implement Look Input in Code
 
@@ -66,14 +68,14 @@ To implement this camera functionality in code, just like the movement you imple
 
 To declare the function and variables you need to implement and control the camera-look input action, follow these steps:
 
-1. In Visual Studio, open your character’s `.h` file.
-2. When your character is built at runtime, you’ll tell UE to add a camera component to it and position the camera dynamically. To enable this functionality, add a new `#include` for `”Camera/CameraComponent.h”`:
-3. In the header’s `protected` section, declare a `TObjectPtr` to a `UInputAction` named `LookAction`. Give this pointer the same `UPROPERTY()` macro as `MoveAction` and `JumpAction`. This will point to the `IA_Look` Input Action.
-4. In the `public` section, declare a new function named `Look()` that takes a const `FInputActionValue` reference named `Value`. Ensure you add a `UFUNCTION()` macro to the function.
-5. After the `Look()` function declaration, declare a `TObjectPtr` to a `UCameraComponent` named `FirstPersonCameraComponent`. To expose this property to Unreal Editor, add a `UPROPERTY()` macro with `VisibleAnywhere` and `Category = Camera` arguments so it appears in the **Camera**section of the **Details**panel.
-6. Also in the `public` section, declare an `FVector` named `FirstPersonCameraOffset`. Initialize it to an `FVector` with the default values in the code block below. Include `EditAnywhere` and `Category = Camera` in its `UPROPERTY` macro so you can adjust it in Unreal Editor if needed. This offset positions the camera when the character spawns.
-7. You need two more properties to adjust how close-up objects (like the character's body) appear in the camera's view. Declare the following `float` variables: `FirstPersonFieldOfView`: The horizontal field of view (in degrees) that this camera should use when rendering `FirstPerson`-tagged primitive components. Set to `70.0f`. `FirstPersonScale`: The scale this camera should apply to `FirstPerson`-tagged primitive components. Set to `0.6f`. Give these properties a `UPROPERTY` macro with `EditAnywhere` and `Category = Camera` specifiers.
-8. Declare a new `TObjectPtr` to a `USkeletalMeshComponent` named `FirstPersonMeshComponent`. Give it a `UPROPERTY()` macro with `VisibleAnywhere` and `Category = Mesh` arguments.
+1. In Visual Studio, open your character’s `.h` file. > [!NOTE] > The code samples in this tutorial use a Character class named `AdventureCharacter`.
+2. When your character is built at runtime, you’ll tell UE to add a camera component to it and position the camera dynamically. To enable this functionality, add a new `#include` for `”Camera/CameraComponent.h”`: ```cpp #include "CoreMinimal.h" // --- New Code Start --- #include "Camera/CameraComponent.h" // --- New Code End --- #include "GameFramework/Character.h" #include "EnhancedInputComponent.h" #include "EnhancedInputSubsystems.h" #include "InputActionValue.h" #include "AdventureCharacter.generated.h" ```
+3. In the header’s `protected` section, declare a `TObjectPtr` to a `UInputAction` named `LookAction`. Give this pointer the same `UPROPERTY()` macro as `MoveAction` and `JumpAction`. ```cpp protected: // Called when the game starts or when spawned virtual void BeginPlay() override; UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Input) TObjectPtr<UInputMappingContext> FirstPersonContext; // Move Input Actions UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = Input) TObjectPtr<UInputAction> MoveAction; ``` <!-- truncated: 10 of 22 lines --> — see [source](coder-04-adding-a-firstperson-camera-mesh-and-animation.md) This will point to the `IA_Look` Input Action.
+4. In the `public` section, declare a new function named `Look()` that takes a const `FInputActionValue` reference named `Value`. Ensure you add a `UFUNCTION()` macro to the function. ```cpp public: // Called every frame virtual void Tick(float DeltaTime) override; // Called to bind functionality to input virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override; // Handles 2D Movement Input UFUNCTION() void Move(const FInputActionValue& Value); ``` <!-- truncated: 10 of 18 lines --> — see [source](coder-04-adding-a-firstperson-camera-mesh-and-animation.md)
+5. After the `Look()` function declaration, declare a `TObjectPtr` to a `UCameraComponent` named `FirstPersonCameraComponent`. To expose this property to Unreal Editor, add a `UPROPERTY()` macro with `VisibleAnywhere` and `Category = Camera` arguments so it appears in the **Camera**section of the **Details**panel. ```cpp // First Person camera UPROPERTY(VisibleAnywhere, Category = Camera) TObjectPtr<UCameraComponent> FirstPersonCameraComponent; ```
+6. Also in the `public` section, declare an `FVector` named `FirstPersonCameraOffset`. Initialize it to an `FVector` with the default values in the code block below. Include `EditAnywhere` and `Category = Camera` in its `UPROPERTY` macro so you can adjust it in Unreal Editor if needed. ```cpp // Offset for the first-person camera UPROPERTY(EditAnywhere, Category = Camera) FVector FirstPersonCameraOffset = FVector(2.8f, 5.9f, 0.0f); ``` This offset positions the camera when the character spawns.
+7. You need two more properties to adjust how close-up objects (like the character's body) appear in the camera's view. Declare the following `float` variables: `FirstPersonFieldOfView`: The horizontal field of view (in degrees) that this camera should use when rendering `FirstPerson`-tagged primitive components. Set to `70.0f`. `FirstPersonScale`: The scale this camera should apply to `FirstPerson`-tagged primitive components. Set to `0.6f`. Give these properties a `UPROPERTY` macro with `EditAnywhere` and `Category = Camera` specifiers. ```cpp // First-person primitives field of view UPROPERTY(EditAnywhere, Category = Camera) float FirstPersonFieldOfView = 70.0f; // First-person primitives view scale UPROPERTY(EditAnywhere, Category = Camera) float FirstPersonScale = 0.6f; ``` > [!NOTE] > Primitive components are components that have a physical presence in the world, such as player arms or held items. > > These camera settings render those tagged components differently so they don't appear too large or stretched. Narrowing the FOV can reduce this distortion and reducing the scale prevents those objects from protruding into walls. > > For more information about controlling how first-person and third-person objects appear to the player, see the[First Person Rendering](first-person-rendering.md) documentation.
+8. Declare a new `TObjectPtr` to a `USkeletalMeshComponent` named `FirstPersonMeshComponent`. Give it a `UPROPERTY()` macro with `VisibleAnywhere` and `Category = Mesh` arguments. ```cpp public: // Called every frame virtual void Tick(float DeltaTime) override; // Called to bind functionality to input virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override; // Handles 2D Movement Input UFUNCTION() void Move(const FInputActionValue& Value); ``` <!-- truncated: 10 of 38 lines --> — see [source](coder-04-adding-a-firstperson-camera-mesh-and-animation.md)
 9. Save the file.
 
 You’ve now set up declarations for the following:
@@ -85,21 +87,19 @@ You’ve now set up declarations for the following:
 
 Your character’s `.h` file should look like this:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "\n#pragma once\n\n#include &quot;CoreMinimal.h&quot;\n#include &quot;Camera/CameraComponent.h&quot;\n#include &quot;GameFramework/Character.h&quot;\n#include &quot;EnhancedInputComponent.h&quot;\n#include &quot;EnhancedInputSubsystems.h&quot; \n#include &quot;InputActionValue.h&quot;\n#include &quot;AdventureCharacter.generated.h&quot;\n",
-  "lines_of_code": 79,
-  "id": 186352,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODYzNTIsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0MSswMDowMCJ9--8324e8d27a9a81d732de21582ad5cf6c3047b62854ca3462aff42b4e073faf01",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Camera/CameraComponent.h"
+#include "GameFramework/Character.h"
+#include "EnhancedInputComponent.h"
+#include "EnhancedInputSubsystems.h" 
+#include "InputActionValue.h"
+#include "AdventureCharacter.generated.h"
 ```
+
+<!-- truncated: 9 of 79 lines --> — see [source](coder-04-adding-a-firstperson-camera-mesh-and-animation.md)
 
 ### Add Look Input with Look()
 
@@ -108,25 +108,22 @@ Now you can implement the Look() function so it applies the Look input action to
 To implement the camera input logic, follow these steps:
 
 1. Open your Character Blueprint’s `.cpp` file.
-2. Below the `Move()` function, add a new function definition for `Look()`.
-3. Inside the function, get the value of the `FInputActionValue` inside a new `FVector2D` named `LookAxisValue`.
-4. In an `if` statement, check if the Controller is valid. If it is, call `AddControllerYawInput()` and `AddControllerPitchInput()`, passing the `LookAxisValue.X` and `LookAxisValue.Y` values, respectively.
+2. Below the `Move()` function, add a new function definition for `Look()`. ```cpp void AAdventureCharacter::Move(const FInputActionValue& Value) { // 2D Vector of movement values returned from the input action const FVector2D MovementValue = Value.Get<FVector2D>(); // Check if the controller possessing this Actor is valid if (Controller) { // Add left and right movement const FVector Right = GetActorRightVector(); ``` <!-- truncated: 10 of 27 lines --> — see [source](coder-04-adding-a-firstperson-camera-mesh-and-animation.md)
+3. Inside the function, get the value of the `FInputActionValue` inside a new `FVector2D` named `LookAxisValue`. ```cpp void AAdventureCharacter::Look(const FInputActionValue& Value) { // --- New Code Start --- const FVector2D LookAxisValue = Value.Get<FVector2D>(); // --- New Code End --- } ```
+4. In an `if` statement, check if the Controller is valid. If it is, call `AddControllerYawInput()` and `AddControllerPitchInput()`, passing the `LookAxisValue.X` and `LookAxisValue.Y` values, respectively. ```cpp void AAdventureCharacter::Look(const FInputActionValue& Value) { const FVector2D LookAxisValue = Value.Get<FVector2D>(); // --- New Code Start --- if (Controller) { AddControllerYawInput(LookAxisValue.X); AddControllerPitchInput(LookAxisValue.Y); } ``` <!-- truncated: 10 of 12 lines --> — see [source](coder-04-adding-a-firstperson-camera-mesh-and-animation.md)
 
 Your complete `Look()` function should look like the following:
 
-```json
+```cpp
+void AAdventureCharacter::Look(const FInputActionValue& Value)
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "void AAdventureCharacter::Look(const FInputActionValue&amp; Value)\n{\n\tconst FVector2D LookAxisValue = Value.Get&lt;FVector2D&gt;();\n\n\tif (Controller)\n\t{\n\t\tAddControllerYawInput(LookAxisValue.X);\n\t\tAddControllerPitchInput(LookAxisValue.Y);\n\t}\n}",
-  "lines_of_code": 10,
-  "id": 186356,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODYzNTYsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0MSswMDowMCJ9--6c0ec50482130661030372510a2e31ff21bfc2087ac35e978bab98ab7a978759",
-  "settings": {
-    "is_hidden": false
-  }
+	const FVector2D LookAxisValue = Value.Get<FVector2D>();
+
+	if (Controller)
+	{
+		AddControllerYawInput(LookAxisValue.X);
+		AddControllerPitchInput(LookAxisValue.Y);
+	}
 }
 ```
 
@@ -134,21 +131,20 @@ Your complete `Look()` function should look like the following:
 
 Inside `SetupPlayerInputComponent()`, similar to the movement actions, you’ll bind the `Look()` function to the `LookAction` Input Action.
 
-```json
+```cpp
+// Called to bind functionality to input
+void AAdventureCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "// Called to bind functionality to input\nvoid AAdventureCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)\n{\n\n\tif (UEnhancedInputComponent* EnhancedInputComponent = CastChecked&lt;UEnhancedInputComponent&gt;(PlayerInputComponent))\n\t{\n\t\t// Bind Movement Actions\n\t\tEnhancedInputComponent-&gt;BindAction(MoveAction, ETriggerEvent::Triggered, this, &amp;AAdventureCharacter::Move);\n\t\t\n\t\t// Bind Jump Actions\n",
-  "lines_of_code": 22,
-  "id": 186357,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODYzNTcsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0MSswMDowMCJ9--bd8b508153c31364df2ddb31844c563cd63a407355e9ad260abc2cc250d77832",
-  "settings": {
-    "is_hidden": false
-  }
-}
+
+	if (UEnhancedInputComponent* EnhancedInputComponent = CastChecked<UEnhancedInputComponent>(PlayerInputComponent))
+	{
+		// Bind Movement Actions
+		EnhancedInputComponent->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AAdventureCharacter::Move);
+		
+		// Bind Jump Actions
 ```
+
+<!-- truncated: 10 of 22 lines --> — see [source](coder-04-adding-a-firstperson-camera-mesh-and-animation.md)
 
 Save your code and compile it by clicking **Build** in Visual Studio.
 
@@ -178,38 +174,12 @@ To get started, return to your character’s `.cpp` file.
 
 At the top of the file, you’ll see the **class constructor** (`AAdventureCharacter()` in this tutorial). This class runs when the object is allocated in memory and it sets the default values for your character. This is where you’ll add additional components.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When adding code to the class constructor or <code class=\"inline-code\">BeginPlay()</code>, consider when each is executed in the Actor's lifecycle and if other objects are initialized yet. ",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "When the class constructor runs, other components or actors may not exist yet. <code class=\"inline-code\">BeginPlay()</code> runs when when gameplay starts or when the Actor is spawned, so the Actor and all its components are fully initialized and registered, and it's safe to reference other Actors here.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Also, because of the way Unreal Engine handles timing of attachment, physics, networking, or parent-child relationships behind the scenes, some operations behave more reliably when done in <code class=\"inline-code\">BeginPlay()</code>, even if they technically could be done earlier.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> When adding code to the class constructor or `BeginPlay()`, consider when each is executed in the Actor's lifecycle and if other objects are initialized yet.
+>
+> When the class constructor runs, other components or actors may not exist yet. `BeginPlay()` runs when when gameplay starts or when the Actor is spawned, so the Actor and all its components are fully initialized and registered, and it's safe to reference other Actors here.
+>
+> Also, because of the way Unreal Engine handles timing of attachment, physics, networking, or parent-child relationships behind the scenes, some operations behave more reliably when done in `BeginPlay()`, even if they technically could be done earlier.
 
 ### Create a Camera Component
 
@@ -221,28 +191,27 @@ Where *type* is the type of subobject you’re creating and *Name* is the intern
 
 To add a camera component to the character, follow these steps:
 
-1. In the class constructor, set the `FirstPersonCameraComponent` pointer to the result of calling `CreateDefaultSubobject()` of type `UCameraComponent`. In the `TEXT` argument, name the object ”FirstPersonCamera”. This creates a default camera component as a child component of the Character class.
-2. To ensure the camera was properly instantiated, check that `FirstPersonCameraComponent` isn’t null.
+1. In the class constructor, set the `FirstPersonCameraComponent` pointer to the result of calling `CreateDefaultSubobject()` of type `UCameraComponent`. In the `TEXT` argument, name the object ”FirstPersonCamera”. ```cpp // Sets default values AAdventureCharacter::AAdventureCharacter() { // Set this character to call Tick() every frame. You can turn this off to improve performance if you don't need it. PrimaryActorTick.bCanEverTick = true; // --- New Code Start --- // Create a first-person camera component FirstPersonCameraComponent = CreateDefaultSubobject<UCameraComponent>(TEXT("FirstPersonCamera")); // --- New Code End --- ``` <!-- truncated: 10 of 11 lines --> — see [source](coder-04-adding-a-firstperson-camera-mesh-and-animation.md) This creates a default camera component as a child component of the Character class.
+2. To ensure the camera was properly instantiated, check that `FirstPersonCameraComponent` isn’t null. ```cpp // Sets default values AAdventureCharacter::AAdventureCharacter() { // Set this character to call Tick() every frame. You can turn this off to improve performance if you don't need it. PrimaryActorTick.bCanEverTick = true; // Create a first-person camera component FirstPersonCameraComponent = CreateDefaultSubobject<UCameraComponent>(TEXT("FirstPersonCamera")); // --- New Code Start --- check(FirstPersonCameraComponent != nullptr); ``` <!-- truncated: 10 of 12 lines --> — see [source](coder-04-adding-a-firstperson-camera-mesh-and-animation.md)
 
 ### Create a Mesh Component
 
 Set `FirstPersonMeshComponent` to another `CreateDefaultSubobject` function call. This time, use `USkeletalMeshComponent` as the type and “FirstPersonMesh” as the name. Remember to add a `check` afterwards.
 
-```json
+```cpp
+// Sets default values
+AAdventureCharacter::AAdventureCharacter()
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "// Sets default values\nAAdventureCharacter::AAdventureCharacter()\n{\n \t// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don&#39;t need it.\n\tPrimaryActorTick.bCanEverTick = true;\n \n\tFirstPersonCameraComponent = CreateDefaultSubobject&lt;UCameraComponent&gt;(TEXT(&quot;FirstPersonCamera&quot;));\n\tcheck(FirstPersonCameraComponent != nullptr);\n\n\t// --- New Code Start ---\n",
-  "lines_of_code": 17,
-  "id": 186360,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODYzNjAsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0MSswMDowMCJ9--7000110930df3b830a95eec941d3875aef8f04c8c7cc2c3e5a3de0b072363585",
-  "settings": {
-    "is_hidden": false
-  }
-}
+ 	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
+	PrimaryActorTick.bCanEverTick = true;
+ 
+	FirstPersonCameraComponent = CreateDefaultSubobject<UCameraComponent>(TEXT("FirstPersonCamera"));
+	check(FirstPersonCameraComponent != nullptr);
+
+	// --- New Code Start ---
 ```
+
+<!-- truncated: 10 of 17 lines --> — see [source](coder-04-adding-a-firstperson-camera-mesh-and-animation.md)
 
 ### Attach and Configure the Mesh
 
@@ -252,10 +221,10 @@ In these steps, you'll use the `SetupAttachment()` function, which attaches on
 
 To set up the player mesh, follow these steps:
 
-1. In the class constructor, call the `SetupAttachment()` function on the object that `FirstPersonMeshComponent` points to and pass it the parent component. In this case, the parent should be the character’s default skeletal mesh, which you can get using `GetMesh()`.
-2. In the character's header file, you declared a camera field of view and scale to use for components close to the camera. To make these camera properties apply to the first-person mesh, set the mesh's `FirstPersonPrimitiveType` property to `FirstPerson`.
-3. Set the first-person mesh collision profile name to `NoCollision` to prevent the first-person mesh from colliding with the environment. The first-person mesh should only provide camera-space visuals for the owning player. The Character Blueprint's Capsule Component provides a simpler collision shape.
-4. Your first-person camera settings shouldn't apply to the third-person mesh, so set the third-person mesh component's `FirstPersonPrimitiveType` to `WorldSpaceRepresentation`.
+1. In the class constructor, call the `SetupAttachment()` function on the object that `FirstPersonMeshComponent` points to and pass it the parent component. In this case, the parent should be the character’s default skeletal mesh, which you can get using `GetMesh()`. ```cpp // Sets default values AAdventureCharacter::AAdventureCharacter() { // Set this character to call Tick() every frame. You can turn this off to improve performance if you don't need it. PrimaryActorTick.bCanEverTick = true; FirstPersonCameraComponent = CreateDefaultSubobject<UCameraComponent>(TEXT("FirstPersonCamera")); check(FirstPersonCameraComponent != nullptr); // Create a first person mesh component for the owning player. ``` <!-- truncated: 10 of 20 lines --> — see [source](coder-04-adding-a-firstperson-camera-mesh-and-animation.md)
+2. In the character's header file, you declared a camera field of view and scale to use for components close to the camera. To make these camera properties apply to the first-person mesh, set the mesh's `FirstPersonPrimitiveType` property to `FirstPerson`. ```cpp // Sets default values AAdventureCharacter::AAdventureCharacter() { // Set this character to call Tick() every frame. You can turn this off to improve performance if you don't need it. PrimaryActorTick.bCanEverTick = true; FirstPersonCameraComponent = CreateDefaultSubobject<UCameraComponent>(TEXT("FirstPersonCamera")); check(FirstPersonCameraComponent != nullptr); // Create a first person mesh component for the owning player. ``` <!-- truncated: 10 of 23 lines --> — see [source](coder-04-adding-a-firstperson-camera-mesh-and-animation.md) > [!TIP] > `FirstPerson`-type primitives are rendered in a separate render pass, often with different camera parameters, so they don't cast a shadow. Player shadows perform best when cast from the third-person mesh, and you'll set this up next.
+3. Set the first-person mesh collision profile name to `NoCollision` to prevent the first-person mesh from colliding with the environment. ```cpp // Set the first person mesh to not collide with other objects FirstPersonMeshComponent->SetCollisionProfileName(FName("NoCollision")); ``` The first-person mesh should only provide camera-space visuals for the owning player. The Character Blueprint's Capsule Component provides a simpler collision shape.
+4. Your first-person camera settings shouldn't apply to the third-person mesh, so set the third-person mesh component's `FirstPersonPrimitiveType` to `WorldSpaceRepresentation`. ```cpp // Treat the 3rd-person mesh as a regular world object GetMesh()->FirstPersonPrimitiveType = EFirstPersonPrimitiveType::WorldSpaceRepresentation; ``` > [!TIP] > This primitive type tells the first-person rendering pass to treat the third-person mesh as normal world geometry. The mesh uses the standard world FOV and world-space rendering rules even when hidden from the owning player.
 
 ### Set Mesh and Shadow Visibility
 
@@ -263,74 +232,41 @@ So far, your character has a first and third-person skeletal mesh that overlap d
 
 To configure first-person and third-person mesh visibility, follow these steps:
 
-1. In `BeginPlay()`, after the global engine pointer check, call `SetOnlyOwnerSee()` on `FirstPersonMeshComponent`, passing `true` to make the first-person mesh visible only to the owning player.
-2. For the third-person mesh, use `SetOwnerNoSee()` to hide the mesh from the owning player.
-3. You've set up the character's first-person mesh as a first-person primitive, which is rendered in the camera-space first-person rendering pass and therefore doesn't contribute to world shadows. To give the character a shadow, enable the `CastShadow` and `bCastHiddenShadow` properties on the third-person mesh, since that mesh is a regular world object and participates in world shadow rendering.
+1. In `BeginPlay()`, after the global engine pointer check, call `SetOnlyOwnerSee()` on `FirstPersonMeshComponent`, passing `true` to make the first-person mesh visible only to the owning player. ```cpp // Called when the game starts or when spawned void AAdventureCharacter::BeginPlay() { Super::BeginPlay(); check(GEngine != nullptr); // --- New Code Start --- // Only the owning player sees the first-person mesh ``` <!-- truncated: 10 of 27 lines --> — see [source](coder-04-adding-a-firstperson-camera-mesh-and-animation.md)
+2. For the third-person mesh, use `SetOwnerNoSee()` to hide the mesh from the owning player. ```cpp // Hide the 3rd-person mesh from the owning player GetMesh()->SetOwnerNoSee(true); ```
+3. You've set up the character's first-person mesh as a first-person primitive, which is rendered in the camera-space first-person rendering pass and therefore doesn't contribute to world shadows. To give the character a shadow, enable the `CastShadow` and `bCastHiddenShadow` properties on the third-person mesh, since that mesh is a regular world object and participates in world shadow rendering. ```cpp // Make the 3rd-person mesh cast a shadow GetMesh()->CastShadow = true; GetMesh()->bCastHiddenShadow = true; ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "In general, initialization belongs in the constructor, but these actions work more reliably in <code>BeginPlay()</code>.  ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> In general, initialization belongs in the constructor, but these actions work more reliably in `BeginPlay()`.
 
 ### Attach the Camera Component
 
 The `SKM_Manny_Simple` skeletal mesh used in this tutorial has a collection of preset **sockets** (or bones) used for animation. To attach components to the character mesh, you'll use a socket as an attachment point. 
 Each socket has a name, so you can reference sockets in code using an `FName` string.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<code class=\"inline-code\">FName</code> is a special string-like type used in Unreal Engine to store unique, immutable names in a memory-efficient way.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> `FName` is a special string-like type used in Unreal Engine to store unique, immutable names in a memory-efficient way.
 
 It’s best to position the camera near the character’s head, so you’ll pass the `Head` socket name to `SetupAttachment()` to attach the camera to that socket. You’ll move the camera closer to the character’s eyes next.
 
 In the character's constructor, use another `SetupAttachment()` call to attach the camera component to the first-person mesh.
 
-```json
+```cpp
+// Sets default values
+AAdventureCharacter::AAdventureCharacter()
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "// Sets default values\nAAdventureCharacter::AAdventureCharacter()\n{\n \t// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don&#39;t need it.\n\tPrimaryActorTick.bCanEverTick = true;\n \n\tFirstPersonCameraComponent = CreateDefaultSubobject&lt;UCameraComponent&gt;(TEXT(&quot;FirstPersonCamera&quot;));\n\tcheck(FirstPersonCameraComponent != nullptr);\n\t\n\t// Create a first person mesh component for the owning player.\n",
-  "lines_of_code": 27,
-  "id": 186368,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODYzNjgsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0MSswMDowMCJ9--f029ffb425d4938ff40d562e8062fd6a1d9d13ee36d8284d289afca60f42b198",
-  "settings": {
-    "is_hidden": false
-  }
-}
+ 	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
+	PrimaryActorTick.bCanEverTick = true;
+ 
+	FirstPersonCameraComponent = CreateDefaultSubobject<UCameraComponent>(TEXT("FirstPersonCamera"));
+	check(FirstPersonCameraComponent != nullptr);
+	
+	// Create a first person mesh component for the owning player.
 ```
 
-For more information about what sockets are and how they’re created, see [Skeletal Mesh Sockets](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-sockets-in-unreal-engine?application_version=5.8).
+<!-- truncated: 10 of 27 lines --> — see [source](coder-04-adding-a-firstperson-camera-mesh-and-animation.md)
+
+For more information about what sockets are and how they’re created, see [Skeletal Mesh Sockets](skeletal-mesh-sockets-in-unreal-engine.md).
 
 ### Configure the Camera
 
@@ -338,28 +274,26 @@ When you initialized your camera component, you attached it to the character’s
 
 To finish setting up the player camera, follow these steps:
 
-1. To move and rotate the camera into position, after the camera's `SetupAttachment` line in the class constructor, call `SetRelativeLocationAndRotation()`, passing the `FirstPersonCameraOffset` and a new `FRotator` set to `(0.0f, 90.0f, -90.0f)`.
-2. To make the camera rotate with the character during gameplay, set `FirstPersonCameraComponent`'s `bUsePawnControlRotation` property to `true`. This makes the camera inherit rotation from its parent Pawn so when the character turns, the camera follows.
-3. Apply your First Person Field of View and First Person Scale rendering values to the camera component's corresponding settings. Set the component's `bEnableFirstPersonFieldOfView` and `bEnableFirstPersonScale` properties to `true`. Then, assign the default FOV and scale values you declared earlier.
+1. To move and rotate the camera into position, after the camera's `SetupAttachment` line in the class constructor, call `SetRelativeLocationAndRotation()`, passing the `FirstPersonCameraOffset` and a new `FRotator` set to `(0.0f, 90.0f, -90.0f)`. ```cpp // Attach the camera component to the first-person Skeletal Mesh. FirstPersonCameraComponent->SetupAttachment(FirstPersonMeshComponent, FName("head")); // --- New Code Start --- // Position the camera slightly above the eyes and rotate it to behind the player's head FirstPersonCameraComponent->SetRelativeLocationAndRotation(FirstPersonCameraOffset, FRotator(0.0f, 90.0f, -90.0f)); // --- New Code End --- ```
+2. To make the camera rotate with the character during gameplay, set `FirstPersonCameraComponent`'s `bUsePawnControlRotation` property to `true`. This makes the camera inherit rotation from its parent Pawn so when the character turns, the camera follows. ```cpp // Enable the pawn to control camera rotation. FirstPersonCameraComponent->bUsePawnControlRotation = true; ```
+3. Apply your First Person Field of View and First Person Scale rendering values to the camera component's corresponding settings. Set the component's `bEnableFirstPersonFieldOfView` and `bEnableFirstPersonScale` properties to `true`. Then, assign the default FOV and scale values you declared earlier. ```cpp // Enable first-person rendering and set default FOV and scale values FirstPersonCameraComponent->bEnableFirstPersonFieldOfView = true; FirstPersonCameraComponent->bEnableFirstPersonScale = true; FirstPersonCameraComponent->FirstPersonFieldOfView = FirstPersonFieldOfView; FirstPersonCameraComponent->FirstPersonScale = FirstPersonScale; ```
 4. Save and compile your code.
 
 Your character’s constructor should look like the following:
 
-```json
+```cpp
+// Sets default values
+AAdventureCharacter::AAdventureCharacter()
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "// Sets default values\nAAdventureCharacter::AAdventureCharacter()\n{\n\t// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don&#39;t need it\n\tPrimaryActorTick.bCanEverTick = true;\n\n\t// Create a first person camera component\n\tFirstPersonCameraComponent = CreateDefaultSubobject&lt;UCameraComponent&gt;(TEXT(&quot;FirstPersonCamera&quot;));\n\tcheck(FirstPersonCameraComponent != nullptr);\n\n",
-  "lines_of_code": 38,
-  "id": 186372,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODYzNzIsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0MSswMDowMCJ9--74967de93d4c36a6da9a23ab922884d003f69b2f2d2b6f9ecbe97d36e98ac390",
-  "settings": {
-    "is_hidden": false
-  }
-}
+	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it
+	PrimaryActorTick.bCanEverTick = true;
+
+	// Create a first person camera component
+	FirstPersonCameraComponent = CreateDefaultSubobject<UCameraComponent>(TEXT("FirstPersonCamera"));
+	check(FirstPersonCameraComponent != nullptr);
 ```
+
+<!-- truncated: 9 of 38 lines --> — see [source](coder-04-adding-a-firstperson-camera-mesh-and-animation.md)
 
 ## Assign Meshes in Unreal Editor
 
@@ -367,13 +301,13 @@ Your camera controls are set up, but you still have one step left — use the 
 
 To add a Skeletal Mesh to a Character Blueprint, follow these steps:
 
-1. In Unreal Editor, if it’s not open already, open your Character Blueprint.
+1. In Unreal Editor, if it’s not open already, open your Character Blueprint. > [!NOTE] > You may need to click **Compile** in Unreal Editor to update the Character Blueprint with your new code changes.
 2. So far, Unreal Engine has likely categorized your Blueprint as a Data-Only Blueprint Class and only displays a list of properties in the Blueprint Editor. To convert the asset to a regular Blueprint Class, click the **Open Full Blueprint Editor** link in the **NOTE** above the list of properties. ![Image](https://dev.epicgames.com/community/api/documentation/image/047ef55b-73c0-4354-a0c9-c59ea3df4287)
 3. Click the **Viewport** tab so you can see a preview of the character and its components.
 4. In the **Components** panel, ensure the root **BP\_*[CharacterName]*** is selected.
 5. In the Blueprint Editor, click **Compile** to make your character's new components appear in the **Components** panel. ![Image](https://dev.epicgames.com/community/api/documentation/image/47ed35bf-5e10-4275-88e5-653934b0852e)
 6. In the **Details** panel, in the **Mesh** section, your character has two **Skeletal Mesh Asset** slots instead of one because you created `FirstPersonMeshComponent` in code. Click the arrow in each property’s dropdown menu and select `SKM_Manny_Simple` for both meshes. ![Image](https://dev.epicgames.com/community/api/documentation/image/a419e98e-959a-4034-9114-44ec969c8fa4) When you set the **FirstPersonMeshComponent**, your camera should move into position behind the character’s head.
-7. As a final adjustment, use the Blueprint Editor to transform the character's mesh so it's inside the Capsule Component and facing the same direction as the Arrow Component: In the **Components** panel, select the root. In the **Details** panel, In the **Transform > Mesh** section, change the **Rotation**'s **Z** value to `-90`. Change the **Location**'s Z value to `-95`. ![Image](https://dev.epicgames.com/community/api/documentation/image/5c6080e2-62d9-4981-aa05-c22238dc4995)
+7. As a final adjustment, use the Blueprint Editor to transform the character's mesh so it's inside the Capsule Component and facing the same direction as the Arrow Component: In the **Components** panel, select the root. In the **Details** panel, In the **Transform > Mesh** section, change the **Rotation**'s **Z** value to `-90`. Change the **Location**'s Z value to `-95`. ![Image](https://dev.epicgames.com/community/api/documentation/image/5c6080e2-62d9-4981-aa05-c22238dc4995) > [!NOTE] > - Final mesh alignment is best done in the editor rather than code for faster iteration and easier visual alignment. > - The Arrow Component indicates the actor's forward direction in the editor.
 8. Save your Blueprint and click **Compile**.
 
 If you play your game and look down, you should see the first-person mesh on your character! The mesh rotates as you look around, and your camera matches that movement. The third-person mesh is hidden at runtime and only other players can see it.
@@ -390,10 +324,10 @@ Animations in Unreal Engine are set on a per-mesh basis, so you’ll need separa
 
 To add an animation property and Animation Blueprint to your character, follow these steps:
 
-1. At the top of your character's `.h` file, forward-declare the `UAnimBlueprint` class. This class represents the Animation Blueprints in your project.
-2. In the `public` section, declare a `TObjectPtr` to a `UAnimBlueprint` named `FirstPersonDefaultAnim`. Give it the `UCLASS()` macro with `EditAnywhere` and `Category = Animation`.
-3. In your character's `.cpp` file, in `BeginPlay()` after the `check` line, call `FirstPersonMeshComponent->SetAnimInstanceClass()`. Even though you haven’t defined an Anim Instance class in code, you can generate a class from the Animation Blueprint using `GeneratedClass`.
-4. On the next line, call `SetAnimInstanceClass()` again to assign the AnimInstance to the third-person mesh so if you create a multi-player game, other players will see your character animating.
+1. At the top of your character's `.h` file, forward-declare the `UAnimBlueprint` class. This class represents the Animation Blueprints in your project. ```cpp #include "CoreMinimal.h" #include "Camera/CameraComponent.h" #include "GameFramework/Character.h" #include "EnhancedInputComponent.h" #include "EnhancedInputSubsystems.h" #include "InputActionValue.h" #include "AdventureCharacter.generated.h" // --- New Code Start --- class UAnimBlueprint; ``` <!-- truncated: 10 of 14 lines --> — see [source](coder-04-adding-a-firstperson-camera-mesh-and-animation.md)
+2. In the `public` section, declare a `TObjectPtr` to a `UAnimBlueprint` named `FirstPersonDefaultAnim`. Give it the `UCLASS()` macro with `EditAnywhere` and `Category = Animation`. ```cpp public: // Sets default values for this character's properties AAdventureCharacter(); // --- New Code Start --- // First Person animations UPROPERTY(EditAnywhere, Category = Animation) TObjectPtr<UAnimBlueprint> FirstPersonDefaultAnim; // --- New Code End --- ```
+3. In your character's `.cpp` file, in `BeginPlay()` after the `check` line, call `FirstPersonMeshComponent->SetAnimInstanceClass()`. Even though you haven’t defined an Anim Instance class in code, you can generate a class from the Animation Blueprint using `GeneratedClass`. ```cpp // Called when the game starts or when spawned void AAdventureCharacter::BeginPlay() { Super::BeginPlay(); check(GEngine != nullptr); // --- New Code Start --- // Set the animations on the first person mesh. FirstPersonMeshComponent->SetAnimInstanceClass(FirstPersonDefaultAnim->GeneratedClass); ``` <!-- truncated: 10 of 11 lines --> — see [source](coder-04-adding-a-firstperson-camera-mesh-and-animation.md)
+4. On the next line, call `SetAnimInstanceClass()` again to assign the AnimInstance to the third-person mesh so if you create a multi-player game, other players will see your character animating. ```cpp // Set the animations on the first person mesh. FirstPersonMeshComponent->SetAnimInstanceClass(FirstPersonDefaultAnim->GeneratedClass); // --- New Code Start --- // Set the animations on the third-person mesh. GetMesh()->SetAnimInstanceClass(FirstPersonDefaultAnim->GeneratedClass); // --- New Code End --- ```
 5. Save your code and compile it from Visual Studio.
 6. In Unreal Editor, return to your Character Blueprint, compile it, and select the root **BP\_*[CharacterName]***component.
 7. In the **Details** panel, under **Animation**, set the **First Person Default Anim** to `ABP_Unarmed`. ![Image](https://dev.epicgames.com/community/api/documentation/image/60c14f29-93b9-4505-84d3-eacce30c3c2d)
@@ -409,40 +343,42 @@ Press **Play** to test out your game. If you look down, you'll see the first-pe
 
 In the next section, you’ll learn how to create an item for your character to pick up and use!
 
-- [Related Document](en-us/unreal-engine/coder-05-manage-item-and-data-in-an-unreal-engine-game.md)
+- [Manage Items and Data](coder-05-manage-item-and-data-in-an-unreal-engine-game.md) — Learn to use Item Data Structs, Data Assets, and Data Tables to define items and store and organize item data for scalability.
 
 ## Complete Code
 
 Here is the complete code built in this section:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "AdventureCharacter.h",
-  "code_preview": "// Copyright Epic Games, Inc. All Rights Reserved.\n\n#pragma once\n\n#include &quot;CoreMinimal.h&quot;\n#include &quot;Camera/CameraComponent.h&quot;\n#include &quot;GameFramework/Character.h&quot;\n#include &quot;EnhancedInputComponent.h&quot;\n#include &quot;EnhancedInputSubsystems.h&quot; \n#include &quot;InputActionValue.h&quot;\n",
-  "lines_of_code": 85,
-  "id": 186377,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODYzNzcsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0MSswMDowMCJ9--37f245aa35945aa34eaed1a4cd0703b63c678d84f637e87d287a38df65a9277e",
-  "settings": {
-    "is_hidden": false
-  }
-}
+**AdventureCharacter.h**
+
+```cpp
+// Copyright Epic Games, Inc. All Rights Reserved.
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Camera/CameraComponent.h"
+#include "GameFramework/Character.h"
+#include "EnhancedInputComponent.h"
+#include "EnhancedInputSubsystems.h" 
+#include "InputActionValue.h"
 ```
 
-```json
+<!-- truncated: 10 of 85 lines --> — see [source](coder-04-adding-a-firstperson-camera-mesh-and-animation.md)
+
+**AdventureCharacter.cpp**
+
+```cpp
+// Copyright Epic Games, Inc. All Rights Reserved.
+
+
+#include "AdventureCharacter.h"
+
+// Sets default values
+AAdventureCharacter::AAdventureCharacter()
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "AdventureCharacter.cpp",
-  "code_preview": "// Copyright Epic Games, Inc. All Rights Reserved.\n\n\n#include &quot;AdventureCharacter.h&quot;\n\n// Sets default values\nAAdventureCharacter::AAdventureCharacter()\n{\n\t// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don&#39;t need it\n\tPrimaryActorTick.bCanEverTick = true;\n",
-  "lines_of_code": 143,
-  "id": 186378,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODYzNzgsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0MSswMDowMCJ9--1696375735778fddd23d5b69faa8f2e87579806a4dbbd59edfe1f9c894477395",
-  "settings": {
-    "is_hidden": false
-  }
-}
+	// Set this character to call Tick() every frame.  You can turn this off to improve performance if you don't need it
+	PrimaryActorTick.bCanEverTick = true;
 ```
+
+<!-- truncated: 10 of 143 lines --> — see [source](coder-04-adding-a-firstperson-camera-mesh-and-animation.md)

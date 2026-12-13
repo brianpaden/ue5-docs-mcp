@@ -1,6 +1,6 @@
 # NonUniformPointSampling
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/NonUniformPointSampling
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/nonuniformpointsampling
 
 > Application Version: 5.8
 

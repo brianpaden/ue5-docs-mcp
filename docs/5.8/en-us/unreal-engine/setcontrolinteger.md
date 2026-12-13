@@ -1,6 +1,6 @@
 # Set Control Integer
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetControlInteger
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setcontrolinteger
 
 > Application Version: 5.8
 

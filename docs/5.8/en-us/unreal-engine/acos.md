@@ -1,6 +1,6 @@
 # Acos
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Acos
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/acos
 
 > Application Version: 5.8
 

@@ -1,6 +1,6 @@
 # AttachCurveRoots
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/AttachCurveRoots
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/attachcurveroots
 
 > Application Version: 5.8
 

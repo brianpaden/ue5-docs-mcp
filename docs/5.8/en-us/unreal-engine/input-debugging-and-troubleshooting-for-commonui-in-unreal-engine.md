@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Tips and tricks for debugging input code in CommonUI.
+
 Debugging with breakpoints can trigger window focus changes, which in turn can affect widget focus in your application. This makes debugging input difficult, as the breakpoint can cause your UI to enter a different state than the one you intend to debug. To work around this limitation, try using **conditional breakpoints**.
 
 ## Conditional Breakpoints With Hit Count
@@ -16,11 +18,13 @@ An example of a conditional breakpoint using the hit count condition in Visual S
 
 After you add a hit count, ensure that your widget of interest is clicked on the final click.
 
-Refer to your IDE's documentation for more details about how to set up conditions such as Hit Counts.
+> [!NOTE]
+>
+> Refer to your IDE's documentation for more details about how to set up conditions such as Hit Counts.
 
 ## Conditional Breakpoints With the Widget Reflector
 
-You can use the [Widget Reflector](https://dev.epicgames.com/documentation/unreal-engine/using-the-slate-widget-reflector-in-unreal-engine?application_version=5.8) to get a conditional breakpoint for a specific widget. To do this, click **[CBP]** once you have identified the widget. This limits the breakpoint to only activate for that widget. For example, you can add a breakpoint to `SButton::OnMouseButtonDown` that only triggers for a specific button.
+You can use the [Widget Reflector](using-the-slate-widget-reflector-in-unreal-engine.md) to get a conditional breakpoint for a specific widget. To do this, click **[CBP]** once you have identified the widget. This limits the breakpoint to only activate for that widget. For example, you can add a breakpoint to `SButton::OnMouseButtonDown` that only triggers for a specific button.
 
 ![The [CBP] button in the Widget Reflector](ClickCBP.png)
 

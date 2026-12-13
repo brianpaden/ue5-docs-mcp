@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Briefly describes how to use Navigation Components to modify or extend pathfinding functionality.
+
 Navigation Components are a type of component that modifies or extends the functionality of the **NavMesh** (Pathfinding) system in Unreal Engine.
 
 ## Nav Modifier Component

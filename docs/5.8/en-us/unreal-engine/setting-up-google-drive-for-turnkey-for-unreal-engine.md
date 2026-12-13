@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to set up the Google Drive API and host SDKs for use with Unreal Turnkey
+
 Setting up **Google Drive** for **Unreal Turnkey** is more complex than using Perforce or a local repository, but it provides a common place to store and maintain SDK files once the initial setup is complete. To do this, you will need to set up the following resources for your organization:
 
 * A Google account for your organization with Google Drive enabled.
@@ -18,7 +20,7 @@ This guide assumes that you have a Google Drive account set up for your organiza
 
 This guide also assumes that you have generated the required SDK packages for your supported platform, and that they are contained in a .zip file. Each platform has different methods for creating a full SDK or creating a flash SDK. Some packages will already be zipped when you receive them, in which case you can upload them directly to Google Drive without any changes. However, some consoles' SDKs require extra steps.
 
-For information on how to generate the required files for a full or flash SDK from files received from your SDK provider, refer to the **Help** command in the [Turnkey commandline](https://dev.epicgames.com/documentation/unreal-engine/using-the-turnkey-commandline-for-unreal-engine?application_version=5.8). This command will output instructions on how to configure your SDKs as well as the proper version numbering conventions.
+For information on how to generate the required files for a full or flash SDK from files received from your SDK provider, refer to the **Help** command in the [Turnkey commandline](using-the-turnkey-commandline-for-unreal-engine.md). This command will output instructions on how to configure your SDKs as well as the proper version numbering conventions.
 
 While there is no required naming convention for these .zip files, we recommend you choose a consistent compression format and naming convention to make them easy to reference. We also highly recommend zipping your SDK files before uploading them to Google Drive, as download requests through Google Drive perform significantly faster for single, compressed files than they do for large numbers of files.
 
@@ -99,7 +101,9 @@ To discover files on your Google Drive, you will need to provide the security cr
 
 Your application can now connect to your Google Drive using the provided credentials.
 
-The first time a user connects to your Google Drive, it will open a web page to authenticate the user. During this time, Turnkey will pause and display a message indicating that it is waiting for authentication, but you may need to check for the new browser window manually. After completing this step once, Google Drive will cache the user's login information for future use.
+> [!NOTE]
+>
+> The first time a user connects to your Google Drive, it will open a web page to authenticate the user. During this time, Turnkey will pause and display a message indicating that it is waiting for authentication, but you may need to check for the new browser window manually. After completing this step once, Google Drive will cache the user's login information for future use.
 
 ## 4. Uploading Your SDKs to Google Drive
 
@@ -112,7 +116,9 @@ Now that you have generated and assigned the credentials needed to access your D
 
 Once these steps are completed, your SDKs are ready for distribution within your organization.
 
-If you are using automatic file discovery with the `$fileexpansion:` prefix and the file expansion variable `$[ExpVersion]`, make sure your version folder names match the version numbering convention used by the corresponding platform. You can check this information by using the Help command in the Turnkey commandline.
+> [!NOTE]
+>
+> If you are using automatic file discovery with the `$fileexpansion:` prefix and the file expansion variable `$[ExpVersion]`, make sure your version folder names match the version numbering convention used by the corresponding platform. You can check this information by using the Help command in the Turnkey commandline.
 
 ## 5. Creating Manifest Files
 
@@ -134,7 +140,7 @@ Finally, you need to edit your Turnkey manifest to point to the files on your Go
 
    Because the Source path includes `fileexpansion:` and the `$[ExpVersion]` capture variable, Turnkey will look through all available version folders within the Win64 folder and create a FileSource object for each valid version number. Each of these FileSource objects will substitute `$(ExpVersion)` with the version number found.
 
-   Refer to [Setting Up Turnkey for Your Organization](https://dev.epicgames.com/documentation/unreal-engine/setting-up-turnkey-for-your-organization-in-unreal-engine?application_version=5.8) for more information on how to format manifests.
+   Refer to [Setting Up Turnkey for Your Organization](setting-up-turnkey-for-your-organization-in-unreal-engine.md) for more information on how to format manifests.
 3. Upload each manifest to its corresponding platform folder on your SdkInstallers drive.
 4. Make sure the base `TurnkeyManifest.xml` file in `Engine/Build/Turnkey` is saved and updated on your organization's version control system so that every user's engine installation has access to it.
 

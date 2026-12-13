@@ -4,20 +4,22 @@
 
 > Application Version: 5.8
 
-**Animation Mode** is a [Mode](https://dev.epicgames.com/documentation/unreal-engine/level-editor-modes-in-unreal-engine?application_version=5.8) in Unreal Engine that exposes new tools, panels, and editor behaviors that assist your animation workflows. Using this Mode when animating with Control Rig offers a more animation-focused editor experience, with tabs to aid in selecting Controls, transform displays, and launching tools.
+Enable Animation Mode to provide an animator-friendly workspace and tools in Unreal Engine.
+
+**Animation Mode** is a [Mode](level-editor-modes-in-unreal-engine.md) in Unreal Engine that exposes new tools, panels, and editor behaviors that assist your animation workflows. Using this Mode when animating with Control Rig offers a more animation-focused editor experience, with tabs to aid in selecting Controls, transform displays, and launching tools.
 
 This document provides an overview of Animation Mode, including its user interface, tools, and settings.
 
 #### Prerequisites
 
-* You have created a **Control Rig Asset**. See the [Control Rig Quick Start](https://dev.epicgames.com/documentation/unreal-engine/how-to-create-control-rigs-in-unreal-engine?application_version=5.8) page for information on how to do this.
-* Animation Mode is mainly dependent on using Control Rig within Sequencer, therefore a [basic knowledge](https://dev.epicgames.com/documentation/unreal-engine/how-to-make-movies-in-unreal-engine?application_version=5.8) of Sequencer is required.
+* You have created a **Control Rig Asset**. See the [Control Rig Quick Start](how-to-create-control-rigs-in-unreal-engine.md) page for information on how to do this.
+* Animation Mode is mainly dependent on using Control Rig within Sequencer, therefore a [basic knowledge](how-to-make-movies-in-unreal-engine.md) of Sequencer is required.
 
 ## Enabling Animation Mode
 
 Animation Mode can be enabled in the following ways:
 
-1. Dragging a Control Rig Asset from the [Content Browser](https://dev.epicgames.com/documentation/404) into a Level. This will create a new [Level Sequence](https://dev.epicgames.com/documentation/unreal-engine/cinematics-and-movie-making-in-unreal-engine?application_version=5.8), add the character with a **Control Rig Track**, and enable Animation Mode.
+1. Dragging a Control Rig Asset from the [Content Browser](https://dev.epicgames.com/documentation/404) into a Level. This will create a new [Level Sequence](cinematics-and-movie-making-in-unreal-engine.md), add the character with a **Control Rig Track**, and enable Animation Mode.
 
    ![enable animation mode](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/841ca2b8-399d-4e89-92f7-756ab30dcd49/enable1.gif)
 2. Selecting a Control Rig Track in Sequencer.
@@ -27,19 +29,21 @@ Animation Mode can be enabled in the following ways:
 
    ![enable animation mode](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ccbbd586-6388-4f63-bae8-24e49dcc9de6/enable3.png)
 
-Animation Mode can be disabled and normal level editing mode restored either by selecting the **Mode** dropdown menu and clicking **Select**, or by pressing **Shift + 1**.
-
-![disable animation mode](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/89a58254-93ff-4ee2-a0dc-4b5ec8041a73/disable.png)
+> [!NOTE]
+>
+> Animation Mode can be disabled and normal level editing mode restored either by selecting the **Mode** dropdown menu and clicking **Select**, or by pressing **Shift + 1**.
+>
+> ![disable animation mode](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/89a58254-93ff-4ee2-a0dc-4b5ec8041a73/disable.png)
 
 ## Animation Mode Overview
 
-Animation Mode is a level editor [Mode](https://dev.epicgames.com/documentation/unreal-engine/level-editor-modes-in-unreal-engine?application_version=5.8) which contains specialized editing interfaces and workflows. Activating it will add the following panels to the Unreal Editor interface:
+Animation Mode is a level editor [Mode](level-editor-modes-in-unreal-engine.md) which contains specialized editing interfaces and workflows. Activating it will add the following panels to the Unreal Editor interface:
 
 ![animation mode user interface](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/309509a8-557c-4734-9e80-c54c715fc5e0/modeoverview.png)
 
-1. The **Animation** panel, which contains [Animation Mode Tools](https://dev.epicgames.com/documentation/unreal-engine/animation-editor-mode-in-unreal-engine?application_version=5.8#animationmodetools), [Settings](https://dev.epicgames.com/documentation/unreal-engine/animation-editor-mode-in-unreal-engine?application_version=5.8#animationmodesettings), [Space Switching Controls](https://dev.epicgames.com/documentation/unreal-engine/re-parent-control-rig-controls-in-real-time-in-unreal-engine?application_version=5.8), and [Constraints](https://dev.epicgames.com/documentation/unreal-engine/animation-constraint-tools-in-unreal-engine?application_version=5.8).
-2. The **[Anim Outliner](https://dev.epicgames.com/documentation/unreal-engine/animation-editor-mode-in-unreal-engine?application_version=5.8#animoutliner)**, which is an Outliner modified to only show Controls on the selected Control Rig.
-3. **[Anim Details](https://dev.epicgames.com/documentation/unreal-engine/animation-editor-mode-in-unreal-engine?application_version=5.8#animdetails)**, which is a Details panel modified to only show relevant animatable properties of selected Controls.
+1. The **Animation** panel, which contains [Animation Mode Tools](animation-editor-mode-in-unreal-engine.md#animationmodetools), [Settings](animation-editor-mode-in-unreal-engine.md#animationmodesettings), [Space Switching Controls](re-parent-control-rig-controls-in-real-time-in-unreal-engine.md), and [Constraints](animation-constraint-tools-in-unreal-engine.md).
+2. The **[Anim Outliner](animation-editor-mode-in-unreal-engine.md#animoutliner)**, which is an Outliner modified to only show Controls on the selected Control Rig.
+3. **[Anim Details](animation-editor-mode-in-unreal-engine.md#animdetails)**, which is a Details panel modified to only show relevant animatable properties of selected Controls.
 
 ### Anim Outliner
 
@@ -49,7 +53,7 @@ The Anim Outliner panel displays all animatable Controls and organizes them acco
 
 Selecting Controls here will also select them in the Viewport and Sequencer. Inversely, selecting Controls in either the Viewport or Sequencer selects them here, too.
 
-Control icons inherit the [control shape color](https://dev.epicgames.com/documentation/unreal-engine/control-shapes-and-control-shape-library-in-unreal-engine?application_version=5.8#changeshape) of their control, which makes it easier to read the control and match it to the Viewport color.
+Control icons inherit the [control shape color](control-shapes-and-control-shape-library-in-unreal-engine.md#changeshape) of their control, which makes it easier to read the control and match it to the Viewport color.
 
 ### Anim Details
 
@@ -59,7 +63,9 @@ The Anim Details panel displays relevant animatable properties for the selected 
 
 Transform values are relative to the Initial Local / Global values defined on the Control in the Control Rig Asset, therefore, the "zero-point" of these Controls is equal to those values.
 
-Boolean, Float, Integer, and Enum Controls that are children of a selected Control will automatically be selected when selecting the parent, and will display within the Anim Details panel as **Channels**. This way, you can manipulate these Controls at the same time as the parent, and also create custom attributes and channels on a single Control.
+> [!NOTE]
+>
+> Boolean, Float, Integer, and Enum Controls that are children of a selected Control will automatically be selected when selecting the parent, and will display within the Anim Details panel as **Channels**. This way, you can manipulate these Controls at the same time as the parent, and also create custom attributes and channels on a single Control.
 
 ## Animation Mode Tools
 
@@ -67,12 +73,12 @@ The Animation panel contains the following tools to aid your animation workflows
 
 | Name | Icon | Description |
 | --- | --- | --- |
-| **Select** | select tool | Enabling this will only make Control Rig controls be selectable in the Viewport. All other objects, including the character, will not be selectable. This can also be enabled from the [Animation Settings](https://dev.epicgames.com/documentation/unreal-engine/animation-editor-mode-in-unreal-engine?application_version=5.8#animationmodesettings) by enabling **Only Select Rig Controls**. |
-| **Poses** | poses tool | Opens the [Control Rig Pose Tool](https://dev.epicgames.com/documentation/unreal-engine/animation-editor-mode-in-unreal-engine?application_version=5.8#posestool). |
-| **Tweens** | tweens tool | Opens the [Tween Controller](https://dev.epicgames.com/documentation/unreal-engine/animation-editor-mode-in-unreal-engine?application_version=5.8#tweenstool). |
-| **Snapper** | snapper tool | Opens the [Control Rig Snapper Tool](https://dev.epicgames.com/documentation/unreal-engine/animation-editor-mode-in-unreal-engine?application_version=5.8#snappertool). |
-| **Trails** | motion trails | Opens the [Motion Trail Window](https://dev.epicgames.com/documentation/unreal-engine/animation-editor-mode-in-unreal-engine?application_version=5.8#motiontrailtool). |
-| **Pivot** | pivot tool | Creates a [temporary pivot](https://dev.epicgames.com/documentation/unreal-engine/animation-editor-mode-in-unreal-engine?application_version=5.8#pivottool) for alternative Control manipulation. |
+| **Select** | select tool | Enabling this will only make Control Rig controls be selectable in the Viewport. All other objects, including the character, will not be selectable. This can also be enabled from the [Animation Settings](animation-editor-mode-in-unreal-engine.md#animationmodesettings) by enabling **Only Select Rig Controls**. |
+| **Poses** | poses tool | Opens the [Control Rig Pose Tool](animation-editor-mode-in-unreal-engine.md#posestool). |
+| **Tweens** | tweens tool | Opens the [Tween Controller](animation-editor-mode-in-unreal-engine.md#tweenstool). |
+| **Snapper** | snapper tool | Opens the [Control Rig Snapper Tool](animation-editor-mode-in-unreal-engine.md#snappertool). |
+| **Trails** | motion trails | Opens the [Motion Trail Window](animation-editor-mode-in-unreal-engine.md#motiontrailtool). |
+| **Pivot** | pivot tool | Creates a [temporary pivot](animation-editor-mode-in-unreal-engine.md#pivottool) for alternative Control manipulation. |
 
 ### Poses Tool
 
@@ -108,7 +114,7 @@ There are several ways you can apply saved poses to your Controls. You can eithe
 
   ![apply pose](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c48b02dc-93ea-4719-b1ed-e03054ed496e/applypose3.gif)
 
-Enabling the **Key** option will create [Keyframes](https://dev.epicgames.com/documentation/unreal-engine/creating-animation-keyframes-in-unreal-engine?application_version=5.8) when a pose is applied to the selected Controls.
+Enabling the **Key** option will create [Keyframes](creating-animation-keyframes-in-unreal-engine.md) when a pose is applied to the selected Controls.
 
 ![pose tool keyframe](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c59da194-325e-42d5-a999-d8fadc32f98c/keyframe.png)
 
@@ -128,7 +134,9 @@ By default, the naming convention system assumes **Left** and **Right** are desi
 
 **Axis to Flip** is the rotation axis to maintain while inverting the others in order to calculate the mirrored pose. In most cases this should be set to **X**, which is meant to keep rotational **X** values the same, while inverting **Y** and **Z**.
 
-Because of the arbitrary nature of some Control Rigs, you should ensure your Control Rig symmetry is constructed in such a way that it can appropriately comply with axis mirroring and flipping.
+> [!NOTE]
+>
+> Because of the arbitrary nature of some Control Rigs, you should ensure your Control Rig symmetry is constructed in such a way that it can appropriately comply with axis mirroring and flipping.
 
 #### Additional Controls and Hotkeys
 
@@ -193,7 +201,7 @@ To use the Snapper Tool, you must first define the Child and Parent actors. Clic
 
 ![snapper tool parent child](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c278b220-3346-4a5c-81b8-a7f9144d2fd2/snapper2.gif)
 
-Next, if needed, you can define the range of time for the snapping effect to be active and where [Keyframes](https://dev.epicgames.com/documentation/unreal-engine/creating-animation-keyframes-in-unreal-engine?application_version=5.8) will be baked. In this example the range of time is specified between frames **6 - 24**.
+Next, if needed, you can define the range of time for the snapping effect to be active and where [Keyframes](creating-animation-keyframes-in-unreal-engine.md) will be baked. In this example the range of time is specified between frames **6 - 24**.
 
 ![snapper tool time region](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8478a2b3-01af-4849-a764-dc282b007850/snapper3.png)
 
@@ -226,7 +234,7 @@ Selecting other Controls or multi-selecting Controls while **Show Trails** is en
 
 ![motion trails multi select](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/750c4d10-1e13-49fa-b967-c95f5d649512/motiontrail3.gif)
 
-Enable the **Show Keys** option to draw the position information of [Keyframes](https://dev.epicgames.com/documentation/unreal-engine/creating-animation-keyframes-in-unreal-engine?application_version=5.8) along the curve. Select these keys in the Viewport to reveal a manipulator you can use to edit the position data of your motion from the Viewport.
+Enable the **Show Keys** option to draw the position information of [Keyframes](creating-animation-keyframes-in-unreal-engine.md) along the curve. Select these keys in the Viewport to reveal a manipulator you can use to edit the position data of your motion from the Viewport.
 
 ![motion trails show keys](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8f733482-2120-4af1-bd9c-331d68e39694/motiontrail4.gif)
 
@@ -253,7 +261,9 @@ The following properties and features are available in the Motion Trail tool:
 | **Lock Marks to Frames** | Sets the distribution of the timing marks to match Sequencer's **Frames Per Second** setting. |
 | **Seconds Per Mark** | If **Lock Marks to Frames** is disabled, you can set an arbitrary time here (in seconds) for marks to be distributed along the curve. |
 
-Motion Trails can be enabled for non-Control Rig objects and actors in Sequencer by using the console command: `Sequencer.UseOldSequencerTrails 0`. This will disable the legacy transform trajectory display, enabling the new Motion Trails tool to be used instead.
+> [!NOTE]
+>
+> Motion Trails can be enabled for non-Control Rig objects and actors in Sequencer by using the console command: `Sequencer.UseOldSequencerTrails 0`. This will disable the legacy transform trajectory display, enabling the new Motion Trails tool to be used instead.
 
 ### Pivot Tool
 
@@ -282,9 +292,9 @@ In the **Animation Mode Panel**, you can expand the Animation Settings section t
 | Name | Description |
 | --- | --- |
 | **Display Hierarchy** | Enabling this will draw Bones on the character. animation mode display hierarchy |
-| **Display Nulls** | Enabling this will draw all [Nulls](https://dev.epicgames.com/documentation/unreal-engine/controls-bones-and-nulls-in-control-rig-in-unreal-engine?application_version=5.8#nulls) from the Control Rig in the Viewport. |
+| **Display Nulls** | Enabling this will draw all [Nulls](controls-bones-and-nulls-in-control-rig-in-unreal-engine.md#nulls) from the Control Rig in the Viewport. |
 | **Hide Control Shapes** | Hides all Controls in the Viewport. This will also hide Bones and Nulls if **Display Hierarchy** or **Display Nulls** are enabled. |
-| **Show All Proxy Controls** | Hides or shows all [Proxy Controls](https://dev.epicgames.com/documentation/unreal-engine/controls-bones-and-nulls-in-control-rig-in-unreal-engine?application_version=5.8#controlandvaluetypes) in the viewport. Proxy Controls are invisible until you select one of the Controls they are driving. Enabling this can be a useful way to discover all Proxy Controls in a rig. |
+| **Show All Proxy Controls** | Hides or shows all [Proxy Controls](controls-bones-and-nulls-in-control-rig-in-unreal-engine.md#controlandvaluetypes) in the viewport. Proxy Controls are invisible until you select one of the Controls they are driving. Enabling this can be a useful way to discover all Proxy Controls in a rig. |
 | **Show Controls as Overlay** | Enabling this makes occluded Controls visible (similar to X-ray modes in other software), allowing them to be selected if they are behind other Controls or geometry. |
 | **Driven Control Color** | When a Proxy Control is selected, this is the color that all driven Controls will exhibit, which can be useful to aid in selection feedback for your Proxy Control relationships. |
 | **Display Axes on Selection** | Shows a preview axis on the selected element. |

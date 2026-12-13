@@ -4,39 +4,47 @@
 
 > Application Version: 5.8
 
+Illustrates how you can play a video file inside a level on a Static Mesh with the File Media Source asset.
+
 If you are looking for a way to play a video inside your level, whether it is playing on a TV inside the level, playing in the background as part of your UI or even playing fullscreen you will need to use the **Media Framework** tools and Media Source asset.
 While there are different Media Source asset types, the **File Media Source** asset is used when you have a video file stored on a device (for example on your computer, phone or console) that you want to play inside Unreal Engine 5 (UE5).
 
 In this how-to, we use the File Media Source asset to play a video on a Static Mesh inside our level.
 
-This tutorial covers manual workflows for playing video files. As of 5.1, you can also use the [Media Plate Actor](https://dev.epicgames.com/documentation/404), which offers drag'n'drop addition of media sources and optimized streaming for pre-built meshes.
+> [!TIP]
+>
+> This tutorial covers manual workflows for playing video files. As of 5.1, you can also use the [Media Plate Actor](https://dev.epicgames.com/documentation/404), which offers drag'n'drop addition of media sources and optimized streaming for pre-built meshes.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a7fc4847-65bc-4652-adec-6565e40f8ec1/mediahero.png)
 
 ## Steps
 
-For this how-to we are using the **Blueprint Third Person Template** project with **Starter Content** enabled.
-You will also need a [Supported Video File](https://dev.epicgames.com/documentation/unreal-engine/media-framework-technical-reference-for-unreal-engine?application_version=5.8) saved on our computer that you want to play. You can use your own or if you do not have a video, you can right-click and download this [Sample Video](https://d1iv7db44yhgxn.cloudfront.net/documentation/attachments/20a6046c-0413-48c7-b343-6e8bc2d88d00/samplevideo.mp4) for this tutorial.
+> [!NOTE]
+>
+> For this how-to we are using the **Blueprint Third Person Template** project with **Starter Content** enabled.
+> You will also need a [Supported Video File](media-framework-technical-reference-for-unreal-engine.md) saved on our computer that you want to play. You can use your own or if you do not have a video, you can right-click and download this [Sample Video](https://d1iv7db44yhgxn.cloudfront.net/documentation/attachments/20a6046c-0413-48c7-b343-6e8bc2d88d00/samplevideo.mp4) for this tutorial.
 
 1. In the **Content Browser** expand the **Sources Panel**, then under **Content** create a folder called **Movies**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d49f5867-3635-49c1-ae2f-9e4b98fca2c7/01-new-folder-movies.png)
-
-
-   Placing your media files inside the **Content/Movies** folder of your project will ensure that your media is packaged with your project correctly.
+   > [!TIP]
+   >
+   > Placing your media files inside the **Content/Movies** folder of your project will ensure that your media is packaged with your project correctly.
 2. Right-click on the **Movies** folder and select **Show in Explorer**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2eddb068-23d1-4f60-a919-625d2accecc1/02-show-in-folder.png)
 3. Drag your desired video file into the **Content/Movies** folder of your project.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3fc3b4e5-30d6-434e-b88e-87c414eba432/03-folder-video.png)
-
-
-   In order to package and deploy your content with your project, your media must reside in the **Content/Movies** folder of your project.
+   > [!WARNING]
+   >
+   > In order to package and deploy your content with your project, your media must reside in the **Content/Movies** folder of your project.
 4. Inside your project, right-click in the **Movies** folder and under **Media** select **File Media Source** and call the asset **SampleVideo**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c2161987-8848-4e92-9819-f79e4f269713/04-file-media-source.png)
 5. Inside the File Media Source asset, under **File Path** click the **...** button and point to your sample video on your computer.
+
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ffda70c1-67c8-4b47-b885-e5596881074b/05-file-path.png)
 
    Click image to expand.
 6. Right-click inside the **Movies** folder again and under **Media** select **Media Player**.
@@ -49,21 +57,29 @@ You will also need a [Supported Video File](https://dev.epicgames.com/documentat
    This will create a **Media Texture** asset and automatically assign it to the Media Player we are creating. The Media Texture is responsible for playing back the media content and we can use this to create a **Material** that will be applied to a Static Mesh in our level a little later in this guide.
 8. Name the Media Player and Media Texture asset, **MyPlayer** and **MyPlayer\_Video** then open the **MyPlayer** Media Player asset.
 
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/18f65995-b521-41d1-86e7-5caecb81b409/08-my-player.png)
+
    Click image to expand.
 9. Double-click on the **SampleVideo** in the **Media Library** section.
+
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/816cd712-6f6c-4acd-b7e6-d6e20b2cf578/09-play-on-open.png)
 
    Click image to expand.
 
    When double-clicking on the File Media Source asset inside the Media Library section, the video will start playing back. This is because the **Play on Open** option is enabled in the **Playback** section of the **Details** panel.
    When this option is checked, whenever a Media Source asset is opened, it will automatically start playing back and does not need to explicitly be told to start playing.
 
-   While our video plays back inside the Media Editor, a little later in this guide we will need to tell our Media Player through [Blueprint Visual Scripting](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8) to open our File Media Source asset during gameplay so that the file will start playing while we are playing our game.
+   While our video plays back inside the Media Editor, a little later in this guide we will need to tell our Media Player through [Blueprint Visual Scripting](blueprints-visual-scripting-in-unreal-engine.md) to open our File Media Source asset during gameplay so that the file will start playing while we are playing our game.
 10. From the **Place Actors** panel in the **Basic** tab, drag a **Plane** into the level and use the **Transform** tools to move/scale the mesh as desired.
+
+    ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3186a215-ecb4-44d1-8297-8bcc507e95b9/10-shapes-plane.png)
 
     Click image to expand.
 
     With the Plane selected in the level, use the [Transform tools](https://dev.epicgames.com/documentation/404) and **Translate (W)**, **Rotate (E)** and **Scale (R)** the mesh to your desired appearance.
 11. Drag the **MyPlayer\_Video** Media Texture asset onto the **Plane** inside the level to auto create and assign a new **Material**.
+
+    ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6c43e86d-712f-41ae-ac20-9567d55f45b1/11-addmy-player-video.png)
 
     Click image to expand.
 
@@ -75,6 +91,8 @@ You will also need a [Supported Video File](https://dev.epicgames.com/documentat
     The **Media Sound** component is used to define the audio that will playback alongside the video.
 13. In the **Details** panel, select the new **Media Sound** component then under the **Media** section, set the **Media Player** to use **MyPlayer**.
 
+    ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/eeec7674-5d45-487e-8856-97cbc3db635a/13-details-media-sound.png)
+
     Click image to expand.
 
     Here we are associating the Media Sound component with our Media Player asset so it knows where to draw audio from.
@@ -85,10 +103,16 @@ You will also need a [Supported Video File](https://dev.epicgames.com/documentat
     We will use the **Level Blueprint** and tell our Media Player to open our File Media Source asset at the start of gameplay so it will start playing in the level.
 15. Add a **Variable** of the **Media Player Reference** type called **MediaPlayer** and set the **Default Value** to **MyPlayer**.
 
+    ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/80f2e98a-6036-47e2-8ebf-cfb9b4b58ec4/15-variable-media-player.png)
+
     Click image to expand.
 
-    You may need to create the variable, then click the **Compile** button in order to define a **Default Value**.
+    > [!NOTE]
+    >
+    > You may need to create the variable, then click the **Compile** button in order to define a **Default Value**.
 16. Hold the **Ctrl** key and drag the **MediaPlayer** into the graph, then right-click in the graph and search for and add an **Event Begin Play** node.
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9f9fad21-75df-4ff2-a68c-b7602c4fd98a/16-media-player-blue.png)
 
 Click image to expand.
 
@@ -96,12 +120,16 @@ We now have a node to signify the start of gameplay and a reference to our Media
 
 1. Left-click and drag off the **Media Player** node and use the **Open Source** function with **Media Source** set to **SampleVideo** and connect to the **Event Begin Play**.
 
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3c01e7e1-ab69-400b-ba94-6216759d1b4e/17-open-source.png)
+
    Click image to expand.
 2. Close the **Level Blueprint**, then click the **Play in Editor** button.
 
 ## End Result
 
 When you play in the Editor, the video will start playing on the Static Mesh.
+
+[Video: 1\_pehlf719](https://dev.epicgames.com/community/api/cms/videos/1_pehlf719/embed.html)
 
 **Media Player** assets by default are set to **Play on Open** which is why the video automatically starts playing when calling the **Open Source** function.
 There are additional commands you can issue to the Media Player asset such as pausing, rewinding or stopping the video once it has begun playing which can be found under the **Media Player** section when dragging off the Media Player Reference.

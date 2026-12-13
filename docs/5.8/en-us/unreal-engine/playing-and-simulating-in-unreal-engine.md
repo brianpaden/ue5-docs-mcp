@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Play-testing and simulating your game inside the Unreal Editor.
+
 You can instantly preview your game inside Unreal Editor at any time, without needing to build it into a standalone application first. This can help you quickly iterate on gameplay and asset tweaks and see how your game changes as a result.
 
 There are two ways to preview your game in **Unreal Engine**:
@@ -15,7 +17,9 @@ The key difference between playing and simulating in the Editor is that **playin
 
 You can toggle between Play In Editor and Simulate In Editor sessions as needed.
 
-For this tutorial, we have created a new project using the **Blueprint Third Person** template with **Starter Content** enabled. If you have not created a project based off a template before or are not sure how to enable Starter Content, refer to the [Creating a New Project](https://dev.epicgames.com/documentation/unreal-engine/creating-a-new-project-in-unreal-engine?application_version=5.8) page to learn how to do this.
+> [!NOTE]
+>
+> For this tutorial, we have created a new project using the **Blueprint Third Person** template with **Starter Content** enabled. If you have not created a project based off a template before or are not sure how to enable Starter Content, refer to the [Creating a New Project](creating-a-new-project-in-unreal-engine.md) page to learn how to do this.
 
 ## Play In Editor (PIE)
 
@@ -69,9 +73,9 @@ You will also see the text "Click for Mouse Control" flash briefly in the upper-
 7. Note that the text in the Level has changed from its default value. This method is useful for changing and testing different values for the Actors in your Level during gameplay.
 
    ![New value of the text Actor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d4498f16-a6ea-438e-a9bc-4d779feab141/new-text-value.png)
-
-
-   Changes you make to Actors in the Level using this method are **not** saved by default. To learn how to keep these changes, follow the steps below.
+   > [!WARNING]
+   >
+   > Changes you make to Actors in the Level using this method are **not** saved by default. To learn how to keep these changes, follow the steps below.
 8. Press **Shift + F1** to regain mouse control. Then, from the main toolbar, click the **Eject** button.
 9. With the game still running in the Level Viewport, **right-click** the text Actor. Then, from the pop-up menu, select **Keep Simulation Changes**.
 
@@ -91,7 +95,7 @@ When you start a PIE session, you can select from several different **Play Modes
    This will open the **Play Options** menu.
 2. Choose from one of the following options:
 
-   * **Selected Viewport**: Launches the game inside the currently selected [Viewport](https://dev.epicgames.com/documentation/unreal-engine/editor-viewports-in-unreal-engine?application_version=5.8).
+   * **Selected Viewport**: Launches the game inside the currently selected [Viewport](editor-viewports-in-unreal-engine.md).
    * **Mobile Preview ES3.1 (PIE)**: Launches the game in a standalone version outside of the Editor and provides additional tools used to mimic devices as closely as possible.
    * **New Editor Window (PIE)**: Launches the game within the Editor; however, it creates a new standalone window, leaving the Level Viewport the same.
    * **VR Preview**: Launches a preview of the game on a connected VR device.
@@ -111,7 +115,7 @@ Press the **tilde** key again to expand the console, and press **tilde** a third
 
 The PIE console behaves the same as the Unreal Editor's main console. When you start typing, it automatically tries to complete the console command you are trying to enter.
 
-A great use case for the PIE Console is to profile a project's performance. To learn more, refer to the [Stat Commands](https://dev.epicgames.com/documentation/unreal-engine/stat-commands-in-unreal-engine?application_version=5.8) page.
+A great use case for the PIE Console is to profile a project's performance. To learn more, refer to the [Stat Commands](stat-commands-in-unreal-engine.md) page.
 
 ## Simulate In Editor (SIE)
 
@@ -121,9 +125,9 @@ In this section, we will take a look at **Simulate In Editor** and how to simula
 2. Click and drag the **Material Sphere** prop into the Level, just above the stairs.
 
    ![Dragging a sphere into the Level](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3f91ffac-5c8d-4c34-9555-5a6099e3e5da/drag-sphere-into-level.png)
-
-
-   To find the **Material Sphere** prop quickly, use the **Search Box** inside the Content Browser.
+   > [!TIP]
+   >
+   > To find the **Material Sphere** prop quickly, use the **Search Box** inside the Content Browser.
 3. Click the sphere to select it, then click the arrows of the [Translation widget](https://dev.epicgames.com/documentation/404) to move the sphere up above the stairs, as shown in the screenshot below.
 
    ![Position the sphere as shown](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b2b97871-6bdd-4682-99a8-46a319209044/sphere-position.png)

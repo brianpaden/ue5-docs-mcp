@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for LiDAR Point Cloud plugin settings and other options
+
 ## Project Settings
 
 To access the LiDAR Point Cloud plugin settings, open the **Project Settings** window (menu: **Edit > Project Settings**).
@@ -30,7 +32,7 @@ The plugin settings can be accessed from the Project Settings window.
 | **Release Asset After Saving** | If enabled, Unreal Engine will automatically release system memory used by an asset once that asset has been saved and will use asset streaming instead. This is useful to avoid memory blockings when dealing with large datasets. |
 | **Release Asset After Cooking** | If enabled, Unreal Engine will automatically release system memory used by an asset once that asset has been cooked and will use asset streaming instead. This is useful to avoid memory blockings when dealing with large datasets. |
 | **Use Render Data Smoothing** | If enabled, render data generation is spread across multiple frames to avoid freezes. With this option enabled, you can also set the Render Data Smoothing Max Frametime option, which controls how much of the frame time should be spent on render data generation. |
-| **Use Fast Rendering** | Enabling this setting can significantly improve runtime performance (by up to 300% in some cases), but it quadruples VRAM usage. This setting is enabled by default.  You should disable this option during offline video recordings with very high point budgets, where runtime performance is not as important. The increased VRAM usage can quickly saturate the GPU and eventually cause crashes. |
+| **Use Fast Rendering** | Enabling this setting can significantly improve runtime performance (by up to 300% in some cases), but it quadruples VRAM usage. This setting is enabled by default.  [!NOTE]  You should disable this option during offline video recordings with very high point budgets, where runtime performance is not as important. The increased VRAM usage can quickly saturate the GPU and eventually cause crashes. |
 
 ### Collision
 
@@ -42,7 +44,7 @@ The plugin settings can be accessed from the Project Settings window.
 
 | Setting | Description |
 | --- | --- |
-| **Auto Center On Import** | If enabled, automatically centers the cloud on import.  Preserving original coordinates may cause noticeable precision loss if the values are too large. If you experience point 'banding' effect, re-import your cloud with centering enabled. |
+| **Auto Center On Import** | If enabled, automatically centers the cloud on import.  [!WARNING]  Preserving original coordinates may cause noticeable precision loss if the values are too large. If you experience point 'banding' effect, re-import your cloud with centering enabled. |
 | **Auto Calculate Normals on Import** | If enabled, automatically calculates normals after a point cloud is imported successfully. |
 | **Auto Build Collision on Import** | If enabled, automatically builds collision after a point cloud is imported successfully. |
 
@@ -67,7 +69,7 @@ You can change the appearance of a point cloud in your Level from the **Appearan
 | **Scaling Method** | Determines how points in the point cloud will scale. You can choose from the following options:   * **Per Node**: Points are scaled based on the estimated density of their containing node. * **Per Node Adaptive**: Similar to Per Node scaling, but density is calculated adaptively based on the current view. * **Per Point**: Points are scaled based on their individual calculated depth. * **Fixed Screen Size**: Sprites are rendered using a screen-space scaling method.   Hover your mouse over each of these options in the Details panel for more information about their specific use cases. |
 | **Gap Filling Strength** | Uses a custom Material to enlarge points and render them as paraboloids to minimize visible overlap. This incurs a performance cost of around ~0.7 ms / 1 million points. |
 | **Color Source** | Choose whether to use the colors embedded in the point cloud data or color the point cloud based on Position, Elevation or Classification.  If you choose **Elevation**, you can define which colors should be used for the highest and lowest elevation. The rest of the points will be colored using a gradient between these two values.  If you choose **Classification**, you can further define which colors should be used in the Classification Colors array in this section. |
-| Point Size Bias | Affects how point scaling is performed per LOD. This is related to the r.LidarBaseLODImportance console variable.  If the asset budget is small and the number of overall components is high, point cloud assets can disappear and pop-in. To prevent this, the LOD system actively attempts to allocate at least the minimum quality LOD for assets that are far away from the camera. |
+| Point Size Bias | Affects how point scaling is performed per LOD. This is related to the r.LidarBaseLODImportance console variable.  [!NOTE]  If the asset budget is small and the number of overall components is high, point cloud assets can disappear and pop-in. To prevent this, the LOD system actively attempts to allocate at least the minimum quality LOD for assets that are far away from the camera. |
 
 ### Rendering
 

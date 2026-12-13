@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-Sequencer is a tool in Unreal Engine for creating cinematic sequences. Parrot uses Sequencer to create moving obstacles in the levels, such as a shark. For more information about using Sequencer in Unreal Engine, see [Cinematics and Sequencer](https://dev.epicgames.com/documentation/unreal-engine/cinematics-and-movie-making-in-unreal-engine?application_version=5.8).
+Learn how Parrot uses Sequencer.
+
+Sequencer is a tool in Unreal Engine for creating cinematic sequences. Parrot uses Sequencer to create moving obstacles in the levels, such as a shark. For more information about using Sequencer in Unreal Engine, see [Cinematics and Sequencer](cinematics-and-movie-making-in-unreal-engine.md).
 
 ## Shark Obstacle
 

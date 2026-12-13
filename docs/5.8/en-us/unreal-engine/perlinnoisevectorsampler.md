@@ -1,8 +1,10 @@
 # Perlin Noise Vector Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/PerlinNoiseVectorSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/perlinnoisevectorsampler
 
 > Application Version: 5.8
+
+Perlin Noise Vector Sampler (v1) Output a Perlin Noise vector sampler
 
 ### Description
 

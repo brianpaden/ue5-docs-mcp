@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+Delegates that can be serialized and support reflection.
+
 Dynamic delegates can be serialized, their functions can be found by name, and they are slower than regular delegates.
 
 ## Declaring Dynamic Delegates
 
-Dynamic delegates are declared in the same manner as you [declare standard delegates](https://dev.epicgames.com/documentation/unreal-engine/delegates-and-lambda-functions-in-unreal-engine?application_version=5.8) except they use the macro variations specific to dynamic delegates.
+Dynamic delegates are declared in the same manner as you [declare standard delegates](delegates-and-lambda-functions-in-unreal-engine.md) except they use the macro variations specific to dynamic delegates.
 
 | Declaration Macro | Description |
 | --- | --- |
@@ -36,4 +38,4 @@ you can call `ExecuteIfBound()`, but be wary of output parameters that may be le
 | `ExecuteIfBound` | Checks that a delegate is bound, and if so, calls Execute |
 | `IsBound` | Checks whether or not a delegate is bound, often before code that includes an `Execute` call |
 
-See [Multi-cast Delegates](https://dev.epicgames.com/documentation/unreal-engine/multicast-delegates-in-unreal-engine?application_version=5.8) for details on executing multi-cast delegates.
+See [Multi-cast Delegates](multicast-delegates-in-unreal-engine.md) for details on executing multi-cast delegates.

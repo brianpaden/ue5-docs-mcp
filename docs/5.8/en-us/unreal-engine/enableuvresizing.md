@@ -1,6 +1,6 @@
 # EnableUVResizing
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/EnableUVResizing
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/enableuvresizing
 
 > Application Version: 5.8
 

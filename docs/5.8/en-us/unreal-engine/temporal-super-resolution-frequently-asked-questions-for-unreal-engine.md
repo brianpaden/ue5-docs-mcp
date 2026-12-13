@@ -4,17 +4,19 @@
 
 > Application Version: 5.8
 
-This page contains frequently asked questions that relate to **Temporal Super Resolution** (TSR). Each section of this page corresponds to one in the TSR technical overview. For more detailed information and examples, see [Temporal Super Resolution](https://dev.epicgames.com/documentation/unreal-engine/temporal-super-resolution-in-unreal-engine?application_version=5.8)
+Questions and answers to common questions related to Temporal Super Resolution.
+
+This page contains frequently asked questions that relate to **Temporal Super Resolution** (TSR). Each section of this page corresponds to one in the TSR technical overview. For more detailed information and examples, see [Temporal Super Resolution](temporal-super-resolution-in-unreal-engine.md)
 
 ## TSR Scalability
 
-TSR includes a lot of customization for its upscaling settings so you can tailor it to individual platforms based on your project’s needs. For more information about TSR’s scalability options and its function, see the “TSR Scalability” section of [Temporal Super Resolution](https://dev.epicgames.com/documentation/unreal-engine/temporal-super-resolution-in-unreal-engine?application_version=5.8#tsrscalability).
+TSR includes a lot of customization for its upscaling settings so you can tailor it to individual platforms based on your project’s needs. For more information about TSR’s scalability options and its function, see the “TSR Scalability” section of [Temporal Super Resolution](temporal-super-resolution-in-unreal-engine.md#tsrscalability).
 
 * **Why is TSR’s runtime GPU cost in Stat GPU slower than expected?**
 
   TSR is running on the GPU close to the end of the frame in order to clean up aliasing before upscaling to display resolution. It is the last component of the renderer to allocate persistent GPU resources for its history used to accumulate data over frames. In scenarios where the GPU runs out of video memory, it can mean that TSR is often the first component to hit performance pitfalls of GPU resources needing to be allocated on host GPU memory.
 
-  If you’re encountering out-of-memory issues with your GPU, you can try adjusting the timeout detection and recovery (TDR) event that triggers a GPU crash to happen. See [Dealing with GPU Crashes](https://dev.epicgames.com/documentation/unreal-engine/dealing-with-a-gpu-crash-when-using-unreal-engine?application_version=5.8) for more information.
+  If you’re encountering out-of-memory issues with your GPU, you can try adjusting the timeout detection and recovery (TDR) event that triggers a GPU crash to happen. See [Dealing with GPU Crashes](dealing-with-a-gpu-crash-when-using-unreal-engine.md) for more information.
 * **What range does TSR support for Screen Percentage?**
 
   TSR shaders are designed to cope with a screen percentage in ranges between 25% up to 200% using the console command `r.TSR.History.ScreenPercentage` and have it work with `r.ScreenPercentage’. For instance, it would work like this:
@@ -55,11 +57,13 @@ TSR includes a lot of customization for its upscaling settings so you can tailor
 
   No, it does not. We are only interested in matching references on the image produced by TSR. However, the tonemapper pass that runs after temporal upscaling has optional sharpening that can be enabled with `r.Tonemapper.Shapen`. You can verify its use with the **Temporal Upscaler** visualization found in the **Show > Visualize** menu.
 
-  Fortnite sets `r.Tonemapper.Sharpen=0.5` for all temporal upscalers on all platforms due to the competitive nature of the game.
+  > [!TIP]
+  >
+  > Fortnite sets `r.Tonemapper.Sharpen=0.5` for all temporal upscalers on all platforms due to the competitive nature of the game.
 
 ## TSR History
 
-TSR accumulates details over time. The aggregated integration of these rendered details over time is done in the history at display resolution. For more information about TSR’s history and its function, see the “TSR History” section of [Temporal Super Resolution](https://dev.epicgames.com/documentation/unreal-engine/temporal-super-resolution-in-unreal-engine?application_version=5.8#tsrhistory).
+TSR accumulates details over time. The aggregated integration of these rendered details over time is done in the history at display resolution. For more information about TSR’s history and its function, see the “TSR History” section of [Temporal Super Resolution](temporal-super-resolution-in-unreal-engine.md#tsrhistory).
 
 * **Does TSR’s History Sample Count affect the memory footprint of the history?**
 
@@ -100,7 +104,7 @@ TSR accumulates details over time. The aggregated integration of these rendered 
 
 ## Shading Rejection
 
-TSR’s shading rejection heuristic is the process of deciding how much the current frame matches a frame that was previously rendered and whether it should be reused or rejected. For more information about TSR’s shading rejection and its function, see the “Shading Rejection” section of [Temporal Super Resolution](https://dev.epicgames.com/documentation/unreal-engine/temporal-super-resolution-in-unreal-engine?application_version=5.8#shadingrejection).
+TSR’s shading rejection heuristic is the process of deciding how much the current frame matches a frame that was previously rendered and whether it should be reused or rejected. For more information about TSR’s shading rejection and its function, see the “Shading Rejection” section of [Temporal Super Resolution](temporal-super-resolution-in-unreal-engine.md#shadingrejection).
 
 * **TSR Ghosting when BlendFinal and ClampBlend are less than 1.**
 
@@ -114,7 +118,7 @@ TSR’s shading rejection heuristic is the process of deciding how much the curr
 
 ## TSR and Translucency
 
-Translucency is a particular issue for TSR to handle because there can be any number of arbitrary layers blended on top of one another. Especially since they never draw velocities. For more information about how TSR works with translucent materials, see the “TSR and Translucency” section of [Temporal Super Resolution](https://dev.epicgames.com/documentation/unreal-engine/temporal-super-resolution-in-unreal-engine?application_version=5.8#tsrandtranslucency).
+Translucency is a particular issue for TSR to handle because there can be any number of arbitrary layers blended on top of one another. Especially since they never draw velocities. For more information about how TSR works with translucent materials, see the “TSR and Translucency” section of [Temporal Super Resolution](temporal-super-resolution-in-unreal-engine.md#tsrandtranslucency).
 
 * **Does TSR need translucent materials to use the Responsive AA setting?**
 
@@ -126,14 +130,14 @@ Translucency is a particular issue for TSR to handle because there can be any nu
   There is a known issue where the BaseScalabililty.ini with low effects quality would set `r.SeparateTranslucency` to 0, making TSR ghost on translucencies in the scene. To get around this, you can use `r.TSR.ForceSeparateTranslucency` to force enable the separate translucency pass whenever using TSR.
 * **Does translucency happening after depth of field add memory pressure?**
 
-  There is no added pressure to memory for translucency that happens after depth of field because of how the engine reuses intermediary resource memory multiple times in a frame. It does this with [Render Dependency Graph](https://dev.epicgames.com/documentation/unreal-engine/render-dependency-graph-in-unreal-engine?application_version=5.8) and the RHI with transient memory allocators. This can be set with `r.RDG.TransientAllocator 1`, which is enabled by default.
+  There is no added pressure to memory for translucency that happens after depth of field because of how the engine reuses intermediary resource memory multiple times in a frame. It does this with [Render Dependency Graph](render-dependency-graph-in-unreal-engine.md) and the RHI with transient memory allocators. This can be set with `r.RDG.TransientAllocator 1`, which is enabled by default.
 * **Is there a risk of ghosting if my After DOF translucency gets drawn Before DOF behind the focus distance?**
 
   It is unlikely to happen since the depth of field’s blur applied to your translucent material reduces noise that makes TSR less precise in the shading rejection. Instead, any noise could be the result of Nanite details.
 
 ## TSR with Post Process Materials
 
-Post-process materials afford TSR some amount of flexibility in rendering materials, but they come with their own limitations since TSR happens in the middle of the post-processing rendering chain. Materials are inserted in different locations in the scene color and after the depth of field translucency. For more information about how TSR handles post process materials, see the “TSR with Post Process Materials” section of [Temporal Super Resolution](https://dev.epicgames.com/documentation/unreal-engine/temporal-super-resolution-in-unreal-engine?application_version=5.8#tsrwithpostprocessmaterials).
+Post-process materials afford TSR some amount of flexibility in rendering materials, but they come with their own limitations since TSR happens in the middle of the post-processing rendering chain. Materials are inserted in different locations in the scene color and after the depth of field translucency. For more information about how TSR handles post process materials, see the “TSR with Post Process Materials” section of [Temporal Super Resolution](temporal-super-resolution-in-unreal-engine.md#tsrwithpostprocessmaterials).
 
 * **What’s the best way to handle cel-shading outlines with TSR?**
 
@@ -146,7 +150,7 @@ Post-process materials afford TSR some amount of flexibility in rendering materi
 
 ## Flickering Temporal Analysis
 
-TSR’s flickering temporal analysis analyzes the image for artifacts, such as Moire patterns and attempts to keep geometric details consistent and visible, even at far distances. It also attempts to stabilize the image as much as possible. For more information about how TSR’s flickering temporal analysis works, see the “Flickering Temporal Analysis” section of [Temporal Super Resolution](https://dev.epicgames.com/documentation/unreal-engine/temporal-super-resolution-in-unreal-engine?application_version=5.8#flickeringtemporalanalysis).
+TSR’s flickering temporal analysis analyzes the image for artifacts, such as Moire patterns and attempts to keep geometric details consistent and visible, even at far distances. It also attempts to stabilize the image as much as possible. For more information about how TSR’s flickering temporal analysis works, see the “Flickering Temporal Analysis” section of [Temporal Super Resolution](temporal-super-resolution-in-unreal-engine.md#flickeringtemporalanalysis).
 
 * **Should flickering always be mitigated by TSR?**
 
@@ -163,7 +167,7 @@ TSR’s flickering temporal analysis analyzes the image for artifacts, such as M
 
 ## History Resurrection
 
-TSR’s history resurrection is the process of deciding whether to use the immediate previous frame or an earlier “resurrected” frame from the history that better matches details of the current frame. This process is an effort to stabilize the image to limit, or even prevent, noise and ghosting artifacts from happening. For more information on how frames are resurrected from the history, see the “History Resurrection” section of [Temporal Super Resolution](https://dev.epicgames.com/documentation/unreal-engine/temporal-super-resolution-in-unreal-engine?application_version=5.8#historyresurrection).
+TSR’s history resurrection is the process of deciding whether to use the immediate previous frame or an earlier “resurrected” frame from the history that better matches details of the current frame. This process is an effort to stabilize the image to limit, or even prevent, noise and ghosting artifacts from happening. For more information on how frames are resurrected from the history, see the “History Resurrection” section of [Temporal Super Resolution](temporal-super-resolution-in-unreal-engine.md#historyresurrection).
 
 * **Why are some frames only kept persistently?**
 

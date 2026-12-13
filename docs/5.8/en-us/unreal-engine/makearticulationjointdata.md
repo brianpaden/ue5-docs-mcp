@@ -1,8 +1,10 @@
 # Make Articulation Joint Data
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/MakeArticulationJointData
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/makearticulationjointdata
 
 > Application Version: 5.8
+
+Helper to simplify creation of joint data for a typical articulation (i.e. locked linear motion, but with an angular limit)
 
 ### Description
 

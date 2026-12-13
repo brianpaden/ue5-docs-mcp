@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+A guide to using Geometry Scripting fuctions and Blueprint nodes
+
 ## What is Geometry Scripting?
 
-**Geometry Scripting** is an Unreal Engine plugin containing a set of function libraries that can generate and edit mesh geometry through Blueprints (BP) and Python. To view all available functions, see the [Geometry Scripting Reference](https://dev.epicgames.com/documentation/unreal-engine/geometry-scripting-reference-in-unreal-engine?application_version=5.8).
+**Geometry Scripting** is an Unreal Engine plugin containing a set of function libraries that can generate and edit mesh geometry through Blueprints (BP) and Python. To view all available functions, see the [Geometry Scripting Reference](geometry-scripting-reference-in-unreal-engine.md).
 
 Geometry Scripting `UFunctions` and Blueprint nodes operate on `UDynamicMesh` objects, which are objects created using the `FDynamicMesh3` C++ triangle mesh data structure. This is the same data structure used by the **Geometry Processing** plugin and **Modeling** editor mode.
 
@@ -17,7 +19,7 @@ Geometry Scripting has a variety of potential uses:
 - Testing and quality analysis of third-party mesh importers.
 - Analyzing mesh UVs to identify assets with wasted texture space.
 - Scripted merging of mesh assets for production workflows.
-- Procedural mesh actors such as the level design tools used in the [Lyra Sample Game](https://dev.epicgames.com/documentation/unreal-engine/lyra-geometry-tools-in-unreal-engine?application_version=5.8).
+- Procedural mesh actors such as the level design tools used in the [Lyra Sample Game](lyra-geometry-tools-in-unreal-engine.md).
 
 ## Enabling Plugin
 
@@ -25,7 +27,7 @@ Using Geometry Scripting requires having the associated plugin enabled.
 
 To enable the plugin or verify that it is already enabled:
 
-1. In the **[Menu Bar](https://dev.epicgames.com/documentation/unreal-engine/level-editor-in-unreal-engine?application_version=5.8)**, select **Edit** > **Plugins**.
+1. In the **[Menu Bar](level-editor-in-unreal-engine.md)**, select **Edit** > **Plugins**.
 2. In the search bar, type "geometry script". ![Enable Geometry Scripting Plugin](https://dev.epicgames.com/community/api/documentation/image/5677daa3-3076-4774-bc3b-6547c71cb3bc)
 3. Enable **Geometry Script** plugin, and select **Yes** in the dialog popup.
 4. Restart the engine.
@@ -68,24 +70,8 @@ With dynamic mesh actors, Geometry Scripting and Modeling Mode tools can create 
 
 ![On Rebuild Generated Mesh Event](https://dev.epicgames.com/community/api/documentation/image/b897fdaa-2974-43be-a6a8-7f71cee38241)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<em>Event On Rebuild Generated Mesh</em> only exists in Actor Blueprints derived from the GeneratedDynamicMeshActor class. Also, the <strong>Generated Dynamic Mesh Actor</strong> function is currently editor-only.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> *Event On Rebuild Generated Mesh* only exists in Actor Blueprints derived from the GeneratedDynamicMeshActor class. Also, the **Generated Dynamic Mesh Actor** function is currently editor-only.
 
 ### Key Differences between UStaticMesh and UDynamicMesh
 
@@ -94,7 +80,7 @@ This difference means, for example, instanced rendering is not available.
 
 A dynamic mesh is stored in a level only instead of a separate asset file. Duplicating a `UDynamicMeshComponent` creates a copy of the mesh (creating a new mesh instead of an instance). Transferring between levels or projects must be done through copy and paste.
 
-In many ways, `UDynamicMeshComponent` behaves more like mesh objects in a Digital Content Creation (DCC) tool, such as Autodesk 3ds Max, Autodesk Maya, or Blender. This handling does introduce potential problems with huge meshes dramatically increasing the size of the level file. However, with [One File Per Actor](https://dev.epicgames.com/documentation/unreal-engine/one-file-per-actor-in-unreal-engine?application_version=5.8), the mesh data is stored with the OFPA actor file rather than the level (so, still potentially huge, but in a separate file).
+In many ways, `UDynamicMeshComponent` behaves more like mesh objects in a Digital Content Creation (DCC) tool, such as Autodesk 3ds Max, Autodesk Maya, or Blender. This handling does introduce potential problems with huge meshes dramatically increasing the size of the level file. However, with [One File Per Actor](one-file-per-actor-in-unreal-engine.md), the mesh data is stored with the OFPA actor file rather than the level (so, still potentially huge, but in a separate file).
 
 ## Function Pattern
 
@@ -108,24 +94,8 @@ Geometry Scripting nodes have many parameters and settings. We exposed the most 
 
 ![Blueprint Node Options](https://dev.epicgames.com/community/api/documentation/image/a4e22814-0601-4233-ac38-8fe93d7e0c5e)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Most nodes also have a <strong>Debug</strong> pin to provide geometric debugging support for mesh generators. This is not actively being used, but is a placeholder for future functionality.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Most nodes also have a **Debug** pin to provide geometric debugging support for mesh generators. This is not actively being used, but is a placeholder for future functionality.
 
 ## Using UDynamicMesh Pools
 
@@ -135,7 +105,7 @@ Dynamic mesh actor has built-in support for this using a `UDynamicMeshPool`. You
 
 In an Editor Utility Widget, there is no default dynamic mesh pool instance to allocate meshes from. However, you can use **Create Dynamic Mesh Pool** to create one (for example, as a variable in the Editor Utility Widget or Utility Blueprint).
 
-For examples of using dynamic mesh pools, see the [Geometry Scripting Through Blueprints](https://dev.epicgames.com/documentation/unreal-engine/geometry-scripting-through-blueprints-in-unreal-engine?application_version=5.8) and [Create Action Utilities With Geometry Scripting](https://dev.epicgames.com/documentation/unreal-engine/create-action-utilities-with-geometry-scripting--in-unreal-engine?application_version=5.8) tutorials.
+For examples of using dynamic mesh pools, see the [Geometry Scripting Through Blueprints](geometry-scripting-through-blueprints-in-unreal-engine.md) and [Create Action Utilities With Geometry Scripting](create-action-utilities-with-geometry-scripting-in-unreal-engine.md) tutorials.
 
 ## Creating a Procedural Mesh
 
@@ -143,13 +113,13 @@ As noted, one use case for Geometry Scripting is to create procedural meshes usi
 
 ![Procedural Mesh Box Example](https://dev.epicgames.com/community/api/documentation/image/9bcb2452-a83b-4594-ac41-f8c8b70a2a20)
 
-The script creates a parametric box primitive mesh with parameters arists can adjust in-editor with just a few BP nodes. By adding additional nodes, you can build increasingly complex mesh generators directly in Blueprints. To expand upon this script and continue learning about Geometry Scripting, see [Geometry Scripting Through Blueprints](https://dev.epicgames.com/documentation/unreal-engine/geometry-scripting-through-blueprints-in-unreal-engine?application_version=5.8).
+The script creates a parametric box primitive mesh with parameters arists can adjust in-editor with just a few BP nodes. By adding additional nodes, you can build increasingly complex mesh generators directly in Blueprints. To expand upon this script and continue learning about Geometry Scripting, see [Geometry Scripting Through Blueprints](geometry-scripting-through-blueprints-in-unreal-engine.md).
 
 ![Procedural Mesh with Geometry Scripting](https://dev.epicgames.com/community/api/documentation/image/42e97a5b-3ddb-4b7a-9248-d5784001f433)
 
 ## Additional Notes
 
-To check if a specific function exists, see the [Geometry Scripting Reference](https://dev.epicgames.com/documentation/unreal-engine/geometry-scripting-reference-in-unreal-engine?application_version=5.8) documentation.
+To check if a specific function exists, see the [Geometry Scripting Reference](geometry-scripting-reference-in-unreal-engine.md) documentation.
 
 Some functions (such as **Apply PolyGroup Catmull Clark SubD**) are editor-only. This setting means you can only use these functions in Editor Utility Actors/Actions/Widgets or Generated Dynamic Mesh Actor BP subclasses.
 

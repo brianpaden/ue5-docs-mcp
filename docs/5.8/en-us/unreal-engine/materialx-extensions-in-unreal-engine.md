@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Nodes definitions and custom attributes for using MaterialX in Unreal Engine.
+
 The definitions of the MaterialX™ Extensions used in Unreal Engine (UE) can be found in `Engine/Binaries/ThirdParty/MaterialX/libraries/Interchange/Interchange_defs.mtlx`.
 
 ### Nodes Definitions

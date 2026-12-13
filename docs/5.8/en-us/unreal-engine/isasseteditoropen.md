@@ -1,6 +1,6 @@
 # Is Asset Editor Open
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/IsAssetEditorOpen
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/isasseteditoropen
 
 > Application Version: 5.8
 

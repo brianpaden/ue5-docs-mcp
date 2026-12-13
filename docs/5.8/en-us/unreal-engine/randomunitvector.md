@@ -1,8 +1,10 @@
 # RandomUnitVector
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/RandomUnitVector
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/randomunitvector
 
 > Application Version: 5.8
+
+RandomUnitVector (v1) Returns a random vector with length of 1
 
 ### Description
 

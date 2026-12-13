@@ -4,11 +4,15 @@
 
 > Application Version: 5.8
 
-All container images that are included with Unreal Engine have prebuilt versions available for download from GitHub Container Registry. It is only necessary to build the images from source if you want to create development images for a custom version of Unreal Engine or to make modifications to the image source code.
+How to build the Windows container images that are included with Unreal Engine from source.
+
+> [!TIP]
+>
+> All container images that are included with Unreal Engine have prebuilt versions available for download from GitHub Container Registry. It is only necessary to build the images from source if you want to create development images for a custom version of Unreal Engine or to make modifications to the image source code.
 
 ## Requirements
 
-To build the Windows container images that ship with Unreal Engine, your computer will need to meet the hardware and software requirements listed in the Windows containers section of the [Hardware and Software Requirements](https://dev.epicgames.com/documentation/unreal-engine/hardware-and-software-requirements-for-container-deployments-in-unreal-engine?application_version=5.8) page.
+To build the Windows container images that ship with Unreal Engine, your computer will need to meet the hardware and software requirements listed in the Windows containers section of the [Hardware and Software Requirements](hardware-and-software-requirements-for-container-deployments-in-unreal-engine.md) page.
 
 ## Installing Docker
 
@@ -18,7 +22,9 @@ Once Docker Desktop is installed, you will need to [switch from Linux containers
 
 ## Building the Images
 
-If you have downloaded the Unreal Engine source code from GitHub then you will need to run `Setup.bat` from the root of the source tree to download the engine's binary dependencies, just as you would when building the engine from source. If you do not perform this step then the files required for building container images will be missing.
+> [!NOTE]
+>
+> If you have downloaded the Unreal Engine source code from GitHub then you will need to run `Setup.bat` from the root of the source tree to download the engine's binary dependencies, just as you would when building the engine from source. If you do not perform this step then the files required for building container images will be missing.
 
 Navigate to the following subdirectory of the Unreal Engine source code:
 

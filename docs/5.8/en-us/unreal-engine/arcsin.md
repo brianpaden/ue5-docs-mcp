@@ -1,8 +1,10 @@
 # ArcSin
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/ArcSin
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/arcsin
 
 > Application Version: 5.8
+
+ArcSin (v1) ArcSin(A) returns a value in radians
 
 ### Description
 

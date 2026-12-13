@@ -4,7 +4,11 @@
 
 > Application Version: 5.8
 
-To use the DMX Library asset, you must first [enable the DMX plugins](https://dev.epicgames.com/documentation/unreal-engine/dmx-quick-start-in-unreal-engine?application_version=5.8#enablingthedmxplugins).
+Describes the DMX library and patching interfaces.
+
+> [!NOTE]
+>
+> To use the DMX Library asset, you must first [enable the DMX plugins](dmx-quick-start-in-unreal-engine.md#enablingthedmxplugins).
 
 The DMX Library asset is the main DMX plugin data structure that holds the following information:
 

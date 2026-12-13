@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Using Slate UI widgets for in-game user interfaces.
+
 You can use **Slate widgets** to create Heads Up Displays (HUDs) or other User Interface (UI) elements, such as menus. These UI consist of one or more container widgets, each of which may be hold several other types of widgets that are responsible for a particular aspect of the UI.
 
 For example, you may have a single overall widget for your game's HUD, as well as widgets for the main menu, options menu, pause menu, scoreboard, and so on. Each of these widgets would then be made up of a combination of other custom widgets, labels, text boxes, images, and other types of elements.
@@ -46,7 +48,9 @@ The modules your project needs access to are:
    		
    ```
 
-   The InputCore module is set as a public dependency by default when code projects are created.
+   > [!NOTE]
+   >
+   > The InputCore module is set as a public dependency by default when code projects are created.
 3. Add Slate and SlateCore private dependencies. A line exists in the \*.build.cs file for adding private dependencies:
 
    ```
@@ -60,14 +64,16 @@ The modules your project needs access to are:
         PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore" });
    ```
 
-   Depending on when you created your project, and with what version of the engine, it may already have the Slate
-   dependencies set up in the \*.build.cs files but commented out. You can uncomment the appropriate lines
-   to set up the dependencies.
-
-   ```
-        // Uncomment if you are using Slate UI
-        // PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore" });
-   ```
+   > [!TIP]
+   >
+   > Depending on when you created your project, and with what version of the engine, it may already have the Slate
+   > dependencies set up in the \*.build.cs files but commented out. You can uncomment the appropriate lines
+   > to set up the dependencies.
+   >
+   > ```
+   >      // Uncomment if you are using Slate UI
+   >      // PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore" });
+   > ```
 
 ## Displaying Widgets
 
@@ -83,8 +89,10 @@ For example:
 	GEngine->GameViewport
 ```
 
-`GEngine` and `GameViewport` can be `NULL` so you should always check their values before trying to access them
-or any of their members.
+> [!NOTE]
+>
+> `GEngine` and `GameViewport` can be `NULL` so you should always check their values before trying to access them
+> or any of their members.
 
 ### Adding the Widget to the Viewport
 
@@ -142,5 +150,7 @@ For example:
 	GEngine->GameViewport->RemoveAllViewportWidgets();
 ```
 
-`GEngine` and `GameViewport` can be `NULL` so you should always check their values before trying to access them
-or any of their members.
+> [!NOTE]
+>
+> `GEngine` and `GameViewport` can be `NULL` so you should always check their values before trying to access them
+> or any of their members.

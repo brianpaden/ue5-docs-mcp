@@ -4,19 +4,23 @@
 
 > Application Version: 5.8
 
+A reference guide for the components of the Sound Cue Editor Interface.
+
 The **Sound Cue Editor** is divided into the following regions:
 
 ![Sound Cue Editor Overview](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/33668408-01c5-40ff-b76d-c9d2097f151d/sound-cue-editor-overview.png)
 
-1. [Menu Bar](https://dev.epicgames.com/documentation/unreal-engine/sound-cue-editor-ui-in-unreal-engine?application_version=5.8#menubar)
-2. [Toolbar](https://dev.epicgames.com/documentation/unreal-engine/sound-cue-editor-ui-in-unreal-engine?application_version=5.8#toolbar)
-3. [Details Panel](https://dev.epicgames.com/documentation/unreal-engine/sound-cue-editor-ui-in-unreal-engine?application_version=5.8#detailspanel)
-4. [Viewport Panel](https://dev.epicgames.com/documentation/unreal-engine/sound-cue-editor-ui-in-unreal-engine?application_version=5.8#viewportpanel)
-5. [Palette Panel](https://dev.epicgames.com/documentation/unreal-engine/sound-cue-editor-ui-in-unreal-engine?application_version=5.8#palettepanel)
+1. [Menu Bar](sound-cue-editor-ui-in-unreal-engine.md#menubar)
+2. [Toolbar](sound-cue-editor-ui-in-unreal-engine.md#toolbar)
+3. [Details Panel](sound-cue-editor-ui-in-unreal-engine.md#detailspanel)
+4. [Viewport Panel](sound-cue-editor-ui-in-unreal-engine.md#viewportpanel)
+5. [Palette Panel](sound-cue-editor-ui-in-unreal-engine.md#palettepanel)
 
-You can close any panel by clicking the small "X" in the upper-right corner of the tab. To reopen a panel that you have closed, click that panel's name on the **Window** menu.
-
-You can also hide any tab by right-clicking on the tab, and then clicking **Hide Tab** on the context menu that appears. Likewise, you can show any hidden tab by clicking the little blue arrow in the top left order of the panel.
+> [!TIP]
+>
+> You can close any panel by clicking the small "X" in the upper-right corner of the tab. To reopen a panel that you have closed, click that panel's name on the **Window** menu.
+>
+> You can also hide any tab by right-clicking on the tab, and then clicking **Hide Tab** on the context menu that appears. Likewise, you can show any hidden tab by clicking the little blue arrow in the top left order of the panel.
 
 ## Menu Bar
 
@@ -141,7 +145,7 @@ The **Details** panel displays the properties of the currently selected node. If
 
 The **Viewport** panel contains the Sound Node Graph, which displays the audio signal path with wire-connected Sound Nodes which manipulate the signal as data flows through the Sound Cue.
 
-For general information about the **Sound Cue Editor** and working with the Sound Node Graph, see the [Sound Cue Editor](https://dev.epicgames.com/documentation/unreal-engine/sound-cue-editor-in-unreal-engine?application_version=5.8) documentation.
+For general information about the **Sound Cue Editor** and working with the Sound Node Graph, see the [Sound Cue Editor](sound-cue-editor-in-unreal-engine.md) documentation.
 
 ## Palette Panel
 

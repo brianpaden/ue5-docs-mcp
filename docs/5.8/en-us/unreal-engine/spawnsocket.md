@@ -1,8 +1,10 @@
 # Spawn Socket
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SpawnSocket
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/spawnsocket
 
 > Application Version: 5.8
+
+Adds a new socket to the hierarchy Note: This node only runs as part of the construction event.
 
 ### Description
 

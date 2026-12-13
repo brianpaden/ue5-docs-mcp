@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the Streaming Settings section in the Unreal Engine Project Settings.
+
 ## Streaming
 
 ### Package Streaming
@@ -41,4 +43,4 @@
 
 | **Section** | **Description** |
 | --- | --- |
-| **Use Event-Driven Loader (Disabling Not Recommended)** | Enables the event-driven loader (EDL) in cooked builds. This setting is enabled by default.  Disabling this option will result in using a deprecated loading path. For this reason, disabling EDL is not recommended. |
+| **Use Event-Driven Loader (Disabling Not Recommended)** | Enables the event-driven loader (EDL) in cooked builds. This setting is enabled by default.  [!WARNING]  Disabling this option will result in using a deprecated loading path. For this reason, disabling EDL is not recommended. |

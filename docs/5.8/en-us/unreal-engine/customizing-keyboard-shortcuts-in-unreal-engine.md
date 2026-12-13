@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Change keyboard shortcuts for common commands in Unreal Engine and create new shortcuts to suit your workflows.
+
 **Keyboard shortcuts**, also known as **keybinds**, are combinations of key presses on your keyboard that execute specific commands or actions. You can configure the shortcuts for common commands, as well as some tool-specific commands, to suit your workflow and personal preferences. To do this, open the **Editor Preferences** window: from the main menu, go to **Edit > Editor Preferences**, then select the **Keyboard Shortcuts** section.
 
 ![Keyboard Shortcuts editor in Unreal Engine](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9bca09de-b9b1-47e7-b421-8c5bc8ffb618/keyboard-shortcuts.png)
@@ -21,11 +23,13 @@ Commands are grouped by functional area. Each command can have up to two keyboar
 
 Unreal Engine will automatically save the new shortcut when you click anywhere outside the text field.
 
-If the combination of keys you pressed is already bound to another command, you will see a warning.
-
-![Keyboard shortcut already exists](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b01163a3-5c70-4fcb-95ac-337bce722d25/shortcut-already-exists.png)
-
-If you want to remove the existing binding and assign the keyboard shortcut to the new command, click the **Override** button. If you want to keep the existing binding and cancel the new one, click anywhere outside the text field.
+> [!TIP]
+>
+> If the combination of keys you pressed is already bound to another command, you will see a warning.
+>
+> ![Keyboard shortcut already exists](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b01163a3-5c70-4fcb-95ac-337bce722d25/shortcut-already-exists.png)
+>
+> If you want to remove the existing binding and assign the keyboard shortcut to the new command, click the **Override** button. If you want to keep the existing binding and cancel the new one, click anywhere outside the text field.
 
 ## Removing an Existing Keyboard Shortcut
 

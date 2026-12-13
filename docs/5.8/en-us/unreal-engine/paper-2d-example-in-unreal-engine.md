@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to quickly set up a top down 2D game with a playable character.
+
 On this page you will learn how to modify the existing **Third Person Template** project to create a **Top Down 2D** style game.
 
 You can use your own 2D character with this tutorial or you can download a sample character from the link below:
@@ -27,9 +29,9 @@ Here we will set up our project for this tutorial, you can import your own asset
    This will automatically create a **SolderSprites** Sprite Sheet asset and folders containing **Frames** and **Textures**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/073f498a-754b-4e5a-8640-d45a0e4112c6/topdown3.png)
-
-
-   For more information on how to set up assets for importing, see the [Paper 2D Import Options](https://dev.epicgames.com/documentation/unreal-engine/import-sprites-in-unreal-engine?application_version=5.8) documentation.
+   > [!NOTE]
+   >
+   > For more information on how to set up assets for importing, see the [Paper 2D Import Options](import-sprites-in-unreal-engine.md) documentation.
 4. **Right-click** on the **SoldierSprites** asset and select **create Flipbooks**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6c791367-9469-4eda-b3df-2deb9242c18a/topdown4.png)
@@ -114,7 +116,9 @@ The character is setup, however there is no movement script applied to it which 
 
 There is no need to reinvent the wheel here, since this template comes with a character with scripted functionality for movement, we can copy that into our Paper Character to provide movement for it.
 
-For more detailed information on setting up character movement and setting up character movement from a blank project, see the [Setting Up Character Movement in Blueprints](https://dev.epicgames.com/documentation/unreal-engine/setting-up-character-movement?application_version=5.8) documentation.
+> [!NOTE]
+>
+> For more detailed information on setting up character movement and setting up character movement from a blank project, see the [Setting Up Character Movement in Blueprints](https://dev.epicgames.com/documentation/unreal-engine/setting-up-character-movement?application_version=5.8) documentation.
 
 1. Inside the **ThirdPersonBP** folder in the **Content Browser**, open the **Blueprints** folder then the **ThirdPersonCharacter** Blueprint.
 2. Inside the **Event Graph**, copy the **Movement Input** section by **Left Mouse** dragging a selection box then pressing **Ctrl+C** to copy.
@@ -133,6 +137,8 @@ For more detailed information on setting up character movement and setting up ch
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/17a5aacd-9985-4fc9-8d30-a77214bef3ff/deleteme.png)
 7. From the Main Tool bar, click the **Play** button to play in the editor.
+
+   [Video: V\_ujVRoC](https://dev.epicgames.com/community/api/cms/videos/V_ujVRoC/embed.html)
 
    Although the 2D character is idle, you can now move around the default map using the **WASD** keys.
 

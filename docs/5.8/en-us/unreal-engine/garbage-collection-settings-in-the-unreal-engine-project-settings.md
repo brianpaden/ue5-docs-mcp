@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the Garbage Collection section of the Unreal Engine Project Settings.
+
 ## Garbage Collection
 
 ### General

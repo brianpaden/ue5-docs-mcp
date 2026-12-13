@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Detailed explanation of the Character Movement Component
+
 The **Character Movement Component** is an **Actor Component** that provides an encapsulated movement system with common modes of movement for humanoid **characters**, including walking, falling, swimming, and flying. The character movement component also features robust network gameplay integration. Its default movement modes are all built to replicate by default, and it provides a framework to help developers create custom networked movement.
 
 ## Basics of Character Movement
@@ -12,24 +14,8 @@ The **Character Movement Component** is an **Actor Component** that provides an 
 
 During its `TickComponent` function, `UCharacterMovementComponent` will call `PerformMovement` to calculate desired acceleration within the world based on what **movement mode** it is currently using as well as the player's input variables, commonly represented with the *control input* variables in [APlayerController](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/APlayerController?application_version=5.5) . Once movement calculations are finalized, `UCharacterMovementComponent` applies the final movement to the owning character.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "While <code>ACharacter</code> is derived from <a data-document-id=\"3611299\" href=\"https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/APawn?application_version=5.5\">APawn</a>, Characters are not simply Pawns that have a character movement component added to them. <code>UCharacterMovementComponent</code> and <code>ACharacter</code> are designed to be used together, as <code>ACharacter</code> overrides several replicated variables and functions specifically to facilitate replication in <code>UCharacterMovementComponent</code>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> While `ACharacter` is derived from [APawn](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/APawn?application_version=5.5), Characters are not simply Pawns that have a character movement component added to them. `UCharacterMovementComponent` and `ACharacter` are designed to be used together, as `ACharacter` overrides several replicated variables and functions specifically to facilitate replication in `UCharacterMovementComponent`.
 
 ### PerformMovement and Movement Physics
 
@@ -83,24 +69,8 @@ Most of this process's complexity focuses on mediating predictions and correctio
 
 The following sections provide a detailed step-by-step walkthrough of the process briefly outlined above. Although a majority of projects are not expected to override `UCharacterMovementComponent`'s behavior, this will serve as a reference in case you need to develop similar functionality or need to find where to make modifications.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This section focuses on replicating a character's normal movement modes. However, there are alternate execution paths for root motion and moving while based on another Actor, which follow similar steps to those listed in this section.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This section focuses on replicating a character's normal movement modes. However, there are alternate execution paths for root motion and moving while based on another Actor, which follow similar steps to those listed in this section.
 
 ### Local Movement on the Owning Client
 
@@ -150,24 +120,8 @@ There are two reasons that ServerMove functions are unreliable:
 
 The server does not regularly tick movement in sync with the game's tick cycle. Instead, it waits to receive ServerMove calls from autonomous proxies, and `ServerMove_Implementation` handles movement on the server-side, reconstructing the client's movement and checking for discrepancies. This section will provide a walkthrough of the process that a ServerMove performs in detail.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This document broadly refers to <code>ServerMove</code> and <code>ServerMove_Implementation</code>, but there are multiple types of ServerMove calls depending on what kind of information is queued.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This document broadly refers to `ServerMove` and `ServerMove_Implementation`, but there are multiple types of ServerMove calls depending on what kind of information is queued.
 
 #### Building Server Prediction Data
 
@@ -194,24 +148,8 @@ The server next uses the data from the ServerMove RPC to reconstruct the owning 
 
 `MoveAutonomous` uses the `PerformMovement` function to simulate the character's movement physics using this reconstructed data and the delta time supplied in the previous step. Instead of simulating movement from where the client started, the server simulates from the location where its own copy of the character was when it got the ServerMove call.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If the character is performing root motion from an animation, MoveAutonomous also ticks the character's animation pose using the supplied delta time. Any animation events will trigger appropriately. Otherwise, animation ticks normally.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If the character is performing root motion from an animation, MoveAutonomous also ticks the character's animation pose using the supplied delta time. Any animation events will trigger appropriately. Otherwise, animation ticks normally.
 
 ### Handling Client Error and Corrections
 
@@ -255,24 +193,8 @@ Neither `ReplicatedMovement` or its OnRep are accessible inside of Blueprint, bu
 
 In `ACharacter`, the `ReplicatedMovement` structure is only replicated for simulated proxies. It will be ignored on autonomous proxies, who otherwise use the server move and client adjustment RPCs to process movement.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If a character is using another Actor as a base, it will use <code>ReplicatedBasedMovement</code> instead, which applies additional logic to make sure the client is based correctly according to the server. If the character uses the root motion system, all of these processes are ignored in favor of using <code>RepRootMotion</code>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If a character is using another Actor as a base, it will use `ReplicatedBasedMovement` instead, which applies additional logic to make sure the client is based correctly according to the server. If the character uses the root motion system, all of these processes are ignored in favor of using `RepRootMotion`.
 
 #### Ticking Movement on Simulated Proxies
 
@@ -332,47 +254,15 @@ Root motion always takes precedence over standard movement physics, regardless o
 
 Most applications of root motion are expected to come from AnimMontages, which are used for code-triggered one-shot animations. This use of root motion suspends any other movement that your character is performing until the end of the animation. The character instead consumes movement from its skeleton's root bone and translates it into world-space movement, enabling the animation to control how the character moves. When this completes, the use of normal physics for the character is restored.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If your character is in the falling movement mode, gravity is still applied to the character's Z movement even when the character is performing root motion.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If your character is in the falling movement mode, gravity is still applied to the character's Z movement even when the character is performing root motion.
 
 Within the replication process outlined above, root motion information is captured by the `FSavedMove_Character` structure, including the AnimMontage it comes from, the character's track position within the montage, and parameters for the character's movement itself.
 
 The server and the autonomous proxy on the owning client do not check to see that they are playing the same animation, as this is normally considered a cosmetic feature. Therefore, you must program your gameplay logic to ensure that any AnimMontages are triggered correctly on all machines connected to a game. However, simulated proxies have parallel processes to the ones outlined above for synching root motion-based movement.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Gameplay Ability System plugin synchronizes AnimMontages and root motion by replicating the ability that triggers them.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> The Gameplay Ability System plugin synchronizes AnimMontages and root motion by replicating the ability that triggers them.
 
 #### From Root Motion Sources
 
@@ -382,24 +272,8 @@ Manually controlling the character with `SetLocation` and `SetRotation` is possi
 
 **Root motion sources** provide a means for programmers to manually take control of a character's root motion. This enables you to control a character's movement programmatically while also taking advantage of the above system for handling root motion during networking.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Root motion sources should be applied to autonomous proxies on the owning client.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Root motion sources should be applied to autonomous proxies on the owning client.
 
 To use this system, you must create a new FRootMotionSource structure. Different FRootMotionSource variants exist for different kinds of movement. For instance, FRootMotionSource\_MoveToForce is used for a straightforward move from a starting location to a target location, while FRootMotionSource\_JumpForce follows a jump-like arc. Once you have created an appropriate root motion source, you can initialize its properties with the desired source location, target location, and parameters for how its movement should behave.
 
@@ -407,24 +281,8 @@ The function `UCharacterMovementComponent::ApplyRootMotionSource` will apply the
 
 When the movement is completed, you must call `UCharacterMovementComponent::RemoveRootMotionSource` to remove it using the handle returned from `ApplyRootMotionSource`.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Gameplay Ability System plugin contains several ability tasks that utilize root motion sources, enabling abilities to perform complex sequences of programmatic movement. You can refer to <code>AbilityTask_ApplyRootMotionMoveToForce</code> for a basic example.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> The Gameplay Ability System plugin contains several ability tasks that utilize root motion sources, enabling abilities to perform complex sequences of programmatic movement. You can refer to `AbilityTask_ApplyRootMotionMoveToForce` for a basic example.
 
 ## Customizing Networked Character Movement
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Optimize your multiplayer game by effectively using dormancy.
+
 Actor **Network Dormancy** (`AActor::NetDormancy`) is one of the most impactful server optimizations a multiplayer project can make, potentially saving multiple milliseconds of server CPU time per frame — especially if your project has a large number of replicated actors that don't change often. During a net update, the NetDriver gathers a list of all the replicated actors relevant to a connection, then iterates over these actors and their properties to determine what has changed and should be sent to the client. An actor's network dormancy controls whether the actor is added to the connection's gathered actors list. *Dormant* actors are not added to the list while *awake* (not dormant) actors are added to the list. Iterating over actors and their properties can be expensive, especially for projects with a large number of replicated actors. As a result of this, effectively using network dormancy to filter actors out of the considered for replication list can be a vital optimization for multiplayer projects.
 
 ## How to Use Network Dormancy
@@ -22,7 +24,7 @@ Follow these steps to use network dormancy effectively in your project:
 
 When a replicated actor is marked as dormant, the `NetDriver` is able to skip adding it to the connection's gathered actors list. This saves time otherwise spent considering the actor for replication and comparing its properties. Until a dormant actor is awoken or has its dormancy flushed, the actor is not considered for replication; therefore, any changes to its replicated properties are not sent to clients. It is also important to note that an actor's replicated state should not change while it is dormant, as these changes might be lost when the actor is awoken. This means that actors that change their replicated properties infrequently are good candidates for dormancy. Actors that require frequent updates, such as pawns, are not likely to benefit, and, due to the additional overhead of changing or flushing an actor's dormancy state, doing this too frequently might be even less performant than just keeping the actor awake.
 
-While the actor channel for a replicated actor will close when it goes dormant, dormant actors still exist on both the server and client. This is different to how [Actor Relevancy](https://dev.epicgames.com/documentation/404) is handled: dynamic, replicated actors are destroyed on the client when they are no longer relevant. It is worth noting that dormant actors are not checked for relevancy, so if a dormant actor would otherwise go out of relevancy on a client, it is not destroyed on that client (unless you are using a [Replication Graph](https://dev.epicgames.com/documentation/unreal-engine/replication-graph-in-unreal-engine?application_version=5.8) with the `Net.RepGraph.DormantDynamicActorsDestruction` console variable enabled).
+While the actor channel for a replicated actor will close when it goes dormant, dormant actors still exist on both the server and client. This is different to how [Actor Relevancy](https://dev.epicgames.com/documentation/404) is handled: dynamic, replicated actors are destroyed on the client when they are no longer relevant. It is worth noting that dormant actors are not checked for relevancy, so if a dormant actor would otherwise go out of relevancy on a client, it is not destroyed on that client (unless you are using a [Replication Graph](replication-graph-in-unreal-engine.md) with the `Net.RepGraph.DormantDynamicActorsDestruction` console variable enabled).
 
 ## Change an Actor's Network Dormancy
 
@@ -34,10 +36,10 @@ There are five dormancy states described in the `ENetDormancy` enumeration class
 
 | **Network Dormancy State** | **Description** |
 | --- | --- |
-| `DORM_Never` | This actor never goes dormant.  This is not enforced by the dormancy system. An actor marked as `ENetDormancy::DORM_Never` can be made dormant. |
+| `DORM_Never` | This actor never goes dormant.  [!NOTE]  This is not enforced by the dormancy system. An actor marked as `ENetDormancy::DORM_Never` can be made dormant. |
 | `DORM_Awake` | This actor is not dormant and is considered for replication. |
-| `DORM_DormantPartial` | This actor is dormant on some connections, but not all. Use `AActor::GetNetDormancy` to determine which connections the actor is dormant for.  We do not recommend that you use partial dormancy. Partial dormancy is planned for deprecation. |
-| `DORM_Initial` | This actor is initially dormant on all connections.  This should only be used by actors initially placed in the map. |
+| `DORM_DormantPartial` | This actor is dormant on some connections, but not all. Use `AActor::GetNetDormancy` to determine which connections the actor is dormant for.  [!NOTE]  We do not recommend that you use partial dormancy. Partial dormancy is planned for deprecation. |
+| `DORM_Initial` | This actor is initially dormant on all connections.  [!NOTE]  This should only be used by actors initially placed in the map. |
 | `DORM_DormantAll` | This actor is dormant on all connections. |
 
 ## Wake a Dormant Actor
@@ -51,7 +53,9 @@ There are two primary ways to wake a dormant actor:
 
 You can wake a dormant actor by calling `AActor::SetNetDormancy(ENetDormancy::DORM_Awake)`. While the actor is awake, it replicates as normal until it is set back to dormant by calling `AActor::SetNetDormancy(ENetDormancy::DORM_DormantAll)` from the actor. This is useful in cases where a dormant actor is going to begin changing every frame, such as a stationary object beginning to move.
 
-Once a statically placed, initially dormant actor has been awoken, you should not set it back to `ENetDormancy::DORM_Initial`. Use `ENetDormancy::DORM_DormantAll` instead.
+> [!TIP]
+>
+> Once a statically placed, initially dormant actor has been awoken, you should not set it back to `ENetDormancy::DORM_Initial`. Use `ENetDormancy::DORM_DormantAll` instead.
 
 ### Flush Net Dormancy
 
@@ -73,7 +77,9 @@ In most cases, however, calling it after making changes might still result in th
 
 When using dormancy with a Blueprint actor, the actor automatically calls `AActor::FlushNetDormancy` when you set a replicated property.
 
-This does not happen automatically when setting replicated properties on an `ActorComponent` blueprint, but we are working to make this behavior consistent.
+> [!NOTE]
+>
+> This does not happen automatically when setting replicated properties on an `ActorComponent` blueprint, but we are working to make this behavior consistent.
 
 ## Dormancy and Replication Graph
 
@@ -94,10 +100,10 @@ The table below contains several console variables related to network dormancy t
 | **Console Variable** | **Description** |
 | --- | --- |
 | `net.DormancyEnable` | Use to fully enable or disable dormancy for all actors. This is useful for determining if a replication issue is related to dormancy or not. |
-| `net.ReuseReplicatorsForDormantObjects` | If this is enabled, the server attempts to reuse a dormant object's `FObjectReplicator` rather than destroying them when the actor goes dormant and recreating them when the object awakens.  This functionality is no longer used internally. Keeping these replicators around increases server memory usage. For projects with a large number of dormant actors, this additional memory usage can be substantial. Reusing these replicators can also result in issues when replicating actors in sublevels. |
+| `net.ReuseReplicatorsForDormantObjects` | If this is enabled, the server attempts to reuse a dormant object's `FObjectReplicator` rather than destroying them when the actor goes dormant and recreating them when the object awakens.  [!WARNING]  This functionality is no longer used internally. Keeping these replicators around increases server memory usage. For projects with a large number of dormant actors, this additional memory usage can be substantial. Reusing these replicators can also result in issues when replicating actors in sublevels. |
 | `net.DormancyValidate` | If this is enabled, print warnings to the log if actors are changing their replicated properties while dormant.   * Set to 1 to validate dormant actors only when they are awoken. * Set to 2 to validate dormant actors every net update.   Enabling dormancy validation causes dormant objects' replicators to be reused, as these are needed to compare the replicated properties while dormant. |
 | `net.DormancyHysteresis` | The time (in seconds) the actor channel waits before becoming fully dormant. This is set to 0 by default, but increasing it might prevent churn in cases where actors are rapidly going in and out of dormancy. |
 | `Net.RepGraph.LogNetDormancyDetails` | If this is enabled, more detailed log info is printed on how the replication graph is handling dormant actors. |
 | `Net.RepGraph.DormantDynamicActorsDestruction` | If this is enabled, dormant actors are destroyed on the client when they go out of relevancy. See the Console Variables at the top of `ReplicationGraph.cpp` for more ways to configure this behavior. |
 
-For more information about console variables in Unreal Engine, see the [Console Variables](https://dev.epicgames.com/documentation/unreal-engine/console-variables-cplusplus-in-unreal-engine?application_version=5.8) documentation page.
+For more information about console variables in Unreal Engine, see the [Console Variables](console-variables-cplusplus-in-unreal-engine.md) documentation page.

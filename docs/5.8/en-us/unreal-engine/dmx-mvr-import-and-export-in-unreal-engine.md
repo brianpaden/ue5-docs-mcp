@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+Import MVR files manually or using the Datasmith plugin to use with DMX.
+
 “In the entertainment industry, the MVR file format allows programs to share data and geometry for a scene. A scene is a set of parametric objects such as fixtures, trusses, video screens, and other objects that are used in the entertainment industry.” (Quote: MVR Standard)
 
-You can import MVR Files into Unreal Engine to use with DMX. Manually importing an MVR file only includes DMX-related fixtures and patching information. To also import static and scene geometry, use [Datasmith](https://dev.epicgames.com/documentation/404) and the [Datasmith MVR plugin](https://dev.epicgames.com/documentation/unreal-engine/dmx-mvr-import-and-export-in-unreal-engine?application_version=5.8#importanmvrfileusingthedatasmithmvrplugin).
+You can import MVR Files into Unreal Engine to use with DMX. Manually importing an MVR file only includes DMX-related fixtures and patching information. To also import static and scene geometry, use [Datasmith](https://dev.epicgames.com/documentation/404) and the [Datasmith MVR plugin](dmx-mvr-import-and-export-in-unreal-engine.md#importanmvrfileusingthedatasmithmvrplugin).
 
 ## MVR Exporter
 
@@ -44,7 +46,9 @@ To manually import an MVR file into Unreal Engine, follow these steps:
 1. Drag the MVR file from your device into the **Content Browser**. This creates a DMX Library Asset using the data from the MVR file.
 2. Drag the DMX Library Asset into the level to populate the **DMX MVR Scene Actor**. This spawns the DMX-enabled Blueprint Actors at the right location along with their transforms.
 
-It is possible but not recommended to add the same DMX Library to a level more than once. Adding more than one may lead to ambiguous MVR Fixture IDs for the actors, which will cause limitations during MVR export.
+> [!NOTE]
+>
+> It is possible but not recommended to add the same DMX Library to a level more than once. Adding more than one may lead to ambiguous MVR Fixture IDs for the actors, which will cause limitations during MVR export.
 
 ### DMX MVR Scene Actor
 
@@ -70,7 +74,9 @@ You can implement the MVR Fixture Actor Interface in any actor class in Blueprin
 
 **On MVR Get Supported DMX Attributes** returns the attributes that the Blueprint's actor supports. When an MVR file is imported, each fixture is automatically matched with the Blueprint of the actor with the most matching attributes.
 
-Actors that implement the DMX MVR Fixture Actor Interface need to have exactly one DMX component attached. The component is automatically patched when the actor is spawned in an MVR scene. The engine logs an error if no or many DMX components are used in an Actor that implements the DMX MVR Fixture Actor Interface.
+> [!NOTE]
+>
+> Actors that implement the DMX MVR Fixture Actor Interface need to have exactly one DMX component attached. The component is automatically patched when the actor is spawned in an MVR scene. The engine logs an error if no or many DMX components are used in an Actor that implements the DMX MVR Fixture Actor Interface.
 
 ## Import an MVR File Using The Datasmith MVR Plugin
 
@@ -79,7 +85,9 @@ Actors that implement the DMX MVR Fixture Actor Interface need to have exactly o
 1. In Datasmith, click **File** > **Export** > **Unreal Datasmith (3D Only)** to export your Vectorworks scene.
 2. Click **File** > **Export** > **MVR** to export the DMX-related data from fixtures, GDTF, and patching information.
 
-Place your MVR file in the same directory and use the same filename as the `.udatasmith` file from step 1.
+> [!NOTE]
+>
+> Place your MVR file in the same directory and use the same filename as the `.udatasmith` file from step 1.
 
 ### Import MVR and Datasmith Files into Unreal Engine
 
@@ -88,7 +96,9 @@ Place your MVR file in the same directory and use the same filename as the `.uda
    ![A screenshot of the File Import menu option](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4e1c7fd3-ba68-4ab1-8646-a3e3221ce07b/import-datasmith-file.png)
 2. In the dialog, enable **Import MVR** to import DMX-related fixtures and patching information. If you only require the 3D geometry from the Datasmith file, then you can uncheck this option.
 
-Place the MVR file in the same directory location as the `*.datasmith` file.
+> [!NOTE]
+>
+> Place the MVR file in the same directory location as the `*.datasmith` file.
 
 ![A screenshot of the Datasmith Import Options window](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/dce8fb53-6699-47dc-a338-7a6c63b5d94a/datasmith-import-options.png)
 
@@ -141,9 +151,9 @@ The instantiated Datasmith Scene Actor in your level contains two actors:
 
   ![A screenshot of the DMX MVR Scene Actor](dmx-mvr-scene-actor2.png)
 
-Use the **Details** panel to access **Update actors from Scene** and **Respawn** options for the **DatasmithSceneActor**. For more information about respawning and updating actors, refer to [Reimporting Datasmith Content](https://dev.epicgames.com/documentation/unreal-engine/datasmith-reimport-workflow-in-unreal-engine?application_version=5.8).
+Use the **Details** panel to access **Update actors from Scene** and **Respawn** options for the **DatasmithSceneActor**. For more information about respawning and updating actors, refer to [Reimporting Datasmith Content](datasmith-reimport-workflow-in-unreal-engine.md).
 
 ![A screenshot of the DatasmithSceneActor options](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/177cc43f-9086-4415-80b1-1dd4e2ceff7d/update-actors.png)
-
-
-MVR and Datasmith scene actors are mutually exclusive in ownership and control. A live sync from Datasmith will not work with an MVR scene actor.
+> [!NOTE]
+>
+> MVR and Datasmith scene actors are mutually exclusive in ownership and control. A live sync from Datasmith will not work with an MVR scene actor.

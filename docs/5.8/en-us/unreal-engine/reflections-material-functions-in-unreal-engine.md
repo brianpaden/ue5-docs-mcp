@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Functions for aiding in the calculation of values for a variety of reflection types.
+
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/022bd7bd-1a75-406a-a892-b35c650e97db/reflectionheader.png)
 
 This example shows off the real-time reflection capabilities of Unreal Engine. The scene shows a subway terminal with a lot of water leaks, grimy ceramic tiles, dilapidated pipe work, and other worn-out environment details. In this document, we will give an overview of some of the Functions that you can use to manipulate reflections like these.

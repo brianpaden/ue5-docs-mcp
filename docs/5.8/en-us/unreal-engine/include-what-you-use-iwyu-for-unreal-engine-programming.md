@@ -4,26 +4,12 @@
 
 > Application Version: 5.8
 
+A brief overview of the code base for Unreal Engine, using an Include-What-You-Use (IWYU) dependency model.
+
 **Include What You Use (IWYU)**, as the name implies, means that **Unreal Engine (UE)** source code only includes the dependencies that it needs to compile. The purpose of IWYU is to avoid including monolithic header files such as `Engine.h` or `UnrealEd.h`, thereby mitigating superfluous dependencies. The following reference guide tells you what it means to IWYU, including a high-level explanation of how to enable IWYU, ensuring that your project adheres to IWYU conventions. Additionally, if you opt into using IWYU mode for your game project or projects, you will learn some general tips that will help you get the most out of working in IWYU mode.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "IWYU mode is disabled by default for games and game plugins; however, IWYU mode is enabled by default for the Engine and Engine plugins.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> IWYU mode is disabled by default for games and game plugins; however, IWYU mode is enabled by default for the Engine and Engine plugins.
 
 ## What it Means to IWYU
 
@@ -42,10 +28,10 @@ When writing IWYU code, there are four specific conventions that we adopt:
 
 The following descriptions of IWYU conventions should give you a good idea about what it means to IWYU.
 
-1. All header files include their required dependencies. There is a **Core Types** header file (`CoreTypes.h`) containing a set of ubiquitous types from UE's Core programming environment. The `CoreTypes.h` header file (located under the UE root directory at `\Engine\Source\Runtime\Core\Public\CoreTypes.h`) is included first by most of the Engine's header files. This only includes typedefs for primitive C++ types, UE build macros, and directives to configure the compile environment.
+1. All header files include their required dependencies. There is a **Core Types** header file (`CoreTypes.h`) containing a set of ubiquitous types from UE's Core programming environment. The `CoreTypes.h` header file (located under the UE root directory at `\Engine\Source\Runtime\Core\Public\CoreTypes.h`) is included first by most of the Engine's header files. This only includes typedefs for primitive C++ types, UE build macros, and directives to configure the compile environment. > [!TIP] > The main takeaway is that every header file now includes everything that it needs to compile.
 2. `*.cpp` files include their matching `*.h` file first. To verify that all of your source files include all of their required dependencies, compile your game project in non-unity mode with PCH files disabled.
 3. PCH files are no longer explicitly included. Although PCH files are still used, they're force-included on the compiler command line by Unreal Build Tool (UBT).
-4. Monolithic header files are no longer included. The compiler will emit a warning if your Engine code includes monolithic header files (such as `Engine.h` or `UnrealEd.h`).
+4. Monolithic header files are no longer included. The compiler will emit a warning if your Engine code includes monolithic header files (such as `Engine.h` or `UnrealEd.h`). > [!NOTE] > Monolithic header files still exist in Unreal Engine for compatibility with game projects, and (by default) a warning will not be emitted if your game projects include them.
 
 ## Verifying IWYU is Enabled
 

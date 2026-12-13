@@ -1,8 +1,10 @@
 # GetVariable
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/GetVariable
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getvariable
 
 > Application Version: 5.8
+
+GetVariable (v1) Get Dataflow Variable Node
 
 ### Description
 

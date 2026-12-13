@@ -1,8 +1,10 @@
 # VisualizeKinematicFaces
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/VisualizeKinematicFaces
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/visualizekinematicfaces
 
 > Application Version: 5.8
+
+VisualizeKinematicFaces (v1) Visualizes kinematic faces from GeometryCollection.
 
 ### Description
 

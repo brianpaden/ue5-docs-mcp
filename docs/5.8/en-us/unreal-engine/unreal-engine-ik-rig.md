@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Retarget and procedurally adjust animations using IK Rig and Retargeting tools.
+
 The **IK Rig** system provides a method of interactively creating **Solvers** that perform pose editing for your skeletal meshes. The resulting IK Rig Asset can then be embedded into any animation systems, such as Animation Blueprints to dynamically modify the pose-based solver parameters.
 
 Additionally, the **IK Retargeting** system can be used to transfer animations between characters of varying proportions, either at runtime or for offline creation of new animation sequences.
@@ -16,7 +18,9 @@ This page contains links to documentation covering Unreal Engine's **IK Rig** an
 
 %animating-characters-and-objects/SkeletalMeshAnimation/AssetsFeatures/IKRig/IKEditor:Topic%
 
+- [Solvers](ik-rig-solvers-in-unreal-engine.md) — Use Solvers to create different kinds of IK Rig setups.
 
+- [Using Python with IK Rigs](using-python-to-create-and-edit-ik-rigs-in-unreal-engine.md) — Use Python scripting to create and edit IK Rigs to automate workflows.
 
 ## Retargeting
 
@@ -26,4 +30,6 @@ IK Rigs can also be used as a platform to quickly retarget animations between di
 
 ## Animation Blueprint Authoring
 
-IK Rigs can be utilized in **[Animation Blueprints](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8)** to procedurally adjust animations for better alignment. This page describes the features of using **IK Rig** in **Animation Blueprints**.
+IK Rigs can be utilized in **[Animation Blueprints](animation-blueprints-in-unreal-engine.md)** to procedurally adjust animations for better alignment. This page describes the features of using **IK Rig** in **Animation Blueprints**.
+
+- [IK Rig in Animation Blueprints](ik-rig-in-animation-blueprints-in-unreal-engine.md) — Use IK Rig in Animation Blueprints to create procedural IK adjustment of your character in gameplay.

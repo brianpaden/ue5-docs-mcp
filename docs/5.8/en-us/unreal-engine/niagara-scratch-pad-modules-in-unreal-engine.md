@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn about using Scratch Pad Modules, Niagara's visual-scripted local modules.
+
 This tutorial is an introduction to scratch pad modules in Unreal Engine. It builds upon a single Niagara system to explore the fundamentals of this feature. The tutorial is less about the final result, and more about learning different ways to use the feature.
 
 ## Scope
@@ -34,7 +36,7 @@ _A Niagara system with a scratch module applied to multiple emitters._
 
 ### Niagara Module Script
 
-A scratch pad module can be exported as a Niagara module script asset. This export process is covered more in-depth in the [Share Scratch Modules](https://dev.epicgames.com/documentation/unreal-engine/niagara-scratch-pad-modules-in-unreal-engine?application_version=5.8#share-scratch-modules) section of this tutorial. Niagara module scripts are entirely separate assets that appear in the Content Browser, and can be used by any Niagara emitter and in any Niagara system within your project. This is comparable to how material nodes can be converted into material functions, which then can be used by separate material assets throughout a project.
+A scratch pad module can be exported as a Niagara module script asset. This export process is covered more in-depth in the [Share Scratch Modules](niagara-scratch-pad-modules-in-unreal-engine.md#share-scratch-modules) section of this tutorial. Niagara module scripts are entirely separate assets that appear in the Content Browser, and can be used by any Niagara emitter and in any Niagara system within your project. This is comparable to how material nodes can be converted into material functions, which then can be used by separate material assets throughout a project.
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/e09c422d-2169-49eb-8a1e-0abadaa5e37c)
 
@@ -46,24 +48,8 @@ To create a Scratch Pad Module, you'll need to work within a Niagara System asse
 
 ### Create a Niagara System
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This section explains how to create a Niagara system for new users and those who want to follow this tutorial from beginning to end. If you already have created a Niagara system, you can use that to follow the rest of the tutorial.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This section explains how to create a Niagara system for new users and those who want to follow this tutorial from beginning to end. If you already have created a Niagara system, you can use that to follow the rest of the tutorial.
 
 To create a new Niagara system, follow these steps:
 
@@ -87,24 +73,8 @@ To make the emitter spawn particles, follow these steps:
 
 _The Spawn Particles in Grid option_
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can add often-used modules to the top of the <b>Add New Module</b> menu. Hover over the module's name and click on the <b></b><b><b>star</b> (⭐)</b> icon. The icon will change from an outline to a filled-in star. Close and reopen the menu to see your module listed in the <b>Suggested</b> section. To remove it, click the <b>star </b>icon again.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> You can add often-used modules to the top of the **Add New Module** menu. Hover over the module's name and click on the ****star** (⭐)** icon. The icon will change from an outline to a filled-in star. Close and reopen the menu to see your module listed in the **Suggested** section. To remove it, click the **star** icon again.
 
 #### Fix Dependency Issue
 
@@ -506,24 +476,8 @@ Add the **LOCAL.Offset** to the **PARTICLES.Position** using the **Add** node fr
 
 ![Using the add node to add LOCAL.Offset](https://dev.epicgames.com/community/api/documentation/image/c22f6b2d-f253-473c-b49c-eedb6ed7d85e)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you want to change the order of the elements in a node, right-click on one of the items and click <b>Move pin up</b>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> If you want to change the order of the elements in a node, right-click on one of the items and click **Move pin up**.
 
 Connect the **Add** node to the **Map Set** node using the **PARTICLES.Position** pin, and drag the **Dest** to the final **Output Module**.
 
@@ -603,24 +557,8 @@ Open the **Apply Offset** scratch pad module graph. In the **Set Position** com
 
 ![Set Position LOCAL.Offset to Map Set](https://dev.epicgames.com/community/api/documentation/image/9761d78e-061d-47c1-96e9-a02f956515f8)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Double-click a connection wire to create a reroute node, then move it as needed to reduce overlap and increase visibility in the graph. You can also manually create reroute nodes through the graph's right-click menu.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Double-click a connection wire to create a reroute node, then move it as needed to reduce overlap and increase visibility in the graph. You can also manually create reroute nodes through the graph's right-click menu.
 
 Right-click the new **LOCAL.Offset** pin in the **Map Set** node. Click **Change Namespace** > **OUTPUT**.
 
@@ -905,24 +843,8 @@ Drag the Camera Offset **Map Set** output to the Static Switch node, then dra
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/a811b5e9-d948-4eec-a855-31a8cd23c6a4)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Use <b>Ctrl</b> + <b>Click</b> to pick up connection wires and move them to a different pin.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Use **Ctrl** + **Click** to pick up connection wires and move them to a different pin.
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/9cc5fd27-e10d-4fe3-98fd-66da23e15678)
 
@@ -1026,4 +948,4 @@ Keywords help make the Niagara module script more discoverable during menu searc
 
 You can use scratch pad modules to directly add new functionality to your emitters and Niagara systems using visual scripting.
 
-For more information about using Niagara, see [Creating Visual Effects](https://dev.epicgames.com/documentation/unreal-engine/creating-visual-effects-in-niagara-for-unreal-engine?application_version=5.8) and [Niagara Script Editor Reference](https://dev.epicgames.com/documentation/unreal-engine/script-editor-reference-for-niagara-effects-in-unreal-engine?application_version=5.8).
+For more information about using Niagara, see [Creating Visual Effects](creating-visual-effects-in-niagara-for-unreal-engine.md) and [Niagara Script Editor Reference](script-editor-reference-for-niagara-effects-in-unreal-engine.md).

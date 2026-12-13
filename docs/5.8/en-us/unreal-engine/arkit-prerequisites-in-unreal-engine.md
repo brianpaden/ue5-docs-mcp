@@ -4,13 +4,17 @@
 
 > Application Version: 5.8
 
+Apple's ARKit prerequisites and setup for augmented reality.
+
 Support for iOS devices is not new to the Unreal Engine. If you are already working with Unreal Engine and iOS devices, you may not require any additional configuration to start working with augmented reality and Unreal Engine.
 
 ## General Prerequisites
 
 The basic configuration of Unreal Engine and iOS devices is covered in detail in the [iOS Game Development](sharing-and-releasing-projects/iOS-and-tvOS) section of the Unreal Engine documentation.
 
-Starting with Unreal Engine 4.23.1, all ARKit versions require Xcode 11 or greater.
+> [!NOTE]
+>
+> Starting with Unreal Engine 4.23.1, all ARKit versions require Xcode 11 or greater.
 
 **ARKit 1.5 Prerequisites**
 

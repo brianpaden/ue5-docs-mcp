@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to set up multiple virtual cameras in a virtual production environment.
+
 Virtual cameras support multiple simultaneous streams connected to supported iOS devices using the Live Link VCAM app. You can use these devices to view and control individual streams while connected to a single IP address running your Unreal Engine project.
 
 ## Prerequisites
@@ -28,22 +30,24 @@ To connect to a Virtual Camera:
 1. On your iOS device, open the **Live Link VCAM** app.
 2. Enter the IP address into the text field of the Live Link VCAM app.
 
-   You can retrieve the IP address from your Unreal Engine project in the **Pixel Streaming** dropdown menu under **Signalling Server URLs**.
-
-   ![Locating the Signalling Server URLs](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0cd26790-03c2-40bf-a103-3bfa91187e1f/signalling-server-urls.png)
+   > [!TIP]
+   >
+   > You can retrieve the IP address from your Unreal Engine project in the **Pixel Streaming** dropdown menu under **Signalling Server URLs**.
+   >
+   > ![Locating the Signalling Server URLs](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0cd26790-03c2-40bf-a103-3bfa91187e1f/signalling-server-urls.png)
 3. Press **Connect** and select which virtual camera you want to connect to from the **Select Streamer** list.
 
    ![Live Link VCAM app connection selection.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4816debb-9cce-4622-ba7f-c4d3713f3104/vcam-app-connect-to-vcam.png)
-
-
-   If the scene you're connecting to doesn't have two or more virtual cameras, the app automatically connects to the only virtual camera placed in the scene.
+   > [!NOTE]
+   >
+   > If the scene you're connecting to doesn't have two or more virtual cameras, the app automatically connects to the only virtual camera placed in the scene.
 4. Click **OK**.
 
 The screen should now connect to the selected VCam actor. While this list only shows two virtual cameras to choose from, you can have any number of ones to choose from, each with their own settings. You can only use a maximum of four iOS devices connected simultaneously to any of the available VCam actors.
 
 ### Additional Notes
 
-* By default, virtual cameras placed in the scene are named "**VCam [number]**". For example, VCam1 and VCam2. To learn how to give each virtual camera a unique name (streamer ID), see [Setting Virtual Camera Streamer IDs](https://dev.epicgames.com/documentation/unreal-engine/using-multiple-virtual-cameras-in-unreal-engine?application_version=5.8#settingvirtualcamerastreamerids).
+* By default, virtual cameras placed in the scene are named "**VCam [number]**". For example, VCam1 and VCam2. To learn how to give each virtual camera a unique name (streamer ID), see [Setting Virtual Camera Streamer IDs](using-multiple-virtual-cameras-in-unreal-engine.md#settingvirtualcamerastreamerids).
 * Multiple iOS devices can be connected to the same IP address to view and control individual streams. For example, all iOS devices would connect to the same IP and when choosing connect, you select from the list of available VCam actors to connect to using that device.
 
 ## Setting Virtual Camera Streamer IDs
@@ -56,9 +60,13 @@ To give your virtual camera a unique Streamer ID:
 2. In the **Details** panel under the **Virtual Camera** section, expand **Output Providers** and look for **Streamer Id**.
 3. **Enter** a unique name in the text field.
 
+   ![Set a streamer ID on a virtual camera actor.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2ce0e4df-8752-4db9-b1b9-64e39819d918/vcam-actor-streamer-id.png)
+
    Click image for full size.
 
-   Streamer ID names must be unique. If several cameras have the same name, Unreal Engine might not be able to connect to them.
+   > [!WARNING]
+   >
+   > Streamer ID names must be unique. If several cameras have the same name, Unreal Engine might not be able to connect to them.
 4. While still in the same section of the **Details** panel, look for **Target Viewport**. Use the dropdown list to select a viewport for this virtual camera to use.
 
    ![Select a viewport on a virtual camera actor.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a5abb770-d73d-46ff-b1cb-81d3342872ee/vcam-actor-target-viewport.png)

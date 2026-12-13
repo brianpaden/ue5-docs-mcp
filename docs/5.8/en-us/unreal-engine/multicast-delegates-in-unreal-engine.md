@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+Delegates that can be bound to multiple functions and execute them all at once.
+
 Multi-cast delegates have most of the same features as single-cast delegates. They only have weak references to objects, can be used with structs, can be copied around easily, etc. Just like regular delegates, multi-cast delegates can be loaded/saved, and triggered remotely; however, multi-cast delegate functions cannot use return values. They are best used to easily pass a collection of delegates around.
 
 ## Declaring Multi-Cast Delegates
 
-Multi-cast delegates are declared in the same manner as you [declare standard delegates](https://dev.epicgames.com/documentation/unreal-engine/delegates-and-lambda-functions-in-unreal-engine?application_version=5.8) except they use the macro variations specific to multi-cast delegates.
+Multi-cast delegates are declared in the same manner as you [declare standard delegates](delegates-and-lambda-functions-in-unreal-engine.md) except they use the macro variations specific to multi-cast delegates.
 
 | Declaration Macro | Description |
 | --- | --- |
@@ -32,7 +34,9 @@ Multicast delegates can have multiple functions bound that all get called when t
 | `Remove()` | Removes a function from this multi-cast delegate's invocation list (performance is O(N)). Note that the order of the delegates may not be preserved! |
 | `RemoveAll()` | Removes all functions from this multi-cast delegate's invocation list that are bound to the specified UserObject. Note that the order of the delegates may not be preserved! |
 
-`RemoveAll()` will remove all registered delegates bound to the provided pointer. Keep in mind that Raw delegates that are not bound to an object pointer will not be removed by this function!
+> [!TIP]
+>
+> `RemoveAll()` will remove all registered delegates bound to the provided pointer. Keep in mind that Raw delegates that are not bound to an object pointer will not be removed by this function!
 
 See `DelegateSignatureImpl.inl` (located in `..\Engine\Source\Runtime\Core\Public\Delegates\`) for the variations, arguments, and implementations of these functions.
 

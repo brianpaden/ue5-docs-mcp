@@ -4,11 +4,15 @@
 
 > Application Version: 5.8
 
+Smart pointers that store weak references and do not prevent their objects from being destroyed.
+
 **Weak Pointers** store a weak reference to an object. Unlike **Shared Pointers** or **Shared References**, a Weak Pointer will not prevent destruction of the object it references.
 
 Before accessing the object that a Weak Pointer references, you should use the `Pin` function to produce a Shared Pointer. This guarantees that the object will continue to exist while you are using it. If you only need to establish whether or not the Weak Pointer references an object, you can compare it to `nullptr` or call `IsValid` on it.
 
-Using Weak Pointers can help confer intent — a Weak Pointer indicates an observation of the referenced object without ownership of it, and does not control its lifetime.
+> [!TIP]
+>
+> Using Weak Pointers can help confer intent — a Weak Pointer indicates an observation of the referenced object without ownership of it, and does not control its lifetime.
 
 ## Declaration, Initialization, and Assignment
 
@@ -75,5 +79,5 @@ A reference cycle exists whenever two or more objects use Smart Pointers to keep
 
 Weak Pointers are useful in cases where you don't want to guarantee that the data object will continue to exist, but this very property can be dangerous. The following situations require caution when using Weak Pointers:
 
-* Usage as keys in [Sets](https://dev.epicgames.com/documentation/unreal-engine/set-containers-in-unreal-engine?application_version=5.8) or [Maps](https://dev.epicgames.com/documentation/unreal-engine/map-containers-in-unreal-engine?application_version=5.8). Because Weak Pointers can become invalid at any time, and will not notify the container, Shared Pointers or Shared References are better-suited to act as keys. Weak Pointers are safe to use as values.
+* Usage as keys in [Sets](set-containers-in-unreal-engine.md) or [Maps](map-containers-in-unreal-engine.md). Because Weak Pointers can become invalid at any time, and will not notify the container, Shared Pointers or Shared References are better-suited to act as keys. Weak Pointers are safe to use as values.
 * Although Weak Pointers provide an `IsValid` function, checking `IsValid` does not guarantee that the object will remain valid for any length of time. This is especially true with thread-safe Shared Pointers, as they can become invalid at any time due to activity on another thread. The `Pin` function is the preferred method for any check that will lead to dereferencing or accessing the stored object, as the Shared Pointer that `Pin` returns will keep the object alive until your code clears it, or it goes out of scope.

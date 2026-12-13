@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+The Unreal Stage Outliner will show any actors in the scene and provides some handy tools, including filtering, visibility, and multi-select, as well as some utility tools, including duplicating or deleting selected actors.
+
 ## The Outliner
 
 The Outliner can optionally be displayed at any time and will list out all of the ICVFX content within the scene and show anything that is currently selected.

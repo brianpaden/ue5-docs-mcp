@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Take a guided tour of Valley of the Ancient, the Unreal Engine 5 Early Access showcase project.
+
 **Valley of the Ancient** is a short gameplay segment demonstrating early access features in Unreal Engine 5 (UE5). Players control Echo, who appeared in the UE5 announcement trailer, as she explores an arid landscape and finds a portal to a mysterious dark realm. Inside, she navigates through a series of obstacles and battles the massive Ancient One. This sample provides a snapshot of the many quality of life features, rendering enhancements, and workflow innovations available in UE5.
 
 This document will take you on a guided tour through these exciting new features, and how the team at Epic Games used them to both push the limits of what is possible with real-time rendering technology while also greatly streamlining the workflow for building a vast, high-fidelity scene.
@@ -26,10 +28,10 @@ The highlights of Valley of the Ancient include:
 To install the Valley of the Ancient sample project, follow these steps:
 
 1. Access the [Valley of the Ancient sample](https://fab.com/s/a38f8ea9c116) from **Fab** and click **Add to My Library** for the project file to show in the **Epic Games Launcher**. Alternatively, you can search for the sample project using Fab in Launcher, or the Fab plugin for UE.
-2. From the **Epic Games Launcher** go to **Unreal Engine > Library > Fab Library** to access the project.
+2. From the **Epic Games Launcher** go to **Unreal Engine > Library > Fab Library** to access the project. > [!NOTE] > Sample projects only appear in **Fab Library** when you have the compatible engine version installed.
 3. Click **Create Project** and follow the on-screen instructions to download the sample and start a new project.
 
-To learn more about accessing sample content from Fab, see [Samples and Tutorials](https://dev.epicgames.com/documentation/unreal-engine/samples-and-tutorials-for-unreal-engine?application_version=5.8).
+To learn more about accessing sample content from Fab, see [Samples and Tutorials](samples-and-tutorials-for-unreal-engine.md).
 
 ### Recommended System Specs
 
@@ -39,24 +41,8 @@ This sample is especially graphically intensive, and requires a powerful video c
 | --- | --- |
 | 12-core CPU at 3.4 GHz 64 GB of system RAM GeForce RTX 2080 / AMD Radeon 5700 XT or higher | 12-core CPU at 3.4 GHz 32 GB of system RAM GeForce GTX 1080 / AMD RX Vega 64 |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Nanite is only supported by Nvidia Maxwell generation GPUs and AMD GCN generation GPUs or higher. Make sure you also have the most up to date drivers for your graphics card.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Nanite is only supported by Nvidia Maxwell generation GPUs and AMD GCN generation GPUs or higher. Make sure you also have the most up to date drivers for your graphics card.
 
 On lower spec systems, you can adjust the viewport screen percentage setting to get better performance. On the minimum spec, we recommend 50% or lower. You can set this in the **Viewport Options Menu** located in the upper-left corner of your editor viewport, using the **Screen Percentage** slider.
 
@@ -115,24 +101,8 @@ To navigate the world, click **Window > World Partition.** This will open the Wo
 
 You can use your mouse wheel to zoom in on different regions of the world, and you can click-drag through the cells in this map to select them. Right-click after selecting some cells, then click **Load Selected Cells** to load them up in the main viewport. Similarly, you can use **Unload Selected Cells** to remove cells that you do not want to be visible, reducing the load on your computer.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "We recommend that you avoid loading all of the world partition cells at once, and that you load only the sections of the level that you want to view or edit. The number of cells you can load will depend on the amount of memory your system has available. See the <a data-document-id=\"3236880\" href=\"https://dev.epicgames.com/documentation/unreal-engine/valley-of-the-ancient-sample-game-for-unreal-engine?application_version=5.8\">World Partition</a> section below for more details about this system.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> We recommend that you avoid loading all of the world partition cells at once, and that you load only the sections of the level that you want to view or edit. The number of cells you can load will depend on the amount of memory your system has available. See the [World Partition](valley-of-the-ancient-sample-game-for-unreal-engine.md) section below for more details about this system.
 
 ![World Partition window close-up](https://dev.epicgames.com/community/api/documentation/image/1f1a4288-b00b-4c3a-b326-c688c6f8fd6a)
 
@@ -142,7 +112,7 @@ To view the layers that make up the dark and light worlds, click **Window > Data
 
 You can use this window to enable or disable any of the layers that make up the scene. To view the dark world, enable the **Dark World** data layer. To view the light world, enable the **Campfire Replace**, **Foliage**, and **Hero Area Mountain Range** data layers. The **Campfire Geometry** data layer should always be present. You can experiment with enabling and disabling these layers to compare both versions of the world.
 
-More details about these systems, how they are implemented in the sample, and their workflow benefits are available in [Collaboratively Constructing a Large World](https://dev.epicgames.com/documentation/unreal-engine/valley-of-the-ancient-sample-game-for-unreal-engine?application_version=5.8).
+More details about these systems, how they are implemented in the sample, and their workflow benefits are available in [Collaboratively Constructing a Large World](valley-of-the-ancient-sample-game-for-unreal-engine.md).
 
 ## High-End Visuals, Fast Iteration
 
@@ -172,83 +142,23 @@ To see Nanite in action, click the **View Mode** dropdown and change it from Lit
 
 This will display the triangle output from Nanite in real time.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26060628,
-  "caption_left": "Standard Rendering",
-  "image_right_id": 26060629,
-  "caption_right": "Nanite Triangle Visualization",
-  "image_left": {
-    "id": 26060628,
-    "file_name": "NaniteEchoBefore.png",
-    "file_size": 5389167,
-    "content_type": "image/png",
-    "created_at": "2025-09-12T16:59:49.279+00:00",
-    "height": 1045,
-    "width": 1999,
-    "storage_key": "e7e04f4a-880f-4097-9f6b-b8cd574cd544",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26060629,
-    "file_name": "NaniteEchoAfter.png",
-    "file_size": 5086666,
-    "content_type": "image/png",
-    "created_at": "2025-09-12T16:59:49.601+00:00",
-    "height": 1045,
-    "width": 1999,
-    "storage_key": "21f43fea-0f36-4675-9dd4-30f2a1101073",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "e7e04f4a-880f-4097-9f6b-b8cd574cd544",
-  "image_right_storage_key": "21f43fea-0f36-4675-9dd4-30f2a1101073",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Standard Rendering](https://dev.epicgames.com/community/api/documentation/image/e7e04f4a-880f-4097-9f6b-b8cd574cd544)
+
+_Standard Rendering_
+
+![Nanite Triangle Visualization](https://dev.epicgames.com/community/api/documentation/image/21f43fea-0f36-4675-9dd4-30f2a1101073)
+
+_Nanite Triangle Visualization_
 
 Nanite does not support deformations, so it functions only with static meshes. However, this is more than enough to vastly simplify the pipeline for developing environments. Meanwhile, although Nanite can not use skeletal deformations, the towering Ancient One in the finale uses static meshes attached to a skeletal mesh, taking advantage of Nanite to render its ultra-high-resolution armor.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26060630,
-  "caption_left": "Standard Rendering",
-  "image_right_id": 26060631,
-  "caption_right": "Nanite Triangle Visualization",
-  "image_left": {
-    "id": 26060630,
-    "file_name": "NaniteAncientBefore.png",
-    "file_size": 4675845,
-    "content_type": "image/png",
-    "created_at": "2025-09-12T16:59:49.918+00:00",
-    "height": 1045,
-    "width": 1999,
-    "storage_key": "20601156-bbfc-4752-9461-331f2bdd25e9",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26060631,
-    "file_name": "NaniteAncientAfter.png",
-    "file_size": 2393955,
-    "content_type": "image/png",
-    "created_at": "2025-09-12T16:59:50.270+00:00",
-    "height": 1045,
-    "width": 1999,
-    "storage_key": "ff16ba35-ebf4-4add-aba1-374906ed4cf0",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "20601156-bbfc-4752-9461-331f2bdd25e9",
-  "image_right_storage_key": "ff16ba35-ebf4-4add-aba1-374906ed4cf0",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Standard Rendering](https://dev.epicgames.com/community/api/documentation/image/20601156-bbfc-4752-9461-331f2bdd25e9)
+
+_Standard Rendering_
+
+![Nanite Triangle Visualization](https://dev.epicgames.com/community/api/documentation/image/ff16ba35-ebf4-4add-aba1-374906ed4cf0)
+
+_Nanite Triangle Visualization_
 
 For more information about how to use and configure Nanite, refer to the [Nanite](designing-visuals-rendering-and-graphics/rendering-optimization/nanite) documentation.
 
@@ -256,149 +166,35 @@ For more information about how to use and configure Nanite, refer to the [Nanite
 
 Lighting for this detailed valley is powered by Lumen, Unreal Engine 5's new fully dynamic global illumination and reflections system. Lumen creates dynamic, believable scenes where indirect lighting adapts to changes in direct lighting and geometry, combining new and old techniques to achieve high-quality real-time results. Lumen is built with next-generation consoles and high-end PCs in mind, and is targeting 30-60 FPS on these platforms when Unreal Engine 5.0 ships.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26060632,
-  "caption_left": "With GI/SkyLighting",
-  "image_right_id": 26060633,
-  "caption_right": "Without GI/SkyLighting",
-  "image_left": {
-    "id": 26060632,
-    "file_name": "LumenLandscapeGI.png",
-    "file_size": 5147525,
-    "content_type": "image/png",
-    "created_at": "2025-09-12T16:59:50.577+00:00",
-    "height": 1083,
-    "width": 1999,
-    "storage_key": "9faa4939-e6af-4aca-a2c1-4a3026340fb9",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26060633,
-    "file_name": "LumenLandscapeNoGI.png",
-    "file_size": 3525532,
-    "content_type": "image/png",
-    "created_at": "2025-09-12T16:59:50.855+00:00",
-    "height": 1083,
-    "width": 1999,
-    "storage_key": "f3c562f0-8952-4a55-beb1-63d5935ca83a",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "9faa4939-e6af-4aca-a2c1-4a3026340fb9",
-  "image_right_storage_key": "f3c562f0-8952-4a55-beb1-63d5935ca83a",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![With GI/SkyLighting](https://dev.epicgames.com/community/api/documentation/image/9faa4939-e6af-4aca-a2c1-4a3026340fb9)
+
+_With GI/SkyLighting_
+
+![Without GI/SkyLighting](https://dev.epicgames.com/community/api/documentation/image/f3c562f0-8952-4a55-beb1-63d5935ca83a)
+
+_Without GI/SkyLighting_
 
 Lumen is scalable, and supports a wide range of DX11 and DX12-capable hardware using Software and Hardware Ray Tracing modes. Valley of the Ancient uses Software Ray Tracing, which combines **Screen Traces** (or screen space tracing) with a **Surface Cache** representation to generate indirect lighting in the scene. Lumen uses Screen Traces to cover the mismatch that can happen with the lower quality Surface Cache, which is generated from the individual mesh's Signed Distance Field. You can visualize the Surface Cache using **Show** > **Visualize** > **Lumen Scene**. The Surface Cache only operates for the first 200 meters before falling back to screen traces for the distance scene.
 
 Lumen is versatile and has quality options that enable it to work with both Nanite's virtualized geometry and traditional Static Mesh geometry, and screen traces enable skinned meshes to receive and contribute to indirect lighting, but they are limited by what's visible on screen. You can visualize Lumen's combined techniques by clicking **Show** > **Visualize** > **Lumen Global Illumination** inside an editor viewport.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26060634,
-  "caption_left": "Standard Rendering",
-  "image_right_id": 26060635,
-  "caption_right": "Lumen GI Visualization",
-  "image_left": {
-    "id": 26060634,
-    "file_name": "LumenCampfire1.png",
-    "file_size": 4990318,
-    "content_type": "image/png",
-    "created_at": "2025-09-12T16:59:51.080+00:00",
-    "height": 1090,
-    "width": 1999,
-    "storage_key": "85dcf879-f80a-4a58-a5fc-813991d67f87",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26060635,
-    "file_name": "LumenCampfire2.png",
-    "file_size": 3035743,
-    "content_type": "image/png",
-    "created_at": "2025-09-12T16:59:51.423+00:00",
-    "height": 1090,
-    "width": 1999,
-    "storage_key": "d0690e52-ca31-4214-aeab-cb32c8b3ceba",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "85dcf879-f80a-4a58-a5fc-813991d67f87",
-  "image_right_storage_key": "d0690e52-ca31-4214-aeab-cb32c8b3ceba",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Standard Rendering](https://dev.epicgames.com/community/api/documentation/image/85dcf879-f80a-4a58-a5fc-813991d67f87)
+
+_Standard Rendering_
+
+![Lumen GI Visualization](https://dev.epicgames.com/community/api/documentation/image/d0690e52-ca31-4214-aeab-cb32c8b3ceba)
+
+_Lumen GI Visualization_
 
 Lumen works with all movable light sources, including emissive materials as light sources. Skylighting uses Lumen's Final Gather for sky shadowing, which allows indoor areas to be much darker than outdoor areas, and helps bring out lightly-colored surfaces that reflect more light.
 
-```json
-{
-  "type": "sequence_slider",
-  "caption": "A comparison of the campfire area with Lumen/Skylighting enabled, Lumen disabled, and both Lumen/SkyLighting disabled.",
-  "images": [
-    {
-      "image_id": 26060640,
-      "storage_key": "9a9d43bd-fc15-4592-9104-fb85c7bc66c6",
-      "context": "documentation",
-      "image": {
-        "id": 26060640,
-        "file_name": "Lumen1.png",
-        "file_size": 4054191,
-        "content_type": "image/png",
-        "created_at": "2025-09-12T16:59:53.012+00:00",
-        "height": 1045,
-        "width": 1999,
-        "storage_key": "9a9d43bd-fc15-4592-9104-fb85c7bc66c6",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 26060641,
-      "storage_key": "1eb6c158-8086-4de3-aebf-37c299e6b8df",
-      "context": "documentation",
-      "image": {
-        "id": 26060641,
-        "file_name": "Lumen2.png",
-        "file_size": 3997441,
-        "content_type": "image/png",
-        "created_at": "2025-09-12T16:59:53.336+00:00",
-        "height": 1045,
-        "width": 1999,
-        "storage_key": "1eb6c158-8086-4de3-aebf-37c299e6b8df",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 26060642,
-      "storage_key": "62bf7604-48c5-497f-aaa0-15ccbe999a25",
-      "context": "documentation",
-      "image": {
-        "id": 26060642,
-        "file_name": "Lumen3.png",
-        "file_size": 2686482,
-        "content_type": "image/png",
-        "created_at": "2025-09-12T16:59:53.638+00:00",
-        "height": 1045,
-        "width": 1999,
-        "storage_key": "62bf7604-48c5-497f-aaa0-15ccbe999a25",
-        "context": "documentation"
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+_A comparison of the campfire area with Lumen/Skylighting enabled, Lumen disabled, and both Lumen/SkyLighting disabled._
 
-Thanks to the balance of quality, speed, and the "it just works" nature of Lumen, the team was able to light Valley of the Ancient's massive landscape intuitively without needing to worry about all the configuration options that are present with traditional lighting techniques. For more information about Lumen and more details about how it works, see [Lumen Global Illumination and Reflections](https://dev.epicgames.com/documentation/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine?application_version=5.5) and [Lumen Technical Details](https://dev.epicgames.com/documentation/unreal-engine/lumen-technical-details-in-unreal-engine?application_version=5.5).
+1. ![Step 1](https://dev.epicgames.com/community/api/documentation/image/9a9d43bd-fc15-4592-9104-fb85c7bc66c6)
+2. ![Step 2](https://dev.epicgames.com/community/api/documentation/image/1eb6c158-8086-4de3-aebf-37c299e6b8df)
+3. ![Step 3](https://dev.epicgames.com/community/api/documentation/image/62bf7604-48c5-497f-aaa0-15ccbe999a25)
+
+Thanks to the balance of quality, speed, and the "it just works" nature of Lumen, the team was able to light Valley of the Ancient's massive landscape intuitively without needing to worry about all the configuration options that are present with traditional lighting techniques. For more information about Lumen and more details about how it works, see [Lumen Global Illumination and Reflections](lumen-global-illumination-and-reflections-in-unreal-engine.md) and [Lumen Technical Details](lumen-technical-details-in-unreal-engine.md).
 
 ### Tailoring Meshes With New Modeling Tools
 
@@ -449,7 +245,7 @@ The Valley of the Ancient sample primarily uses Packed Level Instances to create
 
 This workflow provided a way for the environment art team to independently build a library of large-scale assemblies and edit them non-destructively. These varied from small, versatile assets that make up the observable landscape around the player, as well as massive geoforms that can compose large chunks of distant landscape. While many of these assemblies are composed with static mesh assets found inside the editor, some were custom-built by the team using the Megascans assets as a base. This gave the team a flexible assembly line to set-dress over four square kilometers of land with photo-realistic detail in just a few weeks.
 
-You can find the map files for these assemblies in the **AncientGameContent/Maps/MASS** folder, and you can find the Level Instance actors that correspond to them in the **AncientGameContent/Geometry** folder. Refer to [Level Instancing](https://dev.epicgames.com/documentation/unreal-engine/level-instancing-in-unreal-engine?application_version=5.8) for more information about how to use these tools.
+You can find the map files for these assemblies in the **AncientGameContent/Maps/MASS** folder, and you can find the Level Instance actors that correspond to them in the **AncientGameContent/Geometry** folder. Refer to [Level Instancing](level-instancing-in-unreal-engine.md) for more information about how to use these tools.
 
 ### Chaos Destruction Workflow
 
@@ -490,43 +286,13 @@ To complete the atmosphere in the Valley of the Ancient, we use the new **Sky At
 
 By placing a Sky Atmosphere actor in your scene, you can configure information about a simulated planet, including its ground radius in kilometers, physical parameters for its atmosphere, and art direction overrides. This system works in conjunction with a **Directional Light** set as the **Atmosphere Sun Light**, as well as a **Sky Light**. With all of these elements in place, the Sky Atmosphere system generates realistic atmosphere, volumetric clouds, and fog on a global scale. The environment lighting in this scene is completely dynamic thanks to the Sky Light's real time capture and convolution process.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26060636,
-  "caption_left": "SkyAtmosphere Enabled",
-  "image_right_id": 26060637,
-  "caption_right": "SkyAtmosphere Disabled",
-  "image_left": {
-    "id": 26060636,
-    "file_name": "SkyAtmosphereOn.png",
-    "file_size": 4234297,
-    "content_type": "image/png",
-    "created_at": "2025-09-12T16:59:51.796+00:00",
-    "height": 1090,
-    "width": 1999,
-    "storage_key": "a80d9ddd-1c11-45cf-a3c8-999500bc0f3f",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26060637,
-    "file_name": "SkyAtmosphereOff.png",
-    "file_size": 2634045,
-    "content_type": "image/png",
-    "created_at": "2025-09-12T16:59:52.168+00:00",
-    "height": 1090,
-    "width": 1999,
-    "storage_key": "8bf4c6bd-1b7f-4c70-9251-b6246e76e0a8",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "a80d9ddd-1c11-45cf-a3c8-999500bc0f3f",
-  "image_right_storage_key": "8bf4c6bd-1b7f-4c70-9251-b6246e76e0a8",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![SkyAtmosphere Enabled](https://dev.epicgames.com/community/api/documentation/image/a80d9ddd-1c11-45cf-a3c8-999500bc0f3f)
+
+_SkyAtmosphere Enabled_
+
+![SkyAtmosphere Disabled](https://dev.epicgames.com/community/api/documentation/image/8bf4c6bd-1b7f-4c70-9251-b6246e76e0a8)
+
+_SkyAtmosphere Disabled_
 
 In the Valley of the Ancient, the light world uses a Sky Atmosphere actor, showcasing a more subtle atmosphere that is reflective of real-world Earth. It also features animated volumetric clouds, which are dynamically lit in real-time. Meanwhile, the dark world uses a more traditional skydome to achieve its more stylized, fantastical look.
 
@@ -571,7 +337,7 @@ Valley of the Ancient has OFPA enabled globally. You can find this setting under
 
 ![World Settings Use External Actors](https://dev.epicgames.com/community/api/documentation/image/3ce354fb-cba5-4b29-82e7-2b2c0cc4aef4)
 
-At your option, you can enable this for individual actors or globally for an entire project. Refer to the [One File Per Actor](https://dev.epicgames.com/documentation/unreal-engine/one-file-per-actor-in-unreal-engine?application_version=5.8) documentation for more information.
+At your option, you can enable this for individual actors or globally for an entire project. Refer to the [One File Per Actor](one-file-per-actor-in-unreal-engine.md) documentation for more information.
 
 Thanks to this system, the developers on Valley of the Ancient were able to commit their changes rapidly throughout a day of work and quickly see each other's changes in-editor, all without worrying about resolving versioning conflicts. Tweaks to gameplay scripting and environment art could occur alongside each other constantly, enabling a rapid pace of iteration and a highly collaborative environment art pipeline.
 
@@ -626,47 +392,17 @@ These are activated and deactivated using in-game events, triggered by the Dark 
 
 The Campfire Data Layer is used for both worlds, creating a common frame of reference for the player as Echo shifts from one world to the other. There is no need for a redundant version of this set piece, and the only thing that changes its appearance is the atmosphere and lighting used in the light and dark worlds.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26060638,
-  "caption_left": "Campfire Light World",
-  "image_right_id": 26060639,
-  "caption_right": "Campfire Dark World",
-  "image_left": {
-    "id": 26060638,
-    "file_name": "DataLayersCampfireLight.png",
-    "file_size": 2343322,
-    "content_type": "image/png",
-    "created_at": "2025-09-12T16:59:52.488+00:00",
-    "height": 899,
-    "width": 1525,
-    "storage_key": "14ab61e8-5a91-4c2f-a8b6-6dea004b2e79",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26060639,
-    "file_name": "DataLayersCampfireDark.png",
-    "file_size": 2007700,
-    "content_type": "image/png",
-    "created_at": "2025-09-12T16:59:52.833+00:00",
-    "height": 899,
-    "width": 1525,
-    "storage_key": "e2d164c1-a26e-40c0-bef6-3f0f88c7b9bb",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "14ab61e8-5a91-4c2f-a8b6-6dea004b2e79",
-  "image_right_storage_key": "e2d164c1-a26e-40c0-bef6-3f0f88c7b9bb",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Campfire Light World](https://dev.epicgames.com/community/api/documentation/image/14ab61e8-5a91-4c2f-a8b6-6dea004b2e79)
+
+_Campfire Light World_
+
+![Campfire Dark World](https://dev.epicgames.com/community/api/documentation/image/e2d164c1-a26e-40c0-bef6-3f0f88c7b9bb)
+
+_Campfire Dark World_
 
 During development, this also provided a valuable tool for separating gameplay and set dressing elements, as environment artists could work in their own Data Layers without needing to interact with overlapping triggers or gameplay objects, and designers could focus on objects that were relevant to ingame events.
 
-For more information, refer to the [Data Layers](https://dev.epicgames.com/documentation/unreal-engine/world-partition-data-layers-in-unreal-engine?application_version=5.8) page.
+For more information, refer to the [Data Layers](world-partition-data-layers-in-unreal-engine.md) page.
 
 ## Flexible Real-Time Animation
 
@@ -696,7 +432,7 @@ When these three points are provided to Echo's **MotionWarping** component, the 
 
 Thanks to this system, Echo can easily vault over a variety of objects in the environment with just one animation. Regardless of their height or depth, her animation will adjust itself to fit each of the destination points provided in a way that feels natural. This enables developers to gain an immense amount of flexibility out of a small library of animation assets.
 
-For more information about how to implement Motion Warping, refer to the [Motion Warping](https://dev.epicgames.com/documentation/unreal-engine/motion-warping-in-unreal-engine?application_version=5.8) documentation.
+For more information about how to implement Motion Warping, refer to the [Motion Warping](motion-warping-in-unreal-engine.md) documentation.
 
 ### Control Rig Improvements
 
@@ -730,7 +466,7 @@ As a more subtle example, Echo uses FBIK to adapt to the varying terrain within 
 
 ![Echo walking downhill gif](https://dev.epicgames.com/community/api/documentation/image/47a89ce3-5d01-4b07-bfd6-380113de0eff)
 
-For more information about how to implement Full-Body IK, refer to the [Full-Body IK](https://dev.epicgames.com/documentation/unreal-engine/control-rig-full-body-ik-in-unreal-engine?application_version=5.8) documentation.
+For more information about how to implement Full-Body IK, refer to the [Full-Body IK](control-rig-full-body-ik-in-unreal-engine.md) documentation.
 
 ## Building Modular Gameplay
 
@@ -770,7 +506,7 @@ No additional references to the LightDart are necessary in the game's main codeb
 
 This system enables developers to easily control what sets of features are active at a given time. It is especially useful when dealing with mechanics that work within a limited timeframe or scope. Here we use it to toggle Echo's Light Dart when she transitions between worlds, but it is just as easily adaptable to limited events in online games, brief cinematic segments, or major mode changes during gameplay.
 
-For more information about Game Feature plugins and how to implement them in your projects, refer to the [Game Feature Plugins](https://dev.epicgames.com/documentation/unreal-engine/game-features-and-modular-gameplay-in-unreal-engine?application_version=5.8) documentation.
+For more information about Game Feature plugins and how to implement them in your projects, refer to the [Game Feature Plugins](game-features-and-modular-gameplay-in-unreal-engine.md) documentation.
 
 ### Flexible Controls With the Enhanced Input System
 
@@ -804,7 +540,7 @@ One of the advantages of Input Mapping Contexts is that they can be added and re
 
 This Game Feature action was created specifically for this project in C++. You can see another example of input mappings being added and removed at runtime in the **HoverDroneControlsComponent**, a C++ class in the HoverDrone Gameplay Feature that extends the **EnhancedInputComponent**.
 
-This example illustrates how the Enhanced Input system provides a highly extensible and flexible framework for managing a game's inputs. You can easily expand upon and adapt a game's inputs over the course of development without destructive changes to gameplay code, and this system has many tools for contextual or special case inputs. For more information, refer to the [Enhanced Input System](https://dev.epicgames.com/documentation/unreal-engine/enhanced-input-in-unreal-engine?application_version=5.8) documentation.
+This example illustrates how the Enhanced Input system provides a highly extensible and flexible framework for managing a game's inputs. You can easily expand upon and adapt a game's inputs over the course of development without destructive changes to gameplay code, and this system has many tools for contextual or special case inputs. For more information, refer to the [Enhanced Input System](enhanced-input-in-unreal-engine.md) documentation.
 
 ## Dynamic Interactive Audio
 
@@ -848,7 +584,7 @@ You can also manipulate other audio parameters using this API. This makes it pos
 
 MetaSounds' capacity for flexible design and infinite variation is complemented by significant performance improvements. The MetaSounds graph is rendered asynchronously, similarly to how individual sound effects are normally decoded, which provides an extra degree of flexibility in handling CPU resources. More importantly, since MetaSounds is a true audio rendering system, each MetaSound represents a single in-game voice, regardless of its complexity. This means that the playback you hear in the MetaSounds editor will always be accurate to its in-game sound, and in-game voice management is more predictable compared with earlier systems. This also condenses the workflow for evaluating audio performance, as in the future UE5 will be able to profile the performance of specific MetaSounds individually.
 
-For more in-depth information on MetaSounds, refer to the [MetaSounds](https://dev.epicgames.com/documentation/unreal-engine/metasounds-in-unreal-engine?application_version=5.8) documentation.
+For more in-depth information on MetaSounds, refer to the [MetaSounds](metasounds-in-unreal-engine.md) documentation.
 
 ### Quartz Audio Synchronization
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Install the Datasmith plugin for Archiad to export content into Unreal Engine.
+
 Windows
 macOS
 Linux
@@ -12,14 +14,18 @@ Before you can begin exporting your Archicad content, you will need to download 
 
 To see what versions of Graphisoft Archicad the plugins support, see .
 
-We encourage you to share the download link for the Datasmith Exporter plugins with any number of people, both inside and outside of your organization. Please note that users are not permitted to distribute the Datasmith Exporter plugins themselves.
+> [!TIP]
+>
+> We encourage you to share the download link for the Datasmith Exporter plugins with any number of people, both inside and outside of your organization. Please note that users are not permitted to distribute the Datasmith Exporter plugins themselves.
 
 ## Installing the Datasmith Plugin for Archicad
 
 1. Close any running instances of Archicad that you may have running on your machine. If any instances are currently running, the installation will fail.
-2. If you already have an older version of the Datasmith Exporter plugin installed, we recommend first uninstalling it before proceeding. For details, see [Removing the Datasmith Exporter for Archicad](https://dev.epicgames.com/documentation/unreal-engine/datasmith-plugin-for-archicad-installation-notes?application_version=5.8#removingthedatasmithexporterforarchicad).
+2. If you already have an older version of the Datasmith Exporter plugin installed, we recommend first uninstalling it before proceeding. For details, see [Removing the Datasmith Exporter for Archicad](datasmith-plugin-for-archicad-installation-notes.md#removingthedatasmithexporterforarchicad).
 
-   Graphisoft provides their own Datasmith Exporter for Archicad. Epic Games recommends removing the Graphisoft plugin before installing its own Datasmith Plugin for Archicad.
+   > [!WARNING]
+   >
+   > Graphisoft provides their own Datasmith Exporter for Archicad. Epic Games recommends removing the Graphisoft plugin before installing its own Datasmith Plugin for Archicad.
 3. Download the Datasmith Exporter plugin installer from the [Datasmith Exporter Plugins download](https://www.unrealengine.com/en-US/datasmith/plugins) page.
 4. When the download is complete, navigate to the location of the file and run the installer.
 
@@ -33,12 +39,12 @@ We encourage you to share the download link for the Datasmith Exporter plugins w
 
    Select which versions of Archicad you want to use with the plugin.
 
-
-
 1. Close any running instances of Archicad that you may have running on your machine. If any instances are currently running, the installation will fail.
-2. If you already have an older version of the Datasmith Exporter plugin installed, we recommend first uninstalling it before proceeding. For details, see [Removing the Datasmith Exporter for Archicad](https://dev.epicgames.com/documentation/unreal-engine/datasmith-plugin-for-archicad-installation-notes?application_version=5.8#removingthedatasmithexporterforarchicad).
+2. If you already have an older version of the Datasmith Exporter plugin installed, we recommend first uninstalling it before proceeding. For details, see [Removing the Datasmith Exporter for Archicad](datasmith-plugin-for-archicad-installation-notes.md#removingthedatasmithexporterforarchicad).
 
-   Graphisoft provides their own Datasmith Exporter for Archicad. Epic Games recommends removing the Graphisoft plugin before installing its own Datasmith Plugin for Archicad.
+   > [!WARNING]
+   >
+   > Graphisoft provides their own Datasmith Exporter for Archicad. Epic Games recommends removing the Graphisoft plugin before installing its own Datasmith Plugin for Archicad.
 3. Download the Datasmith Exporter plugin installer from the [Datasmith Exporter Plugins download](https://www.unrealengine.com/en-US/datasmith/plugins) page.
 4. Open an instance of Archicad and open the Add-On Manager by opening the **Options** menu and selecting **Add-On Manager**.
 
@@ -58,9 +64,11 @@ We encourage you to share the download link for the Datasmith Exporter plugins w
 
 ### End Result
 
-With the Datasmith Exporter plugin installed, you can now use the Direct Link workflow and export scenes from Archicad as `.udatasmith` files. See [Exporting Datasmith Content from Archicad](https://dev.epicgames.com/documentation/unreal-engine/exporting-datasmith-content-from-archicad-to-unreal-engine?application_version=5.8).
+With the Datasmith Exporter plugin installed, you can now use the Direct Link workflow and export scenes from Archicad as `.udatasmith` files. See [Exporting Datasmith Content from Archicad](exporting-datasmith-content-from-archicad-to-unreal-engine.md).
 
-Epic Games releases a new version of the Unreal Datasmith Exporter plugin for Archicad with every new release of Unreal Engine. If you switch to a different version of Unreal Engine, remember to download and install the matching version of the plugin.
+> [!NOTE]
+>
+> Epic Games releases a new version of the Unreal Datasmith Exporter plugin for Archicad with every new release of Unreal Engine. If you switch to a different version of Unreal Engine, remember to download and install the matching version of the plugin.
 
 ## Removing the Datasmith Exporter for Archicad
 
@@ -79,8 +87,6 @@ Alternatively, use the **Uninstall or change a program** window from the Control
 ![iUninstall or Change a Program Control Panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0f96bb5b-9834-4213-a6f4-8b234abc3f8f/image_17.png)
 
 Removing a Datasmith plugin using the Uninstall or change a program control panel.
-
-
 
 Use the Add-On Manager inside Archicad to remove the Unreal Datasmith Exporter for Archicad.
 

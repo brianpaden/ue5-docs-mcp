@@ -1,6 +1,6 @@
 # BuildSplineSkinWeights
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/BuildSplineSkinWeights
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/buildsplineskinweights
 
 > Application Version: 5.8
 

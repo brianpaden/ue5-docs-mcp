@@ -4,9 +4,13 @@
 
 > Application Version: 5.8
 
-A **Shared Reference** is a strong, non-nullable **Smart Pointer** for data objects outside of the Engine's `UObject` system. This means you cannot reset a Shared Reference, assign a null object to it, or create an empty one. Because of this, Shared References always contain a valid object, and do not even have an `IsValid` method. When choosing between Shared References and **[Shared Pointers](https://dev.epicgames.com/documentation/unreal-engine/shared-pointers-in-unreal-engine?application_version=5.8)**, Shared References are the preferred option unless you need an empty or nullable object. If you need potentially-empty or nullable references, you should use Shared Pointers instead.
+Smart pointer type that cannot be uninitialized or assigned null.
 
-Unlike a standard C++ reference, a Shared Reference can be reassigned to another object after creation.
+A **Shared Reference** is a strong, non-nullable **Smart Pointer** for data objects outside of the Engine's `UObject` system. This means you cannot reset a Shared Reference, assign a null object to it, or create an empty one. Because of this, Shared References always contain a valid object, and do not even have an `IsValid` method. When choosing between Shared References and **[Shared Pointers](shared-pointers-in-unreal-engine.md)**, Shared References are the preferred option unless you need an empty or nullable object. If you need potentially-empty or nullable references, you should use Shared Pointers instead.
+
+> [!NOTE]
+>
+> Unlike a standard C++ reference, a Shared Reference can be reassigned to another object after creation.
 
 ## Declaration and Initialization
 

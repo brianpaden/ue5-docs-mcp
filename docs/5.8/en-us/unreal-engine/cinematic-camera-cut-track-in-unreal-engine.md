@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+The Camera Cut Track controls which Cine Camera Actor is currently active during playback in Sequencer.
+
 One of the key parts of creating a cinematic in **Sequencer** is selecting which camera to be active during a sequence. You can use the **Camera Cut Track** to control this behavior, as well as providing tools to blend cameras together, or to and from gameplay.
 
 This document provides an overview of how to create and use the Camera Cut Track in Sequencer.
@@ -11,7 +13,7 @@ This document provides an overview of how to create and use the Camera Cut Track
 #### Prerequisites
 
 * You have an understanding of [Sequencer](https://dev.epicgames.com/documentation/404).
-* You are familiar with how to [add Cameras to Sequencer](https://dev.epicgames.com/documentation/unreal-engine/how-to-animate-cinematic-cameras-in-unreal-engine?application_version=5.8).
+* You are familiar with how to [add Cameras to Sequencer](how-to-animate-cinematic-cameras-in-unreal-engine.md).
 
 ## Creation
 
@@ -20,7 +22,7 @@ There are a variety of ways to create a Camera Cut Track:
 * Click **Add Track (+) > Camera Cut Track**.
 
   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e26705aa-21c8-4279-8cac-74648ddf6f44/create1.png)
-* Click the **Camera** button in the [Sequencer Toolbar](https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-toolbar-in-unreal-engine?application_version=5.8), which creates a Camera Cut Track and a [spawnable](https://dev.epicgames.com/documentation/404) [Cine Camera Actor](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8), then binds the camera to the track.
+* Click the **Camera** button in the [Sequencer Toolbar](sequencer-cinematic-toolbar-in-unreal-engine.md), which creates a Camera Cut Track and a [spawnable](https://dev.epicgames.com/documentation/404) [Cine Camera Actor](cinematic-cameras-in-unreal-engine.md), then binds the camera to the track.
 
   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/77c7c8b5-454a-4a3c-8a28-dd75fc558c6f/create2.png)
 * Add a currently-existing Camera Actor to the sequence by clicking **Add Track (+) > Actor To Sequencer > Camera Actor**. When you do this, you create a Camera Cut Track automatically and bind it to this camera.
@@ -39,11 +41,11 @@ To make Sequencer use a specific camera to look through, you must bind it to the
 After selecting a Camera, a Camera Cut section creates and binds to the selected camera. Enable the **Camera Lock** button on the Camera Cut Track to make the viewport look through the active camera.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9b9d415e-e9c1-42f6-8418-57fff9770676/create5.png)
-
-
-Viewport camera control is disabled when locking your view to the Camera Cut Track. If you want to move or keyframe the current active camera, then you need to enable that Camera Track first.
-
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b1d81835-3ef0-46e6-b67f-9a2587861a29/create6.png)
+> [!NOTE]
+>
+> Viewport camera control is disabled when locking your view to the Camera Cut Track. If you want to move or keyframe the current active camera, then you need to enable that Camera Track first.
+>
+> ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b1d81835-3ef0-46e6-b67f-9a2587861a29/create6.png)
 
 ## Making Cuts
 
@@ -51,12 +53,12 @@ To cut between cameras, move the **Playhead** to the point in the timeline where
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fdd4aa66-7f2f-46cd-ae69-55260eb3e1a9/cut1.gif)
 
-To change the timing of your cut, click and drag on any of the touching section edges to a different time. Unlike most other [sections](https://dev.epicgames.com/documentation/unreal-engine/creating-animation-keyframes-in-unreal-engine?application_version=5.8#sections), Camera Cut sections by default do not allow any gaps or overlaps between cuts.
+To change the timing of your cut, click and drag on any of the touching section edges to a different time. Unlike most other [sections](creating-animation-keyframes-in-unreal-engine.md#sections), Camera Cut sections by default do not allow any gaps or overlaps between cuts.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b47b933f-21e4-427b-9707-dd56098f1bcd/cut2.gif)
-
-
-In most cinematic cases we do not recommend constructing full-length cinematic sequences using multiple cameras and cuts. Instead you should construct your cinematic sequences using [shots](https://dev.epicgames.com/documentation/404), which partition a single Camera and Camera Cut for each shot.
+> [!NOTE]
+>
+> In most cinematic cases we do not recommend constructing full-length cinematic sequences using multiple cameras and cuts. Instead you should construct your cinematic sequences using [shots](https://dev.epicgames.com/documentation/404), which partition a single Camera and Camera Cut for each shot.
 
 ## Blending Cameras
 
@@ -64,7 +66,7 @@ Instead of hard-cutting between cameras, you can choose to blend between them, w
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2adaa72d-a1fb-43b9-a3c3-f551627f9144/blend1.png)
 
-Once enabled, you can now [blend](https://dev.epicgames.com/documentation/unreal-engine/creating-animation-keyframes-in-unreal-engine?application_version=5.8#blending) the Camera Cut sections, similarly to normal section usage. For example:
+Once enabled, you can now [blend](creating-animation-keyframes-in-unreal-engine.md#blending) the Camera Cut sections, similarly to normal section usage. For example:
 
 * You can overlap two Camera Cut sections, blending from one camera in your sequence to another.
 
@@ -104,4 +106,6 @@ Similar to [shots](https://dev.epicgames.com/documentation/404), Camera Cut sect
 | **Thumbnail Size** | Controls the width and height of thumbnails. Adjusting the height of your thumbnail will increase or decrease the track size. |
 | **Quality** | The quality used to render the thumbnail images. |
 
-Generating thumbnails has a performance cost. If you find the Unreal Editor is running slowly while a Sequence is open, try disabling **Draw Thumbnails**.
+> [!NOTE]
+>
+> Generating thumbnails has a performance cost. If you find the Unreal Editor is running slowly while a Sequence is open, try disabling **Draw Thumbnails**.

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of Data Channels in Niagara
+
 ## Overview
 
 **Niagara Data Channels (NDCs)** facilitate communication between game code and Niagara Systems, or between different Niagara Systems.

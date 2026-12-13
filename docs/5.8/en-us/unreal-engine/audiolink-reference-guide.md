@@ -4,11 +4,15 @@
 
 > Application Version: 5.8
 
+A reference guide for the AudioLink API.
+
 You can create a basic **AudioLink** implementation in just a few lines of code with just a `IAudioLinkFactory` definition and registration. However, other API types can help you further build out your implementation.
 
 Below you'll find summaries of each of the core AudioLink C++ types and some code examples.
 
-You can find the AudioLink source code at `Engine\Source\Runtime\AudioLink\`.
+> [!NOTE]
+>
+> You can find the AudioLink source code at `Engine\Source\Runtime\AudioLink\`.
 
 ## IAudioLinkFactory
 
@@ -18,13 +22,17 @@ You must implement each function, as returning null results in an assert. Unreal
 
 You can use parameter structs instead of numerous individual parameters to simplify the extension of these function calls.
 
-You can only register a single factory object; additional factories assert a fatal error on startup.
+> [!WARNING]
+>
+> You can only register a single factory object; additional factories assert a fatal error on startup.
 
 ### Plugin Implementation
 
 AudioLink uses the `IModularFeature` interface to extend UE. The `IAudioLinkFactory` constructor handles registration, so creating an instance of your factory is sufficient for recognition. Handle this in the `StartupModule()` of your implementation.
 
-There are different ways to implement plugins in UE, but the `IModularFeature` interface is the most common for audio extensions.
+> [!NOTE]
+>
+> There are different ways to implement plugins in UE, but the `IModularFeature` interface is the most common for audio extensions.
 
 ### Example: Submix AudioLink Implementation
 
@@ -134,7 +142,9 @@ All AudioLink Settings assets must implement a proxy of themselves and handle re
 
 Additionally, you should implement default settings for your properties, which serializes in the `DefaultEngine.ini`. In the Example: Settings Implementation, this is achieved via the `defaultconfig` markup on the settings object.
 
-The settings default is used in cases where the property has not been set, so it is unnecessary to pass it every time you create an AudioLink.
+> [!NOTE]
+>
+> The settings default is used in cases where the property has not been set, so it is unnecessary to pass it every time you create an AudioLink.
 
 ### UFactory Implementation
 
@@ -192,20 +202,24 @@ When you register an AudioLink Factory with UE, an AudioLink Platform Mixer is i
 
 Most AudioLink instances use a class derived from `IBufferedAudioOutput` to create a producer object. Internally, they function as a circular buffer of pulse-code modulation (PCM) data waiting to be drained by a consumer object.
 
-A circular buffer is a first in, first out (FIFO) data structure that buffers PCM data across UE boundaries. For AudioLink, these are atomic but not lockless.
+> [!NOTE]
+>
+> A circular buffer is a first in, first out (FIFO) data structure that buffers PCM data across UE boundaries. For AudioLink, these are atomic but not lockless.
 
 Implementations of this interface are already defined in the source code (`FBufferedSourceListener` and `FBufferedSubmixListener`), so it's likely unnecessary to build your own derived versions of these types.
 
 Often, the link is created before the format of the incoming audio is recognized. As a result, an `OnFormatKnown` delegate fires once the format is known. You should set the delegate and start playback when it occurs.
 
-Give careful consideration to how much space you allocate for these objects. A size too large can lead to latency, but too small can lead to buffer underruns. Typically, you should use a size at a 2:1 or higher ratio of the consumer's bitrate.
+> [!WARNING]
+>
+> Give careful consideration to how much space you allocate for these objects. A size too large can lead to latency, but too small can lead to buffer underruns. Typically, you should use a size at a 2:1 or higher ratio of the consumer's bitrate.
 
 ### Lifetime of a Link Instance
 
 The lifetime of a link instance depends on its type.
 
 * A source link generally lives for the lifetime of a source's playback. Once over, the source is deleted, severing the link. This severance is mainly due to the format of the source potentially being different for every new source.
-* A submix link is open while the submix is running, which is usually the application's runtime. This can lead to issues caused by instance lifetime, especially in the editor. See [Troubleshooting](https://dev.epicgames.com/documentation/unreal-engine/audiolink-overview?application_version=5.8#troubleshooting) for more information.
+* A submix link is open while the submix is running, which is usually the application's runtime. This can lead to issues caused by instance lifetime, especially in the editor. See [Troubleshooting](audiolink-overview.md#troubleshooting) for more information.
 
 ## IAudioLinkSynchronizer
 

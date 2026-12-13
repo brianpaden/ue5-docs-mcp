@@ -1,8 +1,10 @@
 # BreakBoundingSphere
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/BreakBoundingSphere
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/breakboundingsphere
 
 > Application Version: 5.8
+
+BreakBoundingSphere (v1) Expands data of FSphere
 
 ### Description
 

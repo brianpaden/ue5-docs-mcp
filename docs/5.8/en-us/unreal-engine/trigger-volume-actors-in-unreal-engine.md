@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Actor that can be activated and cause events to occur in the Level.
+
 **Triggers** are Actors that are used to cause an event to occur when they are interacted with by some other object in the level. In other words, they are used to trigger events in response to some other action in the level. All of the default Triggers are generally the same, differing only in the shape of the area of influence - box, capsule, and sphere - used by the Trigger to detect if another object has activated it.
 
 |  |  |  |
@@ -19,7 +21,7 @@ Triggers can be placed in the level by dragging and dropping one of the Trigger 
 
 ## Triggering Events
 
-Triggers are used to activate events placed inside of the [Level Blueprint](https://dev.epicgames.com/documentation/unreal-engine/level-blueprint-in-unreal-engine?application_version=5.8). There are several different types of events that a Trigger can activate. The main ones happen in response to some type of collision with another object, such as something hitting or overlapping with the Trigger, or in response to input from the player.
+Triggers are used to activate events placed inside of the [Level Blueprint](level-blueprint-in-unreal-engine.md). There are several different types of events that a Trigger can activate. The main ones happen in response to some type of collision with another object, such as something hitting or overlapping with the Trigger, or in response to input from the player.
 
 With the Trigger selected in the **Viewport**:
 
@@ -27,7 +29,7 @@ With the Trigger selected in the **Viewport**:
 
   ![Trigger events context menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/346f6152-ca5d-47c7-b819-95b5282e1ade/trigger_event_context.png)
 
-Choosing an event via either of these methods results in an [Event node](https://dev.epicgames.com/documentation/unreal-engine/events-in-unreal-engine?application_version=5.8) being added to the Level Blueprint for the current level:
+Choosing an event via either of these methods results in an [Event node](events-in-unreal-engine.md) being added to the Level Blueprint for the current level:
 
 ![Trigger event in Blueprint](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ac32992e-a8b6-4f97-9da8-ba2a5c5354b5/trigger_event.png)
 

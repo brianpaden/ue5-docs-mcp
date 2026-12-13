@@ -4,12 +4,16 @@
 
 > Application Version: 5.8
 
-The **PythonAutomationTest** plugin is required. To enable it, follow these steps:
+Learn how to create Editor Tests with Python.
 
-1. Select **Edit > Plugins** to open the **Plugin** panel.
-2. Use the search bar to find the plugin.
-3. Enable the corresponding checkbox.
-4. Restart Unreal Editor.
+> [!NOTE]
+>
+> The **PythonAutomationTest** plugin is required. To enable it, follow these steps:
+>
+> 1. Select **Edit > Plugins** to open the **Plugin** panel.
+> 2. Use the search bar to find the plugin.
+> 3. Enable the corresponding checkbox.
+> 4. Restart Unreal Editor.
 
 ## PythonAutomationTest Plugin
 
@@ -125,7 +129,9 @@ You can store telemetry data through a Python test with the following function:
 unreal.AutomationLibrary.add_test_telemetry_data(datapoint, measurement, context)
 ```
 
-The `measurement` parameter is a float.
+> [!NOTE]
+>
+> The `measurement` parameter is a float.
 
 You can change the storage name for the test with the following function:
 

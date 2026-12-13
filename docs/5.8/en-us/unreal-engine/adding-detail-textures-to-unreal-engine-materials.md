@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A guide for using detail textures in Materials to improve appearance at close distances.
+
 When viewing a Material very closely, you will notice that the textures used in the Material can break down and become pixelated. To optimize performance, textures are often scaled to a resolution that looks good from moderate distances, but may not hold up to close scrutiny.
 
 To address this issue, you can use what is known as a **detail texture** to prevent a Material from looking pixelated when it is viewed very closely.
@@ -21,7 +23,7 @@ On the left side (labeled 1), the Material uses a detail texture to add addition
 
 ## Detail Texturing Node Breakdown
 
-If you search in the **Palette** or context menu for "detail texturing", you will find a **Detail Texturing** Material Function. While this is not the only way that you can apply detail textures to Materials, it is the fastest from a workflow perspective, since all the logic is contained within the [Material Function](https://dev.epicgames.com/documentation/unreal-engine/material-functions-in-unreal-engine?application_version=5.8). All you need to provide is texture inputs.
+If you search in the **Palette** or context menu for "detail texturing", you will find a **Detail Texturing** Material Function. While this is not the only way that you can apply detail textures to Materials, it is the fastest from a workflow perspective, since all the logic is contained within the [Material Function](material-functions-in-unreal-engine.md). All you need to provide is texture inputs.
 
 ![Detail Texturing Material Function node](https://dev.epicgames.com/community/api/documentation/image/f6c4d63c-6369-4059-8dea-5444f45cef43)
 
@@ -47,24 +49,8 @@ In order for the Detail Texturing Material Function to work correctly, you will 
 
 There are two ways you can configure a Material to use Detail Texturing, and both of these are documented below. The main difference between the two methods is whether to use the premade Detail Texturing Material Function, or to create the detail texturing logic manually in the Material graph. Neither option is better or worse, as they produce the same results in the end. The method you choose to use depends on the needs of the specific Material and project.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "All of the content used in the following sections is available in the Unreal Engine <strong>Starter Content.</strong> While the techniques that are shown here will work with any Textures, if you want to follow along, make sure your project includes the <strong>Starter Content</strong>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> All of the content used in the following sections is available in the Unreal Engine **Starter Content.** While the techniques that are shown here will work with any Textures, if you want to follow along, make sure your project includes the **Starter Content**.
 
 Create a new Material to use for testing. **Right-click** in the **Content Browser** and choose **Material** from the Create Basic Asset section in the context menu. Give the Material a descriptive name like **DetailTexturing**.
 

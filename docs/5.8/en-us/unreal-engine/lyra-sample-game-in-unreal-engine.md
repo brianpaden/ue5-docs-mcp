@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Explore how to develop projects in UE5 using techniques from the Lyra Sample Game.
+
 **Lyra** is a learning resource designed as a sample game project to help you understand the frameworks of Unreal Engine 5 (UE5). Its architecture is designed to be modular, including a core system and plugins that are updated regularly along with the development of UE5.
 
 - Cross-Platform compatibility and scalability.
@@ -20,10 +22,10 @@
 To install the Lyra Starter Game sample project, follow these steps:
 
 1. Access the [Lyra Starter Game sample](https://fab.com/s/3fe3f994dd6d) from **Fab** and click **Add to My Library** for the project file to show in the **Epic Games Launcher**. Alternatively, you can search for the sample project using Fab in Launcher, or the Fab plugin for UE.
-2. From the **Epic Games Launcher** go to **Unreal Engine > Library > Fab Library** to access the project.
+2. From the **Epic Games Launcher** go to **Unreal Engine > Library > Fab Library** to access the project. > [!NOTE] > Sample projects only appear in **Fab Library** when you have the compatible engine version installed.
 3. Click **Create Project** and follow the on-screen instructions to download the sample and start a new project.
 
-To learn more about accessing sample content from Fab, see [Samples and Tutorials](https://dev.epicgames.com/documentation/unreal-engine/samples-and-tutorials-for-unreal-engine?application_version=5.8).
+To learn more about accessing sample content from Fab, see [Samples and Tutorials](samples-and-tutorials-for-unreal-engine.md).
 
 ## Downloading Lyra for Engine Source Builds
 
@@ -39,47 +41,10 @@ To launch your installed copy of the sample, you can either double click the `.u
 
 If you are using a custom-built version of the engine, you can recreate project files and launch Lyra as a project from inside your source code editor such as Visual Studio.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you right click the <code>LyraStarterGame.uproject</code> file you can associate it with a different installed version of the engine if you have multiple copies installed, or generate project files for compiling with a source code editor.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26060525,
-      "caption": "",
-      "alt_text": "uproject-options-list",
-      "image": {
-        "id": 26060525,
-        "file_name": "UProjectOptions.png",
-        "file_size": 3495,
-        "content_type": "image/png",
-        "created_at": "2025-09-12T16:54:11.829+00:00",
-        "height": 69,
-        "width": 293,
-        "storage_key": "e8ebe2be-2b0d-4ccb-9e71-bc9f1b87bab1",
-        "context": "documentation"
-      },
-      "storage_key": "e8ebe2be-2b0d-4ccb-9e71-bc9f1b87bab1",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If you right click the `LyraStarterGame.uproject` file you can associate it with a different installed version of the engine if you have multiple copies installed, or generate project files for compiling with a source code editor.
+>
+> ![uproject-options-list](https://dev.epicgames.com/community/api/documentation/image/e8ebe2be-2b0d-4ccb-9e71-bc9f1b87bab1)
 
 ## Playing the Game Sample
 
@@ -116,7 +81,7 @@ To see the level Actors, select the **world partition grid cells** by clicking a
 
 Using PIE while one of the Game Mode levels is open will load the appropriate game mode as if you had walked into the appropriate portal on the default map.
 
-For more information on Lyra's Game maps and menus, refer to the [A Tour of Lyra](https://dev.epicgames.com/documentation/unreal-engine/tour-of-lyra-in-unreal-engine?application_version=5.8) reference page.
+For more information on Lyra's Game maps and menus, refer to the [A Tour of Lyra](tour-of-lyra-in-unreal-engine.md) reference page.
 
 ## Lyra Framework Systems
 
@@ -143,4 +108,15 @@ These classes contain the information that are used in Lyra's input and gameplay
 
 ## Topics
 
-- [Related Document](en-us/unreal-engine/lyra-sample-game-in-unreal-engine.md)
+- [Common User Plugin](common-user-plugin-in-unreal-engine-for-lyra-sample-game.md) — The Common User plugin provides a common interface between C++, Blueprint Scripting, and the Online Subsystem(OSS) or other online backends.
+- [Abilities in Lyra](abilities-in-lyra-in-unreal-engine.md) — An overview of how Lyra uses the Gameplay Ability System for its Gameplay.
+- [Animation In Lyra](animation-in-lyra-sample-game-in-unreal-engine.md) — An overview of the Animation System in Lyra
+- [Lyra Game Settings](lyra-sample-game-settings-in-unreal-engine.md) — An overview of Game Settings for the Lyra Game Sample.
+- [Geometry Tools in Lyra](lyra-geometry-tools-in-unreal-engine.md) — An overview of how Geometry Tools was used in Lyra to create parametric level level design geometry objects in Blueprints, and the workflows that Level Designers use to build the level with these pieces.
+- [Lyra Input Settings](lyra-input-settings-in-unreal-engine.md) — An overview of how Lyra uses its Input Settings system to solve many common input configuration setups.
+- [Lyra Interaction System](lyra-sample-game-interaction-system-in-unreal-engine.md) — An overview of the Lyra Interaction System for the Lyra Game sample.
+- [Lyra Inventory and Equipment](lyra-inventory-and-equipment-in-unreal-engine.md) — Explore the Inventory and Equipment systems used in the Lyra Sample Game.
+- [Lyra Scalability and Device Profiles](scalability-and-device-profiles-in-lyra-sample-game-for-unreal-engine.md) — An overview of Scalability and Device Profiles in the Lyra Game Sample.
+- [Tour of Lyra](tour-of-lyra-in-unreal-engine.md) — Reference page of Lyra in Unreal Engine
+- [Upgrading the Lyra Starter Game to the Latest Engine Release](upgrading-the-lyra-starter-game-to-the-latest-engine-release-in-unreal-engine.md) — Documents the major changes to Lyra for each engine version and includes information that help you upgrade existing games to take advantage of the newest release of Unreal Engine 5.
+- [Using Lyra With Epic Online Services](using-lyra-with-epic-online-services-in-unreal-engine.md) — A step-by-step tutorial describing how to use the Lyra sample game for working with Epic Online Services.

@@ -1,6 +1,6 @@
 # Split Vector Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SplitVectorSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/splitvectorsampler
 
 > Application Version: 5.8
 

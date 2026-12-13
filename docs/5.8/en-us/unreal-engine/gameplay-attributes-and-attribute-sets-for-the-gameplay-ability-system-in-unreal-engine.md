@@ -4,16 +4,20 @@
 
 > Application Version: 5.8
 
+Using Gameplay Attributes and Attribute Sets
+
 The **Gameplay Ability System** uses **Gameplay Attributes** (`FGameplayAttribute`) to store, calculate, and modify gameplay-related floating-point values. These values can describe any trait of their owners, such as a character's remaining health points, a vehicle's top speed, or the number of times an item can be used before it breaks. Actors in the Gameplay Ability System store their Gameplay Attributes in an **Attribute Set**, which helps to manage interactions between Gameplay Attributes and other parts of the system, and registers itself with the Actor's Ability System Component. These interactions include clamping to value ranges, performing calculations that apply temporary value changes, and reacting to events that permanently alter their base values.
 
 ## Gameplay Attributes
 
-Gameplay Attributes keep a current and base value. The "current" value is commonly used in calculations and logic that use and can be affected by any [Gameplay Effects](https://dev.epicgames.com/documentation/unreal-engine/gameplay-effects-for-the-gameplay-ability-system-in-unreal-engine?application_version=5.8) that are currently active, while the "base" value is more likely to remain fixed for a longer period.
+Gameplay Attributes keep a current and base value. The "current" value is commonly used in calculations and logic that use and can be affected by any [Gameplay Effects](gameplay-effects-for-the-gameplay-ability-system-in-unreal-engine.md) that are currently active, while the "base" value is more likely to remain fixed for a longer period.
 As an example, a "Jump Height" Gameplay Attribute might have a base value of 100.0, but if the character has an active Gameplay Effect stating that they're tired and can only jump to 70% of their normal height, then the current value would be 70.0. If that character becomes skilled at jumping through a level-up system, then the base value might increase to 110.0, while the current value would be calculated as 77.0 as long as the Gameplay Effect remains.
 
 To create Gameplay Attributes, you must first establish an Attribute Set. You can then add your Gameplay Attributes (`FGameplayAttributesData`) into the Attribute Set, a class derived from `UAttributeSet`.
 
-In some cases, Gameplay Attributes can exist without an Attribute Set. This generally indicates that a Gameplay Attribute has been stored on an **Ability System Component** that does not have an Attribute Set containing the appropriate type of Gameplay Attribute. This is not recommended, because the Gameplay Attribute will have no defined behaviors that interact with any part of the Gameplay Ability System other than being storage for a floating-point value.
+> [!NOTE]
+>
+> In some cases, Gameplay Attributes can exist without an Attribute Set. This generally indicates that a Gameplay Attribute has been stored on an **Ability System Component** that does not have an Attribute Set containing the appropriate type of Gameplay Attribute. This is not recommended, because the Gameplay Attribute will have no defined behaviors that interact with any part of the Gameplay Ability System other than being storage for a floating-point value.
 
 ## Attribute Sets
 
@@ -57,7 +61,9 @@ To begin, set up an Attribute Set with one or more Gameplay Attributes, and regi
         }
    ```
 
-An Ability System Component can have multiple Attribute Sets, but each Attribute Set must be of a different class from all the others.
+> [!NOTE]
+>
+> An Ability System Component can have multiple Attribute Sets, but each Attribute Set must be of a different class from all the others.
 
 Finally, applying a Gameplay Effect that modifies a Gameplay Attribute that the Ability System Component doesn't have will cause the Ability System Component to create a matching Gameplay Attribute for itself. However, this method does not create an Attribute Set or add the Gameplay Attribute to any existing one.
 
@@ -102,7 +108,7 @@ This establishes a basic Attribute Set with a single Gameplay Attribute. You wil
 
 ### Initialization
 
-If you choose not to initialize your Attribute Set and its Gameplay Attributes by calling an initialization function with hard-coded values, you can do so with a [Data Table](https://dev.epicgames.com/documentation/unreal-engine/data-driven-gameplay-elements-in-unreal-engine?application_version=5.8#datatables) using the Gameplay Ability System row type called "AttributeMetaData". You can import data from an external file, or manually populate the Data Table in the editor.
+If you choose not to initialize your Attribute Set and its Gameplay Attributes by calling an initialization function with hard-coded values, you can do so with a [Data Table](data-driven-gameplay-elements-in-unreal-engine.md#datatables) using the Gameplay Ability System row type called "AttributeMetaData". You can import data from an external file, or manually populate the Data Table in the editor.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/06197369-91b3-40bc-a8b4-9b9ef4c8afae/attributemetadata.png)
 
@@ -123,13 +129,17 @@ When importing a .csv file as a Data Table Asset, select the "AttributeMetaData"
 
 You can append additional rows to support Attribute Sets with multiple Gameplay Attributes. In the file shown above, the "Health" Gameplay Attribute within `UMyAttributeSet` (the reflection system drops the "U" prefix) will initialize with a value of 100. It has no derived information and does not stack.
 
-Although there are columns for MinValue (0.0) and MaxValue (150.0), Gameplay Attributes and Attribute Sets do not feature a built-in clamping behavior; the values in these columns have no effect.
+> [!NOTE]
+>
+> Although there are columns for MinValue (0.0) and MaxValue (150.0), Gameplay Attributes and Attribute Sets do not feature a built-in clamping behavior; the values in these columns have no effect.
 
 #### Manually Populating Data Tables
 
 If you prefer to edit values in Unreal Editor rather than an external spreadsheet or text-editor program, you can do so by creating your table and opening it like any other Blueprint Asset. Use the Add button at the top of the window to add a row for each Gameplay Attribute. Keep in mind that the naming convention is AttributeSetName.AttributeName, and it is case-sensitive.
 
-The "Min Value" and "Max Value" columns are not implemented in the default Gameplay Ability System Plugin; these values do not have any effect.
+> [!NOTE]
+>
+> The "Min Value" and "Max Value" columns are not implemented in the default Gameplay Ability System Plugin; these values do not have any effect.
 
 ### Controlling Gameplay Attribute Access
 
@@ -203,7 +213,7 @@ A common way to exercise control over the value of a Gameplay Attribute is to ha
 
 For multiplayer projects, you can replicate your Gameplay Attribute through the Attribute Set similar to how you would replicate any other property.
 
-1. Begin by adding the `ReplicatedUsing` [Specifier](https://dev.epicgames.com/documentation/unreal-engine/class-specifiers?application_version=5.8) to your property's definition in the Attribute Set header file. This will set up a callback function that helps with prediction on remote systems.
+1. Begin by adding the `ReplicatedUsing` [Specifier](class-specifiers.md) to your property's definition in the Attribute Set header file. This will set up a callback function that helps with prediction on remote systems.
 
    ```
         protected:

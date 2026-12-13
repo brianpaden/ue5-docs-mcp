@@ -4,14 +4,18 @@
 
 > Application Version: 5.8
 
+Monitor, calibrate, and view incoming timed data from multiple sources through Live Link or SDI.
+
 Unreal Engine can ingest a variety of data types from multiple sources at the same time. For example, in Virtual Production, the engine can receive captured frames from the camera on SDI as well as the position and orientation of the camera from the tracking system through Live Link. The **Timed Data Monitor** is a solution to configure and visualize how all this incoming timed data relates to each other and the engine's time.
 
 The Timed Data Monitor currently supports sources from:
 
-* [Live Link](https://dev.epicgames.com/documentation/unreal-engine/live-link-in-unreal-engine?application_version=5.8)
-* [SDI](https://dev.epicgames.com/documentation/unreal-engine/professional-video-io-in-unreal-engine?application_version=5.8)
+* [Live Link](live-link-in-unreal-engine.md)
+* [SDI](professional-video-io-in-unreal-engine.md)
 
-You can extend the functionality of Timed Data Monitor to include other timed data sources through code. Use the **TimedDataSource** framework to register your custom data source with Timed Data Monitor.
+> [!TIP]
+>
+> You can extend the functionality of Timed Data Monitor to include other timed data sources through code. Use the **TimedDataSource** framework to register your custom data source with Timed Data Monitor.
 
 The sections below cover how to use the Timed Data Monitor and the settings you can modify for your project.
 
@@ -36,12 +40,12 @@ Follow these steps to use the Timed Data Monitor with your project.
 
 ## Timecode and Genlock
 
-At the top of the Timed Data Monitor, you can view the [CustomTimestep](https://dev.epicgames.com/documentation/unreal-engine/timecode-and-genlock-in-unreal-engine?application_version=5.8) and [TimecodeProvider](https://dev.epicgames.com/documentation/unreal-engine/timecode-and-genlock-in-unreal-engine?application_version=5.8) used in the project. Without needing to switch to another window, you can also configure an offset for the TimecodeProvider.
+At the top of the Timed Data Monitor, you can view the [CustomTimestep](timecode-and-genlock-in-unreal-engine.md) and [TimecodeProvider](timecode-and-genlock-in-unreal-engine.md) used in the project. Without needing to switch to another window, you can also configure an offset for the TimecodeProvider.
 
 ![image alt text](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2a868602-45c1-4005-8611-f7ab90c8ec91/image_6.png)
-
-
-For SDI inputs, these settings are changing the settings of the opened stream. It's not changing the actual **MediaSource** asset that was used when opening the input. If you find a good set of options, consider changing the associated asset.
+> [!TIP]
+>
+> For SDI inputs, these settings are changing the settings of the opened stream. It's not changing the actual **MediaSource** asset that was used when opening the input. If you find a good set of options, consider changing the associated asset.
 
 ## Sources and Channels
 
@@ -75,7 +79,9 @@ The buffers are represented with the following UI elements:
 * **Dark gray rectangle:** Represents the average of the timed samples available in the channel.
 * **White rectangle:** Represents the standard deviation of the oldest timed sample and newest timed sample available.
 
-The bigger the white rectangle is, the more variation or jitter in the sample's buffer. When you see this larger variation, you will probably need to allow more buffer between the evaluation time and the newest sample available to be sure you are always able to evaluate a sample at the desired time.
+> [!TIP]
+>
+> The bigger the white rectangle is, the more variation or jitter in the sample's buffer. When you see this larger variation, you will probably need to allow more buffer between the evaluation time and the newest sample available to be sure you are always able to evaluate a sample at the desired time.
 
 To open the **Buffer Visualizer** in the Timed Data Monitor:
 
@@ -94,6 +100,8 @@ The Timed Data Monitor includes functionality to calibrate all the enabled sourc
 During calibration, the Timed Data Monitor will modify the global offset of the TimecodeProvider and buffer sizes of the sources so that all channels have samples in the range of the evaluation time. By default, the standard deviation of time differences will be used to find a spot with more statistical assurance that it will always be aligned. The algorithm can be modified from the project settings.
 
 ### Calibration Example
+
+[Video: 1\_4jxcvz06](https://dev.epicgames.com/community/api/cms/videos/1_4jxcvz06/embed.html)
 
 In the video, there are multiple LiveLink sources connected but not aligned. In the viewport, the actors are out of sync. In the **Buffer Visualization** window, you can see the misalignment: some sources have their samples too early; some contain the evaluation time; and some that are too late. One source LLTS.5 has a smaller buffer amount than the others.
 

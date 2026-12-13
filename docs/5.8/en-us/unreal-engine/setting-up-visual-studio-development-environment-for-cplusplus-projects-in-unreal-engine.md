@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Tips, tricks, and techniques for setting up Visual Studio to work with Unreal Engine.
+
 Unreal Engine (UE) is designed to integrate smoothly with **Visual Studio** (VS), providing the means to quickly make code changes in your projects and immediately see results upon compilation. Setting up VS to work with UE can help improve developers' efficiency and overall user experience.
 
 This document covers the basics for setting up your Unreal Engine-to-Visual Studio workflow.
@@ -14,7 +16,7 @@ The following table lists which versions of VS are integrated with the binary ve
 
 | Unreal Engine Version | VS 2019 Version | VS 2022 Version | VS 2026 Version |
 | --- | --- | --- | --- |
-| 5.8 | Not supported | 17.14 or later | 18.0 or later |
+| 5.8 | Not supported | 17.14 or later | 18.0 or later > [!NOTE] > Use Visual Studio 2026 for general development. Use Visual Studio 2022 for Nintendo development and AGDE below v26.1.102. |
 | 5.7 | Not supported | 17.8 or later, 17.14 recommended (Default) | Experimental |
 | 5.6 | Not supported | 17.8 or later, 17.14 recommended (Default) | Not supported |
 | **5.5** | Not supported | 17.8 or later, 17.10 recommended (Default) | Not supported |
@@ -42,47 +44,10 @@ If you installed or synced UE from Perforce, run the Prerequisite Installer befo
 
 If you are installing Visual Studio (VS) for the first time or modifying an existing installation, ensure you have the following workloads and components enabled.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To modify your VS installation, run the Visual Studio Installer, then click <b>Modify </b>next to the latest version. ",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26979054,
-      "caption": "",
-      "alt_text": "Modify button in the Visual Studio Installer",
-      "image": {
-        "id": 26979054,
-        "file_name": "ue5-vs2026-visualstudiosetup-modifyinstall.png",
-        "file_size": 27598,
-        "content_type": "image/png",
-        "created_at": "2026-07-15T15:49:50.901+00:00",
-        "height": 486,
-        "width": 863,
-        "storage_key": "d06ad568-fae8-484d-9fcd-861a2211256f",
-        "context": "documentation"
-      },
-      "storage_key": "d06ad568-fae8-484d-9fcd-861a2211256f",
-      "context": "documentation",
-      "width": 650,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> To modify your VS installation, run the Visual Studio Installer, then click **Modify** next to the latest version.
+>
+> ![Modify button in the Visual Studio Installer](https://dev.epicgames.com/community/api/documentation/image/d06ad568-fae8-484d-9fcd-861a2211256f)
 
 ### Adding Required Workloads
 
@@ -107,47 +72,10 @@ In the installer’s **Installation Details** panel, expand **Game development w
 
 _Click to enlarge image._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When you open your first Unreal Engine C++ project in VS, you might see a missing-components warning in the <b>Solution Explorer</b>. Click <b>Install </b>to allow VS to install any additional components necessary for your project.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26978558,
-      "caption": "",
-      "alt_text": "Visual Studio Solution Explorer warns about missing components",
-      "image": {
-        "id": 26978558,
-        "file_name": "ue5_3-visual-studio-missing-components.png",
-        "file_size": 28011,
-        "content_type": "image/png",
-        "created_at": "2026-07-14T19:51:37.548+00:00",
-        "height": 207,
-        "width": 324,
-        "storage_key": "e0915a23-2176-4b21-857c-de03dbc636af",
-        "context": "documentation"
-      },
-      "storage_key": "e0915a23-2176-4b21-857c-de03dbc636af",
-      "context": "documentation",
-      "width": 350,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> When you open your first Unreal Engine C++ project in VS, you might see a missing-components warning in the **Solution Explorer**. Click **Install** to allow VS to install any additional components necessary for your project.
+>
+> ![Visual Studio Solution Explorer warns about missing components](https://dev.epicgames.com/community/api/documentation/image/e0915a23-2176-4b21-857c-de03dbc636af)
 
 ## Recommended Settings
 

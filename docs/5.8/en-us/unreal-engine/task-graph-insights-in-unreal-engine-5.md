@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An Overview of the Timing Insights Window in Unreal Insights.
+
 ### Enabling CPU Task Trace
 
 Follow the steps below to profile a CPU Task:
@@ -18,7 +20,11 @@ Follow the steps below to profile a CPU Task:
 
 a) When hovering over a **Timing Event**, if the current event is inside a task, extra information is displayed in the **tooltip**.
 
+![timing-event-details](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b387b67f-a4ea-4bd6-9bbc-4eef317c0997/timingeventdisplay.png)
+
 b) Navigate to the **Other** > **Tasks** submenu from the **Timing View** track. You can use this to display task graph related visualizations.
+
+![task-graph-visualizations](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7c150801-f985-4f9e-a69a-bba3c07537f1/othertasks.png)
 
 | Tasks Submenu Option | Description |
 | --- | --- |
@@ -60,13 +66,18 @@ When activating one or more of these options, all of the relations mentioned in 
 
 As an example, instead of a single relation from the prerequisite task's **Completed Time** to the current task's **Scheduled Time**, you now see the relations depicting the **created**, **launched**, **scheduled**, **started**, **finished** and **completed** stages of each prerequisite task enabled:
 
-
-
-When analyzing your data, we recommend trying to activate each option one at a time as the number of relations can quickly become overwhelming.
+![dependency-graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c120b1e0-4caa-4c02-9d83-21e99680ef80/dependencygraph.png)
+> [!TIP]
+>
+> When analyzing your data, we recommend trying to activate each option one at a time as the number of relations can quickly become overwhelming.
 
 1. When the **Critical Path** option is enabled, relations showing the critical path of the current task are drawn. The critical path is defined as the execution chain in the current task's graph that has the longest execution time. Each component task's execution time is defined as the difference between the component's FinishedTime and StartTime (FinishedTime - StartTime).
 
-   This Engine feature is new, therefore the formula is subject to change with optimizations in the future.
+   > [!NOTE]
+   >
+   > This Engine feature is new, therefore the formula is subject to change with optimizations in the future.
+
+   ![trace-task-data](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/99525fe9-3c16-40e7-b104-7cf91f051509/tracetaskdata.png)
 2. If a trace has Task data, then the **Tasks minor tab** becomes visible. To populate the tab, select an interval on the timing view. The tab updates to show all the tasks in the selected interval. The tab shows each of the included timestamp options: created, launched, scheduled, started, finished, and completed timestamps. By default, these timestamps are shown **Relative to previous**, which means they are relative to the previous stage, for instance scheduled is relative to launched.
    Double-clicking on a task in the table draws its relations as if it was selected by selecting a timing event in the timing view.
 

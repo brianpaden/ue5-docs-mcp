@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Details on ways you can transform the list of objects you want to modify in the Dataprep system.
+
 This page describes each of the **Transform** blocks that you can use in the Visual Dataprep system to change the objects selected for an Action.
 
 Each type of **Transform** block encapsulates a specific type of modification that the Unreal Editor can make to the selection of Assets and Actors passed to it. The block then passes the modified selection on to the next block below it within the same Dataprep Action.

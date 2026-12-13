@@ -1,6 +1,6 @@
 # Draw Spline
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/DrawSpline
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/drawspline
 
 > Application Version: 5.8
 

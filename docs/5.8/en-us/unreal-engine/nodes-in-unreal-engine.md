@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Node graph that uses events and function calls to perform actions in response to gameplay events associated with the Blueprint.
+
 **Nodes** are objects such as events, function calls, flow control operations, variables, and so on that can be used in graphs to define the functionality of the particular graph and Blueprint that contains it.
 
 ## Working with Nodes
@@ -111,6 +113,8 @@ Exec wires produce a visual indicator when being executed. During play, as one n
 
 The visual indicator for an exec wire fades away over time.
 
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/137ff7bb-a852-4ab0-a3d5-835b2bf69f34/k2_flow_sustain.png)
+
 #### Data Wires
 
 Data wires connect one data pin to another data pin of the same type. They are displayed as colored arrows and are used to visualize the transfer of data, with the direction of the arrow representing the direction the data is traveling. The color of a data wire is dependent upon the type of data, just as the color of the data pins.
@@ -143,13 +147,16 @@ Wires are created in the **Graph Editor** tab using one of the methods below:
 
 Collections of nodes in the graph can be collapsed into sub-graphs for organizational purposes. This creates a hierarchy of graphs and allows large or complex portions of a graph to be viewed as a single node in the parent graph, with inputs and outputs, while still being able to edit the contents of the collapsed graph.
 
-
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a0c1e23a-3cb7-4d18-b49b-43574e44d651/k2_collapse_select.png)
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e46118e0-983e-4000-a929-1ec6d9dc2a9b/k2_collapsed_node.png)
 
 Unlike macros, a set of collapsed nodes is not shared, even within a single Level Blueprint or Blueprint Class. If you copy the collapsed node, it duplicates the internal graph. This can be handy if you want to make several variants of the same approximate behavior, but it also means that any bug fixes would have to be applied to each copy. The feature is really more intended to 'tidy up' a graph, hiding complexity inside, rather than any sort of sharing or reuse.
 
 #### Tunnels
 
 The collapsed graph uses tunnel nodes to communicate and interact externally with the graph that contains it.
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/92b409fd-f9db-42fb-881a-3999772e4f56/k2_tunnels.png)
 
 The **Inputs** tunnel node acts as the entry point into the collapsed graph. It contains the execution and data pins that correspond to the input pins on the collapsed graph node in the parent graph.
 
@@ -164,6 +171,8 @@ These pins are automatically generated when the nodes are collapsed. Any executi
 #### To Collapse a Collection of Nodes
 
 1. Select the nodes to be collapsed in the graph by clicking and dragging a marquee selection box around them or **Ctrl + Clicking** on each node.
+
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d956e6c1-0fbc-42c1-9233-bb9e0d16daaf/k2_collapse_select.png)
 2. **Right-click** on one of the nodes and choose **Collapse Nodes**.
 
    ![Blueprint Collapse Nodes - Menu Option](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/dc07c358-6a70-49d7-b4f3-60827028df5e/k2_collapse_menu.png)
@@ -172,8 +181,11 @@ These pins are automatically generated when the nodes are collapsed. Any executi
    ![Blueprint Collapse Nodes - Graph Name](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/773ba9c7-f03e-4c9d-b7cf-d3eede63e404/k2_collapse_name.png)
 4. The collapsed graph is now displayed as a single node, and a reference to the collapsed graph appears in the **My Blueprint** tab.
 
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e81872e9-da09-4058-950c-8b7fc80496ed/k2_collapsed_node.png)
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/25adbe03-1b1c-45c5-82fb-188ea4e6a197/collapsed_graph_myblueprint.png)
 5. To edit the collapsed nodes, **Double-click** the collapsed graph node or select the sub-graph in the **My Blueprint** tab.
+
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7f7207bb-634a-4108-88d4-af954018a9d7/k2_collapse_edit.png)
 
 #### To Expand a Collapsed Graph:
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Input Settings section of the Unreal Engine Project Settings.
+
 ## Input
 
 ### Bindings

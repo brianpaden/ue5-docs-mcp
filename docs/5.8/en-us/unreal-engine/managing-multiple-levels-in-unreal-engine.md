@@ -4,9 +4,13 @@
 
 > Application Version: 5.8
 
-When working on **Unreal Engine** 4 legacy projects or non-game projects such as architectural visualization, you can use the **Levels** window for level management. For game development in Unreal Engine 5.0 and beyond, the **Levels** window has been made obsolete by [World Partition](https://dev.epicgames.com/documentation/unreal-engine/world-partition-in-unreal-engine?application_version=5.8). This page covers managing multiple levels through the **Levels** window.
+Use the Levels window to manage your persistent level and sublevels.
 
-The steps uses the [Architecture template](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-templates-reference?application_version=5.8#architecture, engineering, and construction templates) as a reference.
+When working on **Unreal Engine** 4 legacy projects or non-game projects such as architectural visualization, you can use the **Levels** window for level management. For game development in Unreal Engine 5.0 and beyond, the **Levels** window has been made obsolete by [World Partition](world-partition-in-unreal-engine.md). This page covers managing multiple levels through the **Levels** window.
+
+> [!NOTE]
+>
+> The steps uses the [Architecture template](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-templates-reference?application_version=5.8#architecture, engineering, and construction templates) as a reference.
 
 You can access the **Levels** window from the **Windows** menu.
 
@@ -69,9 +73,11 @@ If you've already created a Level, and later decide you want to split part of th
 
 All your selected Actors will be removed from their original Level and added to the new one, which will be added as a sublevel of your current persistent Level and made the current Level for working in the Viewport.
 
-If you are moving an Actor that another Actor that remains in the persistent Level references, you will get a pop-up message asking if you really want to delete it from the persistent Level.
-
-![Delete New Level](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6c2947bc-ae67-44e5-bb0b-54a243ec66a8/deletenewlevel.png)
+> [!NOTE]
+>
+> If you are moving an Actor that another Actor that remains in the persistent Level references, you will get a pop-up message asking if you really want to delete it from the persistent Level.
+>
+> ![Delete New Level](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6c2947bc-ae67-44e5-bb0b-54a243ec66a8/deletenewlevel.png)
 
 ## Moving Actors Between Levels
 
@@ -85,7 +91,7 @@ While you can copy Actors from your active Level, then switch active Levels to p
 
 ## Level Details
 
-The **Level Details** button is indicated with a magnifying glass in the **Levels Window**, and provides you access to additional information about your current Levels. To set Level Streaming Volumes, you need to open the **Level Details** for your streaming Levels; for more on this process, see [Level Streaming Volumes Reference](https://dev.epicgames.com/documentation/unreal-engine/level-streaming-using-volumes-in-unreal-engine?application_version=5.8).
+The **Level Details** button is indicated with a magnifying glass in the **Levels Window**, and provides you access to additional information about your current Levels. To set Level Streaming Volumes, you need to open the **Level Details** for your streaming Levels; for more on this process, see [Level Streaming Volumes Reference](level-streaming-using-volumes-in-unreal-engine.md).
 
 ![Level Details](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ea576879-488a-4add-9b37-e78448cde20a/ue5-level-details.png)
 

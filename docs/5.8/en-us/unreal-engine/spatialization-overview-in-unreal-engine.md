@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of spatialization in Unreal Engine.
+
 ## Introduction
 
 In audio, the simulation of sound spatialization, also known as sound localization, is achieved using a wide variety of audio technologies working together. These technologies mimic natural sound phenomena such as orientation, attenuation, propagation, occlusion and obstruction, and reverb.
@@ -46,7 +48,11 @@ Typically, the listener is attached to the player camera where it's assumed that
 
 Speaker geometry involves the actual physical arrangement of speakers in the player's environment as they experience the game. For headphones, the arrangement is simple and fixed: speakers are immediately to the left and right of the listener. If the green triangle is the listener's position and orientation, the geometry of headphone speakers is the following:
 
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f7fb1733-cef6-42e3-950a-c90688deb802/audio-spatialization-1.png)
+
 For surround sound speakers, however, the arrangement is more complicated and depends on the number of speakers and the standard used to position them. The following is a typical arrangement of speakers in a 5.1 surround sound setup (the subwoofer is not pictured):
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d7507464-067f-4e34-9935-e976180249d1/audio-spatialization-2.png)
 
 There are many standard speaker layouts and channel configurations. Typically, games make an assumption about speaker locations based on the standard configuration selected. There are methods of automatically determining speaker locations using noise bursts, sound tones, and microphone analysis, but this is almost never done for video games.
 
@@ -65,6 +71,8 @@ Given the listener and speaker geometries, a sound's relative location in the wo
 Simplifying the speaker arrangement to ignore the center channel in a 5.1 speaker arrangement, we can conceptualize the speaker arrangement as virtual locations within a game world. These locations are relative to the listener's location in the world.
 
 The pan calculation can then be described by the following diagram, where X represents the angle between the line that connects the listener's location to the right speaker, and the line between the listener location and a sound in the world.
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d20af130-1950-4142-8782-c67c8fba625f/audio-spatialization-3.png)
 
 If the angles of the speakers relative to the listener are known (or chosen according to a standard), this derived angle X can be used to compute a pan parameter that can be used in the linear pan algorithm or the equal power pan algorithm (see the **Performing Audio Panning** section below).
 
@@ -86,7 +94,11 @@ For stereo sources, each left and right channel is treated as a mono source. A s
 
 Note that the orientation of the left and right channels relative to the listener needs to be decided. Typically, for stereo spatialization, the left and right channels are oriented such that they are always orthogonal to the vector pointing from the listener to the source's position.
 
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c24cd150-62ff-4154-9ee3-50e96b18fdeb/audio-spatialization-4.png)
+
 For channel sources higher than stereo, which are typically even-value counts (4, 6, or 8), a similar algorithm can be employed. Instead of the spread parameter being defined as the distance (or half-distance) from the left and right channels, they are defined as the radius of a circle centered on the source's position. In this case, the source channel virtual points are typically points on the edge of the circle, spread equally.
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c3607b90-78f3-4624-b98a-b2cd3ef5f283/audio-spatialization-5.png)
 
 For higher channel spatialization, since there is no clear source orientation preference (like there was with stereo sources, where we can just prefer they maintain orthogonal orientation), we need to also supply a separate vector from which to orient the channel positions. Usually, the source's own orientation vector is used to orient the source channel positions.
 
@@ -105,6 +117,8 @@ GainLeft = X
 GainRight = 1 - X
 
 Linear panning, visualized, looks like like this:
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/25f5d370-0396-4a6e-9a75-7b482172119a/audio-spatialization-6.png)
 
 Linear panning is straightforward to compute but it has a fundamental drawback: loudness (volume), which is the term used to describe the perceptual experience of sound amplitude, is not determined by the actual amplitude of an audio signal but by the power of the audio signal. Power is equal to the square of the signal's amplitude. If the amplitude, or gain, of a sound is X, the power for panning calculations is computed by the following equations:
 
@@ -170,6 +184,8 @@ Sin2(θ) + Cos2(θ) = 1
 
 Graphing what this panning law outputs, it can be seen that the actual gain values are not linear:
 
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d1422f55-4a12-417d-ba94-d7b78e94e75c/audio-spatialization-7.png)
+
 For panning calculations involving a third dimension, such as height speakers, the equal power constraint would be calculated using the following equation:
 
 PowerTotal = GainA2 + GainB2 + GainC2 = 1.0
@@ -179,6 +195,8 @@ Note that most game audio engines forgo this calculation when panning to height 
 #### The Problem of Vector Flipping
 
 One issue with the panning algorithm is the case where a moving sound source traverses across the listener, such that the vector pointing from the listener to the position of the source instantly changes direction.
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a6c6e36b-c303-467c-966d-9f8c55229739/audio-spatialization-8.png)
 
 Since this vector is primarily used to determine gain values in a speaker array, it will result in a sudden change in gain from one moment to the next, as the sound moves from one side of the listener to the other. In the above diagram, between cases 2 and 3, the blue source moves across the listener origin and the vector which is used to compute gain values jumps from pointing forward to pointing behind. This "vector flip" will cause a discontinuity in the audio signal, which is perceived as a click or pop and is a classic edge case many engines which utilize 3D panning will fail to account for.
 
@@ -270,4 +288,6 @@ Instead of outputting the decoded audio out to actual surround sound hardware, i
 
 Unreal Engine provides several third-party spatialization plugins. For additional information, refer to the third-party's official documentation.
 
-Plugins handle channel management which may produce undesired results with multi-channel sources, as Unreal Engine only supports spatialization for mono and stereo sources.
+> [!NOTE]
+>
+> Plugins handle channel management which may produce undesired results with multi-channel sources, as Unreal Engine only supports spatialization for mono and stereo sources.

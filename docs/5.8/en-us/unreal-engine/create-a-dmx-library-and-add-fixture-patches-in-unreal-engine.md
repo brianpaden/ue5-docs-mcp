@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Create a DMX library and add Fixture Patches to send and receive DMX data.
+
 The DMX Library asset is the main DMX plugin data structure that holds information in regards to:
 
 * Controllers
@@ -32,7 +34,7 @@ As you make changes to the DMX Library, click the save icon to save your changes
 
 Each fixture has a set of attributes or channels that are predefined on the hardware level. These attributes are organized into groups called modes. DMX fixtures often have dozens of **modes**, enabling more and more functionality for every available mode. The more complex the mode, the more memory footprint it requires. This directly impacts the space that fixtures take within a mapped **Universe**.
 
-To add a fixture type to Unreal Engine, you can either [import a fixture type using GDTF](https://dev.epicgames.com/documentation/unreal-engine/create-a-dmx-library-and-add-fixture-patches-in-unreal-engine?application_version=5.8#importafixturetypeusinggdtf), or [create a fixture type manually](https://dev.epicgames.com/documentation/unreal-engine/create-a-dmx-library-and-add-fixture-patches-in-unreal-engine?application_version=5.8#createafixturetypemanually).
+To add a fixture type to Unreal Engine, you can either [import a fixture type using GDTF](create-a-dmx-library-and-add-fixture-patches-in-unreal-engine.md#importafixturetypeusinggdtf), or [create a fixture type manually](create-a-dmx-library-and-add-fixture-patches-in-unreal-engine.md#createafixturetypemanually).
 
 ### Import a Fixture Type Using GDTF
 
@@ -45,7 +47,9 @@ After you download a GDTF file, you can import and use it in Unreal Engine:
 1. Drag a GDTF file into the **Content Drawer** to import it.
 2. In the **GDTF Import Options** window, click **Import**.
 
-   Options to **Import Textures** and **Import Models** are not implemented in this engine version.
+   > [!NOTE]
+   >
+   > Options to **Import Textures** and **Import Models** are not implemented in this engine version.
 
 ![A screenshot showing the GDTF Import Options window.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/afdcf2f4-c9e6-471e-88c6-8686c14598d5/gdtf-options.png)
 
@@ -104,11 +108,11 @@ After a patch is added, it shows in the Fixture List on the left and in the Patc
 
 ## Receive and Send DMX Using Fixture Patches
 
-You can set up Fixture Patches to send and receive DMX values in any [Blueprint](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8).
+You can set up Fixture Patches to send and receive DMX values in any [Blueprint](blueprints-visual-scripting-in-unreal-engine.md).
 
-To receive DMX from Fixture Patches, you can either [use the Patches in a DMX component](https://dev.epicgames.com/documentation/unreal-engine/create-a-dmx-library-and-add-fixture-patches-in-unreal-engine?application_version=5.8#receivedmxusingadmxcomponent), or [use a Patch directly](https://dev.epicgames.com/documentation/unreal-engine/create-a-dmx-library-and-add-fixture-patches-in-unreal-engine?application_version=5.8#receivedmxusingapatch). Using a DMX component is more performant than using a Patch directly in most use cases, since the **On Fixture Patch Received** event only fires when DMX values change.
+To receive DMX from Fixture Patches, you can either [use the Patches in a DMX component](create-a-dmx-library-and-add-fixture-patches-in-unreal-engine.md#receivedmxusingadmxcomponent), or [use a Patch directly](create-a-dmx-library-and-add-fixture-patches-in-unreal-engine.md#receivedmxusingapatch). Using a DMX component is more performant than using a Patch directly in most use cases, since the **On Fixture Patch Received** event only fires when DMX values change.
 
-You can also [send DMX using a Patch](https://dev.epicgames.com/documentation/unreal-engine/create-a-dmx-library-and-add-fixture-patches-in-unreal-engine?application_version=5.8#senddmxusingapatch).
+You can also [send DMX using a Patch](create-a-dmx-library-and-add-fixture-patches-in-unreal-engine.md#senddmxusingapatch).
 
 ### Receive DMX Using A Patch
 
@@ -116,7 +120,7 @@ You can use the **Get Attribute Values** and **Get Normalized Attribute Values**
 
 To receive DMX using a Patch, follow these steps:
 
-1. [Create a blueprint of any class](https://dev.epicgames.com/documentation/unreal-engine/blueprint-basic-user-guide-in-unreal-engine?application_version=5.8) or open a blueprint from the **Content Drawer**.
+1. [Create a blueprint of any class](blueprint-basic-user-guide-in-unreal-engine.md) or open a blueprint from the **Content Drawer**.
 2. In the Blueprint editor, right-click in the **Event Graph** to bring up the context menu.
 3. Enter "Get DMX Fixture Patch" in the search bar and click **Get DMX Fixture Patch** to create a node.
 4. Drag off the **Out Fixture Patch** pin and enter "Get Attributes Values" or "Get Normalized Attributes Values" in the search bar, and click it to create a node.
@@ -128,7 +132,7 @@ To receive DMX using a Patch, follow these steps:
 
 To receive DMX using a DMX component, follow these steps:
 
-1. [Create a blueprint of any class](https://dev.epicgames.com/documentation/unreal-engine/blueprint-basic-user-guide-in-unreal-engine?application_version=5.8) or open a blueprint from the **Content Drawer**.
+1. [Create a blueprint of any class](blueprint-basic-user-guide-in-unreal-engine.md) or open a blueprint from the **Content Drawer**.
 2. In the **Components** panel, click **Add +** > **DMX**.
    1. If the **Components** panel isn't enabled, click **Window** > **Components** in the navigation menu.
 3. Click **DMX** in the **Components** panel.
@@ -142,7 +146,7 @@ To receive DMX using a DMX component, follow these steps:
 
 To send DMX using a Patch:
 
-1. [Create a blueprint of any class](https://dev.epicgames.com/documentation/unreal-engine/blueprint-basic-user-guide-in-unreal-engine?application_version=5.8) or open a blueprint from the **Content Drawer**.
+1. [Create a blueprint of any class](blueprint-basic-user-guide-in-unreal-engine.md) or open a blueprint from the **Content Drawer**.
 2. In the Blueprint editor, right-click on the **Event Graph** to bring up the context menu.
 3. Enter "Get DMX Fixture Patch" in the search bar and click **Get DMX Fixture Patch** to create a node.
 4. In the **Get DMX Fixture Patch** node, drag off the **Out Fixture Patch** pin and create a **Send DMX** node.

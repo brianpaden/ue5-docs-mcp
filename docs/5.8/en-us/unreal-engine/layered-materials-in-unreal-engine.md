@@ -4,13 +4,17 @@
 
 > Application Version: 5.8
 
-This document is an overview of the original Layered Materials workflow, which uses Material Functions to create complex layer blends. For information about the newer **Material Layers** feature in the Material Instance Editor, [read here](https://dev.epicgames.com/documentation/unreal-engine/using-material-layers-in-unreal-engine?application_version=5.8).
+An introductory document on using Material Functions to create complex layered Materials.
+
+> [!NOTE]
+>
+> This document is an overview of the original Layered Materials workflow, which uses Material Functions to create complex layer blends. For information about the newer **Material Layers** feature in the Material Instance Editor, [read here](using-material-layers-in-unreal-engine.md).
 
 **Layered Materials** provide a means to create a single Material that has a series of sub-Materials (or layers) that you can place across the surface of your objects using per-pixel operations such as masks. They are perfect for handling complex blending between unique surface types. In the image of the rockets below, the rocket on the far right is using a separate layer for the chrome, aluminum, and copper parts of the rocket. These are blended across the Material on a per-pixel basis.
 
 ![Layered Materials example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3951cdb8-4414-4c49-b75c-a086a13d3fb9/layeredmaterials.png)
 
-As a feature, Layered Materials exist as an extension of [Material Functions](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-functions-overview?application_version=5.8). Material Functions are self-contained node networks that perform a specific operation, such as a complex math equation. You can then reuse these functions at will in any number of Materials. Using the **[Make Material Attributes](https://dev.epicgames.com/documentation/unreal-engine/material-attributes-expressions-in-unreal-engine?application_version=5.8#makematerialattributes)** and **Break Material Attributes** nodes, you can define a full set of Material attributes entirely within a Material Function. You can then call these Material Functions in a base Material, and blend between them using Material Layer Blend Functions.
+As a feature, Layered Materials exist as an extension of [Material Functions](unreal-engine-material-functions-overview.md). Material Functions are self-contained node networks that perform a specific operation, such as a complex math equation. You can then reuse these functions at will in any number of Materials. Using the **[Make Material Attributes](material-attributes-expressions-in-unreal-engine.md#makematerialattributes)** and **Break Material Attributes** nodes, you can define a full set of Material attributes entirely within a Material Function. You can then call these Material Functions in a base Material, and blend between them using Material Layer Blend Functions.
 
 ![Chrome Material layer function](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ca3751f5-8af2-44f1-a9d2-a7becdbd6353/chrome-layer-function.png)
 
@@ -34,13 +38,15 @@ Your final object can now have multiple distinct Materials blended across its su
 
 Layered Materials allow you to create what would otherwise be a very complicated Material, and keep it much more manageable from a future editability standpoint.
 
-For instance, it is possible to create the effect of layered Materials using a conventional Material graph (without layers or functions). However, this would require complex networks to blend between different textures and values for each [Material input](https://dev.epicgames.com/documentation/unreal-engine/material-inputs-in-unreal-engine?application_version=5.8). Since most Materials make use of multiple inputs, the complexity of such a Material would increase significantly.
+For instance, it is possible to create the effect of layered Materials using a conventional Material graph (without layers or functions). However, this would require complex networks to blend between different textures and values for each [Material input](material-inputs-in-unreal-engine.md). Since most Materials make use of multiple inputs, the complexity of such a Material would increase significantly.
 
 ![Rocket image with layers](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c9db241d-f08a-4b67-95f1-457b55fc4508/rocketlayers.png)
 
 Consider the complexity of the network below, which uses no Material layers and blends a chrome and copper effect, as seen on the rocket above.
 
 **A traditional Material graph without layers.**
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a14d617f-46d8-44d6-adfb-4d69c3d2eab0/rocket_material_beforelayers.jpg)
 
 Click image to enlarge.
 
@@ -49,6 +55,8 @@ With a layered Material, each distinct Material type is contained within its own
 The network below achieves the same result as the one above, but the chrome and copper Materials are modularized into their own Material Functions.
 
 **This is the same Material using Material Functions as layers.**
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f3607469-27fe-4b71-98cf-d7e01ed93d5c/matierallayering.jpg)
 
 Click image to enlarge.
 
@@ -86,7 +94,7 @@ Within the Material Functions list in the Material Editor palette is a list of v
 
 ## Instancing Layered Materials
 
-Because Layered Materials are essentially Material Functions, parameterizing them for instancing requires some extra forethought. To make better use of **Scalar** and **Vector Parameters**, you can create a **Function Input** expression as part of a Material Layer. You can then connect a parameter into this input from the top-level Material. See the [Material Functions overview](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-functions-overview?application_version=5.8) for more information.
+Because Layered Materials are essentially Material Functions, parameterizing them for instancing requires some extra forethought. To make better use of **Scalar** and **Vector Parameters**, you can create a **Function Input** expression as part of a Material Layer. You can then connect a parameter into this input from the top-level Material. See the [Material Functions overview](unreal-engine-material-functions-overview.md) for more information.
 
 The flow works something like this:
 
@@ -112,6 +120,6 @@ Although Layered Materials are useful for handling multi-Material setups, you mu
 
 Keep in mind that all your layers are rendered simultaneously, and then blended. For instance, if you have four layers in a Material, for each pixel of your object the engine must test to see which of the four is blended and then reject any not in use. This added calculation makes the Material more performance intensive.
 
-Your first impulse may be to use Layered Materials any time you wish to have multiple surface types on an object. For example, on an automobile you may want to have a distinct layer for paint, another for steel, for rubber, for glass, and so on. Instead, it is more efficient to separate many of those layers at the geometry level. This creates more Material Elements on your objects, which increases draw calls, but is generally much more efficient. In short, if you can apply multiple Materials instead of using a Layered Material, then do so. If you must have per-pixel control over where Materials are placed, then use layered Material functions or [Material Layers](https://dev.epicgames.com/documentation/unreal-engine/using-material-layers-in-unreal-engine?application_version=5.8).
+Your first impulse may be to use Layered Materials any time you wish to have multiple surface types on an object. For example, on an automobile you may want to have a distinct layer for paint, another for steel, for rubber, for glass, and so on. Instead, it is more efficient to separate many of those layers at the geometry level. This creates more Material Elements on your objects, which increases draw calls, but is generally much more efficient. In short, if you can apply multiple Materials instead of using a Layered Material, then do so. If you must have per-pixel control over where Materials are placed, then use layered Material functions or [Material Layers](using-material-layers-in-unreal-engine.md).
 
 Although condensing multiple individual Materials down to one will reduce draw calls, the resulting Layered Material is generally too heavy for this to be used on mobile platforms.

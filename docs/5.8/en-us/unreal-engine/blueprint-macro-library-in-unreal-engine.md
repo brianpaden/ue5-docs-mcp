@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Blueprints that declare and define macros for reuse in other Blueprints.
+
 A **Blueprint Macro Library** is a container that holds a collection of **Macros** or self-contained graphs that can
 be placed as nodes in other Blueprints. These can be time-savers as they can store commonly used sequences of nodes
 complete with inputs and outputs for both execution and data transfer.

@@ -4,11 +4,15 @@
 
 > Application Version: 5.8
 
+The Virtual Studio showcases Unreal Engine's ability to exchange video feeds with professional grade SDI cards and devices.
+
 The Virtual Studio showcases the Unreal Engine's ability to integrate with professional quality video cards from AJA Video Systems and Blackmagic Design. If you have a supported card, you can use this Project to get started integrating the Unreal Engine into your video production pipeline.
 
 This showcase is set up to feature a real-life presenter, composited on the fly behind a virtual desk inside a virtual soundstage. You can leverage the same concept and setup to support other use cases for bringing live video into an Unreal Engine Level and capturing the rendered results to an output feed.
 
-For background information on the video configurations set up in this showcase, see the Quick Start guides for [AJA Video](https://dev.epicgames.com/documentation/unreal-engine/aja-video-io-quick-start-for-unreal-engine?application_version=5.8) and [Blackmagic Design](https://dev.epicgames.com/documentation/unreal-engine/blackmagic-video-io-quick-start-for-unreal-engine?application_version=5.8), and the page on [Supporting Multiple Media Configurations](https://dev.epicgames.com/documentation/unreal-engine/supporting-multiple-media-configurations-in-unreal-engine?application_version=5.8).
+> [!TIP]
+>
+> For background information on the video configurations set up in this showcase, see the Quick Start guides for [AJA Video](aja-video-io-quick-start-for-unreal-engine.md) and [Blackmagic Design](blackmagic-video-io-quick-start-for-unreal-engine.md), and the page on [Supporting Multiple Media Configurations](supporting-multiple-media-configurations-in-unreal-engine.md).
 
 ## Getting Started with the Video I/O Setup
 
@@ -30,7 +34,7 @@ If you need to change the default port assignments or media settings (like frame
 
 ![Media Profile Assets](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f33b1d26-43da-4a82-ab12-c49a78b1e486/virtual-studio-media-profiles.png "Media Profile Assets")
 
-For more information on how Media Profiles work, see [Supporting Multiple Media Configurations](https://dev.epicgames.com/documentation/unreal-engine/supporting-multiple-media-configurations-in-unreal-engine?application_version=5.8).
+For more information on how Media Profiles work, see [Supporting Multiple Media Configurations](supporting-multiple-media-configurations-in-unreal-engine.md).
 
 ## Media Sources and Playback
 
@@ -39,7 +43,7 @@ The Virtual Studio showcase uses two Media Bundles to bring in input video fee
 * Only one is set up to be visible by default. This feed appears composited into the scene behind the presenter's desk.
 
   ![Video feed 1](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/712536c1-03fa-4b31-9998-377a2ced490c/virtual-studio-video-feed-1.png "Video feed 1")
-* The second video feed is hidden in the Unreal Editor, so you won't see it by default until you switch cameras — either in the Media Capture panel, or using the on-screen capture controls at runtime. For details, see [Onscreen Capture Controls](https://dev.epicgames.com/documentation/unreal-engine/virtual-studio-sample-project-in-unreal-engine?application_version=5.8#on-screencapturecontrols) below. To force this second feed to show up in the Viewport in the Unreal Editor:
+* The second video feed is hidden in the Unreal Editor, so you won't see it by default until you switch cameras — either in the Media Capture panel, or using the on-screen capture controls at runtime. For details, see [Onscreen Capture Controls](virtual-studio-sample-project-in-unreal-engine.md#on-screencapturecontrols) below. To force this second feed to show up in the Viewport in the Unreal Editor:
 
   1. Select the **VirtualSetMediaInput2** Actor in the **World Outliner**.
 
@@ -58,7 +62,7 @@ Each of the two video input planes behind the presenter's desk is set up using a
 
 ![Media Bundle Assets](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5dfec09a-7352-4f1c-b519-e22674fd785c/virtual-studio-bundle-assets.png "Media Bundle Assets")
 
-To learn how to set up Media Bundles from scratch, see the [AJA Media I/O Quick Start Guide](https://dev.epicgames.com/documentation/unreal-engine/aja-video-io-quick-start-for-unreal-engine?application_version=5.8) or [Blackmagic Media I/O Quick Start Guide](https://dev.epicgames.com/documentation/unreal-engine/blackmagic-video-io-quick-start-for-unreal-engine?application_version=5.8) .
+To learn how to set up Media Bundles from scratch, see the [AJA Media I/O Quick Start Guide](aja-video-io-quick-start-for-unreal-engine.md) or [Blackmagic Media I/O Quick Start Guide](blackmagic-video-io-quick-start-for-unreal-engine.md) .
 
 One thing to note about the Media Bundles in the Virtual Studio showcase is that they don't use the default Blueprint class that is used by most Media Bundle Assets.
 
@@ -84,13 +88,15 @@ Similarly, **VideoBundle\_02** is set up to use the **MediaProxySource\_02** Ass
 
 If you open the **Project Settings** panel (select **Edit > Project Settings** from the main menu), and find the **Plugins > Media Profile** section, you'll see that each of those two Proxy Media Source Assets is also referenced in the **Media Source Proxy** list:
 
+![Project Settings proxy configuration](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/88c4759e-c684-4321-9f35-7df11a5363ae/virtual-studio-settings-proxy-config.png)
+
 The order of slots in this list corresponds to the order of the slots in the current Media Profile. For example, the **BlackmagicMediaProfile\_24fps\_10bit** is set up with two input Media Sources. Slot 0 reads an input feed from port 1 on the card, while slot 1 reads the input feed from port 2 on the card:
 
 ![Media Profile source configuration](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6b930e36-d97d-4051-ad1c-5d99e340b5ee/virtual-studio-mediaprofile-proxies.png "Media Profile source configuration")
 
 The result of this configuration is that while the Blackmagic Media Profile is active, the **VideoBundle\_01** draws its input feed from port 1 on the card through one proxy, while the **VideoBundle\_02**draws its input feed from port 2 on the card through a different proxy. When you change Media Profiles, those proxies automatically re-map the input feeds to the first two input sources defined in the new Media Profile, instantly changing the video feeds that you see in the Level.
 
-For more information on how Media Proxies work, see [Supporting Multiple Media Configurations](https://dev.epicgames.com/documentation/unreal-engine/supporting-multiple-media-configurations-in-unreal-engine?application_version=5.8).
+For more information on how Media Proxies work, see [Supporting Multiple Media Configurations](supporting-multiple-media-configurations-in-unreal-engine.md).
 
 ### Keying and Compositing
 
@@ -113,7 +119,9 @@ To set this up:
 
 ## Capturing Output Video
 
-In order to capture video from the Unreal Engine using the instructions in this section, you need to have a supported SDI card from AJA Video Systems or Blackmagic Design.
+> [!NOTE]
+>
+> In order to capture video from the Unreal Engine using the instructions in this section, you need to have a supported SDI card from AJA Video Systems or Blackmagic Design.
 
 To start sending video from the Unreal Editor to your AJA or Blackmagic card:
 
@@ -136,14 +144,19 @@ The showcase is also set up to send captures to the video card at runtime, using
 
 1. Click the arrow next to the Play button in the toolbar, and choose either the **New Editor Window (PIE)** or **Standalone Game** options.
 
-   Video capture from the Editor will only work when you play your Project in a **New Editor Window (PIE)** or a **Standalone Game**. It won't work in the default **Selected Viewport** mode, or in **Simulate** mode.
-   In addition, the viewport resolution of your Project (that is, the size of the rendered image the Unreal Engine generates each frame) must match the output resolution set in the active Media Profile, so that it will be the right size for the output video feed.
+   > [!NOTE]
+   >
+   > Video capture from the Editor will only work when you play your Project in a **New Editor Window (PIE)** or a **Standalone Game**. It won't work in the default **Selected Viewport** mode, or in **Simulate** mode.
+   > In addition, the viewport resolution of your Project (that is, the size of the rendered image the Unreal Engine generates each frame) must match the output resolution set in the active Media Profile, so that it will be the right size for the output video feed.
 2. You'll start with the front view of the presenter's desk, some controls on the top left, and a thumbnail image for each camera in the Level.
 
+   ![Virtual Studio runtime on-screen capture controls](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fe4740cb-d81b-4e39-8437-12cd85a27425/virtual-studio-runtime-capture-ui.png)
    * To change the current camera view, you can click any camera thumbnail, or you can click the **Next Camera** button (1) to cycle through the cameras.
    * Toggle the **Enable Video Output** checkbox (2) to start and stop sending the current viewport to the video card.
 
-The on-screen runtime capture controls are also set up to send the selected camera feed to the **MediaOutputProxy\_01** Asset, which the Project Settings forward on to the first output configured in the current Media Profile. For details on how this is set up, see the [On-screen Capture Controls](https://dev.epicgames.com/documentation/unreal-engine/virtual-studio-sample-project-in-unreal-engine?application_version=5.8#on-screencapturecontrols) section below.
+> [!TIP]
+>
+> The on-screen runtime capture controls are also set up to send the selected camera feed to the **MediaOutputProxy\_01** Asset, which the Project Settings forward on to the first output configured in the current Media Profile. For details on how this is set up, see the [On-screen Capture Controls](virtual-studio-sample-project-in-unreal-engine.md#on-screencapturecontrols) section below.
 
 ### On-screen Capture Controls
 
@@ -155,7 +168,11 @@ You'll find the Assets for the on-screen camera control UI in the *Virtual Set/B
 * Behind the scenes, all the work that happens when you click in the UI is handled by the **CameraSwitcher** Blueprint class. You can look in its event graphs to see the implementation of all the camera switching logic. The logic that relates to starting and stopping the video capture is in two main places:
 
   + In the Event Graph, the **Create Media Capture** node creates a new Media Capture object from the **MediaOutputProxy\_01**Asset that is set up in the **VideoOutputSettings** variable, and stores it in a variable called **Media Capture**.
+
+    ![Creating the Media Capture](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/232f4dd7-df86-42b0-a9ed-497a6ac232a2/virtual-studio-create-capture.png)
   + In the **Enable Video Output** function, that **Media Capture** variable is used to start and stop capturing the viewport.
+
+    ![Starting and stopping the capture](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d37c694b-f22f-40c2-ac93-bef18dddd526/virtual-studio-enablecapture.png)
 * The **CameraSwitcher** needs to be set up with a list of all the **VirtualSetMediaInput** objects that should be managed by the UI. When the Level is loaded, the **CameraSwitcherUI** automatically creates a new thumbnail for each input in this list.
 
 One instance of the **CameraSwitcher** Blueprint class is added to the Level. If you select this Actor in the viewport or in the **World Outliner**, you can use the settings in the **Details** panel to control its behavior.
@@ -176,16 +193,20 @@ One instance of the **CameraSwitcher** Blueprint class is added to the Level.
 
 The large video wall to the presenter's left doesn't rely on any input from any of the Media Profiles. It's mostly built using the basic building blocks provided by the Media Framework.
 
+![Video Wall](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5406d554-58ba-487e-b006-f83827918ae8/virtual-studio-video-wall.png)
+
 You'll find the Media Framework Assets used for the video wall inside the *Virtual\_Studio\_Kit/Textures/Video* folder.
 
 ![Video Wall Assets](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a8e0b77a-30c3-4136-9609-512553d66b76/video-wall-assets.png "Video Wall Assets")
 
 * **EngineFeatures** is a File Media Source that is set up to read video from an *.mp4* file, which you can find in the Project's *Movies* folder. **WallMediaPlayer** controls the playback of the video from that **EngineFeatures** file source. And when that WallMediaPlayer Asset was created, it automatically created a corresponding MediaTexture Asset, **T\_WallMediaPlayer**, to receive the frames read from the video source.  
-  For a step-by-step guide to creating these kinds of Assets to play back your own video files, see the [Play a Video File](https://dev.epicgames.com/documentation/unreal-engine/play-a-video-file-in-unreal-engine?application_version=5.8) how-to page.
+  For a step-by-step guide to creating these kinds of Assets to play back your own video files, see the [Play a Video File](play-a-video-file-in-unreal-engine.md) how-to page.
 * The **M\_WallVideoPlayer** Material samples the pixels from the **T\_WallMediaPlayer** Media Texture and sends them to the **Emissive** output. This gives the video a little extra glow when it is rendered on the screen.
 
   ![Video Wall Material Graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a8d586c7-b476-421a-82a4-42249c10994f/virtual-studio-video-wall-material.png "Video Wall Material Graph")
 * Finally, **WallPlayerSetup** is a Blueprint whose construction script starts the video wall playing back in a loop. An instance of this class is already placed in the Level, so the video begins playing on the wall each time the Level is loaded and the class is spawned. That way, the video wall is always playing in the background, regardless of whether you're in the Unreal Editor or running your Project.
+
+  ![Video Wall Blueprint setup script](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/89a6c6d3-e001-46aa-b0b8-9b962214c56b/virtual-studio-video-wall-bp.png)
 
   Click for full image.
 
@@ -195,7 +216,11 @@ The Virtual Studio sample contains a library of modular Assets that includes Sta
 
 You'll find this Asset library in the Content Browser, under the *Virtual\_Studio\_Kit* folder:
 
+![Virtual Studio Kit](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7715fe98-d0b6-4507-880f-21610fb6e24e/virtual-studio-kit.png)
+
 There are also several Levels in the *Maps* folder that contain prebuilt studios:
+
+![Virtual Studio prebuilt Levels](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/42916021-bd57-45a6-9488-1b819b2aec08/virtual-studio-maps.png)
 
 You can open these up in the Unreal Editor to see examples of the kind of virtual studio layouts you can construct using only the Assets in the kit.
 
@@ -205,6 +230,6 @@ You can open these up in the Unreal Editor to see examples of the kind of virtua
 
 **Drag the slider to see sample studio layouts**
 
-
-
-Unlike the default **TrackerlessStudio** Level that opens when you start working in the Virtual Studio sample, the other sample studio Levels in the Maps folder are not set up with cameras and media plates by default. If you want to bring SDI video feeds into one of these sample Levels, you'll have to set it up with new CineCamera Actors and VirtualSetMediaInput Actors. Follow through the sections above to understand the way the default Level is set up, and use this as a model that you apply in your own Level.
+> [!NOTE]
+>
+> Unlike the default **TrackerlessStudio** Level that opens when you start working in the Virtual Studio sample, the other sample studio Levels in the Maps folder are not set up with cameras and media plates by default. If you want to bring SDI video feeds into one of these sample Levels, you'll have to set it up with new CineCamera Actors and VirtualSetMediaInput Actors. Follow through the sections above to understand the way the default Level is set up, and use this as a model that you apply in your own Level.

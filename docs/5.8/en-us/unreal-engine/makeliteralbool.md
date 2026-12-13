@@ -1,8 +1,10 @@
 # MakeLiteralBool
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/MakeLiteralBool
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/makeliteralbool
 
 > Application Version: 5.8
+
+MakeLiteralBool (v2) Make a bool value
 
 ### Description
 

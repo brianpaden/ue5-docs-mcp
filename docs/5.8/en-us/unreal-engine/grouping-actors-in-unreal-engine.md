@@ -4,13 +4,17 @@
 
 > Application Version: 5.8
 
+How to create and work with groups of Actors in Unreal Engine.
+
 Group Actors together so you can manage multiple Actors at the same time. With Actor groups, you can:
 
 * Transform grouped Actors as a single unit through rotation, translation, and scaling. Individual Actor transformation is locked while Actors are part of a Group.
 * Temporarily unlock a group to transform individual Actors, then lock it again to freeze the Actors inside the group and prevent changes to an individual Actor's transforms.
 * Add and remove Actors from a group.
 
-An Actor can only belong to one group at a time.
+> [!NOTE]
+>
+> An Actor can only belong to one group at a time.
 
 Before you can group Actors together, you need to make sure that the **Allow Group Selection** option is enabled. This option is located in the **Settings** menu on the **Main Toolbar**. You can also toggle this option using the **Ctrl + Shift + G** keyboard shortcut.
 
@@ -31,7 +35,9 @@ Actor groups are delineated with green brackets in the **Viewport**.
 
 An Actor group consisting of four Static Mesh Actors. Any transformations will affect all Actors in this group simultaneously.
 
-It is not possible to group Actors that are in different Levels. Moving an Actor that is currently in a group from one Level to another will remove it from the existing group. However, you can move entire groups across Levels.
+> [!NOTE]
+>
+> It is not possible to group Actors that are in different Levels. Moving an Actor that is currently in a group from one Level to another will remove it from the existing group. However, you can move entire groups across Levels.
 
 When you group Actors together, you create a **Group Actor** in the **World Outliner**. To select all Actors in that group, you can select either the Group Actor or any member of the group.
 
@@ -39,7 +45,7 @@ When you group Actors together, you create a **Group Actor** in the **World Outl
 
 A Group Actor in the World Outliner.
 
-For more information about Actor selection, refer to the [Selecting Actors](https://dev.epicgames.com/documentation/unreal-engine/selecting-actors-in-unreal-engine?application_version=5.8) documentation.
+For more information about Actor selection, refer to the [Selecting Actors](selecting-actors-in-unreal-engine.md) documentation.
 
 ## Working with Actor Groups
 
@@ -53,10 +59,12 @@ When a selection contains at least one group and other ungrouped Actors, the **R
 
 Regrouping removes all selected Actors from any existing groups, then creates a new group from all selected Actors. Use this option to quickly create a new group out of a selection without needing to manually disband other groups.
 
-You can also use the **Ctrl + G** keyboard shortcut to regroup Actors. This shortcut behaves differently depending on whether you have selected:
-
-* **No Actor groups:** Ctrl + G creates a new group that contains all of the selected Actors.
-* **At least one Actor group:** Ctrl + G performs a regroup, as described above.
+> [!TIP]
+>
+> You can also use the **Ctrl + G** keyboard shortcut to regroup Actors. This shortcut behaves differently depending on whether you have selected:
+>
+> * **No Actor groups:** Ctrl + G creates a new group that contains all of the selected Actors.
+> * **At least one Actor group:** Ctrl + G performs a regroup, as described above.
 
 ### Ungrouping
 
@@ -64,7 +72,9 @@ The **Ungroup** option removes all Actors from the selected groups and deletes t
 
 For groups that are unlocked, the ungroup operation will remove the selected Actors from the group without attempting to keep them within any existing group hierarchy.
 
-You can also use the **Shift + G** keyboard shortcut to ungroup Actors and / or nested groups.
+> [!TIP]
+>
+> You can also use the **Shift + G** keyboard shortcut to ungroup Actors and / or nested groups.
 
 ### Lock and Unlock Group
 

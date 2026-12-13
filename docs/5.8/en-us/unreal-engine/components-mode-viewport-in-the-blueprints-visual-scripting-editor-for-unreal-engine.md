@@ -4,18 +4,20 @@
 
 > Application Version: 5.8
 
+Overview of the viewport in the Components mode of Blueprint Classes
+
 In the **Viewport**, in the Blueprint Editor, you can view and manipulate your Blueprint's components.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fc3db86e-7c62-4149-819c-92db1772854d/bp_viewport_.png)
+> [!NOTE]
+>
+> You can also manipulate a selected component by adjusting its values manually in the [Details](details-panel-in-the-blueprints-visual-scriting-editor-for-unreal-engine.md) panel.
 
-
-You can also manipulate a selected component by adjusting its values manually in the [Details](https://dev.epicgames.com/documentation/unreal-engine/details-panel-in-the-blueprints-visual-scriting-editor-for-unreal-engine?application_version=5.8) panel.
-
-Selecting a component in the [Component](https://dev.epicgames.com/documentation/unreal-engine/components-window-in-unreal-engine?application_version=5.8) list selects that component in the **Viewport** too, and populates the **Details** panel with its property information.
+Selecting a component in the [Component](components-window-in-unreal-engine.md) list selects that component in the **Viewport** too, and populates the **Details** panel with its property information.
 
 You can use the transformation widgets in the **Viewport** to adjust the location, rotation, and scale of selected components. For more information about transformation widgets, see [Interactive Transforms](https://dev.epicgames.com/documentation/404).
 
-You can navigate in the Blueprint Editor's **Viewport** in the same ways in which you navigate in the Level Editor's **Viewport**. For more information, see [Viewport Controls](https://dev.epicgames.com/documentation/unreal-engine/viewport-controls-in-unreal-engine?application_version=5.8).
+You can navigate in the Blueprint Editor's **Viewport** in the same ways in which you navigate in the Level Editor's **Viewport**. For more information, see [Viewport Controls](viewport-controls-in-unreal-engine.md).
 
 ## The View Menu
 
@@ -30,4 +32,4 @@ The **View** drop-down menu, in the **Viewport**'s upper-left corner, has somewh
 | **Show Floor** | Toggles whether a floor is displayed to assist with the placement of components. |
 | **Show Grid** | Toggles viewport grid. |
 
-For more information about the Level Editor **Viewport**, see the [Main Editor Viewports](https://dev.epicgames.com/documentation/unreal-engine/editor-viewports-in-unreal-engine?application_version=5.8) documentation.
+For more information about the Level Editor **Viewport**, see the [Main Editor Viewports](editor-viewports-in-unreal-engine.md) documentation.

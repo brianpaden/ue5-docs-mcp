@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Going over how to improve the normals on geometry that is generated using the Proxy Geometry Tool set.
+
 The extreme constraints on Fortnite memory usage call for very efficient use of Level of Detail (LOD) meshes. For most of the proxies, very small Base Color Textures where generated and no Normal map is used. Because of this, this approach requires the highest quality normals on the proxy mesh itself. In the following How-To we will take a look at how you can specify how the Normals of a Static Mesh are calculated when using the Proxy Geometry tools.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b6fe7b7b-728f-4d0c-8c95-cc27ef2b0eb6/hardedgesplit_10.png)
@@ -27,13 +29,15 @@ In the following section we will take a look at how you can adjust the manner in
 5. Under the Proxy Settings, expand the **Material Settings** section and disable the **Normal Map** option.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2057107b-9bc5-47f2-ae5a-e352f5ee96e0/hardedegesplit_01.png "HardEdegeSplit_01.png")
-
-
-   If you don't disable the Normals here, you will not see the correct results because you will be seeing the Normals from the Normal map, and not from the generated Static Mesh.
+   > [!NOTE]
+   >
+   > If you don't disable the Normals here, you will not see the correct results because you will be seeing the Normals from the Normal map, and not from the generated Static Mesh.
 6. Next, click the box next to the **Hard Edge Angle** option to disable it. This disables all normal calculations on the generated Static Mesh.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/edcae68c-21a2-4f07-8d59-94d42cc9ccd7/hardedegesplit_02.png "HardEdegeSplit_02.png")
 7. Next, click the **Merge Actors** button and input a name and location in the **Content Browser** for the newly created Static Mesh. Then click the **Save** button to start the merging process.
+
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/142fa818-55a3-4433-b956-2c0af8f60857/gapfilling_06.png)
 8. Once everything has completed, open up the newly created Static Mesh, which should look something like the following image.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/965afb34-a7b0-4942-9378-f1a9b469ae91/hardedegesplit_03.png "HardEdegeSplit_03.png")

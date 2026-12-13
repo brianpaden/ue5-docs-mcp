@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-When creating and using [IK Retargeter](https://dev.epicgames.com/documentation/404) assets to retarget animations for characters and objects using [IK Rigs](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-ik-rig?application_version=5.8) in **Unreal Engine**, you can use custom [Python scripting](https://dev.epicgames.com/documentation/404) to control and automate IK Retargeter asset workflows.
+Using Python scripts to create and edit IK Retargeter assets to retarget character animations.
+
+When creating and using [IK Retargeter](https://dev.epicgames.com/documentation/404) assets to retarget animations for characters and objects using [IK Rigs](unreal-engine-ik-rig.md) in **Unreal Engine**, you can use custom [Python scripting](https://dev.epicgames.com/documentation/404) to control and automate IK Retargeter asset workflows.
 
 This document provides an overview and example python scripts you can reference and use to edit and interface with IK Retargeter assets.
 
@@ -74,7 +76,9 @@ rtg_controller = unreal.IKRetargeterController.get_controller(rtg)
 
 To run a retarget, you must provide a source and a target IK Rig. In this case, we are going to create an IK Retargeter asset to retarget animations from the Manny Character to the Quinn Character, which means we can assign the `IK_Mannequin` as both the source and target.
 
-You can access the Manny and Quinn Skeletal Mesh characters, as well as the `IK_Mannequin` IK Rig asset, using the [Third Person Template project](https://dev.epicgames.com/documentation/404).
+> [!NOTE]
+>
+> You can access the Manny and Quinn Skeletal Mesh characters, as well as the `IK_Mannequin` IK Rig asset, using the [Third Person Template project](https://dev.epicgames.com/documentation/404).
 
 ```
 # Load the Source and Target IK Rigs.

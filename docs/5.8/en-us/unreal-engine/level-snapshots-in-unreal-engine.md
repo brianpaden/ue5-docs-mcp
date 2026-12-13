@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Save and restore specific layouts of your Level's Actors using Level Snapshots
+
 **Level Snapshots** enable you to save a particular configuration of the **Actors** in the **World Outliner** of your Level and instantly restore your scene to that state. This can dramatically streamline complex setups and avoid duplication and management of multiple variations of the same Level for different scenarios. Level Snapshots are especially useful for Virtual Production, as they enable users to reset virtual environments to their starting position between takes as well as track per-shot changes that may occur during a shoot while preserving the base starting point of the Level.
 
 Users also have the flexibility to selectively restore only certain Actors or Properties from a Level Snapshot in order to account for bespoke needs in the moment that can vary from one situation to the next. For example, you can choose to restore only the lighting from a Level Snapshots or the position of a single actor. Experienced users can construct custom filters using **Blueprints** to manage the restoration of Actors / Properties on the most complex Level setups and automate common project-specific requests.
@@ -19,9 +21,9 @@ In order to enable the Level Snapshot feature, you need to install the Level Sna
 5. the editor will prompt you to restart.
 
 ![Level Snapshot plugin in the Plugins window](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/923af98e-cd55-4ab3-ad02-c61cd0ef862a/level-snapshot-plugin.png)
-
-
-Support for **nDisplay** in Level Snapshots is through a separate plugin. This is important for using In-Camera VFX. If you aren't using nDisplay for your project, you don't need to enable the nDisplay Support for Level Snapshots plugin.
+> [!NOTE]
+>
+> Support for **nDisplay** in Level Snapshots is through a separate plugin. This is important for using In-Camera VFX. If you aren't using nDisplay for your project, you don't need to enable the nDisplay Support for Level Snapshots plugin.
 
 Once the engine restart is complete, you can take Level Snapshots, access the Level Snapshots menu in the **Main Toolbar**, and open the **Level Snapshots window**.
 
@@ -36,8 +38,10 @@ There are three ways to take a Level Snapshot:
    ![Level Snapshots main toolbar button](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1ba4ecc3-c04c-4c0f-8406-ce3405da0253/level-snapshot-toolbar-button.png)
 2. By clicking the **Take Snapshot** button in the Level Snapshot window.
 
+   ![Take Snapshot in the Level Snapshot window](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9495c5fc-4b62-4b86-8fd9-615876edcfa4/level-snapshot-window.png)
+
    Click image to expand.
-3. By activating **Take Snapshot** using the [Remote Control Web Application](https://dev.epicgames.com/documentation/unreal-engine/remote-control-web-application-for-unreal-engine?application_version=5.8).
+3. By activating **Take Snapshot** using the [Remote Control Web Application](remote-control-web-application-for-unreal-engine.md).
 
 All three of these methods will open the **Create Level Snapshot** window.
 
@@ -47,7 +51,9 @@ By default the new Level Snapshot shown in the Create Level Snapshot window will
 
 The Level Snapshot will be saved as an Asset in the directory shown under **Root Directory** in the Create Level Snapshot window, which will be named LevelSnapshots by default. The subdirectory location of a specific Level Snapshot will be based on the **Map (Level)** name and the **date (year-month-day)** the Level Snapshot was taken. You can change both the root directory and the subdirectory of a particular Level Snapshot. You can also change the default naming pattern for new Level Snapshots.
 
-If you rename a Level Snapshot before saving it, be careful not to overwrite it with another Level Snapshot, because the revised name will become the new default unless you change or revert it.
+> [!NOTE]
+>
+> If you rename a Level Snapshot before saving it, be careful not to overwrite it with another Level Snapshot, because the revised name will become the new default unless you change or revert it.
 
 ## Working With Level Snapshots
 
@@ -62,15 +68,21 @@ When you restore a Level Snapshot, any changes to Actors made since the Level Sn
 * All Actor transforms will be reverted to their saved states.
 * Any changes to Actor properties will be reverted to their saved states.
 
+![Restore Level Snapshot button in the Level Snapshot window](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/81467e7b-4346-4bad-a075-ddeed0ee49ae/restore-level-snapshot.png)
+
 Click image to expand.
 
-You can undo the Restore Level Snapshot action.
+> [!NOTE]
+>
+> You can undo the Restore Level Snapshot action.
 
 When you click a Level Snapshot, the right-hand side of the Level Snapshot window will show a list of all the Actors as well as their Components and properties that will be reverted to the states saved in the Level Snapshot.
 
-You can use the checkboxes to manually apply or ignore specific changes, or use custom filters to specify which changes to apply or ignore; see [Creating Custom Filters](https://dev.epicgames.com/documentation/unreal-engine/level-snapshots-in-unreal-engine?application_version=5.8#creatingcustomfilters) for more information on custom filters.
+You can use the checkboxes to manually apply or ignore specific changes, or use custom filters to specify which changes to apply or ignore; see [Creating Custom Filters](level-snapshots-in-unreal-engine.md#creatingcustomfilters) for more information on custom filters.
 
-If you have multiple Levels in your Project, only the Level Snapshots associated with the currently open Level will be visible in the Level Snapshot window. Level Snapshots associated with other Levels will only be shown when those Levels are opened in the editor.
+> [!NOTE]
+>
+> If you have multiple Levels in your Project, only the Level Snapshots associated with the currently open Level will be visible in the Level Snapshot window. Level Snapshots associated with other Levels will only be shown when those Levels are opened in the editor.
 
 ### Known Limitations
 
@@ -88,14 +100,14 @@ The middle area of the Level Snapshot window contains the custom filters. You ca
 
 When you hover over a filter, you will see a green or red bar on the left side, a checkbox, and a trash can.
 
-* Clicking the green bar will turn it red, which negates the filter, reversing its function. For example, if you had a filter that only included Actors with a particular tag, clicking it would cause those Actors to be excluded, and everything else to be included. Conversely, clicking the red bar turns it green, returning the filter to its original function. Refer to [Negating Level Snapshot Filters](https://dev.epicgames.com/documentation/unreal-engine/level-snapshots-in-unreal-engine?application_version=5.8#negatinglevelsnapshotfilters) for more information.
+* Clicking the green bar will turn it red, which negates the filter, reversing its function. For example, if you had a filter that only included Actors with a particular tag, clicking it would cause those Actors to be excluded, and everything else to be included. Conversely, clicking the red bar turns it green, returning the filter to its original function. Refer to [Negating Level Snapshot Filters](level-snapshots-in-unreal-engine.md#negatinglevelsnapshotfilters) for more information.
 * Clicking the checkbox disables the filter, and will gray it out to show it is not in use.
 * Clicking the trash can icon will delete the filter.
 
 ![Level Snapshot filters](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cba95e92-ff0b-434a-af96-082310a8a2c0/filter-close-up.png)
-
-
-You can also negate the filter, undo negation, and enable or disable a filter from the filter properties. See the [Level Snapshot Filter Reference](https://dev.epicgames.com/documentation/unreal-engine/level-snapshot-filter-reference-for-unreal-engine?application_version=5.8) for more details.
+> [!NOTE]
+>
+> You can also negate the filter, undo negation, and enable or disable a filter from the filter properties. See the [Level Snapshot Filter Reference](level-snapshot-filter-reference-for-unreal-engine.md) for more details.
 
 ### Custom Filter Basics
 
@@ -104,7 +116,7 @@ To create a basic custom filter, follow these steps:
 1. Begin by clicking the **+Filter Group** button to add a new **Filter Group**.
 
    ![The Add Filter Group button](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ee5d8558-a6d3-48c1-a9c3-ffee0a39d69d/add-filter-group.png)
-2. Click the **Add Filter** dropdown, and either select one of the common filters, or expand the **C++ Filters** submenu to select a filter. If you have created a [custom filter using Blueprints](https://dev.epicgames.com/documentation/unreal-engine/level-snapshots-in-unreal-engine?application_version=5.8#creatingblueprintfilters), you can select it from the **Blueprint Filters** submenu. You can also use the **Search** text box to find a particular filter to add.
+2. Click the **Add Filter** dropdown, and either select one of the common filters, or expand the **C++ Filters** submenu to select a filter. If you have created a [custom filter using Blueprints](level-snapshots-in-unreal-engine.md#creatingblueprintfilters), you can select it from the **Blueprint Filters** submenu. You can also use the **Search** text box to find a particular filter to add.
 
    * You can set specific filters as favorites that can be quickly dragged into Filter Groups.
 
@@ -114,14 +126,18 @@ To create a basic custom filter, follow these steps:
      ![Common filters in the Add filter menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3207ce88-8914-4156-9729-812ef2a741ef/add-filter.png)
 3. Once you have added a filter, select it to modify its properties. Most filters will have at least one property that you need to set before it is functional. For example, the **Actor Has Tag Filter** needs you to provide an Actor tag that it uses to filter the Level Snapshots. Refer to the Level Snapshot Filter Reference for more details.
 
+   ![Level Snapshot filter properties](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9567d9fc-e30b-4bc2-ad1a-37b6698ab56d/filter-properties.png)
+
    Click image to expand.
 4. Select a saved Level Snapshot, then click **Refresh Results**. The Actors saved in the Level Snapshot will now be filtered according to the filter you configured.
+
+   ![Level Snapshot filtered Actors results](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e598c931-5b28-4759-91bf-70983a92f021/filtered-result.png)
 
    Click image to expand.
 5. To save your new filter, open the **Load / Save Filter** dropdown, and select **Save As**. A new window opens, where you can name your filter and select the directory to save it in as an Asset.
 
    ![Load and save filter menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/50d23169-0cbb-4c0b-8517-6a25f2e102a2/save-filter-as.png)
-
+   ![Saving a filter as an Asset](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6c202a6e-c49b-4ac5-a460-38cce596aa74/save-filter.png)
 
    Click image to expand.
 6. You can also load saved filters by opening the **Load / Save Filter** dropdown, selecting the filter Asset you want to load from the displayed list , then clicking **Load filter**. If you have a large number of saved filters, you can use the **Search** bar to find a specific filter.
@@ -141,15 +157,17 @@ Level Snapshot filters have advanced features that allow for complex combination
   + **Exclude**, which excludes the results of the filter and includes everything else.
   + **Do Not Care**, which includes or excludes Actors directly affected by the filter according to the negation setting, but does not care about the state of any other Actor.
 
-  Refer to the [Level Snapshot Filter Reference](https://dev.epicgames.com/documentation/unreal-engine/level-snapshot-filter-reference-for-unreal-engine?application_version=5.8) for more details.
+  Refer to the [Level Snapshot Filter Reference](level-snapshot-filter-reference-for-unreal-engine.md) for more details.
 
   ![Default Result property dropdown](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/be2e9c43-73c8-4740-ae2f-ac13629a6ae5/filter-default-result-dropdown.png)
 
-Negating a filter set to Exclude in the Default Result property will actually include the filter's results. Be careful to use well-defined logic as much as possible, so as not to confuse the function of your filter. Refer to [Negating Level Snapshot Filters](https://dev.epicgames.com/documentation/unreal-engine/level-snapshots-in-unreal-engine?application_version=5.8#negatinglevelsnapshotfilters) for more information.
+> [!WARNING]
+>
+> Negating a filter set to Exclude in the Default Result property will actually include the filter's results. Be careful to use well-defined logic as much as possible, so as not to confuse the function of your filter. Refer to [Negating Level Snapshot Filters](level-snapshots-in-unreal-engine.md#negatinglevelsnapshotfilters) for more information.
 
-
-
-Because of the potential for complex interactions between filters, we highly recommend that you carefully name your filters to identify their functionality, especially if other users will be using the filters you create.
+> [!TIP]
+>
+> Because of the potential for complex interactions between filters, we highly recommend that you carefully name your filters to identify their functionality, especially if other users will be using the filters you create.
 
 ### Level Snapshot Filter Logic
 
@@ -183,11 +201,15 @@ Certain default C++ filters have additional properties that can also affect the 
 
 ### Creating Blueprint Filters
 
-This section assumes you are already familiar with Blueprints. For more information, refer to the [Blueprints](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8) documentation.
+> [!NOTE]
+>
+> This section assumes you are already familiar with Blueprints. For more information, refer to the [Blueprints](blueprints-visual-scripting-in-unreal-engine.md) documentation.
 
 In order to create a new Level Snapshots Blueprint Filter, follow these steps:
 
 1. Create a new Blueprint using the Level Snapshot Blueprint Filter base class.
+
+   ![Level Snapshot Blueprint Filter base class in the Create Blueprint window](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cc804776-76d4-4fd4-89c9-3daf5251489b/level-snapshot-blueprint-filter.png)
 
    Click image to expand.
 2. Select an Override Function from the available options:
@@ -197,11 +219,17 @@ In order to create a new Level Snapshots Blueprint Filter, follow these steps:
    * Is Deleted Actor Valid: Decides whether an Actor that was deleted from the Level (since the Level Snapshot was taken) should be respawned.
    * Is Property Valid: Decides whether a Property can be restored.
 
+     ![Selecting an Override Function for the Blueprint filter](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4868772f-015f-4396-89f1-090a90a41693/level-snapshot-filter-blueprint-1.png)
+
      Click image to expand.
 3. The selected Override function (in the example below, Is Actor Valid) opens in a new graph, with some default nodes.
 
+   ![Is Actor Valid function default Blueprint nodes](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/888773ea-d9e3-4d1f-82c3-194707965de0/level-snapshot-filter-blueprint-2.png)
+
    Click image to expand.
 4. Drag off the **Parameters** output pin of the **Is Actor Valid** node, and add a **Break** node.
+
+   ![Add a Break node to the Blueprint filter](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9cbb0d1e-20f7-445e-aa0e-68be0550f7f3/level-snapshot-filter-blueprint-3.png)
 
    Click image to expand.
 
@@ -209,16 +237,22 @@ In order to create a new Level Snapshots Blueprint Filter, follow these steps:
    For the rest of this example, we will create a filter which checks whether a Snapshot Actor is a Skylight.
 5. Remove the default parent, then add whatever node is appropriate to validate and connect it to the Break node. In the example below, we selected a **Cast to Skylight** node and connected its **Object** input pin to the **Snapshot Actor** output pin of the **Break** node.
 
+   ![Adding Cast to Skylight node to Blueprint filter](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8af4327d-cb88-46f8-8b83-982d53269bea/level-snapshot-filter-blueprint-4.png)
+
    Click image to expand.
 6. Connect the **Is Actor Valid** node output pin to the **Cast To Skylight** node input pin. Duplicate the **Return** node, and connect one to the main output pin of the **Cast To Skylight** node, and the other to the **Cast Failed** output pin.
 7. Choose **Include** for the **Return Value** of the **Return** node connected to the main output pin of the **Cast To Skylight** node, and choose **Exclude** for the **Return Value** of the node connected to the **Cast Failed** output pin.
 
+   ![Connect Return nodes and set Return values](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bf5db22a-1ba9-41a1-b3a8-348e0411516c/level-snapshot-filter-blueprint-5.png)
+
    Click image to expand.
 8. **Save** and **Compile** the Blueprint. The resulting filter, when used on a Level Snapshot, will only include Skylight Actors in the Level Snapshot.
 
-If your Blueprint filter includes a variable that you expose as instance editable (shown by the open eye icon next to the variable in the My Blueprint panel), it will appear in the properties of that Level Snapshot filter when used.
-
-![Adding a visible variable to your Blueprint filter](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a37a5a09-29ca-4765-bd5d-158885a6099a/level-filter-visible-variable.png)
+> [!NOTE]
+>
+> If your Blueprint filter includes a variable that you expose as instance editable (shown by the open eye icon next to the variable in the My Blueprint panel), it will appear in the properties of that Level Snapshot filter when used.
+>
+> ![Adding a visible variable to your Blueprint filter](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a37a5a09-29ca-4765-bd5d-158885a6099a/level-filter-visible-variable.png)
 
 ## Level Snapshot Plugin Settings
 

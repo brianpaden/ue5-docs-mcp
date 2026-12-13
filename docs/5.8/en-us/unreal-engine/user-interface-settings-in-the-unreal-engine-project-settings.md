@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the User Interface Settings section of the Unreal Engine Project Settings.
+
 ## User Interface
 
 ### Focus

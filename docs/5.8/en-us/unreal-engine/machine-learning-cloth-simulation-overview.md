@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of Machine Learning Cloth Simulation in Unreal Engine.
+
 ## Introducing the Machine Learning Cloth Simulation System
 
 [Video: V_u4gErl](https://dev.epicgames.com/community/api/cms/videos/V_u4gErl/embed.html)
@@ -28,20 +30,8 @@ The first component is a **low-frequency deformation** similar to the neural mor
 
 This component is modeled with a multi-layer perceptron (MLP) network, which predicts a set of coefficients using the Skeletal Mesh pose as input. The low-frequency deltas are computed as:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "low_frequency_deltas = mean_delta + coeffs * basis",
-  "lines_of_code": 1,
-  "id": 55985,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo1NTk4NSwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjM1OjQ2KzAwOjAwIn0=--844bb6e0a493606c7268eb8b6732aa79148da59b4e06fe0bd4f29cebfaac9a37",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+low_frequency_deltas = mean_delta + coeffs * basis
 ```
 
 The basis can be learned at training time or pre-computed using principal component analysis (PCA).
@@ -52,64 +42,24 @@ The second component is a **high-frequency deformation** computed using the **Ne
 
 This component takes the coefficients from the first component and applies a nearest neighbor search in a Nearest Neighbor dataset, namely:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "high_frequency_deltas = NearestNeighborSearch(coeffs)",
-  "lines_of_code": 1,
-  "id": 55986,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo1NTk4NiwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjM1OjQ2KzAwOjAwIn0=--cdde1599ed8696c1b0e258f9fe504f8111a894bc3ca454b845713215043d6479",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+high_frequency_deltas = NearestNeighborSearch(coeffs)
 ```
 
 For this component, one should prepare a small, but diverse set of poses and simulate clothing to settle on each of the poses. Ideally the poses should be taken from some key frames of the animations in-game. For optimal results, between 50 and 100 poses are recommended for a humanoid character.
 
 Using this technique, the vertex delta is calculated as follows:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "vertex_delta = low_frequency_deltas + high_frequency_deltas",
-  "lines_of_code": 1,
-  "id": 55987,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo1NTk4NywidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjM1OjQ2KzAwOjAwIn0=--f9f5bb132a68b50ee67069418d421c750f139dc42c256d9f625b92913327aa9b",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+vertex_delta = low_frequency_deltas + high_frequency_deltas
 ```
 
 For the trained dataset, you can generate the final cloth position for each pose by using the **Chaos Cloth Generator** tool under the **ML Deformer Editor** in Unreal Engine. This will simulate the cloth and generate a Geometry Cache that can be used in real-time.
 
 Alternatively, you can use external cloth simulation solvers (such as Houdini Vellum). For each pose, simulate the cloth until settlement and save the settled cloth in the Geometry Cache. You can import the cache into Unreal Engine as an Alembic file.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Follow the <a href=\"https://dev.epicgames.com/community/learning/tutorials/PdRX/unreal-engine-ml-cloth-generation\">ML Cloth Generation tutorial</a> to learn how to generate the Geometry Cache inside Unreal Engine.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Follow the [ML Cloth Generation tutorial](https://dev.epicgames.com/community/learning/tutorials/PdRX/unreal-engine-ml-cloth-generation) to learn how to generate the Geometry Cache inside Unreal Engine.
 
 For best results, you should manually choose the most relevant poses for the dataset. However, it is possible to do automatic pose selection with the **KMeans Pose Generator**. The generator takes an animation sequence and runs the KMeans algorithm to generate a list of entries for the Nearest Neighbor dataset.
 

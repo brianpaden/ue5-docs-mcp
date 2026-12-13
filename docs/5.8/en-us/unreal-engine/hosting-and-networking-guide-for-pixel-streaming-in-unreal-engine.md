@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
-Even without prior experience developing or deploying web services, you should be able to get the Pixel Streaming setup described in the [Overview](https://dev.epicgames.com/documentation/unreal-engine/overview-of-pixel-streaming-in-unreal-engine?application_version=5.8) and [Quickstart Guide](https://dev.epicgames.com/documentation/unreal-engine/getting-started-with-pixel-streaming-in-unreal-engine?application_version=5.8) pages to work within a simple local area network. However, if you try to deploy your service over more complex networks or over the open Internet, or if you want to redesign the user experience and connection flow, you might need to rethink your setup.
+Advanced networking configuration and other considerations for hosting the Pixel Streaming system.
+
+Even without prior experience developing or deploying web services, you should be able to get the Pixel Streaming setup described in the [Overview](overview-of-pixel-streaming-in-unreal-engine.md) and [Quickstart Guide](getting-started-with-pixel-streaming-in-unreal-engine.md) pages to work within a simple local area network. However, if you try to deploy your service over more complex networks or over the open Internet, or if you want to redesign the user experience and connection flow, you might need to rethink your setup.
 
 The signalling server, web server, and matchmaker server that accompany Pixel Streaming are a reference implementation only. We do not view them as being a complete solution for all cases, rather, we encourage you to modify them for your own purposes. To this end, we provide the signalling server and web server in the newly made [Pixel Streaming Infrastructure (external website)](https://github.com/EpicGamesExt/PixelStreamingInfrastructure/) so they can be freely distributed as per the Unreal Engine [EULA](https://www.unrealengine.com/en-US/eula/publishing) (see Distribution and sublicensing of Examples).
 
-For more information regarding the Pixel Streaming front end and web servers, please refer to the [Pixel Streaming Infrastructure](https://dev.epicgames.com/documentation/unreal-engine/pixel-streaming-infrastructure?application_version=5.8) page.
+For more information regarding the Pixel Streaming front end and web servers, please refer to the [Pixel Streaming Infrastructure](pixel-streaming-infrastructure.md) page.
 
 ## STUN and TURN Servers
 
@@ -24,26 +26,10 @@ The STUN and TURN protocols together, along with the ability to fall back from o
 
 You can find several [open-source implementations](https://github.com/coturn/coturn) of STUN and TURN servers on the Internet. There are even [public STUN servers](https://gist.github.com/mondain/b0ec1cf5f60ae726202e) that you can use for free instead of hosting your own, although you should exercise caution when using a service that you are not hosting yourself. Because of the throughput and bandwidth involved in relaying media through the TURN protocol, public TURN services are rarely available for free.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For convenience, the <code>SignallingWebServer/platform_scripts/</code> folder contains scripts to run <strong>CoTURN</strong> on Windows, Linux, and Mac. CoTURN is a free and open source STUN / TURN server that is production ready. We have removed the STUN and TURN reference servers we shipped in the past as these were not production-grade.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> For convenience, the `SignallingWebServer/platform_scripts/` folder contains scripts to run **CoTURN** on Windows, Linux, and Mac. CoTURN is a free and open source STUN / TURN server that is production ready. We have removed the STUN and TURN reference servers we shipped in the past as these were not production-grade.
 
-To set up Pixel Streaming to use ICE connections, you need to set the host names of the STUN and TURN servers you want to use in the **peerConnectionOptions** configuration parameter for the Signaling and Web Server. For details on how to format this parameter, and how to supply it, see the [Pixel Streaming Reference](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-pixel-streaming-reference?application_version=5.8).
+To set up Pixel Streaming to use ICE connections, you need to set the host names of the STUN and TURN servers you want to use in the **peerConnectionOptions** configuration parameter for the Signaling and Web Server. For details on how to format this parameter, and how to supply it, see the [Pixel Streaming Reference](unreal-engine-pixel-streaming-reference.md).
 
 In addition, if you're hosting your own STUN or TURN server, you must make sure that the IP address and port you specify for it in the **peerConnectionOptions** parameter are visible on the open Internet.
 
@@ -59,7 +45,7 @@ For these kinds of scenarios, you can have one Unreal Engine instance running wi
 
 In this scenario, you could customize each different HTML player page and its JavaScript environment to expose only the controls you want. Then, each class of users would need to request a different URL from the Signaling and Web Server. For example, maybe the presenter loads `http://yourhostname/presenter.html` and other users load `http://yourhostname/attendee.html`.
 
-For more details on how to customize the player page, see [Customizing the Player Web Page](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-pixel-streaming-reference?application_version=5.8).
+For more details on how to customize the player page, see [Customizing the Player Web Page](unreal-engine-pixel-streaming-reference.md).
 
 ## Scaling on Demand
 
@@ -75,24 +61,8 @@ A Selective Forwarding Unit (SFU) is a server which intelligently routes media s
 
 When using the SFU Pixel Streaming, it implements the simulcast strategy for adapting stream bandwidth. In the simulcast strategy, the Unreal Instance generates multiple streams at different resolutions. The SFU then selects which quality variant of the stream to transmit to the recipient based on the recipient's network conditions.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "At this time the SFU feature of Pixel Streaming is experimental.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> At this time the SFU feature of Pixel Streaming is experimental.
 
 ![SFUSetup](https://dev.epicgames.com/community/api/documentation/image/0c22fe96-b096-4753-9b77-9730ad809da2)
 
@@ -106,24 +76,8 @@ Configuration of the SFU can be achieved by modifying the `config.js` file found
 
 The SFU is configured by default to provide three quality levels: one full, one half, and one quarter resolution streams. This configuration can be changed using `-PixelStreamingEncoderEnableSimulcast` (See the Pixel Streaming reference for details).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you create more than eight simulcast streams you may hit up against limits when using the H.264 hardware encoders on consumer GPUs that often have a limit of eight encoding sessions. In Pixel Streaming 2, any streams beyond the 8th will automatically switch to software encoders. This is unique to Nvidia hardware.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If you create more than eight simulcast streams you may hit up against limits when using the H.264 hardware encoders on consumer GPUs that often have a limit of eight encoding sessions. In Pixel Streaming 2, any streams beyond the 8th will automatically switch to software encoders. This is unique to Nvidia hardware.
 
 ## Host Machine Hardware Capabilities
 

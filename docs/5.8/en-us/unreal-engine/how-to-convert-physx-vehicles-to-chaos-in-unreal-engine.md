@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-As mentioned in the [Vehicle Setup guide](https://dev.epicgames.com/documentation/unreal-engine/how-to-set-up-vehicles-in-unreal-engine?application_version=5.8), the assets that make up a vehicle are a skeletal mesh, a physics asset, an Animation and Vehicle Blueprint, and one or more Wheel Blueprints.
+This guide explains how to convert an existing PhysX vehicle to use the Chaos Physics solver.
+
+As mentioned in the [Vehicle Setup guide](how-to-set-up-vehicles-in-unreal-engine.md), the assets that make up a vehicle are a skeletal mesh, a physics asset, an Animation and Vehicle Blueprint, and one or more Wheel Blueprints.
 
 This guide will go through the steps of converting a PhysX (legacy) vehicle to a Chaos vehicle.
 
@@ -35,7 +37,9 @@ In most cases the class layout is similar, with different class names.
 1. Create Front and rear wheel Blueprint classes based on the **ChaosVehicleWheel** class.
 2. Copy the setup details from the PhysX vehicle wheels. The important details to copy are the wheel radius, the suspension max raise/drop values, steering angle, and whether the wheels have an engine, brake, or handbrake.
 
-   We recommend converting the front wheel first, setting its values, then creating a duplicate and renaming it the back wheel. By doing this, you will only need to set the values that are different from the front rather than repeating all of the wheel setups again — since in most cases, the wheels and suspension setup will be the same from the front to the rear.
+   > [!NOTE]
+   >
+   > We recommend converting the front wheel first, setting its values, then creating a duplicate and renaming it the back wheel. By doing this, you will only need to set the values that are different from the front rather than repeating all of the wheel setups again — since in most cases, the wheels and suspension setup will be the same from the front to the rear.
 3. Select your vehicle's **Skeletal Mesh** and go to the **Details** panel. Scroll down to the **Physics** section and enable the **Simulate Physics** checkbox.
 
    ![Enable the Simulate Physics checkbox](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/87d2c42f-e5ae-4395-8078-53f47a33aefa/vc-simulate-physics.png)
@@ -50,14 +54,18 @@ In most cases the class layout is similar, with different class names.
 7. Create a Torque Curve and assign it to the engine torque.
 8. Open the Animation Blueprint. Click **File > Reparent Blueprint**, and select **VehicleAnimationInstance**.
 
-   This will convert the PhysX **VehicleAnimInstance** to the Chaos equivalent.
+   > [!NOTE]
+   >
+   > This will convert the PhysX **VehicleAnimInstance** to the Chaos equivalent.
 9. Edit the Vehicle Animation Blueprint by deleting the WheelHandler animation node and replacing it with the **WheelController** node.
 
    ![Animation Blueprint using the Wheel Controller node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cc9f7561-5118-403c-8856-affe4672ca5c/vc-animbp.png)
 
    The Animation Graph after replacing WheelHandler with WheelController.
 
-   All other setup that exists in the Blueprint can remain exactly as is.
+   > [!NOTE]
+   >
+   > All other setup that exists in the Blueprint can remain exactly as is.
 10. Verify the physics asset looks as expected. For example, the chassis should have a collision model and the wheels may have simple collision; however, the wheels should have collision disabled.
 11. In any Blueprint code that references the PhysX **WheeledVehicleMovementComponent4W** reference, remove the PhysX movement component references and recreate the Blueprint using the **ChaosWheeledVehicleMovement** reference.
 12. Add the following setup for your **Throttle Input**. This setup mimics the previous reverse behavior for PhysX vehicles.

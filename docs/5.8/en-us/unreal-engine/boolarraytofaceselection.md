@@ -1,6 +1,6 @@
 # BoolArrayToFaceSelection
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/BoolArrayToFaceSelection
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/boolarraytofaceselection
 
 > Application Version: 5.8
 

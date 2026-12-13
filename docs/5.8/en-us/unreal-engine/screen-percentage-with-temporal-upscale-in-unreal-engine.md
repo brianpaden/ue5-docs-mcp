@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of using Screen Percentage with Temporal Upsampling.
+
 **Screen Percentage**is a resolution scaling technique used to render a lower or higher resolution image than what is actually being presented. Being able to adjust the screen percentage enables your games to maintain a balance between performance and image resolution quality.
 
 Prior to Unreal Engine 4 (UE4) version 4.19, you only had to change the screen percentage, but it has now been split into two types of scaling during the rendering pipeline: Primary and Secondary Spatial Upscaling.
@@ -62,7 +64,9 @@ TAAU happens earlier in the pipeline causing the passes that follow to render at
 
 It should be noted that with the temporal upsample, the ordering of the different post processes has not changed with the addition of TAAU, it simply replaced TAA. The difference now is that any process before TAAU will use a lower resolution before being upsampled to the resolution after the TAAU pass. Before 4.19, the resolution was assumed to be the same everywhere in the post processing.
 
-As the primary screen percentage decreases, the convergence to a clean full-resolution output changes. Therefore, some existing TAA artifacts would be more noticeable. For example, aliasing can become an issue for very thin geometry increasing the probability to miss this geometric detail as the primary screen percentage is lowering.
+> [!NOTE]
+>
+> As the primary screen percentage decreases, the convergence to a clean full-resolution output changes. Therefore, some existing TAA artifacts would be more noticeable. For example, aliasing can become an issue for very thin geometry increasing the probability to miss this geometric detail as the primary screen percentage is lowering.
 
 ### Enabling Temporal Upsample
 
@@ -109,9 +113,9 @@ For high-frequency textures (like the example below), the automatic Mip bias can
 In this case, you can compensate with a Mip bias input, or opt-out of the **Automatic View Mip Bias**.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a167975c-7918-41ef-9ad7-c32440babcf5/automaticviewmipbiasunchecked.png "AutomaticViewMipBiasUnchecked.png")
-
-
-**Automatic View Mip Bias** only happens when TAAU is enabled. Normal Anti-Aliasing methods (TAA, MSAA, and FXAA) won't be able to use this option.
+> [!NOTE]
+>
+> **Automatic View Mip Bias** only happens when TAAU is enabled. Normal Anti-Aliasing methods (TAA, MSAA, and FXAA) won't be able to use this option.
 
 ### Shader Performance Permutations for Anti-Aliasing Quality
 
@@ -141,6 +145,8 @@ There have been some improvements with how Materials use the Scene Texture expre
 
 The view size will now always equal the render target size in a material. Prior to UE4, version 4.19, when sampling a scene texture, the material had to work with the complexity of Scene Texture UV, which is different from the Viewport UV. For example, the Screen Position expression would output both of these values and View Property would also expose a Render Target Size that was not necessarily equal to the View Size. That was due to the renderer actually rendering the viewport in possibly larger render targets.
 
+![ViewportVsRenderTargetResolution-1.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8a48c021-b4ee-4493-8618-593082c0b6ee/viewportvsrendertargetresolution-1.jpg)
+
 Click image for full size.
 
 With that complexity removed, the Material will always behave as if the Render Target Size is equal to the View Size. The Screen Position expression will now always return the Viewport UV and the Scene Texture expression takes the Viewport UV as an input.
@@ -151,7 +157,7 @@ An example setup of how Screen Position returns the ViewportUV size for a Scene
 
 #### Screen Position High-Precision Pixel Position Output
 
-The Screen Position expression now includes a second input for Pixel Position, which is the Viewport UV multiplied by the size of the pass. The View Property's View Size will always return the resolution before TAAU, even in a [post process material running after TAAU](https://dev.epicgames.com/documentation/unreal-engine/screen-percentage-with-temporal-upscale-in-unreal-engine?application_version=5.8#postprocessmaterialaftertemporalupsample).
+The Screen Position expression now includes a second input for Pixel Position, which is the Viewport UV multiplied by the size of the pass. The View Property's View Size will always return the resolution before TAAU, even in a [post process material running after TAAU](screen-percentage-with-temporal-upscale-in-unreal-engine.md#postprocessmaterialaftertemporalupsample).
 
 Pixel Position is used to give the material the most accurate pixel position within the View Size, which is critical for effects such as custom pixel dithering that is synchronized with TAA. The following is an example how the Viewport UV is computed:
 
@@ -175,9 +181,11 @@ Now that Scene Texture expressions only accept Viewport UV, it's possible to sam
 
 ## Secondary Spatial Upscale
 
-In addition to the [Primary Spatial Upscale](https://dev.epicgames.com/documentation/unreal-engine/screen-percentage-with-temporal-upscale-in-unreal-engine?application_version=5.8#primaryscreenpercentage), there is the **Secondary Spatial Upscale** taking place after the [TAAU](https://dev.epicgames.com/documentation/unreal-engine/screen-percentage-with-temporal-upscale-in-unreal-engine?application_version=5.8#temporalanti-aliasingupsample) pass. This can be problematic for high DPI monitors where the GPU may not be able to keep up depending on scene complexity rendered at the higher resolution. For that purpose, the renderer supports using a secondary screen percentage that drive the second and final upscale pass. This pass is independent of the primary screen percentage.
+In addition to the [Primary Spatial Upscale](screen-percentage-with-temporal-upscale-in-unreal-engine.md#primaryscreenpercentage), there is the **Secondary Spatial Upscale** taking place after the [TAAU](screen-percentage-with-temporal-upscale-in-unreal-engine.md#temporalanti-aliasingupsample) pass. This can be problematic for high DPI monitors where the GPU may not be able to keep up depending on scene complexity rendered at the higher resolution. For that purpose, the renderer supports using a secondary screen percentage that drive the second and final upscale pass. This pass is independent of the primary screen percentage.
 
-Note that unlike the primary spatial upscale, the secondary spatial upscale is static and cannot be changed dynamically in-game.
+> [!NOTE]
+>
+> Note that unlike the primary spatial upscale, the secondary spatial upscale is static and cannot be changed dynamically in-game.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4226e963-9907-43f6-9be8-8515ccbdac25/primaryandsecondaryscreenpercentageupscale.png "PrimaryAndSecondaryScreenPercentageUpscale.png")
 
@@ -203,7 +211,9 @@ For example, we use a value of 83.33 when targeting 60hz on Xbox One for Fortnit
 	+CVars=r.SecondaryScreenPercentage.GameViewport=83.33
 ```
 
-Adding the secondary screen percentage to your config file will override the Editor and any platforms it is set for. Also keep in mind that using the console variable `r.SetRes` controls the backbuffer resolution. It's best to leave that at 1080p or 4k so that the UI always renders at native resolution for the target platform.
+> [!NOTE]
+>
+> Adding the secondary screen percentage to your config file will override the Editor and any platforms it is set for. Also keep in mind that using the console variable `r.SetRes` controls the backbuffer resolution. It's best to leave that at 1080p or 4k so that the UI always renders at native resolution for the target platform.
 
 ### DPI Editor Viewport Scaling
 
@@ -231,4 +241,6 @@ vr.PixelDensity
 
 In this diagram, you can see that the ideal resolution of the HMD is used and VR Pixel Density enables you to adjust an arbitrary number to raise or lower the ideal HMD resolution as needed. This change allows independent control of the primary screen percentage to temporal upscale to the view resolution that is handed off to the HMD compositor in this pipeline.
 
-For more information, read about [VR Pixel Density](https://www.unrealengine.com/en-US/blog/significant-changes-coming-to-vr-resolution-settings-in-4-19) here.
+> [!NOTE]
+>
+> For more information, read about [VR Pixel Density](https://www.unrealengine.com/en-US/blog/significant-changes-coming-to-vr-resolution-settings-in-4-19) here.

@@ -4,17 +4,19 @@
 
 > Application Version: 5.8
 
-You can use [Deformer Graphs](https://dev.epicgames.com/documentation/unreal-engine/deformer-graph-in-unreal-engine?application_version=5.8) to create custom mesh deformations within **Unreal Engine**. After creating a custom Deformer Graph asset, you can use the [Deformer Graph Editor](https://dev.epicgames.com/documentation/unreal-engine/deformer-graph-in-unreal-engine?application_version=5.8#deformergrapheditor), with its unique set of [Blueprint nodes](https://dev.epicgames.com/documentation/unreal-engine/deformer-graph-in-unreal-engine?application_version=5.8#palettecomponentreference) to edit existing mesh deformation systems, such as [Morph Targets](https://dev.epicgames.com/documentation/unreal-engine/morph-target-previewer?application_version=5.8) and [Cloth simulations](https://dev.epicgames.com/documentation/unreal-engine/cloth-simulation-in-unreal-engine?application_version=5.8), or you can create new mesh deformation systems for any **Linear Skinned Mesh**.
+How to create a custom Deformer Graph asset to deform a mesh a character at runtime.
+
+You can use [Deformer Graphs](deformer-graph-in-unreal-engine.md) to create custom mesh deformations within **Unreal Engine**. After creating a custom Deformer Graph asset, you can use the [Deformer Graph Editor](deformer-graph-in-unreal-engine.md#deformergrapheditor), with its unique set of [Blueprint nodes](deformer-graph-in-unreal-engine.md#palettecomponentreference) to edit existing mesh deformation systems, such as [Morph Targets](morph-target-previewer.md) and [Cloth simulations](cloth-simulation-in-unreal-engine.md), or you can create new mesh deformation systems for any **Linear Skinned Mesh**.
 
 This document provides an example workflow of how to create a custom Deformer Graph to apply a twisting mesh deformation to a Skeletal Mesh character at runtime.
 
 #### Prerequisites
 
-* Enable the **Deformer Graph** [plugin](https://dev.epicgames.com/documentation/unreal-engine/working-with-plugins-in-unreal-engine?application_version=5.8). Navigate in the **Menu Bar** to **Edit > Plugins** and locate the **Deformer Graph** in the **Animation** section, or using the **Search Bar**. **Enable** the plugin and **restart** the Editor.
+* Enable the **Deformer Graph** [plugin](working-with-plugins-in-unreal-engine.md). Navigate in the **Menu Bar** to **Edit > Plugins** and locate the **Deformer Graph** in the **Animation** section, or using the **Search Bar**. **Enable** the plugin and **restart** the Editor.
 
 ![enabled the deformer graph beta plugin and restart the editor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4a19a403-c563-46f4-a568-5eb16d7aeff4/plugin.png)
 
-* Your project contains a [Skeletal Mesh](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-assets-in-unreal-engine?application_version=5.8) Character. We used the Unreal Engine mannequin in the example workflow, and you can access it in the [Third Person Template](https://dev.epicgames.com/documentation/404).
+* Your project contains a [Skeletal Mesh](skeletal-mesh-assets-in-unreal-engine.md) Character. We used the Unreal Engine mannequin in the example workflow, and you can access it in the [Third Person Template](https://dev.epicgames.com/documentation/404).
 
 ## Create a Custom Deformer Graph
 
@@ -159,20 +161,20 @@ After adding the custom HLSL program to calculate the mesh deformation, connect 
 Finally, **drag-and-drop** three **Float Constant** nodes from the **Pallet** panel to the **Update Graph** to set the **Twist**, **Start,** and **End** values for the custom function. Connect one **Float Constant** node to each of the three available **input pins** on the **Custom Compute Kernel** node. Set the **Float Constant** node connected to the **Twist** **input pin** to a value of **180.0**, the **Float Constant** node connected to the **Start input pin** to a value of **0**, and the **Float Constant** node connected to the **End input pin** to a value of **100.0**.
 
 ![add three float constants to the graph and connect them to the custom compute kernels twist start and end inputs](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/dc2c6b33-9045-4b02-964d-44e5fbf7dd6c/addconstants.png)
-
-
-Alter these values to see how the function's inputs are modified, to dynamically change the deformation. Instead of constant values, the function is driven using [Deformer Graph variables](https://dev.epicgames.com/documentation/unreal-engine/deformer-graph-in-unreal-engine?application_version=5.8#variables), [Resources](https://dev.epicgames.com/documentation/unreal-engine/deformer-graph-in-unreal-engine?application_version=5.8#resources) or [animation curves](https://dev.epicgames.com/documentation/unreal-engine/animation-curves-in-unreal-engine?application_version=5.8).
+> [!NOTE]
+>
+> Alter these values to see how the function's inputs are modified, to dynamically change the deformation. Instead of constant values, the function is driven using [Deformer Graph variables](deformer-graph-in-unreal-engine.md#variables), [Resources](deformer-graph-in-unreal-engine.md#resources) or [animation curves](animation-curves-in-unreal-engine.md).
 
 **Save** and **Compile** the asset to see the mesh now twisting in the **Preview Viewport** panel as well as in the level in real time.
 
 ![skeletal mesh will now twist at runtime](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9b4a4a47-3d22-4dbe-96ae-0912e176089c/dgdemo.gif)
+> [!NOTE]
+>
+> You can add the custom Deformer Graph to any character in a level, by selecting the mesh, and navigating to the **Deformers** section of its **Details** panel. You can assign the custom Deformer Graph to the character by **enabling** the **Deformer Graph** property, and selecting the custom graph from the drop down menu.
 
+For more information about Deformer Graphs or the [Deformer Graph Editor](deformer-graph-in-unreal-engine.md#deformergrapheditor) and [Blueprint nodes](how-to-create-a-custom-deformer-graph-in-unreal-engine.md#palettecomponentnodes), refer to the [Deformer Graph](deformer-graph-in-unreal-engine.md) documentation.
 
-You can add the custom Deformer Graph to any character in a level, by selecting the mesh, and navigating to the **Deformers** section of its **Details** panel. You can assign the custom Deformer Graph to the character by **enabling** the **Deformer Graph** property, and selecting the custom graph from the drop down menu.
-
-For more information about Deformer Graphs or the [Deformer Graph Editor](https://dev.epicgames.com/documentation/unreal-engine/deformer-graph-in-unreal-engine?application_version=5.8#deformergrapheditor) and [Blueprint nodes](https://dev.epicgames.com/documentation/unreal-engine/how-to-create-a-custom-deformer-graph-in-unreal-engine?application_version=5.8#palettecomponentnodes), refer to the [Deformer Graph](https://dev.epicgames.com/documentation/unreal-engine/deformer-graph-in-unreal-engine?application_version=5.8) documentation.
-
-This and other application examples of mesh deformations controlled by custom Deformer Graph logic are present in the [Content Examples](https://dev.epicgames.com/documentation/unreal-engine/content-examples-sample-project-for-unreal-engine?application_version=5.8).
+This and other application examples of mesh deformations controlled by custom Deformer Graph logic are present in the [Content Examples](content-examples-sample-project-for-unreal-engine.md).
 
 For more information about **HLSL** (**High-Level Shader Language**)programming used to drive the Deformer Graph's Custom Compute Kernels, refer to the [Microsoft High-Level Shader Language reference documentation and programming guide](https://docs.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl)
 

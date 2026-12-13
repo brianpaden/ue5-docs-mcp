@@ -4,18 +4,20 @@
 
 > Application Version: 5.8
 
+Exclude Bones or change their individual blend speed by using Blend Masks and Blend Profiles.
+
 As you create complex animation logic, it may be necessary to have more refined control over the way your animation blends, instead of just blending all bones at once. **Blend Masks** can be used to exclude bones from a blend, and **Blend Profiles** provide control over the rate at which different bones blend. These additional blending controls can improve the fidelity and compatibility of your gameplay animation.
 
 This page provides an overview of how to create and use Blend Masks and Blend Profiles.
 
 #### Prerequisites
 
-* Your project contains a [Skeletal Mesh Actor](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-assets-in-unreal-engine?application_version=5.8), along with [Animation Sequences](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8).
-* You have a basic knowledge of how to create and use [Animation Blueprints](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8).
+* Your project contains a [Skeletal Mesh Actor](skeletal-mesh-assets-in-unreal-engine.md), along with [Animation Sequences](animation-sequences-in-unreal-engine.md).
+* You have a basic knowledge of how to create and use [Animation Blueprints](animation-blueprints-in-unreal-engine.md).
 
 ## Blend Masks
 
-**Blend Masks** are definitions you can add to your skeleton where you can define weight influences, disabling animation from playing partially or fully on specific bones. You can then use this pre-set definition on the [Layered Blend Per Bone](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-blend-nodes-in-unreal-engine?application_version=5.8#layeredblendperbone) to play animation on certain bones.
+**Blend Masks** are definitions you can add to your skeleton where you can define weight influences, disabling animation from playing partially or fully on specific bones. You can then use this pre-set definition on the [Layered Blend Per Bone](animation-blueprint-blend-nodes-in-unreal-engine.md#layeredblendperbone) to play animation on certain bones.
 
 A common use-case for using Blend Masks is to exclude lower-body bones so that animation plays only on the upper-body, regardless of the full-body state. This is useful for weapon-based animations that require the upper-body bones to ignore the rest of the body, such as reloading, equipping, or shooting.
 
@@ -26,7 +28,7 @@ A common use-case for using Blend Masks is to exclude lower-body bones so that a
 
 ### Creating Blend Masks
 
-You create Blend Masks within the [Skeleton Tree](https://dev.epicgames.com/documentation/unreal-engine/blend-masks-and-blend-profiles-in-unreal-engine?application_version=5.8#headername) of your Skeletal Mesh. Click the **Options** dropdown menu in the Skeleton Tree and select **Add Blend Mask**. Give it a name and press **Enter**.
+You create Blend Masks within the [Skeleton Tree](blend-masks-and-blend-profiles-in-unreal-engine.md#headername) of your Skeletal Mesh. Click the **Options** dropdown menu in the Skeleton Tree and select **Add Blend Mask**. Give it a name and press **Enter**.
 
 ![add blend mask](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d4ae61b2-7abb-4c79-985f-8d9dadc243d2/blendmask1.png)
 
@@ -37,9 +39,9 @@ Once created, a **Blend column** appears within the Skeleton Tree listing your B
 To delete the currently-viewed Blend Mask, click the **Options** dropdown menu in the Skeleton Tree and select **Remove**.
 
 ![delete blend mask](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c5dc51d9-7dfe-4a78-936f-6a3cdf9a77a7/blendmask3.png)
-
-
-Both Blend Masks and Blend Profiles are stored in the [Skeleton](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8) asset. Therefore, when creating or editing Blend Masks, you are editing the Skeleton asset.
+> [!NOTE]
+>
+> Both Blend Masks and Blend Profiles are stored in the [Skeleton](skeletons-in-unreal-engine.md) asset. Therefore, when creating or editing Blend Masks, you are editing the Skeleton asset.
 
 ### Editing Blend Mask Values
 
@@ -52,15 +54,15 @@ You can edit these values by either dragging on the value to enable the slider c
 You can also set the same value to all children by right-clicking on a bone and selecting **Recursively Set Blend Scales**, which applies this blend value across several bones at once.
 
 ![Recursively Set Blend Scales](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/92b36ecb-69a3-49e7-9ca8-815e5865c15c/blendmask5.gif)
-
-
-If you do not see the column for editing Blend Mask values, you may need to right-click on the property header and enable **Blend Profile**.
-
-![blend profile column](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1afa5834-7e7f-4f04-81fe-3c9f3be0e34c/blendmask8.png)
+> [!NOTE]
+>
+> If you do not see the column for editing Blend Mask values, you may need to right-click on the property header and enable **Blend Profile**.
+>
+> ![blend profile column](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1afa5834-7e7f-4f04-81fe-3c9f3be0e34c/blendmask8.png)
 
 ### Using Blend Masks
 
-Once you have created and set appropriate values for your Blend Mask, you can use it in your [Animation Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8). This is done by setting your Blend Mask on the [Layered Blend Per Bone](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-blend-nodes-in-unreal-engine?application_version=5.8#layeredblendperbone) node within the Anim Graph.
+Once you have created and set appropriate values for your Blend Mask, you can use it in your [Animation Blueprint](animation-blueprints-in-unreal-engine.md). This is done by setting your Blend Mask on the [Layered Blend Per Bone](animation-blueprint-blend-nodes-in-unreal-engine.md#layeredblendperbone) node within the Anim Graph.
 
 In your Animation Blueprint Anim Graph, right click and create a **Layered blend per bone** node, then set the following properties in the **Details** panel:
 
@@ -72,19 +74,19 @@ In your Animation Blueprint Anim Graph, right click and create a **Layered blend
 Connect your incoming source base and blend poses and you can now observe that the Blend Mask is working. In this example, we used an upper-body Blend Mask.
 
 ![blend mask final](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/976310cc-1fec-4fff-a339-e16219ff44c4/blendmask7.gif)
-
-
-Although this behavior is possible by using the default **Branch Filter** Blend Mode on the Layered Blend per bone node, Blend Masks let you reuse these blend amounts on your bones more easily.
+> [!NOTE]
+>
+> Although this behavior is possible by using the default **Branch Filter** Blend Mode on the Layered Blend per bone node, Blend Masks let you reuse these blend amounts on your bones more easily.
 
 ## Blend Profiles
 
 **Blend Profiles** are definitions you can add to your skeleton where you can define per-bone blend speeds, causing some bones to blend faster than others. Blend Profiles can be used when blending using the following methods:
 
-* [Blend Poses by bool](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-blend-nodes-in-unreal-engine?application_version=5.8#blendposesbybool).
-* [Blend Poses by int](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-blend-nodes-in-unreal-engine?application_version=5.8#blendposesbyint).
-* [Blend Poses by enum](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-blend-nodes-in-unreal-engine?application_version=5.8#blendposesbyenum).
-* [State Machine Transitions](https://dev.epicgames.com/documentation/unreal-engine/transition-rules-in-unreal-engine?application_version=5.8).
-* [Animation Montages](https://dev.epicgames.com/documentation/unreal-engine/animation-montage-in-unreal-engine?application_version=5.8).
+* [Blend Poses by bool](animation-blueprint-blend-nodes-in-unreal-engine.md#blendposesbybool).
+* [Blend Poses by int](animation-blueprint-blend-nodes-in-unreal-engine.md#blendposesbyint).
+* [Blend Poses by enum](animation-blueprint-blend-nodes-in-unreal-engine.md#blendposesbyenum).
+* [State Machine Transitions](transition-rules-in-unreal-engine.md).
+* [Animation Montages](animation-montage-in-unreal-engine.md).
 
 A use case for using Blend Profiles might be to blend the lower-body faster than the upper-body, which can be useful when transitioning between idle and locomotion states. This can make the feet appear to plant firmly on the ground when stopping, and start more naturally before the upper body when starting to move.
 
@@ -93,14 +95,14 @@ A use case for using Blend Profiles might be to blend the lower-body faster than
 |  |  |
 | Using Blend Profile (Legs are blending faster) | No Blend Profile |
 
-Similar to Blend Masks, Blend Profiles are [created](https://dev.epicgames.com/documentation/unreal-engine/blend-masks-and-blend-profiles-in-unreal-engine?application_version=5.8#creatingblendmasks), managed, and [edited](https://dev.epicgames.com/documentation/unreal-engine/blend-masks-and-blend-profiles-in-unreal-engine?application_version=5.8#editingblendmaskvalues) in the Skeleton Tree. Click the **Options** dropdown menu in the Skeleton Tree and select either **Add Time Blend Profile** or **Add Weight Blend Profile**.
+Similar to Blend Masks, Blend Profiles are [created](blend-masks-and-blend-profiles-in-unreal-engine.md#creatingblendmasks), managed, and [edited](blend-masks-and-blend-profiles-in-unreal-engine.md#editingblendmaskvalues) in the Skeleton Tree. Click the **Options** dropdown menu in the Skeleton Tree and select either **Add Time Blend Profile** or **Add Weight Blend Profile**.
 
 ![create blend profile](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6a56c8fb-0ad7-4688-bc3d-f3a248d28f00/blendprofile1.png)
-
-
-Because the list of Blend Masks and Blend Profiles occupy the same column and option menu region, you should ensure that they are clearly named to avoid confusion.
-
-![blend names](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1316eeac-f780-46b0-b610-82129ed93204/blendnames.png)
+> [!NOTE]
+>
+> Because the list of Blend Masks and Blend Profiles occupy the same column and option menu region, you should ensure that they are clearly named to avoid confusion.
+>
+> ![blend names](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1316eeac-f780-46b0-b610-82129ed93204/blendnames.png)
 
 ### Time Blend Profile
 
@@ -132,12 +134,12 @@ This causes the legs to blend twice as fast, according to the base blend time wh
 
 Once you have created and set appropriate values for your Blend Profile, you can apply it in the following ways:
 
-1. On [Blend Pose](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-blend-nodes-in-unreal-engine?application_version=5.8#blendposesbyint) nodes in the **Animation Blueprint Anim Graph**, select the node and locate the **Blend Profile** property in the **Details** panel.
+1. On [Blend Pose](animation-blueprint-blend-nodes-in-unreal-engine.md#blendposesbyint) nodes in the **Animation Blueprint Anim Graph**, select the node and locate the **Blend Profile** property in the **Details** panel.
 
    ![blend profile blend pose nodes](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c5378d70-f4ef-4736-94ff-4d5dbd55dff3/usingblendprofile1.png)
-2. On [State Machine transition rules](https://dev.epicgames.com/documentation/unreal-engine/transition-rules-in-unreal-engine?application_version=5.8), select the **transition rule** and locate the **Blend Profile** property in the **Details** panel.
+2. On [State Machine transition rules](transition-rules-in-unreal-engine.md), select the **transition rule** and locate the **Blend Profile** property in the **Details** panel.
 
    ![blend profile state machine](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fb4b5f2d-0282-4b7c-a3c8-7ffa3c0256c4/usingblendprofile2.png)
-3. In the [Animation Montages](https://dev.epicgames.com/documentation/unreal-engine/animation-montage-in-unreal-engine?application_version=5.8) editor, you can set a different Blend Profile for blending in and out of the Montage using the **Blend Profile In** and **Blend Profile Out** properties in the **Asset Details** panel.
+3. In the [Animation Montages](animation-montage-in-unreal-engine.md) editor, you can set a different Blend Profile for blending in and out of the Montage using the **Blend Profile In** and **Blend Profile Out** properties in the **Asset Details** panel.
 
    ![blend profile montage](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8e56aa5a-b07d-464c-816d-cd868fab85d9/usingblendprofile3.png)

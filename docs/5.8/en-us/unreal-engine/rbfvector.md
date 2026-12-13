@@ -1,6 +1,6 @@
 # RBF Vector
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/RBFVector
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/rbfvector
 
 > Application Version: 5.8
 

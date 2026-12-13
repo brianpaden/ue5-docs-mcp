@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the Modeling Mode section of the Unreal Engine Project Settings.
+
 ## Modeling Mode
 
 ### Modeling Mode
@@ -21,4 +23,4 @@
 | **Autogen Subfolder User Name Override** | Overrides the user name used for per-user folders below the auto-generated path.  This might be necessary to resolve issues with source control, for example.  Note that the per-user folder name might not contain the name exactly as provided. |
 | **Append Random String to Name** | If enabled, auto-generated Assets have a short random string generated and appended to their name. |
 | **Selection** |  |
-| **Enable Persistent Selections** | If enabled, selections will be tracked between tools and visualized with outlines.  This feature is Experimental and is disabled by default. |
+| **Enable Persistent Selections** | If enabled, selections will be tracked between tools and visualized with outlines.  [!NOTE]  This feature is Experimental and is disabled by default. |

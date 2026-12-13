@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the Geometry Cache section of the Unreal Engine Project Settings.
+
 ## Geometry Cache
 
 ### Geometry Cache Streamer

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of Horde structured logging for use with Unreal Engine.
+
 Horde heavily uses structured logging output from Unreal Engine and tools, which provides more context-specific information than is typically available in plain-text logs.
 
 To understand how Horde uses structured logging, it's helpful to consider the sort of information we'd like to get from diagnostics in our automated processes:

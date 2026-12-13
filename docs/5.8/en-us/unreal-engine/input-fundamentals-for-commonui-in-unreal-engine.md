@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-[CommonUI](https://dev.epicgames.com/documentation/unreal-engine/common-ui-plugin-for-advanced-user-interfaces-in-unreal-engine?application_version=5.8) is an extension of the [Slate/UMG](https://dev.epicgames.com/documentation/unreal-engine/umg-editor-reference-for-unreal-engine?application_version=5.8) framework. CommonUI implements a method for routing input, but it still relies on the underlying logic of Slate's existing input systems.
+Learn how standard UI input systems relate to CommonUI.
+
+[CommonUI](common-ui-plugin-for-advanced-user-interfaces-in-unreal-engine.md) is an extension of the [Slate/UMG](umg-editor-reference-for-unreal-engine.md) framework. CommonUI implements a method for routing input, but it still relies on the underlying logic of Slate's existing input systems.
 
 Each section of this guide contains a few tips or methods that you can use to modify how various parts of CommonUI interact with the base Slate/UMG input system.
 
@@ -12,24 +14,8 @@ Each section of this guide contains a few tips or methods that you can use to mo
 
 Sometimes you may want to change the way your application handles input based on which widget is currently active. For instance, you may want to prevent the player from moving in your game world when a social sidebar or pause menu is open. To handle this, **CommonUI** supports optional **Input Configs** for **Activatable Widgets**.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You are not required to use Input Configs in your application, and you can take advantage of CommonUI's other features regardless of whether you use them.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> You are not required to use Input Configs in your application, and you can take advantage of CommonUI's other features regardless of whether you use them.
 
 ### Using Input Configs in Your Widgets
 
@@ -41,24 +27,8 @@ By default, CommonUI will apply a default Input Config as a fallback if there is
 
 When a widget deactivates, CommonUI restores the previous Input Config it used so as to avoid getting stuck without suitable Input Config options to support the current widget. You can find this implementation logic in `FActivatableTreeRoot::ApplyLeafmostNodeConfig` function.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you deactivate all the widgets in your UI, CommonUI will default to the Input Config for the last widget that was deactivated. If you have a use-case where you need to deactivate every widget in your UI, make sure the last deactivated widget re-applies a reasonable input handling state to avoid a soft-lock.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> If you deactivate all the widgets in your UI, CommonUI will default to the Input Config for the last widget that was deactivated. If you have a use-case where you need to deactivate every widget in your UI, make sure the last deactivated widget re-applies a reasonable input handling state to avoid a soft-lock.
 
 ### Recommended Use
 
@@ -70,24 +40,8 @@ If you are using Input Configs,**you should avoid using standard input configura
 
 Because of this, mixing CommonUI's Input Configs with other calls to these functions may result in them overriding each other, creating confusion when managing your input states.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To simplify managing your Input Configs , you can create a default implementation that assigns commonly-used Input Configs based on an enum value in your widget. For an example of this, refer to the <a data-document-id=\"3236832\" href=\"https://dev.epicgames.com/documentation/unreal-engine/lyra-sample-game-in-unreal-engine?application_version=5.8\">Lyra sample project</a>. This provides a useful implementation for applications that only need a few fixed, non-dynamic Input Configs per widget.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> To simplify managing your Input Configs , you can create a default implementation that assigns commonly-used Input Configs based on an enum value in your widget. For an example of this, refer to the [Lyra sample project](lyra-sample-game-in-unreal-engine.md). This provides a useful implementation for applications that only need a few fixed, non-dynamic Input Configs per widget.
 
 ### Input Handling State Reference
 
@@ -135,7 +89,7 @@ The following are some commonly-used `SWidget` input events:
 
 Many of these functions (but not all of them) return a `FReply`. These replies can be set or overridden in Blueprints, so if you need to stop or allow the processing of a certain type of input, you can try returning a certain `FReply` to get the result you want. However, most of the time the default `FReply` results should be sufficient for a well-designed widget or set of widgets. Dealing with custom `FReply`s is more of an issue when working with widgets in Slate.
 
-![Chart illustrating the flow of FReply Input Routing.](https://dev.epicgames.com/community/api/documentation/image/1e44d738-fada-4311-b0de-b77b6124ffdf)
+![Chart illustrating the flow of FReply Input Routing.](https://dev.epicgames.com/community/api/documentation/image/bd64d362-acb0-4041-839f-e1589438a0c5)
 
 _Chart illustrating the flow of FReply Input Routing. Input starts with the platform's own input event, which then forwards to the Slate Application. The Slate Application then sends it to to widgets, which use FReply to determine whether the input is Handled or Unhandled. This will repeat until either the input is Handled or until all widgets are checked._
 
@@ -151,24 +105,8 @@ _Chart illustrating the flow of FReply Input Routing. Input starts with the plat
 | **SetUserFocus** | Ask the system to set users' focus to the provided widget. |
 | **SetNavigation** | Ask the system to attempt a navigation to the specified destination |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The list above is not an exhaustive list, as it is only intended to demonstrate what kinds of methods you should expect to see. See the  <a data-document-id=\"3695219\" href=\"https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/SlateCore/Input/FReply?application_version=5.5\">Official C++ API</a> for <code>FReply</code> for a complete listing.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> The list above is not an exhaustive list, as it is only intended to demonstrate what kinds of methods you should expect to see. See the [Official C++ API](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/SlateCore/Input/FReply?application_version=5.5) for `FReply` for a complete listing.
 
 Some of these events, such as `FReply::CaptureMouse` and `FReply::SetUserFocus`, take additional arguments, including target widgets.
 
@@ -182,24 +120,8 @@ This approach may not work in all scenarios, especially when using Input Routing
 
 Instead, we reccomend you use Slate to process the input completely, then handle changes like these using the input event reply or `FReply`.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Originally, states controlled or exposed in the <code>FReply</code> API were meant to only be set using <code>FReply</code>. This was changed when it proved too restrictive, therefore this workflow is more of a recommended guideline. However, we strongly recommend it, as this is the preferred workflow.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Originally, states controlled or exposed in the `FReply` API were meant to only be set using `FReply`. This was changed when it proved too restrictive, therefore this workflow is more of a recommended guideline. However, we strongly recommend it, as this is the preferred workflow.
 
 ## Customize Navigation in Your UI
 
@@ -207,24 +129,8 @@ This section provides guidelines and options for customizing navigation in Commo
 
 ### Navigation Configs
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Navigation configs are not directly related to CommonUI, but understanding them helps to understand input handling.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Navigation configs are not directly related to CommonUI, but understanding them helps to understand input handling.
 
 Slate supports cardinal navigation regardless of whether the CommonUI is enabled. Using **Navigation Configs**, or `FNavigationConfig`, determines which keys map to the cardinal directions:
 
@@ -235,51 +141,19 @@ Slate supports cardinal navigation regardless of whether the CommonUI is enabled
 - Next
 - Previous
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Manual navigation configuration isn't required for Slate to use cardinal navigation.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Manual navigation configuration isn't required for Slate to use cardinal navigation.
 
 To set a Navigation Config, call `FSlateApplication::SetNavigationConfig`. Usually, you would call this function using a custom navigation config that derives from `FNavigationConfig`. As an example, if you wanted users to interact with your UI with WASD keys, this would be the ideal place to start.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can also set navigation configs on a per-user basis by calling <code>FSlateUser::SetUserNavigationConfig</code>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> You can also set navigation configs on a per-user basis by calling `FSlateUser::SetUserNavigationConfig`.
 
 ### Manually Control Navigation
 
 To manually set what will happen when a navigation event occurs, select a widget in UMG, then locate the **Navigation** section of the **Details panel**. This section contains options for each of the cardinal directions.
 
-![Example of manually setting navigation events in the Details Panel.](https://dev.epicgames.com/community/api/documentation/image/203a56ca-5789-468c-9ce8-10ae9d6f63e0)
+![Example of manually setting navigation events in the Details Panel.](https://dev.epicgames.com/community/api/documentation/image/5993f52f-3972-4156-a4ce-3c58f5d1190f)
 
 The options are detailed in the table below:
 
@@ -294,32 +168,16 @@ The options are detailed in the table below:
 
 For example, the following is a use-case where **Explicit** might be a useful option:
 
-![Example of buttons offset in such a way that automatic navigation might not be intuitive.](https://dev.epicgames.com/community/api/documentation/image/2a81ecb7-3895-403d-9ed1-331aece926d6)
+![Example of buttons offset in such a way that automatic navigation might not be intuitive.](https://dev.epicgames.com/community/api/documentation/image/8f129971-645d-4b0e-90f0-a19cfcde4dcc)
 
-In this example, the top and bottom buttons do not overlap vertically with the focused button on the left. Because there is no overlap, if we navigate Right, Unreal will focus on the button to the far-right furthest away. If we want Right to navigate to the top button, we can configure the Navigation settings to do so.
+In this example, the top and bottom buttons do not overlap vertically with the focused button on the left. Because there is no overlap, if we navigate Right, Unreal Engine will focus on the button to the far-right furthest away. If we want Right to navigate to the top button, we can configure the Navigation settings to do so.
 
-![Example of Right navigation set to Explicit in the Details panel](https://dev.epicgames.com/community/api/documentation/image/56b2bd80-f4e1-4c0a-8009-608bd9f9d1ef)
+![Example of Right navigation set to Explicit in the Details panel](https://dev.epicgames.com/community/api/documentation/image/f517f4c4-e812-4c4b-b880-060d385e121a)
 
 By setting an Explicit navigation to the **TopButton** widget, whenever the user presses Right, that widget will be focused instead.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To set a widget as an Explicit navigation target it must be manually named. This ensures long term maintainability of navigation behaviors.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> To set a widget as an Explicit navigation target it must be manually named. This ensures long term maintainability of navigation behaviors.
 
 ## Activatable Widgets and Action Bindings
 
@@ -329,26 +187,10 @@ This section provides information on how to customize how Activatable Widgets an
 
 Whenever you activate an Activatable Widget, it calls the `UCommonActivatableWidget::GetDesiredFocusTarget` function to choose which widget CommonUI should focus the user's input on.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you do not implement a custom version of <code>GetDesiredFocusTarget</code>, CommonUI may have difficulty knowing where to focus as widgets activate and deactivate. For this reason, <strong>we strongly recommend that you always implement this function in your Activatable Widgets.</strong>",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> If you do not implement a custom version of `GetDesiredFocusTarget`, CommonUI may have difficulty knowing where to focus as widgets activate and deactivate. For this reason, **we strongly recommend that you always implement this function in your Activatable Widgets.**
 
-In the [Lyra sample project](https://dev.epicgames.com/documentation/unreal-engine/lyra-sample-game-in-unreal-engine?application_version=5.8), each Activatable Widget class has a custom Enum type that determines what method to use for getting the desired focus target. We recommend a similar implementation for most menus that use fixed, non-dynamic methods of determining default focus.
+In the [Lyra sample project](lyra-sample-game-in-unreal-engine.md), each Activatable Widget class has a custom Enum type that determines what method to use for getting the desired focus target. We recommend a similar implementation for most menus that use fixed, non-dynamic methods of determining default focus.
 
 ### Change When Your Triggering Input Action Fires
 

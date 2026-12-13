@@ -1,8 +1,10 @@
 # SimulationDampingConfig
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SimulationDampingConfig
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/simulationdampingconfig
 
 > Application Version: 5.8
+
+SimulationDampingConfig (v1) Damping properties configuration node.
 
 ### Description
 

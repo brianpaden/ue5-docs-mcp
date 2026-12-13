@@ -1,8 +1,10 @@
 # MakeLiteralString
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/MakeLiteralString
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/makeliteralstring
 
 > Application Version: 5.8
+
+MakeLiteralString (v2) Make a literal string
 
 ### Description
 

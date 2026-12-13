@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Programmer's guide to creating engine-level Automation Tests.
+
 ## Automation Testing
 
 **Automation Testing** is the lowest level of automated testing, and is best suited for low-level tests of the core functionality of **Unreal Engine**. This system exists outside of the `UObject` ecosystem, so it is not visible to **Blueprints** or the Engine's **Reflection System**. These tests are built in code and can be run from the **Console Command Line**, either in the **Editor** or with **Command-Line Parameters** from your operating system. Automation Tests can be broken into two types: **Simple** and **Complex**. Both types are implemented as derived classes based on `FAutomationTestBase`.
@@ -113,7 +115,9 @@ The smallest and simplest test possible would be a Simple Test that automaticall
 	}
 ```
 
-The `Parameters` argument can be built and parsed in whatever way is needed for a specific testing situation. For Complex Tests, this is the intended way to test several data points using the same code.
+> [!TIP]
+>
+> The `Parameters` argument can be built and parsed in whatever way is needed for a specific testing situation. For Complex Tests, this is the intended way to test several data points using the same code.
 
 ### Latent Commands
 
@@ -156,4 +160,6 @@ When the `Update` function returns `true`, the Latent Command is considered comp
 	ADD_LATENT_AUTOMATION_COMMAND(FConnectLatentCommand(SourceControlAutomationCommon::FAsyncCommandHelper()));
 ```
 
-Activities related to loading or streaming data, or anything else that isn't guaranteed to run in a single frame, are candidates for Latent Command usage. For example, in the Editor, loading a map happens immediately, but in game, loading a map happens on the next frame, so Latent Commands must be used to ensure consistent behavior when an Automation Test needs to load a map.
+> [!NOTE]
+>
+> Activities related to loading or streaming data, or anything else that isn't guaranteed to run in a single frame, are candidates for Latent Command usage. For example, in the Editor, loading a map happens immediately, but in game, loading a map happens on the next frame, so Latent Commands must be used to ensure consistent behavior when an Automation Test needs to load a map.

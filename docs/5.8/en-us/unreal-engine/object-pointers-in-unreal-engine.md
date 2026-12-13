@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Unreal Engine provides several templated, smart pointers designed for a variety of use-cases.
+
 Unreal Engine provides several templated, smart pointers for a variety of use-cases. All Unreal Engine object pointer types must be constructed with `UObject` types, that is, classes that derive from `UObject`.
 
 The following table provides an overview of the types of object pointers available in Unreal Engine and some of their properties. The table columns are:
@@ -27,59 +29,20 @@ Throughout this documentation page, assume a template type `T`.
 | `TWeakObjectPtr<T>` | Common | ✔️ | ❌ | ❌ | ✔️ | ✔️ |
 | `TStrongObjectPtr<T>` | Use Caution § | ❌ | ✔️ ❡ | ❌ | ❌ | ❌ |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<b>Table Footnotes:</b>",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "* Unreal Header Tool (UHT) can be configured to enable raw pointers marked as <code class=\"inline-code\">UPROPERTY</code>, in which case raw pointers impact GC, support serialization, and support networking. Existing <code class=\"inline-code\">UPROPERTY</code>-marked raw pointers should migrate to use <code class=\"inline-code\">UPROPERTY</code>-marked <code class=\"inline-code\">TObjectPtr</code> if possible.    ",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "† <code class=\"inline-code\">TObjectPtr</code> is only garbage collection safe if it is marked as a <code class=\"inline-code\">UPROPERTY</code>.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "‡ \n\n<code class=\"inline-code\">TLazyObjectPtr</code> is deprecated and marked for removal in a future engine version, use <code class=\"inline-code\">TSoftObjectPtr</code> instead.    ",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "§\n\nSee the <code class=\"inline-code\">TStrongObjectPtr</code> section below for more information.   ",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "❡ Since <code class=\"inline-code\">TStrongObjectPtr</code> cannot be marked as a <code class=\"inline-code\">UPROPERTY</code>, it affects garbage collection everywhere (on the stack, captured in lambdas, etc.).",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> **Table Footnotes:**
+>
+> \* Unreal Header Tool (UHT) can be configured to enable raw pointers marked as `UPROPERTY`, in which case raw pointers impact GC, support serialization, and support networking. Existing `UPROPERTY`-marked raw pointers should migrate to use `UPROPERTY`-marked `TObjectPtr` if possible.
+>
+> † `TObjectPtr` is only garbage collection safe if it is marked as a `UPROPERTY`.
+>
+> ‡ 
+> `TLazyObjectPtr` is deprecated and marked for removal in a future engine version, use `TSoftObjectPtr` instead.
+>
+> §
+> See the `TStrongObjectPtr` section below for more information.
+>
+> ❡ Since `TStrongObjectPtr` cannot be marked as a `UPROPERTY`, it affects garbage collection everywhere (on the stack, captured in lambdas, etc.).
 
 ## Quick Guide to Object Pointers
 
@@ -107,29 +70,13 @@ You should never directly access a `UObject` through a `TObjectPtr` from worker 
 
 Example use-cases for `TObjectPtr` include:
 
-- `UPROPERTY`-maked pointer to a `UObject` inside another `UObject`.
-- Hard reference to an actor component.
+- `UPROPERTY`-maked pointer to a `UObject` inside another `UObject`. ```cpp class UMyObject : UObject { // ... UPROPERTY() TObjectPtr<UMyOtherObject> MyOtherObject; } ```
+- Hard reference to an actor component. ```cpp class AMyActor : AActor { // ... UPROPERTY() TObjectPtr<UStaticMeshComponent> Mesh; } ```
 
 ### TLazyObjectPtr
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<code class=\"inline-code\">TLazyObjectPtr</code> is marked for deprecation in a future engine version. New features should use <code class=\"inline-code\">TSoftObjectPtr</code> instead.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> `TLazyObjectPtr` is marked for deprecation in a future engine version. New features should use `TSoftObjectPtr` instead.
 
 `TLazyObjectPtr` is a lazy, GUID-based, weak pointer. `TLazyObjectPtr` does not load the target object if not already loaded and can toggle between valid and pending as the object is loaded and unloaded into memory. `TLazyObjectPtr` does not prevent the target object from being garbage collected.
 
@@ -139,35 +86,19 @@ Example use-cases for `TObjectPtr` include:
 
 Example use-cases for `TSoftObjectPtr` include:
 
-- Synchronous or asynchronous loading of object by path.
+- Synchronous or asynchronous loading of object by path. ```cpp public AMyActor : AActor { // ... UPROPERTY(EditAnywhere) TSoftObjectPtr<UNiagaraSystem> NiagaraVFX; // Use NiagaraVFX.Get() inside OnLoadComplete void OnLoadComplete(); } ``` <!-- truncated: 10 of 20 lines --> — see [source](object-pointers-in-unreal-engine.md)
 
 ### TWeakObjectPtr
 
 `TWeakObjectPtr` is a weak pointer to an object. A `TWeakObjectPtr` does not need to be marked as a `UPROPERTY`, although `UPROPERTY` is supported. `TWeakObjectPtr` supports serialization and is also supported for networking. Most often, `TWeakObjectPtr` is used when you explicitly do not want to prevent an object from being garbage collected. If the target object is garbage collected or destroyed, the weak pointer becomes null automatically. Always check whether a `TWeakObjectPtr` is valid with `TWeakObjectPtr::IsValid` or use `TWeakObject::Get` and test nullity before use.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<code class=\"inline-code\">TWeakObjectPtr</code> is not supported as a key in a <code class=\"inline-code\">TMap</code>, nor as an element in a <code class=\"inline-code\">TSet</code>. If you wish to use a <code class=\"inline-code\">UObject</code> as a key, use <code class=\"inline-code\">TObjectKey</code> instead.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> `TWeakObjectPtr` is not supported as a key in a `TMap`, nor as an element in a `TSet`. If you wish to use a `UObject` as a key, use `TObjectKey` instead.
 
 Example use-cases for `TWeakObjectPtr` include:
 
-- Caching objects.
-- Capture a weak object pointer in a lambda.
+- Caching objects. ```cpp // Object Cache TMap<TSubclassOf<UObject>, TWeakObjectPtr<UObject>> CachedObjects; // Get cached object by class, if still valid UObject* GetCachedObject(TSubclassOf<UObject> CachedObjectClass) { if (TWeakObjectPtr<UObject> FoundObject = *CachedObjects.Find(CachedObjectClass)) { // If running on the game thread, this pattern is permissable: if (FoundObject.IsValid()) ``` <!-- truncated: 10 of 22 lines --> — see [source](object-pointers-in-unreal-engine.md)
+- Capture a weak object pointer in a lambda. ```cpp FSimpleDelegate MyDelegate; TObjectPtr<UMyObject> MyObject; MyDelegate.BindLambda( [MyWeakObject = MakeWeakObjectPtr(MyObject)]() { if (TStrongObjectPtr<UMyObject> MyStrongObject = MyWeakObject.Pin()) { // object safe to access } ``` <!-- truncated: 10 of 16 lines --> — see [source](object-pointers-in-unreal-engine.md)
 
 ### TStrongObjectPtr
 
@@ -184,4 +115,4 @@ For the following use-cases, use the suggested pointer type instead of `TStrongO
 
 Example use-cases for `TStrongObjectPtr` include:
 
-- Strong reference to `UObject` in non-`UObject` owner.
+- Strong reference to `UObject` in non-`UObject` owner. ```cpp class FMyClass { // ... // Strong reference to a UObject inside a non-UObject class TStrongObjectPtr<UMyObject> MyObject; } ```

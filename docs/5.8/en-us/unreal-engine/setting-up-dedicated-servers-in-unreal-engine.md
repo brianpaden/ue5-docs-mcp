@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Set up and run a dedicated server for your project.
+
 ## Overview
 
 **Unreal Engine (UE)** uses the **client-server** model for network multiplayer games. One server acts as the **host** for the game while players connect to the host as **clients**. The true game state is moderated by the server, this is referred to as the server being the **authoritative host**. Players control their pawns with an **autonomous proxy**. The server **replicates** changes from each connected client to simulate the true game state for each connected client. Clients see a close approximation of the game, which is actually being played on the server.
@@ -30,12 +32,12 @@ This tutorial uses the **Lyra Starter Game** as a base for setting up the dedica
 
 To follow the steps in this tutorial, your project needs to satisfy the following requirements:
 
-* You must use a source build of Unreal Engine. See our [Download Unreal Engine Source Code](https://dev.epicgames.com/documentation/unreal-engine/downloading-source-code-in-unreal-engine?application_version=5.8) page for more information.
+* You must use a source build of Unreal Engine. See our [Download Unreal Engine Source Code](downloading-source-code-in-unreal-engine.md) page for more information.
 * You must use a C++ project that supports client-server multiplayer gameplay.
 
 ### Configure Lyra
 
-Ensure that you have Generated Visual Studio project files for Lyra. Furthermore, make sure that you have switched the Unreal Engine version to your source build. Instructions for doing this can be found on the [Download Lyra for Engine Source Builds](https://dev.epicgames.com/documentation/unreal-engine/lyra-sample-game-in-unreal-engine?application_version=5.8#downloadinglyraforenginesourcebuilds) documentation page. Once you have done this, open Lyra in the **Unreal Editor** by navigating to your project source directory and opening `LyraStarterGame.uproject`.
+Ensure that you have Generated Visual Studio project files for Lyra. Furthermore, make sure that you have switched the Unreal Engine version to your source build. Instructions for doing this can be found on the [Download Lyra for Engine Source Builds](lyra-sample-game-in-unreal-engine.md#downloadinglyraforenginesourcebuilds) documentation page. Once you have done this, open Lyra in the **Unreal Editor** by navigating to your project source directory and opening `LyraStarterGame.uproject`.
 
 There are a couple things that you need to change before building the dedicated server and client builds of the Lyra sample:
 
@@ -44,14 +46,20 @@ There are a couple things that you need to change before building the dedicated 
 
 #### Set Server Default Map
 
+![Set Server Default Map](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9d88e7bc-d937-44ba-aaec-af9c599eb01a/server-default-map.png)
+
 1. In the menu bar, navigate to **Edit > Project Settings...**. This opens a new **Project Settings** window.
 2. Use the table of contents on the left to find **Project > Maps & Modes**.
 3. Change **Default Maps > Advanced > Server Default Map** to **L\_Expanse**.
 4. Close the **Project Settings** window.
 
-For more information about the maps available with Lyra, see the [Lyra Sample Game](https://dev.epicgames.com/documentation/unreal-engine/lyra-sample-game-in-unreal-engine?application_version=5.8#playingthegamesample) documentation.
+> [!NOTE]
+>
+> For more information about the maps available with Lyra, see the [Lyra Sample Game](lyra-sample-game-in-unreal-engine.md#playingthegamesample) documentation.
 
 #### Change Number of Bots
+
+![Change the number of bots](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3a6785d0-83a4-40c4-bd5d-7d607e41f653/change-num-bots.png)
 
 1. Changing the number of bots requires you to edit one of Lyra's **assets**. To edit an asset, open the **Content Drawer**.
 2. Switch the directory to **Plugins**.
@@ -64,11 +72,15 @@ For more information about the maps available with Lyra, see the [Lyra Sample Ga
 
 The initial project settings are now configured. Close the **Unreal Editor**.
 
-If you are following this guide using Lyra, the `PROJECT_NAME` variable in file paths is `LyraStarterGame` for the Lyra Sample.
+> [!TIP]
+>
+> If you are following this guide using Lyra, the `PROJECT_NAME` variable in file paths is `LyraStarterGame` for the Lyra Sample.
 
 ### Build
 
 #### Server
+
+![Build the Server Configuration](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a3f13988-fa52-40ef-9f1d-77f5f41a1ef6/build-server.png)
 
 You are ready to build the **Development Server** configuration for the **Lyra Starter Game** project.
 
@@ -84,9 +96,11 @@ You are ready to build the **Development Server** configuration for the **Lyra S
 
 #### Client
 
+![Build the Client Configuration](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9c042abc-ed3a-49dc-a032-1a8d9f774767/build-client.png)
+
 You have built the server and can now build the **Development Client** configuration for the **Lyra Starter Game**.
 
-1. With Visual Studio still open from the [Build Server](https://dev.epicgames.com/documentation/unreal-engine/setting-up-dedicated-servers-in-unreal-engine?application_version=5.8#server) step, change the **Solution Configuration** to **Development Client**.
+1. With Visual Studio still open from the [Build Server](setting-up-dedicated-servers-in-unreal-engine.md#server) step, change the **Solution Configuration** to **Development Client**.
 2. If your project does not already have one, create a `<PROJECT_NAME>Client.Target.cs` in the `<PROJECT_DIRECTORY>/Source` directory.
    * See `LyraClient.Target.cs` for an example.
 3. From the menu bar, select **Build > Build Solution**. This builds the client game for your project.
@@ -94,6 +108,8 @@ You have built the server and can now build the **Development Client** configura
    * For Lyra, these are located in `LyraStarterGame/Binaries/Win64`, in particular, the executable `LyraClient.exe`.
 
 ### Cook
+
+![Cook Content](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0cab3b89-f5d7-488e-9c52-330a31572db3/cook-content.png)
 
 #### Server Content
 
@@ -125,6 +141,8 @@ To cook the client content:
 
 #### Start the Dedicated Server
 
+![Start the Dedicated Server](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f0b4bf68-18e8-4fee-9626-1d13fc80afb8/lyra-server-log.png)
+
 In a terminal window, run the following command from your project's root directory:
 
 ```
@@ -133,7 +151,9 @@ In a terminal window, run the following command from your project's root directo
 
 This starts the dedicated server and a logging window pops up.
 
-By default, a dedicated server listens on the localhost IP address (`127.0.0.1`) at port `7777`. You can change the port for your dedicated server by adding the command line argument `-port=<PORT_NUMBER>`. If you change the port that your server is using, you will also need to change the port when connecting the client to the server.
+> [!NOTE]
+>
+> By default, a dedicated server listens on the localhost IP address (`127.0.0.1`) at port `7777`. You can change the port for your dedicated server by adding the command line argument `-port=<PORT_NUMBER>`. If you change the port that your server is using, you will also need to change the port when connecting the client to the server.
 
 #### Connect Clients to Dedicated Server
 
@@ -143,15 +163,21 @@ In a terminal window, run the following command from your project's root directo
 	./Binaries/Win64/<PROJECT_NAME>Client.exe 127.0.0.1:7777 -WINDOWED -ResX=800 -ResY=450
 ```
 
+![Connect first client to dedicated server](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7d16a0bd-7fcd-48fb-97bb-39d71027e422/lyra-red-solo.png)
+
 This starts an instance of the client game. To illustrate two clients connected to the same dedicated server, start another client instance by repeating the same command:
 
 ```
 	./Binaries/Win64/<PROJECT_NAME>Client.exe 127.0.0.1:7777 -WINDOWED -ResX=800 -ResY=450
 ```
 
+![Connect second client to dedicated server](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/90ef2923-1871-4083-859f-c69d435d55ec/lyra-blue-red.png)
+
 You should now see two players in the game. You can also check the server log for confirmation that both players are connected to the server.
 
-The `-WINDOWED`, `-ResX=<HORIZONTAL_RESOLUTION>`, and `-ResY=<VERTICAL_RESOLUTION>` command-line arguments set here are for convenience. This enables you to see both client windows easily on the same screen for testing purposes. For more information on the command-line arguments used here, see our [Command-Line Arguments](https://dev.epicgames.com/documentation/unreal-engine/commandline-arguments-in-unreal-engine?application_version=5.8) page.
+> [!NOTE]
+>
+> The `-WINDOWED`, `-ResX=<HORIZONTAL_RESOLUTION>`, and `-ResY=<VERTICAL_RESOLUTION>` command-line arguments set here are for convenience. This enables you to see both client windows easily on the same screen for testing purposes. For more information on the command-line arguments used here, see our [Command-Line Arguments](commandline-arguments-in-unreal-engine.md) page.
 
 ## Extend the Multiplayer Experience
 
@@ -166,3 +192,5 @@ See the Lyra Sample for an example of a working game sample in Unreal Engine.
 ### Expand Gameplay
 
 See the Network Multiplayer Quick Start Guide for more information about expanding your game's multiplayer gameplay.
+
+%making-interactive-experiences/network-multiplayer/getting-started/QuickStart:topic%

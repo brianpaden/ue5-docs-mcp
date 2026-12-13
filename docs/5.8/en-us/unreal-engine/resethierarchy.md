@@ -1,6 +1,6 @@
 # Reset Hierarchy
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/ResetHierarchy
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/resethierarchy
 
 > Application Version: 5.8
 

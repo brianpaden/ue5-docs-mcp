@@ -4,15 +4,19 @@
 
 > Application Version: 5.8
 
+Covers the most commonly used terms when working with Unreal Engine.
+
 This page describes the most commonly used terms when working with **Unreal Engine**. If you find yourself wondering, "What is an **Actor**?" or "What is a **Component**?" this page will answer your questions, and more.
 
 Once you understand a term, check the topics linked at the end of the section to learn more.
 
-This page uses some programming concepts, notably **classes** and **subclasses**. In C++, a **class** is a code template that contains variables and behavior and can be extended. A **subclass** is a class that inherits some or all code and functionality from a parent class.
+> [!NOTE]
+>
+> This page uses some programming concepts, notably **classes** and **subclasses**. In C++, a **class** is a code template that contains variables and behavior and can be extended. A **subclass** is a class that inherits some or all code and functionality from a parent class.
 
-
-
-All of the C++ classes mentioned on this page are specific to Unreal Engine.
+> [!NOTE]
+>
+> All of the C++ classes mentioned on this page are specific to Unreal Engine.
 
 ## Project
 
@@ -20,13 +24,13 @@ An **Unreal Engine 5 Project** holds all the contents of your game. It contains 
 
 Every project has a `.uproject` file associated with it. The `.uproject` file is how you create, open, or save a project. You can create any number of different projects and work on them in parallel.
 
-For more information, see [Projects and Templates](https://dev.epicgames.com/documentation/unreal-engine/working-with-projects-and-templates-in-unreal-engine?application_version=5.8).
+For more information, see [Projects and Templates](working-with-projects-and-templates-in-unreal-engine.md).
 
 ## Blueprint
 
 The **Blueprint Visual Scripting** system is a complete gameplay scripting system that uses a node-based interface to create gameplay elements from within Unreal Editor. As with many common scripting languages, it is used to define object-oriented (OO) classes or objects in the engine. As you use Unreal Engine, you'll often find that objects defined using Blueprint are colloquially referred to as "Blueprints."
 
-For more information, see [Blueprints Visual Scripting](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8).
+For more information, see [Blueprints Visual Scripting](blueprints-visual-scripting-in-unreal-engine.md).
 
 ## Object
 
@@ -36,7 +40,7 @@ In C++, `UObject` is the base class of all objects; it implements features such 
 
 For more information, see:
 
-* [Unreal Architecture](https://dev.epicgames.com/documentation/unreal-engine/programming-in-the-unreal-engine-architecture?application_version=5.8)
+* [Unreal Architecture](programming-in-the-unreal-engine-architecture.md)
 
 ## Class
 
@@ -44,9 +48,9 @@ A **Class** defines the behaviors and properties of a particular Actor or Object
 
 For more information, see:
 
-* [Blueprint Class](https://dev.epicgames.com/documentation/unreal-engine/blueprint-class-assets-in-unreal-engine?application_version=5.8)
-* [Gameplay Classes](https://dev.epicgames.com/documentation/unreal-engine/gameplay-classes-in-unreal-engine?application_version=5.8)
-* [Class Creation Basics](https://dev.epicgames.com/documentation/unreal-engine/class-creation-basics-in-unreal-engine?application_version=5.8)
+* [Blueprint Class](blueprint-class-assets-in-unreal-engine.md)
+* [Gameplay Classes](gameplay-classes-in-unreal-engine.md)
+* [Class Creation Basics](class-creation-basics-in-unreal-engine.md)
 
 ## Actor
 
@@ -56,8 +60,8 @@ In C++, `AActor` is the base class of all Actors.
 
 For more information, see:
 
-* [Actors](https://dev.epicgames.com/documentation/unreal-engine/actors-in-unreal-engine?application_version=5.8)
-* [Actors and Geometry](https://dev.epicgames.com/documentation/unreal-engine/actors-and-geometry-in-unreal-engine?application_version=5.8)
+* [Actors](actors-in-unreal-engine.md)
+* [Actors and Geometry](actors-and-geometry-in-unreal-engine.md)
 
 ## Casting
 
@@ -84,9 +88,9 @@ Components must be attached to an Actor and can't exist by themselves.
 
 For more information, see:
 
-* [Basic Components](https://dev.epicgames.com/documentation/unreal-engine/basic-components-in-unreal-engine?application_version=5.8)
-* [Components Window](https://dev.epicgames.com/documentation/unreal-engine/components-window-in-unreal-engine?application_version=5.8)
-* [Components](https://dev.epicgames.com/documentation/unreal-engine/components-in-unreal-engine?application_version=5.8)
+* [Basic Components](basic-components-in-unreal-engine.md)
+* [Components Window](components-window-in-unreal-engine.md)
+* [Components](components-in-unreal-engine.md)
 
 ## Pawn
 
@@ -96,7 +100,7 @@ When a Pawn is controlled by a human or AI player, it is considered to be *Posse
 
 For more information, see:
 
-* [Pawn](https://dev.epicgames.com/documentation/unreal-engine/pawn-in-unreal-engine?application_version=5.8)
+* [Pawn](pawn-in-unreal-engine.md)
 * [Possessing Pawns](https://dev.epicgames.com/documentation/unreal-engine/possessing-pawns-in-unreal-engine?application_version=5.8)
 
 ## Character
@@ -105,8 +109,8 @@ A **Character** is a subclass of a Pawn Actor that is intended to be used as a p
 
 For more information, see:
 
-* [Characters](https://dev.epicgames.com/documentation/unreal-engine/characters-in-unreal-engine?application_version=5.8)
-* [Setting Up a Character](https://dev.epicgames.com/documentation/unreal-engine/setting-up-a-character-in-unreal-engine?application_version=5.8)
+* [Characters](characters-in-unreal-engine.md)
+* [Setting Up a Character](setting-up-a-character-in-unreal-engine.md)
 * [Setting Up Character Movement](https://dev.epicgames.com/documentation/unreal-engine/setting-up-character-movement?application_version=5.8)
 
 ## Player Controller
@@ -117,7 +121,7 @@ The Player Controller is also the primary network interaction point for multipla
 
 The associated C++ class is `PlayerController`.
 
-For more information, see [Player Controllers](https://dev.epicgames.com/documentation/unreal-engine/player-controllers-in-unreal-engine?application_version=5.8).
+For more information, see [Player Controllers](player-controllers-in-unreal-engine.md).
 
 ## AI Controller
 
@@ -125,7 +129,7 @@ Just as the Player Controller possesses a Pawn as a representation of the player
 
 The associated C++ class is `AIController`.
 
-For more information, see [AI Controllers](https://dev.epicgames.com/documentation/unreal-engine/ai-controllers-in-unreal-engine?application_version=5.8).
+For more information, see [AI Controllers](ai-controllers-in-unreal-engine.md).
 
 ## Player State
 
@@ -143,7 +147,7 @@ For multiplayer games, Player States for all players exist on all machines and c
 
 The associated C++ class is `PlayerState`.
 
-For more information, see [Gameplay Framework Quick Reference](https://dev.epicgames.com/documentation/unreal-engine/gameplay-framework-quick-reference-in-unreal-engine?application_version=5.8).
+For more information, see [Gameplay Framework Quick Reference](gameplay-framework-quick-reference-in-unreal-engine.md).
 
 ## Game Mode
 
@@ -153,7 +157,7 @@ The **Game Mode** sets the rules of the game that is being played. These rules c
 * Whether or not a game can be paused.
 * Any game-specific behavior such as win conditions.
 
-You can set the default Game Mode in the [Project Settings](https://dev.epicgames.com/documentation/unreal-engine/project-settings-in-unreal-engine?application_version=5.8) and override it for different Levels. Regardless of how you choose to implement it, you can only have one Game Mode for each Level.
+You can set the default Game Mode in the [Project Settings](project-settings-in-unreal-engine.md) and override it for different Levels. Regardless of how you choose to implement it, you can only have one Game Mode for each Level.
 
 In a multiplayer game, the Game Mode only exists on the server and the rules are replicated (sent) to each of the connected clients.
 
@@ -161,8 +165,8 @@ The associated C++ class is `GameMode`.
 
 For more information, see:
 
-* [Game Mode and Game State](https://dev.epicgames.com/documentation/unreal-engine/game-mode-and-game-state-in-unreal-engine?application_version=5.8).
-* [Setting Up a Game Mode](https://dev.epicgames.com/documentation/unreal-engine/setting-up-a-game-mode-in-unreal-engine?application_version=5.8)
+* [Game Mode and Game State](game-mode-and-game-state-in-unreal-engine.md).
+* [Setting Up a Game Mode](setting-up-a-game-mode-in-unreal-engine.md)
 
 ## Game State
 
@@ -178,7 +182,7 @@ For multiplayer games, there is one local instance of the Game State on each pla
 
 The associated C++ class is `GameState`.
 
-For more information, see [Game Mode and Game State](https://dev.epicgames.com/documentation/unreal-engine/game-mode-and-game-state-in-unreal-engine?application_version=5.8).
+For more information, see [Game Mode and Game State](game-mode-and-game-state-in-unreal-engine.md).
 
 ## Brush
 
@@ -186,8 +190,8 @@ A **Brush** is an Actor that describes a 3D shape, such as a cube or a sphere. Y
 
 For more information, see:
 
-* [Geometry Brush Actors](https://dev.epicgames.com/documentation/unreal-engine/geometry-brush-actors-in-unreal-engine?application_version=5.8)
-* [Content Examples](https://dev.epicgames.com/documentation/unreal-engine/content-examples-sample-project-for-unreal-engine?application_version=5.8)
+* [Geometry Brush Actors](geometry-brush-actors-in-unreal-engine.md)
+* [Content Examples](content-examples-sample-project-for-unreal-engine.md)
 
 ## Volume
 
@@ -197,7 +201,7 @@ For more information, see:
 * **Pain Causing Volumes** cause damage over time to any Actor that overlaps them.
 * **Trigger Volumes** are programmed to cause events when an Actor enters or exits them.
 
-For more information, see [Actors Reference](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-actors-reference?application_version=5.8).
+For more information, see [Actors Reference](unreal-engine-actors-reference.md).
 
 ## Level
 
@@ -207,8 +211,8 @@ Unreal Engine saves each level as a separate `.umap` file, which is why you will
 
 For more information, see:
 
-* [Levels](https://dev.epicgames.com/documentation/unreal-engine/levels-in-unreal-engine?application_version=5.8)
-* [Level Editor](https://dev.epicgames.com/documentation/unreal-engine/level-editor-in-unreal-engine?application_version=5.8)
+* [Levels](levels-in-unreal-engine.md)
+* [Level Editor](level-editor-in-unreal-engine.md)
 
 ## World
 
@@ -216,5 +220,5 @@ A **World** is a container for all the Levels that make up your game. It handles
 
 For more information, see:
 
-* [World Settings](https://dev.epicgames.com/documentation/unreal-engine/world-settings-in-unreal-engine?application_version=5.8)
-* [Level Streaming](https://dev.epicgames.com/documentation/unreal-engine/level-streaming-in-unreal-engine?application_version=5.8)
+* [World Settings](world-settings-in-unreal-engine.md)
+* [Level Streaming](level-streaming-in-unreal-engine.md)

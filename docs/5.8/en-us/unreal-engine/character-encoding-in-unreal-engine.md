@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of character encodings used in Unreal Engine.
+
 This document provides an overview of character encodings used in **Unreal Engine (UE)**.
 
 Assumed knowledge: [The Absolute Minimum Every Software Developer Absolutely, Positively Must Know About Unicode and Character Sets (No Excuses!)](http://www.joelonsoftware.com/articles/Unicode.html)
@@ -21,43 +23,43 @@ $ **UTF-16** : A string made up of 2 bytes per character with a [BOM](http://en.
 
 ### The Case for Binary
 
-| **Pros** | **Cons** |
+| Pros | Cons |
 | --- | --- |
 | Internal format is not defined; each file can be loaded no matter what format it is. | Non mergable. Requires all files of this type to be exclusive checkout. |
-|  | Internal format is not defined; each file could be in a different format. |
-|  | P4 stores the entirety of each version, which can unnecessarily bloat the depot size. |
+|   | Internal format is not defined; each file could be in a different format. |
+|   | P4 stores the entirety of each version, which can unnecessarily bloat the depot size. |
 
 ### The Case for Text
 
-| **Pros** | **Cons** |
+| Pros | Cons |
 | --- | --- |
 | Merge-able. Exclusive checkout is not required. | Very limiting; only ASCII characters allowed. |
 
 ### The Case for UTF-8
 
-| **Pros** | **Cons** |
+| Pros | Cons |
 | --- | --- |
 | Simple access to all characters we will ever need. | Has a different memory profile for Asian languages. |
 | Uses less memory. | P4 type Unicode is not enabled on our Perforce server. |
 | Is a superset of ASCII; a plain ASCII string is a perfectly valid UTF-8 string. | String operations more complicated; have to parse the string to do something as simple as a length calculation. |
 | Still works when the game detects the string is ASCII and outputs it as such. | MSDev does not handle anything other than ASCII very well in Asian regions. This is why we validate text as ASCII during check-in. |
-| If we did have a Unicode enabled server, the files would be merge-able and exclusive checkout would not be required. |  |
-| Can detect whether a string is UTF-8 by parsing it (with or without a BOM). |  |
+| If we did have a Unicode enabled server, the files would be merge-able and exclusive checkout would not be required. |   |
+| Can detect whether a string is UTF-8 by parsing it (with or without a BOM). |   |
 
 ### The Case for UTF-16
 
-| **Pros** | **Cons** |
+| Pros | Cons |
 | --- | --- |
 | Simple access to all characters we will ever need. | Uses more memory. |
 | Simple. Memory usage is twice the number of characters (for characters we use, which are all in the [Basic Multilingual Plane](http://en.wikipedia.org/wiki/Mapping_of_Unicode_character_planes)). | Difficult to detect this format if it does not have a BOM. |
 | Simple. String operations can split/combine without having to parse the strings. | Does not work when the game detects the string is ASCII and outputs it as such (this is now detected on check-in with the UTF-16 validator). |
 | Same as the format used in game, no translation, parsing or memory operations required. | MSDev does not handle anything other than ASCII very well in Asian regions. This is why we validate text as ASCII during check-in. |
-| Merge-able. Exclusive checkout is not required. |  |
-| C# uses UTF-16 internally. |  |
+| Merge-able. Exclusive checkout is not required. |   |
+| C# uses UTF-16 internally. |   |
 
 ## UE Internal String Representation
 
-All strings in UE are stored in memory in [UTF-16](http://en.wikipedia.org/wiki/UTF-16/UCS-2) format as FStrings or TCHAR arrays. Most code assumes 2 bytes is one codepoint so only the Basic Multilingual Plane (BMP) is supported so Unreal's internal encoding is more correctly described as UCS-2. Strings are stored in the endian-ness appropriate for the current platform.
+All strings in UE are stored in memory in [UTF-16](http://en.wikipedia.org/wiki/UTF-16/UCS-2) format as FStrings or TCHAR arrays. Most code assumes 2 bytes is one codepoint so only the Basic Multilingual Plane (BMP) is supported so the engine's internal encoding is more correctly described as UCS-2. Strings are stored in the endian-ness appropriate for the current platform.
 
 When serializing to packages to/from disk or during networking, strings with all TCHAR characters less than 0xff are stored as a series of 8-bit bytes, and otherwise as 2-byte UTF-16 strings. The serialization code can deal with any endian conversion as necessary.
 
@@ -97,44 +99,40 @@ UTF-8 or default Windows encoding. MSVC, the Xbox360 compiler and gcc should all
 
 ## Storing UTF-16 Text Files in Perforce
 
-* Do not use 'Text'
-
-  + If a UTF-x file is checked in and stored as text, it will be corrupted after syncing.
-* If you use 'Binary', mark the files as exclusive checkout
-
-  + People can check in ASCII, UTF-8, UTF-16 and it will work in engine.
-  + However, binary files cannot be merged, so if the files are not marked as exclusive checkout, changes will be stomped upon.
-* If you use 'UTF-16', make sure no one checks in a file that is not UTF-16
-* The 'Unicode' type is UTF-8, and of no use to us here.
+- Do not use 'Text' If a UTF-x file is checked in and stored as text, it will be corrupted after syncing.
+- If you use 'Binary', mark the files as exclusive checkout People can check in ASCII, UTF-8, UTF-16 and it will work in engine. However, binary files cannot be merged, so if the files are not marked as exclusive checkout, changes will be stomped upon.
+- If you use 'UTF-16', make sure no one checks in a file that is not UTF-16
+- The 'Unicode' type is UTF-8, and of no use to us here.
 
 ## Conversion Routines
 
 We have a number of macros to convert strings to and from various encodings. These macros use a class instance declared in local scope and allocate space on the stack, so it is very important you do not retain pointers to them! They are intended only for passing strings to function calls.
 
-* TCHAR\_TO\_ANSI(str)
-* TCHAR\_TO\_OEM(str)
-* ANSI\_TO\_TCHAR(str)
-* TCHAR\_TO\_UTF8(str)
-* UTF8\_TO\_TCHAR(str)
+- TCHAR\_TO\_ANSI(str)
+- TCHAR\_TO\_OEM(str)
+- ANSI\_TO\_TCHAR(str)
+- TCHAR\_TO\_UTF8(str)
+- UTF8\_TO\_TCHAR(str)
 
 These use the following helper classes from UnStringConv.h:
 
-* `typedef TStringConversion<TCHAR,ANSICHAR,FANSIToTCHAR_Convert> FANSIToTCHAR;`
-* `typedef TStringConversion<ANSICHAR,TCHAR,FTCHARToANSI_Convert> FTCHARToANSI;`
-* `typedef TStringConversion<ANSICHAR,TCHAR,FTCHARToOEM_Convert> FTCHARToOEM;`
-* `typedef TStringConversion<ANSICHAR,TCHAR,FTCHARToUTF8_Convert> FTCHARToUTF8;`
-* `typedef TStringConversion<TCHAR,ANSICHAR,FUTF8ToTCHAR_Convert> FUTF8ToTCHAR;`
+- `typedef TStringConversion<TCHAR,ANSICHAR,FANSIToTCHAR_Convert> FANSIToTCHAR;`
+- `typedef TStringConversion<ANSICHAR,TCHAR,FTCHARToANSI_Convert> FTCHARToANSI;`
+- `typedef TStringConversion<ANSICHAR,TCHAR,FTCHARToOEM_Convert> FTCHARToOEM;`
+- `typedef TStringConversion<ANSICHAR,TCHAR,FTCHARToUTF8_Convert> FTCHARToUTF8;`
+- `typedef TStringConversion<TCHAR,ANSICHAR,FUTF8ToTCHAR_Convert> FUTF8ToTCHAR;`
 
 It is also critical that when using TCHAR\_TO\_ANSI you do not assume the number of bytes will be the same as the TCHAR string length. Multiple byte character sets could require multiple bytes per TCHAR character. If you need to know the length of the resulting string in bytes, you can use the helper class instead of the macros. For example:
 
-```
-	FString String;
+```cpp
+FString String;
 	...
 	FTCHARToANSI Convert(*String);
 	Ar->Serialize((ANSICHAR*)Convert.Get(), Convert.Length());  // FTCHARToANSI::Length() returns the number of bytes for the encoded string, excluding the null terminator.
 ```
 
-The objects that these macros declare have very short lifetimes. The intended use case for them is as function parameters, and they are suited to this situation. Do not assign a variable to the contents of the converted string, as the object will go out of scope and the string will be released. This can cause crashes if your code continues to access the pointer to released memory.
+> [!WARNING]
+> The objects that these macros declare have very short lifetimes. The intended use case for them is as function parameters, and they are suited to this situation. Do not assign a variable to the contents of the converted string, as the object will go out of scope and the string will be released. This can cause crashes if your code continues to access the pointer to released memory.
 
 ## ToUpper() and ToLower() Non-Trivial in Unicode
 
@@ -142,9 +140,9 @@ UE4 currently only handles ANSI (ASCII | code page 1252 | | Western European).
 
 The least worst method to do this for all languages seems to be mentioned here
 
-* ISO/IEC 8859-1 for English, French, German, Italian, Portuguese, and both Spanishes
-* ISO/IEC 8859-2 for Polish, Czech, and Hungarian
-* ISO/IEC 8859-5 for Russian
+- ISO/IEC 8859-1 for English, French, German, Italian, Portuguese, and both Spanishes
+- ISO/IEC 8859-2 for Polish, Czech, and Hungarian
+- ISO/IEC 8859-5 for Russian
 
 The mappings from [unicode.org](https://unicode.org/Public/MAPPINGS/ISO8859/) contain the conversion rules for the above mentioned languages. 'CAPITAL LETTER' and 'SMALL LETTER' info would be cross referenced with the appropriate unicode character to get the desired result.
 
@@ -162,16 +160,16 @@ When compiling that source code on single-byte code page Windows, the compiler d
 Single-line comments:
 These can cause difficult-to-find bugs or errors caused by a missing line, if in the end of East Asian comment has 0x5c.
 
-```
-		// EastAsianCharacterCommentThatContains0x5cInTheEndOfComment0x5c'\'
+```cpp
+// EastAsianCharacterCommentThatContains0x5cInTheEndOfComment0x5c'\'
 		important_function(); /* this line would be connected to above line as part of comment */
 ```
 
 Inside a string literal:
 This can cause a broken string or an error with an recognized 0x5c escape sequence.
 
-```
-		printf("EastAsianCharacterThatContains0x5c'\'AndIfContains0x5cInTheEndOfString0x5c'\'");
+```cpp
+printf("EastAsianCharacterThatContains0x5c'\'AndIfContains0x5cInTheEndOfString0x5c'\'");
 		function();
 		printf("Compiler recognizes left double quotation mark in this line as the end of string literal that continued from first line, and expected this message is C++ code.");
 ```
@@ -196,8 +194,8 @@ Problems can occur if the character following the UTF-8 encoded three bytes has 
 Eg In in-line comment:
 Causes hard-to-find bugs or errors with missing code, if the comment text contains an odd number of East Asian characters, and next character marks the end of the comment.
 
-```
-		/*OddNumberOfEastAsianCharacterComment*/
+```cpp
+/*OddNumberOfEastAsianCharacterComment*/
 		important_function();
 		/*normal comment*/
 ```
@@ -208,8 +206,8 @@ This behavior is very dangerous and it is difficult to find the missing code.
 In single-line comment:
 Using backslash '' at the end of an East Asian comment causes hard-to-find bugs or errors without missing lines.
 
-```
-		// OddNumberOfEastAsianCharacterComment\
+```cpp
+// OddNumberOfEastAsianCharacterComment\
 		description(); /* coder intended this line as comment, by using backslash at the end of above line */
 ```
 
@@ -218,8 +216,8 @@ This is a very rare case, because programmers should not intentionally write bac
 Inside string literals:
 This causes broken strings, errors or warnings when an odd number of UTF-8 encoded East Asian characters are inside a string literal and the following character has special meaning.
 
-```
-		printf("OddNumberOfEastAsiaCharacterString");
+```cpp
+printf("OddNumberOfEastAsiaCharacterString");
 		printf("OddNumberOfEastAsiaCharacterString%d",0);
 		printf("OddNumberOfEastAsiaCharacterString\n");
 ```
@@ -231,11 +229,12 @@ The C++ compiler on East Asian code page Windows interprets the last byte of the
 You can use UTF-8 or default Windows encoding for C++ source code, but please be aware of these problem. Again, we do not recommend string literals inside C++ source. Please make sure to use East Asian as your default code page if you have to use East Asian character encoding in C++ source code.
 Another good way is to use UTF-8 with BOM (some text editors describes the BOM as a Unicode signature).
 
-We tested a few compilers with UTF-8 and UTF-16 on 18 Feb 2010.
-
-MSVC for PC and Xbox 360, and gcc or slc for PS3 are able to compile UTF-8-encoded source code (with and without BOM).
-But UTF-16 (little-endian/big-endian) is supported only by MSVC.
-
-Perforce is able to work with both UTF-16 and UTF-8, but p4 diff displays the BOM in UTF-8 files as a visible character.
-
-External reference: [Code Pages Supported by Windows](https://docs.microsoft.com/en-us/windows/win32/intl/code-pages)
+> [!NOTE]
+> We tested a few compilers with UTF-8 and UTF-16 on 18 Feb 2010.
+>
+> MSVC for PC and Xbox 360, and gcc or slc for PS3 are able to compile UTF-8-encoded source code (with and without BOM).
+> But UTF-16 (little-endian/big-endian) is supported only by MSVC.
+>
+> Perforce is able to work with both UTF-16 and UTF-8, but p4 diff displays the BOM in UTF-8 files as a visible character.
+>
+> External reference: [Code Pages Supported by Windows](https://docs.microsoft.com/en-us/windows/win32/intl/code-pages)

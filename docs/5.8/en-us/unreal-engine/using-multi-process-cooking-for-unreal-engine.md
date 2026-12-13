@@ -4,7 +4,11 @@
 
 > Application Version: 5.8
 
-In UE 5.4, multi-process cook does not report all errors correctly, and it can sometimes report a successful cook process even though it failed. If you encounter this problem, we recommend turning off multi-process cook. This issue is fixed un UE 5.4.3.
+Cook with multiple sub-processes to reduce build times for large projects.
+
+> [!WARNING]
+>
+> In UE 5.4, multi-process cook does not report all errors correctly, and it can sometimes report a successful cook process even though it failed. If you encounter this problem, we recommend turning off multi-process cook. This issue is fixed un UE 5.4.3.
 
 **Multi-Process Cook** reduces the time it takes to produce a cooked build by leveraging available CPU cores and memory resources. To do this, it breaks cooking into the following:
 
@@ -23,13 +27,15 @@ Multi-Process Cook essentially trades memory for parallelism. You should expect 
 
 For projects with a large amount of assets, Multi-Process Cook significantly reduces the amount of time required to complete a cooked build. Epic Games internally tested cooking a large project with 4 sub-processes, which reduced build time roughly 40% compared with cooking the same project with single-process cooking.
 
-For small projects such as [Lyra](https://dev.epicgames.com/documentation/unreal-engine/lyra-sample-game-in-unreal-engine?application_version=5.8), Multi-Process Cook is unlikely to reduce build times, as the processing or memory overhead of multiple workers outweighs the benefit for cooking only a handful of assets.
+For small projects such as [Lyra](lyra-sample-game-in-unreal-engine.md), Multi-Process Cook is unlikely to reduce build times, as the processing or memory overhead of multiple workers outweighs the benefit for cooking only a handful of assets.
 
 ### System Resource Bottlenecks
 
 Multi-Process Cook currently only runs worker processes on the same machine that the director process is running. Sharing machine resources imposes an upper limit on the number of processes that can effectively be used.
 
-Multi-process cook will be updated to allow remote workers in a future release
+> [!NOTE]
+>
+> Multi-process cook will be updated to allow remote workers in a future release
 
 The two major bottlenecks are:
 
@@ -50,7 +56,9 @@ Multi-Process Cook imposes an additional burden on the authors of some advanced 
 
 You can enable Multi-Process Cook by setting the **CookProcessCount** variable to a number larger than 1, either using your project's configuration files or startup arguments to the cooker.
 
-For best results, test different values for CookProcessCount. An optimal value for CookProcessCount might vary depending on your project and your machine's available resources.
+> [!TIP]
+>
+> For best results, test different values for CookProcessCount. An optimal value for CookProcessCount might vary depending on your project and your machine's available resources.
 
 ### Enable Multi-Process Cook in Your Configuration Files
 

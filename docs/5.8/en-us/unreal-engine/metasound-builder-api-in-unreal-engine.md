@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn how to procedurally author MetaSounds via Blueprint.
+
 The **MetaSound Builder API** refers to the public Blueprint and C++ API that enables gameplay developers and designers to author MetaSounds procedurally from gameplay code with variations you can use to support different hardware performance levels. With the Builder API, you can create MetaSounds in memory without using the MetaSound Editor.
 
 Additionally, builder-managed MetaSound Sources provide the following benefits:
@@ -12,7 +14,9 @@ Additionally, builder-managed MetaSound Sources provide the following benefits:
 * You can play them at edit or runtime.
 * You can audition changes live with the Blueprint API. With this, you can produce audible feedback for multiple MetaSound graphs in real time with buffer crossfade support without pops or clicks due to graph changes.
 
-The Builder API does not currently support variables. Paged inputs and graphs also have limited support and are not authorable by Blueprint nor outside of edit time from the frontend Builder API.
+> [!NOTE]
+>
+> The Builder API does not currently support variables. Paged inputs and graphs also have limited support and are not authorable by Blueprint nor outside of edit time from the frontend Builder API.
 
 ## Builder API Overview
 
@@ -57,7 +61,9 @@ The following table provides an introduction to the primary Blueprint UClasses u
 
 The following UStructs are handles to various types of graph data found in a MetaSound Document.
 
-Underlying handle IDs may be changed when versioning content or rebuilding a transient asset. You should never serialize these.
+> [!NOTE]
+>
+> Underlying handle IDs may be changed when versioning content or rebuilding a transient asset. You should never serialize these.
 
 | **Handle Name** | **Description** |
 | --- | --- |
@@ -98,36 +104,36 @@ You can add nodes with two functions. The first requires a class name and is for
 You can determine the name of a natively-defined node class without access to the code by holding **Shift** while hovering a node's name in the MetaSound Editor. A tooltip will display debug info for that node, including the full class name.
 
 ![slide_12](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8495afc1-edc0-439a-bbdf-f21ac5eef3a5/slide_12.png)
-
-
-The Blueprint Builder API does not support adding template nodes like reroutes. However, the native Frontend Document Builder API does.
+> [!NOTE]
+>
+> The Blueprint Builder API does not support adding template nodes like reroutes. However, the native Frontend Document Builder API does.
 
 ### Accessing MetaSound Node Vertices
 
 You can access individual inputs and outputs on a node with the **Find Node Input/Output** functions.
 
 ![slide_13](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1bc1c434-d931-4dd3-a584-231c9ed8b3f3/slide_13.png)
-
-
-Depending on the module / code layer, node connection points may be called pins, vertices, or node inputs and outputs.
+> [!NOTE]
+>
+> Depending on the module / code layer, node connection points may be called pins, vertices, or node inputs and outputs.
 
 ### Connecting MetaSound Node Vertices
 
 You can apply connections between nodes by using the **Connect Nodes** function with corresponding input and output handles. This is equivalent to dragging connections between nodes in the MetaSound Editor.
 
 ![slide_14](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/01fd0600-a6f9-4652-b9d6-f27cd145fb4e/slide_14.png)
-
-
-Depending on the module / code layer, the associations between vertices may be called connections or edges.
+> [!NOTE]
+>
+> Depending on the module / code layer, the associations between vertices may be called connections or edges.
 
 ### Accessing Graph Input/Output Nodes
 
 You can retrieve member node handles with the **Find Graph Input/Output** functions.
 
 ![slide_15](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5a0ce21d-1c18-4c19-8887-a40ca47b9f27/slide_15.png)
-
-
-In the MetaSound Editor, you can hold **Shift** while hovering over a node's pin to display a tooltip with the code name of a given member. Vertices may have display names that differ from the FName.
+> [!NOTE]
+>
+> In the MetaSound Editor, you can hold **Shift** while hovering over a node's pin to display a tooltip with the code name of a given member. Vertices may have display names that differ from the FName.
 
 ### Element Removal
 
@@ -147,15 +153,17 @@ One of the MetaSound Source Builder's most powerful features is the ability to a
 You can use the **Audition** function on a source builder to play the managed MetaSound Source on the provided AudioComponent. If you set **Live Updated Enabled**, changes to the graph's topology will be instantly reflected.
 
 ![slide_17](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0d49db03-1176-41dd-a691-74a8e02ac17b/slide_17.png)
-
-
-As of 5.5, Live Updates is a beta feature.
+> [!NOTE]
+>
+> As of 5.5, Live Updates is a beta feature.
 
 ## MetaSound Editor Subsystem Builder Functions
 
 You can use the **Find Or Begin Building** function to modify an existing MetaSound.
 
-Due to requiring the **MetaSound Editor Subsystem**, you can only modify serialized MetaSound assets in editor builds.
+> [!NOTE]
+>
+> Due to requiring the **MetaSound Editor Subsystem**, you can only modify serialized MetaSound assets in editor builds.
 
 ![slide_18](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/611ad4d4-94c7-4286-97cc-9d127db67256/slide_18.png)
 
@@ -165,6 +173,8 @@ To set a node's graph position, you can use the **Set Node Location** function o
 
 The **Build To Asset** function exports the Builder's MetaSound to a serialized asset with the provided name and path.
 
-Use the right-click context menu in the **Content Browser** to get path information quickly.
+> [!TIP]
+>
+> Use the right-click context menu in the **Content Browser** to get path information quickly.
 
 ![slide_20](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f87e8d87-d2fb-4f25-9abc-5d543f147cac/slide_20.png)

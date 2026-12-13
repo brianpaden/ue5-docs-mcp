@@ -1,8 +1,10 @@
 # WaveScalarField
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/WaveScalarField
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/wavescalarfield
 
 > Application Version: 5.8
+
+WaveScalarField (v1) WaveScalar Field Dataflow node v2
 
 ### Description
 

@@ -4,13 +4,19 @@
 
 > Application Version: 5.8
 
-In Unreal Engine 4.27.0, an issue with the `FUniqueNetIdSteam` structure prevented Steam Sockets from creating successful connections. This issue is fixed in 4.27.2 and later.
+How to enable the Steam network protocol layer for Unreal Engine projects.
+
+> [!NOTE]
+>
+> In Unreal Engine 4.27.0, an issue with the `FUniqueNetIdSteam` structure prevented Steam Sockets from creating successful connections. This issue is fixed in 4.27.2 and later.
 
 **Steam Sockets** is a networking plugin that takes advantage of the new Steam network protocol layer, which **Unreal Engine** supports as of **Steamworks SDK** version 1.46.
 
 Compared with the previous SteamNetworking protocol, this plugin provides improved security and reliability using Steam's communication network, with built-in DDoS protection, end-to-end encryption, and NAT traversal. Steam Sockets also provides **ping calculation** for listen servers, which can be used by matchmaking systems to match users to servers with better performance. This is a significant improvement over SteamNetworking, which could not provide ping calculation until users were already connected to a server.
 
-Steam Sockets uses its own net driver in place of Unreal Engine's default net driver, and builds created with Steam Sockets enabled can only connect with other builds using Steam Sockets. Additionally, Steam Sockets builds can support cross-platform play between Windows, Mac, and Linux, but not with other devices.
+> [!NOTE]
+>
+> Steam Sockets uses its own net driver in place of Unreal Engine's default net driver, and builds created with Steam Sockets enabled can only connect with other builds using Steam Sockets. Additionally, Steam Sockets builds can support cross-platform play between Windows, Mac, and Linux, but not with other devices.
 
 ## Enabling the Steam Sockets Plugin
 
@@ -32,9 +38,11 @@ WindowsEngine.ini
 +NetDriverDefinitions=(DefName="GameNetDriver",DriverClassName="/Script/SteamSockets.SteamSocketsNetDriver",DriverClassNameFallback="/Script/SteamSockets.SteamNetSocketsNetDriver")
 ```
 
-Any builds targeting devices outside of Windows, Mac, and Linux will strip Steam Sockets before packaging and default to UE4's standard network protocol.
-
-If you are targeting a platform outside of Steam on any of those OSes, such as the Oculus store on Windows, the build will still package with Steam's net driver, which will be incorrectly set for that platform. You will need to account for this by configuring your project appropriately for builds distributed on different PC-based platforms.
+> [!NOTE]
+>
+> Any builds targeting devices outside of Windows, Mac, and Linux will strip Steam Sockets before packaging and default to UE4's standard network protocol.
+>
+> If you are targeting a platform outside of Steam on any of those OSes, such as the Oculus store on Windows, the build will still package with Steam's net driver, which will be incorrectly set for that platform. You will need to account for this by configuring your project appropriately for builds distributed on different PC-based platforms.
 
 ## Using Steam Sockets Features
 

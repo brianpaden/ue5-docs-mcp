@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-**Decorator**, also known as conditionals in other Behavior Tree systems, are attached to either a [Composite](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-behavior-tree-node-reference-composites?application_version=5.8) or a [Task](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-behavior-tree-node-reference-tasks?application_version=5.8) node and define whether or not a branch in the tree, or even a single node, can be executed.
+Reference information for the Behavior Tree Decorator nodes.
+
+**Decorator**, also known as conditionals in other Behavior Tree systems, are attached to either a [Composite](unreal-engine-behavior-tree-node-reference-composites.md) or a [Task](unreal-engine-behavior-tree-node-reference-tasks.md) node and define whether or not a branch in the tree, or even a single node, can be executed.
 
 ## Blackboard
 
@@ -52,6 +54,8 @@ The **Compare BBEntries** (Blackboard Entries) node will compare the values of
 
 The **Composite Decorator** node enables you to set up more advanced logic than the built-in nodes but not as complex as a full Blueprint. Once you have added a Composite Decorator to a node, double-click the Composite Decorator to bring up the Composite's Graph. By right-clicking in the graph area you can add Decorator nodes as standalone nodes, then wire them together through **AND** nodes, **OR** nodes, and **NOT** nodes, to create more advanced logic:
 
+![You can add Decorator nodes as standalone nodes then wire them together through AND nodes OR nodes and NOT nodes](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0de2e7cd-cb20-41a1-a14a-cd0f919e4fff/decorators-04b.png)
+
 Click image for full view.
 
 | Property | Description |
@@ -59,7 +63,9 @@ Click image for full view.
 | **Composite Name** | The name the node should display in the Behavior Tree graph. |
 | **Show Operations** | This will cause the operations to be listed on the node in plain text. |
 
-Using a Composite Decorator in this manner will impact memory and performance. It is possible to create a Decorator in C++ that will do the same custom behavior but in a more efficient way.
+> [!NOTE]
+>
+> Using a Composite Decorator in this manner will impact memory and performance. It is possible to create a Decorator in C++ that will do the same custom behavior but in a more efficient way.
 
 ## Conditional Loop
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of using Oodle Network to improve streaming performance for your project.
+
 **Oodle Network** exposes a compression system for network streams. Integrating this into your project is a bit more hands-on compared with other Oodle solutions, requiring packet captures, familiarity with `BaseEngine.ini`, and offline 'training' of the compressor. It uses the offline training step to dramatically speed up the compression time.
 
 ## Setting Up Oodle Network
@@ -43,7 +45,9 @@ BaseEngine.ini
 
 Those variables will cause Unreal Engine to use Oodle Network for network streams. The first three entries specify the component for the relevant Net Drivers. If no components are specified for a given Net Driver, then Unreal Engine checks the `PacketHandlerComponents` section.
 
-When debugging, you may need to connect an actual client to do any code-level debugging, as packet handlers are only created on active connections.
+> [!NOTE]
+>
+> When debugging, you may need to connect an actual client to do any code-level debugging, as packet handlers are only created on active connections.
 
 Additionally, Oodle Network will look for the following `BaseEngine.ini` file block for configuration:
 
@@ -62,9 +66,9 @@ BaseEngine.ini
 | Setting | Description |
 | --- | --- |
 | bEnableOodle | When set to false, Oodle will not compress any data. |
-| PacketLogFile | This defines the prefix for the filename to write out when [capturing packet data](https://dev.epicgames.com/documentation/unreal-engine/oodle-network?application_version=5.8#capturepacketdata). |
-| ServerDictionary | The path to the server-side dictionary file created from the [training](https://dev.epicgames.com/documentation/unreal-engine/oodle-network?application_version=5.8#training) step. This file needs to be included when packaging your game. |
-| ClientDictionary | The path to the client-side dictionary file created from the [training](https://dev.epicgames.com/documentation/unreal-engine/oodle-network?application_version=5.8#training) step. This file needs to be included when packaging your game. |
+| PacketLogFile | This defines the prefix for the filename to write out when [capturing packet data](oodle-network.md#capturepacketdata). |
+| ServerDictionary | The path to the server-side dictionary file created from the [training](oodle-network.md#training) step. This file needs to be included when packaging your game. |
+| ClientDictionary | The path to the client-side dictionary file created from the [training](oodle-network.md#training) step. This file needs to be included when packaging your game. |
 | ServerEnableMode | Provides a way to conditionally disable compression for certain memory constrained platforms. Options:   * `AlwaysEnabled`: Self-explanatory; Oodle Network is always enabled when you set this option. * `WhenCompressedPacketReceived`: When you set this option, the server-side dictionary is not initialized unless a compressed packet is received. |
 | ClientEnableMode | Provides a way to conditionally disable compression for certain memory constrained platforms. Options:   * `AlwaysEnabled`: Self-explanatory; Oodle Network is always enabled when you set this option. * `WhenCompressedPacketReceived`: When you set this option, the client-side dictionary is not initialized unless a compressed packet is received. |
 
@@ -112,7 +116,9 @@ A log will report the compression rates achieved with the generated dictionaries
 
 At this point, training is complete.
 
-If your game changes patch to patch in appreciable ways, you need to retrain Oodle Network on new packet captures, and release new dictionaries with the patch.
+> [!WARNING]
+>
+> If your game changes patch to patch in appreciable ways, you need to retrain Oodle Network on new packet captures, and release new dictionaries with the patch.
 
 ## Configuring
 

@@ -16,24 +16,9 @@ _Building the Level Complete screens_
 
 ### Project Files
 
-```json
-{
-  "type": "attachment",
-  "attachment_id": 44954,
-  "caption": "First Game UI Image Files",
-  "attachment": {
-    "id": 44954,
-    "file_name": "FGIU-ui-assets.zip",
-    "file_size": 24515161,
-    "content_type": "application/zip",
-    "created_at": "2026-05-12T04:03:59.328+00:00",
-    "original_url": "https://d1iv7db44yhgxn.cloudfront.net/documentation/attachments/048a2c8f-0a6b-4869-9309-6673a4b7aa0f/fgiu-ui-assets.zip"
-  },
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+[Download: FGIU-ui-assets.zip (23.4 MB)](https://d1iv7db44yhgxn.cloudfront.net/documentation/attachments/048a2c8f-0a6b-4869-9309-6673a4b7aa0f/fgiu-ui-assets.zip)
+
+_First Game UI Image Files_
 
 ### Creating the Game Over UI in UMG
 

@@ -1,8 +1,10 @@
 # MakeBoxMesh
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/MakeBoxMesh
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/makeboxmesh
 
 > Application Version: 5.8
+
+MakeBoxMesh (v2) Make a box mesh Output(s): Mesh - Output mesh
 
 ### Description
 

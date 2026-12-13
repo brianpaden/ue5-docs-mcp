@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Tutorial on how to create Physical Material in Unreal Engine
+
 1. From the **Content Drawer**, click **+Add** -> **Physics** -> **Physical Material** or right-click in the **Content Drawer** -> **Physics** -> **Physical Material**.
 
    ![Create Physical Material](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a1cc33d3-2813-412b-8aac-408572911e14/physical-material-create.png)
@@ -18,4 +20,4 @@
    ![Adjust the Properties](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/dc3a5d6a-f43a-42e6-93ca-7d512ab6c098/adjust-properties.png)
 5. Click **Save**.
 
-See the [**Physical Material Reference**](https://dev.epicgames.com/documentation/unreal-engine/physical-materials-reference-for-unreal-engine?application_version=5.8) for information on the properties in the Physical Material.
+See the [**Physical Material Reference**](physical-materials-reference-for-unreal-engine.md) for information on the properties in the Physical Material.

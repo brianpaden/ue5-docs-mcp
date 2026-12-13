@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-An **Environment Query** is made up of many different pieces. You must call an Environment Query from a [Behavior Tree](https://dev.epicgames.com/documentation/unreal-engine/behavior-trees-in-unreal-engine?application_version=5.8), and then the actual Environment Query will use its **Generator**, reference its **Contexts**, and use its **Tests** to give the Behavior Tree the highest weighted result.
+Environment Query System Node Reference page.
+
+An **Environment Query** is made up of many different pieces. You must call an Environment Query from a [Behavior Tree](behavior-trees-in-unreal-engine.md), and then the actual Environment Query will use its **Generator**, reference its **Contexts**, and use its **Tests** to give the Behavior Tree the highest weighted result.
 
 | Node Type | Description |
 | --- | --- |
@@ -14,4 +16,6 @@ An **Environment Query** is made up of many different pieces. You must call an E
 
 Please refer to the links below for additional information on each subject.
 
-- [Related Document](en-us/unreal-engine/environment-query-system-node-reference-in-unreal-engine.md)
+- [EQS Node Reference: Generators](eqs-node-reference-generators-in-unreal-engine.md) — Describes how Generators are used within the EQS system.
+- [EQS Node Reference: Tests](eqs-node-reference-tests-in-unreal-engine.md) — Describes how to use Tests within EQS to generate the "best" option.
+- [EQS Node Reference: Contexts](eqs-node-reference-contexts-in-unreal-engine.md) — Describes how Contexts are used within Tests and Generators in the EQS system.

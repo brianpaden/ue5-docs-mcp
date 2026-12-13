@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn about the problems Common UI is designed to solve and how it solves them.
+
 **Common UI** supports the development of cross-platform UIs with complex navigation, such as menus with layers, submenus, or popups. Originally developed for UI in Fortnite, this plugin is available to Unreal Engine users through the **Plugins** menu. This page details the use-cases Common UI was designed to address, and the main concepts that drive its design.
 
 ## Problems Common UI Solves
@@ -53,7 +55,9 @@ On consoles and PC, interactivity is determined by input. To achieve *selective 
 
 Input routing can also selectively distribute input across widgets. For instance, in the image above, the bumper buttons are always routed to the tab widget at the top, while the 'X' action button is routed to the widget currently selected by cardinal navigation.
 
-For a deeper look, refer to `CommonGameViewportClient.h` and `CommonUIActionRouterBase.h` in Common UI's source code.
+> [!TIP]
+>
+> For a deeper look, refer to `CommonGameViewportClient.h` and `CommonUIActionRouterBase.h` in Common UI's source code.
 
 ### Nodes
 
@@ -64,9 +68,9 @@ Nodes are organized into trees which, with a few exceptions, match the **Slate**
 Once per tick, Common UI finds the tree of nodes painted higher than any other tree, then sends input to that tree's root node. That root widget will then forward input to the first leaf widget within the tree ready to handle input, which will then process the input or forward it again if needed.
 
 ![Flowchart showing input routing logic.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/976f5fc7-9a1b-429c-8a97-bef66d0fb31a/input-routing-chart.png)
-
-
-For a deeper look, see **UIActionRouterTypes.h**.
+> [!TIP]
+>
+> For a deeper look, see **UIActionRouterTypes.h**.
 
 ### Activatable Widgets
 
@@ -80,11 +84,13 @@ Activatable Widgets:
 
 With activatable widgets, if the user dismisses an overlay UI that is currently receiving input, the issue of returning to the correct element is trivial. Since input is only routed to the highest painted tree, we can leave widgets active without concern if they are on a lower UI layer. Once that upper level UI is dismissed, Common UI routes input to the still-active widgets in the next-highest UI layer.
 
-For a deeper look, refer to `CommonActivatableWidget.h`.
+> [!TIP]
+>
+> For a deeper look, refer to `CommonActivatableWidget.h`.
 
 ## Further Reading
 
-For detailed information about how to set up Common UI for first-time use, refer to the [Common UI Quickstart Guide](https://dev.epicgames.com/documentation/unreal-engine/common-ui-quickstart-guide-for-unreal-engine?application_version=5.8).
+For detailed information about how to set up Common UI for first-time use, refer to the [Common UI Quickstart Guide](common-ui-quickstart-guide-for-unreal-engine.md).
 
 ## Content Examples
 

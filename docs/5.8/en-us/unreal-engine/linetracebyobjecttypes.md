@@ -1,6 +1,6 @@
 # Line Trace By Object Types
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/LineTraceByObjectTypes
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/linetracebyobjecttypes
 
 > Application Version: 5.8
 

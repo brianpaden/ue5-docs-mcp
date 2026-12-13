@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+Overview of the Mass Avoidance system in Unreal Engine 5.
+
 ## Overview
 
-**Mass Avoidance** is a force-based avoidance system integrated with [MassEntity](https://dev.epicgames.com/documentation/unreal-engine/overview-of-mass-entity-in-unreal-engine?application_version=5.8). The system provides high performance avoidance for any Entity using the MassEntity system.
+**Mass Avoidance** is a force-based avoidance system integrated with [MassEntity](overview-of-mass-entity-in-unreal-engine.md). The system provides high performance avoidance for any Entity using the MassEntity system.
 
 The system uses the **UMassMovingAvoidanceProcessor** to process various inputs and outputs a steering force into the **FMassForceFragment**. This output force is used to steer the Entity away from other entities in the environment.
 
@@ -76,14 +78,20 @@ You can use the **Visual Logger** to display the following categories in the edi
 
    ![Click Tools - Debug - Visual Logger to open the Visual Logger window](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2f2bf1b4-410a-4a46-8d67-1ce7138bed2c/ma-overview-vl-1.png)
 2. Select the **MassSimulationSubsystem** track from the list.
+
+   ![Select the Mass Simulation Subsystem track from the list](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/36372e94-a7e3-4701-9f66-b9a40f69c425/ma-overview-vl-2.png)
 3. Go to **Edit > Editor Preferences** to open the **Editor Preferences** window. Click the **Visual Logger** category and enable the **Stick to Recent Data** checkbox to display real-time data.
+
+   ![Enable the Stick to Recent Data checkbox](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c482c614-3318-46b1-aadf-790bbaf8fcc3/ma-overview-vl-3.png)
 4. Press the **~** key to open the **command line** and enter **ai.debug.mass.DebugEntity** or **ai.debug.mass.SetDebugEntityRange** to set the Entities that will be displayed while debugging.
 5. Press the **Play Settings menu** button and click **Simulate** to see the debug visualizations in the editor.
 
    ![Press Simulate](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/077ebe1f-12ec-4923-8fd9-3c51375160ae/ma-overview-vl-4.png)
    ![Press Simulate to see the debug visualizations in the editor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cb816f8a-9dbe-4eb2-93db-543bcc4e59d4/ma-overview-vl-demo.gif)
 
-To learn more about using the Visual Logger, refer to the [Visual Logger](https://dev.epicgames.com/documentation/unreal-engine/visual-logger-in-unreal-engine?application_version=5.8) documentation.
+> [!NOTE]
+>
+> To learn more about using the Visual Logger, refer to the [Visual Logger](visual-logger-in-unreal-engine.md) documentation.
 
 ### Gameplay Debugger
 
@@ -94,6 +102,6 @@ You can use the **Gameplay Debugger** to display information such as MoveTarget,
 During gameplay, press the **`** key to activate the Gameplay Debugger. Then, press **Shift+O** to see the **Entity Overview**, or **Shift+V** to display **avoidance**.
 
 ![During gameplay, press the ` key to activate the Gameplay Debugger](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4e5c60b2-a142-4031-8d82-73210952fd73/ma-overview-gd-demo.gif)
-
-
-Open the **GameplayDebuggerCategory\_Mass.cpp** source file for further information about how to use the Gameplay Debugger with Mass Avoidance.
+> [!NOTE]
+>
+> Open the **GameplayDebuggerCategory\_Mass.cpp** source file for further information about how to use the Gameplay Debugger with Mass Avoidance.

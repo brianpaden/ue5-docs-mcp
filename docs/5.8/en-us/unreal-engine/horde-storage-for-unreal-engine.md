@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of Horde storage for use with Unreal Engine.
+
 Horde's storage platform is designed to support manipulating massive data structures consisting of interlinked blobs. Blobs are immutable, and consist of an arbitrary block of data and zero or more outward references to other blobs.
 
 The entry point to any such data structure is a ref, a user-defined name that keeps a reference to a blob at the root of the data structure. Any nodes that are not directly or indirectly referenced
@@ -52,7 +54,9 @@ The `IBlobRef` interface extends the basic `IBlobHandle` interface with an `IoHa
 
 ## Implementation
 
-This section describes the storage system's current implementation details, which may change in future releases.
+> [!NOTE]
+>
+> This section describes the storage system's current implementation details, which may change in future releases.
 
 ### Layers
 
@@ -60,7 +64,7 @@ The storage system is implemented through several layers:
 
 * The C# serialization library (`BlobSerializer`, `BlobConverter`, and so on).
 * The logical storage model is declared through the `IStorageClient` interface, which is the primary method for interacting with the storage system. At this layer, blobs are manipulated via `IBlobHandle` objects.
-  + `BundleStorageClient` is the standard implementation of `IStorageClient` and packs blobs into [bundles](https://dev.epicgames.com/documentation/unreal-engine/horde-storage-for-unreal-engine?application_version=5.8#bundles).
+  + `BundleStorageClient` is the standard implementation of `IStorageClient` and packs blobs into [bundles](horde-storage-for-unreal-engine.md#bundles).
   + `KeyValueStorageClient` implements a client that passes individual blobs to the underlying `IStorageBackend`.
 * The physical storage model is declared through the `IStorageBackend` interface, which deals with sending data over the wire to storage service implementations.
   + `HttpStorageBackend` uploads data to the Horde Server over HTTP.

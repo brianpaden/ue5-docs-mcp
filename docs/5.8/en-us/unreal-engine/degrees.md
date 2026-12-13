@@ -1,6 +1,6 @@
 # Degrees
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Degrees
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/degrees
 
 > Application Version: 5.8
 

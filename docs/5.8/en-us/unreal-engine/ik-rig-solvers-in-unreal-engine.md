@@ -4,14 +4,16 @@
 
 > Application Version: 5.8
 
+Use Solvers to create different kinds of IK Rig setups.
+
 IK Rig supports a variety of IK Solvers to affect a wide range of Bone hierarchies. They are used to create the Inverse Kinematic solution to rotating and positioning Bones in a chain. Multiple Solvers can also be used at the same time to further customize the IK effect.
 
 This page provides an overview of the different Solvers you can add within the IK Rig editor, and their properties.
 
 #### Prerequisites
 
-* You have created and opened an IK Rig Asset. See the [IK Rig Editor](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-in-unreal-engine?application_version=5.8) page for how to do this.
-* You are familiar with how to create [IK Goals](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-in-unreal-engine?application_version=5.8#ikgoals).
+* You have created and opened an IK Rig Asset. See the [IK Rig Editor](ik-rig-in-unreal-engine.md) page for how to do this.
+* You are familiar with how to create [IK Goals](ik-rig-in-unreal-engine.md#ikgoals).
 
 ## Creating Solvers
 
@@ -30,7 +32,7 @@ All IK Solvers require either a **root Bone**, **IK Goal**, or both to be specif
 ![root bone goal bone](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/618d4aa8-c30f-48d7-92c4-aea932331efc/example.png)
 
 1. The root Bone at the start of the hierarchy chain.
-2. The goal, or effector Bone at the end of the hierarchy chain. This is driven by an [IK Goal](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-in-unreal-engine?application_version=5.8#ikgoal).
+2. The goal, or effector Bone at the end of the hierarchy chain. This is driven by an [IK Goal](ik-rig-in-unreal-engine.md#ikgoal).
 
 ### Connecting to Bones and Goals
 
@@ -41,11 +43,11 @@ To set the root Bone to a Solver, select the **Bone** in the **Hierarchy** and t
 If your Solver requires an IK Goal, connect it by selecting the **goal** from the **Hierarchy** and the **Solver** from the **Solver Stack**, then right-click on the **goal** and select **Connect Goal to Selected Solver**.
 
 ![connect goal to selected solver](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0672a19b-68de-428e-bc34-51262429432d/connect1.gif)
-
-
-Once Bones and goals are connected to a Solver, selecting the Solver will highlight those objects within the Hierarchy, as well as in the Viewport.
-
-![bone highlight](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9e35fe38-c83a-4801-b68d-b51c776094b9/create3.png)
+> [!NOTE]
+>
+> Once Bones and goals are connected to a Solver, selecting the Solver will highlight those objects within the Hierarchy, as well as in the Viewport.
+>
+> ![bone highlight](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9e35fe38-c83a-4801-b68d-b51c776094b9/create3.png)
 
 ### Multiple Solvers
 
@@ -68,9 +70,9 @@ Bones within an IK chain can be excluded from the hierarchy, causing them to be 
 To exclude Bones, select all the **Bones** to be excluded, then right-click on them and select **Exclude Selected Bone From Solve**. Excluded Bones are denoted with a different icon.
 
 ![exclude selected bone from solve](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9c6855e1-40dc-426f-99ed-50d5eeaa7912/excluded1.png)
-
-
-You can re-include excluded Bones by right-clicking them and selecting **Include Selected Bone In Solve**.
+> [!NOTE]
+>
+> You can re-include excluded Bones by right-clicking them and selecting **Include Selected Bone In Solve**.
 
 ## Solver Types
 
@@ -86,7 +88,7 @@ Body Mover requires a root Bone and at least two IK Goals to be connected. Howev
 
 #### Usage
 
-Body Mover is mainly intended for ground alignment, and should be used as the first Solver paired with other Solvers, such as [Limb IK](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-solvers-in-unreal-engine?application_version=5.8#limbik) or [Full Body IK](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-solvers-in-unreal-engine?application_version=5.8#fullbodyik).
+Body Mover is mainly intended for ground alignment, and should be used as the first Solver paired with other Solvers, such as [Limb IK](ik-rig-solvers-in-unreal-engine.md#limbik) or [Full Body IK](ik-rig-solvers-in-unreal-engine.md#fullbodyik).
 
 For example, on its own, Body Mover does not produce correct looking results as an IK Solver.
 
@@ -189,7 +191,7 @@ Selecting the Full Body IK Solver reveals the following properties in the Detail
 | Name | Description |
 | --- | --- |
 | **Iterations** | Increasing this value will cause the effectors to converge on their goal locations, but increases the CPU cost of the FBIK chain. The addition of **Stiffness**, a high **Mass Multiplier**, and **Rotation Limits** can all affect the convergence rate and may require more adjustments to this value. |
-| **Mass Multiplier** | This is a global value that affects how much the bones resist rotations and translations. Typical values range between **0.0** and **10.0**, with **0.0** being completely loose and **10.0** being very stiff. Increasing this value also requires you to increase **Iterations** in order to achieve convergence.  Increasing Mass Multiplier can resolve severe convergence problems within FBIK, which occur most commonly with larger characters. In general, the larger your character is, the higher this number should be. mass multiplier twitching fix |
+| **Mass Multiplier** | This is a global value that affects how much the bones resist rotations and translations. Typical values range between **0.0** and **10.0**, with **0.0** being completely loose and **10.0** being very stiff. Increasing this value also requires you to increase **Iterations** in order to achieve convergence.  [!NOTE]  Increasing Mass Multiplier can resolve severe convergence problems within FBIK, which occur most commonly with larger characters. In general, the larger your character is, the higher this number should be. mass multiplier twitching fix |
 | **Min Mass Multiplier** | Keep this value as low as possible as long as the Solver provides stable results. Lower values improve the convergence of the chain. |
 | **Allow Stretch** | Enabling this will cause bones along the IK chain to translate to reach their effector. **Position Stiffness** values affect this result, where higher stiffness will cause less stretching. |
 | **Root Behavior** | Controls the translation behavior of the root Bone. You can select the following options:   * **Pre Pull** limits the translation of the root by the average motion of the goals. This helps achieve better convergence so that all goals are reached. * **Pin to Input** locks the translation and rotation of the root. This also cancels any Bone settings applied to the root Bone. * **Free** allows the Bone to move freely or according to any bone setting. This setting requires more iterations to be set to achieve convergence when compared to **Pre Pull**. |
@@ -209,7 +211,7 @@ Selecting a **Goal Setting** located underneath a goal assigned to the Full Body
 
 ### Pole Solver
 
-The Pole Solver provides **Pole Vector** controls for a single Bone chain, which is used to orient middle joints to face an IK Goal, like elbows or knees. Typically this Solver should be used in conjunction with other Solvers, such as [Limb IK](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-solvers-in-unreal-engine?application_version=5.8#limbik).
+The Pole Solver provides **Pole Vector** controls for a single Bone chain, which is used to orient middle joints to face an IK Goal, like elbows or knees. Typically this Solver should be used in conjunction with other Solvers, such as [Limb IK](ik-rig-solvers-in-unreal-engine.md#limbik).
 
 #### Setup
 

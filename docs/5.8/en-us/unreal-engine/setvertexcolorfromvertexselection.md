@@ -1,6 +1,6 @@
 # SetVertexColorFromVertexSelection
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SetVertexColorFromVertexSelection
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setvertexcolorfromvertexselection
 
 > Application Version: 5.8
 

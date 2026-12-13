@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A guide to setting up a material for painted texture blending.
+
 You can use vertex color data in a material to blend between different texture layers based on a color value painted onto the mesh. In this page, you’ll learn how you can set up multiple textures to blend together when painted onto a mesh using Vertex Weights paint mode.
 
 ## Setting Up a Material for Texture Blending

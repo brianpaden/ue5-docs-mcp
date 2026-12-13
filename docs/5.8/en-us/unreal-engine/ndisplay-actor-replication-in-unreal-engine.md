@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of how to control Actor replication across your nDisplay cluster.
+
 All inputs to the nDisplay system are handled only by the primary node. Without any replication, only the primary node would see changes in the scene. Therefore, the primary node needs to be able to replicate changes to all other parts of the nDisplay network.
 
 To accomplish this, nDisplay offers two different kinds of Components that you can attach to your Actors:
@@ -23,7 +25,9 @@ If you have other Actors in your scene that can be affected during gameplay, y
 
    ![Add an nDisplay sync Component](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8e5cf88a-5105-497e-9a65-200574a5f706/02-add-display-sync-parent_ue5.png "Add an nDisplay sync Component")
 
-These components do not carry out a full replication. Only the transforms of the parent Actor or of child Components are sent to the cluster.
+> [!NOTE]
+>
+> These components do not carry out a full replication. Only the transforms of the parent Actor or of child Components are sent to the cluster.
 
 ## Replicating Custom Data
 

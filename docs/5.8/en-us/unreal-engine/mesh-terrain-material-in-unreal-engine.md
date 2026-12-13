@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of how to use mesh terrain material.
+
 ## Mesh Partition Nodes
 
 Mesh partition data is available in the Material graph. The available mesh partition nodes are:

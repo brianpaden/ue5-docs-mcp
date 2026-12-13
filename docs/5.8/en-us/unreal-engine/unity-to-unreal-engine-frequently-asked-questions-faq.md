@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Frequently Asked Questions (FAQ) for developers moving from Unity to Unreal Engine.
+
 ### How do I load my last project automatically?
 
 You can configure Unreal Engine to load the last project you were working on automatically on startup. When you open a project from the Epic Launcher, enable the **Always Load Last Project on Startup** option on the Unreal Engine start screen.
@@ -16,26 +18,10 @@ In Unity, you used the Input Manager settings for your project to set up default
 
 In Unreal Engine, you configure input bindings from the **Project Settings** window, in the **Input** category. In this window, you can add various buttons (actions) and analog controls (axes). Give each control a name and default binding. Once you do that, you can get callbacks to your game's Pawn when input events are triggered.
 
-To learn more about how to set up input for your Unreal Engine project, refer to the [Input](https://dev.epicgames.com/documentation/unreal-engine/input-in-unreal-engine?application_version=5.8) page.
+To learn more about how to set up input for your Unreal Engine project, refer to the [Input](input-in-unreal-engine.md) page.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If your project requires more advanced input features, like complex input handling or runtime control remapping, consider using the <strong>Enhanced Input</strong> plugin. For more information, see <a data-document-id=\"3229202\" href=\"https://dev.epicgames.com/documentation/unreal-engine/enhanced-input-in-unreal-engine?application_version=5.8\">Enhanced Input</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If your project requires more advanced input features, like complex input handling or runtime control remapping, consider using the **Enhanced Input** plugin. For more information, see [Enhanced Input](enhanced-input-in-unreal-engine.md).
 
 ### How do I change the starting scene of my project?
 
@@ -51,8 +37,8 @@ There are several ways to play-test (run) your game:
 
 To learn more about running your Unreal Engine game on different platforms, refer to the following pages:
 
-- [Playing and Simulating](https://dev.epicgames.com/documentation/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.8)
-- [Managing Platforms in Unreal Editor](https://dev.epicgames.com/documentation/unreal-engine/using-the-platforms-dropdown-in-unreal-editor?application_version=5.8)
+- [Playing and Simulating](playing-and-simulating-in-unreal-engine.md)
+- [Managing Platforms in Unreal Editor](using-the-platforms-dropdown-in-unreal-editor.md)
 
 ### What units are these?
 
@@ -66,7 +52,7 @@ If you want to move something 2 feet in Unity, that would be 0.61units (meters).
 
 Both Unity and Unreal Engine use a left-handed coordinate system, but the axes are named differently. In Unreal Engine, positive X is "forward", positive Y is "right" and positive Z is "up".
 
-For more information, see [Coordinate System and Spaces](https://dev.epicgames.com/documentation/unreal-engine/coordinate-system-and-spaces-in-unreal-engine?application_version=5.8).
+For more information, see [Coordinate System and Spaces](coordinate-system-and-spaces-in-unreal-engine.md).
 
 ### How do I see Log Output from my game?
 
@@ -87,7 +73,7 @@ Unlike Unity, Unreal Engine does not use the .NET framework. Unreal Engine has i
 | Dictionary | [TMap](https://docs.unrealengine.com/latest/INT/API/API/Runtime/Core/Containers/TMap) |
 | HashSet | [TSet](https://docs.unrealengine.com/latest/INT/API/API/Runtime/Core/Containers/TSet) |
 
-You can learn more about other Unreal Engine containers [here](https://dev.epicgames.com/documentation/unreal-engine/containers-in-unreal-engine?application_version=5.8).
+You can learn more about other Unreal Engine containers [here](containers-in-unreal-engine.md).
 
 ### Does Unreal Engine automatically reload code changes?
 

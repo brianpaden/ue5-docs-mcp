@@ -1,6 +1,6 @@
 # Make Relative
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/MakeRelative
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/makerelative
 
 > Application Version: 5.8
 

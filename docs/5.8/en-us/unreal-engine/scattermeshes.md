@@ -1,6 +1,6 @@
 # ScatterMeshes
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/ScatterMeshes
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/scattermeshes
 
 > Application Version: 5.8
 

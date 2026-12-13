@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of how to use UMG slots.
+
 **Slots** are the invisible glue that bind Widgets together. In Slate they are a lot more explicit in that you must first create a Slot then
 choose what control to place inside of it. In UMG, however, you have Panel Widgets that automatically use the right kind of Slot when Child Widgets are added to them.
 
@@ -23,4 +25,6 @@ At runtime, to modify properties under Layout, you can access the Slot member of
 
 Above, a **Vertical Box** entitled **GameTitleBox** has been placed on a **CanvasPanel**. By getting the Slot associated with the Vertical Box and **Casting** to the **CanvasPanelSlot** type, we are then able to set the position of the box when our "StartButton" is clicked.
 
-Currently in Blueprints, only SETTER nodes are exposed. If you need to GET properties from the Layout, you may want to create a Variable to store your property and upon **Event Construct**, and **SET** your Layout property via your Variable so that you have reference to and can access it later.
+> [!NOTE]
+>
+> Currently in Blueprints, only SETTER nodes are exposed. If you need to GET properties from the Layout, you may want to create a Variable to store your property and upon **Event Construct**, and **SET** your Layout property via your Variable so that you have reference to and can access it later.

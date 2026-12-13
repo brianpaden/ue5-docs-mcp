@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Information profiling the performance of your Unreal Engine SteamVR projects.
+
 On this page, you will find information about how to profile the performance of your SteamVR projects in Unreal Engine .
 
 ## SteamVR Frame Timing

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn how to add a sound effect to a Blueprint.
+
 In this tutorial, you will add a sound effect to the fire traps in the level. You will create a **Sound Cue** asset to choose which audio file to play, which we have provided with the project files.
 
 You’ll then create a **Sound Attenuation** asset to modify how the sound is perceived by the player. This asset contains settings such as attenuation inner radius and falloff distance, and whether the sound is spatialized in 3D space.
@@ -12,11 +14,11 @@ Finally, you’ll update the fire effect’s blueprint to add an **Audio** compo
 
 ## Before You Begin
 
-Make sure you understand these topics covered in the [Unreal Engine for New Users](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-for-new-users?application_version=5.8) documentation:
+Make sure you understand these topics covered in the [Unreal Engine for New Users](unreal-engine-for-new-users.md) documentation:
 
 - Blueprint basics, such as adding and connecting nodes.
 
-You’ll work with the following assets in the [sample project file and content pack](https://dev.epicgames.com/documentation/unreal-engine/artist-01-project-setup-and-content-import?application_version=5.8):
+You’ll work with the following assets in the [sample project file and content pack](artist-01-project-setup-and-content-import.md):
 
 - **S\_Fire** sound wave file
 - **BP\_TrapFire** blueprint
@@ -44,7 +46,7 @@ To add an audio file to the Sound Cue, follow these steps:
 
 1. Right-click and add a **Wave Player** node. ![Searching for a Wave Player node](https://dev.epicgames.com/community/api/documentation/image/38ca0e60-f768-478b-b827-46c14057279e)
 2. Connect the Wave Player’s **Output** pin to the **Output** node. The Output node is always the last node in a Sound Cue. ![Image](https://dev.epicgames.com/community/api/documentation/image/46866256-72d7-4714-aa74-b18db6d1ffbc)
-3. Select the **Wave Player** node. In the panel to the left side of the window, change the **Sound Wave** to the `S_Fire` Sound Wave file you imported in [Set Up Your Project and Import Content](https://dev.epicgames.com/documentation/unreal-engine/artist-01-project-setup-and-content-import?application_version=5.8). ![Image](https://dev.epicgames.com/community/api/documentation/image/0a66e01c-a0c3-4390-aa7b-3135b7941ecc)
+3. Select the **Wave Player** node. In the panel to the left side of the window, change the **Sound Wave** to the `S_Fire` Sound Wave file you imported in [Set Up Your Project and Import Content](artist-01-project-setup-and-content-import.md). ![Image](https://dev.epicgames.com/community/api/documentation/image/0a66e01c-a0c3-4390-aa7b-3135b7941ecc)
 4. Turn on **Looping** so the audio can play on repeat. ![Image](https://dev.epicgames.com/community/api/documentation/image/4eb1d257-8c1b-43b2-8344-07c99a15a3f3)
 5. Save the Sound Cue.
 
@@ -121,4 +123,4 @@ You can now play your game and hear the sound effect when the fire traps are act
 
 Next, you’ll continue working with audio and learn to use Unreal Engine’s Metasounds system to procedurally generate background music for your level.
 
-- [Related Document](en-us/unreal-engine/artist-10-create-procedural-music-with-metasounds.md)
+- [Create Procedural Music](artist-10-create-procedural-music-with-metasounds.md) — Create Procedural Music with MetaSounds.

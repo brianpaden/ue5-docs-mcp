@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of the Dataprep system and how it works.
+
 This page provides an overview of the Visual Dataprep system, and how to get started creating your own custom import recipes to prepare your 3D data for real-time visualization.
 
 ## Enabling Visual Dataprep
@@ -13,11 +15,13 @@ Enable the following plugins for your Project:
 * **DataPrep Editor**
 * **Datasmith Importer**
 * **Dataprep Geometry Operations** - This plugin is required for certain filters and operations.
-* If you want to import from other kinds of source files that Datasmith supports, you may need to enable other importer plugins for those file types. For details, see [Importing Datasmith Content into Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/importing-datasmith-content-into-unreal-engine?application_version=5.8).
+* If you want to import from other kinds of source files that Datasmith supports, you may need to enable other importer plugins for those file types. For details, see [Importing Datasmith Content into Unreal Engine](importing-datasmith-content-into-unreal-engine.md).
 
-To learn how to enable plugins, refer to the [Working with Plugins](https://dev.epicgames.com/documentation/unreal-engine/working-with-plugins-in-unreal-engine?application_version=5.8) page.
+To learn how to enable plugins, refer to the [Working with Plugins](working-with-plugins-in-unreal-engine.md) page.
 
-If you started your Unreal Project from a Template in the **Architecture, Engineering, and Construction** or **Automotive, Product Design, and Manufacturing** categories, some of these Plugins may already be enabled.
+> [!TIP]
+>
+> If you started your Unreal Project from a Template in the **Architecture, Engineering, and Construction** or **Automotive, Product Design, and Manufacturing** categories, some of these Plugins may already be enabled.
 
 ## Visual Dataprep Assets
 
@@ -25,13 +29,17 @@ The Visual Dataprep system is based around a new kind of Asset, called a **Datap
 
 To create a new Dataprep Asset, right-click in the Content Browser and choose **Dataprep > Dataprep Asset** from the context menu.
 
+![Create a Dataprep Asset](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/12ba26d8-0eba-4dcc-a40e-544bad602a1b/create-dataprep-asset.png)
+
 Click image for full size.
 
 ## Dataprep Editor UI
 
 Like Blueprint classes, Dataprep Assets have their own specialized editor window. You can open this window by double-clicking any Dataprep Asset in the **Content Browser**.
 
-The Dataprep Editor UI is divided into several panels, which you'll use at different points in the [Dataprep workflow](https://dev.epicgames.com/documentation/unreal-engine/dataprep-overview-in-unreal-engine?application_version=5.8#dataprepworkflow).
+The Dataprep Editor UI is divided into several panels, which you'll use at different points in the [Dataprep workflow](dataprep-overview-in-unreal-engine.md#dataprepworkflow).
+
+![Dataprep Editor UI](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7c9a5390-2f93-4216-a13d-8be0d7d54691/dataprep-ui.png)
 
 Click image for full size.
 
@@ -41,7 +49,7 @@ Click image for full size.
 | 2 | **Content Browser Preview** | Lists all Assets you have imported from your input files. This is a preview of the Assets that the Visual Dataprep system will create in your **Content Browser** when you **Commit** your graph. |
 | 3 | **Viewport Preview** | Displays a visual preview of the 3D scenes you have imported from your input files. |
 | 4 | **Outliner Preview** | Lists all Actors in the 3D scenes you have imported from your input files. This is a preview of the Actors the Visual Dataprep system will create in your Level, and the scene hierarchy that will be created in your Level's **Outliner**. |
-| 5 | **Settings Panel** | Use this panel to specify the input files you want to import your 3D scenes from, and where you want the Assets to be created in your Project's **Content Browser**.  If you've exposed any parameters in your Dataprep graph so that they can be overridden in *instances* of your Dataprep Asset, you'll also see those parameters listed here in the **Parameterization** section. For details, see [Working With Dataprep Instances](https://dev.epicgames.com/documentation/unreal-engine/working-with-dataprep-instances-in-unreal-engine?application_version=5.8). |
+| 5 | **Settings Panel** | Use this panel to specify the input files you want to import your 3D scenes from, and where you want the Assets to be created in your Project's **Content Browser**.  If you've exposed any parameters in your Dataprep graph so that they can be overridden in *instances* of your Dataprep Asset, you'll also see those parameters listed here in the **Parameterization** section. For details, see [Working With Dataprep Instances](working-with-dataprep-instances-in-unreal-engine.md). |
 | 6 | **Palette** | Offers building blocks that you can drag into the Dataprep Graph Editor to build up your import recipe. |
 | 7 | **Dataprep Graph Editor** | Area where you can prepare Dataprep recipes, which are left-to-right steps that you want the Dataprep system to take to prepare your input content for real-time visualization in Unreal Engine. |
 | 8 | **Details Panel** | Like the **Details** panel in the main Level Editor, shows information about any Actor that you have selected in the **Outliner Preview**. Note that these settings are read-only. They are provided only for your information so you can evaluate the effects of your Dataprep Graph on your Actors. |
@@ -51,6 +59,8 @@ Click image for full size.
 The typical workflow for setting up a Visual Dataprep asset follows these steps:
 
 1. **Specify input files**: In the **Settings Panel** at the top right, create a new input producer for each file you want to import, or each folder of input files. Click the gear icon to configure additional geometry and tessellation options, such as **Chord Tolerance** and **Stitching Technique**.
+
+   ![Import settings for a Visual Dataprep producer](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/95f3049b-3b42-4f4a-9040-6107fcf20035/import-settings.png)
 
    Click image for full size.
 
@@ -62,26 +72,36 @@ The typical workflow for setting up a Visual Dataprep asset follows these steps:
 
    You'll see the 3D viewport and other preview panels update with the content read from your file. This content has not yet been added to your Project. It is in a temporary world that only exists in the Dataprep Editor. This gives you an opportunity to modify the Assets and scene hierarchy read from your input files before you save the results to your Project.
 
-   This step is technically optional, but it makes it easier for you to evaluate the effects of your Dataprep Graph as you build it.
-3. **Build the Dataprep Graph**: Drag **Select By** and **Operations** nodes from the Palette into the Dataprep Graph Editor, and connect your Action nodes in the order you want them to be carried out. See [Dataprep Graphs](https://dev.epicgames.com/documentation/unreal-engine/dataprep-overview-in-unreal-engine?application_version=5.8#dataprepgraphs) below.
+   > [!NOTE]
+   >
+   > This step is technically optional, but it makes it easier for you to evaluate the effects of your Dataprep Graph as you build it.
+3. **Build the Dataprep Graph**: Drag **Select By** and **Operations** nodes from the Palette into the Dataprep Graph Editor, and connect your Action nodes in the order you want them to be carried out. See [Dataprep Graphs](dataprep-overview-in-unreal-engine.md#dataprepgraphs) below.
 4. **Test the Graph**: Press the **Execute** button in the Toolbar to run the data you've imported from your source files through the Dataprep Graph you've built. You'll see the preview panels update to show the results.
 
-   Individual blocks or Action nodes can be disabled for debugging by right clicking on the name and choosing the **Disable** option. A disabled block or Action will be grayed out in the graph. They may be enabled by opening the menu again and choosing the **Enable** option.
+   > [!TIP]
+   >
+   > Individual blocks or Action nodes can be disabled for debugging by right clicking on the name and choosing the **Disable** option. A disabled block or Action will be grayed out in the graph. They may be enabled by opening the menu again and choosing the **Enable** option.
 5. **Commit**: When you're happy with the effects of your graph on the 3D data imported from your input files, press the **Commit** button in the Toolbar to finalize the import process.
 
    When you commit the results, the Visual Dataprep system saves the Assets in the **Content Browser Preview** into Assets in your Project. It also modifies the Level that you currently have open to add the hierarchy of Actors shown in the **Outliner Preview**.
 
-   If you prefer to import your Actor hierarchy into a new Level instead, set the name of the Level in the **Sub-Level** setting in the **Settings** panel. The Visual Dataprep system will create a new Level with this name (if it does not already exist), add your Actors to that Level, then add that Level as a sublevel within the Level that you currently have open in the main window of the Unreal Editor.
+   > [!TIP]
+   >
+   > If you prefer to import your Actor hierarchy into a new Level instead, set the name of the Level in the **Sub-Level** setting in the **Settings** panel. The Visual Dataprep system will create a new Level with this name (if it does not already exist), add your Actors to that Level, then add that Level as a sublevel within the Level that you currently have open in the main window of the Unreal Editor.
 
 ## Statistics Panel
 
 Open the **Statistics** panel from the main menu of the Visual Dataprep asset editor: **Window > Statistics**. This panel shows a simple comparison of your data's metrics, such as draw calls, number of Actors, or total vertex count, before and after executing the Dataprep Graph.
+
+![Example of a Visual Dataprep statistics panel, showing a comparison of metrics before and after executing the Dataprep Graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a0768d43-be07-438c-a0a2-151ce8b5be3b/statistics-panel.png)
 
 Click image for full size.
 
 ## Dataprep Graphs
 
 At the heart of every Dataprep Asset is the Dataprep Graph—the set of operations that the system will carry out on the input files you specify.
+
+![Filter and Operations Stack](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8ef5d26f-31c1-4222-b9c3-d33b433340bf/filter-and-operations-stack.png)
 
 Click image for full size.
 
@@ -90,9 +110,9 @@ Every Dataprep Graph is made up of building blocks called **Action** nodes: vert
 You can resize Actions horizontally to read their full text by dragging their boundaries.
 
 ![Resizing an Action](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/84505826-ca8e-47c0-ac7a-b6f9840e0f70/resize-dataprep-block.gif)
-
-
-Unlike Blueprint graphs, where conditional branching is allowed, Dataprep graphs always progress from left to right, along a single linear execution path. In addition, there is no data flow between successive Action nodes. All Actions use the same context—a set of Assets and Actors that are imported from input files you provide.
+> [!NOTE]
+>
+> Unlike Blueprint graphs, where conditional branching is allowed, Dataprep graphs always progress from left to right, along a single linear execution path. In addition, there is no data flow between successive Action nodes. All Actions use the same context—a set of Assets and Actors that are imported from input files you provide.
 
 Each Action is a stack of one or more blocks. When the Dataprep graph performs an Action, it treats each block in the Action node from top to bottom.
 
@@ -114,19 +134,21 @@ There are three basic types of blocks you can use in a Dataprep Action node:
 
 * **Operations** modify Assets, Actors, or Components in some predefined way. For example, the **Set Material**, **Compact Scene Graph**, and **Set Simple Collision** blocks shown above are all different types of operations.
 
-  For details on all the different operations you can use in your Dataprep graphs, see [Dataprep Operation Reference](https://dev.epicgames.com/documentation/unreal-engine/dataprep-operation-reference-in-unreal-engine?application_version=5.8).
+  For details on all the different operations you can use in your Dataprep graphs, see [Dataprep Operation Reference](dataprep-operation-reference-in-unreal-engine.md).
 * **Filters**, also called **Select By** blocks, determine what Assets, Actors, and Components the operations under them in the current Action block should modify. By default, every Action step performs its operations on all Assets, Actors, and Components contained in the temporary world constructed from your input files. You can use these **Filter** blocks to define a subset of those objects, thereby controlling the objects your Action node will modify.
 
-  For details on all the different selection filters you can use in your Dataprep graphs, see [Dataprep Selection Reference](https://dev.epicgames.com/documentation/unreal-engine/dataprep-selection-reference-in-unreal-engine?application_version=5.8).
+  For details on all the different selection filters you can use in your Dataprep graphs, see [Dataprep Selection Reference](dataprep-selection-reference-in-unreal-engine.md).
 * **Transforms** alter the current selection of Assets, Actors, and Components in potentially complex ways. In this respect, they are like filters. However, a filter block can only cut down the list of objects passed down to it. A transform block, by contrast, can add objects to the current selection.
 
   For example, you might want to select specific trees of objects from the scene hierarchy. To do this, you could use filter blocks to narrow down the full set of scene elements to a small number of specific parent elements, then use a transform block to re-expand that selection to include the children of the selected elements.
 
-  For details on all the different transforms you can use to extend or modify the selected set of objects within an Action, see [Dataprep Selection Transform Reference](https://dev.epicgames.com/documentation/unreal-engine/dataprep-selection-transform-reference-in-unreal-engine?application_version=5.8).
+  For details on all the different transforms you can use to extend or modify the selected set of objects within an Action, see [Dataprep Selection Transform Reference](dataprep-selection-transform-reference-in-unreal-engine.md).
 
 ### Action Example
 
 The Action pictured below sets a new Material on the parts of a CAD assembly. This node performs a sequence of steps, processing data through its stack of filters and operations, from top to bottom.
+
+![Sample Action node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b354ab44-3611-404a-81a5-2b334b18550c/sample-action-node.png)
 
 Click image for full size.
 
@@ -146,6 +168,8 @@ All filter blocks offer some additional options that make it easier for you to c
 
 To access these options, right-click any filter block and look for the **Filter** section in the context menu.
 
+![Filter actions submenu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e73709cc-54bc-4e4e-8d5c-f62184c65bfe/dataprep-filter-menu.png)
+
 Click image for full size.
 
 If you want to affect multiple filter blocks, hold down the **Control** key and left-click all the blocks to build your selection. When all the blocks you want to affect are highlighted, right-click any highlighted block. Alternatively, click and drag to select multiple blocks.
@@ -153,6 +177,8 @@ If you want to affect multiple filter blocks, hold down the **Control** key and 
 ## Creating a Filter from Selected Assets
 
 With one or more Actors or Components selected from the Viewport, Outliner, or Asset panel, right-click anywhere in the Dataprep Graph Editor and, from the context menu, select **Create Filter From Selection**.
+
+![Creating a filter that returns all selected Assets](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/289f3055-bd73-4967-881b-c0f69a3101d6/create-filter-from-selection.png)
 
 Click image for full size.
 
@@ -173,6 +199,10 @@ Choose **Filter > Inverse Filter(s) Selection** to reverse the selection logic o
 
 Choose **Filter > Preview Filter(s)** to make the **Content Browser Preview** and the **World Outliner Preview** panels show a checkmark next to all the Assets and Actors that are selected by your filter.
 
+![Preview of objects matched by the selected filters](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f6e5817d-b902-4115-9136-28550f4a0ca7/dataprep-preview-effect.png)
+
 Click image for full size.
 
-You can only preview one filter, or one selected set of filters, at a time. If you start previewing a different filter or a different set of filters, your previous filters will stop previewing.
+> [!NOTE]
+>
+> You can only preview one filter, or one selected set of filters, at a time. If you start previewing a different filter or a different set of filters, your previous filters will stop previewing.

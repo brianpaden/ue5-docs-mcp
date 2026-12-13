@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn more about the required properties and types recognized values, and validation rules used by Capture Manager for .cptake files.
+
 Below is the complete `.cptake` reference information to manage the data captured by the Capture Manager.
 
 ## Version
@@ -17,19 +19,10 @@ Identifies which schema version the file was written against. Capture Manager us
 
 No additional properties are allowed on this object. For new files, use:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "config",
-  "title": "",
-  "code_preview": "&quot;Version&quot;: {\n  &quot;Major&quot;: 4,\n  &quot;Minor&quot;: 2\n}\n",
-  "lines_of_code": 4,
-  "id": 187946,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODc5NDYsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo1Mjo0MyswMDowMCJ9--af904327a2c569a888c024eee4a008e81d9bf26f9695f3c9a87d852c2d93d7af",
-  "settings": {
-    "is_hidden": false
-  }
+```ini
+"Version": {
+  "Major": 4,
+  "Minor": 2
 }
 ```
 
@@ -53,11 +46,11 @@ Describes the hardware and software used for capture.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `Type` | string | **Yes** | The device type identifier. See [Expected Device Values](https://dev.epicgames.com/documentation/unreal-engine/cptake-reference-in-unreal-engine?application_version=5.8#expected-device-values). |
-| `Model` | string | **Yes** | The device model identifier. See [Expected Device Values](https://dev.epicgames.com/documentation/unreal-engine/cptake-reference-in-unreal-engine?application_version=5.8#expected-device-values). |
+| `Type` | string | **Yes** | The device type identifier. See [Expected Device Values](cptake-reference-in-unreal-engine.md#expected-device-values). |
+| `Model` | string | **Yes** | The device model identifier. See [Expected Device Values](cptake-reference-in-unreal-engine.md#expected-device-values). |
 | `Name` | string | **Yes** | A user-defined name or identifier for this device. |
-| `Platform` | object | No | The operating system platform. See [Platform](https://dev.epicgames.com/documentation/unreal-engine/cptake-reference-in-unreal-engine?application_version=5.8#platform). |
-| `Software` | array | No | Software used during capture. See [Software](https://dev.epicgames.com/documentation/unreal-engine/cptake-reference-in-unreal-engine?application_version=5.8#software). |
+| `Platform` | object | No | The operating system platform. See [Platform](cptake-reference-in-unreal-engine.md#platform). |
+| `Software` | array | No | Software used during capture. See [Software](cptake-reference-in-unreal-engine.md#software). |
 
 ### Expected Device Values
 
@@ -87,24 +80,8 @@ iPhone model classification:
 | Major = 14, other Minor | OtheriOSDevice | iPhone SE 3rd gen (`iPhone14,6`) |
 | Major ≥ 15 | iPhone14OrLater | iPhone 14 Pro and all later models |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The <code class=\"inline-code\">Model</code> value must include the full device string with the <code class=\"inline-code\">iPhone</code> prefix (for example, <code class=\"inline-code\">\"iPhone14,3\"</code>), not just the numeric component (<code class=\"inline-code\">\"14,3\"</code>).",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> The `Model` value must include the full device string with the `iPhone` prefix (for example, `"iPhone14,3"`), not just the numeric component (`"14,3"`).
 
 **Recognized** `Type` **values:**
 
@@ -138,15 +115,15 @@ The `Video` and `Depth` arrays use the same structure. Each entry describes a si
 | --- | --- | --- | --- |
 | `Name` | string | **Yes** | A name identifying this stream (for example, `"primary"`, "`secondary"`). |
 | `Path` | string | Yes | Path to the media file or folder. |
-| `Format` | string | Yes | The media format identifier. See [Supported Video/Depth Formats](https://dev.epicgames.com/documentation/unreal-engine/cptake-reference-in-unreal-engine?application_version=5.8#supported-video-depth-formats). |
+| `Format` | string | Yes | The media format identifier. See [Supported Video/Depth Formats](cptake-reference-in-unreal-engine.md#supported-video-depth-formats). |
 | `FrameRate` | number | Yes | Frame rate in frames per second (for example, `30.0`, `60.0`). Must be > 0. |
 | `PathType` | string | No | Whether `Pat`h points to a `"File"` or a `"Folder"`. Auto-detected if omitted. |
-| `Orientation` | string | No | Image orientation. See [Supported Orientations](https://dev.epicgames.com/documentation/unreal-engine/cptake-reference-in-unreal-engine?application_version=5.8#nbsp-nbsp-supported-orientations). Defaults to `"Original"`. |
+| `Orientation` | string | No | Image orientation. See [Supported Orientations](cptake-reference-in-unreal-engine.md#nbsp-nbsp-supported-orientations). Defaults to `"Original"`. |
 | `FrameCount` | integer | No | Total number of frames. Must be ≥ 0. |
 | `DroppedFrame` | array | No | Array of integer frame indices that were dropped during capture. |
 | `FrameWidth` | integer | No | Frame width in pixels. Must be ≥ 1. If specified, `FrameHeight` must also be present. |
 | `FrameHeight` | integer | No | Frame height in pixels. Must be ≥ 1. If specified, `FrameWidth` must also be present. |
-| `TimecodeStart` | string | No | Timecode of the first frame. See [Timecode Format](https://dev.epicgames.com/documentation/unreal-engine/cptake-reference-in-unreal-engine?application_version=5.8#timecode-format). |
+| `TimecodeStart` | string | No | Timecode of the first frame. See [Timecode Format](cptake-reference-in-unreal-engine.md#timecode-format). |
 | `TimecodeRate` | number | No | Timecode rate. Must be ≥ 0. |
 
 ### Supported Video/Depth Formats
@@ -167,24 +144,8 @@ The `Format` field must contain one of the following values. These are matched a
 | --- | --- | --- |
 | `"mha_depth"` | MetaHuman Animator proprietary depth format | `"File"` |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Depth data exported as EXR image sequences during the ingest pipeline should use <code class=\"inline-code\">\"image_sequence\"</code> as the Format value with PathType <code class=\"inline-code\">\"Folder\"</code>. The <code class=\"inline-code\">exr</code> format is used internally as an output format and is not a valid reader format for <code class=\"inline-code\">.cptake</code> files.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Depth data exported as EXR image sequences during the ingest pipeline should use `"image_sequence"` as the Format value with PathType `"Folder"`. The `exr` format is used internally as an output format and is not a valid reader format for `.cptake` files.
 
 ### Supported Orientations
 
@@ -221,7 +182,7 @@ Each entry in the `Audio` array describes a single audio stream.
 | `Name` | string | **Yes** | A name identifying this audio stream (for example, `"primary"`). |
 | `Path` | string | Yes | Path to the audio file. |
 | `Duration` | number | No | Duration of the audio in seconds. Must be ≥ 0. |
-| `TimecodeStart` | string | No | Timecode of the first audio sample. See [Timecode Format](https://dev.epicgames.com/documentation/unreal-engine/cptake-reference-in-unreal-engine?application_version=5.8#timecode-format). |
+| `TimecodeStart` | string | No | Timecode of the first audio sample. See [Timecode Format](cptake-reference-in-unreal-engine.md#timecode-format). |
 | `TimecodeRate` | number | No | Timecode rate. Must be ≥ 0. |
 
 ### Supported Audio Formats
@@ -234,24 +195,8 @@ The audio file referenced by `Path` must be in one of the following formats:
 | `mov` | QuickTime container with audio |
 | `mp4` | MPEG-4 container with audio |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "After conversion, only <code class=\"inline-code\">wav</code> is supported as an output format. Audio from <code class=\"inline-code\">mov</code> and <code class=\"inline-code\">mp4</code> containers is extracted and re-encoded to <code class=\"inline-code\">wav</code> during the ingest pipeline.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> After conversion, only `wav` is supported as an output format. Audio from `mov` and `mp4` containers is extracted and re-encoded to `wav` during the ingest pipeline.
 
 ## Calibration
 
@@ -260,7 +205,7 @@ Each entry in the `Calibration` array describes camera calibration data.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `Name` | string | **Yes** | A name identifying this calibration entry. |
-| `Format` | string | Yes | The calibration data format. See [Supported Calibration Formats](https://dev.epicgames.com/documentation/unreal-engine/cptake-reference-in-unreal-engine?application_version=5.8#nbsp-nbsp-supported-calibration-formats). |
+| `Format` | string | Yes | The calibration data format. See [Supported Calibration Formats](cptake-reference-in-unreal-engine.md#nbsp-nbsp-supported-calibration-formats). |
 | `Path` | string | Yes | Path to the calibration file. |
 
 ### Supported Calibration Formats
@@ -274,41 +219,39 @@ Each entry in the `Calibration` array describes camera calibration data.
 
 A comprehensive example showing all available properties in a v4.2 `.cptake` file:
 
-```json
+```ini
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "config",
-  "title": "",
-  "code_preview": "{\n  &quot;Version&quot;: {\n    &quot;Major&quot;: 4,\n    &quot;Minor&quot;: 2\n  },\n  &quot;DateTime&quot;: &quot;2026-02-27T08:57:17.796000Z&quot;,\n  &quot;Thumbnail&quot;: &quot;thumbnail.jpg&quot;,\n  &quot;UniqueId&quot;: &quot;a78613f3-e660-47e4-af6a-1298cde7c947&quot;,\n  &quot;TakeNumber&quot;: 1,\n  &quot;Slate&quot;: &quot;MyPerformanceCapture&quot;,\n",
-  "lines_of_code": 74,
-  "id": 187947,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODc5NDcsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo1Mjo0MyswMDowMCJ9--01218b2c9dc039fc0b6486cfaf91d70da9daa35933b7935ed8040d62cd5a9a22",
-  "settings": {
-    "is_hidden": false
-  }
-}
+  "Version": {
+    "Major": 4,
+    "Minor": 2
+  },
+  "DateTime": "2026-02-27T08:57:17.796000Z",
+  "Thumbnail": "thumbnail.jpg",
+  "UniqueId": "a78613f3-e660-47e4-af6a-1298cde7c947",
+  "TakeNumber": 1,
+  "Slate": "MyPerformanceCapture",
 ```
+
+<!-- truncated: 10 of 74 lines --> — see [source](cptake-reference-in-unreal-engine.md)
 
 ## Minimal Example with Media
 
 A minimal example that includes one entry each for video, depth, audio, and calibration using only the required fields:
 
-```json
+```ini
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "config",
-  "title": "",
-  "code_preview": "{\n  &quot;Version&quot;: {\n    &quot;Major&quot;: 4,\n    &quot;Minor&quot;: 2\n  },\n  &quot;UniqueId&quot;: &quot;2b42db4d-11e5-49ab-8a4d-a78212345597&quot;,\n  &quot;TakeNumber&quot;: 1,\n  &quot;Slate&quot;: &quot;MySlateName&quot;,\n  &quot;Device&quot;: {\n    &quot;Type&quot;: &quot;HMC&quot;,\n",
-  "lines_of_code": 43,
-  "id": 187948,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODc5NDgsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo1Mjo0MyswMDowMCJ9--20f1479a68ad299ae34a68df69529f5bc68730facb4531a53640394f0935f1d7",
-  "settings": {
-    "is_hidden": false
-  }
-}
+  "Version": {
+    "Major": 4,
+    "Minor": 2
+  },
+  "UniqueId": "2b42db4d-11e5-49ab-8a4d-a78212345597",
+  "TakeNumber": 1,
+  "Slate": "MySlateName",
+  "Device": {
+    "Type": "HMC",
 ```
+
+<!-- truncated: 10 of 43 lines --> — see [source](cptake-reference-in-unreal-engine.md)
 
 ## Schema Version History
 

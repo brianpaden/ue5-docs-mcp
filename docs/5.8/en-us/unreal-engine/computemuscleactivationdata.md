@@ -1,6 +1,6 @@
 # ComputeMuscleActivationData
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/ComputeMuscleActivationData
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/computemuscleactivationdata
 
 > Application Version: 5.8
 

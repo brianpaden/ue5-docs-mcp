@@ -1,6 +1,6 @@
 # IsolateComponent
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/IsolateComponent
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/isolatecomponent
 
 > Application Version: 5.8
 

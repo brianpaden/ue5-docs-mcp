@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+An engine plugin that is designed to support subtitles, closed captions, and scene descriptions decoupled from audio.
+
 ## What is it?
 
 An Unreal Engine plugin that is designed to support subtitles, closed captions, and scene descriptions decoupled from audio. For example, these new subtitles can be cued from any other system, independent of any related audio asset duration or playback state. This new subtitle system will ultimately supersede and deprecate the existing system which does not support independent use of subtitles from sounds. One may customize subtitles' display timing, fonts, colors, etc.
 
-![Subtitle plugin shown in use in the Sequencer tab.](https://dev.epicgames.com/community/api/documentation/image/15fb4869-8260-4aa7-b12a-07ca4de35b5b)
+![Subtitle plugin shown in use in the Sequencer tab.](https://dev.epicgames.com/community/api/documentation/image/34426553-1ed8-45f0-a814-ce7589583180)
 
 _Subtitle plugin in use with the Sequencer._
 
@@ -20,17 +22,17 @@ Include: `#include SubtitlesSubsystem.h`
 
 To load the plugin in Unreal Editor, go to **Edit > Plugins**, in the tab that opens type the name or scroll to **Subtitles and Closed Captions**, select the **checkbox**, and click **Restart the Editor**.
 
-![Image of the plugin in the plugins menu.](https://dev.epicgames.com/community/api/documentation/image/a5c1f3a4-5759-4b8f-882d-79cbbc914cef)
+![Image of the plugin in the plugins menu.](https://dev.epicgames.com/community/api/documentation/image/921a641d-f9c3-4dee-9661-026070c48d45)
 
 In Unreal Engine, you must enable the before you can use it. In Fortnite, it is enabled by default.
 
 ## How Do I Use It?
 
-Each subtitle is stored as a `USubtitleAssetUserData` UCLASS derived from [UAssetUserData](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/UAssetUserData?application_version=5.8) and can be subclassed to store additional custom data on any Unreal asset object.
+Each subtitle is stored as a `USubtitleAssetUserData` UCLASS derived from [UAssetUserData](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/UAssetUserData?application_version=5.8) and can be subclassed to store additional custom data on any Unreal Asset object.
 
 ### USubtitleAssetUserData Members
 
-**Text**: The localizable [FText](https://dev.epicgames.com/documentation/unreal-engine/ftext-in-unreal-engine?application_version=5.8) to appear in the subtitle.
+**Text**: The localizable [FText](ftext-in-unreal-engine.md) to appear in the subtitle.
 
 - Multiple lines of text are supported using Shift + Enter or by including \n in the text to specify new lines.
 - The FTexts are localized to the current language on the client using the localization system's hashkey implementation – localization occurs before and independent of the subtitle system.
@@ -65,24 +67,8 @@ Each subtitle is stored as a `USubtitleAssetUserData` UCLASS derived from [UAsse
 - Each `SubtitleType` has independent display parameters set via a `TextBlock` widget documented below.
 - When displayed, different subtitles types are positioned so they don’t overlap.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "As an alternative to adding a <code class=\"inline-code\">SubtitleAssetUserData</code>, you can right-click on a <code class=\"inline-code\">SoundWave</code> and select <b>Scripted Actions &gt; Sound &gt; Add Blank Subtitle</b> to automatically create a new Subtitle asset and make the selected sound reference it in its Asset User Data. If the Sound already references a Subtitle asset, that asset will have a new Subtitle added to its array.    ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> As an alternative to adding a `SubtitleAssetUserData`, you can right-click on a `SoundWave` and select **Scripted Actions > Sound > Add Blank Subtitle** to automatically create a new Subtitle asset and make the selected sound reference it in its Asset User Data. If the Sound already references a Subtitle asset, that asset will have a new Subtitle added to its array.
 
 ### Display Parameters
 
@@ -90,51 +76,19 @@ Subtitles are displayed using a `TextBlock` widget:
 
 1. In Unreal Editor, go to **Edit > Project Settings**, scroll to **Game**, click on **Subtitles and Closed Captions**.
 2. In the menu, use the dropdown to select `DefaultSubtitleWidget`.
-3. Click the **Browse to Asset** icon to view the widget. ![Image of the Project Settings menu for the Subtitles menu.](https://dev.epicgames.com/community/api/documentation/image/1ccfc16e-831c-44c1-bd21-c8539137de46)
+3. Click the **Browse to Asset** icon to view the widget. ![Image of the Project Settings menu for the Subtitles menu.](https://dev.epicgames.com/community/api/documentation/image/1f3b5231-1356-48a4-95fa-8b21c7dfce71)
 4. **Double-click** the widget to open it.
-5. The default subtitle widget allows for independent display parameters (e.g. placement, font, color, opacity, etc.) for subtitles, closed captions, and audio descriptions. **Double-click** in the subtitles text box to open the **Details** tab. ![Image of the Details tab for the subtitle text box.](https://dev.epicgames.com/community/api/documentation/image/cf9fcc51-0763-4cb0-b17d-2bcaa79d5001)
+5. The default subtitle widget allows for independent display parameters (e.g. placement, font, color, opacity, etc.) for subtitles, closed captions, and audio descriptions. **Double-click** in the subtitles text box to open the **Details** tab. ![Image of the Details tab for the subtitle text box.](https://dev.epicgames.com/community/api/documentation/image/fd975463-0fad-4693-9fdf-47d007be92f5)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "By default, subtitles are displayed using white font while <code class=\"inline-code\">ClosedCaptions</code> and <code class=\"inline-code\">AudioDescriptions</code> use grey.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> By default, subtitles are displayed using white font while `ClosedCaptions` and `AudioDescriptions` use grey.
 
 ### Blueprint Access
 
 In addition to `USubtitleAssetUserData` and the `TextBlock` widget parameters, the following API is exposed for use by C++ and Blueprints:
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For thread safety, Queueing and Stopping subtitles are marshaled onto the Game Thread. Their corresponding API calls are immediately returned and be run asynchronously.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For thread safety, Queueing and Stopping subtitles are marshaled onto the Game Thread. Their corresponding API calls are immediately returned and be run asynchronously.
 
 #### QueueSingleSubtitle
 
@@ -142,24 +96,8 @@ In addition to `USubtitleAssetUserData` and the `TextBlock` widget parameters, t
 
 Where *Text, Duration, StartOffset, Priority,* and *SubtitleType* are the respective properties for a single subtitle.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If the subtitle is already being actively displayed, the active subtitle will have its duration updated to the specified duration.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If the subtitle is already being actively displayed, the active subtitle will have its duration updated to the specified duration.
 
 When queueing multiple subtitles, the first of the highest priority is displayed first (see the Priority property).
 
@@ -207,21 +145,20 @@ FText from arbitrary sources (e.g. dynamically replicated from a multiplayer ser
 
 Example:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "USubtitlesSubsystem* Subsystem = NewObject&lt;USubtitlesSubsystem&gt;(pWorld, NAME_None, RF_Transient);\n\ncheck(Subsystem != nullptr);\n\nFSubtitleAssetData Subtitle;\n\ncheck(Subtitle != nullptr);\nSubtitle.Text = &lt;arbitrary FText input&gt;;\n\nconstexpr float InfiniteDuration = FLT_MAX;\n",
-  "lines_of_code": 12,
-  "id": 186635,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODY2MzUsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo1Mjo0NCswMDowMCJ9--5dc774c9c557176b0c7e267590e9c0dd3e0b072e46f6970d188eb0a331d6beb4",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+USubtitlesSubsystem* Subsystem = NewObject<USubtitlesSubsystem>(pWorld, NAME_None, RF_Transient);
+
+check(Subsystem != nullptr);
+
+FSubtitleAssetData Subtitle;
+
+check(Subtitle != nullptr);
+Subtitle.Text = <arbitrary FText input>;
+
+constexpr float InfiniteDuration = FLT_MAX;
 ```
+
+<!-- truncated: 10 of 12 lines --> — see [source](subtitles-and-closed-captions-plugin-in-unreal-engine.md)
 
 **Subsystem->QueueSubtitle**(SubtitleParameters, ESubtitleTiming::ExternallyTimed);
 
@@ -229,13 +166,13 @@ Example:
 
 Drag your subtitle asset onto a subtitle track in the **Sequencer**. Subtitle properties can then be edited by right-clicking on the subtitle and selecting **Properties**. In the sequencer, subtitle duration is controlled by the selection range start and end rather than its duration property.
 
-![GIF showing media track options while working with a track.](https://dev.epicgames.com/community/api/documentation/image/3b17a4cf-d123-4ee3-9639-cb553ad6bbce)
+![GIF showing media track options while working with a track.](https://dev.epicgames.com/community/api/documentation/image/acf9bcbf-f175-48d6-a125-c7d7d0d5b317)
 
 Time warping, time dilation, and scrubbing through the sequence are all supported: the subtitles are queued in small temporal chunks and regularly re-queued until playback is outside of their respective section’s scope in the sequence.
 
 ### Localization
 
-The subtitle system supports localization via its localizable [FText](https://dev.epicgames.com/documentation/unreal-engine/text-localization-in-unreal-engine?application_version=5.8) property.  The FTexts are localized to the current language on the client using the localization system's hashkey implementation – localization occurs before and independent of the subtitle system.  See [Localization](https://dev.epicgames.com/documentation/unreal-engine/localizing-content-in-unreal-engine?application_version=5.8).
+The subtitle system supports localization via its localizable [FText](text-localization-in-unreal-engine.md) property.  The FTexts are localized to the current language on the client using the localization system's hashkey implementation – localization occurs before and independent of the subtitle system.  See [Localization](localizing-content-in-unreal-engine.md).
 
 For DialogueWaves, the duration is taken from the related locale-specific sound wave. For class types derived from SoundBase, if the asset is localized, the localized sound’s duration is used. In this case, the original sound should have its subtitle set first. When a localized variant of a Sound is imported, it will automatically copy over the subtitle reference from the source version.
 
@@ -246,9 +183,9 @@ Subtitles embedded as AssetUserData in localized Waves in Unreal Engine 5.8 or e
 
 ### Importing Bulk Subtitles
 
-External subtitles in the SRT format are imported as Basic Overlay assets when added to an Unreal project. To use these assets with the plugin, you can convert them to a Subtitle asset: Right-click the asset, go to **Scripted Asset Actions**, and click **Convert Basic Overlays to Subtitles**.
+External subtitles in the SRT format are imported as Basic Overlay assets when added to an Unreal Engine project. To use these assets with the plugin, you can convert them to a Subtitle asset: Right-click the asset, go to **Scripted Asset Actions**, and click **Convert Basic Overlays to Subtitles**.
 
-![Context menu when right-clicking on an imported subtitle file in Unreal Editor (Scripted Asset Actions selected)](https://dev.epicgames.com/community/api/documentation/image/5bcf739b-f896-454a-b382-696ff65f8fca)
+![Context menu when right-clicking on an imported subtitle file in Unreal Editor (Scripted Asset Actions selected)](https://dev.epicgames.com/community/api/documentation/image/077a36c6-58a5-4e8b-9950-6c5b651470f7)
 
 ## Migration Guide
 
@@ -266,7 +203,7 @@ To remove data from the old subtitle system when necessary, follow these steps:
 
 1. Select one or more `SoundWave` assets in the **Content Browser**.
 2. Right-click and go to **Scripted Editor Actions**.
-3. Select **Remove Legacy Subtitles**, which empties the old subtitle array. Note this action will not remove old subtitles in the case they haven’t yet been migrated to the new system. ![GIF using the right click menu on a sound wave file to remove a subtitle.](https://dev.epicgames.com/community/api/documentation/image/8649e79d-f9cc-4f43-81ff-21169e73527e)
+3. Select **Remove Legacy Subtitles**, which empties the old subtitle array. Note this action will not remove old subtitles in the case they haven’t yet been migrated to the new system. ![GIF using the right click menu on a sound wave file to remove a subtitle.](https://dev.epicgames.com/community/api/documentation/image/376ca569-abcd-4ada-a2ec-4b2226d14cb7)
 
 ### Migrating DialogueWaves
 

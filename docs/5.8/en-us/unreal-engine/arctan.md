@@ -1,8 +1,10 @@
 # ArcTan
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/ArcTan
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/arctan
 
 > Application Version: 5.8
+
+ArcTan (v1) ArcTan(A) returns a value in radians
 
 ### Description
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+With Remote Control Protocols you can bind protocol input data to exposed properties, to control them through external devices.
+
 With Remote Control Protocols you can bind protocol input data to exposed properties, to control them using external devices. This page describes how to use the Remote Control plugins for the DMX, MIDI, and OSC plugins, and how to create your own Protocol plugin.
 
 ## Prerequisites
@@ -16,7 +18,7 @@ With Remote Control Protocols you can bind protocol input data to exposed proper
    3. For OSC, enable the **Remote Control Protocol OSC** plugin.
 3. Restart the editor.
 
-Once you enable these plugins, create a **Remote Control Preset Asset** and expose properties to the Preset. Refer to [Getting Started with Remote Control Presets](https://dev.epicgames.com/documentation/unreal-engine/getting-started-with-remote-control-presets-in-unreal-engine?application_version=5.8) for more details.
+Once you enable these plugins, create a **Remote Control Preset Asset** and expose properties to the Preset. Refer to [Getting Started with Remote Control Presets](getting-started-with-remote-control-presets-in-unreal-engine.md) for more details.
 
 ## Mapping Protocols in Remote Control
 
@@ -28,12 +30,16 @@ Follow these steps to be able to control properties from your external device.
 2. Select the Protocol from the dropdown list and press the plus button next to it to add a new mapping.
 
    ![Select a protocol mapping](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a8f9e9a6-0148-47fd-a1a3-2ef4ab6edc88/02-pr-m.png)
-3. Modify the settings in the mapping section to connect to your external device. Refer to the [Remote Control Panel Reference](https://dev.epicgames.com/documentation/unreal-engine/remote-control-panel-reference-for-unreal-engine?application_version=5.8) for more details on the fields.
+3. Modify the settings in the mapping section to connect to your external device. Refer to the [Remote Control Panel Reference](remote-control-panel-reference-for-unreal-engine.md) for more details on the fields.
 
-   You can quickly autobind an input by using the autobinding button located in the top right of the mapping panel. Refer to the [Remote Control Panel Reference](https://dev.epicgames.com/documentation/unreal-engine/remote-control-panel-reference-for-unreal-engine?application_version=5.8) for more details.
+   > [!TIP]
+   >
+   > You can quickly autobind an input by using the autobinding button located in the top right of the mapping panel. Refer to the [Remote Control Panel Reference](remote-control-panel-reference-for-unreal-engine.md) for more details.
 4. In the **Ranges** section, add more range steps by selecting the plus button on the right. Enter different values in the range points to make the property interpolate between them when controlling from the external device.
 
-   Press the left-facing arrow next to a range value to capture its current value in the world.
+   > [!TIP]
+   >
+   > Press the left-facing arrow next to a range value to capture its current value in the world.
 5. Verify your mapping and inputs are set up correctly by using your external device and seeing the changes in the object's **Details** panel or the viewport.
 
 ## Adding a New Protocol
@@ -42,7 +48,7 @@ To add your own protocol support to Remote Control, you need to implement `IRemo
 
 Follow these steps to add your own implementation for a Remote Control Protocol.
 
-1. Create a new blank plugin. See [Creating a New Plugin](https://dev.epicgames.com/documentation/unreal-engine/plugins-in-unreal-engine?application_version=5.8#creatingnewplugins) for instructions.
+1. Create a new blank plugin. See [Creating a New Plugin](plugins-in-unreal-engine.md#creatingnewplugins) for instructions.
 
    The recommended naming convention is **RemoteControlProtocol{Name}**, where **{Name}** is the name of your protocol. For example the MIDI implementation is called `RemoteControlProtocolMIDI`.
 2. Within the created \*.uplugin file, add a dependency to the RemoteControl plugin:

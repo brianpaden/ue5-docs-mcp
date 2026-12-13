@@ -1,6 +1,6 @@
 # CreateTetrahedron
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/CreateTetrahedron
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/createtetrahedron
 
 > Application Version: 5.8
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the AI System section of the Unreal Engine Project Settings.
+
 ## AI System
 
 ### AI System
@@ -23,7 +25,7 @@
 | **Section** | **Description** |
 | --- | --- |
 | **Acceptance Radius** | Default AI movement's acceptance radius, used to determine whether AI reached the path's end. |
-| **Pathfollowing Regular Path Point Acceptance Radius** | Value is used for pathfollowing's internal code to determine whether AI reached path's point.  This value is not used for the path's last point. For the last point, see Acceptance Radius. |
+| **Pathfollowing Regular Path Point Acceptance Radius** | Value is used for pathfollowing's internal code to determine whether AI reached path's point.  [!NOTE]  This value is not used for the path's last point. For the last point, see Acceptance Radius. |
 | **Pathfollowing Nav Link Acceptance Radius** | Similarly to `PathfollowingRegularPathPointAcceptanceRadius`, used by pathfollowing's internals, but gets applied only when the next point on a path represents the beginning of a navigation link. |
 | **Finish Move on Goal Overlap** | If true, overlapping the goal will be counted by default as finishing a move. |
 | **Accept Partial Paths** | Sets the default value for whether move tasks accept partial paths or not. |

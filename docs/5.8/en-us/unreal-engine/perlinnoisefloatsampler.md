@@ -1,8 +1,10 @@
 # Perlin Noise Float Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/PerlinNoiseFloatSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/perlinnoisefloatsampler
 
 > Application Version: 5.8
+
+Perlin Noise Float Sampler (v1) Output a Perlin Noise float sampler
 
 ### Description
 

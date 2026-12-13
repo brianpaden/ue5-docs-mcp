@@ -1,6 +1,6 @@
 # Closest Parameter From Spline
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/ClosestParameterFromSpline
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/closestparameterfromspline
 
 > Application Version: 5.8
 

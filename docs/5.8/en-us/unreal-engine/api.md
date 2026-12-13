@@ -1,16 +1,18 @@
 # Unreal Engine C++ API Reference
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/API
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/api
 
 > Application Version: 5.8
+
+Unreal Engine API Reference
 
 Welcome to the Unreal Engine C++ API Reference! This is an automatically generated reference manual from the Unreal Engine Source code.
 For tutorials, walkthroughs and detailed guides to programming with Unreal, check out the online documentation for [Programming in Unreal Engine](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-programming-and-scripting).
 
 Unreal Engine's systems and features are packaged in two ways:
 
-* [Modules](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-modules): The basic building block of Unreal Engine's software and architecture.
-* [Plugins](https://dev.epicgames.com/documentation/en-us/unreal-engine/plugins-in-unreal-engine): Collections of modules and assets that you can enable or disable within the Editor on a per-project basis.
+* [Modules](unreal-engine-modules.md): The basic building block of Unreal Engine's software and architecture.
+* [Plugins](plugins-in-unreal-engine.md): Collections of modules and assets that you can enable or disable within the Editor on a per-project basis.
 
 Explore all of Unreal Engine's modules, plugins, and their members here, organized hierarchically. You can use the search bar to find a known term, such as a class or function name.
 

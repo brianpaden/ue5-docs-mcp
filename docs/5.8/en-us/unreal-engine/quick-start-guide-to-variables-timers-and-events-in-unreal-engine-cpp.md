@@ -4,11 +4,17 @@
 
 > Application Version: 5.8
 
+Expose variables and functions to the editor, use timers, and override C++ functions with Blueprints.
+
 This tutorial will show you how to expose variables and functions to the editor, use timers to delay or repeat code execution, and use events to communicate between Actors.
+
+[Video: 1\_e0drqerh](https://dev.epicgames.com/community/api/cms/videos/1_e0drqerh/embed.html)
 
 ## 1. Creating an Actor that Uses a Timer
 
-If you are new to **Unreal Engine**, you might want to read our [Programming Quick Start](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-cpp-quick-start?application_version=5.8) first. For this tutorial, we will assume you are familiar with creating a project and adding C++ code to it.
+> [!TIP]
+>
+> If you are new to **Unreal Engine**, you might want to read our [Programming Quick Start](unreal-engine-cpp-quick-start.md) first. For this tutorial, we will assume you are familiar with creating a project and adding C++ code to it.
 
 1. We will begin by creating a new, Basic Code project, with starter content, named HowTo\_VTE, and then adding an **Actor** class to it. We'll name it Countdown in this tutorial.
 
@@ -94,7 +100,9 @@ If you are new to **Unreal Engine**, you might want to read our [Programming Qui
    		
    ```
 
-   We are updating the display in `ACountdown::BeginPlay` rather than `ACountdown::ACountdown` because values set to variables in the Unreal Editor will be assigned after the constructor, but before **BeginPlay**. We will want to respect those values later, when we expose `CountdownTime` to the editor.
+   > [!NOTE]
+   >
+   > We are updating the display in `ACountdown::BeginPlay` rather than `ACountdown::ACountdown` because values set to variables in the Unreal Editor will be assigned after the constructor, but before **BeginPlay**. We will want to respect those values later, when we expose `CountdownTime` to the editor.
 7. Let's check our progress so far by going to the **Unreal Editor** and pressing **Compile**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c98dfe59-e499-437c-b7f5-f2bd94d49cb2/compilefromeditor.png)
@@ -103,9 +111,9 @@ If you are new to **Unreal Engine**, you might want to read our [Programming Qui
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b55f02a6-64d7-42f1-9d3f-a90af19cb301/classincontentbrowser.png)
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fb05729a-e396-484d-9551-c0bb4e19116a/leveleditortext.png)
-
-
-   Because we set our countdown text during `ACountdown::BeginPlay` and not `ACountdown::ACountdown`, the default Text is shown in the **Level Editor**.
+   > [!NOTE]
+   >
+   > Because we set our countdown text during `ACountdown::BeginPlay` and not `ACountdown::ACountdown`, the default Text is shown in the **Level Editor**.
 
    When we press **Play**, the countdown will progress as expected, saying 3, 2, 1, and finally GO!
 
@@ -253,9 +261,9 @@ At this point, we've already created a simple class that uses a timer. Non-progr
    ```
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/06bdb07d-d281-4331-90dc-dcbc66b4a1b4/commentingvariable.png)
-
-
-   There is a lot more we can do with `UPROPERTY`, and looking into other Specifiers such as `BlueprintReadWrite` and `Category` might be good next steps, but we have all that we need at the moment.
+   > [!TIP]
+   >
+   > There is a lot more we can do with `UPROPERTY`, and looking into other Specifiers such as `BlueprintReadWrite` and `Category` might be good next steps, but we have all that we need at the moment.
 
    When we return to the Unreal Editor and press **Compile**, our variable will appear in the **Details Panel** for the `ACountdown` we placed earlier, and we can test out different timer values by changing this number and pressing **Play**.
 2. In addition to changing the value of the timer, let's also enable non-programming developers to change what happens when the timer is up. In Visual Studio, we'll open Countdown.h and find the following line:
@@ -272,11 +280,13 @@ At this point, we've already created a simple class that uses a timer. Non-progr
         void CountdownHasFinished();
    ```
 
-   Just like the `UPROPERTY` macro, we need to provide information about what can be done with it in order to enable more features and access for non-programming developers. There are three options to consider:
-
-   1. `BlueprintCallable` functions are written in C++ and can be called from the **Blueprint Graph**, but cannot be changed or overridden without editing C++ code. Functions marked this way are usually features that have been programmed for non-programmer use, but that are not supposed to be changed or wouldn't make sense to change. An easy example of this would be any kind of math function.
-   2. `BlueprintImplementableEvent` functions are set up in a C++ header (.h) file, but the body of the function is written entirely in the Blueprint Graph, not in C++. These are usually created to give a non-programmer the ability to create custom reactions to special situations that have no expected default action or standard behavior. An example of this might be an event that happens when a powerup touches the player's ship in a spaceship game.
-   3. `BlueprintNativeEvent` functions are like a combination of `BlueprintCallable` and `BlueprintImplementableEvent` functions. They have default behaviors programmed in C++, but these can be supplemented or replaced by overriding in the Blueprint Graph. When programming these, the C++ code always goes in a virtual function with \_Implementation added to the end of the name, as shown below. This is the most flexible option, so we will use it for this tutorial.
+   > [!NOTE]
+   >
+   > Just like the `UPROPERTY` macro, we need to provide information about what can be done with it in order to enable more features and access for non-programming developers. There are three options to consider:
+   >
+   > 1. `BlueprintCallable` functions are written in C++ and can be called from the **Blueprint Graph**, but cannot be changed or overridden without editing C++ code. Functions marked this way are usually features that have been programmed for non-programmer use, but that are not supposed to be changed or wouldn't make sense to change. An easy example of this would be any kind of math function.
+   > 2. `BlueprintImplementableEvent` functions are set up in a C++ header (.h) file, but the body of the function is written entirely in the Blueprint Graph, not in C++. These are usually created to give a non-programmer the ability to create custom reactions to special situations that have no expected default action or standard behavior. An example of this might be an event that happens when a powerup touches the player's ship in a spaceship game.
+   > 3. `BlueprintNativeEvent` functions are like a combination of `BlueprintCallable` and `BlueprintImplementableEvent` functions. They have default behaviors programmed in C++, but these can be supplemented or replaced by overriding in the Blueprint Graph. When programming these, the C++ code always goes in a virtual function with \_Implementation added to the end of the name, as shown below. This is the most flexible option, so we will use it for this tutorial.
 
    To grant non-programmers the ability to call our C++ function and to override it with **Blueprints**, we need to make the following changes to `Countdown.h`:
 
@@ -413,7 +423,9 @@ We have now made a variable and a function accessible to, and alterable by, non-
 
 ## 3. Extend and Override C++ with Blueprints
 
-This section of the tutorial involves using **Blueprints** to extend the functionality of C++ classes. However, it is only intended as a test that our C++ code was written correctly, not as a Blueprint tutorial. For a proper introduction to Blueprints, we recommend the [%programming-and-scripting/blueprints-visual-scripting/GettingStarted/QuickStart:title%](https://dev.epicgames.com/documentation/unreal-engine/quick-start-guide-for-blueprints-visual-scripting-in-unreal-engine?application_version=5.8).
+> [!TIP]
+>
+> This section of the tutorial involves using **Blueprints** to extend the functionality of C++ classes. However, it is only intended as a test that our C++ code was written correctly, not as a Blueprint tutorial. For a proper introduction to Blueprints, we recommend the [%programming-and-scripting/blueprints-visual-scripting/GettingStarted/QuickStart:title%](quick-start-guide-for-blueprints-visual-scripting-in-unreal-engine.md).
 
 1. To change the behavior of our ACountdown instance, called Countdown1, in the editor, we must first make an editable Blueprint version of it. To do this, we can select it from the **World Outliner** and click the **Blueprint/Add Script** button in the **Details Panel**.
 
@@ -476,7 +488,7 @@ Using what you have learned, try to do the following:
 
 As for the specifics covered in this tutorial:
 
-* For more information about Timers, try the [Gameplay Timers](https://dev.epicgames.com/documentation/unreal-engine/gameplay-timers-in-unreal-engine?application_version=5.8) page.
-* For a complete reference using the `UPROPERTY` tag with variables in your classes or structs, look at the [%programming-and-scripting/programming-language-implementation/unreal-engine-reflection-system/Properties:title%](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-uproperties?application_version=5.8) page.
-* To learn more about `UFUNCTIONS` and Event creation, check the [%programming-and-scripting/programming-language-implementation/unreal-engine-reflection-system/Functions:title%](https://dev.epicgames.com/documentation/unreal-engine/ufunctions-in-unreal-engine?application_version=5.8) page.
-* For further tutorials, see the [%programming-and-scripting/programming-language-implementation/cpp-in-unreal-engine/tutorials:title%](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-cpp-programming-tutorials?application_version=5.8) page.
+* For more information about Timers, try the [Gameplay Timers](gameplay-timers-in-unreal-engine.md) page.
+* For a complete reference using the `UPROPERTY` tag with variables in your classes or structs, look at the [%programming-and-scripting/programming-language-implementation/unreal-engine-reflection-system/Properties:title%](unreal-engine-uproperties.md) page.
+* To learn more about `UFUNCTIONS` and Event creation, check the [%programming-and-scripting/programming-language-implementation/unreal-engine-reflection-system/Functions:title%](ufunctions-in-unreal-engine.md) page.
+* For further tutorials, see the [%programming-and-scripting/programming-language-implementation/cpp-in-unreal-engine/tutorials:title%](unreal-engine-cpp-programming-tutorials.md) page.

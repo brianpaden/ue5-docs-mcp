@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of how travelling works in multiplayer.
+
 ## Seamless and non-seamless travel
 
 In **Unreal Engine (UE)**, there are two main ways to travel: **seamless** and **non-seamless**. The main difference, is that **seamless** travel is a non-blocking operation, while **non-seamless** will be a blocking call.

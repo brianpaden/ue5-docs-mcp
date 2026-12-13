@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Guide to creating and using Target Actors.
+
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/17d55e62-dfe1-4279-b95b-24448bd91a2e/target_point_actors.png)
 
 When creating worlds for games you sometimes need the ability to place and spawn items in the world for the player to interact with. **Target Point Actors** do just this; they give you a generic point in the world that you can spawn items from. If you are familiar with other 3D applications like 3Ds Max or Maya, Target Point Actors are very similar to dummy Actors that you find in those programs.
@@ -11,6 +13,8 @@ When creating worlds for games you sometimes need the ability to place and spawn
 ## Placing Target Point Actors
 
 Target Point Actors can be found in the **Modes** panel under the **All Classes** category. To add one to the world, simply select it from the **Modes** panel and then drag it into the world.
+
+[Video: 1\_4bp0s49u](https://dev.epicgames.com/community/api/cms/videos/1_4bp0s49u/embed.html)
 
 ## Using Target Points
 

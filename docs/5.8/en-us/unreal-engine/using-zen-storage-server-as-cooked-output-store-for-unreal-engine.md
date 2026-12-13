@@ -4,12 +4,14 @@
 
 > Application Version: 5.8
 
+Setup guide for using Zen Storage Server as Cooked Output Store
+
 The purpose of using Zenserver as cooked output store is to:
 
 * Improve cook-time efficiency by reducing the filesystem overhead of having one million+ files as output from the cook on large projects.
 * Allow for reliable incremental cook in the future.
-* Allow for much faster staging and deployment through the use of the [Zen Streaming](https://dev.epicgames.com/documentation/unreal-engine/how-to-use-zenserver-streaming-to-play-on-target-in-unreal-engine?application_version=5.8) feature, which builds upon Zenserver as a cooked output store.
-* Allow easy importing of cooked state through the use of the [Cooked Data Snapshots](https://dev.epicgames.com/documentation/unreal-engine/cooked-data-snapshots-with-zen-storage-server-for-unreal-engine?application_version=5.8) feature, which builds upon Zenserver as a cooked output store.
+* Allow for much faster staging and deployment through the use of the [Zen Streaming](how-to-use-zenserver-streaming-to-play-on-target-in-unreal-engine.md) feature, which builds upon Zenserver as a cooked output store.
+* Allow easy importing of cooked state through the use of the [Cooked Data Snapshots](cooked-data-snapshots-with-zen-storage-server-for-unreal-engine.md) feature, which builds upon Zenserver as a cooked output store.
 * Allow for a more efficient representation of derived data included in cooked output data in the future.
 * Allow for more direct and efficient targeted workflows in the future by allowing us to cook to the same storage that the game loads from without large data transformations having to happen in between.
 
@@ -19,11 +21,15 @@ To understand how Zenserver is used as cooked output storage, it is worth first 
 
 Consider the following representation of the pipeline for cooking, staging, and deployment in Unreal Engine 5.4.
 
+![Example content pipeline](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b60db647-5b3f-4d00-9797-ac01099f6679/image_0.jpg)
+
 The quantities and sizes of data are hypothetical but within the range of a large game project.
 
 If you follow the flow from left to right, you can see that the first step is the Cook operation, which loads `.uasset` files as well as data from the Derived Data Cache (DDC). As of Unreal Engine 5.4, this DDC data is stored in a separate process named Zenserver, which you can see running alongside Unreal Editor. Zenserver will decide internally how this data is represented and stored on disk.
 
 In the default configuration, the cooked output files are written as many separate files in your project’s `Saved/Cooked/<Platform>` folder. The quantity of these files can be high, as can the number of bytes written to them.
+
+![Default cooked output configuration](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/de9a7203-ace1-4cca-8334-4bddd44af786/image_1.jpg)
 
 This high quantity of files can cause performance bottlenecks for the filesystem. This manifests as:
 
@@ -37,9 +43,11 @@ In switching to the use of Zenserver as a cooked output store, we allow this coo
 
 Zenserver is responsible for writing the cooked output to disk in a representation it chooses. This can mean that small pieces of data get aggregated into larger block files if they are below some configured size threshold. As a result, in our example, we might be storing 1,000,000 pieces of data as before, **but the file quantity as seen by the filesystem can be much smaller**.
 
+![Zenserver cooked output configuration](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/adc43379-8f0d-4939-8a9b-0db1b13a8328/image_2.jpg)
+
 ## Enabling Zenserver as Cooked Output Store
 
-As of Unreal Engine 5.5, Zenserver is not used for cooked output storage by default. This is planned to change in future releases. For now, you can opt in to using Zenserver as cooked output store for your project by launching Unreal Editor, selecting the [Edit > Project Settings](https://dev.epicgames.com/documentation/unreal-engine/project-settings-in-unreal-engine?application_version=5.8) menu item, then selecting the [Project > Packaging](https://dev.epicgames.com/documentation/unreal-engine/project-section-of-the-unreal-engine-project-settings?application_version=5.8#packaging-2) section. Within that section, you will find a setting named **Use Zenserver as cooked output store**, which will be disabled by default.
+As of Unreal Engine 5.5, Zenserver is not used for cooked output storage by default. This is planned to change in future releases. For now, you can opt in to using Zenserver as cooked output store for your project by launching Unreal Editor, selecting the [Edit > Project Settings](project-settings-in-unreal-engine.md) menu item, then selecting the [Project > Packaging](project-section-of-the-unreal-engine-project-settings.md#packaging-2) section. Within that section, you will find a setting named **Use Zenserver as cooked output store**, which will be disabled by default.
 
 ![Zenserver settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8e03077d-1294-4421-bc95-84b585758590/image_3.png)
 
@@ -70,7 +78,7 @@ Finally, there are Zenserver-specific path configurations that will override bot
 * A Zenserver path override via an environment variable (`UE-ZenDataPath`).
 * A Zenserver path override via a command line argument (`-ZenDataPath=<path>`).
 
-We recommend that you select an appropriate path for Zenserver data (both DDC and cooked output) by setting the global local DDC path using the [Edit > Editor Preferences](https://dev.epicgames.com/documentation/unreal-engine/unreal-editor-preferences?application_version=5.8) menu item, then selecting the General > Global section.
+We recommend that you select an appropriate path for Zenserver data (both DDC and cooked output) by setting the global local DDC path using the [Edit > Editor Preferences](unreal-editor-preferences.md) menu item, then selecting the General > Global section.
 
 ![Editor Preferences > General > Global menu option](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d4b5e031-8d12-4baf-9825-21c939898d85/image_5.png)
 
@@ -103,6 +111,8 @@ Cooked output data stored in Zenserver has limitations around your ability to de
 
 In the meantime, there is a small utility program named Unreal Zen Dashboard (program name: ZenDashboard) that can be used to inspect basic stats about Zenserver and issue some basic control commands. You can access this utility program by clicking the **Derived Data** button in the bottom right of the editor, then selecting **Launch Zen Dashboard.**
 
+![Launch Zen Dashboard menu option](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/81e9e0ed-be05-4189-8c68-7ee0d4dd1d04/image_6.png)
+
 If you have enabled Zenserver as a cooked output store, you could encounter a situation where you want to run a cook to loose files on the filesystem instead of storing them in Zenserver. To do this, you can pass the following argument when invoking the cook commandlet:
 
 Cook Commandlet
@@ -116,6 +126,8 @@ Low-level debugging functionality is accessible through the use of a command pro
 ![The Launch Utility Command Prompt menu option](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7d99ad16-ceb1-4133-b699-eba3e79c42aa/image_7.png)
 
 This gives access to a number of commands for interacting with data in the local Zenserver.
+
+![Zenserver command list](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/52c020d9-d9f5-4b68-a777-e81635d1bd75/image_8.png)
 
 # Impact on Staged Data
 
@@ -136,12 +148,16 @@ Notably, the staged build directory will **not** contain a `ue.projectstore` fil
 
 The overall content pipeline when staging to container files while using Zenserver as cooked output store looks like this:
 
+![Zenserver cooked output store pipeline](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9f70aa22-d169-44ec-8306-0e16ecd2f294/image_11.jpg)
+
 ## When Staging to Loose Files (Without Containers)
 
 When using Zenserver as a cooked output store, staging to loose files will have significantly different behavior.
 
 Instead of copying cooked output files, the staged build will not contain cooked output data at all, which greatly reduces the deployed size of the game in the staging directory and on the target platform. Instead, it will contain the ue.projectstore that includes information about the Zenserver that is storing the cooked output data.
 
-The presence of this `ue.projectstore` file allows the game runtime to connect to Zenserver and stream cooked data on demand. See documentation for [Zen Streaming](https://dev.epicgames.com/documentation/unreal-engine/how-to-use-zenserver-streaming-to-play-on-target-in-unreal-engine?application_version=5.8) for more information.
+The presence of this `ue.projectstore` file allows the game runtime to connect to Zenserver and stream cooked data on demand. See documentation for [Zen Streaming](how-to-use-zenserver-streaming-to-play-on-target-in-unreal-engine.md) for more information.
 
 The overall content pipeline when using Zenserver streaming looks like this:
+
+![Zenserver streaming pipeline](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2e93d5e1-e12e-42a8-9ca7-3f42c85156cf/image_12.jpg)

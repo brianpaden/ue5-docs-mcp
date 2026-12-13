@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
-The Unreal Editor's UI was built using the [Slate UI framework](https://dev.epicgames.com/documentation/unreal-engine/slate-user-interface-programming-framework-for-unreal-engine?application_version=5.8), and the **Widget Reflector** tool enables developers to identify the [Slate API](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Slate?application_version=5.8) being used to render the different Widgets for the toolset.
+An overview of Widget Reflector, a tool that enables developers to identify and debug Slate widgets.
 
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5d6643df-321f-468a-83cb-50ed473333d9/widgetreflector-topicimg.png)
+The Unreal Editor's UI was built using the [Slate UI framework](slate-user-interface-programming-framework-for-unreal-engine.md), and the **Widget Reflector** tool enables developers to identify the [Slate API](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Slate?application_version=5.5) being used to render the different Widgets for the toolset.
 
-Widget Reflector running in Unreal Editor.
+![Image](https://dev.epicgames.com/community/api/documentation/image/9f09178a-c526-4385-8131-df5c43d52abb)
+
+*Widget Reflector running in Unreal Editor.*
 
 Widget Reflector is built-into the editor by default, and if you are a developer wanting to optimize and debug your project's UI, keep reading to get started.
 
@@ -16,19 +18,22 @@ Widget Reflector is built-into the editor by default, and if you are a developer
 
 To open Widget Reflector while the editor is running, select **Tools** > **Debug** > **Widget Reflector**. Alternatively, type Ctrl+Shift+W or enter WidgetReflector into the console to open the tool.
 
-Widget Reflector is available in the editor and as a standalone application.
+> [!NOTE]
+> Widget Reflector is available in the editor and as a standalone application.
 
 ## User Interface
 
 When using the tool for the first time, the following interface is displayed.
 
-Click for full image.
+![Image](https://dev.epicgames.com/community/api/documentation/image/b404a706-5162-4cec-ad8a-993af538a962)
+
+*Click for full image.*
 
 | Area | Description |
 | --- | --- |
 | **1** | The main menu area, featuring demo modes, atlases, and windows. |
 | **2** | The application scale and Slate Debug Options area. |
-| **3** | The Widget Hierarchy area enables users to visualize Widget hierarchies, foreground visibility, and focus, clipping, source, and address information. Additionally, users can take and load snapshots of their Unreal application from here. |
+| **3** | The Widget Hierarchy area enables users to visualize Widget hierarchies, foreground visibility, and focus, clipping, source, and address information. Additionally, users can take and load snapshots of their Unreal Engine application from here. |
 | **4** | The tab menu area, which enables users to visualize and debug snapshot Widgets, Widget Events, and Hit Test Grids. |
 | **5** | The Widget Details area. |
 
@@ -48,17 +53,17 @@ Click for full image.
 
 #### Texture Atlas
 
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8e0f5641-39c3-473b-87e6-73f53b2db6de/textureatlas.png)
+![Image](https://dev.epicgames.com/community/api/documentation/image/7ee355e3-4093-4d21-813d-8013bf284c31)
 
 #### Font Atlas
 
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/70991c8c-740e-4da9-b81e-96a18800060f/fontatlasvisualizer.png)
+![Image](https://dev.epicgames.com/community/api/documentation/image/34242600-5e0a-4e90-9033-9d71c7328bf9)
 
 ### Window
 
 | Window Options | Usage |
 | --- | --- |
-| **Slate Debug Options** | The Slate Debug Options enable users to adjust the Application Scale, and to toggle Widget Caching, Invalidation Debugging, Invalidation Root Debugging, Update Debugging, Paint Debugging, Show Clipping, and Debug Culling flags.  To learn more about these flags, read the [Console Slate Debugger](https://dev.epicgames.com/documentation/404). |
+| **Slate Debug Options** | The Slate Debug Options enable users to adjust the Application Scale, and to toggle Widget Caching, Invalidation Debugging, Invalidation Root Debugging, Update Debugging, Paint Debugging, Show Clipping, and Debug Culling flags. > [!NOTE] > To learn more about these flags, read the [Console Slate Debugger](creating-user-interfaces/debugging/ConsoleSlateDebugger). |
 | **Widget Hierarchy** | The Widget Hierarchy displays the parents and children of widgets, including whether those widgets are visible or in focus. Users can also Pick Hit-Testable widgets, enable UMG root as a hierarchy filter, take or load snapshots of the application's UI, and if available, point to the Slate source code for the widget. |
 | **Sanpshot Widget Picker** | After taking a snapshot from the Widget Hierarchy area, the application's UI snapshot displays in the Snapshot Widget Picker tab. |
 | **Widget Details** | When available, additional widget details appear in this area. Users may optionally dock other menus in this area. |
@@ -69,20 +74,25 @@ Click for full image.
 
 To change your application's scale for presentations, screenshots, or debugging purposes, either enter a new value or use the slider belonging to Widget Reflector's **Application Scale**.
 
-Adjusting the application's scale.
+![Image](https://dev.epicgames.com/community/api/documentation/image/5614b593-9ac9-4f97-a712-4b01f7ed871c)
+
+*Adjusting the application's scale.*
 
 ## Flags
 
-Adjusting the application's scale.
+![Image](https://dev.epicgames.com/community/api/documentation/image/c8a7b0d6-7d25-4708-8357-9b744a0ed461)
+
+*Adjusting the application's scale.*
 
 To begin debugging your application's UI, set any of the following **Flags**.
 
-* Invalidation Debugging
-* Invalidation Root Debugging
-* Update Debugging
-* Paint Debugging
+- Invalidation Debugging
+- Invalidation Root Debugging
+- Update Debugging
+- Paint Debugging
 
-To learn more about the previously mentioned flags, read the [Slate Debugger Console Reference](https://dev.epicgames.com/documentation/404).
+> [!NOTE]
+> To learn more about the previously mentioned flags, read the [Slate Debugger Console Reference](creating-user-interfaces/debugging/ConsoleSlateDebugger).
 
 ### Show Clipping
 
@@ -104,17 +114,14 @@ To inspect hierarchical information about your widgets, you can either **Pick Pa
 
 To Pick Painted Widgets, perform the following steps:
 
-1. From the Widget Hierarchy area, select **Pick Painted Widgets**.
-
-   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c4dc89c9-4736-4740-8fb3-6e0a263f2f63/widgethierarchy_1.png)
-2. Move the mouse cursor over your application's UI until you find the widget you want to inspect.
-3. Hit the escape key to mantain focus on the widget you want to inspect.
-
-   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/09374c58-1259-4c5b-81a6-b54c4d8c37ad/widgetreflectorinspect.png)
+1. From the Widget Hierarchy area, select **Pick Painted Widgets**. ![Image](https://dev.epicgames.com/community/api/documentation/image/e0644ed7-afde-47fc-b89d-ac39aa48992c)
+2. Move the mouse cursor over your application's UI until you find the widget you want to inspect. ![Image](https://dev.epicgames.com/community/api/documentation/image/c8b91a5c-8e50-49f0-8593-272eafed8459)
+3. Hit the escape key to mantain focus on the widget you want to inspect. ![Image](https://dev.epicgames.com/community/api/documentation/image/80d4fa15-1e25-4fdd-8c1c-ab146e8f2675)
 
 From the Widget Hierarchy area, you can inspect the following properties.
 
-To display available properties, right-click the **Property** header.
+> [!TIP]
+> To display available properties, right-click the **Property** header.
 
 | Property | Description |
 | --- | --- |
@@ -129,9 +136,7 @@ To display available properties, right-click the **Property** header.
 
 The Hit Test Grid is useful for developers wanting to visualize and inspect a widget's hitbox. To use this feature, perform the following steps.
 
-1. Select **Pick Hit-Testable Widgets**.
-
-   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e645e864-ede0-4501-b738-eda1625248ef/testhitgrid.png)
+1. Select **Pick Hit-Testable Widgets**. ![Image](https://dev.epicgames.com/community/api/documentation/image/f786adc8-0e7b-4a91-93f1-02670d33ee75)
 2. Hover the mouse cursor over the widget you want to hit, and press the ESC key to retain focus over the widget.
 
 In addition to the available options in the Hit Test Grid feature, the following flags may be set.
@@ -145,9 +150,7 @@ In addition to the available options in the Hit Test Grid feature, the following
 
 If you want to show the widget that has focus, perform these steps:
 
-1. Select **Show Focus**.
-
-   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/78b741da-e4a5-401b-9465-2effa6bf9da3/widgetpickerfocus.png)
+1. Select **Show Focus**. ![Image](https://dev.epicgames.com/community/api/documentation/image/dbdf7af1-fda3-47ca-9c73-5471d72cfeb9)
 2. Select the widget with your mouse cursor, and press the ESC key to retain focus over the widget.
 
 ## Snapshot Widget Picker
@@ -155,19 +158,17 @@ If you want to show the widget that has focus, perform these steps:
 **Snapshot Widget Picker** saves an image and the current state of all widgets in the application. To take a snapshot of the application's UI, perform the following steps.
 
 1. In the Widget Hierarchy area, click **Options**.
-2. Enable **Navigation Event Simulation**.
-
-   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cdb3257f-48c7-46b9-bb67-6e266f02ce56/navigationeventsimulation.png)
-   This option enables developers to simulate navigation events for widgets captured by the snapshot. Also, this setting is optional, and it should only be enabled when necessary.
-3. Select the application to snapshot.
-
-   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b63ef68e-6e67-46aa-9aca-555f839cdf42/desktopnavevent.png)
-4. Click **Take Snapshot**.
+2. Enable **Navigation Event Simulation**. ![Image](https://dev.epicgames.com/community/api/documentation/image/933758a5-7966-411a-8dd0-b6a93056acf4) > [!NOTE] > This option enables developers to simulate navigation events for widgets captured by the snapshot. Also, this setting is optional, and it should only be enabled when necessary.
+3. Select the application to snapshot. ![Image](https://dev.epicgames.com/community/api/documentation/image/4e126e2e-6146-47b5-b00d-8bbfb7e1dbf1)
+4. Click **Take Snapshot**. ![Image](https://dev.epicgames.com/community/api/documentation/image/34843b88-3795-49b9-801d-97dece8a9e22)
 
 From here, users can use Hit Test Grid from the snapshot, and the result will display in the Widget Hierarchy panel. The snapshot saves the state of the application's UI to help developers identify bugs that need to be fixed. Additionally, developers can debug your UI and simulate your application's navigation events from the Snapshot area.
 
-Snapshots can only be taken from the editor's PIE mode and from a Standalone application.
+> [!NOTE]
+> Snapshots can only be taken from the editor's PIE mode and from a Standalone application.
 
 ## Widget Events
 
 The Widget Events system flushes messages to an output log in the Widget Reflector while the user navigates over the UI.
+
+![Image](https://dev.epicgames.com/community/api/documentation/image/f0f75369-3297-4249-8515-05d491e33628)

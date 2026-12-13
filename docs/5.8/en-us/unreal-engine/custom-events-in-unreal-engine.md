@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Custom user-created events that can be fired off from within a Graph.
+
 Just like **Events**, **Custom Events** have an output pin for execution and optional output data pins. However, they are created by the user,
 and can be called multiple times throughout a graph. They define an entry point for
 execution of an individual network, but are not executed based on being called from code. Instead,
@@ -63,8 +65,10 @@ Your Custom Event and its associated network have been created, but unlike regul
 
 Any input parameters that were set up on the Custom Event will appear as input data pins in the new node so that they can be passed into the Custom Event. Connect any input data pins with data wires to variables or other data pins as needed.
 
-Unlike regular Events, which can only be called once per graph per Event type, you can call a Custom Event multiple times throughout a graph. In this way, Custom Events allow branching of multiple
-execution outputs to a single execution input without needing to directly connect wires.
+> [!TIP]
+>
+> Unlike regular Events, which can only be called once per graph per Event type, you can call a Custom Event multiple times throughout a graph. In this way, Custom Events allow branching of multiple
+> execution outputs to a single execution input without needing to directly connect wires.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7644d307-aec7-48ca-a912-ca1921de0e2e/connected_custom_event.png)
 

@@ -1,6 +1,6 @@
 # SetAnimationChannelFromItem
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetAnimationChannelFromItem
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setanimationchannelfromitem
 
 > Application Version: 5.8
 

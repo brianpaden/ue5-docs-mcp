@@ -1,8 +1,10 @@
 # Division (Whole and Remainder)
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/DivisionWholeandRemainder
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/divisionwholeandremainder
 
 > Application Version: 5.8
+
+Division (Whole and Remainder) (v1) Division Dataflow Node
 
 ### Description
 

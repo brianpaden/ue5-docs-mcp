@@ -1,8 +1,10 @@
 # PaintWeightMap
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/PaintWeightMap
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/paintweightmap
 
 > Application Version: 5.8
+
+PaintWeightMap (v1) Scalar vertex properties.
 
 ### Description
 

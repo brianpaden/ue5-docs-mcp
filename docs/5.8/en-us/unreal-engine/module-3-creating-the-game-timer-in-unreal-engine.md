@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+In this module, we will show you how to create a game timer that counts down and tracks the time in Blueprint, and convert the time to a minutes and seconds format.
+
 Create a game timer widget that counts down and gives your players a sense of urgency as they run through your level.
 
 [Video: V_WBo8vk](https://dev.epicgames.com/community/api/cms/videos/V_WBo8vk/embed.html)
@@ -16,24 +18,9 @@ _An example of the game timer displaying the game time in minutes and seconds._
 
 ### Project Files
 
-```json
-{
-  "type": "attachment",
-  "attachment_id": 44953,
-  "caption": "First Game UI Image Files",
-  "attachment": {
-    "id": 44953,
-    "file_name": "FGIU-ui-assets.zip",
-    "file_size": 24515161,
-    "content_type": "application/zip",
-    "created_at": "2026-05-12T04:02:58.947+00:00",
-    "original_url": "https://d1iv7db44yhgxn.cloudfront.net/documentation/attachments/ea415489-1a76-472d-8dbc-b37081475174/fgiu-ui-assets.zip"
-  },
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+[Download: FGIU-ui-assets.zip (23.4 MB)](https://d1iv7db44yhgxn.cloudfront.net/documentation/attachments/ea415489-1a76-472d-8dbc-b37081475174/fgiu-ui-assets.zip)
+
+_First Game UI Image Files_
 
 ### Building the Game Timer Blueprint Logic
 

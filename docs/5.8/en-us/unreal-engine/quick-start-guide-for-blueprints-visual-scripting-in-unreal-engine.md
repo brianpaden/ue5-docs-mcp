@@ -4,17 +4,23 @@
 
 > Application Version: 5.8
 
+Get up and running by creating your first Blueprint.
+
+[Video: 0\_n0lfognm](https://dev.epicgames.com/community/api/cms/videos/0_n0lfognm/embed.html)
+
 This quick start guide will walk you through building an Actor in the level with different Components, then turning it into a Blueprint Class you can add launching behavior to so your Character will fly around the level! Making it into a Blueprint Class also means you can create as many launchpads in your world as you want, just by dragging into the level from the **Content Browser**.
 
 ## 1 - Required Project Setup
 
-1. From the New Project tab of the Unreal Project Browser, [create a new project](https://dev.epicgames.com/documentation/unreal-engine/creating-a-new-project-in-unreal-engine?application_version=5.8) from the Games category that uses the following settings:
+1. From the New Project tab of the Unreal Project Browser, [create a new project](creating-a-new-project-in-unreal-engine.md) from the Games category that uses the following settings:
    * Side Scroller
    * Blueprint
    * With Starter Content
 2. Choose whatever scalability and quality settings work best for your setup.
 
-   If you are unsure of what settings are right for you, you can find more information in the [Project Settings](https://dev.epicgames.com/documentation/unreal-engine/creating-a-new-project-in-unreal-engine?application_version=5.8) section.
+   > [!NOTE]
+   >
+   > If you are unsure of what settings are right for you, you can find more information in the [Project Settings](creating-a-new-project-in-unreal-engine.md) section.
 3. Name your project, then create it by clicking the **Create Project** button.
 
 You should now be ready to jump into and start adding to the side-scroller level that appears.
@@ -56,7 +62,9 @@ In the Level Editor, you will build a launchpad, then convert it to a Blueprint 
 
     ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c3005610-2245-4da2-b222-571a1d260012/bpqs_2_step9.png "BPQS_2_Step9.png")
 
-If at any time you need to change your Actor's properties, you can click on **LaunchPad (Instance)**, found in the **Details** panel, under the **Add Components** button.
+> [!TIP]
+>
+> If at any time you need to change your Actor's properties, you can click on **LaunchPad (Instance)**, found in the **Details** panel, under the **Add Components** button.
 
 Now that you have your Actor the way you want it, we will turn it into a Blueprint Class. You can add more components inside the **Blueprint Editor**, and tweak them just like you can in the Level.
 
@@ -94,7 +102,9 @@ To start adding behavior to your Blueprint Class, you will need to open it in th
 4. We want an event that will execute when anything overlaps our **Box** component. First, select the **Box** component in the **Components** tab.
 5. Right-click in an empty spot in your graph to bring up the context menu of nodes you could add to the graph.
 
-   To move around in the graph, right-click and drag around. At this point, you could drag the graph to the left, moving the pre-placed event nodes off the left side of the screen and creating more blank space to create your launchpad logic in.
+   > [!NOTE]
+   >
+   > To move around in the graph, right-click and drag around. At this point, you could drag the graph to the left, moving the pre-placed event nodes off the left side of the screen and creating more blank space to create your launchpad logic in.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5bdcf2e3-72fc-4478-9278-5d541131b2cf/rightclickcontext.png)
 6. We are adding an event for this Component, so expand the **Add Event for Box** dropdown, and then **Collision**. You could also use the search box, using "Component Begin Overlap" to filter the menu.
@@ -117,9 +127,9 @@ We will do that by working with the Other Actor output from the **OnComponentBeg
 1. From the **OnComponentBeginOverlap** event, click on the **Other Actor** pin , drag into an empty spot on the graph, and release to display the context menu.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/37b74d3f-09af-4989-83bd-ec2b23819249/otheractorcontext.png)
-
-
-   The context menu is adaptive, filtering by the pin you are currently working with to show you only nodes that are compatible.
+   > [!TIP]
+   >
+   > The context menu is adaptive, filtering by the pin you are currently working with to show you only nodes that are compatible.
 2. Type **=** into the search box to filter the available nodes, then select **Equal (Object)**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c4802b4d-527f-44e2-a6d1-7cfc30e880a2/bpqs_5_step2.png "BPQS_5_Step2.png")
@@ -161,11 +171,17 @@ Everything you can place in your level is an Actor, in addition to any other spe
 3. From the **Cast to Character** node, drag off of the **As Character** pin.
 4. Type "Launch" into the search box, then select **Launch Character** in the context menu.
 
+   ![BPQS_6_Step4.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f65984c9-013f-488f-b1de-f4a869a79c59/bpqs_6_step4.png)
+
    Click image for full size.
 
-   Notice that the output execution pin for successfully casting automatically connected to the input execution pin of **Launch Character**.
+   > [!NOTE]
+   >
+   > Notice that the output execution pin for successfully casting automatically connected to the input execution pin of **Launch Character**.
 5. Type **3000** into the Z field of the **Launch Character** node.
 6. Finally, connect the **Branch** node **True** execution pin to the **Cast to Character** node's input execution pin, so that **Cast to Character** and **Launch Character** only occur if the overlapping Actor is our Pawn.
+
+   ![BPQS_6_Step6.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1698ddfd-acad-4e9b-87e5-c9eb4f7ac27a/bpqs_6_step6.png)
 
    Click image for full size.
 
@@ -175,21 +191,23 @@ Everything you can place in your level is an Actor, in addition to any other spe
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b15f84c1-08fd-44aa-9d57-9c1db6c64eea/bpqs_6_step7.png "BPQS_6_Step7.png")
 8. Click on **Play** in the toolbar, then run around the Level (using WASD) and jump (using the Spacebar). Land on one of the platforms and watch as you go flying through the air!
 
+[Video: 0\_n0lfognm](https://dev.epicgames.com/community/api/cms/videos/0_n0lfognm/embed.html)
+
 ## 7 - On Your Own!
 
 Using what you have learned over the course of this Quick Start guide, try to do the following:
 
-1. Play a sound when your Character is launched using an [Audio Component](https://dev.epicgames.com/documentation/unreal-engine/basic-components-in-unreal-engine?application_version=5.8).
-2. Create a [variable](https://dev.epicgames.com/documentation/unreal-engine/blueprint-variables-in-unreal-engine?application_version=5.8) to store your Launch Velocity, and expose it so you can set it on each copy in the level.
-3. Add a [Particle System Component](https://dev.epicgames.com/documentation/unreal-engine/rendering-components-in-unreal-engine?application_version=5.8) to your Blueprint and use one of the [Particle Systems](https://dev.epicgames.com/documentation/unreal-engine/creating-visual-effects-in-niagara-for-unreal-engine?application_version=5.8) from the **Starter Content**.
-4. Add an [Arrow Component](https://dev.epicgames.com/documentation/unreal-engine/basic-components-in-unreal-engine?application_version=5.8) and use its rotation to define the direction to launch the character.
-5. Using [Timelines](https://dev.epicgames.com/documentation/unreal-engine/timelines-in-unreal-engine?application_version=5.8), add some animation to the Box Mesh to represent it launching the character.
+1. Play a sound when your Character is launched using an [Audio Component](basic-components-in-unreal-engine.md).
+2. Create a [variable](blueprint-variables-in-unreal-engine.md) to store your Launch Velocity, and expose it so you can set it on each copy in the level.
+3. Add a [Particle System Component](rendering-components-in-unreal-engine.md) to your Blueprint and use one of the [Particle Systems](creating-visual-effects-in-niagara-for-unreal-engine.md) from the **Starter Content**.
+4. Add an [Arrow Component](basic-components-in-unreal-engine.md) and use its rotation to define the direction to launch the character.
+5. Using [Timelines](timelines-in-unreal-engine.md), add some animation to the Box Mesh to represent it launching the character.
 
-For more information on Blueprint Visual Scripting, see the [Blueprints](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8) page.
+For more information on Blueprint Visual Scripting, see the [Blueprints](blueprints-visual-scripting-in-unreal-engine.md) page.
 
 As for specifics covered in this quick start:
 
-1. For a quick overview of different types of Blueprint Classes you can make, see [Blueprints Getting Started](https://dev.epicgames.com/documentation/unreal-engine/introduction-to-blueprints-visual-scripting-in-unreal-engine?application_version=5.8)
-2. For more information on Blueprint Classes, see: [Blueprint Classes](https://dev.epicgames.com/documentation/unreal-engine/blueprint-class-assets-in-unreal-engine?application_version=5.8)
-3. For more short tutorials on creating and working with Blueprint Classes, see: [Blueprints How-To](https://dev.epicgames.com/documentation/unreal-engine/blueprint-workflows-in-unreal-engine?application_version=5.8)
-4. For more information on the Blueprint Editor, see: [Blueprint Editor](https://dev.epicgames.com/documentation/unreal-engine/user-interface-reference-for-the-blueprints-visual-scripting-editor-in-unreal-engine?application_version=5.8)
+1. For a quick overview of different types of Blueprint Classes you can make, see [Blueprints Getting Started](introduction-to-blueprints-visual-scripting-in-unreal-engine.md)
+2. For more information on Blueprint Classes, see: [Blueprint Classes](blueprint-class-assets-in-unreal-engine.md)
+3. For more short tutorials on creating and working with Blueprint Classes, see: [Blueprints How-To](blueprint-workflows-in-unreal-engine.md)
+4. For more information on the Blueprint Editor, see: [Blueprint Editor](user-interface-reference-for-the-blueprints-visual-scripting-editor-in-unreal-engine.md)

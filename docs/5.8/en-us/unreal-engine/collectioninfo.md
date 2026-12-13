@@ -1,6 +1,6 @@
 # CollectionInfo
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/CollectionInfo
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/collectioninfo
 
 > Application Version: 5.8
 

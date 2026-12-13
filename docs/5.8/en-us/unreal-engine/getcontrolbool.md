@@ -1,6 +1,6 @@
 # Get Control Bool
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetControlBool
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getcontrolbool
 
 > Application Version: 5.8
 

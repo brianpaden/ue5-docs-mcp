@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+An overview of Horde Build Automation.
+
 **Build Automation** (also known as CI/CD) was the first use case targeted for Horde at Epic Games, and the most mature.
 
-It is designed to support [BuildGraph](https://dev.epicgames.com/documentation/unreal-engine/buildgraph-for-unreal-engine?application_version=5.8) as a first-class citizen, allowing efficient distributed and parallelized build pipelines to be scripted, with automatic tracking and transfer of intermediate build artifacts between agents.
+It is designed to support [BuildGraph](buildgraph-for-unreal-engine.md) as a first-class citizen, allowing efficient distributed and parallelized build pipelines to be scripted, with automatic tracking and transfer of intermediate build artifacts between agents.
 
 It also supports the following features:
 
@@ -29,20 +31,20 @@ When running a job on Horde, you specify a BuildGraph script, any command line a
 To enable CI functionality in Horde, you will need to perform the following steps:
 
 * Write a BuildGraph script and submit it to source control.
-* Define a project in the [`Globals.json`](https://dev.epicgames.com/documentation/unreal-engine/horde-schema-for-unreal-engine?application_version=5.8#globals) file, which includes a [`*.project.json`](https://dev.epicgames.com/documentation/unreal-engine/horde-schema-for-unreal-engine?application_version=5.8#projects) configuration file.
-* Define a stream in the [`.project.json`](https://dev.epicgames.com/documentation/unreal-engine/horde-schema-for-unreal-engine?application_version=5.8#projects) file, which includes a [`*.stream.json`](https://dev.epicgames.com/documentation/unreal-engine/horde-schema-for-unreal-engine?application_version=5.8#streams) configuration file.
-* Declare an [`agent type`](https://dev.epicgames.com/documentation/unreal-engine/horde-build-automation-for-unreal-engine?application_version=5.8#agenttypes) that defines a machine that can execute steps in your BuildGraph script.
-* Declare a [`job template`](https://dev.epicgames.com/documentation/unreal-engine/horde-build-automation-for-unreal-engine?application_version=5.8#jobtemplates) that defines parameters for your BuildGraph script and references it in source control.
+* Define a project in the [`Globals.json`](horde-schema-for-unreal-engine.md#globals) file, which includes a [`*.project.json`](horde-schema-for-unreal-engine.md#projects) configuration file.
+* Define a stream in the [`.project.json`](horde-schema-for-unreal-engine.md#projects) file, which includes a [`*.stream.json`](horde-schema-for-unreal-engine.md#streams) configuration file.
+* Declare an [`agent type`](horde-build-automation-for-unreal-engine.md#agenttypes) that defines a machine that can execute steps in your BuildGraph script.
+* Declare a [`job template`](horde-build-automation-for-unreal-engine.md#jobtemplates) that defines parameters for your BuildGraph script and references it in source control.
 
-See also: [Quick Start - Build Automation](https://dev.epicgames.com/documentation/unreal-engine/horde-build-automation-tutorial-for-unreal-engine?application_version=5.8).
+See also: [Quick Start - Build Automation](horde-build-automation-tutorial-for-unreal-engine.md).
 
 ## Agent Types
 
 Agent type specifies the machines desired to execute a particular type of work, given a name specified in a BuildGraph script. This layer of indirection can be useful when running the same BuildGraph script in multiple streams or parameterizing the same BuildGraph script to run for different projects.
 
-For ease of management, agents are typically grouped into static or dynamic [pools](https://dev.epicgames.com/documentation/unreal-engine/horde-agents-for-unreal-engine?application_version=5.8#pools) for inclusion in an agent-type definition. Agent types can also reference a [workspace](https://dev.epicgames.com/documentation/unreal-engine/horde-build-automation-for-unreal-engine?application_version=5.8#workspaces) that specifies which files need to be synced on the machine to execute a job. Agents configured for use in a particular stream will keep a 'hot' sync of the data from that stream, allowing them to start servicing a job more quickly when required, so filtering the files to sync can reduce disk space and allow higher packing of workspaces per machine.
+For ease of management, agents are typically grouped into static or dynamic [pools](horde-agents-for-unreal-engine.md#pools) for inclusion in an agent-type definition. Agent types can also reference a [workspace](horde-build-automation-for-unreal-engine.md#workspaces) that specifies which files need to be synced on the machine to execute a job. Agents configured for use in a particular stream will keep a 'hot' sync of the data from that stream, allowing them to start servicing a job more quickly when required, so filtering the files to sync can reduce disk space and allow higher packing of workspaces per machine.
 
-For more information on configuring agent types, see the [.stream.json reference](https://dev.epicgames.com/documentation/unreal-engine/horde-schema-for-unreal-engine?application_version=5.8#agentconfig).
+For more information on configuring agent types, see the [.stream.json reference](horde-schema-for-unreal-engine.md#agentconfig).
 
 ## Job Templates
 
@@ -107,7 +109,7 @@ Allows entering arbitrary text for an argument, with an optional regex for valid
 }
 ```
 
-See [TextParameterData](https://dev.epicgames.com/documentation/unreal-engine/horde-schema-for-unreal-engine?application_version=5.8#textparameterdata) for valid properties.
+See [TextParameterData](horde-schema-for-unreal-engine.md#textparameterdata) for valid properties.
 
 ### List Parameters
 
@@ -138,7 +140,7 @@ Allows the user to select one or more options from a predefined list.
 }
 ```
 
-See [ListParameterData](https://dev.epicgames.com/documentation/unreal-engine/horde-schema-for-unreal-engine?application_version=5.8#listparameterdata) for valid properties.
+See [ListParameterData](horde-schema-for-unreal-engine.md#listparameterdata) for valid properties.
 
 ### Multi-List Parameters
 
@@ -179,11 +181,11 @@ Multi-list parameters are created as regular lists but have the `Style` property
 },
 ```
 
-See [ListParameterData](https://dev.epicgames.com/documentation/unreal-engine/horde-schema-for-unreal-engine?application_version=5.8#listparameterdata) for valid properties.
+See [ListParameterData](horde-schema-for-unreal-engine.md#listparameterdata) for valid properties.
 
 ### Tag-Picker Parameters
 
-Tag-picker parameters are similar to [multi-list parameters](https://dev.epicgames.com/documentation/unreal-engine/horde-build-automation-for-unreal-engine?application_version=5.8#multi-list-parameters) but enable item selection by typing a few characters rather than picking from a list.
+Tag-picker parameters are similar to [multi-list parameters](horde-build-automation-for-unreal-engine.md#multi-list-parameters) but enable item selection by typing a few characters rather than picking from a list.
 
 ![Tag-Picker Parameter](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0a46d379-ad58-4289-91f5-0a0a2894e85f/newbuild-param-list-tagpicker.png)
 
@@ -232,11 +234,11 @@ Allows toggling whether to enable an option or not.
 }
 ```
 
-See [BoolParameterData](https://dev.epicgames.com/documentation/unreal-engine/horde-schema-for-unreal-engine?application_version=5.8#boolparameterdata) for valid properties.
+See [BoolParameterData](horde-schema-for-unreal-engine.md#boolparameterdata) for valid properties.
 
 ## Schedules
 
-Templates may also specify a schedule and policy on which to trigger automatically; running for every submitted change, for the last `n` changes, whenever certain files are modified, and so on. For more information, see the [ScheduleConfig](https://dev.epicgames.com/documentation/unreal-engine/horde-schema-for-unreal-engine?application_version=5.8#scheduleconfig) section in the config reference.
+Templates may also specify a schedule and policy on which to trigger automatically; running for every submitted change, for the last `n` changes, whenever certain files are modified, and so on. For more information, see the [ScheduleConfig](horde-schema-for-unreal-engine.md#scheduleconfig) section in the config reference.
 
 ## Workspaces
 

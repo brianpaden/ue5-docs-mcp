@@ -1,6 +1,6 @@
 # Get Control Offset
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetControlOffset
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getcontroloffset
 
 > Application Version: 5.8
 

@@ -1,6 +1,6 @@
 # PointsToCollection
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/PointsToCollection
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/pointstocollection
 
 > Application Version: 5.8
 

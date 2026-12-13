@@ -1,6 +1,6 @@
 # Set Control Bool
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetControlBool
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setcontrolbool
 
 > Application Version: 5.8
 

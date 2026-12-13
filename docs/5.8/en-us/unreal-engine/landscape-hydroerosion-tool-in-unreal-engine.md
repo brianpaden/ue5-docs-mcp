@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This is an overview of the Hydro-Erosion sculpting tool.
+
 The **Hydro Erosion** tool uses a hydraulic erosion simulation (erosion by water) to adjust the height of the Landscape heightmap. A noise filter is used to determine where the initial rain is
 distributed for the simulation. Then the simulation is calculated to determine water flow from the initial rain as well as dissolving, water transfer, and evaporation. The result of the calculation
 provides the actual value used to lower the heightmap.
@@ -21,43 +23,13 @@ Use the following controls to Sculpt with Hydro Erosion for your Landscape heigh
 | --- | --- |
 | **Left Mouse Button** | A noise filter is used to erode parts of the heightmap. |
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 24499188,
-  "caption_left": "Before",
-  "image_right_id": 24499189,
-  "caption_right": "After",
-  "image_left": {
-    "id": 24499188,
-    "file_name": "01-before-hydro-erosion.png",
-    "file_size": 782086,
-    "content_type": "image/png",
-    "created_at": "2025-04-11T16:56:30.450+00:00",
-    "height": 561,
-    "width": 952,
-    "storage_key": "d64111d7-cf59-446c-9e08-ab2c9af3ad8c",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 24499189,
-    "file_name": "02-after-hydro-erosion.png",
-    "file_size": 814437,
-    "content_type": "image/png",
-    "created_at": "2025-04-11T16:56:30.673+00:00",
-    "height": 561,
-    "width": 952,
-    "storage_key": "0cb84610-bb61-443e-841b-649fdc447dfb",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "d64111d7-cf59-446c-9e08-ab2c9af3ad8c",
-  "image_right_storage_key": "0cb84610-bb61-443e-841b-649fdc447dfb",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Before](https://dev.epicgames.com/community/api/documentation/image/d64111d7-cf59-446c-9e08-ab2c9af3ad8c)
+
+_Before_
+
+![After](https://dev.epicgames.com/community/api/documentation/image/0cb84610-bb61-443e-841b-649fdc447dfb)
+
+_After_
 
 In this example, as Hydro Erosion is used to paint onto the Landscape the heightmap runs a simulation that treats the heightmap as if rain has eroded away its surface over time. This can
 create interesting looks and crevices to the Landscape.

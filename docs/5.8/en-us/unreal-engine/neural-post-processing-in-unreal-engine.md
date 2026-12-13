@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A user-friendly way to use neural networks in the post processing pipeline with the material editor.
+
 **Neural Post Processing** is a user-friendly way to use neural networks in the post processing pipeline. You can use the material editor to setup Post Process Materials that utilize neural networks without writing any code.
 
 ## Enabling Neural Post Processing

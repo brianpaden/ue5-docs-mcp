@@ -4,24 +4,10 @@
 
 > Application Version: 5.8
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Using the content of this page requires a custom license support agreement with Epic Games that includes access to the Unreal Engine P4 Perforce depot.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+Guide for accessing Unreal Engine source code from Epic Games' Perforce depot.
+
+> [!WARNING]
+> Using the content of this page requires a custom license support agreement with Epic Games that includes access to the Unreal Engine P4 Perforce depot.
 
 One of the ways Epic Games provides access to Unreal Engine is by making the source code available through a Perforce depot that licensees can connect to in order to download the engine. Since Unreal Engine is updated regularly, as a licensee working on a project, you may choose to update your version of the engine to a newer version at one or more times during the development cycle. From the outset, it's important to accurately set up Perforce so that it can sync and integrate engine builds.
 
@@ -45,38 +31,12 @@ Once your Okta account is established, you will be able to access the depot secu
 
 Refer to Perforce's [P4V documentation](https://help.perforce.com/helix-core/server-apps/p4v/current/Content/P4V/Home-p4v.html) for more information.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Please note that only one authorized user should log into the Perforce account. <b>Multiple users logging into the same account is a violation of the Perforce terms of service.</b> ",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Epic Games's guidance is for a single user or automation to use the account to sync engine builds to your local Perforce depot, and allow your staff access with their own individual Perforce accounts licensed by your company.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "If you don’t already have a Perforce license for your team, it is<a href=\"https://www.perforce.com/products/helix-core/free-version-control\"> free for up to 5 users</a> or you can<a href=\"https://www.perforce.com/how-buy\"> explore licensing options</a>.\n\n",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Please note that only one authorized user should log into the Perforce account. **Multiple users logging into the same account is a violation of the Perforce terms of service.**
+>
+> Epic Games's guidance is for a single user or automation to use the account to sync engine builds to your local Perforce depot, and allow your staff access with their own individual Perforce accounts licensed by your company.
+>
+> If you don’t already have a Perforce license for your team, it is [free for up to 5 users](https://www.perforce.com/products/helix-core/free-version-control) or you can [explore licensing options](https://www.perforce.com/how-buy).
 
 ## Syncing from Streams
 
@@ -93,8 +53,9 @@ The following table describes the four types of streams, provides example stream
 | **Main** | //UE5/Main //UE5/Dev-Main | Code in this stream is relatively up-to-date, and has passed through some testing. The "Dev-Main" variant is a virtual stream that excludes some samples. Development streams copy up to, and merge down from, this stream. |
 | **Development** | //UE5/Dev-Core //UE5/Dev-Rendering //UE5/Dev-Framework | The source for the most up-to-date work on features relating to a specific area of the engine is the development stream for the team who works on that feature. This code is actively in development and is therefore the least stable type of stream. |
 | **Release** | //UE5/Release-5.6.0 //UE5/Release-5.5.4 //UE5/Release-Latest | These streams correspond to Epic's official public releases, and are heavily tested and considered very stable. They will contain the latest revision of the named engine version. The "Release-Latest" stream is virtual and always points to the most recent official release that Epic has shipped. Other than "Release-Latest", these streams can be recognized by their three-part version numbers (such as "Release-5.6.0"). |
-| **Release Stabilization** | //UE5/Release-5.6 //UE5/Release-5.5 | When Epic is preparing to release a new version of Unreal Engine 4, a stream will be created from a current snapshot of the main stream. This stream will undergo daily testing and bug-fixing leading up to its public release, so it may be unstable. They can be distinguished from "Release" streams by their two-part version numbers (such as "Release-5.6"). |
+| **Release Stabilization** | //UE5/Release-5.6 //UE5/Release-5.5 | When Epic is preparing to release a new version of Unreal Engine 4, a stream will be created from a current snapshot of the main stream. This stream will undergo daily testing and bug-fixing leading up to its public release, so it may be unstable. They can be distinguished from "Release" streams by their two-part version numbers (such as "Release-5.6"). > [!WARNING] > Syncing to this type of stream is not recommended. |
 
 ### Additional Information
 
-- [Related Document](en-us/unreal-engine/accessing-unreal-engine-with-perforce.md)
+- [Setting Up a Perforce Connection](setting-up-a-perforce-connection-with-unreal-engine.md) — Guide to connecting to Epic Games' Perforce server to obtain Unreal Engine builds.
+- [Downloading Unreal Engine with Perforce](downloading-unreal-engine-with-perforce.md) — Instructions for downloading Unreal Engine source code with Perforce.

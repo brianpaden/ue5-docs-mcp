@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
-The **Console Variables Editor** is a panel that displays information about all the console variables set in the project, and provides a central location to view and modify all the variables. You can create presets to use the same console variables and values across multiple projects. The Console Variables Editor also supports controlling variables across multiple computers in a [Multi-User](https://dev.epicgames.com/documentation/unreal-engine/multi-user-editing-in-unreal-engine?application_version=5.8) session.
+View and modify all console variables used in your project using the Console Variables Editor, and share console variable settings in a preset across projects.
+
+The **Console Variables Editor** is a panel that displays information about all the console variables set in the project, and provides a central location to view and modify all the variables. You can create presets to use the same console variables and values across multiple projects. The Console Variables Editor also supports controlling variables across multiple computers in a [Multi-User](multi-user-editing-in-unreal-engine.md) session.
 
 ![Console Variables Editor user interface](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ebdfa8ee-5cf5-4194-a8c3-9327ef0f2f56/console-variables-editor.png)
 
 The Console Variables Editor plugin also adds Blueprint API for accessing and controlling console variable presets created in the Console Variables Editor. Refer to the [Blueprint API Reference](https://docs.unrealengine.com/5.0/BlueprintAPI/ConsoleVariablesEditor) for more details.
 
-To use the Console Variables Editor, enable the **Console Variables Editor** plugin in your project. Refer to [Working with Plugins](https://dev.epicgames.com/documentation/unreal-engine/working-with-plugins-in-unreal-engine?application_version=5.8) for steps on enabling plugins in a project.
+To use the Console Variables Editor, enable the **Console Variables Editor** plugin in your project. Refer to [Working with Plugins](working-with-plugins-in-unreal-engine.md) for steps on enabling plugins in a project.
 
 ![Console Variables Editor plugin](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/339e3127-0b08-4d31-98d4-96497c3d5a6d/console-variables-editor-plugin.png)
 
@@ -44,7 +46,7 @@ Each row in the console variables list has a group of cells in the order specifi
 
 | Column | Description |
 | --- | --- |
-| Sort Order Number | The order the console variables are displayed in the list. You can drag and drop rows to change the order if you're sorting by this column.  If you sort by another column, you can update the sort order of the list to match by clicking Set Sort Order. Refer to [Show Options](https://dev.epicgames.com/documentation/unreal-engine/console-variables-editor?application_version=5.8#showoptions) for more details. |
+| Sort Order Number | The order the console variables are displayed in the list. You can drag and drop rows to change the order if you're sorting by this column.  If you sort by another column, you can update the sort order of the list to match by clicking Set Sort Order. Refer to [Show Options](console-variables-editor.md#showoptions) for more details. |
 | Checkbox | You can temporarily disable changes made to individual console variables by unchecking the row. When unchecked, the console variable's value is set to the value the console variable had when the plugin was loaded at startup.  When you recheck the row, the value is set to the last cached value before you unchecked the row. Changes made to the console variable while the row is unchecked are not reflected when you recheck the row.  Currently, only console variables can be toggled. |
 | Console Variable Name | Displays the name of the console variable. If you hover over the name, you can see the help text for the console variable if it exists. |
 | Value | An editable field for the console variable that matches the type of the variable or command.  When you change the value fields, the console command or variable is executed. If multi-user is enabled, users in the multi-user session will have these variables set to the updated value or have commands executed on their local machines.  Hovering over the variable's value shows the following three values:   * Custom Value * Preset Value * Startup Value   If the current value of a variable is different from the preset value, the option to reset the value appears beside the value widget. When you click **Reset**, the variable is set to the preset value again. |

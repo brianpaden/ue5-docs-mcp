@@ -1,6 +1,6 @@
 # GenerateResizableProxy
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/GenerateResizableProxy
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/generateresizableproxy
 
 > Application Version: 5.8
 

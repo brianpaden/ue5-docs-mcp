@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn how to use Materials to create gameplay-driven, on-screen post-process effects.
+
 So far, you’ve used a Post Process Volume to adjust pre-existing settings that control the look of your scene. To add your own custom post-process effect, you can create a **post-process material**. The material can then apply that effect to the camera or add it to a Post Process Volume to affect what the player sees on screen.
 
 In this part of the series, you’ll add an effect to visually convey damage on screen when the player takes damage. The edges of the screen will pulse in red. As the player’s health gets lower, the effect intensifies and takes up more space on the screen.
@@ -19,12 +21,12 @@ To implement this, you’ll:
 
 ## Before You Begin
 
-Make sure you understand these topics covered in previous sections of the [Art Pass for a Puzzle Adventure Game](https://dev.epicgames.com/documentation/unreal-engine/art-pass-for-a-puzzle-adventure-game?application_version=5.8) tutorial series:
+Make sure you understand these topics covered in previous sections of the [Art Pass for a Puzzle Adventure Game](art-pass-for-a-puzzle-adventure-game.md) tutorial series:
 
 - Building Materials and Material Instances.
 - Adding a Post Process Volume to a level.
 
-You’ll work with the following assets in the [sample project file](https://dev.epicgames.com/documentation/unreal-engine/artist-01-project-setup-and-content-import?application_version=5.8):
+You’ll work with the following assets in the [sample project file](artist-01-project-setup-and-content-import.md):
 
 - `BP_AdventureCharacter` Blueprint
 
@@ -52,15 +54,15 @@ _You'll add this set of expressions in this section of the tutorial._
 
 To create the grayscale mask, follow these steps:
 
-1. In the material graph, on the left side of the material root node, add a **GeneratedRoundRect** node. ![Image](https://dev.epicgames.com/community/api/documentation/image/79ffaae8-f694-4aaa-aa58-2cabcdfb1177)
+1. In the material graph, on the left side of the material root node, add a **GeneratedRoundRect** node. ![Image](https://dev.epicgames.com/community/api/documentation/image/79ffaae8-f694-4aaa-aa58-2cabcdfb1177) > [!TIP] > You can see an example of the node’s output in the preview window if you connect it to the material root node.
 2. Add a ScreenPosition node.
 3. Connect the **ScreenPosition** node's **ViewportUV** output to the **UV Coords (V2)** input on the **GeneratedRoundRect** node. The **ViewportUV** output tells the **GeneratedRoundRect** node to draw the mask within the same space as the viewport screen’s coordinates.
 
 To control the mask’s shape with a vector parameter, follow these steps:
 
-1. Add a **Constant4Vector** node. You can use this node to create a color value, or use it more broadly as a collection of values that can control the size and shape of the **GeneratedRoundRect** mask.
-2. Right-click the vector node and select **Convert to Parameter** to turn the constant into a Vector Parameter. Name it`Damage Mask Controls`. ![Image](https://dev.epicgames.com/community/api/documentation/image/c37534e6-4a26-442a-a56d-d0022ef37b28)
-3. In the **Details** panel, in the **Parameter Customization** category, expand **Channel Names** and assign names to each color channel in the vector parameter node. You’ll name these channels to correspond to the **GeneratedRoundRect** node’s inputs: **R** = `Size X` **G** = `Size Y` **B** = `Corner Radius` **A** = `Sharpness`
+1. Add a **Constant4Vector** node. You can use this node to create a color value, or use it more broadly as a collection of values that can control the size and shape of the **GeneratedRoundRect** mask. > [!NOTE] > Press and hold **4** on your keyboard and click the graph to add this node.
+2. Right-click the vector node and select **Convert to Parameter** to turn the constant into a Vector Parameter. Name it`Damage Mask Controls`. ![Image](https://dev.epicgames.com/community/api/documentation/image/c37534e6-4a26-442a-a56d-d0022ef37b28) > [!NOTE] > With Vector Parameters, you can use each channel’s value the same as you would separate single-value Constant (or Scalar Parameter) nodes, making your graph more efficient and tidier. By default, the values have RGBA color channel labels, but you can make these values represent whatever you like by renaming them in the node’s **Details** panel.
+3. In the **Details** panel, in the **Parameter Customization** category, expand **Channel Names** and assign names to each color channel in the vector parameter node. You’ll name these channels to correspond to the **GeneratedRoundRect** node’s inputs: **R** = `Size X` **G** = `Size Y` **B** = `Corner Radius` **A** = `Sharpness` | ![Image](https://dev.epicgames.com/community/api/documentation/image/5fbd2edc-fb0a-4e98-84ce-9f4f41c40a16) | ![Image](https://dev.epicgames.com/community/api/documentation/image/ec7e0c27-211f-44f0-815b-fd9c2e1fc267) | | --- | --- | | **Details** panel parameter channel names | **Damage Mask Controls** with renamed channel names |
 4. In the **Material Expression Vector Parameter** category, expand **Default Value** and set the following default values for each channel: **Size X** = 1 **Size Y** = 1 **Corner Radius** = 0.4 **Sharpness** = 0.2
 5. In the graph, drag off the constant vector node’s **Size X** pin and create an **AppendVector** node.
 6. Connect the **Size Y** pin to the **Append**node’s **B** input.
@@ -68,24 +70,8 @@ To control the mask’s shape with a vector parameter, follow these steps:
 8. Connect the **Corner Radius** and **Sharpness** pins on the **Damage Mask Controls** and **GeneratedRoundRect** nodes. ![Image](https://dev.epicgames.com/community/api/documentation/image/3b174566-7127-4ace-a64a-faa31de1d14d)
 9. Add a comment block around these nodes labelled `Damage Mask Falloff`.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "In the <b>GeneratedRoundRectNode</b>, <b>UV Coords</b> defines where the material draws the rectangle, and <b>Box Dimensions</b> defines how large the rectangle is within that space. <b>Box Dimensions</b> of (1, 1) make the rectangle (or white portion) take up most of the screen space, and (0.5, 0.5) make the rectangle fill half the screen’s width and height. ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> In the **GeneratedRoundRectNode**, **UV Coords** defines where the material draws the rectangle, and **Box Dimensions** defines how large the rectangle is within that space. **Box Dimensions** of (1, 1) make the rectangle (or white portion) take up most of the screen space, and (0.5, 0.5) make the rectangle fill half the screen’s width and height.
 
 To view the rectangular mask, follow these steps:
 
@@ -95,7 +81,7 @@ To view the rectangular mask, follow these steps:
 
 ### Display Visuals on Different Parts of the Mask
 
-In [Expanded Material Instances](https://dev.epicgames.com/documentation/unreal-engine/artist-04-expanded-material-instances?application_version=5.8), you used **linear interpolation (lerp)** to blend between dry and wet looks on your stone floor material. The floor material’s **Lerp** node used a Timeline as the **Alpha** input to blend between two parameter values. Remember, in a **Lerp** node, the **Alpha** input controls how much the Lerp blends between **A** and **B** inputs. When Alpha is 0, you get all A. When Alpha is 1, you get all B.
+In [Expanded Material Instances](artist-04-expanded-material-instances.md), you used **linear interpolation (lerp)** to blend between dry and wet looks on your stone floor material. The floor material’s **Lerp** node used a Timeline as the **Alpha** input to blend between two parameter values. Remember, in a **Lerp** node, the **Alpha** input controls how much the Lerp blends between **A** and **B** inputs. When Alpha is 0, you get all A. When Alpha is 1, you get all B.
 
 The Alpha value can also come from a grayscale mask where each pixel provides a value: white areas show B, black areas show A, and gray areas blend between them. So in this section, you’ll use a **Lerp** node to blend between your unobscured game view in the middle of the screen (where the mask is white) to a red color along the edge of the screen (where the mask is black).
 
@@ -136,24 +122,8 @@ The material should look like this in your preview viewport:
 
 In this section, you’ll build out the noise section of the material by applying a texture around the outer edge of the frame. With this, you can use material parameters to direct the final look of the effect as it relates to the character’s damage in-game.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "In visual effects, noise adds controlled randomness. It’s a pattern you can use to make materials feel more organic and less perfect, like on uneven surfaces or on a flickering light.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> In visual effects, noise adds controlled randomness. It’s a pattern you can use to make materials feel more organic and less perfect, like on uneven surfaces or on a flickering light.
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/d51d1bc5-af51-423a-8756-8565fa7eb301)
 
@@ -167,7 +137,7 @@ To add noise to the material, follow these steps:
 4. In the **Noise Tiling** node, set the **Default Value** to `1`. ![Image](https://dev.epicgames.com/community/api/documentation/image/5d105627-d623-4f4a-a968-020e548e70f9)
 5. Drag off the **Multiply** node’s output pin and create a **TextureSample** node, with the wire connected to the **UVs** input.
 6. Right-click on **TextureSample**, convert it to a parameter, and name it `Noise Texture`. ![Image](https://dev.epicgames.com/community/api/documentation/image/b3611422-b82f-4f61-bd06-8ab32a33397c)
-7. With the **Noise Texture** node selected, near the bottom of the **Details** panel in the **Material Expression Texture Base** category, set the **Noise Texture** texture assignment slot to `TilingNoise05`. ![Image](https://dev.epicgames.com/community/api/documentation/image/2affd5f7-27bb-4aea-b7cf-c21e50390d79)
+7. With the **Noise Texture** node selected, near the bottom of the **Details** panel in the **Material Expression Texture Base** category, set the **Noise Texture** texture assignment slot to `TilingNoise05`. ![Image](https://dev.epicgames.com/community/api/documentation/image/2affd5f7-27bb-4aea-b7cf-c21e50390d79) > [!NOTE] > This texture is a part of the Engine Content included with Unreal Engine. You can use your own, but this one is a good default to start with if you don’t have an alternative. Note that if you use a different texture, your results may differ from those shown in this tutorial.
 8. Drag off the **R** channel of the **Noise Texture** node and create a **Multiply** node.
 9. Right-click its **B** pin and select **Promote to Parameter**. Name the parameter `Noise Falloff` and set its **Default Value** to `1`.
 10. Drag off the **Multiply** node’s output pin and create a **Power** node.
@@ -208,7 +178,7 @@ At this point, you’re material should look similar to this:
 
 To connect the Noise, Damage Mask, and Damage Color elements of the graph, follow these steps:
 
-1. In the Noise Mask logic, drag off the **Power** node and connect it to the **B** input of the **Multiply** node in the Damage Mask Area logic. [Video: V_qLLzab](https://dev.epicgames.com/community/api/cms/videos/V_qLLzab/embed.html)
+1. In the Noise Mask logic, drag off the **Power** node and connect it to the **B** input of the **Multiply** node in the Damage Mask Area logic. [Video: V_qLLzab](https://dev.epicgames.com/community/api/cms/videos/V_qLLzab/embed.html) > [!TIP] > Use reroute nodes on any wire to help create clearer paths and reorganize the graph. Double-click on a wire to add a reroute node, then drag it to change the wire’s path.
 2. Connect the **Saturate** node’s output pin to the **Lerp (1)** node’s **Alpha** pin. ![Image](https://dev.epicgames.com/community/api/documentation/image/5690571d-db34-4f42-84f9-b61df7e99631)
 3. **Save** and **Apply** changes to the material.
 
@@ -228,7 +198,7 @@ _You'll add the highlighted section of expressions in this part of the tutorial.
 
 To make the red effect pulse as the damage increases, follow these steps:
 
-1. In an empty section at the top of your graph, add a **Time** node.
+1. In an empty section at the top of your graph, add a **Time** node. > [!NOTE] > The **Time** node outputs the passage of time in the editor and is helpful for animating materials and changing them over a specified period.
 2. Drag off its pin and add a **Multiply**node.
 3. Create a **Constant** node, convert it to a parameter, and name it **Pulse Speed**. In the node, set its **Default Value** to `0.5`.
 4. Connect **Pulse Speed** to the **B** input on the **Multiply** node.
@@ -253,24 +223,8 @@ _You'll add the highlighted section of expressions in this part of the tutorial.
 
 You’ll build off the **Damage Pulse Amount and Speed** section and add expressions that connect the pulse logic to the Damage Color and Scene Texture sections of the graph.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "While working in this section, you’ll be disconnecting some elements you’ve already set up in previous sections and integrating new connections. You can drag nodes around to create space when overlapping wires are difficult to follow.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> While working in this section, you’ll be disconnecting some elements you’ve already set up in previous sections and integrating new connections. You can drag nodes around to create space when overlapping wires are difficult to follow.
 
 To connect the pulse logic to the damage color, follow these steps:
 
@@ -296,24 +250,8 @@ You can connect **Lerp (3)** to the **Emissive Color** input on the material roo
 
 ![66](https://dev.epicgames.com/community/api/documentation/image/8e5629ec-81e2-4b8d-bf60-e3a8fe0b1070)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "In the example above, the <b>Color Amount</b> value on the <b>Damage Color</b> node has been increased to 5.0 to make the effect clearly visible in the preview window.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> In the example above, the **Color Amount** value on the **Damage Color** node has been increased to 5.0 to make the effect clearly visible in the preview window.
 
 In the graph, change the **Pulse Speed** and **Pulse Amount** values to see how they change the size of the effect and the speed at which the effect is applied. **Pulse Amount** must be between 0 and 1. In later steps, you’ll be able to control both of these parameters in a Material Instance.
 
@@ -328,7 +266,7 @@ To add a parameter that controls the size of the effect at runtime, follow these
 1. Add some space between your existing material logic and the `M_Screen_Damage` material root node. Right-click the graph and add a **Lerp** node. Label this **Lerp** node with a `5`.
 2. Connect the **Mask (RGB)** node’s output to the **A** pin of the **Lerp (5)** node. ![Image](https://dev.epicgames.com/community/api/documentation/image/46a7ad1b-1a82-40e9-81c8-47bb9a4f7dfb)
 3. Connect the **Lerp (1)** node’s output to the **B** input of **Lerp (5)**. ![Image](https://dev.epicgames.com/community/api/documentation/image/459113bc-5c61-4c64-a991-fa8fd08fe111)
-4. On **Lerp (5)**, right-click the **Alpha** pin and select **Promote to Parameter**, name the parameter **Damage Amount**, and change its default value to `1`. ![Image](https://dev.epicgames.com/community/api/documentation/image/365533b4-b758-4aa3-9d73-0b3108b32cb6)
+4. On **Lerp (5)**, right-click the **Alpha** pin and select **Promote to Parameter**, name the parameter **Damage Amount**, and change its default value to `1`. ![Image](https://dev.epicgames.com/community/api/documentation/image/365533b4-b758-4aa3-9d73-0b3108b32cb6) > [!TIP] > Name this parameter accurately and ensure it has a default value; the player character blueprint will use this parameter to control how much this material appears on screen when the player takes and heals from damage.
 5. Connect the **Lerp (5)** node’s output to the **Emissive Color** input of the root node.
 
 The **Damage Amount** value uses a value between 0 (no damage, effect off) and 1 (max damage, effect on).
@@ -337,24 +275,8 @@ This is the result you’ll see in the preview window:
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/b4633b8b-978c-4a01-b3da-6680657c6e09)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "In the example here, the<b> Color Amount</b> value on the <b>Damage Color</b> node has been increased to 5.0 to make the effect clearly visible in the preview window.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> In the example here, the **Color Amount** value on the **Damage Color** node has been increased to 5.0 to make the effect clearly visible in the preview window.
 
 Next, you’ll add a new set of nodes that uses **Damage Amount** as input to affect the size of the **GeneratedRoundRect** mask. This addition makes the damage effect pulse inward toward the center of the screen as the player takes more damage, and recede as the player’s health is regenerated.
 
@@ -372,61 +294,30 @@ This is the result you’ll see in the preview window:
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/eefddb24-fc1a-427a-a003-b1d79b609388)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "In the example here, the<b> Color Amount</b> value on the <b>Damage Color</b> node has been increased to 5.0 to make the effect clearly visible in the preview window.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> In the example here, the **Color Amount** value on the **Damage Color** node has been increased to 5.0 to make the effect clearly visible in the preview window.
 
 Your `M_Screen_Damage` material graph should look like the following when everything is built:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "blueprint",
-  "title": "",
-  "code_preview": "Begin Object Class=/Script/UnrealEd.MaterialGraphNode Name=&quot;MaterialGraphNode_152&quot; ExportPath=&quot;/Script/UnrealEd.MaterialGraphNode&#39;/Engine/Transient.NewMaterial:MaterialGraph_0.MaterialGraphNode_152&#39;&quot;\n   Begin Object Class=/Script/Engine.MaterialExpressionLinearInterpolate Name=&quot;MaterialExpressionLinearInterpolate_5&quot; ExportPath=&quot;/Script/Engine.MaterialExpressionLinearInterpolate&#39;/Engine/Transient.NewMaterial:MaterialGraph_0.MaterialGraphNode_152.MaterialExpressionLinearInterpolate_5&#39;&quot;\n   End Object\n   Begin Object Name=&quot;MaterialExpressionLinearInterpolate_5&quot; ExportPath=&quot;/Script/Engine.MaterialExpressionLinearInterpolate&#39;/Engine/Transient.NewMaterial:MaterialGraph_0.MaterialGraphNode_152.MaterialExpressionLinearInterpolate_5&#39;&quot;\n      A=(Expression=&quot;/Script/Engine.MaterialExpressionReroute&#39;MaterialGraphNode_Knot_30.MaterialExpressionReroute_3&#39;&quot;)\n      B=(Expression=&quot;/Script/Engine.MaterialExpressionLinearInterpolate&#39;MaterialGraphNode_156.MaterialExpressionLinearInterpolate_0&#39;&quot;)\n      Alpha=(Expression=&quot;/Script/Engine.MaterialExpressionScalarParameter&#39;MaterialGraphNode_182.MaterialExpressionScalarParameter_8&#39;&quot;)\n      MaterialExpressionEditorX=-432\n      MaterialExpressionEditorY=160\n      MaterialExpressionGuid=7A50A9AE479B65CD58CBC88CFBCE9B7C\n",
-  "lines_of_code": 1072,
-  "id": 151481,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTE0ODEsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo1NCswMDowMCJ9--7843e4b3c0b5d50e18bd0507231768770ce201d3077f1f050f04cdc79f1a6606",
-  "settings": {
-    "is_hidden": false
-  }
-}
+_Blueprint graph snippet:_
+
+```text
+Begin Object Class=/Script/UnrealEd.MaterialGraphNode Name="MaterialGraphNode_152" ExportPath="/Script/UnrealEd.MaterialGraphNode'/Engine/Transient.NewMaterial:MaterialGraph_0.MaterialGraphNode_152'"
+   Begin Object Class=/Script/Engine.MaterialExpressionLinearInterpolate Name="MaterialExpressionLinearInterpolate_5" ExportPath="/Script/Engine.MaterialExpressionLinearInterpolate'/Engine/Transient.NewMaterial:MaterialGraph_0.MaterialGraphNode_152.MaterialExpressionLinearInterpolate_5'"
+   End Object
+   Begin Object Name="MaterialExpressionLinearInterpolate_5" ExportPath="/Script/Engine.MaterialExpressionLinearInterpolate'/Engine/Transient.NewMaterial:MaterialGraph_0.MaterialGraphNode_152.MaterialExpressionLinearInterpolate_5'"
+      A=(Expression="/Script/Engine.MaterialExpressionReroute'MaterialGraphNode_Knot_30.MaterialExpressionReroute_3'")
+      B=(Expression="/Script/Engine.MaterialExpressionLinearInterpolate'MaterialGraphNode_156.MaterialExpressionLinearInterpolate_0'")
+      Alpha=(Expression="/Script/Engine.MaterialExpressionScalarParameter'MaterialGraphNode_182.MaterialExpressionScalarParameter_8'")
+      MaterialExpressionEditorX=-432
+      MaterialExpressionEditorY=160
+      MaterialExpressionGuid=7A50A9AE479B65CD58CBC88CFBCE9B7C
 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To copy this snippet into your project, delete any existing nodes in your material graph, click <b>Copy Full Snippet</b>, and press <b>Ctrl + V</b> in your material. Then, connect the <b>Lerp (5) </b>node to the main material node’s <b>Emissive Color</b> pin.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+<!-- truncated: 10 of 1072 lines --> — see [source](artist-06-post-process-materials-on-the-ui-in-unreal-engine.md)
+
+> [!NOTE]
+> To copy this snippet into your project, delete any existing nodes in your material graph, click **Copy Full Snippet**, and press **Ctrl + V** in your material. Then, connect the **Lerp (5)**node to the main material node’s **Emissive Color** pin.
 
 ## Create a Material Instance to Control the Effect
 
@@ -438,29 +329,13 @@ To set up a Material Instance to control material parameters, follow these steps
 2. Name the asset `MI_Screen_Damage` and open it. ![Image](https://dev.epicgames.com/community/api/documentation/image/166c8c96-f9cb-4590-b983-44dc9fd16086)
 3. To make the material preview run in real-time and see how changing parameters affects the material, click the yellow stopwatch button above the viewport twice. ![Image](https://dev.epicgames.com/community/api/documentation/image/adc904c2-42c3-469b-b3f7-5284aca66316)
 4. In the **Details** panel, expand the sections in **Parameter Groups** to see all the parameters you’ve exposed in the material. Expand the vector parameters, like **Damage Mask Controls**, to see their individual parameter values.
-5. Add checkmarks next to all parameters except **Noise Texture** to allow them to be overridden.
+5. Add checkmarks next to all parameters except **Noise Texture** to allow them to be overridden. > [!TIP] > Removing the checkmark from a parameter after you’ve changed its value uses the original default value set in the parent material.
 6. While working on your material instance, experiment with the different parameters to see how they affect the damage effect in the preview window. Try different values for **Pulse Amount**, **Noise Falloff**, **Pulse Speed**, and the **Damage Mask Controls** (vector parameter) to see how these change the effect.
 7. The value for **Damage Amount** is set to 1 by default, so you can see the changes happening to the material in the preview window. However, change this to `0` so that when the game starts, the effect doesn’t appear on screen until the player is damaged. In the next section, you’ll make the player character blueprint control this value.
 8. **Save** the Material Instance.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Later, when you’re able to test the effect in-game, you can return to the Material Instance and repeat these steps to adjust the effect.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Later, when you’re able to test the effect in-game, you can return to the Material Instance and repeat these steps to adjust the effect.
 
 ### Set Parameter Values in the Material Instance
 
@@ -522,7 +397,7 @@ Your material instance is an asset that you can’t directly modify at runtime. 
 To create and save an instance of your material in a variable, follow these steps:
 
 1. In the **Content Browser**, go to **Content > AdventureGame > Designer > Blueprints > Characters** and open the `BP_AdventureCharacter` blueprint.
-2. In the Event Graph, find the group of logic that starts with the **Event BeginPlay** node. Drag this group to an area of the graph with more space so you can add more nodes to this logic. ![Image](https://dev.epicgames.com/community/api/documentation/image/4e2f7577-391a-4472-8ab3-1c8c0088550f)
+2. In the Event Graph, find the group of logic that starts with the **Event BeginPlay** node. Drag this group to an area of the graph with more space so you can add more nodes to this logic. > [!NOTE] > To find an event node in the graph, in the My Blueprint panel, expand the **EventGraph** list, and double-click **Event BeginPlay**. The graph view focuses on that node. ![Image](https://dev.epicgames.com/community/api/documentation/image/4e2f7577-391a-4472-8ab3-1c8c0088550f)
 3. After the **Set Default Movement Speed** node, drag off the execution (**exec**) pin and add a **Create Dynamic Material Instance** node.
 4. On this **Create Dynamic Material Instance** node, set the Parent to `MI_ScreenDamage`. This is the material instance you created earlier that you’ll use to control the damage effect on the screen. ![Image](https://dev.epicgames.com/community/api/documentation/image/8014a861-a744-4a9e-a793-87fd11601d08)
 5. Right-click the node’s **Return Value** pin and select **Promote to Variable**.
@@ -541,7 +416,7 @@ To assign the material instance to the camera’s post-processing pass, follow t
 7. Drag off the **Post Process Materials Array** pin and add a **Make Array** node.
 8. Drag off the **Make Array** node’s **[0]** input and add a **Make Weighted Blendable** node. ![Image](https://dev.epicgames.com/community/api/documentation/image/22c9fd08-56ea-4bcf-a04b-4a3b5eeb1924)
 9. On the **Make Weighted Blendable** node, change **Weight** to `1`.
-10. Drag off the **Set MID Damage** node’s output (blue) pin and connect it to the **Make Weighted Blendable** node’s **Object** input. ![Image](https://dev.epicgames.com/community/api/documentation/image/ab2b3149-41f3-4b96-a8ca-937aa0c4f3b5)
+10. Drag off the **Set MID Damage** node’s output (blue) pin and connect it to the **Make Weighted Blendable** node’s **Object** input. ![Image](https://dev.epicgames.com/community/api/documentation/image/ab2b3149-41f3-4b96-a8ca-937aa0c4f3b5) > [!NOTE] > A **Set** node’s output pin gives a reference to that variable.
 11. Select the nodes you’ve added in the graph and press **C** to create a comment box around them. Label it `Create Dynamic Material Instance for Post-Process Effect and assign to Player Camera`. ![Image](https://dev.epicgames.com/community/api/documentation/image/1f114908-a921-4da7-bdcc-caa953697f5c)
 12. **Compile** and **Save** the blueprint.
 
@@ -553,21 +428,24 @@ The new section of the player’s **Event BeginPlay** logic looks like this:
 
 Here's a snippet of the highlighted section above that you can copy into the event graph instead of building the logic yourself:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "To copy this snippet into your project, click Copy Full Snippet, press Ctrl + V to paste it into BP_AdventureCharacter’s event graph, and then connect the Set Default Movement Speed node’s exec pin to the Create Dynamic Material Instance node.",
-  "snippet_type": "blueprint",
-  "title": "",
-  "code_preview": "Begin Object Class=/Script/BlueprintGraph.K2Node_CallMaterialParameterCollectionFunction Name=&quot;K2Node_CallMaterialParameterCollectionFunction_0&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_CallMaterialParameterCollectionFunction&#39;/Game/AdventureGame/Designer/Blueprints/Characters/BP_AdventureCharacter.BP_AdventureCharacter:EventGraph.K2Node_CallMaterialParameterCollectionFunction_0&#39;&quot;\n   FunctionReference=(MemberParent=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.KismetMaterialLibrary&#39;&quot;,MemberName=&quot;CreateDynamicMaterialInstance&quot;)\n   NodePosX=3167\n   NodePosY=559\n   NodeGuid=6A5581874335845CA5FA9B8DDB7BE00E\n   CustomProperties Pin (PinId=4BCAD4B1430801DF2F297C8890051DB7,PinName=&quot;execute&quot;,PinToolTip=&quot;\\nExec&quot;,PinType.PinCategory=&quot;exec&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_VariableSet_5 EFC44D1042265C53429B55AC20571D69,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n   CustomProperties Pin (PinId=3FE53E074090504E81D58CACAB49C08C,PinName=&quot;then&quot;,PinToolTip=&quot;\\nExec&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;exec&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_VariableSet_10 B7385A6844ABAC4C5A9A649041989824,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n   CustomProperties Pin (PinId=17122CCA4FC25AD692C559A5390BA60A,PinName=&quot;self&quot;,PinFriendlyName=NSLOCTEXT(&quot;K2Node&quot;, &quot;Target&quot;, &quot;Target&quot;),PinToolTip=&quot;Target\\nKismet Material Library Object Reference&quot;,PinType.PinCategory=&quot;object&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.KismetMaterialLibrary&#39;&quot;,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultObject=&quot;/Script/Engine.Default__KismetMaterialLibrary&quot;,PersistentGuid=00000000000000000000000000000000,bHidden=True,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n   CustomProperties Pin (PinId=929B2A3E4A9F710BA3044C90C6C043EA,PinName=&quot;WorldContextObject&quot;,PinToolTip=&quot;World Context Object\\nObject Reference&quot;,PinType.PinCategory=&quot;object&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=&quot;/Script/CoreUObject.Class&#39;/Script/CoreUObject.Object&#39;&quot;,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=True,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n   CustomProperties Pin (PinId=7A4C5E414267DB1AC5F937998195287E,PinName=&quot;Parent&quot;,PinToolTip=&quot;Parent\\nMaterial Interface Object Reference&quot;,PinType.PinCategory=&quot;object&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.MaterialInterface&#39;&quot;,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultObject=&quot;/Game/AdventureGame/Artist/Materials/MI_Screen_Damage.MI_Screen_Damage&quot;,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n",
-  "lines_of_code": 300,
-  "id": 151482,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTE0ODIsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo1NCswMDowMCJ9--c9388f877c28a26e432caba97835a9ba70324751b4524ca0d7692c32130bd946",
-  "settings": {
-    "is_hidden": false
-  }
-}
+To copy this snippet into your project, click Copy Full Snippet, press Ctrl + V to paste it into BP\_AdventureCharacter’s event graph, and then connect the Set Default Movement Speed node’s exec pin to the Create Dynamic Material Instance node.
+
+_Blueprint graph snippet:_
+
+```text
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallMaterialParameterCollectionFunction Name="K2Node_CallMaterialParameterCollectionFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallMaterialParameterCollectionFunction'/Game/AdventureGame/Designer/Blueprints/Characters/BP_AdventureCharacter.BP_AdventureCharacter:EventGraph.K2Node_CallMaterialParameterCollectionFunction_0'"
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.KismetMaterialLibrary'",MemberName="CreateDynamicMaterialInstance")
+   NodePosX=3167
+   NodePosY=559
+   NodeGuid=6A5581874335845CA5FA9B8DDB7BE00E
+   CustomProperties Pin (PinId=4BCAD4B1430801DF2F297C8890051DB7,PinName="execute",PinToolTip="\nExec",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_VariableSet_5 EFC44D1042265C53429B55AC20571D69,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=3FE53E074090504E81D58CACAB49C08C,PinName="then",PinToolTip="\nExec",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_VariableSet_10 B7385A6844ABAC4C5A9A649041989824,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=17122CCA4FC25AD692C559A5390BA60A,PinName="self",PinFriendlyName=NSLOCTEXT("K2Node", "Target", "Target"),PinToolTip="Target\nKismet Material Library Object Reference",PinType.PinCategory="object",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.KismetMaterialLibrary'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultObject="/Script/Engine.Default__KismetMaterialLibrary",PersistentGuid=00000000000000000000000000000000,bHidden=True,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=929B2A3E4A9F710BA3044C90C6C043EA,PinName="WorldContextObject",PinToolTip="World Context Object\nObject Reference",PinType.PinCategory="object",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/CoreUObject.Object'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=True,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=7A4C5E414267DB1AC5F937998195287E,PinName="Parent",PinToolTip="Parent\nMaterial Interface Object Reference",PinType.PinCategory="object",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.MaterialInterface'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultObject="/Game/AdventureGame/Artist/Materials/MI_Screen_Damage.MI_Screen_Damage",PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
 ```
+
+<!-- truncated: 10 of 300 lines --> — see [source](artist-06-post-process-materials-on-the-ui-in-unreal-engine.md)
 
 ### Test the Effect In-Game
 
@@ -614,7 +492,7 @@ To scale the **Damage Amount** up as the player loses health, follow these steps
 2. In the **Variables** list, drag the **MID Damage** variable onto the graph and select **Get MID Damage**.
 3. Drag off the **Get MID Damage** node's output pin and choose **Set Scalar Parameter Value** from the list.
 4. Connect **Set Health** to the **Set Scalar Parameter Value**, and then to the **Branch** node. ![Image](https://dev.epicgames.com/community/api/documentation/image/1c658674-7748-43e5-894f-c962c445557d)
-5. On the **Set Scalar Parameter Value** node, for the **Parameter Name**, enter `Damage Amount`. This is the material parameter that controls the size and strength of the effect on-screen. ![Image](https://dev.epicgames.com/community/api/documentation/image/5200bd98-ea27-418e-855f-f4ccd1a44774)
+5. On the **Set Scalar Parameter Value** node, for the **Parameter Name**, enter `Damage Amount`. This is the material parameter that controls the size and strength of the effect on-screen. > [!WARNING] > This name MUST match the corresponding parameter in the material `M_Screen_Damage` for the effect to work. ![Image](https://dev.epicgames.com/community/api/documentation/image/5200bd98-ea27-418e-855f-f4ccd1a44774)
 6. On the **Set Scalar Parameter Value** node, drag off the **Value** input and create a **Lerp** node.
 7. On the **Lerp** node, set **A** to `1.0` and B to `0`. This remaps the values so that when damage is applied, it goes from max health (100) to 0 as you lose health instead of the other way around.
 8. On the **Lerp** node, drag off the **Alpha** input and create a **Divide** node.
@@ -720,4 +598,4 @@ You can return to the Material Instance and adjust the parameter values to achie
 
 In the next section, you'll learn to enhance your level's atmospheric elements by adding denser fog in low-lying areas and adding storm clouds in the sky.
 
-- [Related Document](en-us/unreal-engine/07-adjust-environment-lighting-features.md)
+- [Adjust Environment Lighting Features](07-adjust-environment-lighting-features.md) — Learn to enhance your level's atmospheric elements by adding denser fog in low-lying areas and adding storm clouds in the sky.

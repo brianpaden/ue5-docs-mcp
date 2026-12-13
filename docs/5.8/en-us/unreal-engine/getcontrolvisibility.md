@@ -1,6 +1,6 @@
 # Get Control Visibility
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetControlVisibility
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getcontrolvisibility
 
 > Application Version: 5.8
 

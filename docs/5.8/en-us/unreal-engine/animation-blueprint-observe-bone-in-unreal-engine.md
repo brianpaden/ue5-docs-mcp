@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-With the **Observe Bone** [Animation Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8) node, you can watch a selected bone's translation rotation and scale motion for debug purposes.
+Describes how you can debug a specified Bone with the Observe Bone node.
+
+With the **Observe Bone** [Animation Blueprint](animation-blueprints-in-unreal-engine.md) node, you can watch a selected bone's translation rotation and scale motion for debug purposes.
 
 ![observe bone animation blueprint node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2b78ea88-cefb-402e-93de-12192a286b12/observebone.png)
 
@@ -26,6 +28,6 @@ Here you can reference the Observe Bone properties accessible in the node's **De
 
 | Property | Description |
 | --- | --- |
-| **Bone to Observe** | Here you can define a bone from the character's [skeleton](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8) to track position and motion data. |
-| **Display Space** | Here you can select what space the **Bone to Observe** motion is calculated.   * **World Space**: observes the absolute position of the **Bone to Observe**\* in world space. * **Component Space**: observes the position of the **Bone to Observe** within the [Skeletal Mesh](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-assets-in-unreal-engine?application_version=5.8)'s reference frame. * **Parent Bone Space**: observes the position of the **Bone to Observe** relative to the parent bone. * **Bone Space**: observes the position of the **Bone to Observe** within its own reference frame. |
-| **Relative to Ref Pose** | When enabled this property will track the position and motion data of the **Bone to Observe** relevant to the [Skeletal Mesh](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-assets-in-unreal-engine?application_version=5.8)'s reference pose, based on the space defined in the **Display Space** property. |
+| **Bone to Observe** | Here you can define a bone from the character's [skeleton](skeletons-in-unreal-engine.md) to track position and motion data. |
+| **Display Space** | Here you can select what space the **Bone to Observe** motion is calculated.   * **World Space**: observes the absolute position of the **Bone to Observe**\* in world space. * **Component Space**: observes the position of the **Bone to Observe** within the [Skeletal Mesh](skeletal-mesh-assets-in-unreal-engine.md)'s reference frame. * **Parent Bone Space**: observes the position of the **Bone to Observe** relative to the parent bone. * **Bone Space**: observes the position of the **Bone to Observe** within its own reference frame. |
+| **Relative to Ref Pose** | When enabled this property will track the position and motion data of the **Bone to Observe** relevant to the [Skeletal Mesh](skeletal-mesh-assets-in-unreal-engine.md)'s reference pose, based on the space defined in the **Display Space** property. |

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use the LiDAR Point Cloud plugin to import, visualize, and edit point clouds in Unreal Engine.
+
 With the **LiDAR Point Cloud plugin**, you can import, visualize, and edit point clouds in Unreal Engine. The plugin also supports a variety of coloration and shading techniques. Because of its multiple optimizations and dynamic LOD (Level of Detail) scaling, you can work with large datasets without any significant loss of performance, even at runtime.
 
 ## Supported Point Cloud File Formats
@@ -23,11 +25,15 @@ To **import** a point cloud asset, you can use either of these methods:
 * Drag a point cloud, saved in a supported file format, to your **Content Browser.**
 * In the **Content Browser**, click **Add/Import**, then navigate to and select the desired file.
 
-On import, meters are converted to Unreal Units (UU), where 1 UU = 1 cm. To use a custom import scale, open the Project Settings for the LiDAR Point Cloud plugin, then change the **Import Scale** value.
+> [!NOTE]
+>
+> On import, meters are converted to Unreal Units (UU), where 1 UU = 1 cm. To use a custom import scale, open the Project Settings for the LiDAR Point Cloud plugin, then change the **Import Scale** value.
 
 You can **export** a point cloud asset to ASCII or LAS using the existing **Unreal Export** tool. In the **Content Browser**, right-click the asset, then select **Asset Actions > Export**.
 
-On export, Unreal Units are converted back to meters (multiplying the value by 0.01). To use a custom export scale, open the Project Settings for the LiDAR Point Cloud plugin, then change the **Export Scale** value.
+> [!NOTE]
+>
+> On export, Unreal Units are converted back to meters (multiplying the value by 0.01). To use a custom export scale, open the Project Settings for the LiDAR Point Cloud plugin, then change the **Export Scale** value.
 
 ## Performance
 
@@ -35,13 +41,15 @@ Performance is primarily determined by the **global point budget**, which sets t
 
 You can set the global point budget using console variables. The higher the point budget, the denser the point cloud.
 
-For more information, see the console variables section of the [LiDAR Point Cloud Plugin Reference](https://dev.epicgames.com/documentation/unreal-engine/lidar-point-cloud-plugin-reference?application_version=5.8) page.
+For more information, see the console variables section of the [LiDAR Point Cloud Plugin Reference](lidar-point-cloud-plugin-reference.md) page.
 
 ## On-Demand Streaming
 
 When opening a point cloud, Unreal Engine only loads the necessary header information and streams the actual bulk data as needed. This results in fast asset loading and lowers total RAM consumption.
 
-The newly imported assets will be kept in system memory and won't be able to leverage streaming functionality until they are saved. Once they are saved, the editor will release the memory for that asset.
+> [!NOTE]
+>
+> The newly imported assets will be kept in system memory and won't be able to leverage streaming functionality until they are saved. Once they are saved, the editor will release the memory for that asset.
 
 Loading large numbers of point cloud files in the engine still requires a significant amount of RAM when parsing point cloud data and processing it as Unreal Engine assets. For example, this publicly available LiDAR data from the city of Montreal loaded in Unreal Engine has the following performance indicators:
 
@@ -58,9 +66,13 @@ Loading large numbers of point cloud files in the engine still requires a signif
 
 If you only want to show a section of your data, but don't want to delete the rest of it, you can use a **Lidar Clipping Volume** Actor. With the LIDAR Point Cloud plugin enabled, you can find this Actor in the **Place Actor > Volume > Lidar Clipping Volume**.
 
+![Lidar Clipping Volume Actor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b6580256-c089-4e9f-83f5-ae91b613dde1/ue5_02-lidar-clipping-volume-actor.png)
+
 Click image for full size.
 
 You can configure the properties of a clipping volume from its **Details** panel.
+
+![Clipping Volume from the Details Panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/78b0b6a3-06c8-4b9d-8f1e-e923b629752f/ue5_03-clipping-volume-from-details-panel.png)
 
 Click image for full size.
 

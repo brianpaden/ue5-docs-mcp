@@ -4,9 +4,13 @@
 
 > Application Version: 5.8
 
+A guide to the example content included in the Mover Examples plugin.
+
 This document guides you through some example content in the **Mover Examples** plugin to introduce you to the **Mover** system.
 
-The example content in the Mover Examples plugin is not intended to be used directly in a shipping product.
+> [!NOTE]
+>
+> The example content in the Mover Examples plugin is not intended to be used directly in a shipping product.
 
 ## Prerequisites
 
@@ -42,7 +46,7 @@ The Mover Examples plugin contains a variety of valuable content for learning Mo
 The Mover Examples plugin provides several example levels that demonstrate Mover functionality, including the following:
 
 * **L\_CharacterMovementBasics**: Showcases various terrain features, movement, and an extended pawn with additional movement capabilities.
-* **L\_PhysicsSimulatedCharacter**: Provides an example implementation of a physics-based pawn. For more information, see [Physics-Based Movement](https://dev.epicgames.com/documentation/unreal-engine/mover-examples-in-unreal-engine?application_version=5.8#physics-basedmovement).
+* **L\_PhysicsSimulatedCharacter**: Provides an example implementation of a physics-based pawn. For more information, see [Physics-Based Movement](mover-examples-in-unreal-engine.md#physics-basedmovement).
 * **L\_LayeredMoves**: Demonstrates many layered move types with a variety of options.
 * **L\_PathfindingMovement**: Focuses on demonstrating AI-driven movement methods with pathfinding, including a NavWalking mode.
 
@@ -59,7 +63,7 @@ The Mover Examples plugin provides several example pawn implementations that dem
 * **AnimatedMannyPawn**: Designed to perform similarly to the default pawn used in project templates.
 * **AnimatedMannyPawnExtended**: Provides an example of extending the default pawn implementation with additional movement capabilities, including dashing, multi-jump, vaulting, and ziplining. You can possess this pawn in the `L_CharacterMovementBasics` level by moving into the **Swap For Extended Pawn** area.
 * **PathFollowingMannyPawn**: Demonstrates AI-driven path following as an example of nav-mesh movement.
-* **PhysicsMannyPawn**: Implemented to use Chaos Networked Physics instead of Network Prediction. The associated movement modes are also customized to work within the constraints of the physics system. For more information, see [Physics-Based Movement](https://dev.epicgames.com/documentation/unreal-engine/mover-examples-in-unreal-engine?application_version=5.8#physics-basedmovement).
+* **PhysicsMannyPawn**: Implemented to use Chaos Networked Physics instead of Network Prediction. The associated movement modes are also customized to work within the constraints of the physics system. For more information, see [Physics-Based Movement](mover-examples-in-unreal-engine.md#physics-basedmovement).
 
 The pawns above and more are in `All/Engine/Plugins/Mover Examples Content/Pawns`.
 
@@ -70,15 +74,15 @@ To familiarize yourself with an example pawn's movement modes and settings, you 
 3. In the **Details** panel, review the pawn's properties. The **Movement Modes** and **Shared Settings** properties are good places to start.
 
 ![Mode Details](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0edee7e4-a976-4264-b104-8a44dac7271d/mode-details.png)
-
-
-The controls for player-controlled pawns will appear in the bottom-left corner of your viewport when playing a level.
+> [!NOTE]
+>
+> The controls for player-controlled pawns will appear in the bottom-left corner of your viewport when playing a level.
 
 ## Physics-Based Movement
 
 The `L_PhysicsSimulatedCharacter` level showcases the `PhysicsMannyPawn`, which is driven by the Chaos Networked Physics system instead of the Network Prediction plugin.
 
-In addition to the changes in [Adjust Project Settings](https://dev.epicgames.com/documentation/unreal-engine/mover-examples-in-unreal-engine?application_version=5.8#adjustprojectsettings), you must make the following changes to your project settings:
+In addition to the changes in [Adjust Project Settings](mover-examples-in-unreal-engine.md#adjustprojectsettings), you must make the following changes to your project settings:
 
 1. Enable **Tick Physics Async**.
 2. For network play, enable **Enable Physics Prediction**.
@@ -97,7 +101,9 @@ The physics simulation runs ahead of the game thread at a fixed tick rate. As th
 
 You can customize Mover actors by changing the movement mode map on the MoverComponent to grant access to new ways of moving through the world. You can switch between these modes during runtime using the `QueueNextMode` function or, if using the default character input struct, by setting the `SuggestedMovementMode`. You can even add or remove modes during runtime.
 
-There are known issues with removing and replacing elements of the movement mode map on instances of actors placed within levels, potentially preventing these pawns from moving.
+> [!WARNING]
+>
+> There are known issues with removing and replacing elements of the movement mode map on instances of actors placed within levels, potentially preventing these pawns from moving.
 
 The default character movement modes have various settings to tailor their behavior and feel. You can find the individual settings on the modes themselves and the settings shared by multiple modes under Shared Settings.
 

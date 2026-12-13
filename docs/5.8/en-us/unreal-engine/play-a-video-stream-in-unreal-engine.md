@@ -4,14 +4,18 @@
 
 > Application Version: 5.8
 
-A **Stream Media Source** is an asset that enables you to stream a video in the [supported URL](https://dev.epicgames.com/documentation/unreal-engine/media-framework-technical-reference-for-unreal-engine?application_version=5.8) format inside Unreal Engine 5 (UE5).
+Shows how you can stream video from the internet and play it inside a UI element.
+
+A **Stream Media Source** is an asset that enables you to stream a video in the [supported URL](media-framework-technical-reference-for-unreal-engine.md) format inside Unreal Engine 5 (UE5).
 With the stream defined, you can load it up and play it inside UE5 with a **Media Player** asset and (with an associated **Media Texture**) can assign it to various aspects of your level.
 
 The stream can be loaded and played as part of a UI element, played fullscreen or even applied to a Static Mesh (such as a TV) and played inside your level.
 
-For this how-to, we use [Unreal Motion Graphics](https://dev.epicgames.com/documentation/unreal-engine/umg-editor-reference-for-unreal-engine?application_version=5.8) (UMG) to create a UI element that will play a streamed video fullscreen.
+For this how-to, we use [Unreal Motion Graphics](umg-editor-reference-for-unreal-engine.md) (UMG) to create a UI element that will play a streamed video fullscreen.
 
-You don't need to use C++ for this how-to.
+> [!NOTE]
+>
+> You don't need to use C++ for this how-to.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a1a13df8-5e1e-44e2-b406-49aae023270c/00-hero-stream_ue5.png)
 
@@ -33,9 +37,11 @@ For this how-to we are using the **Blueprint Third Person Template** project wit
 
    If you do not have a URL file to link to, right-click this [Sample Video](https://d1iv7db44yhgxn.cloudfront.net/documentation/attachments/c62af338-08e2-4f09-a9e7-4193c623f42b/samplevideo.mp4) and copy the link address and paste it in the Stream URL field.
 
-   Your Stream URL must link directly to a supported format in order to play the video.
-   For example, PS4Media (PS4) only supports MP4 through HLS in the latest engine version, while WmfMedia (Windows) can support a number of other stream sources.
-   For further information on supported formats per platform/player plug-in, see the [Media Framework Technical Reference](https://dev.epicgames.com/documentation/unreal-engine/media-framework-technical-reference-for-unreal-engine?application_version=5.8) page.
+   > [!NOTE]
+   >
+   > Your Stream URL must link directly to a supported format in order to play the video.
+   > For example, PS4Media (PS4) only supports MP4 through HLS in the latest engine version, while WmfMedia (Windows) can support a number of other stream sources.
+   > For further information on supported formats per platform/player plug-in, see the [Media Framework Technical Reference](media-framework-technical-reference-for-unreal-engine.md) page.
 4. Right-click inside the Media folder, then under **Media**, select the **Media Player** asset.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d99f31cb-f2a6-4e09-ba90-67565cd88ee3/04-add-media-player_ue5.png)
@@ -47,12 +53,12 @@ For this how-to we are using the **Blueprint Third Person Template** project wit
 6. Name the new Media Player Asset **MyPlayer** which will automatically be applied to the created **Media Texture** asset.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/608ca6a4-8e31-461b-89f2-25a8e92d4121/06-media-player_ue5.png)
-
-
-   If you are using the **Electra Media Player**, open the newly created Media Texture asset in the Editor. In the Details panel:
-
-   * Enable **Enable new style output**.
-   * Set **Output format (new style)** to **Default (sRGB)**.![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d7375918-0e75-4c69-ba25-d1410e1775da/07-enable-new-style-output_ue5.png)
+   > [!NOTE]
+   >
+   > If you are using the **Electra Media Player**, open the newly created Media Texture asset in the Editor. In the Details panel:
+   >
+   > * Enable **Enable new style output**.
+   > * Set **Output format (new style)** to **Default (sRGB)**.![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d7375918-0e75-4c69-ba25-d1410e1775da/07-enable-new-style-output_ue5.png)
 
 ## 2. Associating the Media Source With a Material
 
@@ -66,11 +72,11 @@ For this how-to we are using the **Blueprint Third Person Template** project wit
 4. Connect the **RGB** pin to the **Final Color** input for your material.
 
    ![Final material using streaming media source](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2974fb65-362b-427d-8317-bbde82de9feb/09-add-texture-sample_ue5.png)
-
-
-   If you are using a Texture Sample or Texture Object with the Electra Media Player, you will need to set the **Sampler Type** to **Color**.
-
-   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c8b2fa97-5607-4a8f-b947-276a58d86559/10-sampler-type-color_ue5.png)
+   > [!NOTE]
+   >
+   > If you are using a Texture Sample or Texture Object with the Electra Media Player, you will need to set the **Sampler Type** to **Color**.
+   >
+   > ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c8b2fa97-5607-4a8f-b947-276a58d86559/10-sampler-type-color_ue5.png)
 
 ## 3. Adding the Media Source to a User Interface Widget
 
@@ -78,7 +84,7 @@ For this how-to we are using the **Blueprint Third Person Template** project wit
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/226880b9-45a4-45f3-8581-f05813f4e3b2/11-widget-blueprint_ue5.png)
 
-   A **Widget Blueprint** is an asset that is used with [UMG](https://dev.epicgames.com/documentation/unreal-engine/umg-editor-reference-for-unreal-engine?application_version=5.8) to create UI elements within Unreal Engine which we will apply our streaming video to.
+   A **Widget Blueprint** is an asset that is used with [UMG](umg-editor-reference-for-unreal-engine.md) to create UI elements within Unreal Engine which we will apply our streaming video to.
 2. Inside the **HUD** Widget Blueprint, from the **Palette** window drag an **Canvas Panel** into the graph and stretch it to fill the grid's aspect ratio.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/af292ae0-be9a-4d3e-a5a0-9f7c2f963c13/12-add-canvas-panel_ue5.png)
@@ -122,6 +128,8 @@ For this how-to we are using the **Blueprint Third Person Template** project wit
    Here we are dynamically creating and adding one at runtime. However, you can also add this component to an Actor that exists in the level or as part of a Blueprint from the **Components** panel.
 6. Following the **Add Media Sound Component** node off the **Media Player** reference node, use **Open Source** and set **Media Source** to your **MediaStream** asset.
 
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7c73c67e-4ea7-4bd7-ba4d-13f297e75357/21-all-blueprint-chain_ue5.png)
+
    Click image for full view.
 
    With our node network complete, when the game starts our **HUD** will be created and displayed, and sound will play along with our Media Stream we open it for play.
@@ -131,5 +139,7 @@ For this how-to we are using the **Blueprint Third Person Template** project wit
 
 After playing in the Editor, the video will start playing back in full screen as part of our **HUD** Widget Blueprint.
 
-Similar to using a [File Media Source](https://dev.epicgames.com/documentation/unreal-engine/play-a-video-file-in-unreal-engine?application_version=5.8) which plays a video file from disk, Stream Media Sources will automatically play when calling **Open Source** if their associated **Media Player** asset are set to **Play on Open** which by default is enabled.
+[Video: 1\_2393xe0k](https://dev.epicgames.com/community/api/cms/videos/1_2393xe0k/embed.html)
+
+Similar to using a [File Media Source](play-a-video-file-in-unreal-engine.md) which plays a video file from disk, Stream Media Sources will automatically play when calling **Open Source** if their associated **Media Player** asset are set to **Play on Open** which by default is enabled.
 There are additional commands you can issue to the Media Player asset such as pausing, rewinding or stopping the video once it has begun playing which can be found under the **Media Player** section when dragging off the Media Player Reference.

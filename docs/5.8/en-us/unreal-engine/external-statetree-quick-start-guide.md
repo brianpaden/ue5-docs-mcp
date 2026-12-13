@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
+Quick Start guide for External State Trees in Unreal Engine.
+
 ## Introduction
 
 Unreal Engine 5.4 introduced the ability to link a StateTree asset within another StateTree. This enables a more modular approach when building and reusing StateTrees in your project.
 
 You can now create State Trees with specific functionality and reuse them when needed.
 
-This guide will go through the steps of creating a simple State Tree and linking it to the State Tree created in the [StateTree Quickstart Guide](https://dev.epicgames.com/documentation/unreal-engine/statetree-quick-start-guide?application_version=5.8).
+This guide will go through the steps of creating a simple State Tree and linking it to the State Tree created in the [StateTree Quickstart Guide](statetree-quick-start-guide.md).
 
 ## Goals
 
@@ -24,7 +26,7 @@ In this guide you will create a State Tree that rotates a moving target when it 
 
 ## 1- Prerequisites
 
-This guide will use the StateTree created in the [StateTree Quickstart Guide](https://dev.epicgames.com/documentation/unreal-engine/statetree-quick-start-guide?application_version=5.8) to demonstrate how to use an external StateTree. Please complete the Quickstart Guide to follow along the examples in this document.
+This guide will use the StateTree created in the [StateTree Quickstart Guide](statetree-quick-start-guide.md) to demonstrate how to use an external StateTree. Please complete the Quickstart Guide to follow along the examples in this document.
 
 Once you complete the Quickstart guide, press **Play** to verify the behavior.
 

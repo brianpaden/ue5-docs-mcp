@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
-**Animation nodes** are used inside of [Anim Blueprints](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8) to perform operations, such as working with [Animation Assets](https://dev.epicgames.com/documentation/unreal-engine/animation-assets-and-features-in-unreal-engine?application_version=5.8), blending [Animation Poses](https://dev.epicgames.com/documentation/unreal-engine/animation-pose-assets-in-unreal-engine?application_version=5.8), and manipulating a Skeletal Mesh's [bones](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8). A suite of animation nodes are included in **Unreal Engine**, but you can also create custom nodes to fit the needs of your project.
+Guide to creating new nodes for use within graphs in Anim Blueprints.
+
+**Animation nodes** are used inside of [Anim Blueprints](animation-blueprints-in-unreal-engine.md) to perform operations, such as working with [Animation Assets](animation-assets-and-features-in-unreal-engine.md), blending [Animation Poses](animation-pose-assets-in-unreal-engine.md), and manipulating a Skeletal Mesh's [bones](skeletons-in-unreal-engine.md). A suite of animation nodes are included in **Unreal Engine**, but you can also create custom nodes to fit the needs of your project.
 
 ![example animation blueprint nodes](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d43d7452-a9a7-4c02-921a-91794ec347ac/animnodeoverview.png)
 
-To open an Animation Blueprint in your project's [source code editing IDE](https://dev.epicgames.com/documentation/unreal-engine/setting-up-your-development-environment-for-cplusplus-in-unreal-engine?application_version=5.8), open the AnimBP in the [AnimBP Eitor](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-editor-in-unreal-engine?application_version=5.8), and click the **Parent Class** link in the top-left of the editor window.
+To open an Animation Blueprint in your project's [source code editing IDE](setting-up-your-development-environment-for-cplusplus-in-unreal-engine.md), open the AnimBP in the [AnimBP Eitor](animation-blueprint-editor-in-unreal-engine.md), and click the **Parent Class** link in the top-left of the editor window.
 
 ![open an animation blueprint in your project's source code ide with the parent class instance](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a4002d7a-9a88-4e6b-8a3e-1a03dd68e38b/opennodeincode.png)
 
@@ -16,8 +18,8 @@ To open an Animation Blueprint in your project's [source code editing IDE](https
 
 The two essential components of any Animation nodes are:
 
-* A [runtime struct](https://dev.epicgames.com/documentation/unreal-engine/animation-node-technical-guide-in-unreal-engine?application_version=5.8#runtimenodecomponent) that performs the actual operations to generate an output pose.
-* An [editor-time container class](https://dev.epicgames.com/documentation/unreal-engine/animation-node-technical-guide-in-unreal-engine?application_version=5.8#editornodecomponent) that handles visual aspects and functionality of the node within the graph, such as node titles and the context menu.
+* A [runtime struct](animation-node-technical-guide-in-unreal-engine.md#runtimenodecomponent) that performs the actual operations to generate an output pose.
+* An [editor-time container class](animation-node-technical-guide-in-unreal-engine.md#editornodecomponent) that handles visual aspects and functionality of the node within the graph, such as node titles and the context menu.
 
 In order to add a new animation node, both of these must be created.
 
@@ -25,7 +27,9 @@ In order to add a new animation node, both of these must be created.
 
 It is possible to create a hierarchy of nodes, but any non-abstract editor-time classes should contain exactly one runtime node.
 
-Do not add additional nodes when deriving unless the parent was abstract and did not contain one.
+> [!WARNING]
+>
+> Do not add additional nodes when deriving unless the parent was abstract and did not contain one.
 
 See the `UAnimGraphNode_BlendListBase` node family for examples.
 
@@ -54,7 +58,9 @@ An Anim BP node can also have more than one pose input pin for nodes that blend 
 
 Once implemented into your custom Anim BP node, each of these properties will display a pose link input pin.
 
-Properties of this type are always exposed as input pins. They cannot be optionally hidden or used only as editable properties in the **Details** panel.
+> [!NOTE]
+>
+> Properties of this type are always exposed as input pins. They cannot be optionally hidden or used only as editable properties in the **Details** panel.
 
 ### Properties and Data Inputs
 
@@ -69,7 +75,7 @@ Using special **metadata keys**, animation node properties can be exposed as **d
 | Metadata Key | Description |
 | --- | --- |
 | `NeverAsPin` | This key will hide property as a data pin in the AnimGraph and will only be editable in the node's **Details** panel. |
-| `PinHiddenByDefault` | You can use this key to hide the property as a pin, by default. The property can then be exposed as a data pin in the AnimGraph. See the [Optional Pins](https://dev.epicgames.com/documentation/unreal-engine/animation-node-technical-guide-in-unreal-engine?application_version=5.8#optionalpins) section for more information about exposing hidden pins in the AnimGraph. |
+| `PinHiddenByDefault` | You can use this key to hide the property as a pin, by default. The property can then be exposed as a data pin in the AnimGraph. See the [Optional Pins](animation-node-technical-guide-in-unreal-engine.md#optionalpins) section for more information about exposing hidden pins in the AnimGraph. |
 | `PinShownByDefault` | With this key you can expose a property as a data pin in the AnimGraph by default. |
 | `AlwaysAsPin` | This key will always expose the property as a data point in the AnimGraph. |
 

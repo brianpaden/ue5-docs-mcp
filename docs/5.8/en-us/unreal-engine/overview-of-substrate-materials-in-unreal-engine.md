@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of the Substrate Materials framework for principled BSDF-based material authoring.
+
 Substrate is Unreal Engine's approach to authoring materials, which replaces the fixed suite of shading models and blend modes, such as Default Lit and Clear Coat, with a more expressive and modular framework.
 
 Certain abstractions of the non-Substrate (or legacy) material system are done away with by Substrate — it replaces them with measured properties of matter. This creates wider parameter space from which to work and makes it possible to more accurately blend between discrete surface types like metal, glass, and plastic. Substrate also streamlines the process of layering materials, making it easier to represent surfaces like liquid on metal, or a clear coat over subsurface scattering.
@@ -18,43 +20,11 @@ For these existing projects, you can opt-in to Substrate from the **Project Sett
 
 For new projects that have Substrate enabled by default, **Blendable GBuffer** format is used to prioritize speed over visual fidelity. This format can be changed in the project’s rendering settings.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Some template projects, such as Automotive and Architectural, use the<b> Adaptive GBuffer</b> by default in order to favor visual fidelity over performance. ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Some template projects, such as Automotive and Architectural, use the **Adaptive GBuffer** by default in order to favor visual fidelity over performance.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For more information on setting up GBuffer format for your project, see the GBuffer Format section of this page.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For more information on setting up GBuffer format for your project, see the GBuffer Format section of this page.
 
 ### Material Editor Conversion
 
@@ -97,24 +67,8 @@ This format targets visual fidelity and enables the full potential of Substrate,
 
 This format is only supported on current-generation consoles Xbox Series X/S, PlayStation 5 and PlayStation 5 Pro, Windows PC (SM6), MacOS (SM6), and Linux (SM6). On other platforms (including SM5 platforms), materials are simplified and the platforms run with **Blendable GBuffer** format.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For known issues using Adaptive GBuffer, see the <a data-anchor-id=\"17597\" data-document-id=\"4596302\" href=\"https://dev.epicgames.com/documentation/unreal-engine/overview-of-substrate-materials-in-unreal-engine?application_version=5.8#limitations-and-known-issues\">Limitations and Known</a> Issues section of this page.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For known issues using Adaptive GBuffer, see the [Limitations and Known](overview-of-substrate-materials-in-unreal-engine.md#limitations-and-known-issues) Issues section of this page.
 
 ### DBuffer
 
@@ -136,7 +90,7 @@ _Substrate Project Settings_
 | **Substrate GBuffer Format (Project)** | Select the GBuffer format used for the project: **Blendable GBuffer:** Fast but has limited lighting complexity. If selected, all platforms will be forced to use this format. **Adaptive GBuffer:** Heavier but enables complex lighting behavior per pixel. If selected, only compatible platforms will use this format. Incompatible platforms will use Blendable GBuffer. |
 | **Substrate Closure Per Pixel (Project)** | Defines the maximum number of closures that can be evaluated per pixel. If a material contains more closures than this, the material will be iteratively simplified until it fits into the project’s budget. In addition, each platform has its own upper closure count limit, which can be overridden with these settings: **Min of Project’s and Platform’s Closure Count:** By default, for a given platform, the max closure count is the minimum between the platform’s count and the project-specified closure count. **Force Closure Count:** This forces the project specified closure count to be the maximum for all platforms. |
 | **Substrate Closure-Per-Pixel Override** | Select how the maximum number of closures evaluated per pixel is defined for each platform: **Use Platform Closure Count:** Use the minimum between the platform’s closure count and the project’s closure count on platforms supporting Adaptive GBuffer. **Force Closure Count:** Force the project’s closure count on all platforms supporting Adaptive GBuffer. |
-| **Substrate opaque material rough reflection (Experimental)** | When enabled, rough surfaces coating other materials can blur the lower layers in a physically plausible way. |
+| **Substrate opaque material rough reflection (Experimental)** | When enabled, rough surfaces coating other materials can blur the lower layers in a physically plausible way. > [!WARNING] > This feature is experimental. |
 | **Substrate translucent material rough refraction** | When enabled, translucent surfaces can generate rough refractions as a function of roughness. Enabling this makes the distortion pass more expensive. |
 | **Substrate advanced visualization shaders (Editor / Win64 / DX12 Only)** | Enable advanced Substrate material debug visualization shaders. Base pass shaders can output such advanced data. Only available for Editors built for Win64 and running DX12 graphic API at this time. |
 | **Substrate enable material layer support (Experimental)** | Enable Substrate material layering and user interface. Note: This support is one way, the legacy layer materials auto-upgrade and can only be reversed manually after assets are re-saved. |
@@ -147,30 +101,14 @@ _Substrate Project Settings_
 
 ## Substrate's Relationship to Material Layers
 
-Traditional **Material Layering** in Unreal Engine (both [graph-based](https://dev.epicgames.com/documentation/unreal-engine/layered-materials-in-unreal-engine?application_version=5.8) and in the [custom layers GUI](https://dev.epicgames.com/documentation/unreal-engine/using-material-layers-in-unreal-engine?application_version=5.8)) are based on the concept of parameter blending. Each layer defines a pattern graph of parameters which are blended and fed into the final shading model.
+Traditional **Material Layering** in Unreal Engine (both [graph-based](layered-materials-in-unreal-engine.md) and in the [custom layers GUI](using-material-layers-in-unreal-engine.md)) are based on the concept of parameter blending. Each layer defines a pattern graph of parameters which are blended and fed into the final shading model.
 
-There is nothing preventing material layer-driven parameters from feeding into a Substrate-defined shading model. However, you would need to set this logic up manually using the output of a [Material Attribute](https://dev.epicgames.com/documentation/unreal-engine/material-attributes-expressions-in-unreal-engine?application_version=5.8) node in the parent material. A limitation of this approach is that the Material Attributes system has a fixed list of parameters, but there might not be enough slots to feed into a multi-slab setup with Substrate — it might require using pins arbitrarily and unrelated to their true meaning.
+There is nothing preventing material layer-driven parameters from feeding into a Substrate-defined shading model. However, you would need to set this logic up manually using the output of a [Material Attribute](material-attributes-expressions-in-unreal-engine.md) node in the parent material. A limitation of this approach is that the Material Attributes system has a fixed list of parameters, but there might not be enough slots to feed into a multi-slab setup with Substrate — it might require using pins arbitrarily and unrelated to their true meaning.
 
-Substrate can natively use [parameter blending](https://dev.epicgames.com/documentation/unreal-engine/overview-of-substrate-materials-in-unreal-engine?application_version=5.5), as described later in this page, but there is no way to access that functionality from the Material Layers interface. **Unifying Substrate and Material Layers is a strong area of interest for future development.**
+Substrate can natively use [parameter blending](overview-of-substrate-materials-in-unreal-engine.md), as described later in this page, but there is no way to access that functionality from the Material Layers interface. **Unifying Substrate and Material Layers is a strong area of interest for future development.**
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "It is important to note that Material Attribute and Material Layers do not operate real layering of matter: it is possible to simulate a clear coat and not possible to have a top layer with colored transmittance above another. They are rather only enabling the blending, or horizontal mixing, of two materials on a surface: not the layering of a slab of matter on top of another one. ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> It is important to note that Material Attribute and Material Layers do not operate real layering of matter: it is possible to simulate a clear coat and not possible to have a top layer with colored transmittance above another. They are rather only enabling the blending, or horizontal mixing, of two materials on a surface: not the layering of a slab of matter on top of another one.
 
 ## Working with Substrate Materials
 
@@ -192,7 +130,7 @@ Also, like Legacy materials, you'll use the **Details** panel when the Material 
 
 #### Substrate Blend Modes
 
-Substrate uses its own set of [Blend Modes](https://dev.epicgames.com/documentation/unreal-engine/overview-of-substrate-materials-in-unreal-engine?application_version=5.5) to define how the material's color is blended with the background. Legacy material blend modes are limited in how they can mix and blend with one another, thus limiting the types of materials they can create. Substrate offers a broader selection of blend modes that can blend together to create all sorts of materials. This is especially important for achieving physically correct translucent surface shading.
+Substrate uses its own set of [Blend Modes](overview-of-substrate-materials-in-unreal-engine.md) to define how the material's color is blended with the background. Legacy material blend modes are limited in how they can mix and blend with one another, thus limiting the types of materials they can create. Substrate offers a broader selection of blend modes that can blend together to create all sorts of materials. This is especially important for achieving physically correct translucent surface shading.
 
 Substrate includes the following Blend Modes:
 
@@ -202,7 +140,7 @@ Substrate includes the following Blend Modes:
 | --- | --- |
 | **Opaque** | Defines a surface through which light neither passes nor penetrates. An opaque surface with coverage of 1. This is the same as the legacy Opaque Blend Mode. |
 | **Masked** | Used for materials that need to selectively control visibility in a binary (on / off) fashion. An opaque surface with coverage of 1 or 0. This is the same as the legacy Masked Blend Mode. |
-| **Translucent - Grey Transmittance** | A translucent Material with colored surface and coverage, but transmittance reduced to grayscale. This is faster, as it prevents the extra render of post depth-of-field translucency into a modulate pass. This is the fallback Blend Mode for platforms not supporting hardware colored translucency (called dual source color blending). [This is similar to the legacy Translucent Blend Mode](https://dev.epicgames.com/documentation/unreal-engine/lit-translucency-in-unreal-engine?application_version=5.8). |
+| **Translucent - Grey Transmittance** | A translucent Material with colored surface and coverage, but transmittance reduced to grayscale. This is faster, as it prevents the extra render of post depth-of-field translucency into a modulate pass. This is the fallback Blend Mode for platforms not supporting hardware colored translucency (called dual source color blending). [This is similar to the legacy Translucent Blend Mode](lit-translucency-in-unreal-engine.md). |
 | **Additive** | Adds the color of the Material to the color of the background where Final Color = Source Color + Dest color. |
 | **Colored Transmittance Only** | Only the transmittance of the Material is used. Surface interactions are reduced to 0. This is the same as the legacy Multiply Blend Mode. |
 | **AlphaComposite (Premultiplied Alpha)** | This Blend Mode provides finer control over the Color contribution a material blended additively over the scene and the amount of coverage reducing the scene visibility behind (the coverage of the material can be overridden using the Opacity input of the root node). Works the same as the Legacy Alpha Composite (Premultiplied Alpha) Blend Mode. |
@@ -224,24 +162,8 @@ The following Lighting Modes are available to choose from:
 | **Surface Translucency Volume** | Lighting is calculated for a surface. The light is accumulated in a volume so the result is blurry, and has limited distance but the per-pixel cost is very low. Use this on translucent surfaces like glass and water. Only diffuse lighting is supported. |
 | **Surface ForwardShading** | Lighting is calculated for a surface. Use this on translucent surfaces like glass and water. This is implemented with forward shading so specular highlights from local lights are supported, however many deferred-only features are not. This is the most expensive translucency lighting method as each light's contribution is computed per-pixel. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For some examples of setting up and using translucency in a Substrate Material, see the <a data-document-id=\"3226659\" href=\"https://dev.epicgames.com/documentation/unreal-engine/overview-of-substrate-materials-in-unreal-engine?application_version=5.5\">Translucency</a> section of this page.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For some examples of setting up and using translucency in a Substrate Material, see the [Translucency](overview-of-substrate-materials-in-unreal-engine.md) section of this page.
 
 ### Substrate Slab
 
@@ -254,9 +176,9 @@ A slab is a principled representation of a slab of matter that is composed of an
 The composition of a Substrate Slab: The interface (1) and the medium (2).
 
 1. The **interface** is the boundary where light interacts with the material's surface. The properties of the interface are primarily defined by the Roughness, Normal, Diffuse Albedo, F0 and F90 values fed into them.
-2. The **medium** is the volume of matter beneath the interface where light is scattered, transmitted, and absorbed. The properties of the medium are primarily defined by the [Mean Free Path](https://dev.epicgames.com/documentation/unreal-engine/overview-of-substrate-materials-in-unreal-engine?application_version=5.5) (or MFP) as well as the Diffuse Albedo inputs.
+2. The **medium** is the volume of matter beneath the interface where light is scattered, transmitted, and absorbed. The properties of the medium are primarily defined by the [Mean Free Path](overview-of-substrate-materials-in-unreal-engine.md) (or MFP) as well as the Diffuse Albedo inputs.
 
-The Substrate Slab is a modular replacement for the monolithic Material root node in non-Substrate Materials. It is made up of multiple surface attributes, such as Diffuse, Specular, Roughness, Emissive, Cloth, Anisotropy, and many more. All [Substrate BSDF nodes](https://dev.epicgames.com/documentation/unreal-engine/overview-of-substrate-materials-in-unreal-engine?application_version=5.5) contain properties that are relevant to their named output for the type of material they produce, such as eye, hair, simple clear coat, and so on.
+The Substrate Slab is a modular replacement for the monolithic Material root node in non-Substrate Materials. It is made up of multiple surface attributes, such as Diffuse, Specular, Roughness, Emissive, Cloth, Anisotropy, and many more. All [Substrate BSDF nodes](overview-of-substrate-materials-in-unreal-engine.md) contain properties that are relevant to their named output for the type of material they produce, such as eye, hair, simple clear coat, and so on.
 
 Traditional Materials relied on their Blend Mode to present inputs that can be used. Substrate uses its different BSDF slabs to define the type of material. And because these are not tied directly to Blend Modes any longer they can be layered and mixed to produce varying types of materials.
 
@@ -276,17 +198,17 @@ The primary **Substrate Slab BSDF** node used includes the following inputs:
 | **Anisotropy** | Controls the anisotropy direction of the Material (-1: highlight aligned to the bi-tangent, 1: highlight is aligned with the tangent). |
 | **Normal** | Take the surface normal as input. The normal is considered tangent or world space according to the space properties on the material root node. This input defines the shading normal per-pixel. |
 | **Tangent** | Take a surface tangent as input. The normal is considered tangent or world space according to the space properties on the material root node. This input defines the shading tangent per-pixel. |
-| **SSS MFP** | Subsurface scattering Mean Free Path (MFP). This controls the perceived density of the material and influences the absorption and scattering of light by the Material. More precisely, this defines the average distance in centimeters at which a photon interacts with a particle of matter. This distance is controlled per color channel. The MFP directly interacts with transmittance and the amount of scattered light scattered within a slab: Transmittance: the longer the MFP will be the more light will travel through the slab of matter. For instance, the scene will be more visible through a translucent surface. An MFP equal to the Slab Thickness only lets 36% of the scene color through. Scattering: The longer the MFP will be the less light will scatter towards the camera. An MFP of zero makes the surface look as if it is opaque. |
+| **SSS MFP** | Subsurface scattering Mean Free Path (MFP). This controls the perceived density of the material and influences the absorption and scattering of light by the Material. More precisely, this defines the average distance in centimeters at which a photon interacts with a particle of matter. This distance is controlled per color channel. The MFP directly interacts with transmittance and the amount of scattered light scattered within a slab: Transmittance: the longer the MFP will be the more light will travel through the slab of matter. For instance, the scene will be more visible through a translucent surface. An MFP equal to the Slab Thickness only lets 36% of the scene color through. Scattering: The longer the MFP will be the less light will scatter towards the camera. An MFP of zero makes the surface look as if it is opaque. > [!NOTE] > This input is only used when there is not any Subsurface Profile asset assigned to the material root node. |
 | **SSS MFP Scale** | This input scales the subsurface scattering mean free path radius of the subsurface profile to a value between 0 and 1. |
 | **SSS Phase Anisotropy** | Positive values elongate the phase function along the light direction, causing forward scattering. Negative values elongate the function backward along the light direction, causing back scattering. |
 | **Emissive Color** | Controls the emissive color on top of material surfaces. |
-| **Second Roughness** | Controls the roughness of a secondary specular lobe. At 0 (smooth), roughness is a mirror reflection. At 1 (fully rough), roughness is completely matte or diffuse. |
+| **Second Roughness** | Controls the roughness of a secondary specular lobe. At 0 (smooth), roughness is a mirror reflection. At 1 (fully rough), roughness is completely matte or diffuse. > [!NOTE] > This input does not influence diffuse roughness. |
 | **Second Roughness Weight** | The mix factor between the primary and secondary specular lobe. The first specular using Roughness has a weight of (1 - SecondRoughnessWeight). Values equal to 0 renders the primary lobe only. 0.5 renders a 50% mix of both roughnesses, and 1.0 renders the secondary lobe only. |
 | **Fuzz Roughness** | Controls how rough the Fuzz layer is. Fuzz with a roughness of 0 is smooth (shinier) and 1 is fully rough (matte). |
 | **Fuzz Amount** | When greater than 0, adds a fuzz-like layer at the interface, causing color retroreflectivity. This controls the amount of fuzz applied on top of a surface layer. Usually used to create fabric materials. |
 | **Fuzz Color** | Defines the color of the fuzz layer. |
-| **Glint Density** | The logarithm representation of micro facet density on the surface of a material. |
-| **Glint UVs** | Controls the position and scale of glints on the surface of a material. |
+| **Glint Density** | The logarithm representation of micro facet density on the surface of a material. > [!NOTE] > Requires `r.Substrate.Glints=1` to be set in the ConsoleVariables.ini configuration file. |
+| **Glint UVs** | Controls the position and scale of glints on the surface of a material. > [!NOTE] > Requires `r.Substrate.Glints=1` to be set in the ConsoleVariables.ini configuration file. |
 
 The Slab's sub-surface behavior is defined by the **Sub-Surface Type** property on the Slab. It defines the scattering model used for the given Slab. It offers an explicit control to achieve the existing legacy behavior, or achieve different looks.
 
@@ -322,45 +244,13 @@ In between these ranges falls semi-conductor materials, which are rarely encount
 
 _Diagram for plausible ranges for dielectric materials (source Adobe Substance)_
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Diagram taken from <a href=\"https://www.adobe.com/learn/substance-3d-designer/web/the-pbr-guide-part-2\">Adobe Substances</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Diagram taken from [Adobe Substances](https://www.adobe.com/learn/substance-3d-designer/web/the-pbr-guide-part-2).
 
 Below is a list of F0 values for common materials:
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This list is reproduced from Real-Time Rendering Third Edition by Tomas Akenine-Moller, Eric Haines, and Naty Hoffman.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This list is reproduced from Real-Time Rendering Third Edition by Tomas Akenine-Moller, Eric Haines, and Naty Hoffman.
 
 | Material | F0 Linear | F0 sRGB | Color |
 | --- | --- | --- | --- |
@@ -423,43 +313,13 @@ In this case, the feature will be visually missing from the material. Note that 
 
 Below is a visual comparison of these features between the two GBuffer formats:
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26923380,
-  "caption_left": "Adaptive GBuffer Format",
-  "image_right_id": 26923382,
-  "caption_right": "Blendable GBuffer Format",
-  "image_left": {
-    "id": 26923380,
-    "file_name": "Adaptive GBuffer Format.png",
-    "file_size": 385239,
-    "content_type": "image/png",
-    "created_at": "2026-05-19T15:09:27.466+00:00",
-    "height": 262,
-    "width": 1256,
-    "storage_key": "89eb8378-44e3-44ac-93b5-27f6ffde27c9",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26923382,
-    "file_name": "Blendable GBuffer Format.png",
-    "file_size": 347199,
-    "content_type": "image/png",
-    "created_at": "2026-05-19T15:09:27.604+00:00",
-    "height": 262,
-    "width": 1256,
-    "storage_key": "de093aba-70fa-464c-a9b4-bc0675dccedd",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "89eb8378-44e3-44ac-93b5-27f6ffde27c9",
-  "image_right_storage_key": "de093aba-70fa-464c-a9b4-bc0675dccedd",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Adaptive GBuffer Format](https://dev.epicgames.com/community/api/documentation/image/89eb8378-44e3-44ac-93b5-27f6ffde27c9)
+
+_Adaptive GBuffer Format_
+
+![Blendable GBuffer Format](https://dev.epicgames.com/community/api/documentation/image/de093aba-70fa-464c-a9b4-bc0675dccedd)
+
+_Blendable GBuffer Format_
 
 For performance reasons, during lighting evaluation, these features are mapped onto complexity sets, corresponding to increasingly higher evaluation cost:
 
@@ -474,11 +334,11 @@ You can use the following types of nodes to author a Substrate material:
 
 | Type of Node | Description |
 | --- | --- |
-| [BSDFs](https://dev.epicgames.com/documentation/unreal-engine/overview-of-substrate-materials-in-unreal-engine?application_version=5.5) | These nodes represent most types of surfaces, from simple materials to more complex ones like hair, eyes, and water. |
-| [Operators](https://dev.epicgames.com/documentation/unreal-engine/overview-of-substrate-materials-in-unreal-engine?application_version=5.5) | These nodes mix and layer multiple Substrate Slab BSDFs to create complex and varied surfaces. |
-| [Building Blocks](https://dev.epicgames.com/documentation/unreal-engine/overview-of-substrate-materials-in-unreal-engine?application_version=5.5) | These nodes translate common material types for use with Substrate, like creating a coated layer or the default legacy material shading model of Unreal Engine. |
-| [Extras](https://dev.epicgames.com/documentation/unreal-engine/overview-of-substrate-materials-in-unreal-engine?application_version=5.5) | These nodes define a Material Domain for a Substrate Material, and are directly analogous to their legacy Material Domain namesakes. |
-| [Helpers](https://dev.epicgames.com/documentation/unreal-engine/overview-of-substrate-materials-in-unreal-engine?application_version=5.5) | These nodes are used to do some conversion within the material, such as mapping transmittance to Mean Free Path for a Substrate Slab. |
+| [BSDFs](overview-of-substrate-materials-in-unreal-engine.md) | These nodes represent most types of surfaces, from simple materials to more complex ones like hair, eyes, and water. |
+| [Operators](overview-of-substrate-materials-in-unreal-engine.md) | These nodes mix and layer multiple Substrate Slab BSDFs to create complex and varied surfaces. |
+| [Building Blocks](overview-of-substrate-materials-in-unreal-engine.md) | These nodes translate common material types for use with Substrate, like creating a coated layer or the default legacy material shading model of Unreal Engine. |
+| [Extras](overview-of-substrate-materials-in-unreal-engine.md) | These nodes define a Material Domain for a Substrate Material, and are directly analogous to their legacy Material Domain namesakes. |
+| [Helpers](overview-of-substrate-materials-in-unreal-engine.md) | These nodes are used to do some conversion within the material, such as mapping transmittance to Mean Free Path for a Substrate Slab. |
 
 #### Substrate BSDF Nodes
 
@@ -488,24 +348,8 @@ Substrate includes the following BSDFs:
 
 ![Substrate BSDF Nodes](https://dev.epicgames.com/community/api/documentation/image/2bdd6a57-8a62-4312-8f34-1c22799d390f)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Slab BSDF is the primary node for authoring in Substrate and can be layered with other slabs. The other BSDFs are for specialized use cases and must be used on their own without mixing with other BSDFs.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The Slab BSDF is the primary node for authoring in Substrate and can be layered with other slabs. The other BSDFs are for specialized use cases and must be used on their own without mixing with other BSDFs.
 
 | Substrate BSDF Node | Description |
 | --- | --- |
@@ -513,69 +357,37 @@ Substrate includes the following BSDFs:
 | **Substrate Eye BSDF** | A BDFS dedicated to rendering eye materials with Substrate. This includes specific inputs for the cornea and iris. |
 | **Substrate Hair BSDF** | A BDFS dedicated to rendering hair materials with Substrate. |
 | **Substrate Simple Clear Coat** | Provides a simple and fast way to render a material with a clear top coat. This node uses the Substrate Slab BSDF in the background, but simplifies the workflow for clear coat rendering. It is optimized to render legacy Clear Coat materials. |
-| **Substrate SingleLayerWater BSDF** | A BSDF dedicated to rendering of a [Single Layer Water](https://dev.epicgames.com/documentation/unreal-engine/single-layer-water-shading-model-in-unreal-engine?application_version=5.8) material primarily used with the [Water](https://dev.epicgames.com/documentation/unreal-engine/water-system-in-unreal-engine?application_version=5.8) system. |
-| **Substrate Unlit BSDF** | A BSDF used to render unlit elements with a colored emissive luminance. This Substrate node replaces legacy grayscale opacity with colored transmittance. |
+| **Substrate SingleLayerWater BSDF** | A BSDF dedicated to rendering of a [Single Layer Water](single-layer-water-shading-model-in-unreal-engine.md) material primarily used with the [Water](water-system-in-unreal-engine.md) system. |
+| **Substrate Unlit BSDF** | A BSDF used to render unlit elements with a colored emissive luminance. This Substrate node replaces legacy grayscale opacity with colored transmittance. > [!TIP] > If you need to blend an Unlit Slab, use a regular Substrate Slab with only Emissive Color input being used. Coverage Weight operator can be used. |
 | **Substrate Volumetric-Fog-Cloud BSDF** | A BSDF used to represent a participating medium. This node is used to render Volumetric Clouds and Heterogeneous Volumes. |
 
 #### Substrate Operator Nodes
 
-**Substrate Operator** nodes mix or layer multiple [Substrate Slabs](https://dev.epicgames.com/documentation/unreal-engine/overview-of-substrate-materials-in-unreal-engine?application_version=5.5) to create complex and varied surfaces. If the Substrate Slab represents a piece of matter, Operators present ways to combine those pieces.
+**Substrate Operator** nodes mix or layer multiple [Substrate Slabs](overview-of-substrate-materials-in-unreal-engine.md) to create complex and varied surfaces. If the Substrate Slab represents a piece of matter, Operators present ways to combine those pieces.
 
 The following Substrate Operators are available to choose from:
 
 ![Substrate Operator Nodes](https://dev.epicgames.com/community/api/documentation/image/ec40eec2-8a5b-4134-9339-c000f3288bf7)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Substrate Operators do not work with all <a data-document-id=\"3226659\" href=\"https://dev.epicgames.com/documentation/unreal-engine/overview-of-substrate-materials-in-unreal-engine?application_version=5.5\">Substrate BSDFs</a>. Only <strong>Substrate Slab BSDF</strong> and <strong>Substrate Simple Clear Coat</strong> can use these Operator nodes.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Substrate Operators do not work with all [Substrate BSDFs](overview-of-substrate-materials-in-unreal-engine.md). Only **Substrate Slab BSDF** and **Substrate Simple Clear Coat** can use these Operator nodes.
 
 | Substrate Operator Node | Description |
 | --- | --- |
 | **Substrate Coverage Weight** | This operator takes input from a Slab and controls the amount of coverage it has where Weight is the amount of coverage. Reducing the weight reduces the coverage of matter of the slab, meaning you will see through to the matter underneath. The weight is similar to the Opacity input on the root node in the Legacy material. For instance, it can be used to make surfaces translucent when using a translucent blend mode or to reduce the visibility of a clear coat top layer. |
 | **Substrate Horizontal Blend** | This operator takes input from two Slabs: a Background and Foreground. The Mix input controls how much these two Slabs mix together using a linear interpolation. This can be used for a soft transition between slabs over a surface. |
 | **Substrate Vertical Layer** | This operator takes input from two Slabs: a Top and Bottom layer. Top slab is layered above the Bottom slab, with the bottom layer's appearance influenced by the properties of the top layer. Use the Top Thickness input to control how thick the top layer is over the bottom. This operator is ideal for creating car paints, wood varnishes, and wetness on a surface. |
-| **Substrate Add** | This operator takes input from two Slabs and adds them together. The material created is not physically plausible because it creates more outgoing energy from the surface than incoming energy. |
+| **Substrate Add** | This operator takes input from two Slabs and adds them together. The material created is not physically plausible because it creates more outgoing energy from the surface than incoming energy. > [!WARNING] > This node should be avoided whenever possible. |
 | **Substrate Select** | This operator takes input from two Substrate materials paths and selects a single one. Both paths have parameter blending enabled so that, in the end, one and only one Slab material remains. It can be used to stochastically select Slabs with and without subsurface profiles for instance using Blue noise. It is interesting for performance since it enforces a single Slab as output, so a single closure per pixel will be evaluated during the lighting passes. |
 
 Operator nodes include an option to parameter blend their input slabs into a single slab when toggling on **Use Parameter Blending**. Because Substrate Operators can create complex material appearances by mixing and layering slabs together, their expense at runtime (primarily due to lighting evaluation) can be costly to performance. Parameter blending is an optimization that trades visual accuracy and expensive lighting evaluation for runtime performance and less costly lighting evaluation.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For more information on this parameter blending optimization, see the <a data-document-id=\"3226659\" href=\"https://dev.epicgames.com/documentation/unreal-engine/overview-of-substrate-materials-in-unreal-engine?application_version=5.5\">Parameter Blending</a> section of this page.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For more information on this parameter blending optimization, see the [Parameter Blending](overview-of-substrate-materials-in-unreal-engine.md) section of this page.
 
 ##### Substrate Coverage Weight
 
-The **Substrate Coverage Weight** Operator controls the ratio of two slabs in a vertical layering operation. The **Weight** input drives the coverage of this material when layering together with a [Substrate Vertical Layer Operator](https://dev.epicgames.com/documentation/unreal-engine/overview-of-substrate-materials-in-unreal-engine?application_version=5.5) (like the example below). You can also use the operator to achieve translucent surfaces when using alpha-as-coverage or alpha-as-opacity, similar to how the Translucent Blend Mode uses opacity.
+The **Substrate Coverage Weight** Operator controls the ratio of two slabs in a vertical layering operation. The **Weight** input drives the coverage of this material when layering together with a [Substrate Vertical Layer Operator](overview-of-substrate-materials-in-unreal-engine.md) (like the example below). You can also use the operator to achieve translucent surfaces when using alpha-as-coverage or alpha-as-opacity, similar to how the Translucent Blend Mode uses opacity.
 
 ![Substrate Coverage Weight](https://dev.epicgames.com/community/api/documentation/image/2136f437-aa95-483a-a92f-903130f47301)
 
@@ -607,7 +419,7 @@ The **Substrate Add** Operator combines two slabs and outputs their result. This
 
 #### Substrate Building Block Nodes
 
-The **Substrate Building Block** nodes are a set of [Material Functions](https://dev.epicgames.com/documentation/unreal-engine/material-functions-in-unreal-engine?application_version=5.8) that provide translations for some common use cases. Because these are material functions, you can open and inspect them directly.
+The **Substrate Building Block** nodes are a set of [Material Functions](material-functions-in-unreal-engine.md) that provide translations for some common use cases. Because these are material functions, you can open and inspect them directly.
 
 The following Substrate Building Blocks are available to choose from:
 
@@ -629,54 +441,22 @@ The following Substrate Extras are available to choose from:
 
 ![Substrate Extras Nodes](https://dev.epicgames.com/community/api/documentation/image/5129ae22-e8e7-4fea-ac03-704c0528ef8e)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "These nodes are monolithic and must be used in isolation. They are not compatible with <a data-document-id=\"3226659\" href=\"https://dev.epicgames.com/documentation/unreal-engine/overview-of-substrate-materials-in-unreal-engine?application_version=5.5\">Substrate Operators</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> These nodes are monolithic and must be used in isolation. They are not compatible with [Substrate Operators](overview-of-substrate-materials-in-unreal-engine.md).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "As a good habit, we recommend placing these nodes at the end of the material graph, right before plugging into the <strong>Front Material</strong> input.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> As a good habit, we recommend placing these nodes at the end of the material graph, right before plugging into the **Front Material** input.
 
 | Substrate Extras Node | Description |
 | --- | --- |
 | **Substrate Convert To Decal** | Any material graph can be used as a decal. This node specifies the material will be converted and used as a Decal material only. |
 | **Substrate Light Function** | This node specifies the material will be used as a [Light Function](building-virtual-worlds\lighting-and-shadows\features-of-lights\light-functions) only. It must be used in isolation. |
-| **Substrate Post Process** | This node specifies the material will be used as a [Post Process Material](https://dev.epicgames.com/documentation/unreal-engine/post-process-materials-in-unreal-engine?application_version=5.8) only. It must be used in isolation. |
-| **Substrate UI** | This node specifies the material will be used as a User Interface element only, such as ones designed to be used with [UMG UI Designer](https://dev.epicgames.com/documentation/unreal-engine/umg-editor-reference-for-unreal-engine?application_version=5.8). It must be used in isolation. |
+| **Substrate Post Process** | This node specifies the material will be used as a [Post Process Material](post-process-materials-in-unreal-engine.md) only. It must be used in isolation. |
+| **Substrate UI** | This node specifies the material will be used as a User Interface element only, such as ones designed to be used with [UMG UI Designer](umg-editor-reference-for-unreal-engine.md). It must be used in isolation. |
 
 For example, when using the **Substrate Convert To Decal** node, any Substrate Material can be used as a decal material applied to Mesh Decals and Decal Actors in the scene.
 
-Extras nodes automatically set the **Material Domain** when connected to the **Front Material** input of the **Material Root** node. Some Extras nodes require the [Blend Mode](https://dev.epicgames.com/documentation/unreal-engine/overview-of-substrate-materials-in-unreal-engine?application_version=5.5) to be changed to support the output.
+Extras nodes automatically set the **Material Domain** when connected to the **Front Material** input of the **Material Root** node. Some Extras nodes require the [Blend Mode](overview-of-substrate-materials-in-unreal-engine.md) to be changed to support the output.
 
 ![Substrate Convert-to-Decal example](https://dev.epicgames.com/community/api/documentation/image/4fea48d2-0e3f-43c9-8ab4-e1b92f3cb936)
 
@@ -702,7 +482,7 @@ The **Substrate Helper** nodes are a set of nodes and material functions to perf
 ### Additional Notes about Substrate Nodes
 
 - **Substrate Decal Materials** Substrate Decals currently use the same features as the legacy Decals blend mode path. Future versions of Substrate Decals look to offer a more robust feature set similar to other features already available with Substrate, like Layer Translucent Slabs for things like water, blood, and goo. For example, having layers that can erode according to thickness like car paint scratches, ground steps, and tire marks.
-- **Substrate Shading Models Node** Opening any prior created material once Substrate is enabled for your project automatically converts the material to use its slabs. All existing inputs are fed into a **Substrate Shading Model** node. ![Substrate Shading Models Node](https://dev.epicgames.com/community/api/documentation/image/7cef6ddf-68a9-40fd-ba5c-315013b33fc5)
+- **Substrate Shading Models Node** Opening any prior created material once Substrate is enabled for your project automatically converts the material to use its slabs. All existing inputs are fed into a **Substrate Shading Model** node. ![Substrate Shading Models Node](https://dev.epicgames.com/community/api/documentation/image/7cef6ddf-68a9-40fd-ba5c-315013b33fc5) > [!WARNING] > Avoid manually adding or using this node when creating new Substrate materials.
 
 ### Substrate Stats Panel
 
@@ -724,24 +504,8 @@ Parameter blending is a good fallback option when the performance of multiple Sl
 
 ![Substrate Operators Use Parameter Blending checkbox](https://dev.epicgames.com/community/api/documentation/image/d11cb9c1-4d63-4c7a-96d8-d78069234f36)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The example materials below are taken from <a href=\"https://www.fab.com/listings/4d251261-d98c-48e2-baee-8f4e47c67091\">Content Examples Substrate Level</a> without and with <strong>Use Parameter Blending</strong> enabled.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The example materials below are taken from [Content Examples Substrate Level](https://www.fab.com/listings/4d251261-d98c-48e2-baee-8f4e47c67091) without and with **Use Parameter Blending** enabled.
 
 This material (M\_Substrate\_ShaderBall\_IceRocks) uses two BSDFs. The left is without any blending and the right is using parameter blending.
 
@@ -754,7 +518,7 @@ This is a more complex material (M\_Substrate\_ShaderBall\_AnisoOverSSS) that bl
 Aside from Parameter Blending on Operators nodes, you can use one of the following workflows to achieve similar results:
 
 - Blend the DiffuseAlbedo, F0, F90, Roughness, and other attributes manually in the graph. Pass all the attributes into a single Slab connected to the Front Material input. This approach can work well for isolated cases but may become unmanageable for a large library of complex materials.
-- Use the graph-based [Layered Materials](https://dev.epicgames.com/documentation/unreal-engine/layered-materials-in-unreal-engine?application_version=5.8) workflow. Since it employs material functions to reuse work, this can scale better than the first option.
+- Use the graph-based [Layered Materials](layered-materials-in-unreal-engine.md) workflow. Since it employs material functions to reuse work, this can scale better than the first option.
 
 On lower end platforms, such as mobile, the compiler automatically enables parameter blending for the sake of performance. On intermediate platforms, parameter blending is progressively introduced on the bottom layers of a material in order to remain within the target performance and memory constraints.
 
@@ -772,24 +536,8 @@ It's possible to achieve a wide variety of complex material diffuse and specular
 
 ![Substrate Metalness-to-DiffuseAlbedo-F0 Example](https://dev.epicgames.com/community/api/documentation/image/cf598aec-5df7-4583-bce1-ac77a5a49f42)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<strong>Substrate FlipFlop</strong> Helper nodes are useful for achieving normal-based specular colorization. It controls the specular color of F0 and F90 as a function of NoV with adjustable falloff transition.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> **Substrate FlipFlop** Helper nodes are useful for achieving normal-based specular colorization. It controls the specular color of F0 and F90 as a function of NoV with adjustable falloff transition.
 
 ### Rough Refraction
 
@@ -810,24 +558,8 @@ In the examples below, as the value of Roughness increases (0, 0.2, and 0.6 left
 
 ![Substrate Translucent Rough Refraction Examples.](https://dev.epicgames.com/community/api/documentation/image/5f67d6fe-0d48-4834-ae2d-6b21bb56a1d5)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The blurring from rough refraction uses an approximation for accounting for depth behind translucent elements in the scene.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The blurring from rough refraction uses an approximation for accounting for depth behind translucent elements in the scene.
 
 #### Opaque Rough Refraction
 
@@ -866,7 +598,7 @@ A Substrate Slab contains participating media and can be used to simulate variou
 
 For instance, if you render an opaque material only, when a slab is at the bottom of the material topology, it is considered for subsurface scattering. There are two things to consider:
 
-- If a [Subsurface Profile](https://dev.epicgames.com/documentation/unreal-engine/subsurface-profile-shading-model-in-unreal-engine?application_version=5.8) is assigned to a Slab in the Details panel of the Material, the profile is used per pixel. Keep in mind that Subsurface Profiles are **not** blendable.
+- If a [Subsurface Profile](subsurface-profile-shading-model-in-unreal-engine.md) is assigned to a Slab in the Details panel of the Material, the profile is used per pixel. Keep in mind that Subsurface Profiles are **not** blendable.
 - If there is no Subsurface Profile assigned, scattering is determined from the DiffuseAlbedo and SSS MPF properties of the Slab. These properties are blendable.
 
 The **MFP** (or Mean Free Path) of Subsurface Scattering is the distance (in centimeters) that different wavelengths of light will penetrate through a medium before encountering a collision. The example below shows a DiffuseAlbedo (colored white) and a **SSS MFP** (colored red) scaled from 0 to 1, left to right.
@@ -893,45 +625,14 @@ The example below shows a blue subsurface scattering on an opaque material that 
 
 ![Example using Substrate Transmittance-To-MeanFreePath Subsurface Scattering.](https://dev.epicgames.com/community/api/documentation/image/00a07c84-2437-4e8c-a257-752640f1c218)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<b>Authoring Recommendation: <br></b>",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "The mean free path (MFP) represents the same light behavior for translucent or opaque material with subsurface scattering: the mean path inside a medium before light will interact with matter: either be absorbed or scattered. But it can be interesting to author it differently for different use cases.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "For translucent (optically thin, see-through) surfaces, it is not recommended to directly control MFP when trying to achieve a particular transmittance color because MFP is not a color, it's a measurement of light transport. It is instead recommended to use the Transmittance-To-MeanFreePath node.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "For surfaces with Subsurface scattering (optically thick, opaque), the MFP can be authored directly. In this case it roughly represents the distance in centimeters the light will scatter for each of its components.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> **Authoring Recommendation:**
+>
+> The mean free path (MFP) represents the same light behavior for translucent or opaque material with subsurface scattering: the mean path inside a medium before light will interact with matter: either be absorbed or scattered. But it can be interesting to author it differently for different use cases.
+>
+> For translucent (optically thin, see-through) surfaces, it is not recommended to directly control MFP when trying to achieve a particular transmittance color because MFP is not a color, it's a measurement of light transport. It is instead recommended to use the Transmittance-To-MeanFreePath node.
+>
+> For surfaces with Subsurface scattering (optically thick, opaque), the MFP can be authored directly. In this case it roughly represents the distance in centimeters the light will scatter for each of its components.
 
 ## Coverage versus Transmittance
 
@@ -958,7 +659,7 @@ The **Coverage** will only have a "grey scale" impact on the material appearanc
 
 ### Translucency and Blend Modes
 
-Substrate offers more robust options for translucent surface shading than is possible with traditional non-Substrate materials. The list of [Substrate Blend Modes](https://dev.epicgames.com/documentation/unreal-engine/overview-of-substrate-materials-in-unreal-engine?application_version=5.5) now makes more sense when considering a surface is made of matter (a Substrate Slab).
+Substrate offers more robust options for translucent surface shading than is possible with traditional non-Substrate materials. The list of [Substrate Blend Modes](overview-of-substrate-materials-in-unreal-engine.md) now makes more sense when considering a surface is made of matter (a Substrate Slab).
 
 To create a Translucent Material:
 
@@ -1006,24 +707,8 @@ When using Substrate, it's useful to see how its materials are performing and wh
 
 Substrate includes the following visualization modes for debugging:
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Click images in the table to enlarge them.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Click images in the table to enlarge them.
 
 | Debug Visualization | Debug Visualization Name | Description |
 | --- | --- | --- |
@@ -1032,9 +717,9 @@ Substrate includes the following visualization modes for debugging:
 | ![Image](https://dev.epicgames.com/community/api/documentation/image/55c1e027-2a88-4999-a753-45c9d8d296b0) | **Material Bytes Count** | Visualize Substrate material footprint per pixel. Materials are color-coded to the number of bytes they are using. You can also hover your mouse over a material to see the bytes per pixel of the material. |
 | ![Image](https://dev.epicgames.com/community/api/documentation/image/fbf47f4b-4a8e-477f-a9b0-916cbbb5f543) | **Substrate Info** | This mode summarizes information about the use of Substrate in the project, including information about max memory usage, max bytes per pixel (which is useful for setting simplification thresholds) and enabled Substrate features. |
 | Substrate Advanced View Modes |   |   |
-| ![Image](https://dev.epicgames.com/community/api/documentation/image/60a4e6fb-d84d-48f6-a400-c5b66c7e13b7) | **Advanced Material Properties** | Reports information about the different Substrate Slabs composing the Material currently under the mouse cursor. Each slab is presented separately on screen. |
-| ![Image](https://dev.epicgames.com/community/api/documentation/image/c227749d-8ae4-431b-970a-3775485f890b) | **Material Classification** | This mode shows the material complexity per tile and returns a color coded result: **Green** denotes a simple, Disney-like material using a Legacy Slab. **Yellow** indicates a single Slab material with any features but Anisotropy enabled. **Red** indicates that either multiple Slabs are mixed or layered in the tile, or the material has Anisotropy enabled. |
-| ![Image](https://dev.epicgames.com/community/api/documentation/image/8cf74363-31bc-4412-8f6c-0b61ee280486) | **Rough Refraction Classification** | This mode displays materials that use the Opaque Rough Refraction property. This mode also distinguishes between Substrate materials that have subsurface scattering enabled or disabled. The tiles shown in some of these visualization modes are used to run optimized post-lighting passes later. These can be useful to optimize your Substrate materials by reducing the number of slabs used and enabled features, and to [use parameter blending on Operators](https://dev.epicgames.com/documentation/unreal-engine/overview-of-substrate-materials-in-unreal-engine?application_version=5.5). |
+| ![Image](https://dev.epicgames.com/community/api/documentation/image/60a4e6fb-d84d-48f6-a400-c5b66c7e13b7) | **Advanced Material Properties** | Reports information about the different Substrate Slabs composing the Material currently under the mouse cursor. Each slab is presented separately on screen. > [!WARNING] > This view mode must be enabled in the Project Settings under the **Engine > Rendering** category with the checkbox **Substrate advanced visualization shaders**. |
+| ![Image](https://dev.epicgames.com/community/api/documentation/image/c227749d-8ae4-431b-970a-3775485f890b) | **Material Classification** | This mode shows the material complexity per tile and returns a color coded result: **Green** denotes a simple, Disney-like material using a Legacy Slab. **Yellow** indicates a single Slab material with any features but Anisotropy enabled. **Red** indicates that either multiple Slabs are mixed or layered in the tile, or the material has Anisotropy enabled. > [!TIP] > You can get a hint at the complexity of a Substrate material by looking at the Slab node to see if it is **Simple**, **Single**, or **Complex**. > > ![Image](https://dev.epicgames.com/community/api/documentation/image/9810da77-4521-4873-9474-b3fe5491043b) |
+| ![Image](https://dev.epicgames.com/community/api/documentation/image/8cf74363-31bc-4412-8f6c-0b61ee280486) | **Rough Refraction Classification** | This mode displays materials that use the Opaque Rough Refraction property. This mode also distinguishes between Substrate materials that have subsurface scattering enabled or disabled. The tiles shown in some of these visualization modes are used to run optimized post-lighting passes later. These can be useful to optimize your Substrate materials by reducing the number of slabs used and enabled features, and to [use parameter blending on Operators](overview-of-substrate-materials-in-unreal-engine.md). > [!NOTE] > If a material is made of several materials mixed and layered together, but only a single Slab is visible (due to dynamic masking or low transmittance value) for a given pixel, the non-visible Slabs are not shown (or optimized out) of the visualization. |
 
 ## Limitations and Known Issues
 
@@ -1048,4 +733,4 @@ Substrate includes the following visualization modes for debugging:
 
 - [The Future of Materials in Unreal Engine - GDC 2023](https://www.youtube.com/watch?v=joOIBteSo1w)
 - [The State of Unreal Livestream](https://www.youtube.com/watch?v=teTroOAGZjM&t=8982s) — Timestamp: 02:29:42
-- The [Content Examples](https://www.fab.com/listings/4d251261-d98c-48e2-baee-8f4e47c67091) sample project includes a Level named "SubstrateMaterials" where you can explore different examples and demonstrations of how Substrate Materials function.
+- The [Content Examples](https://www.fab.com/listings/4d251261-d98c-48e2-baee-8f4e47c67091) sample project includes a Level named "SubstrateMaterials" where you can explore different examples and demonstrations of how Substrate Materials function. > [!WARNING] > Using Substrate with the Content Examples project requires you to enable Substrate for the project. Only this map has been validated for use with Substrate enabled. If you are using only a single instance of the Content Examples project, we recommend only enabling Substrate for this level and disabling it anytime you're using the rest of the project.

@@ -8,4 +8,7 @@ The PCG Biome Core and Sample Plugins are examples of how to use the [PCG Framew
 
 [Video: V_37n36e](https://dev.epicgames.com/community/api/cms/videos/V_37n36e/embed.html)
 
-- [Related Document](en-us/unreal-engine/procedural-content-generation-pcg-biome-core-and-sample-plugins-in-unreal-engine.md)
+- [PCG Biome Core Overview](procedural-content-generation-pcg-biome-core-and-sample-plugins-overview-guide-in-unreal-engine.md) — Learn how to use the PCG framework with the PCG Biome Core and Sample Plugins.
+- [PCG Biome Quick Start](procedural-content-generation-pcg-biome-core-and-sample-plugins-quick-start-guide-in-unreal-engine.md) — Learn how to use the PCG framework with the PCG Biome Core and Sample Plugins.
+- [PCG Biome Reference](procedural-content-generation-pcg-biome-core-and-sample-plugins-reference-guide-in-unreal-engine.md) — Learn how to use the PCG framework with the PCG Biome Core and Sample Plugins.
+- [PCG Biome Glossary](procedural-content-generation-pcg-biome-core-and-sample-plugins-glossary-in-unreal-engine.md) — Learn the terms used when working with the PCG Biome Core and Sample Plugins.

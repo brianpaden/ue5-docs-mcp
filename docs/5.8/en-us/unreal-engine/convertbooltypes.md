@@ -1,6 +1,6 @@
 # ConvertBoolTypes
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/ConvertBoolTypes
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/convertbooltypes
 
 > Application Version: 5.8
 

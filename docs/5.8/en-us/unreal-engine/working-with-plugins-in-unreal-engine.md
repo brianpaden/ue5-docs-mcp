@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Installing, enabling, and disabling plugins in Unreal Engine
+
 A **plugin** is an optional software component that adds specific functionality to **Unreal Engine**. Plugins can add entirely new features and modify built-in functionality without modifying the Unreal Engine code directly. For example, a plugin might add new menu items and toolbar commands to the editor, or even add entirely new features and editor sub-modes.
 
 You can enable or disable plugins independently for each project, depending on your needs.
@@ -25,7 +27,7 @@ To enable an Unreal Engine plugin, follow these steps:
 
 1. From the main menu, go to **Edit > Plugins**. This opens the **Plugins** window. ![Plugins window in Unreal Engine 5](https://dev.epicgames.com/community/api/documentation/image/882e9640-220b-442a-ac82-03c81c399a94)
 2. Find the plugin you want to enable using the list on the left of the screen. Alternatively, enter a term in the **Search** box to search for all plugin names and descriptions that contain this term. ![Searching for a plugin by name](https://dev.epicgames.com/community/api/documentation/image/9f0ffa8a-a3af-48f1-9fb7-aa5f50877b32)
-3. To enable a plugin, click the checkbox next to it. ![Enabling a plugin.](https://dev.epicgames.com/community/api/documentation/image/af47ac8e-ba21-44e9-ab24-5b083025454d)
+3. To enable a plugin, click the checkbox next to it. ![Enabling a plugin.](https://dev.epicgames.com/community/api/documentation/image/af47ac8e-ba21-44e9-ab24-5b083025454d) > [!NOTE] > For plugins that are not production-ready, such as beta plugins, you might see a warning asking you to confirm that you want to enable that plugin.
 4. Save your work, then restart Unreal Engine.
 
 Third-party plugins might require additional steps before you can enable them. For more information, refer to the documentation for the third-party plugin you want to install. Note that Epic Games is not responsible for the contents of third-party plugins.
@@ -36,7 +38,7 @@ To disable a plugin, follow these steps:
 
 1. From the main menu, go to **Edit > Plugins**. This opens the **Plugins** window. ![Plugins window in Unreal Engine 5](https://dev.epicgames.com/community/api/documentation/image/0a2f6481-871e-4e5e-84d0-a4eb95777582)
 2. Find the plugin you want to disable using the list on the left of the screen. Alternatively, enter a term in the **Search** box to search for all plugin names and descriptions that contain this term. ![Searching for a plugin by name](https://dev.epicgames.com/community/api/documentation/image/1414ef69-8efc-40e7-9d3c-6febd0763130)
-3. To disable a plugin, clear the checkbox next to it. ![Disabling a plugin](https://dev.epicgames.com/community/api/documentation/image/50473405-7148-46b2-b2bb-27288ce47a86)
+3. To disable a plugin, clear the checkbox next to it. ![Disabling a plugin](https://dev.epicgames.com/community/api/documentation/image/50473405-7148-46b2-b2bb-27288ce47a86) > [!WARNING] > If the plugin you want to disable is a *dependency* for other plugins (that is, other plugins require it to function), you will see a notification asking you if you want to disable those plugins as well. Note that this might break existing functionality in your project if you used any of those plugins to implement it.
 4. Save your work, then restart Unreal Engine.
 
 ## Installing Plugins from Fab
@@ -52,26 +54,10 @@ To download plugins from the site, follow these steps:
 1. Do either of the following: In the **Epic Games Launcher**, navigate to the **Fab** tab. ![Fab in Launcher](https://dev.epicgames.com/community/api/documentation/image/4d82f4a9-b470-48b0-a521-6bdaca208a62) Go to the [Fab website](https://www.fab.com/). ![Fab website](https://dev.epicgames.com/community/api/documentation/image/3aa079be-2fbb-417a-a9f2-0ae46bd9d1f0)
 2. Search for the plugin you want to install and click the thumbnail to open the listing. ![Searching for a plugin on Fab](https://dev.epicgames.com/community/api/documentation/image/13500c13-8b08-4714-8852-81670be79031)
 
-The next step depends on whether you selected a [free plugin](https://dev.epicgames.com/documentation/unreal-engine/working-with-plugins-in-unreal-engine?application_version=5.8) or a [paid plugin](https://dev.epicgames.com/documentation/unreal-engine/working-with-plugins-in-unreal-engine?application_version=5.8).
+The next step depends on whether you selected a [free plugin](working-with-plugins-in-unreal-engine.md) or a [paid plugin](working-with-plugins-in-unreal-engine.md).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The following information is adapted from the <a href=\"https://dev.epicgames.com/documentation/en-us/fab/purchasing-and-downloading-assets-in-fab#acquire-products\">Acquiring Products section of the Purchasing and Downloading Products</a> page in the Fab documentation. Refer to that page for more information.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The following information is adapted from the [Acquiring Products section of the Purchasing and Downloading Products](https://dev.epicgames.com/documentation/en-us/fab/purchasing-and-downloading-assets-in-fab#acquire-products) page in the Fab documentation. Refer to that page for more information.
 
 #### Free Plugin
 
@@ -94,13 +80,13 @@ To download a plugin for sale, follow these steps:
 
 After you have added your new plugin to your Fab library, you need to install it to Unreal Engine.
 
-1. Go to the Library tab in the launcher, then scroll down to the Fab Library section. Search for your new plugin, then click **Install to Engine**. ![Install to Engine button for a plugin](https://dev.epicgames.com/community/api/documentation/image/84f9e3b7-e444-4670-99fe-fb8607f08615)
-2. Select the engine version for the plugin installation, then click **Install**. ![Selecting an Unreal Engine version](https://dev.epicgames.com/community/api/documentation/image/a18e3951-9f1a-4b6e-8ee4-5a2eb99c45c2)
-3. After the installation completes, open the version of Unreal Engine you installed the plugin for, and **enable** the plugin following the instructions in the [Enabling a Plugin](https://dev.epicgames.com/documentation/unreal-engine/working-with-plugins-in-unreal-engine?application_version=5.8) section on this page.
+1. Go to the Library tab in the launcher, then scroll down to the Fab Library section. Search for your new plugin, then click **Install to Engine**. ![Install to Engine button for a plugin](https://dev.epicgames.com/community/api/documentation/image/84f9e3b7-e444-4670-99fe-fb8607f08615) > [!NOTE] > If you can't find your new plugin, refresh the Fab Library. > > ![Refresh the Fab Library](https://dev.epicgames.com/community/api/documentation/image/6d98932b-9fe1-4f47-9bbf-c07e8a7fbc3f)
+2. Select the engine version for the plugin installation, then click **Install**. ![Selecting an Unreal Engine version](https://dev.epicgames.com/community/api/documentation/image/a18e3951-9f1a-4b6e-8ee4-5a2eb99c45c2) > [!NOTE] > When installing a plugin or other asset, only supported versions of Unreal Engine are available, even if you have other Unreal Engine versions installed.
+3. After the installation completes, open the version of Unreal Engine you installed the plugin for, and **enable** the plugin following the instructions in the [Enabling a Plugin](working-with-plugins-in-unreal-engine.md) section on this page.
 
 ### Downloading Plugins From Fab Inside Unreal Engine
 
-You can download plugins (and other content) using the Fab plugin while you are working inside Unreal Engine. Before you can install additional plugins from Fab, you must first [enable the Fab plugin](https://dev.epicgames.com/documentation/unreal-engine/working-with-plugins-in-unreal-engine?application_version=5.8).
+You can download plugins (and other content) using the Fab plugin while you are working inside Unreal Engine. Before you can install additional plugins from Fab, you must first [enable the Fab plugin](working-with-plugins-in-unreal-engine.md).
 
 ![Fab plugin in Unreal Engine](https://dev.epicgames.com/community/api/documentation/image/b07e5af9-ecae-4dab-b175-2032e7a2ec03)
 
@@ -113,24 +99,8 @@ In the Fab window, you can search for and acquire plugins (both free or paid) in
 
 ![Fab window in Unreal Engine](https://dev.epicgames.com/community/api/documentation/image/962b81f8-a587-48b8-aa8e-f945cd948431)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Only plugins usable with Unreal Engine appear in the Fab window inside Unreal Engine. Content for other platforms is not available.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Only plugins usable with Unreal Engine appear in the Fab window inside Unreal Engine. Content for other platforms is not available.
 
 After you add a plugin to your library, you must download and install it to use it. To install your new plugin, quit out of Unreal Engine, and find the plugin in your Fab Library. Click **Install to Engine**, and proceed as previously described above.
 

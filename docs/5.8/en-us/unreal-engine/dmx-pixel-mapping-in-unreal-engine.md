@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Information about DMX pixel mapping, which you can use to sample texture pixels and output the color as a DMX sample.
+
 Pixel Mapping is the process of analyzing an input image or video by defining areas of interest, computing the average pixel values in each area, and then sending those values out to another system using a protocol (such as DMX) to control physical devices.
 
 Use the DMX Pixel Mapping tool in Unreal Engine to sample the pixels of a specified texture and output the color sample as DMX. This tool integrates with the other DMX plugins in Unreal Engine, and uses the **DMX Library** assets and **DMX Protocol** functionality.

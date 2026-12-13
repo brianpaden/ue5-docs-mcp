@@ -1,6 +1,6 @@
 # ResampleGeometryCollection
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/ResampleGeometryCollection
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/resamplegeometrycollection
 
 > Application Version: 5.8
 

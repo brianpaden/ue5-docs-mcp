@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Do part of your compilation on a remote Mac from a Windows machine.
+
 Creating a signed build for iOS requires a Mac and an Apple Developer account. However, for teams that primarily use Windows machines, **Unreal Engine** can establish an **SSH connection** between a Windows PC and up to two Macs to create iOS builds remotely. This requires you to allow incoming SSH connections on your Mac, and then you need to set up the SSH key and credentials to access the Mac on your Windows machine. This guide will walk you through the process of setting up your connection and running a remote build.
 
 ### Primary and Secondary Remote Mac
@@ -25,7 +27,7 @@ The **Prepare for Debugging** command injects previously-cooked data into your b
 * Prepare for Debugging automatically handles creating a debugging build without needing to reconfigure your Xcode project.
 * Projects with only a small number of macs can import cooked data from other machines. This makes it possible to skip building or using Unreal Editor and simply launch a build from Xcode.
 
-Prepare for Debugging is designed for streamlining remote builds, particularly when using a secondary Mac. See [Debugging iOS Projects in Xcode](https://dev.epicgames.com/documentation/unreal-engine/debugging-ios-projects-with-xcode-in-unreal-engine?application_version=5.8) for more details about how to use this command.
+Prepare for Debugging is designed for streamlining remote builds, particularly when using a secondary Mac. See [Debugging iOS Projects in Xcode](debugging-ios-projects-with-xcode-in-unreal-engine.md) for more details about how to use this command.
 
 ## 1. Required Setup
 
@@ -33,18 +35,28 @@ To use iOS remote builds, you need at least one Mac capable of building your iOS
 
 Your Windows machine must have **iTunes** installed to ensure you have the necessary binaries for iOS projects. We recommend that you download and install iTunes from [Apple's web site](https://www.apple.com/itunes/) rather than from the Windows Store, as the Windows version includes extra binaries that sometimes interfere with the remote-build process. To obtain iTunes directly from Apple, scroll down to the section labeled "Looking for other versions?" and click **Windows**.
 
-Your Mac must have your iOS Developer Certificates installed to the **System Keychain**, and you must set up your Provisioning Profile for your project, per the [iOS Provisioning](https://dev.epicgames.com/documentation/unreal-engine/setting-up-ios-tvos-and-ipados-provisioning-profiles-and-signing-certificates-for-unreal-engine-projects?application_version=5.8) setup.
+![You can find the direct download for iTunes by scrolling down the page](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6e36c305-d906-4f81-907f-952a0b7dc214/itunesdirect.png)
 
-Once you have set up your Mac to create builds for your project, you should run a build directly on that machine at least once to ensure that it works before proceeding to the next section.
+Your Mac must have your iOS Developer Certificates installed to the **System Keychain**, and you must set up your Provisioning Profile for your project, per the [iOS Provisioning](setting-up-ios-tvos-and-ipados-provisioning-profiles-and-signing-certificates-for-unreal-engine-projects.md) setup.
+
+> [!NOTE]
+>
+> Once you have set up your Mac to create builds for your project, you should run a build directly on that machine at least once to ensure that it works before proceeding to the next section.
 
 ## 2. Enabling Remote Login On Your Mac
 
 Once you have set up your project, you will need to configure your Mac to allow SSH connections.
 
 1. Open your Mac's **System Preferences**, then navigate to **Sharing**.
+
+   ![The location of System Preferences/Sharing](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1a65a5a3-b87f-4a37-ab26-2ffab033fd64/systemprefssharing.png)
 2. Check the box for **Remote Login**.
+
+   ![The Remote Login configuration in Sharing](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3750ff56-3c3f-43cc-af52-0e60955a4af0/enableremotelogin.png)
 3. Open System **Preferences** > **Network**.
 4. Note the computer's **IP Address**. You will need this for setting up the remote connection on your Windows PC.
+
+   ![The Preferences/Network menu shows your Mac's IP address](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/23e65449-e25b-4fe8-8ea6-222e253f3409/networkingipaddress.png)
 
 Once you have completed these steps, your Mac will be able to accept an incoming SSH connection from your PC.
 
@@ -61,6 +73,8 @@ Complete the following steps on your Windows machine to configure it for remote 
 3. In the **Remote Server Name** field, enter either the name of the Mac you are using to build the project, or its IP address.
 4. In the **Remote User Name** field, enter the username that you would normally use to log in to the Mac.
 5. Click **Generate SSH Key**. This will open a Command Prompt window with a series of prompts that will generate the SSH key.
+
+   ![Build options for remote builds, including the server name and SSH key](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2d3f4e94-0690-4392-be89-947d678bda66/buildoptions.png)
 6. If you receive a message that your host could not be authenticated, enter "**yes**" in the prompt to continue.
 7. Enter the **password** that belongs to the user you specified in **Remote User Name** in the previous section.
 8. The prompt will ask you for a **passphrase**. If you choose not to enter a passphrase, you can use the remote connection without requiring any user interaction.
@@ -90,7 +104,9 @@ If you do not see this error, you can proceed with the next step (**Optional Tea
 
 This will change the file's primary group so that it is not the same as your username, which is what confuses SSH when it checks group permissions. The process should then work as normal.
 
-SubInACL could previously be used for this purpose, but is no longer available from Microsoft.
+> [!NOTE]
+>
+> SubInACL could previously be used for this purpose, but is no longer available from Microsoft.
 
 ## 4. Optional Team Setup
 
@@ -128,7 +144,7 @@ You now have an Xcode project on the secondary Mac with cached data from the oth
 To debug on the secondary remote Mac:
 
 1. Open the directory containing the generated Xcode project files, then open the Xcode solution.
-2. Configure Xcode as you would in the normal [Xcode debugging workflow](https://dev.epicgames.com/documentation/unreal-engine/debugging-ios-projects-with-xcode-in-unreal-engine?application_version=5.8).
+2. Configure Xcode as you would in the normal [Xcode debugging workflow](debugging-ios-projects-with-xcode-in-unreal-engine.md).
 3. You already have cached build data, therefore you don't need to run a full build. Instead, click **Product** > **Perform Action** > **Run Without Building** to launch on your iOS, iPadOS, or tvOS test device.
 
    ![Run Without Building](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6046d6c9-729f-4ce7-bdb5-782206a93e96/runwithoutbuilding.png)

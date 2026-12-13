@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-Unreal Engine (UE) uses a mark-and-sweep garbage collector to manage [UObject](https://dev.epicgames.com/documentation/unreal-engine/objects-in-unreal-engine?application_version=5.8) memory. For soft-real-time applications, garbage collectors have historically had one major drawback; the potential to generate gameplay hitches while the garbage collector determines which objects’ memory can be reclaimed. In UE, this process is called **reachability analysis**. UE relies on this phase of garbage collection to complete within a single frame, which temporarily stops all UObject processing (in particular, gameplay). The more objects reachability analysis has to scan, the longer the pause, which can introduce visible gameplay hitches as a result. There are several ways programmers can avoid hitches, such as:
+Improved garbage collection system for UObjects.
+
+Unreal Engine (UE) uses a mark-and-sweep garbage collector to manage [UObject](objects-in-unreal-engine.md) memory. For soft-real-time applications, garbage collectors have historically had one major drawback; the potential to generate gameplay hitches while the garbage collector determines which objects’ memory can be reclaimed. In UE, this process is called **reachability analysis**. UE relies on this phase of garbage collection to complete within a single frame, which temporarily stops all UObject processing (in particular, gameplay). The more objects reachability analysis has to scan, the longer the pause, which can introduce visible gameplay hitches as a result. There are several ways programmers can avoid hitches, such as:
 
 - Keeping tight UObject budgets.
 - Using UObject pools.
@@ -22,20 +24,11 @@ The engine has already been converted to use `TObjectPtr` instead of raw C++ poi
 
 Incremental reachability analysis can be enabled with the following console variables when added to your project’s `DefaultEngine.ini`:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "[ConsoleVariables]\ngc.AllowIncrementalReachability=1 ; enables Incremental Reachability Analysis\ngc.AllowIncrementalGather=1 ; enables Incremental Gather Unreachable Objects\ngc.IncrementalReachabilityTimeLimit=0.002 ; sets the soft time limit to 2ms",
-  "lines_of_code": 4,
-  "id": 110184,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMTAxODQsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjowMjozMCswMDowMCJ9--4841dd63ad3388386de532b15d22d6aef9707d2da9be3e6d1290f87aec5384ae",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+[ConsoleVariables]
+gc.AllowIncrementalReachability=1 ; enables Incremental Reachability Analysis
+gc.AllowIncrementalGather=1 ; enables Incremental Gather Unreachable Objects
+gc.IncrementalReachabilityTimeLimit=0.002 ; sets the soft time limit to 2ms
 ```
 
 ## Additional Console Variables
@@ -50,47 +43,17 @@ You can also use console variables for stress-testing and debugging purposes:
 
 ## Performance Comparison
 
-Below is an [Unreal Insights](https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.8) visualization of a sample project's performance graph with incremental reachability turned off. The blue line represents the total frame time and the orange line shows the time taken up by reachability analysis. Unreal Insights plots a continuous graph line between single events separated by multiple frames; even though it may seem like garbage collection is running throughout the entire timeline, it only actually runs for a single frame at a time.
+Below is an [Unreal Insights](unreal-insights-in-unreal-engine.md) visualization of a sample project's performance graph with incremental reachability turned off. The blue line represents the total frame time and the orange line shows the time taken up by reachability analysis. Unreal Insights plots a continuous graph line between single events separated by multiple frames; even though it may seem like garbage collection is running throughout the entire timeline, it only actually runs for a single frame at a time.
 
 In the first image of the following graph comparison, you can see a spike each time garbage collection runs (denoted by the **GC** labels at the top of the timeline).
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26032039,
-  "caption_left": "Without Incremental Reachability",
-  "image_right_id": 26032040,
-  "caption_right": "With Incremental Reachability",
-  "image_left": {
-    "id": 26032039,
-    "file_name": "without-igc.png",
-    "file_size": 29739,
-    "content_type": "image/png",
-    "created_at": "2025-09-03T16:41:57.499+00:00",
-    "height": 254,
-    "width": 951,
-    "storage_key": "ba2d9034-ca00-42a7-bb3d-1de8a66745fb",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26032040,
-    "file_name": "with-igc.png",
-    "file_size": 32464,
-    "content_type": "image/png",
-    "created_at": "2025-09-03T16:41:57.729+00:00",
-    "height": 263,
-    "width": 966,
-    "storage_key": "4db3e889-0f33-49aa-84fd-32a1b4a62be4",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "ba2d9034-ca00-42a7-bb3d-1de8a66745fb",
-  "image_right_storage_key": "4db3e889-0f33-49aa-84fd-32a1b4a62be4",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Without Incremental Reachability](https://dev.epicgames.com/community/api/documentation/image/ba2d9034-ca00-42a7-bb3d-1de8a66745fb)
+
+_Without Incremental Reachability_
+
+![With Incremental Reachability](https://dev.epicgames.com/community/api/documentation/image/4db3e889-0f33-49aa-84fd-32a1b4a62be4)
+
+_With Incremental Reachability_
 
 In the second image, with incremental reachability turned on, you can see that the GC lag spikes are gone, and that incremental reachability is now split across multiple frames (represented by the now wider light green bars).
 

@@ -1,8 +1,10 @@
 # Max Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/MaxSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/maxsampler
 
 > Application Version: 5.8
+
+Max Sampler (v1) Max sampler results together
 
 ### Description
 

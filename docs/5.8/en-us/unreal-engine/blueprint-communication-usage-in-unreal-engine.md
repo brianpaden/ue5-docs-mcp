@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of when to use different methods of Blueprint Communications.
+
 When working with Blueprints, in order to pass or share of information between your Blueprints, you will need to use a form of **Blueprint Communication**. Based on your needs you can use several different types of communication and this page outlines the most common methods and provides links and sample usage cases.
 
 ## Direct Blueprint Communication
@@ -19,7 +21,9 @@ Below is an example of when you might use **Direct Blueprint Communication**:
 * You have two Actors in your level that you want to communicate with each other.
 * Interacting with a switch in your level opens a specific door or turns on a specific light (each of which are separate Blueprints).
 
-Refer to [Setting Up Direct Blueprint Communications](https://dev.epicgames.com/documentation/unreal-engine/actor-communication-in-unreal-engine?application_version=5.8) for a tutorial on how to setup Blueprint Communication between Actors.
+> [!NOTE]
+>
+> Refer to [Setting Up Direct Blueprint Communications](actor-communication-in-unreal-engine.md) for a tutorial on how to setup Blueprint Communication between Actors.
 
 ## Event Dispatchers
 
@@ -27,9 +31,11 @@ Refer to [Setting Up Direct Blueprint Communications](https://dev.epicgames.com/
 
 **Event Dispatchers** are best suited for telling other "listening" Blueprints that an event has happened. When that event occurs, those listening Blueprints can then react and do whatever you want them to do independently of each other.
 
-For example, suppose you had a Boss in your game that when killed calls an "OnDied" Event Dispatcher. You could [Bind](https://dev.epicgames.com/documentation/unreal-engine/binding-and-unbinding-events-in-unreal-engine?application_version=5.8) the "OnDied" event inside of any number of other Blueprints such as your Character (who performs a celebration), a door in your level (which opens) or a HUD (which flashes some UI message) all of which are executed when getting the "OnDied" notification that the Boss was killed.
+For example, suppose you had a Boss in your game that when killed calls an "OnDied" Event Dispatcher. You could [Bind](binding-and-unbinding-events-in-unreal-engine.md) the "OnDied" event inside of any number of other Blueprints such as your Character (who performs a celebration), a door in your level (which opens) or a HUD (which flashes some UI message) all of which are executed when getting the "OnDied" notification that the Boss was killed.
 
-Please see [Event Dispatchers](https://dev.epicgames.com/documentation/unreal-engine/event-dispatchers-in-unreal-engine?application_version=5.8) for more information.
+> [!NOTE]
+>
+> Please see [Event Dispatchers](event-dispatchers-in-unreal-engine.md) for more information.
 
 ### When to Use It...
 
@@ -55,7 +61,9 @@ as the same and simply call the **OnTakeWeaponFire** function when either of the
 The best way to think of Blueprint Interfaces is that they are sort of like a contract. This contract says, "if you implement this interface, you promise to implement these specific functions, and respond to them when I call."
 Multiple Blueprints can implement an Interface, but only those that care will respond (those that don't will simply ignore the call). Going back to the weapon fire example, you may not want your walls to react to damage, so they just wouldn't implement the interface with **OnTakeWeaponFire** and ignore the call.
 
-Please see [Implement Interface in Blueprint](https://dev.epicgames.com/documentation/unreal-engine/implementing-blueprint-interfaces-in-unreal-engine?application_version=5.8) for more information.
+> [!NOTE]
+>
+> Please see [Implement Interface in Blueprint](implementing-blueprint-interfaces-in-unreal-engine.md) for more information.
 
 ### When to Use It...
 
@@ -69,7 +77,6 @@ Each of the examples below are scenarios where a **Blueprint Interface** might b
 ## Blueprint Casting
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/233e63c9-ed78-466c-bb4e-7ce7ad79acb3/event6.png)
-
 
 Another common form of Blueprint Communication is through the use of **Cast** nodes. When using a Cast node, put simply you are asking the object "are you a special version of that object" and if so let me access you, if not then disregard my request.
 

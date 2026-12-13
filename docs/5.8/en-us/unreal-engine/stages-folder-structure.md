@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A reference guide for organizing your In-Camera VFX project's Stages files in the Content Browser.
+
 ![The recommended Stages folder structure in the Content Browser](https://dev.epicgames.com/community/api/documentation/image/825bdd2b-8433-43d5-a572-64248f08051b)
 
 The **Stages** folder contains the **nDisplay Configurations** which describe the topology of the LED volume or volumes used and all related files.

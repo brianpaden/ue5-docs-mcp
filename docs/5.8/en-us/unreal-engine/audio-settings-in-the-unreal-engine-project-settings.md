@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the Audio section of the Unreal Engine Project Settings.
+
 ## Audio
 
 ### Dialogue

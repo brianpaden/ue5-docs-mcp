@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+Describes how retargeted animations can be used with multiple Skeletal Meshes, allowing you to share animations.
+
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/01fcd552-1c1c-457a-9b51-59388bd57537/retargetingheader.png)
 
-**Animation Retargeting** is a feature that allows animations to be reused between characters that use the same [Skeleton](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8) asset but may have vastly different proportions. Through retargeting, you can prevent your animated skeletons from losing their proportions or becoming unnecessarily deformed when using animations from differently shaped characters.
+**Animation Retargeting** is a feature that allows animations to be reused between characters that use the same [Skeleton](skeletons-in-unreal-engine.md) asset but may have vastly different proportions. Through retargeting, you can prevent your animated skeletons from losing their proportions or becoming unnecessarily deformed when using animations from differently shaped characters.
 With Animation Retargeting it is also possible to share animations between characters that use **different Skeleton** assets as long as they share a similar Bone Hierarchy and use a shared asset called a **Rig** to pass animation data from one Skeleton to the other.
 
 ## Why Use Retargeting?
@@ -39,7 +41,7 @@ You can also go to **Show > Non-Retargeted Animation** from the **Viewport** opt
 
 ## How Does Retargeting Work?
 
-Animations are bound to a [Skeleton](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8) asset. The Skeleton asset is really just a list of bone names and hierarchy data, but it also stores the initial proportions from the original Skeletal Mesh used to define the Skeleton asset. This data is stored as bone translation data. It is important to note that the retargeting system only retargets the bone's translation component. The bone's rotation always comes from the animation data.
+Animations are bound to a [Skeleton](skeletons-in-unreal-engine.md) asset. The Skeleton asset is really just a list of bone names and hierarchy data, but it also stores the initial proportions from the original Skeletal Mesh used to define the Skeleton asset. This data is stored as bone translation data. It is important to note that the retargeting system only retargets the bone's translation component. The bone's rotation always comes from the animation data.
 
 Because the original Skeletal Mesh is used to define the proportions of the Skeleton asset, any other Skeletal Meshes using that Skeleton asset that have different proportions (such as a mesh that is much shorter than the original one) will require retargeting to work properly. Without it, the Skeletal Meshes of varied proportions would try to use the translation data of the original mesh, leading to the types of errors seen at the beginning of this document.
 
@@ -58,9 +60,11 @@ Also with Animation Retargeting, there is no significant difference in performan
 The process in which Animation Retargeting is handled for characters that do not share the same Skeleton asset involves assigning a special asset called a **Rig** that processes animation data from one Skeleton to another.
 The Skeleton assets associated with each character communicate with the shared **Rig** asset to properly pass transform data from a source to its intended target.
 
-The **Rig** can be assigned inside the **Skeleton Editor** under the [Retarget Manager](https://dev.epicgames.com/documentation/unreal-engine/animation-retargeting-in-unreal-engine?application_version=5.8#usingtheretargetmanager) and the same Rig will need to be assigned to both Skeleton assets.
+The **Rig** can be assigned inside the **Skeleton Editor** under the [Retarget Manager](animation-retargeting-in-unreal-engine.md#usingtheretargetmanager) and the same Rig will need to be assigned to both Skeleton assets.
 
-Please see [Using Retargeted Animations](https://dev.epicgames.com/documentation/unreal-engine/using-retargeted-animations-in-unreal-engine?application_version=5.8) for a step-by-step guide.
+> [!NOTE]
+>
+> Please see [Using Retargeted Animations](using-retargeted-animations-in-unreal-engine.md) for a step-by-step guide.
 
 ## How Are End Effectors Handled With Retargeting?
 
@@ -91,9 +95,11 @@ This means that a fast workflow would be:
 2. Find the Pelvis or equivalent bone and set that to **AnimationScaled**.
 3. Find the Root bone, any IK bones, any weapon bones, or other marker-style bones and set them to use **Animation**.
 
-If you are retargeting animations for characters that share the same Skeleton asset, those animations will now be affected by animation retargeting.
-If you want to retarget animations for characters that do not share the same Skeleton asset, there a couple extra steps you will need to take to ensure the animations are properly retargeted.
-Please see [Using Retargeted Animations](https://dev.epicgames.com/documentation/unreal-engine/using-retargeted-animations-in-unreal-engine?application_version=5.8) for more information.
+> [!NOTE]
+>
+> If you are retargeting animations for characters that share the same Skeleton asset, those animations will now be affected by animation retargeting.
+> If you want to retarget animations for characters that do not share the same Skeleton asset, there a couple extra steps you will need to take to ensure the animations are properly retargeted.
+> Please see [Using Retargeted Animations](using-retargeted-animations-in-unreal-engine.md) for more information.
 
 ## Using the Retarget Manager
 
@@ -105,4 +111,6 @@ Another tool you can use as part of your Animation Retargeting efforts is the **
 * **Set up Rig** - which allows you to retarget animations to different skeletons that use the same rig.
 * **Manage Retarget Base Pose** - which is used when retargeting assets to a different skeleton and allows you to alter the base pose of the target so it lines up with the source's base pose and provides a more accurate retargeted animation.
 
-Please see the [Retarget Manager](https://dev.epicgames.com/documentation/unreal-engine/retarget-manager-in-unreal-engine?application_version=5.8) page for more information.
+> [!NOTE]
+>
+> Please see the [Retarget Manager](retarget-manager-in-unreal-engine.md) page for more information.

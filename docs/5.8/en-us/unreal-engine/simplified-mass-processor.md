@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn how to use the simplified Mass Processor in Unreal Engine.
+
 ## Overview
 
 The simplified **Mass Processor/Query API** aims to reduce boilerplate for creating Mass processor logic, and to increase code readability and type safety. This is an optional API and the current style will continue to be supported.
@@ -12,21 +14,20 @@ The simplified **Mass Processor/Query API** aims to reduce boilerplate for creat
 
 Create a struct in your .cpp inheriting UE::Mass::FQueryExecutor following this example:
 
-```json
+```cpp
+struct FExampleExecutor : public UE::Mass::FQueryExecutor
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "struct FExampleExecutor : public UE::Mass::FQueryExecutor\n{\n  UE::Mass::FQueryDefinition&lt;\n    UE::Mass::FMutableFragmentAccess&lt;FExampleFragmentA&gt;,\n    UE::Mass::FConstSubsystemAccess&lt;UExampleSubsystem&gt;,\n    UE::Mass::FMassTagRequired&lt;FExampleTag&gt;\n  &gt; Accessors{ *this };\n\n\n  virtual void Execute(FMassExecutionContext&amp; Context)\n",
-  "lines_of_code": 17,
-  "id": 55953,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo1NTk1MywidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjM0OjM2KzAwOjAwIn0=--7197d4f42a81d7a15c1870d212c7ddd2644462cfe2e59662f24514ce2881582c",
-  "settings": {
-    "is_hidden": false
-  }
-}
+  UE::Mass::FQueryDefinition<
+    UE::Mass::FMutableFragmentAccess<FExampleFragmentA>,
+    UE::Mass::FConstSubsystemAccess<UExampleSubsystem>,
+    UE::Mass::FMassTagRequired<FExampleTag>
+  > Accessors{ *this };
+
+
+  virtual void Execute(FMassExecutionContext& Context)
 ```
+
+<!-- truncated: 10 of 17 lines --> — see [source](simplified-mass-processor.md)
 
 Currently QueryExecutors need to be owned by a regular UMassProcessor. This requirement will be removed in a future update.
 
@@ -34,7 +35,7 @@ To create a wrapper UMassProcessor:
 
 1. Create a class that inherits from UMassProcessor.
 2. Do not override the ConfigureQuery or Execute functions.
-3. Create the QueryExecutor in the constructor for that processor as follows:
+3. Create the QueryExecutor in the constructor for that processor as follows: ```cpp UE::Mass::FQueryExecutor::CreateQuery<QueryType>(...) ```
 
 ## Limitations
 

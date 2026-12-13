@@ -1,6 +1,6 @@
 # Negate
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Negate
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/negate
 
 > Application Version: 5.8
 

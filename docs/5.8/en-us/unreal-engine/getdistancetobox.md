@@ -1,6 +1,6 @@
 # Get Distance to Box
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetDistancetoBox
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getdistancetobox
 
 > Application Version: 5.8
 

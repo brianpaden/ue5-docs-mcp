@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-**Static Meshes** have both **Simple Collision** (the Physics Bodies that you create in your 3D art package or in the StaticMesh Editor) and **Complex Collision** (per poly collision) which can be composed of several different materials each with their differing Physical Materials. To set the Complex Collision Physical Material see: [Assign a Physical Material to a Material](https://dev.epicgames.com/documentation/unreal-engine/assign-a-physical-material-to-a-material-in-unreal-engine?application_version=5.8).
+Physical Materials User Guide: the creation and application of Physical Materials.
+
+**Static Meshes** have both **Simple Collision** (the Physics Bodies that you create in your 3D art package or in the StaticMesh Editor) and **Complex Collision** (per poly collision) which can be composed of several different materials each with their differing Physical Materials. To set the Complex Collision Physical Material see: [Assign a Physical Material to a Material](assign-a-physical-material-to-a-material-in-unreal-engine.md).
 
 To set the Simple Collision Physical Material for a Static Mesh:
 

@@ -1,8 +1,10 @@
 # RadialTetrahedron
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/RadialTetrahedron
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/radialtetrahedron
 
 > Application Version: 5.8
+
+RadialTetrahedron (v1) @todo(deprecate), rename to FRadialTetrahedronDataflowNode
 
 ### Description
 

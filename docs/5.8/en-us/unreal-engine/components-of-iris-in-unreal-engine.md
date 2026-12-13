@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn more about the primary components of the Iris replication system and how to use them.
+
 The **Iris Replication System** is the main interface for Iris in **Unreal Engine (UE)**. Iris minimizes dependencies between the gameplay system and the replication system by keeping a full copy of all replicated state data in a quantized form. Iris only performs expensive operations once and shares work between connections, which allows the system to do more work in parallel. This parallel work saves time and resources.
 
 This page provides:
@@ -23,7 +25,9 @@ The Iris replication system interface lets you manage the replication system its
 
 All Iris interface functions operate on net ref handles (`FNetRefHandle`) created through the replication bridge. A *net ref handle* is an identifier created by the Iris replication bridge. The net ref handle is a key that uniquely maps a network object to its associated gameplay instance (`UObject`, `UActorComponent`, or `AActor`) provided during creation.
 
-For more information about the terminology used to describe Iris, see the [Glossary of Iris Terms](https://dev.epicgames.com/documentation/unreal-engine/glossary-of-iris-terms-in-unreal-engine?application_version=5.8) documentation page.
+> [!TIP]
+>
+> For more information about the terminology used to describe Iris, see the [Glossary of Iris Terms](glossary-of-iris-terms-in-unreal-engine.md) documentation page.
 
 ### Replication Bridge
 
@@ -41,10 +45,12 @@ More explicitly, the replication bridge:
 4. Instantiates objects on the game side for the replication system.
 5. Handles the mapping between gameplay instances and net ref handles.
 
-Relevant header files for the replication bridge include:
-
-* `..\Engine\Source\Runtime\Engine\Public\Net\Iris\ReplicationSystem\ActorReplicationBridge.h`
-* `..\Engine\Source\Runtime\Experimental\Iris\Core\Public\Iris\ReplicationSystem\ObjectReplicationBridge.h`
+> [!TIP]
+>
+> Relevant header files for the replication bridge include:
+>
+> * `..\Engine\Source\Runtime\Engine\Public\Net\Iris\ReplicationSystem\ActorReplicationBridge.h`
+> * `..\Engine\Source\Runtime\Experimental\Iris\Core\Public\Iris\ReplicationSystem\ObjectReplicationBridge.h`
 
 #### Control Replication
 
@@ -116,10 +122,12 @@ To access the replication system used for a replicated object:
             UReplicationSystem* ReplicationSystem = UE::Net::FReplicationSystemUtil::GetReplicationSystem(RepActorPtr);
    ```
 
-Relevant header files for the replication system include:
-
-* `..\Engine\Source\Runtime\Engine\Public\Net\Iris\ReplicationSystem\ReplicationSystemUtil.h`
-* `..\Engine\Source\Runtime\Experimental\Iris\Core\Public\Iris\ReplicationSystem\ReplicationSystem.h`
+> [!TIP]
+>
+> Relevant header files for the replication system include:
+>
+> * `..\Engine\Source\Runtime\Engine\Public\Net\Iris\ReplicationSystem\ReplicationSystemUtil.h`
+> * `..\Engine\Source\Runtime\Experimental\Iris\Core\Public\Iris\ReplicationSystem\ReplicationSystem.h`
 
 For examples on how to customize replication for replicated objects, see the Filtering and Prioritization documentation.
 
@@ -166,3 +174,7 @@ The end receiving the packets processes incoming packets as follows for all conn
 ## More Information
 
 For more information about the components of the Iris Replication System, including examples of how to change the replication behavior of actors, see the other documentation pages in this section:
+
+- [Filtering](iris-filtering-in-unreal-engine.md) — Filter object replication to certain network connections with Iris.
+
+- [Prioritization](iris-prioritization-in-unreal-engine.md) — Prioritize objects for replication with Iris.

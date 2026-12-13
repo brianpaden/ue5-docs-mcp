@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Create and manage online lobbies.
+
 The **Online Services Lobbies Interface** provides an API for creating and managing lobbies. A **lobby** is a group of players within the context of a client application where all of the players have some shared state. This could mean that they are all playing in the same online match together or all waiting for the same match to begin. Both the lobby and its members have attributes used to share this state. Changes to a lobby's attributes or the attributes of any of its members are seen by all joined lobby members in real-time.
 
 The lobby leader may change a lobby's attributes, and each member (including the leader) may change their own attributes at any time. A **lobby schema** defines these attributes, along with their types and value constraints, that are then used to create a lobby. This lobby schema is defined in the application config files and is validated when the application starts. You are not required to define all attributes to create a lobby, but if you define an attribute that fails schema validation, lobby creation will fail.
@@ -118,21 +120,21 @@ In general, a schema has categories which contain attribute definitions. The Lob
 
 Here is an example configuration for the Lobbies interface:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "DefaultEngine.ini",
-  "code_preview": "[OnlineServices.Lobbies]\n+SchemaDescriptors=(Id=&quot;GameLobby&quot;, ParentId=&quot;LobbyBase&quot;)\n\n!SchemaCategoryAttributeDescriptors=ClearArray\n+SchemaCategoryAttributeDescriptors=(SchemaId=&quot;LobbyBase&quot;, CategoryId=&quot;Lobby&quot;, AttributeIds=(&quot;SchemaCompatibilityId&quot;, &quot;ExampleSearchableLobbyAttribute&quot;))\n+SchemaCategoryAttributeDescriptors=(SchemaId=&quot;LobbyBase&quot;, CategoryId=&quot;LobbyMember&quot;)\n\n+SchemaCategoryAttributeDescriptors=(SchemaId=&quot;GameLobby&quot;, CategoryId=&quot;Lobby&quot;, AttributeIds=(&quot;GameMode&quot;, &quot;GameSessionId&quot;, &quot;MapName&quot;, &quot;MatchTimeout&quot;))\n+SchemaCategoryAttributeDescriptors=(SchemaId=&quot;GameLobby&quot;, CategoryId=&quot;LobbyMember&quot;, AttributeIds=(&quot;Appearance&quot;))\n\n",
-  "lines_of_code": 16,
-  "id": 150452,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTA0NTIsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNjozOSswMDowMCJ9--08481b0f20864c476d31a28e473bb8d72b13dca65cd961d1630e0d777139d695",
-  "settings": {
-    "is_hidden": false
-  }
-}
+**DefaultEngine.ini**
+
+```cpp
+[OnlineServices.Lobbies]
++SchemaDescriptors=(Id="GameLobby", ParentId="LobbyBase")
+
+!SchemaCategoryAttributeDescriptors=ClearArray
++SchemaCategoryAttributeDescriptors=(SchemaId="LobbyBase", CategoryId="Lobby", AttributeIds=("SchemaCompatibilityId", "ExampleSearchableLobbyAttribute"))
++SchemaCategoryAttributeDescriptors=(SchemaId="LobbyBase", CategoryId="LobbyMember")
+
++SchemaCategoryAttributeDescriptors=(SchemaId="GameLobby", CategoryId="Lobby", AttributeIds=("GameMode", "GameSessionId", "MapName", "MatchTimeout"))
++SchemaCategoryAttributeDescriptors=(SchemaId="GameLobby", CategoryId="LobbyMember", AttributeIds=("Appearance"))
 ```
+
+<!-- truncated: 9 of 16 lines --> — see [source](lobbies-interface-in-unreal-engine.md)
 
 ## Process Flow
 
@@ -146,7 +148,7 @@ A player initiates lobby creation, and will be designated the lobby leader once 
 - Lobby Attributes
 - Lobby Member Attributes
 
-Other players can see the public attributes when they search for a lobby. The lobby leader has additional privileges as outlined in the [Leader Actions](https://dev.epicgames.com/documentation/unreal-engine/lobbies-interface-in-unreal-engine?application_version=5.5#leader-actions) section of this page. All lobby members, including the leader, can change their personal attributes or invite players to join the lobby. These actions are summarized in the [Member Actions](https://dev.epicgames.com/documentation/unreal-engine/lobbies-interface-in-unreal-engine?application_version=5.5#member-actions) section.
+Other players can see the public attributes when they search for a lobby. The lobby leader has additional privileges as outlined in the [Leader Actions](lobbies-interface-in-unreal-engine.md#leader-actions) section of this page. All lobby members, including the leader, can change their personal attributes or invite players to join the lobby. These actions are summarized in the [Member Actions](lobbies-interface-in-unreal-engine.md#member-actions) section.
 
 Upon successful lobby creation, the creating player receives an `OnLobbyJoined` event followed by an `OnLobbyMemberJoined` for themselves, since they are now the designated lobby leader. As long as this player is designated as the lobby leader, they will receive additional `OnLobbyMemberJoined` and `OnLobbyMemberLeft` events as players join and leave the lobby.
 
@@ -173,7 +175,7 @@ Depending on a lobby's privacy setting, lobby members may invite additional play
 
 #### Social Presence
 
-Some online service implementations allow players to join a friend's lobby through a social user interface, such as the [Online Services Presence Interface](https://dev.epicgames.com/documentation/unreal-engine/presence-interface-in-unreal-engine?application_version=5.5). When a player chooses to join in this way, an `OnUILobbyJoinRequested` event triggers the application to indicate the player's desire to join the lobby.
+Some online service implementations allow players to join a friend's lobby through a social user interface, such as the [Online Services Presence Interface](presence-interface-in-unreal-engine.md). When a player chooses to join in this way, an `OnUILobbyJoinRequested` event triggers the application to indicate the player's desire to join the lobby.
 
 ### Join
 
@@ -231,24 +233,12 @@ Lobbies is a new interface for the Online Services and does not have a direct co
 
 Consult the `Lobbies.h` header file directly for more information as needed. The Lobbies Interface header file `Lobbies.h` is located in the directory:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "Engine\\Plugins\\Online\\OnlineServices\\Source\\OnlineServicesInterface\\Public\\Online",
-  "lines_of_code": 1,
-  "id": 150453,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTA0NTMsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNjozOSswMDowMCJ9--a167bfccaeca2d8fad50e80c87ff86fa15374ddf88d6165e8f2bd0ccf927ceda",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+Engine\Plugins\Online\OnlineServices\Source\OnlineServicesInterface\Public\Online
 ```
 
-For instructions on how to obtain the UE source code, see our documentation on [Downloading Unreal Engine Source Code](https://dev.epicgames.com/documentation/unreal-engine/downloading-source-code-in-unreal-engine?application_version=5.8).
+For instructions on how to obtain the UE source code, see our documentation on [Downloading Unreal Engine Source Code](downloading-source-code-in-unreal-engine.md).
 
 ### Function Parameters and Return Types
 
-See the [Functions](https://dev.epicgames.com/documentation/unreal-engine/overview-of-online-services-in-unreal-engine?application_version=5.5#functions) section of the Online Services Overview page for an explanation of function parameters and return types, including how to pass parameters and processing the results when functions return.
+See the [Functions](overview-of-online-services-in-unreal-engine.md#functions) section of the Online Services Overview page for an explanation of function parameters and return types, including how to pass parameters and processing the results when functions return.

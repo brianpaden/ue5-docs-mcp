@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Create a Function which displays text when a key is pressed.
+
 **Functions** are node graphs belonging to a particular **Blueprint** that can be executed, or called, from another
 graph within the Blueprint. Functions have a single entry point designated by a node with the name of the Function
 containing a single exec output pin. When the Function is called from another graph, the output exec pin is activated
@@ -66,7 +68,9 @@ The steps below will guide you through creating a Function which will print text
 
     When **F** is pressed, it will call the Print Text function which is set to print text to the screen using a Print String.
 
-    If you do not see your function, try clicking the **Compile** button from the Toolbar then try your search again.
+    > [!NOTE]
+    >
+    > If you do not see your function, try clicking the **Compile** button from the Toolbar then try your search again.
 15. Your network should look similar to below.
 
     ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c87571b6-1f30-4466-98cf-cf582b141166/finishedgraph.png)

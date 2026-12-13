@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn about Niagara's scalabilty settings
+
 ## Overview
 
 The main goals of the strategies outlined in this document are to reduce the amount of work done by your particle systems on an individual and aggregate level. The guidance in the first tutorial should point you to where the extra work is being done, and this tutorial should give you the tools and options to make changes in those areas. When reducing the amount of work being done in general we can either avoid unnecessary work, or choose solutions that have less overhead.

@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-**Level Streaming Volumes** are used to aid in the [Level Streaming](https://dev.epicgames.com/documentation/unreal-engine/level-streaming-in-unreal-engine?application_version=5.8) process. They provide a simple way to encapsulate a level, as well as control when it streams in and out of memory, based on when a Player enters or exits the Volume.
+Guide to using volumes to control the streaming of Levels based on the player's viewpoint.
+
+**Level Streaming Volumes** are used to aid in the [Level Streaming](level-streaming-in-unreal-engine.md) process. They provide a simple way to encapsulate a level, as well as control when it streams in and out of memory, based on when a Player enters or exits the Volume.
 
 You can adjust how a Level Streaming Volume handles level streaming by adjusting the properties from the **Details** panel, pictured below.
 
@@ -21,7 +23,7 @@ Volume-based level streaming works as follows: each streaming Level can have ass
 each Level and checks to see if the player's viewpoint is inside any of the Level Streaming Volumes associated with that Level. If the viewpoint is inside at least one
 Level Streaming Volume, a request is issued to begin loading that Level. If the viewpoint is outside all Level Streaming Volumes, the Level is marked for unloading.
 
-* [Level Streaming using Volumes](https://dev.epicgames.com/documentation/unreal-engine/level-streaming-using-volumes-in-unreal-engine?application_version=5.8)
+* [Level Streaming using Volumes](level-streaming-using-volumes-in-unreal-engine.md)
 
 ## Important Details
 
@@ -66,7 +68,7 @@ per frame, while the "Volume Streaming Tick" stat tracks the amount of time spen
 A player moving back and forth across a Level Streaming Volume boundary causes unneeded load/unload requests to be issued. To address this, hysteresis has been added to unloading
 requests. No hysteresis exists for loading requests, because if a Level needs to be loaded, we always want it loaded as soon as possible.
 
-The amount of unloading hysteresis can be adjusted by modifying the **Min Time Between Volume Unload Requests** property of the streaming Level in the [Levels window](https://dev.epicgames.com/documentation/unreal-engine/managing-multiple-levels-in-unreal-engine?application_version=5.8).
+The amount of unloading hysteresis can be adjusted by modifying the **Min Time Between Volume Unload Requests** property of the streaming Level in the [Levels window](managing-multiple-levels-in-unreal-engine.md).
 The default unloading hysteresis is 2.0 seconds.
 
 ## Disabling Level Streaming Volumes

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+The steps of the Blueprint compilation process
+
 Blueprints, like regular C++ classes, need to be compiled before they can be used in-game. When you hit
 the **Compile** button in the **Blueprint Editor**, the process of converting the properties and graphs of
 a Blueprint asset into a class is performed.
@@ -28,15 +30,15 @@ The basic process of compiling a Blueprint is outlined below:
 
 (Click item to view)
 
-1. [Clean the Class](https://dev.epicgames.com/documentation/unreal-engine/compiler-overview-for-blueprints-visual-scripting-in-unreal-engine?application_version=5.8#cleantheclass)
-2. [Create Class Properties](https://dev.epicgames.com/documentation/unreal-engine/compiler-overview-for-blueprints-visual-scripting-in-unreal-engine?application_version=5.8#createclassproperties)
-3. [Create Function List](https://dev.epicgames.com/documentation/unreal-engine/compiler-overview-for-blueprints-visual-scripting-in-unreal-engine?application_version=5.8#createfunctionlist)
-4. [Bind and Link the Class](https://dev.epicgames.com/documentation/unreal-engine/compiler-overview-for-blueprints-visual-scripting-in-unreal-engine?application_version=5.8#bindandlinktheclass)
-5. [Compile Functions\*](https://dev.epicgames.com/documentation/unreal-engine/compiler-overview-for-blueprints-visual-scripting-in-unreal-engine?application_version=5.8#compilefunctions)
-6. [Finish Compiling Class](https://dev.epicgames.com/documentation/unreal-engine/compiler-overview-for-blueprints-visual-scripting-in-unreal-engine?application_version=5.8#finishcompilingclass)
-7. [Backend Emits Generated Code\*](https://dev.epicgames.com/documentation/unreal-engine/compiler-overview-for-blueprints-visual-scripting-in-unreal-engine?application_version=5.8#backendemitsgeneratedcode)
-8. [Copy Class Default Object Properties](https://dev.epicgames.com/documentation/unreal-engine/compiler-overview-for-blueprints-visual-scripting-in-unreal-engine?application_version=5.8#copyclassdefaultobjectproperties)
-9. [Reinstance](https://dev.epicgames.com/documentation/unreal-engine/compiler-overview-for-blueprints-visual-scripting-in-unreal-engine?application_version=5.8#re-instance)
+1. [Clean the Class](compiler-overview-for-blueprints-visual-scripting-in-unreal-engine.md#cleantheclass)
+2. [Create Class Properties](compiler-overview-for-blueprints-visual-scripting-in-unreal-engine.md#createclassproperties)
+3. [Create Function List](compiler-overview-for-blueprints-visual-scripting-in-unreal-engine.md#createfunctionlist)
+4. [Bind and Link the Class](compiler-overview-for-blueprints-visual-scripting-in-unreal-engine.md#bindandlinktheclass)
+5. [Compile Functions\*](compiler-overview-for-blueprints-visual-scripting-in-unreal-engine.md#compilefunctions)
+6. [Finish Compiling Class](compiler-overview-for-blueprints-visual-scripting-in-unreal-engine.md#finishcompilingclass)
+7. [Backend Emits Generated Code\*](compiler-overview-for-blueprints-visual-scripting-in-unreal-engine.md#backendemitsgeneratedcode)
+8. [Copy Class Default Object Properties](compiler-overview-for-blueprints-visual-scripting-in-unreal-engine.md#copyclassdefaultobjectproperties)
+9. [Reinstance](compiler-overview-for-blueprints-visual-scripting-in-unreal-engine.md#re-instance)
 
 ### Clean the Class
 

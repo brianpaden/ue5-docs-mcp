@@ -1,6 +1,6 @@
 # Has Root Motion
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/HasRootMotion
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/hasrootmotion
 
 > Application Version: 5.8
 

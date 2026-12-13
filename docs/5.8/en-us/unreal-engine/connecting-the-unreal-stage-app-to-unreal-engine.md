@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Connect the Unreal Stage app to a desktop Unreal Engine session.
+
 ## Connection Screen
 
 After launching Unreal Stage on the tablet, the app will ask you to connect to an Unreal Engine Editor instance based on an IP address. It will scan the network and if any Unreal Engine instances that have remote control enabled are discovered, they will automatically appear as selectable options in the list. The app will remember the last IP address you connected to and you may also manually enter an IP address if none are detected.

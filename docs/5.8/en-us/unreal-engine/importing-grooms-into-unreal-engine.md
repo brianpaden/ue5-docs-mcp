@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn about importing grooms into your project and about the groom importer settings.
+
 In this page, you'll learn about the groom import process and available options when importing an Alembic (\*.abc) file with a groom.
 
 ## Prerequisites
@@ -13,7 +15,9 @@ Importing an Alembic file and rendering its groom in Unreal Engine requires the 
 * Alembic Groom Importer
 * Groom
 
-Enabling plugins requires the editor to be restarted. For more information on setting up a project to use grooms, see [Setting up a Project to use Grooms](https://dev.epicgames.com/documentation/unreal-engine/setting-up-a-project-for-grooms-in-unreal-engine?application_version=5.8).
+> [!WARNING]
+>
+> Enabling plugins requires the editor to be restarted. For more information on setting up a project to use grooms, see [Setting up a Project to use Grooms](setting-up-a-project-for-grooms-in-unreal-engine.md).
 
 ## Groom Import Process
 
@@ -26,16 +30,18 @@ The flow works like this:
 1. Create your groom in your preferred Digital Content Creation (DCC) application, such as Autodesk Maya.
 2. Export the groom as an Alembic (\*.abc) file.
 3. Import the Alembic file with the groom into Unreal Engine.
-4. (Optional) Create a [Groom Binding](https://dev.epicgames.com/documentation/unreal-engine/setting-up-bindings-for-grooms-in-unreal-engine?application_version=5.8) asset in the Content Browser and link it to your skeletal mesh.
+4. (Optional) Create a [Groom Binding](setting-up-bindings-for-grooms-in-unreal-engine.md) asset in the Content Browser and link it to your skeletal mesh.
 5. Place the groom asset in the Level.
    * This can be done as an actor on its own or as part of a Blueprint using a Groom component.
 6. Attach the Groom component to a Skeletal Mesh Socket with Transfer Skinning.
 7. Set up and assign a material using the Hair domain to the groom asset.
    Once these steps are completed, you will have an interactive groom that you can use on any animated skeletal mesh that it's attached to.
 
-For a more complete walk through of this process, see the [Groom Quick Start Guide](https://dev.epicgames.com/documentation/unreal-engine/hair-simulation-and-rendering-quick-start-guide-in-unreal-engine?application_version=5.8).
-
-Additional details about setting up your groom for export from your DCC application and import into Unreal Engine are covered in the [Alembic for Grooms Specification](https://dev.epicgames.com/documentation/unreal-engine/using-alembic-for-grooms-in-unreal-engine?application_version=5.8). It covers the schema that enables Unreal Engine to import grooms directly.
+> [!NOTE]
+>
+> For a more complete walk through of this process, see the [Groom Quick Start Guide](hair-simulation-and-rendering-quick-start-guide-in-unreal-engine.md).
+>
+> Additional details about setting up your groom for export from your DCC application and import into Unreal Engine are covered in the [Alembic for Grooms Specification](using-alembic-for-grooms-in-unreal-engine.md). It covers the schema that enables Unreal Engine to import grooms directly.
 
 ## Groom Import Options
 
@@ -56,7 +62,7 @@ The **Conversion** section includes options to rotate and scale the groom asset 
 | **Rotation** | Sets the rotation in Euler angles (degrees) to fix up or front axes. |
 | **Scale** | Scales the value to convert the file unit into centimeters. |
 
-The **Preview** section includes all the imported groups of the groom. For each group, you can visualize the number of rendering curves and guides, and configure both decimation and interpolation settings. Both settings can be edited later from the [Groom Asset Editor](https://dev.epicgames.com/documentation/unreal-engine/groom-asset-editor-user-guide-in-unreal-engine?application_version=5.8) after import.
+The **Preview** section includes all the imported groups of the groom. For each group, you can visualize the number of rendering curves and guides, and configure both decimation and interpolation settings. Both settings can be edited later from the [Groom Asset Editor](groom-asset-editor-user-guide-in-unreal-engine.md) after import.
 
 ![Groom Import Options Preview Settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1df428e8-d745-4867-af8f-456caa15b812/groom-import-options-3.png)
 

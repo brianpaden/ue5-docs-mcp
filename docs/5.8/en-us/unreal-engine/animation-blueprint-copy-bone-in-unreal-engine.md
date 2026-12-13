@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-With the **Copy Bone** [Animation Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8) node, you can copy transform data such as **Translation**, **Rotation**, and **Scale**, from a **Source Bone** to a **Target Bone**.
+Describes the Copy Bone node which copies the Transform data or any component of it from one bone to another.
+
+With the **Copy Bone** [Animation Blueprint](animation-blueprints-in-unreal-engine.md) node, you can copy transform data such as **Translation**, **Rotation**, and **Scale**, from a **Source Bone** to a **Target Bone**.
 
 ![copy bone animation blueprint node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5e2b1f54-3235-4420-8580-bcb8f048b696/copybone.png)
 
@@ -15,7 +17,7 @@ Using a simple implementation, you can use the Copy Bone node to copy the positi
 | copy bone demo disabled | copy bone demo enabled |
 | Copy Bone Disabled | Copy Bone Enabled |
 
-You can use this implementation of the Copy Bone node to pass an object from one of the [Skeletal Mesh](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-assets-in-unreal-engine?application_version=5.8)'s hands to the other during animation playback.
+You can use this implementation of the Copy Bone node to pass an object from one of the [Skeletal Mesh](skeletal-mesh-assets-in-unreal-engine.md)'s hands to the other during animation playback.
 
 In the **AnimGraph**, you can toggle the different components of motion, including **Translation**, **Rotation**, and **Scale**, to apply the **Source Bone** motion to the **Target Bone**.
 
@@ -29,9 +31,9 @@ Here you can reference the Copy Bone node's properties.
 
 | Property | Description |
 | --- | --- |
-| **Source Bone** | Select a bone from the character's [skeleton](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8) as the source of the motion data applied to the **Target Bone**. |
-| **Target Bone** | Select a bone from the character's [skeleton](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8) as the destination for the motion data. |
+| **Source Bone** | Select a bone from the character's [skeleton](skeletons-in-unreal-engine.md) as the source of the motion data applied to the **Target Bone**. |
+| **Target Bone** | Select a bone from the character's [skeleton](skeletons-in-unreal-engine.md) as the destination for the motion data. |
 | **Copy Translation** | Applies the **Translation** motion from the **Source Bone** to the **Target Bone**. By default this property appears as a Boolean on the node in the **AnimGraph**. |
 | **Copy Rotation** | Applies the **Rotation** motion from the **Source Bone** to the **Target Bone**. By default this property appears as a Boolean on the node in the **AnimGraph**. |
 | **Copy Scale** | Applies the **Scale** motion from the **Source Bone** to the **Target Bone**. By default this property appears as a Boolean on the node in the **AnimGraph**. |
-| **Control Space** | Select in which space the **Source Bone** motion is calculated and applied to the **Target Bone**.   * **World Space**: copies the absolute position of the **Source Bone** in world space. * **Component Space**: copies the position and motion data of the **Source Bone** within the [Skeletal Mesh](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-assets-in-unreal-engine?application_version=5.8)'s reference frame. * **Parent Bone Space**: copies the position and motion data of the **Source Bone** relative to the parent bone. * **Bone Space**: copies the position and motion data of the **Source Bone** within its own reference frame. |
+| **Control Space** | Select in which space the **Source Bone** motion is calculated and applied to the **Target Bone**.   * **World Space**: copies the absolute position of the **Source Bone** in world space. * **Component Space**: copies the position and motion data of the **Source Bone** within the [Skeletal Mesh](skeletal-mesh-assets-in-unreal-engine.md)'s reference frame. * **Parent Bone Space**: copies the position and motion data of the **Source Bone** relative to the parent bone. * **Bone Space**: copies the position and motion data of the **Source Bone** within its own reference frame. |

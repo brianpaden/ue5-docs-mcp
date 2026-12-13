@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A guide to help you quickly start using the Niagara visual effects system.
+
 ## Goals
 
 The Niagara Quick Start is designed to get you acquainted with creating visual effects (VFX) in Unreal Engine using Niagara. You will create a puff of smoke effect and attach it to your character's footsteps. It will look like the following.
@@ -18,24 +20,8 @@ The Niagara Quick Start is designed to get you acquainted with creating visual e
 
 ## 1 - Setting Up Your Project
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For the duration of this guide, use the <strong>Blueprint Third Person Template</strong> project with <strong>Starter Content</strong> enabled. If you have not created a project in Unreal Engine, see <a data-document-id=\"3222330\" href=\"https://dev.epicgames.com/documentation/unreal-engine/creating-a-new-project-in-unreal-engine?application_version=5.8\">Create a Project</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For the duration of this guide, use the **Blueprint Third Person Template** project with **Starter Content** enabled. If you have not created a project in Unreal Engine, see [Create a Project](creating-a-new-project-in-unreal-engine.md).
 
 1. Launch **Unreal Engine** from the **Epic Games Launcher**.
 2. Click **Games**, then select the **Third Person Template**. Enable **Starter Content**.
@@ -55,7 +41,7 @@ The first thing you need for your project is a mesh shape for your effect. The s
 
 - Create your model in the 3D software of your choice, then export it as an **.fbx** file to easily import it into Unreal Engine.
 - Browse for a free cloud model on a site like [Sketchfab](https://sketchfab.com/), then import it into Unreal Engine.
-- Model the cloud directly in Unreal Engine using the [Modeling Mode](https://dev.epicgames.com/documentation/unreal-engine/getting-started-with-modeling-mode?application_version=5.8) tools.
+- Model the cloud directly in Unreal Engine using the [Modeling Mode](getting-started-with-modeling-mode.md) tools.
 
 Create or download a cloud model similar to the following.
 
@@ -63,74 +49,21 @@ Create or download a cloud model similar to the following.
 
 _Click image for full size._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The cloud asset used in this tutorial is from <a href=\"https://sketchfab.com\">Sketchfab</a>. This model is called <strong>CLOUD high poly</strong>, created by and copyrighted to <strong>gaelinix</strong>. This model is licenced under the <a href=\"https://creativecommons.org/licenses/by/4.0/\">Creative Commons Attribution license</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "You can <a href=\"https://sketchfab.com/3d-models/cloud-high-poly-7f3c3f525f8e42d3b99dcfe3abbc5e54\">download the model here</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The cloud asset used in this tutorial is from [Sketchfab](https://sketchfab.com). This model is called **CLOUD high poly**, created by and copyrighted to **gaelinix**. This model is licenced under the [Creative Commons Attribution license](https://creativecommons.org/licenses/by/4.0/).
+>
+> You can [download the model here](https://sketchfab.com/3d-models/cloud-high-poly-7f3c3f525f8e42d3b99dcfe3abbc5e54).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can also model your own cloud. Even if you do not have access to a high-end 3D modeling application like 3DS Max or Maya, you can use an open-source 3D modeling application such as <a href=\"http://blender.org\">Blender</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> You can also model your own cloud. Even if you do not have access to a high-end 3D modeling application like 3DS Max or Maya, you can use an open-source 3D modeling application such as [Blender](http://blender.org).
 
 Once you have the model created or downloaded, create a place to store that model in the **Content** folder for easy organization.
 
 1. In the Content Browser, right-click and select **New Folder** to create a folder for your assets. Name it **Cloud**. ![Create Cloud Folder](https://dev.epicgames.com/community/api/documentation/image/15176259-13d5-4e2b-9112-ba133d0d7c64)
 2. Drag and drop your 3D model into the Content Browser to import it into your project.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For more information on how to import your model into Unreal Engine, see <a data-document-id=\"3222904\" href=\"https://dev.epicgames.com/documentation/unreal-engine/importing-assets-directly-into-unreal-engine?application_version=5.8\">Importing Content</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> For more information on how to import your model into Unreal Engine, see [Importing Content](importing-assets-directly-into-unreal-engine.md).
 
 ### Create and Configure a Material
 
@@ -172,24 +105,8 @@ Next you will create your Niagara system.
 
 _Click image for full size._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you only have one emitter in your Niagara System, renaming it is optional. However, if you create a Niagara system with more than one emitter, naming them is important for organization and clarity.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> If you only have one emitter in your Niagara System, renaming it is optional. However, if you create a Niagara system with more than one emitter, naming them is important for organization and clarity.
 
 ### Configure the Render Group
 
@@ -201,24 +118,8 @@ The Emitter is set up as a vertical stack, broken up into groups. The default gr
 - Particle Update
 - Render
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To find out more about Emitter Groups and how they work, see the <a data-document-id=\"3226874\" href=\"https://dev.epicgames.com/documentation/unreal-engine/overview-of-niagara-effects-for-unreal-engine?application_version=5.8\">Niagara Overview</a> page.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> To find out more about Emitter Groups and how they work, see the [Niagara Overview](overview-of-niagara-effects-for-unreal-engine.md) page.
 
 Because you are using a 3D model to generate the effect, you need to set up the Render group first in order to see the preview.
 
@@ -236,24 +137,8 @@ _Click image for full size._
 5. Click the dropdown next to **Explicit Mat**, then select the material you made in the Project Setup section. ![Set the Material](https://dev.epicgames.com/community/api/documentation/image/f575ecaa-8d1e-4a10-a434-2881c4a816f7)
 6. From the **Content Browser**, drag your Niagara system into your Level. Position it near the foot of the Player Character, so you can check the size and shape of the effect in relationship to the character.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When you make a particle effect, it is always a good idea to drag your system into your level. This gives you a chance to see every change and edit in context.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> When you make a particle effect, it is always a good idea to drag your system into your level. This gives you a chance to see every change and edit in context.
 
 #### Section Result
 
@@ -263,24 +148,8 @@ After completing this section, you have a Niagara system and an emitter instance
 
 The Niagara Editor displays each emitter as a stack, with several groups of settings. You will edit the modules in each group one at a time.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This effect does not have any modules in the Emitter Spawn group, so you will skip that section. For more information on the different groups and what they do, see the <a data-document-id=\"3226874\" href=\"https://dev.epicgames.com/documentation/unreal-engine/overview-of-niagara-effects-for-unreal-engine?application_version=5.8\">Niagara Overview</a> page.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This effect does not have any modules in the Emitter Spawn group, so you will skip that section. For more information on the different groups and what they do, see the [Niagara Overview](overview-of-niagara-effects-for-unreal-engine.md) page.
 
 ### Configure the Emitter Update Group
 
@@ -288,7 +157,7 @@ First you will edit the modules in the Emitter Update group. Modules placed in t
 
 1. In the **System Overview**, click the **Emitter Update** group to open it in the **Selection** panel. ![Select the Emitter Update Group](https://dev.epicgames.com/community/api/documentation/image/a017f021-65aa-40f1-8975-17640b4da360)
 2. Expand the **Emitter State** module. By default, the **Life Cycle Mode** should be set to **Self**.
-3. Change the **Emitter State** settings to the following values. This will give you a dust poof that appears once and then dissipates. ![Set the Life Cycle Settings](https://dev.epicgames.com/community/api/documentation/image/a7c47f3f-c935-4b92-8eca-ce07225339c1)
+3. Change the **Emitter State** settings to the following values. This will give you a dust poof that appears once and then dissipates. ![Set the Life Cycle Settings](https://dev.epicgames.com/community/api/documentation/image/a7c47f3f-c935-4b92-8eca-ce07225339c1) | Parameter | Value | | --- | --- | | **Life Cycle Mode** | Self | | **Inactive Response** | Complete | | **Loop Behavior** | Once | | **Loop Duration Mode** | Fixed | | **Loop Duration** | 1 |
 4. Expand the **Spawn Burst Instantaneous** module. Set the **Spawn Count** to **10**. A spawn count of 10 gives us a dust cloud that is big enough to be visible, but small enough to be plausible.
 
 ![Set the Spawn Count](https://dev.epicgames.com/community/api/documentation/image/d59e0cef-9bec-4314-a777-d2ce277c2664)
@@ -300,17 +169,17 @@ _Click image for full size._
 Next, you will edit the modules in the Particle Spawn group. These are behaviors that apply to particles when they first spawn.
 
 1. In the **System Overview**, click the **Particle Spawn** group to open it in the **Selection** panel. ![Select the Particle Spawn Group](https://dev.epicgames.com/community/api/documentation/image/dabb86b5-8dd0-4ae9-98e8-e24836751c73)
-2. Expand the **Initialize Particle** module. Under **Point Attributes**, locate the **Lifetime Mode** dropdown. Use the dropdown to select **Random**. This adds **Minimum** and **Maximum** fields to the Lifetime value. This will add some variation in how long each particle displays. Set the Minimum and Maximum fields to the following. ![Set the Lifetime Settings](https://dev.epicgames.com/community/api/documentation/image/81fb3ca7-f73f-4250-9fc6-1f29edd51d37)
+2. Expand the **Initialize Particle** module. Under **Point Attributes**, locate the **Lifetime Mode** dropdown. Use the dropdown to select **Random**. This adds **Minimum** and **Maximum** fields to the Lifetime value. This will add some variation in how long each particle displays. Set the Minimum and Maximum fields to the following. ![Set the Lifetime Settings](https://dev.epicgames.com/community/api/documentation/image/81fb3ca7-f73f-4250-9fc6-1f29edd51d37) | Setting | Value | | --- | --- | | **Minimum** | .4 | | **Maximum** | .6 |
 3. Locate the **Color** setting. In the example, the **Color** is set to a light tan color that looks like dust. Click on the color swatch, then use a color picker to choose a color. This value is saved to **Particle Color**, that you already connected to the material in the Project Setup step. ![Set the Particle Color](https://dev.epicgames.com/community/api/documentation/image/b9139bae-22ae-4d59-9c1a-6c37ea69015f)
-4. You will add some variation to the size of the particles by adding a random factor to the mesh scale. Under **Mesh Attributes**, locate the **Mesh Scale Mode** dropdown. Select **Random Uniform**. Set the following values for **Mesh Uniform Scale Min** and **Mesh Uniform Scale Max**. ![Set the Mesh Size](https://dev.epicgames.com/community/api/documentation/image/fa1dc0b2-3dab-49f6-8f6d-8d922c1bfc3c)
+4. You will add some variation to the size of the particles by adding a random factor to the mesh scale. Under **Mesh Attributes**, locate the **Mesh Scale Mode** dropdown. Select **Random Uniform**. Set the following values for **Mesh Uniform Scale Min** and **Mesh Uniform Scale Max**. ![Set the Mesh Size](https://dev.epicgames.com/community/api/documentation/image/fa1dc0b2-3dab-49f6-8f6d-8d922c1bfc3c) | Setting | Value | | --- | --- | | Mesh Uniform Scale Min | 1.0 | | Mesh Uniform Scale Max | 2.0 |
 5. With the **Particle Spawn** group selected, click the **Plus sign** icon (**+**) to add a new module to this group. Select **Orientation > Initial Mesh Orientation**. This contains rotation settings for your particle mesh. You want to add some rotation to the shape so it is less uniform. This will make the dust cloud look a little more natural. ![Add the Initial Mesh Orientation Module](https://dev.epicgames.com/community/api/documentation/image/1179b14f-3a36-4b31-b2b0-efffc77cd9d3)
 6. Under **Rotation**, click to enable initial rotation in the module. Click the downward arrow next to **Rotation**, then select **Dynamic Inputs > Random Ranged Vector**. ![Set Rotation to Random Range Vector](https://dev.epicgames.com/community/api/documentation/image/4b7e9b64-390f-4c81-8d9f-8109ef839b37)
 7. Minimum and maximum values generate a random factor to the initial rotation. Leave the **Minimum** and **Maximum** values at their default. ![Set Rotation values](https://dev.epicgames.com/community/api/documentation/image/0a9e0924-c3f2-4c6b-87e0-437f8f344df2)
 8. With the **Particle Spawn** group selected, click the **Plus sign** icon (**+**) to add a new module. Select **Location > Shape Location**. The Shape Location module lets you set a region in which new particles are created when they are born. ![Add Shape Location Module](https://dev.epicgames.com/community/api/documentation/image/ec363c5b-7abe-4d7e-b959-e1a0d60cafc1)
-9. For this example, set **Shape Primitive** to **Cylinder**. You can experiment with different shapes in future examples depending on the look you want to achieve. For now, you want the dust cloud to stay close to the ground, so change the **Cylinder Height** to **1**. You do not want the dust cloud to be too much bigger than the foot, so change the **Cylinder Radius** to **10**. ![Set Shape Location Settings](https://dev.epicgames.com/community/api/documentation/image/a26d70b8-ef6e-4e33-81e9-3683ff881016)
+9. For this example, set **Shape Primitive** to **Cylinder**. You can experiment with different shapes in future examples depending on the look you want to achieve. For now, you want the dust cloud to stay close to the ground, so change the **Cylinder Height** to **1**. You do not want the dust cloud to be too much bigger than the foot, so change the **Cylinder Radius** to **10**. ![Set Shape Location Settings](https://dev.epicgames.com/community/api/documentation/image/a26d70b8-ef6e-4e33-81e9-3683ff881016) | Setting | Value | | --- | --- | | Shape Primitive | Cylinder | | Cylinder Height | 1.0 | | Cylinder Radius | 10.0 |
 10. With the **Particle Spawn** group selected, click the **Plus sign** icon (**+**) to add a new module to this group. Select **Velocity > Add Velocity**. When you add velocity in the Particle Spawn group, it adds an initial velocity to the particles at the moment of their birth, at the specified speed. ![Add an Add Velocity Module](https://dev.epicgames.com/community/api/documentation/image/aa377287-cbe3-41f0-9239-a301ee9a65fa)
 11. Set the **Velocity Mode** to **From Point**. This will apply velocity radially outwards from the origin point of the Niagara system. Set the **Velocity Speed** to **20**. you do not want the particles to spread too far, just enough to represent dust that is disturbed by the runner's footsteps. You can adjust this value as needed to achieve the look you like. ![Set the Add Velocity Settings](https://dev.epicgames.com/community/api/documentation/image/adf701c7-274e-475a-8c7e-be194e1b918f)
-12. With the **Particle Spawn** group selected, click the **Plus sign** icon (**+**) to add a new module to this group. Select **Forces > Acceleration Force**. You are going to use this to give the dust cloud a small amount of upward momentum, so the dust cloud spreads out and up from the character's footstep. ![Add the Acceleration Force Module](https://dev.epicgames.com/community/api/documentation/image/c16b4071-661b-4f6a-99a1-39caf75fcb8d)
+12. With the **Particle Spawn** group selected, click the **Plus sign** icon (**+**) to add a new module to this group. Select **Forces > Acceleration Force**. You are going to use this to give the dust cloud a small amount of upward momentum, so the dust cloud spreads out and up from the character's footstep. ![Add the Acceleration Force Module](https://dev.epicgames.com/community/api/documentation/image/c16b4071-661b-4f6a-99a1-39caf75fcb8d) > [!WARNING] > An error displays after you add a velocity or force module, because added modules are always positioned at the bottom of the group's stack. That positioning places them after the **Solve Forces and Velocity** module. All velocity and force modules need to be placed above the solver to be properly computed.
 13. Click **Fix Issue** to resolve this error. Alternatively, You could manually move the module above Solve Forces and Velocity by dragging it up in the stack. ![Solve Forces and Velocity Warning](https://dev.epicgames.com/community/api/documentation/image/d72e366c-90b3-4185-8db2-87cd86068468)
 14. In the Acceleration Force module, set the **Acceleration** to **X:0, Y:0, and Z:200**. Now the dust cloud spreads out and up, but the upward momentum is a little too much. In the Particle Update step, you will add drag to slow down the upward momentum of the dust particles on each frame.
 
@@ -324,10 +193,10 @@ Finally, you will edit the settings in the Particle Update group. These behavior
 
 1. In the **System Overview**, click the **Particle Update** group to open it in the **Selection** panel. ![Select the Particle Update Group](https://dev.epicgames.com/community/api/documentation/image/6ec88753-fad0-452f-aa2e-970b377884eb)
 2. Click the **Trashcan** icon to delete the **Scale Color** module. You will not need it for this effect. ![Delete the Scale Color Module](https://dev.epicgames.com/community/api/documentation/image/9a0c355a-2585-4cea-9715-32e92b9c59a2)
-3. With the **Particle Update** group selected, click the **Plus sign** icon (**+**) to add a new module. Select **Materials > Dynamic Material Parameters**. This is how you will connect to the Erode Dynamic Parameter in your Material. ![Add the Dynamic Material Parameters Module](https://dev.epicgames.com/community/api/documentation/image/46cfe10e-daa4-425a-9343-7e11380fce4b)
+3. With the **Particle Update** group selected, click the **Plus sign** icon (**+**) to add a new module. Select **Materials > Dynamic Material Parameters**. This is how you will connect to the Erode Dynamic Parameter in your Material. > [!TIP] > You can drag to reorder modules in the emitter in the System Overview. However, you cannot reorder modules in the Selection panel. ![Add the Dynamic Material Parameters Module](https://dev.epicgames.com/community/api/documentation/image/46cfe10e-daa4-425a-9343-7e11380fce4b)
 4. In the **Dynamic Material Parameters** module, you see the **Erode** parameter you set up in your material. Click the downward arrow for Erode, and select **Dynamic Inputs > Float from Curve**. ![Set Erode to Float From Curve](https://dev.epicgames.com/community/api/documentation/image/b7a1e14e-64cc-4e9c-a25d-6e9bf6f57601)
 5. In the curve editor, click the **Drop Off** template to apply that style to the curve. This will make the material fade out over time. ![Apply the Drop Off Template to Float From Curve](https://dev.epicgames.com/community/api/documentation/image/638240a6-82a5-4dfe-ab0f-76b6b066d765)
-6. With the **Particle Update** group selected, click the **Plus sign** icon (**+**) to add a module to this group. Select **Forces > Drag**. ![Add Drag Module](https://dev.epicgames.com/community/api/documentation/image/3a0a7714-8e96-4f6d-a571-81aef4859f23)
+6. With the **Particle Update** group selected, click the **Plus sign** icon (**+**) to add a module to this group. Select **Forces > Drag**. > [!WARNING] > An error displays after you add a velocity or force module, because added modules are always positioned at the bottom of the group's stack. That positioning places them after the Solve Forces and Velocity module. Click **Fix Issue** to resolve this error. ![Add Drag Module](https://dev.epicgames.com/community/api/documentation/image/3a0a7714-8e96-4f6d-a571-81aef4859f23)
 7. In the Drag module, set the **Drag** to **8**. The **Drag** setting interacts with the acceleration force and keeps the dust cloud's upward movement from seeming too unrealistic.
 
 ![Set the Drag Settings](https://dev.epicgames.com/community/api/documentation/image/17f74636-8779-4c69-8aff-b29060b9c7d7)
@@ -374,6 +243,6 @@ You have finished making the effect in the Quick Start guide. It should look sim
 
 Now that you have created a basic effect and attached it to a character, you can try some other related tutorials to do more with this character. You can also make more effects in Niagara.
 
-- You can use a [Ribbon](https://dev.epicgames.com/documentation/unreal-engine/how-to-create-a-ribbon-effect-in-niagara-for-unreal-engine?application_version=5.8) to create a trail behind your character as it runs.
-- You can check out our [Animation tutorials](https://dev.epicgames.com/documentation/unreal-engine/animation-workflow-guides-and-examples-in-unreal-engine?application_version=5.8) to learn how to create or modify additional animations for your character.
-- You can learn how to use [Animation Blueprints](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8) to do even more with your character.
+- You can use a [Ribbon](how-to-create-a-ribbon-effect-in-niagara-for-unreal-engine.md) to create a trail behind your character as it runs.
+- You can check out our [Animation tutorials](animation-workflow-guides-and-examples-in-unreal-engine.md) to learn how to create or modify additional animations for your character.
+- You can learn how to use [Animation Blueprints](animation-blueprints-in-unreal-engine.md) to do even more with your character.

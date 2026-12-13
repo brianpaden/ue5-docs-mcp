@@ -4,8 +4,10 @@
 
 > Application Version: 5.8
 
-[Blend Spaces](https://dev.epicgames.com/documentation/unreal-engine/blend-spaces-in-unreal-engine?application_version=5.8) are special assets which can be sampled in **AnimGraphs** that allow for blending of animations based on the values of two inputs.
-Simple blending between two animations based on a single input can be performed using one of the standard [Blend Nodes](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-blend-nodes-in-unreal-engine?application_version=5.8) available in Animation Blueprints.
+Example of a Blend Space used to blend a character's animations from walking and jogging.
+
+[Blend Spaces](blend-spaces-in-unreal-engine.md) are special assets which can be sampled in **AnimGraphs** that allow for blending of animations based on the values of two inputs.
+Simple blending between two animations based on a single input can be performed using one of the standard [Blend Nodes](animation-blueprint-blend-nodes-in-unreal-engine.md) available in Animation Blueprints.
 Blend Spaces provide a means of doing more complex blending between multiple animations based on multiple values (currently limited to two).
 
 In this How-to, we use a Blend Space to blend between walking and jogging animations based on the character's movement speed and movement direction.
@@ -14,11 +16,13 @@ In this How-to, we use a Blend Space to blend between walking and jogging animat
 
 ## Steps
 
-For this guide, we are using the **Blueprint Third Person Template** project and have added the **Animation Starter Pack** to the project.
-
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/84b55282-84fe-4eee-99e5-80eafca019bf/animationassetpack.png)
-
-You can download the Animation Starter pack for free through the **Marketplace** from the Epic Launcher.
+> [!NOTE]
+>
+> For this guide, we are using the **Blueprint Third Person Template** project and have added the **Animation Starter Pack** to the project.
+>
+> ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/84b55282-84fe-4eee-99e5-80eafca019bf/animationassetpack.png)
+>
+> You can download the Animation Starter pack for free through the **Marketplace** from the Epic Launcher.
 
 1. In your project in the **Content/ThirdPersonBP/Blueprints** folder, open the **ThirdPersonGameMode** and set the **Default Pawn Class** to **Ue4ASP\_Character**.
 
@@ -93,7 +97,7 @@ You can download the Animation Starter pack for free through the **Marketplace**
 
     ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/47d2a952-60c2-4bf3-8515-301a427c2a38/blendspace12.png)
 
-    This [State Machine](https://dev.epicgames.com/documentation/unreal-engine/state-machines-in-unreal-engine?application_version=5.8) already has a Jog State and in it, a Blend Space for different Jogging motions.
+    This [State Machine](state-machines-in-unreal-engine.md) already has a Jog State and in it, a Blend Space for different Jogging motions.
 13. From the **Asset Browser**, drag the **MyBlendSpace** asset into the graph and replace the **BS\_Jog** Blend Space as shown below.
 
     ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/dc297be9-e558-41e1-b21a-523c8f7a0f2b/blendspace13.png)
@@ -128,6 +132,8 @@ You can download the Animation Starter pack for free through the **Marketplace**
 20. Click **Compile** then click the **Play** in editor button from the Toolbar.
 
 ## End Result
+
+[Video: 0\_w0tct4kb](https://dev.epicgames.com/community/api/cms/videos/0_w0tct4kb/embed.html)
 
 When playing in the Editor, using **WASD** to move around, the character will now walk by default and blend between walking animations when changing directions.
 While standing, pressing and holding **Left Shift** while using WASD will cause the character to blend from the walk/aim animation to a lowered/aim jog animation, essentially creating a sprint for the character.

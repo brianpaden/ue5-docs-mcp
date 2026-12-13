@@ -4,49 +4,21 @@
 
 > Application Version: 5.8
 
+An overview of the PCG editor tools mode.
+
 The **PCG editor tool mode** is a feature you can use to place PCG content in levels, including splines, surfaces, painting, and volumes, using a library of customizable tools to create presets that leverage the PCG framework, each with an associated PCG Graph and parameters.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "\n\nIf you used the UE 5.7 preview, your PCG Editor Mode settings might not \nhave the default setup. If your PCG Editor Mode window does not open and\n instead shows an error, open the <b>Plugins - PCG Editor Mode Settings</b> in the <b>Editor Preferences</b>, then click <b>Reset to Defaults</b> in the upper right corner.\n\n",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> If you used the UE 5.7 preview, your PCG Editor Mode settings might not
+> have the default setup. If your PCG Editor Mode window does not open and
+> instead shows an error, open the **Plugins - PCG Editor Mode Settings** in the **Editor Preferences**, then click **Reset to Defaults** in the upper right corner.
 
 To access the PCG editor mode, open the **Modes** dropdown menu and select **PCG**.
 
 ![PCG in the Mode menu](https://dev.epicgames.com/community/api/documentation/image/b3e4c4b9-2596-47f7-89d4-07b0ae70a730)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "While this is a first version of this mode, we will improve it over time and make it flexible, so that in addition to setting up and placing default graphs and actors, you can also extend the available tools.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> While this is a first version of this mode, we will improve it over time and make it flexible, so that in addition to setting up and placing default graphs and actors, you can also extend the available tools.
 
 ![PCG editor tools](https://dev.epicgames.com/community/api/documentation/image/cd963921-f30e-4f34-87a3-7f2a4339fd92)
 
@@ -57,24 +29,8 @@ When you select one of the tools, the results depend on whether you have an appr
 - If an actor is selected, it adds a PCG component to the actor if needed, and creates a new tool data asset if none exists.
 - If no actor is selected, an actor is created to perform the operation, which changes based on the selected graph or preset.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Tool buttons are disabled when you select an actor that isn't the correct actor class or that doesn’t have the right components for the graph to run properly on it. Similarly, any presets that aren't compatible with the selected actor aren't shown.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Tool buttons are disabled when you select an actor that isn't the correct actor class or that doesn’t have the right components for the graph to run properly on it. Similarly, any presets that aren't compatible with the selected actor aren't shown.
 
 Click on a tool button to start using the tool. This displays the **Apply** and **Cancel** buttons and a secondary row of buttons for presets.
 
@@ -113,7 +69,7 @@ You can use the **Draw Spline Surface** mode to define a spline-bound closed are
 
 ### Paint
 
-The **Paint** tool provides a way for you to paint on the world (based on collisions), or on the selected actor and is similar to the [Foliage mode](https://dev.epicgames.com/documentation/unreal-engine/foliage-mode-in-unreal-engine?application_version=5.8).
+The **Paint** tool provides a way for you to paint on the world (based on collisions), or on the selected actor and is similar to the [Foliage mode](foliage-mode-in-unreal-engine.md).
 
 This creates points at the locations where raycasts hit physical objects. You can also remove points when holding the shift key (the brush becomes red). This tool uses the **PaintTool** tool tag.
 
@@ -129,7 +85,7 @@ The **Volume** tool provides a way for you to create new PCG volumes by first dr
 
 ### Spline Controls
 
-Draw modes control how you interact with the tool and are similar to other [spline tools](https://dev.epicgames.com/documentation/unreal-engine/draw-spline-tool-in-unreal-engine?application_version=5.8).
+Draw modes control how you interact with the tool and are similar to other [spline tools](draw-spline-tool-in-unreal-engine.md).
 
 ### Raycast Rules
 

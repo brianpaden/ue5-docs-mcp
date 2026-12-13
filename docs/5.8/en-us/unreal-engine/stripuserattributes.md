@@ -1,6 +1,6 @@
 # StripUserAttributes
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/StripUserAttributes
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/stripuserattributes
 
 > Application Version: 5.8
 

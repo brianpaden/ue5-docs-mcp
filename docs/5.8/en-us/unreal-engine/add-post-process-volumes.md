@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-In this tutorial, you’ll create a nighttime scene using the materials and assets from the [previous tutorial](https://dev.epicgames.com/documentation/unreal-engine/artist-03-create-materials-and-material-instances?application_version=5.8) and a selection of post-process effects including **exposure**, **bloom**, **lens flare**, and **color gradin****g**. You’ll also learn how to improve the quality of lighting and reflections in your scene using **post process volumes** and [Lumen Global Illumination and Reflections](https://dev.epicgames.com/documentation/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine?application_version=5.5).
+Create post process volumes to control the look and performance of a level.
+
+In this tutorial, you’ll create a nighttime scene using the materials and assets from the [previous tutorial](artist-03-create-materials-and-material-instances.md) and a selection of post-process effects including **exposure**, **bloom**, **lens flare**, and **color gradin****g**. You’ll also learn how to improve the quality of lighting and reflections in your scene using **post process volumes** and [Lumen Global Illumination and Reflections](lumen-global-illumination-and-reflections-in-unreal-engine.md).
 
 **Post process effects**non-destructively change the look and feel of a level. You can picture these effects like applying a filter to a camera, or holding a color gel in front of the lens.
 
@@ -21,9 +23,9 @@ The only difference between the levels in the images below is **color grading** 
 
 Game developers use different types of post process effects to direct player attention, communicate gameplay information, and enhance visual storytelling. For example:
 
-- [Color Grading](https://dev.epicgames.com/documentation/unreal-engine/post-process-effects-in-unreal-engine?application_version=5.8) can mimic different times of day, change the mood of a scene, or visually communicate narrative devices such as flashbacks.
-- [Reflections](https://dev.epicgames.com/documentation/unreal-engine/post-process-effects-in-unreal-engine?application_version=5.8) can add realism and deepen immersion during gameplay.
-- [Bloom](https://dev.epicgames.com/documentation/unreal-engine/post-process-effects-in-unreal-engine?application_version=5.8) can be used in combination with [exposure](https://dev.epicgames.com/documentation/unreal-engine/post-process-effects-in-unreal-engine?application_version=5.8) and [lens flares](https://dev.epicgames.com/documentation/unreal-engine/post-process-effects-in-unreal-engine?application_version=5.8) to emphasize glow, reflectivity, or direct attention to an asset.
+- [Color Grading](post-process-effects-in-unreal-engine.md) can mimic different times of day, change the mood of a scene, or visually communicate narrative devices such as flashbacks.
+- [Reflections](post-process-effects-in-unreal-engine.md) can add realism and deepen immersion during gameplay.
+- [Bloom](post-process-effects-in-unreal-engine.md) can be used in combination with [exposure](post-process-effects-in-unreal-engine.md) and [lens flares](post-process-effects-in-unreal-engine.md) to emphasize glow, reflectivity, or direct attention to an asset.
 
 Multiple post process effects can be combined to establish a consistent visual style for a game, or used in specific gameplay situations. In the demonstration below, we used multiple effects to visually communicate when a player is underwater.
 
@@ -57,24 +59,8 @@ Notice two things in the video above. As the player walks down the hallway:
 - The **unbound** volume’s saturation is unchanged even when the player is **not inside** the volume. This is because unbound volumes apply effects **globally**; to the entire level. The scale and location of the volume doesn’t matter.
 - The **bound** volume’s saturation is only visible when the player is **inside** the volume. This is because bound volumes apply effects **locally**; to the area within their perimeter.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Later on, you’ll learn how to blend volumes to initiate effects as players approach their perimeter",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Later on, you’ll learn how to blend volumes to initiate effects as players approach their perimeter
 
 Volumes can layer hierarchically, like layers in a graphic design software. Unbound, or **global volumes**, layer over smaller, bound volumes inside a level. Similarly, you can set a layering priority for bound volumes that overlap one another.
 
@@ -88,7 +74,7 @@ Next, you’ll set up three post process volumes in your level and set their pri
 
 ## Set Up Global and Local Volumes
 
-Let’s revisit the post process volume you created in [Light a Scene](https://dev.epicgames.com/documentation/unreal-engine/artist-02-light-a-scene?application_version=5.8) and verify that it’s applying effects globally:
+Let’s revisit the post process volume you created in [Light a Scene](artist-02-light-a-scene.md) and verify that it’s applying effects globally:
 
 1. In the **Outliner**, search for the **PostProcessVolume** and select it.
 2. Rename this volume `PPV_Global`.
@@ -105,7 +91,7 @@ To create new volumes, follow these steps:
 2. Name the first volume `PPV_Room3` and the second `PPV_LevelTransition`. ![PPV-volume-options](https://dev.epicgames.com/community/api/documentation/image/7b4220c4-2e32-4dee-bdbe-21ae086ff43e)
 3. In the **Outliner**, select `PPV_Room3` and set its **Scale** to `8.5, 10, 5`.
 4. Set its **Location** to `1600, -1050, 370`. This should roughly surround Room 3. ![Room-3-with-yellow-box-of-the-volume](https://dev.epicgames.com/community/api/documentation/image/87b2dcaa-601f-47dc-a1b8-03e6f26ae112)
-5. Under **Post Process Volume Settings**, set **Priority** to `100`. ![Priority-set-to-100](https://dev.epicgames.com/community/api/documentation/image/10b00f33-d7e0-446b-b0c9-99ab3f9054cd)
+5. Under **Post Process Volume Settings**, set **Priority** to `100`. ![Priority-set-to-100](https://dev.epicgames.com/community/api/documentation/image/10b00f33-d7e0-446b-b0c9-99ab3f9054cd) > [!TIP] > Choose values with a wide range between them. This lets you insert and remove volumes without needing to update existing volume priority. For example, iterate by 10 or 100 between each value.
 6. Set the **Blend Radius** to `0` and verify that **Infinite Extent** is unchecked. ![Blend-radius-and-infinite-extent](https://dev.epicgames.com/community/api/documentation/image/2eb504e3-a413-4c17-b197-8572f449993f)
 7. Select `PPV_LevelTransition` and set its **Scale** to `1.5, 1.5, 2.5`.
 8. Set its **Location** to `2170, -1450, 600`. This should roughly surround the Level Transition Point. ![Arrow-to-the-transition-platform](https://dev.epicgames.com/community/api/documentation/image/23c0fc84-450a-4f42-b2f0-50eed44c9303)
@@ -126,7 +112,7 @@ In this section, you’ll experiment with effects from the following post-proces
 
 ### Exposure
 
-**[Exposure](https://dev.epicgames.com/documentation/unreal-engine/post-process-effects-in-unreal-engine?application_version=5.8)** controls the upper and lower limits of brightness in a level. Remember, post process volumes don't alter the properties of other actors within your level. In the demonstration below, the brightness of the **light source** isn’t changing. Instead, what’s changing is the **maximum amount of visible light** allowed into the camera lens.
+**[Exposure](post-process-effects-in-unreal-engine.md)** controls the upper and lower limits of brightness in a level. Remember, post process volumes don't alter the properties of other actors within your level. In the demonstration below, the brightness of the **light source** isn’t changing. Instead, what’s changing is the **maximum amount of visible light** allowed into the camera lens.
 
 In the real world, this effect is similar to how a camera’s aperture controls the amount of light it captures. Or, how your pupils dilate and constrict to adjust to different lighting conditions. This is why exposure in Unreal Engine is also called **Eye Adaptation**.
 
@@ -159,72 +145,26 @@ Test your level. Now, as you move towards Room 3, the exposure should change gra
 
 [Video: V_GO0SgG](https://dev.epicgames.com/community/api/cms/videos/V_GO0SgG/embed.html)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Your level may look different than ours even with the same exposure values. In the <a data-anchor-id=\"20156\" data-document-id=\"4596430\" href=\"https://dev.epicgames.com/documentation/unreal-engine/artist-04-expanded-material-instances?application_version=5.8#create-an-emissive-material\">previous tutorial</a>, we changed settings in the <b>Directional Light </b>to appear more like dusk.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Your level may look different than ours even with the same exposure values. In the [previous tutorial](artist-04-expanded-material-instances.md#create-an-emissive-material), we changed settings in the **Directional Light** to appear more like dusk.
 
 Next, you’ll adjust the glow of the neon signs with bloom.
 
 ### Bloom
 
-[Bloom](https://dev.epicgames.com/documentation/unreal-engine/post-process-effects-in-unreal-engine?application_version=5.8) is a lighting imperfection where light appears to bleed past the boundaries of a light source or reflection.
+[Bloom](post-process-effects-in-unreal-engine.md) is a lighting imperfection where light appears to bleed past the boundaries of a light source or reflection.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26261113,
-  "caption_left": "Bloom disabled.",
-  "image_right_id": 26261114,
-  "caption_right": "Bloom enabled.",
-  "image_left": {
-    "id": 26261113,
-    "file_name": "fftbloom_disabled.png",
-    "file_size": 724499,
-    "content_type": "image/png",
-    "created_at": "2025-11-11T22:18:18.756+00:00",
-    "height": 447,
-    "width": 790,
-    "storage_key": "7e32c6ef-b2cd-41ce-a184-0de4abd7e5f1",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26261114,
-    "file_name": "fftbloom_enabled.png",
-    "file_size": 721932,
-    "content_type": "image/png",
-    "created_at": "2025-11-11T22:18:23.728+00:00",
-    "height": 447,
-    "width": 790,
-    "storage_key": "af3b3e0c-ae2a-4c6a-927c-c7e8333e2033",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "7e32c6ef-b2cd-41ce-a184-0de4abd7e5f1",
-  "image_right_storage_key": "af3b3e0c-ae2a-4c6a-927c-c7e8333e2033",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Bloom disabled.](https://dev.epicgames.com/community/api/documentation/image/7e32c6ef-b2cd-41ce-a184-0de4abd7e5f1)
+
+_Bloom disabled._
+
+![Bloom enabled.](https://dev.epicgames.com/community/api/documentation/image/af3b3e0c-ae2a-4c6a-927c-c7e8333e2033)
+
+_Bloom enabled._
 
 In film, this imperfection comes from how camera sensors and lenses capture light, but the effect can be mimicked in games for artistic purposes. For example, bloom and exposure can be used to visually communicate that a player has entered a dream sequence, flashback, or is stunned after an explosion.
 
-In Unreal Engine, you’ve already seen bloom at work in the [previous tutorial](https://dev.epicgames.com/documentation/unreal-engine/artist-04-expanded-material-instances?application_version=5.8#create-an-emissive-material) when you increased your emissive material’s **Brightness** parameter above a value of 1.
+In Unreal Engine, you’ve already seen bloom at work in the [previous tutorial](artist-04-expanded-material-instances.md#create-an-emissive-material) when you increased your emissive material’s **Brightness** parameter above a value of 1.
 
 ![Emissive-mask-in-blueprints](https://dev.epicgames.com/community/api/documentation/image/f890131e-8164-4723-9312-485ce9ad0a7e)
 
@@ -239,24 +179,8 @@ Instead of adjusting the properties of each individual asset to achieve widespre
 
 [Video: V_bzWsqJ](https://dev.epicgames.com/community/api/cms/videos/V_bzWsqJ/embed.html)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "A threshold of -1 allows all colors in a level to affect bloom.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> A threshold of -1 allows all colors in a level to affect bloom.
 
 Next, you’ll add lens flare to the neons signs.
 
@@ -273,8 +197,8 @@ To create lens flares in your level, follow these steps:
 1. In the **Outliner**, select `PPV_Room3`.
 2. In the **Details** panel, expand **Lens > Lens Flares**.
 3. Check **Intensity** and set it to `0.5`.
-4. Check **BokehSize** and set it to `5`.
-5. Check **BokehShape** and search for `DefaultBokeh`. ![Bokeh-options-in-the-menu](https://dev.epicgames.com/community/api/documentation/image/5cc35dca-4ac1-4845-8aeb-6d01886c5b87)
+4. Check **BokehSize** and set it to `5`. > [!TIP] > Lower values produce sharper bokeh results with less dispersion and higher values produce more dispersion.
+5. Check **BokehShape** and search for `DefaultBokeh`. ![Bokeh-options-in-the-menu](https://dev.epicgames.com/community/api/documentation/image/5cc35dca-4ac1-4845-8aeb-6d01886c5b87) > [!NOTE] > In film, the geometric shape of **bokeh** particles comes from the shape of a camera’s aperture. Because of its prevalence in film, this effect is mimicked in games, where there are no physical apertures.
 
 Test out your work by moving and back forth in front of a light source or emissive Material in your level.
 
@@ -286,43 +210,13 @@ Next, you’ll use color grading to communicate gameplay mechanics to players.
 
 Much like in image editing software, you can use color grading to affect a level’s **Saturation**, **Contrast**, **Gamma**, **Gain**, **Offset**, **Tint**, and more.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26261153,
-  "caption_left": "Color grading disabled.",
-  "image_right_id": 26261155,
-  "caption_right": "Color grading enabled.",
-  "image_left": {
-    "id": 26261153,
-    "file_name": "HighresScreenshot00006.png",
-    "file_size": 2641948,
-    "content_type": "image/png",
-    "created_at": "2025-11-12T00:37:18.009+00:00",
-    "height": 1157,
-    "width": 2763,
-    "storage_key": "4ba22c51-faf3-43c7-9897-f648d9fb1716",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26261155,
-    "file_name": "HighresScreenshot00007b.png",
-    "file_size": 2927312,
-    "content_type": "image/png",
-    "created_at": "2025-11-12T00:42:49.637+00:00",
-    "height": 1157,
-    "width": 2763,
-    "storage_key": "9d2ee83b-32e0-4fb8-8a5e-085aae541266",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "4ba22c51-faf3-43c7-9897-f648d9fb1716",
-  "image_right_storage_key": "9d2ee83b-32e0-4fb8-8a5e-085aae541266",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Color grading disabled.](https://dev.epicgames.com/community/api/documentation/image/4ba22c51-faf3-43c7-9897-f648d9fb1716)
+
+_Color grading disabled._
+
+![Color grading enabled.](https://dev.epicgames.com/community/api/documentation/image/9d2ee83b-32e0-4fb8-8a5e-085aae541266)
+
+_Color grading enabled._
 
 With these tools, you can change the level’s perceived time of day, mood, or genre conventions. For example, sepia-tone is a style of color grading that suggests antiquity.
 
@@ -330,7 +224,7 @@ With these tools, you can change the level’s perceived time of day, mood, or g
 
 _Sepia-tone color grading in realtime._
 
-For your level, you’ll use color grading to communicate to the player when they’ve entered a Level Transition Point. The Level Transition Point is a game mechanic created in [Design a Puzzle Adventure](https://dev.epicgames.com/documentation/unreal-engine/design-a-puzzle-adventure-game-in-unreal-engine?application_version=5.8) that takes players to a new level.
+For your level, you’ll use color grading to communicate to the player when they’ve entered a Level Transition Point. The Level Transition Point is a game mechanic created in [Design a Puzzle Adventure](design-a-puzzle-adventure-game-in-unreal-engine.md) that takes players to a new level.
 
 ![Image-of-player-character-on-a-glowing-platform](https://dev.epicgames.com/community/api/documentation/image/64438711-256f-4826-ad57-b56560e744fc)
 
@@ -338,31 +232,15 @@ Currently, when you stand on the Level Transition Point, the Rect Light beneath 
 
 ![Glowing-platform-with-glowing-cube](https://dev.epicgames.com/community/api/documentation/image/a4211518-0ae3-462a-bd2b-1398a8ceb552)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If presented clearly and consistently, players learn to recognize and expect visual cues that signal game mechanics in your level.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> If presented clearly and consistently, players learn to recognize and expect visual cues that signal game mechanics in your level.
 
 To solve this problem with post-processing, follow these steps:
 
 1. In the **Outliner**, select `PPV_LevelTransition`.
-2. In the **Details** panel, expand **Color Grading > Global**, and check **Offset**.
+2. In the **Details** panel, expand **Color Grading > Global**, and check **Offset**. > [!TIP] > **Offset** impacts the darkest areas of a level, making it ideal for adjusting the overall hue of this dark room.
 3. Choose your own values or set **R** = `-1.0`, **G** = `-0.02`, **B** = `0.15`, and **Y** = `0.07`. ![Image](https://dev.epicgames.com/community/api/documentation/image/0c2319a0-8e4d-42a4-97dc-973b38232261) The room should now appear blue: ![Image](https://dev.epicgames.com/community/api/documentation/image/0dcd1f49-e9c1-4e8b-ac90-d46c0db3dc57)
-4. To correct the white hotspot created by the Point Light, expand **Color Grading > Highlights** and check **Contrast**.
+4. To correct the white hotspot created by the Point Light, expand **Color Grading > Highlights** and check **Contrast**. > [!TIP] > **Contrast** adjusts the difference between the darkest and lightest areas of a level. Here, reducing the contrast lowers white levels to fall within the threshold of the offset correction.
 5. Set the values to **R** = `0.5`, **G** = `0.8`, **B** = `0.7`, and **Y** = `1`. ![Image](https://dev.epicgames.com/community/api/documentation/image/3312ef4d-cbfb-4a80-91e8-b2ff6cdd019e) The hotspot should be less noticeable: ![Image](https://dev.epicgames.com/community/api/documentation/image/cf7fcaf7-bf03-4cbe-9fc4-ea0a3d381bd5)
 
 To test your work, right-click in the viewport and select **Play From Here**. When you run onto the JumpPad and land on the Level Transition Point, the screen should become blue.
@@ -384,7 +262,7 @@ A volume’s **Global Illumination** and **Reflections**settings contain differe
 | Method | Description |
 | --- | --- |
 | **None** | Disables any global illumination or reflection calculations. Light sources will not create bounce light or reflections, and shadows will appear solid black. |
-| **Lumen** | [Lumen Global Illumination (GI)](https://dev.epicgames.com/documentation/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine?application_version=5.5) is Unreal Engine's fully-dynamic global illumination system that works with all lighting types. |
+| **Lumen** | [Lumen Global Illumination (GI)](lumen-global-illumination-and-reflections-in-unreal-engine.md) is Unreal Engine's fully-dynamic global illumination system that works with all lighting types. |
 | **ScreenSpace** | [Screen Space Global Illumination (SSGI)](https://dev.epicgames.com/documentation/unreal-engine/screen-space-global-illumination-in-unreal-engine?application_version=5.5) is a fast, dynamic lighting system that only calculates lighting for what appears within the screen view. |
 
 When the **Lumen** method is selected in the demonstration below, notice that the orange glow from the neon arrows dynamically contributes to the scene. This is because emissive materials (which are not a light source) are calculated when using Lumen but not when using the other methods.
@@ -434,4 +312,4 @@ With these settings, you've used Lumen Global Illuminations and Reflections to c
 
 In the next tutorial, you’ll learn how to create post-process materials and apply an on-screen effect to indicate damage.
 
-- [Related Document](en-us/unreal-engine/artist-06-post-process-materials-on-the-ui-in-unreal-engine.md)
+- [Post Process Materials on the UI](artist-06-post-process-materials-on-the-ui-in-unreal-engine.md) — Learn how to use Materials to create gameplay-driven, on-screen post-process effects.

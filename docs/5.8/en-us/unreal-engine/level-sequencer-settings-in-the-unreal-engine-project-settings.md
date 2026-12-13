@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the Level Sequencer section of the Unreal Engine Project Settings.
+
 ## Level Sequencer
 
 ### Tracks

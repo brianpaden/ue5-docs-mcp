@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This page gives an overview of the Niagara VFX system in Unreal Engine 5.
+
 Niagara is Unreal Engine's next-generation VFX system. With Niagara, the technical artist has the ability to create additional functionality on their own, without the assistance of a programmer. The system is adaptable and flexible. Beginners can start out by modifying templates or behavior examples, and advanced users can create their own custom modules.
 
 ## Core Niagara Components
@@ -113,43 +115,13 @@ The **filter** button displays a dropdown with the available FX and Niagara filt
 
 You can click on the filter button to enable and disable the filter.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 24514488,
-  "caption_left": "Niagara emitter filter active",
-  "image_right_id": 24514489,
-  "caption_right": "Niagara emitter filter inactive",
-  "image_left": {
-    "id": 24514488,
-    "file_name": "niagara-browser-6a.png",
-    "file_size": 30768,
-    "content_type": "image/png",
-    "created_at": "2025-04-16T21:36:27.638+00:00",
-    "height": 788,
-    "width": 1050,
-    "storage_key": "7822d3aa-465c-4f3d-a787-84449906c22f",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 24514489,
-    "file_name": "niagara-browser-6b.png",
-    "file_size": 45692,
-    "content_type": "image/png",
-    "created_at": "2025-04-16T21:36:27.699+00:00",
-    "height": 788,
-    "width": 1050,
-    "storage_key": "d888dca9-52d2-48a0-9119-89509e2f6294",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "7822d3aa-465c-4f3d-a787-84449906c22f",
-  "image_right_storage_key": "d888dca9-52d2-48a0-9119-89509e2f6294",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Niagara emitter filter active](https://dev.epicgames.com/community/api/documentation/image/7822d3aa-465c-4f3d-a787-84449906c22f)
+
+_Niagara emitter filter active_
+
+![Niagara emitter filter inactive](https://dev.epicgames.com/community/api/documentation/image/d888dca9-52d2-48a0-9119-89509e2f6294)
+
+_Niagara emitter filter inactive_
 
 ##### Search
 
@@ -159,24 +131,8 @@ The **search bar** is used to search for systems and emitters by name. In the ex
 
 ![In this example, we searched for fire to see all the systems that contain that word in their name](https://dev.epicgames.com/community/api/documentation/image/3b2bcf8c-9566-4058-ae91-e7ece6add951)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If the systems above are not available in your project, go to the <strong>Plugins</strong> window and enable the <strong>Niagara Fluids</strong> plugin.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If the systems above are not available in your project, go to the **Plugins** window and enable the **Niagara Fluids** plugin.
 
 #### 4. Details
 
@@ -239,24 +195,8 @@ _Data flow through a module. Click image for full size._
 - Once you create a module, anyone else can use it.
 - Modules all use HLSL. The logic flow is as follows: ![HLSL Logic Flow](https://dev.epicgames.com/community/api/documentation/image/22535d5f-f196-490b-ae3b-bbeabdd6fed5)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Remember that each module, emitter and system you create uses resources. To conserve resources and improve performance, look through the modules already included in Niagara to see if you can accomplish your goal without creating a new module. <a data-document-id=\"3226874\" href=\"https://dev.epicgames.com/documentation/unreal-engine/overview-of-niagara-effects-for-unreal-engine?application_version=5.8\">Dynamic Inputs</a> can be used to great effect here.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Remember that each module, emitter and system you create uses resources. To conserve resources and improve performance, look through the modules already included in Niagara to see if you can accomplish your goal without creating a new module. [Dynamic Inputs](overview-of-niagara-effects-for-unreal-engine.md) can be used to great effect here.
 
 ## Niagara Paradigms
 

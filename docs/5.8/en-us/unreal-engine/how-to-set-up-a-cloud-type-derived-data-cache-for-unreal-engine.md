@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Set up a Cloud DDC server for your team.
+
 **Unreal Cloud DDC** is a distributed storage service primarily used as a Cloud-based **Derived Data Cache (DDC)**.
 
 Unreal Cloud DDC stores compact binary objects in a content-addressable store that can be replicated across the world. Compact binary objects are self-describing key-value objects (similar to JSON) that have good binary serialization and an extensive type system.
@@ -242,7 +244,9 @@ This is the port that you should expose to the public internet and what most use
 
 This can also be called the Corp port. Use this if you have a route exposed to your intranet. Its purpose is to have certain sensitive namespaces that are only exposed to users on your intranet. Use the `IsPublicNamespace` (set to false) in the namespace policy to enable it.
 
-We do not recommend using this for DDC, as it prevents users WFH (Working From Home) to access the namespace without a VPN (which is typically too slow for DDC use cases).
+> [!WARNING]
+>
+> We do not recommend using this for DDC, as it prevents users WFH (Working From Home) to access the namespace without a VPN (which is typically too slow for DDC use cases).
 
 This is typically exposed on port `8008` and as `corp-http` within Kubernetes.
 
@@ -321,7 +325,9 @@ Unreal Cloud DDC has two methods of replication:
 
 **On-demand replication** copies a blob from region A to region B as requests happen in region B that is missing the required blob. This type of replication is opt-in per namespace by setting the `OnDemandReplication` to true in the namespace policy.
 
-We do not recommend setting this for DDC namespaces as it causes response times to be very variable. For DDC, it’s better to accept the cache miss and rebuild the content in that case, but generally rely on the speculative replication to transfer blobs so they are available everywhere without the added latency.
+> [!WARNING]
+>
+> We do not recommend setting this for DDC namespaces as it causes response times to be very variable. For DDC, it’s better to accept the cache miss and rebuild the content in that case, but generally rely on the speculative replication to transfer blobs so they are available everywhere without the added latency.
 
 **Speculative replication** uses a journal kept in each region as refs are added to know which content to replicate. This will follow along as changes happen in a namespace and copy all blobs that are being referenced by these new refs. This will end up copying all content, including content that may never actually be used or needed in the local region, but has the benefit of most often having a local blob available once a ref is being resolved.
 

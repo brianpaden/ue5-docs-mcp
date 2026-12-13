@@ -4,9 +4,13 @@
 
 > Application Version: 5.8
 
+This is an overview of the Ramp painting tool.
+
 The **Ramp** tool enables you to select two locations on your Landscape and create a flat ramp between the two points, with a falloff you specify for the sides.
 
 ## Using the Ramp Tool
+
+[Video: 1\_4n2z48i6](https://dev.epicgames.com/community/api/cms/videos/1_4n2z48i6/embed.html)
 
 1. In the Landscape toolbar, in the **Sculpt** tab, select the **Ramp** tool.
 
@@ -14,9 +18,9 @@ The **Ramp** tool enables you to select two locations on your Landscape and crea
 2. In the viewport, **Left-click** and drag or simply Left-click in two different places on your Landscape to mark the beginning and end points of the ramp.
 
    ![Beginning And End Points Of The Ramp](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cc6903ee-3544-4043-8448-01861795ad3a/02-beginning-and-end-points-of-the-ramp.png)
-
-
-   If you change your mind about adding a ramp after starting to set the beginning and end points, you can click **Reset** to clear them.
+   > [!TIP]
+   >
+   > If you change your mind about adding a ramp after starting to set the beginning and end points, you can click **Reset** to clear them.
 3. Select either marker and adjust its position. In this case, it has been moved along the Z-axis above the Landscape surface.
 
    ![Moved Ramp](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c33ccf61-9461-4d44-95dd-c67ad092b8af/03-moved-ramp.png)

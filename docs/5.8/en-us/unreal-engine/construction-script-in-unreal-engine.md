@@ -4,14 +4,15 @@
 
 > Application Version: 5.8
 
-![User Construction Script](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/196a5ab2-6be8-4556-9445-835bd2dc6230/ucs_banner.png)
+Executed when instances of a Blueprint are created to perform initialization actions.
 
+![User Construction Script](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/196a5ab2-6be8-4556-9445-835bd2dc6230/ucs_banner.png)
 
 The **Construction Script** runs following the Components list when an instance of a Blueprint Class is created. It contains a node graph that is executed allowing the Blueprint Class instance to perform initialization operations. This can be extremely powerful as actions like performing traces into the world, setting meshes and materials, and so on can be used to achieve context-specific setup. For instance, a light Blueprint could determine what type of ground it is placed upon and choose the correct mesh to use from a set of meshes or a fence Blueprint could perform traces extending out in each direction to determine how long of a fence is needed to span the distance.
 
-
-
-Only Blueprint Classes contain **Construction Scripts**. Level Blueprints do not have them.
+> [!NOTE]
+>
+> Only Blueprint Classes contain **Construction Scripts**. Level Blueprints do not have them.
 
 The execution entry point into the **Construction Script** Graph is through a **ConstructionScript** node that is always present.
 
@@ -19,4 +20,4 @@ The execution entry point into the **Construction Script** Graph is through a **
 
 ## Working with Graphs
 
-See the [Blueprint Editor Graph Editor](https://dev.epicgames.com/documentation/unreal-engine/graph-editor-for-the-blueprints-visual-scripting-editor-in-unreal-engine?application_version=5.8) for a detailed guide to working with the **ConstructionScript** and other Graphs within Blueprints.
+See the [Blueprint Editor Graph Editor](graph-editor-for-the-blueprints-visual-scripting-editor-in-unreal-engine.md) for a detailed guide to working with the **ConstructionScript** and other Graphs within Blueprints.

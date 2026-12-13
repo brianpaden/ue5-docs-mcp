@@ -1,6 +1,6 @@
 # MergeOutfits
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/MergeOutfits
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/mergeoutfits
 
 > Application Version: 5.8
 

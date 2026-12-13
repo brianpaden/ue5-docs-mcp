@@ -1,6 +1,6 @@
 # Remove Metadata
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/RemoveMetadata
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/removemetadata
 
 > Application Version: 5.8
 

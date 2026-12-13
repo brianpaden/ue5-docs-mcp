@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of the multi-platform audio-rendering API used for playing in-game sounds.
+
 The Audio Mixer is a multi-platform audio renderer that lives in its own module. It enables feature parity across all platforms, provides backward compatibility for most legacy audio engine features, and extends Unreal Engine functionality into new domains. This document describes the structure of the Audio Mixer as a whole, and provides a point of reference for deeper discussions.
 
 ## Background and Motivation

@@ -4,16 +4,18 @@
 
 > Application Version: 5.8
 
+Prepare and trigger Sequences during your virtual production session.
+
 For broadcasts, live events, or timing-critical playback, you may find it necessary to trigger different sequences to play at arbitrary times. You can do this using **Sequencer Playlists**, where you can prepare sequences and trigger them to play during a virtual production session.
 
 This document provides an overview of how to use Sequencer Playlists.
 
 #### Prerequisites
 
-* Sequencer Playlists is a [Plugin](https://dev.epicgames.com/documentation/unreal-engine/working-with-plugins-in-unreal-engine?application_version=5.8) that must be enabled prior to use. Navigate in the Unreal Engine menu to **Edit > Plugins**, locate **Playlists** in the **Virtual Production** section, and enable it. You will need to restart the editor afterward.
+* Sequencer Playlists is a [Plugin](working-with-plugins-in-unreal-engine.md) that must be enabled prior to use. Navigate in the Unreal Engine menu to **Edit > Plugins**, locate **Playlists** in the **Virtual Production** section, and enable it. You will need to restart the editor afterward.
 
   ![enable playlits plugin](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/56ae4646-df5d-4466-abdb-1110192e15da/plugin.png)
-* Your project already contains some [Level Sequences](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-sequencer-movie-tool-overview?application_version=5.8) that you can reference in your playlist.
+* Your project already contains some [Level Sequences](unreal-engine-sequencer-movie-tool-overview.md) that you can reference in your playlist.
 
 ## Overview
 
@@ -54,7 +56,7 @@ Hovering your cursor over a Sequence item also reveals additional buttons and pr
 
 ## Workflow Example
 
-The main purpose of Sequencer Playlists is to add pre-created Sequences to a "playlist" so that you can trigger them to play as [Subsequences](https://dev.epicgames.com/documentation/unreal-engine/cinematic-subscequences-track-in-unreal-engine?application_version=5.8) during the playback or recording of another Sequence. In most cases, this is during recording with [Take Recorder](https://dev.epicgames.com/documentation/unreal-engine/take-recorder-in-unreal-engine?application_version=5.8).
+The main purpose of Sequencer Playlists is to add pre-created Sequences to a "playlist" so that you can trigger them to play as [Subsequences](https://dev.epicgames.com/documentation/unreal-engine/cinematic-subscequences-track-in-unreal-engine?application_version=5.8) during the playback or recording of another Sequence. In most cases, this is during recording with [Take Recorder](take-recorder-in-unreal-engine.md).
 
 ### Create and Populate Playlist
 
@@ -79,11 +81,11 @@ To trigger the playback of your entire playlist, click **Play All**. This will o
 The most typical use-case for Playlists will be triggering them during a **Take Recorder** session. During recording, you can trigger your sequences to play at different times by clicking on each Sequence's playback controls. Sequences can be started, stopped, and reset multiple times during the recording and playback process.
 
 ![trigger during take recorder session](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f45f81c9-829f-4c10-b25e-8a2e9eff8940/trigger2.gif)
-
-
-You can also enable **Play Mode**, which will enable a more streamlined overlay for your items, making it easier to select Play and Stop for each Sequence.
-
-![play mode easier selection](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4acaf85d-206a-4e44-a32d-9770e8bfeead/trigger3.gif)
+> [!NOTE]
+>
+> You can also enable **Play Mode**, which will enable a more streamlined overlay for your items, making it easier to select Play and Stop for each Sequence.
+>
+> ![play mode easier selection](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4acaf85d-206a-4e44-a32d-9770e8bfeead/trigger3.gif)
 
 ### Saving and Managing Playlists
 

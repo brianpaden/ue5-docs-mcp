@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
+Guide for setting up and using Material Instances.
+
 Creating and editing standard Materials in Unreal Engine can be a time consuming process. To help speed up and streamline the Material creation workflow, Unreal Engine offers a special type of Material called a **Material instance**. This tutorial demonstrates how to set up and use Material instances in your projects.
 
 ## Material Instancing
 
 Material instancing is a way to create a parent Material that you can use as a base to make a wide variety of different looking children (Material instances).
 
-To achieve this flexibility, [Material instancing](https://dev.epicgames.com/documentation/unreal-engine/instanced-materials-in-unreal-engine?application_version=5.8) uses a concept called **inheritance:** the properties of the parent Material are passed to its children. Properties that are designated as **parameters** in the parent Material are exposed to artists in the **Material Instance Editor**.
+To achieve this flexibility, [Material instancing](instanced-materials-in-unreal-engine.md) uses a concept called **inheritance:** the properties of the parent Material are passed to its children. Properties that are designated as **parameters** in the parent Material are exposed to artists in the **Material Instance Editor**.
 
 ![Material Instance Editor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a6df1641-1570-471f-b61a-d3301b4aed09/instance-editor-ue5.png)
 
@@ -23,13 +25,13 @@ Using Material instances, you can create numerous variations from a single base 
 1. First create a **parameterized** Material that you will use as the parent Material for your instances.
 2. Create a **Material Instance Constant** in the Content Browser. You can then customize the Material in the Material Instance Editor.
 
-For additional background information about Material instancing, [read the overview here](https://dev.epicgames.com/documentation/unreal-engine/instanced-materials-in-unreal-engine?application_version=5.8).
+For additional background information about Material instancing, [read the overview here](instanced-materials-in-unreal-engine.md).
 
 ## Creating a Parameterized Material
 
 A Material instance inherits all the attributes of its parent Material, but not all of these attributes can be customized in the Material Instance Editor by default.
 
-To make Material attributes editable in a Material instance, you must designate certain attributes as **parameters** by using parameter nodes instead of regular [Material Expressions](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-expressions-reference?application_version=5.8).
+To make Material attributes editable in a Material instance, you must designate certain attributes as **parameters** by using parameter nodes instead of regular [Material Expressions](unreal-engine-material-expressions-reference.md).
 
 There are two ways to add parameter nodes to your Material graph.
 
@@ -54,7 +56,7 @@ Use the shortcut or palette to place a Scalar parameter in your Material graph:
 
 ![Roughness scalar parameter](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/db11b88c-39ca-42e1-8fe8-2554c5143d5a/roughness-scalar-parameter.png)
 
-Name the parameter **Roughness** and connect it to the corresponding [Material input](https://dev.epicgames.com/documentation/unreal-engine/material-inputs-in-unreal-engine?application_version=5.8).
+Name the parameter **Roughness** and connect it to the corresponding [Material input](material-inputs-in-unreal-engine.md).
 
 #### Default Value and Value Range
 
@@ -89,9 +91,9 @@ Remember to give the parameter a unique, descriptive name like BaseColor. The na
 You can change the color in the **Default Value** field shown above, or you can double click the BaseColor node to open the color picker.
 
 ![Color picker interface](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fb0b4884-50e3-42e1-b9d0-3718abba0807/color-picker-interface.png)
-
-
-You cannot parameterize every Material node in Unreal Engine, but the **Convert To Parameter** option is available from the right-click menu for any Material expression that can be parameterized.
+> [!NOTE]
+>
+> You cannot parameterize every Material node in Unreal Engine, but the **Convert To Parameter** option is available from the right-click menu for any Material expression that can be parameterized.
 
 ### Parameterized Material Example
 
@@ -101,13 +103,13 @@ Your Material graph should now contain a Vector parameter plugged into BaseColor
 
 These three parameters will allow you to change the color, roughness, and metallic properties of the Material once you create a Material instance.
 
-Click **Apply** in the upper left corner of the [Material Editor](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-editor-ui?application_version=5.8) to compile the Material, and then click **Save**.
+Click **Apply** in the upper left corner of the [Material Editor](unreal-engine-material-editor-ui.md) to compile the Material, and then click **Save**.
 
 ![Compile Material](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/170dc30f-ebf4-475c-bd85-830d878827ee/apply-and-save-ue5.png)
 
 ## Creating a Material Instance
 
-Now that you have a simple parameterized Material, you can create Material instances and customize them in the [Material Instance Editor](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-instance-editor-ui?application_version=5.8).
+Now that you have a simple parameterized Material, you can create Material instances and customize them in the [Material Instance Editor](unreal-engine-material-instance-editor-ui.md).
 
 To create a Material instance, right-right click your Material in the Content Browser and choose **Create Material Instance** from the menu.
 
@@ -125,6 +127,8 @@ Your Material instance will derive its name from the Material that you are using
 
 The Material Instance Editor is the interface where you can customize Material parameters to produce different looking variations of your parent Material.
 
+![An instance in the Material Instance Editor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/62659ee9-fe8e-4f77-b9ce-4b65043388f7/material-instance-editor-ue5.png)
+
 A Material instance in the Material Instance Editor.
 
 ### Adjusting Material Parameters
@@ -140,6 +144,8 @@ Use the following steps to edit a parameter:
 3. To reset a parameter to its default value, click the arrow icon pictured here.
 
 As you adjust parameters, the Material preview will update in real-time in the Material Instance Editor, and in the Level if the Material is currently applied to any Actors.
+
+[Video: 1\_1z5pf92k](https://dev.epicgames.com/community/api/cms/videos/1_1z5pf92k/embed.html)
 
 ## Using Parameter Groups
 

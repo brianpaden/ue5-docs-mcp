@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This guide covers the preliminary steps needed to learn about Custom Navigation Areas and Query Filters.
+
 ## Overview
 
 This document will guide you through the preliminary steps of creating a Level and AI Agent to learn about the Custom Areas and Query Filters in the Navigation System.
@@ -109,4 +111,4 @@ In this section, you will create an Agent that navigates to its target Actor.
 
 ### Section Results
 
-In this section, you created an Agent that navigates toward its goal and can use a Navigation Query Filter. You are now ready to learn about adding [Custom Navigation Areas and Query Filters](https://dev.epicgames.com/documentation/unreal-engine/custom-navigation-areas-and-query-filters-quick-start-in-unreal-engine?application_version=5.8).
+In this section, you created an Agent that navigates toward its goal and can use a Navigation Query Filter. You are now ready to learn about adding [Custom Navigation Areas and Query Filters](custom-navigation-areas-and-query-filters-quick-start-in-unreal-engine.md).

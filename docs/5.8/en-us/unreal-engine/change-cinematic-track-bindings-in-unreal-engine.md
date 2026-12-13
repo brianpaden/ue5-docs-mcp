@@ -4,16 +4,18 @@
 
 > Application Version: 5.8
 
+This example illustrates how you can apply Sequences to dynamic objects at runtime that are different than the one the Sequence was authored with.
+
 When creating cinematics for gameplay purposes, there may be times when you want to animate an object in Sequencer that is dynamically spawned at runtime.
 For example, you can create and animate an object that moves along a path within Sequencer but that object is something which can be defined by the player that is spawned during gameplay.
-With the help of [Blueprints Visual Scripting](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8), you can expose binding identifiers from a Level Sequence using the **Get Sequence Bindings** node and override any of those bindings with your own settings.
+With the help of [Blueprints Visual Scripting](blueprints-visual-scripting-in-unreal-engine.md), you can expose binding identifiers from a Level Sequence using the **Get Sequence Bindings** node and override any of those bindings with your own settings.
 
 In this example, we animate and move an Empty Actor along a path, allowing the player to change the object to different effects with the press of a button.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/19f6ec05-3feb-4bcf-978a-e503c5698bba/endresult.png)
-
-
-For this how-to guide, we are using the **Blueprint Third Person Template** project with **Starter Content** enabled.
+> [!NOTE]
+>
+> For this how-to guide, we are using the **Blueprint Third Person Template** project with **Starter Content** enabled.
 
 ## Steps
 
@@ -73,6 +75,8 @@ For this how-to guide, we are using the **Blueprint Third Person Template** proj
     Objects that are added to your Level Sequence that can be overridden will be displayed in the drop-down menu.
 17. Bring in the **Sparks BP** and **Fire BP** variables and use an **IsValid** node and **Destroy Actor** if the object is valid.
 
+    ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d0a952f6-8457-41f6-86e2-0ad442987143/dynamicanim_16.png)
+
     Click image for full view.
 
     Our script is complete and will spawn either the fire or sparks effect, override the Empty Actor in our Level Sequence then destroy the other particle effect (if it is valid).
@@ -81,6 +85,8 @@ For this how-to guide, we are using the **Blueprint Third Person Template** proj
 ## End Result
 
 When we play in the Editor and press the **F** key, our Empty Actor is replaced by our spawned fire or spark effect and continues to use the animation we applied to the Empty Actor.
+
+[Video: 0\_b7pvgg4o](https://dev.epicgames.com/community/api/cms/videos/0_b7pvgg4o/embed.html)
 
 Not only can you add bindings, you can:
 

@@ -4,16 +4,18 @@
 
 > Application Version: 5.8
 
+Create your own tracks for use in Sequencer using Blueprints and the Customizable Sequencer Track feature.
+
 Using Blueprints and child classes, you can create your own customizable Sequencer tracks. This feature can be used to extend Sequencer track functionality without using C++. It can be useful for prototyping or implementing new tracks you may need on your project.
 
 This document provides an overview of the Custom Sequencer Track feature, how to create new track types, and the various functions used to communicate with common Sequencer objects.
 
 #### Prerequisites
 
-* The Customizable Sequencer Track feature is a [Plugin](https://dev.epicgames.com/documentation/unreal-engine/working-with-plugins-in-unreal-engine?application_version=5.8) that must be enabled prior to use. From Unreal Engine's main menu, go to **Edit > Plugins**, locate **Customizable Sequencer Tracks** in the **Runtime** section, and click the checkbox to enable it. Then, restart Unreal Engine.
+* The Customizable Sequencer Track feature is a [Plugin](working-with-plugins-in-unreal-engine.md) that must be enabled prior to use. From Unreal Engine's main menu, go to **Edit > Plugins**, locate **Customizable Sequencer Tracks** in the **Runtime** section, and click the checkbox to enable it. Then, restart Unreal Engine.
 
   ![customizable sequencer tracks plugin](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9bb0e03b-da3c-4118-a0a6-7941a04b4211/plugin.png)
-* You should be familiar with creating and using [Blueprints](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8).
+* You should be familiar with creating and using [Blueprints](blueprints-visual-scripting-in-unreal-engine.md).
 
 ## Create New Track
 
@@ -61,9 +63,9 @@ The following section events can be overridden in the `SequencerTrackInstanceBP`
 As an example, this image shows the total execution order of all singular events in a multi-section scenario:
 
 ![execution order](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/81d9ec60-c38d-4ecc-9801-05ac7b091c95/event8.png)
-
-
-Custom Sequencer Tracks only use [sections](https://dev.epicgames.com/documentation/unreal-engine/creating-animation-keyframes-in-unreal-engine?application_version=5.8#sections), and not keyframes.
+> [!NOTE]
+>
+> Custom Sequencer Tracks only use [sections](creating-animation-keyframes-in-unreal-engine.md#sections), and not keyframes.
 
 ### Section Functions
 
@@ -71,7 +73,7 @@ When building logic in the `SequencerTrackInstanceBP` child Blueprint, you can u
 
 | Name | Image | Description |
 | --- | --- | --- |
-| Get Animated Object |  | Gets the object or Actor that this track is a child of, if [Track Type](https://dev.epicgames.com/documentation/unreal-engine/customizable-sequencer-track-in-unreal-engine?application_version=5.8#sequencertrackbp) is set to **Object Track**. This function should be paired with a **Cast** function to get a usable Blueprint reference of the returned object. |
+| Get Animated Object |  | Gets the object or Actor that this track is a child of, if [Track Type](customizable-sequencer-track-in-unreal-engine.md#sequencertrackbp) is set to **Object Track**. This function should be paired with a **Cast** function to get a usable Blueprint reference of the returned object. |
 | Get Input |  | Gets the currently playing section according to the index (if more than one section is playing). The default return pin is a struct that must be broken to access the actual section object. You can break it either with **Break SequencerTrackInstanceInput**, or by right-clicking the pin and selecting **Split Struct Pin**. |
 | Get Inputs |  | Returns an array of currently playing sections. |
 | Get Num Inputs |  | Gets the number of currently playing sections. |
@@ -116,6 +118,6 @@ This class is used to set general properties and rules for the track, such as na
 
 ### SequencerTrackInstanceBP
 
-This class is used to create the primary logic and behavior of the track within the **Event Graph** by [overriding events](https://dev.epicgames.com/documentation/unreal-engine/customizable-sequencer-track-in-unreal-engine?application_version=5.8#sectionevents) and [creating functions](https://dev.epicgames.com/documentation/unreal-engine/customizable-sequencer-track-in-unreal-engine?application_version=5.8#sectionfunctions).
+This class is used to create the primary logic and behavior of the track within the **Event Graph** by [overriding events](customizable-sequencer-track-in-unreal-engine.md#sectionevents) and [creating functions](customizable-sequencer-track-in-unreal-engine.md#sectionfunctions).
 
 ![track instance class](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/dcfd5f53-8844-4899-bada-0416594795d9/classes12.png)

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Remove duplicate Assets by consolidating multiple Assets into a single one and fixing up references.
+
 **Consolidating Assets** refers to the action of combining multiple Assets into a single Asset. For example, if you have many Materials that are identical, these contribute to project size even though their content is the same.
 
 You can use the **Replace References** tool in Unreal Engine to:
@@ -11,7 +13,9 @@ You can use the **Replace References** tool in Unreal Engine to:
 * Consolidate all references that point to these duplicate Assets to point to a single Asset.
 * Delete all other duplicate Assets.
 
-Improper use of the Replace References tools can lead to the wrong Assets being deleted. Since deleted Assets cannot be recovered, always exercise caution when using this tool.
+> [!WARNING]
+>
+> Improper use of the Replace References tools can lead to the wrong Assets being deleted. Since deleted Assets cannot be recovered, always exercise caution when using this tool.
 
 ## How Asset Consolidation Works
 
@@ -25,7 +29,9 @@ Finally, if the deletion was successful, the tool leaves behind **object redirec
 
 ## Before Using the Replace References Tool
 
-The Replace References tool can sometimes fail to consolidate an otherwise valid Asset if some of its references couldn't be cleared or if the Asset can't be deleted. This is a critical failure that results in a partial consolidation, in which some uses of an Asset are consolidated and others aren't. If this happens, you should **not** save any of the affected Assets. Close all sub-editors, restart Unreal Engine, and then restart the consolidation process.
+> [!WARNING]
+>
+> The Replace References tool can sometimes fail to consolidate an otherwise valid Asset if some of its references couldn't be cleared or if the Asset can't be deleted. This is a critical failure that results in a partial consolidation, in which some uses of an Asset are consolidated and others aren't. If this happens, you should **not** save any of the affected Assets. Close all sub-editors, restart Unreal Engine, and then restart the consolidation process.
 
 Before running the Replace References tool, you should close all sub-editors, such as the Blueprint Editor or the Static Mesh Editor, that use any of the Assets that are about to be consolidated.
 
@@ -43,14 +49,18 @@ This example shows how to consolidate multiple Materials into a single one. In t
 
 To consolidate these Material Assets and make sure nothing breaks in your Unreal Engine project, follow these steps:
 
-1. In the **Content Browser**, select the Assets to consolidate. Refer to the [Selecting Actors](https://dev.epicgames.com/documentation/unreal-engine/selecting-actors-in-unreal-engine?application_version=5.8) page if you need additional help completing this step.
+1. In the **Content Browser**, select the Assets to consolidate. Refer to the [Selecting Actors](selecting-actors-in-unreal-engine.md) page if you need additional help completing this step.
 
-   If the duplicate Assets are in different folders, disable the **Show Folders** option from the Content Browser's **Settings** menu so you can see and select all duplicate Assets at the same time.
+   > [!TIP]
+   >
+   > If the duplicate Assets are in different folders, disable the **Show Folders** option from the Content Browser's **Settings** menu so you can see and select all duplicate Assets at the same time.
 2. Right-click the Assets you selected. Then, from the content menu, select **Asset Actions > Replace References**.
 
    This opens the **Replace References** dialog window, which contains all the Assets you selected. If you want to add more Assets to this window, drag them from the **Content Browser** into the Asset list.
 
-   Consolidation is generally restricted to selected objects of the same type, with some exceptions allowed for Textures and Materials. If you don't see the **Replace References** option in the context menu, or if you can't drag and drop Assets from the Content Browser, make sure that you only selected Assets of the same type. If you accidentally added an Asset, you can remove it from the dialog by selecting it and pressing the **Delete** key on your keyboard.
+   > [!NOTE]
+   >
+   > Consolidation is generally restricted to selected objects of the same type, with some exceptions allowed for Textures and Materials. If you don't see the **Replace References** option in the context menu, or if you can't drag and drop Assets from the Content Browser, make sure that you only selected Assets of the same type. If you accidentally added an Asset, you can remove it from the dialog by selecting it and pressing the **Delete** key on your keyboard.
 3. Select an Asset from the list to serve as the Asset to consolidate to. To do this, click the Asset in the list.
 
    ![Selecting an Asset to consolidate to](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e7ea4211-15a8-49c2-93dd-46351d5afbd0/ue5_1-asset-to-consolidate-to.png)
@@ -59,13 +69,15 @@ To consolidate these Material Assets and make sure nothing breaks in your Unreal
    If you enable this option, you will see an additional confirmation dialog asking you if you want to save these Assets after you click **Consolidate Assets**. If the consolidation fails, the Assets will not be saved and the Editor will display a warning.
 5. Click **Consolidate Assets**.
 
-   The **Consolidate Assets** button is grayed out (and unavailable) until at least two assets are in the dialog and at least one is selected.
+   > [!NOTE]
+   >
+   > The **Consolidate Assets** button is grayed out (and unavailable) until at least two assets are in the dialog and at least one is selected.
 6. In the confirmation dialog that appears, review the list of Assets that will be deleted after the consolidation, then click **Delete**.
 
    ![Deleting consolidated Assets](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/77aee208-ecf1-4659-ae69-b59c0857dc22/ue5_1-delete-consolidated-assets.png)
 
 ## After Using the Replace References Tool
 
-The Replace References tool makes heavy use of **object redirectors**. You should use the **Fixup Redirects** commandlet after running the Replace References tool. For more information, see [Redirectors](https://dev.epicgames.com/documentation/unreal-engine/asset-redirectors-in-unreal-engine?application_version=5.8).
+The Replace References tool makes heavy use of **object redirectors**. You should use the **Fixup Redirects** commandlet after running the Replace References tool. For more information, see [Redirectors](asset-redirectors-in-unreal-engine.md).
 
 After consolidating Assets, you should save the consolidated Assets before attempting to load into memory any unloaded Assets that also reference one of the consolidated objects.

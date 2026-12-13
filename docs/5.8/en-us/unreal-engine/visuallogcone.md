@@ -1,6 +1,6 @@
 # Visual Log Cone
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/VisualLogCone
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/visuallogcone
 
 > Application Version: 5.8
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn how to read test reports.
+
 There are three different test report formats you can review:
 
 * Log File
@@ -21,7 +23,9 @@ The patterns are:
 * `BeginEvents: <test full name> (... events caught during the test) EndEvents: <test full name>`
 * `**** TEST COMPLETE. EXIT CODE: <exit code number> ****`
 
-An exit code of 0 means no test failure.
+> [!NOTE]
+>
+> An exit code of 0 means no test failure.
 
 ## JSON
 
@@ -108,4 +112,4 @@ The file includes the test run's details, including:
 
 ## HTML
 
-See [Setting Up an Automation Test Report Server](https://dev.epicgames.com/documentation/unreal-engine/setting-up-an-automation-test-report-server?application_version=5.8) for more information on HTML reports.
+See [Setting Up an Automation Test Report Server](setting-up-an-automation-test-report-server.md) for more information on HTML reports.

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the Cooker section of the Unreal Engine Project Settings.
+
 ## Cooker
 
 ### Cooker
@@ -19,7 +21,7 @@
 | **Ignore Ini Settings Out of Date for Iteration** | If enabled, iterative cooking ignores `.ini` changes, both in-editor and outside the editor. |
 | **Ignore Script Packages Out of Date for Iteration** | If enabled, iteratice cooking ignores changes to the header file source code, both in-editor and outside the editor. |
 | **Compile Blueprints in Development Mode** | Defines whether or not to compile Blueprints in development mode when cooking. |
-| **Generate Optimized Blueprint Component Data** | Generates optimized component data to speed up Blueprint construction at runtime.  This option can increase the overall Blueprint memory usage in a cooked build.  Requires Event-Driven Loading (EDL), which is enabled by default.  You can choose from the following options:   * **Disabled** * **Enabled Blueprints Only** * **All Blueprints** |
+| **Generate Optimized Blueprint Component Data** | Generates optimized component data to speed up Blueprint construction at runtime.  [!NOTE]  This option can increase the overall Blueprint memory usage in a cooked build.  Requires Event-Driven Loading (EDL), which is enabled by default.  You can choose from the following options:   * **Disabled** * **Enabled Blueprints Only** * **All Blueprints** |
 | **Classes Excluded on Dedicated Server** | List of class names to exclude when cooking for a dedicated server. |
 | **Modules Excluded on Dedicated Server** | List of module names to exclude when cooking for a dedicated server. |
 | **Classes Excluded on Dedicated Client** | List of class names to exclude when cooking for a dedicated client. |

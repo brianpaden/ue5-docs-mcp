@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Apply color conversion to the Level Viewport and Play in Editor with OpenColorIO in Unreal Engine
+
 You can apply OCIO configurations directly within the **Viewport** by adjusting the **Viewport View Modes** and you can apply OCIO configurations to **Play in Editor Mode** by creating and configuring a **Create In-Game OpenColorIO Display Extension** Blueprint node.
 
 This page shows you how to apply your **OpenColorIO Configuration Asset** to the Viewport and to your project in Play in Editor mode.
@@ -12,7 +14,7 @@ This page shows you how to apply your **OpenColorIO Configuration Asset** to the
 
 You must set up the following in your project to complete the sections below:
 
-* An OpenColorIO Configuration Asset. Refer to the [OpenColorIO Quick Start](https://dev.epicgames.com/documentation/unreal-engine/opencolorio-quick-start-for-unreal-engine?application_version=5.8) for steps on creating this Asset.
+* An OpenColorIO Configuration Asset. Refer to the [OpenColorIO Quick Start](opencolorio-quick-start-for-unreal-engine.md) for steps on creating this Asset.
 
 ## Convert the Level Viewport's Colors
 

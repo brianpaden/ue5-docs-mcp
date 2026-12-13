@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Set device profiles for platform-specific configurations
+
 The best way to set device-specific configurations is to create a custom `Config/DefaultDeviceProfiles.ini` inside your project. You can set many properties in a device profile, such as a texture pool size; it is the recommended way of handling scalability on different mobile devices or in scalability settings buckets on PC/Mac.
 
 ```
@@ -25,7 +27,7 @@ The best way to set device-specific configurations is to create a custom `Config
 	+CVars=r.LightShaftQuality=1
 ```
 
-For more on setting up configuration files, see the main [Configuration Files](https://dev.epicgames.com/documentation/unreal-engine/configuration-files-in-unreal-engine?application_version=5.8) documentation.
+For more on setting up configuration files, see the main [Configuration Files](configuration-files-in-unreal-engine.md) documentation.
 
 ### iOS
 

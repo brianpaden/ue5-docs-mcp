@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
-With the **Modify Curve** [Animation Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8) node, you can blend, scale and remap [Animation Curves](https://dev.epicgames.com/documentation/unreal-engine/animation-curves-in-unreal-engine?application_version=5.8) at runtime.
+Describes the Modify Curve node which can be used to modify animation curves with arbitrary logic inside Animation Graphs.
+
+With the **Modify Curve** [Animation Blueprint](animation-blueprints-in-unreal-engine.md) node, you can blend, scale and remap [Animation Curves](animation-curves-in-unreal-engine.md) at runtime.
 
 ![modify animation curve animation blueprint node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d998d665-444e-44d2-bd79-c293989ea97f/modifycurve.png)
 
-By **right-clicking** the Modify Curve node in the **AnimGraph**, you can select one of the character's [Animation Curves](https://dev.epicgames.com/documentation/unreal-engine/animation-curves-in-unreal-engine?application_version=5.8) from the **Add Curve Pin** option in the context menu to add a pin that corresponds to the selected [Animation Curve](https://dev.epicgames.com/documentation/unreal-engine/animation-curves-in-unreal-engine?application_version=5.8).
+By **right-clicking** the Modify Curve node in the **AnimGraph**, you can select one of the character's [Animation Curves](animation-curves-in-unreal-engine.md) from the **Add Curve Pin** option in the context menu to add a pin that corresponds to the selected [Animation Curve](animation-curves-in-unreal-engine.md).
 
 ![right click the modify curve node to create a new curve input pin add curve pin](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f318bbcd-e1b2-49fe-87d1-4a63c14d455c/addcurve.png)
 
@@ -30,4 +32,4 @@ Here you can reference a list of the Modify Curve node's properties.
 | **Curve Map** | Here you can set any curve maps. Curve maps are associative, unordered containers that associate a set of keys with a set of values. Each key in a map must be unique, but values can be duplicated. |
 | **Curve Values** | Curve values are the values used to drive curve modifications. You can add a new curve by right-clicking the Modify Curve node in the **AnimGraph** and selecting one of the character's Animation Cures from the Add Curve Pin option in the context menu. These added curve pins can then drive their respective curves with a value. |
 | **Alpha** | Set the alpha value to control the blend of the modified curve pose and the source animation pose. By default this property appears as a pin on the node in the **AnimGraph**. |
-| **Apply Mode** | Set the method to apply the modification to the [Animation Curve](https://dev.epicgames.com/documentation/unreal-engine/animation-curves-in-unreal-engine?application_version=5.8). The application modification options include:  **Add**: Add new value to input curve value. **Scale**: Scale input value by new value. **Blend**: Blend input with new curve value, using alpha setting on the node. **Weighted Moving Average**: Bend the new curve value with the last curve value using Alpha to determine eht weighting. For example, .5 is a moving average, higher values react to new values faster lower slower. **Remap Curve**: Rempas the new curve values between the Curve Values entry and 1.0. For example, .5 in Curve Values makes 0.51 map to 0.02. |
+| **Apply Mode** | Set the method to apply the modification to the [Animation Curve](animation-curves-in-unreal-engine.md). The application modification options include:  **Add**: Add new value to input curve value. **Scale**: Scale input value by new value. **Blend**: Blend input with new curve value, using alpha setting on the node. **Weighted Moving Average**: Bend the new curve value with the last curve value using Alpha to determine eht weighting. For example, .5 is a moving average, higher values react to new values faster lower slower. **Remap Curve**: Rempas the new curve values between the Curve Values entry and 1.0. For example, .5 in Curve Values makes 0.51 map to 0.02. |

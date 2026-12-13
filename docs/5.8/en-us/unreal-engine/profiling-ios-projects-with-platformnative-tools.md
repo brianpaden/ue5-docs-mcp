@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-During mobile development, Unreal Engine’s built-in profiling tools ([Unreal Insights](https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.8) and [stat commands](https://dev.epicgames.com/documentation/unreal-engine/stat-commands-in-unreal-engine?application_version=5.8)) can provide answers to most diagnostic questions. However, these tools only assess issues from inside the engine. For diagnostics outside of the engine (such as driver overhead, memory pressure, or power draw), you need platform-native tools like [Xcode](https://developer.apple.com/xcode/) and [Instruments](https://help.apple.com/instruments/mac/current/#).
+Perform diagnostics on Unreal Engine iOS projects using Xcode and Instruments.
+
+During mobile development, Unreal Engine’s built-in profiling tools ([Unreal Insights](unreal-insights-in-unreal-engine.md) and [stat commands](stat-commands-in-unreal-engine.md)) can provide answers to most diagnostic questions. However, these tools only assess issues from inside the engine. For diagnostics outside of the engine (such as driver overhead, memory pressure, or power draw), you need platform-native tools like [Xcode](https://developer.apple.com/xcode/) and [Instruments](https://help.apple.com/instruments/mac/current/#).
 
 Insights, Xcode, and Instruments are complementary, and most diagnoses use more than one. Unreal Insights tells you what your engine is doing. Xcode's live gauges and frame debugger give you a fast read on the running process, plus access to crash and performance reports from shipped builds. Instruments records traces that show your engine in the context of the rest of iOS over time.
 
@@ -18,12 +20,12 @@ The sections below cover prerequisites and how to connect your project to Xcode 
 
 To follow this guide, you’ll need the following:
 
-- An Apple Silicon Mac (M1/M2/M3/M4) with Unreal Engine and the required version of Xcode installed. For more information, see [iOS, iPadOS, and tvOS Development Requirements](https://dev.epicgames.com/documentation/unreal-engine/ios-ipados-and-tvos-development-requirements-for-unreal-engine?application_version=5.8).
+- An Apple Silicon Mac (M1/M2/M3/M4) with Unreal Engine and the required version of Xcode installed. For more information, see [iOS, iPadOS, and tvOS Development Requirements](ios-ipados-and-tvos-development-requirements-for-unreal-engine.md).
 - Xcode signed in to your Apple Developer account.
 - A Mac registered as a development device on the Apple Developer team that signs your iOS builds.
-- A physical iPhone or iPad connected to your Mac via a cable.
+- A physical iPhone or iPad connected to your Mac via a cable. > [!NOTE] > Instruments can profile Designed for iPad on Mac, but the results don't translate to actual iPhone or iPad performance. Use physical hardware for any diagnosis you intend to act on.
 - A generated `UE5 (iOS).xcworkspace` for your project.
-- An Unreal Engine iOS build packaged with the Development or Shipping configuration.
+- An Unreal Engine iOS build packaged with the Development or Shipping configuration. > [!NOTE] > The **Development** configuration includes debug symbols useful for call stack interpretation. The **Shipping** configuration more accurately reflects production performance.
 
 #### Generate the Xcode Workspace
 
@@ -39,28 +41,12 @@ Xcode can build and launch your app, but it cannot cook content. You can cook an
 - In the Unreal Engine Editor, in the menu bar, select **Platforms > Quick Launch Current Level > [your device]**.
 - In the Editor, from the command line, run the BuildCookRun command: `./Engine/Build/BatchFiles/RunUAT.sh BuildCookRun -project=<absolute path to your .uproject> -platform=IOS -clientconfig=<Debug|DebugGame|Development|Test|Shipping> -cook -stage`
 
-For a deep dive into cooking and staging, see [Packaging Unreal Engine Projects](https://dev.epicgames.com/documentation/unreal-engine/packaging-your-project?application_version=5.8).
+For a deep dive into cooking and staging, see [Packaging Unreal Engine Projects](packaging-your-project.md).
 
 #### Generate a dSYM File
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "A debug symbol file (dSYM) lets Instruments and Xcode translate raw memory addresses into readable function names, file paths, and line numbers. Without one, call stacks in builds may appear as unresolved addresses, making profiling results difficult to interpret.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> A debug symbol file (dSYM) lets Instruments and Xcode translate raw memory addresses into readable function names, file paths, and line numbers. Without one, call stacks in builds may appear as unresolved addresses, making profiling results difficult to interpret.
 
 If you're building using configuration that doesn't include debug symbols, you can generate a dSYM file after the build completes. Symbols allow Instruments and Xcode to resolve addresses into readable function names in call stacks.
 
@@ -70,7 +56,7 @@ To generate a dSYM file, run the following command from your machine’s termina
 
 ### Connect Your Project to Xcode
 
-Xcode includes several profiling views built right into its integrated development environment (IDE) — you don't need to launch Instruments to use them. The views show live data while your app runs on a connected device, and they're often the fastest way to spot a problem before deciding whether a deeper Instruments session is needed. You can learn more about select views in [Xcode Profiling Views](https://dev.epicgames.com/documentation/unreal-engine/profiling-ios-projects-with-platformnative-tools?application_version=5.8#xcode-profiling-views).
+Xcode includes several profiling views built right into its integrated development environment (IDE) — you don't need to launch Instruments to use them. The views show live data while your app runs on a connected device, and they're often the fastest way to spot a problem before deciding whether a deeper Instruments session is needed. You can learn more about select views in [Xcode Profiling Views](profiling-ios-projects-with-platformnative-tools.md#xcode-profiling-views).
 
 To connect to your device to Xcode, follow these steps:
 
@@ -80,38 +66,22 @@ To connect to your device to Xcode, follow these steps:
 4. In the scheme selector, choose your project's iOS target and select your connected device as the destination.
 5. Click **Run** to build, deploy, and launch the app under Xcode's debugger.
 
-Once the app is running, the Debug Navigator gauges light up, the Debug bar shows the Metal frame-capture and Memory Graph buttons, and [the views described in following sections](https://dev.epicgames.com/documentation/unreal-engine/profiling-ios-projects-with-platformnative-tools?application_version=5.8#xcode-profiling-views) become available.
+Once the app is running, the Debug Navigator gauges light up, the Debug bar shows the Metal frame-capture and Memory Graph buttons, and [the views described in following sections](profiling-ios-projects-with-platformnative-tools.md#xcode-profiling-views) become available.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The <a data-anchor-id=\"24517\" data-document-id=\"4788213\" href=\"https://dev.epicgames.com/documentation/unreal-engine/profiling-ios-projects-with-platformnative-tools?application_version=5.8#xcode-organizer\">Xcode Organizer</a> pulls performance data from builds you've already shipped to the App Store, so it works any time. You can open it by clicking <b>Window &gt; Organizer</b> — no device needed.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> The [Xcode Organizer](profiling-ios-projects-with-platformnative-tools.md#xcode-organizer) pulls performance data from builds you've already shipped to the App Store, so it works any time. You can open it by clicking **Window > Organizer** — no device needed.
 
 ### Connect Your Project to Instruments
 
-Instruments comes with a library of trace templates that record performance data over time. They run on your app while it's deployed to a connected device and capture diagnostics that Xcode's live views can't. This includes sustained behavior across many frames, how your threads are scheduled alongside other OS processes, and detailed time-series data that's only useful once you can step through it offline. You can learn more about select templates in [Instruments Templates](https://dev.epicgames.com/documentation/unreal-engine/profiling-ios-projects-with-platformnative-tools?application_version=5.8#instruments-templates).
+Instruments comes with a library of trace templates that record performance data over time. They run on your app while it's deployed to a connected device and capture diagnostics that Xcode's live views can't. This includes sustained behavior across many frames, how your threads are scheduled alongside other OS processes, and detailed time-series data that's only useful once you can step through it offline. You can learn more about select templates in [Instruments Templates](profiling-ios-projects-with-platformnative-tools.md#instruments-templates).
 
 To connect your device to Instruments, follow these steps:
 
 1. Connect your iOS device to your Mac via a cable and launch Xcode.
 2. In Xcode, select **Window > Devices and Simulators** and confirm that your device is listed and trusted.
-3. Build and deploy your app to your device. You can do this in two ways: In Xcode, click **Run** with your `UE5 (iOS).xcworkspace open`. In the Unreal Engine Editor, in the menu bar, select **Platforms > Quick Launch Current Level > [your device]**.
+3. Build and deploy your app to your device. You can do this in two ways: In Xcode, click **Run** with your `UE5 (iOS).xcworkspace open`. In the Unreal Engine Editor, in the menu bar, select **Platforms > Quick Launch Current Level > [your device]**. > [!TIP] > Make sure the build is signed with a provisioning profile that includes your device.
 4. Launch Instruments from Xcode by selecting **Xcode > Open Developer Tool > Instruments**.
-5. In the Instruments target picker, select your iOS device, then pick your app from the process list.
+5. In the Instruments target picker, select your iOS device, then pick your app from the process list. > [!TIP] > If the app isn't running, choose it from the target application list and Instruments will launch it for you.
 
 To capture a trace, follow these steps:
 
@@ -150,32 +120,16 @@ Remember that gauges show symptoms, not causes, and can't be saved for later stu
 
 ### Metal Frame Debugger
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Metal is Apple's low-level graphics API — the layer that drives the GPU on iOS. Unreal Engine reaches it through Unreal's Metal Render Hardware Interface.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Metal is Apple's low-level graphics API — the layer that drives the GPU on iOS. Unreal Engine reaches it through Unreal Engine's Metal Render Hardware Interface.
 
 Every image your app draws is built from a long list of instructions sent to the GPU. Xcode's Metal Frame Debugger freezes one frame and displays the full list of instructions. Using this, you can see exactly what the app asked the GPU to do. This is useful for working out why a particular frame is slow.
 
 You can use the debugger to dig into a specific frame's GPU work, to:
 
-- Find the **draw calls** that take up the most frame time, and tracing them back to a Material, a primitive component, or a [Render Dependency Graph](https://dev.epicgames.com/documentation/unreal-engine/render-dependency-graph-in-unreal-engine?application_version=5.8) pass.
+- Find the **draw calls** that take up the most frame time, and tracing them back to a Material, a primitive component, or a [Render Dependency Graph](render-dependency-graph-in-unreal-engine.md) pass. > [!TIP] > Draw calls are individual draw commands sent to the GPU.
 - Check whether render passes keep their data in the GPU's fast built-in memory, rather than moving it to slower system memory.
-- Read the source of compiled shaders and inspecting the inputs Unreal handed them.
+- Read the source of compiled shaders and inspecting the inputs the engine handed them.
 
 The debugger breaks down each captured frame by:
 
@@ -196,26 +150,10 @@ You can use it to track the following metrics and more:
 | Hangs | The app's main thread stopped responding for 250 milliseconds or more. | Usually points to Game Thread spikes, level streaming, or audio issues that didn't show up in single-device testing. |
 | Disk Writes | How often and how much your app writes to disk. | Projects with active analytics, logging, or save systems can write more than expected, draining battery and triggering operating system throttling. |
 | Energy | Battery impact across your user base, broken down by subsystem. | Pairs with Instruments' Power Profiler, which measures one recording session at a time rather than aggregated real-world data. |
-| Crashes | Crash reports grouped by cause, with **symbolicated** stack traces. | Catches iOS-specific crashes that don't reproduce on your development device. |
+| Crashes | Crash reports grouped by cause, with **symbolicated** stack traces. > [!TIP] > Symbolicated means the crash report shows real function names instead of raw memory addresses. | Catches iOS-specific crashes that don't reproduce on your development device. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To get readable crash and energy traces, upload your app's symbols when you submit the build. Otherwise, they come back as raw, unsymbolicated addresses.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> To get readable crash and energy traces, upload your app's symbols when you submit the build. Otherwise, they come back as raw, unsymbolicated addresses.
 
 ### Memory Graph Debugger
 
@@ -225,7 +163,7 @@ You can use it to:
 
 - Find memory leaks in third-party libraries or the Objective-C parts of Unreal Engine's iOS modules that the engine's own memory tracking doesn't catch.
 - Understand why a specific object or system is still in memory when you expected it to have been released.
-- Locate a leaked GPU resource such as a texture or buffer. You'll see that it's leaked and that something is holding onto it. In an Unreal project, that holder often shows up as an unnamed C++ memory block instead of readable engine code — so it points you toward the cause rather than to an exact line.
+- Locate a leaked GPU resource such as a texture or buffer. You'll see that it's leaked and that something is holding onto it. In an Unreal Engine project, that holder often shows up as an unnamed C++ memory block instead of readable engine code — so it points you toward the cause rather than to an exact line.
 
 Because it's a snapshot rather than a continuous recording, trigger it right after a specific action you suspect is leaking. For example, after loading and unloading a level several times, or after navigating through an interface flow and back. For more data to work with, turn on **malloc stack logging** in your scheme before you run. Without it, the graph shows what leaked. With it, you also get the backtrace of where each object was first allocated.
 
@@ -244,70 +182,14 @@ By default, Time Profiler records every thread and merges the results by functio
 - Audio Thread
 - Render Hardware Interface Thread (if your app runs one)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To see where CPU work is going, leave <b>Sample Perspective</b> on <b>Running Sample Times</b> — the main view this section is about. To investigate a specific thread you suspect is stuck waiting, switch to All Sample Counts. <b>All Sample Counts</b> counts a thread whether or not it was actually doing work, so you can see what it's holding up on.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> To see where CPU work is going, leave **Sample Perspective** on **Running Sample Times** — the main view this section is about. To investigate a specific thread you suspect is stuck waiting, switch to All Sample Counts. **All Sample Counts** counts a thread whether or not it was actually doing work, so you can see what it's holding up on.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If function names are not showing for functions belonging to your game’s libraries, in Instruments, follow these steps:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "ordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": " Open <b>File &gt; Symbols</b> and select your process on the left sidebar.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "Click <b>Add Symbols &gt; Add Individual dSYMs on Binaries…</b> and select the dSYM created in <a data-anchor-id=\"24501\" data-document-id=\"4788213\" href=\"https://dev.epicgames.com/documentation/unreal-engine/profiling-ios-projects-with-platformnative-tools?application_version=5.8#generate-a-d-sym-file\">Generate a dSYM File</a>.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> If function names are not showing for functions belonging to your game’s libraries, in Instruments, follow these steps:
+>
+> 1. Open **File > Symbols** and select your process on the left sidebar.
+> 2. Click **Add Symbols > Add Individual dSYMs on Binaries…** and select the dSYM created in [Generate a dSYM File](profiling-ios-projects-with-platformnative-tools.md#generate-a-d-sym-file).
 
 ### Metal System Trace
 
@@ -341,31 +223,10 @@ What you're watching for is memory that keeps building up and never gets freed. 
 - Texture streaming buffers
 - Audio mix buffers
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Unreal Engine's binned allocator manages memory in its own arena and bypasses <b>libc malloc</b>. Since Instruments tracks libc malloc behavior rather than Unreal Engine's real allocator, allocation patterns, fragmentation, and overhead will not reflect production.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "To capture Unreal Engine allocations in the Allocations template, add <code class=\"inline-code\">Target.StaticAllocator = StaticAllocatorType.Ansi;</code> to your project's <code class=\"inline-code\">Target.cs</code> for non-Shipping iOS builds and repackage. ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Unreal Engine's binned allocator manages memory in its own arena and bypasses **libc malloc**. Since Instruments tracks libc malloc behavior rather than Unreal Engine's real allocator, allocation patterns, fragmentation, and overhead will not reflect production.
+>
+> To capture Unreal Engine allocations in the Allocations template, add `Target.StaticAllocator = StaticAllocatorType.Ansi;` to your project's `Target.cs` for non-Shipping iOS builds and repackage.
 
 ### Power Profiler
 
@@ -378,24 +239,8 @@ The Power Profiler measures how much battery your app drains and breaks it down 
 
 Power Profiler plots energy use on a timeline, broken down by potential cause. It's useful for tuning apps for longer battery life and for diagnosing stutters caused by thermal throttling.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When an app pushes the hardware for a sustained stretch, the device heats up. To protect itself, the system lowers CPU and GPU performance — this is called <b>thermal throttling</b> — and that drop in performance can show up as stuttering.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> When an app pushes the hardware for a sustained stretch, the device heats up. To protect itself, the system lowers CPU and GPU performance — this is called **thermal throttling** — and that drop in performance can show up as stuttering.
 
 To diagnose this, record a session that includes stuttering, then look at the energy timeline. If sustained high energy use precedes the moments where the app stutters, throttling is the likely cause. A potential solution is to reduce the load that's heating the device over time, rather than optimizing the individual frame where the stutter appears.
 
@@ -421,14 +266,14 @@ When your app doesn’t perform as expected, the following patterns can help you
 | Shader compilation stutters at frame N. | PSO precaching is incomplete. | The Metal System Trace template shows shader compilation events mid-frame. | Extend PSO precaching coverage and ensure the PSO cache is shipped with the build. |
 | Sustained GPU time exceeds frame time. | GPU bound. | Debug Navigator GPU gauge confirms this live.Metal System Trace template’s GPU track.Xcode’s Metal Frame Debugger. | Investigate resolution scaling, post-processing, or forward shading settings. |
 | Energy Impact in Xcode Debug Navigator gauges rated Very High with unstable framerate. Thermal State in Instruments rated Serious or Critical with unstable framerates. | CPU, GPU, display, and network usage all contribute to thermal state. | Debug Navigator Energy gauge confirms this live. The Power Profiler template's Energy Log breakdown identifies which subsystem is contributing. | Profile CPU, GPU, display, and network usage and reduce these as much as possible, even if they have no impact on frame rate. |
-| App killed by **jetsam** with no Unreal Engine error. | Memory pressure. | The Debug Navigator memory gauge warns when watermark grows. The Allocations template identifies where new memory is being committed. | Investigate unbounded texture streaming pool, audio mix buffer growth, or third-party SDK leaks. |
+| App killed by **jetsam** with no Unreal Engine error. > [!TIP] > Jetsam is iOS's kernel-level memory pressure mechanism. | Memory pressure. | The Debug Navigator memory gauge warns when watermark grows. The Allocations template identifies where new memory is being committed. > [!TIP] > Watermark is the peak memory usage reached by the app during a session, even if current usage has since dropped. Use it to assess whether allocations have approached jetsam thresholds. | Investigate unbounded texture streaming pool, audio mix buffer growth, or third-party SDK leaks. |
 
 ## Next Up
 
-- [Related Document](en-us/unreal-engine/profile-android-projects-with-platformnative-tools.md)
+- [Profiling Android Projects With Platform-Native Tools](profile-android-projects-with-platformnative-tools.md) — Use Android profiling tools to capture your app's runtime performance data and identify performance improvements in mobile projects.
 
-- [Related Document](en-us/unreal-engine/ios-ipados-and-tvos-development-requirements-for-unreal-engine.md)
+- [iOS, iPadOS, and tvOS Development Requirements](ios-ipados-and-tvos-development-requirements-for-unreal-engine.md) — iOS development requirements including compatible hardware, software, and SDK information.
 
-- Related Document
+- [Packaging Unreal Engine Projects](packaging-your-project.md) — Packaging Unreal Engine game projects for distribution.
 
-- [Related Document](en-us/unreal-engine/unreal-insights-in-unreal-engine.md)
+- [Unreal Insights](unreal-insights-in-unreal-engine.md) — Profile your project's performance with Unreal Insights.

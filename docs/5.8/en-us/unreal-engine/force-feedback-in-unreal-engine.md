@@ -4,47 +4,14 @@
 
 > Application Version: 5.8
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 2695,
-  "excerpt_assignment_id": 2591,
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<b>Force Feedback</b> is the vibration of a device often used in games to convey a force occurring in the game to the player. This feature is known as \"rumble\" or controller vibration for gamepads or controllers. For example, you can use force feedback to simulate the shockwave when an explosion occurs in the game. This gives an additional dimension to a player's immersion.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "Pe4m",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+Using the vibration functionality of mobile devices and controllers to convey a force occuring in the game to the player.
+
+**Force Feedback** is the vibration of a device often used in games to convey a force occurring in the game to the player. This feature is known as "rumble" or controller vibration for gamepads or controllers. For example, you can use force feedback to simulate the shockwave when an explosion occurs in the game. This gives an additional dimension to a player's immersion.
 
 Force Feedback is supported by many common platforms such iOS, Android, and input controllers for consoles.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Support for certain feedback features are platform dependent. See your platform development documentation for full details.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Support for certain feedback features are platform dependent. See your platform development documentation for full details.
 
 ## Anatomy of a Force Feedback Effect
 
@@ -75,24 +42,8 @@ The pattern of the effect for each channel is controlled by a Curve. You can add
 
 ![Internal Curve Editor](https://dev.epicgames.com/community/api/documentation/image/f7d3c1b7-05a2-490c-829b-2b943777d4b6)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For information on Curves, Keys, creating external Curve Assets, and using the Curve Editor, see the <a data-document-id=\"3231544\" href=\"https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8\">Curve Editor</a> and <a href=\"programming-and-scripting/blueprints-visual-scripting/UserGuide/Timelines/KeysAndCurves/\"></a> pages.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> For information on Curves, Keys, creating external Curve Assets, and using the Curve Editor, see the [Curve Editor](animation-curve-editor-in-unreal-engine.md) and  pages.
 
 ### Per Device Overrides
 
@@ -110,14 +61,14 @@ To modify these settings, click your Force Feedback Effect, then navigate to **D
 
 | Device Property Type | Description |
 | --- | --- |
-| **Audio Based Vibration** | Play a sound to an input device's speaker. On platforms that support it, this sound is played in the form of a vibration where the left and right audio channels represent the left and right side of the controller. |
-| **Device Color (Curve)** | Change the color of an input device's light over time with a curve. |
-| **Device Color (Static)** | Set the color of an Input Device to a static color. This will NOT reset the device color when the property is done evaluating. You can think of this as a one shot effect, that once enabled the device property color is set. |
-| **Trigger Feedback** | Set simple Trigger Feedback. |
-| **Trigger Resistance** | Provide linear resistance to a trigger while it is pressed between a start and an end value. |
-| **Trigger Vibration** | Set Trigger Vibration. |
+| **Audio Based Vibration** | Play a sound to an input device's speaker. On platforms that support it, this sound is played in the form of a vibration where the left and right audio channels represent the left and right side of the controller. > [!NOTE] > This feature is experimental, and only works for the PS5 DualSense Controller. To use this feature you will need to add the following to your configuration. > > ```cpp > [SonyController] > VibrationMode=Advanced > ``` |
+| **Device Color (Curve)** | Change the color of an input device's light over time with a curve. > [!NOTE] > This property has platform-specific implementations that may behave differently for each platform. |
+| **Device Color (Static)** | Set the color of an Input Device to a static color. This will NOT reset the device color when the property is done evaluating. You can think of this as a one shot effect, that once enabled the device property color is set. > [!NOTE] > This property has platform-specific implementations that may behave differently for each platform. |
+| **Trigger Feedback** | Set simple Trigger Feedback. > [!NOTE] > This property has platform-specific implementations that may behave differently for each platform. |
+| **Trigger Resistance** | Provide linear resistance to a trigger while it is pressed between a start and an end value. > [!NOTE] > This property has platform-specific implementations that may behave differently for each platform. |
+| **Trigger Vibration** | Set Trigger Vibration. > [!NOTE] > This property has platform-specific implementations that may behave differently for each platform. |
 
-See [Device Properties](https://dev.epicgames.com/documentation/unreal-engine/device-properties-in-unreal-engine?application_version=5.8) for additional documentation.
+See [Device Properties](device-properties-in-unreal-engine.md) for additional documentation.
 
 ### Duration
 
@@ -130,7 +81,7 @@ Force Feedback Effect assets are created using the **Content Browser**:
 1. In the **Content Browser**, click **Add** and choose **Input > Force Feedback Effect**. Open the asset you have just created. ![Image](https://dev.epicgames.com/community/api/documentation/image/76db1fc6-0a2b-45e4-b198-b7a010cb4271)
 2. By default, the asset has one channel but you can add more. For each channel, select the combination of the four outputs that you want the channel to affect. ![Image](https://dev.epicgames.com/community/api/documentation/image/f034246b-2659-4801-ad89-8635f02dd48a)
 3. Hold **Shift** and click the **Left Mouse Button** on the curve to add one or more keys. ![Image](https://dev.epicgames.com/community/api/documentation/image/2a8123bd-24fa-41ac-8b55-b4bead36f02d)
-4. Manipulate the keys by entering values directly or dragging them in the curve editor.
+4. Manipulate the keys by entering values directly or dragging them in the curve editor. > [!NOTE] > To adjust the curves between the keys, right-click on the curve segment to change its curve function, then adjust the tangent lines.
 
 ## Playing Force Feedback
 
@@ -147,7 +98,7 @@ Force Feedback is implemented in the base `PlayerController` class. You will nee
 ### Playing Force Feedback in Blueprints
 
 1. Get a reference to your Player Controller, either with a **Get Player Controller** node or a saved reference. ![Image](https://dev.epicgames.com/community/api/documentation/image/15654977-76b9-40d6-bb81-dd64b40e9223)
-2. Drag off of the output pin of the reference, then type `Play Force Feedback` into the context menu and select **Client Play Force Feedback**. ![Image](https://dev.epicgames.com/community/api/documentation/image/4d2f3532-ef87-47f9-b873-f1f9916c2242)
+2. Drag off of the output pin of the reference, then type `Play Force Feedback` into the context menu and select **Client Play Force Feedback**. ![Image](https://dev.epicgames.com/community/api/documentation/image/4d2f3532-ef87-47f9-b873-f1f9916c2242) > [!NOTE] > The force feedback will be replicated to the owning client if called on the server.
 3. Specify the Force Feedback Effect to use directly on the node or with a connected variable. ![Image](https://dev.epicgames.com/community/api/documentation/image/f9487832-0ec3-436f-9c48-1a3d6b99c0e4)
 4. Check **Looping** if you want the effect to loop. ![Image](https://dev.epicgames.com/community/api/documentation/image/38e837ea-c274-4b8a-ba43-2543b968693f)
 5. Optionally, set a unique name for the effect in the Tag field. This feature allows you to stop the effect; if an effect with the same name is already playing, it is stopped and the new effect plays instead. ![Image](https://dev.epicgames.com/community/api/documentation/image/52d85c63-40ad-419f-a86c-83708d41f60c)
@@ -156,20 +107,12 @@ Force Feedback is implemented in the base `PlayerController` class. You will nee
 
 You can call [ClientPlayForceFeedback](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/APlayerController/ClientPlayForceFeedback?application_version=5.5) on the local Player Controller.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "void ClientPlayForceFeedback\n\t(\n\t\tclass UForceFeedbackEffect * ForceFeedbackEffect,\n\t\tFForceFeedbackParameters Params\n\t)",
-  "lines_of_code": 5,
-  "id": 150771,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTA3NzEsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjowODowOSswMDowMCJ9--d51bad4fa785c2fd2b092f5dcb49135dff88c4f401fb43f84bda486268889e8a",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+void ClientPlayForceFeedback
+	(
+		class UForceFeedbackEffect * ForceFeedbackEffect,
+		FForceFeedbackParameters Params
+	)
 ```
 
 You can then use the Force Feedback Effect, specifying whether or not the effect should loop, and optionally choose a name for the effect. If a name is provided, and another Force Feedback Effect with the same name is played before the original effect ends, the original effect stops immediately and the new effect plays instead.

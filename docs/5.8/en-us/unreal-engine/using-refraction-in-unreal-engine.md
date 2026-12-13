@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-When light passes from one medium to another, say from air to water, the direction that that light is traveling is altered where the two mediums meet. This lighting phenomenon is referred to as refraction and happens because the speed of a light wave can change when the light passes into a different type of Material. In Unreal Engine you can simulate this lighting phenomena in your Materials by using the **Refraction** input on the [Main Material Node](https://dev.epicgames.com/documentation/unreal-engine/using-the-main-material-node-in-unreal-engine?application_version=5.8).
+A guide for using Refraction in your Materials.
+
+When light passes from one medium to another, say from air to water, the direction that that light is traveling is altered where the two mediums meet. This lighting phenomenon is referred to as refraction and happens because the speed of a light wave can change when the light passes into a different type of Material. In Unreal Engine you can simulate this lighting phenomena in your Materials by using the **Refraction** input on the [Main Material Node](using-the-main-material-node-in-unreal-engine.md).
 
 ## Refraction
 
@@ -33,7 +35,9 @@ You can see a classic example of refraction by dipping a pencil into a bowl of w
 
 Follow the instructions below to create a Material that uses refraction.
 
-This tutorial uses assets from the Unreal Engine Starter Content. If you did not include the Starter Content in your project, read the [Migrating Assets](https://dev.epicgames.com/documentation/unreal-engine/migrating-assets-in-unreal-engine?application_version=5.8) page to learn how to migrate the Starter Content into your current project.
+> [!NOTE]
+>
+> This tutorial uses assets from the Unreal Engine Starter Content. If you did not include the Starter Content in your project, read the [Migrating Assets](migrating-assets-in-unreal-engine.md) page to learn how to migrate the Starter Content into your current project.
 
 1. **Right-click** in the **Content Browser** and select **Material** from the Create Basic Asset section in the context menu. Rename the Material **RefractionMaterial**.
 
@@ -59,7 +63,9 @@ This tutorial uses assets from the Unreal Engine Starter Content. If you did not
 
    Because glass does not refract light the same way from all viewing angles, a **Fresnel** Material Expression is used to blend between the two values in the **Lerp** node. Glass does not refract as much light when viewed straight-on, but produces noticeable refraction at glancing angles. The Fresnel node reproduces this effect — the **Constant** value in input A is mapped to the center of the Material, and the **IOR parameter** in input B is mapped to the edges where the sphere curves away from the camera.
 
-   Read the page on [Using Fresnel in Materials](https://dev.epicgames.com/documentation/unreal-engine/using-fresnel-in-your-unreal-engine-materials?application_version=5.8) for a better understanding of how the Fresnel Material Expression works.
+   > [!TIP]
+   >
+   > Read the page on [Using Fresnel in Materials](using-fresnel-in-your-unreal-engine-materials.md) for a better understanding of how the Fresnel Material Expression works.
 7. Click **Apply** and **Save** in the Toolbar to compile the Material and save the asset. After the Material is saved you can close the Material Editor.
 
    ![Compile and save Material](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/863c1261-c37d-4e22-aaec-a476372915e3/save-and-apply.png)
@@ -70,6 +76,8 @@ This tutorial uses assets from the Unreal Engine Starter Content. If you did not
 
    ![Apply refractive Material instance](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a7d83b9c-9e3b-4221-a972-e113deeee854/apply-refractive-material.png)
 10. Double click on the **RefractionMasterial\_Inst** to open it in the Material Instance Editor. Enable the **IOR parameter** by checking the box next to the parameter name. Once enabled, you can set the IOR to different values to simulate different surface interaction. The video below shows how the refraction changes when the value is set to 1.0 (air), 1.33 (water), 1.52 (glass), and 2.42 (diamond).
+
+    [Video: 1\_jtum4fst](https://dev.epicgames.com/community/api/cms/videos/1_jtum4fst/embed.html)
 
 ## Refraction Tips & Tricks
 
@@ -82,7 +90,9 @@ Adding an option to use a normal map with your refractive Material will yield so
 1. First find a normal map to use. For this example, **T\_Water\_N** from Starter Content was used, however any normal texture will work. Open the **RefractionMaterial** asset and drag the normal texture from the **Content Browser** into the Material Graph.
 
    ![Add normal map to graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f47a2cb3-50d4-4004-a054-ea982ed582df/add-normal-map.png)
-2. **Right-click** on the normal map Texture Sampler and select **Convert to Parameter.** Rename the parameter **Normal Map** and connect it to the **Normal** input on the Main Material Node. By parameterizing the texture, you give artists a way to override it in a [Material Instance](https://dev.epicgames.com/documentation/unreal-engine/instanced-materials-in-unreal-engine?application_version=5.8) without editing the parent Material.
+2. **Right-click** on the normal map Texture Sampler and select **Convert to Parameter.** Rename the parameter **Normal Map** and connect it to the **Normal** input on the Main Material Node. By parameterizing the texture, you give artists a way to override it in a [Material Instance](instanced-materials-in-unreal-engine.md) without editing the parent Material.
+
+   [Video: 1\_64v14wcv](https://dev.epicgames.com/community/api/cms/videos/1_64v14wcv/embed.html)
 3. Click **Apply** and **Save** in the Toolbar and then close the Material.
 
    ![Compile and save Material](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4a05a016-4859-4c64-bdfb-1bfd178e2d3d/save-and-apply.png)
@@ -106,6 +116,8 @@ Change the values in the **Panner** nodes to add motion to the textures. Making 
 ![Panner motion values](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f653f189-ce26-4df1-926e-a813f29aa243/panner-values.png)
 
 The result is shown in the video below. In its current state it resembles an oily, metallic looking fluid, but with some modifications it could be the basis for a water Material.
+
+[Video: 1\_ffgao2ch](https://dev.epicgames.com/community/api/cms/videos/1_ffgao2ch/embed.html)
 
 ### Refraction Depth Bias
 

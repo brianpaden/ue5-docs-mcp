@@ -4,29 +4,31 @@
 
 > Application Version: 5.8
 
-With **Distance Matching**, [Animation Sequences](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8) can be driven by a calculated distance variable rather than time-based linear playback. This document provides an overview of Distance Matching, and a workflow example demonstrating the implementation process.
+An in depth look at Distance Matching in Unreal Engine with an example workflow implementation.
+
+With **Distance Matching**, [Animation Sequences](animation-sequences-in-unreal-engine.md) can be driven by a calculated distance variable rather than time-based linear playback. This document provides an overview of Distance Matching, and a workflow example demonstrating the implementation process.
 
 #### Prerequisites
 
-* Enable the **Animation Locomotion Library** [Plugin](https://dev.epicgames.com/documentation/unreal-engine/working-with-plugins-in-unreal-engine?application_version=5.8). Navigate in the **Menu Bar** to **Edit > Plugins** and locate the **Animation Locomon Library** in the **Animation** section, or use the **Search Bar**. Enable the Plugin and restart the editor.
+* Enable the **Animation Locomotion Library** [Plugin](working-with-plugins-in-unreal-engine.md). Navigate in the **Menu Bar** to **Edit > Plugins** and locate the **Animation Locomon Library** in the **Animation** section, or use the **Search Bar**. Enable the Plugin and restart the editor.
 
 ![animation locomotion Library plugin](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/980021e8-88bc-4d44-93bf-c1f269f16f6a/animationlocomotionlibraryplugin.png)
 
 * Have an Animation Sequence.
 * Have a float variable solving for the distance to or from a point.
-* Distance Matching relies on [Animation Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8) and [Animation Node Function](https://dev.epicgames.com/documentation/unreal-engine/graphing-in-animation-blueprints-in-unreal-engine?application_version=5.8#nodefunctions), so a foundational knowledge in both is required.
+* Distance Matching relies on [Animation Blueprint](animation-blueprints-in-unreal-engine.md) and [Animation Node Function](graphing-in-animation-blueprints-in-unreal-engine.md#nodefunctions), so a foundational knowledge in both is required.
 
 ## Overview
 
-With Distance Matching, you can drive Animation Sequences with the character's distance to or from a target. An Animation Sequence [Curve](https://dev.epicgames.com/documentation/unreal-engine/animation-curves-in-unreal-engine?application_version=5.8) is used within the Animation Blueprint logic, to graph and select animation keyframes based on the desired pose at specific distance values rather than time displacement.
+With Distance Matching, you can drive Animation Sequences with the character's distance to or from a target. An Animation Sequence [Curve](animation-curves-in-unreal-engine.md) is used within the Animation Blueprint logic, to graph and select animation keyframes based on the desired pose at specific distance values rather than time displacement.
 
 Below is an example of an Animation Sequence Editor with a curve highlighted in the Timeline.
 
 ![curve in sequence editor window](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7114c7e1-ffad-47e2-8343-d8445d700254/curvesinseqedit.png)
 
-Double-click the curve to open it in the [Curve Editor](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8). In the Curve Editor, you have access to detailed information about the curve and editing tools to tweak or adjust the curve.
+Double-click the curve to open it in the [Curve Editor](animation-curve-editor-in-unreal-engine.md). In the Curve Editor, you have access to detailed information about the curve and editing tools to tweak or adjust the curve.
 
-The example below shows a Ground Distance curve graphing the animation sequence's poses on the x-axis, and the units of vertical displacement on the y-axis, where y = 0 is the level's ground. In the example curve, triangles representing keyframes are consistently displaced along the curve trajectory (the green line). However, a pose can be selected at any point on a trajectory, not only at the keyframe intersections. Using Distance Matching, the [Animation Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8) searches the Animation Curve to find the indexed value, denoted by the distance variable, and outputs the corresponding Animation Pose.
+The example below shows a Ground Distance curve graphing the animation sequence's poses on the x-axis, and the units of vertical displacement on the y-axis, where y = 0 is the level's ground. In the example curve, triangles representing keyframes are consistently displaced along the curve trajectory (the green line). However, a pose can be selected at any point on a trajectory, not only at the keyframe intersections. Using Distance Matching, the [Animation Blueprint](animation-blueprints-in-unreal-engine.md) searches the Animation Curve to find the indexed value, denoted by the distance variable, and outputs the corresponding Animation Pose.
 
 ![animation distance curve](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cc5d1e7c-948d-4010-a846-83fd578bb968/curve.png)
 
@@ -36,7 +38,7 @@ Below is a manual demonstration of this process. Given a distance value of -100 
 
 A [Distance Matching Node](https://dev.epicgames.com/documentation/unreal-engine/distance-matching-in-unreal-engine?application_version=5.8#distance matching node reference) will use an Animation Distance Curve to select an animation pose to adjust the animation sequence playback. With Distance Matching, animation playback speed can be driven to match character movement speed, which reduces the need to fine tune animations and allows for the character's speed to be altered without disrupting animation playback.
 
-Below is a practical implementation of Distance Matching in action, within the [Lyra sample project](https://dev.epicgames.com/documentation/unreal-engine/lyra-sample-game-in-unreal-engine?application_version=5.8).
+Below is a practical implementation of Distance Matching in action, within the [Lyra sample project](lyra-sample-game-in-unreal-engine.md).
 
 ![lyra example of results](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/84494b15-a1b1-4ee7-abe5-b471fb5eed67/lyradistancematchingdemo.gif)
 
@@ -50,7 +52,7 @@ Distance Matching requires an Animation Curve graphing animation poses with the 
 
 For example, instead of the 9th keyframe transitioning to the 10th keyframe based on a unit-of-time threshold, the transition occurs based on a unit-of-distance threshold.
 
-This curve can be generated form an Animation Sequence with [Root Motion](https://dev.epicgames.com/documentation/unreal-engine/root-motion-in-unreal-engine?application_version=5.8) enabled.
+This curve can be generated form an Animation Sequence with [Root Motion](root-motion-in-unreal-engine.md) enabled.
 
 To generate a curve, open an Animation Sequence in the Animation Sequence Editor. Navigate to **Menu Bar > Windows,** and in the **Asset Editor** section, select **Animation Data Modifiers** to open the window.
 
@@ -118,12 +120,12 @@ Set the **Start Position** to 0 and **Reinitialization Behavior** to rely on **E
 
 ![sequence evaluator properties and context](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3c0845ae-4d64-4b61-9e61-5e53715ac3ad/context.png)
 
-After you define the properties of the Sequence Evaluator node, create an [Animation Node Function](https://dev.epicgames.com/documentation/unreal-engine/graphing-in-animation-blueprints-in-unreal-engine?application_version=5.8#nodefunctions) on the Sequence Evaluator node to drive the logic. To create this internal function, navigate to the **Functions** section in the Sequence Evaluator node's **Details** panel. In the **On Update** property, open the **dropdown menu** and select **+Create Binding**.
+After you define the properties of the Sequence Evaluator node, create an [Animation Node Function](graphing-in-animation-blueprints-in-unreal-engine.md#nodefunctions) on the Sequence Evaluator node to drive the logic. To create this internal function, navigate to the **Functions** section in the Sequence Evaluator node's **Details** panel. In the **On Update** property, open the **dropdown menu** and select **+Create Binding**.
 
 ![create anim node function binding](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1b8b84e7-c194-45cf-b424-57923a6f01f6/createbinding.png)
-
-
-You can rename the function in the **Details** panel. In this example, the function is named "Distance Matching".
+> [!NOTE]
+>
+> You can rename the function in the **Details** panel. In this example, the function is named "Distance Matching".
 
 The function opens in a new tab in the **Blueprint Editor Viewport** window.
 

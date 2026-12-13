@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn how you can apply art workflows with materials, sounds, and visual effects to the Puzzle Adventure game.
+
 Unreal Engine includes a suite of tools designed to empower designers and artists to bring their projects to life in intuitive and creative ways. Its tools enable you — as an artist, designer, or tech artist — to create highly detailed and fully realized game worlds right inside of the editor, and for real-time experiences.
 
 This series of guides will walk you through the process of learning in-editor workflows and tools you can use to perform an art-pass on the worlds you build. The artistic choices you make for your games are subjective. This series builds on things you may have learned in the Designer Track, or you may be starting from scratch with this track. In either case, you’ll learn foundational workflows through practical examples and how you can tie some art-focused tools to gameplay.
@@ -27,7 +29,7 @@ Through this series you’ll learn how to:
 
 ### Before you Begin
 
-This is the third series in a beginner set of courses designed to get new users started with Unreal Engine. While the course is designed to be usable without having completed the previous courses, you will get the most out of this series  after having followed along [Code a First Person Adventure Game](https://dev.epicgames.com/documentation/unreal-engine/code-a-firstperson-adventure-game-in-unreal-engine?application_version=5.8) and [Design a Puzzle Adventure Game](https://dev.epicgames.com/documentation/unreal-engine/design-a-puzzle-adventure-game-in-unreal-engine?application_version=5.8). The things you’ll learn in these courses will reinforce what you continue to learn in this one.
+This is the third series in a beginner set of courses designed to get new users started with Unreal Engine. While the course is designed to be usable without having completed the previous courses, you will get the most out of this series  after having followed along [Code a First Person Adventure Game](code-a-firstperson-adventure-game-in-unreal-engine.md) and [Design a Puzzle Adventure Game](design-a-puzzle-adventure-game-in-unreal-engine.md). The things you’ll learn in these courses will reinforce what you continue to learn in this one.
 
 The level featured in this course picks up where the Design a Puzzle Adventure Game finished. While you do not specifically need to use that project’s level and design for some aspects to get value out of this course, some elements will require this project to complete the steps.
 
@@ -40,42 +42,21 @@ Below you will find the project in two states:
 
 Below is a link to download the final sample project that you can build using this tutorial series. You can use this example project to see what your final project might look like, or as a reference to see how we built and designed the project.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Art direction is its own design choice for any project. While many things will be demonstrated throughout this series of guides, you are encouraged to experiment and make your own choices when they make sense to do so. Lighting, post-processing, some parts of material development, sounds, and so on, all offer room for experimentation as you learn how to work with them. In many respects, the choices you make that differ from this course’s example will not limit or stop you from being able to complete it. ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Art direction is its own design choice for any project. While many things will be demonstrated throughout this series of guides, you are encouraged to experiment and make your own choices when they make sense to do so. Lighting, post-processing, some parts of material development, sounds, and so on, all offer room for experimentation as you learn how to work with them. In many respects, the choices you make that differ from this course’s example will not limit or stop you from being able to complete it.
 
-```json
-{
-  "type": "attachment",
-  "attachment_id": 44991,
-  "caption": "Download the Artist Track Example Project here",
-  "attachment": {
-    "id": 44991,
-    "file_name": "adventureartist.zip",
-    "file_size": 78149715,
-    "content_type": "application/zip",
-    "created_at": "2026-06-29T18:48:20.648+00:00",
-    "original_url": "https://d1iv7db44yhgxn.cloudfront.net/documentation/attachments/5ba758fe-e922-4341-a98e-9eaa8d649e71/adventureartist.zip"
-  },
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+[Download: adventureartist.zip (74.5 MB)](https://d1iv7db44yhgxn.cloudfront.net/documentation/attachments/5ba758fe-e922-4341-a98e-9eaa8d649e71/adventureartist.zip)
 
-- [Related Document](en-us/unreal-engine/art-pass-for-a-puzzle-adventure-game.md)
+_Download the Artist Track Example Project here_
+
+- [Set Up Your Project and Import Content](artist-01-project-setup-and-content-import.md) — Setting up your project and importing content.
+- [Light a Scene](artist-02-light-a-scene.md) — Learn to light your level and set the mood with Spot Lights, Point Lights, and Rect Lights.
+- [Create Materials and Material Instances](artist-03-create-materials-and-material-instances.md) — Use materials and material instances to surface a level.
+- [Expanded Material Instances](artist-04-expanded-material-instances.md) — Use dynamic material instances to create an interactive tech demo.
+- [Add Post Process Volumes](add-post-process-volumes.md) — Create post process volumes to control the look and performance of a level.
+- [Post Process Materials on the UI](artist-06-post-process-materials-on-the-ui-in-unreal-engine.md) — Learn how to use Materials to create gameplay-driven, on-screen post-process effects.
+- [Adjust Environment Lighting Features](07-adjust-environment-lighting-features.md) — Learn to enhance your level's atmospheric elements by adding denser fog in low-lying areas and adding storm clouds in the sky.
+- [Add Sounds to Fire Traps](artist-09-adding-sounds-to-fire-traps-artist-track-unreal-engine.md) — Learn how to add a sound effect to a Blueprint.
+- [Create Procedural Music](artist-10-create-procedural-music-with-metasounds.md) — Create Procedural Music with MetaSounds.
+- [Add Footstep Sounds to a Character](artist-11-add-footstep-sounds-to-a-character.md) — Make a character produce different step sounds as they move across different surfaces.
+- [Add Visual Effects to Your Game](at12-adding-visual-effects-to-your-game.md) — Add visual effects to your game!

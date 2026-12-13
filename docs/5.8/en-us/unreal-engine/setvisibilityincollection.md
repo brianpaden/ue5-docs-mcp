@@ -1,6 +1,6 @@
 # SetVisibilityInCollection
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SetVisibilityInCollection
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setvisibilityincollection
 
 > Application Version: 5.8
 

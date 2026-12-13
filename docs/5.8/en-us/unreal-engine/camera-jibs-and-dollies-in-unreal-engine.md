@@ -4,12 +4,14 @@
 
 > Application Version: 5.8
 
+Film with real-world techniques in Unreal Engine by using Camera Rigs.
+
 One of the methods real-world filmmakers use to produce smooth, sweeping shots, is by utilizing **Camera Rigs**, which are apparatuses that the camera attaches to. In Unreal Engine, you can use **Rail** and **Crane** rigs to create realistic camera movements.
 
 #### Prerequisites
 
-* You have an understanding of the **[Cine Camera Actor](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8)**, and have already added one into your Level.
-* You know how to **[Create Camera Animation](https://dev.epicgames.com/documentation/unreal-engine/how-to-animate-cinematic-cameras-in-unreal-engine?application_version=5.8)** within **[Sequencer](https://dev.epicgames.com/documentation/unreal-engine/how-to-make-movies-in-unreal-engine?application_version=5.8)**.
+* You have an understanding of the **[Cine Camera Actor](cinematic-cameras-in-unreal-engine.md)**, and have already added one into your Level.
+* You know how to **[Create Camera Animation](how-to-animate-cinematic-cameras-in-unreal-engine.md)** within **[Sequencer](how-to-make-movies-in-unreal-engine.md)**.
 
 ## Camera Rig Rail
 
@@ -19,20 +21,20 @@ The Camera Rig Rail is used to emulate a **[Camera Dolly](https://en.wikipedia.o
 
 ### Creation
 
-To add a rail rig to your Level, navigate to the **Cinematic** tab in the **[Place Actors](https://dev.epicgames.com/documentation/unreal-engine/placing-actors-in-unreal-engine?application_version=5.8)** panel and locate **Camera Rig Rail**. Drag it from the panel and into your viewport.
+To add a rail rig to your Level, navigate to the **Cinematic** tab in the **[Place Actors](placing-actors-in-unreal-engine.md)** panel and locate **Camera Rig Rail**. Drag it from the panel and into your viewport.
 
 ![create camera rig rail](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8f83d5c2-d20e-4bca-b2bb-5b3bbea3fd76/addrail.png)
 
-Next, move the camera to your chosen position, relative to the dolly, and attach it to the rail by dragging the camera Actor onto the rig rail in the **[World Outliner](https://dev.epicgames.com/documentation/unreal-engine/outliner-in-unreal-engine?application_version=5.8)**.
+Next, move the camera to your chosen position, relative to the dolly, and attach it to the rail by dragging the camera Actor onto the rig rail in the **[World Outliner](outliner-in-unreal-engine.md)**.
 
 ![attach camera rig rail](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ca7230a7-1b92-4c31-8afd-60e166b55a0d/attachcamrail.gif)
-
-
-After a camera is attached to the dolly, it can still be moved to fine-tune its final position.
+> [!NOTE]
+>
+> After a camera is attached to the dolly, it can still be moved to fine-tune its final position.
 
 ### Track Length and Shape
 
-The Camera Rig Rail uses Unreal Engine's **[Blueprint Splines](https://dev.epicgames.com/documentation/unreal-engine/blueprint-splines-in-unreal-engine?application_version=5.8)** for determining its track's length and shape. By default, the rail uses linear spline points at the start and end of the track. These points can be selected and moved to adjust the length and direction of the track.
+The Camera Rig Rail uses Unreal Engine's **[Blueprint Splines](blueprint-splines-in-unreal-engine.md)** for determining its track's length and shape. By default, the rail uses linear spline points at the start and end of the track. These points can be selected and moved to adjust the length and direction of the track.
 
 ![camera rig rail length](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fa011cb6-04f5-48b9-b05c-09af64e2d852/railshape1.gif)
 
@@ -65,11 +67,11 @@ The **Camera Rig Crane Actor** is used to emulate a boom arm or **[Camera Jib](h
 
 ### Creation
 
-To add a crane rig to your Level, navigate to the **Cinematic** tab in the **[Place Actors](https://dev.epicgames.com/documentation/unreal-engine/placing-actors-in-unreal-engine?application_version=5.8)** panel and locate **Camera Rig Crane**. Drag it from the panel and into your viewport.
+To add a crane rig to your Level, navigate to the **Cinematic** tab in the **[Place Actors](placing-actors-in-unreal-engine.md)** panel and locate **Camera Rig Crane**. Drag it from the panel and into your viewport.
 
 ![create camera rig crane](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/32d42de3-98b9-467b-9698-0112c537646e/addcrane.png)
 
-Next, move the camera to your chosen position, relative to the crane anchor, and attach it by dragging the camera onto the rig crane in the **[World Outliner](https://dev.epicgames.com/documentation/unreal-engine/outliner-in-unreal-engine?application_version=5.8)**.
+Next, move the camera to your chosen position, relative to the crane anchor, and attach it by dragging the camera onto the rig crane in the **[World Outliner](outliner-in-unreal-engine.md)**.
 
 ![attach camera crane](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/45c40a9d-269c-412b-8940-d526ce067808/attachcamcrane.gif)
 
@@ -102,7 +104,7 @@ Camera Rail Rig property tracks can be added to Sequencer by clicking the **+ Tr
 
 ![camera rail tracks](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/908fef4e-8cce-409a-bc53-66314b593ea6/addrailtracks.png)
 
-Once the tracks have been added, you can **[set keyframes](https://dev.epicgames.com/documentation/unreal-engine/creating-animation-keyframes-in-unreal-engine?application_version=5.8)** on the rail and camera property tracks to create your tracking shot.
+Once the tracks have been added, you can **[set keyframes](creating-animation-keyframes-in-unreal-engine.md)** on the rail and camera property tracks to create your tracking shot.
 
 ![camera rig rail example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/048ca6a2-56bf-4d6a-9699-95b307434c19/railexample.gif)
 
@@ -112,7 +114,7 @@ Camera Crane Rig property tracks can be added by clicking the **+ Track** button
 
 ![camera crane tracks](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/96d48563-36d7-4a5c-a97c-912c07c02d0b/addcranetracks.png)
 
-Once the tracks have been added, you can **[set keyframes](https://dev.epicgames.com/documentation/unreal-engine/creating-animation-keyframes-in-unreal-engine?application_version=5.8)** on the crane and camera property tracks to create your crane shot.
+Once the tracks have been added, you can **[set keyframes](creating-animation-keyframes-in-unreal-engine.md)** on the crane and camera property tracks to create your crane shot.
 
 ![camera rig crane example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/da4b47d3-74e8-4a5a-b2a0-f54bf476e20f/craneexample.gif)
 

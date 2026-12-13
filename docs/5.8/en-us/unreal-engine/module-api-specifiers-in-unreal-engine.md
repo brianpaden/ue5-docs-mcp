@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Exposing classes and functions to other modules.
+
 The easiest way to think about these specifiers is that they are used to tag functions, classes or data as public to your module's DLL file. If you mark a function in the Engine module as `ENGINE_API`, then any module that imports Engine can access that function directly.
 
 These are only used when compiling the engine in modular mode (DLL files on desktop platforms). The opposite is what we call monolithic mode, which puts all code together in a single executable file. The type of build is controlled by UnrealBuildTool settings and/or platforms and build configuration.

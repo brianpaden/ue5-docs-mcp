@@ -4,14 +4,16 @@
 
 > Application Version: 5.8
 
-When building complex blending, layered, or compressed animation systems, there may be cases where this causes extra and undesired movement (known as "swimming") on character limbs, typically on hands and feet. **Virtual Bones**, used in combination with [IK nodes](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-two-bone-ik-in-unreal-engine?application_version=5.8), can be used to correct this unwanted behavior.
+Resolve layered animation problems by using Virtual Bones with IK.
 
-This document provides an overview of how to create Virtual Bones in your [Skeleton](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8), and use them within your [Animation Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8).
+When building complex blending, layered, or compressed animation systems, there may be cases where this causes extra and undesired movement (known as "swimming") on character limbs, typically on hands and feet. **Virtual Bones**, used in combination with [IK nodes](animation-blueprint-two-bone-ik-in-unreal-engine.md), can be used to correct this unwanted behavior.
+
+This document provides an overview of how to create Virtual Bones in your [Skeleton](skeletons-in-unreal-engine.md), and use them within your [Animation Blueprint](animation-blueprints-in-unreal-engine.md).
 
 #### Prerequisites
 
-* Your project contains a [Skeletal Mesh Actor](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-assets-in-unreal-engine?application_version=5.8).
-* You have a basic understanding of working in [Animation Blueprints](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8).
+* Your project contains a [Skeletal Mesh Actor](skeletal-mesh-assets-in-unreal-engine.md).
+* You have a basic understanding of working in [Animation Blueprints](animation-blueprints-in-unreal-engine.md).
 
 ## Virtual Bone Overview
 
@@ -37,26 +39,26 @@ In this example, Virtual Bones with IK are still able to allow for base hand mov
 
 ## Creating Virtual Bones
 
-You can create Virtual Bones in the Animation Editor's [Skeleton Tree](https://dev.epicgames.com/documentation/unreal-engine/skeleton-editor-in-unreal-engine?application_version=5.8#skeletontree). Right-click on a Bone, which will be the **parent**, and then select **Add Virtual Bone**. Select a Bone from this list to specify the **target**. In this example, a Virtual Bone is being created parented to the **root Bone**, then targeting the **hand\_l Bone**.
+You can create Virtual Bones in the Animation Editor's [Skeleton Tree](skeleton-editor-in-unreal-engine.md#skeletontree). Right-click on a Bone, which will be the **parent**, and then select **Add Virtual Bone**. Select a Bone from this list to specify the **target**. In this example, a Virtual Bone is being created parented to the **root Bone**, then targeting the **hand\_l Bone**.
 
 ![create virtual bone](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/733cbdf0-1547-4809-83e7-fa10cd62b6ac/create1.png)
 
 Once created, you should now see the Virtual Bone as a child of the **parent Bone**, but matching the transform of the **target Bone**. By default, Virtual Bones are automatically named as `VB <Parent>_<Target>` for their naming convention.
 
 ![virtual bone created](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f4067640-359a-4902-acde-84cdfe3bc700/create2.png)
-
-
-You can also preview an [Animation Sequence](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8) and observe the Virtual Bone following the target Bone for the duration of the animation.
-
-![virtual bone follow](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7f4f069e-6ff2-491a-b906-7c553c1dbf91/create3.gif)
+> [!NOTE]
+>
+> You can also preview an [Animation Sequence](animation-sequences-in-unreal-engine.md) and observe the Virtual Bone following the target Bone for the duration of the animation.
+>
+> ![virtual bone follow](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7f4f069e-6ff2-491a-b906-7c553c1dbf91/create3.gif)
 
 ## Animation Blueprint Setup
 
-Once you have created your Virtual Bones, you can set up logic for them in [Animation Blueprints](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8). Due to the arbitrary nature of Virtual Bones, there are many different ways you can use them. This section will demonstrate how to create a basic weapon override and additive animation setup for Virtual Bones.
+Once you have created your Virtual Bones, you can set up logic for them in [Animation Blueprints](animation-blueprints-in-unreal-engine.md). Due to the arbitrary nature of Virtual Bones, there are many different ways you can use them. This section will demonstrate how to create a basic weapon override and additive animation setup for Virtual Bones.
 
 ### Slot Setup
 
-First, in your Animation Blueprint [Anim Graph](https://dev.epicgames.com/documentation/unreal-engine/graphing-in-animation-blueprints-in-unreal-engine?application_version=5.8), create two [Slot](https://dev.epicgames.com/documentation/unreal-engine/animation-slots-in-unreal-engine?application_version=5.8) nodes. Slots are proxy areas in your Animation Blueprint where you can insert one-off animations, and will be used to differentiate between your base and additive animation layers.
+First, in your Animation Blueprint [Anim Graph](graphing-in-animation-blueprints-in-unreal-engine.md), create two [Slot](animation-slots-in-unreal-engine.md) nodes. Slots are proxy areas in your Animation Blueprint where you can insert one-off animations, and will be used to differentiate between your base and additive animation layers.
 
 Right-click in the Anim Graph and select **Montage > Slot 'DefaultSlot'** to create a Slot.
 
@@ -72,9 +74,9 @@ Connect your Slots to an **Apply Additive** node, connecting the **default Slot*
 
 ### Exclude Virtual Bones
 
-Next, you will need to create a [Blend Mask](https://dev.epicgames.com/documentation/unreal-engine/blend-masks-and-blend-profiles-in-unreal-engine?application_version=5.8) in order to exclude the Virtual Bones from being evaluated from your additive Slot.
+Next, you will need to create a [Blend Mask](blend-masks-and-blend-profiles-in-unreal-engine.md) in order to exclude the Virtual Bones from being evaluated from your additive Slot.
 
-In the Animation Editor's [Skeleton Tree](https://dev.epicgames.com/documentation/unreal-engine/skeleton-editor-in-unreal-engine?application_version=5.8#skeletontree), click the **Options** dropdown menu and select **Add Blend Mask**. Give it a name and press **Enter**.
+In the Animation Editor's [Skeleton Tree](skeleton-editor-in-unreal-engine.md#skeletontree), click the **Options** dropdown menu and select **Add Blend Mask**. Give it a name and press **Enter**.
 
 ![add blend mask](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5b37c5ff-ef90-48ad-a3e5-693363a80b50/exclude1.png)
 
@@ -82,7 +84,7 @@ Next, navigate to your Virtual Bones and set their blend values to **0.0**.
 
 ![set blend mask value to 0](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d94504b0-3bd6-49e5-95d1-a062d23904ff/exclude2.png)
 
-Returning to the Anim Graph, create a [Layered Blend per Bone](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-blend-nodes-in-unreal-engine?application_version=5.8#layeredblendperbone) node and set the following properties on it:
+Returning to the Anim Graph, create a [Layered Blend per Bone](animation-blueprint-blend-nodes-in-unreal-engine.md#layeredblendperbone) node and set the following properties on it:
 
 * Set **Blend Mode** to **Blend Mask**.
 * Set **Blend Masks** to your Virtual bone-excluding Blend Mask.
@@ -97,7 +99,7 @@ Connect this node so that it is in between your **additive Slot** and **Apply to
 
 Lastly, you will need to create an IK setup that causes the limb to follow the Virtual Bone, while the additive layer will exclude any extra Virtual Bone movement.
 
-Create a [Two Bone IK](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-two-bone-ik-in-unreal-engine?application_version=5.8) node and set the following properties on it in the Details panel:
+Create a [Two Bone IK](animation-blueprint-two-bone-ik-in-unreal-engine.md) node and set the following properties on it in the Details panel:
 
 * Set IKBone to your ending target Bone for this limb.
 * Set **Effector Location Space** to **Bone Space**.
@@ -122,8 +124,8 @@ Create additional **Two Bone IK** nodes for each limb you want to match to a Vir
 
 Once fully complete, your Anim Graph should look something like this, where you have:
 
-1. [Slot](https://dev.epicgames.com/documentation/unreal-engine/animation-slots-in-unreal-engine?application_version=5.8) nodes for your base and additive animation layers
-2. The Slots are connected to an Apply Additive node, and a [Layered Blend per Bone](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-blend-nodes-in-unreal-engine?application_version=5.8#layeredblendperbone) node is being used to exclude the Virtual Bones from the Additive layer using a [Blend Mask](https://dev.epicgames.com/documentation/unreal-engine/blend-masks-and-blend-profiles-in-unreal-engine?application_version=5.8).
+1. [Slot](animation-slots-in-unreal-engine.md) nodes for your base and additive animation layers
+2. The Slots are connected to an Apply Additive node, and a [Layered Blend per Bone](animation-blueprint-blend-nodes-in-unreal-engine.md#layeredblendperbone) node is being used to exclude the Virtual Bones from the Additive layer using a [Blend Mask](blend-masks-and-blend-profiles-in-unreal-engine.md).
 3. IK nodes are being used on the limbs to attach to the final Virtual Bone location, which will use the base animation layer.
 
 ![anim graph summary](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/283c1507-5623-40de-a709-d20270664d99/results1.png)

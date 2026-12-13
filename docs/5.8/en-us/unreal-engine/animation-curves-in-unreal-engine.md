@@ -4,31 +4,35 @@
 
 > Application Version: 5.8
 
-As you play [Animation Sequences](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8) on your **Skeletal Mesh**, you may find it necessary to animate additional properties and values synchronized to that animation. You can accomplish this using **Animation Curves** (also called **anim curves**, or **curves**), which are float-type values you can add and keyframe within an Animation Sequence. Curves can be useful for augmenting your animations with additional animatable properties, such as animating [Material Parameters](https://dev.epicgames.com/documentation/unreal-engine/instanced-materials-in-unreal-engine?application_version=5.8), [Morph Targets](https://dev.epicgames.com/documentation/unreal-engine/fbx-morph-target-pipeline-in-unreal-engine?application_version=5.8), and other attributes.
+Animate Material Parameters, Morph Targets, and other properties synchronized to your animations using Animation Curves.
+
+As you play [Animation Sequences](animation-sequences-in-unreal-engine.md) on your **Skeletal Mesh**, you may find it necessary to animate additional properties and values synchronized to that animation. You can accomplish this using **Animation Curves** (also called **anim curves**, or **curves**), which are float-type values you can add and keyframe within an Animation Sequence. Curves can be useful for augmenting your animations with additional animatable properties, such as animating [Material Parameters](instanced-materials-in-unreal-engine.md), [Morph Targets](fbx-morph-target-pipeline-in-unreal-engine.md), and other attributes.
 
 This document provides an overview of Animation Curves, and the various ways you can use them.
 
 #### Prerequisites
 
-* Your project contains a [Skeletal Mesh](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-assets-in-unreal-engine?application_version=5.8) and [Animation Sequences](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8).
-* If you are using anim curves to affect **Material Parameters**, you need a basic understanding of [Material Instancing](https://dev.epicgames.com/documentation/unreal-engine/instanced-materials-in-unreal-engine?application_version=5.8).
-* If you are using anim curves to affect **Morph Targets**, you need a basic understanding of setting up [Morph Targets](https://dev.epicgames.com/documentation/unreal-engine/fbx-morph-target-pipeline-in-unreal-engine?application_version=5.8) on your Skeletal Mesh.
+* Your project contains a [Skeletal Mesh](skeletal-mesh-assets-in-unreal-engine.md) and [Animation Sequences](animation-sequences-in-unreal-engine.md).
+* If you are using anim curves to affect **Material Parameters**, you need a basic understanding of [Material Instancing](instanced-materials-in-unreal-engine.md).
+* If you are using anim curves to affect **Morph Targets**, you need a basic understanding of setting up [Morph Targets](fbx-morph-target-pipeline-in-unreal-engine.md) on your Skeletal Mesh.
 
 ## Creating Animation Curves
 
 Animation Curves can be created in the following ways:
 
-1. When viewing an **Animation Sequence** in the [Animation Sequence Editor](https://dev.epicgames.com/documentation/unreal-engine/animation-sequence-editor-in-unreal-engine?application_version=5.8), click the **Curves** track dropdown menu and select **Add Curve… > Create Curve**. Type in the name of the new curve and press **Enter** to create it.
+1. When viewing an **Animation Sequence** in the [Animation Sequence Editor](animation-sequence-editor-in-unreal-engine.md), click the **Curves** track dropdown menu and select **Add Curve… > Create Curve**. Type in the name of the new curve and press **Enter** to create it.
 
    ![create curve](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/22145f2c-9468-4f2d-af0b-5fa8607f5227/create1.png)
-2. In the [Anim Curves panel](https://dev.epicgames.com/documentation/unreal-engine/animation-curves-in-unreal-engine?application_version=5.8#animcurvespanel), right-click in the **curve list area** and select **Add Curve**. Type in the name of the new curve and press **Enter** to create it.
+2. In the [Anim Curves panel](animation-curves-in-unreal-engine.md#animcurvespanel), right-click in the **curve list area** and select **Add Curve**. Type in the name of the new curve and press **Enter** to create it.
 
    ![anim curve panel add curve](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6c3d4a90-4fe0-4448-8a9a-246a4ded0454/create2.png)
 3. If your skeleton already has curves, you can select them from the **Curves > Add Curve…** dropdown menu.
 
    ![add existing curve](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9cf09eaa-e65c-4af0-9b32-e39b0da2b148/create3.png)
 
-Animation Curves are stored on the **Skeleton Asset**. Therefore, when you are creating curves, you are also editing the [Skeleton](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8), which will require you to save it.
+> [!NOTE]
+>
+> Animation Curves are stored on the **Skeleton Asset**. Therefore, when you are creating curves, you are also editing the [Skeleton](skeletons-in-unreal-engine.md), which will require you to save it.
 
 ### Importing Animation Curves
 
@@ -37,11 +41,11 @@ Custom attributes can also be created externally in animation software like Auto
 To do this, first [create a custom attribute](https://knowledge.autodesk.com/support/maya/learn-explore/caas/CloudHelp/cloudhelp/2019/ENU/Maya-Basics/files/GUID-C7385EC4-74E1-4F6E-8C9D-60F5CCDA7994-htm.html) on any bone in your skeleton and keyframe it. You must ensure that it is a float-type attribute, as that is the only compatible data type with curves. Once finished, export your animation.
 
 ![create bone attribute](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d0970406-86ac-4c49-9d74-8f530a2983dd/attribute1.png)
+> [!NOTE]
+>
+> Your custom attribute must be keyframed in order for curve data to correctly import.
 
-
-Your custom attribute must be keyframed in order for curve data to correctly import.
-
-Next, [import your Animation Sequence](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8) containing the custom attributes. When importing the FBX, ensure that **Import Custom Attribute** is enabled.
+Next, [import your Animation Sequence](animation-sequences-in-unreal-engine.md) containing the custom attributes. When importing the FBX, ensure that **Import Custom Attribute** is enabled.
 
 ![import animation](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fc343f3b-5bc1-4807-9f8d-a1cfc0007dad/attribute2.png)
 
@@ -51,24 +55,26 @@ Once imported, your curves should appear in your Animation Sequence. In this exa
 
 ## Creating Curve Animation
 
-Once you have created an Animation Curve and added it to your Animation Sequence, you can animate its value. Select the **Curve** dropdown menu on the Animation Curve track and click **Edit Curve**. This will open the [Curve Editor](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8).
+Once you have created an Animation Curve and added it to your Animation Sequence, you can animate its value. Select the **Curve** dropdown menu on the Animation Curve track and click **Edit Curve**. This will open the [Curve Editor](animation-curve-editor-in-unreal-engine.md).
 
 ![edit curve](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/73e70d84-dd6e-4304-980f-234264a45878/animate1.png)
-
-
-You can also open the Curve Editor by double-clicking the **timeline region** for the specific curve track.
-
-![double click to edit curve](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/09c8a4f4-c292-4806-b2a8-dcd0b42693ba/animate2.gif)
+> [!NOTE]
+>
+> You can also open the Curve Editor by double-clicking the **timeline region** for the specific curve track.
+>
+> ![double click to edit curve](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/09c8a4f4-c292-4806-b2a8-dcd0b42693ba/animate2.gif)
 
 Once the Curve Editor is open, you can create keyframes by pressing **Enter**. This creates a keyframe at the **Playhead** location, which can be moved by dragging it to set keyframes at different times along the sequence. You can click and drag keyframes to change their time and value.
 
 ![edit curve in curve editor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9c5eb492-e1e8-4ecc-a98c-f0c3e32ee59e/animate3.gif)
 
-Refer to the [Curve Editor](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8) page for more information on navigation, keyframes, and tangent editing using the Curve Editor.
+Refer to the [Curve Editor](animation-curve-editor-in-unreal-engine.md) page for more information on navigation, keyframes, and tangent editing using the Curve Editor.
+
+- [Curve Editor](animation-curve-editor-in-unreal-engine.md) — Tweak your keyframes and curves by using the Curve Editor and tools within it.
 
 ## Anim Curves Panel
 
-Your created and stored curves can be viewed and managed from the **Anim Curves** panel. To view this panel, navigate to the main editor menu and enable **Window > Anim Curves**. The Anim Curve panel can only be viewed from the [Skeleton Editor](https://dev.epicgames.com/documentation/unreal-engine/skeleton-editor-in-unreal-engine?application_version=5.8), [Animation Sequence Editor](https://dev.epicgames.com/documentation/unreal-engine/animation-sequence-editor-in-unreal-engine?application_version=5.8), or [Animation Blueprints Editor](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-editor-in-unreal-engine?application_version=5.8).
+Your created and stored curves can be viewed and managed from the **Anim Curves** panel. To view this panel, navigate to the main editor menu and enable **Window > Anim Curves**. The Anim Curve panel can only be viewed from the [Skeleton Editor](skeleton-editor-in-unreal-engine.md), [Animation Sequence Editor](animation-sequence-editor-in-unreal-engine.md), or [Animation Blueprints Editor](animation-blueprint-editor-in-unreal-engine.md).
 
 ![anim curves panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e2a654ed-6b8c-4603-9a4a-4574c4f9b6b0/panel1.png)
 
@@ -81,10 +87,10 @@ Several settings and features can be adjusted on your curve entries within the A
 | Name | Description |
 | --- | --- |
 | **Curve Name** | The name of the curve. You can rename curves by right-clicking one in the Anim Curve panel and selecting **Rename Curve**. rename curve |
-| **Type** | Enables this curve to either be used for [Morph Targets](https://dev.epicgames.com/documentation/unreal-engine/animation-curves-in-unreal-engine?application_version=5.8#morphtargets) or [Materials](https://dev.epicgames.com/documentation/unreal-engine/animation-curves-in-unreal-engine?application_version=5.8#materials). |
+| **Type** | Enables this curve to either be used for [Morph Targets](animation-curves-in-unreal-engine.md#morphtargets) or [Materials](animation-curves-in-unreal-engine.md#materials). |
 | **Weight** | The current value of the curve. |
 | **Auto** | Enabling this causes the **Weight** value to change automatically according to its keyframed values if the curve is being animated in this sequence. If disabled, it ignores its animated values. Disabling this can be useful for testing how the curve value affects the character without keyframing it. auto setting |
-| **Bones** | The number of bones [connected](https://dev.epicgames.com/documentation/unreal-engine/animation-curves-in-unreal-engine?application_version=5.8#curvedetails) to this curve. |
+| **Bones** | The number of bones [connected](animation-curves-in-unreal-engine.md#curvedetails) to this curve. |
 
 ### Curve Filtering
 
@@ -104,8 +110,8 @@ Selecting a curve reveals the following properties in the **Details** panel.
 | Name | Description |
 | --- | --- |
 | **Curve Name** | The name of the curve. |
-| **Connected Bones** | An array of bones that you can connect to this curve. This is useful if you want certain curves to be active depending on if a bone is being used or not. Bones can be active or inactive depending on if [different skeletons are merged](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8#mergingduringimport), or bones are being [reduced](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-lods-in-unreal-engine?application_version=5.8#reducingbones) for different LODs. |
-| **Max LOD** | The maximum [LOD](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-lods-in-unreal-engine?application_version=5.8) to use before this curve no longer evaluates. For example, setting this value to **1** will cause this curve to evaluate for LODs 0 and 1, but not for 2 and beyond. |
+| **Connected Bones** | An array of bones that you can connect to this curve. This is useful if you want certain curves to be active depending on if a bone is being used or not. Bones can be active or inactive depending on if [different skeletons are merged](skeletons-in-unreal-engine.md#mergingduringimport), or bones are being [reduced](skeletal-mesh-lods-in-unreal-engine.md#reducingbones) for different LODs. |
+| **Max LOD** | The maximum [LOD](skeletal-mesh-lods-in-unreal-engine.md) to use before this curve no longer evaluates. For example, setting this value to **1** will cause this curve to evaluate for LODs 0 and 1, but not for 2 and beyond. |
 
 ## Using Animation Curves
 
@@ -113,7 +119,7 @@ Once you have created and animated your curve, there are a variety of ways you c
 
 ### Materials
 
-You can use Animation Curves to automatically affect [Scalar Material Parameters](https://dev.epicgames.com/documentation/unreal-engine/instanced-materials-in-unreal-engine?application_version=5.8#scalarparameters). This requires you to do the following:
+You can use Animation Curves to automatically affect [Scalar Material Parameters](instanced-materials-in-unreal-engine.md#scalarparameters). This requires you to do the following:
 
 1. Match the curve name to the name of the Material Parameter in the Material.
 
@@ -125,17 +131,17 @@ You can use Animation Curves to automatically affect [Scalar Material Parameters
 Once this is done, the curve value starts to affect the Material Parameter.
 
 ![curve affecting material](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f9cb8f71-680e-4371-adb8-6706530c1d31/material3.gif)
-
-
-Material Animation Curves affect all Materials (and their parameters) assigned to a Skeletal Mesh. Therefore, you may need to adjust your content appropriately if you want your anim curve to only affect a parameter from a single Material. This can happen if your Skeletal Mesh has multiple assigned Materials deriving from a single parent, which will cause parameter names to share between all assigned Materials.
-
-![multiple materials](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/aca1a9d8-7466-45d7-b16a-10536c56e33e/multiplemats.png)
+> [!NOTE]
+>
+> Material Animation Curves affect all Materials (and their parameters) assigned to a Skeletal Mesh. Therefore, you may need to adjust your content appropriately if you want your anim curve to only affect a parameter from a single Material. This can happen if your Skeletal Mesh has multiple assigned Materials deriving from a single parent, which will cause parameter names to share between all assigned Materials.
+>
+> ![multiple materials](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/aca1a9d8-7466-45d7-b16a-10536c56e33e/multiplemats.png)
 
 ### Morph Targets
 
-Similarly to Materials, you can use Animation Curves to automatically affect [Morph Targets](https://dev.epicgames.com/documentation/unreal-engine/fbx-morph-target-pipeline-in-unreal-engine?application_version=5.8) on your Skeletal Mesh. This requires you to do the following:
+Similarly to Materials, you can use Animation Curves to automatically affect [Morph Targets](fbx-morph-target-pipeline-in-unreal-engine.md) on your Skeletal Mesh. This requires you to do the following:
 
-1. Match the curve name to the name of the Morph Target found in the [Morph Target Previewer](https://dev.epicgames.com/documentation/unreal-engine/morph-target-previewer?application_version=5.8)
+1. Match the curve name to the name of the Morph Target found in the [Morph Target Previewer](morph-target-previewer.md)
 
    ![match anim curve name to morph target](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/90d296c7-0e26-487e-9d2e-c3cee0465deb/morph1.png)
 2. Enable the Morph Target curve type in the **Anim Curves** panel.
@@ -148,7 +154,7 @@ Once this is done, the curve value starts to affect the Morph Target.
 
 ### Animation Blueprints
 
-You can use Animation Curves to affect arbitrary values in [Animation Blueprints](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8). In most cases, you can use them to affect the alpha values of certain Anim Graph nodes, such as IK, in order to change IK states during animation playback.
+You can use Animation Curves to affect arbitrary values in [Animation Blueprints](animation-blueprints-in-unreal-engine.md). In most cases, you can use them to affect the alpha values of certain Anim Graph nodes, such as IK, in order to change IK states during animation playback.
 
 ![curve values in animation blueprints](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a8d34808-210c-4530-8b9a-543d82592b89/animbp1.png)
 

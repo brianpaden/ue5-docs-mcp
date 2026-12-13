@@ -1,6 +1,6 @@
 # Line Trace By Trace Channel
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/LineTraceByTraceChannel
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/linetracebytracechannel
 
 > Application Version: 5.8
 

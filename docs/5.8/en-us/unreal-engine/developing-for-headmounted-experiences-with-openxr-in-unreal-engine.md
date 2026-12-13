@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+Develop on head-mounted AR and VR devices with OpenXR in Unreal Engine.
+
 [OpenXR](https://www.khronos.org/openxr) is a royalty-free, open standard that provides high-performance access to XR platforms and devices. Epic Games is one of the founding members of the OpenXR Working Group, along with the Khronos Group and industry partners. This multi-company group is working to solve XR fragmentation with a cross-platform standard.
 
-With OpenXR, you can create an immersive experience in Unreal Engine that can run on any system that supports the OpenXR APIs. Currently, OpenXR in Unreal Engine only supports head-mounted devices. To develop XR projects for handheld devices, refer to [Developing for Handheld Augmented Reality Experiences](https://dev.epicgames.com/documentation/unreal-engine/developing-for-handheld-augmented-reality-experiences-in-unreal-engine?application_version=5.8).
+With OpenXR, you can create an immersive experience in Unreal Engine that can run on any system that supports the OpenXR APIs. Currently, OpenXR in Unreal Engine only supports head-mounted devices. To develop XR projects for handheld devices, refer to [Developing for Handheld Augmented Reality Experiences](developing-for-handheld-augmented-reality-experiences-in-unreal-engine.md).
 
 ![The openxr logo](https://dev.epicgames.com/community/api/documentation/image/9bf935d3-6fed-491b-bd22-e4abe9df048a)
 
@@ -18,7 +20,7 @@ This page contains links to documentation about the devices supported by OpenXR 
 
 Each platform has an OpenXR runtime, which is the implementation of the OpenXR APIs for that platform. This page describes all the supported OpenXR runtimes and how to set up your projects to work with them.
 
-- [Related Document](en-us/unreal-engine/openxr-prerequisites-in-unreal-engine.md)
+- [OpenXR Runtime](openxr-prerequisites-in-unreal-engine.md) — Learn how to install the OpenXR runtime and set up your projects for OpenXR.
 
 ### Plugin Priority
 
@@ -60,24 +62,8 @@ For device specific features provided through [OpenXR Vendor Extensions](https:/
 
 ### Externally validated devices
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Epic does not guarantee or provide support for device specific features using the following platforms.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Epic does not guarantee or provide support for device specific features using the following platforms.
 
 - [Meta Quest](https://developers.meta.com/horizon/downloads/package/unreal-engine-5-integration/)
 - [Windows Mixed Reality](https://www.fab.com/listings/8c00dec5-60fa-4b23-b861-98ee885419ce)

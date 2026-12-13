@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-An [Animation Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8) (**AnimBP**) is a special class of [Blueprint](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8) that specifically controls an object's animations behaviors. AnimBPs are divided into two graphs, the [EventGraph](https://dev.epicgames.com/documentation/unreal-engine/graphing-in-animation-blueprints-in-unreal-engine?application_version=5.8#eventgraph), for controlling the animation logic and interaction behaviors, and the [AnimGraph](https://dev.epicgames.com/documentation/unreal-engine/graphing-in-animation-blueprints-in-unreal-engine?application_version=5.8#animgraph), which controls the animation pose output for the object. Each graph within an AnimBP uses [nodes](https://dev.epicgames.com/documentation/unreal-engine/nodes-in-unreal-engine?application_version=5.8) to perform operations. These nodes can be classified into a few distinct types based on their function in an AnimBP.
+Descriptions of the various animation nodes available for use in Animation Blueprints.
+
+An [Animation Blueprint](animation-blueprints-in-unreal-engine.md) (**AnimBP**) is a special class of [Blueprint](blueprints-visual-scripting-in-unreal-engine.md) that specifically controls an object's animations behaviors. AnimBPs are divided into two graphs, the [EventGraph](graphing-in-animation-blueprints-in-unreal-engine.md#eventgraph), for controlling the animation logic and interaction behaviors, and the [AnimGraph](graphing-in-animation-blueprints-in-unreal-engine.md#animgraph), which controls the animation pose output for the object. Each graph within an AnimBP uses [nodes](nodes-in-unreal-engine.md) to perform operations. These nodes can be classified into a few distinct types based on their function in an AnimBP.
 
 ## Animation Node Structure
 
@@ -28,6 +30,8 @@ Event graph nodes are used to process incoming data that in turn is used to driv
 
 With the **Animation Events** documentation, you can reference the function and properties of **EventGraph** AnimBP nodes.
 
+- [Animation Blueprint Event Nodes](animation-blueprint-event-nodes-in-unreal-engine.md) — A reference to the Animation Blueprint Event Nodes, used to initialize and update animations and animation logic from the AnimBP EventGraph.
+
 ## AnimGraph Nodes
 
 Using data from the **EventGraph**, **AnimGraph** nodes determine the actual frame-by-frame pose to use for the animating object.
@@ -35,6 +39,14 @@ Using data from the **EventGraph**, **AnimGraph** nodes determine the actual fra
 ![anim graph animation blueprint example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1bf2ec33-faeb-459b-ad11-ad255ec4ecfe/animgraphex.png)
 
 Here you can access a reference doc for each of the main types of Anim Graph Nodes.
+
+- [Blend Nodes](animation-blueprint-blend-nodes-in-unreal-engine.md) — Animation nodes that blend multiple animations together based on a set of criteria.
+
+- [Skeletal Controls](animation-blueprint-skeletal-controls-in-unreal-engine.md) — Animation nodes that enable direct manipulation and applying solvers to the bones of the target Skeleton.
+
+- [Space Conversion Nodes](animation-blueprint-component-space-conversion-in-unreal-engine.md) — Animation nodes that convert poses between local and component space.
+
+- [FABRIK AnimBP Node](fabrik-animation-blueprint-in-unreal-engine.md) — Animation node for Forward And Backward Reaching Inverse Kinematics.
 
 ## Animation Node Pose Watching
 

@@ -1,6 +1,6 @@
 # CollectionSelectionByPercentage
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/CollectionSelectionByPercentage
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/collectionselectionbypercentage
 
 > Application Version: 5.8
 

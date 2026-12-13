@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Explains how to enable 3rd party screen reader support for your project.
+
 UE now supports third party screen readers for Windows or VoiceOver on iOS. This makes it possible to ensure your game UI is accessible and helps you comply with CVAA standards.
 Screen readers, such as NVDA and JAWS, allow a software application's UI to be narrated to the user. This is a critical feature that enables those who are visually impaired to use and navigate software applications.
 
@@ -37,4 +39,6 @@ If you select Summary in Accessible Behaviors, **Accessible Summary Behavior** s
 
 You can add additional support by creating new C++ classes for their custom Slate widgets. To add specialized support to a new widget, you must override `SWidget::CreateAccessibleWidget()` and return an instance of a new `FSlateAccessibleWidget`. You can find an example of this in the file `SlateAccessibleWidgets.h` under FSlateAccessibleButton. This example shows how screen readers enable users to click the button.
 
-You can compile out the screen reader code from Slate and platform layers when `bCompileWithAccessibilitySupport` is set to false.
+> [!NOTE]
+>
+> You can compile out the screen reader code from Slate and platform layers when `bCompileWithAccessibilitySupport` is set to false.

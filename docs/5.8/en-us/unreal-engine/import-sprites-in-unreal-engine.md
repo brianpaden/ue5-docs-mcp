@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Importing assets from third party applications for use with Paper 2D.
+
 Paper 2D in Unreal Engine supports a number of different import options for your externally created content. Below are some examples of importing assets from some of the more commonly used content creation applications.
 
 ## Importing from Texture Packer
@@ -47,6 +49,8 @@ If you are building your content in external content generation tools such as **
 **Example Workflow for Tiled**
 
 1. Inside **Tiled**, choose the File/Save As option, then Save as type **.json**.
+
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6cdd92e3-1061-4bf5-8834-8d05c0245590/tiledexport.png)
 
    *Click for full view.*
 2. Drag-and-drop the **.json** asset into the **Content Browser** of your project.

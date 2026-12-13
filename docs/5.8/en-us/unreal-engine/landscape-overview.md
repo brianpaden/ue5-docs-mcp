@@ -4,277 +4,28 @@
 
 > Application Version: 5.8
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 2691,
-  "excerpt_assignment_id": 2583,
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Using the <strong>Landscape</strong> system, you can create terrain for your world. Mountains, valleys, uneven or sloped ground, and even openings for caves are possible. Using the collection of tools in the Landscape system, you can modify your terrain's shape and appearance.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "5dqN",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+An overview of the Landscape Outdoor Terrain System and how to use it in your projects.
+
+Using the **Landscape** system, you can create terrain for your world. Mountains, valleys, uneven or sloped ground, and even openings for caves are possible. Using the collection of tools in the Landscape system, you can modify your terrain's shape and appearance.
 
 For information about opening and using the Landscape tool, refer to the Landscape Quick Start Guide.
 
 ## Landscape Tool Modes
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 2692,
-  "excerpt_assignment_id": 2584,
-  "blocks": [
-    {
-      "type": "image",
-      "image_id": 26298342,
-      "caption": "",
-      "alt_text": "Landscape Tool Modes",
-      "image": {
-        "id": 26298342,
-        "file_name": "01-landscape-tool-modes.png",
-        "file_size": 156778,
-        "content_type": "image/png",
-        "created_at": "2025-11-24T21:04:32.855+00:00",
-        "height": 450,
-        "width": 914,
-        "storage_key": "0e80ad98-f9c6-4fb4-9568-fc82a72f5024",
-        "context": "documentation"
-      },
-      "storage_key": "0e80ad98-f9c6-4fb4-9568-fc82a72f5024",
-      "context": "documentation",
-      "width": 700,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "yWqe",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Landscape Tool Modes](https://dev.epicgames.com/community/api/documentation/image/0e80ad98-f9c6-4fb4-9568-fc82a72f5024)
 
 The Landscape tool has three modes, accessible by their buttons at the top of the Landscape tool's window.
 
 ![Landscape-modes-in-landscape-tab](https://dev.epicgames.com/community/api/documentation/image/50b7cf24-73df-4383-bb61-6b9c484e9348)
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 2693,
-  "excerpt_assignment_id": 2585,
-  "blocks": [
-    {
-      "type": "enhanced_table",
-      "widths": null,
-      "rows": [
-        [
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Icon",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Mode",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Description",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "image",
-              "image_id": 26298343,
-              "caption": "",
-              "alt_text": "Manage mode",
-              "image": {
-                "id": 26298343,
-                "file_name": "02-landscape-manage-mode.png",
-                "file_size": 4057,
-                "content_type": "image/png",
-                "created_at": "2025-11-24T21:04:33.189+00:00",
-                "height": 54,
-                "width": 347,
-                "storage_key": "78c8964b-6b4d-484c-b23e-ee1a5f155bb7",
-                "context": "documentation"
-              },
-              "storage_key": "78c8964b-6b4d-484c-b23e-ee1a5f155bb7",
-              "context": "documentation",
-              "width": null,
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Manage mode</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Create new Landscapes, and  modify Landscape components. Manage mode is also where you work with <a data-document-id=\"3224512\" href=\"https://dev.epicgames.com/documentation/unreal-engine/landscape-copy-tool-in-unreal-engine?application_version=5.8\">Landscape Copy Tool</a> to copy, paste, import, and export parts of your Landscape. For more information about Manage mode, refer to <a data-document-id=\"3224513\" href=\"https://dev.epicgames.com/documentation/unreal-engine/landscape-manage-mode-in-unreal-engine?application_version=5.8\">Landscape Manage Mode</a>.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "image",
-              "image_id": 26298344,
-              "caption": "",
-              "alt_text": "Sculpt mode",
-              "image": {
-                "id": 26298344,
-                "file_name": "03-landscape-sculpt-mode.png",
-                "file_size": 3982,
-                "content_type": "image/png",
-                "created_at": "2025-11-24T21:04:33.253+00:00",
-                "height": 55,
-                "width": 345,
-                "storage_key": "c0396738-cf26-4e55-8dff-5369c2571f19",
-                "context": "documentation"
-              },
-              "storage_key": "c0396738-cf26-4e55-8dff-5369c2571f19",
-              "context": "documentation",
-              "width": null,
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Sculpt mode</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Modify the shape of your Landscape by selecting and using specific tools. For more information about Sculpt mode, refer to  <a data-document-id=\"3224515\" href=\"https://dev.epicgames.com/documentation/unreal-engine/landscape-sculpt-mode-in-unreal-engine?application_version=5.8\">Landscape Sculpt Mode</a>.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "image",
-              "image_id": 26298345,
-              "caption": "",
-              "alt_text": "Paint mode",
-              "image": {
-                "id": 26298345,
-                "file_name": "04-landscape-paint-mode.png",
-                "file_size": 4146,
-                "content_type": "image/png",
-                "created_at": "2025-11-24T21:04:33.314+00:00",
-                "height": 58,
-                "width": 347,
-                "storage_key": "15711be1-7725-45e4-8a5a-6426daf5757a",
-                "context": "documentation"
-              },
-              "storage_key": "15711be1-7725-45e4-8a5a-6426daf5757a",
-              "context": "documentation",
-              "width": null,
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Paint mode</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Modify the appearance of parts of your Landscape by painting textures on it, based on the layers defined in the Landscape's Material. For more information about Paint mode, refer to <a data-document-id=\"3224514\" href=\"https://dev.epicgames.com/documentation/unreal-engine/landscape-paint-mode-in-unreal-engine?application_version=5.8\">Landscape Paint Mode</a>.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "qXE5",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+| Icon | Mode | Description |
+| --- | --- | --- |
+| ![Manage mode](https://dev.epicgames.com/community/api/documentation/image/78c8964b-6b4d-484c-b23e-ee1a5f155bb7) | **Manage mode** | Create new Landscapes, and modify Landscape components. Manage mode is also where you work with [Landscape Copy Tool](landscape-copy-tool-in-unreal-engine.md) to copy, paste, import, and export parts of your Landscape. For more information about Manage mode, refer to [Landscape Manage Mode](landscape-manage-mode-in-unreal-engine.md). |
+| ![Sculpt mode](https://dev.epicgames.com/community/api/documentation/image/c0396738-cf26-4e55-8dff-5369c2571f19) | **Sculpt mode** | Modify the shape of your Landscape by selecting and using specific tools. For more information about Sculpt mode, refer to [Landscape Sculpt Mode](landscape-sculpt-mode-in-unreal-engine.md). |
+| ![Paint mode](https://dev.epicgames.com/community/api/documentation/image/15711be1-7725-45e4-8a5a-6426daf5757a) | **Paint mode** | Modify the appearance of parts of your Landscape by painting textures on it, based on the layers defined in the Landscape's Material. For more information about Paint mode, refer to [Landscape Paint Mode](landscape-paint-mode-in-unreal-engine.md). |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Creating a Landscape means creating a Landscape Actor. As with other Actors, you can edit many of its properties, including its assigned Material, in the Level Editor's <strong>Details</strong> panel. For more information about <strong>Details</strong> panels, refer to <a data-document-id=\"3225439\" href=\"https://dev.epicgames.com/documentation/unreal-engine/level-editor-details-panel-in-unreal-engine?application_version=5.8\">Level Editor Details Panel</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Creating a Landscape means creating a Landscape Actor. As with other Actors, you can edit many of its properties, including its assigned Material, in the Level Editor's **Details** panel. For more information about **Details** panels, refer to [Level Editor Details Panel](level-editor-details-panel-in-unreal-engine.md).
 
 ## Landscape Features
 
@@ -290,7 +41,7 @@ _City Sample Landscape. Click image to expand._
 
 ### World Partition
 
-Landscape integrates natively with [World Partition](https://dev.epicgames.com/documentation/en-us/unreal-engine/world-partition-in-unreal-engine) to subdivide a landscape into separately streamable parts.  The landscape is edited as a single unified object, which is internally subdivided into separate Actors (called **Landscape Proxies**). The Proxies can be dynamically loaded and unloaded in the editor and by the client runtime.
+Landscape integrates natively with [World Partition](world-partition-in-unreal-engine.md) to subdivide a landscape into separately streamable parts.  The landscape is edited as a single unified object, which is internally subdivided into separate Actors (called **Landscape Proxies**). The Proxies can be dynamically loaded and unloaded in the editor and by the client runtime.
 
 This allows overall landscape sizes that would be too slow to usefully render or edit all at once.  It also enables multiple users to edit different areas of the landscape at the same time without file contention conflicts.
 
@@ -340,7 +91,7 @@ When this high-resolution normal data combines with detailed normal maps, Landsc
 
 ### Collision
 
-Landscape uses a heightfield object for its collision. Each target layer can specify a [Physical Material](https://dev.epicgames.com/documentation/unreal-engine/physical-materials-in-unreal-engine?application_version=5.8). The collision system will use the dominant layer at each position to determine which Physical Material to use. It is possible to use a reduced resolution collision heightfield (for example, 0.5x render resolution) to save on memory requirements for large Landscape terrains. The collision and render components for distant Landscapes can also be streamed out using the level streaming system.
+Landscape uses a heightfield object for its collision. Each target layer can specify a [Physical Material](physical-materials-in-unreal-engine.md). The collision system will use the dominant layer at each position to determine which Physical Material to use. It is possible to use a reduced resolution collision heightfield (for example, 0.5x render resolution) to save on memory requirements for large Landscape terrains. The collision and render components for distant Landscapes can also be streamed out using the level streaming system.
 
 ## Landscape Project Settings
 

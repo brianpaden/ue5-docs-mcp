@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A tool to assist in identifying resources and their assets allocated to GPU memory.
+
 The **Render Resource Viewer** is a tool that provides a snapshot in time — captured when the window opens — of where all GPU memory allocations are going and to what render resources. These include Vertex and Index buffers, and the types of assets they come from. This tool is useful for artists and developers to identify and understand which assets are making allocations. It also provides the information needed to optimize GPU memory and keep a project within its rendering budget.
 
 ![Render Resource Viewer](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/895f40b3-1978-4087-9581-25c95832eceb/render-resource-viewer-interface-5-3.png)

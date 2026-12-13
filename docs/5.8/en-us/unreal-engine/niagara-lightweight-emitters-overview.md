@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of Niagara's Lightweight Emitters.
+
 ## Overview
 
 Unreal Engine 5.4 introduces Niagara **lightweight emitters**. These emitters, also called **stateless emitters**, are optimized to minimize (and in some cases eliminate) the use of tick during the simulation.

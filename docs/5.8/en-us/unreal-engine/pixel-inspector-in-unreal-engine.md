@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+The Pixel Inspector shows you what is happening in the various parts of the Geometry Buffer at a given pixel.
+
 The **Pixel Inspector** tool is a Developer Tool that
 will allow you to diagnose the pixels that make up the colors in your
 scene. If you want to know why a pixel is producing an unexpected color
@@ -32,7 +34,7 @@ Below are the data fields that will become populated with a pixel's information 
 | Final Color | Final RGBA 8bits Color after tone mapping (default value is black). |
 | Scene Color |   |
 | Scene Color | The RGB Scene Color applied from the current inspection. |
-| Pre-Exposure | Defines the upper bounds for the brightness range of the generated histogram. It remaps the range of SceneColor around camera exposure, limiting the render target required to support HDR lighting values. |
+| Pre-Exposure | Defines the upper bounds for the brightness range of the generated histogram. It remaps the range of SceneColor around camera exposure, limiting the render target required to support HDR lighting values. > [!NOTE] > You must enable the Project Setting **Apply Pre-Exposure before writing to the scene** color under **Rendering** for this value to become available. |
 | HDR |   |
 | Luminance | HDR Luminance value for current inspection. |
 | HDR Color | The HDR RGB Color value being applied. |
@@ -48,4 +50,4 @@ Below are the data fields that will become populated with a pixel's information 
 | GBuffer C |   |
 | Base Color | The base color value applied from the GBufferC RGB Channels. |
 | Indirect Irradiance | The value of Indirect Irradiance from the GBufferC A Channel encoded with Ambient Occlusion (AO). |
-| Ambient Occlusion | The value of AO from the GBufferC A Channel encoded with Indirect Irradiance. Defines the upper bounds for the brightness range of the generated histogram. It remaps the range of SceneColor around camera exposure, limiting the render target required to support HDR lighting values. |
+| Ambient Occlusion | The value of AO from the GBufferC A Channel encoded with Indirect Irradiance. > [!NOTE] > See [Using GBuffer Properties](post-process-materials-in-unreal-engine.md#using-g-buffer-properties) and [Buffer Visualization](viewport-modes-in-unreal-engine.md#buffer-visualization) for more information on GBuffers. Defines the upper bounds for the brightness range of the generated histogram. It remaps the range of SceneColor around camera exposure, limiting the render target required to support HDR lighting values. > [!NOTE] > You must enable the Project Setting **Apply Pre-Exposure before writing to the scene** color under **Rendering** for this value to become available. |

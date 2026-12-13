@@ -1,8 +1,10 @@
 # Transform Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/TransformSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/transformsampler
 
 > Application Version: 5.8
+
+Transform Sampler (v1) Output a transform sampler
 
 ### Description
 

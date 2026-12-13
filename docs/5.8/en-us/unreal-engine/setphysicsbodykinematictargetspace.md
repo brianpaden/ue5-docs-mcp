@@ -1,6 +1,6 @@
 # Set Physics Body Kinematic Target Space
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetPhysicsBodyKinematicTargetSpace
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setphysicsbodykinematictargetspace
 
 > Application Version: 5.8
 

@@ -1,0 +1,13 @@
+{
+  "name": "ue5-docs",
+  "displayName": "UE5 Docs MCP",
+  "version": "3.0.0",
+  "description": "Offline versioned Unreal Engine documentation (5.7, 5.8, 5.9+) with hybrid BM25 + semantic RAG search, section jumping, and cross-version diffs.",
+  "homepage": "https://github.com/CharlieCardenasToledo/ue5-docs-mcp",
+  "repository": "https://github.com/CharlieCardenasToledo/ue5-docs-mcp",
+  "suggestedPrompts": [
+    "Search UE 5.8 docs for how to bind Enhanced Input actions in C++",
+    "Compare Lumen Global Illumination docs between UE 5.7 and 5.8",
+    "Browse the Unreal Engine 5.8 Niagara documentation sections"
+  ]
+}

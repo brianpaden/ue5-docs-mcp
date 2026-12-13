@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of setting up a camera with Orthographic projection.
+
 Unreal Engine supports Orthographic camera projection, which can be used for projects like isometric games and architectural visualization projects. The orthographic camera works with other Unreal Engine features, including Lumen, Nanite, Virtual Shadow Maps (VSMs), Temporal Super Resolution, reflections, volumetrics, path tracing, and the water system.
 
 ## Example scenes
@@ -25,24 +27,8 @@ To set up a camera with Orthographic projection, follow these steps:
 3. In the **Details** panel under **Camera Settings**, use the **Projection Mode** dropdown to select **Orthographic**.
 4. Move and rotate your camera using the **Actor Transforms** in the Details panel.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Cinematic cameras do not have an option to use an orthographic view.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Cinematic cameras do not have an option to use an orthographic view.
 
 ![Orthographic camera settings](https://dev.epicgames.com/community/api/documentation/image/6b73e7db-971e-404b-892a-df027d22aeef)
 

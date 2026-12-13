@@ -1,8 +1,10 @@
 # Reverse
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Reverse
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/reverse
 
 > Application Version: 5.8
+
+2 nodes with name Reverse
 
 ## Reverse (FRigVMFunction\_StringReverse)
 

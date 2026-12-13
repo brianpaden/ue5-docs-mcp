@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Nodes that execute both code-defined and user-defined functions of a target Actor or Object.
+
 **Function Calls** are actions that can be formed within Blueprints that correspond to functions belonging
 to a targeted Actor or Object. In the case of Level Blueprints, the associated Actor in many cases is the
 Level Blueprint itself. Function Calls are displayed as boxes with titles that show the name of the function.

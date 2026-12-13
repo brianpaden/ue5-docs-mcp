@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to create animated UI elements in UMG.
+
 ![Banner Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/af1a915b-751e-4def-9b09-db728aae54b8/ue5_1-animating-umg-banner.png "Banner Image")
 
 Located along the bottom of the **Widget Blueprint Editor** are two windows which allow you to implement and control animations for your UI Widgets. The first, the **Animations** window, allows you to create essentially animation tracks which are used to drive the animation of your Widgets. The second, the **Timeline** window, is how an animation is applied to a Widget over time which is done by placing **Keyframes** at specified times then defining how the attached Widget should appear at that Keyframe (this could be size, shape, location, or even coloring options).
@@ -21,9 +23,9 @@ After adding an animation track, the **Timeline** will become active and you can
 There are two methods in which you can add Keys to an animation track. The first is by using the **Auto Key** checkbox located inside the **Timeline** window. This will automatically add Keys to the Timeline when you make adjustments to a value that supports Keyframing.
 
 ![Enabling the Auto Key checkbox](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4f730144-63f4-46c7-8aaf-06316b4bb1d6/ue5_1-02-auto-keys-button.png "Enabling the Auto Key checkbox")
-
-
-The currently selected animation track is highlighted at the top of the **Timeline** (indicated by the yellow box above).
+> [!NOTE]
+>
+> The currently selected animation track is highlighted at the top of the **Timeline** (indicated by the yellow box above).
 
 The general workflow for adding Keys via the **Auto Key** option is to specify a time in which you want to reach your desired value for your Widget, then moving the **Timeline Bar** to that time and setting the value via the **Details** panel or by using the Grid (mostly used for location, rotation, or scale). Once you have set your end result, scrub to the beginning of your sequence and set the default state for your Widget. When scrubbing the Timeline bar between the two time periods, you should see your change occur gradually over the time period.
 
@@ -62,14 +64,20 @@ And here we are telling our **Blinking Button** animation to Stop playing when o
 Get familiar with the following example of using animations in a simple **Main Menu** screen. In the first animation Buttons move from the bottom of the screen to its center. In the second animation **Start** Button blinks.
 Follow the steps below to get result similar to the example.
 
-This example is for demonstrating how to set up animation in UMG only as the Buttons do not do anything when clicked on.
+> [!NOTE]
+>
+> This example is for demonstrating how to set up animation in UMG only as the Buttons do not do anything when clicked on.
 
-
+[Video: 1\_oqm6m0dx](https://dev.epicgames.com/community/api/cms/videos/1_oqm6m0dx/embed.html)
 
 1. Set up your Main Menu layout. This layout has two **Vertical Box**. The first **Vertical Box** includes **Text "GAME TITLE"**, the second **Vertical Box** includes two Buttons named **START** and **QUIT**. The following image shows this layout and its structure.
 
+   ![Main Menu Widget layout](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9cb994c8-a79d-40c8-9478-56528db42b93/ue5_1-09-menu-structure.png)
+
    *Click image for full view.*
 2. Select the second **Vertical Box** that contains **Buttons**. Navigate to its properties in the **Details** panel and set **Anchor** as shown in the following image.
+
+   ![Set Anchors for the Vertical Box](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9f41d094-3223-4bc6-9131-9c93e14d3c1d/ue5_1-10-set-anchors.png)
 
    *Click image for full view.*
 3. Set properties for selected **Vertical Box** that contains **Buttons** under **Slot (Canvas Panel Slot)** section.
@@ -77,10 +85,12 @@ This example is for demonstrating how to set up animation in UMG only as the But
    * **Position X**: -300.0;
    * **Position Y**: 500.0;
    * **Size X**: 600.0;
-   * **Size Y**: 200.0.
+   * **Size Y**: 200.0.![Set properties for selected Vertical Box](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/04d60d89-6d09-406f-8c63-fd1af813f122/ue5_1-11-set-slots.png)
 
    *Click image for full view.*
 4. Set **Position Y** to **1200.0** for selected **Vertical Box** that contains **Buttons** under **Slot (Canvas Panel Slot)** section.
+
+   ![Set Position Y for selected Vertical Box](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7053121d-fa37-44a5-9930-da19d11a670a/ue5_1-12-set-position.png)
 
    *Click image for full view.*
 5. Click the **+Animation** button in the **Animations** window and name it **StartAnimation**.
@@ -99,6 +109,8 @@ This example is for demonstrating how to set up animation in UMG only as the But
 
    ![Create BlinkingButton and set Timeline Bar](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ea80757e-1a45-491c-a0f2-53290f0327ba/ue5_1-17-add-animation-2.png "Create BlinkingButton and set Timeline Bar")
 10. Select the **Start** Button in the layout of the widget. Navigate to the **Details** panel and click the **Add Key** button next to the **Background Color** under **Appearance** section.
+
+    ![Create the Key for the Background Color of the Start Button](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/258c6a7e-0ccc-4fd9-9e5a-03b1a7ab26c5/ue5_1-18-select-button.png)
 
     *Click image for full view.*
 11. Move the **Timeline Bar** to **1.50** on the Timeline.

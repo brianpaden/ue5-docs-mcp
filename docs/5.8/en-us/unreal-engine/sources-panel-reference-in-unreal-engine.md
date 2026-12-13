@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for working with the Sources panel inside the Content Browser
+
 The **Sources** panel, located on the left side of the **Content Browser**, contains a list of all folders and Collections within your Unreal Engine project. You can customize it to include other types of Assets and Asset organization features, and use it to initiate some common editor operations.
 
 When you select one or more folders, collections, or other types of Asset groups from the Sources panel, the **Asset View** panel will display the contents of your selection.
@@ -61,8 +63,8 @@ If you **right-click** any of the folders within the Sources panel, the followin
 | **Resave All** | Resaves all Assets in the current Folder, whether they have been modified or not. |
 | **Delete** | Deletes the current folder and all of its contents. |
 | **Fix Up Redirectors in Folder** | Finds referencers to all redirectors in the selected folders and resaves them if possible, then deletes any redirectors that had all their referencers fixed. |
-| **Migrate** | Copies Assets found in this folder, as well as their dependencies, to another project's `Content` folder. For more information, refer to the [Migrating Assets](https://dev.epicgames.com/documentation/unreal-engine/migrating-assets-in-unreal-engine?application_version=5.8) page. |
-| **Reference Viewer** | Shows a graph of references for the folder. For more information, refer to the [Reference Viewer](https://dev.epicgames.com/documentation/unreal-engine/reference-viewer-in-unreal-engine?application_version=5.8) page. |
+| **Migrate** | Copies Assets found in this folder, as well as their dependencies, to another project's `Content` folder. For more information, refer to the [Migrating Assets](migrating-assets-in-unreal-engine.md) page. |
+| **Reference Viewer** | Shows a graph of references for the folder. For more information, refer to the [Reference Viewer](reference-viewer-in-unreal-engine.md) page. |
 | **Size Map** | Show an interactive map of the approximate memory used by the Assets in this folder and everything they reference. |
 | **Audit Assets** | Opens an Assets Audit window that displays detailed information about the Assets in the current folder. You can use filters to further refine the information that displays in this window. |
 | **Shader Cook Statistics** | Display statistics related to shader cooking. |
@@ -72,7 +74,7 @@ If you **right-click** any of the folders within the Sources panel, the followin
 | **Check Out** | Marks the selected folder as checked out, which locks it from edits by other users. |
 | **Mark for Add** | Marks the selected folder for addition onto the source control server. |
 | **Check In** | Submits all edits and additions, and then unlocks the checked-out folder. |
-| **Sync** | Syncs all Assets in this folder to the latest version.  This might override any local changes you have made. |
+| **Sync** | Syncs all Assets in this folder to the latest version.  [!WARNING]  This might override any local changes you have made. |
 
 | **Option** | **Description** |
 | --- | --- |

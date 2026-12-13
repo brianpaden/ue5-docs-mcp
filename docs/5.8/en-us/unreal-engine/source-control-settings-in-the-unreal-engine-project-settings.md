@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the Source Control section of the Unreal Engine Project Settings.
+
 ## Source Control
 
 | **Section** | **Description** |

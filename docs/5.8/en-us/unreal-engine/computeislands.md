@@ -1,8 +1,10 @@
 # ComputeIslands
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/ComputeIslands
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/computeislands
 
 > Application Version: 5.8
+
+ComputeIslands (v1) @todo(deprecate)
 
 ### Description
 

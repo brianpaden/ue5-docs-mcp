@@ -4,34 +4,20 @@
 
 > Application Version: 5.8
 
+Overview of Unreal Engine equivalents for commonly-used editors, tools, and asset types in Unity.
+
 ## Introduction
 
 This page provides a high-level overview of Unreal Engine's major systems and workflows, and how they compare to Unity's commonly-used editors, tools, and asset types. This document is designed to help Unity developers understand how to accomplish familiar workflows in Unreal Engine. You can find out more about each feature by following the links in each section.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This page references tools and features based on versions <b>Unreal Engine 5.5.4 </b>and<b> Unity 6 (6000.0.30f1)</b>. Feature references might be different in other versions of either engine.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This page references tools and features based on versions **Unreal Engine 5.5.4** and **Unity 6 (6000.0.30f1)**. Feature references might be different in other versions of either engine.
 
 ## Gameplay
 
 ### Physics
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/7e15e7b3-b748-4b7d-ac35-470938f129ea)
+![Image](https://dev.epicgames.com/community/api/documentation/image/d7d40537-dfb6-4104-9b56-eb21c4d84e69)
 
 For a more detailed overview of the features that come with Chaos Physics, see the Physics documentation.
 
@@ -49,7 +35,7 @@ The Chaos Destruction system utilizes **Geometry Collections**, a type of asset 
 
 The system provides unprecedented control over the fracturing process by using an intuitive non-linear workflow. The user can create multiple levels of fracturing, as well as selective fracturing on parts of the Geometry Collection, for greater artistic control. Users can also define the Damage Thresholds per cluster that will trigger a fracture.
 
-You can learn more about Chaos Destruction by reading the [Chaos Destruction](https://dev.epicgames.com/documentation/unreal-engine/chaos-destruction-in-unreal-engine?application_version=5.8) documentation.
+You can learn more about Chaos Destruction by reading the [Chaos Destruction](chaos-destruction-in-unreal-engine.md) documentation.
 
 #### Networked Physics
 
@@ -57,7 +43,7 @@ Networking, or replication in games, refers to the ability to communicate gamepl
 
 **Networked physics** is part of the networking framework and enables physics-driven simulations to work in a multiplayer environment. In Unreal Engine, physics replication refers to Actors with replicated movement that simulate physics. These simulations run inside the local client (player’s machine) during gameplay.
 
-You can learn more about Networked Physics by reading the [Networked Physics](https://dev.epicgames.com/documentation/unreal-engine/networked-physics?application_version=5.8) documentation.
+You can learn more about Networked Physics by reading the [Networked Physics](networked-physics.md) documentation.
 
 #### Rigid Body Dynamics
 
@@ -75,9 +61,9 @@ The Chaos Physics system comes with a variety of **tracing methods**. Traces off
 
 There are different options available when running a trace. You can use different trace types such as **line**, **sphere**, **box**, or **capsule** traces. You can also trace for single or multiple hits, and even trace for specific object types or collision channels.
 
-The tracing system in Unreal is similar to Unity’s raycasting system.
+The tracing system in Unreal Engine is similar to Unity’s raycasting system.
 
-For more information on tracing, see the [Traces with Raycasts](https://dev.epicgames.com/documentation/unreal-engine/traces-with-raycasts-in-unreal-engine?application_version=5.8) documentation.
+For more information on tracing, see the [Traces with Raycasts](traces-with-raycasts-in-unreal-engine.md) documentation.
 
 #### Chaos Cloth
 
@@ -85,7 +71,7 @@ For more information on tracing, see the [Traces with Raycasts](https://dev.epic
 
 Chaos Cloth also provides machine learning cloth simulation. This system results in higher fidelity simulation compared to a traditional physics-based model by using a trained dataset that can be used in real-time to produce results that were previously only achievable with offline simulation.
 
-For more information on Chaos Cloth, see the [Chaos Cloth](https://dev.epicgames.com/documentation/unreal-engine/cloth-simulation-in-unreal-engine?application_version=5.8) documentation.
+For more information on Chaos Cloth, see the [Chaos Cloth](cloth-simulation-in-unreal-engine.md) documentation.
 
 #### Chaos Vehicles
 
@@ -93,7 +79,7 @@ For more information on Chaos Cloth, see the [Chaos Cloth](https://dev.epicgames
 
 Chaos Vehicles can be configured for complex vehicle simulations. You can add any number of aerofoil surfaces that provide downforce or uplift at specific locations in the chassis. These can simulate vehicle spoilers, or even aircraft wings or rudders. Each of these control surfaces can be manipulated via roll, pitch, and yaw.
 
-For more information on Chaos Vehicles, see the [Chaos Vehicles](https://dev.epicgames.com/documentation/unreal-engine/chaos-vehicles?application_version=5.8) documentation.
+For more information on Chaos Vehicles, see the [Chaos Vehicles](chaos-vehicles.md) documentation.
 
 #### Fluid simulations
 
@@ -101,11 +87,11 @@ Unreal Engine includes a set of built-in tools for simulating 2D and 3D fluid ef
 
 The toolset is designed as an open platform for experimentation by utilizing simulation stages, reusable modules, and robust data interfaces.
 
-For more information on fluid simulations, see the  [Fluid Simulation](https://dev.epicgames.com/documentation/unreal-engine/fluid-simulation-in-unreal-engine?application_version=5.8)  documentation.
+For more information on fluid simulations, see the  [Fluid Simulation](fluid-simulation-in-unreal-engine.md)  documentation.
 
 ### Artificial Intelligence
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/51183454-8bf2-4afb-ac16-bd4f7628f25e)
+![Image](https://dev.epicgames.com/community/api/documentation/image/6c3e3bb7-f70b-4a78-ac5a-6cdb81633dc0)
 
 Unreal Engines comes with a variety of systems to create and manage AI Agents (NPCs) during gameplay.
 
@@ -113,7 +99,7 @@ Unreal Engines comes with a variety of systems to create and manage AI Agents (N
 
 **MassEntity** is a gameplay-focused framework designed for high performance, data-oriented simulations. MassEntity can be used for efficient management and rendering of large numbers of entities on-screen.
 
-For more information on this, see the [MassEntity](https://dev.epicgames.com/documentation/unreal-engine/mass-entity-in-unreal-engine?application_version=5.8) documentation.
+For more information on this, see the [MassEntity](mass-entity-in-unreal-engine.md) documentation.
 
 #### Simulating AI Agent Behavior
 
@@ -121,13 +107,13 @@ Unreal Engine comes with AI Agent functionality in the following categories: Per
 
 ##### Perception and Stimuli
 
-In the area of **perception and stimuli**, Unreal Engine comes with the [Pawn Sensing](https://dev.epicgames.com/documentation/unreal-engine/BlueprintAPI/AI/Components/PawnSensing?application_version=5.6), [Pawn Noise Emitter](https://dev.epicgames.com/documentation/unreal-engine/BlueprintAPI/Audio/Components/PawnNoiseEmitter?application_version=5.6), and AI Perception [AI Components](https://dev.epicgames.com/documentation/unreal-engine/ai-components-in-unreal-engine?application_version=5.8).
+In the area of **perception and stimuli**, Unreal Engine comes with the [Pawn Sensing](https://dev.epicgames.com/documentation/unreal-engine/BlueprintAPI/AI/Components/PawnSensing?application_version=5.6), [Pawn Noise Emitter](https://dev.epicgames.com/documentation/unreal-engine/BlueprintAPI/Audio/Components/PawnNoiseEmitter?application_version=5.6), and AI Perception [AI Components](ai-components-in-unreal-engine.md).
 
 **AI Perception** can be used to define and handle what senses an AI Agent has access to. The AI Perception Component is a type of component that can be added to a pawn's AIController Blueprint from the components window and is used to define what senses to listen for, the parameters for those senses, and how to respond when a sense has been detected.
 
 You can also use several different functions to get information about what was sensed, what Actors were sensed, or even toggle a particular type of sense.
 
-For more information on this, see the [AI Perception](https://dev.epicgames.com/documentation/unreal-engine/ai-perception-in-unreal-engine?application_version=5.8) documentation.
+For more information on this, see the [AI Perception](ai-perception-in-unreal-engine.md) documentation.
 
 ##### Decision-Making
 
@@ -135,7 +121,7 @@ In the area of **decision-making**, Unreal Engine comes with Behavior Trees and 
 
 **Behavior Tree assets** contain a decision graph with a variety of nodes containing logic the AI Agent can execute. The tree begins at the root and executes certain nodes based on data stored in a **Blackboard asset** or other data coming from the Agent itself. Behavior trees offer an intuitive way to visualize how AI Agents make decisions and can be configured to be reusable and flexible.
 
-For more information on this, see the [Behavior Trees](https://dev.epicgames.com/documentation/unreal-engine/behavior-trees-in-unreal-engine?application_version=5.8) documentation.
+For more information on this, see the [Behavior Trees](behavior-trees-in-unreal-engine.md) documentation.
 
 **StateTree** is a general-purpose hierarchical state machine that combines the Selectors from behavior trees with States and Transitions from state machines. StateTree can be used to create highly performant logic that stays flexible and organized.
 
@@ -145,11 +131,11 @@ For more information on this, see the [State Tree](https://dev.epicgames.com/doc
 
 In the area of **world navigation**, Unreal Engine comes with a fully-featured navigation system for AI Agents.
 
-The **Navigation System** provides efficient pathfinding capabilities to AI Agents in your project. You can create a **Navigation Mesh Actor** in your level to build and map out the navigation for your Agents. You can also use [Navigation Mesh Modifiers](https://dev.epicgames.com/documentation/unreal-engine/overview-of-how-to-modify-the-navigation-mesh-in-unreal-engine?application_version=5.8) and [Custom Navigation Areas](https://dev.epicgames.com/documentation/unreal-engine/custom-navigation-areas-and-query-filters-in-unreal-engine?application_version=5.8) to affect the cost of traversing certain areas - actively influencing how the AI Agents choose their optimal navigation path to their target.
+The **Navigation System** provides efficient pathfinding capabilities to AI Agents in your project. You can create a **Navigation Mesh Actor** in your level to build and map out the navigation for your Agents. You can also use [Navigation Mesh Modifiers](overview-of-how-to-modify-the-navigation-mesh-in-unreal-engine.md) and [Custom Navigation Areas](custom-navigation-areas-and-query-filters-in-unreal-engine.md) to affect the cost of traversing certain areas - actively influencing how the AI Agents choose their optimal navigation path to their target.
 
-In addition, the system comes with two [avoidance systems](https://dev.epicgames.com/documentation/unreal-engine/using-avoidance-with-the-navigation-system-in-unreal-engine?application_version=5.8) - Reciprocal Velocity Obstacles and Detour Crowd Manager to help AI Agents avoid dynamic elements in their environment and each other.
+In addition, the system comes with two [avoidance systems](using-avoidance-with-the-navigation-system-in-unreal-engine.md) - Reciprocal Velocity Obstacles and Detour Crowd Manager to help AI Agents avoid dynamic elements in their environment and each other.
 
-For more information on this, see the [Navigation System](https://dev.epicgames.com/documentation/unreal-engine/navigation-system-in-unreal-engine?application_version=5.8) documentation.
+For more information on this, see the [Navigation System](navigation-system-in-unreal-engine.md) documentation.
 
 ##### Environment Interactions
 
@@ -167,42 +153,42 @@ For more information on this, see the [Learning Agents](https://dev.epicgames.co
 
 ## Animating Characters and Objects
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/c1c9b87c-c5e2-41c7-9e31-bd616e2885b1)
+![Image](https://dev.epicgames.com/community/api/documentation/image/fc935b0a-dc2d-41c3-8f53-2e30aae625f6)
 
 **Animation Blueprints** are Unreal Engine's equivalent to Unity's Animator Controllers. Animation blueprints include an **animation graph** and a standard blueprint event graph, providing a means for defining parameters and scripting complex animation behaviors and logic in a single point of entry.
 
-For more information on this, see the [Animation Blueprints](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8) 
+For more information on this, see the [Animation Blueprints](animation-blueprints-in-unreal-engine.md) 
 documentation.
 
 If you prefer to organize animations with a state machine, you can create **State Machine** nodes in your animation graph, then double-click them to open their own specialized sub-graphs. You can then create new states, conduits, and state aliases, and create connections between them. Each state contains its own animation graph that controls the state's output and connections control the transitions between them.
 
-For more information on this, see the [State Machines](https://dev.epicgames.com/documentation/unreal-engine/state-machines-in-unreal-engine?application_version=5.8) documentation.
+For more information on this, see the [State Machines](state-machines-in-unreal-engine.md) documentation.
 
 **Blend Spaces** define a graph of animations that blend based on parameters. For example, a 2D blendspace can blend forward, backward, left, and right walking animations based on a character's velocity and facing.
 
-For more information on this, see the [Blend Spaces](https://dev.epicgames.com/documentation/unreal-engine/blend-spaces-in-unreal-engine?application_version=5.8) documentation.
+For more information on this, see the [Blend Spaces](blend-spaces-in-unreal-engine.md) documentation.
 
 Unity uses the Timeline tool to animate cinematic sequences. The **Sequencer Editor** is Unreal Engine's equivalent to Unity's Timeline and provides an interface similar to a nonlinear editor for coordinating animations, effects, and camera movements. You can use Sequencer to define Level Sequences, which represent cinematics, or stand-alone animations for characters and objects.
 
-For more information on authoring sequences, see the [Sequencer Editor](https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-editor-unreal-engine?application_version=5.5) documentation.
+For more information on authoring sequences, see the [Sequencer Editor](sequencer-cinematic-editor-unreal-engine.md) documentation.
 
 Unreal Engine also includes the **Control Rig System** which can be used to rig skeletal meshes for animation directly in the editor. With Control Rig, you can create and rig custom controls on a character, animate them in the Sequencer, and use a variety of other animation tools to aid your animating process.
 
-For more information on rigging in Unreal Engine, see the [Control Rig](https://dev.epicgames.com/documentation/unreal-engine/control-rig-in-unreal-engine?application_version=5.8) documentation.
+For more information on rigging in Unreal Engine, see the [Control Rig](control-rig-in-unreal-engine.md) documentation.
 
 To capture and export image and video sequences within the Unreal Editor, you can use the **Movie Render Queue**. This is the equivalent of the Unity Recorder tool. Movie Render Queue can be used to render and export frame-by-frame sequences, in-game images, or video recordings with lossless quality.
 
-For more information on Movie Render Queue, see the [Rendering High Quality Frames with Movie Render Queue](https://dev.epicgames.com/documentation/unreal-engine/rendering-high-quality-frames-with-movie-render-queue-in-unreal-engine?application_version=5.8) documentation.
+For more information on Movie Render Queue, see the [Rendering High Quality Frames with Movie Render Queue](rendering-high-quality-frames-with-movie-render-queue-in-unreal-engine.md) documentation.
 
 ## Gameplay Framework
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/a9f56854-53b5-47ad-b4e9-2577770587a3)
+![Image](https://dev.epicgames.com/community/api/documentation/image/dfc56918-53d7-4b04-8aa3-21d4e8291783)
 
 The **Gameplay** **Framework** in Unreal Engine is a collection of classes that provides you with a modular foundation upon which you can build your gameplay experience, such as **game** **mode**, **player state**, **controllers**, **pawns**, and **cameras**.
 
 In Unity, similar structures are handled by components such as CharacterController and MonoBehaviour scripts attached to GameObjects to define behaviors.
 
-For more information on leveraging Gameplay Framework, see the [Gameplay Framework](https://dev.epicgames.com/documentation/unreal-engine/gameplay-framework-in-unreal-engine?application_version=5.8) documentation.
+For more information on leveraging Gameplay Framework, see the [Gameplay Framework](gameplay-framework-in-unreal-engine.md) documentation.
 
 ## Input
 
@@ -216,11 +202,11 @@ You can bind these actions and axes to player input events in your game logic. T
 
 Unity developers might be familiar with the Unity Input System, similar in functionality to the Enhanced Input System in Unreal Engine. In Unreal Engine, Enhanced Input is the standard for complex input handling or runtime control remapping.
 
-For more information on defining input in your project, see the [Enhanced Input](https://dev.epicgames.com/documentation/unreal-engine/enhanced-input-in-unreal-engine?application_version=5.8) documentation.
+For more information on defining input in your project, see the [Enhanced Input](enhanced-input-in-unreal-engine.md) documentation.
 
 ## World Creation and Design
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/e79af25f-003c-413b-850e-75c557402f14)
+![Image](https://dev.epicgames.com/community/api/documentation/image/5464b413-cafe-4974-81ae-40673fb4822d)
 
 The functionality for building worlds in Unreal Engine is divided into different editor modes in the Level Viewport.
 
@@ -230,7 +216,7 @@ The **Modeling** mode provides similar functionality to Unity’s ProBuilder ext
 
 You can activate the Modeling mode by clicking the Modes dropdown menu in the Viewport, and select Modeling.
 
-For more information on the modeling in Unreal Engine, see the [Modeling Mode Overview](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8) documentation.
+For more information on the modeling in Unreal Engine, see the [Modeling Mode Overview](modeling-mode-in-unreal-engine.md) documentation.
 
 ### Creating a Terrain / Landscape
 
@@ -238,7 +224,7 @@ The **Landscape** mode provides similar functionality to Unity’s Terrain syste
 
 You can activate the Landscape mode by clicking the Modes dropdown menu in the Viewport, and select Landscape.
 
-To learn more about this, see the Landscape Quick Start Guide documentation. Additionally, see the Landscape Outdoor documentation to learn about creating terrain for large, open, outdoor environments.
+To learn more about this, see the Landscape Quick Start Guide documentation. Additionally, see the [Landscape Outdoor](landscape-outdoor-terrain-in-unreal-engine.md) documentation to learn about creating terrain for large, open, outdoor environments.
 
 ### Foliage
 
@@ -248,7 +234,7 @@ One key difference from Unity's terrain system is that Unreal Engine’s Foliage
 
 You can activate the Foliage mode by clicking the Modes dropdown menu in the Viewport, and select Foliage.
 
-To learn more about this, see the [Foliage mode](https://dev.epicgames.com/documentation/unreal-engine/foliage-mode-in-unreal-engine?application_version=5.8) documentation. Additionally, the [Open World Tools](https://dev.epicgames.com/documentation/unreal-engine/open-world-tools-in-unreal-engine?application_version=5.8) documentation can be used to learn more about procedurally filling large spaces with Static Mesh assets to create outdoor spaces that feel natural and alive.
+To learn more about this, see the [Foliage mode](foliage-mode-in-unreal-engine.md) documentation. Additionally, the [Open World Tools](open-world-tools-in-unreal-engine.md) documentation can be used to learn more about procedurally filling large spaces with Static Mesh assets to create outdoor spaces that feel natural and alive.
 
 ### Procedural Content Generation (PCG)
 
@@ -256,7 +242,7 @@ The **Procedural Content Generation** **Framework (PCG)** is a toolset for creat
 
 PCG is designed for extensibility and interactivity, providing integration into existing world building pipelines, effectively blurring the lines between procedural and traditional workflows.
 
-For more information on creating procedural content in Unreal Engine, see the [Procedural Content Generation Framework](https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-framework-in-unreal-engine?application_version=5.8) documentation.
+For more information on creating procedural content in Unreal Engine, see the [Procedural Content Generation Framework](procedural-content-generation-framework-in-unreal-engine.md) documentation.
 
 ### Water System
 
@@ -264,11 +250,11 @@ The **Water System** can be used to create rivers, lakes, and oceans that all in
 
 Unity developers might be familiar with the Water System available for projects using HDRP. The Water System in Unreal Engine is scalable to fit projects of all sizes and it supports all platforms.
 
-For more information on enabling water in your levels, see the [Water System](https://dev.epicgames.com/documentation/unreal-engine/water-system-in-unreal-engine?application_version=5.8) documentation.
+For more information on enabling water in your levels, see the [Water System](water-system-in-unreal-engine.md) documentation.
 
 ## Visuals and Rendering
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/6d448143-b1bb-44a7-b5bb-6dacc465aaf0)
+![Image](https://dev.epicgames.com/community/api/documentation/image/05de8c28-a3fd-439c-a9dd-529d338fc64b)
 
 Unity uses the Scriptable Render Pipeline system (SRP) and provides templates like the High Definition Render Pipeline (HDRP). Unreal Engine has a unified, robust, and highly customizable render pipeline. This means that device support, functionality, and the feature set is not split among templates.
 
@@ -278,19 +264,19 @@ In Unreal Engine, you can use the **Scalability settings** to change the visual 
 
 Lighting workflows in Unreal Engine are similar to those in Unity. You can add or remove lights to levels, and you have various types of light sources that you can use like Directional, Point, and Spot lights.
 
-By going to **Create > Light**, you can choose the shape of the light source you want to add to your level. This will create a new object. To learn more about light types and how to use them, see the [Light Types and Their Mobility](https://dev.epicgames.com/documentation/unreal-engine/light-types-and-their-mobility-in-unreal-engine?application_version=5.5) documentation.
+By going to **Create > Light**, you can choose the shape of the light source you want to add to your level. This will create a new object. To learn more about light types and how to use them, see the [Light Types and Their Mobility](light-types-and-their-mobility-in-unreal-engine.md) documentation.
 
 ### Sky Light
 
 The **Sky Light** captures the distant parts of your level and applies that to the scene as a light. This means the sky's appearance and its lighting/reflections will match, even if your sky is coming from the atmosphere, or layered clouds on top of a skybox, or distant mountains.
 
-A new level in Unreal Engine by default has a **Lighting** folder in the **Outliner** panel. This folder contains a default set of lighting objects, like a DirectionalLight, ExperimentalHeightFog, and a SkyLight. To learn more about this,  see the [Sky Lights](https://dev.epicgames.com/documentation/unreal-engine/sky-lights-in-unreal-engine?application_version=5.5) documentation.
+A new level in Unreal Engine by default has a **Lighting** folder in the **Outliner** panel. This folder contains a default set of lighting objects, like a DirectionalLight, ExperimentalHeightFog, and a SkyLight. To learn more about this,  see the [Sky Lights](sky-lights-in-unreal-engine.md) documentation.
 
 ### Lumen Global Illumination and Reflections
 
 **Lumen** is Unreal Engine’s fully dynamic global illumination and reflections system that is designed for next-generation devices, and it is the default global illumination and reflections system. This means that light bounces and interacts with surfaces, creating natural-looking lighting instantaneously without the need to bake lighting using precomputed workflows.
 
-To learn more about using dynamic global illumination and reflections in your project, see the [Lumen Global Illumination and Reflections](https://dev.epicgames.com/documentation/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine?application_version=5.5) documentation.
+To learn more about using dynamic global illumination and reflections in your project, see the [Lumen Global Illumination and Reflections](lumen-global-illumination-and-reflections-in-unreal-engine.md) documentation.
 
 ### Post-Processing
 
@@ -323,7 +309,7 @@ Using material instances is more efficient when you use a master material and it
 
 To create a material instance, right-click a material in the **Content Browser**, then click **Create Material Instance**.
 
-To learn more about materials and material instances, see the [Materials](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-materials?application_version=5.8) documentation and [Creating and Using Material Instances](https://dev.epicgames.com/documentation/unreal-engine/creating-and-using-material-instances-in-unreal-engine?application_version=5.8) documentation. Additionally, to learn more about the Material Editor, see the [Material Editor Guide](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-editor-user-guide?application_version=5.8) documentation.
+To learn more about materials and material instances, see the [Materials](unreal-engine-materials.md) documentation and [Creating and Using Material Instances](creating-and-using-material-instances-in-unreal-engine.md) documentation. Additionally, to learn more about the Material Editor, see the [Material Editor Guide](unreal-engine-material-editor-user-guide.md) documentation.
 
 ### Nanite
 
@@ -331,37 +317,37 @@ Nanite is Unreal Engine’s virtualized geometry system which uses an internal m
 
 Nanite provides various benefits to projects, like multiple orders of magnitude increase in geometry complexity, higher triangle and object counts than what has been possible before in real-time. Frame budgets are no longer constrained by polycounts, draw calls, and mesh memory usage.
 
-For more information on Nanite and how to leverage it in your projects, see the [Nanite Virtualized Geometry](https://dev.epicgames.com/documentation/unreal-engine/nanite-virtualized-geometry-in-unreal-engine?application_version=5.5) documentation.
+For more information on Nanite and how to leverage it in your projects, see the [Nanite Virtualized Geometry](nanite-virtualized-geometry-in-unreal-engine.md) documentation.
 
 ## Audio
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/c2614a49-ec54-450b-8b2d-2be6e401f8b3)
+![Image](https://dev.epicgames.com/community/api/documentation/image/eb9c04b1-3952-43f4-8fae-5674fb6172a1)
 
 Unity uses an audio source framework wherein each audio source in your game's world has a single voice associated with it. Unity uses Mixers to apply audio channel settings to these sources.
 
 Unreal Engine's **MetaSounds** plugin is an audio generation system that can be used for complete control over a **Digital Signal Processing (DSP)** graph within a visual scripting environment similar to Blueprint.
 
-To learn more about this, see the [MetaSounds](https://dev.epicgames.com/documentation/unreal-engine/metasounds-in-unreal-engine?application_version=5.8) documentation.
+To learn more about this, see the [MetaSounds](metasounds-in-unreal-engine.md) documentation.
 
 To mix audio, we recommend using the **Audio Modulation** plugin, which provides dynamic control over audio parameters, such as volume and pitch, from Unreal Engine's Blueprint or Component systems.
 
-To learn more about this, see the [Audio Modulation Overview](https://dev.epicgames.com/documentation/unreal-engine/audio-modulation-overview-in-unreal-engine?application_version=5.8) documentation.
+To learn more about this, see the [Audio Modulation Overview](audio-modulation-overview-in-unreal-engine.md) documentation.
 
 **Sound** **Cues** are audio objects that encapsulate complex sound design tasks in a node graph. They can be used to dynamically change parts of a sound effect's design by arranging and modifying sound nodes, creating complex audio output.
 
-To learn more about sound cues, see the [Sound Cue Reference](https://dev.epicgames.com/documentation/unreal-engine/sound-cue-reference-for-unreal-engine?application_version=5.8) documentation.
+To learn more about sound cues, see the [Sound Cue Reference](sound-cue-reference-for-unreal-engine.md) documentation.
 
-For a thorough overview of Unreal Engine’s audio systems, see the [Working with Audio](https://dev.epicgames.com/documentation/unreal-engine/working-with-audio-in-unreal-engine?application_version=5.8) page.
+For a thorough overview of Unreal Engine’s audio systems, see the [Working with Audio](working-with-audio-in-unreal-engine.md) page.
 
 ## Visual Effects
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/e38c620d-655a-4abb-99e0-ac33d32b5716)
+![Image](https://dev.epicgames.com/community/api/documentation/image/3e522f1b-6397-423d-9c2e-7aee8d07d192)
 
 **Niagara Particle Systems** are Unreal Engine's equivalent to Unity's Particle Systems and the VFX Graph. You can create Niagara Emitters to build single particle emitters, or Niagara Systems to composite together multiple emitters into a more complex visual effect. When you create a new system or emitter asset, you can use an existing Niagara emitter as a template.
 
 The Niagara editor's System Overview graph provides a similar interface for editing particles as Unity's particle system editor. Niagara emitters and systems are made up of modular components that can handle a wide variety of behaviors or events. Each module you add increases the complexity of your particle system and adds new parameters to configure.
 
-For more information on this, see the [Creating Visual Effects](https://dev.epicgames.com/documentation/unreal-engine/creating-visual-effects-in-niagara-for-unreal-engine?application_version=5.8) documentation.
+For more information on this, see the [Creating Visual Effects](creating-visual-effects-in-niagara-for-unreal-engine.md) documentation.
 
 The **Niagara** **Fluids** plugin can be used to add smoke, fire, explosions, water, splashes, and more physically plausible effects to your projects.
 
@@ -377,7 +363,7 @@ Use the Designer view to arrange widgets inside your Widget Blueprint. Click and
 
 As the name suggests, any Widget Blueprint you create can be used as a widget inside other Widget Blueprints. These appear in your palette under the **User Created** category. You can then use Widget Blueprints both for whole menus and HUDs, as well as for re-useable components like buttons or progress bars.
 
-To learn more about this, see the [UMG UI Designer Quick Start Guide](https://dev.epicgames.com/documentation/unreal-engine/umg-ui-designer-quick-start-guide-in-unreal-engine?application_version=5.8) documentation. Additionally, see the [Creating User Interfaces](https://dev.epicgames.com/documentation/unreal-engine/creating-user-interfaces-with-umg-and-slate-in-unreal-engine?application_version=5.8) documentation for more information on building and displaying UI.
+To learn more about this, see the [UMG UI Designer Quick Start Guide](umg-ui-designer-quick-start-guide-in-unreal-engine.md) documentation. Additionally, see the [Creating User Interfaces](creating-user-interfaces-with-umg-and-slate-in-unreal-engine.md) documentation for more information on building and displaying UI.
 
 ## Saving and Loading
 
@@ -385,7 +371,7 @@ The ability to quit the game and then resume where a player has left off is a pa
 
 Unity developers might be familiar with PlayerPref which can be used to store player preferences between game sessions, or a variety of Asset Store packages that provide saving and loading functionality. These features are built-in to the Unreal Engine.
 
-For more information on adding the ability to save and load game sessions in Unreal Engine, see the [Saving and Loading Your Game](https://dev.epicgames.com/documentation/unreal-engine/saving-and-loading-your-game-in-unreal-engine?application_version=5.8) documentation.
+For more information on adding the ability to save and load game sessions in Unreal Engine, see the [Saving and Loading Your Game](saving-and-loading-your-game-in-unreal-engine.md) documentation.
 
 ## High Level Feature Comparison between Engines
 

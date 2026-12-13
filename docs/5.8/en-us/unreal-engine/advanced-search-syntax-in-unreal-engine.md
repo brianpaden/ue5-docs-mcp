@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for advanced search operators you can use in the Content Browser.
+
 You can search for your content in the [Content Browser](https://dev.epicgames.com/documentation/404) using advanced search operators. These operators can refine your search, making it easier for you to find what you need. You can also use them to search for key-value pairs from Asset metadata, and access special key values.
 
 ![Advanced search in the Content Browser](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4023e938-a714-448f-b549-c557fe026c38/advanced-search-content-browser.png)
@@ -55,7 +57,9 @@ Below are some examples using single and double quotes and backslashes:
 	'Foo\\bar'  ->  Foo\bar
 ```
 
-A literal backslash ( \ ) must be used to escape using another backslash.
+> [!NOTE]
+>
+> A literal backslash ( \ ) must be used to escape using another backslash.
 
 ## Asset Metadata
 
@@ -81,7 +85,9 @@ For example:
 
 `CollisionPrims!=0`
 
-Metadata is not case-sensitive, but it does require no spacing between characters. For example, if you want to search for Morph Target, you should use `MorphTarget`.
+> [!NOTE]
+>
+> Metadata is not case-sensitive, but it does require no spacing between characters. For example, if you want to search for Morph Target, you should use `MorphTarget`.
 
 ### Basic Search Example
 

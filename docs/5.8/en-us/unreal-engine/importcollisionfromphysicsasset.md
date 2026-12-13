@@ -1,6 +1,6 @@
 # Import Collision From Physics Asset
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/ImportCollisionFromPhysicsAsset
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/importcollisionfromphysicsasset
 
 > Application Version: 5.8
 

@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+Convert an existing multi-GPU config for multi-process rendering.
+
 ## Converting an mGPU Config
 
 Existing nDisplay ICVFX users may have already used Multi-GPU and have configs that they would like to convert for multi-process rendering. Some settings on the computer and in Unreal Engine must be changed to make this possible.
 
-The following section is focused on converting an existing nDisplay config from Multi-GPU to Multi-Process. With the knowledge gained on the [Getting Started page](https://dev.epicgames.com/documentation/unreal-engine/getting-started-with-multiprocess-rendering-in-unreal-engine?application_version=5.8), this section is written as a step-by-step guide to provide a practical example.
+The following section is focused on converting an existing nDisplay config from Multi-GPU to Multi-Process. With the knowledge gained on the [Getting Started page](getting-started-with-multiprocess-rendering-in-unreal-engine.md), this section is written as a step-by-step guide to provide a practical example.
 
 ### Settings
 
@@ -41,7 +43,7 @@ Set the **Graphics Adapter** to **1**, which is our secondary GPU.
 
 Click **Add**.
 
-For more information on the Add New Cluster Node settings, check out the [Getting Started page](https://dev.epicgames.com/documentation/unreal-engine/getting-started-with-multiprocess-rendering-in-unreal-engine?application_version=5.8).
+For more information on the Add New Cluster Node settings, check out the [Getting Started page](getting-started-with-multiprocess-rendering-in-unreal-engine.md).
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/479c8ce8-22f7-45ff-a0cd-ccfeac7436d7/conversion-3.png)
 

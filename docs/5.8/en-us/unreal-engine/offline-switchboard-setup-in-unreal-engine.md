@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn how to set up Switchboard without an internet connection.
+
 Switchboard is a Python application that typically downloads and installs some dependencies from the internet via `pip` on its first launch. This guide teaches you how to set up Switchboard on devices without internet access.
 
 ## Prerequisites
@@ -13,7 +15,9 @@ Switchboard is a Python application that typically downloads and installs some d
 
 ## Process
 
-Due to a bug with `PIP_FIND_LINKS`, you must use a path without spaces on Windows for the package download destination.
+> [!WARNING]
+>
+> Due to a bug with `PIP_FIND_LINKS`, you must use a path without spaces on Windows for the package download destination.
 
 1. On the online machine, run the following commands to download the Python packages from PyPI and store them locally:
 

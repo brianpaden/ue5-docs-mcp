@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This is a runtime-only tool to view information about primitives being rendered in the game client.
+
 The **Primitive Debugger** is a runtime-only tool used to view information about primitives being rendered in the game client such as draw calls and LOD information.
 
 ## Using the Primitive Debugger
@@ -15,7 +17,9 @@ To launch the Primitive Debugger:
 3. The **Primitive Debugger** window will appear and be populated by a list of primitives that were being rendered at the time the window was open.
 4. To refresh the list of displayed primitives, press the **Refresh** button.
 
-   Primitives that are destroyed during gameplay will be automatically removed from the list.
+   > [!NOTE]
+   >
+   > Primitives that are destroyed during gameplay will be automatically removed from the list.
 
 ## Features of the Primitive Debugger
 
@@ -61,7 +65,7 @@ In Development builds, skeletal meshes can display a debug visualization of the 
 
 |  |  |
 | --- | --- |
-|  |  |
+| Debug visualization of skeleton | Debug bounds |
 | Debug visualization of skeleton. | Debug bounds visualization. |
 
 Click images for full size.

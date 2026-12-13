@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview on how soundfield ambisonics is used in the Unreal Audio Engine.
+
 A **soundfield** is an audio representation of a spatial area, real or virtual. One of the most challenging problems in both real-world and virtual audio is how to best capture and represent a soundfield.
 
 ## The Challenge of Capturing and Representing Soundfields
@@ -107,6 +109,8 @@ For example, any spatial information that would have been received from sending 
 ### Soundfield Encoding Compatibility
 
 Not all soundfield encoding formats are compatible. For example, you cannot connect a submix that uses the Oculus Audio soundfield format to a Google Resonance soundfield submix, or vice versa:
+
+![Incompatible Submixes](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/82f996d6-0317-4814-8c69-73c63e72ac52/09-incompatible-submixes.png)
 
 Click image for full size.
 

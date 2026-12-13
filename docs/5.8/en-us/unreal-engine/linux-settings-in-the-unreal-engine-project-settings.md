@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the Linux section of the Unreal Engine Project Settings.
+
 ## Linux
 
 ### Targeted RHIs

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of how to use the Media Viewer feature.
+
 ![Media Viewer in action.](https://dev.epicgames.com/community/api/documentation/image/064cb6e3-8755-40fd-aa5b-3cf7a1c03964)
 
 ## Introduction
@@ -34,70 +36,14 @@ Optional but recommended:
 - **D3D12 Hardware accelerated video decoding plugin for Electra**: For the best playback and scrubbing performance. Disabled by default, requires cvars, see below.
 - **Apple Pro Res Decoder for Electra**: The preferred format and container for video for MacOS.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "D3D12 hardware accelerated video decoding provides the most playback and scrubbing performance for H.264/5 video files. To enable it, you need to set the following cvars:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "<code class=\"inline-code\">ElectraDecoders.bDoNotUseD3D12Video</code> set to <code class=\"inline-code\">FALSE</code>",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "<code class=\"inline-code\">ElectraDecoders.bDisableD3D12Video</code> set to <code class=\"inline-code\">FALSE</code>",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> D3D12 hardware accelerated video decoding provides the most playback and scrubbing performance for H.264/5 video files. To enable it, you need to set the following cvars:
+>
+> - `ElectraDecoders.bDoNotUseD3D12Video` set to `FALSE`
+> - `ElectraDecoders.bDisableD3D12Video` set to `FALSE`
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Hardware video decode is fragile and disabled by default because of GPU compatibility concerns. It may crash your editor so use caution. Even if you get it working on a particular PC, do not assume it will work on different hardware .",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Hardware video decode is fragile and disabled by default because of GPU compatibility concerns. It may crash your editor so use caution. Even if you get it working on a particular PC, do not assume it will work on different hardware .
 
 ### Media Viewer Window
 
@@ -111,9 +57,9 @@ You can dock the Media Viewer window anywhere in the main UE Editor. We designed
 
 When you are looking at the default Media Viewer layout, you can see the following:
 
-- [Library Tab](https://dev.epicgames.com/documentation/unreal-engine/media-viewer-in-unreal-engine?application_version=5.8#library) on the left.
-- [Toolbar](https://dev.epicgames.com/documentation/unreal-engine/media-viewer-in-unreal-engine?application_version=5.8#toolbar-controls) controls and widgets on top.
-- [The drag and drop zone](https://dev.epicgames.com/documentation/unreal-engine/media-viewer-in-unreal-engine?application_version=5.8#adding-media-assets) for Content Browser items in the middle.
+- [Library Tab](media-viewer-in-unreal-engine.md#library) on the left.
+- [Toolbar](media-viewer-in-unreal-engine.md#toolbar-controls) controls and widgets on top.
+- [The drag and drop zone](media-viewer-in-unreal-engine.md#adding-media-assets) for Content Browser items in the middle.
 
 #### Multiple Tabs
 
@@ -239,114 +185,12 @@ When dragging and dropping a File Media Source into either the A or B media bank
 - Current Frame/Total Frames to the left of the controls.
 - Current Time/Length to the right of the controls.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Playback and Scrubbing performance are impacted by many factors including:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "The type of source media.",
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "enhanced_list",
-            "style": "unordered",
-            "items": [
-              [
-                {
-                  "type": "paragraph",
-                  "content": "For example, Apple Pro Res files or image sequences will scrub better than their H.264/5 counterparts.",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ]
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "The choice of Player within the FileMediaSource UAsset.",
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "enhanced_list",
-            "style": "unordered",
-            "items": [
-              [
-                {
-                  "type": "paragraph",
-                  "content": "For example, Protron Player plays and scrubs faster because it is optimized for local playback. You might get different results with Electra or WMF players.",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ]
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "Specific cvars for hardware decode (applies only to H.264/5 codecs).",
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "enhanced_list",
-            "style": "unordered",
-            "items": [
-              [
-                {
-                  "type": "paragraph",
-                  "content": "<code class=\"inline-code\">ElectraDecoders.bDoNotUseD3D12Video</code> and <code class=\"inline-code\">ElectraDecoders.bDisableD3D12Video</code> set to <code class=\"inline-code\">FALSE</code>.",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ]
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Playback and Scrubbing performance are impacted by many factors including:
+>
+> - The type of source media. For example, Apple Pro Res files or image sequences will scrub better than their H.264/5 counterparts.
+> - The choice of Player within the FileMediaSource UAsset. For example, Protron Player plays and scrubs faster because it is optimized for local playback. You might get different results with Electra or WMF players.
+> - Specific cvars for hardware decode (applies only to H.264/5 codecs). `ElectraDecoders.bDoNotUseD3D12Video` and `ElectraDecoders.bDisableD3D12Video` set to `FALSE`.
 
 ### A/B Synced Playback
 

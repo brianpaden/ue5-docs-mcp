@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This is an overview of the Flatten painting tool.
+
 The **Flatten** tool pushes or pulls all other parts of the heightmap to the level that is currently under the mouse when activated. This can raise or lower the surrounding
 heightmap values to be the same value.
 
@@ -22,43 +24,13 @@ Use the following controls to sculpt your Landscape heightmap:
 | --- | --- |
 | **Left Mouse Button** | Flattens or levels by both raising and lowering or individually raising and lowering the heightmap. |
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26350037,
-  "caption_left": "Before Flattening",
-  "image_right_id": 26350038,
-  "caption_right": "After Flattening",
-  "image_left": {
-    "id": 26350037,
-    "file_name": "01-before-flattening.png",
-    "file_size": 1266403,
-    "content_type": "image/png",
-    "created_at": "2025-12-16T18:24:34.659+00:00",
-    "height": 664,
-    "width": 1039,
-    "storage_key": "2858dac3-d294-48da-aa75-29904ba0f3ad",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26350038,
-    "file_name": "02-after-flattening.png",
-    "file_size": 1268481,
-    "content_type": "image/png",
-    "created_at": "2025-12-16T18:24:34.843+00:00",
-    "height": 664,
-    "width": 1039,
-    "storage_key": "04506ee9-0b37-4669-bf5f-58e9e0a8fdc8",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "2858dac3-d294-48da-aa75-29904ba0f3ad",
-  "image_right_storage_key": "04506ee9-0b37-4669-bf5f-58e9e0a8fdc8",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Before Flattening](https://dev.epicgames.com/community/api/documentation/image/2858dac3-d294-48da-aa75-29904ba0f3ad)
+
+_Before Flattening_
+
+![After Flattening](https://dev.epicgames.com/community/api/documentation/image/04506ee9-0b37-4669-bf5f-58e9e0a8fdc8)
+
+_After Flattening_
 
 The brush strength determines the amount of Flattening that can happen when using the Flatten tool.
 

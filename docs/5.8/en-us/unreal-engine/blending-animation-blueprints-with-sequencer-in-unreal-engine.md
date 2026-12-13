@@ -4,13 +4,17 @@
 
 > Application Version: 5.8
 
+Describes how you can take a the pose from an Animation Blueprint and blend it with animations defined inside a Level Sequence.
+
 If you want to blend an animation assigned within Sequencer with an animation defined from a Character's Animation Blueprint, you can do so using a **Slot**node and the **Weight**property of an Animation Track in Sequencer.
 
 In this example, we take the idle pose from our Animation Blueprint and blend in a running animation defined from Sequencer.
 
 ## Steps
 
-For this how-to guide, we are using the **Blueprint Third Person Template** project.
+> [!NOTE]
+>
+> For this how-to guide, we are using the **Blueprint Third Person Template** project.
 
 1. In the **Content/Mannequin/Character/Mesh** folder, right-click the **SK\_Mannequin** then under **Create**, select **Anim Blueprint.**
 
@@ -53,6 +57,8 @@ For this how-to guide, we are using the **Blueprint Third Person Template** proj
 ## End Result
 
 When you play in the Editor, the character will starting idle (which is the state inside our Animation Blueprint) and will blend to the animation we assigned (running) inside our Level Sequence, then back to idle.
+
+[Video: 0\_d981feba](https://dev.epicgames.com/community/api/cms/videos/0_d981feba/embed.html)
 
 While our example uses an idle animation as our Final Animation Pose, using this method you can generate an entire State Machine to produce the Final Animation Pose inside your Animation Blueprint based on any number of factors, then blend to an animation defined inside a Level Sequence.
 

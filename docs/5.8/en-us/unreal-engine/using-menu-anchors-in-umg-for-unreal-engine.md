@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Information on using and setting Menu Anchors to keep Pop-up Menus in fixed locations.
+
 **Menu Anchor** is a widget you can add to the UI layout. With the help of **Menu Anchor**, you can adjust location of the pop-up menus on the screen.
 
 This page gives basic information about using and adjustment the Anchor Menu Widget in the UI layout. Also, get familiar with example of using and adjustment the Anchor Menu Widget below using **Unreal Motion Graphics UI Designer (UMG)**.
@@ -53,6 +55,8 @@ The Menu Anchor widget has some widget specific functions that can be called thr
 
 Say you wanted to create an Inventory Menu and have a pop-up appear when the player clicks on a item, as seen in the example below.
 
+[Video: 1\_rsspdxsb](https://dev.epicgames.com/community/api/cms/videos/1_rsspdxsb/embed.html)
+
 The first thing you would want to do is create what your pop-up menu looks like.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/76e12664-dbb7-4a3a-9876-2854b420c96d/popupdesigner.png)
@@ -80,9 +84,9 @@ On the Graph tab, you would add **OnClick** Events for each of your Buttons and 
 Dragging off the Menu Anchor, you can call the **Open** function to open and display your specified Menu Class.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/eb859908-f768-44ac-8756-1c61d4988d36/hud_graph.png)
-
-
-Check the **Focus Menu** option on the **Open** node to apply focus to the Menu Anchor Widget. In this case, the Menu Anchor Widget automatically closes when focus leaves the menu (which happens when you click anywhere else). This is a way of making the menu close when the user interacts with other areas of the screen.
+> [!NOTE]
+>
+> Check the **Focus Menu** option on the **Open** node to apply focus to the Menu Anchor Widget. In this case, the Menu Anchor Widget automatically closes when focus leaves the menu (which happens when you click anywhere else). This is a way of making the menu close when the user interacts with other areas of the screen.
 
 After you have created the Inventory Menu, you would need to call that menu in-game somehow.
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Shows how the Platform Media Source asset can be used to play platform specific media.
+
 If you are working on a multi-platform project, there may be instances where you want to play platform specific media.
 For example, you may want a specific movie to play when playing on PlayStation 4 (PS4) and a different movie to play when playing on the Xbox One.
 Or you may be using the same type of media, but it is encoded differently for performance reasons and want those different formats to play on different platforms.
@@ -17,8 +19,10 @@ In this how-to, we create a Platform Media Source and assign two different Media
 
 ## Steps
 
-For this how-to we are using the **Blueprint Third Person Template** project with **Starter Content** enabled.
-We are also using two sample videos which you can download by right-clicking this [Platform Videos](https://d1iv7db44yhgxn.cloudfront.net/documentation/attachments/505ae3df-755b-4cc5-8531-bf70165544a0/platform_video.zip) link and extract the contents on your computer.
+> [!NOTE]
+>
+> For this how-to we are using the **Blueprint Third Person Template** project with **Starter Content** enabled.
+> We are also using two sample videos which you can download by right-clicking this [Platform Videos](https://d1iv7db44yhgxn.cloudfront.net/documentation/attachments/505ae3df-755b-4cc5-8531-bf70165544a0/platform_video.zip) link and extract the contents on your computer.
 
 1. In the **Content Browser** expand the **Sources Panel** and add a new folder called **Movies** then right-click on it and **Show in Explorer**.
 
@@ -26,9 +30,9 @@ We are also using two sample videos which you can download by right-clicking thi
 2. Drag the sample videos or your desired media files into the **Content/Movies** folder of your project.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/89311237-b3dc-4c24-81ad-304529ef2c61/02-video-in-folder_ue5.png)
-
-
-   If you want to package and deploy your project along with any media files, you will need to place them inside the **Content/Movies** folder of your project.
+   > [!WARNING]
+   >
+   > If you want to package and deploy your project along with any media files, you will need to place them inside the **Content/Movies** folder of your project.
 3. In your project under the **Content/Movies** folder of the **Content Browser**, right-click and under **Media** select **File Media Source** and name it **Android\_Movie**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f900ac06-774d-4324-86f2-266b45b00288/03-file-media-source_ue5.png)
@@ -53,7 +57,7 @@ We are also using two sample videos which you can download by right-clicking thi
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/338faf02-29f0-4d46-a0a3-0e0ea94ff447/07-media-sources-android_ue5.png)
 
    In our example we are using two different videos. However, you can use the same video that is encoded differently or in a different format for use with different devices.
-   You may also use different Media Source types, for example, on Windows you may elect to use a [Media Stream](https://dev.epicgames.com/documentation/unreal-engine/play-a-video-stream-in-unreal-engine?application_version=5.8) to pull content from a website instead of using a file on disk.
+   You may also use different Media Source types, for example, on Windows you may elect to use a [Media Stream](play-a-video-stream-in-unreal-engine.md) to pull content from a website instead of using a file on disk.
 9. Right-click in the **Content/Movies** folder then under **Media**, select **Media Player**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3b72c9fc-52fe-4d14-8c26-70e4190a6034/08-media-player_ue5.png)
@@ -63,7 +67,7 @@ We are also using two sample videos which you can download by right-clicking thi
 
     ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8b400554-a290-49d9-93cc-f4806c101b2c/09-video-output-asset_ue5.png)
 
-    This will automatically create a **Media Texture** associated with this Media Player that we can use inside a [Material](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-materials?application_version=5.8).
+    This will automatically create a **Media Texture** associated with this Media Player that we can use inside a [Material](unreal-engine-materials.md).
     We can then take that Material and apply it to a mesh in our Level to play our content on.
 11. Inside the **Media Player** asset, double-click on the **Platform\_Media** asset in the **Media Library** window.
 
@@ -78,9 +82,11 @@ We are also using two sample videos which you can download by right-clicking thi
 
     By dragging the **Media Texture** asset onto the Static Mesh in the Level, a Material is created and applied and will playback our media.
 
-    If you are using a Texture Sample or Texture Object with the **Electra Media Player**, set the **Sampler Type** to **Color**.
-
-    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e64aa7e8-86d4-4ca2-8756-bbf1e5291c99/12-samler-type-color_ue5.png)
+    > [!NOTE]
+    >
+    > If you are using a Texture Sample or Texture Object with the **Electra Media Player**, set the **Sampler Type** to **Color**.
+    >
+    > ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e64aa7e8-86d4-4ca2-8756-bbf1e5291c99/12-samler-type-color_ue5.png)
 13. With the **Plane** selected, in the **Details** panel add a **Media Sound** component with the **Media Player** option set to use your **MediaPlayer** asset.
 
     ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7e2408c5-c6a6-41fa-a7ac-44cb1af31882/13-connect-media-player_ue5.png)
@@ -93,7 +99,9 @@ We are also using two sample videos which you can download by right-clicking thi
 
     This creates a reference to your Media Player asset which you can then use within Blueprint and call actions on.
 
-    In order to set the **Default Value** for the variable, you may need to first click **Compile** to compile the Blueprint.
+    > [!NOTE]
+    >
+    > In order to set the **Default Value** for the variable, you may need to first click **Compile** to compile the Blueprint.
 16. Hold **Ctrl** and drag the **MediaPlayer** variable into the graph, right-click and add a **1** keyboard event and connect to an **Open Source** node pointing to the **Platform\_Source**.
 
     ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6b2e43ed-436a-43f5-b731-6dafc053f391/16-blueprint-keybord_ue5.png)
@@ -104,5 +112,7 @@ We are also using two sample videos which you can download by right-clicking thi
 ## End Result
 
 When you play in the Editor, pressing the **1** key will open the Windows-defined Media Source inside the Platform Media Source.
+
+[Video: 1\_6sftfuy6](https://dev.epicgames.com/community/api/cms/videos/1_6sftfuy6/embed.html)
 
 If you were to deploy this project to an Android Device, the Android assigned Media Source asset would play.

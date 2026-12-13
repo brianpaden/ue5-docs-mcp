@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Explanation of how translucent surfaces are lit and cast shadows including self-shadows.
+
 Translucent effects generally fall into a few categories: volumetric, volumetric but dense enough to have normal information, and surfaces. Different lighting techniques are needed for each of these, so a material must specify the Translucency Lighting Mode that should be used.
 
 Lit translucency gets most of its lighting through a series of cascaded volume textures oriented around the view frustum. This allows lighting to be known in a single forward pass for any point inside the volumes, but has the downside that the volume texture is fairly low resolution, and can only cover a limited depth range from the viewer.
@@ -54,6 +56,8 @@ TLM\_Surface materials receive image based reflections (specular GI) from the re
 
 In the deferred renderer, the Forward Shading functionality can be used on translucent surfaces to get specular highlights from multiple lights and image-based reflections from parallax-corrected reflection captures.
 
+[Video: 0\_tx34gmzx](https://dev.epicgames.com/community/api/cms/videos/0_tx34gmzx/embed.html)
+
 To enable Per-Pixel Translucent Lighting set the Lighting Mode to **Surface ForwardShading** and then make sure that **Screen Space Reflections** are enabled.
 
 ![Per pixel translucency settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3ea76a94-cedd-4542-91f1-ec98d2731ec7/lit-translucency-properties.png)
@@ -67,6 +71,8 @@ The **Thin Translucent** Shading Model and its material output expression enable
 ![Thin Translucent Shading Model](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/aaf325b2-e5c5-4994-8950-c82fcc442cb9/thintransparency.png)
 
 Enable Thin Transparency output in your materials by setting the following in the Material Details panel:
+
+![Thin Translucency Example Material Graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/30cf5bea-1073-4e0d-bb00-c5f3ae574f60/lit-translucency-graph.png)
 
 Click image for full size.
 

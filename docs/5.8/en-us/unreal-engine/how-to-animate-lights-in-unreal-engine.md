@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+A beginner's guide at how to animate lights in Sequencer.
+
 This page provides a beginner's overview of how to animate lights in Sequencer and is intended for those who are new to Cinematics and Unreal Engine.
 
 #### Prerequisites
 
-* You have read through the [Sequencer Basics](https://dev.epicgames.com/documentation/unreal-engine/how-to-make-movies-in-unreal-engine?application_version=5.8) page and have already created and opened a **Level Sequence** in your level.
+* You have read through the [Sequencer Basics](how-to-make-movies-in-unreal-engine.md) page and have already created and opened a **Level Sequence** in your level.
 * [Lights](https://dev.epicgames.com/documentation/404) are in your level.
 
 ## Adding a Light to Sequencer
@@ -16,9 +18,9 @@ This page provides a beginner's overview of how to animate lights in Sequencer a
 Start by adding a light to your sequence. To do this, click **Add Track (+)** and select **Actor to Sequencer > Add 'Light'**. Any type of light Actor can be added as a track in Sequencer.
 
 ![add light to sequencer](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b658005b-91be-4b81-aefc-eb7a56f29e47/addlight.png)
-
-
-Whenever a light is added to Sequencer, it will [automatically add](https://dev.epicgames.com/documentation/unreal-engine/cinematic-actor-tracks-in-unreal-engine?application_version=5.8#automatictrackcreation) some of its commonly used tracks to the sequence. In this example, **Intensity** and **Light Color** tracks were automatically added.
+> [!NOTE]
+>
+> Whenever a light is added to Sequencer, it will [automatically add](cinematic-actor-tracks-in-unreal-engine.md#automatictrackcreation) some of its commonly used tracks to the sequence. In this example, **Intensity** and **Light Color** tracks were automatically added.
 
 ## Animating Intensity
 

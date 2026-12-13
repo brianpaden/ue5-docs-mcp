@@ -4,19 +4,21 @@
 
 > Application Version: 5.8
 
+Override and animate IK Retargeter settings at runtime on your retargeted characters.
+
 In addition to **IK Retargeting** your characters during runtime, you can modify **Global**, **Root**, and **Chain** settings dynamically using **Retarget Profiles**. Retarget Profiles are an additional feature of the **Retarget Pose From Mesh** Animation Blueprint Node which you can use to change or animate these settings. This can be useful in cases where you need to change or apply different retarget settings at different points throughout an animation.
 
 This document provides instructions on how to set up Retarget Profiles and various ways to modify them.
 
 #### Prerequisites
 
-* You have set up characters to dynamically retarget at runtime using **Retarget Pose From Mesh**. Refer to the [Runtime IK Retargeting](https://dev.epicgames.com/documentation/unreal-engine/runtime-ik-retargeting-in-unreal-engine?application_version=5.8) page for instructions on how to do this.
-* You are familiar with using [Animation Blueprints](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8).
-* You are familiar with creating and using [Sequencer](https://dev.epicgames.com/documentation/unreal-engine/how-to-make-movies-in-unreal-engine?application_version=5.8).
+* You have set up characters to dynamically retarget at runtime using **Retarget Pose From Mesh**. Refer to the [Runtime IK Retargeting](runtime-ik-retargeting-in-unreal-engine.md) page for instructions on how to do this.
+* You are familiar with using [Animation Blueprints](animation-blueprints-in-unreal-engine.md).
+* You are familiar with creating and using [Sequencer](how-to-make-movies-in-unreal-engine.md).
 
 ## Accessing Retarget Profiles
 
-You can access Retarget Profiles from the **Retarget Pose From Mesh** node in the target character's Animation Blueprint you created in the [Runtime IK Retargeting](https://dev.epicgames.com/documentation/unreal-engine/runtime-ik-retargeting-in-unreal-engine?application_version=5.8) prerequisite step. Select **Retarget Pose From Mesh** and locate the **Custom Retarget Profile** properties in the **Details** panel.
+You can access Retarget Profiles from the **Retarget Pose From Mesh** node in the target character's Animation Blueprint you created in the [Runtime IK Retargeting](runtime-ik-retargeting-in-unreal-engine.md) prerequisite step. Select **Retarget Pose From Mesh** and locate the **Custom Retarget Profile** properties in the **Details** panel.
 
 ![retarget profile details](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/aa1f3c8a-1f11-4c3c-a0a2-ce50f0201ca9/access1.png)
 
@@ -47,7 +49,7 @@ In this example, Retarget Profiles will be used to adjust the larger character's
 
 ### IK Rig Setup
 
-Because of this specific retarget situation, you need to modify the target character's [IK Rig](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-in-unreal-engine?application_version=5.8) to use IK Goals and Solvers. This example uses a [Full Body IK (FBIK)](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-solvers-in-unreal-engine?application_version=5.8#fullbodyik) solver, however depending on your character, you could choose other kinds of [IK Rig Solvers](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-solvers-in-unreal-engine?application_version=5.8). This step is required to provide IK arm Chain Settings for the Retarget Profile to modify.
+Because of this specific retarget situation, you need to modify the target character's [IK Rig](ik-rig-in-unreal-engine.md) to use IK Goals and Solvers. This example uses a [Full Body IK (FBIK)](ik-rig-solvers-in-unreal-engine.md#fullbodyik) solver, however depending on your character, you could choose other kinds of [IK Rig Solvers](ik-rig-solvers-in-unreal-engine.md). This step is required to provide IK arm Chain Settings for the Retarget Profile to modify.
 
 Open the target character's IK Rig Asset used for retargeting and do the following:
 
@@ -93,13 +95,13 @@ Returning to the target Animation Blueprint, select the **Retarget Pose From Mes
 
 ![expose custom retarget profile](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/18f57867-04ac-4bec-9637-41d7f781883d/dynamic1.png)
 
-Right-click the newly created pin and select **Promote to Variable**. This creates a new [Struct Variable](https://dev.epicgames.com/documentation/unreal-engine/blueprint-struct-variables-in-unreal-engine?application_version=5.8) of type `Retarget Profile` and connects to the pin. The variable is also visible in the **My Blueprint** panel.
+Right-click the newly created pin and select **Promote to Variable**. This creates a new [Struct Variable](blueprint-struct-variables-in-unreal-engine.md) of type `Retarget Profile` and connects to the pin. The variable is also visible in the **My Blueprint** panel.
 
 ![promote to variable](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/19e0699a-a14f-422c-954e-cb8f5769da26/dynamic2.png)
 
 ### Create Event Graph Logic
 
-Open the [Animation Blueprint Event Graph](https://dev.epicgames.com/documentation/unreal-engine/graphing-in-animation-blueprints-in-unreal-engine?application_version=5.8#eventgraph) and reference the **Retarget Profile variable** here, then do the following:
+Open the [Animation Blueprint Event Graph](graphing-in-animation-blueprints-in-unreal-engine.md#eventgraph) and reference the **Retarget Profile variable** here, then do the following:
 
 1. Drag off it and create a **Get Chain Settings from Retarget Profile** node.
 2. Set **Target Chain Name** to the retarget chain that you want to animate. In this example it is `LeftArm`.
@@ -128,9 +130,9 @@ Finally, in the **Details** panel for the Static Offset variable, enable **Expos
 
 ### Animate Retarget Setting
 
-Because you created logic in the Target's Animation Blueprint Event Graph and linked it to **Event Blueprint Update Animation**, you can animate the exposed variable in Sequencer the same way you would [animate Anim Instances](https://dev.epicgames.com/documentation/unreal-engine/control-animation-blueprint-parameters-from-sequencer-in-unreal-engine?application_version=5.8).
+Because you created logic in the Target's Animation Blueprint Event Graph and linked it to **Event Blueprint Update Animation**, you can animate the exposed variable in Sequencer the same way you would [animate Anim Instances](control-animation-blueprint-parameters-from-sequencer-in-unreal-engine.md).
 
-Assuming you have already [created and opened a Level Sequence](https://dev.epicgames.com/documentation/unreal-engine/how-to-make-movies-in-unreal-engine?application_version=5.8), add the retargeted character blueprint to it and the source Skeletal Mesh Component, then [play an animation](https://dev.epicgames.com/documentation/unreal-engine/how-to-add-cinematic-animation-to-a-character-in-unreal-engine?application_version=5.8) on the source component to observe the retargeting effects on the target.
+Assuming you have already [created and opened a Level Sequence](how-to-make-movies-in-unreal-engine.md), add the retargeted character blueprint to it and the source Skeletal Mesh Component, then [play an animation](how-to-add-cinematic-animation-to-a-character-in-unreal-engine.md) on the source component to observe the retargeting effects on the target.
 
 ![runtime retargeting in sequencer](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ba3171a0-6f2e-459a-9d5c-623029f9ecae/animate1.gif)
 
@@ -142,11 +144,11 @@ Next, add the Chain Setting variable you exposed earlier by doing the following:
 
 ![add target anim instance track](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/651ae83e-fcb2-4fc4-a2d6-28b9add7bcea/animate2.gif)
 
-You can now [keyframe](https://dev.epicgames.com/documentation/unreal-engine/creating-animation-keyframes-in-unreal-engine?application_version=5.8) this track to adjust the chain property in real-time.
+You can now [keyframe](creating-animation-keyframes-in-unreal-engine.md) this track to adjust the chain property in real-time.
 
 ![keyframe retarget profile settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/da0eb75a-90c1-4e44-8326-2c9556e62848/animate3.gif)
 
-Animating Retarget Profiles in conjunction with [Runtime Retargeting](https://dev.epicgames.com/documentation/unreal-engine/runtime-ik-retargeting-in-unreal-engine?application_version=5.8) provides you with a way to make fine-tuning adjustments to your runtime retargeting results without creating new animations or additional assets.
+Animating Retarget Profiles in conjunction with [Runtime Retargeting](runtime-ik-retargeting-in-unreal-engine.md) provides you with a way to make fine-tuning adjustments to your runtime retargeting results without creating new animations or additional assets.
 
 |  |  |  |
 | --- | --- | --- |

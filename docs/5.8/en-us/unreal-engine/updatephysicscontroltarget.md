@@ -1,6 +1,6 @@
 # Update Physics Control Target
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/UpdatePhysicsControlTarget
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/updatephysicscontroltarget
 
 > Application Version: 5.8
 

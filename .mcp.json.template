@@ -10,7 +10,7 @@
         "ue5-docs",
         "serve"
       ],
-      "description": "Unreal Engine versioned documentation with hybrid RAG search (auto-selects the newest version under docs/<version>/)"
+      "description": "Unreal Engine versioned documentation with hybrid RAG search, resources, prompts, and cross-version diffs"
     },
     "unreal-editor": {
       "url": "http://127.0.0.1:8000/mcp",

@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-To divide a groom asset into hair cards, you can use the **Hair Card Generator** plugin with the [Dataflow Graph](https://dev.epicgames.com/documentation/unreal-engine/dataflow-graph?application_version=5.8) system. Each stage of the card generation process is represented as a node in the Dataflow graph. Whenever you make changes to the nodes in Dataflow, you can preview the results in the editor before generating the final cards.
+Overview of using the hair card generator plugin to create card grooms.
+
+To divide a groom asset into hair cards, you can use the **Hair Card Generator** plugin with the [Dataflow Graph](dataflow-graph.md) system. Each stage of the card generation process is represented as a node in the Dataflow graph. Whenever you make changes to the nodes in Dataflow, you can preview the results in the editor before generating the final cards.
 
 ![A screenshot of the groom asset, a screenshot of the generated hair cards, and a screenshot of a dataflow graph that generates hair cards.](https://dev.epicgames.com/community/api/documentation/image/3b3be0fb-f544-42e1-b022-1b62ecb5fe0d)
 

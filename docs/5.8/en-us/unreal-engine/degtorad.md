@@ -1,8 +1,10 @@
 # DegToRad
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/DegToRad
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/degtorad
 
 > Application Version: 5.8
+
+DegToRad (v1) DegToRad(A) convert degrees to radians
 
 ### Description
 

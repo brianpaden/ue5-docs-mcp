@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
-In some cinematic sequences, you may find it necessary to adjust render settings (or other settings) through console variables. You can do this using the **Console Variable Track**. Editing console variables in track form can be helpful for projects that are real-time, or require changes mid-way through a sequence. For cases where you are rendering your sequence, you may want to instead use [Movie Render Queue's](https://dev.epicgames.com/documentation/404) global or per-shot [console variable render settings](https://dev.epicgames.com/documentation/unreal-engine/cinematic-rendering-image-quality-settings-in-unreal-engine?application_version=5.8#consolevariables).
+Adjust render settings and other console variables in your real-time cinematic using the Console Variable Track
+
+In some cinematic sequences, you may find it necessary to adjust render settings (or other settings) through console variables. You can do this using the **Console Variable Track**. Editing console variables in track form can be helpful for projects that are real-time, or require changes mid-way through a sequence. For cases where you are rendering your sequence, you may want to instead use [Movie Render Queue's](https://dev.epicgames.com/documentation/404) global or per-shot [console variable render settings](cinematic-rendering-image-quality-settings-in-unreal-engine.md#consolevariables).
 
 #### Prerequisites
 
-* You have an understanding of [Sequencer](https://dev.epicgames.com/documentation/unreal-engine/how-to-make-movies-in-unreal-engine?application_version=5.8), and its [Interface](https://dev.epicgames.com/documentation/404).
+* You have an understanding of [Sequencer](how-to-make-movies-in-unreal-engine.md), and its [Interface](https://dev.epicgames.com/documentation/404).
 
 ## Creation
 
@@ -16,7 +18,7 @@ To add a Console Variable Track to your sequence, click the **Track (+)** dropdo
 
 ![create console variable track](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2cddfc77-0048-4f4d-b9ca-0bbb4cdaf504/create1.png)
 
-The Console Variable Track works by applying console variables over a range of time using [Sections](https://dev.epicgames.com/documentation/unreal-engine/creating-animation-keyframes-in-unreal-engine?application_version=5.8#sections). To create a console variable section, click **Section (+)** located on the track. Similar to most Sections, console variable Sections can be trimmed, edited, and moved within the timeline region.
+The Console Variable Track works by applying console variables over a range of time using [Sections](creating-animation-keyframes-in-unreal-engine.md#sections). To create a console variable section, click **Section (+)** located on the track. Similar to most Sections, console variable Sections can be trimmed, edited, and moved within the timeline region.
 
 ![add console variable section](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cad30a56-f4a4-433c-8fdd-cbc7e97999f0/create2.png)
 

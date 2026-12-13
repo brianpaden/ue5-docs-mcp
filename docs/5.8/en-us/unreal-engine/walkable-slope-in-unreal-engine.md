@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+What the Walkable Slope Override is and the situations you may want to use it in.
+
 The **Walkable Slope Override** on **Physics Bodies** enables you to tweak what surfaces **Characters** can walk up. Perhaps a staircase is too steep or maybe you want to enforce the "no walking on the grass" signs, these settings will enable you to do so.
 
 ## Usage

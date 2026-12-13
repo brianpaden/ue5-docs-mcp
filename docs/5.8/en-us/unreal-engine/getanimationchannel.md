@@ -1,6 +1,6 @@
 # GetAnimationChannel
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetAnimationChannel
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getanimationchannel
 
 > Application Version: 5.8
 

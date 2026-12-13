@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Details some of the Components used in Physics, including the Physical Animation, Thruster, and Force Components.
+
 The Physics Components are used to affect any objects that are utilizing physics at your level in varying ways.
 
 ## Physical Animation Component
@@ -16,13 +18,13 @@ The **Physical Animation Component** applies a **physics simulation** on top of 
 
 A **PhysicsConstraintComponent** is a joint that allows you to connect two rigid bodies. You can create different types of joints using the various parameters of this Component.
 
-By using a **Physics Constraint Component** and two **Static Mesh Components**, you can create dangling type objects such as a tire swing, heavy bag, or sign that reacts to physics in the world allowing players to interact with the Component (see **[Constraints Blueprints](https://dev.epicgames.com/documentation/unreal-engine/physics-constraint-component-user-guide-in-unreal-engine?application_version=5.8)** for an example in **Blueprints**).
+By using a **Physics Constraint Component** and two **Static Mesh Components**, you can create dangling type objects such as a tire swing, heavy bag, or sign that reacts to physics in the world allowing players to interact with the Component (see **[Constraints Blueprints](physics-constraint-component-user-guide-in-unreal-engine.md)** for an example in **Blueprints**).
 
 ![Physics Constraint Component](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ca3cc9c9-74ec-4e5c-8983-9d78de1d34db/ue5_1-constraint.png)
 
 ## Physics Handle Component
 
-The **Physics Handle Component** is an object for "grabbing" and moving physics objects around while allowing the object you are grabbing to continue to use physics. An example of this could be in the form of a "gravity gun" where you can pick up and drop physics objects (see the [**Physics Content Examples**](https://dev.epicgames.com/documentation/unreal-engine/physics-in-unreal-engine?application_version=5.8) for more information).
+The **Physics Handle Component** is an object for "grabbing" and moving physics objects around while allowing the object you are grabbing to continue to use physics. An example of this could be in the form of a "gravity gun" where you can pick up and drop physics objects (see the [**Physics Content Examples**](physics-in-unreal-engine.md) for more information).
 
 ![Physics Handle Component](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/14a81db0-f995-4c89-8c51-741568010aa3/ue5_1-handle.png)
 
@@ -38,6 +40,6 @@ An example of using a thruster is in the form of a rocket (pictured below) which
 
 The **Radial Force Component** is used to emit a radial force or impulse that can affect physics objects and or destructible objects. Unlike a **Physics Thruster Component**, this type of Component applies a "fire-and-forget" type of force and is not continuous.
 
-You can use this type of Component to push the fractured pieces of a destroyed object, for example, an explosion. Using a **Radial Force Component** to specify the force and direction, when an object is destroyed you can "push" the pieces outwards in a particular direction as seen in the example image below (see the [**Destructibles Content Examples**](https://dev.epicgames.com/documentation/unreal-engine/content-examples-sample-project-for-unreal-engine?application_version=5.8) for more information).
+You can use this type of Component to push the fractured pieces of a destroyed object, for example, an explosion. Using a **Radial Force Component** to specify the force and direction, when an object is destroyed you can "push" the pieces outwards in a particular direction as seen in the example image below (see the [**Destructibles Content Examples**](content-examples-sample-project-for-unreal-engine.md) for more information).
 
 ![Radial Force Component](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3b80d388-3ddf-4659-8a8d-e0f01db1cb34/ue5_1-radial_force.png)

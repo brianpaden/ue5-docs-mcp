@@ -4,12 +4,14 @@
 
 > Application Version: 5.8
 
+Use the Cinematic Viewport to add filmmaking controls in the viewport.
+
 In the Unreal Editor, you can change any **Level Viewport** to a specialized **Cinematic Viewport**. The Cinematic Viewport enables additional functionality, behavior, and display modes that can assist you with cinematic content creation. This guide gives an overview of how to enable the Cinematic Viewport and its features.
 
 #### Prerequisites
 
-* You have a project that is using Sequencer. You can use one of the provided [**Cinematic Samples**](https://dev.epicgames.com/documentation/unreal-engine/cinematics-and-movie-making-in-unreal-engine?application_version=5.8#cinematicsamples) if you don't already have one.
-* **[Sequencer](https://dev.epicgames.com/documentation/unreal-engine/how-to-make-movies-in-unreal-engine?application_version=5.8)** is currently open in your Level.
+* You have a project that is using Sequencer. You can use one of the provided [**Cinematic Samples**](cinematics-and-movie-making-in-unreal-engine.md#cinematicsamples) if you don't already have one.
+* **[Sequencer](how-to-make-movies-in-unreal-engine.md)** is currently open in your Level.
 
 ## Enabling the Cinematic Viewport
 
@@ -23,8 +25,8 @@ Once the Cinematic Viewport is enabled and **Sequencer** is opened, your viewpor
 
 ![cinematic viewport layout](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ca8200f2-7d13-4910-8aca-344338be6cb5/overview.png)
 
-1. [**Film Overlays**](https://dev.epicgames.com/documentation/unreal-engine/cinematic-viewport-controls-in-unreal-engine?application_version=5.8#filmoverlays)
-2. [**Playback Preview and Controls**](https://dev.epicgames.com/documentation/unreal-engine/cinematic-viewport-controls-in-unreal-engine?application_version=5.8#playbackpreviewandcontrols)
+1. [**Film Overlays**](cinematic-viewport-controls-in-unreal-engine.md#filmoverlays)
+2. [**Playback Preview and Controls**](cinematic-viewport-controls-in-unreal-engine.md#playbackpreviewandcontrols)
 
 ### Film Overlays
 
@@ -55,7 +57,7 @@ Composition overlay lines can also be tinted to any color or alpha value you wan
 | **Action Safe** | Displays the "Action" safe guidelines. By default it appears to appear at **95%** of the screen space margins and is colored **red**. action safe guidelines |
 | **Title Safe** | Displays the "Title" safe guidelines. By default it appears at **90%** of the screen space margins and is colored **yellow**. title safe guidelines |
 | **Custom Safe** | Displays a custom safe guideline. By default it appears at **85%** of the screen space margins and is colored **green**. custom safe guidelines |
-| **Letterbox Mask** | Displays a letterbox overlay, showing what the target aspect ratio will crop out of the original image. By default the letterbox aspect ratio is **2.35:1**. letterbox overlay  You will need to ensure that the **Constrain Aspect Ratio** property is enabled on your [**Camera's Properties**](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8#properties) in order for the letterboxing to be accurate for your camera's sensor size. |
+| **Letterbox Mask** | Displays a letterbox overlay, showing what the target aspect ratio will crop out of the original image. By default the letterbox aspect ratio is **2.35:1**. letterbox overlay [!NOTE]  You will need to ensure that the **Constrain Aspect Ratio** property is enabled on your [**Camera's Properties**](cinematic-cameras-in-unreal-engine.md#properties) in order for the letterboxing to be accurate for your camera's sensor size. |
 
 Each safe region entry has a percentage field next to it, which corresponds to the screen size of the guideline. A value of 100% will make the guidelines reach the outer edges of the screen, and 0% will cause the guidelines to reach the centerpoint of the screen. The guideline ranges are clamped between 1% and 99% in order to remain fully visible.
 
@@ -79,8 +81,8 @@ The upper region of this area displays information about the current shot, camer
 
 ![cinematic viewport time display](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/70078498-f5d3-43db-8f2e-7b1361e4b3e1/timingdisplay.png)
 
-1. The name of the current **Sequence** and current **[Camera](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8)**.
-2. The current camera's [**Filmback Properties**](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8#properties).
+1. The name of the current **Sequence** and current **[Camera](cinematic-cameras-in-unreal-engine.md)**.
+2. The current camera's [**Filmback Properties**](cinematic-cameras-in-unreal-engine.md#properties).
 3. The current **Time** of the sequence or **[Master Sequence](https://dev.epicgames.com/documentation/404)**.
 
 A time bar is also displayed and can be interacted with by utilizing similar [**Playhead**](https://dev.epicgames.com/documentation/404) interactions from Sequencer. The displayed time bar synchronizes with the time bar in Sequencer.
@@ -102,12 +104,12 @@ In the bottom region, the time displays can be interacted with by clicking them 
 
 ## Allow Cinematic Control
 
-When working on cinematic content in Unreal Engine, you may want to use [Multiple Viewports](https://dev.epicgames.com/documentation/unreal-engine/using-editor-viewports-in-unreal-engine?application_version=5.8#viewportlayout) in order to preview your scene from different perspectives in conjunction with the main cinematic view. You can use the **Allow Cinematic Control** option to choose which viewport should display the cinematic when **Sequencer** has camera control.
+When working on cinematic content in Unreal Engine, you may want to use [Multiple Viewports](using-editor-viewports-in-unreal-engine.md#viewportlayout) in order to preview your scene from different perspectives in conjunction with the main cinematic view. You can use the **Allow Cinematic Control** option to choose which viewport should display the cinematic when **Sequencer** has camera control.
 
 ![cinematic control viewport](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7fca37b0-4330-4e0f-950b-ed1955c8c390/cinecontrol1.png)
-
-
-**Allow Cinematic Control** can only be enabled or disabled on viewports using the **Perspective** view mode.
+> [!NOTE]
+>
+> **Allow Cinematic Control** can only be enabled or disabled on viewports using the **Perspective** view mode.
 
 By default, Unreal Engine's primary viewport has **Allow Cinematic Control** enabled.
 

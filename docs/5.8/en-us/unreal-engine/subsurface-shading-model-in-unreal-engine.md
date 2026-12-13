@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Description and technical details of the subsurface shading model available in Materials.
+
 Materials have a new subsurface shading model (***MLM\_Subsurface***) which is intended for materials like wax or jade which appear opaque, but lighting scatters inside them allowing a portion of the light from the opposite side of the surface to show through.
 
 ![Jade Material](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ae625672-2cc4-475e-9983-fb20d846ae94/jade_statue.jpg) ![Ice Material](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a5d5c785-09e8-4aaa-aeef-1d57c38365fa/ice_mounds.jpg)
@@ -24,7 +26,9 @@ The Opacity channel of the material takes on a slightly different meaning when t
 * How far lighting makes it through the material due to self-shadowing, a smaller opacity causes light to travel further.
 * How soft the shadow is on the material, a smaller opacity results in softer shadows, but softness is clamped.
 
-Be sure to set the Opacity for any subsurface materials to a reasonable value, e.g. 0.1. The default opacity is 1, which does not produce a very convincing subsurface-type effect.
+> [!TIP]
+>
+> Be sure to set the Opacity for any subsurface materials to a reasonable value, e.g. 0.1. The default opacity is 1, which does not produce a very convincing subsurface-type effect.
 
 ## Limitations
 

@@ -4,10 +4,12 @@
 
 > Application Version: 5.8
 
+Illustrates how to trigger a Sequence from an in-game event.
+
 Once you have created your cinematic sequence, you may want to have it called and played during gameplay as part of a cutscene.
 For example, maybe the player walks into a room and you want to have the camera zoom in on an object.
 Or perhaps you want to trigger an ending cinematic after the player kills an enemy.
-By getting a reference to your Level Sequence, you can use [Blueprint](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8) or C++ code to tell your sequence to start playing.
+By getting a reference to your Level Sequence, you can use [Blueprint](blueprints-visual-scripting-in-unreal-engine.md) or C++ code to tell your sequence to start playing.
 
 In this How-to, we create a sample cinematic that turns on a light when the player enters a Trigger Box.
 When the cinematic finishes playing, we'll instruct Sequencer to apply the changes to the light in the Level so it persists after the cinematic has finished playing.
@@ -17,7 +19,9 @@ We also allow the player to skip the cinematic while it is playing but still ins
 
 ## Steps
 
-For this How-to, we are using the **Blueprint Third Person Template** project.
+> [!NOTE]
+>
+> For this How-to, we are using the **Blueprint Third Person Template** project.
 
 1. From the **Place Actors** panel in the **Basic** tab, drag a **Box Trigger** into the Level and resize and position as desired.
 
@@ -37,16 +41,24 @@ For this How-to, we are using the **Blueprint Third Person Template** project.
    This will add the Point Light to Sequencer and keyframe its initial value at the start of the sequence.
 5. In Sequencer, move the timeline to frame **150** and set the **Intensity** value of your light to **5000**\* and keyframe it.
 
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7ba86a3e-3371-42bf-9157-bcd06126cd4d/trigger05.png)
+
    Click image for full view.
 
    Your Point Light will now start in the off position and get brighter as the Sequence plays out.
 6. Click the **Add Camera** Button, then move the Camera in the Level to a position near the Character and keyframe it.
 
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/515ae988-2832-45ad-9dd5-5da3bad0e6a0/trigger06.png)
+
    Click image for full view.
 7. Move the Timeline to frame **75**, then in the Level, move the Camera to a new position overlooking the Character and the light and keyframe it.
 
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/04374071-afa8-4cf2-9c21-3b1cab3f4314/trigger07.png)
+
    Click image for full view.
 8. Move the Timeline to frame **150**, then in the Level, move the Camera to a position focused on the light and keyframe it.
+
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d3ebd919-515d-44c5-b480-34d65314add0/trigger08.png)
 
    Click image for full view.
 
@@ -68,6 +80,8 @@ For this How-to, we are using the **Blueprint Third Person Template** project.
     ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7b328802-eb9b-4d13-ac6f-67b35dbe7d5c/trigger13.png)
 
     When entering the Trigger Box, the **Play** node will be executed and will play your Level Sequence.
+
+    [Video: https://www.youtube.com/watch?v=7G2zHwVbmHg](https://www.youtube.com/watch?v=7G2zHwVbmHg)
 
     You will notice if you play in the Editor that the sequence plays when entering the Trigger Box, however, it will only play once.
     If you want to play the sequence again, you will need to start the sequence over using the **Set Playback Position** node with the Playback Position set to **0** (or the start of the sequence) before telling the sequence to play.
@@ -103,3 +117,5 @@ When you play in the Editor, you will notice that the light is not on by default
 When entering the Trigger Box, the cinematic will start playing and the light will turn on and stay on when the cinematic completes.
 You can re-trigger the cinematic by entering the Trigger Box again, which will play the sequence from the beginning.
 You can also enter the Trigger Box and press the **F** key to skip the cinematic, which will result in the light automatically turning on.
+
+[Video: 0\_n9ywuod8](https://dev.epicgames.com/community/api/cms/videos/0_n9ywuod8/embed.html)

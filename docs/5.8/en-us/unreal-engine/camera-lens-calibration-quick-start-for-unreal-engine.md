@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-In this Quick Start guide, you will go through the steps to calibrate lens distortion and the nodal point offset, using the [Camera Calibration](https://dev.epicgames.com/documentation/unreal-engine/camera-lens-calibration-overview?application_version=5.8) plugin.
+Calibrate lens distortion and the nodal point offset of your lens and camera with a checkerboard.
+
+In this Quick Start guide, you will go through the steps to calibrate lens distortion and the nodal point offset, using the [Camera Calibration](camera-lens-calibration-overview.md) plugin.
 
 The examples in this guide use a production camera, an optical camera tracking system, and an Blackmagic 8k Pro capture card for source video input.
 
@@ -12,31 +14,18 @@ The examples in this guide use a production camera, an optical camera tracking s
 
 You must have the following hardware:
 
-* Camera and lens (Required)
-  + Knowledge of the lens focal length and focus distances
-  + Knowledge of the camera's sensor dimensions and resolution including any impact on image size, such as crop factors
-* Lens encoding system, Live Link compatible (Best practice)
-  + In the absence of a lens encoding system, you can manually read and enter the lens parameters into a virtual Live Link subject.
-* SDI video feed from the camera via Capture card such as AJA or Blackmagic (Required)
-* Camera tracking system, Live Link compatible (Required for nodal offset calibration)
-  + Camera tracking prop should be positioned above the camera so as to be visible to the camera tracking system (in the case of optical systems) with its root bone and axis set approximately aligned with the camera facing forward.
-  + Camera tracking is required for nodal offset calibration but not necessary for distortion calibration.
-* Printed checkerboards (Required). Recommended to be printed on di-bond or foam board. Several sizes may be required to calibrate for a variety of focus distances or focal lengths. Smaller checkerboards let you calibrate for closer focus distances, and larger checkerboards for further focus distances. Likewise for focal length, larger checkerboards will be more useful for wider angle lenses to improve coverage.
+- Camera and lens (Required) Knowledge of the lens focal length and focus distances Knowledge of the camera's sensor dimensions and resolution including any impact on image size, such as crop factors
+- Lens encoding system, Live Link compatible (Best practice) In the absence of a lens encoding system, you can manually read and enter the lens parameters into a virtual Live Link subject.
+- SDI video feed from the camera via Capture card such as AJA or Blackmagic (Required)
+- Camera tracking system, Live Link compatible (Required for nodal offset calibration) Camera tracking prop should be positioned above the camera so as to be visible to the camera tracking system (in the case of optical systems) with its root bone and axis set approximately aligned with the camera facing forward. Camera tracking is required for nodal offset calibration but not necessary for distortion calibration.
+- Printed checkerboards (Required). Recommended to be printed on di-bond or foam board. Several sizes may be required to calibrate for a variety of focus distances or focal lengths. Smaller checkerboards let you calibrate for closer focus distances, and larger checkerboards for further focus distances. Likewise for focal length, larger checkerboards will be more useful for wider angle lenses to improve coverage.
 
 You must set up the following in your Unreal Engine project:
 
-* Camera Calibration plugin
-* Camera tracking and focus, iris, zoom (FIZ) data streaming through [Live Link](https://dev.epicgames.com/documentation/unreal-engine/live-link-in-unreal-engine?application_version=5.8)
-* Specifically, your level must have a CineCamera Actor with the following components added:
-  + A Live Link Component Controller that has a transform and tracking data from the tracking system. This should be a transform role
-  + A Live Link Controller component with a source providing lens encoding data. This should be a camera role.
-  + A lens component
-
-    Some camera tracking systems will have their transform and lens encoding data combined into one camera role, in which case you would just have a single Live Link controller component and a lens component.
-* Source video input
-  + (Required) A Media Source or Media Profile setup to receive your SDI camera feed
-  + (Optional) Timecode and genlock setup in the Media Profile if you're using a sync generator. To set this up, see [Media Profile](https://dev.epicgames.com/documentation/unreal-engine/supporting-multiple-media-configurations-in-unreal-engine?application_version=5.8).
-  + (Optional) [Timed Data Monitor](https://dev.epicgames.com/documentation/unreal-engine/timed-data-monitor-in-unreal-engine?application_version=5.8) to evaluate sync and timecode.
+- Camera Calibration plugin
+- Camera tracking and focus, iris, zoom (FIZ) data streaming through [Live Link](live-link-in-unreal-engine.md)
+- Specifically, your level must have a CineCamera Actor with the following components added: A Live Link Component Controller that has a transform and tracking data from the tracking system. This should be a transform role A Live Link Controller component with a source providing lens encoding data. This should be a camera role. A lens component > [!NOTE] > Some camera tracking systems will have their transform and lens encoding data combined into one camera role, in which case you would just have a single Live Link controller component and a lens component.
+- Source video input (Required) A Media Source or Media Profile setup to receive your SDI camera feed (Optional) Timecode and genlock setup in the Media Profile if you're using a sync generator. To set this up, see [Media Profile](supporting-multiple-media-configurations-in-unreal-engine.md). (Optional) [Timed Data Monitor](timed-data-monitor-in-unreal-engine.md) to evaluate sync and timecode.
 
 ## Create a Lens File Asset
 
@@ -48,24 +37,13 @@ To create a lens file asset in your project, follow these steps:
 2. Name the lens file something that describes the camera lens tracker combination, such as "CameraModel\_50mm\_TrackerA".
 3. Assign the lens file to the lens component on the Cinecamera actor.
 4. Double-click the lens file asset to open the **Lens File Asset Editor**. This creates temporary composure camera actors in the level, which are removed when the lens file editor is closed.
-5. Under **Viewport Settings**:
-
-   1. Set **Camera** to the Cinecamera actor.
-   2. Set **Media Source** to the Media Profile or Media Source and select the correct video device. If video is being received correctly you should now be able to see video composited in the lens file viewport.
-6. Under **Lens Information**:
-
-   1. Enter a **Lens Model Name** and **Serial Number**. A recommended naming convention combines the camera body name and the focal length. These are not required and are useful metadata for the user's benefit.
-   2. Set the appropriate **Lens Model** (**Spherical** or **Anamorphic**).
-   3. Set **Sensor Dimensions** to match your camera's physical sensor size taking into account any crop factors or other camera settings that change the effective sensor size.
-   4. For anamorphic lenses, set the **Squeeze Factor**. For spherical lenses, **Squeeze Factor** should be set to 1.0.
-   5. Set the image resolution and camera feed info dimensions as appropriate.
-
-      The camera feed dimensions are intended to account for aspect ratio differences between the recording resolution and the transmitted media source resolution. If the sensor dimensions were set correctly in the previous step, the camera feed dimensions may have been automatically adjusted by the tool.![Lens information set](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/08dad3c5-24e0-4538-8080-bc6c5449a263/lens_info.png)
+5. Under **Viewport Settings**: Set **Camera** to the Cinecamera actor. Set **Media Source** to the Media Profile or Media Source and select the correct video device. If video is being received correctly you should now be able to see video composited in the lens file viewport.
+6. Under **Lens Information**: Enter a **Lens Model Name** and **Serial Number**. A recommended naming convention combines the camera body name and the focal length. These are not required and are useful metadata for the user's benefit. Set the appropriate **Lens Model** (**Spherical** or **Anamorphic**). Set **Sensor Dimensions** to match your camera's physical sensor size taking into account any crop factors or other camera settings that change the effective sensor size. For anamorphic lenses, set the **Squeeze Factor**. For spherical lenses, **Squeeze Factor** should be set to 1.0. Set the image resolution and camera feed info dimensions as appropriate. > [!NOTE] > The camera feed dimensions are intended to account for aspect ratio differences between the recording resolution and the transmitted media source resolution. If the sensor dimensions were set correctly in the previous step, the camera feed dimensions may have been automatically adjusted by the tool. ![Lens information set](https://dev.epicgames.com/community/api/documentation/image/201e01e5-d5b2-42b2-aecc-5f8249f37fb6)
 7. Select your CineCamera actor in the **Outliner** to open its **Details** panel.
 
-At the bottom of the **Lens File Asset Editor** you will find a summary of the current properties applied to the lens file. Most of the properties show as blank or "N/A" at this stage. These properties will update as you continue with the calibration process. After everything is set correctly, you should see a composited image of your Unreal level and the SDI feed, you will also see the name of the cinecamera and lens component, along with corresponding FIZ data in the bottom panel.
+At the bottom of the **Lens File Asset Editor** you will find a summary of the current properties applied to the lens file. Most of the properties show as blank or "N/A" at this stage. These properties will update as you continue with the calibration process. After everything is set correctly, you should see a composited image of your level and the SDI feed, you will also see the name of the cinecamera and lens component, along with corresponding FIZ data in the bottom panel.
 
-![Lens file summary](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e71e18b5-3d60-4f9e-b26b-86850e894c48/lens_file_summary.png)
+![Lens file summary](https://dev.epicgames.com/community/api/documentation/image/072af1b5-da7e-498d-a215-013e97ba53cf)
 
 ## Create the Virtual Checkerboard
 
@@ -73,68 +51,36 @@ This step shows how to calculate lens distortion with the common method of using
 
 To create a Checkerboard actor, follow these steps:
 
-1. In the Main Toolbar, select **Add Content** and choose **Virtual Production** > **Checkerboard** to add a CameraCalibrationCheckerboard Actor to the level.
-
-   ![Create Checkerboard Actor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8a24d30a-66e3-40ba-b3c0-a62cc5d98971/create-checkerboard-actor.png)
-2. In the **Outliner**, select the CameraCalibrationCheckerboard actor to open its **Details** panel. In the **Details** panel under **Calibration**:
-
-   1. Set **Num Corner Rows** to the number of corners in one of your checkerboard's columns. In this example, the number of row corners is 7.
-   2. Set **Num Corner Columns** to the number of corners in one of your checkerboard's rows. In this example, the number of column corners is 11.
-   3. Set **Square Side Length** to the length of a square in your checkerboard in centimeters (cm). In this example, each square side is 4.5 cm.
-   4. (Optional) Set **Thickness** to the thickness of the physical checkerboard in cm.![The location of the options in the Details panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2a25f467-b3ad-4be1-886c-580df7af5908/columns-rows.png)
+1. In the Main Toolbar, select **Add Content** and choose **Virtual Production** > **Checkerboard** to add a CameraCalibrationCheckerboard Actor to the level. ![Create Checkerboard Actor](https://dev.epicgames.com/community/api/documentation/image/9ab16dd4-8e94-41b5-9aec-35b98468604c)
+2. In the **Outliner**, select the CameraCalibrationCheckerboard actor to open its **Details** panel. In the **Details** panel under **Calibration**: Set **Num Corner Rows** to the number of corners in one of your checkerboard's columns. In this example, the number of row corners is 7. Set **Num Corner Columns** to the number of corners in one of your checkerboard's rows. In this example, the number of column corners is 11. Set **Square Side Length** to the length of a square in your checkerboard in centimeters (cm). In this example, each square side is 4.5 cm. (Optional) Set **Thickness** to the thickness of the physical checkerboard in cm. ![The location of the options in the Details panel](https://dev.epicgames.com/community/api/documentation/image/376e4297-f75f-4a16-900e-88fa4f50b99d)
 
 Note in the image below that the corner row and columns are counted as the inside of each of the outer black squares:
 
-![Checkerboard numbered example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/beb050b9-d16f-4e25-a011-9c4576602120/checkerboard_numbered.png)
+![Checkerboard numbered example](https://dev.epicgames.com/community/api/documentation/image/5d711502-b1fc-4fa4-83ba-7615b0aeb045)
 
-
-For optimal use of lens calibration, it's important that the alignment of the tracked checkerboard actor is as accurate as possible.
+> [!NOTE]
+> For optimal use of lens calibration, it's important that the alignment of the tracked checkerboard actor is as accurate as possible.
 
 You can calculate the lens distortion and the nodal offset at the same time if you track your checkerboard using Live Link with the same tracking system for the camera. This can be achieved by placing optical markers or a VIVE puck on your checkerboard as appropriate per your tracking system. While the lens calibration aims to compensate for any misalignment between the real world checkerboard and the tracked checkerboard actor, it is recommended that they are at least within 5 centimeters of translation and 5 degrees of rotation on all axes.
 
-To apply the tracking to the checkerboard in Unreal, parent the checkerboard actor to an actor with a Live Link component receiving the Live Link data.
+To apply the tracking to the checkerboard in the engine, parent the checkerboard actor to an actor with a Live Link component receiving the Live Link data.
 
-![The checkerboard actor parented to an actor with a Live Link component](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ca45aa0b-2312-41d7-a79d-953d53ff5be9/parent-checkerboard-actor.png)
+![The checkerboard actor parented to an actor with a Live Link component](https://dev.epicgames.com/community/api/documentation/image/146dfdbe-7de3-4ee5-be67-ec97ff5be8b1)
 
 ## Calibrate Lens Distortion and Nodal Offset
 
 To calibrate the lens distortion and nodal offset simultaneously, follow these steps:
 
 1. In the Lens File Asset Editor, click the **Lens Distortion** tab.
-2. Click **Capture settings**, and do the following:
-
-   1. Set **Calibration Pattern** settings to **Checkerboard**.
-   2. Set **Calibrator** to the **CameraCalibrationCheckerboard** actor you created.
-   3. Enable **Is Calibrator Tracked**.
-   4. Enable **Is Camera Tracked**.
-   5. Enable **Show Overlay**. This will help show an indication of the lens coverage during the data capture phase.
-3. In **Solve Settings**, do the following:
-
-   1. Enable **Solve Nodal Offset**.
-   2. Click **Focal Length Guess** > **Set to Value** and set it to what you expect the focal length to be (for example, 50mm).
-4. Place the checkerboard in front of the camera as shown below.
-
-   ![Checkerboard in front of the camera](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2cdc1ca7-7a00-4199-9690-c17154b00299/checkerboard-camera.png)
-5. Click on the viewport to start the calibration process and create the first image to be used.
-
-   ![Create first image for calibration](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4029e96a-c6c8-4e06-9b56-a2858a163a2f/create-first-image.png)
-6. Move the checkerboard around the camera field of view and continue to click the image to capture more calibration pictures. Make sure to move the checkerboard's location enough times to cover the field of view with overlapping images, at different orientations, and different depths to increase the accuracy of the calibration.
-
-   Only move the checkerboard. Do not move the camera.
-
-   ![Collecting checkerboard images](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ebd5d777-cac3-4b35-984e-776d7b4edb9e/collect-images.png)
-7. As you click in the viewport and add images to the data set, you may wish to delete any erroneous captures (for example, a capture with motion blur). To remove an image, click on the image in the list and hit the delete key.
-
-   This video demonstrates the approximate coverage required:
-8. After collecting enough overlapping images to at least cover the complete field of view, click **Calibrate Lens**.
-
-   ![Calibrate Lens button](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/592d3ede-c9be-4785-af71-2094538c585f/calibrate-lens.png)
-9. A dialog box with a message will appear. The reprojection error indicates the accuracy of the calibration.
-
-   ![The dialog box showing the reprojection error](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c27d8cef-9cf2-4313-8821-7c296a7881d4/reprojection-error.png)
-10. Check that the **Distortion**, **Normalised Camera Intrinsics**, and **Nodal Point Offset** have updated at the bottom of the lens file window.
-
-    ![Distortion values updated](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4653eebb-0115-46a1-a883-a44c8ce66296/distortion-values-updated.png)
+2. Click **Capture settings**, and do the following: Set **Calibration Pattern** settings to **Checkerboard**. Set **Calibrator** to the **CameraCalibrationCheckerboard** actor you created. Enable **Is Calibrator Tracked**. Enable **Is Camera Tracked**. Enable **Show Overlay**. This will help show an indication of the lens coverage during the data capture phase.
+3. In **Solve Settings**, do the following: Enable **Solve Nodal Offset**. Click **Focal Length Guess** > **Set to Value** and set it to what you expect the focal length to be (for example, 50mm).
+4. Place the checkerboard in front of the camera as shown below. ![Checkerboard in front of the camera](https://dev.epicgames.com/community/api/documentation/image/516eddc4-fa56-48b5-8ca6-08b58f6f5b5b)
+5. Click on the viewport to start the calibration process and create the first image to be used. ![Create first image for calibration](https://dev.epicgames.com/community/api/documentation/image/76f63544-069c-428b-b0df-67d3535be824)
+6. Move the checkerboard around the camera field of view and continue to click the image to capture more calibration pictures. Make sure to move the checkerboard's location enough times to cover the field of view with overlapping images, at different orientations, and different depths to increase the accuracy of the calibration. > [!NOTE] > Only move the checkerboard. Do not move the camera. ![Collecting checkerboard images](https://dev.epicgames.com/community/api/documentation/image/970e7f7c-2d77-4634-ad3f-bfc38bdfacea)
+7. As you click in the viewport and add images to the data set, you may wish to delete any erroneous captures (for example, a capture with motion blur). To remove an image, click on the image in the list and hit the delete key. This video demonstrates the approximate coverage required: [Video: V_r7IqP6](https://dev.epicgames.com/community/api/cms/videos/V_r7IqP6/embed.html)
+8. After collecting enough overlapping images to at least cover the complete field of view, click **Calibrate Lens**. ![Calibrate Lens button](https://dev.epicgames.com/community/api/documentation/image/b4c8088e-b43e-41e9-b8cd-55dbd6e4188a)
+9. A dialog box with a message will appear. The reprojection error indicates the accuracy of the calibration. ![The dialog box showing the reprojection error](https://dev.epicgames.com/community/api/documentation/image/1a8e6b3c-c8ad-444d-a6f8-3e5da87ea2b3)
+10. Check that the **Distortion**, **Normalised Camera Intrinsics**, and **Nodal Point Offset** have updated at the bottom of the lens file window. ![Distortion values updated](https://dev.epicgames.com/community/api/documentation/image/7d45744e-ee08-4377-b07e-f2e4932568e2)
 
 Most lenses will have different distortion values at different focus distances. To make the most accurate Lens File for lens distortion, the process above should be repeated at different focus distances. For a full calibration of zoom lenses you will need to perform a number of calibrations at a range of focus distances across a range of focal lengths.
 
@@ -144,17 +90,14 @@ You should notice that after a calibration, the virtual checkerboard is a closer
 
 To adjust the checkerboard alignment, follow these steps:
 
-1. In the **Lens File Asset Editor**, switch to the **Nodal Offset** tab.
-
-   1. Set **Nodal Offset Algo** to **Nodal Offset Checkerboard**.
-   2. Set **Checkerboard** to your checkerboard actor.![Nodal offset set to checkerboard algorithm](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b556df37-80f7-456f-866e-062cf14ee05f/nodal-offset.png)
+1. In the **Lens File Asset Editor**, switch to the **Nodal Offset** tab. Set **Nodal Offset Algo** to **Nodal Offset Checkerboard**. Set **Checkerboard** to your checkerboard actor. ![Nodal offset set to checkerboard algorithm](https://dev.epicgames.com/community/api/documentation/image/8e525430-3509-4e66-b05c-80c2f1d97a61)
 2. Click the image to populate all the corner data from the calibration.
-3. Click **Apply To Calibrator**. This moves the checkerboard actor to the camera to match the physical checkerboard.
-
-   ![Apply to calibrator](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/002c4550-8533-4d47-bb0d-bddcc3353038/apply-to-calibrator.png)
+3. Click **Apply To Calibrator**. This moves the checkerboard actor to the camera to match the physical checkerboard. ![Apply to calibrator](https://dev.epicgames.com/community/api/documentation/image/581c03c8-c8b4-41bc-a32f-eccde50c82e9)
 4. Under **Viewport Settings**, set **Transparency** to less than 1 to verify the checkerboard actor matches the physical checkerboard in the camera viewport.
 
 The following video demonstrates using a transparency to overlay the virtual and video feeds to validate the accuracy of the calibration with the tracked checkerboard. Note that during this example we also offset the tracking data to align the video frames.
+
+[Video: V_c2lUah](https://dev.epicgames.com/community/api/cms/videos/V_c2lUah/embed.html)
 
 ## Optional Calibration Workflows
 
@@ -166,8 +109,8 @@ This workflow can be useful in the absence of camera tracking or a tracked check
 
 When calibrating the lens distortion and node offset, follow step 1 with the following adaptations:
 
-* Set the **Calibration** type to **Distortion and Intrinsics**
-* Set **Is Calibrator Tracked** and **Is Camera Tracked** as appropriate
+- Set the **Calibration** type to **Distortion and Intrinsics**
+- Set **Is Calibrator Tracked** and **Is Camera Tracked** as appropriate
 
 ### Calibrating Nodal Offset Without Lens Distortion
 
@@ -175,7 +118,7 @@ This workflow might be useful if you already have calibrated for lens distortion
 
 When calibrating the lens distortion and node offset, follow step 1 with the following adaptations:
 
-* Set the **Calibration** type to **Nodal offset**
+- Set the **Calibration** type to **Nodal offset**
 
 ### Improving or Manually Editing the Calibration
 
@@ -183,8 +126,8 @@ It is possible to manually tweak and edit the calibration. This is achieved usin
 
 On this tab you will find a graph on the right and a list of parameters in the top left. Adjust the focus or zoom of the real world camera until you see a discrepancy, and then select the parameter that requires adjustment. Then, edit the point in the graph until you are satisfied with the result. You may find it helpful to remove the lens file panel to make adjustments while viewing the result in the lens file viewport update in real time.
 
-![The Lens File Panel tab](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4170201f-297a-407c-b61e-32cee8121792/lens-file-panel.png)
+![The Lens File Panel tab](https://dev.epicgames.com/community/api/documentation/image/3c7c6717-d37b-432a-ae56-a3517c8f460e)
 
 Adjusting the interpolation between points can also fine-tune your calibration result.
 
-![The toolbar in the Lens File Panel tab](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/10b7b50b-170b-402c-b86e-899f9884f20b/adjust-interpolation.png)
+![The toolbar in the Lens File Panel tab](https://dev.epicgames.com/community/api/documentation/image/414cb8ef-6621-482f-8f07-2a5534a14c02)

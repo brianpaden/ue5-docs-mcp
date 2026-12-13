@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
-The [Unreal MCP](https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor?application_version=5.8) server provides LLM-driven access to Unreal Engine and can interact with a variety of engine systems and editor workflows.
+Guidance and workflow recommendations for PCG-driven LLM workflows using the Unreal MCP server.
 
-This guide focuses on the dedicated PCG toolset you can access through the MCP server. These tools are designed to manipulate [Procedural Content Generation (PCG)](https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-framework-in-unreal-engine?application_version=5.8) systems and graphs directly using LLM interaction. PCG workflows involve complex graph structures, procedural logic, and attribute-driven data flow, it is important to follow specific practices.
+The [Unreal MCP](unreal-mcp-in-unreal-editor.md) server provides LLM-driven access to Unreal Engine and can interact with a variety of engine systems and editor workflows.
+
+This guide focuses on the dedicated PCG toolset you can access through the MCP server. These tools are designed to manipulate [Procedural Content Generation (PCG)](procedural-content-generation-framework-in-unreal-engine.md) systems and graphs directly using LLM interaction. PCG workflows involve complex graph structures, procedural logic, and attribute-driven data flow, it is important to follow specific practices.
 
 This document summarizes recommended workflows and practical usage patterns gathered from day-to-day production use.
 
@@ -14,7 +16,7 @@ This document summarizes recommended workflows and practical usage patterns gath
 
 Enable the **Unreal MCP** plugin and start the MCP server. The plugin is experimental and disabled by default, and the server doesn't start on its own. To start it, enter `ModelContextProtocol.StartServer` in the console, launch the editor with `-ModelContextProtocolStartServer`, or enable **Auto Start Server** under **Editor Preferences > General > Model Context Protocol**.
 
-The server listens at http://127.0.0.1:8000/mcp by default. To connect your LLM client, enter `ModelContextProtocol.GenerateClientConfig` followed by your client's name, such as ClaudeCode or Cursor, to write its configuration file. For more information, see [Unreal MCP](https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor?application_version=5.8).
+The server listens at http://127.0.0.1:8000/mcp by default. To connect your LLM client, enter `ModelContextProtocol.GenerateClientConfig` followed by your client's name, such as ClaudeCode or Cursor, to write its configuration file. For more information, see [Unreal MCP](unreal-mcp-in-unreal-editor.md).
 
 With the server running, enable the **PCG Toolset** plugin and ask your LLM to read the **PCG graph generation skill**. Your LLM discovers the toolset on its own; the skill gives it the foundational understanding it needs to work with PCG graphs reliably.
 
@@ -101,24 +103,8 @@ The examples your LLM is pointed to come from the **PCG Primitives** plugin, in 
 
 To add your own folders, go to **Project Settings > Plugins > PCG Toolset** and edit **Example Graph Directories**. The PCG plugin's own **SampleContent** folder has more examples you can point your LLM to directly.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Even though this guidance already exists inside the PCG graph generation skill, models may still overlook references and attempt to build solutions from first principles. Reinforcing the importance of references during the session significantly improves consistency and accuracy.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Even though this guidance already exists inside the PCG graph generation skill, models may still overlook references and attempt to build solutions from first principles. Reinforcing the importance of references during the session significantly improves consistency and accuracy.
 
 ### Adapt Existing Patterns
 
@@ -164,24 +150,8 @@ Semantic Search is an AI-driven information retrieval technique that attempts to
 
 While the LLM can use semantic search autonomously, it is often faster and more user-friendly for the user to perform the search directly in the Content Browser before interacting with selected assets.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Semantic Search plugins ship with Unreal Engine 5.8 and later, but they are experimental and disabled by default. You need an API key for an OpenAI-compatible embedding service and an indexing pass before searches return results.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The Semantic Search plugins ship with Unreal Engine 5.8 and later, but they are experimental and disabled by default. You need an API key for an OpenAI-compatible embedding service and an indexing pass before searches return results.
 
 ## Plan Execution
 
@@ -258,11 +228,11 @@ The PCG toolset includes more skills that extend the PCG workflow. Your LLM can 
 
 ### Skill\_PCGShapeGrammarDefinition
 
-Use this skill when the output requires a [composed, rule-driven sequence](https://dev.epicgames.com/documentation/unreal-engine/using-shape-grammar-with-pcg-in-unreal-engine?application_version=5.8) of modules that fit together like puzzle pieces along a path. This includes content such as building facades, corridor modules, street furniture arrangements, or any linear sequence that follows grammar rules.
+Use this skill when the output requires a [composed, rule-driven sequence](using-shape-grammar-with-pcg-in-unreal-engine.md) of modules that fit together like puzzle pieces along a path. This includes content such as building facades, corridor modules, street furniture arrangements, or any linear sequence that follows grammar rules.
 
 ### Skill\_PCGMeshPartition
 
-Use this skill when your project uses [Mesh Terrain](https://dev.epicgames.com/documentation/unreal-engine/mesh-terrain-in-unreal-engine?application_version=5.8) (Mesh Partition) as its landscape system and you need to use it with PCG. It explains to the LLM how the terrain modification layers are ordered, how material weight channels work, and how to author PCG graphs that correctly write to the terrain without breaking the priority system.
+Use this skill when your project uses [Mesh Terrain](mesh-terrain-in-unreal-engine.md) (Mesh Partition) as its landscape system and you need to use it with PCG. It explains to the LLM how the terrain modification layers are ordered, how material weight channels work, and how to author PCG graphs that correctly write to the terrain without breaking the priority system.
 
 ### Skill\_PCGInstancingOnMeshActor
 
@@ -270,7 +240,7 @@ Use this skill when you want to cover a mesh with detail, such as sci-fi greeble
 
 ### Skill\_PCGBiomeCore
 
-Use this skill when you're [creating a biome system from scratch](https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-pcg-biome-core-and-sample-plugins-in-unreal-engine?application_version=5.8) and want to define what assets spawn where based on landscape rules, priority zones, and density filters. It walks through the full asset creation chain (definition, assets, generator, filter) and placement in the world, with guardrails for the most common silent failures that cause nothing to spawn. The P**CG Biome Core** plugin must be enabled.
+Use this skill when you're [creating a biome system from scratch](procedural-content-generation-pcg-biome-core-and-sample-plugins-in-unreal-engine.md) and want to define what assets spawn where based on landscape rules, priority zones, and density filters. It walks through the full asset creation chain (definition, assets, generator, filter) and placement in the world, with guardrails for the most common silent failures that cause nothing to spawn. The P**CG Biome Core** plugin must be enabled.
 
 ### Skill\_PCGBiomeCoreRefinement
 

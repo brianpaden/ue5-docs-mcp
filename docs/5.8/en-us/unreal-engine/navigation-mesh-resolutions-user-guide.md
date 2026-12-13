@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This guide will teach you how to use multiple resolutions within the same Navigation Mesh in Unreal Engine.
+
 ## Overview
 
 The **Navigation Mesh Resolutions** feature gives users the ability to generate Navigation Mesh tiles at 3 different resolutions within the same Navigation Mesh. Users can now generate groups of tiles with a high, medium (default), or low precision setting, which can result in improvements in the generation speed of a dynamic Navigation Mesh at runtime.
@@ -71,7 +73,9 @@ You can change the Navigation Mesh tile resolution settings by following these s
 
    ![Change the Cell Size for each resolution level](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a210a1f1-76a0-406b-acd7-ebefd3fc7bbd/navmesh-res-14.png)
 
-For optimal performance, you can set each Cell Size as a multiple of each other and ensure the **Tile Size UU** is divisible by all the **Cell Sizes**.
+> [!NOTE]
+>
+> For optimal performance, you can set each Cell Size as a multiple of each other and ensure the **Tile Size UU** is divisible by all the **Cell Sizes**.
 
 ## Debug Tools
 

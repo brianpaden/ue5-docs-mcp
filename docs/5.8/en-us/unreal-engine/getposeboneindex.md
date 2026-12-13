@@ -1,6 +1,6 @@
 # Get Pose Bone Index
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetPoseBoneIndex
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getposeboneindex
 
 > Application Version: 5.8
 

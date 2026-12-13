@@ -4,8 +4,9 @@
 
 > Application Version: 5.8
 
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e26bd094-b429-4c21-bdbf-00e617f2dfa4/bind_node.png)
+Adding and removing events from an Event Dispatcher's events list.
 
+![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e26bd094-b429-4c21-bdbf-00e617f2dfa4/bind_node.png)
 
 Calling the Event Dispatcher will have no effect if there are no events bound to it. Consider that each Event Dispatcher has a list of events associated with it. The way to add an event to this list is by using a **Bind Event** node, and the way to remove an event from this list is by using an **Unbind Event** node. It is also possible to unbind all of the events currently bound to an Event Dispatcher with an **Unbind All Events** node.
 
@@ -34,7 +35,7 @@ The processes for creating **Bind Event**, **Unbind Event**, and **Unbind All Ev
 
 ### In Level Blueprints
 
-1. [Add a reference](https://dev.epicgames.com/documentation/unreal-engine/level-blueprint-in-unreal-engine?application_version=5.8#referencingactors) to the Actor in your level you would like to call the Event Dispatcher for.
+1. [Add a reference](level-blueprint-in-unreal-engine.md#referencingactors) to the Actor in your level you would like to call the Event Dispatcher for.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/121b1446-4b71-4c74-8e29-9850768b084b/target_step1.png)
 2. Drag off of the output pin of the reference node and release to show the context menu.

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Concepts and approaches to optimizing and debugging your projects for real-time rendering with features and tools available in Unreal Engine.
+
 Optimizing a project is not always a straightforward task and getting the maximum performance can be challenging because it can, at times, be where milliseconds matter most.
 
 ## Getting Started Optimizing Your Project
@@ -14,7 +16,7 @@ Unreal Engine already does a lot of heavy-lifting to optimize your project for p
 
 The guide below will help you get started in identifying common performance issues and where to look for them. You'll also learn about some of the tools available in the editor that you can use to optimize and improve performance.
 
-- [Related Document](en-us/unreal-engine/guidelines-for-optimizing-rendering-for-real-time-in-unreal-engine.md)
+- [Guidelines for Optimizing Rendering for Real-Time](https://dev.epicgames.com/documentation/unreal-engine/guidelines-for-optimizing-rendering-for-realtime-in-unreal-engine?application_version=5.8) — Optimization and development best practices for real-time rendering.
 
 ## Rendering Pipeline Optimization
 
@@ -24,11 +26,11 @@ For example, Unreal Engine offers multiple rendering paths with a Deferred path 
 
 In other cases, changes to the rendering pipeline can improve performance by rendering at a lower resolution and upscaling rather than rendering at native resolution, all while maintaining the same visual fidelity as the native resolution.
 
-- [Related Document](en-us/unreal-engine/forward-shading-renderer-in-unreal-engine.md)
+- [Forward Shading Renderer](forward-shading-renderer-in-unreal-engine.md) — Describes the advantages of using the Forward Shading Renderer.
 
-- [Related Document](en-us/unreal-engine/screen-percentage-with-temporal-upscale-in-unreal-engine.md)
+- [Screen Percentage with Temporal Upscale](screen-percentage-with-temporal-upscale-in-unreal-engine.md) — An overview of using Screen Percentage with Temporal Upsampling.
 
-- Related Document
+- [Dynamic Resolution](dynamic-resolution-in-unreal-engine.md) — A method of dynamically adjusting the screen percentage to improve performance.
 
 ## Configuration Files and Scalability Optimizations
 
@@ -38,23 +40,23 @@ Console commands are used to call and set specific properties. These can be used
 
 For example, a configuration file can be set up which has multiple scalability options for a user to select from to make the application run better on lower end hardware, or the configuration file can store presets that are designed for specific platforms to use that best optimize the application to run on it.
 
-- [Related Document](en-us/unreal-engine/configuration-files-in-unreal-engine.md)
+- [Configuration Files](configuration-files-in-unreal-engine.md) — Initial settings for configuring gameplay or engine behavior on startup.
 
-- [Related Document](en-us/unreal-engine/unreal-engine-command-line-arguments-reference.md)
+- [Command-Line Arguments Reference](unreal-engine-command-line-arguments-reference.md) — List of command-line arguments available for Unreal Engine.
 
-- [Related Document](en-us/unreal-engine/anti-aliasing-and-upscaling-in-unreal-engine.md)
+- [Anti-Aliasing and Upscaling](anti-aliasing-and-upscaling-in-unreal-engine.md) — A high level overview of the Anti Aliasing options available in Unreal Engine.
 
-- Related Document
+- [Ray Tracing Performance Guide](ray-tracing-performance-guide-in-unreal-engine.md) — A selection of topics for improving performance of ray tracing features in your projects.
 
-- [Related Document](en-us/unreal-engine/ray-tracing-performance-guide-in-unreal-engine.md)
+- [Ray Tracing Performance Guide](ray-tracing-performance-guide-in-unreal-engine.md) — A selection of topics for improving performance of ray tracing features in your projects.
 
-- Related Document
+- [Hardware Ray Tracing Tips and Tricks](hardware-ray-tracing-tips-and-tricks-in-unreal-engine.md) — A collection of topics to aid with development of projects using hardware ray tracing features.
 
-- [Related Document](en-us/unreal-engine/scalability-and-the-developer-for-unreal-engine.md)
+- [Scalability and The Developer](scalability-and-the-developer-for-unreal-engine.md) — An overview of Scalability options and considerations for content creators, testers, programmers, and managers.
 
-- [Related Document](en-us/unreal-engine/scalability-reference-for-unreal-engine.md)
+- [Scalability Reference](scalability-reference-for-unreal-engine.md) — Scalability options, properties, and console variables.
 
-- [Related Document](en-us/unreal-engine/stat-commands-in-unreal-engine.md)
+- [Stat Commands](stat-commands-in-unreal-engine.md) — Console commands specific to displaying game statistics
 
 ## Asset Optimization
 
@@ -64,21 +66,21 @@ For example, manually creating level of detail (LOD) meshes for every object can
 
 The built-in tools and systems below can help you to improve performance during development of your project.
 
-- Related Document
+- [Nanite Virtualized Geometry](nanite-virtualized-geometry-in-unreal-engine.md) — Learn about Nanite's virtualized geometry system and how it achieves pixel scale detail and high object counts.
 
-- [Related Document](en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine.md)
+- [Nanite Virtualized Geometry Overview](nanite-virtualized-geometry-in-unreal-engine.md) — Learn about Nanite's virtualized geometry system and how it achieves pixel scale detail and high object counts.
 
-- [Related Document](en-us/unreal-engine/visibility-and-occlusion-culling-in-unreal-engine.md)
+- [Visibility and Occlusion Culling](visibility-and-occlusion-culling-in-unreal-engine.md) — An overview of available visibility and occlusion culling methods.
 
-- [Related Document](en-us/unreal-engine/texture-streaming-in-unreal-engine.md)
+- [Texture Streaming](texture-streaming-in-unreal-engine.md) — System for loading and unloading textures into and out of memory during gameplay.
 
-- [Related Document](en-us/unreal-engine/creating-and-using-lods-in-unreal-engine.md)
+- [Creating and Using LODs](creating-and-using-lods-in-unreal-engine.md) — How To Create and Use LODs.
 
-- [Related Document](en-us/unreal-engine/setting-up-per-platform-lods.md)
+- [Setting Up Per-Platform LODs](setting-up-per-platform-lods.md) — How to set up LOD's on a per-platform basis.
 
-- [Related Document](en-us/unreal-engine/static-mesh-automatic-lod-generation-in-unreal-engine.md)
+- [Static Mesh Automatic LOD Generation](static-mesh-automatic-lod-generation-in-unreal-engine.md) — How To use the Automatic LOD Generation system in UE5.
 
-- [Related Document](en-us/unreal-engine/proxy-geometry-tool-in-unreal-engine.md)
+- [Proxy Geometry Tool](proxy-geometry-tool-in-unreal-engine.md) — The Proxy Geometry tool set was developed as a way to increase your Unreal Engine 4 (UE4) projects performance while keeping the visual quality of your project uneffected.
 
 ## Debugging and Profiling Tools
 
@@ -88,21 +90,21 @@ For example, using the visualization modes of the Level Editor can visually iden
 
 The tools below will help you debug and profile elements of your project to look for performance optimization opportunities.
 
-- [Related Document](en-us/unreal-engine/using-renderdoc-with-unreal-engine.md)
+- [Using RenderDoc with Unreal Engine](using-renderdoc-with-unreal-engine.md) — RenderDoc is a standalone open-source graphics debugger that you can use to perform single-frame captures and inspect them.
 
-- [Related Document](en-us/unreal-engine/unreal-insights-in-unreal-engine.md)
+- [Unreal Insights](unreal-insights-in-unreal-engine.md) — Profile your project's performance with Unreal Insights.
 
-- [Related Document](en-us/unreal-engine/gpudump-viewer-tool-in-unreal-engine.md)
+- [GPUDump Viewer Tool](gpudump-viewer-tool-in-unreal-engine.md) — A multi-platform command that dumps intermediary RDG textures and buffers to disk for investigating and debugging rendering issues.
 
-- [Related Document](en-us/unreal-engine/render-resource-viewer-in-unreal-engine.md)
+- [Render Resource Viewer](render-resource-viewer-in-unreal-engine.md) — A tool to assist in identifying resources and their assets allocated to GPU memory.
 
-- [Related Document](en-us/unreal-engine/primitive-debugger-in-unreal-engine.md)
+- [Primitive Debugger](primitive-debugger-in-unreal-engine.md) — This is a runtime-only tool to view information about primitives being rendered in the game client.
 
 ## Other Topics
 
-- Related Document
+- [How to Fix a GPU Driver Crash](https://dev.epicgames.com/documentation/unreal-engine/how-to-fix-a-gpu-driver-crash-when-using-unreal-engine?application_version=5.1) — Learn how to fix a GPU driver crash in Windows by editing your registry keys.
 
-- [Related Document](en-us/unreal-engine/dealing-with-a-gpu-crash-when-using-unreal-engine.md)
+- [Dealing with a GPU Crash](dealing-with-a-gpu-crash-when-using-unreal-engine.md) — An overview of investigating, resolving, and reporting GPU Crashes in Unreal Engine.
 
 ### Additional Epic-Created Resources
 

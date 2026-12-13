@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Guide for using the Bump Offset node in your Materials.
+
 The **Bump Offset** Material Expression can improve the illusion of depth on a surface by modifying the UV coordinates of a Material. Bump Offset displaces texels on the surface of an object, creating an impression of parallax and giving an illusion that the surface has more details than it actually does. The Bump Offset expression is typically used alongside a normal map, and can improve upon the impression of depth provided by the normal map alone.
 
 This tutorial demonstrates how to use the Bump Offset node in your Materials.
@@ -18,16 +20,20 @@ You can find the Bump Offset Material Expression by searching for it in the **Pa
 
 ![Add the Bump Offset Node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9fae4102-2220-4ebf-963c-9d1fea2abd16/add-bump-offset.png)
 
-Bump Offset also has a [Material Editor hotkey](https://dev.epicgames.com/documentation/unreal-engine/placing-material-expressions-and-functions-in-unreal-engine?application_version=5.8#keyboardshortcuts). Hold down the **B key** and **left-click** anywhere in the Material Graph to spawn a BumpOffset node.
+Bump Offset also has a [Material Editor hotkey](placing-material-expressions-and-functions-in-unreal-engine.md#keyboardshortcuts). Hold down the **B key** and **left-click** anywhere in the Material Graph to spawn a BumpOffset node.
 
-When searching for the Bump Offset Material Expression, you will see another Material Expression called **BumpOffset\_Advanced**. Bump Offset Advanced is a Material Function that was created to add some extra controls that are not available in the regular Bump Offset node. Although Bump Offset Advanced has additional inputs and outputs, they both use the same underlying principles to manipulate the UVs of a surface and create an illusion that the object has more detail than it actually does.
+> [!NOTE]
+>
+> When searching for the Bump Offset Material Expression, you will see another Material Expression called **BumpOffset\_Advanced**. Bump Offset Advanced is a Material Function that was created to add some extra controls that are not available in the regular Bump Offset node. Although Bump Offset Advanced has additional inputs and outputs, they both use the same underlying principles to manipulate the UVs of a surface and create an illusion that the object has more detail than it actually does.
 
 ## Using the Bump Offset Material Expression
 
 Use the following steps to create a Material that uses Bump Offset.
 
-This tutorial uses textures from the Unreal Engine **Starter Content**. If you did not include the Starter Content in your project, read the [migrating content](https://dev.epicgames.com/documentation/unreal-engine/migrating-assets-in-unreal-engine?application_version=5.8)
-page for information about how to move assets between projects. This way you can import the Starter Content into your current project.
+> [!NOTE]
+>
+> This tutorial uses textures from the Unreal Engine **Starter Content**. If you did not include the Starter Content in your project, read the [migrating content](migrating-assets-in-unreal-engine.md)
+> page for information about how to move assets between projects. This way you can import the Starter Content into your current project.
 
 1. **Right-click** in the Content Browser and choose **Material** from the **Create Basic Asset** section in the context menu. Rename the Material something like 'BumpOffset'.
 
@@ -44,22 +50,24 @@ page for information about how to move assets between projects. This way you can
    Drag all three textures from the Content Browser into your Material Graph to add them as Texture Samples. Your graph should look like the image below.
 
    ![Add texture samples to Material](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/85d2531b-c38b-4879-9afa-47f1cda2985d/add-texture-samples.png)
-4. Connect the texture samples to the [Main Material Node](https://dev.epicgames.com/documentation/unreal-engine/using-the-main-material-node-in-unreal-engine?application_version=5.8) as shown in the image below.
+4. Connect the texture samples to the [Main Material Node](using-the-main-material-node-in-unreal-engine.md) as shown in the image below.
 
    ![Connect textures to Main Material node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b82f0329-5484-4795-9bdc-c03f2d557d14/connect-texture-samples.png)
    * Connect the RGB output of **T\_Brick\_Clay\_New\_D** to the **Base Color** input.
    * Connect the **Red** channel of the **T\_Brick\_Clay\_New\_M** texture to the **Roughness** input. Make sure in this case you use the **R** output pin and not the RGB.
    * Connect the RGB output of **T\_Brick\_Clay\_New\_N** to the **Normal** input.
-5. Use one of the [three methods above](https://dev.epicgames.com/documentation/unreal-engine/using-bump-offset-in-unreal-engine?application_version=5.8#findingthebumpoffsetmaterialexpression) to add a Bump Offset Material Expression to your graph.
+5. Use one of the [three methods above](using-bump-offset-in-unreal-engine.md#findingthebumpoffsetmaterialexpression) to add a Bump Offset Material Expression to your graph.
 
    ![Add Bump Offset to graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/943c4dc3-f84c-46b1-ba13-49b9aaca154e/bump-offset-in-graph.png)
 6. The Bump Offset expression will modify the UVs of the three Texture Samples already in your graph. Connect the output pin of the BumpOffset node to the **UVs** pin on the Texture Samples. Your graph should look like the one below.
 
    ![Connect BumpOffset Expression to UVs](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/82ed2ccd-2538-421d-954a-54d33f231d71/connect-bumpoffset-uvs.png)
-
-
-   When you first connect from the Bump Offset Material Expression to the UVs input on any of the three textures, an error message will appear along the bottom of the BumpOffset node. The Bump Offset Material Expression requires a height map to function correctly, and one has not yet been provided. After you connect a texture to the **Height** input, this error will disappear.
+   > [!NOTE]
+   >
+   > When you first connect from the Bump Offset Material Expression to the UVs input on any of the three textures, an error message will appear along the bottom of the BumpOffset node. The Bump Offset Material Expression requires a height map to function correctly, and one has not yet been provided. After you connect a texture to the **Height** input, this error will disappear.
 7. The Bump Offset Material Expression requires a black and white height map in its **Height** input. The **T\_Brick\_Clay\_New\_D** Texture Sample used for the Material's Base Color also has height information stored in its **Alpha channel**. Select the T\_Brick\_Clay\_New\_D texture sample and press **Ctrl + D** to duplicate the node. Move the node to the left side of the graph and then connect the **A** output to the **Height** input on the BumpOffset node.
+
+   [Video: 1\_bicz34ku](https://dev.epicgames.com/community/api/cms/videos/1_bicz34ku/embed.html)
 8. It is necessary to modify the settings in the Bump Offset expression to prevent an effect known as "UV swimming" where the parallax effect is too strong, causing the textures to appear to slide across the surface of the mesh when the camera moves. Select the BumpOffset node in the graph, and in the Details Panel change the **Height Ratio** value from 0.05 to **0.005**.
 
    ![Height Ratio Value](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d335d79c-78f2-4e24-8ea0-9cf08974e101/height-ratio-value.png)

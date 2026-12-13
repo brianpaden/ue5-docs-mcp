@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
+Apple requires support for both ARM64 and x86-64 architectures on Macs. Learn how to support Macs with both of these architectures, and how to create merged binaries for Apple Arcade.
+
 With the introduction of Apple's M1 processor, Macs from 2021 onward are manufactured using the ARM64 architecture. Meanwhile, the previous generation of Intel-based Macs use an x86-64 architecture.
 
 Although Apple provides an instruction translator called **Rosetta2** to support legacy applications, Apple's storefronts require developers to provide a single universal binary for games that features slices for both architectures. This ensures the best possible performance and stability on both generations of hardware. This page provides information about Unreal Engine's compatibility with both architectures as well as instructions on how to accommodate universal binaries.
 
 ## Prerequisites
 
-The instructions on this page assume that you are building your projects using Xcode on macOS. You should also familiarize yourself with [**Unreal Automation Tool**](https://dev.epicgames.com/documentation/unreal-engine/unreal-automation-tool-for-unreal-engine?application_version=5.8) (UAT) and the **BuildCookRun** command before proceeding.
+The instructions on this page assume that you are building your projects using Xcode on macOS. You should also familiarize yourself with [**Unreal Automation Tool**](unreal-automation-tool-for-unreal-engine.md) (UAT) and the **BuildCookRun** command before proceeding.
 
 ## Configuring Your macOS Architecture
 

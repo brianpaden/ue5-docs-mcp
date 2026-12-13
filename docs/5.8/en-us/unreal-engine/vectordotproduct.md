@@ -1,6 +1,6 @@
 # VectorDotProduct
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/VectorDotProduct
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/vectordotproduct
 
 > Application Version: 5.8
 

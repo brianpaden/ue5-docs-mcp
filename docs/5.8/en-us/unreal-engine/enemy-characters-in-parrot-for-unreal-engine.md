@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Project Parrot uses templates for NPC enemies.
+
 ## Enemy Characters
 
 In Unreal Engine, NPCs and enemies are generally set up very similarly to the player in that an enemy has a controller and a pawn. In fact, the enemies and the player have some shared functionality in a common base class, `AParrotCharacterBase`. For the Parrot game, the behavior trees are used to control the enemy behavior, so the AI Controller class is used to create our enemy controllers. We will start with the animation blueprint since that setup is shared across enemies.
@@ -24,7 +26,7 @@ Below, we have selected the appropriate animations for the headless skeleton’s
 
 ### The Enemy Pawn
 
-Parrot's enemy characters share a lot of functionality with the player; specifically, hit points and similar functions (such as death). This shared implementation can be seen in `AParrotCharacterBase`. For the enemy-specific implementation, we have a subclass `AParrotEnemyCharacterBase`. This handles all of the implementation of how the patrol system works, how combat works, and more. You can learn more about how combat works in the [Combat in Parrot](https://dev.epicgames.com/documentation/unreal-engine/combat-in-parrot-for-unreal-engine?application_version=5.8) documentation.
+Parrot's enemy characters share a lot of functionality with the player; specifically, hit points and similar functions (such as death). This shared implementation can be seen in `AParrotCharacterBase`. For the enemy-specific implementation, we have a subclass `AParrotEnemyCharacterBase`. This handles all of the implementation of how the patrol system works, how combat works, and more. You can learn more about how combat works in the [Combat in Parrot](combat-in-parrot-for-unreal-engine.md) documentation.
 
 In this setup, the combat hit and hurt checks are done on the enemy with an implementation on how to trigger volumes in the blueprint base class found here: `Blueprints > Enemy > EnemyBase > BP_EnemyCharacter_Base`.
 
@@ -38,7 +40,7 @@ You can view how the AI Controller passes data into the behavior tree and how it
 
 ## Creating AI with Behavior Trees
 
-Unreal Engine offers a powerful and flexible infrastructure to build AI using behavior trees. A Quick Start guide to setup the basic boilerplate with some behaviors can be found in the [Behavior Tree Quick Start Guide](https://dev.epicgames.com/documentation/unreal-engine/behavior-tree-in-unreal-engine---quick-start-guide?application_version=5.8). The results from that guide are used as the foundation of the enemy AI and to make alterations to set up the behaviors needed.
+Unreal Engine offers a powerful and flexible infrastructure to build AI using behavior trees. A Quick Start guide to setup the basic boilerplate with some behaviors can be found in the [Behavior Tree Quick Start Guide](behavior-tree-in-unreal-engine-quick-start-guide.md). The results from that guide are used as the foundation of the enemy AI and to make alterations to set up the behaviors needed.
 
 We have two behavior tree tasks, **Blueprints > AI > EnemyBase > BTT\_FindNextPatrol** and **Blueprints > AI > EnemyBase > BTT\_AttackPlayer** to provide the basic functionality needed for patrolling and attacking the player. There is one shared blackboard, **Blueprints > AI > EnemyBase > BB\_Enemy\_Base**, since the infrastructure to support all features is present in each enemy. It is up to the behavior tree implementation to decide which functionalities to use to customize the enemy behaviors.
 

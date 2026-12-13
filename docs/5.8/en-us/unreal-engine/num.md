@@ -1,6 +1,6 @@
 # Num
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Num
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/num
 
 > Application Version: 5.8
 

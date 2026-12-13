@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-GPU Lightmass (GPULM) is a light-baking solution that precomputes complex light interactions from lights which have their mobility set to Stationary or Static, and stores that data in generated lightmap textures that are applied to scene geometry. This system of baking lighting into textures is similar to the CPU-based [Lightmass Global Illumination](https://dev.epicgames.com/documentation/unreal-engine/cpu-lightmass-global-illumination-in-unreal-engine?application_version=5.8) system. However, using the GPU to generate and build lighting data means that you can leverage the latest ray tracing capabilities with DirectX 12 (DX12) and Microsoft's DXR framework.
+Learn about the GPU-based system for generating precomputed lighting data.
+
+GPU Lightmass (GPULM) is a light-baking solution that precomputes complex light interactions from lights which have their mobility set to Stationary or Static, and stores that data in generated lightmap textures that are applied to scene geometry. This system of baking lighting into textures is similar to the CPU-based [Lightmass Global Illumination](cpu-lightmass-global-illumination-in-unreal-engine.md) system. However, using the GPU to generate and build lighting data means that you can leverage the latest ray tracing capabilities with DirectX 12 (DX12) and Microsoft's DXR framework.
 
 GPU Lightmass significantly reduces the time it takes to calculate, build, and generate lighting data for complex scenes, achieving speeds comparable to those of distributed builds using Swarm with the CPU-based Lightmass. Additionally, GPULM offers new workflows with interactivity that enables you to edit the scene, then recalculate and rebuild lighting on-the-fly. This workflow is not possible with the CPU-based Lightmass system.
 
@@ -12,8 +14,8 @@ GPU Lightmass significantly reduces the time it takes to calculate, build, and g
 
 Use the following steps to enable GPU Lightmass in your projects.
 
-1. Open the **Plugins** tab from the **Edit > Plugins** menu. Under the **Built-In > Editor** category, locate and enable **GPU Lightmass**. ![Enable the GPU Lightmass plugin](https://dev.epicgames.com/community/api/documentation/image/319804bc-1612-4c7a-b1b2-110ee2386ea6)
-2. Open the **Project Settings** window from the **Edit > Project Settings** menu: Under the **Engine > Rendering** category, enable the following: **Hardware Ray Tracing > Support Hardware Ray Tracing** ![Support hardware raytracing toggle](https://dev.epicgames.com/community/api/documentation/image/03097f8d-6a90-4b14-b537-91563784dd43) **Virtual Textures > Enable virtual texture support** **Virtual Textures > Enable virtual texture lightmaps** Under the **Platforms > Windows** category, set the following: **Targeted RHIs > Default RHI: DirectX 12**
+1. Open the **Plugins** tab from the **Edit > Plugins** menu. Under the **Built-In > Editor** category, locate and enable **GPU Lightmass**. ![Enable the GPU Lightmass plugin](https://dev.epicgames.com/community/api/documentation/image/319804bc-1612-4c7a-b1b2-110ee2386ea6) > [!TIP] > A prompt to restart the Unreal Editor will appear after you enable GPU Lightmass. To save time, modify the following Project Settings before you restart the Editor.
+2. Open the **Project Settings** window from the **Edit > Project Settings** menu: Under the **Engine > Rendering** category, enable the following: **Hardware Ray Tracing > Support Hardware Ray Tracing** ![Support hardware raytracing toggle](https://dev.epicgames.com/community/api/documentation/image/03097f8d-6a90-4b14-b537-91563784dd43) > [!NOTE] > GPU Lightmass also needs **Hardware Ray Tracing > Path Tracing**, which is enabled by default, and **Lighting > Allow Static Lighting**, which is disabled in projects created without a template. **Ray Traced Shadows** is not needed for GPU Lightmass to function. Leave it disabled unless you need it for your project. **Virtual Textures > Enable virtual texture support** **Virtual Textures > Enable virtual texture lightmaps** Under the **Platforms > Windows** category, set the following: **Targeted RHIs > Default RHI: DirectX 12**
 3. **Restart** the editor for these changes to take effect.
 
 ### Additional Requirements for Setting Up GPU Lightmass
@@ -28,162 +30,64 @@ Situations where you have a complex scene that puts the GPU under heavy load can
 
 It is possible to prevent, or reduce, occurrence of these types of crashes by extending the time it takes for the GPU to timeout, giving your GPU time to potentially recover without causing the Editor to close.
 
-See the [Movie Render Queue](https://dev.epicgames.com/documentation/unreal-engine/rendering-high-quality-frames-with-movie-render-queue-in-unreal-engine?application_version=5.8) documentation for details on how to adjust the timeout delay and recovery settings within Windows 10.
+See the [Movie Render Queue](rendering-high-quality-frames-with-movie-render-queue-in-unreal-engine.md) documentation for details on how to adjust the timeout delay and recovery settings within Windows 10.
 
 #### Disabling Real-Time Ray Tracing Features
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Ray Tracing features require a Windows 10 development environment with DirectX 12 and a GPU that supports hardware ray tracing.\nFor additional information, see our <a data-document-id=\"4987128\" href=\"https://dev.epicgames.com/documentation/unreal-engine/hardware-ray-tracing-in-unreal-engine?application_version=5.8\">Ray Tracing</a> features documentation for a full list of requirements.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Ray Tracing features require a Windows 10 development environment with DirectX 12 and a GPU that supports hardware ray tracing.
+> For additional information, see our [Ray Tracing](hardware-ray-tracing-in-unreal-engine.md) features documentation for a full list of requirements.
 
 GPU Lightmass leverages Microsoft's DXR API for ray tracing, which requires DirectX 12. While ray tracing is required for GPU Lightmass to work, it does not require any additional ray-tracing features, including ray-traced shadows, ambient occlusion, and reflections.
 
 Unless you explicitly want to use those ray tracing features along with baked lighting, it is best to disable all these features. If you require baked lighting with ray traced features, you can have a scene containing both static and dynamic lights. Use the following console command to disable ray tracing effects.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "r.RayTracing.ForceAllRayTracingEffects 0",
-  "lines_of_code": 1,
-  "id": 233690,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzM2OTAsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjowODoyNyswMDowMCJ9--3b6a2b54f3420f605d03acfb1e3c8f204c0244bd0284261629caa9fa80aeeb5b",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+r.RayTracing.ForceAllRayTracingEffects 0
 ```
 
 Alternatively, you can set this in your project configuration file so that all ray tracing features are disabled when the project loads. Add the following lines to the project's **DefaultEngine.ini** configuration file located in your project's Config folder. Add these lines under the `[/Script/Engine.RendererSettings]` section:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "[/Script/Engine.RendererSettings]\n\tr.RayTracing.ForceAllRayTracingEffects=0",
-  "lines_of_code": 2,
-  "id": 233691,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzM2OTEsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjowODoyNyswMDowMCJ9--14f921a55111d592f9e8f941a8658856c2205f67c90e1460e02f5c1419f65d51",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+[/Script/Engine.RendererSettings]
+	r.RayTracing.ForceAllRayTracingEffects=0
 ```
 
 #### Configuring GPU Memory
 
 GPU Lightmass requires that there be enough GPU memory available to account for its overhead. With that in mind, the following considerations affect the success of using GPULM to bake complex scenes.
 
-- There must be enough GPU memory to store the entire scene in memory at the lowest level of detail (LOD) mesh, that is, the highest quality LOD mesh.
+- There must be enough GPU memory to store the entire scene in memory at the lowest level of detail (LOD) mesh, that is, the highest quality LOD mesh. > [!NOTE] > GPULM does not currently take LODs into consideration while baking. See the [Limitations of GPU Lightmass](gpu-lightmass-global-illumination-in-unreal-engine.md) section of this page for more details.
 - The Virtual Texture system can require significant memory use during light builds. This largely depends on the complexity of your scene and its size.
 - There must be enough CPU memory to store all generated lightmaps in RAM. The GPU can swap out lightmaps to the CPU's RAM, but lightmaps are not saved to disk until the entire light bake is completed.
 - DX12 generally uses more GPU memory than DX11. If you have a scene that was pushing the limits of your GPU memory in DX11, you may find it difficult to use in DX12 without some sacrifices, due to additional overhead from ray tracing and virtual texture requirements.
 - GPULM has its own memory usage requirements for optional settings, like **Irradiance Cache**.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The CPU-based Lightmass system requires a significant amount of memory for large scenes, which could be problematic for light baking. Often using a distributed build with Swarm could mitigate these types of issues. With GPULM, currently the only solution when running out of memory is to optimize the scene by reducing geometric or texture detail, or to upgrade to a GPU with more memory.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The CPU-based Lightmass system requires a significant amount of memory for large scenes, which could be problematic for light baking. Often using a distributed build with Swarm could mitigate these types of issues. With GPULM, currently the only solution when running out of memory is to optimize the scene by reducing geometric or texture detail, or to upgrade to a GPU with more memory.
 
 #### Using Virtual Texture Lightmaps for In-Editor Previewing
 
-Enabling the [Virtual Texture](https://dev.epicgames.com/documentation/unreal-engine/virtual-texturing-in-unreal-engine?application_version=5.8) system with Virtual Texture Lightmaps allows for lightmaps to be generated and stored as virtual textures. This has the added benefit of allowing for light builds to update in the level viewport in real time. It also enables editing as the scene is being built instead of having to cancel or wait for the build to complete.
+Enabling the [Virtual Texture](virtual-texturing-in-unreal-engine.md) system with Virtual Texture Lightmaps allows for lightmaps to be generated and stored as virtual textures. This has the added benefit of allowing for light builds to update in the level viewport in real time. It also enables editing as the scene is being built instead of having to cancel or wait for the build to complete.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "GPULM does not require the Virtual Texturing system to be enabled to simply build lighting but does require it for the interactive and real-time editing functionality. If you do not intend to use virtual texturing in your project or do not require interactive preview, you can forego enabling these and save some overhead while working in the editor.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> GPULM does not require the Virtual Texturing system to be enabled to simply build lighting but does require it for the interactive and real-time editing functionality. If you do not intend to use virtual texturing in your project or do not require interactive preview, you can forego enabling these and save some overhead while working in the editor.
 
 #### Enabling Multiple GPUs for Building Lighting
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Windows 10 version 2004 or newer is required for multi-GPU support.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Windows 10 version 2004 or newer is required for multi-GPU support.
 
 Multiple GPUs to compute lighting for your project is supported when using an NVIDIA SLI-based GPU that also supports ray tracing. Multi-GPU support is enabled with the following steps.
 
 - Your GPUs must be connected with NVLink bridges and you must enable SLI in the NVIDIA Control Panel.
 - In the Unreal Engine **DefaultEngine.ini** file located in your `[Engine Install Path]/Engine/Config` folder, under the `[/Script/Engine.RendererSettings]` section, enable multiple GPUs by adding `r.AllowMultiGPUInEditor=1`.
-- Pass the command line argument `-MaxGPUCount=[n]` — where **n** represents the number of GPUs available through SLI — when launching the editor. For example, `-MaxGPUCount=2` would use two GPUs while in multi-GPU mode to compute lighting.
+- Pass the command line argument `-MaxGPUCount=[n]` — where **n** represents the number of GPUs available through SLI — when launching the editor. For example, `-MaxGPUCount=2` would use two GPUs while in multi-GPU mode to compute lighting. > [!TIP] > Optionally, you can create a shortcut for UnrealEditor.exe and in the **Properties** settings, set the add `-MaxGPUCount=[n]` to the **Target** line. > > ![UnrealEditor.exe properties settings](https://dev.epicgames.com/community/api/documentation/image/b23915ca-0aaf-4b70-8c79-2f85a23c7a6a)
 
 Once the editor starts, you can confirm you are using Multi-GPU mode by opening the **Output Log** and searching the log for message:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "LogD3D12RHI: Enabling multi-GPU with 2 nodes",
-  "lines_of_code": 1,
-  "id": 233692,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzM2OTIsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjowODoyNyswMDowMCJ9--d9fb00a791b8791916e1be64db32b7308fbed6b8c87551526de1f3001efb1690",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+LogD3D12RHI: Enabling multi-GPU with 2 nodes
 ```
 
 Performance when using multiple GPUs can decrease the build completion times on average. For example, in medium-sized test scenes using two RTX-2080TIs, build times were found to be about 1.7x faster on average when volumetric lightmaps are not heavily used. Improved speeds for build completion are dependent on a number of factors, such as scene size and complexity, engine feature multi-GPU support, and the number of GPUs being utilized.
@@ -191,7 +95,7 @@ Performance when using multiple GPUs can decrease the build completion times on 
 GPU Lightmass multi-GPU support is ideally suited for architectural and virtual production-type environments that rely on a single area. Large game-sized levels might encounter memory and virtual texture limitations depending on their complexity and the amount of VRAM available on the GPU. It is possible for architectural and virtual production environments to reach the same limitations as game-size levels if they have a lot of complexity to their design and set up.
 Multi-GPU limitations:
 
-- [Volumetric Lightmap](https://dev.epicgames.com/documentation/unreal-engine/volumetric-lightmaps-in-unreal-engine?application_version=5.8) calculation is not yet supported. Scenes that have a significant Volumetric Lightmap computation will see less overall performance gains.
+- [Volumetric Lightmap](volumetric-lightmaps-in-unreal-engine.md) calculation is not yet supported. Scenes that have a significant Volumetric Lightmap computation will see less overall performance gains.
 - Irradiance cache is generated locally on each GPU. Depending on the content, you may have slight shading differences between different baked tiles. This can be addressed by increasing the **Irradiance Cache Quality**, or by disabling **Use Irradiance Caching** entirely.
 - Texture encoding and denoising are run on the CPU, and are not affected by multi-GPU.
 
@@ -209,47 +113,10 @@ Once you have configured your settings, click **Build Lighting** to start a bake
 
 ![GPU Lightmass panel build lighting button](https://dev.epicgames.com/community/api/documentation/image/289bcaea-cba9-486a-bbad-e9ce5766236c)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Use the <strong>Realtime Viewport</strong> checkbox to toggle the viewport's realtime mode. The speed at which GPU Lightmass builds lighting is significantly increased when the viewport has realtime mode disabled. See the <a data-document-id=\"4987154\" href=\"https://dev.epicgames.com/documentation/unreal-engine/gpu-lightmass-global-illumination-in-unreal-engine?application_version=5.8\">Using GPU Lightmass Speed Modes</a> section of this page for more details.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 27103923,
-      "caption": "",
-      "alt_text": "GPU Lightmass panel realtime viewport toggle",
-      "image": {
-        "id": 27103923,
-        "file_name": "viewport-realtime.png",
-        "file_size": 13608,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T22:50:16.136+00:00",
-        "height": 134,
-        "width": 472,
-        "storage_key": "0b40fd98-2096-433c-b196-0508fb9ec35f",
-        "context": "documentation"
-      },
-      "storage_key": "0b40fd98-2096-433c-b196-0508fb9ec35f",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Use the **Realtime Viewport** checkbox to toggle the viewport's realtime mode. The speed at which GPU Lightmass builds lighting is significantly increased when the viewport has realtime mode disabled. See the [Using GPU Lightmass Speed Modes](gpu-lightmass-global-illumination-in-unreal-engine.md) section of this page for more details.
+>
+> ![GPU Lightmass panel realtime viewport toggle](https://dev.epicgames.com/community/api/documentation/image/0b40fd98-2096-433c-b196-0508fb9ec35f)
 
 ### GPU Lightmass Baking Modes
 
@@ -306,24 +173,8 @@ In addition to the Realtime mode toggle for the viewport, GPULM also includes se
 - **Realtime Workload Factor** is a multiplier that can improve the speed of a lighting build when **Realtime** mode is toggled **On** in the viewport. Using too high a value can cause the editor to become unresponsive in scenes with lots of geometry.
 - **Non-Realtime Workload Factor** is a multiplier that can improve speed of lighting builds when **Realtime** mode is toggled **Off**.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The <strong>Workload Factor</strong> options are not a guarantee that your builds will instantly become faster and these options should be used with caution. The multipliers determine the size of the chunks of work sent to the GPU, and the effectiveness of this size is one of many factors that determines the final speed on the GPU. For example, increasing <strong>Non-Realtime Workload Factor</strong> can make a fast bake go slower in some projects. There is no hard and fast rule for settings that will work in every situation.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> The **Workload Factor** options are not a guarantee that your builds will instantly become faster and these options should be used with caution. The multipliers determine the size of the chunks of work sent to the GPU, and the effectiveness of this size is one of many factors that determines the final speed on the GPU. For example, increasing **Non-Realtime Workload Factor** can make a fast bake go slower in some projects. There is no hard and fast rule for settings that will work in every situation.
 
 ### GPU Lightmass Settings
 
@@ -361,97 +212,20 @@ GPU Lightmass contains most of its settings within its own panel.
 | **Non-Realtime Workload Factor** | Control the baking speed with this multiplier when the viewport has **Realtime** mode disabled. |
 | **Lightmap Tile Pool Size** | The pool of visible tiles which GPU Lightmass manages for calculations. The pool size should be set based on the size of the viewport and how many tiles will be visible on screen at once. Increasing the pool size increases GPU memory usage. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The <strong>Volumetric Lightmap Detail Cell Size</strong> sets the size of a Volumetric Lightmap voxel at the highest density around geometry in the scene. Decreasing the size of the voxel can significantly increase the time it takes to build lighting and the amount of memory that gets used. In some cases, halving this value can increase memory by up to a factor of eight.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 27103929,
-      "caption": "",
-      "alt_text": "Volumetric Lightmap Detail Cell Size",
-      "image": {
-        "id": 27103929,
-        "file_name": "detail-cell-size.png",
-        "file_size": 4803,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T22:50:16.485+00:00",
-        "height": 84,
-        "width": 443,
-        "storage_key": "e6b3392f-b7d6-4264-a1ef-513d1c0617c3",
-        "context": "documentation"
-      },
-      "storage_key": "e6b3392f-b7d6-4264-a1ef-513d1c0617c3",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> The **Volumetric Lightmap Detail Cell Size** sets the size of a Volumetric Lightmap voxel at the highest density around geometry in the scene. Decreasing the size of the voxel can significantly increase the time it takes to build lighting and the amount of memory that gets used. In some cases, halving this value can increase memory by up to a factor of eight.
+>
+> ![Volumetric Lightmap Detail Cell Size](https://dev.epicgames.com/community/api/documentation/image/e6b3392f-b7d6-4264-a1ef-513d1c0617c3)
 
 #### Setting Up Lightmap UVs and their Resolutions
 
 Baking lighting requires that each Static Mesh have its own Lightmap UV and that the UV charts (also called UV islands) are all contained within the 0-1 texture space and have no overlapping or wrapping pieces. This ensures that when lighting is calculated that no artefacts occur due to a bad lightmap UV.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can learn more about setting up lightmap UVs and generating them within Unreal Engine by taking a look at these pages:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "<a data-document-id=\"3223528\" href=\"https://dev.epicgames.com/documentation/unreal-engine/understanding-lightmapping-in-unreal-engine?application_version=5.8\">Unwrapping UVs for Lightmaps</a>",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "<a data-document-id=\"3223526\" href=\"https://dev.epicgames.com/documentation/unreal-engine/generating-lightmap-uvs-in-unreal-engine?application_version=5.8\">Auto-Generating Lightmap UVs</a>",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You can learn more about setting up lightmap UVs and generating them within Unreal Engine by taking a look at these pages:
+>
+> - [Unwrapping UVs for Lightmaps](understanding-lightmapping-in-unreal-engine.md)
+> - [Auto-Generating Lightmap UVs](generating-lightmap-uvs-in-unreal-engine.md)
 
 Setting up a good Lightmap UV is the first step to getting a quality light bake for your object's geometry. Next, it's important to make sure that the lightmap texture applied to your geometry has enough resolution to capture all the necessary light and shadow detail. This means changing the lightmap resolution per object, as needed. You can do this in one of two ways:
 
@@ -462,24 +236,8 @@ Setting up a good Lightmap UV is the first step to getting a quality light bake 
 
 The number of light bounces within any given scene is not controllable. Instead, GPULM uses a [Russian Roulette](http://www.pbr-book.org/3ed-2018/Monte_Carlo_Integration/Russian_Roulette_and_Splitting.html) algorithm, which takes into account various probabilities and weighting calculations to determine how many bounces any given ray being cast will take. This also means that light bounces unlikely to contribute to indirect lighting and illumination of the scene are more likely to be terminated.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The <strong>GI Samples</strong> property of GPULM controls the maximum number of path-traced segments for each texel (or pixel within a texture map), including spatial samples and bounce segments. Increasing the number of GI Samples increases the number of both the spatial samples and (potentially) the depth samples.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The **GI Samples** property of GPULM controls the maximum number of path-traced segments for each texel (or pixel within a texture map), including spatial samples and bounce segments. Increasing the number of GI Samples increases the number of both the spatial samples and (potentially) the depth samples.
 
 #### Choosing a Denoising Option
 
@@ -495,64 +253,18 @@ There are three options to choose from when considering how you want your light 
 
 The comparison below shows a completed light build with and without denoising applied.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27103933,
-  "caption_left": "Denoising Disabled",
-  "image_right_id": 27103934,
-  "caption_right": "Denoising Applied to Final Result",
-  "image_left": {
-    "id": 27103933,
-    "file_name": "13_GPULM_WithoutDenoisingApplied.png",
-    "file_size": 1748405,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T22:50:16.747+00:00",
-    "height": 867,
-    "width": 1600,
-    "storage_key": "e0181d2c-818b-4338-a124-e9316312de5b",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27103934,
-    "file_name": "13_GPULM_WithDenoisingApplied.png",
-    "file_size": 1643100,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T22:50:16.829+00:00",
-    "height": 867,
-    "width": 1600,
-    "storage_key": "e455beb1-ea67-4849-9363-da622ea4d6b4",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "e0181d2c-818b-4338-a124-e9316312de5b",
-  "image_right_storage_key": "e455beb1-ea67-4849-9363-da622ea4d6b4",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Denoising Disabled](https://dev.epicgames.com/community/api/documentation/image/e0181d2c-818b-4338-a124-e9316312de5b)
+
+_Denoising Disabled_
+
+![Denoising Applied to Final Result](https://dev.epicgames.com/community/api/documentation/image/e455beb1-ea67-4849-9363-da622ea4d6b4)
+
+_Denoising Applied to Final Result_
 
 ## Limitations of GPU Lightmass
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Below are some of the known limitations of the current implementation of GPULM. This is not an exhaustive list and is intended to give you a rough idea of the support of core features. Keep in mind that some features in this list may never be supported while many will be resolved in future releases of the engine.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Below are some of the known limitations of the current implementation of GPULM. This is not an exhaustive list and is intended to give you a rough idea of the support of core features. Keep in mind that some features in this list may never be supported while many will be resolved in future releases of the engine.
 
 | Feature | Supported (Yes/No/Partially) | Description |
 | --- | --- | --- |
@@ -564,7 +276,7 @@ The comparison below shows a completed light build with and without denoising ap
 | **Stationary Sky Light** | N | Support is planned in a future release of the engine. |
 | **Lighting Channels** | N |   |
 | **Lighting Scenarios** | Y |   |
-| **Custom Settings and Properties of Lights** | N | The following lights settings are not yet supported with GPULM: Indirect Lighting Intensity Source Texture (with exception of Rect Lights) |
+| **Custom Settings and Properties of Lights** | N | The following lights settings are not yet supported with GPULM: Indirect Lighting Intensity Source Texture (with exception of Rect Lights) > [!NOTE] > Some of these settings can be used partially with **Stationary** lights. The baked GI will not honor the feature, but the dynamic direct lighting from the light source will. |
 | **Precomputed Ambient Occlusion** | N |   |
 | **Lightmass Portals** | N | This is partially handled by the First Bounce Ray Guiding property of GPULM. |
 | **Lightmass Importance Volume** | Partially | These volumes are not used to make distinction between areas of the scene to control quality. Instead, they are used for determining placement of Volumetric Lightmaps. |

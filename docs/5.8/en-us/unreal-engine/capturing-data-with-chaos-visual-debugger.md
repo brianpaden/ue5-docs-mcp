@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-In the following tutorials, you’ll use **[Chaos Visual Debugger](https://dev.epicgames.com/documentation/unreal-engine/chaos-visual-debugger-in-unreal-engine?application_version=5.8)** (**CVD**) to capture and play back recordings for targets on local or remote machines, including:
+Capture and play back recordings with Chaos Visual Debugger.
+
+In the following tutorials, you’ll use **[Chaos Visual Debugger](chaos-visual-debugger-in-unreal-engine.md)** (**CVD**) to capture and play back recordings for targets on local or remote machines, including:
 
 - Game clients and servers
 - Packaged builds
@@ -22,24 +24,8 @@ To toggle data channels, click **Data Channels** in the main toolbar and check t
 
 ![Toggle Data Channels](https://dev.epicgames.com/community/api/documentation/image/3a33e243-344b-44af-9250-d54218ee1c69)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Recording in CVD requires access to the console, such as in the <b>Test</b> or <b>Development</b> build configurations. When using the Test configuration, the CVD outliner does not display objects’ debug names. For more information on build configurations, see <a data-document-id=\"3948464\" href=\"https://dev.epicgames.com/documentation/unreal-engine/packaging-your-project?application_version=5.8\">Packaging Unreal Engine Projects</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Recording in CVD requires access to the console, such as in the **Test** or **Development** build configurations. When using the Test configuration, the CVD outliner does not display objects’ debug names. For more information on build configurations, see [Packaging Unreal Engine Projects](packaging-your-project.md).
 
 ## Session Targets
 
@@ -58,29 +44,13 @@ The **Session Target** dropdown menu provides target presets to choose from when
 | **All** | Records all available targets. | Multiple |
 | **Custom Selection** | Records a custom target or targets. | Single or Multiple |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Recording multiple targets is useful if you are already recording a game server and game client, and need to record an additional client.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Recording multiple targets is useful if you are already recording a game server and game client, and need to record an additional client.
 
 ## Next Up
 
-- [Related Document](en-us/unreal-engine/recording-to-file.md)
+- [Recording to File](recording-to-file.md) — Record to file with Chaos Visual Debugger
 
-- [Related Document](en-us/unreal-engine/live-debugging-with-chaos-visual-debugger.md)
+- [Recording a Live Session](live-debugging-with-chaos-visual-debugger.md) — Record a live session with Chaos Visual Debugger
 
-- [Related Document](en-us/unreal-engine/playback-in-chaos-visual-debugger.md)
+- [Playback in Chaos Visual Debugger](playback-in-chaos-visual-debugger.md) — Play back recordings in Chaos Visual Debugger.

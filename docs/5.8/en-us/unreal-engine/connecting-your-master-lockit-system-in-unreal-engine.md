@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Guide on how to use the LiveLink MasterLockit Plugin with a virtual camera
+
 ## Steps
 
 In this section you will connect a Smart lens using an Ambient Master Lockit Plus device using Live Link.

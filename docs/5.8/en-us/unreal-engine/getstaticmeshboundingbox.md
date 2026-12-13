@@ -1,6 +1,6 @@
 # GetStaticMeshBoundingBox
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/GetStaticMeshBoundingBox
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getstaticmeshboundingbox
 
 > Application Version: 5.8
 

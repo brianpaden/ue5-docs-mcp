@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Some tips for optimizing the performance and bandwidth usage of Actor replication.
+
 **Replicating Actors** can take time. **Unreal Engine (UE)** does its best to make this as efficient as possible, but there are a few things you can do to make this job easier.
 
 When gathering actors for replication, the server will check a few things like relevancy, update frequency, dormancy, etc. You can tweak any of these checks to affect performance. When thinking about making this process as efficient as possible, it is best to prioritize in this order:

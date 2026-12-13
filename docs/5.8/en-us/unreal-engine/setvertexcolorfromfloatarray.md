@@ -1,6 +1,6 @@
 # SetVertexColorFromFloatArray
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SetVertexColorFromFloatArray
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setvertexcolorfromfloatarray
 
 > Application Version: 5.8
 

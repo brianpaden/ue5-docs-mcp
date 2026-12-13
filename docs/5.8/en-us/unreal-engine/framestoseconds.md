@@ -1,6 +1,6 @@
 # Frames to Seconds
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/FramestoSeconds
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/framestoseconds
 
 > Application Version: 5.8
 

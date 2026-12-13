@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of Scalability and Device Profiles in the Lyra Game Sample.
+
 ## Setting up Scalability and Device Profiles For A Project
 
 Unreal Engine provides a wide variety of **Scalability** settings that can affect your project's performance and visual quality. Usually, the engine default settings will accommodate most of your needs, however, you may want to change these settings for better performance or higher quality. Projects can launch on multiple platforms, therefore the Scalability settings may require different values for different platforms. The behavior of Platforms such as the PC is open to encompass a wide range of different types of hardware, as a result, these settings may need to be adjusted by individual users to best match their particular system.
@@ -14,7 +16,7 @@ To achieve your goals in Scalability, multiple engine systems can be used togeth
 
 ## Console Variables
 
-Most performance and quality settings are implemented in the engine as [Console Variables](https://dev.epicgames.com/documentation/unreal-engine/console-variables-cplusplus-in-unreal-engine?application_version=5.8) (CVars). These are named variables that store numbers, strings, or enumeration values. Console variables have a default set in source code, which can then be overridden by game-specific config files or the other systems described below. Most variables can be set while the game is running or from the command line, which provides a preview of quality and performance settings before committing them to a value. You can add data-driven CVars to your project by clicking on the Toolbar and navigating to **Edit > Engine** **>Data Driven Cvar > CVars Array** and clicking on the **Add**(**+**) button.
+Most performance and quality settings are implemented in the engine as [Console Variables](console-variables-cplusplus-in-unreal-engine.md) (CVars). These are named variables that store numbers, strings, or enumeration values. Console variables have a default set in source code, which can then be overridden by game-specific config files or the other systems described below. Most variables can be set while the game is running or from the command line, which provides a preview of quality and performance settings before committing them to a value. You can add data-driven CVars to your project by clicking on the Toolbar and navigating to **Edit > Engine** **>Data Driven Cvar > CVars Array** and clicking on the **Add**(**+**) button.
 
 ![project-settings-cvars](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/daaa3a61-a47d-4ea7-967e-d36122f3cbf2/projectsettings.png)
 
@@ -22,7 +24,7 @@ Pictured above are the Data Driven CVars Array located in the Project Settings.
 
 ## Device Profiles
 
-The engine uses [Device Profiles](https://dev.epicgames.com/documentation/unreal-engine/setting-up-device-profiles-in-unreal-engine?application_version=5.8) to define a hierarchy for different types of physical devices that may run your project. You can find these settings by navigating to the Toolbar and clicking on **Tools** >**Instrumentation >** **Platforms** > **Device Profiles**.
+The engine uses [Device Profiles](setting-up-device-profiles-in-unreal-engine.md) to define a hierarchy for different types of physical devices that may run your project. You can find these settings by navigating to the Toolbar and clicking on **Tools** >**Instrumentation >** **Platforms** > **Device Profiles**.
 
 ![platforms-device-profiles](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/614ba3fd-d591-4633-86e7-8b275790cc5a/deviceprofiles.png)
 
@@ -32,7 +34,7 @@ As an example, in the default engine settings there is a base "Android" device p
 
 In the Device Profiles settings you can access Existing Device Profiles(1), additionally, you can edit your own Console Variables in the CVars column(2).
 
-Below the base profile are multiple performance buckets such as "Android\_High", and specific CPU/GPU types below that profile. When the project is launched the engine uses a [customizable process](https://dev.epicgames.com/documentation/unreal-engine/customizing-device-profiles-and-scalability-in-unreal-engine-projects-for-android?application_version=5.8) to determine which specific device profile to use, then applies the settings associated with that profile, starting from the top level such as "Android" and overriding it with any values set in the more specific profiles below it.
+Below the base profile are multiple performance buckets such as "Android\_High", and specific CPU/GPU types below that profile. When the project is launched the engine uses a [customizable process](customizing-device-profiles-and-scalability-in-unreal-engine-projects-for-android.md) to determine which specific device profile to use, then applies the settings associated with that profile, starting from the top level such as "Android" and overriding it with any values set in the more specific profiles below it.
 
 ## Scalability Groups
 
@@ -44,7 +46,9 @@ Scalability groups apply their console variable settings before device profiles.
 
 It is possible to create platform-specific scalability group settings by using the general platform config override system described below. However, it is not possible to set up different scalability groups for specific device profiles.
 
-In general, scalability groups are useful on open platforms like PC because they allow users to take advantage of a varying range of PC hardware components.
+> [!NOTE]
+>
+> In general, scalability groups are useful on open platforms like PC because they allow users to take advantage of a varying range of PC hardware components.
 
 ## Game User Settings
 
@@ -59,18 +63,18 @@ For example, the `RunHardwareBenchmark` function runs an automated benchmark tha
 
 ## Texture Group Settings
 
-When textures are created in the editor, they can be assigned to different groups such as "World" or "UI". These groups specify what [Texture Settings](https://dev.epicgames.com/documentation/unreal-engine/texture-format-support-and-settings-in-unreal-engine?application_version=5.8) are applied at runtime. Each group has different settings for maximum size, mip levels, and texture group settings that can be customized for specific device profiles. Packaging takes these settings into account. You can set a lower maximum resolution for mobile builds and the install package will only include the mip levels that could be streamed on that device. Texture group settings do not use console variables directly because they cannot be modified at runtime.
+When textures are created in the editor, they can be assigned to different groups such as "World" or "UI". These groups specify what [Texture Settings](texture-format-support-and-settings-in-unreal-engine.md) are applied at runtime. Each group has different settings for maximum size, mip levels, and texture group settings that can be customized for specific device profiles. Packaging takes these settings into account. You can set a lower maximum resolution for mobile builds and the install package will only include the mip levels that could be streamed on that device. Texture group settings do not use console variables directly because they cannot be modified at runtime.
 
 ## Setting Priority
 
-Before settings are applied, they are loaded from config files. The core [Configuration File Hierarchy](https://dev.epicgames.com/documentation/unreal-engine/configuration-files-in-unreal-engine?application_version=5.8) is used to determine what settings will be applied. This priority matters for any settings loaded from config files that cannot be modified at runtime. For settings that use the Console Variable system and can be modified at runtime, they are applied in the following order with higher numbers overriding lower numbers. This order is defined in the `EConsoleVariableFlags` enum:
+Before settings are applied, they are loaded from config files. The core [Configuration File Hierarchy](configuration-files-in-unreal-engine.md) is used to determine what settings will be applied. This priority matters for any settings loaded from config files that cannot be modified at runtime. For settings that use the Console Variable system and can be modified at runtime, they are applied in the following order with higher numbers overriding lower numbers. This order is defined in the `EConsoleVariableFlags` enum:
 
 | **Priority Order** | **Flag** | **Description** |
 | --- | --- | --- |
 | 1 | SetByConstructor | The default value set in a console variable's constructor. |
 | 2 | SetByScalability | Values set by scalability group quality levels. |
 | 3 | SetByGameSetting | Low priority values set by the engine's GameUserSettings. |
-| 4 | SetByProjectSetting | Sets the ProjectSettings from the `DefaultEngine.ini` file from sections such as [/Script/Engine.RendererSettings].  These settings are usually set by the Project Settings menu located in the editor. |
+| 4 | SetByProjectSetting | Sets the ProjectSettings from the `DefaultEngine.ini` file from sections such as [/Script/Engine.RendererSettings].  [!NOTE]  These settings are usually set by the Project Settings menu located in the editor. |
 | 5 | SetBySystemSettingsIni | The [ConsoleVariables] and [SystemSettings] sections of `DefaultEngine.ini`. |
 | 6 | SetByDeviceProfile | From device profiles, with the more specific profiles overriding generic ones. |
 | 7 | SetByGameOverride | High priority values set by a game's GameUserSettings subclass, this should be used for settings that need to override device profiles. |
@@ -87,7 +91,7 @@ Then, the engine will check to see if any of these settings have been overridden
 
 Next, the Engine checks CVars specified in the [SystemSettings] category beginning with the `BaseEngine.ini file`. Any overrides in `DefaultEngine.ini` or a platform-specific ini are applied as before.
 
-The call order continues down into the Device Profiles system. First, the [Device Profile Matching Rules](https://dev.epicgames.com/documentation/unreal-engine/customizing-device-profiles-and-scalability-in-unreal-engine-projects-for-android?application_version=5.8) are run to determine the lowest level device profile that should be applied (Android Galaxy in this case).
+The call order continues down into the Device Profiles system. First, the [Device Profile Matching Rules](customizing-device-profiles-and-scalability-in-unreal-engine-projects-for-android.md) are run to determine the lowest level device profile that should be applied (Android Galaxy in this case).
 
 Next, it starts applying rules by first applying the highest level device profile (Android) that matches the device. It starts by checking the CVars in the engine-provided `BaseDeviceProfiles.ini`, then checks the game-specific `DefaultDeviceProfiles.ini` to see if any of the CVars have been overridden.
 
@@ -183,9 +187,9 @@ To accomodate device-specific differences, you will need to set up your project-
 We recommend that you edit the highest-level profile that includes all devices you want to change. Then, edit the console variables list to add or remove settings for the profile you want to change:
 
 ![highest-profile-variable](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f3d089ee-757a-4a19-bfb1-3bf63d98a8d6/cvarprofile.png)
-
-
-This screen will not save your changes. Unlike other settings screens in the editor you will need to open the `DefaultDeviceProfiles.ini` file using the button at the top of the editor, then when you are finished editing, click **Save as Defaults** to write the changes out to your project's `DefaultDeviceProfiles.ini` file. If your editor is connected to source control you may need to click that same area to check out or add that file to source control. This editor save will only write the modified profiles, but you may want to manually fix the resulting .ini file to make it easier to read.
+> [!WARNING]
+>
+> This screen will not save your changes. Unlike other settings screens in the editor you will need to open the `DefaultDeviceProfiles.ini` file using the button at the top of the editor, then when you are finished editing, click **Save as Defaults** to write the changes out to your project's `DefaultDeviceProfiles.ini` file. If your editor is connected to source control you may need to click that same area to check out or add that file to source control. This editor save will only write the modified profiles, but you may want to manually fix the resulting .ini file to make it easier to read.
 
 **Texture LODGroups** settings for specific platforms can be set from the Device Profiles window, by clicking the **Edit** icon in the TextureLODGroups column.
 
@@ -282,7 +286,9 @@ The file has two sets of changes that tweak how the scalability groups work:
 * The **Performance Thresholds** used by the automated benchmark tools have now been raised from the original engine defaults, as a result faster computers are required to reach High or Epic quality levels.
 * The `foliage.DensityScale` and `grass.DensityScale` **Console Variable** settings have been moved out of the FoliageQuality category and into the ViewDistanceQuality category.
 
-This is done to make a simplified options menu UI because it is unnecessary to single out foliage quality for a specific game.
+> [!NOTE]
+>
+> This is done to make a simplified options menu UI because it is unnecessary to single out foliage quality for a specific game.
 
 ## Device Profiles
 
@@ -299,7 +305,9 @@ It includes the following changes:
 
 Platform configuration files provide an example to create files for your own project. Config files for public platforms are available in the `Default*.ini` file located in the Config folder. Supported platforms that require licensing from the platform holder, such as game consoles, are available in the `Lyra/Config/PlatformName/PlatformName*.ini` directory.
 
-If you have a license for a non-public platform, you can contact your Epic partner. See [Epic Online Services](https://dev.epicgames.com/en-US/services) for additional information.
+> [!NOTE]
+>
+> If you have a license for a non-public platform, you can contact your Epic partner. See [Epic Online Services](https://dev.epicgames.com/en-US/services) for additional information.
 
 Lyra includes a custom configuration option that can be used to create distribution-specific variants of a game. For example, if your game is shipping on multiple Windows-based stores, you can create subfolders inside the Config/Custom folder that contains the .ini files that override the store-specific settings.
 
@@ -315,4 +323,4 @@ Alternatively, you can use the CustomConfig parameter located in a `Target.cs` f
 
 For handling user specific device settings, Lyra uses the `ULyraSettingsLocal` class as a subclass of `UGameUserSettings`. Lyra uses the same settings UI to modify the local settings such as Volume and Graphics Quality which are only stored on the device, and the `ULyraSettingsShared` class to handle key bindings which can be written to cloud storage and used on multiple devices.
 
-Refer to the [GameSettings plugin](https://dev.epicgames.com/documentation/unreal-engine/lyra-sample-game-settings-in-unreal-engine?application_version=5.8) documentation for further information.
+Refer to the [GameSettings plugin](lyra-sample-game-settings-in-unreal-engine.md) documentation for further information.

@@ -1,8 +1,10 @@
 # Android Material Quality - ES31
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/android-material-quality---es31-settings-in-the-unreal-engine-project-settings
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/android-material-quality-es31-settings-in-the-unreal-engine-project-settings
 
 > Application Version: 5.8
+
+Reference for the Android Material Quality - ES31 section of the Unreal Engine Project Settings.
 
 ## Android Material Quality - ES31
 

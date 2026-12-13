@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+Using in-app purchases to offer additional paid content for your Android game.
+
 In-app purchases enable you to offer additional content and features to
 users. You can use this as a means to monetize a free application or to
 provide additional paid content for your application. This page provides
 iOS-specific information, but you must be familiar with the general
-in-app purchases information described in the [Using In-App Purchases](https://dev.epicgames.com/documentation/unreal-engine/using-inapp-purchases-in-unreal-engine-projects-for-mobile-devices?application_version=5.8) documentation.
+in-app purchases information described in the [Using In-App Purchases](using-inapp-purchases-in-unreal-engine-projects-for-mobile-devices.md) documentation.
 
 ## Google Play Details
 
@@ -26,21 +28,20 @@ Regarding `OnlineSubsystemGooglePlay` and Blueprint implementation, the product 
 in the store you should instead use `s-test_subscription_1`
  as the product ID.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "// null checks ommited for simplicity\n\nFUniqueNetIdRepl PlayerNetId = ...;\nTArray&lt;FString&gt;&amp; ProductIDs = {TEXT(&quot;test_product_1&quot;), // Product ID in the store is test_product_1. \n                                                       // It is not a subscription\n                               TEXT(&quot;s-test_subscription_1&quot;}; // Product ID in the store is test_subscription_1\n                                                              // It is a subscription\n\nIOnlineSubsystem* OnlineSub = IOnlineSubsystem::Get();\nIOnlineStoreV2Ptr StoreInterface = OnlineSub-&gt;GetStoreV2Interface();\n",
-  "lines_of_code": 18,
-  "id": 121360,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMjEzNjAsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNzozNSswMDowMCJ9--41fb991ba7ea5ec6fe4b744b7ee1b54e5f532a5f85417aa654d9b2a1c0db48f9",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+// null checks ommited for simplicity
+
+FUniqueNetIdRepl PlayerNetId = ...;
+TArray<FString>& ProductIDs = {TEXT("test_product_1"), // Product ID in the store is test_product_1. 
+                                                       // It is not a subscription
+                               TEXT("s-test_subscription_1"}; // Product ID in the store is test_subscription_1
+                                                              // It is a subscription
+
+IOnlineSubsystem* OnlineSub = IOnlineSubsystem::Get();
+IOnlineStoreV2Ptr StoreInterface = OnlineSub->GetStoreV2Interface();
 ```
+
+<!-- truncated: 10 of 18 lines --> — see [source](how-to-use-inapp-purchases-in-unreal-engine-projects-on-android.md)
 
 Because there are several methods to purchase a subscription, the query for a product ID regarding a subscription may generate several entries describing all possible ways to purchase the product.
 
@@ -96,20 +97,9 @@ In that sense, by default, `IOnlinePurchase::FinalizePurchase` from C++ and the 
 
 In case you want to support non-consumable products, you can do the finalization server-side and it is under your server control when to communicate with Google servers to consume or acknowledge an in-app product transaction. To disable local acknowledge and consume you can set the following in `[ProjectName]/Config/Android/AndroidEngine.ini`:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "config",
-  "title": "",
-  "code_preview": "[OnlineSubsystemGooglePlay.Store]\nbDisableLocalAcknowledgeAndConsume=True\n",
-  "lines_of_code": 2,
-  "id": 121361,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMjEzNjEsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNzozNSswMDowMCJ9--da83d4e9d17f8b204247962ba6868b91e29844efc0dee74c4ab7386dc2650149",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```ini
+[OnlineSubsystemGooglePlay.Store]
+bDisableLocalAcknowledgeAndConsume=True
 ```
 
 Remember that non-acknowledged transactions are refunded after a period of time (some days in production; some minutes in a sandbox environment).
@@ -140,13 +130,13 @@ There is no need to sign your APK with the release key in order to test purchase
 
 ### Configuration
 
-1. Set up your in-app purchase in Google Play: ![Set the ID in Google Play](https://dev.epicgames.com/community/api/documentation/image/0f9f08da-775a-4b42-9dde-5718127012be)
+1. Set up your in-app purchase in Google Play: > [!TIP] > Google Play requires the ID to be all lowercase, and it's best to have the ID for iOS and Android match as far as possible for ease of Blueprint setup. ![Set the ID in Google Play](https://dev.epicgames.com/community/api/documentation/image/0f9f08da-775a-4b42-9dde-5718127012be)
 2. Make a note of the ID you use, as well as the product type: in-app product or subscription. Google Play does not differentiate between consumable and non-consumable products. A product is consumable if its transaction is consumed. A product is non-consumable if its transaction is only acknowledged. If local consume and acknowledge is enabled, all non-subscription products are treated as consumable when invoking `FinalizePurchase`. When you use the product ID for a subscription in Unreal Engine you should prefix it with `s-`.
-3. If you have not already set up your project to use online subsystems, enable it through the Plugins dialog or add the following block to your project's Build.cs file:
+3. If you have not already set up your project to use online subsystems, enable it through the Plugins dialog or add the following block to your project's Build.cs file: ```cpp if (Target.Platform == UnrealTargetPlatform.Android) { PrivateDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "OnlineSubsystem" }); DynamicallyLoadedModuleNames.Add("OnlineSubsystemGooglePlay"); } ```
 4. In **Project Settings > Platforms > Android**, find the A**dvanced APKPackaging** section.
 5. Add an element to **Extra Permissions** called `com.android.vending.BILLING`. ![Add an element to the Extra Permissions](https://dev.epicgames.com/community/api/documentation/image/8c34aa63-4e1f-4c0c-8782-ea61431eef2e)
 6. Blueprint nodes need the `OnlineIdentity` to be properly enabled. You may need to also add `android.permission.USE_CREDENTIALS` to log into Google Play with existing accounts on the device.
-7. Edit `[ProjectName]/Config/Android/AndroidEngine.ini`:
-8. If you will implement your in-app purchases validation using a validation server then edit `[ProjectName]/Config/Android/AndroidEngine.ini`. This avoids acknowledge and consume of transactions on the local device. Do those steps on the validation server after granting the purchased product through server to Google Play.
+7. Edit `[ProjectName]/Config/Android/AndroidEngine.ini`: ```ini [OnlineSubsystem] DefaultPlatformService=GooglePlay [OnlineSubsystemGooglePlay.Store] bEnableGooglePlaySupport=True bSupportsInAppPurchasing=True ```
+8. If you will implement your in-app purchases validation using a validation server then edit `[ProjectName]/Config/Android/AndroidEngine.ini`. This avoids acknowledge and consume of transactions on the local device. Do those steps on the validation server after granting the purchased product through server to Google Play. ```ini [OnlineSubsystemGooglePlay.Store] bDisableLocalAcknowledgeAndConsume=True ```
 
-If you are having difficulty configuring your in-app purchases, refer to the [Troubleshoot section](https://dev.epicgames.com/documentation/unreal-engine/using-inapp-purchases-in-unreal-engine-projects-for-mobile-devices?application_version=5.8#troubleshoot) of the main in app purchases documentation.
+If you are having difficulty configuring your in-app purchases, refer to the [Troubleshoot section](using-inapp-purchases-in-unreal-engine-projects-for-mobile-devices.md#troubleshoot) of the main in app purchases documentation.

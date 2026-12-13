@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This tutorial covers the procedure for opening an Physics Asset for editing in the Physics Asset Editor.
+
 Below are the steps for opening a **Physics Asset** for editing in the **Physics Asset Editor**.
 
 ## Steps

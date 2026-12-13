@@ -1,6 +1,6 @@
 # Discard Matches
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/DiscardMatches
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/discardmatches
 
 > Application Version: 5.8
 

@@ -1,6 +1,6 @@
 # Transform From Spline (with UpVector)
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/TransformFromSplinewithUpVector
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/transformfromsplinewithupvector
 
 > Application Version: 5.8
 

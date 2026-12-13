@@ -1,8 +1,10 @@
 # Linear Gradient Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/LinearGradientSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/lineargradientsampler
 
 > Application Version: 5.8
+
+Linear Gradient Sampler (v1) Output a linear gradient sampler
 
 ### Description
 

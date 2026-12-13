@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn to build environmental blueprints that damage the player and build a game-over loop that triggers when the player is eliminated.
+
 Environmental hazards play a big role in shaping gameplay. By using hazards and traps, you add consequences for the player and escalate the difficulty and tension as they progress through a puzzle or level.
 
 In this part of the tutorial series, you’ll create a spike trap and a fire trap that can damage the player. Then you’ll connect your fire trap and switch gameplay objects to create a new gameplay mechanic and puzzle.
@@ -14,12 +16,12 @@ Now that the player can take damage and lose all their health, you’ll also set
 
 ## Before You Begin
 
-Make sure you understand these topics covered in previous sections of [Design a Puzzle Adventure](https://dev.epicgames.com/documentation/unreal-engine/design-a-puzzle-adventure-game-in-unreal-engine?application_version=5.8):
+Make sure you understand these topics covered in previous sections of [Design a Puzzle Adventure](design-a-puzzle-adventure-game-in-unreal-engine.md):
 
 - Blueprint basics like variables, functions, event graphs, and adding nodes.
 - Using blueprint interface events to make a switch toggle another gameplay object.
 
-You’ll need the following assets from [Create a Key](https://dev.epicgames.com/documentation/unreal-engine/designer-02-create-a-key-in-unreal-engine?application_version=5.8) and [Puzzles: Switches and Cubes](https://dev.epicgames.com/documentation/unreal-engine/designer-05-puzzles-switches-and-cubes-in-unreal-engine?application_version=5.8):
+You’ll need the following assets from [Create a Key](designer-02-create-a-key-in-unreal-engine.md) and [Puzzles: Switches and Cubes](designer-05-puzzles-switches-and-cubes-in-unreal-engine.md):
 
 - `M_BasicColor` Material and `M_BasicColor_Red` Material Instance
 - `BPI_Interaction` Blueprint Interface
@@ -60,7 +62,7 @@ To create the physical components of the base trap, follow these steps:
 2. Name the mesh component `TrapBase`.
 3. In the **Details** panel under **Transform**, change the cube’s **Scale** to `2`, `2`, `0.1` to create a flat square base. ![Image](https://dev.epicgames.com/community/api/documentation/image/34632d9d-12cd-4dfb-b755-59ca68dc7224)
 4. In the **Components** tab, with **TrapBase** selected, click **Add**, and search for and select a **Box Collision** component.
-5. Name the collision component `TrapTrigger`. This is the collision volume you’ll use to detect when the player is standing on the trap.
+5. Name the collision component `TrapTrigger`. This is the collision volume you’ll use to detect when the player is standing on the trap. > [!NOTE] > Just like with `BP_Switch`, you’re attaching the collision component to the mesh, so if you want to change the size of the trap, the trigger area automatically adjusts.
 6. In the **Details** panel under **Transform**, change the following properties to create a large collision box above the base mesh: Set **Location** to `0`, `0`, `400`. Set **Scale** to `1.5`, `1.5`, `12`. ![Image](https://dev.epicgames.com/community/api/documentation/image/42e71bbc-8a46-49b4-ab6f-28d253a8ed5e)
 
 ### Add Variables
@@ -75,7 +77,7 @@ And, the trap needs to know who collided with it.
 
 To add common properties to the base trap, follow these steps:
 
-1. In the **My Blueprint** tab, create the following variables:
+1. In the **My Blueprint** tab, create the following variables: | **Variable Name** | **Type** | **Category** | **Default Value** | | --- | --- | --- | --- | | Active | Boolean | Setup | True | | BaseDamage | Float | Setup | 5.0 | | DamageInterval | Float | Setup | 1.0 | > [!NOTE] > After creating a variable, compile your blueprint to add a default value.
 2. Click each variable’s eye icon so the eye is open, making all three variables editable and public.
 3. Add a variable named `OtherActor` and change the type to **Actor (Object Reference)**. ![Image](https://dev.epicgames.com/community/api/documentation/image/2211002c-fab7-4a21-aea5-517c17718fa5)
 
@@ -92,47 +94,32 @@ To create a function that applies trap damage to the player, follow these steps:
 1. In the **Functions** section, click **Add**. Name this function `fnApplyDamageToTargets` and open its graph.
 2. You only want to apply damage if the trap is turned on and active, so add a **Branch** node where the **Condition** is a reference (Get) to the **Active** variable. ![Image](https://dev.epicgames.com/community/api/documentation/image/6b3eb762-30d4-4003-903a-a00bc1f37524)
 3. Later in this tutorial, you’ll add some NPC enemies, so it’s possible that many actors could be on the trap at once. So, when the trap is active, loop through an array of all actors touching the trap: Connect the **Branch** node’s **True** pin to a **For Each Loop** node. For the loop’s **Array** input, you need to create an array of all overlapping actors. Unreal Engine does this for you — add a **Get Overlapping Actors (TrapTrigger)** node. The node comes with a reference to **TrapTrigger** as its **Target**. In the **Get Overlapping Actors** node, change the **Class Filter** to **Character** so player and NPC characters can be added to the array. ![Image](https://dev.epicgames.com/community/api/documentation/image/bdb38b7d-2cd7-42c3-b264-f5160c27ab9d)
-4. For each array element, or each iteration of the loop, apply the amount of damage set in the **BaseDamage** variable to the actor in that array element. To do this, connect an **Apply Damage** node to the **Loop Body**. ![Image](https://dev.epicgames.com/community/api/documentation/image/0210b9ae-f9a7-4b42-b3e1-6bbe231964d8)
+4. For each array element, or each iteration of the loop, apply the amount of damage set in the **BaseDamage** variable to the actor in that array element. To do this, connect an **Apply Damage** node to the **Loop Body**. ![Image](https://dev.epicgames.com/community/api/documentation/image/0210b9ae-f9a7-4b42-b3e1-6bbe231964d8) > [!NOTE] > The **Apply Damage** function comes from the Unreal Engine Game Statics library. The icon in the top-right corner means the function can be used in networked games and can run on the server.
 5. Set up the **Apply Damage** node: For the **Damaged Actor** pin, connect the loop’s **Array Element**. For the **Base Damage** pin, connect a reference to the **BaseDamage** variable. ![Image](https://dev.epicgames.com/community/api/documentation/image/63b18bcf-298e-48fe-854d-f0d0172f7860)
 
 6. **Save** and **Compile** your blueprint.
 
 Your complete **fnApplyDamageToTarget** function should look like the following:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "blueprint",
-  "title": "",
-  "code_preview": "Begin Object Class=/Script/BlueprintGraph.K2Node_FunctionEntry Name=&quot;K2Node_FunctionEntry_0&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_FunctionEntry&#39;/Game/AdventureGame/Designer/Blueprints/Traps/BP_TrapBase.BP_TrapBase:fnApplyDamageToTarget.K2Node_FunctionEntry_0&#39;&quot;\n   ExtraFlags=201457664\n   FunctionReference=(MemberName=&quot;fnApplyDamageToTarget&quot;)\n   bIsEditable=True\n   NodePosX=-48\n   NodeGuid=E1CF5C484C4C50F88A9982B16C525D7A\n   CustomProperties Pin (PinId=5C7FA8294420931C87976FA91D3CDB6C,PinName=&quot;then&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;exec&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_IfThenElse_0 48687F24457D16B84F0A97ACBBA9307B,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\nEnd Object\nBegin Object Class=/Script/BlueprintGraph.K2Node_IfThenElse Name=&quot;K2Node_IfThenElse_0&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_IfThenElse&#39;/Game/AdventureGame/Designer/Blueprints/Traps/BP_TrapBase.BP_TrapBase:fnApplyDamageToTarget.K2Node_IfThenElse_0&#39;&quot;\n   NodePosX=384\n",
-  "lines_of_code": 99,
-  "id": 143805,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNDM4MDUsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0NyswMDowMCJ9--655a9391be072ef1d2c3de49da83323b0262cdbf96828a62b9b8ec962a8f8cda",
-  "settings": {
-    "is_hidden": false
-  }
-}
+_Blueprint graph snippet:_
+
+```text
+Begin Object Class=/Script/BlueprintGraph.K2Node_FunctionEntry Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AdventureGame/Designer/Blueprints/Traps/BP_TrapBase.BP_TrapBase:fnApplyDamageToTarget.K2Node_FunctionEntry_0'"
+   ExtraFlags=201457664
+   FunctionReference=(MemberName="fnApplyDamageToTarget")
+   bIsEditable=True
+   NodePosX=-48
+   NodeGuid=E1CF5C484C4C50F88A9982B16C525D7A
+   CustomProperties Pin (PinId=5C7FA8294420931C87976FA91D3CDB6C,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_IfThenElse_0 48687F24457D16B84F0A97ACBBA9307B,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_IfThenElse Name="K2Node_IfThenElse_0" ExportPath="/Script/BlueprintGraph.K2Node_IfThenElse'/Game/AdventureGame/Designer/Blueprints/Traps/BP_TrapBase.BP_TrapBase:fnApplyDamageToTarget.K2Node_IfThenElse_0'"
+   NodePosX=384
 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you copy and paste this snippet into the corresponding graph in your project, connect the function entry node to the <b>Branch </b>node.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+<!-- truncated: 10 of 99 lines --> — see [source](designer-07-traps-and-damage-in-unreal-engine.md)
+
+> [!NOTE]
+> If you copy and paste this snippet into the corresponding graph in your project, connect the function entry node to the **Branch** node.
 
 ### Create a Timer That Applies Damage Over Time
 
@@ -149,66 +136,19 @@ To set up a timer when the game starts, follow these steps:
 1. Go to `BP_TrapBase`’s **EventGraph** tab. Delete the provided **Event ActorBeginOverlap** and **Event Tick** nodes.
 2. Before the trap performs any actions, you want to check if it’s active. From the **Event BeginPlay** node, add a **Branch** node where the **Condition** is a reference to the **Active** variable.
 3. From the **Branch** node’s **True** pin, create a **Set Timer by Function Name** node.
-4. Set up the timer node: For the **Time** pin, connect a reference to the **DamageInterval** variable. ![Image](https://dev.epicgames.com/community/api/documentation/image/c38f7aa1-6cdc-47d8-b6d4-2c9f72d294e6) Click the text box next to **Function Name**, and enter `fnApplyDamageToTarget`. Enable **Looping**.
+4. Set up the timer node: For the **Time** pin, connect a reference to the **DamageInterval** variable. ![Image](https://dev.epicgames.com/community/api/documentation/image/c38f7aa1-6cdc-47d8-b6d4-2c9f72d294e6) Click the text box next to **Function Name**, and enter `fnApplyDamageToTarget`. > [!WARNING] > Ensure you’ve spelled the function name correctly or the logic won’t execute properly. Enable **Looping**.
 5. **Set Timer** nodes output a return value called a **Timer Handle** that acts like a tracking number or controller for the timer. To stop, pause, or resume the timer, you’ll reference this timer handle, so save it in a new variable: In the **My Blueprint** panel, create a new variable named `TimerHandler`. Change its type to **Timer Handle**. Add a **Set Timer Handler** node and connect it to **Set Timer by Event**’s return value and exec pins. ![Image](https://dev.epicgames.com/community/api/documentation/image/bfe7601b-961a-43bd-bd27-a280bf15d1b5)
 6. When Unreal Engine creates a timer, it starts running immediately, so you need to pause the timer until a character steps on the trap. Connect a **Pause Timer by Handle** node and give it your **TimerHandler**. ![Image](https://dev.epicgames.com/community/api/documentation/image/64eab345-d930-40a4-9dfc-8865f8653b25)
 7. **Save** and **Compile** your blueprint.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can also create timers with a <b>Set Timer by Event</b> node. Here, you’d use the node actions list to <b>Add Custom Event</b> and use it as a <b>delegate </b>to bind actions to the timer. ",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Custom events are reusable, named blocks of logic similar to functions. Unlike functions, they can contain delays, timeline nodes, and other latent actions — so you may need to use this method as your game grows in complexity.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Connect an event’s square delegate pin to pass a reference of that event to the timer node. This isn’t triggering the event, but instead storing the event and its actions for later (when the time interval expires).",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26281330,
-      "caption": "",
-      "alt_text": "",
-      "image": {
-        "id": 26281330,
-        "file_name": "ue5-basebp7-eventDelegateOption.png",
-        "file_size": 81521,
-        "content_type": "image/png",
-        "created_at": "2025-11-19T19:06:49.853+00:00",
-        "height": 342,
-        "width": 1061,
-        "storage_key": "16abb90a-44a6-42cf-a357-7d1d87f7cdbd",
-        "context": "documentation"
-      },
-      "storage_key": "16abb90a-44a6-42cf-a357-7d1d87f7cdbd",
-      "context": "documentation",
-      "width": 800,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You can also create timers with a **Set Timer by Event** node. Here, you’d use the node actions list to **Add Custom Event** and use it as a **delegate** to bind actions to the timer.
+>
+> Custom events are reusable, named blocks of logic similar to functions. Unlike functions, they can contain delays, timeline nodes, and other latent actions — so you may need to use this method as your game grows in complexity.
+>
+> Connect an event’s square delegate pin to pass a reference of that event to the timer node. This isn’t triggering the event, but instead storing the event and its actions for later (when the time interval expires).
+>
+> ![Image](https://dev.epicgames.com/community/api/documentation/image/16abb90a-44a6-42cf-a357-7d1d87f7cdbd)
 
 ### Start and Stop Damage
 
@@ -232,23 +172,24 @@ The trap now creates, starts, and pauses a damage timer.
 
 The finished `BP_TrapBase` event graph should look like the following:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "blueprint",
-  "title": "",
-  "code_preview": "Begin Object Class=/Script/BlueprintGraph.K2Node_Event Name=&quot;K2Node_Event_0&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_Event&#39;/Game/AdventureGame/Designer/Blueprints/Traps/BP_TrapBase.BP_TrapBase:EventGraph.K2Node_Event_0&#39;&quot;\n   EventReference=(MemberParent=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.Actor&#39;&quot;,MemberName=&quot;ReceiveBeginPlay&quot;)\n   bOverrideFunction=True\n   NodePosX=-64\n   NodePosY=-32\n   bCommentBubblePinned=True\n   NodeGuid=5BDFD8574CC68464A5F78EBB7DDB1657\n   CustomProperties Pin (PinId=A42FA84644FDAD68CD31B5A3CAC8D3F4,PinName=&quot;OutputDelegate&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;delegate&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.Actor&#39;&quot;,MemberName=&quot;ReceiveBeginPlay&quot;),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n   CustomProperties Pin (PinId=1EB6CDC74CA58D93EEE18E82EB381D93,PinName=&quot;then&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;exec&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_IfThenElse_0 0D5D8B7F42141C47CA9BBA8D09BCB710,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\nEnd Object\n",
-  "lines_of_code": 240,
-  "id": 143806,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNDM4MDYsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0NyswMDowMCJ9--e5bd412697ec4ea8972d6130139ca0cd6df548569a3310554358e1ce522779b3",
-  "settings": {
-    "is_hidden": false
-  }
-}
+_Blueprint graph snippet:_
+
+```text
+Begin Object Class=/Script/BlueprintGraph.K2Node_Event Name="K2Node_Event_0" ExportPath="/Script/BlueprintGraph.K2Node_Event'/Game/AdventureGame/Designer/Blueprints/Traps/BP_TrapBase.BP_TrapBase:EventGraph.K2Node_Event_0'"
+   EventReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveBeginPlay")
+   bOverrideFunction=True
+   NodePosX=-64
+   NodePosY=-32
+   bCommentBubblePinned=True
+   NodeGuid=5BDFD8574CC68464A5F78EBB7DDB1657
+   CustomProperties Pin (PinId=A42FA84644FDAD68CD31B5A3CAC8D3F4,PinName="OutputDelegate",Direction="EGPD_Output",PinType.PinCategory="delegate",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveBeginPlay"),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=1EB6CDC74CA58D93EEE18E82EB381D93,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_IfThenElse_0 0D5D8B7F42141C47CA9BBA8D09BCB710,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+End Object
 ```
 
-For more information about timers and timer management, see [Gameplay Timers](https://dev.epicgames.com/documentation/unreal-engine/gameplay-timers-in-unreal-engine?application_version=5.8).
+<!-- truncated: 10 of 240 lines --> — see [source](designer-07-traps-and-damage-in-unreal-engine.md)
+
+For more information about timers and timer management, see [Gameplay Timers](gameplay-timers-in-unreal-engine.md).
 
 ### Test the Base Trap
 
@@ -276,7 +217,7 @@ To create a spike trap, follow these steps:
 3. In the **Components** tab, with **DefaultSceneRoot** selected, click **Add**, and search for and select **Cone**. You’ll resize and position the cones to fit four rows of four cones each (or 16 in total).
 4. In the cone’s **Details** panel, in the **Transform** section, change the following properties: Change the **Location** to `-75`, `-75`, `25`. Change the **Scale** to `0.5`, `0.5`, `0.4`. Now there’s a smaller spike in the corner of the base mesh. ![Image](https://dev.epicgames.com/community/api/documentation/image/59cfee39-cb17-4e53-b8d6-5d94991644d8)
 5. For some visual contrast, in the **Materials** section, use the dropdown menu to change the cone’s material to `M_BasicColor_Red`.
-6. Select and duplicate (**Ctrl + D**) the cone three times, translating each cone over by 50 units so they line up in a row across one side of the base mesh. ![Image](https://dev.epicgames.com/community/api/documentation/image/0ae0490b-dea7-4a6d-81b8-5654220b2194)
+6. Select and duplicate (**Ctrl + D**) the cone three times, translating each cone over by 50 units so they line up in a row across one side of the base mesh. ![Image](https://dev.epicgames.com/community/api/documentation/image/0ae0490b-dea7-4a6d-81b8-5654220b2194) > [!TIP] > You can reposition cones in the Details panel or in the Viewport. For faster adjustments with the gizmo, change your translate snap settings to 50 units. > > ![Image](https://dev.epicgames.com/community/api/documentation/image/2ec8efb9-6244-4877-a64b-4aea20c8a383)
 7. Hold **Ctrl** to select all four cones and duplicate them. In the **Components** panel, select the four new cones (they’ll have the largest number suffixes), and move them over 50 units. Repeat this two more times to create a 4x4 grid of cones. ![Image](https://dev.epicgames.com/community/api/documentation/image/a68c3ebd-ff1d-41fa-b1fa-028e5067c12e) [Video: V_BSWHVM](https://dev.epicgames.com/community/api/cms/videos/V_BSWHVM/embed.html)
 8. The slopes and angles in the spikes could make it awkward for the player to move off the trap. To prevent the player from landing between the spikes, add an invisible floor at the top of the spikes: In the **Components** tab, duplicate the **TrapBase** mesh and name it `InvisFloor`. Move the floor up so only the tips of the spikes are visible above the floor. ![Image](https://dev.epicgames.com/community/api/documentation/image/2f413ce4-6ad8-4c16-a1f9-975b6873b3f3) In the **Details** panel, in the **Collision** section, ensure **Collision Presets** is set to **BlockAllDynamic**. This blocks all actors from passing through the mesh. In the **Rendering** section, disable **Visible**. This hides the mesh in the viewports and during gameplay. ![Image](https://dev.epicgames.com/community/api/documentation/image/ed3d872a-7b6e-46b0-9d99-4c40d761ceb8)
 9. In the **Components** tab, select the **TrapBase** mesh. In the **Details** panel, in the **Rendering** section, enable **Hidden in Game**. This keeps the mesh visible in viewports, but hides it during gameplay, so you’ll only see the spikes.
@@ -290,7 +231,7 @@ The spike trap subclass has all the behavior of your base trap, so it also print
 
 Next, you’ll create a trap that extends the base trap’s behavior. A fire trap adds a hazard that the player can turn off with a switch, which is a gameplay mechanic you can turn into a new puzzle.
 
-In [Puzzles: Switches and Cubes](https://dev.epicgames.com/documentation/unreal-engine/designer-05-puzzles-switches-and-cubes-in-unreal-engine?application_version=5.8), you created the `BPI_Interaction` blueprint interface that a switch can use to turn other gameplay objects on and off. You can also use this interface in a trap blueprint so a switch can change the trap’s Active variable during gameplay.
+In [Puzzles: Switches and Cubes](designer-05-puzzles-switches-and-cubes-in-unreal-engine.md), you created the `BPI_Interaction` blueprint interface that a switch can use to turn other gameplay objects on and off. You can also use this interface in a trap blueprint so a switch can change the trap’s Active variable during gameplay.
 
 First, you’ll need a new material to use when the trap is deactivated.
 
@@ -314,7 +255,7 @@ To subclass a fire trap, follow these steps:
 
 ### Extend the Trap's Behavior
 
-Just like when you made the moving platform in [Puzzles: Moving Platforms](https://dev.epicgames.com/documentation/unreal-engine/designer-06-puzzles-moving-platforms-in-unreal-engine?application_version=5.8), you need to set up the trap’s event graph to take the following actions when a switch calls **fnBPISwitchOn** and **fnBPISwitchOff**:
+Just like when you made the moving platform in [Puzzles: Moving Platforms](designer-06-puzzles-moving-platforms-in-unreal-engine.md), you need to set up the trap’s event graph to take the following actions when a switch calls **fnBPISwitchOn** and **fnBPISwitchOff**:
 
 - Activate or deactivate the trap.
 - Change the trap’s material.
@@ -337,21 +278,22 @@ To add logic that activates fire traps if a switch is deactivated, follow these 
 
 Your complete fire trap event graph should look like the following:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "blueprint",
-  "title": "",
-  "code_preview": "Begin Object Class=/Script/BlueprintGraph.K2Node_Event Name=&quot;K2Node_Event_3&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_Event&#39;/Game/AdventureGame/Designer/Blueprints/Traps/BP_TrapFire.BP_TrapFire:EventGraph.K2Node_Event_3&#39;&quot;\n   EventReference=(MemberParent=&quot;/Script/Engine.BlueprintGeneratedClass&#39;/Game/AdventureGame/Designer/Blueprints/Core/BPI_Interaction.BPI_Interaction_C&#39;&quot;,MemberName=&quot;fnBPISwitchOn&quot;,MemberGuid=96F89F23418461AD68E625858D3987FB)\n   bOverrideFunction=True\n   NodePosY=672\n   NodeGuid=4284B9E5484100C52E96AF9B8CB2176F\n   CustomProperties Pin (PinId=C0C16DC143082D7DE58473959B8EFF1E,PinName=&quot;OutputDelegate&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;delegate&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent=&quot;/Script/Engine.BlueprintGeneratedClass&#39;/Game/AdventureGame/Designer/Blueprints/Core/BPI_Interaction.BPI_Interaction_C&#39;&quot;,MemberName=&quot;fnBPISwitchOn&quot;,MemberGuid=96F89F23418461AD68E625858D3987FB),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n   CustomProperties Pin (PinId=F85333EC49AAC8F21D88F0935E787A89,PinName=&quot;then&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;exec&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_VariableSet_0 98010EE844603B522DE12283BA1CAE14,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\nEnd Object\nBegin Object Class=/Script/BlueprintGraph.K2Node_VariableSet Name=&quot;K2Node_VariableSet_0&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_VariableSet&#39;/Game/AdventureGame/Designer/Blueprints/Traps/BP_TrapFire.BP_TrapFire:EventGraph.K2Node_VariableSet_0&#39;&quot;\n   VariableReference=(MemberName=&quot;Active&quot;,MemberGuid=C47B742F4E5A6345ACD855B9BF051CA6,bSelfContext=True)\n",
-  "lines_of_code": 128,
-  "id": 143807,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNDM4MDcsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0NyswMDowMCJ9--9df54ed8ed238f37f53da9630d036852ea3cd4362098427a3725e4efdd25cf76",
-  "settings": {
-    "is_hidden": false
-  }
-}
+_Blueprint graph snippet:_
+
+```text
+Begin Object Class=/Script/BlueprintGraph.K2Node_Event Name="K2Node_Event_3" ExportPath="/Script/BlueprintGraph.K2Node_Event'/Game/AdventureGame/Designer/Blueprints/Traps/BP_TrapFire.BP_TrapFire:EventGraph.K2Node_Event_3'"
+   EventReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/AdventureGame/Designer/Blueprints/Core/BPI_Interaction.BPI_Interaction_C'",MemberName="fnBPISwitchOn",MemberGuid=96F89F23418461AD68E625858D3987FB)
+   bOverrideFunction=True
+   NodePosY=672
+   NodeGuid=4284B9E5484100C52E96AF9B8CB2176F
+   CustomProperties Pin (PinId=C0C16DC143082D7DE58473959B8EFF1E,PinName="OutputDelegate",Direction="EGPD_Output",PinType.PinCategory="delegate",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/AdventureGame/Designer/Blueprints/Core/BPI_Interaction.BPI_Interaction_C'",MemberName="fnBPISwitchOn",MemberGuid=96F89F23418461AD68E625858D3987FB),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=F85333EC49AAC8F21D88F0935E787A89,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_VariableSet_0 98010EE844603B522DE12283BA1CAE14,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableSet Name="K2Node_VariableSet_0" ExportPath="/Script/BlueprintGraph.K2Node_VariableSet'/Game/AdventureGame/Designer/Blueprints/Traps/BP_TrapFire.BP_TrapFire:EventGraph.K2Node_VariableSet_0'"
+   VariableReference=(MemberName="Active",MemberGuid=C47B742F4E5A6345ACD855B9BF051CA6,bSelfContext=True)
 ```
+
+<!-- truncated: 10 of 128 lines --> — see [source](designer-07-traps-and-damage-in-unreal-engine.md)
 
 Add an instance of `BP_TrapFire` to your level and give it a try!
 
@@ -368,45 +310,30 @@ To add dynamic player health to your HUD, follow these steps:
 1. In the **Content Browser**, open your `WBP_PlayerHUD` widget blueprint. Ensure you’re in **Designer** view.
 2. In the **Hierarchy**, click the **txtHP** widget. In the **Details** panel, enable **Is Variable** and delete **100** from the **Text** property. ![Image](https://dev.epicgames.com/community/api/documentation/image/fa52674d-bed9-4e88-bbaa-815a63396a5a)
 3. Go to the **Graph** view and set up a new function that sets the value of **txtHP**: In the **Functions** section, add a new function named **fnSetHP**. With the function selected, in the **Details** panel, click **+** next to **Inputs**. Name the input `NewHP` and change its type to **Float**. Later, you’ll change the player character to call this function when they take damage.
-4. In the **fnSetHP** function’s graph, after the function entry node, connect a **SetText (Text)** node. ![500](https://dev.epicgames.com/community/api/documentation/image/d6f1186f-1064-4d8c-bb0b-240177dd3db7)
+4. In the **fnSetHP** function’s graph, after the function entry node, connect a **SetText (Text)** node. ![500](https://dev.epicgames.com/community/api/documentation/image/d6f1186f-1064-4d8c-bb0b-240177dd3db7) > [!TIP] > If you can’t find a node in the node actions list, disable **Context Sensitive**.
 5. Set up the **SetText (Text)** node: For the **Target**, connect a reference to the **txtHP** variable. This is the text widget that displays the player’s health. For the **In Text**, connect the function entry node’s **New HP** input pin. Unreal Engine automatically adds a **To Text (Float)** node to convert the value. ![Image](https://dev.epicgames.com/community/api/documentation/image/130af771-daa0-409b-bc26-fe1609c4641d) **Save** and **Compile** the widget blueprint.
 
 The complete **fnSetHP** function’s graph looks like the following:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "blueprint",
-  "title": "",
-  "code_preview": "Begin Object Class=/Script/BlueprintGraph.K2Node_FunctionEntry Name=&quot;K2Node_FunctionEntry_0&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_FunctionEntry&#39;/Game/AdventureGame/Designer/Blueprints/Widgets/WBP_PlayerHUD.WBP_PlayerHUD:fnSetHP.K2Node_FunctionEntry_0&#39;&quot;\n   ExtraFlags=201457664\n   FunctionReference=(MemberName=&quot;fnSetHP&quot;)\n   bIsEditable=True\n   NodeGuid=CF7DF8CC44179A93CD210CB579665D1B\n   CustomProperties Pin (PinId=EFB06DD842042C805F47E0A91FF33871,PinName=&quot;then&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;exec&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_CallFunction_0 97DAEA714D4160328EA77A9077A9169A,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n   CustomProperties Pin (PinId=6AC15B554F0171BC7E827D945C5C70D4,PinName=&quot;NewHP&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;real&quot;,PinType.PinSubCategory=&quot;double&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_CallFunction_22 28774D1D48A6A4748453358A096F6471,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n   CustomProperties UserDefinedPin (PinName=&quot;NewHP&quot;,PinType=(PinCategory=&quot;real&quot;,PinSubCategory=&quot;double&quot;),DesiredPinDirection=EGPD_Output)\nEnd Object\nBegin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name=&quot;K2Node_CallFunction_0&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_CallFunction&#39;/Game/AdventureGame/Designer/Blueprints/Widgets/WBP_PlayerHUD.WBP_PlayerHUD:fnSetHP.K2Node_CallFunction_0&#39;&quot;\n",
-  "lines_of_code": 45,
-  "id": 143808,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNDM4MDgsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0NyswMDowMCJ9--244adacea7104efcf3f106805c944c8d25da7c3a81ed4a1673025da8b34dc357",
-  "settings": {
-    "is_hidden": false
-  }
-}
+_Blueprint graph snippet:_
+
+```text
+Begin Object Class=/Script/BlueprintGraph.K2Node_FunctionEntry Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AdventureGame/Designer/Blueprints/Widgets/WBP_PlayerHUD.WBP_PlayerHUD:fnSetHP.K2Node_FunctionEntry_0'"
+   ExtraFlags=201457664
+   FunctionReference=(MemberName="fnSetHP")
+   bIsEditable=True
+   NodeGuid=CF7DF8CC44179A93CD210CB579665D1B
+   CustomProperties Pin (PinId=EFB06DD842042C805F47E0A91FF33871,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_CallFunction_0 97DAEA714D4160328EA77A9077A9169A,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=6AC15B554F0171BC7E827D945C5C70D4,PinName="NewHP",Direction="EGPD_Output",PinType.PinCategory="real",PinType.PinSubCategory="double",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_CallFunction_22 28774D1D48A6A4748453358A096F6471,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties UserDefinedPin (PinName="NewHP",PinType=(PinCategory="real",PinSubCategory="double"),DesiredPinDirection=EGPD_Output)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AdventureGame/Designer/Blueprints/Widgets/WBP_PlayerHUD.WBP_PlayerHUD:fnSetHP.K2Node_CallFunction_0'"
 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you copy this blueprint snippet into your graph, you need to connect the function entry node to the <b>SetText </b>and<b> To Text</b> nodes.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+<!-- truncated: 10 of 45 lines --> — see [source](designer-07-traps-and-damage-in-unreal-engine.md)
+
+> [!NOTE]
+> If you copy this blueprint snippet into your graph, you need to connect the function entry node to the **SetText** and **To Text** nodes.
 
 ### Display the Player’s Starting HP
 
@@ -414,7 +341,7 @@ Set up any available HUD variables before displaying them. In this case, you kno
 
 To update the player character blueprint to display their HP on the HUD, follow these steps:
 
-1. In the **Content Browser**, open your `BP_AdventureCharacter` blueprint. In the event graph, find the **Event Possessed** logic. ![Image](https://dev.epicgames.com/community/api/documentation/image/fa61628b-49c9-429c-a357-de4628b71ee5)
+1. In the **Content Browser**, open your `BP_AdventureCharacter` blueprint. In the event graph, find the **Event Possessed** logic. ![Image](https://dev.epicgames.com/community/api/documentation/image/fa61628b-49c9-429c-a357-de4628b71ee5) > [!NOTE] > In the **My Blueprint** panel, expand **Graphs** > **EventGraph** and double-click **Event Possessed** to focus on it in the graph.
 2. In between the **Set** node and **Add to Viewport** node, connect a **fnSetHP** node: For the **Target**, use the **Set** node’s output pin to make the HUD the target. For **New HP**, connect a reference to the player’s **Health** variable. ![Image](https://dev.epicgames.com/community/api/documentation/image/d83717ac-b767-4377-8872-10ca2d9c4ff0)
 3. Ensure the **Add to Viewport** node’s **Target** pin also connects to a **HUD** variable node.
 4. In the **My Blueprint** panel, click the **Health** variable. In the **Details** panel, change (or keep) the default value. This tutorial uses **100** starting hit points.
@@ -422,40 +349,25 @@ To update the player character blueprint to display their HP on the HUD, follow 
 
 The player’s new **Event Possessed** logic should look like the following:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "blueprint",
-  "title": "",
-  "code_preview": "Begin Object Class=/Script/BlueprintGraph.K2Node_Event Name=&quot;K2Node_Event_13&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_Event&#39;/Game/AdventureGame/Designer/Blueprints/Characters/BP_AdventureCharacter.BP_AdventureCharacter:EventGraph.K2Node_Event_13&#39;&quot;\n   EventReference=(MemberParent=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.Pawn&#39;&quot;,MemberName=&quot;ReceivePossessed&quot;)\n   bOverrideFunction=True\n   NodePosX=-368\n   NodePosY=-880\n   NodeGuid=6FC96A0F4CB45192EFE45D9690E67C92\n   CustomProperties Pin (PinId=891AB8864E2D5BCEEFD19EBF23111E0D,PinName=&quot;OutputDelegate&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;delegate&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.Pawn&#39;&quot;,MemberName=&quot;ReceivePossessed&quot;),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n   CustomProperties Pin (PinId=FFD595A34357F8494617F0896DC2F705,PinName=&quot;then&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;exec&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_CallParentFunction_0 5BF0745B4A91AED224ECF98A90386E67,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n   CustomProperties Pin (PinId=5D00B34345D6D77FB0950E847706611B,PinName=&quot;NewController&quot;,PinToolTip=&quot;New Controller\\nController Object Reference&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;object&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.Controller&#39;&quot;,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_CallParentFunction_0 4DAEAF1A4F8175A84D65D1B24E2FAD5A,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\nEnd Object\n",
-  "lines_of_code": 90,
-  "id": 143809,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNDM4MDksInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0NyswMDowMCJ9--f9c4055ac4f10f2c9584258281ada2bf260d7ced763c501c8230d3f4115d5174",
-  "settings": {
-    "is_hidden": false
-  }
-}
+_Blueprint graph snippet:_
+
+```text
+Begin Object Class=/Script/BlueprintGraph.K2Node_Event Name="K2Node_Event_13" ExportPath="/Script/BlueprintGraph.K2Node_Event'/Game/AdventureGame/Designer/Blueprints/Characters/BP_AdventureCharacter.BP_AdventureCharacter:EventGraph.K2Node_Event_13'"
+   EventReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Pawn'",MemberName="ReceivePossessed")
+   bOverrideFunction=True
+   NodePosX=-368
+   NodePosY=-880
+   NodeGuid=6FC96A0F4CB45192EFE45D9690E67C92
+   CustomProperties Pin (PinId=891AB8864E2D5BCEEFD19EBF23111E0D,PinName="OutputDelegate",Direction="EGPD_Output",PinType.PinCategory="delegate",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Pawn'",MemberName="ReceivePossessed"),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=FFD595A34357F8494617F0896DC2F705,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_CallParentFunction_0 5BF0745B4A91AED224ECF98A90386E67,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=5D00B34345D6D77FB0950E847706611B,PinName="NewController",PinToolTip="New Controller\nController Object Reference",Direction="EGPD_Output",PinType.PinCategory="object",PinType.PinSubCategory="",PinType.PinSubCategoryObject="/Script/CoreUObject.Class'/Script/Engine.Controller'",PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_CallParentFunction_0 4DAEAF1A4F8175A84D65D1B24E2FAD5A,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+End Object
 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If copying this logic into your project, first delete the existing <b>Event Possessed </b>logic group.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+<!-- truncated: 10 of 90 lines --> — see [source](designer-07-traps-and-damage-in-unreal-engine.md)
+
+> [!NOTE]
+> If copying this logic into your project, first delete the existing **Event Possessed** logic group.
 
 Now, the HUD displays the player’s health when the game starts. The last piece of logic you need is to update the HUD when the player is damaged. To do this, you’ll modify the character’s existing damage-handling logic to work with your HUD.
 
@@ -464,31 +376,15 @@ Now, the HUD displays the player’s health when the game starts. The last piece
 To handle damage to the player, follow these steps:
 
 1. In the bottom-left corner of `BP_AdventureCharacter`’s event graph, find the section of logic labelled “**Damage and death handling**” that starts with an **Event AnyDamage** node. You’re going to modify this section to execute your own logic instead. ![Image](https://dev.epicgames.com/community/api/documentation/image/0d7d4b72-05bd-4a91-802e-704ff79be9b3)
-2. Delete all nodes that come after the **Branch** node. Keep the **Branch** node. ![Image](https://dev.epicgames.com/community/api/documentation/image/ef5e17a6-b187-48f9-9b47-b161cbf65a1e)
+2. Delete all nodes that come after the **Branch** node. Keep the **Branch** node. ![Image](https://dev.epicgames.com/community/api/documentation/image/ef5e17a6-b187-48f9-9b47-b161cbf65a1e) > [!NOTE] > This section of logic uses **operator nodes** to perform calculations. When the character receives damage, the **Event AnyDamage** node triggers, passing information about the damage dealt, the type of damage, and the controller and actor that instigated the damage. Next, the damage is subtracted from the character’s **Health** variable. Once the health is subtracted, the **Branch** node checks if the player’s health has reached 0.
 3. For now, you want to build logic that updates the HUD when the player’s health is greater than 0. So, from the **False** pin, connect an **FnSetHP** node to send the new health value to the HUD.
 4. Set up the **fnSetHP** node: For the **Target**, connect a reference to the character’s **HUD** variable. For the **New HP** input, connect a reference to the **Health** variable. ![Image](https://dev.epicgames.com/community/api/documentation/image/12ab9792-6787-4b1a-909c-a4225ddedb7f)
 5. **Save** and **Compile** your blueprint.
 
 Now the HUD displays the player’s current health and updates that health value when the player takes damage.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Go back to your <code class=\"inline-code\">BP_TrapBase</code> blueprint and delete any<b> Print String </b>nodes you added to the base trap’s event graph.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Go back to your `BP_TrapBase` blueprint and delete any **Print String** nodes you added to the base trap’s event graph.
 
 Play your game again and test it out!
 
@@ -512,7 +408,7 @@ To set up the game-over UI, follow these steps:
 
 1. In the **Palette** tab, search for canvas and drag a **Canvas Panel** onto **[WBP\_EliminatedScreen]** in the **Hierarchy**. Just like with your HUD, the canvas is your root widget.
 2. The canvas will have a game-over message layered over a blur effect that makes the text easier to read. From the **Palette** tab, drag an **Overlay** to become a child of the canvas.
-3. With the overlay selected, in the **Details** panel, in the Slot (Canvas Panel Slot) section, expand **Anchors**, and change both **Maximum** values (**X** and **Y**) to `1`. The other Slot properties (below **Anchors**) change to **Offset** settings. ![Image](https://dev.epicgames.com/community/api/documentation/image/1ef23e2c-4ec5-4e84-b79f-58dea1e51037)
+3. With the overlay selected, in the **Details** panel, in the Slot (Canvas Panel Slot) section, expand **Anchors**, and change both **Maximum** values (**X** and **Y**) to `1`. The other Slot properties (below **Anchors**) change to **Offset** settings. ![Image](https://dev.epicgames.com/community/api/documentation/image/1ef23e2c-4ec5-4e84-b79f-58dea1e51037) > [!NOTE] > When you built the HUD, you kept all anchor points in one corner so if the screen size changed, those objects stay anchored to the anchor point. Now, the overlay is anchored to the entire canvas bounding box, so the overlay shrinks or stretches to match the screen size.
 4. When you changed the anchor settings, the editor changed some offset values to maintain the overlay panel’s default shape. To remove this, change **Offset Right** and **Offset Bottom** to `0`. Now the overlay fills the screen. ![Image](https://dev.epicgames.com/community/api/documentation/image/4d3bb252-9963-4f70-abe8-6fd5e20f302b)
 5. From the **Palette** tab, drag a **Background Blur** widget to become a child of the **Overlay** panel.
 6. With the blur effect selected, in the **Details** panel, in the **Slot (Overlay Slot)** section, change: **Horizontal Alignment** to **Fill Horizontally**. **Vertical Alignment** to **Fill Vertically**. ![Image](https://dev.epicgames.com/community/api/documentation/image/3e589600-9716-4947-852b-980443badaa2)
@@ -538,47 +434,32 @@ To stop and load the game when the player is eliminated, follow these steps:
 
 1. In `BP_AdventurePlayer`, go back to the damage-handling logic (beginning with **Event AnyDamage**) in your character blueprint.
 2. After the **Branch** node’s **True** execution pin, connect a **Do Once** node and **Disable Input** node. ![Image](https://dev.epicgames.com/community/api/documentation/image/7a90f6e3-d9a0-4908-ba92-6dc209d7bc97) The player can continue to get hit after they run out of health, so the Do Once node ensures that the logic after it only executes once.
-3. For the **Disable Input** node’s **Player Controller** pin, connect a **Get Player Controller** node (in the **Game > Player** section of the node actions list). ![Image](https://dev.epicgames.com/community/api/documentation/image/2e004064-6504-4610-99cb-fd3af59ede93)
+3. For the **Disable Input** node’s **Player Controller** pin, connect a **Get Player Controller** node (in the **Game > Player** section of the node actions list). ![Image](https://dev.epicgames.com/community/api/documentation/image/2e004064-6504-4610-99cb-fd3af59ede93) > [!NOTE] > There are a few nodes named **Get Player Controller**. Ensure the node has a **Player Index** input pin. An index of **0** is the default index for the first player character spawned into the level.
 4. After disabling the player controller, create and display the game-over screen: Connect a **Create Widget** node. In the node, change the **Class** to `WBP_EliminatedScreen`. ![Image](https://dev.epicgames.com/community/api/documentation/image/740de1b6-72f6-4d83-8c0b-657983a2a70f) Connect the widget node’s **exec** and **Return Value** pins to an **Add to Viewport** node. ![Image](https://dev.epicgames.com/community/api/documentation/image/584426ef-5a6e-4434-ad3f-b8e08c970ed3)
 5. Add a time delay, get the current level name, and then load that level: After the **Add to Viewport** node, connect a **Delay** node and change the **Duration** to `5` seconds. After the **Delay**, connect a **Get Current Level Name** node. After **Get Current Level Name**, connect an **Open Level (by Name)** node. Connect the **Return Value** pin to the **Level Name** pin. The editor automatically adds a string-to-name conversion node. ![Image](https://dev.epicgames.com/community/api/documentation/image/e58c3427-771e-46f9-a989-982ea834b5b1)
 6. **Save** and **Compile** your player blueprint.
 
 This section of the `BP_AdventureCharacter` event graph should now look like the following:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "blueprint",
-  "title": "",
-  "code_preview": "Begin Object Class=/Script/BlueprintGraph.K2Node_Event Name=&quot;K2Node_Event_3&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_Event&#39;/Game/AdventureGame/Designer/Blueprints/Characters/BP_AdventureCharacter.BP_AdventureCharacter:EventGraph.K2Node_Event_3&#39;&quot;\n   EventReference=(MemberParent=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.Actor&#39;&quot;,MemberName=&quot;ReceiveDestroyed&quot;)\n   bOverrideFunction=True\n   NodePosX=-3040\n   NodePosY=-160\n   NodeGuid=FDAD5404464C65D84E295CB4213BFFE9\n   CustomProperties Pin (PinId=8FDDB4684C6E909AC2628AA4FBDA138A,PinName=&quot;OutputDelegate&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;delegate&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.Actor&#39;&quot;,MemberName=&quot;ReceiveDestroyed&quot;),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n   CustomProperties Pin (PinId=B02A414344C970B2AED40AAEAB1530F4,PinName=&quot;then&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;exec&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_MacroInstance_2 8FA342764E7838956EDF7784E011594D,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\nEnd Object\nBegin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name=&quot;K2Node_CallFunction_9&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_CallFunction&#39;/Game/AdventureGame/Designer/Blueprints/Characters/BP_AdventureCharacter.BP_AdventureCharacter:EventGraph.K2Node_CallFunction_9&#39;&quot;\n",
-  "lines_of_code": 311,
-  "id": 143810,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNDM4MTAsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0NyswMDowMCJ9--2e806cbb90f1de3d328109304cea709422e1f9171dd5d1d8c44af3d7cf3194c8",
-  "settings": {
-    "is_hidden": false
-  }
-}
+_Blueprint graph snippet:_
+
+```text
+Begin Object Class=/Script/BlueprintGraph.K2Node_Event Name="K2Node_Event_3" ExportPath="/Script/BlueprintGraph.K2Node_Event'/Game/AdventureGame/Designer/Blueprints/Characters/BP_AdventureCharacter.BP_AdventureCharacter:EventGraph.K2Node_Event_3'"
+   EventReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveDestroyed")
+   bOverrideFunction=True
+   NodePosX=-3040
+   NodePosY=-160
+   NodeGuid=FDAD5404464C65D84E295CB4213BFFE9
+   CustomProperties Pin (PinId=8FDDB4684C6E909AC2628AA4FBDA138A,PinName="OutputDelegate",Direction="EGPD_Output",PinType.PinCategory="delegate",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="ReceiveDestroyed"),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=B02A414344C970B2AED40AAEAB1530F4,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_MacroInstance_2 8FA342764E7838956EDF7784E011594D,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_9" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AdventureGame/Designer/Blueprints/Characters/BP_AdventureCharacter.BP_AdventureCharacter:EventGraph.K2Node_CallFunction_9'"
 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If copying this logic into your project, delete the existing <b>Damage handling</b> group of nodes (including <b>Event AnyDamage</b> and<b> Event Destroyed</b> logic) first.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+<!-- truncated: 10 of 311 lines --> — see [source](designer-07-traps-and-damage-in-unreal-engine.md)
+
+> [!NOTE]
+> If copying this logic into your project, delete the existing **Damage handling** group of nodes (including **Event AnyDamage** and **Event Destroyed** logic) first.
 
 Play your level to test it out. Step on a trap, let your character lose all their HP, and make sure the game resets as intended.
 
@@ -586,7 +467,7 @@ Play your level to test it out. Step on a trap, let your character lose all thei
 
 ## Add Hazards to Your Puzzles
 
-In [Puzzles: Switches and Cubes](https://dev.epicgames.com/documentation/unreal-engine/designer-05-puzzles-switches-and-cubes-in-unreal-engine?application_version=5.8), you learned about designing gameplay mechanics that add difficulty, tension, consequences, and risk-reward decisions. Environmental hazards that damage the player are one mechanic that introduces these consequences. You can use the spike traps to add danger and additional consequences to earlier puzzles and obstacles in the level, and switch-powered fire traps can create more dynamic puzzles that make the player interact with the environment to reveal safe paths.
+In [Puzzles: Switches and Cubes](designer-05-puzzles-switches-and-cubes-in-unreal-engine.md), you learned about designing gameplay mechanics that add difficulty, tension, consequences, and risk-reward decisions. Environmental hazards that damage the player are one mechanic that introduces these consequences. You can use the spike traps to add danger and additional consequences to earlier puzzles and obstacles in the level, and switch-powered fire traps can create more dynamic puzzles that make the player interact with the environment to reveal safe paths.
 
 When designing games, a key part of reducing overhead and improving development speed is finding multiple different ways to use and combine gameplay objects. In a previous section of this tutorial series, the switch powered platforms to create a path forward. Here, the same switch can disable fire traps to reveal a path for the player. This adds variety to the level without needing an endless number of unique systems.
 
@@ -614,24 +495,8 @@ Once you create the path to the key and new blockout shapes, fill in the rest of
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/917147d7-532e-4928-b05d-c6f09d9a2001)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Rename your level objects in the <b>Outliner </b>so it’s clear which fire traps each switch controls. For example, if <code class=\"inline-code\">BP_Switch1</code> turns off three traps, name them <code class=\"inline-code\">BP_FireTrap_S1_0</code>, <code class=\"inline-code\">BP_FireTrap_S1_1</code>, and <code class=\"inline-code\">BP_FireTrap_S1_2</code>. Rename the extra fire traps something like <code class=\"inline-code\">BP_FireTrap_Extra</code> to show they aren’t part of the puzzle.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Rename your level objects in the **Outliner** so it’s clear which fire traps each switch controls. For example, if `BP_Switch1` turns off three traps, name them `BP_FireTrap_S1_0`, `BP_FireTrap_S1_1`, and `BP_FireTrap_S1_2`. Rename the extra fire traps something like `BP_FireTrap_Extra` to show they aren’t part of the puzzle.
 
 If desired, you can help the player exit when they complete the puzzle by adding a final switch under the key that disables some traps along the way out.
 
@@ -675,7 +540,7 @@ This design follows this popular structure for introducing gameplay mechanics to
 2. **Develop**: The second platform and cube tests the player’s growing skill with moderate risk.
 3. **Twist**: The final platform escalates the danger and adds a new direction of movement, turning the mechanic into a tense challenge.
 
-Like you learned in the Gameplay Design lesson in [Puzzles: Moving Platforms](https://dev.epicgames.com/documentation/unreal-engine/designer-06-puzzles-moving-platforms-in-unreal-engine?application_version=5.8), by ramping up the consequences across the puzzle, you balance fairness and excitement.
+Like you learned in the Gameplay Design lesson in [Puzzles: Moving Platforms](designer-06-puzzles-moving-platforms-in-unreal-engine.md), by ramping up the consequences across the puzzle, you balance fairness and excitement.
 
 ### Change a Trap’s Damage
 
@@ -696,21 +561,20 @@ If you’d like to use pieces of the room designed in this part of the tutorial 
 
 This text snippet contains Room 2’s floor, walls, and the new blockout shapes added to create this room’s puzzle. In the **Outliner**, all shapes are in a folder named Room2.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "Begin Map\n   Begin Level\n      Begin Actor Class=/Script/Engine.TextRenderActor Name=TextRenderActor_19 Archetype=&quot;/Script/Engine.TextRenderActor&#39;/Script/Engine.Default__TextRenderActor&#39;&quot; ExportPath=&quot;/Script/Engine.TextRenderActor&#39;/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.TextRenderActor_19&#39;&quot;\n         Begin Object Class=/Script/Engine.TextRenderComponent Name=&quot;NewTextRenderComponent&quot; Archetype=&quot;/Script/Engine.TextRenderComponent&#39;/Script/Engine.Default__TextRenderActor:NewTextRenderComponent&#39;&quot; ExportPath=&quot;/Script/Engine.TextRenderComponent&#39;/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.TextRenderActor_19.NewTextRenderComponent&#39;&quot;\n         End Object\n         Begin Object Class=/Script/Engine.BillboardComponent Name=&quot;Sprite&quot; Archetype=&quot;/Script/Engine.BillboardComponent&#39;/Script/Engine.Default__TextRenderActor:Sprite&#39;&quot; ExportPath=&quot;/Script/Engine.BillboardComponent&#39;/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.TextRenderActor_19.Sprite&#39;&quot;\n         End Object\n         Begin Object Name=&quot;NewTextRenderComponent&quot; ExportPath=&quot;/Script/Engine.TextRenderComponent&#39;/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.TextRenderActor_19.NewTextRenderComponent&#39;&quot;\n            Text=NSLOCTEXT(&quot;[3C535F7772EB3B3657484B5E2D5B925D]&quot;, &quot;2347F80B407C68C27836E990A20143CF&quot;, &quot;Room 2&quot;)\n            HorizontalAlignment=EHTA_Center\n",
-  "lines_of_code": 1009,
-  "id": 143811,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNDM4MTEsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0NyswMDowMCJ9--76b6144eccd94e16dab2c2f280e25b1159250013b4ba28043c56fc36f9ee5b6c",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+Begin Map
+   Begin Level
+      Begin Actor Class=/Script/Engine.TextRenderActor Name=TextRenderActor_19 Archetype="/Script/Engine.TextRenderActor'/Script/Engine.Default__TextRenderActor'" ExportPath="/Script/Engine.TextRenderActor'/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.TextRenderActor_19'"
+         Begin Object Class=/Script/Engine.TextRenderComponent Name="NewTextRenderComponent" Archetype="/Script/Engine.TextRenderComponent'/Script/Engine.Default__TextRenderActor:NewTextRenderComponent'" ExportPath="/Script/Engine.TextRenderComponent'/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.TextRenderActor_19.NewTextRenderComponent'"
+         End Object
+         Begin Object Class=/Script/Engine.BillboardComponent Name="Sprite" Archetype="/Script/Engine.BillboardComponent'/Script/Engine.Default__TextRenderActor:Sprite'" ExportPath="/Script/Engine.BillboardComponent'/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.TextRenderActor_19.Sprite'"
+         End Object
+         Begin Object Name="NewTextRenderComponent" ExportPath="/Script/Engine.TextRenderComponent'/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.TextRenderActor_19.NewTextRenderComponent'"
+            Text=NSLOCTEXT("[3C535F7772EB3B3657484B5E2D5B925D]", "2347F80B407C68C27836E990A20143CF", "Room 2")
+            HorizontalAlignment=EHTA_Center
 ```
+
+<!-- truncated: 10 of 1009 lines --> — see [source](designer-07-traps-and-damage-in-unreal-engine.md)
 
 To copy all of Room 2’s blockout, follow these steps:
 
@@ -726,40 +590,23 @@ Your level and **Outliner** should look like the following:
 
 This text snippet contains the puzzle’s switches, traps, and red key. In the Outliner, all objects are in a folder named Room2.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To copy blueprint instances between projects, the parent blueprint assets must be completely identical and have the same file names and locations. If you’ve changed the blueprint’s components, variable names, or properties in your project, the snippet may not copy as expected, and you’ll need to set up these level objects manually. ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
+> [!WARNING]
+> To copy blueprint instances between projects, the parent blueprint assets must be completely identical and have the same file names and locations. If you’ve changed the blueprint’s components, variable names, or properties in your project, the snippet may not copy as expected, and you’ll need to set up these level objects manually.
+
+```shell
+Begin Map
+   Begin Level
+      Begin Actor Class=/Game/AdventureGame/Designer/Blueprints/Traps/BP_TrapFire.BP_TrapFire_C Name=BP_FireTrap_C_261 Archetype="/Game/AdventureGame/Designer/Blueprints/Traps/BP_TrapFire.BP_TrapFire_C'/Game/AdventureGame/Designer/Blueprints/Traps/BP_TrapFire.Default__BP_TrapFire_C'" ExportPath="/Game/AdventureGame/Designer/Blueprints/Traps/BP_TrapFire.BP_TrapFire_C'/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.BP_FireTrap_C_261'"
+         Begin Object Class=/Script/Engine.SceneComponent Name="DefaultSceneRoot" Archetype="/Script/Engine.SceneComponent'/Game/AdventureGame/Designer/Blueprints/Traps/BP_TrapFire.BP_TrapFire_C:ICH-DefaultSceneRoot_GEN_VARIABLE'" ExportPath="/Script/Engine.SceneComponent'/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.BP_FireTrap_C_261.DefaultSceneRoot'"
+         End Object
+         Begin Object Class=/Script/Engine.StaticMeshComponent Name="TrapBase" Archetype="/Script/Engine.StaticMeshComponent'/Game/AdventureGame/Designer/Blueprints/Traps/BP_TrapFire.BP_TrapFire_C:TrapBase_GEN_VARIABLE'" ExportPath="/Script/Engine.StaticMeshComponent'/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.BP_FireTrap_C_261.TrapBase'"
+         End Object
+         Begin Object Class=/Script/Engine.BoxComponent Name="TrapTrigger" Archetype="/Script/Engine.BoxComponent'/Game/AdventureGame/Designer/Blueprints/Traps/BP_TrapFire.BP_TrapFire_C:TrapTrigger_GEN_VARIABLE'" ExportPath="/Script/Engine.BoxComponent'/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.BP_FireTrap_C_261.TrapTrigger'"
+         End Object
+         Begin Object Name="DefaultSceneRoot" ExportPath="/Script/Engine.SceneComponent'/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.BP_FireTrap_C_261.DefaultSceneRoot'"
 ```
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "Begin Map\n   Begin Level\n      Begin Actor Class=/Game/AdventureGame/Designer/Blueprints/Traps/BP_TrapFire.BP_TrapFire_C Name=BP_FireTrap_C_261 Archetype=&quot;/Game/AdventureGame/Designer/Blueprints/Traps/BP_TrapFire.BP_TrapFire_C&#39;/Game/AdventureGame/Designer/Blueprints/Traps/BP_TrapFire.Default__BP_TrapFire_C&#39;&quot; ExportPath=&quot;/Game/AdventureGame/Designer/Blueprints/Traps/BP_TrapFire.BP_TrapFire_C&#39;/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.BP_FireTrap_C_261&#39;&quot;\n         Begin Object Class=/Script/Engine.SceneComponent Name=&quot;DefaultSceneRoot&quot; Archetype=&quot;/Script/Engine.SceneComponent&#39;/Game/AdventureGame/Designer/Blueprints/Traps/BP_TrapFire.BP_TrapFire_C:ICH-DefaultSceneRoot_GEN_VARIABLE&#39;&quot; ExportPath=&quot;/Script/Engine.SceneComponent&#39;/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.BP_FireTrap_C_261.DefaultSceneRoot&#39;&quot;\n         End Object\n         Begin Object Class=/Script/Engine.StaticMeshComponent Name=&quot;TrapBase&quot; Archetype=&quot;/Script/Engine.StaticMeshComponent&#39;/Game/AdventureGame/Designer/Blueprints/Traps/BP_TrapFire.BP_TrapFire_C:TrapBase_GEN_VARIABLE&#39;&quot; ExportPath=&quot;/Script/Engine.StaticMeshComponent&#39;/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.BP_FireTrap_C_261.TrapBase&#39;&quot;\n         End Object\n         Begin Object Class=/Script/Engine.BoxComponent Name=&quot;TrapTrigger&quot; Archetype=&quot;/Script/Engine.BoxComponent&#39;/Game/AdventureGame/Designer/Blueprints/Traps/BP_TrapFire.BP_TrapFire_C:TrapTrigger_GEN_VARIABLE&#39;&quot; ExportPath=&quot;/Script/Engine.BoxComponent&#39;/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.BP_FireTrap_C_261.TrapTrigger&#39;&quot;\n         End Object\n         Begin Object Name=&quot;DefaultSceneRoot&quot; ExportPath=&quot;/Script/Engine.SceneComponent&#39;/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.BP_FireTrap_C_261.DefaultSceneRoot&#39;&quot;\n",
-  "lines_of_code": 2012,
-  "id": 143812,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNDM4MTIsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0NyswMDowMCJ9--ecec666de16a3db40064794f97b1e91161bc01928f04b67d3d688ca987f22910",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+<!-- truncated: 10 of 2012 lines --> — see [source](designer-07-traps-and-damage-in-unreal-engine.md)
 
 To set up the puzzle’s blueprint pieces, follow these steps:
 
@@ -775,4 +622,4 @@ Your level and **Outliner** should look like the following:
 
 Next, you’ll learn how to add another popular hazard to your game — enemy NPCs! Learn how to create an AI enemy character and add Navigation Mesh to your level so the enemies can find and damage the player.
 
-- [Related Document](en-us/unreal-engine/designer-08-create-an-enemy-in-unreal-engine.md)
+- [Create an Enemy](designer-08-create-an-enemy-in-unreal-engine.md) — Build game logic to create Enemy Characters that deal and receive damage.

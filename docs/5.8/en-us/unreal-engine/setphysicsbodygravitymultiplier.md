@@ -1,6 +1,6 @@
 # Set Physics Body Gravity Multiplier
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetPhysicsBodyGravityMultiplier
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setphysicsbodygravitymultiplier
 
 > Application Version: 5.8
 

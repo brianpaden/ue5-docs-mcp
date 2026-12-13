@@ -4,28 +4,14 @@
 
 > Application Version: 5.8
 
+An Overview of Memory Insights
+
 **Unreal Engine 5** (UE5) expands the capabilities of **Unreal Insights** by adding improved memory tracking and profiling support into its **Memory Insights** feature. Developers can now see more detailed information about memory allocation and deallocation, including the **Low Level Memory (LLM) tags** and callstacks associated with each block of memory at any point in time.
 
 Memory Insights features a query system that can find live allocations at a certain point in time, recognize increases or decreases in memory usage, differentiate short-term and long-term allocations, and find memory leaks.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "UE5.4 and later supports memory tracing with callstacks for Android projects.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> UE5.4 and later supports memory tracing with callstacks for Android projects.
 
 ## Recording a Session
 
@@ -35,20 +21,8 @@ To begin using Memory Insights to record a trace in the memory channel, follow t
 
 Navigate to **Start** > **Command Prompt** and enter the following:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "Engine\\Binaries\\Win64\\UnrealInsights.exe",
-  "lines_of_code": 1,
-  "id": 187578,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODc1NzgsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjowODoyOSswMDowMCJ9--c23db847a8e35bc836d807e3d46d2ee612db783ef17b8dbcbb5f35a358e1e6d2",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+Engine\Binaries\Win64\UnrealInsights.exe
 ```
 
 Alternatively, you can navigate to your `Engine\Binaries\Win64` folder and double-click to run the `UnrealInsights.exe`.
@@ -59,57 +33,19 @@ Alternatively, you can navigate to your `Engine\Binaries\Win64` folder and doubl
 
 Launch the **Command Prompt** from your operating system and run your project sample:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "cd C:\\MyEngineInstallLocation\\\n\nSamples\\Games\\MyGameSample\\Binaries\\Win64\\MyGameSample.exe -trace=default,memory",
-  "lines_of_code": 3,
-  "id": 187579,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODc1NzksInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjowODoyOSswMDowMCJ9--7913f8bfe1343e02374033b409c3af02bbca1d8012240209fff73782f6d26a78",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+cd C:\MyEngineInstallLocation\
+
+Samples\Games\MyGameSample\Binaries\Win64\MyGameSample.exe -trace=default,memory
 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Recording a session of your project requires the memory trace channel to be active from the beginning of the process. Otherwise, it won't be possible to start tracing allocation events in a late-connect session. Additionally, if you're running a trace on a packaged project, you need to ensure that it is packaged in <strong>Development</strong> mode.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Recording a session of your project requires the memory trace channel to be active from the beginning of the process. Otherwise, it won't be possible to start tracing allocation events in a late-connect session. Additionally, if you're running a trace on a packaged project, you need to ensure that it is packaged in **Development** mode.
 
 You can use the trace command `metadata` and `assetmetadata` to provide additional filtering options for asset names and class names. For example, you can calculate the cost of memory allocation per asset, or per class name.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "Samples\\Games\\MyGameSample\\Binaries\\Win64\\MyGameSample.exe -trace=default,memory,metadata,assetmetadata",
-  "lines_of_code": 1,
-  "id": 187580,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODc1ODAsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjowODoyOSswMDowMCJ9--846d921187c22bcae60b2384c009fd5086cd4654645103d47b1717514636619b",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+Samples\Games\MyGameSample\Binaries\Win64\MyGameSample.exe -trace=default,memory,metadata,assetmetadata
 ```
 
 #### Open your Trace from the Insights Session Browser
@@ -138,24 +74,8 @@ Each of these graphs is based on detailed allocation tracking. They start at a t
 
 These tags will start tracking several seconds after the session has started and contain a per-frame granularity.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "By default we emit one timestamp at each 4096 allocation / free event, You can change this amount if needed by modifying the  MarkerSamplePeriod located in <code>Engine/Source/Runtime/Core/Private/ProfilingDebugging/MemoryAllocationTrace.cpp</code>.  For example, setting this variable to a value of 0 will emit a timestamp after each allocation / free event.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> By default we emit one timestamp at each 4096 allocation / free event, You can change this amount if needed by modifying the MarkerSamplePeriod located in `Engine/Source/Runtime/Core/Private/ProfilingDebugging/MemoryAllocationTrace.cpp`. For example, setting this variable to a value of 0 will emit a timestamp after each allocation / free event.
 
 The Memory Insights timeline supports overlaying tracks onto the **Timing View**.
 When using the Memory Insights view there are four panels available, the **Timing**, **Investigation**, **LLM Tags**, and **Modules** panels.
@@ -190,45 +110,13 @@ You can observe the columns for the number of of symbols that are **Discovered**
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/e748791c-2f9e-4d3a-8ad2-9b30f63250e6)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The previous runtime implementation of memory tracking is implemented in the <strong>LowLevelMemTracker</strong> class located in the folder <code>Engine\\Source\\Runtime\\Core\\Public\\HAL\\LowLevelMemTracker.h</code>. Both the LLM Tags panel and the LLM graphs use data traced directly from this system. The detailed allocation data comes from a separate and specific trace implementation.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The previous runtime implementation of memory tracking is implemented in the **LowLevelMemTracker** class located in the folder `Engine\Source\Runtime\Core\Public\HAL\LowLevelMemTracker.h`. Both the LLM Tags panel and the LLM graphs use data traced directly from this system. The detailed allocation data comes from a separate and specific trace implementation.
 
 Memory Insights contains new querying features and tracked memory allocation information. You can identify blocks of memory that UE5 allocates and frees within certain time windows, before or after a specific moment in time, or check for memory leaks. You can access the query system by going to the **Investigation** tab after opening a trace log.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The status bar at the bottom of the Modules panel provides information about the total number and size of modules.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> The status bar at the bottom of the Modules panel provides information about the total number and size of modules.
 
 ### Investigation - Allocation Queries
 
@@ -283,24 +171,8 @@ By default, each allocation displays its:
 
 You can display additional parameters by right-clicking on a table heading and setting your desired settings under the **Column Visibility** heading. Additionally, you can hover over the bullet to the left of the allocation to view additional details.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can view additional details about selected allocations in the status bar at the bottom of the screen, such as total count and memory size.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> You can view additional details about selected allocations in the status bar at the bottom of the screen, such as total count and memory size.
 
 ### Sorting
 
@@ -327,7 +199,7 @@ By clicking on the table headers, you can sort the list by different columns.
 | --- | --- |
 | Default | Displays the default allocations |
 | Detailed | Configures the tree view to show detailed allocation information. |
-| Heap | Investigates how different types of memory are used. See [Multiple Address spaces](https://dev.epicgames.com/documentation/unreal-engine/memory-insights-in-unreal-engine?application_version=5.8#multiple-address-spaces) . |
+| Heap | Investigates how different types of memory are used. See [Multiple Address spaces](memory-insights-in-unreal-engine.md#multiple-address-spaces) . |
 | Size | Finds any large allocations quickly. |
 | Tags | Displays the allocations per system. |
 | Asset (Package) | Configures the tree view to show a breakdown of allocations by Package and Asset Name metadata. |
@@ -400,24 +272,8 @@ It provides you a method to send the trace file to other users without requiring
 | Load symbols from file | Loads symbols for a module by specifying a file. If successful, it tries to load other failed modules from the same directory. |
 | Load symbols from directory | Loads symbols for a module by specifying a directory. If successful, it tries to load other failed modules from the same directory. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Symbol resolving is currently available on Win64, XB1/XSX, PS4/PS5 and Switch.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Symbol resolving is currently available on Win64, XB1/XSX, PS4/PS5 and Switch.
 
 ### Multiple Address Spaces
 

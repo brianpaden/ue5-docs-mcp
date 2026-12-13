@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of the features used to create the City Sample learning example.
+
 The City Sample project is a playground where designers and developers alike can explore how various new and improved systems are brought together to create expansive and engaging environments. This sample is built using the same assets and design techniques used in [The Matrix Awakens: An Unreal Engine 5 Experience](https://www.unrealengine.com/wakeup) technical demo released on PlayStation 5 and Xbox Series S|X hardware.
 
 The new and improved features of Unreal Engine 5 enable you to build large, highly-detailed worlds that are brought to life with Mass AI and fully dynamic lighting. The city is designed and built using procedural generation using the Rules Processor.
@@ -25,10 +27,10 @@ The following features are used in this sample project:
 To create a project with the City Sample project, follow these steps:
 
 1. Access [City Sample](https://fab.com/s/5e8f5eda64d8) from **Fab** and click **Add to My Library** for the project file to show in the **Epic Games Launcher**. Alternatively, you can search for the sample project using Fab in Launcher, or the Fab plugin for UE.
-2. From the **Epic Games Launcher**, go to **Unreal Engine > Library > Fab Library** to access the project.
+2. From the **Epic Games Launcher**, go to **Unreal Engine > Library > Fab Library** to access the project. > [!NOTE] > Sample projects only appear in **Fab Library** when you install the compatible engine version.
 3. Click **Create Project** and follow the on-screen instructions to download the sample and start a new project.
 
-To learn more about accessing sample content from Fab, see [Samples and Tutorials](https://dev.epicgames.com/documentation/unreal-engine/samples-and-tutorials-for-unreal-engine?application_version=5.8).
+To learn more about accessing sample content from Fab, see [Samples and Tutorials](samples-and-tutorials-for-unreal-engine.md).
 
 ### Recommended System Specifications
 
@@ -40,66 +42,13 @@ The City Sample is a graphically intensive project that requires a powerful vide
 - GeForce RTX-2080 / AMD Radeon 6000 or higher
 - At least 8 GB of VRAM
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This sample project requires that your machine have up-to-date graphics drivers and DirectX 12. Nanite and Virtual Shadow Maps require DirectX 12.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> This sample project requires that your machine have up-to-date graphics drivers and DirectX 12. Nanite and Virtual Shadow Maps require DirectX 12.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "On lower spec systems, you can adjust the viewport screen percentage setting to get better performance by reducing the resolution of the Level Editor viewport. You can set this in the <strong>Viewport Options</strong> located in the upper-left corner of the editor viewport using the <strong>Screen Percentage</strong> slider.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26055646,
-      "caption": "",
-      "alt_text": "setting screen percentage in the level viewport",
-      "image": {
-        "id": 26055646,
-        "file_name": "setting-screen-percentage.png",
-        "file_size": 269577,
-        "content_type": "image/png",
-        "created_at": "2025-09-11T16:59:42.837+00:00",
-        "height": 382,
-        "width": 596,
-        "storage_key": "b09af8f9-ba2f-4bac-b500-b39397242976",
-        "context": "documentation"
-      },
-      "storage_key": "b09af8f9-ba2f-4bac-b500-b39397242976",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> On lower spec systems, you can adjust the viewport screen percentage setting to get better performance by reducing the resolution of the Level Editor viewport. You can set this in the **Viewport Options** located in the upper-left corner of the editor viewport using the **Screen Percentage** slider.
+>
+> ![setting screen percentage in the level viewport](https://dev.epicgames.com/community/api/documentation/image/b09af8f9-ba2f-4bac-b500-b39397242976)
 
 ## Navigating the City Sample Project
 
@@ -128,24 +77,8 @@ When opening the Small City for the first time, you'll notice that it's ready to
 
 [Video: 1_gfptrybq](https://dev.epicgames.com/community/api/cms/videos/1_gfptrybq/embed.html)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can quickly navigate the map by double-clicking on any cell in the World Partition window to move the camera to that location on the map.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> You can quickly navigate the map by double-clicking on any cell in the World Partition window to move the camera to that location on the map.
 
 ### City Sample In-Game Controls
 
@@ -275,47 +208,15 @@ The **Controller Settings** menu displays the controller button mappings for wal
 | **Invert Vertical Axis** | Inverts the vertical axis of movement. |
 | **Look Sensitivity** | Adjust the sensitivity scale applied to the camera movement when looking around. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Changes to these settings also affect Keyboard and Mouse.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Changes to these settings also affect Keyboard and Mouse.
 
 ## High-End Visuals
 
 The City Sample demonstrates Unreal Engine 5's high-end visuals for building large open worlds.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The City Sample requires DirectX 12 for its high-end visuals. Some features work in a limited capacity or not at all with systems that don't meet the <a data-document-id=\"3236743\" href=\"https://dev.epicgames.com/documentation/unreal-engine/city-sample-project-unreal-engine-demonstration?application_version=5.8\">Recommended System Specifications</a> of this project.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> The City Sample requires DirectX 12 for its high-end visuals. Some features work in a limited capacity or not at all with systems that don't meet the [Recommended System Specifications](city-sample-project-unreal-engine-demonstration.md) of this project.
 
 ### Lumen Global Illumination and Reflections
 
@@ -323,97 +224,37 @@ Lumen is used to provide dynamic global illumination and reflections across the 
 
 Lumen is built with the next-generation consoles and high-end PCs in mind.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26055676,
-  "caption_left": "Lumen Global Illumination and Reflections: Enabled",
-  "image_right_id": 26055677,
-  "caption_right": "Lumen Global Illumination and Reflections: Disabled",
-  "image_left": {
-    "id": 26055676,
-    "file_name": "lumen-enabled.jpg",
-    "file_size": 237310,
-    "content_type": "image/jpeg",
-    "created_at": "2025-09-11T16:59:49.719+00:00",
-    "height": 900,
-    "width": 1600,
-    "storage_key": "62b5b162-e59f-4ade-b43e-8a612c51a99a",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26055677,
-    "file_name": "lumen-disabled.jpg",
-    "file_size": 254273,
-    "content_type": "image/jpeg",
-    "created_at": "2025-09-11T16:59:49.842+00:00",
-    "height": 900,
-    "width": 1600,
-    "storage_key": "18460b6f-67e3-4e73-8e61-ff2afc1f6655",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "62b5b162-e59f-4ade-b43e-8a612c51a99a",
-  "image_right_storage_key": "18460b6f-67e3-4e73-8e61-ff2afc1f6655",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Lumen Global Illumination and Reflections: Enabled](https://dev.epicgames.com/community/api/documentation/image/62b5b162-e59f-4ade-b43e-8a612c51a99a)
 
-The City Sample uses [Hardware Ray Tracing](https://dev.epicgames.com/documentation/unreal-engine/hardware-ray-tracing-in-unreal-engine?application_version=5.5), which supports a larger range of geometry types such as skinned meshes. Hardware Ray Tracing also scales up better to higher qualities since it intersects against the actual triangles of geometry and has the option to evaluate lighting at the ray hit instead of the lower quality surface cache.
+_Lumen Global Illumination and Reflections: Enabled_
+
+![Lumen Global Illumination and Reflections: Disabled](https://dev.epicgames.com/community/api/documentation/image/18460b6f-67e3-4e73-8e61-ff2afc1f6655)
+
+_Lumen Global Illumination and Reflections: Disabled_
+
+The City Sample uses [Hardware Ray Tracing](hardware-ray-tracing-in-unreal-engine.md), which supports a larger range of geometry types such as skinned meshes. Hardware Ray Tracing also scales up better to higher qualities since it intersects against the actual triangles of geometry and has the option to evaluate lighting at the ray hit instead of the lower quality surface cache.
 
 For Static Meshes using Nanite, Hardware Ray Tracing can only operate on the Fallback Mesh generated from Nanite's **Fallback Triangle Percent** in the Static Mesh Editor. Screen Traces are used to cover the mismatch between the full triangle mesh rendered by Nanite and the fallback mesh being ray traced by Lumen.
 
 Lumen works with all movable light sources, including emissive materials as light sources. Skylighting uses Lumen's Final Gather for sky shadowing, which allows for indoor areas to be much darker than outdoor areas, and that helps bring out lightly colored surfaces that reflect more light. The City Sample is being lit by only Directional Light, Sky Light, and Emissive Materials from surfaces.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26055678,
-  "caption_left": "Lumen Global Illumination and Reflections | Daytime Lighting",
-  "image_right_id": 26055679,
-  "caption_right": "Lumen Global Illumination and Reflections | Nighttime Lighting",
-  "image_left": {
-    "id": 26055678,
-    "file_name": "lumen-day.png",
-    "file_size": 1969328,
-    "content_type": "image/png",
-    "created_at": "2025-09-11T16:59:49.959+00:00",
-    "height": 866,
-    "width": 1600,
-    "storage_key": "8fcba551-e401-41ab-9d2d-4b98ecb8239c",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26055679,
-    "file_name": "lumen-night.png",
-    "file_size": 1979692,
-    "content_type": "image/png",
-    "created_at": "2025-09-11T16:59:50.157+00:00",
-    "height": 866,
-    "width": 1600,
-    "storage_key": "b090b191-c86c-49a2-a1ed-c1725e8a8c68",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "8fcba551-e401-41ab-9d2d-4b98ecb8239c",
-  "image_right_storage_key": "b090b191-c86c-49a2-a1ed-c1725e8a8c68",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Lumen Global Illumination and Reflections | Daytime Lighting](https://dev.epicgames.com/community/api/documentation/image/8fcba551-e401-41ab-9d2d-4b98ecb8239c)
+
+_Lumen Global Illumination and Reflections | Daytime Lighting_
+
+![Lumen Global Illumination and Reflections | Nighttime Lighting](https://dev.epicgames.com/community/api/documentation/image/b090b191-c86c-49a2-a1ed-c1725e8a8c68)
+
+_Lumen Global Illumination and Reflections | Nighttime Lighting_
 
 While you explore the city in-game, use the menu to access the **World Settings** where you can adjust the **Sun Rotation**. Or, while working in the editor, you can use the keyboard shortcut **Right Ctrl + L** and drag your mouse to move the Directional Light around.
 
 [Video: 1_h0tg7jca](https://dev.epicgames.com/community/api/cms/videos/1_h0tg7jca/embed.html)
 
-For more information and details about how it works, see [Lumen Global Illumination and Reflections](https://dev.epicgames.com/documentation/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine?application_version=5.5) and [Lumen Technical Details](https://dev.epicgames.com/documentation/unreal-engine/lumen-technical-details-in-unreal-engine?application_version=5.5).
+For more information and details about how it works, see [Lumen Global Illumination and Reflections](lumen-global-illumination-and-reflections-in-unreal-engine.md) and [Lumen Technical Details](lumen-technical-details-in-unreal-engine.md).
 
 ### Nanite Virtualized Geometry
 
-Nanite virtualized geometry is used on all of the Static Meshes in the City Sample, and none make use of traditional [levels of detail](https://dev.epicgames.com/documentation/unreal-engine/creating-levels-of-detail-in-blueprints-and-python-in-unreal-engine?application_version=5.8). Nanite renders pixel scale detail and handles high object counts by intelligently doing work on only the detail that can be perceived, and no more. It does for geometry what [Virtual Texturing](https://dev.epicgames.com/documentation/unreal-engine/virtual-texturing-in-unreal-engine?application_version=5.8) does for texture detail.
+Nanite virtualized geometry is used on all of the Static Meshes in the City Sample, and none make use of traditional [levels of detail](creating-levels-of-detail-in-blueprints-and-python-in-unreal-engine.md). Nanite renders pixel scale detail and handles high object counts by intelligently doing work on only the detail that can be perceived, and no more. It does for geometry what [Virtual Texturing](virtual-texturing-in-unreal-engine.md) does for texture detail.
 
 Nanite's internal mesh format and rendering technology means that its representation changes dynamically as you move through the world, updating the level of detail on the fly and culling parts that aren't rendered on screen. Objects closer to the player camera receive more detail, while further objects receive less, all the while keeping on screen detail uniform.
 
@@ -427,7 +268,7 @@ Use any one of the visualization modes that Nanite offers to see how it renders 
 
 _Nanite's Overview visualization mode._
 
-For more information about how to use and configure Nanite for your own projects, see the [Nanite Virtualized Geometry](https://dev.epicgames.com/documentation/unreal-engine/nanite-virtualized-geometry-in-unreal-engine?application_version=5.5) documentation.
+For more information about how to use and configure Nanite for your own projects, see the [Nanite Virtualized Geometry](nanite-virtualized-geometry-in-unreal-engine.md) documentation.
 
 ### Temporal Super Resolution
 
@@ -437,62 +278,16 @@ The geometric detail and fidelity required for large, open worlds with thousands
 
 In the comparison below, you can see the quality and performance differences between captured frames rendered at native 4K and one rendered at 1080p that has been upscaled to 4K. Temporal Super Resolution makes it possible to achieve image quality near native 4K resolutions while reducing GPU frame time by nearly half in this shot from City Sample.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26055680,
-  "caption_left": "4K frames rendered at Native 4K resolution | Frame Time: 57.50 ms",
-  "image_right_id": 26055681,
-  "caption_right": "4K frames rendered at 1080p resolution (r.ScreenPercentage=50) | Frames Time: 33.37 ms",
-  "image_left": {
-    "id": 26055680,
-    "file_name": "tsr-native-4k.png",
-    "file_size": 2036103,
-    "content_type": "image/png",
-    "created_at": "2025-09-11T16:59:50.385+00:00",
-    "height": 900,
-    "width": 1600,
-    "storage_key": "ec50ca65-c981-43c4-9883-bd041e08f8d6",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26055681,
-    "file_name": "tsr-4k-upscale.png",
-    "file_size": 2035902,
-    "content_type": "image/png",
-    "created_at": "2025-09-11T16:59:50.582+00:00",
-    "height": 900,
-    "width": 1600,
-    "storage_key": "6cf260b1-492f-48a1-b633-daf4ffcc9566",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "ec50ca65-c981-43c4-9883-bd041e08f8d6",
-  "image_right_storage_key": "6cf260b1-492f-48a1-b633-daf4ffcc9566",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![4K frames rendered at Native 4K resolution | Frame Time: 57.50 ms](https://dev.epicgames.com/community/api/documentation/image/ec50ca65-c981-43c4-9883-bd041e08f8d6)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can right-click and save each of the images in the comparison slider at their full-resolution to inspect the quality similarities.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+_4K frames rendered at Native 4K resolution | Frame Time: 57.50 ms_
+
+![4K frames rendered at 1080p resolution (r.ScreenPercentage=50) | Frames Time: 33.37 ms](https://dev.epicgames.com/community/api/documentation/image/6cf260b1-492f-48a1-b633-daf4ffcc9566)
+
+_4K frames rendered at 1080p resolution (r.ScreenPercentage=50) | Frames Time: 33.37 ms_
+
+> [!TIP]
+> You can right-click and save each of the images in the comparison slider at their full-resolution to inspect the quality similarities.
 
 ### Virtual Shadow Maps
 
@@ -504,45 +299,15 @@ In the comparison below looking down on the cityscape, you can see the quality a
 
 Compare that with Cascaded Shadow Maps where you must decide where in the scene you want to have that detail. Shadows maps are not well-suited for high quality detail over large areas without incurring significant performance cost. Note how shadows in the distance are not sharp and shadowing on the ground appears to just shade everything rather than individual objects.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26055682,
-  "caption_left": "Virtual Shadow Maps",
-  "image_right_id": 26055683,
-  "caption_right": "Cascaded Shadow Maps",
-  "image_left": {
-    "id": 26055682,
-    "file_name": "shadow-vsm.png",
-    "file_size": 2670795,
-    "content_type": "image/png",
-    "created_at": "2025-09-11T16:59:50.714+00:00",
-    "height": 857,
-    "width": 1600,
-    "storage_key": "36c04120-f935-4a25-ba8d-2569fb14678b",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26055683,
-    "file_name": "shadow-csm.png",
-    "file_size": 2593084,
-    "content_type": "image/png",
-    "created_at": "2025-09-11T16:59:51.004+00:00",
-    "height": 857,
-    "width": 1600,
-    "storage_key": "c1f076f4-a525-4f8b-afe7-5acb1c854faf",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "36c04120-f935-4a25-ba8d-2569fb14678b",
-  "image_right_storage_key": "c1f076f4-a525-4f8b-afe7-5acb1c854faf",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Virtual Shadow Maps](https://dev.epicgames.com/community/api/documentation/image/36c04120-f935-4a25-ba8d-2569fb14678b)
 
-See the [Virtual Shadow Maps](https://dev.epicgames.com/documentation/unreal-engine/virtual-shadow-maps-in-unreal-engine?application_version=5.5) documentation to learn more about how to use and configure it for your own projects.
+_Virtual Shadow Maps_
+
+![Cascaded Shadow Maps](https://dev.epicgames.com/community/api/documentation/image/c1f076f4-a525-4f8b-afe7-5acb1c854faf)
+
+_Cascaded Shadow Maps_
+
+See the [Virtual Shadow Maps](virtual-shadow-maps-in-unreal-engine.md) documentation to learn more about how to use and configure it for your own projects.
 
 ### Post Processing Local Exposure
 
@@ -550,43 +315,13 @@ See the [Virtual Shadow Maps](https://dev.epicgames.com/documentation/unreal-eng
 
 In games with a dynamic time-of-day system or like City Sample where you can change the lighting dynamically, scenes can easily be under or over-exposed in parts of the rendered image. Take for example the scene below, the sun lit area is very bright and the area under the bridge, without using Local Exposure adjustments, is very shadowed. Local Exposure helps achieve more consistent results when carefully crafted lighting per-scene is not feasible, like in City Sample where players can explore the environment at will.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26055684,
-  "caption_left": "Post Processing with Local Exposure",
-  "image_right_id": 26055685,
-  "caption_right": "Post Processing with only Exposure",
-  "image_left": {
-    "id": 26055684,
-    "file_name": "ppv-local-exposure.png",
-    "file_size": 973196,
-    "content_type": "image/png",
-    "created_at": "2025-09-11T16:59:51.359+00:00",
-    "height": 528,
-    "width": 1265,
-    "storage_key": "a6f416fd-3c05-4207-98e7-be20e03c4877",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26055685,
-    "file_name": "ppv-exposure-only.png",
-    "file_size": 930073,
-    "content_type": "image/png",
-    "created_at": "2025-09-11T16:59:51.571+00:00",
-    "height": 528,
-    "width": 1265,
-    "storage_key": "892a51c8-56c6-4cd6-912e-a883073ac346",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "a6f416fd-3c05-4207-98e7-be20e03c4877",
-  "image_right_storage_key": "892a51c8-56c6-4cd6-912e-a883073ac346",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Post Processing with Local Exposure](https://dev.epicgames.com/community/api/documentation/image/a6f416fd-3c05-4207-98e7-be20e03c4877)
+
+_Post Processing with Local Exposure_
+
+![Post Processing with only Exposure](https://dev.epicgames.com/community/api/documentation/image/892a51c8-56c6-4cd6-912e-a883073ac346)
+
+_Post Processing with only Exposure_
 
 ## Procedurally Generated and Populated City
 
@@ -601,65 +336,15 @@ Houdini is used to handle all the upfront work of generating the city shape, the
 
 The generated city data contains all sorts of metadata that can be used by other tools in the Unreal Engine 5, including the Artificial Intelligence system that drives the traffic and crowd simulations. Buildings are constructed from a volume. The building generator uses a shape grammar language to style the building volume. Each different building style has a different set of rules. A given volume can also be split into two different styles: one for the bottom of the building and one for the remaining top section.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The City Sample project includes the source files needed to procedurally generate your own city using Houdini and Houdini Engine. You will need a license from SideFX in order to use the City Building Generator asset in the engine with Houdini. The Houdini source files are located in the CitySample root folder and are named <code>CitySample_HoudiniFiles.zip</code>.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "The City Sample was developed using the following versions:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "Houdini: 18.5.532",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "Houdini Engine: 3.5.2",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Guided walk throughs for using these files to generate your own city with roads and freeway network will follow in the near future.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The City Sample project includes the source files needed to procedurally generate your own city using Houdini and Houdini Engine. You will need a license from SideFX in order to use the City Building Generator asset in the engine with Houdini. The Houdini source files are located in the CitySample root folder and are named `CitySample_HoudiniFiles.zip`.
+>
+> The City Sample was developed using the following versions:
+>
+> - Houdini: 18.5.532
+> - Houdini Engine: 3.5.2
+>
+> Guided walk throughs for using these files to generate your own city with roads and freeway network will follow in the near future.
 
 Houdini uses a node graph that flows from top to bottom. Each node is a program that executes a task on its input and outputs the result to be passed to other nodes, just like a material graph in Unreal Engine. The main city is built in stages that follow this structure:
 
@@ -686,7 +371,7 @@ The Entire world in City Sample uses the **One File Per Actor** (OFPA) system. I
 
 For developers working in the Level Editor, nothing about your workflow has changed. You can still edit a Level by opening a single map file and making your changes. However, for those who work collaboratively using a version control system, the underlying system now tracks each Actor as a separate file, meaning that designers and artists can edit different objects and layers of the same Level without encountering conflicts when committing changes.
 
-To learn more about setting up and using this feature in your own projects, see [One File Per Actor](https://dev.epicgames.com/documentation/unreal-engine/one-file-per-actor-in-unreal-engine?application_version=5.8).
+To learn more about setting up and using this feature in your own projects, see [One File Per Actor](one-file-per-actor-in-unreal-engine.md).
 
 ### World Partition
 
@@ -698,7 +383,7 @@ The **World Partition** system solves this problem and simplifies the process as
 
 _The Level Editor with part of the Big City loaded using World Partition._
 
-To learn more about setting up and using this system in your own open world projects, see [World Partition](https://dev.epicgames.com/documentation/unreal-engine/world-partition-in-unreal-engine?application_version=5.8).
+To learn more about setting up and using this system in your own open world projects, see [World Partition](world-partition-in-unreal-engine.md).
 
 ### Data Layers
 
@@ -708,7 +393,7 @@ The City Sample makes use of Data Layers by organizing them into different sets 
 
 ![World Partition Day Layers Outliner Window](https://dev.epicgames.com/community/api/documentation/image/89197049-c921-4be0-b837-0d5704943017)
 
-For more information about setting up and using layers to organize objects in your scenes, see [World Partition - Data Layers](https://dev.epicgames.com/documentation/unreal-engine/world-partition-data-layers-in-unreal-engine?application_version=5.8).
+For more information about setting up and using layers to organize objects in your scenes, see [World Partition - Data Layers](world-partition-data-layers-in-unreal-engine.md).
 
 ## Simulating Real-World Systems
 
@@ -744,7 +429,7 @@ To start creating your own film-quality digital humans, start using the [MetaHum
 
 The **Artificial Intelligence** features of Unreal Engine 5 bring the city and world around it to life. Many of these features are new to the engine and are considered experimental at this time. You can dive into the City Sample and explore how they work for this project.
 
-For more information about these features developed for Unreal Engine 5 and used in the City Sample, see the [Artificial Intelligence](https://dev.epicgames.com/documentation/unreal-engine/artificial-intelligence-in-unreal-engine?application_version=5.8) documentation.
+For more information about these features developed for Unreal Engine 5 and used in the City Sample, see the [Artificial Intelligence](artificial-intelligence-in-unreal-engine.md) documentation.
 
 #### MassEntity
 
@@ -778,7 +463,7 @@ The Mass Spawner supports many distribution possibilities for entities in the wo
 
 [Video: V_J8Df8Q](https://dev.epicgames.com/community/api/cms/videos/V_J8Df8Q/embed.html)
 
-Learn more about this feature by visiting [MassEntity](https://dev.epicgames.com/documentation/unreal-engine/mass-entity-in-unreal-engine?application_version=5.8) in the Unreal Engine 5 documentation.
+Learn more about this feature by visiting [MassEntity](mass-entity-in-unreal-engine.md) in the Unreal Engine 5 documentation.
 
 #### ZoneGraph
 
@@ -796,32 +481,16 @@ The **Zone Shape** component can be added to the world from the **Place Actors**
 
 You can find these StateTree assets specified in the Mass Entity Definition data asset of Crowds. The Traffic System does not run on StateTree behavior. For example, see the data asset named **CrowdStateTree** in the `Content/AI` folder.
 
-Learn more about this feature by visiting [StateTree](https://dev.epicgames.com/documentation/unreal-engine/state-tree-in-unreal-engine?application_version=5.8) in the Unreal Engine 5 documentation.
+Learn more about this feature by visiting [StateTree](state-tree-in-unreal-engine.md) in the Unreal Engine 5 documentation.
 
 #### Smart Objects
 
 **Smart Objects** are a collection of Actors placed in a level that the AI agents and players can interact with.The system is configurable and adds an unprecedented level of interactivity to your scene.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "These did not ship as part of the developed city, but you can explore them on your own in the <strong>MassCrowd</strong> test map included with the sample project.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> These did not ship as part of the developed city, but you can explore them on your own in the **MassCrowd** test map included with the sample project.
 
-Learn more about this feature by visiting [Smart Objects](https://dev.epicgames.com/documentation/unreal-engine/smart-objects-in-unreal-engine?application_version=5.8) in the Unreal Engine 5 documentation.
+Learn more about this feature by visiting [Smart Objects](smart-objects-in-unreal-engine.md) in the Unreal Engine 5 documentation.
 
 ## Chaos Vehicles
 
@@ -837,7 +506,7 @@ The Chaos Vehicle system also supports a robust deformation system using Control
 
 ![Chaos Vehicle Physics](https://dev.epicgames.com/community/api/documentation/image/5ee9094d-a0d7-4309-aaed-1402e5cfb638)
 
-For more information about setting up and using vehicles in Unreal Engine 5, see [Chaos Vehicles](https://dev.epicgames.com/documentation/unreal-engine/vehicles-in-unreal-engine?application_version=5.8).
+For more information about setting up and using vehicles in Unreal Engine 5, see [Chaos Vehicles](vehicles-in-unreal-engine.md).
 
 ### Tuning Vehicle Handling
 
@@ -849,7 +518,7 @@ The drivable vehicle Blueprints end with "\_Sandbox" in their name, like `BP_veh
 
 ### Dynamic Vehicle Deformation
 
-The vehicles in City Sample make use of [Control Rig](https://dev.epicgames.com/documentation/unreal-engine/control-rig-in-unreal-engine?application_version=5.8) with the Chaos Vehicle system to apply unique deformations to each vehicle. This means that each crash is achieved dynamically by utilizing the vehicle's driving dynamics. Collisions are detected using several physics bodies placed around the vehicle's body, and constraint plasticity provides the ability for physics constraints to permanently deform after passing a specified threshold.
+The vehicles in City Sample make use of [Control Rig](control-rig-in-unreal-engine.md) with the Chaos Vehicle system to apply unique deformations to each vehicle. This means that each crash is achieved dynamically by utilizing the vehicle's driving dynamics. Collisions are detected using several physics bodies placed around the vehicle's body, and constraint plasticity provides the ability for physics constraints to permanently deform after passing a specified threshold.
 
 The vehicle Control Rig contains movable constraints that are locked along a single axis. As they are moved along that axis, they will deform part of the car's body. In the City Sample, a single Control Rig is used for all drivable vehicles to apply dynamic deformation. It is named **CR\_Frame\_Destructible** and located in the `Content/Vehicle/Animation` folder of the Content Browser.
 
@@ -871,7 +540,7 @@ MetaSounds empower designers with production efficiency tools, like the **Preset
 
 In addition to the developed MetaSounds system, the City Sample also includes experimental designs, tools, and systems for bringing procedurally generated worlds to life with sound.
 
-Learn more about this system by visiting [MetaSounds](https://dev.epicgames.com/documentation/unreal-engine/metasounds-in-unreal-engine?application_version=5.8) in the Unreal Engine 5 documentation.
+Learn more about this system by visiting [MetaSounds](metasounds-in-unreal-engine.md) in the Unreal Engine 5 documentation.
 
 ### Vehicle Audio
 
@@ -918,6 +587,6 @@ The City Sample project provides all the source files necessary to generate your
 
 In the first guide you will use Houdini to setup and generate procedural data used to create your own city with its own road network, freeway system, building zones, and more. The data exported from Houdini is then used in the second guide to populate and build your city using Unreal Engine tools and features.
 
-- [Related Document](en-us/unreal-engine/city-sample-quick-start-for-generating-a-city-and-freeway-using-houdini.md)
+- [City Sample Quick Start - Generating a City and Freeway using Houdini](city-sample-quick-start-for-generating-a-city-and-freeway-using-houdini.md) — A guide using Houdini with City Sample source files to generate your own procedural city in Unreal Engine.
 
-- [Related Document](en-us/unreal-engine/city-sample-quick-start-for-generating-a-city-and-freeway-in-unreal-engine-5.md)
+- [City Sample Quick Start - Generating a City and Freeway in Unreal Engine 5](city-sample-quick-start-for-generating-a-city-and-freeway-in-unreal-engine-5.md) — A guide for using procedural data generatedin Houdini to create a city in Unreal Engine 5.

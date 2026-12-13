@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Fully realize your virtual production workflows in Unreal Engine by learning about Slay and its cinematic techniques.
+
 Virtual production is supported in Unreal Engine through the use of various cinematic tools, rendering features, and workflows. The Slay sample, built by **[Mold3D Studio](https://www.mold3dstudio.com/)**, was created to demonstrate techniques, rendering features, and workflows that can be achieved when considering virtual production in Unreal Engine.
 
 This document provides an overview of how to view the Slay sample, as well as the workflows and production techniques that were used to create it.
@@ -18,11 +20,11 @@ This document provides an overview of how to view the Slay sample, as well as th
 To set up a project with the Slay sample, follow these steps:
 
 1. Access the [Slay sample](https://fab.com/s/6066e5de148a) from **Fab** and click **Add to My Library** for the project file to show in the **Epic Games Launcher**. Alternatively, you can search for the sample project using Fab in Launcher, or the Fab plugin for UE.
-2. From the **Epic Games Launcher**, go to **Unreal Engine > Library > Fab Library** to access the project.
+2. From the **Epic Games Launcher**, go to **Unreal Engine > Library > Fab Library** to access the project. > [!NOTE] > Sample projects only appear in **Fab Library** when you install the compatible engine version.
 3. Click **Create Project** and follow the on-screen instructions to download the sample and start a new project.
 4. Open your new project in the Unreal Editor.
 
-To learn more about accessing sample content from Fab, see [Samples and Tutorials](https://dev.epicgames.com/documentation/unreal-engine/samples-and-tutorials-for-unreal-engine?application_version=5.8).
+To learn more about accessing sample content from Fab, see [Samples and Tutorials](samples-and-tutorials-for-unreal-engine.md).
 
 ## Viewing the Slay Sequence
 
@@ -30,11 +32,11 @@ To view the Slay sequence, click the **Cinematics** button in the main toolbar a
 
 ![open slay cinematic](https://dev.epicgames.com/community/api/documentation/image/7845ad8f-997e-49d1-96af-a9cddf7a0a3a)
 
-This will open the **[Master Sequence](https://dev.epicgames.com/documentation/unreal-engine/sequences-shots-and-takes-in-unreal-engine?application_version=5.5)** for the Slay cinematic. You can see the multiple shots used to assemble the full sequence in this view.
+This will open the **[Master Sequence](sequences-shots-and-takes-in-unreal-engine.md)** for the Slay cinematic. You can see the multiple shots used to assemble the full sequence in this view.
 
 ![slay master sequence](https://dev.epicgames.com/community/api/documentation/image/80186d3f-b41a-4793-aca2-66778a584ed1)
 
-Select the **Camera** button on the Shot Track to look through the **[Cameras](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8)** for each shot, and click the **Play** button to play the sequence.
+Select the **Camera** button on the Shot Track to look through the **[Cameras](cinematic-cameras-in-unreal-engine.md)** for each shot, and click the **Play** button to play the sequence.
 
 ![play slay sequence](https://dev.epicgames.com/community/api/documentation/image/290c3309-145f-416b-9de5-7d622c0109d2)
 
@@ -46,11 +48,15 @@ The Temple Level was built using a combination of unique assets and **[Quixel Me
 
 You can view some of the Quixel Megascan assets used in the Slay sample by navigating to the **[Quixel Megascan](https://quixel.com/megascans/home)** website. Some notable examples include:
 
+- **[Gravestones](https://quixel.com/megascans/home?category=3D%20asset&category=historical&category=feudal%20japan&category=gravestone&search=gravestone)** in the Temple courtyard. ![quixel megascan grave](https://dev.epicgames.com/community/api/documentation/image/213fbecf-fd11-42b0-be07-c5faa53376f4)
+- **[Location or era-specific props](https://quixel.com/megascans/home?category=3D%20asset&search=japan)** placed around the Level. ![quixel megascan japan props](https://dev.epicgames.com/community/api/documentation/image/761c6757-1241-4a0e-baa2-77367edff6f5)
+- **[Grass](https://quixel.com/megascans/home?category=3D%20plant&category=grass)** and other foliage placed in the gardens and other areas. ![quixel megascan grass](https://dev.epicgames.com/community/api/documentation/image/ee0b331a-6771-4c26-811b-5c61c65f0b84)
+
 ## Shot-Based Workflow
 
-The Slay sequence was created using **[Sequencer](animating-characters-and-objects/Sequencer/)** and its **[Shot-Based](https://dev.epicgames.com/documentation/unreal-engine/sequences-shots-and-takes-in-unreal-engine?application_version=5.5#shots)** workflow. This was done so that each shot contains all necessary content for that shot only, rather than a larger single sequence. This setup allows for quick modifications to the sequence as a whole, as shots can be **[edited, trimmed, and re-arranged](https://dev.epicgames.com/documentation/unreal-engine/sequences-shots-and-takes-in-unreal-engine?application_version=5.5#shot-sections)**, just like in any non-linear editing software.
+The Slay sequence was created using **[Sequencer](animating-characters-and-objects/Sequencer/)** and its **[Shot-Based](sequences-shots-and-takes-in-unreal-engine.md#shots)** workflow. This was done so that each shot contains all necessary content for that shot only, rather than a larger single sequence. This setup allows for quick modifications to the sequence as a whole, as shots can be **[edited, trimmed, and re-arranged](sequences-shots-and-takes-in-unreal-engine.md#shot-sections)**, just like in any non-linear editing software.
 
-In the Master Sequence **TF\_Edit**, you can see all the shots arranged in the **Shot Track**. Additionally there are **[Audio Tracks](https://dev.epicgames.com/documentation/unreal-engine/cinematic-audio-track-in-unreal-engine?application_version=5.8)** for playing audio that has been timed to the sequence edit, and a **[Fade Track](https://dev.epicgames.com/documentation/unreal-engine/cinematic-color-fade-track-in-unreal-engine?application_version=5.8)** for controlling the fade to and from black.
+In the Master Sequence **TF\_Edit**, you can see all the shots arranged in the **Shot Track**. Additionally there are **[Audio Tracks](cinematic-audio-track-in-unreal-engine.md)** for playing audio that has been timed to the sequence edit, and a **[Fade Track](cinematic-color-fade-track-in-unreal-engine.md)** for controlling the fade to and from black.
 
 ![slay master sequence](https://dev.epicgames.com/community/api/documentation/image/ebe9ec78-f18e-4315-91dc-5600d893c34a)
 
@@ -58,34 +64,18 @@ Double-click any shot to open and view its contents.
 
 ### Level Visibility
 
-The first shot of Slay is an exterior view of the Temple. Because of this unique angle, it was necessary to create a custom **[Landscape](https://dev.epicgames.com/documentation/unreal-engine/landscape-outdoor-terrain-in-unreal-engine?application_version=5.8)** and assets for a Level that only is visible for the duration of **Shot TF0010\_02**. The Level's visibility is controlled by the **[Level Visibility Track](https://dev.epicgames.com/documentation/unreal-engine/cinematic-level-visibility-track-in-unreal-engine?application_version=5.8)**, and can be seen in shot **TF0010\_02** (Shot 1)
+The first shot of Slay is an exterior view of the Temple. Because of this unique angle, it was necessary to create a custom **[Landscape](landscape-outdoor-terrain-in-unreal-engine.md)** and assets for a Level that only is visible for the duration of **Shot TF0010\_02**. The Level's visibility is controlled by the **[Level Visibility Track](cinematic-level-visibility-track-in-unreal-engine.md)**, and can be seen in shot **TF0010\_02** (Shot 1)
 
 With the Level Visibility Track placed inside the shot, it will evaluate only for the duration of the shot. In this case, the Level containing the lower-resolution Landscape for use when inside the Temple is hidden, and the Level containing higher-resolution Landscape and other assets is displayed instead.
 
 ![slay level visibility terrain](https://dev.epicgames.com/community/api/documentation/image/308cad99-5859-4105-9c19-1c17309e8d72)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can manually preview the higher-resolution Landscape Level by navigating to the <strong><a data-document-id=\"3222861\" href=\"https://dev.epicgames.com/documentation/unreal-engine/working-with-levels-in-unreal-engine?application_version=5.8\">Levels</a></strong> panel, enabling <strong>Terrain_TF0010,</strong> and disabling <strong>Terrain</strong>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You can manually preview the higher-resolution Landscape Level by navigating to the **[Levels](working-with-levels-in-unreal-engine.md)** panel, enabling **Terrain\_TF0010,** and disabling **Terrain**.
 
 ### Using Spawnables
 
-**[Spawnables](https://dev.epicgames.com/documentation/unreal-engine/spawn-temporary-actors-in-unreal-engine-cinematics?application_version=5.5)** are Actors that are spawned and typically exist only for the duration of a single sequence. These are used extensively in several shots throughout the Slay sequence in order to address problems unique to each shot. Since each shot is its own sequence, spawnables will only exist for the duration of a shot, making it easier to manage these Actors.
+**[Spawnables](spawn-temporary-actors-in-unreal-engine-cinematics.md)** are Actors that are spawned and typically exist only for the duration of a single sequence. These are used extensively in several shots throughout the Slay sequence in order to address problems unique to each shot. Since each shot is its own sequence, spawnables will only exist for the duration of a shot, making it easier to manage these Actors.
 
 An example of a spawnable Actor can be seen in **Shot TF0020\_01** (Shot 2). In this example, the original static mesh door is hidden and replaced with a spawnable **Skeletal Mesh** door, containing animation to match the character's movement as she opens it. When the shot ends, the door is unspawned automatically.
 
@@ -107,28 +97,12 @@ When a shot or subscene is opened from a parent sequence, it will be displayed w
 
 [Video: V_p7od1T](https://dev.epicgames.com/community/api/cms/videos/V_p7od1T/embed.html)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This context view can be enabled or disabled by toggling <strong>Evaluate Sub Sequences In Isolation</strong> from Sequencer's <a data-document-id=\"3231539\" href=\"https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-toolbar-in-unreal-engine?application_version=5.8\">Playback Menu</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This context view can be enabled or disabled by toggling **Evaluate Sub Sequences In Isolation** from Sequencer's [Playback Menu](sequencer-cinematic-toolbar-in-unreal-engine.md).
 
 ### Camera Animation
 
-The Camera animation for Slay was **[created](https://dev.epicgames.com/documentation/unreal-engine/how-to-animate-cinematic-cameras-in-unreal-engine?application_version=5.8)** entirely in Sequencer. In some cases, additive camera animation is also used to enhance the camera movement. This is done using **[Camera Animation Sequences](https://dev.epicgames.com/documentation/unreal-engine/template-sequences-in-unreal-engine?application_version=5.8)**, which are a form of **[Template Sequence](https://dev.epicgames.com/documentation/unreal-engine/template-sequences-in-unreal-engine?application_version=5.8)**.
+The Camera animation for Slay was **[created](how-to-animate-cinematic-cameras-in-unreal-engine.md)** entirely in Sequencer. In some cases, additive camera animation is also used to enhance the camera movement. This is done using **[Camera Animation Sequences](template-sequences-in-unreal-engine.md)**, which are a form of **[Template Sequence](template-sequences-in-unreal-engine.md)**.
 
 ![additive camera animation](https://dev.epicgames.com/community/api/documentation/image/1a66ab02-3b4c-49cf-8d97-04a5874ccf7f)
 
@@ -142,7 +116,7 @@ Lighting, Materials, and Effect usage plays a critical role in the Slay sample. 
 
 ### Lighting Workflows
 
-As mentioned [previously](https://dev.epicgames.com/documentation/unreal-engine/slay-sample-project-for-unreal-engine?application_version=5.8), lighting and other workflows can occur within Subscenes. Here, a typical lighting workflow would be to add your necessary **Light Actors** to the sequence as **[Spawnables](https://dev.epicgames.com/documentation/unreal-engine/spawn-temporary-actors-in-unreal-engine-cinematics?application_version=5.5)**. This is done so that the lights will only remain visible for the duration of the shot, and do not need to be manually turned on or off.
+As mentioned [previously](slay-sample-project-for-unreal-engine.md), lighting and other workflows can occur within Subscenes. Here, a typical lighting workflow would be to add your necessary **Light Actors** to the sequence as **[Spawnables](spawn-temporary-actors-in-unreal-engine-cinematics.md)**. This is done so that the lights will only remain visible for the duration of the shot, and do not need to be manually turned on or off.
 
 ![spawnable light](https://dev.epicgames.com/community/api/documentation/image/188e0cef-c8ea-4c67-a5b8-605e23b29ac7)
 
@@ -160,7 +134,7 @@ In some other cases, it may be necessary to hide certain meshes to let light pas
 
 ![hide level for lights](https://dev.epicgames.com/community/api/documentation/image/9e7d3cd3-0050-4d7b-80f2-8944081a6179)
 
-**[Lighting Channels](https://dev.epicgames.com/documentation/unreal-engine/using-lighting-channels-in-unreal-engine?application_version=5.5)** are also used in Slay to control how lights affect the environment and characters. In this case, spawnable lights are only affecting **Channel 2**. This same channel is then enabled on all Characters, causing them to be lit by these lights. The environment is not lit by these lights because those meshes only have **Channel 0** enabled.
+**[Lighting Channels](using-lighting-channels-in-unreal-engine.md)** are also used in Slay to control how lights affect the environment and characters. In this case, spawnable lights are only affecting **Channel 2**. This same channel is then enabled on all Characters, causing them to be lit by these lights. The environment is not lit by these lights because those meshes only have **Channel 0** enabled.
 
 ![lighting channels](https://dev.epicgames.com/community/api/documentation/image/074fa2ca-054b-47c6-8a46-d319216884c8)
 
@@ -182,7 +156,7 @@ The Slay sample was created to be rendered as **Final Pixel** out, showcasing th
 
 ### Post Process Volume
 
-**[Post Processing](https://dev.epicgames.com/documentation/unreal-engine/post-process-effects-in-unreal-engine?application_version=5.8)** is used in the scene to control **Ray Tracing** effects such as **Global Illumination, Reflections,** and **Shadows**. Color correction is also applied using **[Color Grading and the Filmic Tonemapper](https://dev.epicgames.com/documentation/unreal-engine/color-grading-and-the-filmic-tonemapper-in-unreal-engine?application_version=5.8)** properties.
+**[Post Processing](post-process-effects-in-unreal-engine.md)** is used in the scene to control **Ray Tracing** effects such as **Global Illumination, Reflections,** and **Shadows**. Color correction is also applied using **[Color Grading and the Filmic Tonemapper](color-grading-and-the-filmic-tonemapper-in-unreal-engine.md)** properties.
 
 To view the post process properties being used in Slay, select the **Post Process Volume** in the Level. It can be found by searching for it in the .
 
@@ -190,84 +164,29 @@ To view the post process properties being used in Slay, select the **Post Proces
 
 You can preview the effects of the Post Process Volume by enabling or disabling the **Enabled** property in its details. Using post processing can help you in making your scenes appear more vibrant.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26056533,
-  "caption_left": "Post Processing Off",
-  "image_right_id": 26056534,
-  "caption_right": "Post Processing On",
-  "image_left": {
-    "id": 26056533,
-    "file_name": "PostOff.png",
-    "file_size": 516619,
-    "content_type": "image/png",
-    "created_at": "2025-09-11T20:14:54.276+00:00",
-    "height": 419,
-    "width": 1010,
-    "storage_key": "8a3a285f-8e81-4713-8368-40174900179e",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26056534,
-    "file_name": "PostOn.png",
-    "file_size": 569966,
-    "content_type": "image/png",
-    "created_at": "2025-09-11T20:14:54.431+00:00",
-    "height": 419,
-    "width": 1010,
-    "storage_key": "dcdd9cd5-6458-4500-9b94-601cb563314a",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "8a3a285f-8e81-4713-8368-40174900179e",
-  "image_right_storage_key": "dcdd9cd5-6458-4500-9b94-601cb563314a",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Post Processing Off](https://dev.epicgames.com/community/api/documentation/image/8a3a285f-8e81-4713-8368-40174900179e)
+
+_Post Processing Off_
+
+![Post Processing On](https://dev.epicgames.com/community/api/documentation/image/dcdd9cd5-6458-4500-9b94-601cb563314a)
+
+_Post Processing On_
 
 ### Viewport Optimization
 
-As Slay is a graphically intense project, it became necessary to optimize the editor viewport experience to ensure smooth, reliable performance when working in Unreal Engine. This was done by setting certain [Console Variables](https://dev.epicgames.com/documentation/unreal-engine/cinematic-rendering-image-quality-settings-in-unreal-engine?application_version=5.8) within the **DefaultEngine.ini** **[Configuration File](https://dev.epicgames.com/documentation/unreal-engine/setting-up-your-development-environment-for-cplusplus-in-unreal-engine?application_version=5.8)**.
+As Slay is a graphically intense project, it became necessary to optimize the editor viewport experience to ensure smooth, reliable performance when working in Unreal Engine. This was done by setting certain [Console Variables](cinematic-rendering-image-quality-settings-in-unreal-engine.md#console-variables) within the **DefaultEngine.ini** **[Configuration File](setting-up-your-development-environment-for-cplusplus-in-unreal-engine.md)**.
 
 Some examples of the variables being set are:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "r.HairStrands.Enable 1.0\n\tr.HairStrands.DeepShadow.Resolution 512.0\n\tr.RayTracing.Shadows.AcceptFirstHit 1.0\n\tr.RayTracing.SkyLight.ScreenPercentage 55.0",
-  "lines_of_code": 4,
-  "id": 113088,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMTMwODgsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0NjoxMyswMDowMCJ9--8ecd0a1e7bd103e1675070936b938fb9fa5b3756b9662f99ac0dfb6ee92dc946",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+r.HairStrands.Enable 1.0
+	r.HairStrands.DeepShadow.Resolution 512.0
+	r.RayTracing.Shadows.AcceptFirstHit 1.0
+	r.RayTracing.SkyLight.ScreenPercentage 55.0
 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To view the other console variables in use, you can navigate to the <strong>Config</strong> folder located in the install location of the Slay project and open <strong>DefaultEngine.ini</strong> in a text editor.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> To view the other console variables in use, you can navigate to the **Config** folder located in the install location of the Slay project and open **DefaultEngine.ini** in a text editor.
 
 ### Movie Render Queue Settings
 
@@ -287,28 +206,27 @@ To see the settings being used, click the **Slay\_MovieRenderQueue\_Preset** set
 
 #### Anti-Aliasing
 
-In order to reduce image noise, as well as to produce smoother edges and motion blur, [Anti-Aliasing](https://dev.epicgames.com/documentation/unreal-engine/cinematic-rendering-image-quality-settings-in-unreal-engine?application_version=5.8) is used with **Temporal Sample Count** set to **19**.
+In order to reduce image noise, as well as to produce smoother edges and motion blur, [Anti-Aliasing](cinematic-rendering-image-quality-settings-in-unreal-engine.md#anti-aliasing) is used with **Temporal Sample Count** set to **19**.
 
 ![slay anti aliasing render settings](https://dev.epicgames.com/community/api/documentation/image/25b6d5ce-bfae-4a0c-98b5-55e1a9ea4863)
 
 #### Console Variables
 
-To increase graphical fidelity in several areas including **Motion Blur**, **Subsurface Scattering**, and **Raytracing**, the following [Console Variables](https://dev.epicgames.com/documentation/unreal-engine/cinematic-rendering-image-quality-settings-in-unreal-engine?application_version=5.8) are used:
+To increase graphical fidelity in several areas including **Motion Blur**, **Subsurface Scattering**, and **Raytracing**, the following [Console Variables](cinematic-rendering-image-quality-settings-in-unreal-engine.md#console-variables) are used:
 
 ![slay console variable render settings](https://dev.epicgames.com/community/api/documentation/image/14484424-51df-4bbe-9f54-4ac593b30872)
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "r.MotionBlurQuality 4.0\n\tr.MotionBlurSeparable 1.0\n\tr.DepthOfFieldQuality 4.0\n\tr.ScreenPercentage 125.0\n\tr.ViewDistanceScale 50.0\n\tr.SSS.Quality 1.0\n\tr.SSR.Quality 4.0\n\tr.Shadow.DistanceScale 10.0\n\tr.ShadowQuality 5.0\n\tr.Shadow.RadiusThreshold 0.001\n",
-  "lines_of_code": 22,
-  "id": 113089,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMTMwODksInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0NjoxMyswMDowMCJ9--1d6cae2739d04c0d427c7046ac8a8ffb3b92941470a490df523abdf040ba7674",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+r.MotionBlurQuality 4.0
+	r.MotionBlurSeparable 1.0
+	r.DepthOfFieldQuality 4.0
+	r.ScreenPercentage 125.0
+	r.ViewDistanceScale 50.0
+	r.SSS.Quality 1.0
+	r.SSR.Quality 4.0
+	r.Shadow.DistanceScale 10.0
+	r.ShadowQuality 5.0
+	r.Shadow.RadiusThreshold 0.001
 ```
+
+<!-- truncated: 10 of 22 lines --> — see [source](slay-sample-project-for-unreal-engine.md)

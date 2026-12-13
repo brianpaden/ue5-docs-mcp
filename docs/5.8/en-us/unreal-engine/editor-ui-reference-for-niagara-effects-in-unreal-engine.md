@@ -4,9 +4,13 @@
 
 > Application Version: 5.8
 
+This page describes the user interface (UI) of the Niagara Emitter and System Editor.
+
 ## Overview
 
 The Niagara Editor can be opened by double-clicking on any Niagara emitter or system, or through the context menu by right-clicking on a Niagara emitter or system and selecting **Edit**. This document identifies and describes the parts of the Niagara Editor. Because the user interface (UI) of the editor is mostly the same for both emitters and systems, descriptions for both have been included.
+
+![Editor Fullscreen](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b47c47ba-af04-4764-ad00-571e9da1e11d/ue5_01-editor-fullscreen.png)
 
 Click image for full size.
 
@@ -23,11 +27,17 @@ Click image for full size.
 
 ## Menu
 
+![Menu Bar](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ac686c1f-4126-422f-b84c-5ed555371a3e/ue5_02-menu-bar.png)
+
 Click image for full size.
 
-The tables below only describe commands that apply to the Niagara Editor itself; there may be additional commands displayed in those menus that open Asset editors or other parts of Unreal Editor.
+> [!NOTE]
+>
+> The tables below only describe commands that apply to the Niagara Editor itself; there may be additional commands displayed in those menus that open Asset editors or other parts of Unreal Editor.
 
 ### File
+
+![File Menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7a77c6d1-1593-4e41-b31c-49774e9fa718/ue5_03-file-menu.png)
 
 Click image for full size.
 
@@ -41,6 +51,8 @@ Click image for full size.
 |  |  |
 
 ### Edit
+
+![Edit Menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/828e2781-f1fa-4453-83bc-87639f670971/ue5_04-edit-menu.png)
 
 Click image for full size.
 
@@ -56,6 +68,8 @@ Click image for full size.
 
 ### Asset
 
+![Asset Menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d90f8030-0ace-4568-8834-f63e856b9f31/ue5_05-asset-menu.png)
+
 Click image for full size.
 
 | Command | Description |
@@ -68,6 +82,8 @@ Click image for full size.
 |  |  |
 
 ### Window
+
+![Window Menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ee516d96-ed8e-4011-ae58-c6b818861dd9/ue5_06-window-menu.png)
 
 Click image for full size.
 
@@ -103,6 +119,8 @@ Click image for full size.
 
 ## Tools
 
+![Tools Menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9eef4e53-5cad-4333-863d-26dc805f7692/ue5_07-tools-menu.png)
+
 Click image for full size.
 
 | Command | Description |
@@ -133,6 +151,8 @@ Click image for full size.
 
 ## Toolbar
 
+![Toolbar](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ea3f3697-c78f-4197-b581-464e318e81c4/ue5_09-toolbar.png)
+
 Click image for full size.
 
 | Tool Name | Description |
@@ -149,6 +169,8 @@ Click image for full size.
 |  |  |
 
 ## Preview Panel
+
+![Preview panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8004896d-d353-49c7-9ccf-b9ba1bbf182f/ue5_19-preview-panel.png)
 
 Click image for full size.
 
@@ -188,6 +210,8 @@ Click image for full size.
 
 ## Parameters Panel
 
+![Parameters Panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/559ebe3d-1bd5-4122-82bd-61d0e85995ee/ue5_20-parameters-panel.png)
+
 Click image for full size.
 
 This panel lists all the user exposed, system, emitter, particle, and engine-provided parameters (also called *attributes*) that are used by the active emitter or system.
@@ -195,6 +219,8 @@ This panel lists all the user exposed, system, emitter, particle, and engine-pro
 From the **Parameters** panel, you can drag and drop parameters to any appropriate node in the **System Overview**, or to any appropriate module parameter in the **Selection** panel. The number of times a parameter is referenced is shown on the right, enabling you to spot errors and make decisions on how to change your variables. If you have other emitters open, this panel pulls in data from those open emitters. This enables the user to share data between emitters. The Namespace for a parameter is displayed with a prominent icon, and you can see a tooltip that explains that Namespace when you mouse over the icon. To see more advanced Namespaces, such as parameter collections, click the **Eye** icon next to the Search bar.
 
 ## System Overview Panel
+
+![System Overview](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ca50111a-217f-41a1-b750-d68b02b4260e/ue5_21-system-overview.png)
 
 Click image for full size.
 
@@ -204,11 +230,15 @@ In a system, select an emitter in the **Timeline** panel and it will display the
 
 ### System Node
 
+![System Node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/257ece52-e9d7-40b6-84e8-fc9a860789b8/ue5_22-system-node.png)
+
 Click image for full size.
 
 The **System** Node has icons that identify each group of modules, as well as having colored dots next to modules that identify what that module or parameter affects.
 
 ### Emitter Nodes
+
+![Emitter Node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ae9b6dc8-ada1-4183-8c5c-a83e6614cbe6/ue5_23-emitter-node.png)
 
 Click image for full size.
 
@@ -216,19 +246,27 @@ Click image for full size.
 
 ## Scratch Pad Panel
 
+![Scratch Pad](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7b35ea19-8fd7-4f6b-b36a-80c5dab32224/ue5_24-scratch-pad.png)
+
 Click image for full size.
 
 With the **Scratch Pad**, you can create reusable modules or dynamic inputs that are contained locally in the active emitter or system Asset. This makes it easier to design and implement new custom modules or dynamic inputs, because you can see the results immediately within the emitter or system. You can keep or discard these at will. Once you have the result you are looking for, you can copy-paste the script to an existing Asset. You can also save it as a new Asset by right-clicking **Scratch Script Selector** and selecting **Create Asset**. The Scratch Pad also allows you to make something that is very specific to the active emitter or system, and does not need to be made into its own Asset.
 
 There are two ways to open the Scratch Pad panel in the Niagara Editor. You can open it from the **Windows** menu, the way you would show or hide any other panel. The disadvantage to this method is that when you use the Scratch Pad to build a custom module, you need to manually add that module to your overall emitter or system script in the System Overview. You also have to add the module or dynamic input starting shell yourself, by clicking the **Plus sign** icon (**+**) next to **Modules** or **Dynamic Inputs**.
 
+![Scratch Pad from Windows Menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b752a7e1-f1a6-48b8-9347-d9616bc6693a/ue5_25-scratch-pad-from-windows-menu.png)
+
 Click image for full size.
 
 The second way to open the Scratch Pad panel is to use the **Plus sign** icon (**+**) and selecting **New Scratch Pad Module**. This places a Scratch Pad module in your stack (wherever the new module will belong), which is automatically added to your script. You will also see that a shell for the new module or dynamic input is automatically added to your Scratch Pad Graph.
 
+![New Scratch Pad Module](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a1280161-5967-45e5-b5c5-6b9815f1bb5f/ue5_26-new-scratch-pad-module.png)
+
 Click image for full size.
 
 ## Selection Panel (the Stack)
+
+![Selection Panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/52ea54e7-cd27-4c83-8c9e-ef9620085b66/ue5_27-selection-panel.png)
 
 Click image for full size.
 
@@ -254,21 +292,31 @@ The UI of the Niagara Editor is somewhat complex. The next two sections will hig
 
 ### Groups in the Selection Panel
 
+![Groups in Selection Panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b463674b-aa6a-4559-b022-68bd55f7525c/ue5_28-groups-in-selection-panel.png)
+
 Click image for full size.
 
 When you click on a group in an emitter or system node, that entire group is displayed in the Selection panel. To the right of the group name, you will see a **Plus sign** icon (**+**), colored to match the group. When you click that icon, a list of available module categories displays. Click the dropdown next to the category name to expand it and see the modules in that category. Selecting the name of a module adds that module to the group.
 
-You can also click the **Plus sign** icon in the emitter or system node, directly in the System Overview. The same list will display.
+> [!NOTE]
+>
+> You can also click the **Plus sign** icon in the emitter or system node, directly in the System Overview. The same list will display.
 
 ### Modules in the Selection Panel
+
+![Modules in Selection Panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/64eddf24-4ba6-4240-9696-9cf3fb254fac/ue5_29-modules-in-selection-panel.png)
 
 Click image for full size.
 
 Depending on the module, you may want to modify a parameter value to achieve a specific outcome. To add a dynamic input, expression, or link to another attribute you can click on the dropdown arrow to the right of the value field you want to modify. A list of available categories displays. When you expand the category, you can select from a list of available options and the selected option will be applied to that value field. For example, to randomize a value you can click the dropdown and select **Dynamic Inputs > Random Ranged Float**.
 
-If you don't see a module or dynamic input you have created in the list, try unchecking **Library Only**.
+> [!TIP]
+>
+> If you don't see a module or dynamic input you have created in the list, try unchecking **Library Only**.
 
 ## Timeline Panel
+
+![Timeline Panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d66a9328-6d2d-4aa1-95f6-269335b58a5f/ue5_30-timeline-panel.png)
 
 Click image for full size.
 
@@ -276,15 +324,19 @@ With the **Timeline** panel, you can manage looping, loop count, bursts, random 
 
 In a system, the Timeline panel lists all emitters active in that System, with metadata about what kind of renderers they use and the ability to toggle which emitters are active. You can control looping behavior using the Timeline, and you can set spawn burst keys in it as well. This is driven by module metadata, which can be extended by users if needed.
 
-For more information on using Sequencer, see [Sequencer Editor](https://dev.epicgames.com/documentation/unreal-engine/cinematics-and-movie-making-in-unreal-engine?application_version=5.8).
+For more information on using Sequencer, see [Sequencer Editor](cinematics-and-movie-making-in-unreal-engine.md).
 
 ## Curves Panel
 
+![Curves](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4bad5fd9-a757-42c7-bf4d-ea3e42ce644a/ue5_31-curves.png)
+
 Click image for full size.
 
-This panel provides a Curve Editor that enables the user to adjust any values that need to change during the life of a particle, or across the life of an emitter. In order for any property to be editable within the Curve Editor, that property will need to have a Distribution type that utilizes a curve, such as *FloatfromCurve*. See the [Curve Editor User Guide](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8) page for more details on using the Curve Editor.
+This panel provides a Curve Editor that enables the user to adjust any values that need to change during the life of a particle, or across the life of an emitter. In order for any property to be editable within the Curve Editor, that property will need to have a Distribution type that utilizes a curve, such as *FloatfromCurve*. See the [Curve Editor User Guide](animation-curve-editor-in-unreal-engine.md) page for more details on using the Curve Editor.
 
 ## Niagara Log Panel
+
+![Niagara Log](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8923d801-544a-4d36-805e-edf3bcef79cf/ue5_32-niagara-log.png)
 
 Click image for full size.
 
@@ -296,6 +348,8 @@ There are some additional panels that are not displayed by default, but that can
 
 ### Attribute Spreadsheet Panel
 
+![Attribute Spreadsheet](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6380f9c2-bbf4-4a20-86e6-72f12c925055/ue5_33-attribute-spreadsheet.png)
+
 Click image for full size.
 
 With the **Attribute Spreadsheet**, you can filter and debug information coming from the CPU or GPU simulation. For all CPU VM-based effects, you can take advantage of the attribute debugger. It allows you to see the inputs to the simulation as well as the per-particle computed values.
@@ -304,11 +358,15 @@ The Attribute Spreadsheet targets the emitter or system previewed in the Preview
 
 ### Preview Scene Settings Panel
 
+![Preview Scene Settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6281d26c-4100-4cdf-bbed-74fc738ebec2/ue5_34-preview-scene-settings.png)
+
 Click image for full size.
 
 This panel contains settings for modifying the Preview panel.
 
 ### Generated Code Panel
+
+![Generated Code Panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/30da6e12-5116-48fd-a541-a8bcc49ec377/ue5_35-generated-code-panel.png)
 
 Click image for full size.
 

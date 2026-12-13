@@ -1,8 +1,10 @@
 # ReadSkeletalMeshCurves
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/ReadSkeletalMeshCurves
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/readskeletalmeshcurves
 
 > Application Version: 5.8
+
+ReadSkeletalMeshCurves (v1) Read Skeletal Mesh Curves Dataflow Node
 
 ### Description
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Developers can extend this system to validate assets with custom-scripted rulesets.
+
 The **Unreal Engine (UE) Editor** features a **Data Validation** plugin for developers to validate assets with custom-scripted rulesets. Common validation use cases include:
 
 * Checking that assets meet name conventions
@@ -33,8 +35,10 @@ Running the plugin from the command line is useful to developers who want to val
 
 `UnrealEditor-Cmd.exe <PROJECT_NAME>.uproject -run=DataValidation`
 
-* The Data Validation system only runs C++ validation rules by default.
-* Developers can extend the Data Validation system to support Blueprint and Python validation rules.
+> [!NOTE]
+>
+> * The Data Validation system only runs C++ validation rules by default.
+> * Developers can extend the Data Validation system to support Blueprint and Python validation rules.
 
 ## Validation Rules
 
@@ -53,7 +57,9 @@ Both types of validation are run by CIS, on asset save (enabled by default), and
 
 If you are implementing your own calls to `UEditorValidatorSubsystem`, you will need to handle the display of the `ValidationErrors` `FText` array yourself. The functions needed to validate an asset from its `FAssetData` or the loaded `UObject` are available to scripting as well.
 
-This section references these APIs, read them to learn more:
-
-* [IsDataValid](https://dev.epicgames.com/documentation/404)
-* [DataValidation](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/DataValidation?application_version=5.8)
+> [!NOTE]
+>
+> This section references these APIs, read them to learn more:
+>
+> * [IsDataValid](https://dev.epicgames.com/documentation/404)
+> * [DataValidation](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/DataValidation?application_version=5.8)

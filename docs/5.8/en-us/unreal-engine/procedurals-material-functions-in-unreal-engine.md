@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Procedurally generated textures and operations, such as the creation of normal maps from existing height maps.
+
 The **Procedural** Material functions provide a quick way to make simple procedurally generated textures and masks. This saves memory over having to use imported textures.
 
 ## GeneratedBand
@@ -41,7 +43,9 @@ Like the GeneratedBand function, **GeneratedOffsetBands** creates procedurally g
 
 This function serves as a quick way to make a normal map out of an existing black and white heightmap, rather than having to load a separate texture into memory.
 
-This function takes in a TextureObject (T2d) expression node, rather than a TextureSample.
+> [!NOTE]
+>
+> This function takes in a TextureObject (T2d) expression node, rather than a TextureSample.
 
 | Inputs | Description |
 | --- | --- |
@@ -56,7 +60,9 @@ This function takes in a TextureObject (T2d) expression node, rather than a Text
 
 The **NormalFromHeightMapChaos** function takes a heightmap and pans it in 4 directions, then blends the result back together to make a chaotically animated normal map.
 
-This function is considered expensive and should be used with care.
+> [!WARNING]
+>
+> This function is considered expensive and should be used with care.
 
 | Inputs | Description |
 | --- | --- |
@@ -64,9 +70,11 @@ This function is considered expensive and should be used with care.
 | **Height Bias (Scalar)** | This is the spread used to derive a proper height from the heightmap. Default value is 0.005. |
 | **Height (Scalar)** | This controls the final strength of the normal map. Default is 8. |
 
+[Video: 1\_peh259s7](https://dev.epicgames.com/community/api/cms/videos/1_peh259s7/embed.html)
 
-
-At the time of this writing, there is currently no input for a heightmap. Such an input can be added using the steps below. However, if you see a heightmap input, then this has been corrected and the steps below are not needed.
+> [!NOTE]
+>
+> At the time of this writing, there is currently no input for a heightmap. Such an input can be added using the steps below. However, if you see a heightmap input, then this has been corrected and the steps below are not needed.
 
 ![Input correction](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4f2799f4-9e87-460a-90a8-c3535a133a83/add-heightmap-input.png)
 

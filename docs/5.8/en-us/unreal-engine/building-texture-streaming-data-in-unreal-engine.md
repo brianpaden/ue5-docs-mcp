@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to build texture streaming data and visualize its accuracy.
+
 Every time a Material or Material Instance is modified and resaved, it recomputes texture streaming data related to each texture that is used.
 Per-texture data includes the UV Channel Index and Scale, where the UV Channel Index is used to sample the texture, and the Scale is the multiplication factor
 applied to the channel prior to being sampled.
@@ -39,9 +41,9 @@ When this information is missing, conservative heuristics will be used.
 This will generate component and level data to be used at runtime.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5b041b7c-6bf0-4dda-856b-4760b716e802/buildingtexturestreaming.png)
-
-
-Note that this generates the data to be used for all material quality levels and platform feature levels, using the highest quality level and supported feature level.
+> [!NOTE]
+>
+> Note that this generates the data to be used for all material quality levels and platform feature levels, using the highest quality level and supported feature level.
 
 At runtime, if the component is using fewer textures than those that were used in the build process, the unused ones will be ignored.
 
@@ -60,7 +62,9 @@ This viewmode shows the accuracy of the material scales and is used to validate 
 To inspect the material texture streaming data, you can either select a Material from the **Content Browser**, or select primitives in the scene view. The **Texture** tab in the main viewport shows where
 the selection comes from by adding "(Scene Selection)" or "(Content Browser)" to the end of the tab's label.
 
-When using Scene Selection the individual materials can not be selected and the UI will group data from all materials.
+> [!NOTE]
+>
+> When using Scene Selection the individual materials can not be selected and the UI will group data from all materials.
 
 |  |  |  |
 | --- | --- | --- |
@@ -100,7 +104,7 @@ The accuracy of the data computed during the texture streaming build can be insp
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/be21cade-c681-4b1a-9a76-45dbec64608d/showtexturestreamingaccuracies.png)
 
-These view modes will show the accuracy of the built data. When the accuracy result is too low or too high (red or green), it is sometimes possible to correct the data with manual [configuration changes](https://dev.epicgames.com/documentation/unreal-engine/texture-streaming-configuration-in-unreal-engine?application_version=5.8).
+These view modes will show the accuracy of the built data. When the accuracy result is too low or too high (red or green), it is sometimes possible to correct the data with manual [configuration changes](texture-streaming-configuration-in-unreal-engine.md).
 The texture streaming build aims at generating the best data without requiring manual tweaks.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3f6fcc21-bc39-4471-992f-3d6003ce52a3/originaltexturescene.png)
@@ -118,9 +122,11 @@ The above image is the scene used to build the texture data shown below. For all
 This shows the accuracy of the view-mesh distance computed by the streamer compared to the real GPU distance. The streamer computes the distance from the viewpoint to the texture instance axis-aligned
 bounding box (AABB). This bounding box is computed in the build process by summing up the component LOD-section AABBs that are using the texture.
 
-When the viewpoint gets very close to, or enters the AABB, this mode will always show as 2X+ over, unless the geometry fits the AABB. This is because the streamer computed distance becomes a zero value,
-while the GPU distance is typically a non-zero value. The ratio between the streamer computed distance and the GPU distance, therefore, becomes very big. This is not an error and there is no need to fix
-it at this time.
+> [!NOTE]
+>
+> When the viewpoint gets very close to, or enters the AABB, this mode will always show as 2X+ over, unless the geometry fits the AABB. This is because the streamer computed distance becomes a zero value,
+> while the GPU distance is typically a non-zero value. The ratio between the streamer computed distance and the GPU distance, therefore, becomes very big. This is not an error and there is no need to fix
+> it at this time.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ff3ef520-22f8-4bb6-af49-f095e3609695/primitivedistanceaccuracy.png)
 
@@ -144,10 +150,10 @@ Most of the textures used in a material are sampled using a scaled value of one 
 This could fail for many reasons, in which case, the streamer assumes that the texture was sampled with texcoord 0 and a scale of 1.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/be998143-efdb-4e78-b338-9f177bbae8b9/materialtexture.png)
-
-
-In addition to the standard legend, a black and white checkerboard indicates that the build could not generate the required shader for some reason. Also, because the material samples many textures, this view mode shows the worst error
-across all sampled textures. The two extrema (under-streaming and over-streaming) are displayed via the checkerboard: one shows the worst oversampling, while the other shows the worst undersampling.
+> [!TIP]
+>
+> In addition to the standard legend, a black and white checkerboard indicates that the build could not generate the required shader for some reason. Also, because the material samples many textures, this view mode shows the worst error
+> across all sampled textures. The two extrema (under-streaming and over-streaming) are displayed via the checkerboard: one shows the worst oversampling, while the other shows the worst undersampling.
 
 Individual errors per texture can be investigated by using the console command `r.Streaming.AnalysisIndex X`, where X is a value between 0 and 31.
 
@@ -170,8 +176,10 @@ Because of all of this, this viewmode is best used to investigate the behavior o
 
 This tells the streamer to only keep visible mips, therefore disabling caching and prefetching. By moving the Camera around, you will see if the streamer loads/unloads the right mips at the right time.
 
-Please note that the texture selection menu will present a per-texture selection if there are less than 32 textures selected in the selected components materials. When a texture is selected in this
-manner, it will be shown on all scene components using it.
+> [!NOTE]
+>
+> Please note that the texture selection menu will present a per-texture selection if there are less than 32 textures selected in the selected components materials. When a texture is selected in this
+> manner, it will be shown on all scene components using it.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a2707f58-ec7d-4600-a663-f030a91e7246/requiredres_textureselection.png)
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of Horde Permissions.
+
 ## Authentication
 
 Horde offers three modes of authentication and authorization of users:
@@ -18,12 +20,14 @@ You can configure the mode via the `AuthMethod` setting.
 
 Horde ships with authorization disabled by default for demonstration purposes and to get started.
 
-For production deployment, proper authentication must be configured using either OpenID Connect or built-in user accounts.
+> [!NOTE]
+>
+> For production deployment, proper authentication must be configured using either OpenID Connect or built-in user accounts.
 
 ### OpenID Connect
 
 Horde can use an external OpenID Connect (OIDC) provider for authorization.
-See the [server deployment](https://dev.epicgames.com/documentation/unreal-engine/horde-server-for-unreal-engine?application_version=5.8) documentation for information about configuring an OIDC provider.
+See the [server deployment](horde-server-for-unreal-engine.md) documentation for information about configuring an OIDC provider.
 OIDC is recommended for studios where a central authentication provider is already in use, such as Google Workspaces, Okta, or Azure AD/Entra ID.
 
 After an OIDC provider is configured, a user's claims may be viewed by navigating to `http://{{ server_url }}/account` page in a browser.
@@ -35,13 +39,13 @@ If you are a smaller studio or don't see the need to use the OpenID Connect meth
 ## Access Control Lists
 
 **Access control lists (ACLs)** control access to entities in Horde. Each item in the list grants the ability to perform certain actions to any users with specific OIDC claims. Each claim is a key/value pair returned by the OIDC provider or synthesized by Horde at login.
-See [ACL Actions](https://dev.epicgames.com/documentation/unreal-engine/horde-schema-for-unreal-engine?application_version=5.8#aclactions) for a complete list of actions available.
+See [ACL Actions](horde-schema-for-unreal-engine.md#aclactions) for a complete list of actions available.
 
 Many objects that users can query or manipulate have an attached ACL within a hierarchy of other ACL-controlled objects. A stream is part of a project, for example. Users can be granted entitlements to view that specific Perforce stream (via the ACL on that stream's configuration), for all streams within the project (via the ACL on the project's configuration), or for all streams on the server (via the ACL on the global configuration).
 
 ### Administrators
 
-Admin users are permitted to perform any operations regardless of any configured ACLs. Users are granted admin status if they contain a particular claim configured in the server's [Server.json](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#serversettings) file via the `AdminClaimType` and `AdminClaimValue` properties.
+Admin users are permitted to perform any operations regardless of any configured ACLs. Users are granted admin status if they contain a particular claim configured in the server's [Server.json](horde-settings-for-unreal-engine.md#serversettings) file via the `AdminClaimType` and `AdminClaimValue` properties.
 
 ### Synthesized Claims
 
@@ -49,7 +53,7 @@ Horde adds several claims to the configured claims returned through the OIDC pro
 
 | Name | Description |
 | --- | --- |
-| `http://epicgames.com/ue/horde/user` | Real name of the user. This is extracted from claims returned by the OIDC provider according to the `OidcClaimNameMapping` [server setting](https://dev.epicgames.com/documentation/unreal-engine/horde-server-for-unreal-engine?application_version=5.8). |
+| `http://epicgames.com/ue/horde/user` | Real name of the user. This is extracted from claims returned by the OIDC provider according to the `OidcClaimNameMapping` [server setting](horde-server-for-unreal-engine.md). |
 | `http://epicgames.com/ue/horde/user-id-v3` | Identifier for the user. This is a 24-character unique ID assigned by Horde. |
 | `http://epicgames.com/ue/horde/agent` | Identifies a particular agent (with the value being the agent ID). |
 | `http://epicgames.com/ue/horde/perforce-user` | Gives the Perforce username corresponding to the user |

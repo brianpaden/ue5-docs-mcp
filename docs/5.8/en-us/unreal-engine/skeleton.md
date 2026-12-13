@@ -1,8 +1,10 @@
 # Skeleton
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/Skeleton
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/skeleton
 
 > Application Version: 5.8
+
+Skeleton (v1) Get Skeleton Dataflow Node
 
 ### Description
 

@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+Use materials and material instances to surface a level.
+
 In this tutorial, you’ll dive further into **Materials** and **Material Instances**. You’ll learn about Material toolsets and techniques that can help you make artistic choices, increase development speed, and control overhead in your project. Later on, you’ll apply Materials to game assets and use Blueprints to control Materials based on player actions within your level.
 
 ## Before You Begin
 
-This module requires bright level lighting. If you've reduced lighting in your level per the [previous tutorial](https://dev.epicgames.com/documentation/unreal-engine/artist-02-light-a-scene?application_version=5.8), use the following settings:
+This module requires bright level lighting. If you've reduced lighting in your level per the [previous tutorial](artist-02-light-a-scene.md), use the following settings:
 
 | **Directional Light Intensity** | 6.0 |
 | --- | --- |
@@ -17,7 +19,7 @@ This module requires bright level lighting. If you've reduced lighting in your l
 
 ## Materials and Material Instances
 
-[Materials](https://dev.epicgames.com/documentation/unreal-engine/essential-unreal-engine-material-concepts?application_version=5.8) define the surface properties of assets in your game. Like [textures](https://dev.epicgames.com/documentation/unreal-engine/textures-in-unreal-engine?application_version=5.8), Materials are like wrapping paper that covers a mesh, changing how its surface looks and reacts to light sources.
+[Materials](essential-unreal-engine-material-concepts.md) define the surface properties of assets in your game. Like [textures](textures-in-unreal-engine.md), Materials are like wrapping paper that covers a mesh, changing how its surface looks and reacts to light sources.
 
 ![From left to right: a bare mesh and a surfaced mesh.](https://dev.epicgames.com/community/api/documentation/image/e33d7032-6d2b-4683-abe2-36460358de72)
 
@@ -44,62 +46,14 @@ In a development environment, you can use parent Materials and Material Instance
 - **Receive Instant Visual Feedback:** Changes made to instances are immediately visible in all viewports, without recompiling the parent Material’s shader.
 - **Improve Performance:** Instances use the same shader code as their parent, which can reduce the total amount of shaders to compile and reduce **shader switching** during runtime.
 - **Streamline Workflow:** Instances strip away complexity by only exposing relevant properties for artistic teams.
-- **Interact with Blueprints:** Because Materials and their child instances use logic, material properties can be controlled externally by [Blueprints](https://dev.epicgames.com/documentation/unreal-engine/introduction-to-blueprints-visual-scripting-in-unreal-engine?application_version=5.8).
+- **Interact with Blueprints:** Because Materials and their child instances use logic, material properties can be controlled externally by [Blueprints](introduction-to-blueprints-visual-scripting-in-unreal-engine.md).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Tips: <br>",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "Materials aren’t limited to meshes. They can be used for UI, post processing, lighting, and more.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "Materials are not shaders; they're an interface that silently converts node-based expressions to High-Level Shader Language (HLSL), to calculate the final look of an asset.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "<b>Shader switching</b> is when the Unreal Engine selects the relevant shader for the asset it’s drawing. Frequent shader switching can cause stuttering during runtime.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Tips:
+>
+> - Materials aren’t limited to meshes. They can be used for UI, post processing, lighting, and more.
+> - Materials are not shaders; they're an interface that silently converts node-based expressions to High-Level Shader Language (HLSL), to calculate the final look of an asset.
+> - **Shader switching** is when the Unreal Engine selects the relevant shader for the asset it’s drawing. Frequent shader switching can cause stuttering during runtime.
 
 Let’s get familiar with the tools and interfaces you’ll use in this tutorial.
 
@@ -113,7 +67,7 @@ Inside the **Materials** folder, locate `M_FlatCol`.
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/b4454b1d-08cf-4106-a008-1ebfe069d522)
 
-Notice the naming convention for this Material; it uses the prefix **M\_**. This is a common Unreal Engine [naming convention](https://dev.epicgames.com/documentation/unreal-engine/recommended-asset-naming-conventions-in-unreal-engine-projects?application_version=5.8) that keeps Materials distinct from other files. While the exact prefix is up to you, team-wide naming conventions can prevent confusion when development teams work with hundreds of assets.
+Notice the naming convention for this Material; it uses the prefix **M\_**. This is a common Unreal Engine [naming convention](recommended-asset-naming-conventions-in-unreal-engine-projects.md) that keeps Materials distinct from other files. While the exact prefix is up to you, team-wide naming conventions can prevent confusion when development teams work with hundreds of assets.
 
 Double-click on `M_FlatCol`. The window that opens is the **Material Editor**. For this tutorial, the most important tabs in this editor are the **Preview Window**, the **Material Graph**, and the **Details** panel.
 
@@ -122,7 +76,7 @@ Double-click on `M_FlatCol`. The window that opens is the **Material Editor**. F
 | Number | Tab Name | Description |
 | --- | --- | --- |
 | 1 | **Preview Window** | Displays a real-time example of the Material you’re editing. Contains options to change the lighting, view mode, and preview mesh. |
-| 2 | **Material Graph** | Materials are built by combining nodes (called **expressions**) in this node-based graph. By default, Materials come with one node already in the graph, called a **base material node** or **material root node**. |
+| 2 | **Material Graph** | Materials are built by combining nodes (called **expressions**) in this node-based graph. By default, Materials come with one node already in the graph, called a **base material node** or **material root node**. > [!NOTE] > Instead of using a texture map, `M_FlatCol` uses an **expression** to set a gray **Base Color**. |
 | 3 | **Details Panel** | A property window for all selected Material expressions. If no nodes are selected, it displays the **base properties** of the Material. The base properties **Material Domain**, **Blend Mode**, and **Shading Model** affect which properties appear on the material root node in the graph. |
 
 Try changing the Material’s **Base Color** by following these steps:
@@ -175,43 +129,11 @@ _Hierarchy of propagation in Materials and instances._
 
 An efficient and useful parent Material acts as a flexible foundation for all child instances, reducing the amount of compiling, shader switching, and repetitive actions in your development pipeline. When creating a parent Material, consider which properties your team will access frequently and iterate upon.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To reset the materials altered in this section, set M_Flat_Col's <b>Base Color</b> to <code class=\"inline-code\">767676FF</code>, and MI_DefaultColorway’s <b>Base Color</b> to <code class=\"inline-code\">C0C0C0FF</code>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> To reset the materials altered in this section, set M\_Flat\_Col's **Base Color** to `767676FF`, and MI\_DefaultColorway’s **Base Color** to `C0C0C0FF`.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For a deeper dive into the Material Editor UI, see <a data-document-id=\"3226324\" href=\"https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-editor-ui?application_version=5.8\">Material Editor UI</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For a deeper dive into the Material Editor UI, see [Material Editor UI](unreal-engine-material-editor-ui.md).
 
 ## Create a Parent Material
 
@@ -237,24 +159,8 @@ _Notice reflective and non-reflective areas of the rocket._
 
 In this section, you’ll use the expression **TextureSample** to apply a **diffuse** map and a **normal** map to your Material.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "A <b>diffuse map </b>contains basic color and visual properties, without lighting information. A <b>normal map</b> mimics surface texture (such as bumps or cracks) without adding geometry to the mesh.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> A **diffuse map** contains basic color and visual properties, without lighting information. A **normal map** mimics surface texture (such as bumps or cracks) without adding geometry to the mesh.
 
 To add texture maps, follow these steps:
 
@@ -280,24 +186,8 @@ Constants control properties through a single **float value**. For example, **Me
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/e8255f36-c7ec-47b7-98b5-3e7301a2ed0e)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "In Unreal Engine, reflections on metallic surfaces are tinted by the Base Color, and reflections on non-metallic surfaces are tinted by environmental light sources.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> In Unreal Engine, reflections on metallic surfaces are tinted by the Base Color, and reflections on non-metallic surfaces are tinted by environmental light sources.
 
 **Roughness** also has a float value range from 0–1. 0 mimics smooth surfaces and 1 mimics rough surfaces. Roughness affects how light is scattered off a surface; smooth surfaces have a tighter specular reflection (appearing glossy) and rough surfaces have diffused reflection (appearing matte).
 
@@ -321,7 +211,7 @@ In the next section, you’ll learn more about tiling textures within Materials.
 
 ### Scale and Tile Textures
 
-You may have noticed that your diffuse and normal maps look like floor tiles. In this section you’ll use material expressions to scale [UVs](https://dev.epicgames.com/documentation/unreal-engine/uvs-category-in-unreal-engine?application_version=5.8) and create a stone floor that can repeat infinitely in all directions. This is called **tiling**.
+You may have noticed that your diffuse and normal maps look like floor tiles. In this section you’ll use material expressions to scale [UVs](uvs-category-in-unreal-engine.md) and create a stone floor that can repeat infinitely in all directions. This is called **tiling**.
 
 Tiling is often used to cover large meshes without increasing overhead; scaling down and tiling a texture is less costly than using large, high-resolution textures that are unique to specific meshes.
 
@@ -329,30 +219,14 @@ Tiling is often used to cover large meshes without increasing overhead; scaling 
 
 _A tiling wooden floor material._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Resource allocation often affects decisions made in game development. By conserving resources in areas where players might not focus their attention (such as flooring), your team has more resources to spend on high-resolution, unique, or hand-painted textures for characters, items, or geometry that receive close-ups in real-time cinematics.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Resource allocation often affects decisions made in game development. By conserving resources in areas where players might not focus their attention (such as flooring), your team has more resources to spend on high-resolution, unique, or hand-painted textures for characters, items, or geometry that receive close-ups in real-time cinematics.
 
 Here, you’ll use the **Texture Coordinate** expression to control tiling for both the diffuse and normal maps. You’ll also use a new expression called Multiply. The **Multiply** expression takes two inputs and combines them into one output.
 
 To create a tiling texture, follow these steps:
 
-1. In the Material Editor’s preview window, set the mesh to a primitive plane to see the material more clearly. ![Image](https://dev.epicgames.com/community/api/documentation/image/425f9847-11ed-4674-bde0-b6e68d9c4ddc)
+1. In the Material Editor’s preview window, set the mesh to a primitive plane to see the material more clearly. ![Image](https://dev.epicgames.com/community/api/documentation/image/425f9847-11ed-4674-bde0-b6e68d9c4ddc) > [!TIP] > You may need to adjust the preview lighting to see the texture better. Hold **L** and **LMB**in the preview window to drag the light source around.
 2. In the Material Graph, right-click and add a **Texture Coordinate** node from the list.
 3. Drag off the **output** of the **Texture Coordinate** node, search for, and create a **Multiply** node.
 4. Drag off the **Multiply** node’s **B** input and create a **Constant**.
@@ -376,24 +250,8 @@ Now, set the **Value** to `0.5`. Notice that the texture isn’t tiling correctl
 | --- | --- |
 | Texture Coordinate Scale: 0.5 | Texture Coordinate Scale: 0.6 |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "A mesh’s UVs can also impact how a texture tiles; stretched UVs can result in unwanted texture stretching. You’ll learn more about this later in this tutorial and discover a solution in the next part of this tutorial series.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> A mesh’s UVs can also impact how a texture tiles; stretched UVs can result in unwanted texture stretching. You’ll learn more about this later in this tutorial and discover a solution in the next part of this tutorial series.
 
 ### Material Graph Housekeeping
 
@@ -406,48 +264,10 @@ To create a comment box, follow these steps:
 3. Rename the comment box heading `UV Tiling`. ![Image](https://dev.epicgames.com/community/api/documentation/image/0db4f4af-0798-4364-8477-8242cf324e44)
 4. **Save** your Material.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To clean up the white connector splines, double-click on them to add a breakpoint. Press <b>Q</b> to horizontally align any expressions or breakpoints.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26275087,
-      "caption": "",
-      "alt_text": "",
-      "image": {
-        "id": 26275087,
-        "file_name": "07.gif",
-        "file_size": 333884,
-        "content_type": "image/gif",
-        "created_at": "2025-11-17T22:35:38.009+00:00",
-        "height": 449,
-        "width": 800,
-        "storage_key": "9b48e49c-f45d-462c-a4ee-fc0b55e9717a",
-        "context": "documentation"
-      },
-      "storage_key": "9b48e49c-f45d-462c-a4ee-fc0b55e9717a",
-      "context": "documentation",
-      "width": 800,
-      "autoplay": false,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> To clean up the white connector splines, double-click on them to add a breakpoint. Press **Q** to horizontally align any expressions or breakpoints.
+>
+> ![Image](https://dev.epicgames.com/community/api/documentation/image/9b48e49c-f45d-462c-a4ee-fc0b55e9717a)
 
 Your Material graph should now look like this:
 
@@ -490,24 +310,8 @@ However, unlike other properties, parameters can be overridden in child Material
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/6f84d432-f911-4fe5-a2bb-f4c8fe81ed43)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This is also called <b>exposing </b>and <b>exposed </b>parameters.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> This is also called **exposing** and **exposed** parameters.
 
 ### Convert Static Values to Parameters
 
@@ -517,24 +321,8 @@ Remember that parent Materials act as a flexible foundation for all child instan
 - A floor
 - A wet and dry look for the floor (in the next tutorial).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<b>Set dressing</b> or <b>set decoration</b> (set dec) is a term from film that refers to static assets in a level that a player can’t interact with.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> **Set dressing** or **set decoration** (set dec) is a term from film that refers to static assets in a level that a player can’t interact with.
 
 With those applications in mind, you’ll need to convert the **Constants** that control:
 
@@ -647,24 +435,8 @@ Your set dressing and floor are now complete.
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/0250fc97-982c-4981-a9e4-0e980809f0af)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "In a more practical development environment, you’d likely take an even more efficient approach to creating set dressing. For example, you might include the loose floor tiles as part of the floor mesh to save on geometry. ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> In a more practical development environment, you’d likely take an even more efficient approach to creating set dressing. For example, you might include the loose floor tiles as part of the floor mesh to save on geometry.
 
 You’ve now created a flexible parent Material and two unique Material Instances. Along the way, you’ve also learned about:
 
@@ -677,4 +449,4 @@ You’ve now created a flexible parent Material and two unique Material Instance
 
 In the next tutorial, you’ll learn about triplanar projection, break propagation hierarchies with Static Switches, and use Blueprints to control Materials based on player actions within your level.
 
-- [Related Document](en-us/unreal-engine/artist-04-expanded-material-instances.md)
+- [Expanded Material Instances](artist-04-expanded-material-instances.md) — Use dynamic material instances to create an interactive tech demo.

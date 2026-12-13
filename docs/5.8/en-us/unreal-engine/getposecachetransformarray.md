@@ -1,6 +1,6 @@
 # Get Pose Cache Transform Array
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetPoseCacheTransformArray
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getposecachetransformarray
 
 > Application Version: 5.8
 

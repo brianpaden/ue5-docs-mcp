@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "ue5-docs": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "/REPLACE/WITH/PATH/TO/ue5-docs-mcp",
+        "ue5-docs",
+        "serve"
+      ]
+    }
+  }
+}

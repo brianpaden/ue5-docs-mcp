@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use the Niagara Debugger to analyze your Niagara systems in a level.
+
 ## Niagara Debugger
 
 The Niagara Debugger gives you a suite of tools to help you review detailed data about the simulations currently in your level. There are several ways to open the debugger:
@@ -18,11 +20,15 @@ If you open the debugger from the Top Menu, the interface opens without any pre-
 
 To enable the Niagara Debugger from the Top Menu, from the Level Editor select **Tools > Debug > Niagara Debugger**. This displays a panel that you can dock where you prefer.
 
+![Turn On Niagara Debugger from Main Menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/090ae1ff-de22-44b7-a7a5-344827ef45c7/01-main-menu-niagara-debugger.png)
+
 Click image for full size.
 
 ### How to Open the Debugger by Watching an Emitter
 
 Open in the Niagara Editor the system that contains the emitter you would like to watch. Right-click the emitter, then select **Watch Emitter in Niagara Debugger**.
+
+![Watch Emitter in Niagara Debugger](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d07b4e2f-1e5e-4014-bf5a-8ba9b1a34af0/01-2-watch-emitter-in-niagara-debugger.png)
 
 Click image for full size.
 
@@ -30,11 +36,15 @@ Click image for full size.
 
 From the Niagara Editor, locate the parameter you would like to watch in the **Parameters** panel. Right-click the parameter, then select, **Watch Parameter in Niagara Debugger**.
 
+![Watch Parameter in Niagara Debugger](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1b9ca36d-edfc-4bbd-a950-344910789bb2/01-3-watch-parameter-in-niagara-debugger.png)
+
 Click image for full size.
 
 ### Niagara Debugger Layout
 
 The Niagara Debugger is organized into the following sections:
+
+![Niagara Debugger layout](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9fc67736-b911-472c-b75f-d12f9f47a65e/02-niagara-debugger-layout.png)
 
 Click image for full size.
 
@@ -73,13 +83,19 @@ The first tab in the Debugger is the **Debug HUD** tab. You can turn on the Debu
 
 To turn on the Debug HUD, select the **Debug HUD Enabled** option from the **Debug HUD** tab.
 
+![Enable the Niagara Debug HUD](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/007110cd-b5d3-44da-bde9-8fb1a66478d8/05-enable-debug-hud.png)
+
 Click image for full size.
 
 Once the Debug HUD is enabled, you will see a printout of various values in the **Viewport**.
 
+![Debug HUD in the Viewport](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8e687f75-c803-4a53-acaa-7c3072300743/06-debug-hud-in-viewport.png)
+
 Click image for full size.
 
 The settings that you select in the Debug HUD tab will be saved between sessions. You can choose to display a variety of data. This data is broken up into several groups.
+
+![Debug HUD options](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/98d3a82e-e28c-4df3-b864-d596180596f3/07-debug-hud-options.png)
 
 Click image for full size.
 
@@ -94,6 +110,8 @@ Click image for full size.
 
 Click **Debug Overview Enabled** to turn on the display of these values in the **Viewport**.
 
+![Enable the Debug Overview](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e6e766b3-e88b-4ae8-aa21-6c15c228079f/08-debug-overview.png)
+
 Click image for full size.
 
 This shows a printout of the following information in the **Viewport**:
@@ -103,6 +121,8 @@ This shows a printout of the following information in the **Viewport**:
 * Total number of active emitters
 * Total number of particles
 * Total memory
+
+![Debug HUD Overview in Viewport](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/00a80103-9007-485f-b2cb-644ab972108c/09-debug-hud-overview-in-viewport.png)
 
 Click image for full size.
 
@@ -116,9 +136,13 @@ You can click the checkbox next to any of the filters to enable it. You can choo
 
 To set a filter, type in what you would like to filter between asterisks. For example, if you want to filter out Systems with the word System in the name, click on the checkbox next to **System Filter** to enable it and then type in `*System*` into the text entry field.
 
+![Debug filter options](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4c3b0f8f-fbdf-4c8a-b99f-6824b6586557/10-debug-filter-options.png)
+
 Click image for full size.
 
 In the **Debug HUD** you will then see the systems matching the filter highlighted in yellow.
+
+![Filtered Systems Highlighted in Viewport](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b175169a-f3b2-44ee-8f74-039715a4cd2d/11-filtered-systems-highlighted-in-viewport.png)
 
 Click image for full size.
 
@@ -128,9 +152,13 @@ For more information, see [Wildcard Searching] (#WildcardSearching).
 
 You can enable a display of debug information for each system in the **Viewport** using this section.
 
-This information will only be displayed if at least one filter is enabled and at least one system passes the filter.
+> [!NOTE]
+>
+> This information will only be displayed if at least one filter is enabled and at least one system passes the filter.
 
 Set the following options to adjust the display of system information in the Viewport.
+
+![Debug System Options](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ad91d34c-eb09-4d83-9cd0-f933e3ea4ed2/12-debug-system-options.png)
 
 Click image for full size.
 
@@ -149,24 +177,30 @@ Click image for full size.
 
 If you choose to enable the option **System Show Bounds**, it will draw a dynamically-updating box around the bounds of the system.
 
+![Show System Bounds Enabled in Viewport](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/540ac6df-b20b-40c4-aa72-fd03b642cf24/14-show-system-bounds.png)
+
 Click image for full size.
 
 #### Debug Particles
 
 Using the **Debug HUD** you can display per-particle information directly in the viewport to help you debug your scene.
 
-Remember when using Debug Particles that it can be helpful to use the playback controls to **Pause**, **Skip**, and **Play**.
+> [!NOTE]
+>
+> Remember when using Debug Particles that it can be helpful to use the playback controls to **Pause**, **Skip**, and **Play**.
 
-
+![Particle Attributes](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/db13067b-98f4-482c-a79f-d6d5d143ce74/15-debug-particles-options.png)
 
 Click image for full size.
 
-In order for Particle Attributes to be displayed, the **System Debug Verbosity** must be set to **Basic** or **Verbose**.
+> [!NOTE]
+>
+> In order for Particle Attributes to be displayed, the **System Debug Verbosity** must be set to **Basic** or **Verbose**.
 
 | Parameter | Description |
 | --- | --- |
 | **Show Particle Attributes** | Enable this option to show a visual display of attributes per particle. You can then use the array element to add particle attributes to display. Like in the System Attributes, you can use an asterisk to filter a range of attributes using a string or you can type in the exact name of the attribute, for example Color.  For more information, see [Wildcard Searching] (#WildcardSearching). |
-| **Enable GPU Readback** | First, you must enable the Show Particle Attributes option. Then, if you enable this option, you will see a display of particle attributes for GPU emitters.  When using this option, data is gathered from the GPU and sent back to the CPU for processing so there is a latency of a few frames.   There is a memory cost for using this option, since we readback everything for each system. |
+| **Enable GPU Readback** | First, you must enable the Show Particle Attributes option. Then, if you enable this option, you will see a display of particle attributes for GPU emitters.  [!NOTE]  When using this option, data is gathered from the GPU and sent back to the CPU for processing so there is a latency of a few frames.  [!NOTE]  There is a memory cost for using this option, since we readback everything for each system. |
 | **Particle Attributes** | Enter in attributes into an array to print them out in the Viewport next to the particles. You can enter in more than one attribute, but you must have at least one attribute set in order to have something displayed.  Example: In the above screenshot, there are 2 attributes added to the array: Color and Position. |
 | **Particle Text Options** | Choose the options here to adjust the display of the text in the viewport. By default, each particle has the text printed next to it individually, and the text will follow the movement of the particle from one frame to the next.  **Font**: Small or Normal.  **Horizontal Alignment**: Left, Center, or Right of the particle.  **Vertical Alignment**: Top, Center, or Bottom of the particle. |
 | **Show Particle Attributes With System** | Enabling this option overrides the default behavior of Particle Text Options. Instead of the text being printed next to each particle, the text is appended to the System Stats. |
@@ -174,6 +208,8 @@ In order for Particle Attributes to be displayed, the **System Debug Verbosity**
 | **Show Global Budget Info** | This option shows an additional widget with the global budget information. This displays the global FX time, budget in ms, and the time/budget ratio. |
 
 Once you have set up the options to your liking, you will see a printout per particle in the Viewport with the attributes that you selected in the array for Particle Attributes.
+
+![Debug Particles in Viewport](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d03d4947-e314-496e-9794-231efed6af74/16-debug-particles-in-viewport.png)
 
 Click image for full size.
 
@@ -245,19 +281,27 @@ Playback Rate is a modifier to delta time for all Niagara simulations.
 
 The **FX Outliner** is the second tab you will find in the **Niagara Debugger** panel. This tab provides you with the ability to capture data from the Niagara simulations in your level so that you can analyze it.
 
-This feature is still in development and will continue to evolve in future versions.
+> [!NOTE]
+>
+> This feature is still in development and will continue to evolve in future versions.
 
 To open the FX Outliner, click the tab in the Niagara Debugger.
+
+![Outliner Tab](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d5bbbe51-357a-47a1-b6a2-7ffae47bd8e8/17-fx-outliner-tab.png)
 
 Click image for full size.
 
 To start, click the **Capture** button. The FX Outliner will wait the number of frames specified in the **Delay** field and then start to run. You will then see the output in the section below.
+
+![Outliner Tab Layout](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4eb0307d-bb18-4735-9ab7-f425ac601e29/18-outliner-tab-layout.png)
 
 Click image for full size.
 
 #### FX Outliner Interface
 
 The FX Outliner interface is laid out as follows.
+
+![Outliner Interface](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1d6a8d3e-ca47-4abe-900c-75b5ac2f99a1/19-outliner-interface.png)
 
 Click image for full size.
 
@@ -279,7 +323,7 @@ The FX Outliner toolbar is where you can select the options for the tool.
 | **Perf** | Toggle this button on or off to capture performance data in this capture. |
 | **Delay** | Set the number of frames to delay before capturing data. You may want to set a delay for example if you need to perform a specific action in-game.  This value also sets the duration of the capture. |
 | **View Mode** | Choose which view mode for the capture area below. There are two view modes, State and Performance.  **State** displays the execution state, the number of particles, the number of particles, and whether the sim target is the CPU or the GPU.  **Performance** displays performance information when available. Currently performance is gathered at a system and system instance level. Emitters only display state data. |
-| **Filters** | Clicking this will let you select various filtering options for the capture data.  **System Execution State**: show only systems that are active / inactive / inactive clear / complete.  **Emitter Execution State**: show only systems that are active / inactive / inactive clear / complete.   * **Active systems and/or emitters** will run all scripts and allow spawning. * **Inactive systems and/or emitters** will run all scripts but not allow spawning. * **Inactive Clear systems and/or emitters** will clear all existing particles and move to inactive. * **Complete** is when the systems and/or emitters have finished executing.   **Emitter Sim Target** can be filtered by CPU or GPU.  **System Cull State** shows only systems that have or have not been culled by scalability.  You can also filter by string using the search box. |
+| **Filters** | Clicking this will let you select various filtering options for the capture data.  **System Execution State**: show only systems that are active / inactive / inactive clear / complete.  **Emitter Execution State**: show only systems that are active / inactive / inactive clear / complete.   * **Active systems and/or emitters** will run all scripts and allow spawning. * **Inactive systems and/or emitters** will run all scripts but not allow spawning. * **Inactive Clear systems and/or emitters** will clear all existing particles and move to inactive. * **Complete** is when the systems and/or emitters have finished executing.   **Emitter Sim Target** can be filtered by CPU or GPU.  **System Cull State** shows only systems that have or have not been culled by scalability.  [!NOTE] You can also filter by string using the search box. |
 | **Descending** | Toggle **Ascending** or **Descending** to change how the entries are sorted based on the value for the **Sort Mode**. |
 | **Sort Mode** | Sets how the entries are sorted.  **Auto** chooses the default mode for the current view mode. If you are in State View, this will sort by the number of entries that match the current filters. In Performance View, it will sort by the Average Game Thread Time.  **Filter Matches** will sort by the number of entries that match the filter criteria.  **Average Time** will sort by the average game thread time.  **Max Time** will sort by the maximum game thread time. |
 | **Units** | View time values in performance mode in microseconds, milliseconds, or seconds. The default value is microseconds. |
@@ -287,6 +331,8 @@ The FX Outliner toolbar is where you can select the options for the tool.
 #### State View
 
 The state view displays data on the state of the line item. Depending on whether that line represents a World, System, System Instance, or Emitter, the type of data that will be displayed is different.
+
+![State View Mode](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/16811301-fb55-49dc-aaa1-004687b5cf16/21-state-view-mode.png)
 
 Click image for full size.
 
@@ -329,6 +375,8 @@ Systems currently only output the number of system instances that match the curr
 
 **Performance View** will display any performance data that was captured. The numbers are displayed in the selected units, which defaults to microseconds.
 
+![Performance View Mode](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3e6303be-ad16-40a4-8866-d794b112a330/22-performance-view-mode.png)
+
 Click image for full size.
 
 Each block of numbers is split into two. On the left you will see the game thread cost, on the right is the render thread cost.
@@ -348,9 +396,11 @@ No information is captured on individual emitters, so you will only see State da
 
 ### Performance
 
-This section of the tool is highly experimental and subject to change.
+> [!WARNING]
+>
+> This section of the tool is highly experimental and subject to change.
 
-
+![Performance Tab](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/37b3c4ab-bf73-40ad-95e2-9b59256112ef/23-performance-tab.png)
 
 Click image for full size.
 
@@ -366,6 +416,8 @@ Click image for full size.
 
 The 4th tab in the Niagara Debugger is the **Session Browser**.
 
+![Session Browser](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6ed48395-a632-4b89-a9d9-9fd41808496a/24-session-browser-tab.png)
+
 Click image for full size.
 
 The Session Browser drives where all tests are run on the other tabs of the Niagara Debugger. In the Session Browser you will see any sessions that are active at that moment. In the case of this screenshot, the only available session is on the application running on the local device.
@@ -376,8 +428,10 @@ You can then return to the Debug HUD tab to adjust the display settings.
 
 ### Debug Spawn
 
-This section of the tool is highly experimental and subject to change.
+> [!WARNING]
+>
+> This section of the tool is highly experimental and subject to change.
 
-
+![Debug Spawn](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/251192a4-2c81-4778-a35d-7f1d9a91b318/25-debug-spawn-tab.png)
 
 Click image for full size.

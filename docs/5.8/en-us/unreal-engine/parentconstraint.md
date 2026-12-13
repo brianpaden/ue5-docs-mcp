@@ -1,6 +1,6 @@
 # Parent Constraint
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/ParentConstraint
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/parentconstraint
 
 > Application Version: 5.8
 

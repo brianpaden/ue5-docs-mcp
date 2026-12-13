@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn about networking in Unreal Engine including fundamental concepts and the available replication systems.
+
 In multiplayer game sessions, game state information is communicated between multiple machines over a network connection. In contrast, single-player, local games store all game state information on a single machine. Communication over a network connection makes creating multiplayer experiences inherently more complex than single-player experiences. The process of sharing information between players involves a different approach than a single-player game. **Unreal Engine (UE)** features a robust networking framework that powers some of the world's most popular online multiplayer games to help you streamline this process. This page provides an overview of the concepts that drive multiplayer programming and guides you to additional documentation about UE's tools for building multiplayer experiences.
 
 ## Plan Early for Multiplayer
@@ -28,7 +30,9 @@ In networked multiplayer, the game takes place between a server and several conn
 
 As opposed to local multiplayer, this presents additional challenges. Different clients might have different network connection speeds and information must be communicated across a potentially unstable network where input might get lost. As a result, at any given time, the state of the game on one client machine is likely to be different than every other client machine. The server, as the host of the game, holds the one, true, **authoritative** game state. In other words, the server is where the multiplayer game is actually played. The clients each control remote **Pawns** that they own on the server. Clients send *remote procedure calls* from their local pawn to their server pawn to perform in-game actions. The server then *replicates* information about the game state to each client such as where **Actors** are located, how these actors should behave, and what values different variables should have. Each client then uses this information to simulate a close approximation of what is actually happening on the server.
 
-By default, the server does not stream visuals directly to client monitors to display, the server sends state information to client game instances so the client machines can re-create the visuals inside their own game instances. Unreal Engine provides the **Pixel Streaming** system to pre-render frames and audio for display on mobile and web browsers. For more information, see the [Pixel Streaming](https://dev.epicgames.com/documentation/unreal-engine/pixel-streaming-in-unreal-engine?application_version=5.8) documentation.
+> [!NOTE]
+>
+> By default, the server does not stream visuals directly to client monitors to display, the server sends state information to client game instances so the client machines can re-create the visuals inside their own game instances. Unreal Engine provides the **Pixel Streaming** system to pre-render frames and audio for display on mobile and web browsers. For more information, see the [Pixel Streaming](pixel-streaming-in-unreal-engine.md) documentation.
 
 ### Client-Server Gameplay Example
 
@@ -69,19 +73,21 @@ This section details the concepts that drive network gameplay in UE and gives an
 | **Listen Server** | `NM_ListenServer` | A server that also has a local player who is hosting the game. Available to other players on the network. This mode is often used for casual cooperative and competitive multiplayer. |
 | **Client** | `NM_Client` | Client connected to a remote server. Client is connected to either a listen or dedicated server in a network multiplayer session. Client does not run any server-side logic. |
 
-Because standalone games serve as both a server and a client, any logic created for a multiplayer game functions in single-player standalone network mode with no additional work.
+> [!TIP]
+>
+> Because standalone games serve as both a server and a client, any logic created for a multiplayer game functions in single-player standalone network mode with no additional work.
 
-
-
-To determine the network mode of your game instance, use `GetNetMode`. UE also provides preprocessor defines to help you choose which code should be compiled and which should not depending on whether you are compiling a game, server, or client target:
-
-| **Target** | `UE_SERVER` | `WITH_SERVER_CODE` |
-| --- | --- | --- |
-| **Game** | 0 | 1 |
-| **Server** | 1 | 1 |
-| **Client** | 0 | 0 |
-
-For more information about UE targets, see the [Targets](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-build-tool-target-reference?application_version=5.8) documentation.
+> [!TIP]
+>
+> To determine the network mode of your game instance, use `GetNetMode`. UE also provides preprocessor defines to help you choose which code should be compiled and which should not depending on whether you are compiling a game, server, or client target:
+>
+> | **Target** | `UE_SERVER` | `WITH_SERVER_CODE` |
+> | --- | --- | --- |
+> | **Game** | 0 | 1 |
+> | **Server** | 1 | 1 |
+> | **Client** | 0 | 0 |
+>
+> For more information about UE targets, see the [Targets](unreal-engine-build-tool-target-reference.md) documentation.
 
 #### Server Types
 
@@ -93,7 +99,9 @@ For more information about UE targets, see the [Targets](https://dev.epicgames.c
 
 **Dedicated servers** are more expensive and challenging to configure. They require a separate machine from all the other players participating in the game, complete with its own network connection. All players joining a dedicated server experience the game with a remote, network connection that ensures a better chance of fairness. Since a dedicated server does not render graphics or perform logic only relevant to local players, it is also able to process gameplay events and perform networking functions more efficiently. This makes dedicated servers preferable for games that require large numbers of players or high-performance, trusted servers for security, fairness, and reliability. Such games include Massively Multiplayer Online games (MMOs), competitive Multiplayer Online Battle Arena games (MOBAs), or fast-paced online shooters.
 
-Network connection speeds and bandwidth affect a client's performance when connected to a server. There is no guarantee that all clients have the same network connection speed and it is more than likely they will not.
+> [!NOTE]
+>
+> Network connection speeds and bandwidth affect a client's performance when connected to a server. There is no guarantee that all clients have the same network connection speed and it is more than likely they will not.
 
 ### Replication
 
@@ -101,11 +109,11 @@ Network connection speeds and bandwidth affect a client's performance when conne
 
 Actors and actor-derived classes are the primary classes designed for replicating their state over a network connection in UE. `AActor` is the base class for an object that can be placed or spawned in a level and is also the first class in UE's `UObject` inheritance hierarchy that is supported for networking. `UObject`-derived classes can also replicate, but they must be attached to an actor as a replicated subobject to replicate properly.
 
-Within the context of UE, there are two different areas that are relevant when talking about replication. First, there are the objects being replicated, flagging the properties requiring replication, and defining functions that are called over a network connection. Most of the information relevant to this can be found in the [Actor Replication](https://dev.epicgames.com/documentation/unreal-engine/networking-overview-for-unreal-engine?application_version=5.8#actorreplication) section. Second, there is the internal system itself that is responsible for the act of replicating objects to the correct machines. With respect to this second point, UE has a few different systems to replicate objects that can be found in the [Replication Systems](https://dev.epicgames.com/documentation/unreal-engine/networking-overview-for-unreal-engine?application_version=5.8#replicationsystems) section.
+Within the context of UE, there are two different areas that are relevant when talking about replication. First, there are the objects being replicated, flagging the properties requiring replication, and defining functions that are called over a network connection. Most of the information relevant to this can be found in the [Actor Replication](networking-overview-for-unreal-engine.md#actorreplication) section. Second, there is the internal system itself that is responsible for the act of replicating objects to the correct machines. With respect to this second point, UE has a few different systems to replicate objects that can be found in the [Replication Systems](networking-overview-for-unreal-engine.md#replicationsystems) section.
 
 #### Actor Replication
 
-Actors interact over a network using a few different mechanisms, some of these include: replicated properties, replicated using properties, and remote procedure calls. [Replicated Properties](https://dev.epicgames.com/documentation/unreal-engine/replicate-actor-properties-in-unreal-engine?application_version=5.8#addareplicatedproperty) are actor properties that replicate their state over the network. [Replicated Using Properties](https://dev.epicgames.com/documentation/unreal-engine/replicate-actor-properties-in-unreal-engine?application_version=5.8#addareplicatedusingproperty) are actor properties that replicate their state over the network and subsequently call a function to perform an action when their state is replicated. [Remote Procedure Calls](https://dev.epicgames.com/documentation/404) give actors the ability to call a function from one machine and run it on a different machine. For example, an actor can call a server remote procedure call on a client and the function will then run on the server once the server receives the network packet.
+Actors interact over a network using a few different mechanisms, some of these include: replicated properties, replicated using properties, and remote procedure calls. [Replicated Properties](replicate-actor-properties-in-unreal-engine.md#addareplicatedproperty) are actor properties that replicate their state over the network. [Replicated Using Properties](replicate-actor-properties-in-unreal-engine.md#addareplicatedusingproperty) are actor properties that replicate their state over the network and subsequently call a function to perform an action when their state is replicated. [Remote Procedure Calls](https://dev.epicgames.com/documentation/404) give actors the ability to call a function from one machine and run it on a different machine. For example, an actor can call a server remote procedure call on a client and the function will then run on the server once the server receives the network packet.
 
 Actor replication is a highly detailed, multi-step process that involves a few primary steps:
 
@@ -115,7 +123,7 @@ Actor replication is a highly detailed, multi-step process that involves a few p
   + For more information, see the [Replicated Object Execution Order](https://dev.epicgames.com/documentation/404) documentation.
 * Server sends relevant information to all other connected clients.
 
-By default, most actors do not replicate by default and instead perform their functions locally. You can enable replication for actor-derived classes by setting the `bReplicates` variable in C++ or the **Replicates** setting in Blueprint to `true`. For an overview of how to replicate actors and their properties, see the [Replicate Actor Properties](https://dev.epicgames.com/documentation/unreal-engine/replicate-actor-properties-in-unreal-engine?application_version=5.8) documentation.
+By default, most actors do not replicate by default and instead perform their functions locally. You can enable replication for actor-derived classes by setting the `bReplicates` variable in C++ or the **Replicates** setting in Blueprint to `true`. For an overview of how to replicate actors and their properties, see the [Replicate Actor Properties](replicate-actor-properties-in-unreal-engine.md) documentation.
 
 The following table provides an overview of the different replication features available:
 
@@ -123,9 +131,9 @@ The following table provides an overview of the different replication features a
 | --- | --- | --- |
 | **Creation and Destruction** | When an authoritative version of a replicated actor is spawned on a server, it automatically generates remote proxies of itself on all connected clients. It will then replicate information to those remote proxies. If you destroy an authoritative actor, it will automatically destroy its remote proxies on all connected clients. | [Actor Owner and Owning Connection](https://dev.epicgames.com/documentation/404) [Actor Role and Remote Role](https://dev.epicgames.com/documentation/404) |
 | **Movement** | If an authoritative actor has **Replicate Movement** enabled, or `bReplicateMovement` is set to `true` in C++, it will automatically replicate its Location, Rotation, and Velocity.. | [Networked Movement in the Character Movement Component](https://dev.epicgames.com/documentation/404) |
-| **Properties** | Any properties that are designated as being replicated automatically replicate from the authoritative actor to its remote proxies whenever their values change. | [Replicate Actor Properties](https://dev.epicgames.com/documentation/unreal-engine/replicate-actor-properties-in-unreal-engine?application_version=5.8) |
+| **Properties** | Any properties that are designated as being replicated automatically replicate from the authoritative actor to its remote proxies whenever their values change. | [Replicate Actor Properties](replicate-actor-properties-in-unreal-engine.md) |
 | **Components** | Actor components replicate as part of the actor that owns them if they are set to replicate. Any variables within the component that are designated as being replicated will replicate, and any RPCs called within the component will behave consistently with RPCs called in the actor class. |  |
-| **Subobjects** | Any UObject-derived can be attached to an actor and replicated as a subobject. | [Replicated Subobjects](https://dev.epicgames.com/documentation/unreal-engine/replicating-uobjects-in-unreal-engine?application_version=5.8) |
+| **Subobjects** | Any UObject-derived can be attached to an actor and replicated as a subobject. | [Replicated Subobjects](replicating-uobjects-in-unreal-engine.md) |
 | **Remote Procedure Calls** | RPCs are special functions that are transmitted to specific machines in a network game. No matter what machine an RPC is initially called on, its implementation will run only on the machine it is intended for. These may be designated as Server (only runs on the server), Client (only runs on the Actor's owning client), or NetMulticast (runs on every machine connected to the session, including the server). | [Remote Procedure Calls](https://dev.epicgames.com/documentation/404) |
 
 Common use cases such as creation, destruction, and movement are handled automatically, but all other gameplay features do not replicate by default, even when you enable replication for an actor. You must manually designate:
@@ -148,49 +156,49 @@ Each of these run separately on all clients, however, if the variables that driv
 
 ### Debugging, Profiling, and Testing
 
-The added complexity of multiple game instances, varying reliability of network connections, and differing functionality between a server and clients makes debugging, profiling, and testing networked multiplayer games an essential part of the development process. UE provides several features and specialized tools to help you debug, profile and test your project. For more information, see the [Network Debugging](https://dev.epicgames.com/documentation/unreal-engine/network-debugging-for-unreal-engine?application_version=5.8) documentation section.
+The added complexity of multiple game instances, varying reliability of network connections, and differing functionality between a server and clients makes debugging, profiling, and testing networked multiplayer games an essential part of the development process. UE provides several features and specialized tools to help you debug, profile and test your project. For more information, see the [Network Debugging](network-debugging-for-unreal-engine.md) documentation section.
 
 ## Replication Systems
 
 UE now provides three different systems to replicate state data over a network connection:
 
-* [Generic Replication System](https://dev.epicgames.com/documentation/unreal-engine/networking-overview-for-unreal-engine?application_version=5.8#genericreplicationsystem)
-* [Replication Graph](https://dev.epicgames.com/documentation/unreal-engine/networking-overview-for-unreal-engine?application_version=5.8#replicationgraph)
-* [Iris Replication System](https://dev.epicgames.com/documentation/unreal-engine/networking-overview-for-unreal-engine?application_version=5.8#irisreplicationsystem)
+* [Generic Replication System](networking-overview-for-unreal-engine.md#genericreplicationsystem)
+* [Replication Graph](networking-overview-for-unreal-engine.md#replicationgraph)
+* [Iris Replication System](networking-overview-for-unreal-engine.md#irisreplicationsystem)
 
 Before you start designing your networked multiplayer game, decide which replication system is best for you by reading more about each of them and what they offer.
 
 ### Generic Replication System
 
-The generic replication system is the system that UE currently uses by default. This is the base replication system that supports replication of actors, their properties, and remote procedure calls. The majority of the documentation included in the [Networking and Multiplayer](https://dev.epicgames.com/documentation/unreal-engine/networking-and-multiplayer-in-unreal-engine?application_version=5.8) documentation section is relevant to the generic replication system *except*:
+The generic replication system is the system that UE currently uses by default. This is the base replication system that supports replication of actors, their properties, and remote procedure calls. The majority of the documentation included in the [Networking and Multiplayer](networking-and-multiplayer-in-unreal-engine.md) documentation section is relevant to the generic replication system *except*:
 
-* [Replication Graph](https://dev.epicgames.com/documentation/unreal-engine/replication-graph-in-unreal-engine?application_version=5.8)
-* [Iris Replication System](https://dev.epicgames.com/documentation/unreal-engine/iris-replication-system-in-unreal-engine?application_version=5.8)
+* [Replication Graph](replication-graph-in-unreal-engine.md)
+* [Iris Replication System](iris-replication-system-in-unreal-engine.md)
 
 #### Key Features
 
 | **Feature** | **Description** |
 | --- | --- |
-| [**Dormancy**](https://dev.epicgames.com/documentation/unreal-engine/actor-network-dormancy-in-unreal-engine?application_version=5.8) | Control whether an actor is added to a connection's list of actors considered for replication. |
+| [**Dormancy**](actor-network-dormancy-in-unreal-engine.md) | Control whether an actor is added to a connection's list of actors considered for replication. |
 | [**Priority**](https://dev.epicgames.com/documentation/404) | Control how important an actor is to replicate each frame if there is limited bandwidth. |
 | [**Relevancy**](https://dev.epicgames.com/documentation/404) | Control whether an actor is relevant to a particular connection. |
 
 ### Replication Graph
 
-The replication graph plugin is a system for network replication designed to scale well with large numbers of replicated actors. For more information, see the [Replication Graph](https://dev.epicgames.com/documentation/unreal-engine/replication-graph-in-unreal-engine?application_version=5.8) documentation.
+The replication graph plugin is a system for network replication designed to scale well with large numbers of replicated actors. For more information, see the [Replication Graph](replication-graph-in-unreal-engine.md) documentation.
 
 ### Iris Replication System
 
 The Iris replication system is the newest addition to UE's networking features. Iris works alongside UE's generic replication system so existing actor replication and remote procedure calls work as they did before, but it also includes new features that replace some features from the generic system and aim to improve upon them.
 
-For more information about Iris in general, see the [Iris Replication System](https://dev.epicgames.com/documentation/unreal-engine/iris-replication-system-in-unreal-engine?application_version=5.8) documentation section. For more information about what is different between the generic replication system and Iris, see the [Migrate to Iris](https://dev.epicgames.com/documentation/unreal-engine/migrate-to-iris-in-unreal-engine?application_version=5.8) documentation.
+For more information about Iris in general, see the [Iris Replication System](iris-replication-system-in-unreal-engine.md) documentation section. For more information about what is different between the generic replication system and Iris, see the [Migrate to Iris](migrate-to-iris-in-unreal-engine.md) documentation.
 
 #### Key Features
 
 | **Feature** | **Description** |
 | --- | --- |
-| [**Filtering**](https://dev.epicgames.com/documentation/unreal-engine/iris-filtering-in-unreal-engine?application_version=5.8) | Control the connections to which an actor replicates, which replication groups an actor is a member, and dynamic replication filtering. |
-| [**Prioritization**](https://dev.epicgames.com/documentation/unreal-engine/iris-prioritization-in-unreal-engine?application_version=5.8) | Control how important an actor is to replicate each frame based on either static priority or a custom, dynamic priority. |
+| [**Filtering**](iris-filtering-in-unreal-engine.md) | Control the connections to which an actor replicates, which replication groups an actor is a member, and dynamic replication filtering. |
+| [**Prioritization**](iris-prioritization-in-unreal-engine.md) | Control how important an actor is to replicate each frame based on either static priority or a custom, dynamic priority. |
 
 ## Networking Tips
 
@@ -210,4 +218,8 @@ The following are summarized tips for networking in UE. You can find more inform
 
 This documentation section provides some tutorials to help you get started with network programming in UE:
 
+%making-interactive-experiences/network-multiplayer/getting-started/QuickStart:topic%
+
 %making-interactive-experiences/network-multiplayer/tutorials/CharacterMovementComponent:topic%
+
+- [Setting Up Dedicated Servers](setting-up-dedicated-servers-in-unreal-engine.md) — Set up and run a dedicated server for your project.

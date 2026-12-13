@@ -4,26 +4,9 @@
 
 > Application Version: 5.8
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 2971,
-  "excerpt_assignment_id": 4430,
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<strong>Exponential Height Fog</strong> creates more density in low places of a map and less density in high places. The transition is smooth, so you never get a hard cutoff as you increase altitude. Exponential Height Fog also provides two fog colors — one for the hemisphere facing the dominant directional light (or straight up if none exists), and another color for the opposite hemisphere.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "j1gg",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+An overview of the height-based, distant fog system.
+
+**Exponential Height Fog** creates more density in low places of a map and less density in high places. The transition is smooth, so you never get a hard cutoff as you increase altitude. Exponential Height Fog also provides two fog colors — one for the hemisphere facing the dominant directional light (or straight up if none exists), and another color for the opposite hemisphere.
 
 ## Using Exponential Height Fog
 
@@ -33,43 +16,13 @@ In the **Place Actors** panel, select the **Exponential Height Fog** Actor, unde
 
 Positioning the Exponential Height Fog Actor will determine the height of the fog. Use the **Fog Height Falloff** to further adjust the height.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27103463,
-  "caption_left": "Exponential Height Fog: Disabled",
-  "image_right_id": 27103464,
-  "caption_right": "Exponential Height Fog: Enabled",
-  "image_left": {
-    "id": 27103463,
-    "file_name": "02-exponential-height-fog-disabled.png",
-    "file_size": 3122838,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T22:26:48.585+00:00",
-    "height": 982,
-    "width": 1920,
-    "storage_key": "827a3f24-f52b-46a0-b47c-1d517ce0dcb2",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27103464,
-    "file_name": "03-exponential-height-fog-enabled.png",
-    "file_size": 3007211,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T22:26:48.680+00:00",
-    "height": 980,
-    "width": 1920,
-    "storage_key": "60f0846c-4898-42d0-97a3-973ec338a85e",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "827a3f24-f52b-46a0-b47c-1d517ce0dcb2",
-  "image_right_storage_key": "60f0846c-4898-42d0-97a3-973ec338a85e",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Exponential Height Fog: Disabled](https://dev.epicgames.com/community/api/documentation/image/827a3f24-f52b-46a0-b47c-1d517ce0dcb2)
+
+_Exponential Height Fog: Disabled_
+
+![Exponential Height Fog: Enabled](https://dev.epicgames.com/community/api/documentation/image/60f0846c-4898-42d0-97a3-973ec338a85e)
+
+_Exponential Height Fog: Enabled_
 
 ### Exponential Height Fog Properties
 
@@ -100,7 +53,7 @@ In the **Exponential Height Fog Component** section, you can edit the following 
 | **Directional Inscattering Start Distance** | Controls the start distance from the viewer of the directional inscattering, which is used to approximate inscattering from a directional light. |
 | **Directional Inscattering Color** | Sets the color for directional inscattering, used to approximate inscattering from a directional light. This is similar to adjusting the simulated color of a directional light source. |
 | Volumetric Fog |   |
-| **Volumetric Fog** | Whether to enable Volumetric Fog. Scalability settings control the resolution of the fog simulation. |
+| **Volumetric Fog** | Whether to enable Volumetric Fog. Scalability settings control the resolution of the fog simulation. > [!NOTE] > The Volumetric Fog currently does not support **Start Distance**, **Fog Max Opacity**, and **Fog Cutoff Distance**. In general, it cannot match Exponential Height Fog, since it has non-physical behavior. |
 | **Scattering Distribution** | Controls the scattering phase function—how much incoming light scatters in various directions. A distribution value of 0 scatters equally in all directions, while a value of 0.9 scatters predominantly in the light direction. In order to have visible volumetric fog light shafts from the side, the distribution will need to be closer to a value of 0. |
 | **Albedo** | The height fog particle reflectiveness used by Volumetric Fog. Water particles in the air have an albedo near white, while dust has slightly darker value. |
 | **Emissive** | Light emitted by Exponential Height Fog. This is a density, so more light is emitted the further you are looking through the fog. In most cases, Sky Light is a better choice. However, Volumetric Fog does not support precomputed lighting right now, so Stationary Sky Light is unshadowed, and Static Sky Light doesn't affect Volumetric Fog at all. |
@@ -131,43 +84,13 @@ The sections below cover the usage of some of the features found in the Exponent
 
 Add a second fog layer to your level using the properties found under the **Second Fog Data** category. It enables you better define and control fog at a second Z (height) level in your map with controls for density, height falloff, and height offset.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27103465,
-  "caption_left": "Exponential Height Fog: | Single Fog Layer",
-  "image_right_id": 27103466,
-  "caption_right": "Exponential Height Fog: | Added Second Fog Layer",
-  "image_left": {
-    "id": 27103465,
-    "file_name": "03-exponential-height-fog-enabled.png",
-    "file_size": 3007211,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T22:26:48.788+00:00",
-    "height": 980,
-    "width": 1920,
-    "storage_key": "d77b1a08-5d1f-4089-bf9d-41f54ccc3003",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27103466,
-    "file_name": "04-second-layer-exponential-height-fog.png",
-    "file_size": 2851997,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T22:26:48.886+00:00",
-    "height": 979,
-    "width": 1920,
-    "storage_key": "3d253411-6246-470b-89ff-cacf5f5521be",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "d77b1a08-5d1f-4089-bf9d-41f54ccc3003",
-  "image_right_storage_key": "3d253411-6246-470b-89ff-cacf5f5521be",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Exponential Height Fog: | Single Fog Layer](https://dev.epicgames.com/community/api/documentation/image/d77b1a08-5d1f-4089-bf9d-41f54ccc3003)
+
+_Exponential Height Fog: | Single Fog Layer_
+
+![Exponential Height Fog: | Added Second Fog Layer](https://dev.epicgames.com/community/api/documentation/image/3d253411-6246-470b-89ff-cacf5f5521be)
+
+_Exponential Height Fog: | Added Second Fog Layer_
 
 ### Volumetric Fog
 
@@ -177,7 +100,7 @@ Unreal Engine's Volumetric Fog computes participating media density and lighting
 
 ![Volumetric Fog](https://dev.epicgames.com/community/api/documentation/image/fca0d685-40a5-4440-aac1-464eb7218ba0)
 
-See [Volumetric Fog](https://dev.epicgames.com/documentation/unreal-engine/volumetric-fog-in-unreal-engine?application_version=5.8) for additional details and usage.
+See [Volumetric Fog](volumetric-fog-in-unreal-engine.md) for additional details and usage.
 
 ## Performance
 
@@ -189,65 +112,11 @@ Below are examples of this in practice:
 - Fog Start Distance: 5000
 - Fog Start Distance: 5000 with high fog density
 
-```json
-{
-  "type": "sequence_slider",
-  "caption": "Fog Start Distance Preview",
-  "images": [
-    {
-      "image_id": 27103467,
-      "storage_key": "067ed469-950d-4302-86ca-371efa838031",
-      "context": "documentation",
-      "image": {
-        "id": 27103467,
-        "file_name": "05-fog-start-distance-0.png",
-        "file_size": 3728848,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T22:26:48.965+00:00",
-        "height": 1013,
-        "width": 1880,
-        "storage_key": "067ed469-950d-4302-86ca-371efa838031",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 27103468,
-      "storage_key": "70f5c96c-7c1f-406d-b79a-a498bf2f0daa",
-      "context": "documentation",
-      "image": {
-        "id": 27103468,
-        "file_name": "06-fog-start-distance-5000.png",
-        "file_size": 3857763,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T22:26:49.086+00:00",
-        "height": 1012,
-        "width": 1882,
-        "storage_key": "70f5c96c-7c1f-406d-b79a-a498bf2f0daa",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 27103469,
-      "storage_key": "f945cc24-2129-426d-a247-f6a8da5e1072",
-      "context": "documentation",
-      "image": {
-        "id": 27103469,
-        "file_name": "07-fog-start-distance-5000-high-density.png",
-        "file_size": 3565815,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T22:26:49.169+00:00",
-        "height": 1010,
-        "width": 1881,
-        "storage_key": "f945cc24-2129-426d-a247-f6a8da5e1072",
-        "context": "documentation"
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+_Fog Start Distance Preview_
+
+1. ![Step 1](https://dev.epicgames.com/community/api/documentation/image/067ed469-950d-4302-86ca-371efa838031)
+2. ![Step 2](https://dev.epicgames.com/community/api/documentation/image/70f5c96c-7c1f-406d-b79a-a498bf2f0daa)
+3. ![Step 3](https://dev.epicgames.com/community/api/documentation/image/f945cc24-2129-426d-a247-f6a8da5e1072)
 
 Depending on the scene content and when using a far fog **Start Distance**, the rendering cost can be 50% or less. This optimization is implemented by rendering a full-screen quad that has a Z-value and depth test enabled.
 

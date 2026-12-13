@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-Before taking steps to use cooked data snapshots, make sure you have enabled Zen Storage Server (Zenserver) as a cooked output store as described in [Zen Server as Cooked Output Store](https://dev.epicgames.com/documentation/unreal-engine/using-zen-storage-server-as-cooked-output-store-for-unreal-engine?application_version=5.8).
+Export cooked output for a project, then import it at a destination location.
+
+Before taking steps to use cooked data snapshots, make sure you have enabled Zen Storage Server (Zenserver) as a cooked output store as described in [Zen Server as Cooked Output Store](using-zen-storage-server-as-cooked-output-store-for-unreal-engine.md).
 
 The purpose of using cooked data snapshots is to:
 
@@ -21,7 +23,7 @@ That export/import should be:
 * **Complete:** Any operation you take at the destination should be identical in outcome to having taken that operation at the source location that did the cooking, including:
 
   + Staging to container files (`.pak`/`.utoc`/`.ucas`).
-  + Running the game using [Zenserver Streaming](https://dev.epicgames.com/documentation/unreal-engine/how-to-use-zenserver-streaming-to-play-on-target-in-unreal-engine?application_version=5.8).
+  + Running the game using [Zenserver Streaming](how-to-use-zenserver-streaming-to-play-on-target-in-unreal-engine.md).
   + Incrementally cooking additional changes that were not part of the dataset at the time it was cooked at the source location.
 * **Efficient:** You only copy data not already present at the destination.
 * **Flexible:** You can store the data in any of the following storage mechanisms:
@@ -135,7 +137,9 @@ BuildAndTestProject.xml
 
 Each parameter for this task is documented in the `Engine\Source\Programs\AutomationTool\BuildGraph\Tasks\ZenExportSnapshotTask.cs` source file.
 
-While not required, it is highly recommended that when storing snapshots to Unreal Cloud DDC, you make use of the SnapshotBaseDescriptorFile parameter so new snapshots can be made with as much overlap and de-duplication as possible with the previous snapshot. This will help reduce disk usage in Unreal Cloud DDC for snapshots.
+> [!NOTE]
+>
+> While not required, it is highly recommended that when storing snapshots to Unreal Cloud DDC, you make use of the SnapshotBaseDescriptorFile parameter so new snapshots can be made with as much overlap and de-duplication as possible with the previous snapshot. This will help reduce disk usage in Unreal Cloud DDC for snapshots.
 
 ## Importing Cooked Data From a Snapshot
 
@@ -165,7 +169,7 @@ When a snapshot is imported, the cooked output directory will contain only a sin
 
 The rest of the data will be stored in Zenserver. From this point, you are in an equivalent state to having cooked the project yourself at changelist 777 for platform Android. You can proceed to:
 
-* Stage/deploy/run the build either to containers (`.pak`/`.utoc`/`.ucas`) or using [Zen Streaming](https://dev.epicgames.com/documentation/unreal-engine/how-to-use-zenserver-streaming-to-play-on-target-in-unreal-engine?application_version=5.8).
+* Stage/deploy/run the build either to containers (`.pak`/`.utoc`/`.ucas`) or using [Zen Streaming](how-to-use-zenserver-streaming-to-play-on-target-in-unreal-engine.md).
 * Future: Cook incrementally to apply additional changes you have locally that weren’t part of changelist 777.
 
 An end-to-end example of the commands needed to import a snapshot then build a game executable and stage/deploy/run the build on Android:

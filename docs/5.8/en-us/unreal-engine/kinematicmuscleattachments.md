@@ -1,8 +1,10 @@
 # KinematicMuscleAttachments
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/KinematicMuscleAttachments
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/kinematicmuscleattachments
 
 > Application Version: 5.8
+
+KinematicMuscleAttachments (v1) Kinematic Muscle Attachments Dataflow Node
 
 ### Description
 

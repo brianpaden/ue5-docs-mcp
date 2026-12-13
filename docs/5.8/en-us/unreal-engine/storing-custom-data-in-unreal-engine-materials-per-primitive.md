@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+An overview of the Custom Primitive Data workflow for storing custom data per primitive that's accessible through Blueprint.
+
 With the **Custom Primitive Data** (CPD) workflow, you can use your Materials to store custom data in an index array that is accessible through Blueprint and code. You can use this data to effect changes for scene primitives at runtime.
 
-This is similar to the way [Material Instance Dynamics](https://dev.epicgames.com/documentation/unreal-engine/instanced-materials-in-unreal-engine?application_version=5.8#materialinstancedynamic) (MID) function, providing a way for you to control parts of your Material graph dynamically at runtime through Scalar and Vector Parameters. The difference is that Custom Primitive Data has the advantage of storing data on the primitives themselves rather than with the Material Instance. This lowers the number of draw calls for similarly placed geometry in your Levels (such as walls, floors, or other duplicated geometry).
+This is similar to the way [Material Instance Dynamics](instanced-materials-in-unreal-engine.md#materialinstancedynamic) (MID) function, providing a way for you to control parts of your Material graph dynamically at runtime through Scalar and Vector Parameters. The difference is that Custom Primitive Data has the advantage of storing data on the primitives themselves rather than with the Material Instance. This lowers the number of draw calls for similarly placed geometry in your Levels (such as walls, floors, or other duplicated geometry).
 
 ## Usage and Workflow
 
@@ -18,7 +20,7 @@ The steps below summarize how you can use Custom Primitive Data to interact with
 
 ### Material Setup
 
-Add **Scalar** and **Vector Parameter** expressions to your graph to control attributes of the Material, like you would in a [Material Instance](https://dev.epicgames.com/documentation/unreal-engine/instanced-materials-in-unreal-engine?application_version=5.8#materialparameterization).
+Add **Scalar** and **Vector Parameter** expressions to your graph to control attributes of the Material, like you would in a [Material Instance](instanced-materials-in-unreal-engine.md#materialparameterization).
 
 With a Parameter selected, find the **Use Custom Primitive Data** property in the Details Panel and enable it.
 
@@ -61,13 +63,19 @@ The following example demonstrates use with a simple Material that is driven by 
 
 For the Material setup, **Use Custom Primitive Data** is enabled on three parameters in this Material graph.
 
+![Custom Primitive Data graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cf324cc8-d88e-4968-8e12-53a69af36cf7/custom-primitive-data-graph.png)
+
 Click image for full size.
 
 The **Base Color** and **Emissive** intensity are driven by two parameters; a Vector 4 Parameter called "Color Param", and a Scalar Parameter called "Emissive Power."
 
+![Color and Emissive graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0e325904-be94-499c-a154-efba36d5d3fa/color-and-emissive.png)
+
 Click image for full size.
 
 The second part of this graph uses logic to uniformly scale the mesh it's assigned to in the Level. The scalar parameter called "Scale\_XYZ" controls how much the assigned object is scaled.
+
+![Uniform Scale Custom Data Parameter](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8c1fa56d-8007-4193-9d77-05399246b50f/uniform-scale-graph.png)
 
 Click image for full size.
 
@@ -75,9 +83,13 @@ Click image for full size.
 
 Custom Data on parameters, much like Material Instance Dynamics, provide a way to make changes using Blueprint or code at runtime. The graph below sets and updates values in these Material parameters to randomize the color, emissivity, and initial scale during gameplay.
 
+![Custom Primitive Data Blueprint Example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f1a2876c-4189-40ba-8f7d-07ec164d5e2b/custom-primitive-data-blueprint-example.png)
+
 Click image for full size.
 
 On Event BeginPlay, **Set Custom Primitive Data** nodes are used to set the initial values for the color, scale, and emissivity parameters. The **Data Index** property determines which Material Parameter is targeted by that node.
+
+![Even Play Set Custom Primitive Data](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6d610b93-54fa-423d-a563-1309c7db6087/set-custom-primitive-data-initial.png)
 
 Click image for full size.
 
@@ -87,17 +99,23 @@ For example, the **Emissive Power** parameter is assigned to Index 4, so its val
 
 On **Event Tick**, the Set nodes reference the Primitive Data Index for each Custom Primitive Data Parameter. A new color, emissive intensity, and scale are set at the interval defined in the Delay node. The color is set by combining three random float values into a Vector 4. The emissive power and scale are randomized with the **Random Float in Range** nodes.
 
+![Event Tick Graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/59341544-ecfa-4d6c-a00b-79331b641084/event-tick-graph.png)
+
 Click image for full size.
 
-Be careful when setting up and using Event Tick. For the purposes of this demonstration, it's good for quick tests and debugging, but is not always best for continuous use at runtime.
+> [!NOTE]
+>
+> Be careful when setting up and using Event Tick. For the purposes of this demonstration, it's good for quick tests and debugging, but is not always best for continuous use at runtime.
 
 ### Example Result
 
 The result of this example is a Material with three Custom Primitive Data parameters that are controlled by Blueprint to set the color, emissive power, and scale of the Mesh. The values are set at runtime, and then updated randomly every **0.5** seconds, as defined in the Blueprint.
 
+[Video: 1\_4py9w1jv](https://dev.epicgames.com/community/api/cms/videos/1_4py9w1jv/embed.html)
+
 ## Material Instance Dynamic Comparison
 
-The setup and usage of Custom Primitive Data is similar to that of [Material Instance Dynamics](https://dev.epicgames.com/documentation/unreal-engine/instanced-materials-in-unreal-engine?application_version=5.8#materialinstancedynamic). This section compares the Material and Blueprint setup required for each of these to better demonstrate how they are alike and different.
+The setup and usage of Custom Primitive Data is similar to that of [Material Instance Dynamics](instanced-materials-in-unreal-engine.md#materialinstancedynamic). This section compares the Material and Blueprint setup required for each of these to better demonstrate how they are alike and different.
 
 When creating Material Instance Dynamics, the name of the parameter is all that is needed later in Blueprint. The Custom Primitive Data workflow requires that the **Use Custom Primitive Data** option is enabled on each parameter, and that a unique **Primitive Data Index** value is assigned, which is referenced in Blueprint later.
 
@@ -110,10 +128,16 @@ The following images compare the Blueprint setups for Material Instance Dynamics
 
 * **Material Instance Dynamics Workflow:**
 
+  ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fed4e75c-0746-4f85-9e40-b4a541a503bf/mid_bp_workflow.png)
+
   Click image for full size.
 
-  For additional information on instancing with Materials, see [Instanced Materials](https://dev.epicgames.com/documentation/unreal-engine/instanced-materials-in-unreal-engine?application_version=5.8).
+  > [!NOTE]
+  >
+  > For additional information on instancing with Materials, see [Instanced Materials](instanced-materials-in-unreal-engine.md).
 * **Custom Primitive Data Workflow:**
+
+  ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7e4d64a9-f273-4b5a-a216-3f239e05bdde/cpd_bp_workflow.png)
 
   Click image for full size.
 
@@ -121,11 +145,13 @@ The workflow is similar, with the exception that there are some additional steps
 
 If both of these setups are compared in the Level at runtime, they are visually identical. However, Custom Primitive Data comes with performance-saving benefits using the mesh drawing refactor that is covered in the section below.
 
+[Video: 0\_gwi247vz](https://dev.epicgames.com/community/api/cms/videos/0_gwi247vz/embed.html)
+
 The cluster of four spheres on the left side of the video use Custom Primitive Data, while the four spheres on the right use Material Instance Dynamics. Note that the result is visually identical.
 
 ## Performance
 
-The Custom Primitive Data workflow has the advantage of significantly reducing draw calls for similar geometry in your Level when it is using a Material set up with custom data. Draw calls are reduced using the [Mesh Drawing](https://dev.epicgames.com/documentation/unreal-engine/mesh-drawing-pipeline-in-unreal-engine?application_version=5.8) refactor that automatically dynamically instances scene primitives.
+The Custom Primitive Data workflow has the advantage of significantly reducing draw calls for similar geometry in your Level when it is using a Material set up with custom data. Draw calls are reduced using the [Mesh Drawing](mesh-drawing-pipeline-in-unreal-engine.md) refactor that automatically dynamically instances scene primitives.
 
 To check how well dynamic instancing is working for your Level, open the console (`) and enter the command `stat scenerendering`.
 
@@ -135,7 +161,9 @@ This command shows general rendering statistics for your current scene view. It 
 
 Default Level scene rendering stats
 
-While working in the Level viewport, press the **G** key to toggle Game View mode, or choose to Play-In-Editor (PIE) or Simulation to get more accurate results. When not using one of these options, other draw calls are being attributed to Editor-only geometry, like icons for the Directional Light.
+> [!TIP]
+>
+> While working in the Level viewport, press the **G** key to toggle Game View mode, or choose to Play-In-Editor (PIE) or Simulation to get more accurate results. When not using one of these options, other draw calls are being attributed to Editor-only geometry, like icons for the Directional Light.
 
 In this example scene, we start with a floor mesh, the sky sphere mesh in the background, and several duplicated meshes using custom data in their Materials.
 

@@ -1,21 +1,23 @@
 # Physics Asset Editor - Constraints Graph
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/physics-asset-editor-in-unreal-engine---constraints-graph
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/physics-asset-editor-in-unreal-engine-constraints-graph
 
 > Application Version: 5.8
+
+User guide for the Constraints Graph inside the Physics Asset Editor.
 
 ![The Constraints Graph shows the linkages for constraints between the selected bodies in the Physics Asset](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/51e6e4f6-abbd-43f3-afb6-102d58f52e66/graph.png)
 
 The **Constraints Graph** shows the linkages for constraints between the selected bodies in the Physics Asset. Within it, you can perform the following actions:
 
 * Select and view bodies and constraints in the skeletal hierarchy.
-* Create and edit bodies and constraints using the [right-click context menus](https://dev.epicgames.com/documentation/unreal-engine/physics-asset-editor-in-unreal-engine---skeleton-tree?application_version=5.8#selectioncontextmenus).
+* Create and edit bodies and constraints using the [right-click context menus](physics-asset-editor-in-unreal-engine-skeleton-tree.md#selectioncontextmenus).
 * Create constraint links using pin-dragging selection.
 * Assign / Unassign profiles for Physical Animation and Constraints.
 
 ## Skeletal Hierarchy Selection Displayed in the Graph
 
-When bodies or constraints are selected in the [Skeleton Tree](https://dev.epicgames.com/documentation/unreal-engine/physics-asset-editor-in-unreal-engine---skeleton-tree?application_version=5.8), the graph will display the currently selected ones and their connections.
+When bodies or constraints are selected in the [Skeleton Tree](physics-asset-editor-in-unreal-engine-skeleton-tree.md), the graph will display the currently selected ones and their connections.
 
 ![The graph will display the currently selected ones and their connections](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5356cccd-8bb6-4509-af59-09ea802b4250/graph-with-skel-selection.png)
 
@@ -23,7 +25,7 @@ The body "spine\_03" is selected in the Skeleton Tree, and the Graph displays th
 
 ### Bodies
 
-When a [Body](https://dev.epicgames.com/documentation/unreal-engine/physics-bodies-in-unreal-engine?application_version=5.8) is selected, the Graph will display the following information:
+When a [Body](physics-bodies-in-unreal-engine.md) is selected, the Graph will display the following information:
 
 * Bone Name
 * Number of Primitive Shapes used
@@ -32,23 +34,27 @@ When a [Body](https://dev.epicgames.com/documentation/unreal-engine/physics-bodi
 
 In this example, the Bone Name is **hand\_l** and there is a single primitive shape.
 
-You can double-click any Body node on the far right to move through the hierarchy list to that body and its constraints.
+> [!NOTE]
+>
+> You can double-click any Body node on the far right to move through the hierarchy list to that body and its constraints.
 
 #### Graph Pin-Dragging Connections
 
 The node-based display in the graph enables you to drag from the output pin of the main Body (far left, **hand\_l**) and use the selection menu to select a body to create a constraint. The same
-workflow can be achieved through the right-click context menus in the [Skeleton Tree](https://dev.epicgames.com/documentation/unreal-engine/physics-asset-editor-in-unreal-engine---skeleton-tree?application_version=5.8#selectioncontextmenus) as well.
+workflow can be achieved through the right-click context menus in the [Skeleton Tree](physics-asset-editor-in-unreal-engine-skeleton-tree.md#selectioncontextmenus) as well.
 
 |  |  |
 | --- | --- |
 | The node-based display in the graph enables you to drag from the output pin of the main Body and use the selection menu to select a body to create a constraint | The resulting Constraint |
 | Pull off the Body output pin and select a Body from the list. | The resulting Constraint. |
 
-If the Graph does not update after creating or deleting a constraint, click away and then back to see the update.
+> [!NOTE]
+>
+> If the Graph does not update after creating or deleting a constraint, click away and then back to see the update.
 
 ### Constraints
 
-When a [Constraint](https://dev.epicgames.com/documentation/unreal-engine/physics-constraint-reference-in-unreal-engine?application_version=5.8) is selected, the Graph will display the following information:
+When a [Constraint](physics-constraint-reference-in-unreal-engine.md) is selected, the Graph will display the following information:
 
 * Bone Names that are linked
 
@@ -58,7 +64,7 @@ Here, the Bone named **lowerarm\_l** is constrained to **hand\_l**.
 
 ## Profile Assignment
 
-In the Graph, you'll be able to see the [Profiles](https://dev.epicgames.com/documentation/unreal-engine/physics-asset-editor-in-unreal-engine---tools-and-profiles?application_version=5.8#currentprofileassignment) that the selected bodies and constraints are assigned to.
+In the Graph, you'll be able to see the [Profiles](physics-asset-editor-in-unreal-engine-tools-and-profiles.md#currentprofileassignment) that the selected bodies and constraints are assigned to.
 
 There are two types of profiles that can be created and assigned: **Physical Animation** which bodies can be assigned to and Constraint ones which constraints can be assigned to. Profiles contain a set of default values for properties of bodies and constraints. When the **Current Profile** is set in the **Profiles** tab, the nodes in the Graph will indicate their assignment status of a profile for the displayed bodies and constraints.
 
@@ -78,4 +84,6 @@ indicated by their shaded color.
 
 For the constraints, since the Current Profile is set to **None**, the fill color remains unshaded until any selected constraints are assigned a selected profile.
 
-For additional information about using Profiles and assigning them to bodies and constraints, see the [Tools and Profiles](https://dev.epicgames.com/documentation/unreal-engine/physics-asset-editor-in-unreal-engine---tools-and-profiles?application_version=5.8#currentprofileassignment) page.
+> [!NOTE]
+>
+> For additional information about using Profiles and assigning them to bodies and constraints, see the [Tools and Profiles](physics-asset-editor-in-unreal-engine-tools-and-profiles.md#currentprofileassignment) page.

@@ -4,31 +4,33 @@
 
 > Application Version: 5.8
 
-One of the options available to you when retargeting characters using [IK Retargeting](https://dev.epicgames.com/documentation/404) is to retarget during runtime sessions. Doing this means you can retarget to other characters without generating new [Animation Sequences](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8), or during [Live Link](https://dev.epicgames.com/documentation/unreal-engine/live-link-in-unreal-engine?application_version=5.8) sessions.
+Use Retarget Pose From Mesh to enable dynamic runtime retargeting on your characters.
+
+One of the options available to you when retargeting characters using [IK Retargeting](https://dev.epicgames.com/documentation/404) is to retarget during runtime sessions. Doing this means you can retarget to other characters without generating new [Animation Sequences](animation-sequences-in-unreal-engine.md), or during [Live Link](live-link-in-unreal-engine.md) sessions.
 
 This document provides instructions on how to set up a character to retarget to another during runtime sessions using **IK Retargeting** and **Retarget Pose From Mesh**.
 
 #### Prerequisites
 
-* You have created an **IK Retargeter Asset** retargeting from one character to another. Refer to the [Retargeting Bipeds with IK Rig](https://dev.epicgames.com/documentation/unreal-engine/retargeting-bipeds-with-ik-rig-in-unreal-engine?application_version=5.8) page for how to do this.
+* You have created an **IK Retargeter Asset** retargeting from one character to another. Refer to the [Retargeting Bipeds with IK Rig](retargeting-bipeds-with-ik-rig-in-unreal-engine.md) page for how to do this.
 * Although not absolutely required, your source character should be gameplay controllable to better preview the retargeting effects at runtime. You can use the [Third Person Template](https://dev.epicgames.com/documentation/404), which contains a controllable Mannequin.
 
 ## Animation Blueprint Setup
 
-The first main step is to create an [Animation Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8) for the target character. In this example, the Mannequin is retargeting to the Stack-O-Bot, therefore, create a new **Animation Blueprint** for the Stack-O-Bot and a **Retarget Pose From Mesh Node**.
+The first main step is to create an [Animation Blueprint](animation-blueprints-in-unreal-engine.md) for the target character. In this example, the Mannequin is retargeting to the Stack-O-Bot, therefore, create a new **Animation Blueprint** for the Stack-O-Bot and a **Retarget Pose From Mesh Node**.
 
 In the [Content Browser](https://dev.epicgames.com/documentation/404), click **Add (+)**, then select **Animation > Animation Blueprint**. In the next window, select the target **Skeletal Mesh** and click **Create**. Name your Animation Blueprint Asset and double-click it to open it.
 
 ![create animation blueprint](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/142b167e-04c2-459f-bff3-b62fe2853ce5/animbp1.png)
 
-Next, right-click in the [Anim Graph](https://dev.epicgames.com/documentation/unreal-engine/graphing-in-animation-blueprints-in-unreal-engine?application_version=5.8) and select **Misc. > Retarget Pose From Mesh** to create this node, then connect it to **Output Pose**.
+Next, right-click in the [Anim Graph](graphing-in-animation-blueprints-in-unreal-engine.md) and select **Misc. > Retarget Pose From Mesh** to create this node, then connect it to **Output Pose**.
 
 ![add retarget pose from mesh](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c197960e-3911-4a14-ab91-9e405896a701/animbp2.png)
 
 Select the **Retarget Pose From Mesh** node and ensure the following properties are set:
 
 * Enable **Use Attached Parent**. Doing this simplifies content set-up, without needing you to find and assign the **Source Mesh Component** manually.
-* Set **IKRetargeter Asset** to your IK Retargeter Asset created as a [prerequisite](https://dev.epicgames.com/documentation/unreal-engine/runtime-ik-retargeting-in-unreal-engine?application_version=5.8#prerequisites) for this tutorial.
+* Set **IKRetargeter Asset** to your IK Retargeter Asset created as a [prerequisite](runtime-ik-retargeting-in-unreal-engine.md#prerequisites) for this tutorial.
 
 ![retarget pose from mesh properties](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f58365ef-e4b1-4a27-a105-d81bc6dfceb4/animbp3.png)
 
@@ -43,11 +45,11 @@ First, create a new **Actor Blueprint** by clicking **Add (+)** in the **Content
 In the **Components** panel of the **Blueprint**, click **Add (+)** and add two **Skeletal Mesh Components**, one for the source, and the other for the target. Assign the **Skeletal Mesh Asset** property in the **Details** panel to the appropriate Skeletal Mesh Asset for each Component.
 
 ![add skeletal mesh components](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4ad17a70-9130-474e-9f92-3d3df06b6916/bp2.png)
-
-
-If **Use Attached Parent** is enabled in your target Animation Blueprint, then the target Skeletal Mesh must be parented to the source Component so that the retargeting will work correctly. As this setting is based on using the parent Component as the source.
-
-![parent components and use attached parent](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a3f06d0f-7e1d-4006-9a84-22cc6d49371f/bp3.png)
+> [!NOTE]
+>
+> If **Use Attached Parent** is enabled in your target Animation Blueprint, then the target Skeletal Mesh must be parented to the source Component so that the retargeting will work correctly. As this setting is based on using the parent Component as the source.
+>
+> ![parent components and use attached parent](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a3f06d0f-7e1d-4006-9a84-22cc6d49371f/bp3.png)
 
 Select your source character and set **Animation Mode** to **Use Animation Asset**, then assign an animation to **Anim to Play**. Next, select your target character and assign the Animation Blueprint created earlier to **Anim Class**.
 
@@ -66,8 +68,8 @@ Depending on your project's needs, runtime retargeting can be useful for prototy
 You can then create logic to switch **Visibility** between the different characters to preview the retargeting results in a gameplay scenario.
 
 ![gameplay example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f1062a12-b7ab-43d7-8128-f10aeae8f77a/charbp2.gif)
-
-
-In situations where you are hiding the source character, you must set **Visibility Based Anim Tick Option** to **Always Tick Pose and Refresh Bones** under the **Optimizations** category.
-
-![always tick pose and refresh bones](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/846a1158-d934-4b9a-a698-5c95d63aedee/charbp3.png)
+> [!NOTE]
+>
+> In situations where you are hiding the source character, you must set **Visibility Based Anim Tick Option** to **Always Tick Pose and Refresh Bones** under the **Optimizations** category.
+>
+> ![always tick pose and refresh bones](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/846a1158-d934-4b9a-a698-5c95d63aedee/charbp3.png)

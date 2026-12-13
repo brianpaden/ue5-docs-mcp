@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+Folder Tracks allow for the organization of your tracks within Sequencer's Outliner.
+
 Folder tracks in Sequencer are used to organize your content and other tracks within custom folders. This page provides an overview of how to create and use Folder tracks.
 
 #### Prerequisites
 
-* You have an understanding of **[Sequencer](https://dev.epicgames.com/documentation/unreal-engine/how-to-make-movies-in-unreal-engine?application_version=5.8)** and its **[Interface](https://dev.epicgames.com/documentation/404)**.
+* You have an understanding of **[Sequencer](how-to-make-movies-in-unreal-engine.md)** and its **[Interface](https://dev.epicgames.com/documentation/404)**.
 
 ## Creation
 

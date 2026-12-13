@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Quickstart guide on using audio parameter modulation in Unreal Engine.
+
 ## Overview
 
 The **Audio Modulation** system provides control over common floating-point audio parameters from the **Blueprint** and **Component** systems. The system includes a better, more intuitive and dynamic subset of features for mixing audio sources, and for dynamically controlling and parameterizing audio properties than Unreal Engine had in prior versions.
@@ -35,30 +37,14 @@ In this section, you created a new project and enabled the Audio Modulation and 
 
 1. In the **Content Browser**, right click and select **Audio > Modulation > Control Bus**. Name the asset `CB_Main`. ![Name the asset CB_Main](https://dev.epicgames.com/community/api/documentation/image/19eb5325-f0f4-4397-bb46-b40c2f20530d)
 2. Open `CB_Main` and click the **Parameter** dropdown. Click the **Gear** icon and enable the **Show Plugin Content** checkbox. You may have to select **Show Engine Content,** as the Modulation plugin is an Engine plugin. ![Click the Gear icon and enable the Show Plugin Content checkbox](https://dev.epicgames.com/community/api/documentation/image/711dd3ae-5afd-4777-b514-49fc54ef1600)
-3. Search for and select the **Volume** parameter (other parameters are available, e.g. frequency, pan, pitch, etc.) ![Search for and select the Volume parameter](https://dev.epicgames.com/community/api/documentation/image/74167a69-3e18-4c77-8e9a-12ef30923af7)
+3. Search for and select the **Volume** parameter (other parameters are available, e.g. frequency, pan, pitch, etc.) ![Search for and select the Volume parameter](https://dev.epicgames.com/community/api/documentation/image/74167a69-3e18-4c77-8e9a-12ef30923af7) > [!NOTE] > You can create a custom parameter by right clicking in the Content Browser and selecting **Audio > Modulation > Modulation Parameter**. Then, select the `SoundModulationParameterVolume` class from the list. > > ![Image-of-options-in-the-select-parameter-class-modal](https://dev.epicgames.com/community/api/documentation/image/3d0224d9-ed3b-450f-993a-58eaa9071273)
 4. Create two folders in the **Content Browser** that will contain several Control Buses meant for designers and users. In the example below, the folders are named `Buses_Designer`and `Buses_User`. ![Create two folders in the Content Browser](https://dev.epicgames.com/community/api/documentation/image/95a88b11-b696-46dc-9800-543a3379d99e)
 5. Right-click on `CB_Main`and select **Duplicate**. Name the new asset `CB_Ambience`. ![Right-click on CB_Main and select Duplicate](https://dev.epicgames.com/community/api/documentation/image/abeb155f-e58c-4f4f-8e7b-cc6d67df53c2)
 6. Repeat this process two more times and create `CB_Foley`and `CB_Footsteps`. Select all three assets and move them to the `Buses_Designer`folder. ![Repeat this process two more times and create CB_Foley and CB_Footsteps](https://dev.epicgames.com/community/api/documentation/image/b3e3f983-f6f9-4c63-a116-3fd15ae317a9)
 7. Repeat the previous step and create `CB_Dialogue`, `CB_Music`, and `CB_SFX`. Move them to the `Buses_User`folder. ![Repeat the previous step and create CB_Dialogue, CB_Music, and CB_SFX](https://dev.epicgames.com/community/api/documentation/image/b15de332-1eda-46f7-8f67-0586162cc06d)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Best Practice: Do not to put the Control Bus on the sound directly, but rather give those sounds an appropriate Sound Class (e.g. an “SFX” Sound class, a “Music” sound class, etc.), and put the Control Buses on the class instead.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Best Practice: Do not to put the Control Bus on the sound directly, but rather give those sounds an appropriate Sound Class (e.g. an “SFX” Sound class, a “Music” sound class, etc.), and put the Control Buses on the class instead.
 
 ### Section Results
 
@@ -68,7 +54,7 @@ In this section, you created the main Control Bus that will modulate the volume 
 
 1. Click **Settings > Project Settings** to open the **Project Settings**. ![Click Settings - Project Settings to open the Project Settings](https://dev.epicgames.com/community/api/documentation/image/ec6a974d-0538-4474-9fcd-08290a20dd2c)
 2. Scroll down to the **Engine** section and select the **Audio** category. Go to the **Audio** section and double click the **Master Default Sound Class** to open it. ![Scroll down to the Engine section and select the Audio category](https://dev.epicgames.com/community/api/documentation/image/dc0c7db7-66d7-420b-bee3-b6fa0c5e1bdc) ![Double click the Master Default Sound Class to open it](https://dev.epicgames.com/community/api/documentation/image/6c61b515-ca58-4172-9c32-4c17d936365a)
-3. In the **Details** panel, go to the **Modulation** section and enable the **Modulate** checkbox next to **Volume**. Click **+** next to **Volume Modulators** and add `CB_Main`to **Index[0]**. ![Go to the Modulation section and enable the Modulate checkbox next to Volume](https://dev.epicgames.com/community/api/documentation/image/58067a6a-4163-4ebe-bbd7-5e7948461e02)
+3. In the **Details** panel, go to the **Modulation** section and enable the **Modulate** checkbox next to **Volume**. Click **+** next to **Volume Modulators** and add `CB_Main`to **Index[0]**. ![Go to the Modulation section and enable the Modulate checkbox next to Volume](https://dev.epicgames.com/community/api/documentation/image/58067a6a-4163-4ebe-bbd7-5e7948461e02) > [!NOTE] > Add the `CB_Main` Control Bus to any additional sound classes in your project, so all sounds are mixed using the same Control Bus. The Sound Class reference hierarchy is not observed by modulation and the mix structure. Each Sound Class must list all Control Buses that are to be applied to Sound Assets referencing said Sound Class.
 
 ### Section Results
 

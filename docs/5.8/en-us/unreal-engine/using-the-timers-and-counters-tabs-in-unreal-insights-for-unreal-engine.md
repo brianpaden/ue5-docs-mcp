@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+View lists of Timer and Counter events.
+
 The **Timers** and **Callers** panels show a list of events that occur within a highlighted range in the Timing panel. Each panel has similar controls, but displays different information for each event.
 
 ## Timers
@@ -130,7 +132,9 @@ Because there are many timers added when Blueprint names are toggled on, they ar
 
 ### Enabling Blueprint Names
 
-If you want to enable Blueprint name tracing, you must turn on this argument in the command line.
+> [!NOTE]
+>
+> If you want to enable Blueprint name tracing, you must turn on this argument in the command line.
 
 After enabling Asset Load Time tracking, you can display Blueprint names by adding the argument:
 

@@ -4,9 +4,13 @@
 
 > Application Version: 5.8
 
+Metadata keywords used when declaring UClasses, UFunctions, UProperties, UEnums, and UInterfaces to specify how they behave with various aspects of Unreal Engine and the editor
+
 When declaring classes, interfaces, structs, enums, enum values, functions, or properties, you can add **Metadata Specifiers** to control how they interact with various aspects of the engine and editor. Each type of data structure or member has its own list of Metadata Specifiers.
 
-Metadata only exists in the editor; do not write game logic that accesses metadata.
+> [!WARNING]
+>
+> Metadata only exists in the editor; do not write game logic that accesses metadata.
 
 To add Metadata Specifiers, use the word `meta`, followed by a list of the specifiers and, if appropriate, their values, to your `UCLASS`, `UENUM`, `UINTERFACE`, `USTRUCT`, `UFUNCTION`, or `UPROPERTY` macro, as follows:
 
@@ -87,7 +91,7 @@ Ensure that if this interface contains Blueprint callable functions that are not
 
 | Interface Meta Tag | Effect |
 | --- | --- |
-| `CannotImplementInterfaceInBlueprint` | This interface may not contain [`BlueprintImplementableEvent` or `BlueprintNativeEvent`](https://dev.epicgames.com/documentation/unreal-engine/ufunctions-in-unreal-engine?application_version=5.8#functionspecifiers) functions, other than internal-only functions. If it contains Blueprint-callable functions that are not blueprint-defined, those functions must be implemented in native code. |
+| `CannotImplementInterfaceInBlueprint` | This interface may not contain [`BlueprintImplementableEvent` or `BlueprintNativeEvent`](ufunctions-in-unreal-engine.md#functionspecifiers) functions, other than internal-only functions. If it contains Blueprint-callable functions that are not blueprint-defined, those functions must be implemented in native code. |
 
 ## Struct Metadata Specifiers
 
@@ -116,7 +120,7 @@ Structs can use the following Metatag Specifiers:
 | `CallableWithoutWorldContext` | Used for `BlueprintCallable` functions that have a `WorldContext` pin to indicate that the function can be called even if its Class does not implement the `GetWorld` function. |
 | `CommutativeAssociativeBinaryOperator` | Indicates that a `BlueprintCallable` function should use the Commutative Associative Binary node. This node lacks pin names, but features an **Add Pin** button that creates additional input pins. |
 | `CompactNodeTitle="Name"` | Indicates that a `BlueprintCallable` function should display in the compact display mode, and provides the name to display in that mode. |
-| `CustomStructureParam="Parameter1, Parameter2, .."` | The listed parameters are all treated as wildcards. This specifier requires the `UFUNCTION`-level specifier, `CustomThunk`, which will require the user to provide a custom `exec` function. In this function, the parameter types can be checked and the appropriate function calls can be made based on those parameter types. The base `UFUNCTION` should never be called, and should assert or log an error if it is.  To declare a custom `exec` function, use the syntax `DECLARE_FUNCTION(execMyFunctionName)` where `MyFunctionName` is the name of the original function. |
+| `CustomStructureParam="Parameter1, Parameter2, .."` | The listed parameters are all treated as wildcards. This specifier requires the `UFUNCTION`-level specifier, `CustomThunk`, which will require the user to provide a custom `exec` function. In this function, the parameter types can be checked and the appropriate function calls can be made based on those parameter types. The base `UFUNCTION` should never be called, and should assert or log an error if it is.  [!NOTE]  To declare a custom `exec` function, use the syntax `DECLARE_FUNCTION(execMyFunctionName)` where `MyFunctionName` is the name of the original function. |
 | `DefaultToSelf` | For `BlueprintCallable` functions, this indicates that the Object property's named default value should be the self context of the node. |
 | `DeprecatedFunction` | Any Blueprint references to this function will cause compilation warnings telling the user that the function is deprecated. You can add to the deprecation warning message (for example, to provide instructions on replacing the deprecated function) using the `DeprecationMessage` metadata specifier. |
 | `DeprecationMessage`="Message Text" | If the function is deprecated, this message will be added to the standard deprecation warning when trying to compile a Blueprint that uses it. |
@@ -159,7 +163,7 @@ Structs can use the following Metatag Specifiers:
 | `DisplayName="Property Name"` | The name to display for this property, instead of the code-generated name. |
 | `DisplayPriority="N"` | If two properties feature the same `DisplayAfter` value, or are in the same category and do not have the `DisplayAfter` Meta Tag, this property will determine their sorting order. The highest-priority value is 1, meaning that a property with a `DisplayPriority` value of 1 will appear above a property with a `DisplayPriority` value of 2. If multiple properties have the same `DisplayAfter` value, they will appear in the order in which they are declared in the header file. |
 | `DisplayThumbnail="true"` | Indicates that the property is an Asset type and it should display the thumbnail of the selected Asset. |
-| `EditCondition="BooleanPropertyName"` | Names a boolean property that is used to indicate whether editing of this property is disabled. Putting "!" before the property name inverts the test.  The EditCondition meta tag is no longer limited to a single boolean property. It is now evaluated using a full-fledged expression parser, meaning you can include a full C++ expression. |
+| `EditCondition="BooleanPropertyName"` | Names a boolean property that is used to indicate whether editing of this property is disabled. Putting "!" before the property name inverts the test.  [!NOTE]  The EditCondition meta tag is no longer limited to a single boolean property. It is now evaluated using a full-fledged expression parser, meaning you can include a full C++ expression. |
 | `EditFixedOrder` | Keeps the elements of an array from being reordered by dragging. |
 | `ExactClass="true"` | Used for `FSoftObjectPath` properties in conjunction with `AllowedClasses`. Indicates whether only the exact Classes specified in `AllowedClasses` can be used, or if subclasses are also valid. |
 | `ExposeFunctionCategories="Category1, Category2, .."` | Specifies a list of categories whose functions should be exposed when building a function list in the Blueprint Editor. |

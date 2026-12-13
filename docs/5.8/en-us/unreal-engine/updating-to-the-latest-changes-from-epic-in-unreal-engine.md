@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Describes how to update your fork of the Unreal Engine source code to get the latest fixes and newest features.
+
 One of the biggest benefits of working from source is that you always have access to the very latest improvements and new features that our team adds to **Unreal Engine (UE)**. As we make changes in the source code and issue new official releases, we continuously update the various branches of the [Unreal Engine GitHub repository](https://github.com/EpicGames). You will probably want to pick up these changes periodically: perhaps every time we publish a new official release, or any time there is an update relevant to your needs.
 
 This page describes two different approaches you can use to update a branch of your fork so that it matches the latest changes in the main Unreal Engine repository.
@@ -19,7 +21,9 @@ Although this may at first seem trickier than using a GitHub pull request as des
 
 The instructions below show you how to use the Git command-line tools to add the new remote and pick up changes. If you use a Graphical User Interface (GUI) Git client, the steps should be roughly the same. Refer to your tool's documentation for details.
 
-If you use [GitHub Desktop](https://desktop.github.com/), the upstream remote is automatically created for you when you clone your fork. You only need to merge the changes from the upstream branch into your local branch, then push those changes up to your origin repository.
+> [!NOTE]
+>
+> If you use [GitHub Desktop](https://desktop.github.com/), the upstream remote is automatically created for you when you clone your fork. You only need to merge the changes from the upstream branch into your local branch, then push those changes up to your origin repository.
 
 ### Set up an Upstream Remote
 
@@ -65,9 +69,9 @@ If you use [GitHub Desktop](https://desktop.github.com/), the upstream remote is
 4. Selecting **Sync Fork** informs you of any changes that exist in the Epic Games repository that have not been synced to your fork. To inspect the changes, click **Compare**.
 
    ![Comparing changes between branches](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/af150c7a-0793-4601-9800-a7ddc98c317a/git-sync-fork.png "Comparing changes between branches")
-
-
-   If you know that there are no changes in your fork and you do not wish to review the changes that are available for sync from the Epic Games repository, but you simply wish to update to all of the latest changes, click **Update Branch**.
+   > [!TIP]
+   >
+   > If you know that there are no changes in your fork and you do not wish to review the changes that are available for sync from the Epic Games repository, but you simply wish to update to all of the latest changes, click **Update Branch**.
 5. After you have selected **Compare**, GitHub displays the commits that are present in the Epic Games repository, but are missing from your fork. If there are no changes that have conflicts, the branches are able to be automatically merged.
    To begin the process of merging changes, click **Create Pull Request**.
 

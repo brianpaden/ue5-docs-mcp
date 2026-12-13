@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Shows how to create and work with Media Playlists using the Media Framework tools.
+
 When working with media assets in Unreal Engine 5 (UE5), there may be times where you have a series of videos that you want to play in a specific order or you want to allow players to access videos within a specific series of videos.
 This can be accomplished by using a **Media Playlist** asset which points to **Media Source** assets assigned in a predefined order.
 
@@ -13,15 +15,17 @@ In this how-to, we create a Media Playlist and allow the player to play each ass
 
 ## Steps
 
-For this how-to we are using the **Blueprint Third Person Template** project with **Starter Content** enabled.
-We are also using three sample videos in our playlist which you can download by right-clicking this [Sample Videos](https://d1iv7db44yhgxn.cloudfront.net/documentation/attachments/7b1b2f19-757b-4e8f-99f0-c40f98832e3a/video.zip) link and extracting the contents on your computer.
+> [!NOTE]
+>
+> For this how-to we are using the **Blueprint Third Person Template** project with **Starter Content** enabled.
+> We are also using three sample videos in our playlist which you can download by right-clicking this [Sample Videos](https://d1iv7db44yhgxn.cloudfront.net/documentation/attachments/7b1b2f19-757b-4e8f-99f0-c40f98832e3a/video.zip) link and extracting the contents on your computer.
 
 1. In the **Content Browser** expand the **Sources Panel**, and create a folder called **Movies** then right-click on it and **Show in Explorer**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1ea64351-8522-42de-83a3-0fb008f6ebdd/01-show-in-explorer_ue5.png)
-
-
-   In order to successfully package and deploy your video files along with your project, your videos must be placed inside the **Content/Movies** folder of your project.
+   > [!WARNING]
+   >
+   > In order to successfully package and deploy your video files along with your project, your videos must be placed inside the **Content/Movies** folder of your project.
 2. Drag the Sample Video files provided into the **Content/Movies** folder of your project.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/56d45f69-144a-4d88-9f1e-bf91c8d72d90/02-video-in-folder_ue5.png)
@@ -47,7 +51,9 @@ We are also using three sample videos in our playlist which you can download by 
    The **Loop** option will loop the playback of entire playlist (or a single source if there is only one source in the Media Playlist).
    Our Media Player is also set to **Play on Open** which means, when we open this Media Source associated with this Media Player, it will automatically start playing.
 
-   In the **Playlist** window, you can save out new playlist assets.
+   > [!NOTE]
+   >
+   > In the **Playlist** window, you can save out new playlist assets.
 8. Inside the **Content/Movies** folder of the **Content Browser**, right-click and under **Media** select **Media Playlist** and call it **MyPlaylist**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4330722f-ab49-46d5-9da7-bdf600892e52/08-add-media-playlist_ue5.png)
@@ -84,9 +90,9 @@ We are also using three sample videos in our playlist which you can download by 
 15. In the **MyBlueprint** window, create a variable called **MediaPlayer** of the **Media Player Object Reference** type and set the **Default Value** to your **Media Player** asset.
 
     ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/eb58662a-922f-4a18-9f9c-d037644d7bbe/15-media-player-compile_ue5.png)
-
-
-    You may need to **Compile** your Blueprint in order to set the **Default Value**.
+    > [!NOTE]
+    >
+    > You may need to **Compile** your Blueprint in order to set the **Default Value**.
 16. In the graph, right-click and add a **1** Keyboard Event, then hold **Ctrl** and drag the **MediaPlayer** variable into the graph.
 
     ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1548f14f-7062-4e54-a59c-15edeeee3e03/16-media-player-blueprint_ue5.png)
@@ -115,6 +121,8 @@ We are also using three sample videos in our playlist which you can download by 
 ## End Result
 
 When you play in the Editor pressing the **1**, **2**, **3** or **0** keys will start playback at the specified index (if applicable).
+
+[Video: 1\_9hs57vhi](https://dev.epicgames.com/community/api/cms/videos/1_9hs57vhi/embed.html)
 
 When a video ends, it will automatically jump to the next video in the playlist. If you enabled **Loop**, once the final video in the playlist plays, it will jump back to the start of the playlist.
 While the video is playing, you can press the **Left** or **Right** arrow keys to jump to the previous or next video in the playlist or the **1**, **2**, or **3** keys to jump directly to a video in the playlist.

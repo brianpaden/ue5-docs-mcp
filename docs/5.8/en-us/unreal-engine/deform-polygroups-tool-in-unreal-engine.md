@@ -4,20 +4,24 @@
 
 > Application Version: 5.8
 
-The **Deform PolyGroups** modeling tool dynamically alters the shape of a mesh through its [PolyGroups](https://dev.epicgames.com/documentation/unreal-engine/understanding-polygroups-in-unreal-engine?application_version=5.8). Deformation is an efficient way to reshape a mesh quickly and create organic geometry.
+Learn to deform a mesh using the Deform PolyGroups modeling tool.
+
+The **Deform PolyGroups** modeling tool dynamically alters the shape of a mesh through its [PolyGroups](understanding-polygroups-in-unreal-engine.md). Deformation is an efficient way to reshape a mesh quickly and create organic geometry.
 
 You can select vertices, edges, or faces and drag them along the world grid axes to deform the overall profile of a mesh. You can also apply multiple deformations in a single tool session.
 
+[Video: V\_ZrBrkW](https://dev.epicgames.com/community/api/cms/videos/V_ZrBrkW/embed.html)
 
-
-If your mesh does not deform as expected, your resolution (triangle count) may be too low. You can use the **[Remesh](https://dev.epicgames.com/documentation/unreal-engine/modeling-tools-in-unreal-engine?application_version=5.8#mesh)** tool to re-triangulate.
+> [!NOTE]
+>
+> If your mesh does not deform as expected, your resolution (triangle count) may be too low. You can use the **[Remesh](modeling-tools-in-unreal-engine.md#mesh)** tool to re-triangulate.
 
 ## Accessing the Tool
 
 You can access the Deform PolyGroups tool from the following:
 
-* The **Deform** category in Modeling Mode. To learn more about Modeling Mode and how to access it, see [Modeling Mode Overview](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8).
-* The **Editing Tools** tab in the **Skeleton Editor**. To learn more, see [Skeleton Editing](https://dev.epicgames.com/documentation/unreal-engine/skeleton-editing-in-unreal-engine?application_version=5.8).
+* The **Deform** category in Modeling Mode. To learn more about Modeling Mode and how to access it, see [Modeling Mode Overview](modeling-mode-in-unreal-engine.md).
+* The **Editing Tools** tab in the **Skeleton Editor**. To learn more, see [Skeleton Editing](skeleton-editing-in-unreal-engine.md).
 
 ## Settings
 
@@ -43,10 +47,12 @@ The Transformation option determines the type of movement that occurs when selec
 
 **Selection** determines which element types (edge, face, or vertice) are selectable. You can toggle multiple options at the same time.
 
-If you cannot select elements as expected, confirm you set your PolyGroups correctly. For more information, see [Understanding PolyGroups](https://dev.epicgames.com/documentation/unreal-engine/understanding-polygroups-in-unreal-engine?application_version=5.8).
+> [!NOTE]
+>
+> If you cannot select elements as expected, confirm you set your PolyGroups correctly. For more information, see [Understanding PolyGroups](understanding-polygroups-in-unreal-engine.md).
 
 ### Show Wireframe
 
 When you enable **Show Wireframe**, a 2D lining overlays on the mesh, depicting underlying triangles.
 
-Once you are done using the tool, accept or cancel the changes in the [Tool Confirmation](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8#tools,undohistory,andacceptingchanges) panel.
+Once you are done using the tool, accept or cancel the changes in the [Tool Confirmation](modeling-mode-in-unreal-engine.md#tools,undohistory,andacceptingchanges) panel.

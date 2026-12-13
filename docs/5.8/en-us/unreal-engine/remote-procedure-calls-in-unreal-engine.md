@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Call functions on remote machines across a network.
+
 **Remote Procedure Calls (RPCs)** are functions called locally that execute remotely on one or more connected machines. RPCs help clients and the server call functions on one another over a network connection. RPCs are unidirectional function calls, as such, they cannot specify a return value. The primary use case for RPCs is to perform unreliable gameplay events that are transient or cosmetic in nature. These could include events such as:
 
 - Playing sounds
@@ -12,7 +14,7 @@
 
 RPCs are an important mechanism that supplement replicated properties that use the `Replicated` or `ReplicatedUsing` specifiers. To call an RPC, you must call the RPC from an actor or actor component and set the actor and relevant actor component to replicate.
 
-It is important to first understand how ownership works with RPCs, since actor ownership determines where RPCs remotely execute. For more information about actor ownership, see the [Actor Owner and Owning Connection](https://dev.epicgames.com/documentation/unreal-engine/actor-owner-and-owning-connection-in-unreal-engine?application_version=5.5) documentation.
+It is important to first understand how ownership works with RPCs, since actor ownership determines where RPCs remotely execute. For more information about actor ownership, see the [Actor Owner and Owning Connection](actor-owner-and-owning-connection-in-unreal-engine.md) documentation.
 
 ## Types of RPC
 
@@ -21,16 +23,16 @@ There are four different types of RPCs as outlined in the following table:
 | Metadata Specifier | Description |
 | --- | --- |
 | `Client` | The RPC is executed on the owning client connection for this actor. |
-| `Server` | The RPC is executed on the server. |
-| `Remote` | The RPC is executed on the remote side of the connection. |
-| `NetMulticast` | The RPC is executed on the server and all currently connected clients the actor is relevant for. |
+| `Server` | The RPC is executed on the server. > [!NOTE] > Must be called from the client that owns this actor. |
+| `Remote` | The RPC is executed on the remote side of the connection. > [!NOTE] > The remote side of the connection can be either the server or the client, but the RPC must be called on an actor that is owned by a client. The RPC behaves like both a `Client` and a `Server` RPC, but is never executed on the local side of the connection, only the remote side. |
+| `NetMulticast` | The RPC is executed on the server and all currently connected clients the actor is relevant for. > [!NOTE] > `NetMulticast` RPCs are designed to be called from the server, but can be called from clients. A `NetMulticast` RPC called from a client only executes locally. |
 
 ## Structure of an RPC
 
 All RPCs consist of two pieces:
 
-- The base function defined in your header file.
-- The implementation function that contains the base function implementation in your source file.
+- The base function defined in your header file. **DerivedActor.h** ```cpp UFUNCTION(Client) void ClientRPC(); ```
+- The implementation function that contains the base function implementation in your source file. **DerivedActor.cpp** ```cpp #include "DerivedActor.h" void ClientRPC_Implementation() { } ```
 
 Unreal Engine's reflection and replication systems manage the lower level details, but require that you define and implement these pieces. The following sections explain how to declare and implement an RPC.
 
@@ -38,29 +40,28 @@ Unreal Engine's reflection and replication systems manage the lower level detail
 
 To create an RPC for an actor, follow these steps:
 
-1. Choose one of the function metadata specifiers from the [Types of RPC](https://dev.epicgames.com/documentation/unreal-engine/remote-procedure-calls-in-unreal-engine?application_version=5.5) section:
-2. Ensure that your `AActor`-derived class is set to replicate within the derived actor's constructor:
-3. Implement your RPC’s `_Implementation` function:
+1. Choose one of the function metadata specifiers from the [Types of RPC](remote-procedure-calls-in-unreal-engine.md) section: **DerivedActor.h** ```cpp #pragma once #include "DerivedActor.generated.h" UCLASS() class ADerivedActor : public AActor { GENERATED_BODY() public: ``` <!-- truncated: 10 of 23 lines --> — see [source](remote-procedure-calls-in-unreal-engine.md) > [!TIP] > It is a convention to prepend the names of RPC functions with the type of RPC: > *`Client` for Client RPC functions.* `Server` for Server RPC functions. > \* `Multicast` for Network Multicast RPC functions. > > This is useful to determine at a glance what machines this function call is intended for during a multiplayer session.
+2. Ensure that your `AActor`-derived class is set to replicate within the derived actor's constructor: **DerivedActor.cpp** ```cpp ADerivedActor::ADerivedActor(const class FPostConstructInitializeProperties & PCIP) : Super(PCIP) { bReplicates = true; } ```
+3. Implement your RPC’s `_Implementation` function: **DerivedActor.cpp** ```cpp #include "DerivedActor.h" void ADerivedActor::ClientRPC_Implementation() { // This log will print on every machine that executes this function. UE_LOG(LogTemp, Log, TEXT("ClientRPC executed.")) } void ADerivedActor::ServerRPC_Implementation() { ``` <!-- truncated: 10 of 20 lines --> — see [source](remote-procedure-calls-in-unreal-engine.md)
 
 ## Execute an RPC
 
 To execute an RPC, call the standard version of the RPC function:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "// Call from client to run on server\n\tADerivedClientActor* MyDerivedClientActor;\n\tMyDerivedClientActor-&gt;ServerRPC();\n\n\t// Call from server to run on client\n\tADerivedServerActor* MyDerivedServerActor;\n\tMyDerivedServerActor-&gt;ClientRPC();\n\n\t// Call from server to run on server and all relevant clients\n\tADerviedServerActor* MyDerivedServerActor;\n",
-  "lines_of_code": 11,
-  "id": 150798,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTA3OTgsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNzowNSswMDowMCJ9--d080332fccabf032fff37d477223e0368afeaf6aea4ae0bbe7e5742e15c5b204",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+// Call from client to run on server
+	ADerivedClientActor* MyDerivedClientActor;
+	MyDerivedClientActor->ServerRPC();
+
+	// Call from server to run on client
+	ADerivedServerActor* MyDerivedServerActor;
+	MyDerivedServerActor->ClientRPC();
+
+	// Call from server to run on server and all relevant clients
+	ADerviedServerActor* MyDerivedServerActor;
 ```
+
+<!-- truncated: 10 of 11 lines --> — see [source](remote-procedure-calls-in-unreal-engine.md)
 
 ## Unicast Versus Multicast
 
@@ -137,63 +138,32 @@ RPCs in Unreal Engine are marked as either reliable or unreliable:
 | `Reliable` | This RPC is re-sent until it is acknowledged by the receiver. All subsequent RPC executions are suspended until this RPC is acknowledged. | Guaranteed in order. |
 | `Unreliable` | This RPC is not executed if the packet is dropped. | No order guarantee. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "RPCs are unreliable by default. Reliable RPCs require additional bandwidth, as such, use them sparingly.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> RPCs are unreliable by default. Reliable RPCs require additional bandwidth, as such, use them sparingly.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For more information about order of execution guarantees for replication in Unreal Engine, see the <a data-document-id=\"3230527\" href=\"https://dev.epicgames.com/documentation/unreal-engine/replicated-object-execution-order-in-unreal-engine?application_version=5.5\">Replicated Object Execution Order</a> documentation.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> For more information about order of execution guarantees for replication in Unreal Engine, see the [Replicated Object Execution Order](replicated-object-execution-order-in-unreal-engine.md) documentation.
 
 ### Specify RPC Reliability
 
 To specify the reliability of an RPC, add the appropriate metadata specifier for your RPC:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "DerivedActor.h",
-  "code_preview": "#pragma once\n\n\t#include &quot;DerivedActor.generated.h&quot;\n\n\tUCLASS()\n\tclass ADerivedActor : public AActor\n\t{\n\t\tGENERATED_BODY()\n\n\tpublic:\t\n",
-  "lines_of_code": 23,
-  "id": 150799,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTA3OTksInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNzowNSswMDowMCJ9--1c2c5307646c811d2c0db72bdd771d9b2ef47ab24fdacf6e65d32071a1f31927",
-  "settings": {
-    "is_hidden": false
-  }
-}
+**DerivedActor.h**
+
+```cpp
+#pragma once
+
+	#include "DerivedActor.generated.h"
+
+	UCLASS()
+	class ADerivedActor : public AActor
+	{
+		GENERATED_BODY()
+
+	public:	
 ```
+
+<!-- truncated: 10 of 23 lines --> — see [source](remote-procedure-calls-in-unreal-engine.md)
 
 ## Send Policy
 
@@ -201,11 +171,11 @@ It is possible to assign RPCs an explicit send policy that affects the ordering 
 
 | Value | Description |
 | --- | --- |
-| `Default` | The RPC is serialized in the [bunch](https://dev.epicgames.com/documentation/unreal-engine/remote-procedure-calls-in-unreal-engine?application_version=5.5#bunch) immediately and the bunch is sent in the next net update at the end of the frame. |
-| `ForceSend` | If the RPC is triggered in `NetDriver::PostTickDispatch`, the RPC is serialized in the bunch immediately and sent over the network. If the RPC is triggered during the rest of the tick, the RPC is sent according to the `Default` behavior. This is a special RPC optimization that works under the following conditions: Only supported by Replication Graph and Iris Works on RPCs called in `NetWorldTickTime` where incoming packets are processed and RPCs sent from remote connections are executed. |
+| `Default` | The RPC is serialized in the [bunch](remote-procedure-calls-in-unreal-engine.md#bunch) immediately and the bunch is sent in the next net update at the end of the frame. |
+| `ForceSend` | If the RPC is triggered in `NetDriver::PostTickDispatch`, the RPC is serialized in the bunch immediately and sent over the network. If the RPC is triggered during the rest of the tick, the RPC is sent according to the `Default` behavior. This is a special RPC optimization that works under the following conditions: Only supported by Replication Graph and Iris Works on RPCs called in `NetWorldTickTime` where incoming packets are processed and RPCs sent from remote connections are executed. > [!TIP] > This optimization reduces latency for important gameplay events by sending data at the beginning of the frame instead of at the end. This can reduce latency at the cost of more CPU usage and additional bandwidth. |
 | `ForceQueue` | The RPC is serialized in the bunch at the end of the net update if there is any bandwidth left. |
 
-To specify a send policy for RPCs in your project, see [UNetDriver::ProcessRemoteFunctionForChannel](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/Engine/UNetDriver/ProcessRemoteFunctionForChannel?application_version=5.5). For more information about guarantees with respect to the order of execution for RPCs on remote machines, see the [Replicated Object Execution Order](https://dev.epicgames.com/documentation/unreal-engine/replicated-object-execution-order-in-unreal-engine?application_version=5.5) documentation.
+To specify a send policy for RPCs in your project, see [UNetDriver::ProcessRemoteFunctionForChannel](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/Engine/UNetDriver/ProcessRemoteFunctionForChannel?application_version=5.5). For more information about guarantees with respect to the order of execution for RPCs on remote machines, see the [Replicated Object Execution Order](replicated-object-execution-order-in-unreal-engine.md) documentation.
 
 ##### Bunch
 
@@ -226,27 +196,11 @@ The following occurs based on the output of the validation function:
 
 To add a validation function for your RPC, follow these steps:
 
-1. Follow the steps to [Declare a Server RPC](https://dev.epicgames.com/documentation/unreal-engine/remote-procedure-calls-in-unreal-engine?application_version=5.5) and add the `WithValidation` metadata specifier:
-2. Implement the validation function:
+1. Follow the steps to [Declare a Server RPC](remote-procedure-calls-in-unreal-engine.md) and add the `WithValidation` metadata specifier: **DerivedActor.h** ```cpp #pragma once #include "DerivedActor.generated.h" UCLASS() class ADerivedActor : public AActor { GENERATED_BODY() public: ``` <!-- truncated: 10 of 19 lines --> — see [source](remote-procedure-calls-in-unreal-engine.md)
+2. Implement the validation function: **DerivedActor.h** ```cpp #include "DerivedActor.h" // RPC Validation Implementation bool ServerUnreliableRPC_Validate(int32 RecoverHealth) { if (Health + RecoverHealth > MAXHEALTH) { return false; } return true; ``` <!-- truncated: 10 of 17 lines --> — see [source](remote-procedure-calls-in-unreal-engine.md)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If a server RPC fails validation, the calling client is disconnected.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> If a server RPC fails validation, the calling client is disconnected.
 
 ## RPCs in Blueprint
 
@@ -268,21 +222,5 @@ You can also create RPCs in Blueprint using replicated Blueprint events. To crea
 
 You can execute a Blueprint RPC like any other Blueprint event, but the same rules apply as for RPCs defined in C++. An RPC can only be executed from a replicated actor or actor component with a valid owner and owning connection.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<code>Remote</code> RPCs are not currently exposed to Blueprints.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> `Remote` RPCs are not currently exposed to Blueprints.

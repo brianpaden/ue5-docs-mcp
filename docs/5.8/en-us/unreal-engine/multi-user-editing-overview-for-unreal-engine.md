@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A conceptual overview of how the Multi-User Editing system works.
+
 The Multi-User Editing workflow is built on a client-server model, where a single *server* hosts any number of *sessions*. Each session is a separate virtual workspace that any Unreal Editor instance on the same network can connect to in order to collaborate on the same Project content inside a shared environment.
 
 ![Multi-User Editing network server and clients](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fdc81fb1-62ba-4614-b47c-629f39fc7df6/multiuser-editing-overview.png "Multi-User Editing network server and clients")
@@ -25,9 +27,11 @@ All changes that you make to the contents of a Level are synchronized immediate
 
 For example, in the following video, when the user on the left makes changes by dragging Actors from place to place, the user on the right sees those changes reflected immediately in their Viewport, even before the drag is released. Similarly, when the user on the right rotates the object, the user on the left sees the changes immediately.
 
+[Video: 1\_180dikdc](https://dev.epicgames.com/community/api/cms/videos/1_180dikdc/embed.html)
 
-
-You only see the effects of other users' changes if you're in the same Editor mode: that is, if you're both in editing mode, or if you're both in one of the **Play In Editor (PIE)** or **Simulate** modes.
+> [!NOTE]
+>
+> You only see the effects of other users' changes if you're in the same Editor mode: that is, if you're both in editing mode, or if you're both in one of the **Play In Editor (PIE)** or **Simulate** modes.
 
 ### Other Assets: Sync on Save
 
@@ -37,9 +41,11 @@ In this case, the transaction is not just a record of the change, but the actual
 
 For example, in the following video, when the user on the left changes a Material, their changes are not immediately synchronized. However, when the user saves their changes to the Asset, the transaction is processed and the changes show up for the user on the right.
 
+[Video: 1\_r0x05h88](https://dev.epicgames.com/community/api/cms/videos/1_r0x05h88/embed.html)
 
-
-After you save your Asset, you automatically acquire a lock on it. In addition, while you have unsaved changes to some kinds of Assets, the Multi-User Editing system marks those Assets as dirty for other users. See [Avoiding Conflicts](https://dev.epicgames.com/documentation/unreal-engine/multi-user-editing-overview-for-unreal-engine?application_version=5.8#avoidingconflicts) below.
+> [!NOTE]
+>
+> After you save your Asset, you automatically acquire a lock on it. In addition, while you have unsaved changes to some kinds of Assets, the Multi-User Editing system marks those Assets as dirty for other users. See [Avoiding Conflicts](multi-user-editing-overview-for-unreal-engine.md#avoidingconflicts) below.
 
 ### Sequencer: Playback Sync and Optional UI Sync
 
@@ -51,19 +57,23 @@ You can also choose to have the Multi-User Editing system automatically open th
 
 The following video shows how the Multi-User Editing system synchronizes Sequencer UI events, playback events, and editing events.
 
+[Video: 1\_fvwb6omu](https://dev.epicgames.com/community/api/cms/videos/1_fvwb6omu/embed.html)
 
+> [!NOTE]
+>
+> To enable UI sync for the Sequencer as shown above, use the `Concert.EnableOpenRemoteSequencer` console command. For details, see the [Console Commands](multi-user-editing-reference-for-unreal-engine.md#consolecommands) section of the [Multi-User Editing Reference](multi-user-editing-reference-for-unreal-engine.md).
 
-To enable UI sync for the Sequencer as shown above, use the `Concert.EnableOpenRemoteSequencer` console command. For details, see the [Console Commands](https://dev.epicgames.com/documentation/unreal-engine/multi-user-editing-reference-for-unreal-engine?application_version=5.8#consolecommands) section of the [Multi-User Editing Reference](https://dev.epicgames.com/documentation/unreal-engine/multi-user-editing-reference-for-unreal-engine?application_version=5.8).
-
-
-
-The Multi-User Editing system synchronizes playback events, but different computers may play back the animations at different frame rates. Do not expect the results to be frame-accurate from one instance of Unreal Editor to another.
+> [!NOTE]
+>
+> The Multi-User Editing system synchronizes playback events, but different computers may play back the animations at different frame rates. Do not expect the results to be frame-accurate from one instance of Unreal Editor to another.
 
 ## Presence
 
 The Multi-User Editing system offers a few different ways to see what the other users in your session are doing.
 
-The presence information described in the following sections uses a display name and color to distinguish the connected users. Each user can customize these values using the **Display Name** and **Avatar Color** settings in their **Project Settings**. For details, see the [Multi-User Editing Reference](https://dev.epicgames.com/documentation/unreal-engine/multi-user-editing-reference-for-unreal-engine?application_version=5.8#projectsettings).
+> [!TIP]
+>
+> The presence information described in the following sections uses a display name and color to distinguish the connected users. Each user can customize these values using the **Display Name** and **Avatar Color** settings in their **Project Settings**. For details, see the [Multi-User Editing Reference](multi-user-editing-reference-for-unreal-engine.md#projectsettings).
 
 ### Location and Viewpoint
 
@@ -126,8 +136,8 @@ You can tell locked and modified Assets by the overlay on the Asset's thumbnail 
 | Overlay | Description |
 | --- | --- |
 | Locked by you | White indicates that you locked the Asset. You can continue modifying at any time. Other users cannot modify this Asset until you save or unlock it. |
-| Locked by someone else | White with avatar indicates that another user has locked this Asset. You can still modify this Asset locally in your Project. If you do, you'll be notified that another user has it locked:  You won't be able to save your modifications and sync that change to others until the user who owns the lock releases it. |
-| Modified but unsaved on another computer | Asterisk indicates the Asset is dirty (modified but unsaved) on another computer.  Only selected Asset types get marked with this icon. Be cautious about modifying Assets in this state — whoever saves their changes first gets a lock on the file and their change propagates to all other clients, potentially losing changes that others have made. |
+| Locked by someone else | White with avatar indicates that another user has locked this Asset. You can still modify this Asset locally in your Project. If you do, you'll be notified that another user has it locked: Lock notification You won't be able to save your modifications and sync that change to others until the user who owns the lock releases it. |
+| Modified but unsaved on another computer | Asterisk indicates the Asset is dirty (modified but unsaved) on another computer.  [!NOTE]  Only selected Asset types get marked with this icon. Be cautious about modifying Assets in this state — whoever saves their changes first gets a lock on the file and their change propagates to all other clients, potentially losing changes that others have made. |
 
 ### Undo and Redo
 
@@ -139,7 +149,7 @@ To avoid long delays and high bandwidth usage, the server in the Multi-User Edit
 
 The only way to make sure that incoming transactions are applied in exactly the same way for every connected user, and therefore that every user's content is kept in sync with every other user's content, is to have every connected user *start* with exactly the same content in exactly the same state. That way, as the same list of transactions is applied to each client in the same order, the overall state of each user's content is guaranteed to remain synchronized.
 
-The typical way to get all users to start with the same content is to use a source control system such as Perforce, Git, or SVN, and to make sure that each user synchronizes their local copy to the same changelist or revision as everyone else before they connect to a session together. See the [Multi-User Editing and Source Control](https://dev.epicgames.com/documentation/unreal-engine/multi-user-editing-overview-for-unreal-engine?application_version=5.8#multi-usereditingandsourcecontrol) section below for more.
+The typical way to get all users to start with the same content is to use a source control system such as Perforce, Git, or SVN, and to make sure that each user synchronizes their local copy to the same changelist or revision as everyone else before they connect to a session together. See the [Multi-User Editing and Source Control](multi-user-editing-overview-for-unreal-engine.md#multi-usereditingandsourcecontrol) section below for more.
 
 Using source control isn't an absolute requirement; you can use Multi-User Editing without an external source control system. However, in that case it is up to you to find a way to share your Project content within your organization such that all the users you need to work together are reliably able start with the exact same Project content.
 
@@ -181,7 +191,9 @@ The Multi-User Editing system offers some features that are similar to source co
 
 Multi-User Editing is best used to augment a standard collaboration workflow in which you use a dedicated source control system such as Perforce, SVN, or Git to regularly record the changes you make to your Project.
 
-If you're using Perforce, you can also consider using UnrealGameSync (UGS) to make this process easier. For details, see [the UGS documentation](https://dev.epicgames.com/documentation/unreal-engine/unreal-game-sync-ugs-for-unreal-engine?application_version=5.8).
+> [!TIP]
+>
+> If you're using Perforce, you can also consider using UnrealGameSync (UGS) to make this process easier. For details, see [the UGS documentation](unreal-game-sync-ugs-for-unreal-engine.md).
 
 When you have such a version control system set up in your team, use Multi-User Editing for limited-time live collaborations on top of a specific, defined changelist.
 
@@ -192,7 +204,9 @@ When you have such a version control system set up in your team, use Multi-User 
 
 We don't recommend keeping a single Multi-User Editing session in use for a long period of time — that is, for days or weeks of work. Stop and commit your changes regularly to source control.
 
-For more information about connecting the Unreal Editor UI to a Source Control provider, see [Collaboration in Unreal Engine](https://dev.epicgames.com/documentation/404).
+> [!NOTE]
+>
+> For more information about connecting the Unreal Editor UI to a Source Control provider, see [Collaboration in Unreal Engine](https://dev.epicgames.com/documentation/404).
 
 ## Launching in -game mode
 
@@ -205,8 +219,10 @@ When you join a session, your instance of Unreal Editor connects to the server v
 * Each computer running the Unreal Editor that wants to connect to a server must be able to see the Private IP Address of that server's computer.
 * The server's computer must have port **6666** open to UDP traffic coming from the local network.
 
-You should only expect this connection to work on a Local Area Network (LAN), or potentially if both endpoints are in the same Virtual Private Network (VPN). Do **not** expect to share your Unreal Editor sessions over an open Internet connection.
+> [!NOTE]
+>
+> You should only expect this connection to work on a Local Area Network (LAN), or potentially if both endpoints are in the same Virtual Private Network (VPN). Do **not** expect to share your Unreal Editor sessions over an open Internet connection.
 
-
-
-The instructions in the Getting Started page should be enough to get you up and running in a simple LAN. If you have trouble establishing connections between your clients and your server, you may be able to adjust the UDP Messaging settings for your Unreal Editor instances and your server. See [Advanced Multi-User Networking](https://dev.epicgames.com/documentation/unreal-engine/advanced-multi-user-networking-in-unreal-engine?application_version=5.8).
+> [!TIP]
+>
+> The instructions in the Getting Started page should be enough to get you up and running in a simple LAN. If you have trouble establishing connections between your clients and your server, you may be able to adjust the UDP Messaging settings for your Unreal Editor instances and your server. See [Advanced Multi-User Networking](advanced-multi-user-networking-in-unreal-engine.md).

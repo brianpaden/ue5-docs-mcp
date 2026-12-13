@@ -1,6 +1,6 @@
 # UpdateClothFromDynamicMesh
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/UpdateClothFromDynamicMesh
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/updateclothfromdynamicmesh
 
 > Application Version: 5.8
 

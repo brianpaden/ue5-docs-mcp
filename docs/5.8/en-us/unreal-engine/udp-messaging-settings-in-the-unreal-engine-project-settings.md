@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
+Reference for the UDP Messaging section of the Unreal Engine Project Settings.
+
 ## UDP Messaging
 
 ### Availability
 
 | **Setting** | **Description** |
 | --- | --- |
-| **Enabled by Default** | Defines whether UDP messaging is enabled by default.  If disabled, messaging will need to be added to the command line when running non-editor builds.  In shipping builds, `ALLOW_UDP_MESSAGING_SHIPPING=1` must also be defined in TargetRules for messaging to be available with or without this setting. |
+| **Enabled by Default** | Defines whether UDP messaging is enabled by default.  If disabled, messaging will need to be added to the command line when running non-editor builds.  [!NOTE]  In shipping builds, `ALLOW_UDP_MESSAGING_SHIPPING=1` must also be defined in TargetRules for messaging to be available with or without this setting. |
 
 ### Transport
 

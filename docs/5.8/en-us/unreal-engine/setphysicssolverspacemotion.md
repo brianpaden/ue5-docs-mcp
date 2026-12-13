@@ -1,6 +1,6 @@
 # Set Physics Solver Space Motion
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetPhysicsSolverSpaceMotion
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setphysicssolverspacemotion
 
 > Application Version: 5.8
 

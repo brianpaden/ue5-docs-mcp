@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use the nDisplay Template as the starting point for your nDisplay projects.
+
 The **nDisplay** template is the starting point for creating complex arrangements of physical displays for live performances. The template provides a variety of common nDisplay configurations to get you started.
 
 ## Creating a Project from the Template

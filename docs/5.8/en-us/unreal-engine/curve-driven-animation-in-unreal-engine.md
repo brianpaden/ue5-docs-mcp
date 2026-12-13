@@ -4,16 +4,22 @@
 
 > Application Version: 5.8
 
+Illustrates how you can use a Pose Asset and Curve Data to create a new Animation Sequence driven by animation curve data.
+
 In this How-to we create a new walking animation that relies purely on curve data to drive the animation.
 By using a **Pose Asset** based on an existing **Animation Sequence**, we take two of the poses from the animation and blend between them to create our new walking motion.
 While this is a **Full Body** example used to create locomotion, you can take these same concepts and apply them to a facial animation to create **Additive** facial animation that is driven by curve data.
 
-For this How-to, we are using the **Blueprint Thirdperson Template** project.
+> [!NOTE]
+>
+> For this How-to, we are using the **Blueprint Thirdperson Template** project.
 
 1. Inside the **Content Browser** under the **Content/Mannequin/Animations** folder, **Right-click** on the **ThirdPersonWalk** and select **Create PoseAsset**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/755790f7-82e3-41f3-b725-5d1f82f2aa98/createposeasset_01.png)
 2. Use the default name for the new **Pose Asset**, then **Double-click** to open it.
+
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1b6c193f-9a12-4c73-a155-362b774b4caa/createposeasset_2.png)
 
    *Click for full view.*
 
@@ -22,9 +28,11 @@ For this How-to, we are using the **Blueprint Thirdperson Template** project.
    You can adjust the curve weights for each pose to see the resulting pose when weight influence is applied.
    For example, above we adjusted the weight of **Pose\_6** and our character moves their right foot forward.
 
-   By default, all **Pose Assets** are set to **Full Body** and are not **Additive** which means the weight values are either 0 (no influence) or 1 (full influence).
-   Setting a weight value in this case to 0.2 for example is the same as setting it to 1.
-   For more granularity, you can set the **Pose Asset** to **Additive** however doing so to an animation that is applied to the full body of a character (such as a walk or run) may cause your character to become compacted or scaled undesirably.
+   > [!NOTE]
+   >
+   > By default, all **Pose Assets** are set to **Full Body** and are not **Additive** which means the weight values are either 0 (no influence) or 1 (full influence).
+   > Setting a weight value in this case to 0.2 for example is the same as setting it to 1.
+   > For more granularity, you can set the **Pose Asset** to **Additive** however doing so to an animation that is applied to the full body of a character (such as a walk or run) may cause your character to become compacted or scaled undesirably.
 3. **Right-click** on **Pose\_6** and **Rename** it to **r\_foot\_fwd**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/919fa796-be58-49ff-867f-a4e0d066cae8/createposeasset_3.png)
@@ -68,4 +76,6 @@ For this How-to, we are using the **Blueprint Thirdperson Template** project.
 
 We can now play the animation to see the two poses being blended together with our curve data.
 
-To play this animation at runtime, you will need to use one of the [Pose Blend Nodes](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-blend-nodes-in-unreal-engine?application_version=5.8) within an Animation Blueprint.
+[Video: 0\_n5esfg16](https://dev.epicgames.com/community/api/cms/videos/0_n5esfg16/embed.html)
+
+To play this animation at runtime, you will need to use one of the [Pose Blend Nodes](animation-blueprint-blend-nodes-in-unreal-engine.md) within an Animation Blueprint.

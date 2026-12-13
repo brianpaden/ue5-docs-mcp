@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of Niagara's Summary View in Unreal Engine.
+
 ## Overview
 
 When building advanced visual effects in Unreal Engine, Niagara systems can become very complex. Each emitter may contain dozens, or even hundreds of parameters that control the final output. This is beneficial for visual effect artists and advanced users. However, it can become overwhelming to beginners or non-VFX artists.

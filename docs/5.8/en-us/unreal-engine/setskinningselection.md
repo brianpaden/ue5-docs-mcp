@@ -1,6 +1,6 @@
 # SetSkinningSelection
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SetSkinningSelection
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setskinningselection
 
 > Application Version: 5.8
 

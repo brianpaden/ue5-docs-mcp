@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+Details on the operations you can apply to selected scene elements in the Dataprep system.
+
 This page describes each of the **Operations** blocks that you can use in the Visual Dataprep system to modify your Assets and scene elements.
 
-Each type of **Operations** block encapsulates a specific kind of modification that the Unreal Editor can make to 3D data. When the Visual Dataprep system carries out each action in your Dataprep graph, it performs each operation you've defined in that action on all the Assets or Actors that match the criteria set by the **Select By** blocks above it. For more background information, see [Dataprep Overview](https://dev.epicgames.com/documentation/unreal-engine/dataprep-overview-in-unreal-engine?application_version=5.8).
+Each type of **Operations** block encapsulates a specific kind of modification that the Unreal Editor can make to 3D data. When the Visual Dataprep system carries out each action in your Dataprep graph, it performs each operation you've defined in that action on all the Assets or Actors that match the criteria set by the **Select By** blocks above it. For more background information, see [Dataprep Overview](dataprep-overview-in-unreal-engine.md).
 
 ## On Actor
 
@@ -20,47 +22,12 @@ This operation adds the array of tags you specify to each Actor or Component tha
 
 _Click image for full size._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "After this block has completed, you can find the list of tags by selecting your Actor in the <strong>Outliner Preview</strong> and looking in the <strong>Details</strong> panel. Under the <strong>Actor</strong> category, expand the advanced options and look for the <strong>Tags</strong> setting.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 24439259,
-      "caption": "Click image for full size.",
-      "alt_text": "Actor Tags after addition",
-      "image": {
-        "id": 24439259,
-        "file_name": "dataprep-added-actor-tags.png",
-        "file_size": 33345,
-        "content_type": "image/png",
-        "created_at": "2025-04-01T20:40:46.304+00:00",
-        "height": 486,
-        "width": 510,
-        "storage_key": "8849d0b5-ff1b-427c-a0cb-425f4e79b515",
-        "context": "documentation"
-      },
-      "storage_key": "8849d0b5-ff1b-427c-a0cb-425f4e79b515",
-      "context": "documentation",
-      "width": 500,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> After this block has completed, you can find the list of tags by selecting your Actor in the **Outliner Preview** and looking in the **Details** panel. Under the **Actor** category, expand the advanced options and look for the **Tags** setting.
+>
+> ![Actor Tags after addition](https://dev.epicgames.com/community/api/documentation/image/8849d0b5-ff1b-427c-a0cb-425f4e79b515)
+>
+> _Click image for full size._
 
 ### Add To Layer
 
@@ -80,7 +47,7 @@ _Click image for full size._
 
 ### Create Proxy Mesh
 
-This operation collects the geometry from all Static Mesh Actors and Components that match the **Select By** criteria you set for this step, and merges the geometry into a single new mesh using the [Proxy Geometry Tool](https://dev.epicgames.com/documentation/unreal-engine/proxy-geometry-tool-in-unreal-engine?application_version=5.8).
+This operation collects the geometry from all Static Mesh Actors and Components that match the **Select By** criteria you set for this step, and merges the geometry into a single new mesh using the [Proxy Geometry Tool](proxy-geometry-tool-in-unreal-engine.md).
 
 ![Create Proxy Mesh](https://dev.epicgames.com/community/api/documentation/image/eca1bca1-7c12-4775-93dd-3a326a1f837e)
 
@@ -132,24 +99,8 @@ _Click image for full size._
 | --- | --- |
 | **Static Mesh** | The Static Mesh Asset that you want the Actor to instance in place of its existing Static Mesh. This replacement may be any Static Mesh in the **Content Browser Preview** panel of the Dataprep Editor, or any Static Mesh Asset that already exists in your project. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This operation has no effect on Actors that don't already refer to a Static Mesh Asset. For example, if you have an empty Actor in the scene hierarchy that doesn't already have a Static Mesh, you won't be able to use this operation to add a new Static Mesh to that Actor.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This operation has no effect on Actors that don't already refer to a Static Mesh Asset. For example, if you have an empty Actor in the scene hierarchy that doesn't already have a Static Mesh, you won't be able to use this operation to add a new Static Mesh to that Actor.
 
 ### Set Metadata
 
@@ -159,54 +110,17 @@ This operation adds an array of keys and values to the Datasmith Metadata mainta
 
 _Click image for full size._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "After this block has completed, you can find the list of metadata by selecting your Actor or Component in the <strong>Outliner Preview</strong> and looking in the <strong>Details</strong> panel under the <strong>Asset User Data</strong> category.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "For more information, see <a data-document-id=\"3223713\" href=\"https://dev.epicgames.com/documentation/unreal-engine/using-datasmith-metadata-in-unreal-engine?application_version=5.8\">Using Datasmith Metadata</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> After this block has completed, you can find the list of metadata by selecting your Actor or Component in the **Outliner Preview** and looking in the **Details** panel under the **Asset User Data** category.
+>
+> For more information, see [Using Datasmith Metadata](using-datasmith-metadata-in-unreal-engine.md).
 
 ### Set Mobility
 
 For each Actor or Component that matches the **Select By** criteria you set for this step, this operation sets the value of the Actor's **Mobility** setting.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The <strong>Mobility</strong> setting has slightly different implications for Light Actors than it does for Static Mesh Actors. For details on how it is interpreted, see <a data-document-id=\"3223005\" href=\"https://dev.epicgames.com/documentation/unreal-engine/actor-mobility-in-unreal-engine?application_version=5.8\">Actor Mobility</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> The **Mobility** setting has slightly different implications for Light Actors than it does for Static Mesh Actors. For details on how it is interpreted, see [Actor Mobility](actor-mobility-in-unreal-engine.md).
 
 ![Set Mobility](https://dev.epicgames.com/community/api/documentation/image/20439347-e96f-4c30-9263-28a89a68d6c9)
 
@@ -216,47 +130,12 @@ _Click image for full size._
 | --- | --- |
 | **Mobility Type** | The value you want to set for the Actor's **Mobility** setting. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Find the <strong>Mobility</strong> setting in the <strong>Details</strong> panel:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 24439268,
-      "caption": "Click image for full size.",
-      "alt_text": "Actor Mobility",
-      "image": {
-        "id": 24439268,
-        "file_name": "ActorMobility.png",
-        "file_size": 12336,
-        "content_type": "image/png",
-        "created_at": "2025-04-01T20:40:47.176+00:00",
-        "height": 155,
-        "width": 510,
-        "storage_key": "56b63670-0f18-4666-8ac3-95ea0d8e0cf3",
-        "context": "documentation"
-      },
-      "storage_key": "56b63670-0f18-4666-8ac3-95ea0d8e0cf3",
-      "context": "documentation",
-      "width": 500,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Find the **Mobility** setting in the **Details** panel:
+>
+> ![Actor Mobility](https://dev.epicgames.com/community/api/documentation/image/56b63670-0f18-4666-8ac3-95ea0d8e0cf3)
+>
+> _Click image for full size._
 
 ### Spawn Actors at Location
 
@@ -278,24 +157,8 @@ _Click image for full size._
 
 This operation moves each Asset that matches the **Select By** criteria you set for this step into a subfolder with the name that you specify. You can use this block to customize the way the imported Assets are organized in your Project's Content Browser after you commit the results of your Dataprep graph.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The results of the <strong>Output to Folder</strong> block are not shown in the <strong>Content Browser Preview</strong> panel of the Dataprep Editor when you execute your Dataprep graph. You'll only see the results in your Project's <strong>Content Browser</strong> after you commit the Dataprep graph.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The results of the **Output to Folder** block are not shown in the **Content Browser Preview** panel of the Dataprep Editor when you execute your Dataprep graph. You'll only see the results in your Project's **Content Browser** after you commit the Dataprep graph.
 
 ![Output to Folder](https://dev.epicgames.com/community/api/documentation/image/b0b27dce-c48c-48f9-9e61-2211d6b443ee)
 
@@ -371,24 +234,8 @@ For each Static Mesh that matches the **Select By** criteria you set up for this
 
 _Click image for full size._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This block can be helpful to reverse the orientation of meshes that were originally modeled in source applications that have different conventions for the visibility of backward-facing triangles. However, note that it is not selective: it reverses the facing direction of <em>all</em> triangles. If the facing direction of the triangles in your Static Mesh is mixed, so that some are visible and some are not, you may still need to make additional changes such as flipping faces by hand in the Static Mesh Editor, or using a Material with the <strong>Two Sided</strong> option enabled.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This block can be helpful to reverse the orientation of meshes that were originally modeled in source applications that have different conventions for the visibility of backward-facing triangles. However, note that it is not selective: it reverses the facing direction of *all* triangles. If the facing direction of the triangles in your Static Mesh is mixed, so that some are visible and some are not, you may still need to make additional changes such as flipping faces by hand in the Static Mesh Editor, or using a Material with the **Two Sided** option enabled.
 
 ### Generate Unwrapped UVs
 
@@ -440,24 +287,8 @@ _Click image for full size._
 
 For each Static Mesh that matches the **Select By** criteria you set up for this step, this operation replaces the existing LODs for the Static Mesh with new ones that are based on the settings for the group you specify.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "These LOD groups are the same ones you can set when you enable automatic LOD generation in the Static Mesh Editor UI. For more information, see <a data-document-id=\"3223623\" href=\"https://dev.epicgames.com/documentation/unreal-engine/static-mesh-automatic-lod-generation-in-unreal-engine?application_version=5.8\">Setting Up Automatic LOD Generation</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> These LOD groups are the same ones you can set when you enable automatic LOD generation in the Static Mesh Editor UI. For more information, see [Setting Up Automatic LOD Generation](static-mesh-automatic-lod-generation-in-unreal-engine.md).
 
 ![Set LOD Group](https://dev.epicgames.com/community/api/documentation/image/97bb3de9-6714-4c71-93b0-8a696feacc87)
 
@@ -471,24 +302,8 @@ _Click image for full size._
 
 For each Static Mesh that matches the **Select By** criteria you set up for this step, this operation replaces the existing LODs for the Static Mesh with new ones that are based on the reduction settings you specify.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "These reduction settings are the same ones you can set when you enable automatic LOD generation in the Static Mesh Editor UI. For more information, see <a data-document-id=\"3223623\" href=\"https://dev.epicgames.com/documentation/unreal-engine/static-mesh-automatic-lod-generation-in-unreal-engine?application_version=5.8\">Setting Up Automatic LOD Generation</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> These reduction settings are the same ones you can set when you enable automatic LOD generation in the Static Mesh Editor UI. For more information, see [Setting Up Automatic LOD Generation](static-mesh-automatic-lod-generation-in-unreal-engine.md).
 
 ![Set LODs](https://dev.epicgames.com/community/api/documentation/image/f0c84a93-b152-4876-8c38-eeb57c27b255)
 
@@ -561,24 +376,8 @@ You can select from these four options:
 
 ### Plane Cut
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This operation requires you to enable the <strong>Dataprep Geometry Operations</strong> plugin.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This operation requires you to enable the **Dataprep Geometry Operations** plugin.
 
 For each Static Mesh that matches the **Select By** criteria that you set for this step, this operation cuts and removes geometry, such as performing boxing.
 
@@ -650,7 +449,7 @@ _Click image for full size._
 | Setting | Description |
 | --- | --- |
 | **Material Search** | The name or partial name of the Material or Materials you want to replace. |
-| **String Match** | Defines the type of matching that you want to perform on the **Material Search** string. These options are interpreted the same way as when you use a string filter in a **Select By** block. For details, see [Visual Dataprep Selection Reference](https://dev.epicgames.com/documentation/unreal-engine/dataprep-selection-reference-in-unreal-engine?application_version=5.8). |
+| **String Match** | Defines the type of matching that you want to perform on the **Material Search** string. These options are interpreted the same way as when you use a string filter in a **Select By** block. For details, see [Visual Dataprep Selection Reference](dataprep-selection-reference-in-unreal-engine.md). |
 | **Material Substitute** | The Material you want to use as a substitute for the Materials that match the criteria above. |
 
 ### Substitute Material By Table
@@ -675,8 +474,8 @@ With this row structure, each row in the Data Table defines one Material substit
 
 - The first value in the row, **Row Name**, provides a name for the substitution. You can set this value freely.
 - The second value, **Search String**, is the name or partial name of the Material or Materials you want to replace in this operation.
-- The third value, **String Match**, is the type of string comparison you want to make between the Materials in the Static Mesh Assets and Actors and the search string you set in the second value of this row. You can use any of the values accepted by the **Substitute Material** operation: **Exact Match**, **Contains**, or **Matches Wildcard**. These options are interpreted the same way as when you use a string filter in a **Select By** block. For details, see [Visual Dataprep Selection Reference](https://dev.epicgames.com/documentation/unreal-engine/dataprep-selection-reference-in-unreal-engine?application_version=5.8).
-- The fourth value, **Material Replacement**, is the full name of the Material Asset you want to use to replace any Materials that match the search string.
+- The third value, **String Match**, is the type of string comparison you want to make between the Materials in the Static Mesh Assets and Actors and the search string you set in the second value of this row. You can use any of the values accepted by the **Substitute Material** operation: **Exact Match**, **Contains**, or **Matches Wildcard**. These options are interpreted the same way as when you use a string filter in a **Select By** block. For details, see [Visual Dataprep Selection Reference](dataprep-selection-reference-in-unreal-engine.md).
+- The fourth value, **Material Replacement**, is the full name of the Material Asset you want to use to replace any Materials that match the search string. > [!TIP] > You can get this value by right-clicking a Material in the **Content Browser** and selecting **Copy Reference** from the context menu.
 
 For example:
 

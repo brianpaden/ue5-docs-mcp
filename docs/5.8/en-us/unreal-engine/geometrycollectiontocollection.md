@@ -1,6 +1,6 @@
 # GeometryCollectionToCollection
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/GeometryCollectionToCollection
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/geometrycollectiontocollection
 
 > Application Version: 5.8
 

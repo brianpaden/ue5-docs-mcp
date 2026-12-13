@@ -1,6 +1,6 @@
 # Set Physics Body Dynamics Properties
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetPhysicsBodyDynamicsProperties
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setphysicsbodydynamicsproperties
 
 > Application Version: 5.8
 

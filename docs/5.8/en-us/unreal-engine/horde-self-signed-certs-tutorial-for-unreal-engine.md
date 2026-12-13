@@ -4,13 +4,17 @@
 
 > Application Version: 5.8
 
+A tutorial on using self-signed certs with Horde for Unreal Engine.
+
 ## Introduction
 
 When deploying Horde in production environments, it is recommended to use a verified signing certificate.
 
 For testing scenarios, if can be useful to install a self-signed certificate.
 
-Using self-signed certificates circumvents basic security measures. Do not use this technique in production environments.
+> [!WARNING]
+>
+> Using self-signed certificates circumvents basic security measures. Do not use this technique in production environments.
 
 ## Server
 
@@ -22,7 +26,7 @@ Using self-signed certificates circumvents basic security measures. Do not use t
 2. Open the Certificate Manager MMC snap-in by running `certmgr.msc` from the Windows 'Run' menu. You should see the certificate created above in the `Personal\Certificates` section.
 
    Select the certificate and press Ctrl+C. Navigate to the 'Trusted Root Authorities\Certificates' section, and press Ctrl+V to create a copy.
-3. Open the [server.json](https://dev.epicgames.com/documentation/unreal-engine/horde-orientation-for-unreal-engine?application_version=5.8) file, and uncomment the `HttpsPort` line:
+3. Open the [server.json](horde-orientation-for-unreal-engine.md) file, and uncomment the `HttpsPort` line:
 
    ```
         "HttpsPort": 13341,

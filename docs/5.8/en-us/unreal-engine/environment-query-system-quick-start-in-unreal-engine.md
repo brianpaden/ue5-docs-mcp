@@ -4,28 +4,14 @@
 
 > Application Version: 5.8
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "It is recommended that you proceed through the <a data-document-id=\"3228784\" href=\"https://dev.epicgames.com/documentation/unreal-engine/behavior-tree-in-unreal-engine---quick-start-guide?application_version=5.8\">Behavior Tree Quick Start Guide</a> or have some prior knowledge of Blueprints and Behavior Trees in Unreal Engine 5 before proceeding with this guide.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+The Environment Query System Quick Start aims to get you up to speed on some of the systems and tools for working with EQS and AI.
 
-The **Environment Query System (EQS)** can be used within [Behavior Trees](https://dev.epicgames.com/documentation/unreal-engine/behavior-trees-in-unreal-engine?application_version=5.8) to poll the environment through a variety of [Tests](https://dev.epicgames.com/documentation/unreal-engine/eqs-node-reference-tests-in-unreal-engine?application_version=5.8), then based on the results of those Tests, can make decisions on how to proceed. Some example use cases for EQS could be to have an AI character find a cover location away from the Player or to find the nearest health or ammo in the Level.
+> [!WARNING]
+> It is recommended that you proceed through the [Behavior Tree Quick Start Guide](behavior-tree-in-unreal-engine-quick-start-guide.md) or have some prior knowledge of Blueprints and Behavior Trees in Unreal Engine 5 before proceeding with this guide.
 
-An Environment Query is made up of several different pieces. You can call an Environment Query from a Behavior Tree, and then the actual Environment Query will use its [Generator](https://dev.epicgames.com/documentation/unreal-engine/eqs-node-reference-generators-in-unreal-engine?application_version=5.8), reference its [Contexts](https://dev.epicgames.com/documentation/unreal-engine/eqs-node-reference-contexts-in-unreal-engine?application_version=5.8), and use its Tests to give the Behavior Tree the highest weighted result.
+The **Environment Query System (EQS)** can be used within [Behavior Trees](behavior-trees-in-unreal-engine.md) to poll the environment through a variety of [Tests](eqs-node-reference-tests-in-unreal-engine.md), then based on the results of those Tests, can make decisions on how to proceed. Some example use cases for EQS could be to have an AI character find a cover location away from the Player or to find the nearest health or ammo in the Level.
+
+An Environment Query is made up of several different pieces. You can call an Environment Query from a Behavior Tree, and then the actual Environment Query will use its [Generator](eqs-node-reference-generators-in-unreal-engine.md), reference its [Contexts](eqs-node-reference-contexts-in-unreal-engine.md), and use its Tests to give the Behavior Tree the highest weighted result.
 
 In this guide, we create an AI that randomly moves around the environment until seeing the player. When seeing the player, the AI uses the EQS system to find a location in the environment that provides the best vantage point while maintaining its distance. This can be useful in situations where you have an AI character that performs some form of ranged attack, as the AI will keep its distance from the player and try to retain a line of sight as seen in the example below.
 
@@ -45,24 +31,8 @@ By the end of this guide, you will have a basic understanding of the following s
 
 In this step, we'll set up our project with some of the assets we'll need for our AI as well as enable the EQS system.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For this guide, we are using a new <strong>Blueprint Third Person Template</strong> project.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For this guide, we are using a new **Blueprint Third Person Template** project.
 
 1. Inside your project, in the **Settings > Plugins** section, enable the **Environment Query Editor** option if necessary. ![In the Project Settings,enable the Environment Query Editor option](https://dev.epicgames.com/community/api/documentation/image/a3579263-9816-4329-8d3e-9bc45487b571) Enabling the EQS system will allow you to create and access EQS-related assets.
 2. In the **Content > ThirdPerson > Blueprints** folder, copy the **BP\_ThirdPersonCharacter** over to a new folder called **AI**. ![Copy the BPThirdPersonCharacter over to a new folder called AI](https://dev.epicgames.com/community/api/documentation/image/16788de7-6922-45d4-b176-006aa980d02b)
@@ -75,7 +45,7 @@ In this step, we'll set up our project with some of the assets we'll need for ou
 In this step, we establish a Context for the EQS system of the Player Character that will be used in Tests later in the guide.
 
 1. Open the **EQC\_PlayerContext** asset, then in the **My Blueprint** panel, override the **Provide Single Actor** function. ![In the My Blueprint panel override the Provide Single Actor function](https://dev.epicgames.com/community/api/documentation/image/6546cd3d-aac5-4e10-bc37-a1a07191c954) You can provide individual **Actors** or **Locations** as a Context as well as a set of **Actors** or **Locations**.
-2. In the **Provide Single Actor** function, use a **Get Player Character** call as the **Resulting Actor**. ![Use a Get Player Character call as the Resulting Actor](https://dev.epicgames.com/community/api/documentation/image/075af71f-ff7b-49d7-a48c-58b3d3f6307c) This will retrieve the Player Character at run-time as the Context.
+2. In the **Provide Single Actor** function, use a **Get Player Character** call as the **Resulting Actor**. ![Use a Get Player Character call as the Resulting Actor](https://dev.epicgames.com/community/api/documentation/image/075af71f-ff7b-49d7-a48c-58b3d3f6307c) This will retrieve the Player Character at run-time as the Context. > [!NOTE] > While we are focusing on Blueprint, in this case, a more optimized approach would be to create the Context through C++.
 
 ## 3 - EQS Setup
 
@@ -83,7 +53,7 @@ In this step, we jump into the EQS editor and set up the Tests for finding a loc
 
 1. Inside **EQS\_FindPlayer**, drag off the **Root** node in the graph and add a **Points: Grid** node. ![Drag off the Root node in the graph and add a Points: Grid node](https://dev.epicgames.com/community/api/documentation/image/ee497d4c-1295-4af0-8668-fb51cc962063) Several different types of **Generators** are used to create **Items** about a Context. Those items are then used in Tests (for example, how far is Item X from Context Y). From the results of the Tests, Items are culled or scored and can be used to determine what is the "best" (highest or lowest scoring) option. In this example, we will generate a series of points on a grid around the AI that will put it into a position where it can see the Player Character.
 2. In the **Details** panel, change the **GridHalfSize** to **800** and the **Space Between** to **150.0**. ![Change the GridHalfSize to 800 and the Space Between to 150.0 in the details panel](https://dev.epicgames.com/community/api/documentation/image/c9ca99dd-78b0-41a2-bce6-ebcf6df4f359) These settings are used to define the possible number of points to test against and the distance between those points. For performance reasons, you will want to keep this to a manageable size, as having a grid too large may start to impact your game's performance. Using the **Generate Around** field, you can determine where the grid should be placed (in this case, around the querier or AI character). While it will also work if we set **Generate Around** to use the Player Context we created, we don't want the AI to move up to a point on the grid near the Player if it already has a line of sight to the Player. The **Projection Data** option provides additional fields for determining how the grid is generated, for this example, we can leave these as default but you can come back and adjust these settings if you desire.
-3. Right-click on the **SimpleGrid** node and under **Add Test** select **Trace**. ![Right-click on the SimpleGrid node and under Add Test select Trace](https://dev.epicgames.com/community/api/documentation/image/95280ee8-0044-4fdd-9419-72a4e4946c8c) The **Trace** Test will be used to determine if a point on the grid can see the Player Character.
+3. Right-click on the **SimpleGrid** node and under **Add Test** select **Trace**. ![Right-click on the SimpleGrid node and under Add Test select Trace](https://dev.epicgames.com/community/api/documentation/image/95280ee8-0044-4fdd-9419-72a4e4946c8c) The **Trace** Test will be used to determine if a point on the grid can see the Player Character. > [!NOTE] > The order in which you add Tests to a Generator is irrelevant. Tests get sorted by putting the Filters first (so that subsequent Tests deal with as small of an Item collection as possible) and also filter by cost (so the distance filter will be executed before the Line of Sight filter).
 4. Right-click and add another Test, of the **Distance** type**.** ![Right-click and add another Test of the Distance type](https://dev.epicgames.com/community/api/documentation/image/09d43228-f30e-4f6f-9947-60c367be8a93) After the **Trace** Test returns points that can see the Player Character, the **Distance** Test will be used to score those points based on their proximity to the Player Character.
 5. Select the **Trace** Test, then in the **Details** panel set the following options: ![Select the Trace Test and in the Details panel set the following options](https://dev.epicgames.com/community/api/documentation/image/301349b8-bfca-4c50-880f-c852f20e41ad) **Test Purpose** = **Filter Only** **Context** = **EQC\_PlayerContext** **Bool Match** = **Disabled** Here we are providing the Player Character as the point of reference (Context) in the **Trace** Test for visibility. By disabling the **Bool Match** option, we are stating that we want to filter out any points that cannot see the Player Character.
 6. Select the **Distance** Test, then in the **Details** panel, change the **Test Purpose** to **Score Only** and the **Scoring Factor** to **-1.0**. ![Change the Test Purpose to Score Only and the Scoring Factor to -1.0 in the Details panel](https://dev.epicgames.com/community/api/documentation/image/0acbfb65-4ccb-47ec-946f-ed1a0b0e4181) The **Distance** Test Purpose is to score the Items returned and the Scoring Factor of -1.0 scores points that are closer to the Player's Character. If we leave this as 1.0, it will return points that are furthest away from the player which may cause the AI to run right past the Player Character in an attempt to reach the furthest point. There are additional scoring options such as clamping the scores to a minimum or maximum value, changing the **Scoring Equation** which changes the curve equation applied to the normalized score before being multiplied by the **Scoring Factor**, defining the **Normalization Type** or assigning a **Reference Value** used to normalize scores. For this example, we can leave these all at their default settings.
@@ -101,7 +71,7 @@ In this step, we set up the patrolling branch of the Behavior Tree.
 
 1. Off the **Patrolling** Sequence node, add a **Move To** Task (set to **MoveToLocation**) and a **Wait** Task (set to **5** +/- **1** second). ![Add a Move To Task and a Wait Task oiff the Patrolling Sequence node](https://dev.epicgames.com/community/api/documentation/image/65d6a1ce-d773-4be5-9141-9dd5406d9091) This will instruct the AI to move to the Blackboard Key **MoveToLocation** and then wait the specified time, however, we still need to define the vector value for **MoveToLocation.**
 2. From the Toolbar create a **New Task**, then in the **Content Drawer**, call it **BTT\_RandomLocation.** ![From the Toolbar create a New Task then in the Content Drawer call it BTT_RandomLocation](https://dev.epicgames.com/community/api/documentation/image/bb80f787-2c17-498a-b027-6ec31f0da8cb)
-3. In **BTT\_RandomLocation**, recreate the Blueprint Graph below: ![Blueprint Graph](https://dev.epicgames.com/community/api/documentation/image/0f5cc6d8-163d-4b6b-825b-1200bddcda10) Using an **Event Receive Execute AI** node, off the **Controlled Pawn** you can **Get Actor Location** and use that as the **Origin** for the **Get Random Reachable Point in Radius** function (which we've set to **1000** as the **Radius**). Use the **Return Value** from the **GetRandomReachablePointInRadius** node as a **Branch** condition. Off the **True** pin, use the **Random Location** value and **Set Blackboard Value as Vector** with the Key being a **Blackboard Key Selector** variable called **MoveToLocation**. Off the **False** pin, **Set Blackboard Value as Vector** with **Get Actor Location** as the **Value**. This is if a random point is not found, we take the character's existing location before trying to find a new location. End the Task with both execution wires feeding into a **Finish Execute** node with **Success** enabled.
+3. In **BTT\_RandomLocation**, recreate the Blueprint Graph below: ![Blueprint Graph](https://dev.epicgames.com/community/api/documentation/image/0f5cc6d8-163d-4b6b-825b-1200bddcda10) Using an **Event Receive Execute AI** node, off the **Controlled Pawn** you can **Get Actor Location** and use that as the **Origin** for the **Get Random Reachable Point in Radius** function (which we've set to **1000** as the **Radius**). Use the **Return Value** from the **GetRandomReachablePointInRadius** node as a **Branch** condition. Off the **True** pin, use the **Random Location** value and **Set Blackboard Value as Vector** with the Key being a **Blackboard Key Selector** variable called **MoveToLocation**. Off the **False** pin, **Set Blackboard Value as Vector** with **Get Actor Location** as the **Value**. This is if a random point is not found, we take the character's existing location before trying to find a new location. End the Task with both execution wires feeding into a **Finish Execute** node with **Success** enabled. > [!NOTE] > Before adding this as a Task in the Behavior Tree, we'll want to be able to set the value of **MoveToLocation** so we need to make sure that it is set to **Instance Editable** by clicking the eye icon in the **My Blueprint** panel. > > ![Click the eye icon in the My Blueprint panel](https://dev.epicgames.com/community/api/documentation/image/783300ee-77d0-406d-bda5-8151fe141a5f)
 4. In the Behavior Tree, add the **BTT\_RandomLocation** Task (setting **MoveToLocation** in the **Details** panel) as the first node under **Patrolling**. ![Add the BTT_RandomLocation Task in the Behavior Tree](https://dev.epicgames.com/community/api/documentation/image/bf97da32-2730-41c0-a6f6-9d86021eb49d)
 
 ## 6 - Behavior Tree: In Combat Setup
@@ -129,7 +99,7 @@ In this step, we set up our AI Controller to run our Behavior Tree as well as pr
 8. In **UpdateSightKey** right-click and get the **Blackboard** variable, then **Set Value as Bool** with **Key Name** using **HasLineOfSight**. ![In UpdateSightKey right-click and get the Blackboard variable and Set Value as Bool with Key Name using HasLineOfSight](https://dev.epicgames.com/community/api/documentation/image/c8539793-57e4-487b-8ce1-6bb5e1e7ea27) This enables us to use this function to pass through a bool value to our Blackboard Key, updating the **HasLineOfSIght** key.
 9. For **UpdateTargetKey**, add an **Actor** input called **TargetActor**. ![Add an Actor input called TargetActor for UpdateTargetKey](https://dev.epicgames.com/community/api/documentation/image/e39a799d-8eef-4514-bdf8-ac11970aa0d3)
 10. In **UpdateTargetKey** right-click and get the **Blackboard** variable, then **Set Value as Object** with **Key Name** using **TargetActor**. ![In UpdateTargetKey right-click and get the Blackboard variable and Set Value as Object with Key Name using TargetActor](https://dev.epicgames.com/community/api/documentation/image/15b3a356-1ab6-4326-9998-f6f441baa01c) Similar to the UpdateSightKey function, this is used to update the Blackboard Key **TargetActor** with whatever Actor we pass through.
-11. Add **UpdateSightKey** and **UpdateTargetActor** functions to the **False** condition as shown: ![Add UpdateSightKey and UpdateTargetActor functions to the False condition](https://dev.epicgames.com/community/api/documentation/image/b04db920-278d-4ea9-b5b3-b3830ad4f5dc) When the AI Perception does not successfully sense the Actor who has the tag of Player, the false condition will start a timer (storing it in a handle for later) and will update the Blackboard Key **HasLineOfSight** to false. After the time specified (8.0 seconds), the Custom Event **LostSight** will execute, clearing the **TargetActor** Blackboard Key (meaning we no longer are targeting the Player and have lost sight of them).
+11. Add **UpdateSightKey** and **UpdateTargetActor** functions to the **False** condition as shown: ![Add UpdateSightKey and UpdateTargetActor functions to the False condition](https://dev.epicgames.com/community/api/documentation/image/b04db920-278d-4ea9-b5b3-b3830ad4f5dc) When the AI Perception does not successfully sense the Actor who has the tag of Player, the false condition will start a timer (storing it in a handle for later) and will update the Blackboard Key **HasLineOfSight** to false. After the time specified (8.0 seconds), the Custom Event **LostSight** will execute, clearing the **TargetActor** Blackboard Key (meaning we no longer are targeting the Player and have lost sight of them). > [!NOTE] > You can tune and tweak the amount of time before the AI "gives up" chasing the Player Character by adjusting the **Time** value on the Timer.
 12. Off the **True** pin of the 2nd Branch, use **LostSIghtTimer** and **Clear and Invalidate Timer by Handle**. ![Off the True pin of the 2nd Branch use LostSIghtTimer and Clear and Invalidate Timer by Handle](https://dev.epicgames.com/community/api/documentation/image/87d0c6d6-42e3-4a75-a20c-8fb1add49d73) This will stop and reset the Timer used when losing sight of the Player Character.
 13. Add the **UpdateSightKey** (set to **enabled)** and **UpdateTargetKey** (set to **Perceived Actor**). ![Add the UpdateSightKey and UpdateTargetKey](https://dev.epicgames.com/community/api/documentation/image/573d33cb-5694-40a1-8c36-86ca858c6d40) The full graph should look similar to below: ![Full Graph](https://dev.epicgames.com/community/api/documentation/image/b70c6022-47cb-4276-bfea-b3e37eba4cb6) Our AI Controller is now set up, runs our Behavior Tree, and updates our Blackboard Keys based on when we perceive an Actor with the tag Player through the AI Perception system.
 
@@ -138,7 +108,7 @@ In this step, we set up our AI Controller to run our Behavior Tree as well as pr
 In this step, we set up the enemy AI Character Blueprint, add the Tag Player to the Player Character Blueprint so it can be perceived by the AI, and add a NavMeshBoundsVolume and some meshes so the AI knows how to move around the environment and we can break line of sight easier.
 
 1. Open **BP\_Enemy**, in the **Details** panel, enable **Use Controller Rotation Yaw** and set **AI Controller Class** to **AIC\_Enemy**. ![Open BP_Enemy and in the Details panel enable Use Controller Rotation Yaw and set AI Controller Class to AIC_Enemy](https://dev.epicgames.com/community/api/documentation/image/301c2750-46b4-4439-99cf-1c50aff1fe6e) For the AI to execute the rotate task inside the Behavior Tree, we need to enable Controller Rotation Yaw. We also assign the custom AI Controller class that has our logic in it and runs the Behavior Tree. Optionally, we deleted all the script that was copied over from the Player Character (as well as the Camera Component) as we will not need it for the AI Character.
-2. From the **Modes** panel, add a **NavMeshBoundsVolume** to the Level and scale it so it encapsulates the Level. ![Add a Nav Mesh Bounds Volume to the Level and scale it so it encapsulates the Level from the Modes panel](https://dev.epicgames.com/community/api/documentation/image/c31676ca-72ed-4544-98df-ca1cfbede813)
+2. From the **Modes** panel, add a **NavMeshBoundsVolume** to the Level and scale it so it encapsulates the Level. ![Add a Nav Mesh Bounds Volume to the Level and scale it so it encapsulates the Level from the Modes panel](https://dev.epicgames.com/community/api/documentation/image/c31676ca-72ed-4544-98df-ca1cfbede813) > [!TIP] > You can press the **P** key to toggle on/off the debug grid which shows navigatable paths in green. Or during gameplay with the console command **show Navigation** **true** (to display) or **false** (to hide).
 3. Right-click on the **BP\_ThirdPersonCharacter** in the Level, then select **Edit BP\_hirdPersonCharacter**. ![Right-click on the BPThirdPersonCharacter in the Level, then select Edit BPThirdPersonCharacter](https://dev.epicgames.com/community/api/documentation/image/60546ca0-bf14-4e7c-96e4-633f2c34a7fa)
 4. In the **Details** panel, search for **Tag**, then add a **Tag** called **Player**. ![Search for Tag, then add a Tag called Player in the Details panel](https://dev.epicgames.com/community/api/documentation/image/637c24f6-a720-4299-8fd2-3a5a8142d2b3) Inside our **AIC\_Enemy** Blueprint when the AI Perception system perceives an Actor, this Actor has the tag of Player so our Branch will be evaluated as True.
 5. Inside the Level, scale up and add multiple versions of the **Cube Mesh** to provide additional cover points to break the line of sight. ![Scale up and add multiple versions of the Cube Mesh to provide additional cover points to break line of sight](https://dev.epicgames.com/community/api/documentation/image/fdb52842-d75b-43b8-aae5-d1d4cf4dbd05)
@@ -150,7 +120,7 @@ While playing in the Editor, the AI will patrol around randomly until seeing the
 
 [Video: 1_87evva97](https://dev.epicgames.com/community/api/cms/videos/1_87evva97/embed.html)
 
-You can use the [AI Debugging Tools](https://dev.epicgames.com/documentation/unreal-engine/ai-debugging-in-unreal-engine?application_version=5.8) to view any active EQS queries (in addition to Behavior Trees or Perception info). To activate AI Debugging at runtime, press the **'** (apostrophe) key, then select 1 (for general AI debugging), 2 (for Behavior Trees), 3 (for EQS), or 4 (for AI Perception). Below, we activate AI Debugging and bring up the EQS Debugging tools.
+You can use the [AI Debugging Tools](ai-debugging-in-unreal-engine.md) to view any active EQS queries (in addition to Behavior Trees or Perception info). To activate AI Debugging at runtime, press the **'** (apostrophe) key, then select 1 (for general AI debugging), 2 (for Behavior Trees), 3 (for EQS), or 4 (for AI Perception). Below, we activate AI Debugging and bring up the EQS Debugging tools.
 
 [Video: 1_7uo0j5cp](https://dev.epicgames.com/community/api/cms/videos/1_7uo0j5cp/embed.html)
 
@@ -176,21 +146,5 @@ This enables you to see the results of your test while in you are in the Editor 
 
 [Video: 1_nyr7ia05](https://dev.epicgames.com/community/api/cms/videos/1_nyr7ia05/embed.html)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "EQS Data is also being recorded through VisLog which you can reference. Please see <strong>Visual Logger</strong> for more information.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> EQS Data is also being recorded through VisLog which you can reference. Please see **Visual Logger** for more information.

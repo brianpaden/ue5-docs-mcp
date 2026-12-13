@@ -1,6 +1,6 @@
 # Set Physics Control Angular Damping Ratio
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetPhysicsControlAngularDampingRatio
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setphysicscontrolangulardampingratio
 
 > Application Version: 5.8
 

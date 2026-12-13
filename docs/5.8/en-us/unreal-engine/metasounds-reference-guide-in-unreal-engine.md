@@ -4,13 +4,17 @@
 
 > Application Version: 5.8
 
+A reference guide for the features available in MetaSounds.
+
 The **MetaSound Editor** is where MetaSounds are created, modified, and previewed. The **MetaSound Graph**, contained within the MetaSound Editor, is composed of a variety of pins and nodes which make up the design of every MetaSound.
 
-The **MetaSound Graph** functions a bit differently than the graph found in Blueprints. In Blueprints, the graph functions as an execution graph, while in MetaSounds, the graph functions as a flow graph.
+> [!NOTE]
+>
+> The **MetaSound Graph** functions a bit differently than the graph found in Blueprints. In Blueprints, the graph functions as an execution graph, while in MetaSounds, the graph functions as a flow graph.
 
-
-
-The pin and node types listed in this document are built-in types, but you can add your own types by using the C++ API.
+> [!TIP]
+>
+> The pin and node types listed in this document are built-in types, but you can add your own types by using the C++ API.
 
 ## Asset Types
 
@@ -22,11 +26,15 @@ You can create a MetaSound asset by clicking the **Add** button in the **Content
 
 **MetaSound Presets** are a special type of asset that inherits a read-only graph from a parent MetaSound and provides the ability to override default Input values. This allows you to create multiple versions of the same MetaSound with different sets of Inputs, which can be helpful to decrease graph duplication.
 
-Any changes to the parent MetaSound asset will be reflected in the child Presets. This ensures consistency among the affected assets and reduces the workload associated with applying changes in multiple MetaSounds.
+> [!NOTE]
+>
+> Any changes to the parent MetaSound asset will be reflected in the child Presets. This ensures consistency among the affected assets and reduces the workload associated with applying changes in multiple MetaSounds.
 
 You can create a MetaSound Preset in the **Content Browser** by right-clicking on the MetaSound Source or Patch you wish to be the parent, and then selecting **Create MetaSound Preset** from the context menu. In the MetaSound Editor, you can modify a Preset's Input values by selecting an Input in the **Members** panel, enabling **Default Value > Override Inherited Default** in the **Details** panel, and then changing the **Default Value > Default**.
 
-If you want to convert a MetaSound Preset into a standard MetaSound asset, you can click the **Convert From Preset** button on the toolbar at the top of the MetaSound Editor.
+> [!NOTE]
+>
+> If you want to convert a MetaSound Preset into a standard MetaSound asset, you can click the **Convert From Preset** button on the toolbar at the top of the MetaSound Editor.
 
 ## Adding Nodes
 
@@ -52,7 +60,9 @@ MetaSound nodes interact with a variety of data types through pin connections, b
 | Int32 Pin Int32 Array Pin Int32 | Represent an integer (4 bytes) variable. |
 | Int32 Pin Int32 Array Pin Enum | Represent an enumerated variable. |
 
-When Trigger nodes are triggered through timing nodes or through gameplay events, they are sample-accurate and will execute on a precise sample index in the audio rendering block. However, since other node types do not operate at audio rate, a Trigger input may generate a block rate output if it is connected to another node type.
+> [!NOTE]
+>
+> When Trigger nodes are triggered through timing nodes or through gameplay events, they are sample-accurate and will execute on a precise sample index in the audio rendering block. However, since other node types do not operate at audio rate, a Trigger input may generate a block rate output if it is connected to another node type.
 
 ## Connections
 
@@ -64,7 +74,9 @@ The connections between nodes are visualized on play to make understanding their
 
 Float connection visualization is disabled by default. While the MetaSound is playing, you can enable it by hovering your mouse cursor over the connection until a context menu appears. The context menu provides a toggle to enable or disable visualization, two numeric inputs to define the expected value range, and two color inputs to blend between.
 
-Additional visualization settings are available in **Editor Preferences > MetaSound Editor > Graph Animation**.
+> [!TIP]
+>
+> Additional visualization settings are available in **Editor Preferences > MetaSound Editor > Graph Animation**.
 
 ![Reroute Node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/54d303f2-6874-470b-9515-d1dc4f57deae/reroute_node.gif)
 
@@ -80,7 +92,9 @@ You can also organize your graph with Alignment and Distribution operations by s
 
 **Input** and **Output** nodes provide access to pins that typically begin or end a data flow through a MetaSound. For example, every MetaSound Source asset starts with an **On Play** Input node and an **On Finished** Output node. The On Play Input node has a Trigger pin output used to signal other nodes to begin when the MetaSound plays, and the On Finished Output node has a Trigger pin input used to receive a signal when the MetaSound finishes playing.
 
-The On Finished Output node is added to the graph by the `UE.Source.OneShot` Interface, which is enabled on new MetaSound Sources by default. If the On Finished node is not triggered, the MetaSound will play indefinitely. To create a sound with an indefinite duration, such as for music or ambience, remove the `UE.Source.OneShot` Interface in the **Interfaces** panel.
+> [!WARNING]
+>
+> The On Finished Output node is added to the graph by the `UE.Source.OneShot` Interface, which is enabled on new MetaSound Sources by default. If the On Finished node is not triggered, the MetaSound will play indefinitely. To create a sound with an indefinite duration, such as for music or ambience, remove the `UE.Source.OneShot` Interface in the **Interfaces** panel.
 
 ![Channel Configuration](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d418b1fd-e71f-4ebc-88cc-818b3e2c9b9c/channel_configuration.png)
 
@@ -105,7 +119,9 @@ To watch an Output, use the [Watch Output Blueprint node](https://dev.epicgames.
 
 In order for an Output to be watched, the containing MetaSound Source must be playing. Additionally, an Output on a MetaSound Patch cannot be watched.
 
-If a watched Output is updated multiple times in a frame, the `On Output Value Changed` delegate will fire once for every update.
+> [!WARNING]
+>
+> If a watched Output is updated multiple times in a frame, the `On Output Value Changed` delegate will fire once for every update.
 
 The following Output types are watchable:
 
@@ -134,7 +150,9 @@ You can only set Constructor pin values before playing the MetaSound. You can do
 
 Connection constraints apply when working with constructor pins. You can connect an output constructor pin to both constructor and non-constructor input pins, but an input constructor pin can only be connected to constructor output pins.
 
-You cannot override Constructor pin status on MetaSound Presets.
+> [!NOTE]
+>
+> You cannot override Constructor pin status on MetaSound Presets.
 
 ## Variable Nodes
 
@@ -142,11 +160,15 @@ You cannot override Constructor pin status on MetaSound Presets.
 
 You can use **Variable** nodes to access and manipulate variables that support Function nodes in your MetaSound. Three node types exist for each individual variable in your asset: **Get Variable**, **Get Delayed Variable**, and **Set Variable**. Get Variable and Set Variable provide immediate read or write access to the associated variable, whereas Get Delayed Variable delays the read by a block and can be used to mitigate cycles.
 
-Changes to Variables are not registered while a MetaSound is playing. Use Inputs instead to allow for value changes during playback.
+> [!NOTE]
+>
+> Changes to Variables are not registered while a MetaSound is playing. Use Inputs instead to allow for value changes during playback.
 
 Like Inputs and Outputs, Variables can be created in the **Members** panel of the MetaSound Editor and their properties set in the **Details** panel. You can create Variable node instances using the right-click context menu in the graph, but only the Get Variable node can be created by dragging from the **Members** panel.
 
-MetaSound Variables cannot be accessed by Blueprints.
+> [!NOTE]
+>
+> MetaSound Variables cannot be accessed by Blueprints.
 
 ## Interfaces
 
@@ -170,7 +192,9 @@ Graph nodes can provide many workflow improvements. You can use them to:
 * Reuse functionality from existing MetaSounds and eliminate the need for duplication.
 * Simultaneously alter MetaSounds containing the same Graph node by changing the referenced graph.
 
-When using Graph nodes representing a MetaSound Patch, you must use a MetaSound Source in the composition to be audible.
+> [!NOTE]
+>
+> When using Graph nodes representing a MetaSound Patch, you must use a MetaSound Source in the composition to be audible.
 
 ## Conversion Nodes
 
@@ -200,7 +224,9 @@ Putting comments in your graph is a great way to organize and document your desi
 
 The comment box's size can be adjusted by dragging the handle displayed on the lower-right corner. You can also change the color of a comment box by selecting it and modifying the **Comment Color** property in the **Details** panel.
 
-By default, moving comment boxes in the graph moves all of the contained nodes as well. If desired, you can remove this behavior by changing the comment box's **Move Mode** to **Comment** in the **Details** panel.
+> [!TIP]
+>
+> By default, moving comment boxes in the graph moves all of the contained nodes as well. If desired, you can remove this behavior by changing the comment box's **Move Mode** to **Comment** in the **Details** panel.
 
 ![Comment Bubble](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/58f68f76-2381-46c2-b591-e0e9aae9a919/comment_bubble.gif)
 
@@ -210,7 +236,7 @@ You can also put Comment bubbles on individual nodes by hovering your pointer ov
 
 **Function** nodes come in many types and provide the functionality required to play audio files, mix sounds, apply filters and effects, and more.
 
-For information on MetaSound Function nodes, see [MetaSound Function Nodes Reference Guide](https://dev.epicgames.com/documentation/unreal-engine/metasound-function-nodes-reference-guide-in-unreal-engine?application_version=5.8).
+For information on MetaSound Function nodes, see [MetaSound Function Nodes Reference Guide](metasound-function-nodes-reference-guide-in-unreal-engine.md).
 
 ## Builder API
 
@@ -221,7 +247,7 @@ By using the **MetaSound Builder API** with Blueprint or C++, you can dynamicall
 The MetaSound Builder API has two subsystems that provide its functionality:
 
 * **MetaSound Builder Subsystem**: Supports dynamic generation of MetaSounds at runtime.
-* **MetaSound Editor Subsystem**: Supports building MetaSound assets using [Editor Utility Blueprints](https://dev.epicgames.com/documentation/unreal-engine/scripting-the-unreal-editor-using-blueprints?application_version=5.8).
+* **MetaSound Editor Subsystem**: Supports building MetaSound assets using [Editor Utility Blueprints](scripting-the-unreal-editor-using-blueprints.md).
 
 Use the MetaSound Builder Subsystem for:
 
@@ -241,4 +267,6 @@ For more information on the C++ API, see [MetasoundEngine C++ API Reference](htt
 
 For more information on the Blueprint API, see [MetaSound Builder Blueprint API Reference](https://dev.epicgames.com/documentation/unreal-engine/BlueprintAPI/Audio/MetaSound/Builder).
 
-The supported Blueprint functions are found under **Audio > MetaSound > Builder**.
+> [!NOTE]
+>
+> The supported Blueprint functions are found under **Audio > MetaSound > Builder**.

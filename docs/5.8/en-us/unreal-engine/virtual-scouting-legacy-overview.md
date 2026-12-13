@@ -4,12 +4,18 @@
 
 > Application Version: 5.8
 
-The [Virtual Scouting Legacy tools](https://dev.epicgames.com/documentation/unreal-engine/virtual-scouting-legacy-tools?application_version=5.8) described on this page will be sunset and deprecated in a future engine release. We encourage users to move to the [new Virtual Scouting tools](https://dev.epicgames.com/documentation/unreal-engine/virtual-scouting-in-unreal-engine?application_version=5.8). Unused VREditor code and
-modules will be fully deprecated in a future engine release.
+With Virtual Scouting, filmmakers can scout a digital environment in virtual reality.
+
+> [!NOTE]
+>
+> The [Virtual Scouting Legacy tools](virtual-scouting-legacy-tools.md) described on this page will be sunset and deprecated in a future engine release. We encourage users to move to the [new Virtual Scouting tools](virtual-scouting-in-unreal-engine.md). Unused VREditor code and
+> modules will be fully deprecated in a future engine release.
 
 The **Virtual Scouting** tools give filmmakers new ways to navigate and interact in virtual production environments, helping them make better creative decisions. Directors and cinematographers can easily find locations, compose shots, set up scene blocking, and get accurate representations of filming locations. Artists and set designers can experience a location in **virtual reality (VR)** while building it, and use measurement and interaction tools to check distances and modify the world. Images can be captured from the virtual world, and the whole production team can use those images to track decisions made during a VR session.
 
 The Project Spotlight video below shows some of the advantages of using real-time virtual production tools in filmmaking, and some of the features of Virtual Scouting.
+
+[Video: https://www.youtube.com/watch?v=bErPsq5kPzE](https://www.youtube.com/watch?v=bErPsq5kPzE)
 
 The **Virtual Production Utilities** plugin comes with a set of controls custom-tailored for filmmakers. This document describes these tools and how to use them. You can also dynamically customize the Virtual Scouting controls using **Blueprints** to suit specific requirements, without having to modify the underlying C++ code and rebuild the engine.
 
@@ -40,7 +46,7 @@ The Settings panel opens in front of the menu. The table below describes what se
 | **Transform Gizmo** | When this option is enabled, the 3D Move, Rotate, and Scale Gizmos appear after selecting objects in VR. |
 | **Help System** | When this option is enabled, you can raise your motion controller in front of your HMD to see tooltips for the controller's buttons. |
 | **Unit Scale** | A toggle button to switch between **Metric** and **Imperial** units. |
-| **Live Editing** | When this option is enabled, keyframes are created when you interact with objects on different Sequencer frames. These keyframes can be edited from the visible overlay. For more details, see the [Live Editing with Sequencer](https://dev.epicgames.com/documentation/unreal-engine/vr-editing-legacy-tools?application_version=5.8#liveeditingwithsequencer) section. |
+| **Live Editing** | When this option is enabled, keyframes are created when you interact with objects on different Sequencer frames. These keyframes can be edited from the visible overlay. For more details, see the [Live Editing with Sequencer](vr-editing-legacy-tools.md#liveeditingwithsequencer) section. |
 | **Exit VR Mode** | Selecting this option returns you to the UE4 standard editor window. This is the same as the **Shift+V** keyboard shortcut. |
 | **Flight Nav Speed** | A slider to specify how fast you move when you use the Navigation tool. |
 | **Grip Nav Speed** | A slider to specify how fast you move when you use the Grip buttons to navigate. |
@@ -75,15 +81,17 @@ The previous methods of navigating in the scene require having the Navigation to
 |  |  |
 | Vive | Oculus Touch |
 
-**Turn off World Movement Options**
-
-By default in Virtual Scouting mode, using the Grip buttons on your motion controller brings up a colored grid, the World Movement Grid. This grid automatically darkens the level around you. You can turn this feature off by disabling the Grid and Post Process settings.
-
-1. Navigate to **Edit > Editor** Preferences.
-2. Select **VR Mode**.
-3. On the VR Mode settings page, modify the **World Movement** settings.
-
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a6cd906e-2068-4fda-beb5-8d2252e98d67/image_10.png)
+> [!TIP]
+>
+> **Turn off World Movement Options**
+>
+> By default in Virtual Scouting mode, using the Grip buttons on your motion controller brings up a colored grid, the World Movement Grid. This grid automatically darkens the level around you. You can turn this feature off by disabling the Grid and Post Process settings.
+>
+> 1. Navigate to **Edit > Editor** Preferences.
+> 2. Select **VR Mode**.
+> 3. On the VR Mode settings page, modify the **World Movement** settings.
+>
+> ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a6cd906e-2068-4fda-beb5-8d2252e98d67/image_10.png)
 
 Teleport
 In addition to being able to fly around to navigate your scene, you can teleport to jump to another location in the level.

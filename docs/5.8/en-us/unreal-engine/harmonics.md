@@ -1,6 +1,6 @@
 # Harmonics
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Harmonics
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/harmonics
 
 > Application Version: 5.8
 

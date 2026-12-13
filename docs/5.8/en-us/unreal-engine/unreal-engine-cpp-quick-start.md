@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Create your first code project and add a new C++ class.
+
 Windows
 macOS
 Linux
@@ -19,34 +21,36 @@ In this Quick Start Guide, you will learn how to set up a C++ project in the Unr
 
 This guide assumes that you have already set up Visual Studio as your programming environment. If not, please refer to [Setting Up Visual Studio for the Unreal Engine](https://dev.epicgames.com/documentation/404) for instructions on how to install it and get it set up for programming with the Unreal Engine. We also assume that you have some familiarity with using the **Unreal Editor** before starting this guide, but for your convenience we will walk through all the steps necessary to create and manage C++ classes from the editor. The end product of this guide will be a cube that floats softly in mid-air and continually rotates, giving you a simple object to test as you learn to use the development environment for programming.
 
-
-
 This guide assumes that you have already set up XCode as your programming environment. We also assume that you have some familiarity with using the **Unreal Editor** before starting this guide, but for your convenience we will walk through all the steps necessary to create and manage C++ classes from the editor. The end product of this guide will be a cube that floats softly in mid-air and continually rotates, giving you a simple object to test as you learn to use the development environment for programming.
 
 ## 1. Required Setup
 
 Launch the **Unreal Editor**. When the **Project Browser** comes up, click **Games** Project category and select a **Blank** template. Make sure that you have **C++** and **Starter Content** enabled, choose your preferred **Save Location** and **Name** for this project, and then click **Create Project**. In our instance, we're naming our project QuickStart.
 
-This will automatically create a simple, blank project with only essential C++ code in the solution, and it will automatically open inside both the Unreal Editor and Visual Studio. For more information on managing and creating Projects, please refer to the [Project Browser](https://dev.epicgames.com/documentation/unreal-engine/creating-a-new-project-in-unreal-engine?application_version=5.8) page.
+This will automatically create a simple, blank project with only essential C++ code in the solution, and it will automatically open inside both the Unreal Editor and Visual Studio. For more information on managing and creating Projects, please refer to the [Project Browser](creating-a-new-project-in-unreal-engine.md) page.
 
+This will automatically create a simple, blank project with only essential C++ code in the solution, and it will automatically open inside both the Unreal Editor and XCode. For more information on managing and creating Projects, please refer to the [Project Browser](creating-a-new-project-in-unreal-engine.md) page.
 
-
-This will automatically create a simple, blank project with only essential C++ code in the solution, and it will automatically open inside both the Unreal Editor and XCode. For more information on managing and creating Projects, please refer to the [Project Browser](https://dev.epicgames.com/documentation/unreal-engine/creating-a-new-project-in-unreal-engine?application_version=5.8) page.
-
-
-
-Any Blueprint project can be converted to a C++ project. If you have a Blueprint project that you want to add C++ to, create a new C++ class per the next section, and the editor will set up your code environment for you.
-Also note that using a C++ project does not prevent you from using Blueprint. C++ projects simply set up the base classes for your project in C++ instead of Blueprint.
+> [!TIP]
+>
+> Any Blueprint project can be converted to a C++ project. If you have a Blueprint project that you want to add C++ to, create a new C++ class per the next section, and the editor will set up your code environment for you.
+> Also note that using a C++ project does not prevent you from using Blueprint. C++ projects simply set up the base classes for your project in C++ instead of Blueprint.
 
 ## 2. Create a New C++ Class
 
 1. In the **Unreal Editor**, click the **File** drop-down menu, then select the **New C++ Class...** command.
 
+   ![Choose Parent Class](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a80e9dca-7ad5-4c43-a013-e41d9b73ebea/prquickstart_2-1.png)
+
    Click image for full size.
 2. The **Choose Parent Class** menu will display. You can choose an existing class to extend, adding its functionality to your own. Choose **Actor**, as it is the most basic type of object that can be placed in the world, then click **Next**.
 
+   ![Choose Parent Class](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c98385f9-8da4-4a67-ba18-88beaad23a80/prquickstart_2-2.png)
+
    Click image for full size.
 3. In the **Name Your New Actor** menu, name your Actor **FloatingActor** and click **Create Class**.
+
+   ![Name New Class](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/346bccb7-b026-4e21-a9e4-e1b2eb1e6b19/prquickstart_2-3.png)
 
    Click image for full size.
 
@@ -74,7 +78,7 @@ Now that we have created our C++ Class, we're going to switch over to Visual Stu
    ```
 
    Here we're declaring a **StaticMeshComponent**, which will act as our visual representation for our object. Note that it uses a **UProperty** macro, which makes it visible inside the Unreal Editor.
-   For more information on UProperty and its specifiers, see the page on [Properties](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-uproperties?application_version=5.8).
+   For more information on UProperty and its specifiers, see the page on [Properties](unreal-engine-uproperties.md).
 4. Now open `FloatingActor.cpp` and add the following code inside of **AFloatingActor::AFloatingActor()**, just before the closing bracket:
 
    ```
@@ -92,7 +96,7 @@ Now that we have created our C++ Class, we're going to switch over to Visual Stu
    ```
 
    This function is the *constructor*, and it tells the class how to initialize itself when it is first created. The code we have added will fill our VisualMesh reference in with a new StaticMeshComponent,
-   attach it to our Actor, and set it to the cube mesh from the **Starter Content** assets. For more information about attaching components in code, refer to our guide for [Creating and Attaching Components](https://dev.epicgames.com/documentation/unreal-engine/quick-start-guide-to-components-and-collision-in-unreal-engine-cpp?application_version=5.8).
+   attach it to our Actor, and set it to the cube mesh from the **Starter Content** assets. For more information about attaching components in code, refer to our guide for [Creating and Attaching Components](quick-start-guide-to-components-and-collision-in-unreal-engine-cpp.md).
 5. Add the following code inside of **AFloatingActor::Tick(float DeltaTime)**, just before the closing bracket:
 
    ```
@@ -108,8 +112,7 @@ Now that we have created our C++ Class, we're going to switch over to Visual Stu
    ```
 
    The **Tick** function is where we add code that we want to execute in real-time. In this case, it will make our cube simultaneously rotate while also floating up and down.
-   For more information about Ticking actors, see [Actor Ticking](https://dev.epicgames.com/documentation/unreal-engine/actor-ticking-in-unreal-engine?application_version=5.8).
-
+   For more information about Ticking actors, see [Actor Ticking](actor-ticking-in-unreal-engine.md).
 
 Now that we have created our C++ Class, we're going to switch over to XCode and edit our code.
 
@@ -127,7 +130,7 @@ Now that we have created our C++ Class, we're going to switch over to XCode and 
    ```
 
    Here we're declaring a **StaticMeshComponent**, which will act as our visual representation for our object. Note that it uses a **UProperty** macro, which makes it visible inside the Unreal Editor.
-   For more information on UProperty and its specifiers, see the page on [Properties](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-uproperties?application_version=5.8).
+   For more information on UProperty and its specifiers, see the page on [Properties](unreal-engine-uproperties.md).
 4. Now open `FloatingActor.cpp` and add the following code inside of **AFloatingActor::AFloatingActor()**, just before the closing bracket:
 
    ```
@@ -145,7 +148,7 @@ Now that we have created our C++ Class, we're going to switch over to XCode and 
    ```
 
    This function is the *constructor*, and it tells the class how to initialize itself when it is first created. The code we have added will fill our VisualMesh reference in with a new StaticMeshComponent,
-   attach it to our Actor, and set it to the cube mesh from the **Starter Content** assets. For more information about attaching components in code, refer to our guide for [Creating and Attaching Components](https://dev.epicgames.com/documentation/unreal-engine/quick-start-guide-to-components-and-collision-in-unreal-engine-cpp?application_version=5.8).
+   attach it to our Actor, and set it to the cube mesh from the **Starter Content** assets. For more information about attaching components in code, refer to our guide for [Creating and Attaching Components](quick-start-guide-to-components-and-collision-in-unreal-engine-cpp.md).
 5. Add the following code inside of **AFloatingActor::Tick(float DeltaTime)**, just before the closing bracket:
 
    ```
@@ -161,7 +164,7 @@ Now that we have created our C++ Class, we're going to switch over to XCode and 
    ```
 
    The **Tick** function is where we add code that we want to execute in real-time. In this case, it will make our cube simultaneously rotate while also floating up and down.
-   For more information about Ticking actors, see [Actor Ticking](https://dev.epicgames.com/documentation/unreal-engine/actor-ticking-in-unreal-engine?application_version=5.8).
+   For more information about Ticking actors, see [Actor Ticking](actor-ticking-in-unreal-engine.md).
 
 ## 4. Compile and Test Your C++ Code
 
@@ -176,9 +179,9 @@ Now that we have created our C++ Class, we're going to switch over to XCode and 
    Alternatively, you can go back to the **Unreal Editor** and click the **Compile** button in the toolbar at the top of the screen.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0947de55-2ec1-4a97-8a6f-0b2689a15f6e/prquickstart_4-3.png)
-
-
-You should always save your work before attempting to compile, otherwise the changes you make in your code will not take effect.
+> [!NOTE]
+>
+> You should always save your work before attempting to compile, otherwise the changes you make in your code will not take effect.
 
 1. In the **Unreal Editor**, go back to the **Content Browser**, unfold **C++ Classes**, and then locate **FloatingActor**. It will be located in the folder that has the same name as your project, in our case, QuickStart.
 
@@ -187,7 +190,7 @@ You should always save your work before attempting to compile, otherwise the cha
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/80a661c7-2a87-4dd6-838b-562a3f964532/prquickstart_4-5.png)
 
-   For more information about navigating the Viewport and placing Actors in the World, refer to the [Level Designer Quick Start](https://dev.epicgames.com/documentation/unreal-engine/level-designer-quick-start-in-unreal-engine?application_version=5.8).
+   For more information about navigating the Viewport and placing Actors in the World, refer to the [Level Designer Quick Start](level-designer-quick-start-in-unreal-engine.md).
 3. In the **Details Panel** for **FloatingActor1**, set your Actor's **Location** to (-180, 0, 180). This will place it directly over the table in the default scene.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5aa2d0de-69c9-4886-ba36-767ae9bf8db2/prquickstart_4-6.png)
@@ -199,7 +202,6 @@ You should always save your work before attempting to compile, otherwise the cha
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8d3a6147-e012-4ac0-85aa-ebffe6066fb6/prquickstart_4-8.png)
 
-
 1. **Save** your work in both `FloatingActor.h` and `FloatingActor.cpp`. Then, click the **Product** drop-down menu at the top of the screen, select the **Build** command, and wait for the project to finish building.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/03d24e7d-4513-4275-89f3-a51dd537b549/prquickstart_mac_4-1.png)
@@ -207,9 +209,9 @@ You should always save your work before attempting to compile, otherwise the cha
    You should see a message that says "Succeeded" in the **Output** log at the bottom of the window. Alternatively, you can go back to the **Unreal Editor** and click the **Compile** button in the toolbar at the top of the screen.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d95f3199-7d15-4e32-bbe3-4a6d33bba2b6/prquickstart_4-3.png)
-
-
-You should always save your work before attempting to compile, otherwise the changes you make in your code will not take effect.
+> [!NOTE]
+>
+> You should always save your work before attempting to compile, otherwise the changes you make in your code will not take effect.
 
 1. In the **Unreal Editor**, go back to the **Content Browser**, unfold **C++ Classes**, and then locate **FloatingActor**. It will be located in the folder that has the same name as your project, in our case, QuickStart.
 
@@ -218,7 +220,7 @@ You should always save your work before attempting to compile, otherwise the cha
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e50303b8-a80a-4128-b1a2-ab18aaf09b52/prquickstart_4-5.png)
 
-   For more information about navigating the Viewport and placing Actors in the World, refer to the [Level Designer Quick Start](https://dev.epicgames.com/documentation/unreal-engine/level-designer-quick-start-in-unreal-engine?application_version=5.8).
+   For more information about navigating the Viewport and placing Actors in the World, refer to the [Level Designer Quick Start](level-designer-quick-start-in-unreal-engine.md).
 3. In the **Details Panel** for **FloatingActor1**, set your Actor's **Location** to (-180, 0, 180). This will place it directly over the table in the default scene.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fe7c4419-c31f-4e23-ac0e-0dc25aa6b911/prquickstart_4-6.png)
@@ -233,6 +235,8 @@ You should always save your work before attempting to compile, otherwise the cha
 ## 5. End Result
 
 You should now see your cube gently floating up and down over the table while it slowly rotates.
+
+[Video: 1\_249vamor](https://dev.epicgames.com/community/api/cms/videos/1_249vamor/embed.html)
 
 Congratulations! You've created your first Actor class entirely with C++! While this represents a very simple object and only scratches the surface of what you can do with C++ source code,
 you have at this point touched on all the essentials of creating, editing, and compiling C++ code for your game. You are now ready for more complex gameplay programming challenges, and we suggest a few below.
@@ -269,7 +273,7 @@ By adding these variables in the header and replacing the float values we were u
 
 You can experiment by adding other kinds of behavior to the Tick function using Location, Rotation, and Scale.
 
-You can also try attaching other kinds of components in C++ to create a more complex object. Refer to the [Creating and Attaching Components](https://dev.epicgames.com/documentation/unreal-engine/quick-start-guide-to-components-and-collision-in-unreal-engine-cpp?application_version=5.8) guide for examples of different types of components you have available,
+You can also try attaching other kinds of components in C++ to create a more complex object. Refer to the [Creating and Attaching Components](quick-start-guide-to-components-and-collision-in-unreal-engine-cpp.md) guide for examples of different types of components you have available,
 and try adding a Particle System Component to add a bit of flare to your floating object.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2e16e673-276e-4b89-b99a-95d7cfa39288/prquickstart_6-2.png)

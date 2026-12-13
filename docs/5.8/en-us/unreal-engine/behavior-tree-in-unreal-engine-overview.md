@@ -1,10 +1,14 @@
 # Behavior Tree Overview
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-tree-in-unreal-engine---overview
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-tree-in-unreal-engine-overview
 
 > Application Version: 5.8
 
+Describes the concepts behind Behavior Trees in Unreal Engine and how they differ from traditional Behavior Trees.
+
 Creating artificial intelligence (AI) in Unreal Engine 5 (Unreal Engine) for characters can be done in many different ways. You can use Blueprint Visual Scripting to instruct a character to "do something" such as play an animation, move to a specific location, react when being hit by something, and more. When you want AI characters to do their thinking and make their own decisions, this is where **Behavior Trees** can help! An example of a Behavior Tree is illustrated below where an AI character switches between patrolling and chasing the player.
+
+![An example of a Behavior Tree is illustrated below where an AI character switches between patrolling and chasing the player](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/22c4b11f-bfc7-459c-abb7-45327dd9286e/behavior-tree-overview-intro.png)
 
 Click image for full view.
 
@@ -18,9 +22,11 @@ Behavior Trees in Unreal Engine execute their logic from left-to-right, and top-
 
 ![The numerical order of operation can be viewed in the upper-right corner of nodes placed in the graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/60343779-1e7d-4a7b-a608-438ef8d6c451/behavior-tree-order-of-operation.png)
 
-The blue node in the image above is referred to as a [Decorator](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-behavior-tree-node-reference-decorators?application_version=5.8) (or a *Conditional* in other Behavior Tree systems). It is attached to a [Composite](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-behavior-tree-node-reference-composites?application_version=5.8) node and used to validate whether the Blackboard Key is true or not. This determines whether the rest of the branch can be executed. The purple nodes are [Task](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-behavior-tree-node-reference-tasks?application_version=5.8) nodes and are the actions the AI can perform.
+The blue node in the image above is referred to as a [Decorator](unreal-engine-behavior-tree-node-reference-decorators.md) (or a *Conditional* in other Behavior Tree systems). It is attached to a [Composite](unreal-engine-behavior-tree-node-reference-composites.md) node and used to validate whether the Blackboard Key is true or not. This determines whether the rest of the branch can be executed. The purple nodes are [Task](unreal-engine-behavior-tree-node-reference-tasks.md) nodes and are the actions the AI can perform.
 
-Please see [Behavior Tree User Guide](https://dev.epicgames.com/documentation/unreal-engine/behavior-tree-in-unreal-engine---user-guide?application_version=5.8) for more information on creating and editing Behavior Trees.
+> [!NOTE]
+>
+> Please see [Behavior Tree User Guide](behavior-tree-in-unreal-engine-user-guide.md) for more information on creating and editing Behavior Trees.
 
 Once you have created your Behavior Tree and logic, you will need to run the Behavior Tree during gameplay. Usually, you will have a **Pawn** (or "body" for the AI that is either a character or some other entity) and that Pawn will have an associated **AI Controller** which will be used to take control of and direct the Pawn in performing actions (one of which is to run the Behavior Tree). Below, we have assigned a custom AI Controller class to our Pawn.
 
@@ -32,7 +38,9 @@ And in our AI Controller, when the Controller takes "possession" of the Pawn, we
 
 For your Pawn to navigate around the environment, you will need to add a **NavMeshBoundsVolume** to the Level.
 
-Please see the [Behavior Tree Quick Start](https://dev.epicgames.com/documentation/unreal-engine/behavior-tree-in-unreal-engine---quick-start-guide?application_version=5.8) for a more detailed step-by-step guide in setting up AI using a Behavior Tree.
+> [!NOTE]
+>
+> Please see the [Behavior Tree Quick Start](behavior-tree-in-unreal-engine-quick-start-guide.md) for a more detailed step-by-step guide in setting up AI using a Behavior Tree.
 
 ## Differences in Unreal Engine Behavior Trees
 
@@ -42,6 +50,8 @@ This section outlines some of the differences in Unreal Engine Behavior Trees wh
 
 One of the ways Unreal Engine Behavior Trees differ from other Behavior Tree systems is that Unreal Engine Behavior Trees are event-driven to avoid doing unnecessary work every frame. Instead of constantly checking whether any relevant change has occurred, the Behavior Tree passively listens for "events" that can be used to trigger changes in the tree. In the image below, an event is used to update the Blackboard Key *HasLineOfSight? .* This causes any lower priority Task to be aborted in favor of executing our left-most branch which has higher priority.
 
+![An event is used to update the Blackboard Key HasLineOfSight?](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9b8fdd68-4cfe-48e1-9eb2-4f0440214807/behavior-tree-overview-anatomy-flow.png)
+
 Click image for full view.
 
 Having an event-driven architecture grants improvements to both performance and debugging. However, to take the most advantage of these improvements, you will need to understand the other differences to Unreal Engine Behavior Trees and structure your Behavior Trees appropriately. Since the code does not have to iterate through the entire tree every tick, performance is much better. Conceptually, instead of constantly asking "Are we there yet?", we can just rest until we are prodded and told, "We are there!"
@@ -50,7 +60,7 @@ When stepping forward and backward through a Behavior Tree's execution history t
 
 ### Conditionals are not Leaf Nodes
 
-In the standard model for Behavior Trees, conditionals are Task leaf nodes, which simply do not do anything other than succeed or fail. Although nothing prevents you from making traditional conditional tasks, it is highly recommended that you use [Decorators](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-behavior-tree-node-reference-decorators?application_version=5.8) for conditionals instead.
+In the standard model for Behavior Trees, conditionals are Task leaf nodes, which simply do not do anything other than succeed or fail. Although nothing prevents you from making traditional conditional tasks, it is highly recommended that you use [Decorators](unreal-engine-behavior-tree-node-reference-decorators.md) for conditionals instead.
 
 Making conditionals Decorators rather than Tasks has a couple of significant advantages:
 
@@ -67,9 +77,11 @@ In the section of a Behavior Tree above, the Decorators **Close Enough** and **B
 
 Standard Behavior trees often use a parallel composite node to handle concurrent behaviors and the parallel node begins execution on all of its children simultaneously. Special rules determine how to act if one or more of those child trees finish (depending on the desired behavior).
 
-Parallel nodes are not necessarily multi-threading (executing tasks at the same time). They are just a way to conceptually perform several tasks at once. Often they still run on the same thread and begin in some sequence. That sequence should be irrelevant since they will all happen in the same frame, but it is still sometimes important.
+> [!NOTE]
+>
+> Parallel nodes are not necessarily multi-threading (executing tasks at the same time). They are just a way to conceptually perform several tasks at once. Often they still run on the same thread and begin in some sequence. That sequence should be irrelevant since they will all happen in the same frame, but it is still sometimes important.
 
-Instead of complex parallel nodes, Unreal Engine Behavior Trees use **Simple Parallel** nodes, a special node type called [Services](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-behavior-tree-node-reference-services?application_version=5.8), and the property **Observer Aborts** on [Decorators](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-behavior-tree-node-reference-decorators?application_version=5.8) to accomplish the same sorts of behaviors.
+Instead of complex parallel nodes, Unreal Engine Behavior Trees use **Simple Parallel** nodes, a special node type called [Services](unreal-engine-behavior-tree-node-reference-services.md), and the property **Observer Aborts** on [Decorators](unreal-engine-behavior-tree-node-reference-decorators.md) to accomplish the same sorts of behaviors.
 
 #### Simple Parallel Nodes
 
@@ -81,7 +93,7 @@ While there are some options as to how to handle the secondary task (Task B), th
 
 #### Services
 
-[Services](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-behavior-tree-node-reference-services?application_version=5.8) are special nodes associated with any Composite node (Selector, Sequence, or Simple Parallel), which can register for callbacks every specified amount of seconds and perform updates of various sorts that need to occur periodically.
+[Services](unreal-engine-behavior-tree-node-reference-services.md) are special nodes associated with any Composite node (Selector, Sequence, or Simple Parallel), which can register for callbacks every specified amount of seconds and perform updates of various sorts that need to occur periodically.
 
 For example, a service can be used to determine which enemy is the best choice for the AI Pawn to pursue while the Pawn continues to act normally in its Behavior Tree toward its current enemy.
 

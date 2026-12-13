@@ -4,15 +4,19 @@
 
 > Application Version: 5.8
 
-When developing [Animation Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8)s for characters in **Unreal Engine**, it can be helpful to implement dynamic movement and locomotion **variables** to control animation behaviors.
+How to get Animation Variables to animate characters in the Animation Blueprint Event Graph and Thread Safe Functions.
 
-This document will explain how to set up the **EventGraph** Animation Blueprint logic to calculate these variables in your own project. In addition, this document will also provide an explanation of how to calculate these variables in a **thread safe** [blueprint function](https://dev.epicgames.com/documentation/unreal-engine/graphing-in-animation-blueprints-in-unreal-engine?application_version=5.8#cputhreadusageandperformance), using [property access](https://dev.epicgames.com/documentation/unreal-engine/graphing-in-animation-blueprints-in-unreal-engine?application_version=5.8#propertyaccess) nodes to increase your projects performance and stability.
+When developing [Animation Blueprint](animation-blueprints-in-unreal-engine.md)s for characters in **Unreal Engine**, it can be helpful to implement dynamic movement and locomotion **variables** to control animation behaviors.
+
+This document will explain how to set up the **EventGraph** Animation Blueprint logic to calculate these variables in your own project. In addition, this document will also provide an explanation of how to calculate these variables in a **thread safe** [blueprint function](graphing-in-animation-blueprints-in-unreal-engine.md#cputhreadusageandperformance), using [property access](graphing-in-animation-blueprints-in-unreal-engine.md#propertyaccess) nodes to increase your projects performance and stability.
 
 #### Prerequisites
 
 * A controllable Third Person Character with a [movement component](https://dev.epicgames.com/documentation/404).
 
-You can supplement this requirement with the [Third-Person template project](https://dev.epicgames.com/documentation/404) if needed.
+> [!NOTE]
+>
+> You can supplement this requirement with the [Third-Person template project](https://dev.epicgames.com/documentation/404) if needed.
 
 ## Character Object Reference
 
@@ -24,7 +28,9 @@ First, in the **EventGraph** of the character's Animation Blueprint, create an *
 
 From the **Event Initialization** node, create a **Cast** node that casts the animation blueprint to the character's blueprint.
 
-In the workflow example, the character's blueprint is the `BP_ThirdPersonCharacter` found in the Third Person template project.
+> [!NOTE]
+>
+> In the workflow example, the character's blueprint is the `BP_ThirdPersonCharacter` found in the Third Person template project.
 
 Then create a **Get Owning Actor** node and connect the **Return Value** output pin of a to the **Cast** node's **Object** input pin.
 
@@ -128,7 +134,9 @@ To control when your character's movement should trigger animation playback, you
 
 From the character's speed variable in the **EventGraph**, create a **Greater Than or Equal To (>=)** node and set the value to a low number.
 
-This number can be a very small value like `0.1`.
+> [!NOTE]
+>
+> This number can be a very small value like `0.1`.
 
 **Right-click** the boolean output pin of the **Greater Than or Equal To (>=)** node, and select **Promote to Variable** from the context menu.
 
@@ -148,7 +156,9 @@ Create a **property access** node in the thread safe graph, and set the node to 
 
 Then with a **Greater Than or Equal To (>=)** node, set the speed threshold at which movement animation should not occur.
 
-This number can be a very small value like `0.1`.
+> [!NOTE]
+>
+> This number can be a very small value like `0.1`.
 
 **Right-click** the boolean output pin of the **Greater Than or Equal To (>=)** node, and select **Promote to Variable** from the context menu.
 

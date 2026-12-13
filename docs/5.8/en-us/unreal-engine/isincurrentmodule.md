@@ -1,6 +1,6 @@
 # Is In Current Module
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/IsInCurrentModule
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/isincurrentmodule
 
 > Application Version: 5.8
 

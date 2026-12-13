@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Information about how to write Turnkey manifests and set up copy providers for your organization.
+
 Platform owners distribute their SDKs to organizations on a case-by-case basis. While you still need to obtain your SDKs from a provider, you can place them in a common file source location for your organization. **Turnkey** can then access these files to download and install the SDKs to individual users' devices.
 
 You can host SDK files for Turnkey in three different ways:
@@ -70,7 +72,7 @@ For example, the following would be an example of a working TurnkeyManifest supp
 
 The `AdditionalManifests` section contains individual `Manifest` entries that point to other XML files you want to include when Turnkey scans for files. The base `TurnkeyManifest.xml` in the `Engine/Build/Turnkey` directory is always the starting point for this process. and you can otherwise chain manifests as many times as you want, and you can organize them in any way.
 
-The `Manifest` entries in this list follow the same formatting rules as file references for source files. Additional manifests can therefore be located anywhere that your source files are located, including remote repositories or a Google Drive folder. See the [Formatting Rules](https://dev.epicgames.com/documentation/unreal-engine/setting-up-turnkey-for-your-organization-in-unreal-engine?application_version=5.8#stringformattingreference) section for more information about how to format a directory string.
+The `Manifest` entries in this list follow the same formatting rules as file references for source files. Additional manifests can therefore be located anywhere that your source files are located, including remote repositories or a Google Drive folder. See the [Formatting Rules](setting-up-turnkey-for-your-organization-in-unreal-engine.md#stringformattingreference) section for more information about how to format a directory string.
 
 ## FileSource Entries
 
@@ -92,23 +94,27 @@ The Type field describes whether you are listing a full SDK installation or a mo
 | **AutoSDK** | A package that Unreal Engine can use to configure your SDK installation as needed. Turnkey prefers AutoSDKs over Full SDKs when both are present. |
 | **Flash** | A minimal installation with components for flashing a dev kit. |
 
-For more information on AutoSDKs, refer to the Unreal Engine [AutoSDK Reference](https://dev.epicgames.com/documentation/unreal-engine/using-the-autosdk-system-in-unreal-engine?application_version=5.8).
+> [!TIP]
+>
+> For more information on AutoSDKs, refer to the Unreal Engine [AutoSDK Reference](using-the-autosdk-system-in-unreal-engine.md).
 
 ### Version
 
 The Version field contains the version number for the SDK. Every platform has a different expected version format, so it is important to list this information accurately.
 
-You can capture the version number in the [Source](https://dev.epicgames.com/documentation/unreal-engine/setting-up-turnkey-for-your-organization-in-unreal-engine?application_version=5.8#source) section by using a capture variable such as `$[ExpVersion]`, then list `$(ExpVersion)` in this section as a substitution variable. See the section on [File Expansions and Capture Variables](https://dev.epicgames.com/documentation/unreal-engine/setting-up-turnkey-for-your-organization-in-unreal-engine?application_version=5.8#fileexpansionsandcapturevariables) for more details.
+You can capture the version number in the [Source](setting-up-turnkey-for-your-organization-in-unreal-engine.md#source) section by using a capture variable such as `$[ExpVersion]`, then list `$(ExpVersion)` in this section as a substitution variable. See the section on [File Expansions and Capture Variables](setting-up-turnkey-for-your-organization-in-unreal-engine.md#fileexpansionsandcapturevariables) for more details.
 
 The version number is also converted into an integer when Turnkey scans for SDKs. Turnkey uses different rules for each platform, and if the Full and Flash SDKs use different versioning formats, it takes those into account as well. When Turnkey compares multiple valid versions of an SDK, it will favor the highest converted integer value among the versions listed.
 
-For information about each platform's expected version number formatting, check the Help command in the [Turnkey commandline](https://dev.epicgames.com/documentation/unreal-engine/using-the-turnkey-commandline-for-unreal-engine?application_version=5.8).
+> [!TIP]
+>
+> For information about each platform's expected version number formatting, check the Help command in the [Turnkey commandline](using-the-turnkey-commandline-for-unreal-engine.md).
 
 ### Name
 
 The Name field contains a human-readable display name for your SDK. This is purely for display purposes, and can be set to anything you want.
 
-The Name field will accept substitution variables corresponding to capture variables that you used elsewhere in the FileSource. For example, if you used `$[ExpVersion]` to represent the version number, the Name field can use `$(ExpVersion)` to substitute the value that the capture variable finds. For more information about capture and substitution variables, refer to the [File Expansions and Capture Variables](https://dev.epicgames.com/documentation/unreal-engine/setting-up-turnkey-for-your-organization-in-unreal-engine?application_version=5.8#fileexpansionsandcapturevariables) section.
+The Name field will accept substitution variables corresponding to capture variables that you used elsewhere in the FileSource. For example, if you used `$[ExpVersion]` to represent the version number, the Name field can use `$(ExpVersion)` to substitute the value that the capture variable finds. For more information about capture and substitution variables, refer to the [File Expansions and Capture Variables](setting-up-turnkey-for-your-organization-in-unreal-engine.md#fileexpansionsandcapturevariables) section.
 
 ### Source
 
@@ -120,7 +126,7 @@ For example, the following would be a source entry that looks for the Win64 SDKs
 	<Source>file:X:\SdkInstallers\Win64\1.10\Install.zip</Source>
 ```
 
-You can use the `fileexpansion:` prefix to enable **capture variables** to iterate through many SDKs with data from the file provider. For example, the following would be a source entry that uses the version number specified in the [Version](https://dev.epicgames.com/documentation/unreal-engine/setting-up-turnkey-for-your-organization-in-unreal-engine?application_version=5.8#version) field:
+You can use the `fileexpansion:` prefix to enable **capture variables** to iterate through many SDKs with data from the file provider. For example, the following would be a source entry that uses the version number specified in the [Version](setting-up-turnkey-for-your-organization-in-unreal-engine.md#version) field:
 
 ```
 	<Source>fileexpansion:file:X:\SdkInstallers\Win64\$[ExpVersion]\Install.zip</Source>
@@ -128,9 +134,9 @@ You can use the `fileexpansion:` prefix to enable **capture variables** to itera
 
 Instead of looking at just one specific file path, it would look through every file path that matches this format.
 
-The Source parameter can also use an optional `CopyOverride` specifier to restrict the directories Turnkey expands when using a Perforce repository. See the [example](https://dev.epicgames.com/documentation/unreal-engine/setting-up-turnkey-for-your-organization-in-unreal-engine?application_version=5.8#example) below for a FileSource block that uses this specifier.
+The Source parameter can also use an optional `CopyOverride` specifier to restrict the directories Turnkey expands when using a Perforce repository. See the [example](setting-up-turnkey-for-your-organization-in-unreal-engine.md#example) below for a FileSource block that uses this specifier.
 
-For a full list of prefixes and capture variables that are useable with source strings, refer to the [Formatting Reference](https://dev.epicgames.com/documentation/unreal-engine/setting-up-turnkey-for-your-organization-in-unreal-engine?application_version=5.8#stringformattingreference) below.
+For a full list of prefixes and capture variables that are useable with source strings, refer to the [Formatting Reference](setting-up-turnkey-for-your-organization-in-unreal-engine.md#stringformattingreference) below.
 
 ### Other Parameters
 
@@ -172,11 +178,13 @@ Strings in Turnkey manifests use several prefixes to determine how to read the g
 
 Using local files requires the least additional setup, as you can use SDK installers located directly on a user's machine. However, this setup requires the most additional maintenance, as each user must maintain a consistent local folder with the SDK installers located in it. You can use a shared network drive instead of a local drive on the user's machine, but depending on the speed of the shared drive, this might be slow.
 
-Using Google Drive requires the most additional setup, as you must set up an account to use the Google Drive API and provide OAuth 2.0 credentials to users alongside their engine files. However, this setup provides a simpler point of maintenance for your organization's administrators once you have it set up. Refer to the guide on [Setting Up Google Drive for Unreal Turnkey](https://dev.epicgames.com/documentation/unreal-engine/setting-up-google-drive-for-turnkey-for-unreal-engine?application_version=5.8) for more information.
+Using Google Drive requires the most additional setup, as you must set up an account to use the Google Drive API and provide OAuth 2.0 credentials to users alongside their engine files. However, this setup provides a simpler point of maintenance for your organization's administrators once you have it set up. Refer to the guide on [Setting Up Google Drive for Unreal Turnkey](setting-up-google-drive-for-turnkey-for-unreal-engine.md) for more information.
 
 Using a Perforce stream provides a balanced solution between these two methods, as it creates a central location for your organization to keep SDK files, but requires your organization to set up a Perforce stream and provide users with credentials to access it.
 
-If you need to add support for other source control options to Turnkey, it is possible to add new types of copy providers with changes to the engine source code. See `GoogleCopyProvider`, `PerforceCopyProvider`, and `NullCopyProvider` for examples.
+> [!NOTE]
+>
+> If you need to add support for other source control options to Turnkey, it is possible to add new types of copy providers with changes to the engine source code. See `GoogleCopyProvider`, `PerforceCopyProvider`, and `NullCopyProvider` for examples.
 
 ### File Expansions and Capture Variables
 

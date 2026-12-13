@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Configure how the engine is built.
+
 In addition to being added to the generated **Unreal Engine (UE)** project under the `Config/UnrealBuildTool` folder, **Unreal Build Tool (UBT)** reads settings from XML config files in the following locations on Windows:
 
 - `Engine/Saved/UnrealBuildTool/BuildConfiguration.xml`
@@ -292,7 +294,7 @@ bShowXGEMonitor : Whether to display the XGE build monitor.
 
 bStopXGECompilationAfterErrors : When enabled, XGE will stop compiling targets after a compile error occurs. Recommended, as it saves computing resources for others.
 
-bShowTimeline : If set and tool execution was successful, then display an unreal build tool script execution timeline summary. If unset or the tool execution failed, print the same information silently to the log.
+bShowTimeline : If set and tool execution was successful, then display an UnrealBuildTool script execution timeline summary. If unset or the tool execution failed, print the same information silently to the log.
 
 TempDirectory : If set TMP\TEMP will be overidden to this directory, each process will create a unique subdirectory in this folder.
 

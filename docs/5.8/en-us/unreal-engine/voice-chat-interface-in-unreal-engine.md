@@ -4,9 +4,13 @@
 
 > Application Version: 5.8
 
+An overview of the Voice Chat Interface
+
 Voice communication between players is a common feature that provides a quick and way easy to communicate with others. However, the specific implementation of voice chat varies between different online services and platforms. With the **Voice Chat Interface**, you can easily operate voice communications over a variety of different services without having to write custom code for each one, including **Epic Online Services** (EOS), Vivox, and modern gaming consoles. The Voice Chat Interface provides an agnostic API that supports all the features needed to integrate voice chat into your product: joining voice channels, selecting input and output devices, muting or blocking other users, and transmitting and receiving audio data.
 
-If you plan to use EOS as a voice communication provider, read the [EOS Voice Chat Plugin](https://dev.epicgames.com/documentation/unreal-engine/voice-chat-with-epic-online-services?application_version=5.8) documentation for specific information about configuring it to work with your product.
+> [!NOTE]
+>
+> If you plan to use EOS as a voice communication provider, read the [EOS Voice Chat Plugin](voice-chat-with-epic-online-services.md) documentation for specific information about configuring it to work with your product.
 
 ## User Management
 
@@ -26,7 +30,7 @@ To create your own IVoiceChat and IVoiceChatUser instances, follow this lifecycl
 | `IVoiceChat::Connect` | Connect to the pre-configured voice server. |
 | `IVoiceChat::CreateUser` | Create an IVoiceChatUser interface instance. Each local user that intends to join a channel needs its own instance to log in. Unlike the other functions in this flow, you can call `CreateUser` at any time. |
 | `IVoiceChatUser::Login` | Log a local user into the voice chat server. The `PlayerName` parameter is the EOS Product ID of the user, stringified with the `EOS_ProductUserId_ToString` API and converted to an FString with UTF8\_TO\_TCHAR or similar. It is not required that the EOS Product Id in question actually be logged in via the connect interface of the platform instance used by EOSVoiceChat, just that it is a valid EOS Product Id. The required auth is provided by the trusted server in the form of channel join credentials which are then passed to `IVoiceChatUser::JoinChannel`. |
-| `IVoiceChatUser::JoinChannel` | Join a channel after logging into the server. The user can join multiple channels at a time, and can leave and rejoin a channel; each channel will continue to follow the flow individually from this point forward. This process requires credentials; See the section on [joining a channel](https://dev.epicgames.com/documentation/unreal-engine/voice-chat-interface-in-unreal-engine?application_version=5.8#joiningachannel]) below for information about obtaining them. |
+| `IVoiceChatUser::JoinChannel` | Join a channel after logging into the server. The user can join multiple channels at a time, and can leave and rejoin a channel; each channel will continue to follow the flow individually from this point forward. This process requires credentials; See the section on [joining a channel](voice-chat-interface-in-unreal-engine.md#joiningachannel]) below for information about obtaining them. |
 | `IVoiceChatUser::LeaveChannel` | (Optional) Cause the local user to leave a channel that they previously joined with `JoinChannel`. |
 | `IVoiceChatUser::Logout` | (Optional) Log a local user out of the voice chat server. Doing this will also cause the user to leave all channels. After logging out, you can call `Login` to log back in without having to create a new interface instance. |
 | `IVoiceChat::Disconnect` | (Optional) Disconnect from the voice server. This will also effectively log out and leave any channels the user has joined. |
@@ -66,7 +70,9 @@ While connected, you can query the server's channel listing with `GetChannels`, 
 
 When you are finished, disconnect from the server by calling `Disconnect`. This will disconnect the Voice Chat Interface from the server, which will stop all local users from communicating. If you only want to log a specific user out, call the `Logout` function on that user's Voice Chat User Interface. Before shutting down, you should disconnect and log each user out.
 
-Functions that affect the entire local system, like connecting to or disconnecting from a server, operate on the Voice Chat Interface. Operations that relate to only one local player, such as joining or leaving a channel, or interacting with audio hardware, are part of the Voice Chat User Interface.
+> [!NOTE]
+>
+> Functions that affect the entire local system, like connecting to or disconnecting from a server, operate on the Voice Chat Interface. Operations that relate to only one local player, such as joining or leaving a channel, or interacting with audio hardware, are part of the Voice Chat User Interface.
 
 ### Transmitting
 

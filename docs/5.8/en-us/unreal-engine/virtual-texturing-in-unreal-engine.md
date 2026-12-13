@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of the available virtual texturing methods in Unreal Engine.
+
 **Virtual Texture** support for your project enables you to create and use large-sized textures for a lower—and more consistent—memory footprint at runtime.
 
 ## Virtual Texturing Methods
@@ -20,24 +22,8 @@ Unreal Engine supports two virtual texturing methods: **Runtime Virtual Texturin
 
 [Video: 1_vgnlrle7](https://dev.epicgames.com/community/api/cms/videos/1_vgnlrle7/embed.html)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For additional information, see <a data-document-id=\"3226013\" href=\"https://dev.epicgames.com/documentation/unreal-engine/runtime-virtual-texturing-in-unreal-engine?application_version=5.8\">Runtime Virtual Textures</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For additional information, see [Runtime Virtual Textures](runtime-virtual-texturing-in-unreal-engine.md).
 
 ### Streaming Virtual Texturing
 
@@ -45,24 +31,8 @@ Unreal Engine supports two virtual texturing methods: **Runtime Virtual Texturin
 
 [Video: 0_uv9xj1ws](https://dev.epicgames.com/community/api/cms/videos/0_uv9xj1ws/embed.html)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For additional information, see <a data-document-id=\"3226017\" href=\"https://dev.epicgames.com/documentation/unreal-engine/streaming-virtual-texturing-in-unreal-engine?application_version=5.8\">Streaming Virtual Textures</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For additional information, see [Streaming Virtual Textures](streaming-virtual-texturing-in-unreal-engine.md).
 
 #### Virtual Texture Lightmaps
 
@@ -81,8 +51,8 @@ Enable the following console variables to control how virtual texture lightmaps 
 
 ## Virtual Texture Topics
 
-- [Related Document](en-us/unreal-engine/virtual-texture-memory-pools-in-unreal-engine.md)
+- [Virtual Texture Memory Pools](virtual-texture-memory-pools-in-unreal-engine.md) — Overview of GPU memory allocation with the virtual textures physical memory pool.
 
-- [Related Document](en-us/unreal-engine/virtual-texturing-settings-and-properties-in-unreal-engine.md)
+- [Virtual Texturing Settings and Properties](virtual-texturing-settings-and-properties-in-unreal-engine.md) — Reference information for project settings, console commands, and Actor settings for virtual textures.
 
-- [Related Document](en-us/unreal-engine/runtimevirtual-texturing-quick-start-in-unreal-engine.md)
+- [Runtime Virtual Texturing Quick Start](runtimevirtual-texturing-quick-start-in-unreal-engine.md) — A walkthrough of setting up runtime virtual textures with a material applied to a landscape.

@@ -1,6 +1,6 @@
 # Mirror on Normal
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/MirroronNormal
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/mirroronnormal
 
 > Application Version: 5.8
 

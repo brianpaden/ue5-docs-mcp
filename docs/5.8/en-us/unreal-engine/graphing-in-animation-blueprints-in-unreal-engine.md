@@ -4,28 +4,30 @@
 
 > Application Version: 5.8
 
+Edit, blend, and manipulate poses on Skeletal Meshes using various graphs in Animation Blueprints.
+
 The primary method of using **Animation Blueprints** is by creating logic in the **Anim Graph** and **Event Graph**. This logic then defines the pose behavior, variables, and other properties of the Blueprint. These graphs work together to provide the final output pose of the character at any given frame.
 
 This document provides an overview of the Anim Graph, Event Graph, and the graphing experience in Animation Blueprints.
 
 #### Prerequisites
 
-* You have created an [Animation Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8) and opened it.
-* You have a basic understanding of [Blueprint Visual Scripting](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8), from which the Animation Blueprints derives its interface and behavior.
+* You have created an [Animation Blueprint](animation-blueprints-in-unreal-engine.md) and opened it.
+* You have a basic understanding of [Blueprint Visual Scripting](blueprints-visual-scripting-in-unreal-engine.md), from which the Animation Blueprints derives its interface and behavior.
 
 ## Anim Graph
 
-The AnimGraph is where you create animation-specific logic for your character. Typically, this includes creating nodes which control blending, transforming bones, locomotion, and other similar animation effects. Inside the AnimGraph, you can use values calculated from the EventGraph, or Functions, and then connect those variables as inputs for your AnimGraph nodes, such as [Blend Spaces](https://dev.epicgames.com/documentation/unreal-engine/blend-spaces-in-animation-blueprints-in-unreal-engine?application_version=5.8). The combined effects of your nodes and their values are connected to the **Output Pose**, which is where the final pose of the character is defined for every frame.
+The AnimGraph is where you create animation-specific logic for your character. Typically, this includes creating nodes which control blending, transforming bones, locomotion, and other similar animation effects. Inside the AnimGraph, you can use values calculated from the EventGraph, or Functions, and then connect those variables as inputs for your AnimGraph nodes, such as [Blend Spaces](blend-spaces-in-animation-blueprints-in-unreal-engine.md). The combined effects of your nodes and their values are connected to the **Output Pose**, which is where the final pose of the character is defined for every frame.
 
 ![anim graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/17945391-116c-473a-925d-04bf6676e07b/animgraph1.png)
 
-For a basic example, you can create a **Sequence Player** node in the AnimGraph, which references an [Animation Sequence](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8). Connect this node to the **Output Pose** node, then click **Compile** in the [Toolbar](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-editor-in-unreal-engine?application_version=5.8#toolbar). You should now see your animation play indefinitely, as the **Sequence Player** continuously plays the animation.
+For a basic example, you can create a **Sequence Player** node in the AnimGraph, which references an [Animation Sequence](animation-sequences-in-unreal-engine.md). Connect this node to the **Output Pose** node, then click **Compile** in the [Toolbar](animation-blueprint-editor-in-unreal-engine.md#toolbar). You should now see your animation play indefinitely, as the **Sequence Player** continuously plays the animation.
 
 ![anim graph example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cb8d5c67-332d-4188-b0f9-00edf028d608/animgraph2.gif)
 
 ### Creating and Connecting Nodes
 
-Similar to [Blueprints](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8), nodes are created by right-clicking in the graph and selecting a node.
+Similar to [Blueprints](blueprints-visual-scripting-in-unreal-engine.md), nodes are created by right-clicking in the graph and selecting a node.
 
 ![create graph node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7ea14887-270a-4890-8819-a39e904b08b6/creating.png)
 
@@ -33,7 +35,9 @@ If you create a node that outputs **Pose** information, then this node can be co
 
 ![connect pose node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/610988c8-dffe-4b11-b996-1469321078ec/creating2.gif)
 
-There are several node types you can create in the AnimGraph. To learn more about them, refer to the [Animation Node Reference](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-nodes-in-unreal-engine?application_version=5.8) page.
+There are several node types you can create in the AnimGraph. To learn more about them, refer to the [Animation Node Reference](animation-blueprint-nodes-in-unreal-engine.md) page.
+
+- [Animation Node Reference](animation-blueprint-nodes-in-unreal-engine.md) — Descriptions of the various animation nodes available for use in Animation Blueprints.
 
 ### Execution Flow and Information
 
@@ -53,11 +57,11 @@ The list of attributes are as follows:
 
 | Attribute | Icon | Description |
 | --- | --- | --- |
-| **Curves** |  | Passes [Anim Curve](https://dev.epicgames.com/documentation/unreal-engine/animation-curves-in-unreal-engine?application_version=5.8) data. |
-| **Attributes** |  | Passes [Animation Attribute](https://dev.epicgames.com/documentation/unreal-engine/fbx-attributes-in-unreal-engine?application_version=5.8) data. |
-| **Sync** |  | Passes [Sync Group](https://dev.epicgames.com/documentation/unreal-engine/animation-sync-groups-in-unreal-engine?application_version=5.8) data. |
-| **Root Motion** |  | Passes [Root Motion](https://dev.epicgames.com/documentation/unreal-engine/root-motion-in-unreal-engine?application_version=5.8) data. |
-| **Inertial Blending** |  | Passes [Inertialization](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-blend-nodes-in-unreal-engine?application_version=5.8#inertialization) data. This indicator only appears when the Inertialization node is requested, typically when a blend occurs. |
+| **Curves** |  | Passes [Anim Curve](animation-curves-in-unreal-engine.md) data. |
+| **Attributes** |  | Passes [Animation Attribute](fbx-attributes-in-unreal-engine.md) data. |
+| **Sync** |  | Passes [Sync Group](animation-sync-groups-in-unreal-engine.md) data. |
+| **Root Motion** |  | Passes [Root Motion](root-motion-in-unreal-engine.md) data. |
+| **Inertial Blending** |  | Passes [Inertialization](animation-blueprint-blend-nodes-in-unreal-engine.md#inertialization) data. This indicator only appears when the Inertialization node is requested, typically when a blend occurs. |
 
 ### Node Functions
 
@@ -75,11 +79,13 @@ The following Function properties are available:
 | **On Become Relevant** | This Function executes the first time the node becomes relevant, but after **On Initial Update**. It will also re-execute if the node becomes relevant repeatedly, such as if it were to be blended on, then off, then on again. |
 | **On Update** | This Function executes continuously every tick as long as the node is relevant. It starts executing after **On Become Relevant** executes. |
 
-The concept of **relevance** in the AnimGraph refers to if a node is being evaluated or not. In cases when nodes are not being evaluated, such as when using blend nodes or state machines, some nodes may be completely inactive. When this occurs, the node is **not relevant**. Only nodes currently contributing to the Output Pose are considered **relevant**.
-
-In this example, the Aim Offset node is not relevant because the Blend node is blended completely to input **A**.
-
-![irrelevant connection](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2dee89d4-0d7d-4942-9caa-be34dcc290c5/relevancy.png)
+> [!NOTE]
+>
+> The concept of **relevance** in the AnimGraph refers to if a node is being evaluated or not. In cases when nodes are not being evaluated, such as when using blend nodes or state machines, some nodes may be completely inactive. When this occurs, the node is **not relevant**. Only nodes currently contributing to the Output Pose are considered **relevant**.
+>
+> In this example, the Aim Offset node is not relevant because the Blend node is blended completely to input **A**.
+>
+> ![irrelevant connection](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2dee89d4-0d7d-4942-9caa-be34dcc290c5/relevancy.png)
 
 To add a new **Function**, click the **dropdown menu** for your chosen **property** and select **Create Binding**. This will create a new function for your Animation Blueprint and bind it to the Function property.
 
@@ -92,13 +98,13 @@ When you create a function this way, it will automatically create input pins whi
 
 ![function input pins](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/90a1520c-80aa-444c-8f57-05f4a1ba35fc/nodefunctions3.png)
 
-When a function is assigned to a node, this is indicated by the function name being visible on the node. In this example, the Aim Offset logic, for getting a character's rotation and setting the pitch and yaw values, is all contained within the function. This logic executes only while this node is being updated, rather than permanently as it would if it was in the [Event Graph](https://dev.epicgames.com/documentation/unreal-engine/graphing-in-animation-blueprints-in-unreal-engine?application_version=5.8#eventgraph), reducing performance costs.
+When a function is assigned to a node, this is indicated by the function name being visible on the node. In this example, the Aim Offset logic, for getting a character's rotation and setting the pitch and yaw values, is all contained within the function. This logic executes only while this node is being updated, rather than permanently as it would if it was in the [Event Graph](graphing-in-animation-blueprints-in-unreal-engine.md#eventgraph), reducing performance costs.
 
 ![node function example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/dd63984c-dd2d-4b08-ab2d-a57eae03e14c/nodefunctions4.png)
 
 ### Property Access
 
-In order to expedite getting and setting properties, you can use the **property access** feature, which contains a variety of automated functions. Property access is useful for reducing the instances of getting properties, redundant connections, and overall graph complexity. It also provides a way to automatically provide gameplay data to your animation graphs in a [thread-safe](https://dev.epicgames.com/documentation/unreal-engine/graphing-in-animation-blueprints-in-unreal-engine?application_version=5.8#cputhreadusageandperformance) way.
+In order to expedite getting and setting properties, you can use the **property access** feature, which contains a variety of automated functions. Property access is useful for reducing the instances of getting properties, redundant connections, and overall graph complexity. It also provides a way to automatically provide gameplay data to your animation graphs in a [thread-safe](graphing-in-animation-blueprints-in-unreal-engine.md#cputhreadusageandperformance) way.
 
 There are two main ways to use this feature:
 
@@ -159,15 +165,19 @@ The compiler will also warn if unsafe operations are performed in the AnimGraph.
 * Directly accessing member variables of your Animation Blueprint (including members of structures).
 * Calling Blueprint pure functions that don't modify state (such as most math functions).
 
-Although we do not recommend it, you can disable this behavior so that the AnimGraph executes on the game thread by disabling **Use Multi Threaded Animation Update** from the **Class Settings Details** panel.
+> [!NOTE]
+>
+> Although we do not recommend it, you can disable this behavior so that the AnimGraph executes on the game thread by disabling **Use Multi Threaded Animation Update** from the **Class Settings Details** panel.
+>
+> ![disable use multi threaded animation](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e46ad0c5-7209-4856-a746-e3a25e22d358/cpu1.png)
 
-![disable use multi threaded animation](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e46ad0c5-7209-4856-a746-e3a25e22d358/cpu1.png)
+In addition to the AnimGraph, Functions can also optionally execute on the Worker Thread. Then, when using Functions in conjunction with [Node Functions](graphing-in-animation-blueprints-in-unreal-engine.md#nodefunctions), you can offload your entire Animation Blueprint graph to run exclusively on the Worker Thread, further improving performance.
 
-In addition to the AnimGraph, Functions can also optionally execute on the Worker Thread. Then, when using Functions in conjunction with [Node Functions](https://dev.epicgames.com/documentation/unreal-engine/graphing-in-animation-blueprints-in-unreal-engine?application_version=5.8#nodefunctions), you can offload your entire Animation Blueprint graph to run exclusively on the Worker Thread, further improving performance.
-
-Although we do not recommend it, you can disable this behavior so that Functions execute on the game thread by disabling **Thread Safe** from your selected Function's **Details** panel.
-
-![disable thread safe](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3aeb4c25-34b9-4fd9-89ac-2bf8eb951619/cpu2.png)
+> [!NOTE]
+>
+> Although we do not recommend it, you can disable this behavior so that Functions execute on the game thread by disabling **Thread Safe** from your selected Function's **Details** panel.
+>
+> ![disable thread safe](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3aeb4c25-34b9-4fd9-89ac-2bf8eb951619/cpu2.png)
 
 ## Event Graph
 
@@ -177,16 +187,16 @@ Every Animation Blueprint has a single **EventGraph**, which is a standard Graph
 
 The EventGraph is used by adding one or more events to act as entry points and then connecting Functions, Flow Control nodes, and Variables to perform the desired actions.
 
-With the [CPU Threading](https://dev.epicgames.com/documentation/unreal-engine/graphing-in-animation-blueprints-in-unreal-engine?application_version=5.8#cputhreadusageandperformance) and [Node Function](https://dev.epicgames.com/documentation/unreal-engine/graphing-in-animation-blueprints-in-unreal-engine?application_version=5.8#nodefunctions) features offered in the AnimGraph, it is recommended to use the EventGraph as little as possible. This is because the EventGraph executes on the primary game thread, along with most other Blueprint logic in your project. Therefore, having a complex EventGraph in your Animation Blueprint will reduce overall performance. Most of these events have thread-safe counterparts, and should be used instead if possible.
+With the [CPU Threading](graphing-in-animation-blueprints-in-unreal-engine.md#cputhreadusageandperformance) and [Node Function](graphing-in-animation-blueprints-in-unreal-engine.md#nodefunctions) features offered in the AnimGraph, it is recommended to use the EventGraph as little as possible. This is because the EventGraph executes on the primary game thread, along with most other Blueprint logic in your project. Therefore, having a complex EventGraph in your Animation Blueprint will reduce overall performance. Most of these events have thread-safe counterparts, and should be used instead if possible.
 
 | Event Name | Node image | Description |
 | --- | --- | --- |
-| **Begin Play** |  | Similar to **Event Begin Play** in [Blueprint Visual Scripting](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8), this event is executed at the start of the game or simulation, but before the **Begin Play** event of an actor.  As a thread-safe alternative, you can instead use the **On Initial Update** [Node Function](https://dev.epicgames.com/documentation/unreal-engine/graphing-in-animation-blueprints-in-unreal-engine?application_version=5.8#nodefunctions) for the relevant node. |
+| **Begin Play** |  | Similar to **Event Begin Play** in [Blueprint Visual Scripting](blueprints-visual-scripting-in-unreal-engine.md), this event is executed at the start of the game or simulation, but before the **Begin Play** event of an actor.  [!NOTE]  As a thread-safe alternative, you can instead use the **On Initial Update** [Node Function](graphing-in-animation-blueprints-in-unreal-engine.md#nodefunctions) for the relevant node. |
 | **Initialize Animation** |  | This event is executed once when the Animation Blueprint instance is created to perform initialization operations. It executes as soon as the Animation Blueprint is created, before the execution of an actor's **Construction Script** and **Begin Play**. |
-| **Linked Animation Layers Initialized** |  | This event executes once, after Initialize Animation, and after any linked animation layers are initialized.  As a thread-safe alternative, you can instead use the **On Initial Update** [Node Function](https://dev.epicgames.com/documentation/unreal-engine/graphing-in-animation-blueprints-in-unreal-engine?application_version=5.8#nodefunctions) for the relevant linked animation layer node. |
+| **Linked Animation Layers Initialized** |  | This event executes once, after Initialize Animation, and after any linked animation layers are initialized.  [!NOTE]  As a thread-safe alternative, you can instead use the **On Initial Update** [Node Function](graphing-in-animation-blueprints-in-unreal-engine.md#nodefunctions) for the relevant linked animation layer node. |
 | **Post Evaluate Animation** |  | Executes every frame, but after the animation finishes evaluating and has applied the pose for the current frame. This is useful to reset values, or to get the accurate transform of a bone. |
-| **Update Animation** |  | Executes every frame, allowing the Animation Blueprint to perform calculations and updates to any values it needs. This event is the entry point into the update loop of the EventGraph. The time elapsed since the last update is available from the **Delta Time X** pin so time-dependent interpolations or incremental updates can be performed.  As a thread-safe alternative, you can instead use the [**Blueprint Thread Safe Update Animation Function**](https://dev.epicgames.com/documentation/unreal-engine/graphing-in-animation-blueprints-in-unreal-engine?application_version=5.8#threadsafeupdateanimation). |
-| **AnimNotify** |  | Executes when a [Skeleton Notify](https://dev.epicgames.com/documentation/unreal-engine/animation-notifies-in-unreal-engine?application_version=5.8#skeletonnotifies) is triggered. |
+| **Update Animation** |  | Executes every frame, allowing the Animation Blueprint to perform calculations and updates to any values it needs. This event is the entry point into the update loop of the EventGraph. The time elapsed since the last update is available from the **Delta Time X** pin so time-dependent interpolations or incremental updates can be performed.  [!NOTE]  As a thread-safe alternative, you can instead use the [**Blueprint Thread Safe Update Animation Function**](graphing-in-animation-blueprints-in-unreal-engine.md#threadsafeupdateanimation). |
+| **AnimNotify** |  | Executes when a [Skeleton Notify](animation-notifies-in-unreal-engine.md#skeletonnotifies) is triggered. |
 
 ### Thread Safe Update Animation
 

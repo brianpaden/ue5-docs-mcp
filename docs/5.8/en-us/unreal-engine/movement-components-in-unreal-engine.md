@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Introduces the Movement Component, which implements movement for anything in the Level, from characters to weapon projectiles.
+
 **Movement Components** provide a form a movement to the Actor (or Character) that they are a sub-object of.
 
 ## Character Movement Component
@@ -12,7 +14,7 @@ The **Character Movement Component** allows avatars not using rigid body physics
 It is specific to **Characters** and cannot be implemented by any other class. It is automatically added when creating **Blueprints** based on the Character class and not manually added.
 
 Properties that can be set include values for falling and walking friction, speeds for travel through air and water and across land, buoyancy, gravity scale, and the physics forces the Character can exert on Physics objects.
-The Character Movement Component also includes root motion parameters that come from the animation and are already transformed in world space, ready for use by physics. See [Root Motion](https://dev.epicgames.com/documentation/unreal-engine/root-motion-in-unreal-engine?application_version=5.8) for more information.
+The Character Movement Component also includes root motion parameters that come from the animation and are already transformed in world space, ready for use by physics. See [Root Motion](root-motion-in-unreal-engine.md) for more information.
 
 For information on working with Character Movement, see [Setting Up Character Movement](https://dev.epicgames.com/documentation/unreal-engine/setting-up-character-movement?application_version=5.8).
 

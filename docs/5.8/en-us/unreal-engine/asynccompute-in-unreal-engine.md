@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+AsyncCompute is a hardware feature that interleaves different GPU tasks to improve efficiency.
+
 The Rendering Hardware Interface (RHI) now supports asynchronous compute (**AsyncCompute**) for Xbox One. This is a good way to utilize unused GPU resources (Compute Units (CUs), registers and bandwidth), by running **`dispatch()`** calls asynchronously with the rendering. Async compute uses a separate context, and we provide RHI functions to synchronize the rendering and compute contexts. Dr PIX is useful for identifying areas which might benefit from async compute. For example, if half the CUs are unused during a particular rendering pass, those CUs could potentially be utilized by an asynchronous compute job.
 
 Async compute has some restrictions:

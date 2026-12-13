@@ -1,6 +1,6 @@
 # Flatten
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/Flatten
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/flatten
 
 > Application Version: 5.8
 

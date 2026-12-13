@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Steps and requirements for migrating your Unreal Engine 4 projects to Unreal Engine 5.
+
 This guide describes how to upgrade your Unreal Engine 4 projects to **Unreal Engine 5** (UE5).
 
 **Unreal Engine 5** (UE5) introduces a series of changes, upgrades, and new features to the systems that made up Unreal Engine 4 (UE4). Although there have been significant changes to the engine, the built-in conversion process handles most of the work involved in migration without requiring any user action.
@@ -19,11 +21,13 @@ If you click **More Options** on this dialog, you can choose to either:
 * Skip the conversion, which attempts to open the project as-is.
 * Convert in-place, which attempts to convert the existing project rather than make a copy of it.
 
-When you convert a project to UE5, we highly recommend using the **Open a Copy** workflow described above. The **Convert in-place** and **Skip conversion** options may not work as expected and may lead to data corruption and data loss.
+> [!NOTE]
+>
+> When you convert a project to UE5, we highly recommend using the **Open a Copy** workflow described above. The **Convert in-place** and **Skip conversion** options may not work as expected and may lead to data corruption and data loss.
 
-
-
-Once you update a project to a newer version of Unreal Engine, you won't be able to open it in an older version. Attempting to do so will fail.
+> [!WARNING]
+>
+> Once you update a project to a newer version of Unreal Engine, you won't be able to open it in an older version. Attempting to do so will fail.
 
 Once the conversion process is complete, most projects will be ready to build and run in UE5 without further action. However, certain new or upgraded features benefit from, or even require, some manual updates to operate properly in UE5 and take advantage of its full capabilities. Among the largest systemic changes are Nanite, Lumen, and Chaos. Nanite and Lumen will require some of work to get graphics-centric projects looking the same as they did in UE4, and heavily physics-based projects that have not already switched to Chaos will need some configuration and Asset modification.
 
@@ -35,7 +39,7 @@ Refer to the table below to understand how your project will convert depending o
 
 | **Project Created With Version** | **Conversion Notes** |
 | --- | --- |
-| Unreal Engine 4.0 to 4.26 | Your project will load in any version of Unreal Engine that is the same or newer than the version it was created with.  The Unreal Engine API has changed over time, which means some projects created with much older versions may not load correctly. For example, Blueprints saved all the way back in 4.0 might call functions that were deprecated in 4.10 and no longer exist in 5.0. However, the project should still load and let you fix up the references that were deprecated or removed. |
+| Unreal Engine 4.0 to 4.26 | Your project will load in any version of Unreal Engine that is the same or newer than the version it was created with.  [!NOTE]  The Unreal Engine API has changed over time, which means some projects created with much older versions may not load correctly. For example, Blueprints saved all the way back in 4.0 might call functions that were deprecated in 4.10 and no longer exist in 5.0. However, the project should still load and let you fix up the references that were deprecated or removed. |
 | Unreal Engine 4.27 | Your project will load in Unreal Engine 4.27, 5.0, and newer versions. Note that your project will **not** load in Unreal Engine 5.0 Early Access.  This was communicated as part of the Unreal Engine 5.0 Early Access [compatibility notes](https://docs.unrealengine.com/5.0/en-US/Welcome/#compatibility). |
 | Unreal Engine 5.0 | Your project will load in Unreal Engine 5.0 and newer versions. |
 | Unreal Engine 5.1 and newer versions | Your project will load in any version of Unreal Engine that is the same or newer than the version it was created with. |
@@ -95,19 +99,25 @@ If your project use any of these variables in their configuration files, you wil
 | `r.Shaders.AllowUniqueDebugInfo` | `r.Shaders.AllowUniqueSymbols` | Generates symbol associations based on shader source. By default, this is off. |
 | `r.Shaders.ExportDebugInfo.Zip` | `r.Shaders.WriteSymbols.Zip` | When writing symbols to disk, they are written out as a single ZIP file. |
 
-The console variable `r.Shaders.KeepDebugInfo` has been split into two console variables (`r.Shaders.Symbols` and `r.Shaders.ExtraData`) to remove the changes to runtime shader data when only symbols are required. It is useful for platforms that support exported debug information because it allows symbols to be generated for shipping builds without changing the final shader data.
+> [!NOTE]
+>
+> The console variable `r.Shaders.KeepDebugInfo` has been split into two console variables (`r.Shaders.Symbols` and `r.Shaders.ExtraData`) to remove the changes to runtime shader data when only symbols are required. It is useful for platforms that support exported debug information because it allows symbols to be generated for shipping builds without changing the final shader data.
 
-For more information about this process, refer to the [Shader Debugging](https://dev.epicgames.com/documentation/unreal-engine/shader-development-in-unreal-engine?application_version=5.8) page.
+For more information about this process, refer to the [Shader Debugging](shader-development-in-unreal-engine.md) page.
 
 ## Other Changes
 
-These updates are not required to get your **Unreal Engine 4** (UE4) project running in the **Unreal Engine 5** (UE5), but may be required in future versions, or may help you to take advantage of the engine's full capabilities.
-
-Read through this page to learn how to prepare yourself for future versions of **Unreal Engine 5** (UE5), and to get the most out of the engine's new and upgraded features.
+> [!NOTE]
+>
+> These updates are not required to get your **Unreal Engine 4** (UE4) project running in the **Unreal Engine 5** (UE5), but may be required in future versions, or may help you to take advantage of the engine's full capabilities.
+>
+> Read through this page to learn how to prepare yourself for future versions of **Unreal Engine 5** (UE5), and to get the most out of the engine's new and upgraded features.
 
 ### C++ Object Pointer Properties
 
-The following section only applies to projects using C++ code. Blueprints Visual Scripting users do not need to take any action. C++ Licensee projects can keep using raw object pointers or optionally begin to use `TObjectPtr`.
+> [!NOTE]
+>
+> The following section only applies to projects using C++ code. Blueprints Visual Scripting users do not need to take any action. C++ Licensee projects can keep using raw object pointers or optionally begin to use `TObjectPtr`.
 
 UE5 introduces `TObjectPtr`, a template-based, 64-bit pointer system, as an optional replacement for raw object pointers in editor builds. This system adds dynamic resolution and access tracking in editor builds, while performing identically to raw pointers in non-editor builds. `TObjectPtr` variables also convert automatically to raw pointers when passed to functions or stored in local variables. Many engine classes that once featured raw pointers in `UPROPERTY` variables now use `TObjectPtr`. While most interactions with `TObjectPtr` types will implicitly convert to raw pointers, there are some rare cases where direct interactions with engine class member variables need to change from raw pointer semantics to `TObjectPtr` semantics. For example, the `RootComponent` property in `AActor` was a `USceneComponent*` in UE4, but is a `TObjectPtr<USceneComponent>` in UE5; in some rare cases, you may need to update direct interactions with `RootComponent`, though calls to `GetRootComponent`, which still has `USceneComponent*` return type, can always remain as they are.
 
@@ -132,13 +142,17 @@ Although it is optional, we recommend using `TObjectPtr<T>` over `T*` for `UObje
                }
   ```
 
-In most cases, such as when passing parameters to functions or storing data in local variables, `TObjectPtr` automatically converts to raw pointer types. There are a few rare cases, such as those described above, where you will have to perform minor code modifications, but most projects will not need this.
+> [!NOTE]
+>
+> In most cases, such as when passing parameters to functions or storing data in local variables, `TObjectPtr` automatically converts to raw pointer types. There are a few rare cases, such as those described above, where you will have to perform minor code modifications, but most projects will not need this.
 
 #### Optional Conversion Tool
 
 UE5 includes **UnrealObjectPtrTool**, a program that automatically converts engine-visible raw pointer properties to the `TObjectPtr` system. You can find it in the `UE5/Programs/UnrealObjectPtrTool/` section of the solution hierachy in your code IDE. The source code resides in `Engine/Source/Programs/UnrealObjectPtrTool/`. The executable exists in your `Engine/Binaries/Win64` folder. Depending on your Operating System or Development Enviroment, this executable may be located in your Engine/Binaries/OS folder, where OS represents your operating system.
 
-This optional program's purpose is to expedite the process of converting your code from raw pointers to the `TObjectPtr` system. It will update `UPROPERTY` variables in class and struct definitions within your header files, but will not make all of the necessary changes to your source code as described above; you will still need to make those adjustments manually and ensure that your project compiles before using **UnrealObjectPtrTool**.
+> [!NOTE]
+>
+> This optional program's purpose is to expedite the process of converting your code from raw pointers to the `TObjectPtr` system. It will update `UPROPERTY` variables in class and struct definitions within your header files, but will not make all of the necessary changes to your source code as described above; you will still need to make those adjustments manually and ensure that your project compiles before using **UnrealObjectPtrTool**.
 
 To use **UnrealObjectPtrTool**, follow these steps:
 
@@ -158,14 +172,18 @@ To use **UnrealObjectPtrTool**, follow these steps:
    ```
 5. Compile UnrealObjectPtrTool from the Visual Studio solution.
 
-   This step is only required if running the Engine from source, otherwise the UnrealObjectPtrTool is precompiled when installing from the Epic Games Launcher.
+   > [!NOTE]
+   >
+   > This step is only required if running the Engine from source, otherwise the UnrealObjectPtrTool is precompiled when installing from the Epic Games Launcher.
 6. Run the UnrealObjectPtrTool executable:
 
    ```
                   UnrealObjectPtrTool.exe <UHT_LOG_PATH> -SCCCommand="p4 edit -c UPGRADE_CL {filenames}"
    ```
 
-   You can add the Optional parameter: -PREVIEW or -n to get a preview of the potential changes.
+   > [!NOTE]
+   >
+   > You can add the Optional parameter: -PREVIEW or -n to get a preview of the potential changes.
 
 ### Rendering
 
@@ -215,7 +233,9 @@ To convert your maps to the World Partition system, use `WorldPartitionConvertCo
 
 This will convert the `TM_WorldComp_P` map to the World Partition system. The `-ConversionSuffix` causes the converted map to save as `TM_WorldComp_P_WP` instead of overwriting the original map. Because of the `-SCCProvider=None` option, the commandlet will run without interacting with your project's source control provider. This process will also generate a `TM_WorldComp_P.ini` file containing the settings used to convert the map, and for potential future conversions. The conversion process itself builds runtime grids (for the World Parition system) out of the existing World Composition data, and assigns the map's Actors to the appropriate grids.
 
-Developers using C++ can see `UWorldPartitionRuntimeSpatialHash::ImportFromWorldComposition` and `UWorldPartitionRuntimeSpatialHash::GetActorRuntimeGrid` to examine or modify the logic involved in generating grids and assigning Actors to them.
+> [!NOTE]
+>
+> Developers using C++ can see `UWorldPartitionRuntimeSpatialHash::ImportFromWorldComposition` and `UWorldPartitionRuntimeSpatialHash::GetActorRuntimeGrid` to examine or modify the logic involved in generating grids and assigning Actors to them.
 
 ### Tools
 

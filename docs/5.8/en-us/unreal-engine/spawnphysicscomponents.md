@@ -1,6 +1,6 @@
 # Spawn Physics Components
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SpawnPhysicsComponents
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/spawnphysicscomponents
 
 > Application Version: 5.8
 

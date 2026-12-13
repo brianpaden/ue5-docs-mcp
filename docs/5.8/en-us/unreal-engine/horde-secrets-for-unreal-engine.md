@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
+An overview of Horde Secrets.
+
 Horde implements an API for retrieving secrets that can be stored in its own configuration file or obtained from an external source. Marshalling data through Horde allows access to be controlled using Horde's permissions model, and for automated processes to impersonate the user that requested them.
 
 At the moment, Horde only supports the AWS Parameter Store as an external secret provider out of the box, though other implementations can be added through the `ISecretProvider` interface.
 
 ## Configuring Secrets
 
-Secrets are defined in the `secrets` list of the [`globals.json`](https://dev.epicgames.com/documentation/unreal-engine/horde-schema-for-unreal-engine?application_version=5.8#globals) file. Each [entry](https://dev.epicgames.com/documentation/unreal-engine/horde-schema-for-unreal-engine?application_version=5.8#secretconfig) includes an identifier for the secret (`id`), a set of key valuepairs (`data`) and an [ACL](https://dev.epicgames.com/documentation/unreal-engine/horde-permissions-for-unreal-engine?application_version=5.8) controlling who can access it.
+Secrets are defined in the `secrets` list of the [`globals.json`](horde-schema-for-unreal-engine.md#globals) file. Each [entry](horde-schema-for-unreal-engine.md#secretconfig) includes an identifier for the secret (`id`), a set of key valuepairs (`data`) and an [ACL](horde-permissions-for-unreal-engine.md) controlling who can access it.
 
 Additional keys and values may be merged from external providers by adding entries to the `sources` array. Each entry here contains the `name` of the provider to obtain the secret from, and a `path` used to locate the secret in a provider-specific syntax.
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Options for making nDisplay render stereoscopic images.
+
 In stereoscopic rendering, each nDisplay cluster node generates the images for both the left and right eyes, and encodes the output images using your choice of standard formats for stereoscopic images. In this case, you are responsible for setting up your graphics card, display driver, or hardware to interpret the stereo images produced by nDisplay and route them appropriately.
 
 ## Tuning Stereoscopic Rendering
@@ -15,13 +17,17 @@ To tune stereoscopic rendering:
 * In the **Details** panel, you'll need to define the interpupillary distance between the left and right eye. Set the **Interpupillary Distance** field to the distance you want between the left and right eyes, in centimeters.
   If you need to flip the left and right eyes for the images to show up correctly on your display hardware, you can also enable **Swap Eyes**.
 
+  ![View Origin Stereo settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/54801cbd-25d0-49e1-9175-751f5bdba73d/01-default-view-point-details.png)
+
   Click image to enlarge
-* Open [Switchboard](https://dev.epicgames.com/documentation/unreal-engine/switchboard-in-unreal-engine?application_version=5.8) and go to its **Settings**.
+* Open [Switchboard](switchboard-in-unreal-engine.md) and go to its **Settings**.
 * In the Switchboard Settings window, go to the **nDisplay Settings** section, and set Render Mode to one of the stereo options: **Side-by-Side** or **Top-bottom**.
 
+  ![Render mode Stereo options](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/af0d8e7f-af84-407d-bf0f-68b81e3dd458/02-switchboard-settings.png)
+
   Click image to enlarge
 
-For details on the available settings, see the [Stereoscopic Rendering Formats](https://dev.epicgames.com/documentation/unreal-engine/stereoscopic-rendering-with-ndisplay-in-unreal-engine?application_version=5.8#stereoscopicrenderingformats) section below.
+For details on the available settings, see the [Stereoscopic Rendering Formats](stereoscopic-rendering-with-ndisplay-in-unreal-engine.md#stereoscopicrenderingformats) section below.
 
 ### Stereoscopic Rendering Formats
 
@@ -29,7 +35,7 @@ nDisplay can render stereoscopic images in any of the following standard formats
 
 | Render mode | Description |
 | --- | --- |
-| **Frame sequential** | This mode produces sequential stereo pairs for each frame of the engine's main loop. For example, it first renders the left eye for frame 1, then the right eye for frame 1, then the left eye for frame 2, then the right eye for frame 2, then the left eye for frame 3, and so on. In most cases, this option requires a GPU with specialized support for stereoscopic rendering.  This format is known in OpenGL as a *quad buffer*. |
+| **Frame sequential** | This mode produces sequential stereo pairs for each frame of the engine's main loop. For example, it first renders the left eye for frame 1, then the right eye for frame 1, then the left eye for frame 2, then the right eye for frame 2, then the left eye for frame 3, and so on. In most cases, this option requires a GPU with specialized support for stereoscopic rendering.  [!TIP]  This format is known in OpenGL as a *quad buffer*. |
 | **Side by side** | In this mode, the image produced for each frame of the engine's main loop is divided in two. The left half of the image contains the view from the position of the left eye, and the right half of the image contains the view from the position of the right eye. This mode has two advantages. First, it may produce higher frame rates because the rendering time is shorter for each image. Second, you can use it with any GPU. On the other hand, the disadvantage is that the images are of lower quality. |
 | **Top-bottom** | This mode is almost the same as the **Side by side** option described above. The only difference is that the image for each frame is divided in half horizontally instead of vertically. The top half of the image shows the view from the left eye, and the bottom half of the image shows the view from the right eye. |
 
@@ -39,7 +45,7 @@ In this approach, you have one viewport render a monoscopic view of the scene fr
 
 For this to work, you need to have two different View Origin components attached to your root component, one for the left eye, and one for the right eye.
 
-1. Open your nDisplay Config Asset in the [nDisplay 3D Config Editor](https://dev.epicgames.com/documentation/unreal-engine/ndisplay-3d-config-editor-in-unreal-engine?application_version=5.8).
+1. Open your nDisplay Config Asset in the [nDisplay 3D Config Editor](ndisplay-3d-config-editor-in-unreal-engine.md).
 2. In the **Components** panel, click **Add Component** and add a second **View Origin** component. This should be placed in the same location as the default View Origin.
 
    ![Add a second View Origin](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/800e07b4-c5d8-49d5-bd57-aeb83de4ee42/03-ndisplay-view-origin.png)

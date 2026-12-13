@@ -4,12 +4,14 @@
 
 > Application Version: 5.8
 
+Information for graphics programmers working with the rendering systems and writing shaders.
+
 ## Getting Started
 
 There is a lot of rendering code in Unreal Engine so it is hard to get a quick high level view of what is going on. A good place to start reading through the code is `FDeferredShadingSceneRenderer::Render`, which is where a new frame is rendered on the rendering thread. It is also useful to do a profilegpu command and look through the draw events. You can then do a **Find in Files** in Visual Studio on the draw event name to find the corresponding C++ implementation.
 
-* See [Shader Development](https://dev.epicgames.com/documentation/unreal-engine/shader-development-in-unreal-engine?application_version=5.8) for information on working with shaders.
-* See [Coordinate Spaces](https://dev.epicgames.com/documentation/unreal-engine/coordinate-system-and-spaces-in-unreal-engine?application_version=5.8) for an explanation of Coordinate Space terminology used in Unreal Engine.
+* See [Shader Development](shader-development-in-unreal-engine.md) for information on working with shaders.
+* See [Coordinate Spaces](coordinate-system-and-spaces-in-unreal-engine.md) for an explanation of Coordinate Space terminology used in Unreal Engine.
 
 Useful console commands when working on rendering (Usually you get help when using **?** as parameter and the current state with no parameters):
 
@@ -52,7 +54,7 @@ The scene as the renderer sees it is defined by primitive components and the lis
 
 #### Primary scene classes
 
-There is a [Rendering Thread](https://dev.epicgames.com/documentation/unreal-engine/threaded-rendering-in-unreal-engine?application_version=5.8), which operates in parallel with the game thread. Most classes that bridge the gap between the game thread and rendering thread are split into two parts based on which thread has ownership of that state.
+There is a [Rendering Thread](threaded-rendering-in-unreal-engine.md), which operates in parallel with the game thread. Most classes that bridge the gap between the game thread and rendering thread are split into two parts based on which thread has ownership of that state.
 
 The primary classes are:
 
@@ -81,7 +83,7 @@ Here is a list of the primary classes arranged by which module they are in. This
 | ULocalPlayer | FSceneViewState |
 | ULightComponent / FLightSceneProxy | FLightSceneInfo |
 
-And the same classes arranged by which thread has ownership of their state. It is important to always be mindful of what thread owns the state you are writing code for, [to avoid causing race conditions.](https://dev.epicgames.com/documentation/unreal-engine/threaded-rendering-in-unreal-engine?application_version=5.8)
+And the same classes arranged by which thread has ownership of their state. It is important to always be mindful of what thread owns the state you are writing code for, [to avoid causing race conditions.](threaded-rendering-in-unreal-engine.md)
 
 | Game Thread | Rendering Thread |
 | --- | --- |

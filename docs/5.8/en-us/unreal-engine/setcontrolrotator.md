@@ -1,6 +1,6 @@
 # Set Control Rotator
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetControlRotator
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setcontrolrotator
 
 > Application Version: 5.8
 

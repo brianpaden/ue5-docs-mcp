@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Oculus development requirements including hardware, software, and SDK information.
+
 In this page you'll find hardware and software development kit (SDK) requirements needed to start developing for the Oculus platform.
 
 ## Unreal Engine 4.27
@@ -28,7 +30,9 @@ In this page you'll find hardware and software development kit (SDK) requiremen
 | **SDK Version** | Oculus Runtime v19.0 |
 | **API Version** (Quest) | API Level 23 |
 
-The Oculus SDK versioning listed on this page has been changed to be consistent with Oculus releases. Version 19.0 is the same as version 1.51.
+> [!NOTE]
+>
+> The Oculus SDK versioning listed on this page has been changed to be consistent with Oculus releases. Version 19.0 is the same as version 1.51.
 
 ## Unreal Engine 4.25
 

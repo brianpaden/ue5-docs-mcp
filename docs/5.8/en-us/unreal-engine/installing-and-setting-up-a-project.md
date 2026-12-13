@@ -4,37 +4,18 @@
 
 > Application Version: 5.8
 
+A guide to installing Unreal Engine and setting up a project.
+
 This guide will walk you through downloading and installing the latest version of Unreal Engine. Additionally, you’ll learn how to set up everything needed to complete this guide by creating a project and downloading the Control Rig sample pack from the Fab marketplace.
 
 ## Downloading and Installing Unreal Engine
 
 Before you begin, let’s start by downloading the latest precompiled version of Unreal Engine from the Epic Games Launcher by following the steps below:
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you’re working with a team or studio, you may have other requirements for how you acquire the engine, such as using source control or GitHub to retrieve the Unreal Engine source code and locally compile it on your machine. This guide does not cover these steps. ",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "If you have acquired Unreal Engine in this way, you can skip to the next section to <a href=\"https://docs.google.com/document/d/1dAEZVgytM4-t4zZreKPrkanxX_Wrez5B92uKwhy7QJU/edit?tab=t.0#heading=h.s1bzeugnpiae\">create a project</a> and start familiarizing yourself with the Unreal Editor and its workflows.\n\n",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If you’re working with a team or studio, you may have other requirements for how you acquire the engine, such as using source control or GitHub to retrieve the Unreal Engine source code and locally compile it on your machine. This guide does not cover these steps.
+>
+> If you have acquired Unreal Engine in this way, you can skip to the next section to [create a project](https://docs.google.com/document/d/1dAEZVgytM4-t4zZreKPrkanxX_Wrez5B92uKwhy7QJU/edit?tab=t.0#heading=h.s1bzeugnpiae) and start familiarizing yourself with the Unreal Editor and its workflows.
 
 1. Download and install the Epic Games Launcher.
 2. Open the Epic Games Launcher.
@@ -44,7 +25,7 @@ Before you begin, let’s start by downloading the latest precompiled version of
 6. Use the **Choose Install Location** dialog to choose where the engine is installed.
 7. Click **Install**.
 
-For a more detailed walkthrough of the steps above, see [Install Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/install-unreal-engine?application_version=5.8).
+For a more detailed walkthrough of the steps above, see [Install Unreal Engine](install-unreal-engine.md).
 
 ## Creating a Project
 
@@ -65,9 +46,9 @@ _Unreal Engine Third Person Template_
 
 For more details on the Project Launcher and the available template projects, see the following documentation:
 
-- [Projects and Templates](https://dev.epicgames.com/documentation/unreal-engine/working-with-projects-and-templates-in-unreal-engine?application_version=5.8)
-- [Creating a New Project](https://dev.epicgames.com/documentation/unreal-engine/creating-a-new-project-in-unreal-engine?application_version=5.8)
-- [Templates Projects Reference](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-templates-reference?application_version=5.8)
+- [Projects and Templates](working-with-projects-and-templates-in-unreal-engine.md)
+- [Creating a New Project](creating-a-new-project-in-unreal-engine.md)
+- [Templates Projects Reference](unreal-engine-templates-reference.md)
 
 ## Download the Control Rig Samples Pack
 
@@ -102,10 +83,10 @@ You can learn more about using Fab with Unreal Engine here:
 
 ### Source Control
 
-For teams already using or considering source control in their projects, see [Collaboration and Version Control in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/collaboration-and-version-control-in-unreal-engine?application_version=5.5).
+For teams already using or considering source control in their projects, see [Collaboration and Version Control in Unreal Engine](collaboration-and-version-control-in-unreal-engine.md).
 
 ## Next Step
 
 In this next step, you’ll dive into using the Animation features of Unreal Engine with our cinematic tool Sequencer and a prop that uses a set up Control Rig. You’ll create a simplistic animation while learning about the basics of these tools and assets so that you can apply these to your own projects.
 
-- [Related Document](en-us/unreal-engine/how-to-animate-with-sequencer.md)
+- [How to Animate with Sequencer](how-to-animate-with-sequencer.md) — How to setup a scene with a level sequence and animate a control rigged character.

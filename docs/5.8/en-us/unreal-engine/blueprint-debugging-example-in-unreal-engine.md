@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+Pause execution using Breakpoints to inspect graphs and the values of variables.
+
 Blueprint debugging is a powerful feature that provides the functionality to pause the execution of a game during Play In Editor(**PIE**) or Simulate In Editor(**SIE**) mode. When debugging, you can step through any graph of a Blueprint or Level Blueprint through the use of Breakpoints.
 
 ## Debugging Controls
 
-The Blueprint Debugger provides control over execution of the game during PIE and SIE sessions. The controls become enabled in the [Toolbar](https://dev.epicgames.com/documentation/unreal-engine/toolbar-in-the-blueprints-visual-scripting-editor-for-unreal-engine?application_version=5.8) when the game is running. Different debugging controls appear depending on the type of Blueprint being debugged and the current state of the debugging session. Some controls only become enabled when relevant, such as when a **Breakpoint** is hit.
+The Blueprint Debugger provides control over execution of the game during PIE and SIE sessions. The controls become enabled in the [Toolbar](toolbar-in-the-blueprints-visual-scripting-editor-for-unreal-engine.md) when the game is running. Different debugging controls appear depending on the type of Blueprint being debugged and the current state of the debugging session. Some controls only become enabled when relevant, such as when a **Breakpoint** is hit.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/32fe74bf-9d5e-4166-a455-b797d00a0529/debugging_editor.png)
 
@@ -50,7 +52,9 @@ This Breakpoint has been disabled and currently does nothing, but can easily be 
 
 To enable a disabled Breakpoint, **Right-click** on the node and choose **Enable Breakpoint** or click the icon next to the Breakpoint in the **Debug** tab. This can also be done by **Right-clicking** the Breakpoint in the **Debug** tab and choosing **Enable Breakpoint**. Breakpoints can be created, disabled, enabled, or destroyed at any time, including during a debugging session. Breakpoints are saved in project .ini files, so they will persist between Editor sessions.
 
-If a Breakpoint is placed at an invalid location, it may appear yellow and feature an exclamation point. In some cases, compiling the Blueprint will resolve the issue. If this is not the case, holding the mouse cursor over the Breakpoint icon will reveal an explanation.
+> [!NOTE]
+>
+> If a Breakpoint is placed at an invalid location, it may appear yellow and feature an exclamation point. In some cases, compiling the Blueprint will resolve the issue. If this is not the case, holding the mouse cursor over the Breakpoint icon will reveal an explanation.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9aca88ba-6c55-48c1-b098-8cee2a1a874b/warningbreakpoint.png "WarningBreakpoint.png")
 
@@ -66,7 +70,9 @@ This Breakpoint has just been hit, pausing execution.
 
 **Watches** keep track of the value of Blueprint node pins for quick reference during debugging sessions. A pin holds the value that was computed on the most recent time the node containing the pin executed. To place a Watch on a pin, right-click the pin's name in the Blueprint Graph and select **Watch this value** from the context menu. Pins that you are already watching will replace **Watch this value** with **Stop watching this value** in the context menu.
 
-Pins whose nodes have not executed yet do not have debugging information available, and will show a message indicating this fact rather than a data value. This is because the pin's value is only updated when the node executes its underlying code, and is therefore invalid until the node has executed at least once. Even Blueprint variable nodes need to execute code to retrieve the variable's value, and will do so only when another node attempts to access their output value.
+> [!NOTE]
+>
+> Pins whose nodes have not executed yet do not have debugging information available, and will show a message indicating this fact rather than a data value. This is because the pin's value is only updated when the node executes its underlying code, and is therefore invalid until the node has executed at least once. Even Blueprint variable nodes need to execute code to retrieve the variable's value, and will do so only when another node attempts to access their output value.
 
 ## Debug Window and Blueprint Debugger
 
@@ -80,7 +86,9 @@ The **Blueprint Watch Window** speeds up debugging by giving you access to the d
 
 The **Call Stack** that is available during debugging sessions is similar in concept to the call stack that is found in most C++ development environments. It reveals the flow of execution between Blueprints visual scripting functions and native (C++) code functions. The Blueprint visual scripting function currently executing is at the top of the stack.
 
-Blueprint Macros do not show up in the Call Stack. Instead, they appear as part of the function that called them.
+> [!NOTE]
+>
+> Blueprint Macros do not show up in the Call Stack. Instead, they appear as part of the function that called them.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/25cae0da-1c27-435f-8d62-7c0f5454ac1a/activebreakpoint.png "ActiveBreakpoint.png")
 
@@ -96,7 +104,9 @@ This Call Stack shows a call into the Third Person Character's Event Graph when 
 
 To view (or hide) the Call Stack, right-click on the Blueprint Debugger window, then from the dropdown, select Call Stack.
 
-The Blueprint call stack can be tedious to inspect from the C++ call stack. To get a snapshot of the Blueprint call stack in your IDE, call `{,,UnrealEditor-Core}::PrintScriptCallstack()` in the Immediate window when stopped at a breakpoint. This only works in editor builds.
+> [!TIP]
+>
+> The Blueprint call stack can be tedious to inspect from the C++ call stack. To get a snapshot of the Blueprint call stack in your IDE, call `{,,UnrealEditor-Core}::PrintScriptCallstack()` in the Immediate window when stopped at a breakpoint. This only works in editor builds.
 
 ### Execution Trace
 

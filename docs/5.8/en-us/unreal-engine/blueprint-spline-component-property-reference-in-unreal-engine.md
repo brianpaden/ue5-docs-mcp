@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Contains a reference of all properties available in the editor for Blueprint Spline Components.
+
 This page contains a reference listing of properties available on **Blueprint Spline Components**. The properties displayed will be slightly different if the **Blueprint Spline Component** is selected in the **Blueprint Editor**, is a **Root Component**, or if the component is selected in the **Level Editor**.
 
 ## Properties
@@ -18,8 +20,6 @@ This page contains a reference listing of properties available on **Blueprint Sp
 | **Rotation** | The rotation of the **Actor** or **Component** in **World Space** or **Relative** to its parent. |
 | **Scale** | The Scale of the **Actor** or **Component** in **World Space** or **Relative** to its parent. |
 
-
-
 ### Sockets
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6f7368ed-87f9-4f85-bc6d-5a23af8c0a44/socketscatref.png)
@@ -27,8 +27,6 @@ This page contains a reference listing of properties available on **Blueprint Sp
 | Property | Description |
 | --- | --- |
 | **Parent Socket** | When this component is the **Child** of a **Skeletal Mesh Component** (or **Static Mesh Component** with a **Socket**), you can specify a **Socket** or **Joint** to attach this component to. |
-
-
 
 ### Spline
 
@@ -52,8 +50,6 @@ This page contains a reference listing of properties available on **Blueprint Sp
 | **Reparam Steps Per Segment** | Number of steps per spline segment to place in the reparameterization table |
 | **Stationary Endpoints** | Whether the endpoints of the spline are considered stationary when traversing the spline at non-constant velocity. |
 
-
-
 ### Editor
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d1f96330-d442-4f18-88aa-00c0f554983b/bps_editorcatref.png)
@@ -64,8 +60,6 @@ This page contains a reference listing of properties available on **Blueprint Sp
 | **Editor Selected Spline Segment Color** | Color of a selected spline component segment in the editor. |
 | **Should Visualize Scale** | Whether or not scale visualization should be displayed in the editor. |
 | **Scale Visualization Width** | Width of the spline when scale visualization is enabled in the editor. |
-
-
 
 ### Selected Points
 
@@ -81,8 +75,6 @@ This page contains a reference listing of properties available on **Blueprint Sp
 | **Scale** | Scale can be applied to a **Curve Point** to modify its tangents. This value is applied separately from the tangents, so both can be modified to create the desired results. |
 | **Type** | Defines the type of curve at the selected **Curve Point**.   * **Linear**: From the selected **Curve Point** to the next, the curve will be straight. This affects the tangent coming into the selected **Curve Point** as well as the tanget departing the next. * **Curve**: Default value. The locations of the **Curve Points** (before and after the selected one) define the tangents of the selected **Curve Point**. * **Constant**: Like **Linear** but **doesn't** affect the tangent coming into the selected **Curve Point** as well as the tanget departing the next. * **CurveClamped**: Like **Curve** but it clamps the tangents of the curve. * **CurveCustomTangent**: If you adjust any tangent on a **Curve Point**, it is set to this value. |
 
-
-
 ### Tags
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f7177b87-9f16-4186-b105-f7b6467f88a2/tagscatref.png)
@@ -91,8 +83,6 @@ This page contains a reference listing of properties available on **Blueprint Sp
 | --- | --- |
 | **Component Tags** | Array of tags that can be used for grouping and categorizing. Can also be accessed from scripting. |
 
-
-
 ### Activation
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a012fcb1-0f6e-4a11-aed0-78ad349ea69f/activationcatref.png)
@@ -100,8 +90,6 @@ This page contains a reference listing of properties available on **Blueprint Sp
 | Property | Description |
 | --- | --- |
 | **Auto Activate** | Whether the component is activated at creation or must be explicitly activated. |
-
-
 
 ### Events
 

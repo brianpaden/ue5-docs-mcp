@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the 2D section of the Unreal Engine Project Settings.
+
 ## 2D
 
 ### General

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use the Device Manager to connect and control remote devices from Unreal Editor.
+
 The **Device Manager** window can connect to and control remote devices directly from Unreal Editor. This includes other PCs, smartphones, and game consoles. When you connect to a device in the Device Manager, you can deploy and launch packaged builds on that device using either the **Platforms Menu** or the command line interface for **Unreal Automation Tool (UAT)**. This page provides a reference for the Device Manager window and its functions, including:
 
 * Adding and removing devices from your Device Manager's list of devices.

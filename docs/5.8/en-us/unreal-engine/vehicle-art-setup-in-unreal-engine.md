@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to setup the art assets for a vehicle in Unreal Engine.
+
 The basic, bare minimum, art setup for a vehicle is just a **Skeletal Mesh**. The type of vehicle will decide how complicated an art setup you will need, and special consideration
 may need to be given to the suspension. A tank does not need to have a crazy suspension setup, because it will almost always go unseen, but a dune buggy, such as the one in
 **Vehicle Game**, will require more joints to make all the exposed components move in a believable way.
@@ -120,7 +122,9 @@ To create the spheres for the wheels:
    This is necessary for the wheels to affect the bounds of the vehicle so shadows and culling occur correctly, and also, to prevent them from just rolling off the vehicle once your
    game begins.
 
-   The wheel Physics Bodies are never actually used for collision. Currently, the wheels use a ray casting for interacting with the world.
+   > [!NOTE]
+   >
+   > The wheel Physics Bodies are never actually used for collision. Currently, the wheels use a ray casting for interacting with the world.
 
 ### Taking it Further
 

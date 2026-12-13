@@ -4,13 +4,17 @@
 
 > Application Version: 5.8
 
+Workflows and actions you can perform while working with prims in the USD Stage Editor.
+
 A **USD Stage** is a complex composition of layers that can have sublayers, references, and layered files. The **USD Stage Editor** in Unreal Engine enables you to work with and edit USDs.
 
 This guide explores the actions and workflows you can use while working with USD files in Unreal Engine.
 
-For more information on USD stages and terminology, see [Pixar's Universal Scene Description Terms and Concepts](https://graphics.pixar.com/usd/release/glossary.html#usdglossary-stage).
-
-Also, see the [USD Stage Editor Quick Start](https://dev.epicgames.com/documentation/unreal-engine/usd-stage-editor-quick-start-in-unreal-engine?application_version=5.8) to get started using the USD Stage Editor in Unreal Engine.
+> [!NOTE]
+>
+> For more information on USD stages and terminology, see [Pixar's Universal Scene Description Terms and Concepts](https://graphics.pixar.com/usd/release/glossary.html#usdglossary-stage).
+>
+> Also, see the [USD Stage Editor Quick Start](usd-stage-editor-quick-start-in-unreal-engine.md) to get started using the USD Stage Editor in Unreal Engine.
 
 ## Duplicating Prims
 
@@ -22,7 +26,9 @@ The **Duplicate** rollout lists several options for duplicating a prim. USD is a
 * **Single Layer Specs** duplicates the prim's specs on the current Edit Target only. You can use this option to duplicate a prim's specs on a given layer without also duplicating overrides defined on stronger layers. This option is only available when the current edit target has specs for the prim you are duplicating.
 * **All Local Layer Specs** duplicates each of the prim's specs across all local layers of the USD stage.
 
-You can use a text editor to inspect the changes made to your USD file after saving it in the USD Stage Editor.
+> [!TIP]
+>
+> You can use a text editor to inspect the changes made to your USD file after saving it in the USD Stage Editor.
 
 ## Cut/Copy/Paste Prims
 
@@ -32,7 +38,7 @@ The **Clipboard Stage** is a separate stage the USD Stage Editor keeps behind th
 
 ## Adding References
 
-You can give [any prims on the USD Stage Editor](https://dev.epicgames.com/documentation/unreal-engine/usd-stage-editor-quick-start-in-unreal-engine?application_version=5.8#3addingnewprimstoyourusdstageactor) a reference that points to another prim on the currently-loaded USD Stage or another USD file on your machine. Use the **Add Reference** option from the right-click context menu to open the **Add Reference** dialog where you can specify how you want the selected prim to reference another.
+You can give [any prims on the USD Stage Editor](usd-stage-editor-quick-start-in-unreal-engine.md#3addingnewprimstoyourusdstageactor) a reference that points to another prim on the currently-loaded USD Stage or another USD file on your machine. Use the **Add Reference** option from the right-click context menu to open the **Add Reference** dialog where you can specify how you want the selected prim to reference another.
 
 ![USD Add Reference window](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/77802e0e-b07f-4ce5-879d-cf81c58f798c/5_1-usd-stage-editor-add-reference-window.png)
 
@@ -54,7 +60,7 @@ You can use **Clear References** on the right-click context menu to remove all r
 
 ## Adding Payloads
 
-[Any prims on the USD Stage Editor](https://dev.epicgames.com/documentation/unreal-engine/usd-stage-editor-quick-start-in-unreal-engine?application_version=5.8#3addingnewprimstoyourusdstageactor) can contain a [payload](https://graphics.pixar.com/usd/release/glossary.html#usdglossary-payload). Analogous to references, you can add new payloads by right-clicking the prim and picking **Add Payload**, where you can specify the payload details.
+[Any prims on the USD Stage Editor](usd-stage-editor-quick-start-in-unreal-engine.md#3addingnewprimstoyourusdstageactor) can contain a [payload](https://graphics.pixar.com/usd/release/glossary.html#usdglossary-payload). Analogous to references, you can add new payloads by right-clicking the prim and picking **Add Payload**, where you can specify the payload details.
 
 ![USD Add Payload window](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b618b88d-bf5f-4fdb-ba31-2cec06de73da/5_1-usd-stage-editor-add-payload-window.png)
 

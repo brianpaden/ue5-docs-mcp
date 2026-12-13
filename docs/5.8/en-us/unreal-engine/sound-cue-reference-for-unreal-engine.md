@@ -4,14 +4,16 @@
 
 > Application Version: 5.8
 
+A reference guide for Sound Cues and the available Sound Nodes.
+
 In **Unreal Engine**, a **Sound Cue** is an audio asset that encapsulates complex sound design tasks within a node graph. Sound Cues provide audio designers freedom to dynamically change parts of a sound effect's design by arranging and modifying Sound Nodes to create complex and interesting audio output.
 
 In the Sound Cue Editor, a list of Sound Node types is provided within the **Palette** panel. Selecting a node in the **Viewport** panel will display the node's properties in the **Details** panel.
 
 ![Sound Cue Editor Palette Panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e3176bcd-cc8f-4ec2-ad09-9d5a80706174/sound-cue-editor-palette-panel.png)
-
-
-For more about working with Sound Cues, see the [Sound Cue Editor](https://dev.epicgames.com/documentation/unreal-engine/sound-cue-editor-in-unreal-engine?application_version=5.8) and [Sound Cue Editor UI](https://dev.epicgames.com/documentation/unreal-engine/sound-cue-editor-ui-in-unreal-engine?application_version=5.8) documentation.
+> [!NOTE]
+>
+> For more about working with Sound Cues, see the [Sound Cue Editor](sound-cue-editor-in-unreal-engine.md) and [Sound Cue Editor UI](sound-cue-editor-ui-in-unreal-engine.md) documentation.
 
 ## Named Parameters
 
@@ -21,12 +23,15 @@ In some Sound Nodes, you can declare a parameter by entering a new parameter nam
 
 You can name the parameter whatever you want. However, when you use an **Audio Component Function** to set the parameter's value, its **In Name** field must exactly match the Parameter Name you gave it.
 
-You cannot set the values for a named parameter from within a Sound Cue. A recommended workflow would be:
+> [!NOTE]
+>
+> You cannot set the values for a named parameter from within a Sound Cue. A recommended workflow would be:
+>
+> * Add a Sound Node.
+> * Enter a name in the node **Parameter Name** field.
+> * Call the relevant audio component function from within a Blueprint, or in code, using the appropriate Set [Name] Parameter function.
+> * Add the same name to the **In Name** parameter. This will get the Sound Cue to respond as expected.
 
-* Add a Sound Node.
-* Enter a name in the node **Parameter Name** field.
-* Call the relevant audio component function from within a Blueprint, or in code, using the appropriate Set [Name] Parameter function.
-* Add the same name to the **In Name** parameter. This will get the Sound Cue to respond as expected.
 ![Set Wave Parameter Blueprint Example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8fba3a6e-3bb9-4867-be4e-6182ac3861bf/set-wave-parameter-blueprint-example.png)
 
 The table below shows the nodes that can use named parameters, and the corresponding parameter setting functions.
@@ -56,7 +61,7 @@ An **Output** node is required in every Sound Cue and works as an end point for 
 | Pitch Multiplier | The base pitch multiplier. |
 | Class | The **Sound Class** asset that this Sound Cue belongs to. |
 | **Attenuation** |  |
-| Override Attenuation | If enabled, the existing attenuation settings will be overridden with the provided values. See the [Attenuation Node](https://dev.epicgames.com/documentation/unreal-engine/sound-cue-reference-for-unreal-engine?application_version=5.8#attenuationnode) section of this page for more information. |
+| Override Attenuation | If enabled, the existing attenuation settings will be overridden with the provided values. See the [Attenuation Node](sound-cue-reference-for-unreal-engine.md#attenuationnode) section of this page for more information. |
 | Attenuation Settings | This can be set to an existing **Sound Attenuation** asset to utilize that asset's settings. |
 | **Effects** |  |
 | 🞂 Source |  |
@@ -103,7 +108,9 @@ The **Attenuation** node controls volume for a sound based on the distance of th
 
 The **Attenuation Settings** can be set to an existing **Sound Attenuation** asset or manually specified in the node's properties by enabling the **Override Attenuation** setting.
 
-For an overview on attenuation and how it works, see the [Sound Attenuation](https://dev.epicgames.com/documentation/unreal-engine/sound-attenuation-in-unreal-engine?application_version=5.8) documentation.
+> [!NOTE]
+>
+> For an overview on attenuation and how it works, see the [Sound Attenuation](sound-attenuation-in-unreal-engine.md) documentation.
 
 ![Attenuation Sound Node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/831f3114-e43b-4de8-b735-98cbb8e71d27/attenuation-sound-node.png)
 
@@ -199,7 +206,7 @@ The **Branch** node selects an input node based on the value of a named Boolean 
 
 Parameter Unset is the output that plays when the value of a named parameter has not been set. For example, if the parameter is saved as `Name` in the Branch node, but the user hasn't called `SetBooleanParam(Name, [true or false])`, the Sound Cue will use the Parameter Unset input pin, not the True or False pin.
 
-For more information about named parameters, see the [Named Parameters](https://dev.epicgames.com/documentation/unreal-engine/sound-cue-reference-for-unreal-engine?application_version=5.8#namedparameters) section of this page.
+For more information about named parameters, see the [Named Parameters](sound-cue-reference-for-unreal-engine.md#namedparameters) section of this page.
 
 ![Branch Sound Node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8e265807-2d0a-459f-9c77-13955b8590b2/branch-sound-node.png)
 
@@ -225,9 +232,11 @@ The **Continuous Modulator** node provides a way to control named parameters for
 
 By setting maximum and minimum values, you can determine the range of randomization.
 
-The pitch and volume of the input sound will default to a uniform distribution, but you can change them in the Sound Cue Editor to any other type.
+> [!NOTE]
+>
+> The pitch and volume of the input sound will default to a uniform distribution, but you can change them in the Sound Cue Editor to any other type.
 
-For more information about named parameters, see the [Named Parameters](https://dev.epicgames.com/documentation/unreal-engine/sound-cue-reference-for-unreal-engine?application_version=5.8#namedparameters) section of this page.
+For more information about named parameters, see the [Named Parameters](sound-cue-reference-for-unreal-engine.md#namedparameters) section of this page.
 
 ![Continuous Modulator Sound Node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f88320cc-12ba-4177-a09a-47723361e6e6/continuous-modulator-sound-node.png)
 
@@ -273,7 +282,9 @@ Initially, this node has two input pins. Add more pins by clicking **Add input**
 | Fade Out Distance End | The distance from the listener's position at which the sound is no longer audible. |
 | Volume | The maximum volume of the input sound. |
 
-If you want to hear the sound up close, then setting **Fade in Distance Start** to 0 might be a good option.
+> [!TIP]
+>
+> If you want to hear the sound up close, then setting **Fade in Distance Start** to 0 might be a good option.
 
 These values can be set independently for each attached sound.
 
@@ -283,7 +294,7 @@ The **Crossfade by Param** node works similarly to the **Crossfade by Distance**
 
 Initially, this node has two input pins. You may add more pins by clicking the **Add input** button on the node or remove pins by right-clicking them and selecting "Delete Input" from the context menu.
 
-For more information about named parameters, see the [Named Parameters](https://dev.epicgames.com/documentation/unreal-engine/sound-cue-reference-for-unreal-engine?application_version=5.8#namedparameters) section of this page.
+For more information about named parameters, see the [Named Parameters](sound-cue-reference-for-unreal-engine.md#namedparameters) section of this page.
 
 ![Crossfade by Param Sound Node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2f32298f-c586-4d30-9cde-68d8ccd27684/crossfade-by-param-sound-node.png)
 
@@ -297,13 +308,17 @@ For more information about named parameters, see the [Named Parameters](https://
 | Fade Out Param Value End | The parameter value at which the sound is no longer audible. |
 | Volume | The maximum volume of the input sound. |
 
-If you want to hear the sound up close, then setting **Fade in Param Value Start** to 0 might be a good option.
+> [!TIP]
+>
+> If you want to hear the sound up close, then setting **Fade in Param Value Start** to 0 might be a good option.
 
-
-
-The **Crossfade by Param** node does not support negative values.
+> [!WARNING]
+>
+> The **Crossfade by Param** node does not support negative values.
 
 ### Crossfade by Param Example
+
+![Crossfade by Param Diagram](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/09aa1861-a217-4215-a527-c04ec245a2d1/crossfade_by_param_diagram.png)
 
 Click image for full size.
 
@@ -338,7 +353,9 @@ Since Dialogue Waves are expected to be used purely for spoken dialogue, the Dia
 
 The **Doppler** node simulates a Doppler effect, in which a sound's pitch changes based on the source's movement in relation to the listener. The pitch will increase as the source approaches the listener and will decrease as the source moves away.
 
-A common real world example of this is the sound of a passing ambulance's siren.
+> [!NOTE]
+>
+> A common real world example of this is the sound of a passing ambulance's siren.
 
 ![Doppler Sound Node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9e01982a-2e5d-4b0f-afb7-cae25fed41da/doppler-sound-node.png)
 
@@ -354,7 +371,9 @@ The **Enveloper** node creates an envelope where a sound's volume and pitch are 
 
 Optionally, the envelope can be set to loop a set number of times or even indefinitely.
 
-You can use the properties in the **Modulation** category to randomize predefined values across set points on the envelope.
+> [!NOTE]
+>
+> You can use the properties in the **Modulation** category to randomize predefined values across set points on the envelope.
 
 ![Enveloper Sound Node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d244d3c8-cc30-4398-9e7b-3083214064f7/enveloper-sound-node.png)
 
@@ -392,7 +411,9 @@ Initially, this node has two input pins. You may add more pins by clicking the *
 
 The **Looping** node is used to loop sound indefinitely or a set number of times.
 
-You can loop multiple audio files independently when used in conjunction with the **Mixer** node.
+> [!TIP]
+>
+> You can loop multiple audio files independently when used in conjunction with the **Mixer** node.
 
 ![Looping Sound Node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5c4380fa-23b5-442b-8e59-287358746d85/looping-sound-node.png)
 
@@ -401,7 +422,9 @@ You can loop multiple audio files independently when used in conjunction with th
 | Loop Count | The number of times to loop the input sound. This can only be edited if the **Loop Indefinitely** option is disabled. |
 | Loop Indefinitely | When enabled, loop indefinitely regardless of the **Loop Count** value. |
 
-A **Looping** node should only be used for logical or procedural looping such as introducing a delay because these sounds will not play seamlessly. If you want a sound to loop seamlessly and indefinitely, use the **Looping** flag on the **Wave Player** node (see below) for the sound.
+> [!NOTE]
+>
+> A **Looping** node should only be used for logical or procedural looping such as introducing a delay because these sounds will not play seamlessly. If you want a sound to loop seamlessly and indefinitely, use the **Looping** flag on the **Wave Player** node (see below) for the sound.
 
 ## Mature Node
 
@@ -427,11 +450,13 @@ Initially, this node has two input pins. Add more pins by clicking **Add input**
 
 The **Modulator** node is used to randomize volume and pitch modulation. You can set maximum and minimum values to determine the range of randomization. When the Sound Cue is triggered, it randomly selects a value within that range.
 
-To set a consistent level for volume or pitch, set the same values for both the minimum and maximum values. This node can also be used to adjust relative volumes of multiple Sound Wave nodes contained within a Sound Cue.
+> [!TIP]
+>
+> To set a consistent level for volume or pitch, set the same values for both the minimum and maximum values. This node can also be used to adjust relative volumes of multiple Sound Wave nodes contained within a Sound Cue.
 
-
-
-If the **Modulator** node is used in combination with the **Looping** node, it will randomize on the each **Sound Cue** trigger and not on each individual loop.
+> [!NOTE]
+>
+> If the **Modulator** node is used in combination with the **Looping** node, it will randomize on the each **Sound Cue** trigger and not on each individual loop.
 
 ![Modulator Sound Node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a3ee093e-8732-4c60-a9e0-6be1c839e142/modulator-sound-node.png)
 
@@ -494,7 +519,7 @@ Initially, this node has two input pins. You may add more pins by clicking the *
 
 The **SoundClass** node provides a way to remap which **Sound Class** asset used with the input node.
 
-For more information about named parameters, see the [Named Parameters](https://dev.epicgames.com/documentation/unreal-engine/sound-cue-reference-for-unreal-engine?application_version=5.8#namedparameters) section of this page.
+For more information about named parameters, see the [Named Parameters](sound-cue-reference-for-unreal-engine.md#namedparameters) section of this page.
 
 ![SoundClass Sound Node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ca9b115b-0cbe-48c8-a7d0-f38d9d3fdbad/soundclass-sound-node.png)
 
@@ -508,7 +533,7 @@ The **Switch** node selects an input node based on the value of a runtime intege
 
 Initially, this node has four input pins. You may add more pins by clicking the **Add input** button on the node or remove pins by right-clicking them and selecting "Delete Input" from the context menu.
 
-For more information about named parameters, see the [Named Parameters](https://dev.epicgames.com/documentation/unreal-engine/sound-cue-reference-for-unreal-engine?application_version=5.8#namedparameters) section of this page.
+For more information about named parameters, see the [Named Parameters](sound-cue-reference-for-unreal-engine.md#namedparameters) section of this page.
 
 ![Switch Sound Node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2b40cfa7-42b1-4785-aa57-9a784e18e52d/switch-sound-node.png)
 
@@ -523,9 +548,11 @@ The **Wave Param** node uses a named parameter to determine whether to play a di
 
 If an optional input node is connected and the named parameter is valid, the Wave Param will override the input node when the Sound Cue is played.
 
-For more information about named parameters, see the [Named Parameters](https://dev.epicgames.com/documentation/unreal-engine/sound-cue-reference-for-unreal-engine?application_version=5.8#namedparameters) section of this page.
+For more information about named parameters, see the [Named Parameters](sound-cue-reference-for-unreal-engine.md#namedparameters) section of this page.
 
-A potential use for this node would be to play dynamic dialogue lines in between static blip sounds in order to simulate dialogue over a radio. In this way, the same Sound Cue can be reused to great effect.
+> [!TIP]
+>
+> A potential use for this node would be to play dynamic dialogue lines in between static blip sounds in order to simulate dialogue over a radio. In this way, the same Sound Cue can be reused to great effect.
 
 ![Wave Param Sound Node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e465f02d-cd01-470d-bf21-0521439ae5d2/wave-param-sound-node.png)
 
@@ -555,16 +582,24 @@ The comment appears at the top of the frame. There is no limit to the length of 
 
 The comment frame's size can be changed by dragging the lines in the lower right corner and the position can be changed by dragging from anywhere else on the frame. Wherever positioned, it will appear behind the nodes.
 
-If you move a comment box, it will bring any fully contained Sound Nodes along with it.
-
-You can also add a comment by selecting multiple nodes, right-clicking a selected node, and then selecting **Create Comment from Selection** from the context menu.
+> [!TIP]
+>
+> If you move a comment box, it will bring any fully contained Sound Nodes along with it.
+>
+> You can also add a comment by selecting multiple nodes, right-clicking a selected node, and then selecting **Create Comment from Selection** from the context menu.
 
 ## Examples
 
 Below are examples of more complex Sound Cue arrangements. You can click on each image to expand it.
 
+![Sound Cue Editor Example 00](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/dd79ea96-2dff-458a-b069-d2a580c5cb23/sound-cue-editor-example-00.png)
+
 This Sound Cue plays one sound if a parameter is set to true, and another if it is set to false.
 
+![Sound Cue Editor Example 01](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/20a936a3-e7c6-4db2-8abc-584dfc83e379/sound-cue-editor-example-01.png)
+
 This Sound Cue changes the Sound Classes of the Sound Waves.
+
+![Sound Cue Editor Example 02](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f9da4366-40fa-4586-94ec-fd61a94bd057/sound-cue-editor-example-02.png)
 
 This Sound Cue mixes together Sound Waves with a variety of properties, including attenuation, randomization, looping, and delays.

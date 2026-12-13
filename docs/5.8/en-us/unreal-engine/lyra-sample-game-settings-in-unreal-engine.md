@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of Game Settings for the Lyra Game Sample.
+
 ## Lyra Game Settings
 
 Lyra features a **GameSettings** plugin that is used to simplify the process of creating a User Interface (UI) and its underlying data. The plugin is responsible for managing the data that you may want to store in a configuration file or server.
@@ -51,7 +53,7 @@ All settings must have a `DevName` that is unique across the registry and requir
 
 would be redundant to declare for each setting, instead, the dynamic getters and setters take an `FGameSettingDataSourceDynamic` which is built using the provided macros.
 
-The DynamicSetter and DynamicGetter require that you can access the data from the LocalPlayer using [Metadata Property Specifiers](https://dev.epicgames.com/documentation/unreal-engine/metadata-specifiers-in-unreal-engine?application_version=5.8) (UFUNCTION/UPROPERTY). Using specifiers ensures these conditions on initialization.
+The DynamicSetter and DynamicGetter require that you can access the data from the LocalPlayer using [Metadata Property Specifiers](metadata-specifiers-in-unreal-engine.md) (UFUNCTION/UPROPERTY). Using specifiers ensures these conditions on initialization.
 
 ### Custom Settings
 
@@ -77,7 +79,9 @@ All edit conditions subclasses from FGameSettingEditCondition handle one respons
   + Does the platform support keyboard and mouse?
   + Does the platform support changes in screen resolution?
 
-    You will notice after looking at several source code examples, we do not use checks such as `#if PLATFORM_FEATURE` when eliminating settings or other general areas of Lyra, instead we rely on platform traits, because we can use the option to test other platforms when testing in PIE, and everything can be dynamically re-evaluated. We therefore encourage you to use `FWhenPlatformHasTrait`, when possible.
+    > [!WARNING]
+    >
+    > You will notice after looking at several source code examples, we do not use checks such as `#if PLATFORM_FEATURE` when eliminating settings or other general areas of Lyra, instead we rely on platform traits, because we can use the option to test other platforms when testing in PIE, and everything can be dynamically re-evaluated. We therefore encourage you to use `FWhenPlatformHasTrait`, when possible.
 * **FWhenPlayingAsPrimaryPlayer** - When you do not want other local players to have access to certain settings, you can use these instances to edit certain conditions that will make it exclusively available to the first player.
 
 For example, the Resolution setting located in the class `LyraGameSettingRegistry_Video.cpp`:

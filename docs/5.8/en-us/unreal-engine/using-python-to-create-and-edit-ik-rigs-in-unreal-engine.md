@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-When creating and using [IK Rigs](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-ik-rig?application_version=5.8) to animate characters and objects in **Unreal Engine**, you can use custom [Python scripting](https://dev.epicgames.com/documentation/404) to control and automate IK Rigs asset workflows.
+Use Python scripting to create and edit IK Rigs to automate workflows.
+
+When creating and using [IK Rigs](unreal-engine-ik-rig.md) to animate characters and objects in **Unreal Engine**, you can use custom [Python scripting](https://dev.epicgames.com/documentation/404) to control and automate IK Rigs asset workflows.
 
 This document provides an overview and example python scripts you can reference and use to edit and interface with IK Rig assets.
 
@@ -13,7 +15,7 @@ This document provides an overview and example python scripts you can reference 
 An IK Rig is a set of controls and solvers that can apply motion data to a skeletal mesh asset in Unreal Engine. IK Rigs consists of multiple parts:
 
 * A Hierarchy of **bones**, **goals**, **goal settings**, and **bone settings**.
-* A list of [IK Solvers](https://dev.epicgames.com/documentation/unreal-engine/ik-rig-solvers-in-unreal-engine?application_version=5.8) that influence the Hierarchy's bones and their relationship to one another.
+* A list of [IK Solvers](ik-rig-solvers-in-unreal-engine.md) that influence the Hierarchy's bones and their relationship to one another.
 
   + Goals are used to drive the IK Solvers, while goal settings and bone settings are used to define the Solver's behaviors.
 * A **Retarget Root** and a list of **Retarget Chains** used for [IK Retargeting](https://dev.epicgames.com/documentation/404).

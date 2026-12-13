@@ -4,7 +4,11 @@
 
 > Application Version: 5.8
 
-In this guide, we will create an [Aim Offset](https://dev.epicgames.com/documentation/unreal-engine/creating-an-aim-offset-in-unreal-engine?application_version=5.8), which is an asset that stores a blendable series of poses to help a character aim a weapon. We will take an animation sequence and chop it up into usable poses for an Aim Offset, get the player's pitch/yaw location of the mouse and use that to determine which blended pose to use so that the character moves and aims in the location of the mouse (with some restrictions) as seen in the example below.
+Using an Aim Offset, a character aims a weapon in the direction of your mouse or controller.
+
+In this guide, we will create an [Aim Offset](creating-an-aim-offset-in-unreal-engine.md), which is an asset that stores a blendable series of poses to help a character aim a weapon. We will take an animation sequence and chop it up into usable poses for an Aim Offset, get the player's pitch/yaw location of the mouse and use that to determine which blended pose to use so that the character moves and aims in the location of the mouse (with some restrictions) as seen in the example below.
+
+[Video: 0\_w8zrrefp](https://dev.epicgames.com/community/api/cms/videos/0_w8zrrefp/embed.html)
 
 Completing the following steps will result in a similar character as depicted above:
 
@@ -12,11 +16,13 @@ Completing the following steps will result in a similar character as depicted ab
 
 In this step, we update our default playable character and create all the poses that will be needed for the Aim Offset.
 
-For this guide we are using the **Blueprint Third Person Template** project and have added the **Animation Starter Pack** to the project:
-
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/71496090-fd53-48ce-a9fb-6c3114577017/animationassetpack.png)
-
-You can download the Animation Starter Pack for free through the **Marketplace** from the Epic Launcher.
+> [!NOTE]
+>
+> For this guide we are using the **Blueprint Third Person Template** project and have added the **Animation Starter Pack** to the project:
+>
+> ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/71496090-fd53-48ce-a9fb-6c3114577017/animationassetpack.png)
+>
+> You can download the Animation Starter Pack for free through the **Marketplace** from the Epic Launcher.
 
 ### Steps
 
@@ -90,9 +96,9 @@ You can download the Animation Starter Pack for free through the **Marketplace**
 19. In the **Property Matrix**, under **Additive Settings**, change the **Additive Anim Type** to **Mesh Space**.
 
     ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4d6e365c-26cf-4580-a2b5-6f87c0c11b3f/aimoffset20.png)
-
-
-    For an animation to be compatible with an Aim Offset, it must be set to use an Additive Anim Type of **Mesh Space**.
+    > [!NOTE]
+    >
+    > For an animation to be compatible with an Aim Offset, it must be set to use an Additive Anim Type of **Mesh Space**.
 20. Change the **Base Pose Type** to **Selected animation frame**, then under **Base Pose Animation**, click the pick asset icon and choose **Idle\_Rifle\_Hip**.
 
     ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2800ccfd-78e7-4af5-b222-5670652b8296/add_01.png)
@@ -121,7 +127,9 @@ In this step, we take each of our aim poses and create our Aim Offset which will
 
    Set the **X Axis Label** to **Yaw** and **Y Axis Label** to **Pitch**, then set both Axis Ranges to **-90 to 90** and click **Apply Parameter Changes**.
 
-   Aim Offsets work very similar to [Blend Spaces](https://dev.epicgames.com/documentation/unreal-engine/blend-spaces-in-unreal-engine?application_version=5.8) and will allow us to blend between our poses based on our parameters.
+   > [!NOTE]
+   >
+   > Aim Offsets work very similar to [Blend Spaces](blend-spaces-in-unreal-engine.md) and will allow us to blend between our poses based on our parameters.
 3. In the **Asset Browser**, search for **Aim**, then drag the **Aim\_Center** animation onto the graph in the center position as shown below.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/03c033b6-17b7-4bf1-9c6c-7f28a0d36c8a/aimoffset27.png)
@@ -183,9 +191,9 @@ In this step, we add the Aim Offset to our Animation Blueprint and hook it up to
 9. Connect the **Get Actor Rotation** to the **Delta(Rotator) B Pin**, then off the **Return Value** add an **RInterp To** node (and swap the connection from Current to Target).
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2fb0398d-7b64-4ce7-b14a-1b696e2e03b7/step3_09.png)
-
-
-   You can hold **Ctrl** and **Left-click** on the **Current** pin to drag its connection to the **Target** pin.
+   > [!TIP]
+   >
+   > You can hold **Ctrl** and **Left-click** on the **Current** pin to drag its connection to the **Target** pin.
 10. Drag off the **Current** pin of the **RInterp To** node and select **Make Rotator**.
 
     ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e6c7e0ea-f9b0-43ac-a880-df4a3b1a1b90/step3_10.png)
@@ -243,6 +251,8 @@ In this final section, we will update our Character Blueprint to change how cont
 
 ### End Result
 
+[Video: https://www.youtube.com/watch?v=CEIeNE9lKxI](https://www.youtube.com/watch?v=CEIeNE9lKxI)
+
 When you play in the editor, the character will now aim while stationary and will react to mouse movement, pointing in the direction of your mouse. There are some restrictions in place that prevent the character from turning and facing backward while the mouse is behind them as well and while the character is jogging, moving the mouse also turns the character's torso in the direction you are pointing.
 
-You can take this a few steps further by allowing the character to aim in a direction and play a shooting animation in that direction and (or) allow the character to play a shooting animation while moving in a direction or crouching by [layering animations](https://dev.epicgames.com/documentation/unreal-engine/using-layered-animations-in-unreal-engine?application_version=5.8) over the existing animations. Or, you can take a look at [Skeletal Mesh Sockets](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-sockets-in-unreal-engine?application_version=5.8) for examples on how to attach a weapon to the character's hands now that they can aim.
+You can take this a few steps further by allowing the character to aim in a direction and play a shooting animation in that direction and (or) allow the character to play a shooting animation while moving in a direction or crouching by [layering animations](using-layered-animations-in-unreal-engine.md) over the existing animations. Or, you can take a look at [Skeletal Mesh Sockets](skeletal-mesh-sockets-in-unreal-engine.md) for examples on how to attach a weapon to the character's hands now that they can aim.

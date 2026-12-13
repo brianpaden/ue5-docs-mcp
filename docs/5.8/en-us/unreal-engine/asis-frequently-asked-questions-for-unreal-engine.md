@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Some common questions about the status and usage of ASIS with Unreal Engine.
+
 This page contains a list of frequently asked questions around Android Single Instance Service (ASIS).
 
 ### Frequently Asked Questions
@@ -14,7 +16,7 @@ This page contains a list of frequently asked questions around Android Single In
 
 Choose a GameActivity (non-ASIS) distribution when:
 
-1. You have no need for Android UI (whereby Unreal renders all pixels). AND
+1. You have no need for Android UI (whereby the engine renders all pixels). AND
 2. You only develop a single Unreal Engine application. OR You would rather combine your various Unreal Engine applications into a single project using your proprietary multi-app architecture. OR One or more of your applications is ineligible for inclusion in your primary ASIS build because it requires a different engine version or other global settings. For example, a GLES-only app and Vulkan-only app. OR You have decided that the convenience of developing each application in completely separate projects and shipping them as separate APKs is worth the additional disk and RAM usage that having redundant engine build incurs.
 
 **Single Instance Single Application**
@@ -29,11 +31,11 @@ You need Unreal Engine content only for a single application **or** you need or 
   
 Using a single view:
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/7ee2ab70-2b54-4e02-b976-1ad5b3674223)
+![Image](https://dev.epicgames.com/community/api/documentation/image/453eca3c-3b63-494e-babb-bd46c6708fc8)
 
 Rendering multiple camera angles at once:
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/6d50ea89-4ee7-4590-a747-2c95b638607e)
+![Image](https://dev.epicgames.com/community/api/documentation/image/f8e81bdc-e5a7-4b09-b812-9298b2e11535)
 
 **Single Instance Multi Application**
 
@@ -43,34 +45,18 @@ You have multiple “apps”, such as maps, confidence view, and personal assist
   
 Displaying multiple UE “apps” using Android UI to tile them:
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/fb667c4b-bf74-4da3-80e5-6de1a08b32c6)
+![Image](https://dev.epicgames.com/community/api/documentation/image/360941af-9036-4df5-95f6-972b40b69439)
 
 Using multiple client APKs to give each UE “app” its own OS-level window, although they all run in one process:
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/81d6153f-261a-4c3d-9685-e9e528e5d832)
+![Image](https://dev.epicgames.com/community/api/documentation/image/44794cde-23bf-4980-8c3f-3f22def3fd6d)
 
 Single View versus Multi View:   
   
 This is an area that is currently being looked into for a future release and is not a fundamental decision like you’d make with questions 1, 2, or 3 here. But it’s worth knowing that if you want to display multiple apps from a single project simultaneously, or if you want to display perspectives from a single app simultaneously, this is an optional API of ASIS that you can choose to use or not.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Multi-window support is not yet complete, and touch input will not work.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Multi-window support is not yet complete, and touch input will not work.
 
 ##### 2 - What is the current (as of UE 5.8) thought on how HMI will be implemented with Unreal Engine? Which approach will most partners take?
 
@@ -90,14 +76,14 @@ This is a multi-faceted question where you should consider two architectural dec
 - Are there resource savings, such as CPU, GPU, storage, DDR, DDR bandwidth in choosing to use a single instance if the entire application is built in Unreal Engine?
 - Is launch time a consideration?
 
-The benefit of using Unreal Engine with the ASIS plugin, which runs it as a Service rather than an Activity, is that you can compose it into a native Android app. Additionally, putting multiple apps in a single application means reducing disk and RAM usage. If you want to run your multi-app from a single Unreal Engine process at the same time, you will either need to invent your own means of tiling their viewports within Unreal, or you will need to use ASIS to leverage Android as the means of tiling or piping into different windows (or different Activities). So, it is unlikely to consider combo-application architecture on Android without implying the use of ASIS and its mult-view feature.
+The benefit of using Unreal Engine with the ASIS plugin, which runs it as a Service rather than an Activity, is that you can compose it into a native Android app. Additionally, putting multiple apps in a single application means reducing disk and RAM usage. If you want to run your multi-app from a single Unreal Engine process at the same time, you will either need to invent your own means of tiling their viewports within the editor, or you will need to use ASIS to leverage Android as the means of tiling or piping into different windows (or different Activities). So, it is unlikely to consider combo-application architecture on Android without implying the use of ASIS and its mult-view feature.
 
 When it comes to ASIS conversion, consider the following:
 
 - The conversion process involves adding the plugin and developing the client.
 - The drawbacks are the application being split over two APKs and there is additional overhead from the client app, although it can be negligible.
 - If built 100% in Unreal Engine, ASIS doesn’t reduce resource usage for a single app.
-- Launching two apps takes more time than launching one app but making Unreal run as a background service allows you to start it preemptively. When the client app connects, Unreal must simply un-pause rather than cold-boot, making it appear as if the load time is only milliseconds.
+- Launching two apps takes more time than launching one app but making Unreal Engine run as a background service allows you to start it preemptively. When the client app connects, Unreal Engine must simply un-pause rather than cold-boot, making it appear as if the load time is only milliseconds.
 
 When it comes to a combo-app conversion, consider the following:
 
@@ -113,6 +99,6 @@ As similar as this question can seem to the previous ones, it has its own benefi
 - Considering the benefits and drawbacks of switching to a single instance.
 - Reasoning how a single instance can be used to save resources in the case of multiple displays without impeding its benefits of high visual fidelity, rich 3D rendering and smooth transitions / interactions.
 
-Unreal Engine has per process runtime overhead to handle the high visual fidelity and rich 3D rendering required. By using a single instance, as compared to running multiple independent Unreal processes simultaneously, there is more total per-frame CPU and GPU budget for content. Both for CPU and GPU, context switching at the OS level is more expensive than context switching at the application framework level.
+Unreal Engine has per process runtime overhead to handle the high visual fidelity and rich 3D rendering required. By using a single instance, as compared to running multiple independent Unreal Engine processes simultaneously, there is more total per-frame CPU and GPU budget for content. Both for CPU and GPU, context switching at the OS level is more expensive than context switching at the application framework level.
 
-Unreal can provide smooth transitions and interactions by placing multiple views in a single process — their frame-pacing becomes synchronized — and interactions become simpler to implement and lower latency as they no longer require IPC.
+Unreal Engine can provide smooth transitions and interactions by placing multiple views in a single process — their frame-pacing becomes synchronized — and interactions become simpler to implement and lower latency as they no longer require IPC.

@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+An overview of the features that use hardware to render real-time ray traced results.
+
 Ray tracing is a technique that has primarily been used in offline rendering for film, television, and visualization because it’s capable of producing high-quality, natural-looking images with physically accurate shadowing, ambient occlusion, reflections, and global illumination. Rendering individual frames of a scene can take longer periods of time and often require power computers in a render farm to do so.
 
-Unreal Engine has ray tracing capabilities for real-time and offline through the use of supported hardware. The engine supports standalone ray tracing for some features, like ray-traced shadows. However, most of the core ray tracing functionality is built into the [Lumen Global Illumination and Reflections](https://dev.epicgames.com/documentation/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine?application_version=5.8) system. Hardware ray tracing can also be used in conjunction with [Sequencer](https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-editor-unreal-engine?application_version=5.5) and [Movie Render Queue](https://dev.epicgames.com/documentation/unreal-engine/movie-render-pipeline-in-unreal-engine?application_version=5.8) to render high-quality results.
+Unreal Engine has ray tracing capabilities for real-time and offline through the use of supported hardware. The engine supports standalone ray tracing for some features, like ray-traced shadows. However, most of the core ray tracing functionality is built into the [Lumen Global Illumination and Reflections](lumen-global-illumination-and-reflections-in-unreal-engine.md) system. Hardware ray tracing can also be used in conjunction with [Sequencer](sequencer-cinematic-editor-unreal-engine.md) and [Movie Render Queue](movie-render-pipeline-in-unreal-engine.md) to render high-quality results.
 
 The hardware ray tracing capabilities of the engine are coupled with those of traditional raster techniques — meaning fewer rays for sampling per pixel are needed each frame. When combined with denoising algorithms, the results are perceptually close to those of an offline renderer.
 
@@ -24,7 +26,7 @@ Things to know:
 
 - When **Support Hardware Ray Tracing** is enabled, you may be prompted to enable the skin cache from a pop-up message if it’s not already enabled. This is the **Skin Cache Shader Support** setting in the **Skinning** category. Hardware ray tracing requires this to be enabled.
 - Hardware ray tracing requires Shader Model 6 (SM6). If your project doesn't target SM6, the editor shows a notification that links to the setting, for example **Project Settings > Platforms > Windows > D3D12 Targeted Shader Formats**.
-- Lumen uses hardware ray tracing when **Use Hardware Ray Tracing when available** is checked. Set **Ray Lighting Mode** to **Hit Lighting for Reflections** or **Hit Lighting** to light ray hits with full material and lighting evaluation instead of the Surface Cache. For more information on Lumen’s hardware ray tracing mode, see [Lumen Technical Details](https://dev.epicgames.com/documentation/unreal-engine/lumen-technical-details-in-unreal-engine?application_version=5.8).
+- Lumen uses hardware ray tracing when **Use Hardware Ray Tracing when available** is checked. Set **Ray Lighting Mode** to **Hit Lighting for Reflections** or **Hit Lighting** to light ray hits with full material and lighting evaluation instead of the Surface Cache. For more information on Lumen’s hardware ray tracing mode, see [Lumen Technical Details](lumen-technical-details-in-unreal-engine.md).
 
 ### Ray Tracing Project Settings
 
@@ -41,15 +43,15 @@ The following project settings are relevant to Hardware Ray Tracing:
 | **Support Hardware Ray Tracing** | Enables support of hardware ray tracing features. Requires **Support Compute Skin Cache**. |
 | **Generate Ray Tracing Proxies** | Generates dedicated ray tracing proxies for Nanite meshes by default, instead of using the fallback mesh. This is recommended, because it guarantees that static meshes have multiple ray tracing LODs to support streaming. Requires an editor restart. |
 | **Texture LOD** | Enables automatic texture mip level selection in ray tracing material shaders. When unchecked, the highest resolution mip level is used for all textures. When checked, texture LOD is approximated based on total ray length, output resolution and texel density at the hit point. |
-| **Path Tracing** | Enables the Path Tracer. This compiles additional material shader permutations. Requires **Support Hardware Ray Tracing**. For more information, see [Path Tracer](https://dev.epicgames.com/documentation/unreal-engine/path-tracer-in-unreal-engine?application_version=5.8). |
+| **Path Tracing** | Enables the Path Tracer. This compiles additional material shader permutations. Requires **Support Hardware Ray Tracing**. For more information, see [Path Tracer](path-tracer-in-unreal-engine.md). |
 
 ## Features of Hardware Ray Tracing
 
-Hardware ray tracing features of Unreal Engine includes some features that are standalone and some that are integrated with the [Lumen Global Illumination and Reflections](https://dev.epicgames.com/documentation/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine?application_version=5.8) system.
+Hardware ray tracing features of Unreal Engine includes some features that are standalone and some that are integrated with the [Lumen Global Illumination and Reflections](lumen-global-illumination-and-reflections-in-unreal-engine.md) system.
 
 ### Hardware Ray Traced Shadows
 
-**Ray Traced Shadows** is a standalone feature of hardware ray tracing that simulates soft area shadowing for objects in the environment. These shadows can be more accurate than traditional shadow maps or [Virtual Shadow Maps](https://dev.epicgames.com/documentation/unreal-engine/virtual-shadow-maps-in-unreal-engine?application_version=5.8) because they can have hard contact shadows with softer shadows the farther the shadow caster is from the receiving surface.
+**Ray Traced Shadows** is a standalone feature of hardware ray tracing that simulates soft area shadowing for objects in the environment. These shadows can be more accurate than traditional shadow maps or [Virtual Shadow Maps](virtual-shadow-maps-in-unreal-engine.md) because they can have hard contact shadows with softer shadows the farther the shadow caster is from the receiving surface.
 
 Virtual shadow maps are the default shadowing method in Unreal Engine and provide plausible soft shadows that support increased shadow resolution to match the highly detailed geometry of Nanite with controllable performance costs. Ray traced shadowing trades this control for more accurate shadow definition.
 
@@ -69,45 +71,13 @@ The examples below show you the differences between default, larger, and smaller
 | ![Default Directional Light Source Angle](https://dev.epicgames.com/community/api/documentation/image/6f1f175c-8501-4d31-ae68-0c52ed525756) | ![Increased Directional Source Angle](https://dev.epicgames.com/community/api/documentation/image/cfdfc01e-8dbe-4a15-bd62-dc7c9b11779c) | ![Decreased Directional Source Angle](https://dev.epicgames.com/community/api/documentation/image/5ecf7fbf-b294-48f1-9dc8-2c6faa4a48b0) |
 | Directional Source Angle: 0.5357 (Default) | Directional Source Angle: 1.25 | Directional Source Angle: 0.1 |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If Nanite is enabled for an object, ray tracing features uses the Nanite Fallback Target (or fallback mesh) to cast shadows for standalone ray traced shadows. Because the fallback target is often fewer triangles than the Nanite mesh, this can cause visual artifacts since rays are traced against the triangles of the mesh. You can disable Nanite for this object, or increase the Fallback Target value to reduce any artifacts.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If Nanite is enabled for an object, ray tracing features uses the Nanite Fallback Target (or fallback mesh) to cast shadows for standalone ray traced shadows. Because the fallback target is often fewer triangles than the Nanite mesh, this can cause visual artifacts since rays are traced against the triangles of the mesh. You can disable Nanite for this object, or increase the Fallback Target value to reduce any artifacts.
 
 ### Ray Traced Ambient Occlusion
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This standalone ray tracing feature is available when Lumen Global Illumination is disabled. Lumen has its own ambient occlusion. Ray traced ambient occlusion is deprecated. It's off by default, and your project must set the console variable <code>r.RayTracing.AmbientOcclusion.Supported=1</code> to use it.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This standalone ray tracing feature is available when Lumen Global Illumination is disabled. Lumen has its own ambient occlusion. Ray traced ambient occlusion is deprecated. It's off by default, and your project must set the console variable `r.RayTracing.AmbientOcclusion.Supported=1` to use it.
 
 **Ray Traced Ambient Occlusion** (RTAO) accurately shadows areas blocking ambient lighting in turn grounding objects in the environment more naturally. For example, shadowing in corners and edges where walls meet, and adding depth to the things like crevices and wrinkles in skin.
 
@@ -131,26 +101,10 @@ To use hardware ray tracing reflections with Lumen, set the **Ray Lighting Mode*
 
 Lumen’s reflection system combines screen space traces with both hardware and software ray tracing modes to provide a more reliable method of reflection. It is useful for covering up reflection mismatches between the Lumen scene and the triangle scene.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To inspect the differences between Lumen’s hardware and software ray tracing modes without screen traces, you can remove the check next to <strong>Screen Traces</strong> in the post process volume settings to disable them.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> To inspect the differences between Lumen’s hardware and software ray tracing modes without screen traces, you can remove the check next to **Screen Traces** in the post process volume settings to disable them.
 
-For additional details on Lumen’s reflection system, see [Lumen Global Illumination and Reflections](https://dev.epicgames.com/documentation/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine?application_version=5.8) and [Lumen Technical Details](https://dev.epicgames.com/documentation/unreal-engine/lumen-technical-details-in-unreal-engine?application_version=5.8).
+For additional details on Lumen’s reflection system, see [Lumen Global Illumination and Reflections](lumen-global-illumination-and-reflections-in-unreal-engine.md) and [Lumen Technical Details](lumen-technical-details-in-unreal-engine.md).
 
 ## Using Ray Tracing Features
 
@@ -190,11 +144,11 @@ In the video below, you can see how changing the width and height of the rect li
 
 [Video: V_iMHxDR](https://dev.epicgames.com/community/api/cms/videos/V_iMHxDR/embed.html)
 
-To learn more about these types of lights and their properties, see [Light Types and Their Mobility](https://dev.epicgames.com/documentation/unreal-engine/light-types-and-their-mobility-in-unreal-engine?application_version=5.8).
+To learn more about these types of lights and their properties, see [Light Types and Their Mobility](light-types-and-their-mobility-in-unreal-engine.md).
 
 ## Performance and Debugging
 
-For details and strategies on optimizing your projects and debugging content that is using ray tracing features, see the [Ray Tracing Performance Guide](https://dev.epicgames.com/documentation/unreal-engine/ray-tracing-performance-guide-in-unreal-engine?application_version=5.7).
+For details and strategies on optimizing your projects and debugging content that is using ray tracing features, see the [Ray Tracing Performance Guide](ray-tracing-performance-guide-in-unreal-engine.md).
 
 ## Additional Notes
 
@@ -202,24 +156,8 @@ Below are some additional considerations for hardware ray tracing features.
 
 ### Using Hardware Ray Tracing with Vulkan
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This feature is experimental.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> This feature is experimental.
 
 Ray tracing features are supported on Vulkan, including feature parity with DirectX 12 and Shader Model 6. This allows the full suite of ray tracing features to be used, including Hit Lighting mode with Lumen and the path tracer.
 
@@ -229,24 +167,8 @@ The engine's configuration files enable full Vulkan ray tracing for the Vulkan S
 
 ### Toggle Ray Tracing at Runtime
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This feature is experimental.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> This feature is experimental.
 
 Hardware ray tracing can be dynamically switched on and off for your desktop game projects without needing to restart the game. This is useful when you want to give players the option to turn off features like this for performance reasons. This works whenever **Support Hardware Ray Tracing** is enabled for the project. To choose whether the game starts with ray tracing on or off, add the following to your **WindowsEngine.ini** configuration file:
 
@@ -271,24 +193,8 @@ Modes 1 and 2 also work when the renderer draws more than one view in a frame. E
 
 ## Supported Ray Tracing Features
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The following list of features is intended to give you an idea of what is supported by our core hardware ray tracing features in Unreal Engine. This is not meant to be a comprehensive list of supported features.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The following list of features is intended to give you an idea of what is supported by our core hardware ray tracing features in Unreal Engine. This is not meant to be a comprehensive list of supported features.
 
 | Feature | Supported (Y/N/Partially) | Additional Notes |
 | --- | --- | --- |

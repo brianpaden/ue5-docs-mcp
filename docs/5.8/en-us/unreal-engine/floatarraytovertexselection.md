@@ -1,6 +1,6 @@
 # FloatArrayToVertexSelection
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/FloatArrayToVertexSelection
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/floatarraytovertexselection
 
 > Application Version: 5.8
 

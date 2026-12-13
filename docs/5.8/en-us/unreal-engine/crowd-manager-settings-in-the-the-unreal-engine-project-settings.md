@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Crowd Manager section of the Unreal Engine Project Settings.
+
 ## Crowd Manager
 
 ### Config

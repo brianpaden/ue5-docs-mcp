@@ -4,9 +4,13 @@
 
 > Application Version: 5.8
 
+Objects that redirect references for moved assets from their old location to their new location.
+
 When you move or rename an asset in **Unreal Engine (UE)**, it leaves a **Redirector** in the asset's old location. Packages that are not currently loaded but that reference the asset will therefore be able to find it in its new location.
 
-Choosing a consistent naming scheme early in your project will avoid many of the problems experienced with Redirectors. Refer to [Recommended Asset Naming Conventions](https://dev.epicgames.com/documentation/unreal-engine/recommended-asset-naming-conventions-in-unreal-engine-projects?application_version=5.8) for guidelines on how to name assets.
+> [!TIP]
+>
+> Choosing a consistent naming scheme early in your project will avoid many of the problems experienced with Redirectors. Refer to [Recommended Asset Naming Conventions](recommended-asset-naming-conventions-in-unreal-engine-projects.md) for guidelines on how to name assets.
 
 ## Viewing Redirectors in the Content Browser
 

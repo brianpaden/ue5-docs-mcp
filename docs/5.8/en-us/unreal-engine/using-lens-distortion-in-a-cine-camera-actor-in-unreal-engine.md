@@ -4,10 +4,12 @@
 
 > Application Version: 5.8
 
+How to use the Camera Calibration plugin to apply lens distortion to a CineCamera Actor.
+
 1. Select your **CineCamera Actor** in the **Outliner** and go to the **Details** panel.
 
    ![Select the CineCamera Actor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d66ebcfc-b45f-42b8-8040-1de2a6274e89/ue5_01-cine-camera-actor.png "Select the CineCamera Actor")
-2. Select the **LiveLink Component Controller component** and scroll down to the **Camera Role** category. Verify that the correct **Lens File** is assigned to the **Lens File** slot. In this example the **LumixLens** file is used from the [Quick Start Guide](https://dev.epicgames.com/documentation/unreal-engine/camera-lens-calibration-quick-start-for-unreal-engine?application_version=5.8).
+2. Select the **LiveLink Component Controller component** and scroll down to the **Camera Role** category. Verify that the correct **Lens File** is assigned to the **Lens File** slot. In this example the **LumixLens** file is used from the [Quick Start Guide](camera-lens-calibration-quick-start-for-unreal-engine.md).
 
    ![Select the Live Link Component](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f034d12d-2704-4a11-bf12-c3bff00a6d2e/ue5_02-live-link-controller.png "Select the Live Link Component")
 3. Click the **Add Component** button, then search for and select **Lens Distortion** to add the component.

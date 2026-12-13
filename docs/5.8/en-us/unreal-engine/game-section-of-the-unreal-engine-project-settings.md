@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the Game section of the Unreal Engine Project Settings.
+
 ## Asset Manager
 
 ### Asset Manager

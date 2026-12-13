@@ -4,8 +4,12 @@
 
 > Application Version: 5.8
 
-The [Virtual Scouting Legacy tools](https://dev.epicgames.com/documentation/unreal-engine/virtual-scouting-legacy-tools?application_version=5.8) described on this page will be sunset and deprecated in a future engine release. We encourage users to move to the [new Virtual Scouting tools](https://dev.epicgames.com/documentation/unreal-engine/virtual-scouting-in-unreal-engine?application_version=5.8). Unused VREditor code and
-modules will be fully deprecated in a future engine release.
+How to use the VR editing tools for virtual scouting.
+
+> [!NOTE]
+>
+> The [Virtual Scouting Legacy tools](virtual-scouting-legacy-tools.md) described on this page will be sunset and deprecated in a future engine release. We encourage users to move to the [new Virtual Scouting tools](virtual-scouting-in-unreal-engine.md). Unused VREditor code and
+> modules will be fully deprecated in a future engine release.
 
 ## Interaction
 
@@ -66,17 +70,17 @@ The Oculus Touch controllers are organized as follows:
 
 ### Object Context Menu
 
-When an object is selected, you can open a context menu to quickly perform a series of actions. To open the context menu, press the **Menu** button on the motion controller. For most objects the context menu buttons default to the two options below. Cameras and lights have other options. Refer to the **Camera Context Menu** in the **Viewfinder** tool section and the **Light Context Menu** in the **Gaffer** tool section of the [VR Camera and Light Tools](https://dev.epicgames.com/documentation/unreal-engine/vr-camera-and-light-legacy-tools?application_version=5.8) for more.
+When an object is selected, you can open a context menu to quickly perform a series of actions. To open the context menu, press the **Menu** button on the motion controller. For most objects the context menu buttons default to the two options below. Cameras and lights have other options. Refer to the **Camera Context Menu** in the **Viewfinder** tool section and the **Light Context Menu** in the **Gaffer** tool section of the [VR Camera and Light Tools](vr-camera-and-light-legacy-tools.md) for more.
 
 * **Delete**: Removes the selected object from the scene.
 * **Duplicate**: Makes a copy of the selected object in the scene.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/98e67bc1-2f67-4c41-8de8-2979404ab31c/image_22.png)
-
-
-To use the gizmos, you must enable the Transform Gizmo option in the Virtual Scouting menu.
-
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3c87774e-eec5-49c7-b1e4-a35eb88c768f/image_21.png)
+> [!NOTE]
+>
+> To use the gizmos, you must enable the Transform Gizmo option in the Virtual Scouting menu.
+>
+> ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3c87774e-eec5-49c7-b1e4-a35eb88c768f/image_21.png)
 
 ## Marker
 
@@ -145,14 +149,14 @@ When multiple users are in a session, their names will appear in the left sectio
 
 Not all users have to be in virtual reality to participate. Sessions often work best when one of the artists is working from the desktop, performing complex actions that are hard to do in VR but straightforward when sitting in front of a computer.
 
-For more information on multi-user editing, see [Multi-User Editing](https://dev.epicgames.com/documentation/unreal-engine/multi-user-editing-in-unreal-engine?application_version=5.8).
+For more information on multi-user editing, see [Multi-User Editing](multi-user-editing-in-unreal-engine.md).
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1db798bc-7305-45e8-9d02-0d476ad5b3f4/multiuser.jpg)
-
-
-**Pointer**
-
-You can create a pointer ray from your virtual controller that is visible to other users in your Multi-User scouting session in order to direct their attention to a particular part of the scene. To use the pointer function, activate the Navigation tool and either press on the top section of the Vive motion controller's trackpad or press the trigger on the Oculus Touch controller.
+> [!TIP]
+>
+> **Pointer**
+>
+> You can create a pointer ray from your virtual controller that is visible to other users in your Multi-User scouting session in order to direct their attention to a particular part of the scene. To use the pointer function, activate the Navigation tool and either press on the top section of the Vive motion controller's trackpad or press the trigger on the Oculus Touch controller.
 
 ### Flare
 
@@ -167,9 +171,9 @@ To show where you are in the level to other users who are in a Multi-User scouti
 Using the **Sequencer** tool, you can play back a sequence within your scene. To activate the tool, open the Virtual Scouting Menu and select the Sequence panel at the bottom of the menu.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/706d1f70-16d1-45d7-992d-dc0c20c915ac/image_62.png)
-
-
-You must have a sequence already added to your level and the Sequencer window / tab must be open in UE4 for this tool to function properly. See the [Sequencer Overview](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-sequencer-movie-tool-overview?application_version=5.8) for more information on adding a sequence to your level.
+> [!NOTE]
+>
+> You must have a sequence already added to your level and the Sequencer window / tab must be open in UE4 for this tool to function properly. See the [Sequencer Overview](unreal-engine-sequencer-movie-tool-overview.md) for more information on adding a sequence to your level.
 
 * To scrub the sequence timeline, press and hold the trigger on your motion controller and move the motion controller to your right or left.
 * To play or pause the sequence, press the B or Y buttons on your Oculus Touch controller or press down on the center of your Vive controller's trackpad.
@@ -188,7 +192,9 @@ You must have a sequence already added to your level and the Sequencer window / 
 
 **Live Editing** provides the ability to animate objects and keyframe objects in real time while in VR. This requires that your level have a sequence associated with it so the additional keys can be saved within that sequence.
 
-Live Editing must be enabled in the Virtual Scouting Settings to use this feature.
+> [!NOTE]
+>
+> Live Editing must be enabled in the Virtual Scouting Settings to use this feature.
 
 To set keys and manipulate objects in your scene over time, you need to make changes to the position, rotation, or scale of your object on different frames in your sequence. Move the sequence to the frame number you wish to modify and edit the objects using the Interaction tool. When you scrub the sequence, you can see the edit you made to the object in the playback.
 
@@ -196,12 +202,14 @@ To set keys and manipulate objects in your scene over time, you need to make cha
 
 The Sequencer tool is important for this workflow.
 
-**Editing: Turn Off Snapping**
-
-When interacting directly with objects in VR, disabling snapping features can provide a better experience because movements will be smoother. You can disable these settings by following these steps.
-
-1. Navigate to Edit > Editor Preferences.
-2. Select the Viewports section.
-3. Disable Grid Snapping, Rotation Snapping, and Scale Snapping.
-
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bbe6527e-bd57-49a8-a732-5dc54af37bf1/image_10.png)
+> [!TIP]
+>
+> **Editing: Turn Off Snapping**
+>
+> When interacting directly with objects in VR, disabling snapping features can provide a better experience because movements will be smoother. You can disable these settings by following these steps.
+>
+> 1. Navigate to Edit > Editor Preferences.
+> 2. Select the Viewports section.
+> 3. Disable Grid Snapping, Rotation Snapping, and Scale Snapping.
+>
+> ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bbe6527e-bd57-49a8-a732-5dc54af37bf1/image_10.png)

@@ -1,8 +1,10 @@
 # TextureTerminal
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/TextureTerminal
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/textureterminal
 
 > Application Version: 5.8
+
+TextureTerminal (v1) terminal node to a save a dependent 2D texture
 
 ### Description
 

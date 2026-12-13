@@ -4,9 +4,13 @@
 
 > Application Version: 5.8
 
+Learn how to update projects to a newer version of Unreal Engine.
+
 This page shows how to use Unreal Engine's built-in project update feature to convert your Unreal Engine project to a newer version of the engine.
 
-After you update a project to a newer version of Unreal Engine, you **will not** be able to open it in an older Unreal Engine version. As a best practice, we always recommend converting a copy of the project by following the steps below. Once you make sure your converted project works as intended, you can manually delete the old version.
+> [!WARNING]
+>
+> After you update a project to a newer version of Unreal Engine, you **will not** be able to open it in an older Unreal Engine version. As a best practice, we always recommend converting a copy of the project by following the steps below. Once you make sure your converted project works as intended, you can manually delete the old version.
 
 ## Prerequisites
 
@@ -21,6 +25,8 @@ To convert a project, follow these steps:
 
    Use the search bar (1) to find the project by name. Note that the version of Unreal Engine that the project was created with displays on the project tile (2).
 
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8877c9ef-fd99-4f92-a31e-1df0b4c58f5e/ue5_1-project-browser.png)
+
    Click the image for full size.
 3. Click the project tile to select it, then click **Open**.
 4. In the dialog window that appears, click **Open a Copy** to have Unreal Engine create a copy of your project and attempt to update it and open it in the current version.
@@ -33,8 +39,8 @@ To convert a project, follow these steps:
 
    | **Option** | **Description** |
    | --- | --- |
-   | **Convert in-place** | If you select this option, Unreal Engine attempts to convert the original project as it is without making a copy first.  This can cause irreversible data corruption and data loss if the conversion fails. |
-   | **Skip conversion** | If you select this option, Unreal Engine attempts to open the project as it is, without attempting to upgrade it first.  This can cause irreversible data corruption and data loss if the project fails to open. |
+   | **Convert in-place** | If you select this option, Unreal Engine attempts to convert the original project as it is without making a copy first.  [!WARNING]  This can cause irreversible data corruption and data loss if the conversion fails. |
+   | **Skip conversion** | If you select this option, Unreal Engine attempts to open the project as it is, without attempting to upgrade it first.  [!WARNING]  This can cause irreversible data corruption and data loss if the project fails to open. |
 
 ## Conversion Result
 

@@ -1,6 +1,6 @@
 # CollectionSelectionByMesh
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/CollectionSelectionByMesh
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/collectionselectionbymesh
 
 > Application Version: 5.8
 

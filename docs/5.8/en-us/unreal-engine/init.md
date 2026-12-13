@@ -1,8 +1,10 @@
 # Init
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Init
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/init
 
 > Application Version: 5.8
+
+Sets the size of the array, initializing all elements to the given value. Modifies the input array.
 
 ### Description
 

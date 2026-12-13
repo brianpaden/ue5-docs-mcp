@@ -1,8 +1,10 @@
 # ElectricField Vector Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/ElectricFieldVectorSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/electricfieldvectorsampler
 
 > Application Version: 5.8
+
+ElectricField Vector Sampler (v1) Output a ElectricField vector sampler
 
 ### Description
 

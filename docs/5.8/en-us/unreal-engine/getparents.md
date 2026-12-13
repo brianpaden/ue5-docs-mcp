@@ -1,6 +1,6 @@
 # Get Parents
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetParents
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getparents
 
 > Application Version: 5.8
 

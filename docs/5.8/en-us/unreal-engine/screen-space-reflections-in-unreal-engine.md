@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Effect which alters the reflection that appears on the surface of materials within scene view.
+
 **Screen Space Reflection** is a post process effect that alters the appearance of objects on the surface of **Materials**. There are only a handful of options that can be tweaked for this effect which are outlined below.
 
 Screen Space Reflections are used when the project's **Reflection Method** is set to **Screen Space**, in the Project Settings under **Engine > Rendering > Reflections**. You can also override the method for an area with a Post Process Volume's **Reflections > Method** setting. When Lumen Reflections are enabled, they replace Screen Space Reflections. SSR is still used as a fallback when scalability turns Lumen Reflections off, as the Medium reflection quality level does.

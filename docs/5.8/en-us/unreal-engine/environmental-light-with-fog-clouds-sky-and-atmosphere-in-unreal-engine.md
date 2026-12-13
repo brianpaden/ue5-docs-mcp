@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Components and tools that enable users to build immersive worlds with environment lighting from fog, clouds, sky and atmosphere.
+
 Unreal Engine provides a set of components that allow for designers and artists to create immersive worlds with physically based lighting at large — or even small — scale while working efficiently to do so. These environment lighting components for atmosphere, clouds, fog, and lighting all work seamlessly together to create a unified experience that supports fully dynamically lit worlds.
 
 The tools and features in this page will help you get started with creating your own worlds.
@@ -16,7 +18,7 @@ For artists and designers, this window simplifies and can speed up your workflow
 
 ![Light Mixer Panel](https://dev.epicgames.com/community/api/documentation/image/1e8ac9e3-84b1-4ded-84ea-c649d4b66cf1)
 
-For more information, see [Light Mixer](https://dev.epicgames.com/documentation/unreal-engine/using-the-light-mixer-in-unreal-engine?application_version=5.8).
+For more information, see [Light Mixer](using-the-light-mixer-in-unreal-engine.md).
 
 ## Environment Light Mixer
 
@@ -26,7 +28,7 @@ For artists and designers, this window simplifies and can speed up your workflow
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/8ebf2cd9-acf7-45d9-b8d0-2b760fb4dfde)
 
-For more information, see [Environment Light Mixer](https://dev.epicgames.com/documentation/unreal-engine/environment-light-mixer-in-unreal-engine?application_version=5.8).
+For more information, see [Environment Light Mixer](environment-light-mixer-in-unreal-engine.md).
 
 ## Fog Effects
 
@@ -34,45 +36,15 @@ Fog effects are useful for adding ambiance to the world and setting the mood for
 
 ![volumetric fog](https://dev.epicgames.com/community/api/documentation/image/4c052ed9-d873-4b47-a5fd-9d632bbf34a7)
 
-The [Sky Atmosphere](https://dev.epicgames.com/documentation/unreal-engine/sky-atmosphere-component-in-unreal-engine?application_version=5.8) includes its own scattering and height fog simulation, but also works well with the Exponential Height Fog to support all types of lights in the scene.
+The [Sky Atmosphere](sky-atmosphere-component-in-unreal-engine.md) includes its own scattering and height fog simulation, but also works well with the Exponential Height Fog to support all types of lights in the scene.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27100313,
-  "caption_left": "Sky Atmosphere's Height Fog",
-  "image_right_id": 27100315,
-  "caption_right": "Sky Atmosphere | with Exponential Height Fog",
-  "image_left": {
-    "id": 27100313,
-    "file_name": "SkyAtmos_HeightFog.png",
-    "file_size": 2924348,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T16:50:29.604+00:00",
-    "height": 1014,
-    "width": 1916,
-    "storage_key": "49ca714e-6ea3-41df-8a34-ee551a98ed2f",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27100315,
-    "file_name": "ExpoHeightFog_2.png",
-    "file_size": 2744450,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T16:50:29.694+00:00",
-    "height": 1014,
-    "width": 1916,
-    "storage_key": "37f66ea6-2f40-44fb-b596-d740e801b020",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "49ca714e-6ea3-41df-8a34-ee551a98ed2f",
-  "image_right_storage_key": "37f66ea6-2f40-44fb-b596-d740e801b020",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Sky Atmosphere's Height Fog](https://dev.epicgames.com/community/api/documentation/image/49ca714e-6ea3-41df-8a34-ee551a98ed2f)
+
+_Sky Atmosphere's Height Fog_
+
+![Sky Atmosphere | with Exponential Height Fog](https://dev.epicgames.com/community/api/documentation/image/37f66ea6-2f40-44fb-b596-d740e801b020)
+
+_Sky Atmosphere | with Exponential Height Fog_
 
 When the Project Setting **Support Sky Atmosphere Affecting Height Fog** is enabled, any contribution from Exponential Height Fog is additive. The Sky Atmosphere's height fog is applied on top of the Exponential Height Fog colors. However, should the **Fog Inscattering Color** and **Directional Inscattering Color** be set to black, the Sky Atmosphere will directly affect and influence the coloring of any Exponential Height Fog in the scene.
 
@@ -82,11 +54,11 @@ Additionally, you can use locally placed fog volumes, called Local Fog Volumes, 
 
 ### Fog Effects Topics
 
-- [Related Document](en-us/unreal-engine/exponential-height-fog-in-unreal-engine.md)
+- [Exponential Height Fog](exponential-height-fog-in-unreal-engine.md) — An overview of the height-based, distant fog system.
 
-- [Related Document](en-us/unreal-engine/local-fog-volumes-in-unreal-engine.md)
+- [Local Fog Volumes](local-fog-volumes-in-unreal-engine.md) — An overview of locally placed volumes to create height-based fog effects.
 
-- [Related Document](en-us/unreal-engine/volumetric-fog-in-unreal-engine.md)
+- [Volumetric Fog](volumetric-fog-in-unreal-engine.md) — An overview of the volumetric fog and lighting options available with the Exponential Height Fog Component.
 
 ## Atmosphere, Cloud, and World Lighting Effects
 
@@ -107,24 +79,24 @@ With **Real Time Capture** enabled on the Sky Light, use the keyboard shortcut *
 
 ### Atmosphere, Clouds, and World Lighting Topics
 
-- [Related Document](en-us/unreal-engine/sky-atmosphere-component-in-unreal-engine.md)
+- [Sky Atmosphere Component](sky-atmosphere-component-in-unreal-engine.md) — A physically-based sky and atmosphere rendering system with time-of-day features and ground-to-space view transitions featuring aerial perspective.
 
-- [Related Document](en-us/unreal-engine/volumetric-cloud-component-in-unreal-engine.md)
+- [Volumetric Cloud Component](volumetric-cloud-component-in-unreal-engine.md) — Real-time cloud rendering using volumetric materials.
 
-- [Related Document](en-us/unreal-engine/directional-lights-in-unreal-engine.md)
+- [Directional Lights](directional-lights-in-unreal-engine.md) — The basics of understanding directional lights.
 
-- [Related Document](en-us/unreal-engine/sky-lights-in-unreal-engine.md)
+- [Sky Lights](sky-lights-in-unreal-engine.md) — The basics of understanding sky lighting.
 
-- [Related Document](en-us/unreal-engine/heterogeneous-volumes-in-unreal-engine.md)
+- [Heterogeneous Volumes](heterogeneous-volumes-in-unreal-engine.md) — Use the Heterogeneous Volume component to render volume-domain materials that sample from Sparse Volume Textures.
 
 ### Atmosphere, Clouds, and World Lighting Properties Reference
 
-- [Related Document](en-us/unreal-engine/sky-atmosphere-component-properties-in-unreal-engine.md)
+- [Sky Atmosphere Component Properties](sky-atmosphere-component-properties-in-unreal-engine.md) — Settings and property reference for the Sky Atmosphere Component.
 
-- [Related Document](en-us/unreal-engine/volumetric-cloud-component-properties-in-unreal-engine.md)
+- [Volumetric Cloud Component Properties](volumetric-cloud-component-properties-in-unreal-engine.md) — Settings and property reference for the Volumetric Clouds Component.
 
 ## Material and Sparse Volume Texture Assets
 
-- [Related Document](en-us/unreal-engine/sparse-volume-textures-in-unreal-engine.md)
+- [Sparse Volume Textures](sparse-volume-textures-in-unreal-engine.md) — An asset that stores baked simulation data representing volumetric media, such as smoke, fire, and water.
 
-- [Related Document](en-us/unreal-engine/volumetric-cloud-material-in-unreal-engine.md)
+- [Volumetric Cloud Material](volumetric-cloud-material-in-unreal-engine.md) — The default volumetric material used to create various types of cloud types, shapes, and effects.

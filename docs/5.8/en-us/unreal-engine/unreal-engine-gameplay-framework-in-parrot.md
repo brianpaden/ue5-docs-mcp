@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-When learning the basics of Unreal Engine, you should learn how the [Unreal Gameplay Framework](https://dev.epicgames.com/documentation/unreal-engine/gameplay-framework-in-unreal-engine?application_version=5.8) works. In this document, we’ll cover how we’ll set up the game mode and game state classes for Parrot.
+Learn how Parrot uses the Unreal Engine Gameplay Framework.
+
+When learning the basics of Unreal Engine, you should learn how the [Unreal Gameplay Framework](gameplay-framework-in-unreal-engine.md) works. In this document, we’ll cover how we’ll set up the game mode and game state classes for Parrot.
 
 ## Game Mode
 
@@ -37,7 +39,7 @@ To create a game state for Parrot, follow these steps:
 
 ## Game Mode and Game State Concept Review
 
-For more information about game mode and game state, see [Game Mode and Game State](https://dev.epicgames.com/documentation/unreal-engine/game-mode-and-game-state-in-unreal-engine?application_version=5.8). As new classes are created throughout development, remember to update your game mode and game state.
+For more information about game mode and game state, see [Game Mode and Game State](game-mode-and-game-state-in-unreal-engine.md). As new classes are created throughout development, remember to update your game mode and game state.
 
 The game mode can also be set per map. The Main Menu in Parrot uses a different game mode than the one that is used by levels in the game.
 
@@ -59,10 +61,10 @@ To create a game instance for Parrot, follow these steps:
 
 ## Level Streaming Example
 
-In Parrot, different maps are specific to different game modes, and the game instance tells the game which map should be loaded using `UParrotMapDataAsset` files. These are [data assets](https://dev.epicgames.com/documentation/unreal-engine/data-assets-in-unreal-engine?application_version=5.5) that contain a soft object pointer to a map file. These assets are organized on the game instance and can cycle through them as the player progresses through the game. Since this is on the game instance, you can always stream the next level in from anywhere. The player controller listens for game state changes and then call into the game instance as needed.
+In Parrot, different maps are specific to different game modes, and the game instance tells the game which map should be loaded using `UParrotMapDataAsset` files. These are [data assets](data-assets-in-unreal-engine.md) that contain a soft object pointer to a map file. These assets are organized on the game instance and can cycle through them as the player progresses through the game. Since this is on the game instance, you can always stream the next level in from anywhere. The player controller listens for game state changes and then call into the game instance as needed.
 
 The following screenshot shows a Blueprint that uses the **Stream Level** node and **Async Load Asset** node to asynchronously load the soft object reference to a **ParrotMapDataAsset**. Then, the **Open Level** node is called without having to wait for a synchronous load, since the level has already been loaded. The **CommonLoadingScreen** plugin is also used here. The loading screen widget will be invoked during the preload of the next map and removed during the postload.
 
 ![The Blueprint that asynchronously loads the soft object reference.](https://dev.epicgames.com/community/api/documentation/image/892e45a9-0baf-4b64-a8cf-fbb6e628ff59)
 
-For more details on the loading screen and why Parrot does an asynchronous load instead of a synchronous one here, see the [User Interface for Parrot](https://dev.epicgames.com/documentation/unreal-engine/user-interface-for-parrot-in-unreal-engine?application_version=5.8) documentation.
+For more details on the loading screen and why Parrot does an asynchronous load instead of a synchronous one here, see the [User Interface for Parrot](user-interface-for-parrot-in-unreal-engine.md) documentation.

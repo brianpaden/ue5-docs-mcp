@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of the Online User Interface.
+
 The **OnlineUser Interface** is the central repository for all cached information and metadata about users, both remote and local. This interface also provides reverse-lookup functionality, enabling developers to search for user IDs based on their display names or email addresses and map them back to Unreal Engine's native `FUniqueId` system.
 
 ## Retrieving and Examining User Metadata

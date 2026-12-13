@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An editor plugin that adds an AI search mode to the Content Browser.
+
 **Semantic Search** is an editor plugin that adds an artificial intelligence (AI) search mode to the Content Browser. Instead of matching asset names and tags literally, it can rank assets by visual and contextual meaning.
 
 For example, searching "rusted metal barrel" can return an asset named `M_OldOilDrum` even if those words do not appear in the asset name.
@@ -73,24 +75,8 @@ It calls:
 
 Provider settings are stored in the project's editor per-user settings config under `[/Script/SemanticSearch.SemanticSearchSettings]`.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "API keys will get stored in clear text, even though the editor field is displayed as a password field.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> API keys will get stored in clear text, even though the editor field is displayed as a password field.
 
 Changing any **Provider** setting re-registers the provider, cancels active indexing, and rebuilds the vector index as **Flat** at the configured dimension. Re-index after changing provider values.
 
@@ -131,24 +117,8 @@ For any asset belonging to one of the asset types, we use its editor-cached thum
 
 Unsupported assets are ignored during indexing.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For any semantic search query, unindexed or unsupported assets will not appear in the AI search results, even if they are visible in the Content Browser normally.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For any semantic search query, unindexed or unsupported assets will not appear in the AI search results, even if they are visible in the Content Browser normally.
 
 ## Search
 
@@ -186,24 +156,8 @@ The plugin fills the search box with `/find-similar <AssetObjectPath>` and retur
 
 The right-click menu item is only shown when AI mode is active, exactly one asset is selected, and the index has at least one vector. If the selected asset itself is not indexed, the search returns no results.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "By default,&nbsp;Find Similar&nbsp;will only find similar assets within your current folder. To find similar assets across your entire project, change the root folder to /All in the content browser folder selector.&nbsp;&nbsp;",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> By default, Find Similar will only find similar assets within your current folder. To find similar assets across your entire project, change the root folder to /All in the content browser folder selector.
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/312a25cc-133e-4dfa-8d28-6ab0c73fd9f7)
 
@@ -270,24 +224,8 @@ These are the other available settings that are found in **Edit > Editor Prefere
 | **Max Concurrent Caption Requests** | 256 | Caps in-flight captioning requests; excess requests queue locally. |
 | **Max Concurrent Embed Requests** | 256 | Caps in-flight embedding requests; excess requests queue locally. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Lower the concurrent request counts if your provider returns rate-limit errors.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Lower the concurrent request counts if your provider returns rate-limit errors.
 
 ### Search
 

@@ -1,8 +1,10 @@
 # CloseGeometryOnCollection
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/CloseGeometryOnCollection
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/closegeometryoncollection
 
 > Application Version: 5.8
+
+CloseGeometryOnCollection (v1) Close Geometry on Collection Dataflow Node
 
 ### Description
 

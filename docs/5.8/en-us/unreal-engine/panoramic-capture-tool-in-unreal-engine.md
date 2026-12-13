@@ -4,15 +4,21 @@
 
 > Application Version: 5.8
 
+A look at how to use the Stereo Panoramic plugin to capture VR images.
+
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d5f147b0-e6b1-4c54-a1bb-c96cf7577adb/spe_header_00.png)
-
-
-Epic Games no longer supports or maintains the Panoramic Capture Plugin, and it only exists as a reference if you want to create your own solution. The plugin may not work as-is.
+> [!WARNING]
+>
+> Epic Games no longer supports or maintains the Panoramic Capture Plugin, and it only exists as a reference if you want to create your own solution. The plugin may not work as-is.
 
 The Panoramic Capture plugin for Unreal Engine lets you capture still images or movies that can then be viewed or played back in stereo, giving the illusion that the world is being rendered in real time. In the following sections, we will take a look at how to set up and use the Panoramic Capture plugin and also take a look at how you can view the stereo images you create.
 
 ## Starting Out
 
+- [Panoramic Capture Tool Quick Start](panoramic-capture-tool-quick-start-for-unreal-engine.md) — A look at how to use the Panoramic Capture plugin to capture VR images.
 
+- [Panoramic Capture Tips and Tricks](panoramic-capture-tips-and-tricks-for-unreal-engine.md) — Taking a look at how to fix some common issues with the Panoramic Capture tool.
 
 ## Reference
+
+- [Panoramic Capture Reference](panoramic-capture-reference-for-unreal-engine.md) — Descriptions of the various properties available for use with Panoramic Capture.

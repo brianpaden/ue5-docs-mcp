@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Adjust thumbnail display, Asset filtering, and other areas of the Content Browser.
+
 The **Settings** button is located in the top-right corner of the **Content Browser**. Clicking it opens a menu where you can adjust various settings for the current instance of the Content Browser, such as:
 
 * View type (how Assets are displayed: Tiles, Lists, or Columns).
@@ -34,9 +36,9 @@ The **List** view lays out all Assets into a list of thumbnails with names and f
 The **Columns** view lays out all Assets with a spreadsheet-like arrangement of properties, like so:
 
 ![Asset View using the Columns view](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4e987674-4415-470f-86c9-31fd814b0435/asset-view-columns.png)
-
-
-The details displayed change depending on the type of Asset. For example, Blueprint Assets display their Type and Parent Class, and Static Meshes display their vertices and triangles counts.
+> [!TIP]
+>
+> The details displayed change depending on the type of Asset. For example, Blueprint Assets display their Type and Parent Class, and Static Meshes display their vertices and triangles counts.
 
 You can perform the following operations on each column:
 
@@ -92,12 +94,12 @@ Use the **Thumbnail** options to control how thumbnails are generated and displa
 | **Option** | **Description** |
 | --- | --- |
 | **Thumbnail Size** | Choose from one of the five possible sizes for thumbnails that display in the Asset View:   * Tiny * Small * Medium * Large * Huge |
-| **Thumbnail Edit Mode** | If enabled, you can adjust the thumbnails of 3D Assets by left-clicking and dragging inside the thumbnail. When you are finished, click the Done Editing button to save your changes. To revert your changes, click the Undo button in the top-right corner of the thumbnail. Editing an Asset's thumbnail from the Content Browser  You must save your Asset to save the changes you made to its thumbnail.  | |
+| **Thumbnail Edit Mode** | If enabled, you can adjust the thumbnails of 3D Assets by left-clicking and dragging inside the thumbnail. When you are finished, click the Done Editing button to save your changes. To revert your changes, click the Undo button in the top-right corner of the thumbnail. Editing an Asset's thumbnail from the Content Browser [!NOTE]  You must save your Asset to save the changes you made to its thumbnail. | |
 | **Real-Time Thumbnails** | If enabled, Asset thumbnails are rendered in real time. |
 
 ## Content Browser Editor Preferences
 
-You can adjust further settings that affect the Content Browser from the [Editor Preferences](https://dev.epicgames.com/documentation/unreal-engine/unreal-editor-preferences?application_version=5.8) (menu: **Edit > Editor Preferences**, then select the **Content Browser** section).
+You can adjust further settings that affect the Content Browser from the [Editor Preferences](unreal-editor-preferences.md) (menu: **Edit > Editor Preferences**, then select the **Content Browser** section).
 
 | **Setting** | **Description** |
 | --- | --- |

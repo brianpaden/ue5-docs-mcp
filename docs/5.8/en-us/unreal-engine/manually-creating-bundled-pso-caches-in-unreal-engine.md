@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-While the [runtime PSO precaching system](https://dev.epicgames.com/documentation/unreal-engine/pso-precaching-for-unreal-engine?application_version=5.8) should be enough to prevent your game from hitching during PSO compilation, there might be cases where you want to bundle a precreated PSO cache with your game.
+Manually create and bundle a PSO cache with your game.
+
+While the [runtime PSO precaching system](pso-precaching-for-unreal-engine.md) should be enough to prevent your game from hitching during PSO compilation, there might be cases where you want to bundle a precreated PSO cache with your game.
 
 This document describes the processes for generating PSO caches. The information in this document concerns Graphics PSO collection only. Compute shaders automatically generate Compute PSOs when you cook your project (subject to filtering rules governed by r.ShaderPipelineCacheTools.IncludeComputePSODuringCook CVar), and bundling a cache for ray-tracing PSOs is not supported.
 
@@ -29,7 +31,9 @@ This results in the contents for PSO caches varying between different platforms 
 
 If you are shipping on a platform that can use more than one graphics API, and you make it possible for your application to choose between them, you will need to include more than one cache file (one per API) in the build. For example, on Android, OpenGL ES remains a relevant API at the time of writing. If you ship an application on Android with both GLES and Vulkan, you need to collect and include two separate cache files, one for each RHI.
 
-GLES does not have a concept of PSO. Instead, it uses a similar concept called a *program object*.
+> [!NOTE]
+>
+> GLES does not have a concept of PSO. Instead, it uses a similar concept called a *program object*.
 
 Platforms with fixed hardware usually neither need nor benefit from this higher-level PSO cache – they either have their own solutions or are able to avoid the runtime performance penalty altogether. Refer to the particular platform's documentation if developing for such a platform.
 
@@ -38,6 +42,8 @@ Legacy APIs like D3D11 are also not supported by this cache.
 ## Collection Flow
 
 This section assumes that you begin collecting data for a PSO cache from scratch, with a build that has no pre-recorded cache included in it. The collection process for PSO caches is iterative, meaning that rather than starting from a clean slate, you can add to it over time without losing previous data. However, it is usually a good idea to regenerate your PSO caches if the cache files are old, as their contents may not be relevant after substantial code or content changes since they were originally collected. Having stale PSOs in your cache will result in unnecessary longer loading times as those PSOs will be compiled but never used.
+
+![Flow chart depicting the collection cycle for PSO caches.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6eef4f40-e194-4980-980a-b19d75878bcc/pso-chart.png)
 
 Flow chart depicting the collection cycle for PSO caches. Click image to enlarge.
 
@@ -49,7 +55,9 @@ To set up your project to record PSO caches, follow these steps:
 
 1. Open the project's `DefaultEngine.ini` or its `(Platform)Engine.ini`.
 
-   The `(Platform)Engine.ini` file is usually located in the `(Project)/Config/(Platform)` directory. Using this directory prevents other platforms that may not need the PSO cache from picking up the setting.
+   > [!TIP]
+   >
+   > The `(Platform)Engine.ini` file is usually located in the `(Project)/Config/(Platform)` directory. Using this directory prevents other platforms that may not need the PSO cache from picking up the setting.
 2. Set the following value in your `Engine.ini` file:
 
    ```
@@ -205,7 +213,9 @@ Currently, the concept of masks inherently relies on manual collection. By contr
 
 If your game content is split into multiple downloads, it is hard to split the PSO cache into chunks to correspond to independent bundles of content.
 
-This document does not cover splitting the cache. To learn more about cache splitting, see [Cooking and Chunking](https://dev.epicgames.com/documentation/404).
+> [!NOTE]
+>
+> This document does not cover splitting the cache. To learn more about cache splitting, see [Cooking and Chunking](https://dev.epicgames.com/documentation/404).
 
 ## Controlling PSO Compilation
 
@@ -240,11 +250,13 @@ By default, `GameVersion` is taken from the `EngineVersion`, which in turn usual
 
 To prevent the cache file from growing indefinitely large, the application garbage collects entries in it immediately upon loading. This is based on the most recently-used time of an entry and is configurable using the CVar `r.ShaderPipelineCache.UserCacheUnusedElementRetainDays`. The default value is 30 days.
 
-Vulkan and OpenGL ES RHIs have their own, lower-level pipeline cache inside the RHI. After a PSO is compiled (regardless if the source is cache or creation by the code), it will be saved into that cache and picked up on the next start. There may be no need to enable the user cache file when using those graphics APIs.
+> [!NOTE]
+>
+> Vulkan and OpenGL ES RHIs have their own, lower-level pipeline cache inside the RHI. After a PSO is compiled (regardless if the source is cache or creation by the code), it will be saved into that cache and picked up on the next start. There may be no need to enable the user cache file when using those graphics APIs.
 
 ## Interactions Between Manual PSO Cache and Run-Time PSO Precaching
 
-When the runtime [PSO precaching system](https://dev.epicgames.com/documentation/unreal-engine/pso-precaching-for-unreal-engine?application_version=5.8) is enabled, you may find that building a manually-collected cache is not necessary anymore. However, there are some cases where collecting and shipping a manually-built PSO cache may still be beneficial. The following options fine-tune the behavior of the manual cache system when PSO precaching is enabled:
+When the runtime [PSO precaching system](pso-precaching-for-unreal-engine.md) is enabled, you may find that building a manually-collected cache is not necessary anymore. However, there are some cases where collecting and shipping a manually-built PSO cache may still be beneficial. The following options fine-tune the behavior of the manual cache system when PSO precaching is enabled:
 
 | **CVar** | **Description** | **Default Setting** |
 | --- | --- | --- |

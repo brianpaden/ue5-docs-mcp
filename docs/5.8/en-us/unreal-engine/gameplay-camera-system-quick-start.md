@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
+Quick start guide for the Gameplay Camera System in Unreal Engine.
+
 This quick start guide will teach you how to create three different camera rigs by using the **Gameplay Camera System**. These camera rigs will replicate the following camera setups from the templates that come with Unreal Engine:
 
 * Third Person
 * First Person
 * Top Down
 
-To learn more about the system, read the [Gameplay Camera System Overview](https://dev.epicgames.com/documentation/unreal-engine/gameplay-camera-system-overview?application_version=5.8) documentation.
+To learn more about the system, read the [Gameplay Camera System Overview](gameplay-camera-system-overview.md) documentation.
 
 ## Required Setup
 
@@ -213,6 +215,8 @@ Follow these steps to configure the Camera Director:
    * Set the **New Rotation Y (Pitch)** to **-50**.
    * Connect the **Activate Camera Rig** node to the **Set Control Rotation** node, as seen below.![Drag from the Find Evaluation Context Owner Actor node and select Get Controller, then drag from the Get Controller node and select Set Control Rotation](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/23bee084-a96b-40db-aed5-e87abeb4c0b1/gameplay-cameras-quickstart-44.png)
 6. Press **Play** and test the Gameplay Camera System. Press the **1 - 3 keys** to switch between **Camera Rigs** and use the **mouse wheel** to zoom in and out when using the **Third Person** Camera Rig.
+
+   [Video: V\_f35sKS](https://dev.epicgames.com/community/api/cms/videos/V_f35sKS/embed.html)
 
 ### Section Results
 

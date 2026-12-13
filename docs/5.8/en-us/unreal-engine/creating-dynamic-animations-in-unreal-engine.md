@@ -4,25 +4,33 @@
 
 > Application Version: 5.8
 
+Using AnimDynamics to provide physically based secondary animations to a character.
+
 One way you can improve the realism in your character's movement is to provide dynamic animations for items that they may be carrying or wearing.
-With [**AnimDynamics**](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-skeletal-controls-in-unreal-engine?application_version=5.8) those pieces that you would expect to move around as you move in real life (hair, necklaces, bracelets, swords, pouches, etc.) will bounce around and move while your character moves.
+With [**AnimDynamics**](animation-blueprint-skeletal-controls-in-unreal-engine.md) those pieces that you would expect to move around as you move in real life (hair, necklaces, bracelets, swords, pouches, etc.) will bounce around and move while your character moves.
 
 In this How-to we will apply AnimDynamics to a character to achieve the effect seen below:
+
+[Video: 0\_iuhuh27n](https://dev.epicgames.com/community/api/cms/videos/0_iuhuh27n/embed.html)
 
 Above, the character has AnimDynamics applied to the harness and furnace that is being carried around the character's neck. As the character moves, the harness shifts slightly while the furnace has a bit more movement forwards/backwards.
 The amount of movement can be adjusted via the **Details** panel of the AnimDynamics node to achieve the effect you are looking for. Additional constraints can be added as well to manipulate just how the bones move.
 
-If you already have a character with an AnimBlueprint and bones ready to drive with AnimDynamics, you can proceed to step 2.
+> [!NOTE]
+>
+> If you already have a character with an AnimBlueprint and bones ready to drive with AnimDynamics, you can proceed to step 2.
 
 ## 1 - Required Setup
 
 Before we get started with applying dynamic animations to our character we need to set up the character we wish to use. The template characters do not have any dynamic bones we can use so we will retarget animations from the template character over to an Infinity Blade character who has bones that we can influence with AnimDynamics.
 
-For this guide, we created a New Project using the **Blueprint Third Person** template.
-
-We then added the **Infinity Blade: Adversaries** pack which is available for free on the Marketplace to the project.
-
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/435a9e4d-4c7f-45f9-9f02-05c5bbc02b6e/adversariespack.png "AdversariesPack.png")
+> [!NOTE]
+>
+> For this guide, we created a New Project using the **Blueprint Third Person** template.
+>
+> We then added the **Infinity Blade: Adversaries** pack which is available for free on the Marketplace to the project.
+>
+> ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/435a9e4d-4c7f-45f9-9f02-05c5bbc02b6e/adversariespack.png "AdversariesPack.png")
 
 With your **Blueprint Third Person** based template project open and the **Infinity Blade** assets added:
 
@@ -33,7 +41,7 @@ With your **Blueprint Third Person** based template project open and the **Infin
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a801a582-51e4-4be0-94ef-8b952ec4f273/2_setrig-2.png "2_SetRig-2.png")
 
-   We are going to [retarget](https://dev.epicgames.com/documentation/unreal-engine/using-retargeted-animations-in-unreal-engine?application_version=5.8) this character's AnimBlueprint and Animations to an Infinity Blade character.
+   We are going to [retarget](using-retargeted-animations-in-unreal-engine.md) this character's AnimBlueprint and Animations to an Infinity Blade character.
 3. In the **Content Browser** navigate to and open the **SK\_Master\_Grunt\_Skeleton** in the Infinity Blade Adversaries folder.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8b5fff6f-45b4-4d44-8d75-cbfaf4b9117b/3_opengrunt-1.png "3_OpenGrunt-1.png")
@@ -84,9 +92,9 @@ With your **Blueprint Third Person** based template project open and the **Infin
 10. In the **Select Skeleton** window, select the **SK\_Master\_Grunt\_Skeleton** asset then choose **Retarget**.
 
     ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/aa4c5a69-47fe-4c37-bfee-27272517b8cf/7_settarget-1.png "7_SetTarget-1.png")
-
-
-    You can click the **Change...** button to assign where the retargeted assets are copied to if you like.
+    > [!TIP]
+    >
+    > You can click the **Change...** button to assign where the retargeted assets are copied to if you like.
 11. Navigate to the duplicated assets and rename the new AnimBlueprint to **GruntAnimBP**.
 
     ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b5743027-35d6-4c40-9e1c-2b8a428bea79/8_renameanimbp-1.png "8_RenameAnimBP-1.png")
@@ -99,6 +107,8 @@ With your **Blueprint Third Person** based template project open and the **Infin
 14. **Compile** and **Save**, then close the Blueprint.
 
 At this point if you play in the Editor, you should be controlling the Grunt Character who can run and jump with **WASD** and **Spacebar**.
+
+[Video: 1\_xuq2jca2](https://dev.epicgames.com/community/api/cms/videos/1_xuq2jca2/embed.html)
 
 Notice the limited movement of the harness and furnace around the characters neck. It appears relatively static and our character would look more natural if these objects moved along with the character's movement.
 
@@ -143,7 +153,9 @@ In our example, the character is carrying a large furnace around their neck that
 
    The **Setup** and **Constraint** sections are where you define the movement and range of movement for the bone driven by AnimDynamics. The **Box Extent** provides the inertia, the **Local Joint Offset** defines the pivot point, and **Angular Limits** provide the rotational range of movement (which is indicated by the preview visualization options when enabled).
 
-   Please see [**AnimDynamics**](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-skeletal-controls-in-unreal-engine?application_version=5.8) section of Skeletal Controls for more information on Setup and Constraint settings.
+   > [!NOTE]
+   >
+   > Please see [**AnimDynamics**](animation-blueprint-skeletal-controls-in-unreal-engine.md) section of Skeletal Controls for more information on Setup and Constraint settings.
 7. Click **Compile** and notice how the harness object tilts to the side.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/25ed991e-74f8-427a-8c27-e61b33f2d7db/6_furnance1b.png)
@@ -158,6 +170,8 @@ In our example, the character is carrying a large furnace around their neck that
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0dfd0695-7e6f-4989-bdbb-85baf8efbd20/6_furnanced.png)
 9. Select the second **AnimDynamics** node in the sequence and use the following settings.
 
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d1725646-9b84-4eee-a477-1a4d2f386e0f/7_potsettings.png)
+
    *Click for full view.*
 
    With the settings above, we changed the **Bound Bone** to now target the **Furnace\_Pivot** bone in our character which affects the furnace object. We also adjusted the **Twist Axis** so that it twists on the **Y** axis providing back-and-forth movement instead of side-to-side. The Angular Limits are set to **-50** and **50** as the range in which to move.
@@ -166,5 +180,7 @@ In our example, the character is carrying a large furnace around their neck that
 ### End Result
 
 You should now see that the furnace for our example character bounces around as the character moves based on our constraint settings.
+
+[Video: 0\_iuhuh27n](https://dev.epicgames.com/community/api/cms/videos/0_iuhuh27n/embed.html)
 
 Feel free to experiment with the **Box Extent** and **Local Joint Offset** values in the **Setup** section as well as the **Linear** and **Angular Limits** in the **Constraints** section to see how it alters the movement of our bones affected by AnimDynamics.

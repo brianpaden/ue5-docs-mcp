@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Make a character produce different step sounds as they move across different surfaces.
+
 In this section, you’ll add footstep sounds to the player character to add to the realism of running around the level. You will use **Sound Cues** to create different sounds based on the type of surface that the player walks on.
 
 You’ll create **Physical Materials** to represent the surface types. For instance, walking on metal should sound different from walking on stone. You will also create a custom Data Asset that holds the surface and sound information. Using a Data Asset makes it easier to add more surface types and sounds in the future, without modifying the Blueprint code.
@@ -13,7 +15,7 @@ This function will, in turn, call a function inside the Data Asset that returns 
 
 ## Before You Begin
 
-Make sure you understand these topics covered in the previous sections of the **[Art Pass for a Puzzle Adventure Game](https://dev.epicgames.com/documentation/unreal-engine/art-pass-for-a-puzzle-adventure-game?application_version=5.8)** and [Unreal Engine for New Users](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-for-new-users?application_version=5.8):
+Make sure you understand these topics covered in the previous sections of the **[Art Pass for a Puzzle Adventure Game](art-pass-for-a-puzzle-adventure-game.md)** and [Unreal Engine for New Users](unreal-engine-for-new-users.md):
 
 - Creating Sound Cue and Sound Attenuation assets.
 - Blueprint basics, including creating variables and functions, and creating and connecting nodes.
@@ -44,7 +46,7 @@ To create a Sound Cue, follow these steps:
 3. In the **Footsteps** folder, right-click and go to **Audio > Sound Cue**. Name this **SC\_Footsteps\_Metal** and open it. There is already an Output node in this asset, which plays the sound based on the nodes that are connected to it.
 4. Right-click anywhere in the graph and add a **Wave Player** node. ![Image](https://dev.epicgames.com/community/api/documentation/image/b4a7a43a-e4f8-4fa1-80c7-1827aab8ae90)
 5. Select the **Wave Player** node and use the panel on the left side to change the **Sound Wave** to **S\_Metal-1**. ![Image](https://dev.epicgames.com/community/api/documentation/image/22e4e34a-cfce-40f7-af4d-8dfdf0d7a1fa)
-6. Add two more **Wave Player** nodes and repeat the steps for them to select the **S\_Metal-2** and **S\_Metal-3** Sound Wave files you imported in [Set Up Your Project and Import Content](https://dev.epicgames.com/documentation/unreal-engine/artist-01-project-setup-and-content-import?application_version=5.8).
+6. Add two more **Wave Player** nodes and repeat the steps for them to select the **S\_Metal-2** and **S\_Metal-3** Sound Wave files you imported in [Set Up Your Project and Import Content](artist-01-project-setup-and-content-import.md).
 7. Right-click in the graph and add a **Random** node. Click **Add input** in the **Random node** once to add a third input.
 8. Connect each **Wave Player** node to a pin on the **Random** node.
 9. Connect the **Random** node to the **Output** node. ![Image](https://dev.epicgames.com/community/api/documentation/image/20d5e89d-765a-443a-92d0-339b06a05a93)
@@ -53,13 +55,13 @@ To create a Sound Cue, follow these steps:
 Next, create two **Sound Cue** assets, one that randomizes the stone footstep sounds, and one for the default footstep sounds:
 
 1. Create a **Sound Cue** asset named **SC\_Footsteps\_Stone**.
-2. For the **Wave Player** nodes, use the **S\_Stone**-******1** , **S\_Stone-2**, and **S\_Stone**-3**** audio assets you imported in [Set Up Your Project and Import Content](https://dev.epicgames.com/documentation/unreal-engine/artist-01-project-setup-and-content-import?application_version=5.8). ![Image](https://dev.epicgames.com/community/api/documentation/image/aaca62cd-3ee2-47a8-af75-d3f22b387ac6)
+2. For the **Wave Player** nodes, use the **S\_Stone**-******1** , **S\_Stone-2**, and **S\_Stone**-3**** audio assets you imported in [Set Up Your Project and Import Content](artist-01-project-setup-and-content-import.md). ![Image](https://dev.epicgames.com/community/api/documentation/image/aaca62cd-3ee2-47a8-af75-d3f22b387ac6)
 3. Create a **Sound Cue** asset named **SC\_Footsteps\_Default**.
 4. For the **Wave Player** nodes, use the **S\_Default-1, S\_Default-2,** and **S\_Default-3** audio assets. ![Image](https://dev.epicgames.com/community/api/documentation/image/7c2ad45e-ccb8-4b31-8da2-7f30d7cf92cd)
 
 ## Create Physical Materials
 
-Now that you have created your Sound Cues, you will create two [Physical Materials](https://dev.epicgames.com/documentation/unreal-engine/physical-materials-in-unreal-engine?application_version=5.8)to represent each surface type. You’ll later match the footstep sounds to these physical materials.
+Now that you have created your Sound Cues, you will create two [Physical Materials](physical-materials-in-unreal-engine.md)to represent each surface type. You’ll later match the footstep sounds to these physical materials.
 
 A **Physical Material** is used to define the response of a physical object when interacting dynamically with the world. These material can also be used to identify different types of surfaces during gameplay.
 
@@ -85,7 +87,7 @@ To set up a Blueprint Data Asset to control your footstep sounds, follow these s
 2. Right-click and create a **Blueprint Class**.
 3. In the **Pick Parent Class** window, expand the **All Classes** dropdown and search for, then select **PrimaryDataAsset**.
 4. Name this asset **BP\_DA\_FootSteps** and open it.
-5. In the **My Blueprint** panel, add a new variable: Name it **FootStepSounds**. Select it, and in the **Details** panel: Change the **Variable Type** to **Physical Material (Object Reference)**. Change the **Container** to **Map**. Change the **Map Value Type** to **Sound Cue (Object Reference)**. ![Image](https://dev.epicgames.com/community/api/documentation/image/f699fa2b-58f3-435d-8418-a0656b45ad71)
+5. In the **My Blueprint** panel, add a new variable: Name it **FootStepSounds**. Select it, and in the **Details** panel: Change the **Variable Type** to **Physical Material (Object Reference)**. Change the **Container** to **Map**. Change the **Map Value Type** to **Sound Cue (Object Reference)**. > [!NOTE] > The default Variable Type is boolean. Since you can’t map booleans, the **Map** container will not be available if you don't change the Variable Type first. ![Image](https://dev.epicgames.com/community/api/documentation/image/f699fa2b-58f3-435d-8418-a0656b45ad71)
 6. Add another variable: Name it **DefaultFootSteps**. Change its type to **Sound Cue**. Since there is only one Sound Cue for the default footstep sound, and it’ll only play if there is no Physical Material assigned to the object's material, you can change its container type to a single variable. ![Image](https://dev.epicgames.com/community/api/documentation/image/84358840-335b-4c94-b345-f3eef986f056)
 
 A map variable is a data-pair list that links one type of asset to another. The FootStepSounds variable maps each Physical Material to its corresponding Sound Cue.
@@ -142,7 +144,7 @@ To create and set up a new function, follow these steps:
 To set up a line trace between the player and the ground, follow these steps:
 
 1. Drag off the **fnBPLPlayFootStepSound** node’s **exec** pin and add a **Line** **Trace By Channel** node.
-2. From the **Line Trace By Channel** node, drag the **Start** pin and add a **Get Actor Location** node.
+2. From the **Line Trace By Channel** node, drag the **Start** pin and add a **Get Actor Location** node. > [!NOTE] > In the Node Actions list, remember to disable **Context Sensitive** if you have trouble finding a node.
 3. Drag the **Get Actor Location** node’s **Target** pin and add a **Get Player** **Reference** node.
 4. Drag the **Get Player Reference** node’s output pin and add a **Make Array** node.
 5. Connect the **Make Array** node’s array output pin to the **Line Trace By Channel** node’s **Actors to Ignore** pin. ![Image](https://dev.epicgames.com/community/api/documentation/image/4f1d3bd6-9b5d-412f-aa7e-ae1b96f28a83)
@@ -201,24 +203,8 @@ To add the animation’s Notifies to the blueprint and play the footstep sounds,
 
 This will play the footstep sound each time the foot plant notify triggers from the animation blueprint.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If your character uses additional animation blueprints, then you have to add the code to those animation BPs as well.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If your character uses additional animation blueprints, then you have to add the code to those animation BPs as well.
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/91eb6c75-adae-4304-a88b-fbaf744c1011)
 
@@ -261,4 +247,4 @@ If the surface has a Physical Material assigned, you will hear the corresponding
 
 In the next module you will learn how to create a fire effect visual effect and apply it to your fire traps by using the Niagara VFX system.
 
-- [Related Document](en-us/unreal-engine/at12-adding-visual-effects-to-your-game.md)
+- [Add Visual Effects to Your Game](at12-adding-visual-effects-to-your-game.md) — Add visual effects to your game!

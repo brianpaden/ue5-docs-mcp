@@ -1,6 +1,6 @@
 # GetGeometryCollectionAsset
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/GetGeometryCollectionAsset
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getgeometrycollectionasset
 
 > Application Version: 5.8
 

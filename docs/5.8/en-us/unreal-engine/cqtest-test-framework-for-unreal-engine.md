@@ -70,7 +70,7 @@ CQTest provides several test macros:
 | **Macro** | **Description** |
 | --- | --- |
 | `TEST` | Basic test object. |
-| `TEST_CLASS` | Test object with setup, teardown, common state, and grouping. See [Latent Actions](https://dev.epicgames.com/documentation/unreal-engine/cqtest-test-framework-for-unreal-engine?application_version=5.8#latentactions) below for information on the available actions for this macro. |
+| `TEST_CLASS` | Test object with setup, teardown, common state, and grouping. See [Latent Actions](cqtest-test-framework-for-unreal-engine.md#latentactions) below for information on the available actions for this macro. |
 | `TEST_CLASS_WITH_ASSERTS` | Test object with custom asserter. |
 | `TEST_CLASS_WITH_BASE` | Test object that can inherit from a different test object. |
 | `TEST_CLASS_WITH_FLAGS` | Test object that can use different automation test flags. |
@@ -90,7 +90,7 @@ The CQTest framework embraces composition over inheritance. Creating new compone
 | `SpawnHelper` | Eases the ability to spawn actors and other objects. Implemented by `ActorTestSpawner` and `MapTestSpawner`. |
 | `ActorTestSpawner` | Creates a minimal `UWorld` for a test to spawn actors, and manages their despawning. |
 | `MapTestSpawner` | Creates a temporary map or opens a specified level. You can use this to spawn actors in the aforementioned test world. |
-| `CQTestBlueprintHelper` **(Depricated)** | Eases the ability for a test to spawn Blueprint objects, intended to be used with `MapTestSpawner`. Loading Blueprint assets is only intended to work within the Editor context. Tests that make use of the `CQTestBlueprintHelper` should specify the `EAutomationTestFlags::EditorContext` flag.  This is deprecated in favor of using CQTestAssetHelper -- see below in [Helper Objects and Methods](https://dev.epicgames.com/documentation/unreal-engine/cqtest-test-framework-for-unreal-engine?application_version=5.8#helperobjectsandmethods). |
+| `CQTestBlueprintHelper` **(Depricated)** | Eases the ability for a test to spawn Blueprint objects, intended to be used with `MapTestSpawner`. Loading Blueprint assets is only intended to work within the Editor context. Tests that make use of the `CQTestBlueprintHelper` should specify the `EAutomationTestFlags::EditorContext` flag.  [!NOTE]  This is deprecated in favor of using CQTestAssetHelper -- see below in [Helper Objects and Methods](cqtest-test-framework-for-unreal-engine.md#helperobjectsandmethods). |
 | `PIENetworkComponent` | Creates a server and a collection of clients. Good for testing replication. The `PIENetworkComponent` sets up a Server and Client PIE instance which is only usable within the Editor context. Tests that make use of the `PIENetworkComponent` should specify the `EAutomationTestFlags::EditorContext` flag. |
 | `InputTestActions` | Injects `InputActions` to the `Pawn`. |
 | `CQTestSlateComponent` | Notifies the current test when the UI has been updated. |
@@ -228,10 +228,12 @@ The command builder provides commands which wrap around the above mentioned late
 | --- | --- |
 | `Do`/`Then` | Commands which add the `FExecute` latent action with the provided lambda to be executed. |
 | `StartWhen`/`Until` | Commands which add the `FWaitUntil` latent action with the provided lambda to be evaluated. |
-| `WaitDelay` | Command which waits a specified duration before continuing.  Using a timed-wait can introduce flakiness due to variable runtimes and the above `StartWhen`/`Until` commands should be used instead. |
+| `WaitDelay` | Command which waits a specified duration before continuing.  [!WARNING]  Using a timed-wait can introduce flakiness due to variable runtimes and the above `StartWhen`/`Until` commands should be used instead. |
 | `OnTearDown`/`CleanUpWith` | Commands which add the `FExecute` latent action with the provided lambda to be executed after the test. Can be called multiple times to add multiple clean up latent actions. Actions using OnTearDown or CleanUpWith run in reverse order to help avoid confusion. |
 
-The framework does not currently support adding latent actions from within latent actions. Instead, add the actions as a series of self-contained steps.
+> [!WARNING]
+>
+> The framework does not currently support adding latent actions from within latent actions. Instead, add the actions as a series of self-contained steps.
 
 ## CQTest Examples
 

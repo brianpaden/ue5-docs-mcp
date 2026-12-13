@@ -4,35 +4,43 @@
 
 > Application Version: 5.8
 
-This document is a reference guide for the properties of the PolyGroup Edit tool, which provides a suite of operations for editing a mesh with PolyGroups. For an overview of the tool and how to access it, see [PolyGroup Edit](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-in-unreal-engine?application_version=5.8).
+PolyGroup Edit tool's properties for polygon modeling.
 
+This document is a reference guide for the properties of the PolyGroup Edit tool, which provides a suite of operations for editing a mesh with PolyGroups. For an overview of the tool and how to access it, see [PolyGroup Edit](polygroup-edit-tool-in-unreal-engine.md).
 
+[Video: V\_nGqotJ](https://dev.epicgames.com/community/api/cms/videos/V_nGqotJ/embed.html)
 
-Before you start using the PolyGroup Edit tool, we recommend reviewing the [Understanding PolyGroups](https://dev.epicgames.com/documentation/unreal-engine/understanding-polygroups-in-unreal-engine?application_version=5.8) documentation to learn more about PolyGroups and how to create them.
+> [!NOTE]
+>
+> Before you start using the PolyGroup Edit tool, we recommend reviewing the [Understanding PolyGroups](understanding-polygroups-in-unreal-engine.md) documentation to learn more about PolyGroups and how to create them.
 
 The PolyGroup Edit tool consists of the following key sections:
 
-* [Face Edits](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-reference-in-unreal-engine?application_version=5.8#faceedits): Operations for editing the PolyGroup faces of a mesh.
-* [Shape Edits](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-reference-in-unreal-engine?application_version=5.8#shapeedits): Operations for editing the mesh as a whole.
-* [Edge Edits](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-reference-in-unreal-engine?application_version=5.8#edgeedits): Operations for editing the PolyGroup edge of a mesh.
-* [UVs](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-reference-in-unreal-engine?application_version=5.8#uvs): Operations for creating UVs.
-* [Selection](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-reference-in-unreal-engine?application_version=5.8#selectionactions): Operations for highlighting mesh elements (PolyGroup vertices, edges, and faces). You must select an element to use many of the operations in the editing sections.
+* [Face Edits](polygroup-edit-tool-reference-in-unreal-engine.md#faceedits): Operations for editing the PolyGroup faces of a mesh.
+* [Shape Edits](polygroup-edit-tool-reference-in-unreal-engine.md#shapeedits): Operations for editing the mesh as a whole.
+* [Edge Edits](polygroup-edit-tool-reference-in-unreal-engine.md#edgeedits): Operations for editing the PolyGroup edge of a mesh.
+* [UVs](polygroup-edit-tool-reference-in-unreal-engine.md#uvs): Operations for creating UVs.
+* [Selection](polygroup-edit-tool-reference-in-unreal-engine.md#selectionactions): Operations for highlighting mesh elements (PolyGroup vertices, edges, and faces). You must select an element to use many of the operations in the editing sections.
 
-Associated [hotkeys](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-reference-in-unreal-engine?application_version=5.8#hotkeys) are listed at the end of this document.
+Associated [hotkeys](polygroup-edit-tool-reference-in-unreal-engine.md#hotkeys) are listed at the end of this document.
 
-If you click **Accept** or **Cancel** in the [Tool Confirmation](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8#toolsundohistoryandacceptingchanges) panel, the PolyGroup Edit tool closes.
+> [!WARNING]
+>
+> If you click **Accept** or **Cancel** in the [Tool Confirmation](modeling-mode-in-unreal-engine.md#toolsundohistoryandacceptingchanges) panel, the PolyGroup Edit tool closes.
 
 ## Face Edits
 
-The **Face Edits** section includes operations for editing the PolyGroup faces of a mesh. A single triangle can be a PolyGroup face. Before using the operations, you must first select a face. For more information, see the [Selection Filter](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-reference-in-unreal-engine?application_version=5.8#selectionfilter) section.
+The **Face Edits** section includes operations for editing the PolyGroup faces of a mesh. A single triangle can be a PolyGroup face. Before using the operations, you must first select a face. For more information, see the [Selection Filter](polygroup-edit-tool-reference-in-unreal-engine.md#selectionfilter) section.
 
 ### Extrude
 
 The **Extrude** operation protrudes geometry in a positive or negative direction from the set of selected faces and connects them to the mesh with new faces around the selection boundary. New faces inherit the PolyGroup divisions of the adjacent faces. If the selection lies on a mesh boundary (no adjacent faces exist), you can adjust the PolyGroup division of the new faces using the **Use Colinearity for Setting Border Groups** setting in the table below.
 
+![Extrude Modeling Operation](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c3a1f607-32cb-4f02-b0ff-1834a272b635/extrude-operation.png)
+
 Click image to expand.
 
-When you click the Extrude operation, the Tool Properties panel displays the operation's properties. The Extrude operation is also available as a standalone tool in the **Select** category when selecting faces. To learn more about this category, see [Mesh Element Selection](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8#meshelementselection).
+When you click the Extrude operation, the Tool Properties panel displays the operation's properties. The Extrude operation is also available as a standalone tool in the **Select** category when selecting faces. To learn more about this category, see [Mesh Element Selection](modeling-mode-in-unreal-engine.md#meshelementselection).
 
 | **Current Operation** | **Description** |
 | --- | --- |
@@ -43,7 +51,7 @@ When you click the Extrude operation, the Tool Properties panel displays the ope
 | --- | --- |
 | **Distance Mode** | Determines how the extrusion distance is set. You can use the following methods:   * **Click in Viewport:** Mouse movement controls extrusion height and depth. Click in the viewport to complete the extrusion and exit the operation. Using the cursor, you can align the extrusion distance to objects in the level. An additional line from the center of the selection indicates the direction of measurement for the extrusion. * **Fixed:** Set extrusion height or depth from a numerical input (**Distance**). |
 | **Shells to Solids** | Controls whether extruding an entire open-border patch should create a solid or open shell.   * True (enable): Open-border faces are extruded as a solid shell (no holes in the mesh). * False (disable): Open-border faces are extruded with an open shell. |
-| **Direction Mode** | Determines the direction vertices move during extrusion. You can use the following methods:   * **Single Direction:** Extrude all triangles in the same direction regardless of their normals. * **Selected Triangle Normals:** Take the angle-weighted average of the selected triangles around each extruded vertex to determine vertex movement direction. * **Selected Triangle Normals Even:** Similar to Selected Triangle Normals, but also adjust the distance moved in an attempt to keep triangles parallel to their original facing.   + **Max Distance Scale Factor:** Controls the maximum distance vertices can move from the target distance in order to stay parallel with their source triangles.   [See below for examples.](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-reference-in-unreal-engine?application_version=5.8#extrudedirectionmodeexamples) |
+| **Direction Mode** | Determines the direction vertices move during extrusion. You can use the following methods:   * **Single Direction:** Extrude all triangles in the same direction regardless of their normals. * **Selected Triangle Normals:** Take the angle-weighted average of the selected triangles around each extruded vertex to determine vertex movement direction. * **Selected Triangle Normals Even:** Similar to Selected Triangle Normals, but also adjust the distance moved in an attempt to keep triangles parallel to their original facing.   + **Max Distance Scale Factor:** Controls the maximum distance vertices can move from the target distance in order to stay parallel with their source triangles.   [See below for examples.](polygroup-edit-tool-reference-in-unreal-engine.md#extrudedirectionmodeexamples) |
 | **Direction** | The direction of extrusion when Single Direction in the Direction Mode section is active. You can choose from the following:   * **Selection Normal** * **World X** * **World Y** * **World Z** * **Local X** * **Local Y** * **Local Z** |
 
 | **Advanced** | **Description** |
@@ -51,7 +59,7 @@ When you click the Extrude operation, the Tool Properties panel displays the ope
 | **Measure Direction** | The direction to measure the distance of extrusion when Selected Triangle Normalsor Selected Triangle Normals Even and Click In Viewport is active. The extrusion height is set based on the mouse location on the respective axis. You can choose from the following:   * **Selection Normal** * **World X** * **World Y** * **World Z** * **Local X** * **Local Y** * **Local Z** |
 | **Use Colinearity for Setting Border Groups** | Considers edge colinearity for determining how side triangles connecting the extruded face are grouped when extruded faces touch the mesh border.   * If true, side triangles touching the mesh border are grouped per colinear section of boundary. * If false, all side triangles touching the mesh border are grouped as one.   For example, when true, extruding a flat rectangle gives four different PolyGroups on its side rather than one connected PolyGroup. |
 
-Properties for [Options](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-reference-in-unreal-engine?application_version=5.8#options) and [Gizmo](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-reference-in-unreal-engine?application_version=5.8#gizmo) are also available.
+Properties for [Options](polygroup-edit-tool-reference-in-unreal-engine.md#options) and [Gizmo](polygroup-edit-tool-reference-in-unreal-engine.md#gizmo) are also available.
 
 #### Extrude Direction Mode Examples
 
@@ -64,9 +72,11 @@ Properties for [Options](https://dev.epicgames.com/documentation/unreal-engine/p
 
 The **Offset** operation protrudes selected faces similar to the Extrude operation, but defaults to moving faces along vertex normals instead of a single direction.
 
+![Offset Modeling Operation](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a189339d-b18d-48ac-9583-bf637d82815b/offset-operation.png)
+
 Click image to expand.
 
-When you click the Offset operation, the Tool Properties panel displays the operation's properties. The Offset operation is also available as a standalone tool in the **Select** category when selecting faces. To learn more about this category, see [Mesh Element Selection](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8#meshelementselection).
+When you click the Offset operation, the Tool Properties panel displays the operation's properties. The Offset operation is also available as a standalone tool in the **Select** category when selecting faces. To learn more about this category, see [Mesh Element Selection](modeling-mode-in-unreal-engine.md#meshelementselection).
 
 | **Current Operation** | **Description** |
 | --- | --- |
@@ -80,14 +90,14 @@ When you click the Offset operation, the Tool Properties panel displays the oper
 | **Offset** | **Description** |
 | --- | --- |
 | **Shells to Solids** | Controls whether extruding an entire open-border patch should create a solid or open shell.   * True (enable): Open-border faces are extruded as a solid shell (no holes in the mesh). * False (disable): Open-border faces are extruded with an open shell. |
-| **Direction Mode** | Determines the direction vertices move during extrusion. You can use the following methods:   * **Vertex Normals:** Follow the vertex normals regardless of selection. * **Selected Triangle Normals:** Take the angle-weighted average of the selected triangles around each extruded vertex to determine vertex movement direction. * **Selected Triangle Normals Even:** Similar to Selected Triangle Normals, but also adjust the distance moved in an attempt to keep triangles parallel to their original facing.   + **Max Distance Scale Factor:** Controls the maximum distance vertices can move from the target distance in order to stay parallel with their source triangles.   [See below for examples.](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-reference-in-unreal-engine?application_version=5.8#offsetdirectionmodeexamples) |
+| **Direction Mode** | Determines the direction vertices move during extrusion. You can use the following methods:   * **Vertex Normals:** Follow the vertex normals regardless of selection. * **Selected Triangle Normals:** Take the angle-weighted average of the selected triangles around each extruded vertex to determine vertex movement direction. * **Selected Triangle Normals Even:** Similar to Selected Triangle Normals, but also adjust the distance moved in an attempt to keep triangles parallel to their original facing.   + **Max Distance Scale Factor:** Controls the maximum distance vertices can move from the target distance in order to stay parallel with their source triangles.   [See below for examples.](polygroup-edit-tool-reference-in-unreal-engine.md#offsetdirectionmodeexamples) |
 
 | **Advanced** | **Description** |
 | --- | --- |
 | **Measure Direction** | The direction to measure the distance of extrusion when Click In Viewport is active. The extrusion height is set based on the mouse location on the respective axis. You can choose from the following directions:   * **Selection Normal** * **World X** * **World Y** * **World Z** * **Local X** * **Local Y** * **Local Z** |
 | **Use Colinearity for Setting Border Groups** | Considers edge colinearity for determining how side triangles connecting the extruded face are grouped when extruded faces touch the mesh border.   * If true, side triangles touching the mesh border are grouped per colinear section of boundary. * If false, all side triangles touching the mesh border are grouped as one.   For example, when true, extruding a flat rectangle gives four different PolyGroups on its side rather than one connected PolyGroup. |
 
-Properties for [Options](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-reference-in-unreal-engine?application_version=5.8#options) and [Gizmo](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-reference-in-unreal-engine?application_version=5.8#gizmo) are also available.
+Properties for [Options](polygroup-edit-tool-reference-in-unreal-engine.md#options) and [Gizmo](polygroup-edit-tool-reference-in-unreal-engine.md#gizmo) are also available.
 
 #### Offset Direction Mode Examples
 
@@ -98,11 +108,13 @@ Properties for [Options](https://dev.epicgames.com/documentation/unreal-engine/p
 
 ### Push Pull
 
-The **Push Pull** operation extrudes faces that cut or merge mesh parts. You can think of this as performing a boolean operation (like those done by the [Boolean tool](https://dev.epicgames.com/documentation/unreal-engine/boolean-tool-in-unreal-engine?application_version=5.8) between the original mesh and an extruded selection.
+The **Push Pull** operation extrudes faces that cut or merge mesh parts. You can think of this as performing a boolean operation (like those done by the [Boolean tool](boolean-tool-in-unreal-engine.md) between the original mesh and an extruded selection.
+
+![Push Pull Modeling Operation](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/aa849b87-f094-42e5-833f-ef4604b2aa3d/push-pull-operation.png)
 
 Left is the face selection; middle is the Push Pull operation; right is the Extrude operation.
 
-When you click the Push Pull operation, the Tool Properties panel displays the operation's properties. The Push Pull operation is also available as a standalone tool in the **Select** category when selecting faces. To learn more about this category, see [Mesh Element Selection](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8#meshelementselection).
+When you click the Push Pull operation, the Tool Properties panel displays the operation's properties. The Push Pull operation is also available as a standalone tool in the **Select** category when selecting faces. To learn more about this category, see [Mesh Element Selection](modeling-mode-in-unreal-engine.md#meshelementselection).
 
 | **Current Operation** | **Description** |
 | --- | --- |
@@ -115,7 +127,7 @@ When you click the Push Pull operation, the Tool Properties panel displays the o
 
 | **Extrusion Options** | **Description** |
 | --- | --- |
-| **Direction Mode** | Determines the direction vertices move during extrusion before the boolean operation. You can use the following methods:   * **Vertex Normals:** Follow the vertex normals regardless of selection. * **Single Direction:** Move all triangles in the same direction regardless of their normals. * **Selected Triangle Normals:** Take the angle-weighted average of the selected triangles around each extruded vertex to determine vertex movement direction. * **Selected Triangle Normals Even:** Similar to Selected Triangle Normals, but also adjust the distance moved in an attempt to keep triangles parallel to their original facing.   + **Max Distance Scale Factor:** Controls the maximum distance vertices can move from the target distance in order to stay parallel with their source triangles.   [See below for examples.](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-reference-in-unreal-engine?application_version=5.8#pushpulldirectionmodeexamples) |
+| **Direction Mode** | Determines the direction vertices move during extrusion before the boolean operation. You can use the following methods:   * **Vertex Normals:** Follow the vertex normals regardless of selection. * **Single Direction:** Move all triangles in the same direction regardless of their normals. * **Selected Triangle Normals:** Take the angle-weighted average of the selected triangles around each extruded vertex to determine vertex movement direction. * **Selected Triangle Normals Even:** Similar to Selected Triangle Normals, but also adjust the distance moved in an attempt to keep triangles parallel to their original facing.   + **Max Distance Scale Factor:** Controls the maximum distance vertices can move from the target distance in order to stay parallel with their source triangles.   [See below for examples.](polygroup-edit-tool-reference-in-unreal-engine.md#pushpulldirectionmodeexamples) |
 | **Shells to Solids** | Controls whether extruding an entire open-border patch should create a solid or open shell.   * True (enable): Open-border faces are extruded as a solid shell (no holes in the mesh). * False (disable): Open-border faces are extruded with an open shell. |
 
 | **Advanced** | **Description** |
@@ -123,7 +135,7 @@ When you click the Push Pull operation, the Tool Properties panel displays the o
 | **Measure Direction** | The Measure Direction setting is the direction to measure the distance of extrusion when Selected Triangle Normals, Vertex Normals, or Selected Triangle Normals Even is active. The extrusion height is set based on the mouse location on the respective axis. When Single Direction is active, the direction of the extrusion is based on Measure Direction. The setting is only available when Distance Mode is set to Click in Viewport. You can choose from the following directions:   * **Selection Normal** * **World X** * **World Y** * **World Z** * **Local X** * **Local Y** * **Local Z** |
 | **Use Colinearity for Setting Border Groups** | Considers edge colinearity for determining how side triangles connecting the extruded face are grouped when extruded faces touch the mesh border.   * If true, side triangles touching the mesh border are grouped per colinear section of boundary. * If false, all side triangles touching the mesh border are grouped as one.   For example, when true, extruding a flat rectangle gives four different PolyGroups on its side rather than one connected PolyGroup. |
 
-Properties for [Options](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-reference-in-unreal-engine?application_version=5.8#options) and [Gizmo](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-reference-in-unreal-engine?application_version=5.8#gizmo) are also available.
+Properties for [Options](polygroup-edit-tool-reference-in-unreal-engine.md#options) and [Gizmo](polygroup-edit-tool-reference-in-unreal-engine.md#gizmo) are also available.
 
 #### Push Pull Direction Mode Examples
 
@@ -136,7 +148,9 @@ Properties for [Options](https://dev.epicgames.com/documentation/unreal-engine/p
 
 The **Inset** operation contracts a set of selected faces to create new faces. Mouse movement controls the inset distance. Click in the viewport to complete the inset.
 
-When you click the Inset operation, the Tool Properties panel displays the operation's properties.The Inset operation is also available as a standalone tool in the **Select** category. To learn more about this category, see [Mesh Element Selection](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8#meshelementselection).
+[Video: V\_zAaXoz](https://dev.epicgames.com/community/api/cms/videos/V_zAaXoz/embed.html)
+
+When you click the Inset operation, the Tool Properties panel displays the operation's properties.The Inset operation is also available as a standalone tool in the **Select** category. To learn more about this category, see [Mesh Element Selection](modeling-mode-in-unreal-engine.md#meshelementselection).
 
 | **Current Operation** | **Description** |
 | --- | --- |
@@ -149,15 +163,19 @@ When you click the Inset operation, the Tool Properties panel displays the opera
 | **Boundary Only** | Controls whether the operation moves interior vertices as well, or only the boundary vertices. |
 | **Area Scale** | Adjusts area scaling when solving for interior vertices. |
 
-These settings are most noticeable on high-resolution and curved surfaces.
+> [!NOTE]
+>
+> These settings are most noticeable on high-resolution and curved surfaces.
 
-Properties for [Options](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-reference-in-unreal-engine?application_version=5.8#options) and [Gizmo](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-reference-in-unreal-engine?application_version=5.8#gizmo) are also available.
+Properties for [Options](polygroup-edit-tool-reference-in-unreal-engine.md#options) and [Gizmo](polygroup-edit-tool-reference-in-unreal-engine.md#gizmo) are also available.
 
 ### Outset
 
 The **Outset** operation expands the set of selected faces out to create new faces. Mouse movement controls the outset distance. Click in the viewport to confirm the outset distance.
 
-When you click the Outset operation, the Tool Properties panel displays the operation's properties. The Outset operation is also available as a standalone tool in the **Select** category. To learn more about this category, see [Mesh Element Selection](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8#meshelementselection).
+[Video: V\_3Nvhle](https://dev.epicgames.com/community/api/cms/videos/V_3Nvhle/embed.html)
+
+When you click the Outset operation, the Tool Properties panel displays the operation's properties. The Outset operation is also available as a standalone tool in the **Select** category. To learn more about this category, see [Mesh Element Selection](modeling-mode-in-unreal-engine.md#meshelementselection).
 
 | **Current Operation** | Description |
 | --- | --- |
@@ -169,15 +187,17 @@ When you click the Outset operation, the Tool Properties panel displays the oper
 | **Boundary Only** | Controls whether outset operation moves interior vertices as well as border vertices. |
 | **Area Scale** | Adjusts area scaling when solving for interior vertices. |
 
-These settings are most noticeable on high-resolution and curved surfaces.
+> [!NOTE]
+>
+> These settings are most noticeable on high-resolution and curved surfaces.
 
-Properties for [Options](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-reference-in-unreal-engine?application_version=5.8#options) and [Gizmo](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-reference-in-unreal-engine?application_version=5.8#gizmo) are also available.
+Properties for [Options](polygroup-edit-tool-reference-in-unreal-engine.md#options) and [Gizmo](polygroup-edit-tool-reference-in-unreal-engine.md#gizmo) are also available.
 
 ### Bevel
 
 The **Bevel** operation slants the edge loops around the selected faces, creating edge-aligned faces.
 
-When you click the Bevel operation, the Tool Properties panel displays the operation's properties. The Bevel operation is also available as a standalone tool in the **Select** category. To learn more about this category, see [Mesh Element Selection](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8#meshelementselection).
+When you click the Bevel operation, the Tool Properties panel displays the operation's properties. The Bevel operation is also available as a standalone tool in the **Select** category. To learn more about this category, see [Mesh Element Selection](modeling-mode-in-unreal-engine.md#meshelementselection).
 
 | **Current Operation** | Description |
 | --- | --- |
@@ -186,9 +206,9 @@ When you click the Bevel operation, the Tool Properties panel displays the opera
 
 | **Bevel** | Description |
 | --- | --- |
-| **Bevel Distance** | Adjusts the length of the bevel.  Setting the length too high can cause faces to overlap. |
+| **Bevel Distance** | Adjusts the length of the bevel.  [!NOTE]  Setting the length too high can cause faces to overlap. |
 
-Properties for [Options](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-reference-in-unreal-engine?application_version=5.8#options) and [Gizmo](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-reference-in-unreal-engine?application_version=5.8#gizmo) are also available.
+Properties for [Options](polygroup-edit-tool-reference-in-unreal-engine.md#options) and [Gizmo](polygroup-edit-tool-reference-in-unreal-engine.md#gizmo) are also available.
 
 ### Delete
 
@@ -197,6 +217,8 @@ The **Delete** operation removes selected faces. You can also use the hotkeys **
 ### Merge
 
 The **Merge** operation combines the set of selected faces into one, creating a new PolyGroup.
+
+[Video: V\_HWbK2a](https://dev.epicgames.com/community/api/cms/videos/V_HWbK2a/embed.html)
 
 ### Cut Faces
 
@@ -208,11 +230,13 @@ To draw a line, follow these steps:
 2. Move your cursor to set the line direction and distance.
 3. Click to set the cut line.
 
-The cut occurs only on selected faces, including occluded faces, where the drawn line intersects.
+> [!NOTE]
+>
+> The cut occurs only on selected faces, including occluded faces, where the drawn line intersects.
 
+[Video: V\_gVvoHR](https://dev.epicgames.com/community/api/cms/videos/V_gVvoHR/embed.html)
 
-
-When you click the Cut Faces operation, the Tool Properties panel displays the operation's properties. The Cut Faces operation is also available as a standalone tool in the **Select** category. To learn more about this category, see [Mesh Element Selection](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8#meshelementselection).
+When you click the Cut Faces operation, the Tool Properties panel displays the operation's properties. The Cut Faces operation is also available as a standalone tool in the **Select** category. To learn more about this category, see [Mesh Element Selection](modeling-mode-in-unreal-engine.md#meshelementselection).
 
 | **Current Operation** | **Description** |
 | --- | --- |
@@ -223,7 +247,7 @@ When you click the Cut Faces operation, the Tool Properties panel displays the o
 | **Orientation** | Determines how the cutting plane is oriented when splitting the faces. The difference is easier to see when cutting a curved face. You can choose from the following:   * **Face Normals:** The cutting plane is oriented using the normals at the endpoints of the drawn line. * **View Direction:** The cutting plane is oriented to align with the view direction. |
 | **Snap Vertices** | Determines if the cursor should snap to vertices. |
 
-Properties for [Options](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-reference-in-unreal-engine?application_version=5.8#options) and [Gizmo](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-reference-in-unreal-engine?application_version=5.8#gizmo) are also available.
+Properties for [Options](polygroup-edit-tool-reference-in-unreal-engine.md#options) and [Gizmo](polygroup-edit-tool-reference-in-unreal-engine.md#gizmo) are also available.
 
 ### Recalc Normals
 
@@ -236,6 +260,8 @@ The **Recalc Normals** operation recalculates normals for the current set of sel
 ### Flip
 
 The **Flip** operation inverts normals and face orientation for the current set of selected faces.
+
+![ Flip Operation](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b338465f-ce30-4233-b1a8-ad572be3d418/flip-operation.png)
 
 Click image to expand.
 
@@ -251,15 +277,21 @@ The **Retriangulate** operation removes all interior vertices in the selection a
 
 The **Decompose** operation splits each of the selected faces into a separate PolyGroup per triangle.
 
+[Video: V\_IQwLiH](https://dev.epicgames.com/community/api/cms/videos/V_IQwLiH/embed.html)
+
 ### Disconnect
 
 The **Disconnect** operation separates the selected faces at their borders, disconnecting them from the mesh.
+
+![Disconnect Operation](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/57c261ac-0517-468f-b8e1-2a1ee3b4a4a9/disconnect-operation.png)
 
 Click image to expand.
 
 ### Duplicate
 
 The **Duplicate** operation copies the selected faces at their border. Duplicated faces are disconnected from the mesh.
+
+![Duplicate](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0653a1b9-7a7c-41df-a461-bed8638fadf6/duplicate-operation.png)
 
 Click image to expand.
 
@@ -271,7 +303,9 @@ The **Shape Edits** section contains operations for editing the mesh as a whole.
 
 Use the **Insert Edge Loop** operation to insert a chain of edges across quad-like PolyGroups in a mesh. You can only add edges to quad-like faces, which have exactly four corners. You can set multiple insertions while the operation is active.
 
-When you click the Insert Edge Loop operation, the Tool Properties panel displays the operation's properties. The Insert Edge Loop operation is also available as a standalone tool in the **Select** category. To learn more about this category, see [Mesh Element Selection](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8#meshelementselection).
+[Video: V\_raRQiX](https://dev.epicgames.com/community/api/cms/videos/V_raRQiX/embed.html)
+
+When you click the Insert Edge Loop operation, the Tool Properties panel displays the operation's properties. The Insert Edge Loop operation is also available as a standalone tool in the **Select** category. To learn more about this category, see [Mesh Element Selection](modeling-mode-in-unreal-engine.md#meshelementselection).
 
 | **Current Operation** | Description |
 | --- | --- |
@@ -290,7 +324,7 @@ When you click the Insert Edge Loop operation, the Tool Properties panel display
 | **Proportion Offset** | Numerically sets the offset amount. Only available when Interactive is false, and Position Mode is set to Proportion Offset. |
 | **Vertex Tolerance** | Determineshow close a new loop edge needs to pass next to an existing vertex when crossing an edge to use that vertex rather than creating a new one. |
 
-Properties for [Options](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-reference-in-unreal-engine?application_version=5.8#options) and [Gizmo](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-reference-in-unreal-engine?application_version=5.8#gizmo) are also available.
+Properties for [Options](polygroup-edit-tool-reference-in-unreal-engine.md#options) and [Gizmo](polygroup-edit-tool-reference-in-unreal-engine.md#gizmo) are also available.
 
 ### Insert Edge
 
@@ -302,11 +336,13 @@ To insert an edge, follow these steps:
 2. Move your cursor to set the edge direction and distance.
 3. Click a neighboring edge or snap to a vertex to add the new edge.
 
+[Video: V\_OiOHbU](https://dev.epicgames.com/community/api/cms/videos/V_OiOHbU/embed.html)
 
-
-Insert Edge cannot add an edge in cases where doing so would not be enough to divide the given face into separate parts.
-
-For example, it is unable to connect the inner and outer edges of an O-shaped face because the triangles of the face would stay connected in a C-shape, meaning there is no PolyGroup boundary at the new edge. Inserting edges in such situations requires using the Cut Faces tool (which cuts through the entire face, not just between the endpoints) or breaking up the face into new PolyGroups.
+> [!WARNING]
+>
+> Insert Edge cannot add an edge in cases where doing so would not be enough to divide the given face into separate parts.
+>
+> For example, it is unable to connect the inner and outer edges of an O-shaped face because the triangles of the face would stay connected in a C-shape, meaning there is no PolyGroup boundary at the new edge. Inserting edges in such situations requires using the Cut Faces tool (which cuts through the entire face, not just between the endpoints) or breaking up the face into new PolyGroups.
 
 When you click the Insert Edge operation, the Tool Properties panel displays the operation's properties.
 
@@ -323,7 +359,7 @@ When you click the Insert Edge operation, the Tool Properties panel displays the
 | --- | --- |
 | **Vertex Tolerance** | Determines how close a new edge needs to pass next to an existing vertex when crossing an edge to use that vertex rather than creating a new one. Particularly relevant when using Plane Cut mode when there are interior vertices present. |
 
-Properties for [Options](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-reference-in-unreal-engine?application_version=5.8#options) and [Gizmo](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-reference-in-unreal-engine?application_version=5.8#gizmo) are also available.
+Properties for [Options](polygroup-edit-tool-reference-in-unreal-engine.md#options) and [Gizmo](polygroup-edit-tool-reference-in-unreal-engine.md#gizmo) are also available.
 
 ### Simplify by Groups
 
@@ -337,19 +373,25 @@ This process is helpful in cleaning up mesh topology when PolyGroups are simple 
 
 ## Edge Edits
 
-The **Edge Edits** section contains operations for editing the PolyGroup edges of a mesh. Before using the operations, you must select an edge. For more information, see the [Selection Filter](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-reference-in-unreal-engine?application_version=5.8#selectionfilter) section.
+The **Edge Edits** section contains operations for editing the PolyGroup edges of a mesh. Before using the operations, you must select an edge. For more information, see the [Selection Filter](polygroup-edit-tool-reference-in-unreal-engine.md#selectionfilter) section.
 
 ### Weld
 
 The Weld operation merges two selected edges, moving the first selected edge to the second.
 
+[Video: V\_fMOMCm](https://dev.epicgames.com/community/api/cms/videos/V_fMOMCm/embed.html)
+
 ### Straighten
 
 The **Straighten** operation makes each selected edge follow a straight path between its endpoints.
 
+[Video: V\_H0VP9X](https://dev.epicgames.com/community/api/cms/videos/V_H0VP9X/embed.html)
+
 ### Fill Hole
 
 The **Fill Hole** operation fills the adjacent hole for any selected boundary edges.
+
+[Video: V\_xagFJ0](https://dev.epicgames.com/community/api/cms/videos/V_xagFJ0/embed.html)
 
 ### Bevel
 
@@ -363,6 +405,8 @@ The **Bevel** operation slants the selected edges, replacing them with angled fa
 
 The **Bridge** operation creates a new face that connects the selected edges.
 
+[Video: V\_VKZvQw](https://dev.epicgames.com/community/api/cms/videos/V_VKZvQw/embed.html)
+
 ### Simplify
 
 The **Simplify** operation attempts to remove colinear vertices along the edge when doing so does not change the UVs or make low-quality triangles.
@@ -375,13 +419,15 @@ The **UVs** section contains operations for editing the UVs of a mesh.
 
 The **Planar Projection** operation interactively sets UVs on selected faces.
 
+[Video: V\_Ylr9g2](https://dev.epicgames.com/community/api/cms/videos/V_Ylr9g2/embed.html)
+
 To set UVs, follow these steps:
 
 1. Click the face.
 2. Drag the cursor in or out.
 3. Click to set the UV.
 
-The drawn line can snap to vertices, helping control orientation. To learn more about creating and editing UVs, see [UV Editor](https://dev.epicgames.com/documentation/unreal-engine/uv-editor-in-unreal-engine?application_version=5.8). When you click the Planar Projection operation, the Tool Properties panel displays the operation's properties.
+The drawn line can snap to vertices, helping control orientation. To learn more about creating and editing UVs, see [UV Editor](uv-editor-in-unreal-engine.md). When you click the Planar Projection operation, the Tool Properties panel displays the operation's properties.
 
 |  | **Current Operation** | **Description** |
 | --- | --- | --- |
@@ -391,7 +437,7 @@ The drawn line can snap to vertices, helping control orientation. To learn more 
 | --- | --- |
 | **Show Material** | Determines the type of material to set, default or checkerboard. When false, the checkerboard material becomes active. |
 
-Properties for [Options](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-reference-in-unreal-engine?application_version=5.8#options) and [Gizmo](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-reference-in-unreal-engine?application_version=5.8#gizmo) are also available.
+Properties for [Options](polygroup-edit-tool-reference-in-unreal-engine.md#options) and [Gizmo](polygroup-edit-tool-reference-in-unreal-engine.md#gizmo) are also available.
 
 ## Selection Actions
 
@@ -418,7 +464,9 @@ For marquee selection, click and drag in the viewport to select multiple compone
 | Select PolyGroup Edge Loops | Select PolyGroup edge loops. Edge loops are paths through vertices with four attached edges. |
 | Select PolyGroup Ring E | Select ring of PolyGroup edges. Rings are sequences of edges that lie across from each other over a face that has four PolyGroup edges. |
 
-If you cannot select elements as expected, confirm you set your PolyGroups correctly.
+> [!NOTE]
+>
+> If you cannot select elements as expected, confirm you set your PolyGroups correctly.
 
 ## Additional Selection Options
 
@@ -441,7 +489,7 @@ Additional options for visualization.
 | **Visualization Option** | Description |
 | --- | --- |
 | **Show Wireframe** | Creates an outline of your mesh's topology at the triangle level. |
-| **Show Selectable Corners** | Toggle visibility of generated corners. For more information, see the **[Topology Options](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-reference-in-unreal-engine?application_version=5.8#topologyoptions)** section below. |
+| **Show Selectable Corners** | Toggle visibility of generated corners. For more information, see the **[Topology Options](polygroup-edit-tool-reference-in-unreal-engine.md#topologyoptions)** section below. |
 | **Gizmo Visible** | Toggle visibility of the transform gizmo. |
 
 ## Gizmo
@@ -470,8 +518,8 @@ To help generate extra edges and vertices along a PolyGroup boundary where there
 
 | **Topology Options** | **Description** |
 | --- | --- |
-| **Add Extra Corners** | Adds corners at sharp group edge bends to generate PolyGroup vertices. This generation is in addition to the normal corners that are placed at junctions of three or more PolyGroup edges |
-| **Extra Corner Angle Threshold Degrees** | Determines how sharp the angle must be to warrant an extra corner. Lower values require sharper corners, making it more tolerant of curved group edges. The setting is applied either when Regenerate Extra Corners is clicked or after any operation that modifies topology.  If you have unexpected corners (extra vertices and edges) either adjust the angle threshold or disable Add Extra Corners, then click Regenerate Extra Corners. |
+| **Add Extra Corners** | Adds corners at sharp group edge bends to generate PolyGroup vertices. This generation is in addition to the normal corners that are placed at junctions of three or more PolyGroup edges Extra Corners |
+| **Extra Corner Angle Threshold Degrees** | Determines how sharp the angle must be to warrant an extra corner. Lower values require sharper corners, making it more tolerant of curved group edges. The setting is applied either when Regenerate Extra Corners is clicked or after any operation that modifies topology.  [!NOTE]  If you have unexpected corners (extra vertices and edges) either adjust the angle threshold or disable Add Extra Corners, then click Regenerate Extra Corners. |
 | **Regenerate Extra Corners** | Regenerates extra corners. Must be clicked after toggling Add Extra Corners or adjusting the angle threshold. |
 
 ## Hotkeys

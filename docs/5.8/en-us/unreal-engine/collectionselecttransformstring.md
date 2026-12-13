@@ -1,6 +1,6 @@
 # CollectionSelectTransformString
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/CollectionSelectTransformString
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/collectionselecttransformstring
 
 > Application Version: 5.8
 

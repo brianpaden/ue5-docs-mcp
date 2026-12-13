@@ -1,6 +1,6 @@
 # SkeletalMeshToMesh
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SkeletalMeshToMesh
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/skeletalmeshtomesh
 
 > Application Version: 5.8
 

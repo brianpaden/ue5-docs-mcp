@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+System for managing large worlds including origin shifting technology.
+
 **World Composition** has been designed to simplify managing large worlds. One of the goals is to avoid using a
 persistent level to store streaming information as it becomes a bottleneck when a team of level designers want to work
 on levels simultaneously. The persistent level does not store any streaming information and instead scans a folder
@@ -14,24 +16,8 @@ level are unloaded in World Composition. You can load or unload any part of the 
 World Composition relies on a world origin shifting feature which, when used with distance based level streaming,
 allows you to create worlds which are not limited to the `WORLD_MAX` constant value hard-coded into the engine.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "World Composition is a legacy system used for level streaming. It is recommended to use <a href=\"building-virtual-worlds/world-partition\">World Partition</a> for level streaming in projects using Unreal Engine 5.0 or later.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> World Composition is a legacy system used for level streaming. It is recommended to use [World Partition](building-virtual-worlds/world-partition) for level streaming in projects using Unreal Engine 5.0 or later.
 
 ## Activating World Composition
 
@@ -39,7 +25,7 @@ World Composition managed worlds can be activated by switching on **Enable World
 
 You can also disable world origin shifting by switching off Enable World Origin Rebasing flag in World Settings.
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/ab609bde-7b24-4f69-b3cf-2cdb8b4ecb46)
+![Image](https://dev.epicgames.com/community/api/documentation/image/648fc0a9-2479-4843-816c-65d9678af506)
 
 ## Levels Hierarchy
 
@@ -48,7 +34,7 @@ this window, click on the **Windows** menu, and then select Levels.
 
 The entries in the Levels window represent your world hierarchy.
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/2870dfce-6c8f-48c4-9301-bef766679118)
+![Image](https://dev.epicgames.com/community/api/documentation/image/e737cd9d-cf34-406f-a767-b482bc1d99bc)
 
 The level with its name in blue text is the current level. Currently loaded levels will have their names in white text, while levels that are unloaded have grayed-out names.
 
@@ -61,11 +47,11 @@ In the Levels window, you can lock and save levels, as well as open the **Level 
 
 When Enable World Composition is on, there is a button to open World Composition at the top of the Levels window.
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/dd2899d9-dee5-4514-b55d-e38423c0c588)
+![Image](https://dev.epicgames.com/community/api/documentation/image/70afea1c-34d9-4ca7-86f8-5f531a81def7)
 
 Here, you can see the layout of your world.
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/7aa5a7fc-162e-4090-b534-e371da29183a)
+![Image](https://dev.epicgames.com/community/api/documentation/image/d3cf3650-cec6-4362-9e56-5d7388cd3373)
 
 ### Layers
 
@@ -90,31 +76,12 @@ dragging levels, they will snap to the edges of other levels. Holding the **Cont
 use the Level Editor's snapping settings. Note that level position is stored as integer coordinates, so for exact matching of adjacent
 level tiles, your levels must have integer bounds sizes.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Levels based on Landscape Actors have snapping based on the base landscape component size. This is done to enable seamless\nediting between Landscape Actors in different levels.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "All Landscape Actors will have transformations disabled in the Editor Viewport to ensure that the landscape cannot be moved by an arbitrary amount and\nlose its ability to be aligned with other landscape levels.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Levels based on Landscape Actors have snapping based on the base landscape component size. This is done to enable seamless
+> editing between Landscape Actors in different levels.
+>
+> All Landscape Actors will have transformations disabled in the Editor Viewport to ensure that the landscape cannot be moved by an arbitrary amount and
+> lose its ability to be aligned with other landscape levels.
 
 The first time a level is loaded in World Composition, a new Level Bounds Actor is automatically created in the level.
 The Level Bounds Actor is used to calculate the size of the level.
@@ -124,26 +91,10 @@ Actors, like skyboxes, can have very large bounding boxes, which will result in 
 If you have Actors like this that you do not want to include in the level bounds calculations, you can disable
 automatic level bounds calculations and set a fixed size for the Level Bounds Actor.
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/f0f59bba-76c8-4219-81bb-3ab5377a434d)
+![Image](https://dev.epicgames.com/community/api/documentation/image/bacbc7d8-15a3-4af1-840f-cbfac6c57db2)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Currently, Realtime must be enabled in the viewports for the Level Bounds Actor to function.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Currently, Realtime must be enabled in the viewports for the Level Bounds Actor to function.
 
 The minimap has a yellow square indicating the safe edit area. The safe edit area's size is equal to the `WORLD_MAX` constant in the engine.
 Levels outside of this area will be hidden automatically, and their level images will reflect this. World Composition tries to
@@ -153,7 +104,7 @@ transformations when they are saved, so saving a level that is currently shifted
 
 ### UI Key
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/bc24f3a5-521b-4c83-9202-5dd1e28ce1a3)
+![Image](https://dev.epicgames.com/community/api/documentation/image/eff259db-df82-41c0-b648-fa99405f877d)
 
 | Number | Status Bar | Description |
 | --- | --- | --- |
@@ -170,7 +121,7 @@ transformations when they are saved, so saving a level that is currently shifted
 To see the details for any level in the Level window, select it and then click on the magnifying glass icon in the toolbar. This will summon the
 **Level Details** window, where you can also swap between available levels' information with a dropdown menu.
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/42ac4374-1093-4f15-af25-737daa5fc21f)
+![Image](https://dev.epicgames.com/community/api/documentation/image/df2429eb-b6b7-49d1-a908-ef39bbbeed62)
 
 ### Tile Settings
 
@@ -206,7 +157,7 @@ The World Composition editor supports shifting of the world origin by some arbit
 Right now world origin shifting is not supported in the multiplayer games. Here are two solutions that can be implemented for your specific needs:
 
 1. Implement your own server solution. MMO licensees mostly do this.
-2. Implement some layer between clients and unreal dedicated servers which will transform shifted absolute positions from the clients and route them to the right dedicated server, which only holds part of the world where client is.
+2. Implement some layer between clients and Unreal Engine dedicated servers which will transform shifted absolute positions from the clients and route them to the right dedicated server, which only holds part of the world where client is.
 
 However if you disable world origin, shifting you can run a tiled world with a dedicated server.
 Dedicated servers will load all distance dependent levels, and each connected client will work as usual loading only level that satisfy streaming distance settings. A server holds a list of visible levels for each client and filters Actor replication by this list.
@@ -219,7 +170,7 @@ Dedicated servers will load all distance dependent levels, and each connected cl
 
 In the **Levels** panel toolbar you can find an option for importing tiled landscape. Tiled landscapes are created from a tiled heightmap, where each heightmap tile will represent a level with a landscape Actor in it. Tiled heightmaps/weightmaps can be exported from an application like World Machine. Adjacent heightmaps tiles should share border vertices ("Share edge vertices" in World Machine). And, each tile resolution should follow the recommendations from this page .
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/fd373f8d-d497-4cfb-ada8-84a711e17b6b)
+![Image](https://dev.epicgames.com/community/api/documentation/image/2754b8af-cf4b-4b0f-afdf-9c5690bdba49)
 
 | Setting | Description |
 | --- | --- |

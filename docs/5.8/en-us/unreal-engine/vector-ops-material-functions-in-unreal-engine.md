@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Functions built to handle vector mathematics, such as calculating a Fresnel effect.
+
 The VectorOps category contains special Material functions for applying various vector-based math equations.
 
 ## Fresnel

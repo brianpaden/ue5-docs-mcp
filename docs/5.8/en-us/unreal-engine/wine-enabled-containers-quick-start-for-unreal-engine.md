@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Get started using Unreal Engine with Wine in containers.
+
 ## Prerequisite Topics
 
 In order to understand and use the content on this page, make sure you are familiar with the following topics:
@@ -11,7 +13,7 @@ In order to understand and use the content on this page, make sure you are famil
 * [Installing Unreal Engine](https://dev.epicgames.com/documentation/404)
 * [Building container images](https://docs.docker.com/get-started/docker-concepts/building-images/)
 * [Running containers](https://docs.docker.com/engine/containers/run/)
-* Using [Unreal Automation Tool](https://dev.epicgames.com/documentation/unreal-engine/unreal-automation-tool-for-unreal-engine?application_version=5.8)
+* Using [Unreal Automation Tool](unreal-automation-tool-for-unreal-engine.md)
 
 This Quick Start is designed to help you build Wine-enabled container images for use with the Unreal Engine, capable of running Windows development and cloud deployment workflows on Linux. The following topics will be covered in this guide:
 
@@ -19,15 +21,17 @@ This Quick Start is designed to help you build Wine-enabled container images for
 * Downloading the Wine Resources repository which contains scripts for building Wine-enabled container images.
 * Building a Linux container image that includes both Unreal Engine and Wine for running Windows workloads.
 
-The container image built by following these instructions does not include a C++ compiler toolchain. As a result, it cannot be used to package Unreal Engine projects that include C++ code. The container image can be used to package projects that contain only Blueprint scripts.
+> [!NOTE]
+>
+> The container image built by following these instructions does not include a C++ compiler toolchain. As a result, it cannot be used to package Unreal Engine projects that include C++ code. The container image can be used to package projects that contain only Blueprint scripts.
 
 ## Requirements
 
-To build and run the Wine container image for this Quick Start, your computer will need to meet the hardware and software requirements listed in the Linux containers section of the [Hardware and Software Requirements](https://dev.epicgames.com/documentation/unreal-engine/hardware-and-software-requirements-for-wine-containers-for-unreal-engine?application_version=5.8) page.
+To build and run the Wine container image for this Quick Start, your computer will need to meet the hardware and software requirements listed in the Linux containers section of the [Hardware and Software Requirements](hardware-and-software-requirements-for-wine-containers-for-unreal-engine.md) page.
 
 Additionally, you will need the following software installed on your computer to follow this guide:
 
-* Docker with Docker Engine version 23.0.0 or newer. See [Installing Docker](https://dev.epicgames.com/documentation/unreal-engine/wine-enabled-containers-quick-start-for-unreal-engine?application_version=5.8#installingdocker) below.
+* Docker with Docker Engine version 23.0.0 or newer. See [Installing Docker](wine-enabled-containers-quick-start-for-unreal-engine.md#installingdocker) below.
 * Python version 3.7 or newer. Visit [python.org](https://www.python.org/) to download and install Python.
 
 ## Installing Docker
@@ -74,7 +78,9 @@ For this step you will require a copy of Unreal Engine for Windows. The recommen
 
 Copy the contents of Unreal Engine's root directory (which includes `Engine/`) to the `WineResources/examples/quickstart/wrap-installed-build/context/UnrealEngine/` directory.
 
-When copying the Installed Build files under Windows, you may encounter an error if any of the destination file paths exceed the [maximum path length limit](https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation). To avoid this, either ensure the destination directory has a short path (for example, by storing the local copy of the Wine Resources repository in the root of a drive, such as `C:\WineResources`), or follow Microsoft's [instructions to enable long path support](https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation?#enable-long-paths-in-windows-10-version-1607-and-later).
+> [!WARNING]
+>
+> When copying the Installed Build files under Windows, you may encounter an error if any of the destination file paths exceed the [maximum path length limit](https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation). To avoid this, either ensure the destination directory has a short path (for example, by storing the local copy of the Wine Resources repository in the root of a drive, such as `C:\WineResources`), or follow Microsoft's [instructions to enable long path support](https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation?#enable-long-paths-in-windows-10-version-1607-and-later).
 
 Open a Command Prompt (or Terminal) window and change your working directory to `WineResources/examples/quickstart/wrap-installed-build/`. To build a new container image that includes both Wine and Unreal Engine, run the appropriate wrapper script depending on the operating system:
 
@@ -85,7 +91,9 @@ The wrapper script will run the Python build script itself, using the appropriat
 
 Once the build completes, the container image will be available with the tag `epicgames/unreal-engine:dev-wine-blueprintonly-<VERSION>`, where `<VERSION>` is the version of Unreal Engine that the container image was built for.
 
-The Dockerfile step that copies the Installed Build files into the container image may take a long time to complete (that is, over an hour on many systems, and potentially multiple hours under Windows when using Docker Desktop with WSL2). There is no output to indicate the progress of the copy operation, so it may appear to have frozen, but this is almost certainly not the case and you will simply need to wait for it to complete.
+> [!NOTE]
+>
+> The Dockerfile step that copies the Installed Build files into the container image may take a long time to complete (that is, over an hour on many systems, and potentially multiple hours under Windows when using Docker Desktop with WSL2). There is no output to indicate the progress of the copy operation, so it may appear to have frozen, but this is almost certainly not the case and you will simply need to wait for it to complete.
 
 ## Use the Wine-Enabled Unreal Engine Container Image
 
@@ -93,14 +101,15 @@ With the Wine-enabled Unreal Engine container image created, you can now package
 
 The code below demonstrates how to package a project using Unreal Automation Tool in a Wine image built for Unreal Engine 5.5.0:
 
-Replace `<PATH_TO_PROJECT>` with the path to the directory that contains the Unreal Engine project that you want to package (this is the directory that contains the `.uproject` file). Replace `<UPROJECT_FILE>` with the name of the `.uproject` file.
+> [!NOTE]
+>
+> Replace `<PATH_TO_PROJECT>` with the path to the directory that contains the Unreal Engine project that you want to package (this is the directory that contains the `.uproject` file). Replace `<UPROJECT_FILE>` with the name of the `.uproject` file.
 
 Choose your operating system
 
 Windows
 macOS
 Linux
-
 
 ```
 docker run --rm -v "<PATH_TO_PROJECT>:/project" ^
@@ -117,8 +126,6 @@ docker run --rm -v "<PATH_TO_PROJECT>:/project" ^
 
 If you are running the command in a PowerShell window rather than a Command Prompt window then you will need to replace the caret escape characters (`^`) at the end of each line with backtick escape characters instead (`).
 
-
-
 ```
 docker run --rm -v "<PATH_TO_PROJECT>:/project" \
 "epicgames/unreal-engine:dev-wine-blueprintonly-5.5.0" \
@@ -131,8 +138,6 @@ docker run --rm -v "<PATH_TO_PROJECT>:/project" \
     -clientconfig=Development \
     -archive -archivedirectory='Z:/project/archive'"
 ```
-
-
 
 ```
 docker run --rm -v "<PATH_TO_PROJECT>:/project" \

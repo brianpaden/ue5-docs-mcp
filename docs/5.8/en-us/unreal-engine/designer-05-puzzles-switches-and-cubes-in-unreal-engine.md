@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+In the first part of the platformer puzzle section, use materials, physics, and blueprints to create a switch that’s activated by a cube.
+
 In this tutorial, you’ll create a platforming puzzle by building two common gameplay objects:
 
 - A pressure-plate switch.
@@ -13,13 +15,13 @@ You’ll use level design and game mechanics such as **time**, **physics**, and 
 
 ## Before You Begin
 
-This tutorial assumes you already have an understanding of the following topics, which are covered in the previous sections of the [Design a Puzzle Adventure](https://dev.epicgames.com/documentation/unreal-engine/design-a-puzzle-adventure-game-in-unreal-engine?application_version=5.8):
+This tutorial assumes you already have an understanding of the following topics, which are covered in the previous sections of the [Design a Puzzle Adventure](design-a-puzzle-adventure-game-in-unreal-engine.md):
 
 - Materials
 - Blueprints and variables
 - Blueprint Interfaces
 
-You’ll need the following assets created in [Create a Key](https://dev.epicgames.com/documentation/unreal-engine/designer-02-create-a-key-in-unreal-engine?application_version=5.8).
+You’ll need the following assets created in [Create a Key](designer-02-create-a-key-in-unreal-engine.md).
 
 - `M_BasicColor_Blue`
 
@@ -56,47 +58,15 @@ The difficulty of the task combined with the severity of the consequences can im
 
 ![Expected-player-response-to-game-consequences](https://dev.epicgames.com/community/api/documentation/image/e253b271-1204-4145-9f17-40287b7cb423)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Unnecessarily difficult tasks with low consequences or payoff can cause player <i>frustration</i>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Unnecessarily difficult tasks with low consequences or payoff can cause player *frustration*.
 
 The amount of tension when performing a task can impact the amount of satisfaction the player feels when they meet a win condition. Satisfaction, especially when combined with a reward, creates motivation to continue playing.
 
 ![Emotional-progression-path-chart-during-gameplay](https://dev.epicgames.com/community/api/documentation/image/4de43284-58c9-4dac-ac65-99b5d777b9dd)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "A <b>win condition</b> is a condition that the player must meet to successfully complete a task.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> A **win condition** is a condition that the player must meet to successfully complete a task.
 
 ## Create a Switch
 
@@ -122,24 +92,8 @@ Since the switch has two states (**on** and **off**), you can use materials to v
 
 For the switch’s off state, you'll use `M_BasicColor_Blue` and for the on state you’ll create an **emissive** material.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "An emissive material emits light.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> An emissive material emits light.
 
 To create the emissive material, follow these steps:
 
@@ -157,24 +111,8 @@ Your Materials folder should now look like this:
 
 ![A-collection-of-basic-colors-in-the-content-drawer-materials-folder](https://dev.epicgames.com/community/api/documentation/image/819d1c79-05ce-4081-bd39-1ef3766f3e0d)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Because <code class=\"inline-code\">M_EmissiveColor</code> is the only emissive material in this tutorial, you don’t need to create any instances. However, material instances are an elegant way of keeping your project modular and working efficiently in a development environment.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Because `M_EmissiveColor` is the only emissive material in this tutorial, you don’t need to create any instances. However, material instances are an elegant way of keeping your project modular and working efficiently in a development environment.
 
 Next, you’ll build the switch.
 
@@ -182,24 +120,8 @@ Next, you’ll build the switch.
 
 The switch will be a Blueprint that consists of a static mesh and a box collision. The box collision will detect contact with the player, which triggers the switch’s on and off states.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<a data-document-id=\"3229725\" href=\"https://dev.epicgames.com/documentation/unreal-engine/collision-in-unreal-engine---overview?application_version=5.8\">Collision</a> is the detection of two objects coming into contact at runtime. Box collisions, along with sphere and capsule collisions, are volumes used to make these detections. For example, hitboxes are an example of using collision shapes to detect a successful attack.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> [Collision](collision-in-unreal-engine-overview.md) is the detection of two objects coming into contact at runtime. Box collisions, along with sphere and capsule collisions, are volumes used to make these detections. For example, hitboxes are an example of using collision shapes to detect a successful attack.
 
 To begin, follow these steps:
 
@@ -220,24 +142,8 @@ Your Blueprints folder should now look like this:
 
 ![Five-folders-in-the-blueprints-folder](https://dev.epicgames.com/community/api/documentation/image/f927e21a-3398-4a43-bd3b-b34fe3229977)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To avoid losing work if compiling fails, <b>Save</b> and then <b>Compile</b> a Blueprint after any significant change.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> To avoid losing work if compiling fails, **Save** and then **Compile** a Blueprint after any significant change.
 
 Next, you’ll create variables to control the switch’s behavior.
 
@@ -249,7 +155,7 @@ To create the on and off materials, follow these steps:
 
 1. In the **MyBlueprint** tab, under **Variables**, create two new variables by clicking the **+** button twice.
 2. Name one `OnMaterial` and the other `OffMaterial`.
-3. Set their pin type to **Material Interface (Object Reference)**. ![Adding-variables-in-the-my-blueprint-tab](https://dev.epicgames.com/community/api/documentation/image/289ad91a-8b6d-4e2c-9931-e1079b3b6de9)
+3. Set their pin type to **Material Interface (Object Reference)**. ![Adding-variables-in-the-my-blueprint-tab](https://dev.epicgames.com/community/api/documentation/image/289ad91a-8b6d-4e2c-9931-e1079b3b6de9) > [!TIP] > A Material Interface variable can reference a Material or a Material Instance.
 4. Select **OnMaterial**. In the **Details** panel, next to **Category**, create a new category called `Setup`.
 5. Click **Compile** to get access to its **Default Value**. Under **Default Value**, select `M_EmissiveColor`. This variable is done for now. ![On-material-shown-for-emissive-color](https://dev.epicgames.com/community/api/documentation/image/936ed0ae-2efb-4ed4-bf33-1ab9b6bcfaae)
 6. Select **OffMaterial**. In the **Details** panel, add it to the **Setup** category. ![Image](https://dev.epicgames.com/community/api/documentation/image/4e8d2cf1-74b8-4f62-82a1-96d58906319f)
@@ -285,39 +191,45 @@ You’ll handle the remaining logic in the **EventGraph**. To instruct the switc
 
 Your **Construction Script** graph should now look like this:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "blueprint",
-  "title": "Construction Script",
-  "code_preview": "Begin Object Class=/Script/BlueprintGraph.K2Node_FunctionEntry Name=&quot;K2Node_FunctionEntry_0&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_FunctionEntry&#39;/Game/AdventureGame/Designer/Blueprints/Activation/BP_Switch.BP_Switch:UserConstructionScript.K2Node_FunctionEntry_0&#39;&quot;\n   FunctionReference=(MemberParent=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.Actor&#39;&quot;,MemberName=&quot;UserConstructionScript&quot;)\n   NodeGuid=52953C7743212A667C886C859E74CDE5\n   CustomProperties Pin (PinId=849584C24727EE90223539888ED35DCD,PinName=&quot;then&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;exec&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_CallFunction_0 9ACD126F4C7D8CCD40E11AB28E67A176,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\nEnd Object\nBegin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name=&quot;K2Node_CallFunction_0&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_CallFunction&#39;/Game/AdventureGame/Designer/Blueprints/Activation/BP_Switch.BP_Switch:UserConstructionScript.K2Node_CallFunction_0&#39;&quot;\n   FunctionReference=(MemberParent=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.PrimitiveComponent&#39;&quot;,MemberName=&quot;SetMaterial&quot;)\n   NodePosX=448\n   NodePosY=-16\n   NodeGuid=8AA1681B4076252B868A1E81C8359361\n",
-  "lines_of_code": 32,
-  "id": 196303,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxOTYzMDMsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0NiswMDowMCJ9--483d083dfd7c26e8af8aff3ac962117e757af275944359fe8d309c38ecb3e735",
-  "settings": {
-    "is_hidden": false
-  }
-}
+**Construction Script**
+
+_Blueprint graph snippet:_
+
+```text
+Begin Object Class=/Script/BlueprintGraph.K2Node_FunctionEntry Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/AdventureGame/Designer/Blueprints/Activation/BP_Switch.BP_Switch:UserConstructionScript.K2Node_FunctionEntry_0'"
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.Actor'",MemberName="UserConstructionScript")
+   NodeGuid=52953C7743212A667C886C859E74CDE5
+   CustomProperties Pin (PinId=849584C24727EE90223539888ED35DCD,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_CallFunction_0 9ACD126F4C7D8CCD40E11AB28E67A176,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_CallFunction Name="K2Node_CallFunction_0" ExportPath="/Script/BlueprintGraph.K2Node_CallFunction'/Game/AdventureGame/Designer/Blueprints/Activation/BP_Switch.BP_Switch:UserConstructionScript.K2Node_CallFunction_0'"
+   FunctionReference=(MemberParent="/Script/CoreUObject.Class'/Script/Engine.PrimitiveComponent'",MemberName="SetMaterial")
+   NodePosX=448
+   NodePosY=-16
+   NodeGuid=8AA1681B4076252B868A1E81C8359361
 ```
+
+<!-- truncated: 10 of 32 lines --> — see [source](designer-05-puzzles-switches-and-cubes-in-unreal-engine.md)
 
 Your **EventGraph** should now look like this:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "blueprint",
-  "title": "EventGraph Code",
-  "code_preview": "Begin Object Class=/Script/BlueprintGraph.K2Node_ComponentBoundEvent Name=&quot;K2Node_ComponentBoundEvent_0&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_ComponentBoundEvent&#39;/Game/AdventureGame/Designer/Blueprints/Activation/BP_Switch.BP_Switch:EventGraph.K2Node_ComponentBoundEvent_0&#39;&quot;\n   DelegatePropertyName=&quot;OnComponentBeginOverlap&quot;\n   DelegateOwnerClass=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.PrimitiveComponent&#39;&quot;\n   ComponentPropertyName=&quot;Trigger&quot;\n   EventReference=(MemberParent=&quot;/Script/CoreUObject.Package&#39;/Script/Engine&#39;&quot;,MemberName=&quot;ComponentBeginOverlapSignature__DelegateSignature&quot;)\n   bInternalEvent=True\n   CustomFunctionName=&quot;BndEvt__BP_Switch_Trigger_K2Node_ComponentBoundEvent_0_ComponentBeginOverlapSignature__DelegateSignature&quot;\n   NodePosY=272\n   NodeGuid=610EFE59473B35FAC7582288D4ECF2DC\n   CustomProperties Pin (PinId=C43DF91D4B94D8AF3A860EB7DB8AA706,PinName=&quot;OutputDelegate&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;delegate&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent=&quot;/Script/Engine.BlueprintGeneratedClass&#39;/Game/AdventureGame/Designer/Blueprints/Activation/BP_Switch.BP_Switch_C&#39;&quot;,MemberName=&quot;BndEvt__BP_Switch_Trigger_K2Node_ComponentBoundEvent_0_ComponentBeginOverlapSignature__DelegateSignature&quot;),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n",
-  "lines_of_code": 88,
-  "id": 196304,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxOTYzMDQsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0NiswMDowMCJ9--45eec36838ea83dc7ea2903178f2e3f7fa73c8a9efc422941e3dce756a6816a4",
-  "settings": {
-    "is_hidden": false
-  }
-}
+**EventGraph Code**
+
+_Blueprint graph snippet:_
+
+```text
+Begin Object Class=/Script/BlueprintGraph.K2Node_ComponentBoundEvent Name="K2Node_ComponentBoundEvent_0" ExportPath="/Script/BlueprintGraph.K2Node_ComponentBoundEvent'/Game/AdventureGame/Designer/Blueprints/Activation/BP_Switch.BP_Switch:EventGraph.K2Node_ComponentBoundEvent_0'"
+   DelegatePropertyName="OnComponentBeginOverlap"
+   DelegateOwnerClass="/Script/CoreUObject.Class'/Script/Engine.PrimitiveComponent'"
+   ComponentPropertyName="Trigger"
+   EventReference=(MemberParent="/Script/CoreUObject.Package'/Script/Engine'",MemberName="ComponentBeginOverlapSignature__DelegateSignature")
+   bInternalEvent=True
+   CustomFunctionName="BndEvt__BP_Switch_Trigger_K2Node_ComponentBoundEvent_0_ComponentBeginOverlapSignature__DelegateSignature"
+   NodePosY=272
+   NodeGuid=610EFE59473B35FAC7582288D4ECF2DC
+   CustomProperties Pin (PinId=C43DF91D4B94D8AF3A860EB7DB8AA706,PinName="OutputDelegate",Direction="EGPD_Output",PinType.PinCategory="delegate",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/AdventureGame/Designer/Blueprints/Activation/BP_Switch.BP_Switch_C'",MemberName="BndEvt__BP_Switch_Trigger_K2Node_ComponentBoundEvent_0_ComponentBeginOverlapSignature__DelegateSignature"),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
 ```
+
+<!-- truncated: 10 of 88 lines --> — see [source](designer-05-puzzles-switches-and-cubes-in-unreal-engine.md)
 
 Now you can test your project to see if your switch functions correctly.
 
@@ -333,24 +245,8 @@ In PIE mode, when you step onto the switch, it should light up. When you step of
 
 Let’s say you want two switches instead of one, but you want the second switch to light up red instead of green. You could build a new switch with the same logic and assign a red material, but that would cost you development time and create more overhead for your project.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<b>Overhead</b> refers to the expenditure of resources (processing power, time, storage amounts, and so on).",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> **Overhead** refers to the expenditure of resources (processing power, time, storage amounts, and so on).
 
 Since **platforms** (computers and consoles) have finite processing power, game developers usually want to work modularly to reduce overhead.
 
@@ -367,24 +263,8 @@ Try changing the materials to anything you want and testing how the switches rea
 
 ![Gif-clip-of-changing-instance-color-from-blue-to-red](https://dev.epicgames.com/community/api/documentation/image/a3047802-12a2-4141-a644-d8ec8acd7b0a)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you want your viewport to look exactly like ours, delete the second instance of your switch before you proceed with this tutorial.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If you want your viewport to look exactly like ours, delete the second instance of your switch before you proceed with this tutorial.
 
 ### Create Single and Multiple Activations
 
@@ -408,21 +288,24 @@ To do this, follow these steps:
 
 Your **EventGraph** should now look like this:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "blueprint",
-  "title": "EventGraph Snippet",
-  "code_preview": "Begin Object Class=/Script/BlueprintGraph.K2Node_ComponentBoundEvent Name=&quot;K2Node_ComponentBoundEvent_0&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_ComponentBoundEvent&#39;/Game/AdventureGame/Designer/Blueprints/Activation/BP_Switch.BP_Switch:EventGraph.K2Node_ComponentBoundEvent_0&#39;&quot;\n   DelegatePropertyName=&quot;OnComponentBeginOverlap&quot;\n   DelegateOwnerClass=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.PrimitiveComponent&#39;&quot;\n   ComponentPropertyName=&quot;Trigger&quot;\n   EventReference=(MemberParent=&quot;/Script/CoreUObject.Package&#39;/Script/Engine&#39;&quot;,MemberName=&quot;ComponentBeginOverlapSignature__DelegateSignature&quot;)\n   bInternalEvent=True\n   CustomFunctionName=&quot;BndEvt__BP_Switch_Trigger_K2Node_ComponentBoundEvent_0_ComponentBeginOverlapSignature__DelegateSignature&quot;\n   NodePosY=272\n   NodeGuid=610EFE59473B35FAC7582288D4ECF2DC\n   CustomProperties Pin (PinId=C43DF91D4B94D8AF3A860EB7DB8AA706,PinName=&quot;OutputDelegate&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;delegate&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent=&quot;/Script/Engine.BlueprintGeneratedClass&#39;/Game/AdventureGame/Designer/Blueprints/Activation/BP_Switch.BP_Switch_C&#39;&quot;,MemberName=&quot;BndEvt__BP_Switch_Trigger_K2Node_ComponentBoundEvent_0_ComponentBeginOverlapSignature__DelegateSignature&quot;),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n",
-  "lines_of_code": 105,
-  "id": 196305,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxOTYzMDUsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0NiswMDowMCJ9--c23f9948df6de94b741f5e10072bd581c42deacc02e2afbaa4515ec72a93d749",
-  "settings": {
-    "is_hidden": false
-  }
-}
+**EventGraph Snippet**
+
+_Blueprint graph snippet:_
+
+```text
+Begin Object Class=/Script/BlueprintGraph.K2Node_ComponentBoundEvent Name="K2Node_ComponentBoundEvent_0" ExportPath="/Script/BlueprintGraph.K2Node_ComponentBoundEvent'/Game/AdventureGame/Designer/Blueprints/Activation/BP_Switch.BP_Switch:EventGraph.K2Node_ComponentBoundEvent_0'"
+   DelegatePropertyName="OnComponentBeginOverlap"
+   DelegateOwnerClass="/Script/CoreUObject.Class'/Script/Engine.PrimitiveComponent'"
+   ComponentPropertyName="Trigger"
+   EventReference=(MemberParent="/Script/CoreUObject.Package'/Script/Engine'",MemberName="ComponentBeginOverlapSignature__DelegateSignature")
+   bInternalEvent=True
+   CustomFunctionName="BndEvt__BP_Switch_Trigger_K2Node_ComponentBoundEvent_0_ComponentBeginOverlapSignature__DelegateSignature"
+   NodePosY=272
+   NodeGuid=610EFE59473B35FAC7582288D4ECF2DC
+   CustomProperties Pin (PinId=C43DF91D4B94D8AF3A860EB7DB8AA706,PinName="OutputDelegate",Direction="EGPD_Output",PinType.PinCategory="delegate",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/AdventureGame/Designer/Blueprints/Activation/BP_Switch.BP_Switch_C'",MemberName="BndEvt__BP_Switch_Trigger_K2Node_ComponentBoundEvent_0_ComponentBeginOverlapSignature__DelegateSignature"),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
 ```
+
+<!-- truncated: 10 of 105 lines --> — see [source](designer-05-puzzles-switches-and-cubes-in-unreal-engine.md)
 
 Click **Play** to test your variable in game. With **ActivateOnce** enabled, the switch should stay lit even after walking off of it.
 
@@ -443,7 +326,7 @@ To create a physics cube using Blueprints, follow these steps:
 7. In the **Details** panel, under **Static Mesh**, search for and select **SM\_ChamferCube**. ![Detials-panel-showing-sm-chamfer-cube-option](https://dev.epicgames.com/community/api/documentation/image/f789c1a8-6417-4e39-9cf1-e026b5c25ce6)
 8. Under **Transform**, set the Location property's **Z** value to `50.0`.
 9. Under **Materials**, set **Element 0** to `M_BasicColor_Blue`. ![Details-panel-open-with-m-basic-color-blue-selected](https://dev.epicgames.com/community/api/documentation/image/6ef7bb23-2c9a-4fc0-9f51-ed762aed9afd)
-10. Under **Physics**, enable **Simulate Physics**. This setting enables the use of UE’s [Chaos Physics](https://dev.epicgames.com/documentation/unreal-engine/physics-in-unreal-engine?application_version=5.8) Engine, letting the cube react to the player’s pushing. ![Details-tab-with-enable-physics-checkbox-selected](https://dev.epicgames.com/community/api/documentation/image/dd05a201-8d91-4a31-9682-161abcd269fa)
+10. Under **Physics**, enable **Simulate Physics**. This setting enables the use of UE’s [Chaos Physics](physics-in-unreal-engine.md) Engine, letting the cube react to the player’s pushing. ![Details-tab-with-enable-physics-checkbox-selected](https://dev.epicgames.com/community/api/documentation/image/dd05a201-8d91-4a31-9682-161abcd269fa)
 11. **Save** and **Compile**.
 
 To test functionality, drag an instance of `BP_Cube` into your level, near your switch. Press **Play** to enter PIE mode and use **WASD** letter keys to push `BP_Cube` onto a switch to turn it on.
@@ -476,29 +359,32 @@ To make this adjustment to your Blueprints, follow these steps:
 
 Your **EventGraph** should now look like this:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "blueprint",
-  "title": "EventGraph Snippet",
-  "code_preview": "Begin Object Class=/Script/BlueprintGraph.K2Node_ComponentBoundEvent Name=&quot;K2Node_ComponentBoundEvent_0&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_ComponentBoundEvent&#39;/Game/AdventureGame/Designer/Blueprints/Activation/BP_Switch.BP_Switch:EventGraph.K2Node_ComponentBoundEvent_0&#39;&quot;\n   DelegatePropertyName=&quot;OnComponentBeginOverlap&quot;\n   DelegateOwnerClass=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.PrimitiveComponent&#39;&quot;\n   ComponentPropertyName=&quot;Trigger&quot;\n   EventReference=(MemberParent=&quot;/Script/CoreUObject.Package&#39;/Script/Engine&#39;&quot;,MemberName=&quot;ComponentBeginOverlapSignature__DelegateSignature&quot;)\n   bInternalEvent=True\n   CustomFunctionName=&quot;BndEvt__BP_Switch_Trigger_K2Node_ComponentBoundEvent_0_ComponentBeginOverlapSignature__DelegateSignature&quot;\n   NodePosY=272\n   NodeGuid=610EFE59473B35FAC7582288D4ECF2DC\n   CustomProperties Pin (PinId=C43DF91D4B94D8AF3A860EB7DB8AA706,PinName=&quot;OutputDelegate&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;delegate&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent=&quot;/Script/Engine.BlueprintGeneratedClass&#39;/Game/AdventureGame/Designer/Blueprints/Activation/BP_Switch.BP_Switch_C&#39;&quot;,MemberName=&quot;BndEvt__BP_Switch_Trigger_K2Node_ComponentBoundEvent_0_ComponentBeginOverlapSignature__DelegateSignature&quot;),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n",
-  "lines_of_code": 142,
-  "id": 196306,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxOTYzMDYsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0NiswMDowMCJ9--ec0be00a151a6589c39add9a814a4a3205d83b5f3d2a84f93c0f8b229c53ac46",
-  "settings": {
-    "is_hidden": false
-  }
-}
+**EventGraph Snippet**
+
+_Blueprint graph snippet:_
+
+```text
+Begin Object Class=/Script/BlueprintGraph.K2Node_ComponentBoundEvent Name="K2Node_ComponentBoundEvent_0" ExportPath="/Script/BlueprintGraph.K2Node_ComponentBoundEvent'/Game/AdventureGame/Designer/Blueprints/Activation/BP_Switch.BP_Switch:EventGraph.K2Node_ComponentBoundEvent_0'"
+   DelegatePropertyName="OnComponentBeginOverlap"
+   DelegateOwnerClass="/Script/CoreUObject.Class'/Script/Engine.PrimitiveComponent'"
+   ComponentPropertyName="Trigger"
+   EventReference=(MemberParent="/Script/CoreUObject.Package'/Script/Engine'",MemberName="ComponentBeginOverlapSignature__DelegateSignature")
+   bInternalEvent=True
+   CustomFunctionName="BndEvt__BP_Switch_Trigger_K2Node_ComponentBoundEvent_0_ComponentBeginOverlapSignature__DelegateSignature"
+   NodePosY=272
+   NodeGuid=610EFE59473B35FAC7582288D4ECF2DC
+   CustomProperties Pin (PinId=C43DF91D4B94D8AF3A860EB7DB8AA706,PinName="OutputDelegate",Direction="EGPD_Output",PinType.PinCategory="delegate",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/AdventureGame/Designer/Blueprints/Activation/BP_Switch.BP_Switch_C'",MemberName="BndEvt__BP_Switch_Trigger_K2Node_ComponentBoundEvent_0_ComponentBeginOverlapSignature__DelegateSignature"),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
 ```
+
+<!-- truncated: 10 of 142 lines --> — see [source](designer-05-puzzles-switches-and-cubes-in-unreal-engine.md)
 
 To adjust **Trigger**’s collision settings, follow these steps:
 
 1. In the **Components** tab, select **Trigger**.
 2. In the **Details** panel, expand **Collision Presets**. Set the **Collision Presets** dropdown to **Custom**.
-3. In the **Collision Enabled** dropdown, select **Collision Enabled (Query and Physics)**.
-4. In the **Object Type** dropdown, select **WorldDynamic**. ![Collision-presets-menu-in-the-details-tab](https://dev.epicgames.com/community/api/documentation/image/91140e80-d658-46ec-840e-c42bd25a3545)
-5. Next to **WorldDynamic**, add a checkmark next to **Ignore**. ![Image](https://dev.epicgames.com/community/api/documentation/image/36f88677-b8ac-4a67-b960-0c712eef36ae)
+3. In the **Collision Enabled** dropdown, select **Collision Enabled (Query and Physics)**. > [!NOTE] > This setting enables trace detection and physical collision responses on the **Trigger** box collision, so the box doesn't block anything physically but generates overlap events.
+4. In the **Object Type** dropdown, select **WorldDynamic**. ![Collision-presets-menu-in-the-details-tab](https://dev.epicgames.com/community/api/documentation/image/91140e80-d658-46ec-840e-c42bd25a3545) > [!NOTE] > Use > WorldDynamic for interactive or moveable actors and gameplay objects.
+5. Next to **WorldDynamic**, add a checkmark next to **Ignore**. ![Image](https://dev.epicgames.com/community/api/documentation/image/36f88677-b8ac-4a67-b960-0c712eef36ae) > [!NOTE] > Setting **WorldDynamic** to **Ignore** here ensures other WorldDynamic objects can't physically collide with the collision box.
 6. **Save** and **Compile**.
 
 Now, you've set up the switch's collision box to not block anything and not interfere physically with characters or objects, but detect when something steps into the box and triggers and overlap event.
@@ -544,24 +430,27 @@ To signal all items in the array, follow these steps:
 
 Your **EventGraph** should now look like this:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "blueprint",
-  "title": "EventGraph Snippet",
-  "code_preview": "Begin Object Class=/Script/BlueprintGraph.K2Node_ComponentBoundEvent Name=&quot;K2Node_ComponentBoundEvent_0&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_ComponentBoundEvent&#39;/Game/AdventureGame/Designer/Blueprints/Activation/BP_Switch.BP_Switch:EventGraph.K2Node_ComponentBoundEvent_0&#39;&quot;\n   DelegatePropertyName=&quot;OnComponentBeginOverlap&quot;\n   DelegateOwnerClass=&quot;/Script/CoreUObject.Class&#39;/Script/Engine.PrimitiveComponent&#39;&quot;\n   ComponentPropertyName=&quot;Trigger&quot;\n   EventReference=(MemberParent=&quot;/Script/CoreUObject.Package&#39;/Script/Engine&#39;&quot;,MemberName=&quot;ComponentBeginOverlapSignature__DelegateSignature&quot;)\n   bInternalEvent=True\n   CustomFunctionName=&quot;BndEvt__BP_Switch_Trigger_K2Node_ComponentBoundEvent_0_ComponentBeginOverlapSignature__DelegateSignature&quot;\n   NodePosY=272\n   NodeGuid=610EFE59473B35FAC7582288D4ECF2DC\n   CustomProperties Pin (PinId=C43DF91D4B94D8AF3A860EB7DB8AA706,PinName=&quot;OutputDelegate&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;delegate&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent=&quot;/Script/Engine.BlueprintGeneratedClass&#39;/Game/AdventureGame/Designer/Blueprints/Activation/BP_Switch.BP_Switch_C&#39;&quot;,MemberName=&quot;BndEvt__BP_Switch_Trigger_K2Node_ComponentBoundEvent_0_ComponentBeginOverlapSignature__DelegateSignature&quot;),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n",
-  "lines_of_code": 200,
-  "id": 196307,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxOTYzMDcsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0NiswMDowMCJ9--0be81c0928e340e30bad3bb7ea48e2a950575f12756f1afd5608b20bfe96cf87",
-  "settings": {
-    "is_hidden": false
-  }
-}
+**EventGraph Snippet**
+
+_Blueprint graph snippet:_
+
+```text
+Begin Object Class=/Script/BlueprintGraph.K2Node_ComponentBoundEvent Name="K2Node_ComponentBoundEvent_0" ExportPath="/Script/BlueprintGraph.K2Node_ComponentBoundEvent'/Game/AdventureGame/Designer/Blueprints/Activation/BP_Switch.BP_Switch:EventGraph.K2Node_ComponentBoundEvent_0'"
+   DelegatePropertyName="OnComponentBeginOverlap"
+   DelegateOwnerClass="/Script/CoreUObject.Class'/Script/Engine.PrimitiveComponent'"
+   ComponentPropertyName="Trigger"
+   EventReference=(MemberParent="/Script/CoreUObject.Package'/Script/Engine'",MemberName="ComponentBeginOverlapSignature__DelegateSignature")
+   bInternalEvent=True
+   CustomFunctionName="BndEvt__BP_Switch_Trigger_K2Node_ComponentBoundEvent_0_ComponentBeginOverlapSignature__DelegateSignature"
+   NodePosY=272
+   NodeGuid=610EFE59473B35FAC7582288D4ECF2DC
+   CustomProperties Pin (PinId=C43DF91D4B94D8AF3A860EB7DB8AA706,PinName="OutputDelegate",Direction="EGPD_Output",PinType.PinCategory="delegate",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(MemberParent="/Script/Engine.BlueprintGeneratedClass'/Game/AdventureGame/Designer/Blueprints/Activation/BP_Switch.BP_Switch_C'",MemberName="BndEvt__BP_Switch_Trigger_K2Node_ComponentBoundEvent_0_ComponentBeginOverlapSignature__DelegateSignature"),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
 ```
+
+<!-- truncated: 10 of 200 lines --> — see [source](designer-05-puzzles-switches-and-cubes-in-unreal-engine.md)
 
 You’ve now laid the groundwork for activating a unique list of objects in your level when a player overlaps the switch. In the next tutorial, you’ll create the third gameplay object of this challenge — a moving platform.
 
 ## Next Up
 
-- [Related Document](en-us/unreal-engine/designer-06-puzzles-moving-platforms-in-unreal-engine.md)
+- [Puzzles: Moving Platforms](designer-06-puzzles-moving-platforms-in-unreal-engine.md) — In the second part of the platformer puzzle, create the moving platforms with blueprints and learn how to debug your script.

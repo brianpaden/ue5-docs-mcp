@@ -1,6 +1,6 @@
 # Slide Chain
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SlideChain
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/slidechain
 
 > Application Version: 5.8
 

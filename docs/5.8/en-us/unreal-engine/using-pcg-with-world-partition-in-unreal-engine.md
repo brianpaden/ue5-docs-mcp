@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
-When PCG assets are assigned to a [World Partition - Data Layer](https://dev.epicgames.com/documentation/unreal-engine/world-partition-data-layers-in-unreal-engine?application_version=5.8) and a [HLOD Layer](https://dev.epicgames.com/documentation/unreal-engine/world-partition-hierarchical-level-of-detail-in-unreal-engine?application_version=5.8), the PCG graph generates the actors and assigns them to the same data layer and HLOD layer.
+Learn how PCG works with World Partition Data Layers and HLOD Layers.
+
+When PCG assets are assigned to a [World Partition - Data Layer](world-partition-data-layers-in-unreal-engine.md) and a [HLOD Layer](world-partition-hierarchical-level-of-detail-in-unreal-engine.md), the PCG graph generates the actors and assigns them to the same data layer and HLOD layer.
 
 ## Using Data Layers
 
-In the example below, there are two [partitioned](https://dev.epicgames.com/documentation/unreal-engine/using-pcg-generation-modes-in-unreal-engine?application_version=5.5) PCG volumes. One generates rock meshes and is assigned to the **DL\_Rocks** data layer. The other generates tree meshes and is assigned to the **DL\_Trees** data layer.
+In the example below, there are two [partitioned](using-pcg-generation-modes-in-unreal-engine.md) PCG volumes. One generates rock meshes and is assigned to the **DL\_Rocks** data layer. The other generates tree meshes and is assigned to the **DL\_Trees** data layer.
 
 ![A generated tree selected in the Data Layers window. It is assigned to the DL_Trees data layer.](https://dev.epicgames.com/community/api/documentation/image/e52f8744-5946-433e-bdd6-0c92abcbeff0)
 

@@ -1,6 +1,6 @@
 # Interaction
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Interaction
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/interaction
 
 > Application Version: 5.8
 

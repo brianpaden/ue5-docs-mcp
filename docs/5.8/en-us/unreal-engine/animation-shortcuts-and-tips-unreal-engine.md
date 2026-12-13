@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+Workflow shortcuts and tips for animators and animation programmers in Unreal Engine.
+
 Unreal Engine animation workflow shortcuts and tips for animators and animation programmers.
 
 ## Navigating Assets
 
-Here you will find workflow shortcuts and tips to assist in navigating and working with [Animations Assets](https://dev.epicgames.com/documentation/unreal-engine/animation-assets-and-features-in-unreal-engine?application_version=5.8).
+Here you will find workflow shortcuts and tips to assist in navigating and working with [Animations Assets](animation-assets-and-features-in-unreal-engine.md).
 
 ### Opening in Separate Tabs
 
@@ -24,15 +26,15 @@ Unsaved assets will be indicated with an asterisk (**\***), in the [Content Brow
 
 ### Content Browser Filtering
 
-The Content Browser has various [filters](https://dev.epicgames.com/documentation/unreal-engine/filters-and-collections-in-unreal-engine?application_version=5.8) for all file types, including animation content. The **Other Filters** category also contains helpful filter options, such as **Checked Out** files when working within a server-based development environment.
+The Content Browser has various [filters](filters-and-collections-in-unreal-engine.md) for all file types, including animation content. The **Other Filters** category also contains helpful filter options, such as **Checked Out** files when working within a server-based development environment.
 
 ### Animation Asset Filtering
 
-With an Animation Asset open, you can filter for content in the [Asset Browser](https://dev.epicgames.com/documentation/unreal-engine/animation-sequence-editor-in-unreal-engine?application_version=5.8#asset browser) tab. Especially useful filters include **Anim Filters** > **Uses Curve** for finding animations that rely on an [Animation Curve](https://dev.epicgames.com/documentation/unreal-engine/animation-curves-in-unreal-engine?application_version=5.8) and **Anim Filters** > **Uses Skeleton Notify** for animations containing [Animation Notifies](https://dev.epicgames.com/documentation/unreal-engine/animation-notifies-in-unreal-engine?application_version=5.8).
+With an Animation Asset open, you can filter for content in the [Asset Browser](https://dev.epicgames.com/documentation/unreal-engine/animation-sequence-editor-in-unreal-engine?application_version=5.8#asset browser) tab. Especially useful filters include **Anim Filters** > **Uses Curve** for finding animations that rely on an [Animation Curve](animation-curves-in-unreal-engine.md) and **Anim Filters** > **Uses Skeleton Notify** for animations containing [Animation Notifies](animation-notifies-in-unreal-engine.md).
 
 ### Reference Viewer
 
-The **Reference Viewer** is a tool you can use to visually see where assets are being used in your project. This is especially useful with animation assets to reference which [Animations Sequences](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8) or [Montages](https://dev.epicgames.com/documentation/unreal-engine/animation-montage-in-unreal-engine?application_version=5.8) are being referenced in an [Animation Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8).
+The **Reference Viewer** is a tool you can use to visually see where assets are being used in your project. This is especially useful with animation assets to reference which [Animations Sequences](animation-sequences-in-unreal-engine.md) or [Montages](animation-montage-in-unreal-engine.md) are being referenced in an [Animation Blueprint](animation-blueprints-in-unreal-engine.md).
 
 First select the asset you wish to see in the Reference Viewer. Then, use the hotkey combination **Alt** + **Shift** + **R** to open the Reference Viewer window.
 
@@ -40,11 +42,11 @@ First select the asset you wish to see in the Reference Viewer. Then, use the ho
 
 ### Content Browser Advanced Search Syntax
 
-Refer to the [Advanced Search Syntax](https://dev.epicgames.com/documentation/unreal-engine/advanced-search-syntax-in-unreal-engine?application_version=5.8) documentation for information on how to use the Content Browser's advanced search features.
+Refer to the [Advanced Search Syntax](advanced-search-syntax-in-unreal-engine.md) documentation for information on how to use the Content Browser's advanced search features.
 
 ## Animation Blueprints
 
-In the following section you will find helpful Tips and Tricks to aid in the navigation and editing of [Animation Blueprints](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8).
+In the following section you will find helpful Tips and Tricks to aid in the navigation and editing of [Animation Blueprints](animation-blueprints-in-unreal-engine.md).
 
 ### Compile Settings
 
@@ -58,11 +60,11 @@ For debugging purposes, the **Jump To Error Node** option in the **Compile** set
 
 ### Blueprint Editor Cheat Sheet
 
-Refer to the [Blueprint Cheat Sheet](https://dev.epicgames.com/documentation/unreal-engine/blueprint-editor-cheat-sheet-in-unreal-engine?application_version=5.8) for useful general tips on working with the Blueprint Editor.
+Refer to the [Blueprint Cheat Sheet](blueprint-editor-cheat-sheet-in-unreal-engine.md) for useful general tips on working with the Blueprint Editor.
 
 ### Pose Watch
 
-Right-click any [Animation Blueprint Node](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-nodes-in-unreal-engine?application_version=5.8) in the **Animation Graph** and select **Toggle Pose Watch** to see a debug drawing of the pose during animation preview playback.
+Right-click any [Animation Blueprint Node](animation-blueprint-nodes-in-unreal-engine.md) in the **Animation Graph** and select **Toggle Pose Watch** to see a debug drawing of the pose during animation preview playback.
 
 ![animation blueprint node pose watch](PoseWatch.png)(convert:false)
 
@@ -70,11 +72,11 @@ Toggle multiple animation nodes to see all animations in effect. You can manage 
 
 ## Animation Sequence and Montage Editor
 
-In this section you will learn helpful tips and tricks about working within the [Animation Sequence Editor](https://dev.epicgames.com/documentation/unreal-engine/animation-sequence-editor-in-unreal-engine?application_version=5.8).
+In this section you will learn helpful tips and tricks about working within the [Animation Sequence Editor](animation-sequence-editor-in-unreal-engine.md).
 
 ### Visualizing Additive Animations
 
-When previewing [Additive Animations](https://dev.epicgames.com/documentation/unreal-engine/using-layered-animations-in-unreal-engine?application_version=5.8) in the viewport, click the **Character** tab and open the **Animation** breakout menu. Under the **Animation** header select the **Additive Base** option to overlay the base pose skeleton over the Additive Animation.
+When previewing [Additive Animations](using-layered-animations-in-unreal-engine.md) in the viewport, click the **Character** tab and open the **Animation** breakout menu. Under the **Animation** header select the **Additive Base** option to overlay the base pose skeleton over the Additive Animation.
 
 ![additive animation base pose bone overlay](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8e0562f2-4b7c-4727-834d-14e25a43d328/additiveanim.png)
 
@@ -94,7 +96,9 @@ In the **Editor Preferences**, set the **Load Level at Startup** property to **L
 
 In the section below you will find a reference guide of helpful commands to enter into the **Console** while running or simulating a project in the Editor. While simulating a project, press the **Backtick** (**`**) key to bring up the **Console** command line. Type a command then press **Enter** to execute it within the Console.
 
-While debugging, you may find yourself frequently running the same commands. You can send recently used commands to the Console by pressing the **Up Arrow** key after initializing the command line to bring up a list of recently used commands, navigate to the desired command using the **Arrow** keys and press **Enter** to reactivate it.
+> [!NOTE]
+>
+> While debugging, you may find yourself frequently running the same commands. You can send recently used commands to the Console by pressing the **Up Arrow** key after initializing the command line to bring up a list of recently used commands, navigate to the desired command using the **Arrow** keys and press **Enter** to reactivate it.
 
 ### Animation Debug Text
 
@@ -120,7 +124,9 @@ While debugging, you may find yourself frequently running the same commands. You
 | **Stat FPS** | Toggles the display of the project framerate in frames per second. |
 | **t.MaxFPS 0** | Sets the project's framerate limit. A value of 0 will remove the framerate limit. |
 
-Framerate adjustments affect the Editor and can have detrimental effects in the functionality of the editor on weaker hardware.
+> [!WARNING]
+>
+> Framerate adjustments affect the Editor and can have detrimental effects in the functionality of the editor on weaker hardware.
 
 ### Debugging LODs
 
@@ -140,15 +146,17 @@ Framerate adjustments affect the Editor and can have detrimental effects in the 
 | **GetAll** `<ClassName> <PropertyName>` | Possesses the same functionality as the **DisplayAll** command, but prints the values in the **Output Log** rather than displaying debug text in the editor. |
 | **Display** `<ObjectName> <PropertyName>` | Displays the value of a property for a single defined instance. |
 
-When using the **Display** commands to display property values, the **GetAll** command can be useful for identifying which actors to define in the comand's `<ObjectName>` field.
-
-Identify the desired Actor's instance in the [World Outliner](https://dev.epicgames.com/documentation/unreal-engine/outliner-in-unreal-engine?application_version=5.8). For example: `BP_MyPawn_C_3`
-
-Run: `GetAll MyAnimBP AimYaw`
-
-Find the path to the object's name in the **Output Log**. For example: `/Temp/UEDPIE_0_Untitled_1.Untitled_1:PersistentLevel.BP_MyPawn_C_3.CharacterMesh0.MyAnimBP_C_0`
-
-Run: `Display /Temp/UEDPIE_0_Untitled_1.Untitled_1:PersistentLevel.BP_MyPawn_C_3.CharacterMesh0.MyAnimBP_C_0 AimYaw`
+> [!NOTE]
+>
+> When using the **Display** commands to display property values, the **GetAll** command can be useful for identifying which actors to define in the comand's `<ObjectName>` field.
+>
+> Identify the desired Actor's instance in the [World Outliner](outliner-in-unreal-engine.md). For example: `BP_MyPawn_C_3`
+>
+> Run: `GetAll MyAnimBP AimYaw`
+>
+> Find the path to the object's name in the **Output Log**. For example: `/Temp/UEDPIE_0_Untitled_1.Untitled_1:PersistentLevel.BP_MyPawn_C_3.CharacterMesh0.MyAnimBP_C_0`
+>
+> Run: `Display /Temp/UEDPIE_0_Untitled_1.Untitled_1:PersistentLevel.BP_MyPawn_C_3.CharacterMesh0.MyAnimBP_C_0 AimYaw`
 
 ### Memory Tracking
 
@@ -174,4 +182,4 @@ The new executable command `ShowAnimVars`, will now perform the function of `Dis
 
 ### Editor Utility Widgets
 
-[Editor Utility Widgets](https://dev.epicgames.com/documentation/unreal-engine/editor-utility-widgets-in-unreal-engine?application_version=5.8) allow custom editor widgets to be created entirely in Blueprints. A common use case is to create a set of buttons that trigger common **Console** commands.
+[Editor Utility Widgets](editor-utility-widgets-in-unreal-engine.md) allow custom editor widgets to be created entirely in Blueprints. A common use case is to create a set of buttons that trigger common **Console** commands.

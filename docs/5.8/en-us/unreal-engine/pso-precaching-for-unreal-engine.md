@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-Manual **PSO caching** requires playing a build of your game to collect PSO (Pipeline State Object) information into a [Bundled Cache](https://dev.epicgames.com/documentation/unreal-engine/manually-creating-bundled-pso-caches-in-unreal-engine?application_version=5.8), **PSO Precaching** performs automatic PSO collection and async compilation for all PSOs that could be used during rendering.
+Use PSO precaching to automatically collect and compile PSOs.
+
+Manual **PSO caching** requires playing a build of your game to collect PSO (Pipeline State Object) information into a [Bundled Cache](manually-creating-bundled-pso-caches-in-unreal-engine.md), **PSO Precaching** performs automatic PSO collection and async compilation for all PSOs that could be used during rendering.
 
 ## Configure PSO Precaching
 
@@ -25,20 +27,8 @@ The following console variables control PSO precaching:
 Certain **Global Shader** PSOs are precached because these can introduce runtime hitches on first usage. These PSOs are compiled at start up time of the engine and is enabled with `r.PSOPrecache.GlobalShaders` console variable by default.
 All global compute shaders permutations which can be used by the game are precached.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "static EShaderPermutationPrecacheRequest ShouldPrecachePermutation(const FShaderPermutationParameters&amp; Parameters)",
-  "lines_of_code": 1,
-  "id": 150038,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTAwMzgsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0NDoyNSswMDowMCJ9--dca58bcedb4fe81986d7c015b998586b97d4dc477c744b5ad434dfea38ed7677",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+static EShaderPermutationPrecacheRequest ShouldPrecachePermutation(const FShaderPermutationParameters& Parameters)
 ```
 
 This used to check if a given permutation can be used at runtime by checking the current console variable settings to exclude certain combinations. By default it uses `ShouldCompilePermutation`, so the precache permutation should be a subset of the compiled permutations.
@@ -52,24 +42,8 @@ PSO precaching is currently implemented for the following global shader types:
 - Cascade Particle Simulation
 - Volumetric fog
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Compiling all the global PSOs at startup takes some time and normally happens while navigating the main menu. While this is not blocking the engine at startup, it should be part of the PSO compilation waiting phase during the initial loading screen.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Compiling all the global PSOs at startup takes some time and normally happens while navigating the main menu. While this is not blocking the engine at startup, it should be part of the PSO compilation waiting phase during the initial loading screen.
 
 ## Component PSO Precaching
 
@@ -101,24 +75,8 @@ The `r.PSOPrecache.ProxyCreationDelayStrategy` console variable relies on the `r
 
 ## Loading screen
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "We highly recommend setting up your initial loading screen with PSO Precache requests in mind. .",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> We highly recommend setting up your initial loading screen with PSO Precache requests in mind. .
 
 When setting up the initial loading screen for your game, you should have this wait for all the currently outstanding PSO precache requests. Otherwise, you might see some noticeable visual popping and even some runtime hitches for components which don't support the delay proxy creation, such as landscape terrain, where it might not be advisable to replace these meshes with a default material or not render them.
 
@@ -156,24 +114,8 @@ You can use the command line argument `-clearPSODriverCache` to force-clear the 
 
 When testing on PCs with a large number of cores, we also recommend limiting the core count to 8, or another typical core count for a consumer-grade PC, using the command line argument `-corelimit=n`, where `n` is the number of cores, and `-processaffinity=n` which will further ensure that Windows will only schedule the game on `n` physical cores. This ensures that you will more accurately replicate the final user experience.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Use the <code>-clearPSODriverCache</code> switch consistently for all test runs that assess the smoothness of your game. Without it, hitches may be masked by the PSO cache built by the graphics driver and left over from the previous runs.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Use the `-clearPSODriverCache` switch consistently for all test runs that assess the smoothness of your game. Without it, hitches may be masked by the PSO cache built by the graphics driver and left over from the previous runs.
 
 ## Validation and Tracking
 
@@ -214,46 +156,29 @@ For each group, the following parameters are tracked:
 
 The **Shader Pipeline Cache** also gives information about how many actual runtime hitches were detected due to PSO compilation itself. A PSO compilation is marked as a hitch if the compilation took longer than a certain amount of milliseconds for the runtime PSO to be compiled. The default threshold is 20 milliseconds. You can modify this with `r.PSO.RuntimeCreationHitchThreshold`, but you should keep it as small as possible.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The default value of 20 milliseconds is high because the first hits on the driver cache can take a long time.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The default value of 20 milliseconds is high because the first hits on the driver cache can take a long time.
 
 ## Collect Information on PSO Precaching
 
-You can use the **Log file**, **Visual Studio** debugger and **Unreal Insights** to get more information about PSO precaching and investigate why certain PSOs may still cause hitches at runtime. Correct PSO precache states will only show up in the log and Insights when PSO validation is enabled (see [Validation and Tracking](https://dev.epicgames.com/documentation/unreal-engine/pso-precaching-for-unreal-engine?application_version=5.8) above).
+You can use the **Log file**, **Visual Studio** debugger and **Unreal Insights** to get more information about PSO precaching and investigate why certain PSOs may still cause hitches at runtime. Correct PSO precache states will only show up in the log and Insights when PSO validation is enabled (see [Validation and Tracking](pso-precaching-for-unreal-engine.md) above).
 
 When a PSO miss or Too late is found the UE will print the following information in the log:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "PSO PRECACHING MISS:\n\t\tType:\t\t\t\tFullPSO\n\t\tPSOPrecachingState:\t\tMissed\n\t\tMaterial:\t\t\t\tM_AdvancedSkyDome\n\t\tVertexFactoryType:\t\tFLocalVertexFactory\n\t\tMDCStatsCategory:\t\tStaticMeshComponent\n\t\tMeshPassName:\t\t\tSkyPass\n\t\tShader Hashes:\n\t\t\tVertexShader:\t\tEC68796503F829FDEACC56B913C4CA86C6AD3C16\n\t\t\tPixelShader:\t\t651BF1ABBAEC0B74C8D2A5E917702A00EF29817B\n",
-  "lines_of_code": 24,
-  "id": 150039,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTAwMzksInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0NDoyNSswMDowMCJ9--12e01e636b4997f69c015d225bae9733a345409b1769b25e425431a5865ba7b3",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+PSO PRECACHING MISS:
+		Type:				FullPSO
+		PSOPrecachingState:		Missed
+		Material:				M_AdvancedSkyDome
+		VertexFactoryType:		FLocalVertexFactory
+		MDCStatsCategory:		StaticMeshComponent
+		MeshPassName:			SkyPass
+		Shader Hashes:
+			VertexShader:		EC68796503F829FDEACC56B913C4CA86C6AD3C16
+			PixelShader:		651BF1ABBAEC0B74C8D2A5E917702A00EF29817B
 ```
+
+<!-- truncated: 10 of 24 lines --> — see [source](pso-precaching-for-unreal-engine.md)
 
 Insights is a handy tool to debug PSO precaching. Adding the timers PSOPrecache: Missed and PSOPrecache: Too Late to the game frame state series gives a handy overview of all hitches caused by PSO compilation over a certain period of time. In the screenshot below there are a few 5 to 10 msec hitches from PSO precaching misses but also a big one of 117 msec which will be noticeable by the player. The other big hitches are not coming from PSO compilation.
 
@@ -293,39 +218,27 @@ The parameters are stored in `FPSOPrecacheParams` and the correct default values
 
 The base entry function for PSO precaching is:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "/** Precache all PSOs which can be used by the primitive component */\n\n\tENGINE_API virtual void PrecachePSOs();",
-  "lines_of_code": 3,
-  "id": 150040,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTAwNDAsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0NDoyNSswMDowMCJ9--a313925d1ae9d3dbf76bc1c5b1ecc0c265b249acd75df3a34588f2a34b5d389e",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+/** Precache all PSOs which can be used by the primitive component */
+
+	ENGINE_API virtual void PrecachePSOs();
 ```
 
 In most cases, the derived component doesn't need to implement this function, and it can simply override the precache parameter collection function:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "/**\n\t * Collect all the data required for PSO precaching \n\t */\n\n\tstruct FComponentPSOPrecacheParams\n\n\t{\n\n\t\tEPSOPrecachePriority Priority = EPSOPrecachePriority::Medium;\n\n",
-  "lines_of_code": 21,
-  "id": 150041,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTAwNDEsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0NDoyNSswMDowMCJ9--bde6484d210b4e431df14d1756a77a2f6985360948f78ca8d2a033cc13ddee15",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+/**
+	 * Collect all the data required for PSO precaching 
+	 */
+
+	struct FComponentPSOPrecacheParams
+
+	{
+
+		EPSOPrecachePriority Priority = EPSOPrecachePriority::Medium;
 ```
+
+<!-- truncated: 9 of 21 lines --> — see [source](pso-precaching-for-unreal-engine.md)
 
 A fully-featured example can be found in `UStaticMeshComponent::CollectPSOPrecacheData`, and a simpler use case can be found in `WaterMeshComponent::CollectPSOPrecacheData`.
 
@@ -335,20 +248,8 @@ A new Vertex Factory needs to flag that it supports PSO precaching using the fla
 
 Then, the vertex factory must implement the following function:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "static void GetPSOPrecacheVertexFetchElements(EVertexInputStreamType VertexInputStreamType, FVertexDeclarationElementList&amp; Elements);",
-  "lines_of_code": 1,
-  "id": 150042,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTAwNDIsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0NDoyNSswMDowMCJ9--b11e8a707ce043f1fc05adad707ebe1a61f459c7c337350a9fe3b9f064c47d83",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+static void GetPSOPrecacheVertexFetchElements(EVertexInputStreamType VertexInputStreamType, FVertexDeclarationElementList& Elements);
 ```
 
 `FVertexFactory::GetPSOPrecacheVertexFetchElements` is used during PSO precaching if no explicit vertex element set is provided.
@@ -361,20 +262,8 @@ If the vertex element list is dependent on the vertex buffer data of the mesh, t
 
 The mesh pass processor has to implement the following function to collect all the PSOs which can be used when drawing a certain material with the given `FPSOPrecacheParams`:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "virtual void CollectPSOInitializers(const FSceneTexturesConfig&amp; SceneTexturesConfig, const FMaterial&amp; Material, const FPSOPrecacheVertexFactoryData&amp; VertexFactoryData, const FPSOPrecacheParams&amp; PreCacheParams, TArray&lt;FPSOPrecacheData&gt;&amp; PSOInitializers) override {}",
-  "lines_of_code": 1,
-  "id": 150043,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTAwNDMsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0NDoyNSswMDowMCJ9--de5c3d53d2cffe0f0371bf3fb6633cc85af85658cd121c06cfeafde15e54282d",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+virtual void CollectPSOInitializers(const FSceneTexturesConfig& SceneTexturesConfig, const FMaterial& Material, const FPSOPrecacheVertexFactoryData& VertexFactoryData, const FPSOPrecacheParams& PreCacheParams, TArray<FPSOPrecacheData>& PSOInitializers) override {}
 ```
 
 The logic is mostly the same as `AddMeshBatch` (and can ideally be partially shared), but while AddMeshBatch is called at MeshDrawCommand building time, the PSO precaching system tries to collect the information a lot sooner (PostLoad of the component).
@@ -387,20 +276,9 @@ Not all material shaders go through a mesh pass processor or have `EMeshPass::Ty
 
 The `IPSOCollector` has a single virtual function which needs to be implemented:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "// Collect all PSO for given material, vertex factory &amp; params\n\tvirtual void CollectPSOInitializers(const FSceneTexturesConfig&amp; SceneTexturesConfig, const FMaterial&amp; Material, const FPSOPrecacheVertexFactoryData&amp; VertexFactoryData, const FPSOPrecacheParams&amp; PreCacheParams, TArray&lt;FPSOPrecacheData&gt;&amp; PSOInitializers) = 0;",
-  "lines_of_code": 2,
-  "id": 150044,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTAwNDQsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0NDoyNSswMDowMCJ9--9300d2256160d11a3ed287a44eb8d5d49fcbda3d5d002553d41339796365ed30",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+// Collect all PSO for given material, vertex factory & params
+	virtual void CollectPSOInitializers(const FSceneTexturesConfig& SceneTexturesConfig, const FMaterial& Material, const FPSOPrecacheVertexFactoryData& VertexFactoryData, const FPSOPrecacheParams& PreCacheParams, TArray<FPSOPrecacheData>& PSOInitializers) = 0;
 ```
 
 The PSO collector also needs to be registered for creation via a global `FRegisterPSOCollectorCreateFunction`. There are a few simple examples in the engine: `FTranslucentLightingMaterialPSOCollector`, `FRayTracingDynamicGeometryPSOCollector`, …
@@ -409,20 +287,8 @@ The PSO collector also needs to be registered for creation via a global `FRegist
 
 As mentioned earlier in this page, a few global graphic PSOs are precached already at startup time for which we know they can compile runtime permutations. For this, the `GlobalPSOCollector` is used. It is a simplified version of the IPSOCollector. A global `FRegisterGlobalPSOCollectorFunction` object needs to be declared, which provides the global PSO collector function:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "typedef void (*GlobalPSOCollectorFunction)(const FSceneTexturesConfig&amp; SceneTexturesConfig, int32 GlobalPSOCollectorIndex, TArray&lt;FPSOPrecacheData&gt;&amp; PSOInitializers);",
-  "lines_of_code": 1,
-  "id": 150045,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTAwNDUsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0NDoyNSswMDowMCJ9--cef903ffad46ef05ba4091ea9d90c64568193b1865d27585734829ff742f9ac0",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+typedef void (*GlobalPSOCollectorFunction)(const FSceneTexturesConfig& SceneTexturesConfig, int32 GlobalPSOCollectorIndex, TArray<FPSOPrecacheData>& PSOInitializers);
 ```
 
 See `DeferredLightGlobalPSOCollector` or `RegisterVolumetricFogGlobalPSOCollector` for some examples of how to use these.
@@ -441,21 +307,5 @@ However, by the time `LogPSOMissInfo` runs, PSO precaching has usually already h
 
 `r.PSOPrecache.UseBackgroundThreadForCollection` is useful to disable the background thread tasks for PSO initializer collection to make it easier to track down component information or other state while debugging a PSO precaching miss.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You might also need to check the values of <code>FPSOPrecacheParams</code>, because these could also influence the shader and render state used in the PSO.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You might also need to check the values of `FPSOPrecacheParams`, because these could also influence the shader and render state used in the PSO.

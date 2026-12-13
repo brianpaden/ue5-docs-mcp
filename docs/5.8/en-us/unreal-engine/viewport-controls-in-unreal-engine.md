@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+Learn about the various control schemes for the editor's viewports.
+
 Unreal Engine uses **Viewports** to visually represent objects in your project. This can include objects in the world when using the Level Editor Viewport or individual tool editor viewports, like the ones found in the Material Editor, Animation Mode Editor, and Niagara Systems Editor. Each of these viewports share similar ways of navigating them in order to view objects with lighting and materials representative of what you'd see in your game or the Level Editor viewport.
 
 The Level Editor is where most of your time will generally be spent when creating a game, making its viewport a great example for learning navigation.
 
-A number of viewport settings and panels listed in this page assumes that you have read through a previous page in the onboarding series, [Unreal Editor Interface](https://dev.epicgames.com/documentation/unreal-engine/unreal-editor-interface?application_version=5.8), describing the most common elements of Unreal Engine. If you haven’t yet, we recommend that you read through that page first to get an understanding of Unreal Editor’s interface.
+A number of viewport settings and panels listed in this page assumes that you have read through a previous page in the onboarding series, [Unreal Editor Interface](unreal-editor-interface.md), describing the most common elements of Unreal Engine. If you haven’t yet, we recommend that you read through that page first to get an understanding of Unreal Editor’s interface.
 
 ## Abbreviations Used on this Page
 
@@ -146,24 +148,8 @@ With the transform tools you can also perform move and scale along multiple axes
 
 [Video: V_bDuRtI](https://dev.epicgames.com/community/api/cms/videos/V_bDuRtI/embed.html)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When using one of the Orthographic views, you can only move or scale along two axes and do not have the option to move or scale in all directions.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> When using one of the Orthographic views, you can only move or scale along two axes and do not have the option to move or scale in all directions.
 
 #### Display Controls
 
@@ -172,7 +158,7 @@ You can change how the level is displayed in the viewport with these controls.
 | Control | Action |
 | --- | --- |
 | G | Toggle **Game Mode**, which causes the viewport to render only what would be seen in-game so that you don’t see editor-only gizmos and volume outlines by turning them invisible. |
-| Hold CTRL + Press R | Toggle real-time playback in the active viewport. Certain effects like the volumetric clouds of the sky will not dynamically move or update once real-time playback is toggled off. |
+| Hold CTRL + Press R | Toggle real-time playback in the active viewport. Certain effects like the volumetric clouds of the sky will not dynamically move or update once real-time playback is toggled off. > [!NOTE] > Toggling real-time viewport off can be useful for performance intensive scenes. |
 | F11 | Toggle immersive mode, which puts the viewport into full-screen. |
 
 #### Changing Viewport Options with Editor Preferences

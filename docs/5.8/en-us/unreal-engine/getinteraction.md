@@ -1,6 +1,6 @@
 # Get Interaction
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetInteraction
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getinteraction
 
 > Application Version: 5.8
 

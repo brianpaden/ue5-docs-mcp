@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+Learn about the tools and algorithms included in the Camera Calibration plugin.
+
 Creating accurate compositions from CG renders and live video requires a virtual camera in Unreal Engine that accurately simulates the physical camera used to capture the real-world video footage. The virtual camera's position and orientation must closely match that of the physical camera, and its tracking information must match the video feed's exact timing to ensure each video frame is accurately synced to the position of the camera for each moment in time.
 
 The **Camera Calibration** plugin provides simplified tools and workflows to calibrate a camera and lens in the Editor. This calibration process generates the data necessary to accurately align the virtual camera with the physical camera's position in space, and to model the lens distortion of the physical camera. The plugin introduces the Lens File asset type which encapsulates all of the calibration data for the camera and lens.
 
-The Camera Calibration plugin also includes a robust lens-distortion pipeline that takes the calibrated distortion data and applies an accurate post-process effect to the CG render. The distortion post-process effect can be applied directly to a [CineCamera](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8) Actor, which can be used in [Movie Render Queue](https://dev.epicgames.com/documentation/404), or to the CG layers of [Composure](https://dev.epicgames.com/documentation/404).
+The Camera Calibration plugin also includes a robust lens-distortion pipeline that takes the calibrated distortion data and applies an accurate post-process effect to the CG render. The distortion post-process effect can be applied directly to a [CineCamera](cinematic-cameras-in-unreal-engine.md) Actor, which can be used in [Movie Render Queue](https://dev.epicgames.com/documentation/404), or to the CG layers of [Composure](https://dev.epicgames.com/documentation/404).
 
 The plugin's tools and framework are extensible and flexible to support a wide range of lenses and workflows.
 
@@ -34,7 +36,9 @@ Camera intrinsics include focal length and image center, and define how 3D point
 
 Depending on the calibration method, focal length may be calculated using physical units (millimeters) or pixel count. Focal Length is often represented as a 2D vector (Fx, Fy), which should be roughly equal in length. To generalize the representation, the Lens File stores calibrated focal length as normalized values dividing either by the image sensor width and height (in millimeters), or by the image resolution (in pixels).
 
-After normalization, Fx and Fy will no longer be roughly equal to one another, but (Fy / Fx) should be roughly equal to your aspect ratio.
+> [!NOTE]
+>
+> After normalization, Fx and Fy will no longer be roughly equal to one another, but (Fy / Fx) should be roughly equal to your aspect ratio.
 
 A calibrated image center takes into account the physical misalignment between the lens and the image sensor of the camera, but it should generally be close to the ideal center. Image center is also typically calculated in physical units (millimeters) or in pixels and is represented by a 2D vector (Cx, Cy). Like focal length, image center is normalized by dividing by the sensor width and height (in millimeters) or by the image resolution (in pixels). After normalization, the image center should be close to (0.5, 0.5).
 
@@ -93,8 +97,8 @@ This step is extensible to let programmers implement additional algorithms by in
 You can change what displays in the Lens File Asset Editor's viewport by modifying the Viewport Settings. Viewport Settings contains the following parameters:
 
 * **Transparency:** Slider to adjust the composite of the media and CG layers. 0.0 represents 100% media. 1.0 represents 100% CG.
-* **Camera:** The [Virtual Camera](https://dev.epicgames.com/documentation/404) Actor that is used to render the CG layer. To do any calibration steps, this camera must also have a [Live Link](https://dev.epicgames.com/documentation/unreal-engine/live-link-in-unreal-engine?application_version=5.8) Camera Subject driving its focus, iris, and zoom values, and have this Lens File Asset assigned to it.
-* **Media Source:** The [Media Profile](https://dev.epicgames.com/documentation/unreal-engine/supporting-multiple-media-configurations-in-unreal-engine?application_version=5.8) that is used to render the media layer.
+* **Camera:** The [Virtual Camera](https://dev.epicgames.com/documentation/404) Actor that is used to render the CG layer. To do any calibration steps, this camera must also have a [Live Link](live-link-in-unreal-engine.md) Camera Subject driving its focus, iris, and zoom values, and have this Lens File Asset assigned to it.
+* **Media Source:** The [Media Profile](supporting-multiple-media-configurations-in-unreal-engine.md) that is used to render the media layer.
 * **Overlay:** Options to apply an overlay on the viewport. You can choose **None** or **Crosshair**. You can also add your own custom overlay materials in the plugin's settings.
 
 ![Viewport Settings ](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4c8f7a3b-d9f5-47d8-a874-c47d705ce7e1/viewport-settings.png)
@@ -145,7 +149,9 @@ A Lens Distortion component can be added to a CineCamera Actor to receive distor
 
 You can select a distortion source from the component settings. When a distortion source is selected, a post-process material will automatically be added to the target camera component, which receives the distortion displacement map generated by the chosen distortion source.
 
-Applying a distortion effect to a camera will not affect any Composure CG layers that may be targeting that camera.
+> [!NOTE]
+>
+> Applying a distortion effect to a camera will not affect any Composure CG layers that may be targeting that camera.
 
 #### Composure CG Layers
 
@@ -153,7 +159,9 @@ You can specify a distortion source within the Composure CG layer settings. The 
 
 When a distortion source is selected, a post-process material will automatically be added to the CG layer's scene capture component. This material receives the distortion displacement map generated by the chosen distortion source. Note that the target camera must be a CineCamera Actor.
 
-Applying a distortion effect to a CG layer will not affect the rendered output of the target camera.
+> [!NOTE]
+>
+> Applying a distortion effect to a CG layer will not affect the rendered output of the target camera.
 
 ### Overscan
 

@@ -4,32 +4,18 @@
 
 > Application Version: 5.8
 
+C++ reference for declaring references, controlling cooked output, chunking, and incremental cook dependencies.
+
 **Cooking** refers to a step in the packaging process for Unreal Engine. Cooking determines which assets should be staged and transforms those assets from the format used in the editor to a more efficient runtime format. Transformations can be **generic** (for all asset types) or **system specific** (defined in C++ by the asset type’s author).
 
 This document covers the C++ APIs that individual classes and structs use to declare their references, transform their data during cooking, assign their packages to install chunks, and tell the cooker what they need for accurate incremental cooks.
 
-For more information about cooking and packaging, see [Packaging and Cooking Games](https://dev.epicgames.com/documentation/unreal-engine/packaging-and-cooking-games-in-unreal-engine?application_version=5.8).
+For more information about cooking and packaging, see [Packaging and Cooking Games](packaging-and-cooking-games-in-unreal-engine.md).
 
 ## Declare Runtime References
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Unless otherwise specified, references in this document mean <code class=\"inline-code\">UsedInGame</code> package references. ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Unless otherwise specified, references in this document mean `UsedInGame` package references.
 
 `UsedInGame` package references are the package names of objects referenced by runtime objects in the source package. For example, in a level, a `StaticMeshActor` has a `UsedInGame` package reference to the package containing its `StaticMesh`.
 
@@ -65,26 +51,10 @@ To stop a field from adding its target to the cook, use one of the following:
 Generic serialization does not cover the following kinds of fields:
 
 - Native fields (which lack a `UPROPERTY` declaration).
-- `UPROPERTY`s on a `USTRUCT` that bypasses generic serialization.
+- `UPROPERTY`s on a `USTRUCT` that bypasses generic serialization. > [!NOTE] > For more information, see [Bypass Generic Serialization on a USTRUCT](cplusplus-cooking-development-reference.md#bypass-generic-serialization-on-a-ustruct).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Bypassing generic serialization does not necessarily suppress a runtime reference; it depends on the calls made by the C++ serialization code that replaces it. For more information, see <a data-anchor-id=\"25194\" data-document-id=\"4986242\" href=\"https://dev.epicgames.com/documentation/unreal-engine/cplusplus-cooking-development-reference?application_version=5.8#native-serialization\">Native Serialization</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Bypassing generic serialization does not necessarily suppress a runtime reference; it depends on the calls made by the C++ serialization code that replaces it. For more information, see [Native Serialization](cplusplus-cooking-development-reference.md#native-serialization).
 
 ##### Bypass Generic Serialization on a USTRUCT
 
@@ -106,33 +76,17 @@ The `FArchive` API provides further functions to suppress or add runtime referen
 
 Only suppress or add runtime references during the harvest phase of `SavePackage` serialization.
 
-For more information, see [Save Serialization Phases](https://dev.epicgames.com/documentation/unreal-engine/cplusplus-cooking-development-reference?application_version=5.8#save-serialization-phases) and [Cook Operations](https://dev.epicgames.com/documentation/unreal-engine/cplusplus-cooking-development-reference?application_version=5.8#cook-operations).
+For more information, see [Save Serialization Phases](cplusplus-cooking-development-reference.md#save-serialization-phases) and [Cook Operations](cplusplus-cooking-development-reference.md#cook-operations).
 
 ### Manual References with AddCookRuntimeDependency
 
 Two contexts expose `AddCookRuntimeDependency`, which adds references to the cook explicitly:
 
-- `FObjectSavePackageSerializeContext`: The `FArchive` passed into native Serialize functions provides access to an `FObjectSavePackageSerializeContext` via `GetSavePackageSerializeContext`. This function returns non-null during `Serialize` calls made by SavePackage, and null otherwise. Calling `AddCookRuntimeDependency` on it outside the harvest phase is invalid and causes a `SaveError`. The context also provides more functionality for configuring the cook. For more information, see [Manual Dependency Declaration](https://dev.epicgames.com/documentation/unreal-engine/cplusplus-cooking-development-reference?application_version=5.8#manual-dependency-declaration), or the class and function comments on `FObjectSavePackageSerializeContext`.
-- **`FCookEventContext`**: `OnCookEvent` provides an `FCookEventContext`. When `CookEvent == ECookEvent::PlatformCookDependencies`, you can call `AddCookRuntimeDependency` on it. For the signature and how to override it, see [Declare Dependencies During Save](https://dev.epicgames.com/documentation/unreal-engine/cplusplus-cooking-development-reference?application_version=5.8#declare-dependencies-during-save).
+- `FObjectSavePackageSerializeContext`: The `FArchive` passed into native Serialize functions provides access to an `FObjectSavePackageSerializeContext` via `GetSavePackageSerializeContext`. This function returns non-null during `Serialize` calls made by SavePackage, and null otherwise. Calling `AddCookRuntimeDependency` on it outside the harvest phase is invalid and causes a `SaveError`. The context also provides more functionality for configuring the cook. For more information, see [Manual Dependency Declaration](cplusplus-cooking-development-reference.md#manual-dependency-declaration), or the class and function comments on `FObjectSavePackageSerializeContext`.
+- **`FCookEventContext`**: `OnCookEvent` provides an `FCookEventContext`. When `CookEvent == ECookEvent::PlatformCookDependencies`, you can call `AddCookRuntimeDependency` on it. For the signature and how to override it, see [Declare Dependencies During Save](cplusplus-cooking-development-reference.md#declare-dependencies-during-save).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<code class=\"inline-code\">AddCookRuntimeDependency</code> has the same effect as calling <code class=\"inline-code\">operator&lt;&lt;</code> on an <code class=\"inline-code\">FSoftObjectPath</code> during the harvest phase",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> `AddCookRuntimeDependency` has the same effect as calling `operator<<` on an `FSoftObjectPath` during the harvest phase
 
 ### Editor Save Declarations
 
@@ -149,30 +103,14 @@ Most methods for suppressing `UsedInGame` references during cook saves also work
 | Generic Serialization | Wrap the `UPROPERTY` in `#if WITH_EDITOR`. |
 | Native Serialization | Serialize `FSoftObjectPath`s inside an `FSoftObjectPathSerializationScope` with `ESoftObjectPathCollectType::EditorOnlyCollect`. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Declaring <code class=\"inline-code\">EditorOnly</code> references during <code class=\"inline-code\">OnCookEvent</code> is not supported in Unreal Engine.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Declaring `EditorOnly` references during `OnCookEvent` is not supported in Unreal Engine.
 
 ### Unexpected Loads During Cook
 
-When a [cook operation](https://dev.epicgames.com/documentation/unreal-engine/cplusplus-cooking-development-reference?application_version=5.8#cook-operations) on a source package loads another package, the cooker's response depends on whether that load was expected.
+When a [cook operation](cplusplus-cooking-development-reference.md#cook-operations) on a source package loads another package, the cooker's response depends on whether that load was expected.
 
-**Expected loads** are declared to the `AssetRegistry` during the editor save of the source package, either as `EditorOnly` or `UsedInGame`. See [Editor Save Declarations](https://dev.epicgames.com/documentation/unreal-engine/cplusplus-cooking-development-reference?application_version=5.8#editor-save-declarations) for more information. Expected loads never add packages to the cook. If the package was declared `UsedInGame`, the initial scan of the reference graph already added it, so the load itself does nothing further. If it was declared `EditorOnly`, the cooker ignores the load.
+**Expected loads** are declared to the `AssetRegistry` during the editor save of the source package, either as `EditorOnly` or `UsedInGame`. See [Editor Save Declarations](cplusplus-cooking-development-reference.md#editor-save-declarations) for more information. Expected loads never add packages to the cook. If the package was declared `UsedInGame`, the initial scan of the reference graph already added it, so the load itself does nothing further. If it was declared `EditorOnly`, the cooker ignores the load.
 
 **Unexpected loads** are undeclared. These happen when system-specific code loads a package during a cook without having recorded it as an `AssetRegistry` reference during editor save. For example, when loading a package from a config string. By default, the cooker conservatively adds these to the cook as references from the package being cooked. That is often wrong: these packages are frequently needed only for editor operations and only to build the package.
 
@@ -184,24 +122,8 @@ To fix this, modify the system-specific code that calls `LoadPackage`:
 | You can't skip the load, but it should not become a runtime reference. | Wrap the `LoadPackage` call in `FCookLoadScope(ECookLoadType::EditorOnly)`. |
 | The package should be added to the cook, and can't be declared during editor save. | Wrap it in `FCookLoadScope(ECookLoadType::UsedInGame)` to suppress the diagnostic warning. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<code class=\"inline-code\">FCookLoadScope(ECookLoadType::UsedInGame)</code> exists for legacy support and is not robust; it can miss packages that are <code class=\"inline-code\">UsedInGame</code>. Any package that’s loaded during cooking should be declared as a reference from the source package. For example, by serializing it as an <code class=\"inline-code\">FSoftObjectPath</code> during the harvest phase — so the cooker knows about it up front and can schedule its load and save more efficiently. ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> `FCookLoadScope(ECookLoadType::UsedInGame)` exists for legacy support and is not robust; it can miss packages that are `UsedInGame`. Any package that’s loaded during cooking should be declared as a reference from the source package. For example, by serializing it as an `FSoftObjectPath` during the harvest phase — so the cooker knows about it up front and can schedule its load and save more efficiently.
 
 ## Control Cooked Output
 
@@ -222,43 +144,11 @@ You can execute synchronous uncached transformations during save serialization i
 
 Common transformations during serialization include sorting data and clearing containers that the target platform does not need.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To filter references to platform-specific assets, copy them from a generic <code class=\"inline-code\">WITH_EDITOR</code> container into a platform specific runtime container.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> To filter references to platform-specific assets, copy them from a generic `WITH_EDITOR` container into a platform specific runtime container.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Any operations done during serialization that are not appropriate for use on other platforms or for editor operations should be reverted before <code class=\"inline-code\">Serialize</code> returns.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Any operations done during serialization that are not appropriate for use on other platforms or for editor operations should be reverted before `Serialize` returns.
 
 #### During PreSave
 
@@ -279,24 +169,8 @@ The task that performs the transformation should:
 
 If the data is not needed outside of cook serialization, clear it in `ClearCachedCookedPlatformData`, which the cooker calls after the save is complete.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If data fails to transform, or is not applicable to the target platform, <code>BeginCacheForCookedPlatformData</code> can exit early — but <code>IsCachedCookedPlatformDataLoaded</code> must still return <code>true</code>. Failing to return <code>true</code> will soft lock the cooker: the cook will not complete, and the process will need to be killed.  ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> If data fails to transform, or is not applicable to the target platform, `BeginCacheForCookedPlatformData` can exit early — but `IsCachedCookedPlatformDataLoaded` must still return `true`. Failing to return `true` will soft lock the cooker: the cook will not complete, and the process will need to be killed.
 
 ### Transformations During Load
 
@@ -410,7 +284,7 @@ A class can declare dependencies for the packages that contain its instances. Th
 
 The cooker calls `AppendToClassSchema` once per class for the entire cook, and it applies to every package containing an instance of that class. The reported value is saved into the `CookDependencies` of each of those packages; if it changes, they are recooked.
 
-`AppendToClassSchema` is useful for declaring config variables, external library versions, or anything else that affects all instances of your class. It’s also a convenient place to add a `VersionGuid` that can be bumped whenever system-specific code called during cook operations for the class changes. For more information, see [Version Bumps for Code Changes](https://dev.epicgames.com/documentation/unreal-engine/cplusplus-cooking-development-reference?application_version=5.8#version-bumps-for-code-changes).
+`AppendToClassSchema` is useful for declaring config variables, external library versions, or anything else that affects all instances of your class. It’s also a convenient place to add a `VersionGuid` that can be bumped whenever system-specific code called during cook operations for the class changes. For more information, see [Version Bumps for Code Changes](cplusplus-cooking-development-reference.md#version-bumps-for-code-changes).
 
 #### Declare Dependencies During Save
 
@@ -418,45 +292,17 @@ Two contexts expose `AddCookBuildDependency`, which takes an `FCookDependency` c
 
 | Context | Where you get it | Valid when |
 | --- | --- | --- |
-| `FObjectSavePackageSerializeContext` | `FArchive.GetSavePackageSerializeContext()` inside `Serialize`. | `GetPhase() == EObjectSaveContextPhase::Harvest`. For more information, see [Save Serialization Phases](https://dev.epicgames.com/documentation/unreal-engine/cplusplus-cooking-development-reference?application_version=5.8#save-serialization-phases). |
+| `FObjectSavePackageSerializeContext` | `FArchive.GetSavePackageSerializeContext()` inside `Serialize`. | `GetPhase() == EObjectSaveContextPhase::Harvest`. For more information, see [Save Serialization Phases](cplusplus-cooking-development-reference.md#save-serialization-phases). |
 | `FCookEventContext` | The `Context` argument of `OnCookEvent`. | `CookEvent == ECookEvent::PlatformCookDependencies` |
 
 A `UObject` subclass can override `OnCookEvent`:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "void OnCookEvent(UE::Cook::ECookEvent CookEvent, UE::Cook::FCookEventContext&amp; Context)",
-  "lines_of_code": 1,
-  "id": 189014,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODkwMTQsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo1Mjo0NSswMDowMCJ9--7ef5e3d2dbe310eb6ce8a5a1ad955f9b5e3e1638f7b2bf2cd7f3aecb488483a8",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+void OnCookEvent(UE::Cook::ECookEvent CookEvent, UE::Cook::FCookEventContext& Context)
 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Be sure to call <code class=\"inline-code\">Super::OnCookEvent</code>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Be sure to call `Super::OnCookEvent`.
 
 `OnCookEvent` is a single virtual function that responds to several cooker hooks, distinguished by the `CookEvent` argument. With `ECookEvent::PlatformCookDependencies`, the cooker calls it both when saving a package during a cook and when saving a package from the editor.
 
@@ -464,7 +310,7 @@ During a cook save, calling `AddCookBuildDependency` on any type adds that build
 
 During an editor save, `AddCookBuildDependency` works only for `FCookDependency::Package(...)`, and is ignored for all other types. It records the package as a build dependency for both the cook and the `AssetManager`'s graph search, which assigns `ChunkId`s from primary assets to their referenced secondary assets.
 
-To construct a dependency, call the appropriate static function on `FCookDependency`. For more information, see [FCookDependency Types](https://dev.epicgames.com/documentation/unreal-engine/cplusplus-cooking-development-reference?application_version=5.8#f-cook-dependency-types).
+To construct a dependency, call the appropriate static function on `FCookDependency`. For more information, see [FCookDependency Types](cplusplus-cooking-development-reference.md#f-cook-dependency-types).
 
 #### FCookDependency Types
 
@@ -475,7 +321,7 @@ This section covers the most common and most complicated types. For the full lis
 | Direct Build Dependency on another package | Causes a recook when the bytes of that package change in an editor save. |
 | Transitive Build Dependency on another package | Causes a recook when any of that package's own dependencies change. |
 | Function dependency | Causes a recook when the values the function reports change. |
-| Config dependency | Collected automatically from `GConfig`. For more inforamtion, see [AutoGenerated Build Dependencies](https://dev.epicgames.com/documentation/unreal-engine/cplusplus-cooking-development-reference?application_version=5.8#auto-generated-build-dependencies) and the comments on `FCookDependency::Config`. |
+| Config dependency | Collected automatically from `GConfig`. For more inforamtion, see [AutoGenerated Build Dependencies](cplusplus-cooking-development-reference.md#auto-generated-build-dependencies) and the comments on `FCookDependency::Config`. |
 | External file dependency | Not collected automatically. Must be declared manually. See the comments on `FCookDependency::File`. |
 
 Function dependencies are the most complicated and most powerful type. To declare a function dependency:
@@ -487,7 +333,7 @@ The cooker then calls the function once during the original cook and again durin
 
 ### Version Bumps for Code Changes
 
-The cooker calls system-specific C++ functions for each object in a package, as described in [Cook Operations](https://dev.epicgames.com/documentation/unreal-engine/cplusplus-cooking-development-reference?application_version=5.8#cook-operations). That code determines some or most of the bytes in the package, so changing it changes the cooked bytes. This means the package must be recooked, or the result is a false positive incremental skip.
+The cooker calls system-specific C++ functions for each object in a package, as described in [Cook Operations](cplusplus-cooking-development-reference.md#cook-operations). That code determines some or most of the bytes in the package, so changing it changes the cooked bytes. This means the package must be recooked, or the result is a false positive incremental skip.
 
 These changes most commonly occur in `PostLoad`, `Serialize`, and `PreSave`. For example, `PostLoad` might gain a change that detects invalid old data and replaces it with validated data, or `Serialize` might gain a change to its platform-specific transformations.
 
@@ -501,58 +347,26 @@ There are three ways to bump the version:
 - **Add or bump a `CustomVersion` used by the class**. Bumping any `CustomVersion` a class uses recooks every package containing that class. A class declares its `CustomVersions` in two ways: By calling `Ar.UsingCustomVersion` inside its override of `UObject::Serialize`. This covers calls made when the object was serialized during the package's editor save, and calls made during the synthetic save-serialize on the class's CDO that runs at editor or cooker startup. Through the class's static `DeclareCustomVersions` function. `UnrealHeaderTool` detects this static `UObject` function and calls it from the UClass created for the subclass.
 - **Alter the data reported from the class's override of `UObject::AppendToClassSchema`**. As `AppendToClassSchema` describes, its purpose is to declare global non-package data that affects the save of objects of that class. That data can include an arbitrarily formatted constant you bump whenever native class serialization changes — add one as soon as you need it. Because these bumps can happen on competing source control streams, serialize a guid rather than a version number.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "There is no equivalent of <code class=\"inline-code\">AppendToClassSchema</code> for structs that automatically affects the class schema of every class using the struct. To change code that affects a struct's cooked bytes, either change a <code class=\"inline-code\">UPROPERTY</code> on the struct, or add a <code class=\"inline-code\">UsingCustomVersion</code> call to the struct's <code class=\"inline-code\">Serialize</code> function and bump that <code class=\"inline-code\">CustomVersion</code>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> There is no equivalent of `AppendToClassSchema` for structs that automatically affects the class schema of every class using the struct. To change code that affects a struct's cooked bytes, either change a `UPROPERTY` on the struct, or add a `UsingCustomVersion` call to the struct's `Serialize` function and bump that `CustomVersion`.
 
 The following example shows each method applied to `UTexture`:
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/cc47c6ca-3c81-48fd-93f1-a52bbb8d7fbf)
+![Image](https://dev.epicgames.com/community/api/documentation/image/4c956d46-0416-45f5-97ca-703926aa83b1)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Bump the version even when you are not sure it's needed. An unnecessary bump costs everyone on the project seconds or minutes on their next cook, so it's tempting to optimize. But a missing bump costs many people minutes or hours of diagnosis, and that time is not automated — it monopolizes their attention. Err toward slowing one cook rather than breaking the build.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Bump the version even when you are not sure it's needed. An unnecessary bump costs everyone on the project seconds or minutes on their next cook, so it's tempting to optimize. But a missing bump costs many people minutes or hours of diagnosis, and that time is not automated — it monopolizes their attention. Err toward slowing one cook rather than breaking the build.
 
 #### Declare Other Classes' Schemas
 
 Only classes present in the on-disk editor-saved version of the package, or imported from the cooked version, cause the package to be recooked when their schemas change. To have your package recook when the schema of some other class changes, declare that class using one of these methods:
 
 - The class's static `DeclareConstructClasses` function. `UnrealHeaderTool` detects this static `UObject` function and calls it from the `UClass` created for the subclass.
-- `AddCookBuildDependency(FCookDependency::NativeClass)` on the `FCookEventContext`. For more information, see [FCookDependency Types](https://dev.epicgames.com/documentation/unreal-engine/cplusplus-cooking-development-reference?application_version=5.8#f-cook-dependency-types).
+- `AddCookBuildDependency(FCookDependency::NativeClass)` on the `FCookEventContext`. For more information, see [FCookDependency Types](cplusplus-cooking-development-reference.md#f-cook-dependency-types).
 
 ## Assign Packages to Chunks
 
-The following sections cover chunking in detail. For an introduction to chunk assignment in Unreal Data builds, see [Cooking and Chunking](https://dev.epicgames.com/documentation/unreal-engine/cooking-content-and-creating-chunks-in-unreal-engine?application_version=5.8).
+The following sections cover chunking in detail. For an introduction to chunk assignment in Unreal Data builds, see [Cooking and Chunking](cooking-content-and-creating-chunks-in-unreal-engine.md).
 
 Unreal Engine supports incremental install. Incremental install is the ability to download and play a game before all of its data files are present on disk. Subsets of those files, called chunks, are downloaded and copied to disk individually, letting the game run even if only the first set of chunks is downloaded. Game modes or levels can specify which chunks need to have finished installing before they can run.
 
@@ -615,49 +429,17 @@ Config defines a chunk dependency tree, which the default object of `UChunkDepen
 
 When an asset has multiple assigned chunks, use `FindHighestSharedChunk` to find the chunk that would mount as a parent of all the requested chunks. This is useful for creating games where assets exist in only one chunk.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Unreal does not support <code>ChunkId</code> promotion (moving an asset from child <code>ChunkId</code>s to a parent <code>ChunkId</code> when it appears in more than one child). You can implement it by overriding <code>UAssetManager::GetPrimaryAssetSetChunkIds</code>.  ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Unreal Engine does not support `ChunkId` promotion (moving an asset from child `ChunkId`s to a parent `ChunkId` when it appears in more than one child). You can implement it by overriding `UAssetManager::GetPrimaryAssetSetChunkIds`.
 
 ## Cooking Concepts
 
 ### Save Serialization Phases
 
-Save serialization calls `Serialize` twice: first in the harvest phase, then in the write phase. Both calls happen for a `UObject` class's override of `void Serialize(FArchive& Ar)` and for a struct's native serializer. `Ar.IsSaving()` returns `true` for both calls, and during a cook, `Ar.IsCooking()` returns `true` for both. For the requirements for declaring a struct's native serializer, see [Bypass Serialization on a USTRUCT](https://dev.epicgames.com/documentation/unreal-engine/cplusplus-cooking-development-reference?application_version=5.8#bypass-generic-serialization-on-a-ustruct).
+Save serialization calls `Serialize` twice: first in the harvest phase, then in the write phase. Both calls happen for a `UObject` class's override of `void Serialize(FArchive& Ar)` and for a struct's native serializer. `Ar.IsSaving()` returns `true` for both calls, and during a cook, `Ar.IsCooking()` returns `true` for both. For the requirements for declaring a struct's native serializer, see [Bypass Serialization on a USTRUCT](cplusplus-cooking-development-reference.md#bypass-generic-serialization-on-a-ustruct).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Be sure to call <code>Super::Serialize</code>.  ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Be sure to call `Super::Serialize`.
 
 Harvest phase:
 

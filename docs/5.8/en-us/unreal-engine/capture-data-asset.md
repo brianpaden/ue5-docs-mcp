@@ -4,28 +4,14 @@
 
 > Application Version: 5.8
 
+Overview of the Capture Data asset in Unreal Engine.
+
 The **Capture Data** asset is created by **Capture Manager** as part of the ingest process. It tracks the assorted set of data and metadata that is required when working with performance capture data. Some of that data is optional but commonly available (such as audio).
 
 A Capture Data asset can be input to the [MetaHuman Identity](https://dev.epicgames.com/documentation/metahuman/metahuman-identity-asset?application_version=5.6) and [MetaHuman Performance](https://dev.epicgames.com/documentation/metahuman/metahuman-performance-asset?application_version=5.6) asset.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Although the asset is typically created by an automated process, it can be created manually if required.  While a Capture Data asset can be configured manually, be mindful of the fact that incompletely or incorrectly configured information will create unpredictable issues that might be difficult to troubleshoot.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Although the asset is typically created by an automated process, it can be created manually if required. While a Capture Data asset can be configured manually, be mindful of the fact that incompletely or incorrectly configured information will create unpredictable issues that might be difficult to troubleshoot.
 
 ![Footage Capture Data](https://dev.epicgames.com/community/api/documentation/image/42bd6dd2-33b5-4f3a-8147-651f003a0d82)
 
@@ -35,24 +21,8 @@ A **Capture Data** asset may reference one or more of the following other assets
 - **Sound Wave** (for audio tracks)
 - **Camera Calibration**
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": " It is important to not confuse the difference between the <b>Device Class</b> and the <b>Device Model</b> for iOS devices.  The <b>Device Class</b> inside a <b>Capture Data </b>asset is a fixed choice from limited options, and it’s the commonly known name of the model from a consumer point of view.  The <b>Device Model </b>is a less visible versioning that<b> doesn’t necessarily line up</b> with the public-facing model number.  This is usually ahead of the consumer branding.  For example, an iPhone 12 device is likely to have a model number of iPhone 13,N.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> It is important to not confuse the difference between the **Device Class** and the **Device Model** for iOS devices. The **Device Class** inside a **Capture Data** asset is a fixed choice from limited options, and it’s the commonly known name of the model from a consumer point of view. The **Device Model** is a less visible versioning that **doesn’t necessarily line up** with the public-facing model number. This is usually ahead of the consumer branding. For example, an iPhone 12 device is likely to have a model number of iPhone 13,N.
 
 ## Timecode Information
 

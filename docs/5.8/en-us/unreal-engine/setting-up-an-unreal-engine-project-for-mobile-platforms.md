@@ -4,134 +4,17 @@
 
 > Application Version: 5.8
 
+Configure a new project for mobile devices.
+
 This guide provides details about how to set up a new **Unreal Engine** game project for Mobile platforms. While Mobile devices have a wide range of specifications and some may support more robust rendering features, the settings detailed here will work with the broadest range of new projects.
 
 ## 1. Project Setup
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 1673,
-  "excerpt_assignment_id": 3034,
-  "blocks": [
-    {
-      "type": "image",
-      "image_id": 25738502,
-      "caption": "",
-      "alt_text": "The settings for a new Mobile project",
-      "image": {
-        "id": 25738502,
-        "file_name": "ProjectSettings.png",
-        "file_size": 473323,
-        "content_type": "image/png",
-        "created_at": "2025-06-16T20:48:19.793+00:00",
-        "height": 763,
-        "width": 1196,
-        "storage_key": "babcbc96-6937-489f-92f7-014f4577efce",
-        "context": "documentation"
-      },
-      "storage_key": "babcbc96-6937-489f-92f7-014f4577efce",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "ordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "Open <strong>Unreal Editor</strong>. When the <strong>Unreal Project Browser</strong> appears, click <strong>Games</strong>.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "Configure your project as follows:",
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "enhanced_list",
-            "style": "unordered",
-            "items": [
-              [
-                {
-                  "type": "paragraph",
-                  "content": "<strong>Project Template: </strong>Choose the template best suited to your project",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ],
-              [
-                {
-                  "type": "paragraph",
-                  "content": "<strong>Target Platform: </strong>Mobile",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ],
-              [
-                {
-                  "type": "paragraph",
-                  "content": "<strong>Quality Preset: </strong>Scalable",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ],
-              [
-                {
-                  "type": "paragraph",
-                  "content": "<strong>Project Name: </strong>Choose a project name",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ]
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "paragraph",
-            "content": "You can create a project that uses either Blueprint or C++.  ",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "Click Create to create the project and open it in Unreal Editor.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "02N",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![The settings for a new Mobile project](https://dev.epicgames.com/community/api/documentation/image/babcbc96-6937-489f-92f7-014f4577efce)
+
+1. Open **Unreal Editor**. When the **Unreal Project Browser** appears, click **Games**.
+2. Configure your project as follows: **Project Template:** Choose the template best suited to your project **Target Platform:** Mobile **Quality Preset:** Scalable **Project Name:**Choose a project name You can create a project that uses either Blueprint or C++.
+3. Click Create to create the project and open it in Unreal Editor.
 
 ## 2. Overview of Project Defaults
 
@@ -148,7 +31,7 @@ Blueprint-only projects can publish to iOS and Android, but there are many featu
 - iOS and Android projects benefit from additional debugging options and tools when using a C++ project.
 - You can build and test iOS projects on an iOS device with Blueprint-only projects, even from a Windows machine. However, iOS applications require Xcode to sign and provision a project for shipping on the App Store, so you will need a Mac with Xcode to ship your game eventually.
 
-Refer to [Coding in UE: Blueprint vs. C++](https://dev.epicgames.com/documentation/unreal-engine/coding-in-unreal-engine-blueprint-vs-cplusplus?application_version=5.8) to learn more about choosing which preset is right for you.
+Refer to [Coding in UE: Blueprint vs. C++](coding-in-unreal-engine-blueprint-vs-cplusplus.md) to learn more about choosing which preset is right for you.
 
 ### Target Platform: Mobile
 
@@ -166,19 +49,19 @@ The **Scalable** setting provides a minimal rendering feature set that disables 
 
 You can change the target Platform and Quality Preset in **Project Settings** > **Target Hardware**.
 
-You can also change individual settings as necessary for your project, or you can override them on a per-device basis in your [Device Profiles](https://dev.epicgames.com/documentation/unreal-engine/setting-up-device-profiles-in-unreal-engine?application_version=5.8).
+You can also change individual settings as necessary for your project, or you can override them on a per-device basis in your [Device Profiles](setting-up-device-profiles-in-unreal-engine.md).
 
 ## 3. Setting Up Your Project for Android
 
-For full details on setting up your project for Android, refer to the [Android Quick Start Guide](https://dev.epicgames.com/documentation/unreal-engine/android-quick-start?application_version=5.5). The following is a summary of the required steps:
+For full details on setting up your project for Android, refer to the [Android Quick Start Guide](android-quick-start.md). The following is a summary of the required steps:
 
 ### Install the Android toolchain with Turnkey
 
 Unreal Engine includes **Turnkey**, an automation tool that installs everything required to build for Android — the Android command-line tools, Android Studio, and the SDK / NDK / JDK versions verified against your engine release — without manual configuration.
 
 1. Open **Unreal Editor**.
-2. Click **Platforms > SDK Management > Android > Install SDK**. ![Image](https://dev.epicgames.com/community/api/documentation/image/71d1e91a-d325-4237-a8b3-0ec9291e62ef)
-3. Installing Sdk for Android… will show in a toast. ![Image](https://dev.epicgames.com/community/api/documentation/image/e4bb32c7-8cea-484a-b41e-5decd4acebe7)
+2. Click **Platforms > SDK Management > Android > Install SDK**. ![Image](https://dev.epicgames.com/community/api/documentation/image/65ca759b-968a-4ced-9abb-f6d9a5f9d03f)
+3. Installing Sdk for Android… will show in a toast. ![Image](https://dev.epicgames.com/community/api/documentation/image/33e8e68e-a829-446c-945c-bdf7254c3c8c)
 4. Follow the on-screen prompts. Turnkey will: Install Android Studio (if not already present). Download the Android command-line tools. Install the SDK, NDK, and JDK versions required by your engine release. Set the `ANDROID_HOME`, `JAVA_HOME`, and related environment variables.
 
 This process is explained in depth in the [Simplified Android SDK, NDK, and JDK Setup Using Turnkey](https://dev.epicgames.com/documentation/unreal-engine/set-up-android-sdk-ndk-and-android-studio-using-turnkey-for-unreal-engine?application_version=5.6) page.
@@ -203,10 +86,10 @@ To build a project for iOS, you need an Apple ID and a Mac with Xcode installed.
 
 ### Set up within Xcode
 
-Before configuring your project in Unreal, install Xcode and sign it into your Apple Developer account so your credentials are available to both Xcode and Unreal for signing.
+Before configuring your project in Unreal Engine, install Xcode and sign it into your Apple Developer account so your credentials are available to both Xcode and Unreal Engine for signing.
 
 1. **Install Xcode** – Download Xcode from the [Mac App Store](https://apps.apple.com/app/xcode/id497799835), or from the [Apple Developer Downloads page](https://developer.apple.com/download/all/) if you need a specific version. After installation, open Xcode once and accept the license agreement so the command-line tools are installed.
-2. **Sign into your Apple Developer account** – In Xcode, open **Settings > Accounts** and add your Apple ID. Select your team in the account details. This makes your developer credentials available system-wide so Unreal can use them for signing.
+2. **Sign into your Apple Developer account** – In Xcode, open **Settings > Accounts** and add your Apple ID. Select your team in the account details. This makes your developer credentials available system-wide so Unreal Engine can use them for signing.
 3. **Connect your iOS device** – Attach your device to your Mac with a USB cable and trust the computer when prompted on the device. Your team will register the device automatically the first time you build to it.
 
 ### Configure the Project
@@ -215,9 +98,9 @@ After Xcode is set up, configure the project itself:
 
 1. Open your project in Unreal Editor.
 2. In **Project Settings > Platforms > iOS**, set the **Bundle Identifier** to a reverse-domain string in the format `com.(OrganizationName).(ProjectName)`. For this example project, the bundle identifier is `com.YourCompany.MobileTestGame`.
-3. In Project **Settings > Platforms > Xcode Projects**, check **Use Automatic Code Signing**. Unreal will use the developer credentials from your signed-in Xcode account to generate and refresh the signing certificate and provisioning profile for you — no manual certificate or provisioning profile creation is required.
+3. In Project **Settings > Platforms > Xcode Projects**, check **Use Automatic Code Signing**. Unreal Engine will use the developer credentials from your signed-in Xcode account to generate and refresh the signing certificate and provisioning profile for you — no manual certificate or provisioning profile creation is required.
 
-If you need to manage iOS code signing manually — for example, to share a distribution certificate across a team, set up a CI/CD build agent, or prepare an App Store distribution build — see [Provisioning Profiles and Signing Certificates](https://dev.epicgames.com/documentation/unreal-engine/setting-up-ios-tvos-and-ipados-provisioning-profiles-and-signing-certificates-for-unreal-engine-projects?application_version=5.8) instead.
+If you need to manage iOS code signing manually — for example, to share a distribution certificate across a team, set up a CI/CD build agent, or prepare an App Store distribution build — see [Provisioning Profiles and Signing Certificates](setting-up-ios-tvos-and-ipados-provisioning-profiles-and-signing-certificates-for-unreal-engine-projects.md) instead.
 
 ## 5. Testing Your Project On-Device
 

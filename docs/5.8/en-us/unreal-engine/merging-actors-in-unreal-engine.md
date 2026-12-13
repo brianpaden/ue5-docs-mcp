@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to merge two or more Static Mesh Actors into a single Actor in Unreal Engine.
+
 In **Unreal Engine**, you can combine two or more **Static Mesh Actors** into a single new Actor using **Actor merging**. This reduces draw calls and helps with project optimization.
 
 ## Actor Merging Workflow
@@ -14,7 +16,9 @@ To merge two or more Static Mesh Actors inside your Level, follow these steps:
 2. From the top menu bar, go to **Actor > Merge Actors.**
 3. Select the type of merge you want to perform: **Merge**, **Simplify**, **Batch**, or **Approximate**. Refer to the Merge Types section on this page for more information.
 
-   The option you select will perform the merge automatically using the default or last configured settings. To configure merge options, from the top menu bar, go to **Actor > Merge Actors > Merge Actor Settings.**
+   > [!NOTE]
+   >
+   > The option you select will perform the merge automatically using the default or last configured settings. To configure merge options, from the top menu bar, go to **Actor > Merge Actors > Merge Actor Settings.**
 4. Name your new Actor and select the folder where it should be created, then click **Save**.
 
 ## Merge Types
@@ -42,7 +46,7 @@ This method merges all selected Static Mesh Actors into a single mesh, called a 
 
 This method results in one draw call. It bakes one Material for the entire mesh and **does not** preserve UVs. Occlusion culling is performed for the whole mesh.
 
-Refer to the [Proxy Geometry Overview](https://dev.epicgames.com/documentation/unreal-engine/proxy-geometry-tool-overview-in-unreal-engine?application_version=5.8) page for additional information.
+Refer to the [Proxy Geometry Overview](proxy-geometry-tool-overview-in-unreal-engine.md) page for additional information.
 
 ### Batch
 
@@ -82,7 +86,9 @@ The **Mesh Settings** section contains properties that affect the Static Meshes 
 
 The **Material Settings** section contains properties that affect the textures and Materials of the Static Meshes to be merged.
 
-You can't merge Materials for multiple Static Meshes if the **LODSelection Type** option in the **Mesh Settings** section is set to **Use all LOD levels**.
+> [!NOTE]
+>
+> You can't merge Materials for multiple Static Meshes if the **LODSelection Type** option in the **Mesh Settings** section is set to **Use all LOD levels**.
 
 | **Option** | **Description** |
 | --- | --- |
@@ -100,9 +106,9 @@ You can't merge Materials for multiple Static Meshes if the **LODSelection Type*
 | **Specular Map** | If enabled, generates a Specular map for the merged Actor. While this option is enabled, the **Specular Constant** property has no effect. |
 | **Specular Constant** | Sets a constant value for the Specular property of the merged Actor's Material. Only enabled if the **Specular Map** option is unchecked. |
 | **Emissive Map** | If enabled, generates an Emissive map for the merged Actor. |
-| **Opacity Map** | If enabled, generates an Opacity map for the merged Actor. While this option is enabled, the **Opacity Constant** property has no effect.  You must also set the **Blend Mode** to **Translucent** for opacity to work correctly in the generated instances. |
+| **Opacity Map** | If enabled, generates an Opacity map for the merged Actor. While this option is enabled, the **Opacity Constant** property has no effect.  [!NOTE]  You must also set the **Blend Mode** to **Translucent** for opacity to work correctly in the generated instances. |
 | **Opacity Constant** | Sets a constant value for the Opacity property of the merged Actor's Material. Only enabled if the **Opacity Map** option is unchecked. |
-| **Opacity Mask Map** | If enabled, generates an Opacity Mask map for the merged Actor. While this option is enabled, the **Opacity Mask Constant** property has no effect.  You must also set the **Blend Mode** to **Masked** for opacity to work correctly in the generated instances. |
+| **Opacity Mask Map** | If enabled, generates an Opacity Mask map for the merged Actor. While this option is enabled, the **Opacity Mask Constant** property has no effect.  [!NOTE]  You must also set the **Blend Mode** to **Masked** for opacity to work correctly in the generated instances. |
 | **Opacity Mask Constant** | Sets a constant value for the Opacity Mask property of the merged Actor's Material. Only enabled if the **Opacity Mask Map** option is unchecked. |
 | **Ambient Occlusion Map** | If enabled, generates an Ambient Occlusion map for the merged Actor. While this option is enabled, the **Ambient Occlusion Constant** property has no effect. |
 | **Ambient Occlusion Constant** | Sets a constant value for the Ambient Occlusion property of the merged Actor's Material. Only enabled if the **Ambient Occlusion Map** option is unchecked. |
@@ -115,7 +121,7 @@ You can't merge Materials for multiple Static Meshes if the **LODSelection Type*
 | **Use Vertex Data for Baking Material** | If enabled, uses vertex data such as vertex color to bake Material results. This is useful if you have a Material that is being controlled in some way by vertex color. |
 | **Use Texture Binning** | Calculate the varying output texture sizes according to their importance when packing the final atlas texture. |
 | **Reuse Mesh Lightmap UVs** | If enabled, attempts to reuse the lightmap UVs of the source Static Meshes when baking the Material. If disabled, generates a new set of lightmap UVs. |
-| **Merge Equivalent Materials** | If enabled, attempts to merge Materials that are deemed equivalent.  Enabling this option can cause artifacts in the merged Static Mesh if output color is determined by world position or Actor position. |
+| **Merge Equivalent Materials** | If enabled, attempts to merge Materials that are deemed equivalent.  [!WARNING]  Enabling this option can cause artifacts in the merged Static Mesh if output color is determined by world position or Actor position. |
 
 #### Landscape Culling
 
@@ -133,20 +139,20 @@ When using the **Simplify** merge method, you can configure the options below.
 | --- | --- |
 | **Screen Size** | The screen size of the merged Static Mesh, in pixels. |
 | **Calculate Correct LODModel** | If enabled, calculates the correct LOD models based on source meshes and transition size. |
-| **Override Spatial Sampling Distance** | Overrides the spatial sampling distance when converting multiple Static Meshes for proxy LOD merging.  Large geometry with high sampling can have very high memory costs. |
-| **Material Settings** | You can configure the same Material settings described in the Merge section on this page. |
+| **Override Spatial Sampling Distance** | Overrides the spatial sampling distance when converting multiple Static Meshes for proxy LOD merging.  [!WARNING]  Large geometry with high sampling can have very high memory costs. |
+| **Material Settings** | [!NOTE]  You can configure the same Material settings described in the Merge section on this page. |
 | **Merge Distance** | Sets the distance at which meshes are merged together. For example, this can fill in gaps like doors and windows in distant geometry. |
 | **Unresolved Geometry Color** | Sets the color to be assigned to LOD geometry that can't be associated with the source geometry (for example, doors and windows that were further than the Merge Distance and were filled in). You can set red, green, and blue (RGB) values, as well as an alpha (A) value that controls transparency. |
 | **Transfer Distance Override** | Overrides the search distance at which Unreal Engine discovers texture values for simplified geometry. This is useful if you set a manual value greater than zero for the Merge Distance option, which generates new geometry in concave corners. |
-| **Hard Edge Angle** | Sets the angle at which a hard edge is introduced between the faces of the merged Static Mesh.  This option increases vertex count and might introduce additional UV seams. It is only recommended if you are not using Normal maps. |
-| **Normal Calculation Method** | Select the method used to control Normal calculation for the simplified geometry. You can choose from the following options:   * **Angle Weighted**: Use the angle of a triangle at a vertex to weight how much that triangle's normal contributes to that vertex's Normal. * **Area Weighted**: Use triangle area to weight how much a triangle's Normal contributes its vertices' Normals. * **Equal Weighted**: Average the Normal of each triangle sharing a vertex.   For more information about Normal calculation, refer to the [Normal Calculation Method](https://dev.epicgames.com/documentation/unreal-engine/normal-calculation-methods-with-the-proxy-geometry-tool-in-unreal-engine?application_version=5.8) page. |
+| **Hard Edge Angle** | Sets the angle at which a hard edge is introduced between the faces of the merged Static Mesh.  [!NOTE]  This option increases vertex count and might introduce additional UV seams. It is only recommended if you are not using Normal maps. |
+| **Normal Calculation Method** | Select the method used to control Normal calculation for the simplified geometry. You can choose from the following options:   * **Angle Weighted**: Use the angle of a triangle at a vertex to weight how much that triangle's normal contributes to that vertex's Normal. * **Area Weighted**: Use triangle area to weight how much a triangle's Normal contributes its vertices' Normals. * **Equal Weighted**: Average the Normal of each triangle sharing a vertex.   For more information about Normal calculation, refer to the [Normal Calculation Method](normal-calculation-methods-with-the-proxy-geometry-tool-in-unreal-engine.md) page. |
 | **Light Map Resolution** | Sets the lightmap resolution. |
 | **Compute Light Map Resolution** | If enabled, computes lightmap resolution as a sum of the dimensions for each mesh included for merging. |
 | **Enable Volume Culling** | If enabled, culling volumes can exclude geometry. |
 | **Allow Adjacency** | If enabled, allows adjacency buffers for tessellation in the merged Static Mesh. |
 | **Allow Distance Field** | If enabled, a distance field will be computed for this mesh. Disable this option to save memory if this mesh will only be rendered in the distance. |
 | **Reuse Mesh Lightmap UVs** | If enabled, attempts to reuse the lightmap UVs of the source Static Meshes when baking the Material. If disabled, generates a new set of lightmap UVs. |
-| **Group Identical Meshes for Baking** | If enabled, bakes identical meshes or mesh instances only once. This results in better quality baked textures and greatly reduces baking time.  This can lead to discrepancies with the source mesh visual, especially for materials that are using world position or per instance data. |
+| **Group Identical Meshes for Baking** | If enabled, bakes identical meshes or mesh instances only once. This results in better quality baked textures and greatly reduces baking time.  [!WARNING]  This can lead to discrepancies with the source mesh visual, especially for materials that are using world position or per instance data. |
 | **Create Collision** | If enabled, generates collision for the merged Static Mesh. |
 | **Allow Vertex Colors** | If enabled, vertex colors will be saved in the merged Static Mesh. |
 | **Generate Lightmap UVs** | Creates a new lightmap UV layout for the merged Static Mesh Actor, using the existing UV islands. This new layout will be placed in the target lightmap UVChannel. |
@@ -229,7 +235,7 @@ When using the **Approximate** merge method, you can configure the options below
 | --- | --- |
 | **Multi Sampling AA** | If this property is greater than 1, multisample output baked textures by this amount in each direction (for example, 4 == 16x supersampling). |
 | **Render Capture Resolution** | If this property is zero, use the Material Settings resolution, otherwise override the render capture resolution. |
-| **Material Settings** | You can configure the same Material settings described in the Merge section on this page. |
+| **Material Settings** | [!NOTE]  You can configure the same Material settings described in the Merge section on this page. |
 | **Capture Field Of View** | The field of view angle to use when performing the render capture. |
 | **Near Plane Dist** | The near plane distance to use when performing the render capture. |
 
@@ -238,7 +244,7 @@ When using the **Approximate** merge method, you can configure the options below
 | **Debug Settings** | **Description** |
 | --- | --- |
 | **Print Debug Messages** | If enabled, print out debugging messages. |
-| **Emit Full Debug Mesh** | If enabled, write the full mesh triangle set (flattened, non-instanced) used for mesh generation.  This asset may be extremely large. |
+| **Emit Full Debug Mesh** | If enabled, write the full mesh triangle set (flattened, non-instanced) used for mesh generation.  [!WARNING]  This asset may be extremely large. |
 
 ### Replace Source Actors
 

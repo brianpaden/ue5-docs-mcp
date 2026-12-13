@@ -1,8 +1,10 @@
 # Basic IK Positions
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/BasicIKPositions
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/basicikpositions
 
 > Application Version: 5.8
+
+Solves the two bone IK given positions Note: This node operates in world space!
 
 ### Description
 

@@ -1,6 +1,6 @@
 # Set Physics Body Enable CCD
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetPhysicsBodyEnableCCD
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setphysicsbodyenableccd
 
 > Application Version: 5.8
 

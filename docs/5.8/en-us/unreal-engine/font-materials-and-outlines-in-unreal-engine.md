@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Examples of how you can style your UMG fonts using colors, Materials, and outlines.
+
 In addition to being able to set a **Color and Opacity** for your **Font** in UMG, you can also use Materials and font outlines for additional **Font** styling.
 
 ## Font Colors
@@ -26,14 +28,14 @@ If your **Font Material** doesn't have a **Vertex Color** node, the effect is li
 
 |  |  |  |
 | --- | --- | --- |
-|  | Base Color material preview | Example of the Font Block with a Base Color node |
+| Base Color node | Base Color material preview | Example of the Font Block with a Base Color node |
 | Font Material Setup | Font Material Preview | Final Font |
 
 However, if you place a **Vertex Color** node in your **Font Material**, you can use its outputs to do math within your shader.
 
 |  |  |  |
 | --- | --- | --- |
-|  | Vertex Red Color material preview | Example of the Font Block with a Vertex Red Color node |
+| Vertex Red Color node | Vertex Red Color material preview | Example of the Font Block with a Vertex Red Color node |
 | Font Material Setup | Font Material Preview | Final Font |
 
 Materials used as font materials must be in the **User Interface** domain.

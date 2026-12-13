@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A guide explaines how to use UMG Events.
+
 This page details the methods you can use to call and bind **Events** in UMG.
 
 ### Bindable Events
@@ -23,3 +25,5 @@ To use a Multicast Event:
 1. click the **Widget** in the **My Blueprint** tab (1).
 2. Scroll down to the **Events** section in the **Details** panel, then click the **+** button for the Event you want to use (2).
 3. The Event appears in the Blueprint graph, where you can connect other nodes to it (3).
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/79eae135-a0cd-49e7-a4e1-d8ce2abbf6ec/sliderevent.png)

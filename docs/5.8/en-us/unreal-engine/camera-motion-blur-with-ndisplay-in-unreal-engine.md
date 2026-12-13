@@ -4,30 +4,34 @@
 
 > Application Version: 5.8
 
+Use Camera Motion Blur with your nDisplay virtual production project.
+
 Previously, motion blur was disabed because it interfered with the common case of filming a static environment. The exposed sensor of the physical camera naturally blurs the inner frustum as the camera moves. If motion blur were naively enabled in nDisplay, it would be incorrectly amplified in the final footage: the inner frustum would be rendered with blur due to the tracked camera motion, and the physical camera would capture a blurred exposure of the inner frustum.
 
 However there are cases in which rendered motion blur on the LED wall is desired. For example:
 
-* When content displayed on the wall has animation, such as animated vehicles or characters in the virtual environment.
-* When shooting a *process shot*, where the virtual environment itself has motion relative to the actors and props on the set. A common example of a process shot is where actors are sitting in a car and the background appears to be moving. In this case, the blur must be rendered to the LED wall because the physical camera and prop vehicle do not have any gross translational movement.
+- When content displayed on the wall has animation, such as animated vehicles or characters in the virtual environment.
+- When shooting a *process shot*, where the virtual environment itself has motion relative to the actors and props on the set. A common example of a process shot is where actors are sitting in a car and the background appears to be moving. In this case, the blur must be rendered to the LED wall because the physical camera and prop vehicle do not have any gross translational movement.
 
 nDisplay now provides a solution to render the inner frustum with motion blur by subtracting out any blur due to the tracked camera motion. For example, if there's a camera pan in a process shot, it should not create additional blur in the inner frustum even while the background appears to move quickly by.
 
-![Virtual production stage showing camera motion blur](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/30a75edc-6bbe-4244-89cc-a26b1e1c5d19/camera-blur-background.png)
-![Close up showing camera blur effect](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0143fe75-8122-4614-90da-c934915e4793/camera-blur-closeup.png)
+![Virtual production stage showing camera motion blur](https://dev.epicgames.com/community/api/documentation/image/619d6a82-78ae-49ec-a49e-e3b92c215414)
 
-A car process shot on the Unreal Engine 4.27 In-Camera VFX Test shoot.
+![Close up showing camera blur effect](https://dev.epicgames.com/community/api/documentation/image/e0ca05da-c9f9-4bdc-9cd8-258b3be17722)
+
+*A car process shot on the Unreal Engine 4.27 In-Camera VFX Test shoot.*
 
 ## Process Shots: Move the Stage vs Move the World
 
 There are two approaches you can take to prepare a scene for a process shot:
 
-* **Move the Stage**: Where the nDisplay Root Actor moves through the environment.
-* **Move the World**: Where the entire environment moves around the nDisplay Root Actor.
+- **Move the Stage**: Where the nDisplay Root Actor moves through the environment.
+- **Move the World**: Where the entire environment moves around the nDisplay Root Actor.
 
 There are use cases for each approach. The best choice depends on your project's needs.
 
-The nDisplay motion blur calculation was designed to handle both cases. Further testing of real-world scenes is needed to validate the accuracy of motion blur for the Move the Stage approach. We believe that the Move the World approach works reliably in all cases.
+> [!NOTE]
+> The nDisplay motion blur calculation was designed to handle both cases. Further testing of real-world scenes is needed to validate the accuracy of motion blur for the Move the Stage approach. We believe that the Move the World approach works reliably in all cases.
 
 ### Move the Stage
 
@@ -35,14 +39,14 @@ For this approach, the nDisplay Root Actor should be animated with a path repres
 
 There can be some drawbacks to this approach:
 
-* Each take must be carefully choreographed with the timing of the animation playback.
-* Unless it is possible for the motion path to be a closed loop animation, the playback will have a noticeable reset between the last and first frames.
-* The longer the take, the more environment content you'll need to create.
-* Due to the limits of the single-precision floating-point format, Unreal's rendering can become unstable if the gross translation of the camera is too far from the origin.
+- Each take must be carefully choreographed with the timing of the animation playback.
+- Unless it is possible for the motion path to be a closed loop animation, the playback will have a noticeable reset between the last and first frames.
+- The longer the take, the more environment content you'll need to create.
+- Due to the limits of the single-precision floating-point format, the engine's rendering can become unstable if the gross translation of the camera is too far from the origin.
 
 ### Move the World
 
-For this approach, you keep the virtual stage fixed in Unreal's world space and animate the environment to move around it. This might be the more flexible approach when you just need a generic visual motion outside of the vehicle.
+For this approach, you keep the virtual stage fixed in the engine's world space and animate the environment to move around it. This might be the more flexible approach when you just need a generic visual motion outside of the vehicle.
 
 Many tricks can be employed in this case, especially if the motion path of the vehicle is simple. For example, you can reuse blocks of the environment by moving them like a conveyor belt around the virtual stage, allowing for infinite playback and uninterrupted camera shoots.
 

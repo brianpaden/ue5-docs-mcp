@@ -1,6 +1,6 @@
 # Set Physics Control Data
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetPhysicsControlData
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setphysicscontroldata
 
 > Application Version: 5.8
 

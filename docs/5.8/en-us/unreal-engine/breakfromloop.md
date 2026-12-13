@@ -1,6 +1,6 @@
 # Break From Loop
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/BreakFromLoop
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/breakfromloop
 
 > Application Version: 5.8
 

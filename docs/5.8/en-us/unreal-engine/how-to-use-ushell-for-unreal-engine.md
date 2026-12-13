@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Explore ways to use the ushell command line interface in Unreal Engine.
+
 The **ushell** feature is a command line interface for working with Unreal Engine projects.
 
 ![The ushell interface](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d4948ee4-940e-4f33-b2bc-3a183b8efd11/image_0.png)
@@ -29,7 +31,9 @@ Relative path in engine install directory
 Engine/Extras/ushell/ushell.bat
 ```
 
-Launcher builds of UE 5.4 do not include ushell, but source code builds do. This issue is corrected in UE 5.5.
+> [!NOTE]
+>
+> Launcher builds of UE 5.4 do not include ushell, but source code builds do. This issue is corrected in UE 5.5.
 
 Every command starts with a dot/period character. For example, the `.build` command will build projects in various configurations. You can use tab completion to aid in discovery of commands and arguments.
 
@@ -63,7 +67,9 @@ To help understand the use cases for ushell, the following is a non-exhaustive l
 | `.sln generate` | Generate a Visual Studio solution for the active project. |
 | `.info` | Display info about the current session. |
 
-More detailed information is available for each of the above commands with the `.help` command or by using the `--help` argument.
+> [!NOTE]
+>
+> More detailed information is available for each of the above commands with the `.help` command or by using the `--help` argument.
 
 Each of the ushell commands accepts a `--help` argument that will show documentation for the command, details on how it is invoked, and descriptions for the available options.
 

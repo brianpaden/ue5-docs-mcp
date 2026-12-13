@@ -1,6 +1,6 @@
 # Vector Deviation Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/VectorDeviationSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/vectordeviationsampler
 
 > Application Version: 5.8
 

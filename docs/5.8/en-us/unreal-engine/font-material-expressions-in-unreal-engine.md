@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Material Expressions that sample and output font assets.
+
 ## FontSample
 
 The **FontSample** expression enables you to sample the texture pages out of a font resource as regular 2D textures. The alpha channel of the font will contain the font outline value. Only valid font pages can be specified.
@@ -15,7 +17,6 @@ The **FontSample** expression enables you to sample the texture pages out of a f
 | **Font Texture Page** | The current font texture page to be used as a part of the texture. |
 
 ![Font Sample Material Expression](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fe4fb0be-6f9b-4aeb-ba31-66cb94045553/font-sample-expression.png)
-
 
 ## FontSampleParameter
 

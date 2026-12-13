@@ -4,28 +4,30 @@
 
 > Application Version: 5.8
 
+Attach the position, orientation, or scale of an object to other objects using a variety of constraints.
+
 When animating, there may be cases where you need to attach elements together without causing a change in the Outliner or Control hierarchy. This kind of attachment is known as **constraining**. Constraints in Unreal Engine are broken up into different methods: **Position**, **Rotation**, **Scale**, **Parent**, and **LookAt**. With these methods, you can set options to control how these constraints operate, such as controlling the attachment offset and baking the constraint back to normal keyframes.
 
 This document provides an overview of constraining in Sequencer, and the different workflows for each constraint method.
 
 #### Prerequisites
 
-* You have created a **Control Rig Asset**. Refer to the [Control Rig Quick Start](https://dev.epicgames.com/documentation/unreal-engine/how-to-create-control-rigs-in-unreal-engine?application_version=5.8) page for information on how to do this.
-* Constraints when animating are accessed through the [Animation Mode](https://dev.epicgames.com/documentation/unreal-engine/animation-editor-mode-in-unreal-engine?application_version=5.8) panel, therefore you need to enable **Animation Mode**.
-* Constraining is mainly dependent on using Control Rig within **Sequencer**, therefore you need a [basic knowledge](https://dev.epicgames.com/documentation/unreal-engine/how-to-make-movies-in-unreal-engine?application_version=5.8) of Sequencer.
+* You have created a **Control Rig Asset**. Refer to the [Control Rig Quick Start](how-to-create-control-rigs-in-unreal-engine.md) page for information on how to do this.
+* Constraints when animating are accessed through the [Animation Mode](animation-editor-mode-in-unreal-engine.md) panel, therefore you need to enable **Animation Mode**.
+* Constraining is mainly dependent on using Control Rig within **Sequencer**, therefore you need a [basic knowledge](how-to-make-movies-in-unreal-engine.md) of Sequencer.
 
 ## Create a Constraint
 
-Constraint information, as well as the workflow for adding constraints, is located in the Animation panel when [Animation Mode](https://dev.epicgames.com/documentation/unreal-engine/animation-editor-mode-in-unreal-engine?application_version=5.8) is enabled.
+Constraint information, as well as the workflow for adding constraints, is located in the Animation panel when [Animation Mode](animation-editor-mode-in-unreal-engine.md) is enabled.
 
 ![constraint section in animation panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2757924a-9bdc-4cfe-9ea6-208371fe1e52/create1.png)
 
 Constraints are established by creating a **Parent - Child** relationship between two or more objects. To create a new constraint, first select your Controls you want to constrain (child), then click **Add Constraint (+)** and select a constraint type. Your cursor changes to an eyedropper tool you can use to select the object to constrain to (parent) in the Viewport.
 
 ![create constraint](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/31ab3b07-c793-4df7-b951-a8cbadf5c328/create2.gif)
-
-
-Constraining is not limited to Control Rig elements, you can constrain any object or Actor. Additionally, Actors can be constrained without needing Sequencer to be open.
+> [!NOTE]
+>
+> Constraining is not limited to Control Rig elements, you can constrain any object or Actor. Additionally, Actors can be constrained without needing Sequencer to be open.
 
 After creating your constraint, you can view its keyframe information in Sequencer for the constrained Control. Most constraints will also create compensating keyframes, which maintains the current visual position of the child when the constraint activates. These compensating keyframes are linked to the constraint keyframe, and follow it if you change the timing.
 
@@ -46,10 +48,10 @@ The buttons for a constraint entry provide the following functionality:
 | Button | Description |
 | --- | --- |
 |  | Creates an active keyframe for the constraint at your current time in Sequencer. If the constraint is already active, then a deactivate keyframe is created instead. Compensating keyframes are also created to maintain the same world position on the constrained object |
-|  | If you have multiple constraints on the same object, these buttons move the constraint up or down on the list. Constraints in Unreal Engine are hierarchical and override other constraints higher on the list (only if the constraints animate the same channels). New constraints always take priority over older ones and are placed lower on the list.   Because constraints can be overridden, it is not always necessary to deactivate other constraints. For example, since [Parent Constraints](https://dev.epicgames.com/documentation/unreal-engine/animation-constraint-tools-in-unreal-engine?application_version=5.8#parentconstraint) animate all transform channels of a control, simply activating one is enough to essentially deactivate all others, so long as the one activated is higher priority. In this example, although both constraints are active, only the **root** constraint is providing the constraint effect due to it being lower in the list and higher priority |
+|  | If you have multiple constraints on the same object, these buttons move the constraint up or down on the list. Constraints in Unreal Engine are hierarchical and override other constraints higher on the list (only if the constraints animate the same channels). New constraints always take priority over older ones and are placed lower on the list.  [!NOTE]  Because constraints can be overridden, it is not always necessary to deactivate other constraints. For example, since [Parent Constraints](animation-constraint-tools-in-unreal-engine.md#parentconstraint) animate all transform channels of a control, simply activating one is enough to essentially deactivate all others, so long as the one activated is higher priority. In this example, although both constraints are active, only the **root** constraint is providing the constraint effect due to it being lower in the list and higher priority |
 |  | Removes this constraint. |
 
-Right-clicking on a constraint entry reveals a context menu where you can edit properties specific to that constraint type, [bake](https://dev.epicgames.com/documentation/unreal-engine/animation-constraint-tools-in-unreal-engine?application_version=5.8#bakeconstraint) the constraint, and set [compensating keyframes](https://dev.epicgames.com/documentation/unreal-engine/animation-constraint-tools-in-unreal-engine?application_version=5.8#compensatekeyframes).
+Right-clicking on a constraint entry reveals a context menu where you can edit properties specific to that constraint type, [bake](animation-constraint-tools-in-unreal-engine.md#bakeconstraint) the constraint, and set [compensating keyframes](animation-constraint-tools-in-unreal-engine.md#compensatekeyframes).
 
 ![constraint properties](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4b8a5de6-2a66-464d-ab7b-d9185cd81d1e/manage3.png)
 
@@ -70,9 +72,9 @@ When animating, there may be cases where the constraint exhibits a noticeable po
 To resolve this, select the offending Controls, right-click the constraint, and select **Compensate Key**. You must also ensure that the Sequencer **Playhead** is on the same time as the constraint keyframe that you want to fix. This will re-create new compensating keyframes for the new location of the parent object.
 
 ![fix constraint pop](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/14648b9d-2e5b-4e1a-8137-71b9889d62dc/compensate2.gif)
-
-
-While **Compensate Keys** can be used to resolve errors with single constraints, **Compensate All Keys** can also be used to re-create all compensating keyframes for every constrained Control in the sequence, regardless of selection or Playhead position.
+> [!NOTE]
+>
+> While **Compensate Keys** can be used to resolve errors with single constraints, **Compensate All Keys** can also be used to re-create all compensating keyframes for every constrained Control in the sequence, regardless of selection or Playhead position.
 
 ### Dynamic Offset
 
@@ -94,11 +96,11 @@ The following constraint types can be created when clicking **Add Constraint (+)
 
 ![constraint types](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e74cfd05-44ee-4d70-9291-83f51519b810/types1.png)
 
-* [Translation Constraint](https://dev.epicgames.com/documentation/unreal-engine/animation-constraint-tools-in-unreal-engine?application_version=5.8#translationconstraint)
-* [Rotation Constraint](https://dev.epicgames.com/documentation/unreal-engine/animation-constraint-tools-in-unreal-engine?application_version=5.8#rotationconstraint)
-* [Scale Constraint](https://dev.epicgames.com/documentation/unreal-engine/animation-constraint-tools-in-unreal-engine?application_version=5.8#scaleconstraint)
-* [Parent Constraint](https://dev.epicgames.com/documentation/unreal-engine/animation-constraint-tools-in-unreal-engine?application_version=5.8#parentconstraint)
-* [LookAt Constraint](https://dev.epicgames.com/documentation/unreal-engine/animation-constraint-tools-in-unreal-engine?application_version=5.8#lookatconstraint)
+* [Translation Constraint](animation-constraint-tools-in-unreal-engine.md#translationconstraint)
+* [Rotation Constraint](animation-constraint-tools-in-unreal-engine.md#rotationconstraint)
+* [Scale Constraint](animation-constraint-tools-in-unreal-engine.md#scaleconstraint)
+* [Parent Constraint](animation-constraint-tools-in-unreal-engine.md#parentconstraint)
+* [LookAt Constraint](animation-constraint-tools-in-unreal-engine.md#lookatconstraint)
 
 ### Translation Constraint
 
@@ -139,9 +141,9 @@ If **Maintain Offset** is disabled from the constraint context menu, then the co
 By default, scale is not included in a Parent Constraint. To include it, right-click on the constraint entry and enable **Scaling**.
 
 ![enable scale in parent constraint](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5be7bf9e-baf8-4a65-8138-18b2ce2d0fc7/types9.gif)
-
-
-Similar to the other constraint types, disabling **Maintain Offset** causes the constrained object to follow the parent transform in absolute coordinates, instead of relative to when the constraint was made.
+> [!NOTE]
+>
+> Similar to the other constraint types, disabling **Maintain Offset** causes the constrained object to follow the parent transform in absolute coordinates, instead of relative to when the constraint was made.
 
 ### LookAt Constraint
 

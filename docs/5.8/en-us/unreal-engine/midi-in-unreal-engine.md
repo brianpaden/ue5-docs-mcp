@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+An overview of how to stream MIDI data to your projects.
+
 ## MIDI Device Support
 
-![Enable the MIDI Device Support Plugin](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/761f001c-f6b1-4d10-b974-1b8b38878b1f/01-enabling-the-midi-device-support-plugin.png "Enable the MIDI Device Support Plugin")
+![Enable the MIDI Device Support Plugin](https://dev.epicgames.com/community/api/documentation/image/d88ec158-cb21-403f-aeea-af2250c9058e)
 
 The **MIDI Device Support** plugin adds the ability to send and receive **MIDI (Musical Instrument Digital Interface)** protocol messages. This is most frequently used to communicate between Unreal Engine and external hardware such as MIDI keyboards. However, because MIDI is a data protocol, a user can use data parsed from messages to drive non-audio related parameters, as well.
 
@@ -18,9 +20,9 @@ Currently, Unreal Engine only supports streamed MIDI data. Reading MIDI files is
 
 For example, one of the most common MIDI messages is a **Note On** message, which consists of a status byte that both signifies it as a Note On message and communicates the channel it is intended for (a value from 0 - 15), followed by a byte of pitch data, and then a byte of velocity data. Because the most significant bit of each data byte is used to signify that it is a data byte, both the pitch and velocity data can only contain a value between 0 and 127.
 
-The MIDI protocol also specifies how to interpret bytes of data, such as how to translate a pitch value of 0 to 127 into a unit such as Hz. While Unreal does not directly translate MIDI data this way, which potentially allows users to use MIDI messages to drive behavior other than audio, our **Sound Utilities** plugin includes several functions that can be used to perform MIDI data conversions.
+The MIDI protocol also specifies how to interpret bytes of data, such as how to translate a pitch value of 0 to 127 into a unit such as Hz. While Unreal Engine does not directly translate MIDI data this way, which potentially allows users to use MIDI messages to drive behavior other than audio, our **Sound Utilities** plugin includes several functions that can be used to perform MIDI data conversions.
 
-![Enable the Sound Utilities Plugin](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0e8ad6ba-207b-4b30-9063-3c5b67d5d13e/02-enabling-the-sound-utilities-plugin.png "Enable the Sound Utilities Plugin")
+![Enable the Sound Utilities Plugin](https://dev.epicgames.com/community/api/documentation/image/bed08bc5-67dc-484c-a565-c0bc0b47a2df)
 
 ## Workflows
 
@@ -28,22 +30,14 @@ The MIDI protocol also specifies how to interpret bytes of data, such as how to 
 
 To get **MIDI Output** functioning in Unreal Engine, follow the workflow described below:
 
-1. Find the ID of the device you want to send the MIDI signal to. You can do this by:
-
-   * Selecting the default MIDI device.
-   * Iterating through all available MIDI devices
-   * Searching for a specific MIDI device by name.
-
-   The relevant **Blueprint** functions are **Get Default MIDI Output Device ID**, **Find MIDI Devices**, and **Get MIDI Output Device ID by Name**.
-2. Create your **MIDI Output UObject** using the Blueprint function, **Create MIDIDevice Output Controller**. This function takes an ID as input, and returns either a reference to the MIDI Output, or a null reference if it was unsuccessful in connecting to the MIDI Device.
-
-   It's important to make sure you cache your MIDI Device Output Controller into a variable. Otherwise, your MIDI Controller is at risk of being unexpectedly garbage collected.
+1. Find the ID of the device you want to send the MIDI signal to. You can do this by: Selecting the default MIDI device. Iterating through all available MIDI devices Searching for a specific MIDI device by name. The relevant **Blueprint** functions are **Get Default MIDI Output Device ID**, **Find MIDI Devices**, and **Get MIDI Output Device ID by Name**.
+2. Create your **MIDI Output UObject** using the Blueprint function, **Create MIDIDevice Output Controller**. This function takes an ID as input, and returns either a reference to the MIDI Output, or a null reference if it was unsuccessful in connecting to the MIDI Device. > [!NOTE] > It's important to make sure you cache your MIDI Device Output Controller into a variable. Otherwise, your MIDI Controller is at risk of being unexpectedly garbage collected.
 3. Send over your MIDI commands! These are going to be the functions under **MIDI Device Manager** that act on a **MIDIDevice Output Controller**. Generally, the functions used most often are **Send MIDINote On**, **Send MIDINote Off**, and Send **MIDIPitch Bend**.
 4. If you're more experienced with MIDI protocols, you also have the option of constructing raw MIDI Event data using **Send MIDIEvent**.
 
 A basic Blueprint implementation for MIDI Output will resemble the image below, though likely with more elaborate instructions for what MIDI data to send:
 
-![A basic MIDI Output Blueprint](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ffc0421a-f134-4321-bddc-5c0411b3c784/03-midi-output-blueprint.png "A basic MIDI Output Blueprint")
+![A basic MIDI Output Blueprint](https://dev.epicgames.com/community/api/documentation/image/af3bb790-b469-4ad5-b9d8-f1391d5a5990)
 
 ### MIDI Input
 
@@ -56,4 +50,4 @@ To set up **MIDI Input**, follow the workflow described below:
 
 A basic MIDI Input system Blueprint implementation might look like this, although likely with more complex uses for the incoming MIDI data:
 
-![A basic MIDI Input Blueprint](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f6b21bfc-ce0c-47cd-9b31-d267903e86ba/04-midi-input-system-blueprint.png "A basic MIDI Input Blueprint")
+![A basic MIDI Input Blueprint](https://dev.epicgames.com/community/api/documentation/image/35e7fc46-c70b-4070-86f0-c84a6ffee611)

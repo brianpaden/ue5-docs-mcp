@@ -4,26 +4,12 @@
 
 > Application Version: 5.8
 
+An overview of using placed reflection probes to capture and project reflections on to reflective material surfaces.
+
 **Reflection Capture** Actors are probes that can be placed around the world to capture a static image of the area they cover. This reflection method reprojects the captured cubemap onto surrounding reflective materials. It is a low-cost method of reflections with no runtime performance cost.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Reflection Captures only contribute when Lumen isn't providing your project's indirect lighting. When Lumen Global Illumination is enabled, which is the default for new projects, Lumen provides all indirect specular lighting and Reflection Captures aren't used. They still matter for projects that use static lighting, and when scalability settings turn Lumen off.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Reflection Captures only contribute when Lumen isn't providing your project's indirect lighting. When Lumen Global Illumination is enabled, which is the default for new projects, Lumen provides all indirect specular lighting and Reflection Captures aren't used. They still matter for projects that use static lighting, and when scalability settings turn Lumen off.
 
 ## Reflection Capture Shapes
 
@@ -76,7 +62,7 @@ Runtime captures render their cubemap while the game runs, instead of being buil
 ## Setting Up a Level to use the Reflection Environment
 
 The first step toward having good reflections is setting up diffuse lighting including indirect lighting
-through the use of lightmaps. The [Lightmass](https://dev.epicgames.com/documentation/unreal-engine/global-illumination-in-unreal-engine?application_version=5.8#precomputed-global-illumination) page contains more info on how to accomplish this if you are unfamiliar with using it. Common errors preventing Lightmass indirect lighting from working after a build include but are not limited to the following:
+through the use of lightmaps. The [Lightmass](global-illumination-in-unreal-engine.md#precomputed-global-illumination) page contains more info on how to accomplish this if you are unfamiliar with using it. Common errors preventing Lightmass indirect lighting from working after a build include but are not limited to the following:
 
 - A shadow casting skybox.
 - Lack of a **LightmassImportanceVolume**.
@@ -107,68 +93,20 @@ Place reflection captures in the areas that you want to have reflections. Try to
 
 In technical terms, the Reflection Environment provides indirect specular. We get direct specular through analytical lights, but that only provides reflections in a few bright directions. We also get specular from the sky through a Sky Light, but that does not provide local reflections since the Sky Light cubemap is infinitely far away. Indirect specular allows all parts of the level to reflect on all other parts, which is especially important for materials like metal which have no diffuse response.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27104657,
-  "caption_left": "Diffuse Only",
-  "image_right_id": 27104658,
-  "caption_right": "Reflection Only",
-  "image_left": {
-    "id": 27104657,
-    "file_name": "06-capt-refl-diffuse-only.png",
-    "file_size": 251131,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T23:33:52.090+00:00",
-    "height": 355,
-    "width": 585,
-    "storage_key": "6d38b492-db90-4b3e-be18-b29fa3bbfa32",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27104658,
-    "file_name": "07-capt-refl-reflection-only.png",
-    "file_size": 228285,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T23:33:52.159+00:00",
-    "height": 355,
-    "width": 585,
-    "storage_key": "f5526f3a-ee9d-42fd-b7b9-81da64ebc147",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "6d38b492-db90-4b3e-be18-b29fa3bbfa32",
-  "image_right_storage_key": "f5526f3a-ee9d-42fd-b7b9-81da64ebc147",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Diffuse Only](https://dev.epicgames.com/community/api/documentation/image/6d38b492-db90-4b3e-be18-b29fa3bbfa32)
+
+_Diffuse Only_
+
+![Reflection Only](https://dev.epicgames.com/community/api/documentation/image/f5526f3a-ee9d-42fd-b7b9-81da64ebc147)
+
+_Reflection Only_
 
 **Full lighting**
 
 ![Full Scene](https://dev.epicgames.com/community/api/documentation/image/5df7d925-72ed-4cee-994d-13a5fc049487)
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 2985,
-  "excerpt_assignment_id": 4473,
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Reflection Environment works by capturing the static level at many points and reprojecting it onto simple shapes like spheres in reflections. Artists choose the capture points by placing <strong>Reflection Capture</strong> Actors. Reflections update in real time during editing to aid in placement but are static at runtime.\nProjecting the captured level onto simple shapes gives approximate parallax for the reflection. Each pixel blends between multiple cubemaps to get the final result.  Smaller ReflectionCapture Actors override larger ones, so you can refine reflection parallax accuracy in areas as needed.  For example, you might place a capture at the center of a room and then refine the reflection by placing smaller captures at the corners of the room.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "xNag",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+The Reflection Environment works by capturing the static level at many points and reprojecting it onto simple shapes like spheres in reflections. Artists choose the capture points by placing **Reflection Capture** Actors. Reflections update in real time during editing to aid in placement but are static at runtime.
+Projecting the captured level onto simple shapes gives approximate parallax for the reflection. Each pixel blends between multiple cubemaps to get the final result. Smaller ReflectionCapture Actors override larger ones, so you can refine reflection parallax accuracy in areas as needed. For example, you might place a capture at the center of a room and then refine the reflection by placing smaller captures at the corners of the room.
 
 Materials with varying glossiness are supported by generating blurry mipmaps from the captured cubemaps.
 
@@ -179,85 +117,25 @@ This mixing is essentially combining the high detail part of one set of lighting
 
 For this to work correctly, though, only indirect lighting can be in the lightmap. This means that only the indirect lighting from Stationary lights can improve the quality of reflections on rough surfaces. **Static light types should not be used together with the Reflection Environment as they will put direct lighting in the lightmap.** Note that this mixing with the lightmap also means that the map must have meaningful indirect diffuse lighting and that lighting must already be built to see results.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27104659,
-  "caption_left": "Reflections on a rough surface with no shadowing",
-  "image_right_id": 27104660,
-  "caption_right": "Rough with Shadowing",
-  "image_left": {
-    "id": 27104659,
-    "file_name": "10-capt-refl-rough-with-no-shadow.png",
-    "file_size": 269089,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T23:33:52.215+00:00",
-    "height": 448,
-    "width": 585,
-    "storage_key": "3914b1c8-23b7-488e-8faa-3a10416a6cae",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27104660,
-    "file_name": "11-capt-refl-rough-with-shadow.png",
-    "file_size": 220798,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T23:33:52.266+00:00",
-    "height": 446,
-    "width": 585,
-    "storage_key": "b7d2e33a-0b75-4371-97a1-b106cd739280",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "3914b1c8-23b7-488e-8faa-3a10416a6cae",
-  "image_right_storage_key": "b7d2e33a-0b75-4371-97a1-b106cd739280",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Reflections on a rough surface with no shadowing](https://dev.epicgames.com/community/api/documentation/image/3914b1c8-23b7-488e-8faa-3a10416a6cae)
+
+_Reflections on a rough surface with no shadowing_
+
+![Rough with Shadowing](https://dev.epicgames.com/community/api/documentation/image/b7d2e33a-0b75-4371-97a1-b106cd739280)
+
+_Rough with Shadowing_
 
 ## Reflection Capture Lightmap Mixing
 
 When you use Reflection Capture Actors, UE mixes the indirect Specular from the Reflection Capture with the indirect Diffuse lighting from lightmaps. This helps to reduce leaking since the reflection cubemap was only captured at one point in space, but the lightmaps were computed on all the receiver surfaces and contain local shadowing information.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27104661,
-  "caption_left": "Reduce Lightmap Mixing On Smooth Surfaces Off",
-  "image_right_id": 27104662,
-  "caption_right": "Reduce Lightmap Mixing On Smooth Surfaces On.png",
-  "image_left": {
-    "id": 27104661,
-    "file_name": "12-capt-refl-rlm-on-sm-off.png",
-    "file_size": 420122,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T23:33:52.328+00:00",
-    "height": 446,
-    "width": 1000,
-    "storage_key": "c5f35883-9c57-4e2f-9dd7-53e59eb59aef",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27104662,
-    "file_name": "13-capt-refl-rlm-on-sm-on.png",
-    "file_size": 403399,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T23:33:52.392+00:00",
-    "height": 446,
-    "width": 1000,
-    "storage_key": "d865913c-f677-41a1-a4db-d2033886356a",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "c5f35883-9c57-4e2f-9dd7-53e59eb59aef",
-  "image_right_storage_key": "d865913c-f677-41a1-a4db-d2033886356a",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Reduce Lightmap Mixing On Smooth Surfaces Off](https://dev.epicgames.com/community/api/documentation/image/c5f35883-9c57-4e2f-9dd7-53e59eb59aef)
+
+_Reduce Lightmap Mixing On Smooth Surfaces Off_
+
+![Reduce Lightmap Mixing On Smooth Surfaces On.png](https://dev.epicgames.com/community/api/documentation/image/d865913c-f677-41a1-a4db-d2033886356a)
+
+_Reduce Lightmap Mixing On Smooth Surfaces On.png_
 
 While lightmap mixing works well for rough surfaces, this method breaks down on smooth surfaces as reflections from Reflection Capture Actors no longer match reflections from other methods like Screen Space Reflections or Planar Reflections. Because of this, lightmap mixing is no longer applied to very smooth surfaces. A surface with Roughness value of 0.3 will get full lightmap mixing, fading out to no lightmap mixing by Roughness 0.1 and below. This also allows Reflection Captures and Screen Space Reflections to match better and make it harder to spot transitions between the two.
 
@@ -288,43 +166,13 @@ When making edits to Reflection Probes there are a number of different things th
 
 Reflection Probes have the ability to not only specify which cubemap they should be using for reflection data but also what size that cubemap should be. Previously UE hard-coded the resolution of the cooked cubemaps reflection probes would use. Now developers can choose the resolution that best suits their needs based on performance, memory, and quality tradeoffs. Below is a comparison image that shows the difference between using the **Captured Scene** option versus the **Specified Cubemap** option.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27104663,
-  "caption_left": "Captured Scene",
-  "image_right_id": 27104664,
-  "caption_right": "Specified Cubemap",
-  "image_left": {
-    "id": 27104663,
-    "file_name": "16-capt-refl-capture-scene.png",
-    "file_size": 720874,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T23:33:52.452+00:00",
-    "height": 903,
-    "width": 900,
-    "storage_key": "9d02b425-07e6-49d0-bde1-52dbb645ca0e",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27104664,
-    "file_name": "17-capt-refl-specified-cubemap.png",
-    "file_size": 995216,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T23:33:52.513+00:00",
-    "height": 903,
-    "width": 900,
-    "storage_key": "44c02256-59a5-4808-9b3d-52fdf38719fa",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "9d02b425-07e6-49d0-bde1-52dbb645ca0e",
-  "image_right_storage_key": "44c02256-59a5-4808-9b3d-52fdf38719fa",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Captured Scene](https://dev.epicgames.com/community/api/documentation/image/9d02b425-07e6-49d0-bde1-52dbb645ca0e)
+
+_Captured Scene_
+
+![Specified Cubemap](https://dev.epicgames.com/community/api/documentation/image/44c02256-59a5-4808-9b3d-52fdf38719fa)
+
+_Specified Cubemap_
 
 To specify a custom HDRI Cubemap for your project's Reflection Probes to use you will need to do the following:
 
@@ -339,192 +187,22 @@ To specify a custom HDRI Cubemap for your project's Reflection Probes to use you
 You can globally adjust the resolution of the HDRI Cubemaps that are used for the Reflection Capture Actors by doing the following:
 
 1. Open up your **Project settings** by going to the **Main Toolbar** and then selecting **Edit > Project Settings**. ![Open Project Settings](https://dev.epicgames.com/community/api/documentation/image/471cc701-10d8-486d-aaee-eb9a5e4f6f14)
-2. From the **Project Settings** menu go to the **Engine > Rendering** section and then look for the **Reflections** option. By adjusting the **Reflection Capture Resolution** option you can increase or decrease the size of the HDRI Cubemap Texture that was specified. ![Size adjusting of the HDRI Cubemap Texture specified](https://dev.epicgames.com/community/api/documentation/image/b507942e-e808-48f4-a6f7-acbbd892ec6b) *Click image for full size.*
+2. From the **Project Settings** menu go to the **Engine > Rendering** section and then look for the **Reflections** option. By adjusting the **Reflection Capture Resolution** option you can increase or decrease the size of the HDRI Cubemap Texture that was specified. ![Size adjusting of the HDRI Cubemap Texture specified](https://dev.epicgames.com/community/api/documentation/image/b507942e-e808-48f4-a6f7-acbbd892ec6b) *Click image for full size.* > [!WARNING] > Please note that the Cubemap Resolution will only work with numbers that are powers of 2 like 16, 64, 128, 256, 512, and 1024. When using values other than a power of 2, it will be rounded to the nearest accepted resolution value. Also, be extremely careful when using high resolution values as it will dramatically affect performance due to the GPU memory requirements.
 
 The following images show what the reflections will look like when the Reflection Capture Resolution is set to **1**, **4**, **8**, **16**, **32**, **64**, **128**, **256**, **512** and **1024**.
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 2986,
-  "excerpt_assignment_id": 4474,
-  "blocks": [
-    {
-      "type": "sequence_slider",
-      "caption": "Drag the slider to see how the different resolutions affect the look of the reflection.",
-      "images": [
-        {
-          "image_id": 27103274,
-          "storage_key": "0f0e2431-7f72-4d5e-b76e-e5eac74833f8",
-          "context": "documentation",
-          "image": {
-            "id": 27103274,
-            "file_name": "33-capt-refl-rcr-1.png",
-            "file_size": 325616,
-            "content_type": "image/png",
-            "created_at": "2026-11-09T22:04:27.334+00:00",
-            "height": 493,
-            "width": 900,
-            "storage_key": "0f0e2431-7f72-4d5e-b76e-e5eac74833f8",
-            "context": "documentation"
-          }
-        },
-        {
-          "image_id": 27103275,
-          "storage_key": "ab728a0f-c35c-4450-af76-1610f5709d60",
-          "context": "documentation",
-          "image": {
-            "id": 27103275,
-            "file_name": "34-capt-refl-rcr-2.png",
-            "file_size": 331369,
-            "content_type": "image/png",
-            "created_at": "2026-11-09T22:04:27.537+00:00",
-            "height": 493,
-            "width": 900,
-            "storage_key": "ab728a0f-c35c-4450-af76-1610f5709d60",
-            "context": "documentation"
-          }
-        },
-        {
-          "image_id": 27103276,
-          "storage_key": "47af0d60-82f4-42b4-9b8d-9394aa1e5b64",
-          "context": "documentation",
-          "image": {
-            "id": 27103276,
-            "file_name": "35-capt-refl-rcr-3.png",
-            "file_size": 331771,
-            "content_type": "image/png",
-            "created_at": "2026-11-09T22:04:27.679+00:00",
-            "height": 493,
-            "width": 900,
-            "storage_key": "47af0d60-82f4-42b4-9b8d-9394aa1e5b64",
-            "context": "documentation"
-          }
-        },
-        {
-          "image_id": 27103277,
-          "storage_key": "339dc371-8d5a-4c20-8b3c-18ef14bf4e3d",
-          "context": "documentation",
-          "image": {
-            "id": 27103277,
-            "file_name": "36-capt-refl-rcr-4.png",
-            "file_size": 344237,
-            "content_type": "image/png",
-            "created_at": "2026-11-09T22:04:27.833+00:00",
-            "height": 493,
-            "width": 900,
-            "storage_key": "339dc371-8d5a-4c20-8b3c-18ef14bf4e3d",
-            "context": "documentation"
-          }
-        },
-        {
-          "image_id": 27103278,
-          "storage_key": "69e35e96-966e-4113-9a34-10d97289e716",
-          "context": "documentation",
-          "image": {
-            "id": 27103278,
-            "file_name": "37-capt-refl-rcr-5.png",
-            "file_size": 359836,
-            "content_type": "image/png",
-            "created_at": "2026-11-09T22:04:27.980+00:00",
-            "height": 493,
-            "width": 900,
-            "storage_key": "69e35e96-966e-4113-9a34-10d97289e716",
-            "context": "documentation"
-          }
-        },
-        {
-          "image_id": 27103279,
-          "storage_key": "5fcd7373-f409-4993-8699-556d45ab8ac4",
-          "context": "documentation",
-          "image": {
-            "id": 27103279,
-            "file_name": "38-capt-refl-rcr-6.png",
-            "file_size": 386066,
-            "content_type": "image/png",
-            "created_at": "2026-11-09T22:04:28.112+00:00",
-            "height": 493,
-            "width": 900,
-            "storage_key": "5fcd7373-f409-4993-8699-556d45ab8ac4",
-            "context": "documentation"
-          }
-        },
-        {
-          "image_id": 27103280,
-          "storage_key": "b5d26563-3619-4ab0-bb68-828d1722f31e",
-          "context": "documentation",
-          "image": {
-            "id": 27103280,
-            "file_name": "39-capt-refl-rcr-7.png",
-            "file_size": 421466,
-            "content_type": "image/png",
-            "created_at": "2026-11-09T22:04:28.244+00:00",
-            "height": 493,
-            "width": 900,
-            "storage_key": "b5d26563-3619-4ab0-bb68-828d1722f31e",
-            "context": "documentation"
-          }
-        },
-        {
-          "image_id": 27103281,
-          "storage_key": "4904515b-6a0f-421d-8c9e-4a4910cbb7b6",
-          "context": "documentation",
-          "image": {
-            "id": 27103281,
-            "file_name": "40-capt-refl-rcr-8.png",
-            "file_size": 445169,
-            "content_type": "image/png",
-            "created_at": "2026-11-09T22:04:28.379+00:00",
-            "height": 493,
-            "width": 900,
-            "storage_key": "4904515b-6a0f-421d-8c9e-4a4910cbb7b6",
-            "context": "documentation"
-          }
-        },
-        {
-          "image_id": 27103282,
-          "storage_key": "fe5d4520-febe-466c-9b5b-87d7a7bb3c4b",
-          "context": "documentation",
-          "image": {
-            "id": 27103282,
-            "file_name": "41-capt-refl-rcr-9.png",
-            "file_size": 455607,
-            "content_type": "image/png",
-            "created_at": "2026-11-09T22:04:28.530+00:00",
-            "height": 493,
-            "width": 900,
-            "storage_key": "fe5d4520-febe-466c-9b5b-87d7a7bb3c4b",
-            "context": "documentation"
-          }
-        },
-        {
-          "image_id": 27103283,
-          "storage_key": "e6ebe94c-6a21-44fd-9a03-43b365a899a0",
-          "context": "documentation",
-          "image": {
-            "id": 27103283,
-            "file_name": "42-capt-refl-rcr-10.png",
-            "file_size": 456179,
-            "content_type": "image/png",
-            "created_at": "2026-11-09T22:04:28.657+00:00",
-            "height": 493,
-            "width": 900,
-            "storage_key": "e6ebe94c-6a21-44fd-9a03-43b365a899a0",
-            "context": "documentation"
-          }
-        }
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "BLna",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+_Drag the slider to see how the different resolutions affect the look of the reflection._
+
+1. ![Step 1](https://dev.epicgames.com/community/api/documentation/image/0f0e2431-7f72-4d5e-b76e-e5eac74833f8)
+2. ![Step 2](https://dev.epicgames.com/community/api/documentation/image/ab728a0f-c35c-4450-af76-1610f5709d60)
+3. ![Step 3](https://dev.epicgames.com/community/api/documentation/image/47af0d60-82f4-42b4-9b8d-9394aa1e5b64)
+4. ![Step 4](https://dev.epicgames.com/community/api/documentation/image/339dc371-8d5a-4c20-8b3c-18ef14bf4e3d)
+5. ![Step 5](https://dev.epicgames.com/community/api/documentation/image/69e35e96-966e-4113-9a34-10d97289e716)
+6. ![Step 6](https://dev.epicgames.com/community/api/documentation/image/5fcd7373-f409-4993-8699-556d45ab8ac4)
+7. ![Step 7](https://dev.epicgames.com/community/api/documentation/image/b5d26563-3619-4ab0-bb68-828d1722f31e)
+8. ![Step 8](https://dev.epicgames.com/community/api/documentation/image/4904515b-6a0f-421d-8c9e-4a4910cbb7b6)
+9. ![Step 9](https://dev.epicgames.com/community/api/documentation/image/fe5d4520-febe-466c-9b5b-87d7a7bb3c4b)
+10. ![Step 10](https://dev.epicgames.com/community/api/documentation/image/e6ebe94c-6a21-44fd-9a03-43b365a899a0)
 
 ### Adjusting Skylight Reflection Resolution
 
@@ -533,7 +211,7 @@ Like with the Reflection Probes, Skylights also have the ability to define and a
 1. From the **Place Actors** panel in the **Lights** tab, select and then drag a **Skylight** into your Level. ![Place SkyLight Actor to the Level](https://dev.epicgames.com/community/api/documentation/image/9a0881e9-2df0-411e-b365-c06c2209b35a) *Click image for full size.*
 2. Select the Skylight and in the **Details** panel under the **Light** section, disable the **Real Time Capture** and then change the **Source Type** to **SLS Specified Cubemap**. ![Disable the Real Time Capture and then change the Source Type to SLS Specified Cubemap](https://dev.epicgames.com/community/api/documentation/image/08f818ba-8eef-49c9-86a4-0555a1d3c0b6) *Click image for full size.*
 3. Click on the drop down box in the **Cubemap** section and select an HDRI cube map from the list. ![Select HDRI cubemap texture](https://dev.epicgames.com/community/api/documentation/image/c1b27d72-4c86-4f59-bec8-24bad661bfe2)
-4. After the cubemap has been selected you can adjust its resolution by changing the value in the **Cubemap Resolution** input. ![Change Cubemap Resolution](https://dev.epicgames.com/community/api/documentation/image/912c9750-efe9-40ff-b976-44ecfcc22a3f)
+4. After the cubemap has been selected you can adjust its resolution by changing the value in the **Cubemap Resolution** input. ![Change Cubemap Resolution](https://dev.epicgames.com/community/api/documentation/image/912c9750-efe9-40ff-b976-44ecfcc22a3f) > [!WARNING] > Please note that the Cubemap Resolution will only work with numbers that are powers of 2 like 16, 64, 128, 256, 512, and 1024. When using values other than a power of 2, it will be rounded to the nearest accepted resolution value. Also, be extremely careful when using high resolution values as it will dramatically affect performance due to the GPU memory requirements.
 
 ### Blending Multiple Reflection Probe Data
 

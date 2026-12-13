@@ -1,6 +1,6 @@
 # Make
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Make
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/make
 
 > Application Version: 5.8
 

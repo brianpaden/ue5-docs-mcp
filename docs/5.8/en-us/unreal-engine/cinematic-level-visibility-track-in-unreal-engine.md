@@ -4,14 +4,18 @@
 
 > Application Version: 5.8
 
-There may be times when you want to toggle the visibility of entire [**Levels**](https://dev.epicgames.com/documentation/unreal-engine/levels-in-unreal-engine?application_version=5.8) during your sequences. You can do so with the **Level Visibility Track** by setting Levels to either **Visible** or **Hidden** within Sequencer.
+Set the contents of Levels to be visible or hidden with the Level Visibility track.
+
+There may be times when you want to toggle the visibility of entire [**Levels**](levels-in-unreal-engine.md) during your sequences. You can do so with the **Level Visibility Track** by setting Levels to either **Visible** or **Hidden** within Sequencer.
 This does not stream in/out the level but sets all the content within the level to either Visible or Hidden.
 
 In this example we create two very small levels with unique content and toggle the visibility of those levels during our cinematic.
 
 ## Steps
 
-For this how-to, we are using the **Blueprint Third Person Template** with **Starter Content** enabled.
+> [!NOTE]
+>
+> For this how-to, we are using the **Blueprint Third Person Template** with **Starter Content** enabled.
 
 1. Inside your project in the **Content Browser**, **Right-click** and create two **Levels** named **Level01** and **Level02**.
 
@@ -60,7 +64,9 @@ For this how-to, we are using the **Blueprint Third Person Template** with **Sta
 
     Our Levels are now set and we can jump into Sequencer and use our Level Visibility Track to affect them.
 
-    Please see the [Level Streaming](https://dev.epicgames.com/documentation/unreal-engine/level-streaming-in-unreal-engine?application_version=5.8) for more information on Level Streaming.
+    > [!NOTE]
+    >
+    > Please see the [Level Streaming](level-streaming-in-unreal-engine.md) for more information on Level Streaming.
 13. From the Toolbar, click **Cinematics** and **Add Level Sequence**.
 
     ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/274d5581-7abb-44b1-82bd-b56b5c24a3fc/visibility14.png)
@@ -93,6 +99,10 @@ For this how-to, we are using the **Blueprint Third Person Template** with **Sta
 
 The items placed in Level 01 will appear in the Persistent Level before disappearing at which point the items placed in Level 02 appear.
 
+[Video: 0\_uyx9krwh](https://dev.epicgames.com/community/api/cms/videos/0_uyx9krwh/embed.html)
+
 We also dragged the Level Sequence asset into the Level and enabled the **Auto Play** option so that we could use the **Play in Editor** option.
 
-One thing to keep in mind with using the Level Visibility Track is that while you can toggle whether or not a level and its assets are hidden or visible, it does not unload or load levels as each level still sits in memory and is either rendered or not rendered based on the setting you choose.
+> [!NOTE]
+>
+> One thing to keep in mind with using the Level Visibility Track is that while you can toggle whether or not a level and its assets are hidden or visible, it does not unload or load levels as each level still sits in memory and is either rendered or not rendered based on the setting you choose.

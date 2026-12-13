@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Profile your project's performance with Unreal Insights.
+
 **Unreal Insights** is a telemetry capture and analysis suite that can capture events from your project at high data rates. Unreal Insights helps you identify areas of data that might require optimization.
 
 The major components of Unreal Insights are:
@@ -28,27 +30,15 @@ To start Unreal Insights from the **Unreal Editor**, navigate to the **Trace/Ins
 
 When you run a Trace to profile your project data, you can choose from multiple workflow options that vary depending on your Unreal Engine Build and Operating System. For more information about these workflow options, see the following pages:
 
-- [Trace](https://dev.epicgames.com/documentation/unreal-engine/trace-in-unreal-engine-5?application_version=5.8)
-- [Trace Quick Start Guide](https://dev.epicgames.com/documentation/unreal-engine/trace-quick-start-guide-in-unreal-engine?application_version=5.8)
+- [Trace](trace-in-unreal-engine-5.md)
+- [Trace Quick Start Guide](trace-quick-start-guide-in-unreal-engine.md)
 
 ### Launch a Prebuild of Unreal Insights
 
 If you installed a binary version of Unreal Engine you should have a compiled version of Unreal Insights located in the following directory:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "Engine\\Binaries\\[Platform]\\UnrealInsights[.exe]",
-  "lines_of_code": 1,
-  "id": 188021,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODgwMjEsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo1NDo0OSswMDowMCJ9--c0100737afd486bd534690a4b0fbb3e16a5e7846ba3e5161d5a14a16f2f50cbb",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+Engine\Binaries\[Platform]\UnrealInsights[.exe]
 ```
 
 ### Build From Source
@@ -60,38 +50,14 @@ If you don't have a binary version of the engine installed, or you want to compi
 
 On Windows:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "Engine/Build/BatchFiles/RunUBT.bat UnrealInsights Win64 Development",
-  "lines_of_code": 1,
-  "id": 188022,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODgwMjIsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo1NDo0OSswMDowMCJ9--16b4bf31e0c517fa1b41e9f0ff9f8343cf83c6d8ed00de2d4a64521f20600077",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+Engine/Build/BatchFiles/RunUBT.bat UnrealInsights Win64 Development
 ```
 
 On Linux or Mac:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "./Engine/Build/BatchFiles/RunUBT.sh UnrealInsights [Linux|Mac] Development",
-  "lines_of_code": 1,
-  "id": 188023,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODgwMjMsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo1NDo0OSswMDowMCJ9--3e6f7c11b5483332e7433e4945ee14ad0e7703eaa1ec348c0f528326dcab1e31",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+./Engine/Build/BatchFiles/RunUBT.sh UnrealInsights [Linux|Mac] Development
 ```
 
 ## Trace
@@ -115,9 +81,9 @@ The default `Store` folder is created here.
 
 For additional documentation see the following pages:
 
-- [Trace](https://dev.epicgames.com/documentation/unreal-engine/trace-in-unreal-engine-5?application_version=5.8)
-- [Trace Quick Start Guide](https://dev.epicgames.com/documentation/unreal-engine/trace-quick-start-guide-in-unreal-engine?application_version=5.8)
-- [Trace Developer Guide](https://dev.epicgames.com/documentation/unreal-engine/developer-guide-to-tracing-in-unreal-engine?application_version=5.8)
+- [Trace](trace-in-unreal-engine-5.md)
+- [Trace Quick Start Guide](trace-quick-start-guide-in-unreal-engine.md)
+- [Trace Developer Guide](developer-guide-to-tracing-in-unreal-engine.md)
 
 ### Shut Down Trace Server
 
@@ -138,24 +104,8 @@ You can configure the Unreal Trace Server to add additional directories to scan 
 
 - The Unreal Trace Server can store settings persistently while your computer is shut down or restarted.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "As of UE 5.3, the Unreal Trace Server is enabled for all desktop platforms. This deprecates the store which was hosted in Unreal Insights for Linux and Mac.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> As of UE 5.3, the Unreal Trace Server is enabled for all desktop platforms. This deprecates the store which was hosted in Unreal Insights for Linux and Mac.
 
 Follow the steps below to Configure the Unreal Trace Server.
 
@@ -166,7 +116,7 @@ Follow the steps below to Configure the Unreal Trace Server.
 
 ## Unreal Insights Session Browser
 
-The Unreal Insights [Session Browser](https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-session-browser-for-unreal-engine?application_version=5.8) is an interface to observe trace data. To launch the browser, navigate to the bottom toolbar, and click **Trace** > **Insights** > **Unreal Insights** (**Session Browser**.)
+The Unreal Insights [Session Browser](unreal-insights-session-browser-for-unreal-engine.md) is an interface to observe trace data. To launch the browser, navigate to the bottom toolbar, and click **Trace** > **Insights** > **Unreal Insights** (**Session Browser**.)
 
 ### Trace Store
 
@@ -218,7 +168,7 @@ The **Timing Insights** window collects performance data. It displays the data f
 
 *The Timing Insights window features the Frames panel (1), the Timing panel filters (2), the Timing panel (3), the Log panel (4),Timers and Counters tabs (5) and the Callers and Callees panels (6).*
 
-To learn more, see [Timing Insights](https://dev.epicgames.com/documentation/unreal-engine/timing-insights-in-unreal-engine?application_version=5.8).
+To learn more, see [Timing Insights](timing-insights-in-unreal-engine.md).
 
 ## Memory Insights
 
@@ -230,19 +180,19 @@ Memory Insights traces events for every allocation, reallocation, or free event 
 
 ![allocation-table](https://dev.epicgames.com/community/api/documentation/image/640c4ef9-13b7-4115-a435-66a4e4712f66)
 
-See the [Memory Insights](https://dev.epicgames.com/documentation/unreal-engine/memory-insights-in-unreal-engine?application_version=5.8) documentation for instructions on how to set up, trace, query, and sort your data.
+See the [Memory Insights](memory-insights-in-unreal-engine.md) documentation for instructions on how to set up, trace, query, and sort your data.
 
 ## Networking Insights
 
 Unreal Insights includes **Networking Insights** to analyze, optimize and debug network traffic.
 
-Refer to the [Networking Insights](https://dev.epicgames.com/documentation/unreal-engine/networking-insights-in-unreal-engine?application_version=5.8) for additional documentation.
+Refer to the [Networking Insights](networking-insights-in-unreal-engine.md) for additional documentation.
 
 ## Slate Insights
 
 **Slate Insights** extends Unreal Insights to help developers improve the performance of their UI. it provides tools to identify the root cause of a specific Slate and UMG update.
 
-See [Slate Insights](https://dev.epicgames.com/documentation/unreal-engine/slate-insights-in-unreal-engine?application_version=5.8) for additional documentation.
+See [Slate Insights](slate-insights-in-unreal-engine.md) for additional documentation.
 
 ## Asset Loading Insights
 
@@ -258,18 +208,25 @@ This profiling tool is useful in several ways, including the following:
 ## Cooking Insights
 
 **Unreal Cooking Insights** allows you to gather and display information about the way packages are cooked in your project. Long cooking times can significantly affect the productivity of teams that are working on larger projects. By displaying the time it takes to cook each package, you can observe which packages to focus your investigation into optimizing.
-See [Cooking Insights](https://dev.epicgames.com/documentation/unreal-engine/unreal-cooking-insights-in-unreal-engine-5?application_version=5.8) for additional documentation.
+See [Cooking Insights](unreal-cooking-insights-in-unreal-engine-5.md) for additional documentation.
 
 ## Audio Insights
 
-**Audio Insights** extends Unreal Insights with a suite of dashboards for profiling, debugging, and monitoring runtime audio in your project. It connects to the `audio` and `audiomixer` trace channels to show live and recorded data for sounds, submixes, audio buses, and more, whether you're in a Play in Editor session or a standalone build. See [Audio Insights](https://dev.epicgames.com/documentation/unreal-engine/audio-insights-in-unreal-engine?application_version=5.8) for additional documentation.
+**Audio Insights** extends Unreal Insights with a suite of dashboards for profiling, debugging, and monitoring runtime audio in your project. It connects to the `audio` and `audiomixer` trace channels to show live and recorded data for sounds, submixes, audio buses, and more, whether you're in a Play in Editor session or a standalone build. See [Audio Insights](audio-insights-in-unreal-engine.md) for additional documentation.
 
 ## Reference
 
 To get the most out of the many features that ship with **Unreal Insights**, You can customize your project's output with macros and command-line options.
 
-Refer to the [Reference](https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-reference-in-unreal-engine-5?application_version=5.8) for additional documentation.
+Refer to the [Reference](unreal-insights-reference-in-unreal-engine-5.md) for additional documentation.
 
 ## Topics
 
-- [Related Document](en-us/unreal-engine/unreal-insights-in-unreal-engine.md)
+- [Session Browser](unreal-insights-session-browser-for-unreal-engine.md) — Browse trace sessions to analyze with Unreal Insights.
+- [Timing Insights](timing-insights-in-unreal-engine.md) — An Overview of the Timing Insights Window in Unreal Insights.
+- [Trace Control Tab](using-the-trace-control-tab-in-unreal-insights-for-unreal-engine.md) — Use the Trace Control tab to start and control traces for running sessions of a project.
+- [Trace](trace-in-unreal-engine-5.md) — An overview of the Trace logging framework in Unreal Insights.
+- [Memory Insights](memory-insights-in-unreal-engine.md) — An Overview of Memory Insights
+- [Networking Insights](networking-insights-in-unreal-engine.md) — Overview of Networking Insights, the network performance profiling tool
+- [Slate Insights](slate-insights-in-unreal-engine.md) — Overview of Slate Insights, an extension of Unreal Insights that helps users debug Slate and Unreal Motion Graphics (UMG).
+- [Unreal Insights Reference](unreal-insights-reference-in-unreal-engine-5.md) — Unreal Insights reference covering input shortcuts, macros, and command-line options

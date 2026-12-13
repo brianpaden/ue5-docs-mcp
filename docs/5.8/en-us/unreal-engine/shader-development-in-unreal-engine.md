@@ -4,13 +4,17 @@
 
 > Application Version: 5.8
 
+Information for graphics programmers writing shaders.
+
 ## Quick start
 
 When working on shaders, be sure to enable r.ShaderDevelopmentMode by setting it to 1. The easiest way is to edit ConsoleVariables.ini so it is done every time you load. This will enable retry-on-error and shader development related logs and warnings.
 
 Use **Ctrl+Shift+.**, which executes the *recompileshaders changed* command. Executing this command should be performed after you have saved your changes to the Unreal Shader (.usf) file.
 
-If you change a file that is included in many shaders (such as, common.usf), this can take a while. If you want to iterate on a material, you can trigger recompile of the material by making a small change to the material (e.g. move node) and using the 'Apply' in the material editor.
+> [!NOTE]
+>
+> If you change a file that is included in many shaders (such as, common.usf), this can take a while. If you want to iterate on a material, you can trigger recompile of the material by making a small change to the material (e.g. move node) and using the 'Apply' in the material editor.
 
 ## Shaders and Materials
 
@@ -139,7 +143,9 @@ You can also use r.DumpShaderDebugInfo=1 to get files saved out to disk for all 
 * A preprocessed version of the shader
 * A batch file to compile the preprocessed version with equivalent commandline options to the compiler that were used
 
-If you leave this setting on, it can fill your HD with many tiny files and folders.
+> [!NOTE]
+>
+> If you leave this setting on, it can fill your HD with many tiny files and folders.
 
 ## Iteration best practices
 
@@ -149,8 +155,8 @@ If you are working on a material shader, like BasePassPixelShader.usf, it is muc
 
 ## Cross compiler
 
-The [HLSL Cross Compiler](https://dev.epicgames.com/documentation/unreal-engine/cross-compiler-in-unreal-engine?application_version=5.8) is used to automatically convert HLSL into GLSL for OpenGL platforms, allowing shaders to be authored only once for all platforms. It is run during offline shader compilation and performs various optimizations to the code that OpenGL drivers are frequently missing.
+The [HLSL Cross Compiler](cross-compiler-in-unreal-engine.md) is used to automatically convert HLSL into GLSL for OpenGL platforms, allowing shaders to be authored only once for all platforms. It is run during offline shader compilation and performs various optimizations to the code that OpenGL drivers are frequently missing.
 
 ## AsyncCompute
 
-[AsyncCompute](https://dev.epicgames.com/documentation/unreal-engine/asynccompute-in-unreal-engine?application_version=5.8) is a hardware feature that is available on some APIs that work with certain GPUs. It allows interleaving to better utilize the hardware units in the GPU more efficiently.
+[AsyncCompute](asynccompute-in-unreal-engine.md) is a hardware feature that is available on some APIs that work with certain GPUs. It allows interleaving to better utilize the hardware units in the GPU more efficiently.

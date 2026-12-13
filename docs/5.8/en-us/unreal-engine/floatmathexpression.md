@@ -1,8 +1,10 @@
 # FloatMathExpression
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/FloatMathExpression
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/floatmathexpression
 
 > Application Version: 5.8
+
+FloatMathExpression (v1) Expression node for floats
 
 ### Description
 

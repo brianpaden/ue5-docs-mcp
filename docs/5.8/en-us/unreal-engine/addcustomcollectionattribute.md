@@ -1,6 +1,6 @@
 # AddCustomCollectionAttribute
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/AddCustomCollectionAttribute
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/addcustomcollectionattribute
 
 > Application Version: 5.8
 

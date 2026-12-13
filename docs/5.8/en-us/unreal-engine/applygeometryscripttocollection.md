@@ -1,6 +1,6 @@
 # ApplyGeometryScriptToCollection
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/ApplyGeometryScriptToCollection
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/applygeometryscripttocollection
 
 > Application Version: 5.8
 

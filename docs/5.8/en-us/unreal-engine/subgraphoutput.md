@@ -1,8 +1,10 @@
 # SubGraphOutput
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SubGraphOutput
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/subgraphoutput
 
 > Application Version: 5.8
+
+SubGraphOutput (v1) This node represent the Outputs of a dataflow subgraph
 
 ### Description
 

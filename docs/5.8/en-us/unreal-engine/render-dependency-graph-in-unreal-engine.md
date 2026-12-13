@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An immediate-mode API which records render commands into a graph data structure to be compiled and executed.
+
 The **Render Dependency Graph**, also called Render Graph or **RDG**, is an immediate-mode application programming interface (API) which records render commands into a graph data structure to be compiled and executed. RDG simplifies high level rendering code by automating error-prone operations, and traverses the graph to optimize memory usage and parallelize render passes on the CPU and GPU.
 
 Render Dependency Graph includes the following features :
@@ -16,7 +18,9 @@ Render Dependency Graph includes the following features :
 * Validation of API usage and resource dependencies
 * Visualization of the graph structure and memory lifetimes in RDG Insights
 
-The Render Graph API has been converted for both deferred and mobile renderers along with associated plugins. All high-level rendering code should be written using RDG, especially if any of the advanced features listed above are required.
+> [!NOTE]
+>
+> The Render Graph API has been converted for both deferred and mobile renderers along with associated plugins. All high-level rendering code should be written using RDG, especially if any of the advanced features listed above are required.
 
 ## RDG Programming Guide
 
@@ -26,7 +30,9 @@ For those writing low-level rendering features in C++ with some familiarity of s
 
 RDG expresses graph dependencies through extensions to the shader parameters struct system.
 
-Consider the following shader parameters declared in an HLSL source file.
+> [!NOTE]
+>
+> Consider the following shader parameters declared in an HLSL source file.
 
 **Shader Inputs in an HLSL Source File:**
 
@@ -98,7 +104,9 @@ These macros generate an equivalent flat C++ data structure along with compile-t
 
 This metadata enables runtime traversal of the struct, which is necessary to dynamically bind parameters to the RHI. Information available for each member include the **name**, **C++ type**, **HLSL type**, and **byte offset**.
 
-Refer to `FShaderParametersMetadata::FMember` for more information. RDG relies on this metadata to traverse **pass parameters** (later in this page).
+> [!TIP]
+>
+> Refer to `FShaderParametersMetadata::FMember` for more information. RDG relies on this metadata to traverse **pass parameters** (later in this page).
 
 #### Shader Bindings
 
@@ -198,7 +206,9 @@ Now the `SHADER_PARAMTER_STRUCT_REF` macro can be used to include a uniform buff
 
 Shader parameters are bound uniquely for each shader and each shader stage (for example, vertex and pixel) requires its own shader. Shaders are bound together as a Pipeline State Object (PSO) on an RHI command list using `Set{Graphics, Compute}PipelineState`.
 
-Binding a pipeline state on the command list **invalidates all shader bindings**.
+> [!WARNING]
+>
+> Binding a pipeline state on the command list **invalidates all shader bindings**.
 
 You are required to bind all shader parameters after setting the PSO. For example, consider the flow of commands for a typical set of draw calls sharing a PSO.
 
@@ -233,7 +243,9 @@ This model allows each draw call to inherit the shader bindings from the command
 
 To define a uniform buffer with static binding, use the `IMPLEMENT_STATIC_UNIFORM_BUFFER_STRUCT` macro. An additional slot declaration is required. It is specified with the `IMPLEMENT_STATIC_UNIFORM_BUFFER_SLOT` macro.
 
-Multiple static uniform buffers definitions can reference the same static slot, but only one of them may be bound at a time. It's best to reuse slots when possible to reduce the total number of them in the engine.
+> [!TIP]
+>
+> Multiple static uniform buffers definitions can reference the same static slot, but only one of them may be bound at a time. It's best to reuse slots when possible to reduce the total number of them in the engine.
 
 **Static Uniform Buffers:**
 
@@ -248,7 +260,9 @@ Multiple static uniform buffers definitions can reference the same static slot, 
 	IMPLEMENT_STATIC_UNIFORM_BUFFER_STRUCT(FMobileSceneTextureUniformParameters, "MobileSceneTextures", SceneTextures);
 ```
 
-Use the `RHICmdList.SetStaticUniformBuffers` method to bind static uniform buffers. **RDG automatically binds static uniform buffers to the command list prior to executing each pass**. Any static uniform buffers should be included in the pass parameter struct.
+> [!NOTE]
+>
+> Use the `RHICmdList.SetStaticUniformBuffers` method to bind static uniform buffers. **RDG automatically binds static uniform buffers to the command list prior to executing each pass**. Any static uniform buffers should be included in the pass parameter struct.
 
 ### Render Graph Builder
 
@@ -322,7 +336,9 @@ Render Dependency Graph includes several helpful utility functions for adding co
 
 For example, use `FComputeShaderUtils::AddPass` for a compute shader pass for `FPixelShaderUtils::AddFullscreenPass` for a full screen pixel shader pass.
 
-The examples that follow are written verbosely for educational purposes. **Use utility functions where possible.**
+> [!NOTE]
+>
+> The examples that follow are written verbosely for educational purposes. **Use utility functions where possible.**
 
 ### RDG Resources and Views
 
@@ -364,7 +380,9 @@ The code sample below demonstrates how to create textures, buffers, and views re
 	FRHIShaderResourceView* SRVRHI = TextureSRV->GetRHI();
 ```
 
-RDG resource pointers are owned by the Graph Builder. They become invalid after it is destroyed. **Any pointers after execution of the graph should be null.**
+> [!WARNING]
+>
+> RDG resource pointers are owned by the Graph Builder. They become invalid after it is destroyed. **Any pointers after execution of the graph should be null.**
 
 ### Passes and Parameters
 
@@ -380,7 +398,9 @@ This shader parameter example declares a simple hypothetical compute shader and 
 
 This establishes a baseline that helps show how RDG is an extension of the shader parameter struct system.
 
-Read the commented code to understand what is fully happening in this example.
+> [!NOTE]
+>
+> Read the commented code to understand what is fully happening in this example.
 
 **HLSL Code Example:**
 
@@ -521,7 +541,9 @@ In this example, the code has been converted to RDG. The compute shader contains
 
 Continuing with this example, the code shows how some pass parameters do not have shader semantics by implementing a simple `CopyTexture` utility function in RDG.
 
-This is useful in cases where the pass is not one-to-one with a shader, or when no shader is involved at all.
+> [!TIP]
+>
+> This is useful in cases where the pass is not one-to-one with a shader, or when no shader is involved at all.
 
 **C++ Code Example:**
 
@@ -571,7 +593,9 @@ The following are valid load actions:
 * **Clear:** Clears the texture to its optimized clear value.
 * **NoAction:** May not preserve contents. This option is faster on some hardware if all valid pixels are being written to.
 
-A unique load action is specified separately for depth and stencil. Depth stencil targets also require `FExclusivieDepthStencil` struct to control whether each plane has read or write access.
+> [!NOTE]
+>
+> A unique load action is specified separately for depth and stencil. Depth stencil targets also require `FExclusivieDepthStencil` struct to control whether each plane has read or write access.
 
 The following example shows a couple of different ways to clear render targets with RDG. The color target is manually cleared, while the depth and stencil target uses the hardware clear action.
 
@@ -679,13 +703,17 @@ GraphBuilder.AddPass(
 });
 ```
 
-A version of the `ClearUnusedGraphResources` utility exists for multiple shaders. This variant only clears resources unused by any shader.
+> [!NOTE]
+>
+> A version of the `ClearUnusedGraphResources` utility exists for multiple shaders. This variant only clears resources unused by any shader.
 
 ##### Mipmap Generation Example
 
 With all the major pieces in place, the code example in this section demonstrates how to generate a mipmap chain using both **Raster** and **Compute** passes. Multiple passes are chained together using texture unordered access views (UAV) and shader resource views (SRV) to express subresources.
 
-The following is a simplified example taken from the Unreal Engine codebase that illustrates the use of utility functions to reduce boilerplate for simple fullscreen draws, or compute dispatches.
+> [!NOTE]
+>
+> The following is a simplified example taken from the Unreal Engine codebase that illustrates the use of utility functions to reduce boilerplate for simple fullscreen draws, or compute dispatches.
 
 **Raster Mipmap Generation Example:**
 
@@ -799,7 +827,9 @@ RDG supports asynchronous compute scheduling by inspecting graph dependencies an
 
 Asynchronous compute is enabled by tagging a pass with the `ERDGPassFlags::AsyncCompute` flag and use the `FRHIComputeCommandList` type as the argument in the pass lambda.
 
-Asynchronous compute must also be enabled by the platform and by RDG. Platforms which do not support asynchronous compute fall back to the graphics pipe. RDG support can be disabled explicitly with the console command `r.RDG.AsyncCompute` (which is enabled by default).
+> [!NOTE]
+>
+> Asynchronous compute must also be enabled by the platform and by RDG. Platforms which do not support asynchronous compute fall back to the graphics pipe. RDG support can be disabled explicitly with the console command `r.RDG.AsyncCompute` (which is enabled by default).
 
 **C++ Code Example:**
 
@@ -814,7 +844,9 @@ Asynchronous compute must also be enabled by the platform and by RDG. Platforms 
 	});
 ```
 
-For simple compute shaders, use the async compute variant of `FComputeShaderUtils::AddPass`.
+> [!TIP]
+>
+> For simple compute shaders, use the async compute variant of `FComputeShaderUtils::AddPass`.
 
 Asynchronous compute work is scheduled using the dependency graph. When one or more passes are tagged, RDG traverses the graph to find the last producer on the graphics pipeline and inserts a fence. Likewise, asynchronous compute joins back to graphics when the work is first consumed on the graphics pipeline.
 
@@ -826,9 +858,11 @@ This diagram depicts the graphics and asynchronous compute queues, with time sho
 
 In the diagram above, **Pass A** is a producer for **Pass C**. So, a fence is introduced just after Pass A executes, which signals Pass C to start work. The asynchronous compute pipe runs until **Pass D** completes, at which time it synchronizes back with the graphics pipe so that the consumer — **Pass E** — sees the correct results.
 
-Use the RDG Insights tool to visualize asynchronous compute events in the graph. The screenshot shows a similar view to the diagram above in the RDG Insights tool, but it is captured from an actual workload in the engine. See the [RDG Insights](https://dev.epicgames.com/documentation/unreal-engine/render-dependency-graph-in-unreal-engine?application_version=5.8#rdginsightsplugin) section of this page for more information about using the tool.
-
-![RDG Insights Timeline Views](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/71276684-6518-446a-81ca-1371497b7540/rdg-insights-views.png)
+> [!NOTE]
+>
+> Use the RDG Insights tool to visualize asynchronous compute events in the graph. The screenshot shows a similar view to the diagram above in the RDG Insights tool, but it is captured from an actual workload in the engine. See the [RDG Insights](render-dependency-graph-in-unreal-engine.md#rdginsightsplugin) section of this page for more information about using the tool.
+>
+> ![RDG Insights Timeline Views](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/71276684-6518-446a-81ca-1371497b7540/rdg-insights-views.png)
 
 ##### External Resources
 
@@ -875,7 +909,9 @@ The code excerpt below illustrates various ways of registering or extracting tex
 	}
 ```
 
-The code is effectively the same for buffers, except with the `FRDGPooledBuffer` class used instead.
+> [!NOTE]
+>
+> The code is effectively the same for buffers, except with the `FRDGPooledBuffer` class used instead.
 
 ##### Alternative Approach: Convert to External
 
@@ -899,9 +935,11 @@ RDG uniform buffers may contain RDG resources. As expected, RDG initializes the 
 
 Creation of an RDG uniform buffer is done with `FRDGBuilder::CreateUniformBuffer` with a **uniform parameter struct** as input. The uniform parameter struct is an extension of the pass parameters and may contain RDG resources. `FRDGBuilder::AddPass` traverses child uniform parameters in addition to root pass parameters.
 
-The current major downside to RDG uniform buffers is that they may not null resource parameters, and it is not possible for a shader to reflect and cull unused parameters. For the moment, resources must be manually pruned by creating a unique uniform buffer for each set of parameters.
-
-See the Scene Textures Uniform Buffers in the Deferred Shading Renderer for a practical example.
+> [!NOTE]
+>
+> The current major downside to RDG uniform buffers is that they may not null resource parameters, and it is not possible for a shader to reflect and cull unused parameters. For the moment, resources must be manually pruned by creating a unique uniform buffer for each set of parameters.
+>
+> See the Scene Textures Uniform Buffers in the Deferred Shading Renderer for a practical example.
 
 RDG uniform buffers **must** be declared using `SHADER_PARAMETER_RDG_UNIFORM_BUFFER` on the pass parameter struct provided to `FRDGBuilder:AddPass` for the uniform buffer to be dereferencable in the pass lambda.
 
@@ -993,7 +1031,9 @@ To assist with this, RDG includes its own linear allocator with proper lifetime 
 
 For POD types, use `FRDGBuilder::AllocPOD`.
 
-If destructor tracking is required for a C++ object, use `FRDGBuilder::AllocObject`.
+> [!NOTE]
+>
+> If destructor tracking is required for a C++ object, use `FRDGBuilder::AllocObject`.
 
 **C++ Code Example:**
 
@@ -1021,7 +1061,9 @@ If destructor tracking is required for a C++ object, use `FRDGBuilder::AllocObje
 	FMyPassParameters* PassParameters = GraphBuilder.AllocParameters<FMyPassParameters>();
 ```
 
-Any allocated memory will persist until the graph builder instance is destroyed. It uses a linear allocator and is very fast.
+> [!NOTE]
+>
+> Any allocated memory will persist until the graph builder instance is destroyed. It uses a linear allocator and is very fast.
 
 ### Performance Profiling
 
@@ -1061,11 +1103,13 @@ In another example, if there is a crash within the RDG pass lambda due to a null
 
 Using the console command `r.RHICmdBypass` disables parallel rendering and software command lists. Combined with RDG immediate mode, it removes all deferral mechanisms giving a single call stack for debugging.
 
-Additional console variables exist to control RHI threading behavior and can be referenced in the [Parallel Rendering Overview](https://dev.epicgames.com/documentation/unreal-engine/parallel-rendering-overview-for-unreal-engine?application_version=5.8) documentation.
+> [!TIP]
+>
+> Additional console variables exist to control RHI threading behavior and can be referenced in the [Parallel Rendering Overview](parallel-rendering-overview-for-unreal-engine.md) documentation.
 
-
-
-All graph optimizations are disabled when in Immediate Mode, including transient allocation, graph culling, render pass merging, and so on. This will introduce side-effects from them being disabled.
+> [!NOTE]
+>
+> All graph optimizations are disabled when in Immediate Mode, including transient allocation, graph culling, render pass merging, and so on. This will introduce side-effects from them being disabled.
 
 Additionally, use the following CVars to disable individual features in RDG without invoking immediate mode to rule them out if issues arise.
 
@@ -1084,7 +1128,9 @@ RDG includes a validation layer which is enabled by default when using Debug or 
 
 The resource transition API in the RHI assigns an `ERHIAccess` and `ERHIPipeline` mask to each subresource. RDG takes care of transitioning individual subresources between states across the graph, assuming the resources are properly declared using RDG pass parameters. RHI validation logs when a resource is improperly transitioned, but it can be difficult to debug transitions that occur within RDG, because the call stack location will always look the same.
 
-RDG itself has been rigorously tested to ensure that it produces the correct transitions. Should the need arise, however, RDG transition logging can be mixed with RHI transition logging to spot inconsistencies.
+> [!NOTE]
+>
+> RDG itself has been rigorously tested to ensure that it produces the correct transitions. Should the need arise, however, RDG transition logging can be mixed with RHI transition logging to spot inconsistencies.
 
 **RDG Transition Log:**
 
@@ -1116,11 +1162,13 @@ If disabling the system eliminates the artifact, consider the following addition
 * Use `r.RDG.Debug.ExtendResourceLifetimes` to disable all aliasing within the graph. This is useful to rule out missing aliasing barriers or incorrect resource lifetimes.
 * Use `r.RDG.Debug.DisableTransientResources` to disable resources from the transient allocator.
 
-For either of the above commands, use `r.RDG.Debug.ResourceFilter` to filter which resources are affected. This can help narrow down problematic resources.
+> [!TIP]
+>
+> For either of the above commands, use `r.RDG.Debug.ResourceFilter` to filter which resources are affected. This can help narrow down problematic resources.
 
 ### RDG Insights Plugin
 
-As an extension to the [Unreal Insights](https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.8) tool, Render Dependency Graph has its own plugin called **RDG Insights** for real-time visualization of the RDG graph structure. Traces are captured and displayed as a track in the **Timing Insights** view alongside other CPU tracks.
+As an extension to the [Unreal Insights](unreal-insights-in-unreal-engine.md) tool, Render Dependency Graph has its own plugin called **RDG Insights** for real-time visualization of the RDG graph structure. Traces are captured and displayed as a track in the **Timing Insights** view alongside other CPU tracks.
 
 Enable the **RDG Insights** plugin by going to the main menu and selecting **Edit > Plugins > Insights**.
 
@@ -1148,7 +1196,9 @@ Capturing a trace only requires enabling the RDG channel in Unreal Insights. Whe
 
 If connected to a Live Trace in Unreal Insights, enabling the RDG channel is sufficient.
 
-RDG traces generate a lot of data.
+> [!WARNING]
+>
+> RDG traces generate a lot of data.
 
 #### Slide Deck
 

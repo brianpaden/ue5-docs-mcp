@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of the new Automation Driver feature, which enables programmers to simulate user input.
+
 The **Automation Driver** is an **Unreal Engine** feature that enables programmers to simulate user input through the application using fluent syntax. The Automation Driver is very similar in feature set to other external libraries you might find for browser input simulation and is primarily used, like these other libraries, to write functional tests that simulate user behavior.
 
 ![Automation Driver](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a7dc283e-11ba-46aa-a26b-2f2b68918f53/automationdriver.gif)
@@ -14,7 +16,9 @@ The Automation Driver simulates input, which means that it can simulate cursor m
 
 The Automation Driver specializes in simulating this input in a fluent, readable way that is easy to maintain and relatively non-brittle. And most importantly, because the Automation Driver simulates input at the platform layer, its public API is not dependent on Slate. With a little work, it can be extended to work with scene actors or beyond.
 
-This feature is also platform agnostic, so it can be used on any platform as long as it can simulate the primary input types for that platform.
+> [!NOTE]
+>
+> This feature is also platform agnostic, so it can be used on any platform as long as it can simulate the primary input types for that platform.
 
 ## How does it work?
 
@@ -58,7 +62,9 @@ There are two primary APIs for interacting with the Automation Driver - a synchr
 
 All of the examples in this primer are going to use the synchronous API, assuming the logic is not being executed on the GameThread.
 
-If you find this a challenging concept, you should read about the new [Automation Spec](https://dev.epicgames.com/documentation/unreal-engine/automation-spec-in-unreal-engine?application_version=5.8) test types.
+> [!NOTE]
+>
+> If you find this a challenging concept, you should read about the new [Automation Spec](automation-spec-in-unreal-engine.md) test types.
 
 ### Finding Elements
 
@@ -120,7 +126,9 @@ Here are some examples of the syntax:
 
 In the future, more syntax options will be added to the path locator, but these are the options that are currently available.
 
-There is no support for escape characters, which means that the path locator cannot successfully match Tags or Ids that contain preceding `<` or `#` characters.
+> [!NOTE]
+>
+> There is no support for escape characters, which means that the path locator cannot successfully match Tags or Ids that contain preceding `<` or `#` characters.
 
 To check out additional syntax usage examples, read through: `Engine/Source/Developer/AutomationDriver/Private/Specs/AutomationDriver.spec.cpp`
 
@@ -191,7 +199,9 @@ The set of actions is currently limited to keyboard and mouse input, which gener
 * Release Button
 * Type
 * TypeChord
-  Convenient for performing keyboard shortcuts like **Ctrl**+**Shift**+**S**.
+  > [!TIP]
+  >
+  > Convenient for performing keyboard shortcuts like **Ctrl**+**Shift**+**S**.
 * Press and Hold Key
 * Release Key
 * Focus
@@ -238,7 +248,7 @@ Since the Automation Driver API cannot be executed on the `GameThread`, it can b
 
 Here is a snippet of one of the over one hundred and twenty tests to spec expectations (tests), which are used to ensure that the Automation Driver itself is functioning properly.
 
-Read the [Automation Spec](https://dev.epicgames.com/documentation/unreal-engine/automation-spec-in-unreal-engine?application_version=5.8) test type documentation to better understand what is going on in the following snippet:
+Read the [Automation Spec](automation-spec-in-unreal-engine.md) test type documentation to better understand what is going on in the following snippet:
 
 ```
 	BEGIN_DEFINE_SPEC(FAutomationDriverSpec, "System.Automation.Driver", EAutomationTestFlags::ProductFilter | EAutomationTestFlags::ApplicationContextMask)
@@ -309,7 +319,7 @@ The main takeaway is that the lambda passed to `BeforeEach()` executes on the `G
 
 ### Final Notes
 
-Always be mindful when working with Automation Driver code that you aren't working on the `GameThread` and therefore, it is not safe to make copies of non-thread safe [SharedPtrs](https://dev.epicgames.com/documentation/unreal-engine/shared-pointers-in-unreal-engine?application_version=5.8). This is an important callout because Slate exclusively uses non-thread safe `SharedPtrs`.
+Always be mindful when working with Automation Driver code that you aren't working on the `GameThread` and therefore, it is not safe to make copies of non-thread safe [SharedPtrs](shared-pointers-in-unreal-engine.md). This is an important callout because Slate exclusively uses non-thread safe `SharedPtrs`.
 
 If you must access something using a non-thread safe `SharedPtr`, you should make the dedicated `BeforeEach()` blocks for your test, which can enable you to bounce between threads while simulating and checking behavior.
 

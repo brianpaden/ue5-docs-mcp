@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+An overview of features in the Unreal Audio Engine.
+
 The **Unreal Audio Engine** is a robust audio engine that supports a wide variety of features across all platforms supported by **Unreal Engine**.
 
-Combined with the power of Blueprints and a new multi-platform [audio mixer](https://dev.epicgames.com/documentation/unreal-engine/audio-mixer-overview-in-unreal-engine?application_version=5.8) that enables audio digital signal processing (DSP), procedural synthesis, a customizable submix graph, and a flexible C++ API, the audio engine is fully capable of shipping high-quality audio on any project, and at any scale.
+Combined with the power of Blueprints and a new multi-platform [audio mixer](audio-mixer-overview-in-unreal-engine.md) that enables audio digital signal processing (DSP), procedural synthesis, a customizable submix graph, and a flexible C++ API, the audio engine is fully capable of shipping high-quality audio on any project, and at any scale.
 
 This overview presents a snapshot of various subsystems and features that are utilized to solve high-level audio issues.
 
@@ -18,7 +20,7 @@ Overall asset management is straightforward. The guiding principle in asset mana
 
 Unreal Engine supports direct import of audio assets into the Content Browser from the desktop by use of the file import dialog, or by dragging audio assets directly into the browser.
 
-You can import a wide variety of asset types and channel formats (see [Importing Audio Files](https://dev.epicgames.com/documentation/unreal-engine/importing-audio-files?application_version=5.8)).
+You can import a wide variety of asset types and channel formats (see [Importing Audio Files](importing-audio-files.md)).
 
 Internally, Unreal Engine stores the imported audio file in a 16-bit, uncompressed `.wav` format.
 
@@ -52,7 +54,7 @@ _The Sound Cue Editor provides a way of translating a simple play-sound event in
 
 Sound Cues can also be built using the **Sound Cue Templates** plugin, which is a simple C++ interface that sound designers can use to name specific sound cues, graph topologies, and logic to be automatically constructed and used from the Matrix Property Editor and the Content Browser. In this way, a common Sound Cue graph can be defined, and the sound designer can use this to optimize the workflow.
 
-See the [Sound Cue Editor](https://dev.epicgames.com/documentation/unreal-engine/sound-cue-editor-in-unreal-engine?application_version=5.8) for more information.
+See the [Sound Cue Editor](sound-cue-editor-in-unreal-engine.md) for more information.
 
 ## Spatialization and Attenuation
 
@@ -68,7 +70,7 @@ In general, sound and attenuation settings are defined using a **Sound Attenuati
 - Within Sound Cues
 - Overridden in Blueprint
 
-For more information, see [Sound Attenuation](https://dev.epicgames.com/documentation/unreal-engine/sound-attenuation-in-unreal-engine?application_version=5.8).
+For more information, see [Sound Attenuation](sound-attenuation-in-unreal-engine.md).
 
 ### Non-Spatialized Sounds
 
@@ -120,19 +122,19 @@ Sound Attenuation settings also have an option for filtering sounds as a functio
 
 ### Occlusion
 
-Unreal Audio has an extremely inexpensive default async trace that performs occlusion checks for sounds. The sound attenuation setting has options that allow sound designers to enable occlusion, and to set a variety of parameters for filtering sounds based on whether they are [occluded](https://dev.epicgames.com/documentation/unreal-engine/sound-attenuation-in-unreal-engine?application_version=5.8). More advanced occlusion solutions are implemented in third-party plugins utilizing Unreal Audio's Occlusion C++ API.
+Unreal Audio has an extremely inexpensive default async trace that performs occlusion checks for sounds. The sound attenuation setting has options that allow sound designers to enable occlusion, and to set a variety of parameters for filtering sounds based on whether they are [occluded](sound-attenuation-in-unreal-engine.md). More advanced occlusion solutions are implemented in third-party plugins utilizing Unreal Audio's Occlusion C++ API.
 
 ### Listener-Based Attenuation
 
 Sound Attenuation settings also have an option that allows sound designers to write volume attenuation, prioritization scaling, and other effects based on the orientation of the sound relative to the listener. In this way, sounds can become more "in-focus" or "out-of-focus" when they come within view of the listener.
 
-For more information, see [Attenuation and Listener Focus](https://dev.epicgames.com/documentation/unreal-engine/sound-attenuation-in-unreal-engine?application_version=5.8).
+For more information, see [Attenuation and Listener Focus](sound-attenuation-in-unreal-engine.md).
 
 ### Distance-Based Reverb Sends
 
 Unreal Audio also supports changing how much audio is sent to the master reverb submix as a function of distance. This mapping is defined similarly to the other distance-based parameter curves.
 
-For more information, see [Attenuation Reverb Send](https://dev.epicgames.com/documentation/unreal-engine/sound-attenuation-in-unreal-engine?application_version=5.8).
+For more information, see [Attenuation Reverb Send](sound-attenuation-in-unreal-engine.md).
 
 ## Gameplay Audio API
 
@@ -159,7 +161,7 @@ Individual assets, such as Sound Cues and Sound Waves, have parameters that prov
 
 ### Sound Classes
 
-A Sound Class is an asset that provides a bucket of common settings for assets that share some semantic meaning. One primary motivation for grouping sounds together into a common classification is to control volumes of sounds as a group. [Sound Classes](https://dev.epicgames.com/documentation/unreal-engine/sound-classes-in-unreal-engine?application_version=5.8) are created and modified in a separate Sound Class graph editor. In addition to volume, Sound Classes can be used to control other parameters on sounds in a class group.
+A Sound Class is an asset that provides a bucket of common settings for assets that share some semantic meaning. One primary motivation for grouping sounds together into a common classification is to control volumes of sounds as a group. [Sound Classes](sound-classes-in-unreal-engine.md) are created and modified in a separate Sound Class graph editor. In addition to volume, Sound Classes can be used to control other parameters on sounds in a class group.
 
 ### Sound Mixes
 
@@ -173,7 +175,7 @@ A newer mixing method to control a game mix is with the audio **Parameter Modula
 
 Instead of controlling only the volume parameter of a sound, the Parameter Modulation plugin also generalizes the concept of parameter modulation, and allows the same paradigm to control any number of output parameters (such as filter frequency cutoff and pitch modulation).
 
-For more information, see [Audio Modulation Overview](https://dev.epicgames.com/documentation/unreal-engine/audio-modulation-in-unreal-engine?application_version=5.8).
+For more information, see [Audio Modulation Overview](audio-modulation-in-unreal-engine.md).
 
 ## Concurrency Management
 
@@ -229,7 +231,7 @@ For example, a project that ships on PC could automatically have the asset memor
 
 ## Debugging and Profiling
 
-The Unreal Audio Engine is fully integrated with the rest of Unreal Engine, and so benefits from all other existing profiling tools used to analyze CPU usage and memory. Hooks into **LLM (low level memory) tracking** are added throughout the Unreal Audio Engine, as well as **CSV CPU profiling**. Furthermore, the [Unreal Insights tool](https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.8) has access to all audio CPU usage.
+The Unreal Audio Engine is fully integrated with the rest of Unreal Engine, and so benefits from all other existing profiling tools used to analyze CPU usage and memory. Hooks into **LLM (low level memory) tracking** are added throughout the Unreal Audio Engine, as well as **CSV CPU profiling**. Furthermore, the [Unreal Insights tool](unreal-insights-in-unreal-engine.md) has access to all audio CPU usage.
 
 In addition to comprehensive CPU and memory profiling available to all Unreal Engine developers, there are a variety of debugging tools that can be used to view and analyze audio events as they happen in-game. For example:
 

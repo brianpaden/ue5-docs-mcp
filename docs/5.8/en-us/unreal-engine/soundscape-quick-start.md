@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A quick guide on getting started with Soundscape.
+
 **Soundscape** procedurally generates ambient sounds which are streamed as the player moves around the world. Once set up, the plugin manages and composes these sound systems autonomously and removes the need to manually create them.
 
 In this guide, you'll learn how to set up a basic Soundscape of your own.
@@ -13,9 +15,9 @@ In this guide, you'll learn how to set up a basic Soundscape of your own.
 ![Soundscape Plugin](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6b351cc9-5264-4115-98c4-269759dd1efe/plugin.png)
 
 * The Soundscape plugin is disabled by default. To enable it, open the **Plugin** panel by selecting **Edit > Plugins**, use the search bar to find the plugin, and then click the corresponding checkbox.
-* A project with a **Player Character** that supports movement, such as the [Third Person Template](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-templates-reference?application_version=5.8).
-* This guide also requires you to have a **Sound Wave** asset in your project. See [Importing Audio Files](https://dev.epicgames.com/documentation/unreal-engine/importing-audio-files?application_version=5.8) for information on how to create Sound Waves.
-  + (Optional) Because Soundscape composes sounds in 3D space, using the **Attenuation Settings** on your Sound Wave produces better spatialized results. For more information on spatialization, see [Spatialization and Sound Attenuation](https://dev.epicgames.com/documentation/unreal-engine/spatialization-and-sound-attenuation-in-unreal-engine?application_version=5.8).
+* A project with a **Player Character** that supports movement, such as the [Third Person Template](unreal-engine-templates-reference.md).
+* This guide also requires you to have a **Sound Wave** asset in your project. See [Importing Audio Files](importing-audio-files.md) for information on how to create Sound Waves.
+  + (Optional) Because Soundscape composes sounds in 3D space, using the **Attenuation Settings** on your Sound Wave produces better spatialized results. For more information on spatialization, see [Spatialization and Sound Attenuation](spatialization-and-sound-attenuation-in-unreal-engine.md).
 
 ## 1 - Create the Soundscape States Data Table
 
@@ -134,12 +136,14 @@ The sound within your Color will play when your Palette's condition is met. That
 2. Move your character into your Trigger Volume and stop.
 3. Listen to your new Soundscape!
 
-The following console commands may be useful as you continue to develop your Soundscape:
-
-* `au.debug.sounds 1`: Displays a list of all of the active sounds in your level and related information in your viewport.
-* `au.3dVisualize.Enabled 1`: Displays the location of active sounds in 3D space.
-
-For more information on Audio Console Commands, see [Audio Console Commands](https://dev.epicgames.com/documentation/unreal-engine/audio-console-commands-in-unreal-engine?application_version=5.8).
+> [!TIP]
+>
+> The following console commands may be useful as you continue to develop your Soundscape:
+>
+> * `au.debug.sounds 1`: Displays a list of all of the active sounds in your level and related information in your viewport.
+> * `au.3dVisualize.Enabled 1`: Displays the location of active sounds in 3D space.
+>
+> For more information on Audio Console Commands, see [Audio Console Commands](audio-console-commands-in-unreal-engine.md).
 
 ![Soundscape Quick Start Result](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/be4e02ea-257e-4db5-8474-646e5b41b5bc/result.png)
 
@@ -154,4 +158,4 @@ Below are some suggestions you can explore on your own:
 * Play with the details of your Colors and Palettes to change their behaviors.
 * Add more Colors to your Palette to layer additional sounds.
 * Add more Palettes to your Soundscape to use on their own or to layer with your existing Palettes.
-* Instead of a Sound Wave, use a **MetaSound Source** for your Color. See [MetaSounds](https://dev.epicgames.com/documentation/unreal-engine/metasounds-in-unreal-engine?application_version=5.8) for more information.
+* Instead of a Sound Wave, use a **MetaSound Source** for your Color. See [MetaSounds](metasounds-in-unreal-engine.md) for more information.

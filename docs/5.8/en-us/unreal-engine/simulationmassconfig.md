@@ -1,8 +1,10 @@
 # SimulationMassConfig
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SimulationMassConfig
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/simulationmassconfig
 
 > Application Version: 5.8
+
+SimulationMassConfig (v1) Mass properties configuration node.
 
 ### Description
 

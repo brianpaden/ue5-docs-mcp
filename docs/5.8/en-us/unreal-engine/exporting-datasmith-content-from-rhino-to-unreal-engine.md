@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to export Datasmith content for Rhino
+
 Once you install the Datasmith Exporter Plugin for Rhino, you have an **Unreal Datasmith**  (`.udatasmith`) filetype available to you when you save or export a scene.
 
 ![New Rhino export option](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/41ea7905-6675-4746-86f7-ca916216b4c7/rhinoexportoption.png "New Rhino export option")
@@ -28,8 +30,8 @@ Alternatively, click the **Export 3D View** button on the Datasmith Toolbar. Thi
 
 ![Datasmith toolbar Export 3D View button](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ee932da3-4284-419a-8b7c-5c7ff02acb52/datasmith-export-3d-view.png)
 
-For more information about the Datasmith toolbar, see [Using the Datasmith Toolbar](https://dev.epicgames.com/documentation/unreal-engine/using-datasmith-with-rhino-in-unreal-engine?application_version=5.8#toolbar).
+For more information about the Datasmith toolbar, see [Using the Datasmith Toolbar](using-datasmith-with-rhino-in-unreal-engine.md#toolbar).
 
 ## End Result
 
-Your `.udatasmith` file should now be ready to try importing into Unreal Engine 4. See [Importing Datasmith Content into Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/importing-datasmith-content-into-unreal-engine?application_version=5.8). If your data needs additional cleaning, merging, or other modifications during the import process, see [Dataprep Import Customization](https://dev.epicgames.com/documentation/unreal-engine/dataprep-import-customization-in-unreal-engine?application_version=5.8).
+Your `.udatasmith` file should now be ready to try importing into Unreal Engine 4. See [Importing Datasmith Content into Unreal Engine](importing-datasmith-content-into-unreal-engine.md). If your data needs additional cleaning, merging, or other modifications during the import process, see [Dataprep Import Customization](dataprep-import-customization-in-unreal-engine.md).

@@ -4,11 +4,17 @@
 
 > Application Version: 5.8
 
-You can find similar information in video format in the Developer Community site by watching the [Chaos Destruction Overview](https://dev.epicgames.com/community/learning/tutorials/BbX7/chaos-destruction-overview) tutorial.
+Quick Start guide for Unreal Engine's Destruction system.
+
+> [!NOTE]
+>
+> You can find similar information in video format in the Developer Community site by watching the [Chaos Destruction Overview](https://dev.epicgames.com/community/learning/tutorials/BbX7/chaos-destruction-overview) tutorial.
 
 ## 1 - Required Setup
 
 1. Create a new project and select the **Games** category and the **First Person** template. Enter your project's name and click **Create**.
+
+   ![Create a new First Person project](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/63fea10f-8438-4d58-8805-75c2a01fb0a8/destruction-setup-1.png)
 
    Click for full view.
 2. In the editor, click **File > New Level**. Select the **Basic** template and click **Create**. Save the level.
@@ -29,12 +35,16 @@ In this section you will create a Geometry Collection from a Static Mesh actor.
 
 1. Add a Static Mesh to the level which you'll use to create a fractured mesh. In this example, I'm using the Chaos Primitive Box included in the [Content Examples](https://www.fab.com/listings/0281d63e-71f7-4e07-a344-5fa721ac4d35) project available in Fab.
 
+   ![Add a Static Mesh to your level](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ede24cb8-e0a5-4cd0-8367-89b2f2ee97f1/destruction-quickstart-1.png)
+
    Click for full view.
 2. Click the **Mode** dropdown and select **Fracture**.
 
    ![Select the Fracture mode from the Select Mode dropdown](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/be52d3d0-33a0-4ad9-8ce6-80538ec12c4b/destruction-quickstart-2.png)
 
    This will open the **Fracture Mode** windows that contain all the tools for fracturing your mesh. Alternatively, you can press **Shift-6** to switch to the Fracture Mode.
+
+   ![Fracture Mode suite of tools in the editor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ecb18643-1ad4-477b-9675-20f958c12da8/destruction-quickstart-2b.png)
 
    Click for full view.
 3. Go to the **Generate** section and click **New** to create a new **Geometry Collection**. This new asset type will be saved in the **Content Browser** and will be used to create your fractured mesh.
@@ -53,7 +63,7 @@ In this section you will create a Geometry Collection from a Static Mesh actor.
    This means that the Geometry Collection is composed of only one piece (single node). As you fracture your Geometry Collection, you will see each fractured piece represented as a separate leaf (child) node in the hierarchy. This hierarchy represents how the entire object was fractured, from a single solid piece to individual pieces that can break off as strain is applied.
 
    ![The Static Mesh will be replaced with the Geometry Collection in the level](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9cca7979-7754-4b90-9a54-7c7bf3821f41/destruction-quickstart-5.png)
-
+   ![The Geometry Collection has a single node in the hierarchy](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6eebeee2-e0c6-433c-b488-0f5976ee96c8/destruction-quickstart-6.png)
 
    Click for full view.
 
@@ -77,11 +87,17 @@ In this guide you will learn about the standard **Uniform Voronoi** method. With
    ![Click Fracture](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/df69e336-9983-4148-9a9f-8e251d37b71e/destruction-quickstart-8.png)
 3. The Geometry Collection is now fractured and you can see the newly created nodes (fractured pieces) in the **Fracture Hierarchy** window. For this example, you created 20 nodes.
 
+   ![The Geometry Collection has 20 nodes after the fracture](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e823cb59-f918-434c-a94f-d3eae158ee06/destruction-quickstart-9.png)
+
    Click for full view.
 4. You can see the current fracture hierarchy by going to the **Level Statistics** window. In this example, Level 0 has 1 piece, and Level 1 has 20 pieces. If you continue to further fracture the Geometry Collection, the new structure will be reflected in this window.
 
+   ![The Level Statistics window shows the fracture hierarchy by level](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0bc99ab7-6c83-45b6-b7b0-84822a96c5f6/destruction-quickstart-10.png)
+
    Click for full view.
 5. You can preview how the Geometry Collection will fracture by changing the value of the **Explode Amount** field inside the **Fracture** window.
+
+   ![Use the Explode Amount to preview how the Geometry Collection will fracture](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d0e56ff6-6cfb-4282-9c47-d6349bce76be/destruction-quickstart-11.png)
 
    Click for full view.
 6. In the example below, you can see the results of changing the value from 0 to 1 in the field.
@@ -106,12 +122,16 @@ In this section you will use the First Person Rifle Blueprint that comes with th
 
 The fractured pieces of a Geometry Collection break apart when enough strain is applied to its **Connection Graph** (how the fractured pieces are connected to one another).
 
-The most common way to apply strain to a Geometry Collection is by using a [Physics Field](https://dev.epicgames.com/documentation/unreal-engine/physics-fields-in-unreal-engine?application_version=5.8). In this example, you will use a pre-built **Master Field** that comes with Unreal Engine by default. You will spawn this Field at the projectile's impact location, and the Field will cause the Geometry Collection's pieces to break apart.
+The most common way to apply strain to a Geometry Collection is by using a [Physics Field](physics-fields-in-unreal-engine.md). In this example, you will use a pre-built **Master Field** that comes with Unreal Engine by default. You will spawn this Field at the projectile's impact location, and the Field will cause the Geometry Collection's pieces to break apart.
 
 1. In the **Content Browser** go to **FirstPerson > Blueprints** and drag **BP\_Rifle** to the level. During gameplay you can pick up the rifle and shoot by using the left mouse button.
 
+   ![alt text](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/47ab0d37-186f-448b-86d6-1bc81fed1d39/destruction-quickstart-13.png)
+
    Click for full view.
 2. In the same folder, double-click **BP\_FirstPersonProjectile** to open it. In the **Event Graph**, select all the nodes except **Event Hit** and delete them.
+
+   ![alt text](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/71953cf5-0fee-44d4-a94e-f69db6748420/destruction-quickstart-14.png)
 
    Click for full view.
 3. Drag from the **Event Hit** node and search for then select **Spawn Actor from Class**.
@@ -138,6 +158,8 @@ The most common way to apply strain to a Geometry Collection is by using a [Phys
    ![Drag from the Return Value pin of the Spawn Actor node and search for then select CE Trigger](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cd553755-41e8-475a-bd01-2ea2ff407a69/destruction-quickstart-21.png)
 6. Connect the **Activation Type** node to the **CE Trigger** node. The **CE Trigger** node immediately activates the Master Field.
 
+   ![Connect the Activation Type node to the CE Trigger node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/807446bb-3e65-4694-b577-24ef42966794/destruction-quickstart-22.png)
+
    Click for full view.
 7. Drag from the **CE Trigger** node and search for then select **Delay**.
 
@@ -146,6 +168,8 @@ The most common way to apply strain to a Geometry Collection is by using a [Phys
 
    ![Drag from the Delay node and search for then select Destroy Actor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/63ba0a96-443f-4c29-95ce-0a0aca5cbffd/destruction-quickstart-24.png)
 9. Your complited Blueprint Script should look as following:
+
+   ![Completed Blueprint set up](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6ba5af5a-e910-4c98-be1d-414b10532c27/destruction-quickstart-25.png)
 
    Click for full view.
 10. Go back to **Fracture Mode** and select the Geometry Collection. Press **Shift-B** to toggle the bone colors of the Geometry Collection so you can see the box materials.
@@ -173,4 +197,4 @@ Here are some additional examples you might want to try:
 
 ## Next Steps
 
-You can learn more about the Fracture Mode and the Destruction system by reading the Key Concepts documentation or watching the [Chaos Destruction video tutorials](https://dev.epicgames.com/documentation/unreal-engine/physics-fields-in-unreal-engine?application_version=5.8) in the Developer Community site.
+You can learn more about the Fracture Mode and the Destruction system by reading the Key Concepts documentation or watching the [Chaos Destruction video tutorials](physics-fields-in-unreal-engine.md) in the Developer Community site.

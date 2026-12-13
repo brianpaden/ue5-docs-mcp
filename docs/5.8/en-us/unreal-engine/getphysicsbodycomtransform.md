@@ -1,6 +1,6 @@
 # Get Physics Body CoM Transform
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetPhysicsBodyCoMTransform
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getphysicsbodycomtransform
 
 > Application Version: 5.8
 

@@ -1,8 +1,10 @@
 # DeleteElement
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/DeleteElement
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/deleteelement
 
 > Application Version: 5.8
+
+DeleteElement (v1) For EChaosClothAssetElementType
 
 ### Description
 

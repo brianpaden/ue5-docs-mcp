@@ -1,6 +1,6 @@
 # SimplifyConvexHulls
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SimplifyConvexHulls
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/simplifyconvexhulls
 
 > Application Version: 5.8
 

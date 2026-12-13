@@ -9,6 +9,17 @@ Version tags map to Unreal Engine versions (e.g. `v5.7` = UE 5.7 docs).
 
 ## [Unreleased]
 
+### Added
+- **MCP protocol upgrades:** Added read-only `ToolAnnotations`, 3 MCP Resources (`ue5://versions`, `ue5://toc/{version}`, `ue5://docs/{version}/{slug}`), 3 MCP Prompts (`explain_ue_topic`, `compare_ue_versions`, `ue_cpp_api_lookup`), server `version=__version__`, and a 5th tool `compare_doc_versions(slug, version_a, version_b)`.
+- **Scrape fidelity & RAG eval harnesses (`ue5_docs_mcp.quality`):** Added `ue5-docs audit` (typed + schema-agnostic raw JSON inventory vs. Markdown, plus optional Playwright `--live-sample` in the new `browser` extra), `ue5-docs eval {generate, run, compare}`, 739 deterministic known-item queries, and 77 graded curated queries in `evals/5.8/`.
+- **Offline renderer & raw cache:** Added `ue5-docs scrape --save-raw` / `--raw-only` and `ue5-docs render` to regenerate Markdown offline from `docs/<version>/raw/`.
+- **Multi-agent skills, rules & plugin:** Added `AGENTS.md`, `GEMINI.md`, `.github/copilot-instructions.md`, portable `.agents/skills/ue5-docs/SKILL.md`, updated `CLAUDE.md`, and an Antigravity plugin bundle in `plugins/ue5-docs/`.
+- **Documentation & 5.9 runbook:** Updated `README.md`, `LLM_INTEGRATION.md` (7 agent clients), `CONTRIBUTING.md` (step-by-step "Adding UE 5.9" guide), and `llms.txt`.
+
+### Fixed
+- **Full 18-block renderer overhaul (`scraper/render.py`):** Eliminated all 2,981 raw JSON fallback blobs across 581 UE 5.8 pages by rendering `callout`, `code_snippet`, `include`, `switch` (with heading-level shifting), `comparison_slider`, `sequence_slider`, `attachment`, `external_video`, `glossary`, and Epic `<block-*>` custom HTML tags, plus fixing `document_list` expansion, table pipe escaping, and local link rewriting.
+- Re-rendered all 3,602 UE 5.8 pages offline (text word recall `84.26%` → `96.47%`, image recall `92.42%` → `98.11%`) and rebuilt the 5.8 RAG index (`211.87 MB` → `168.71 MB`, chunk noise `16.69%` → `4.42%`).
+
 ### Planned
 - Clean re-scrape of UE 5.7 (`docs/5.7` currently contains some 5.8 pages)
 - Optional distribution of per-version corpora + prebuilt RAG indexes as release assets

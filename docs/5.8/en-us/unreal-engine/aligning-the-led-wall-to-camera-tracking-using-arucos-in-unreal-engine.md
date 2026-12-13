@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A guide to aligning an optical tracking system to an LED wall using ArUco markers displayed on the LED wall.
+
 ## Goals
 
 In this Quick Start guide, you will go through the steps to align an LED wall to your camera tracking with ArUco markers.
@@ -16,11 +18,13 @@ In this Quick Start guide, you will go through the steps to align an LED wall to
 
 ## 1 - Required Setup
 
-For this guide, you will use a production camera, an optical camera tracking system, and an AJA Kona 5 for source video input. In addition, you will need an existing LED wall configuration and a nDisplay Blueprint that matches your stage LED wall configuration. Follow the [Rendering to Multiple Displays with nDisplay](https://dev.epicgames.com/documentation/unreal-engine/rendering-to-multiple-displays-with-ndisplay-in-unreal-engine?application_version=5.8) documentation to learn how to create your nDisplay Blueprint.
+For this guide, you will use a production camera, an optical camera tracking system, and an AJA Kona 5 for source video input. In addition, you will need an existing LED wall configuration and a nDisplay Blueprint that matches your stage LED wall configuration. Follow the [Rendering to Multiple Displays with nDisplay](rendering-to-multiple-displays-with-ndisplay-in-unreal-engine.md) documentation to learn how to create your nDisplay Blueprint.
 
-Before proceeding, follow the [Camera Calibration for Production](https://dev.epicgames.com/documentation/unreal-engine/camera-lens-calibration-quick-start-for-unreal-engine?application_version=5.8) guide to make sure the lens distortion and nodal point offset of your camera are calibrated. This will create a Lens File Asset that will be used as part of the LED wall alignment with camera tracking.
+Before proceeding, follow the [Camera Calibration for Production](camera-lens-calibration-quick-start-for-unreal-engine.md) guide to make sure the lens distortion and nodal point offset of your camera are calibrated. This will create a Lens File Asset that will be used as part of the LED wall alignment with camera tracking.
 
 The example in this guide is based on the Epic LA RnD stage LED wall setup.
+
+![The Epic LA RnD stage](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c70670ef-6a61-480b-b672-1c96e20d68ac/lwc-epicstage.png)
 
 Click image to expand.
 
@@ -36,7 +40,7 @@ Click image to expand.
 3. In the **Content Browser**, search for your **nDisplay stage** actor Blueprint and double-click it to open it.
 
    ![Double-click the nDisplay stage actor Blueprint](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/83280fc3-5bd6-4287-a0fe-805b05d4aa4e/ue5_04-open-ndisplay-stage.png "Double-click the nDisplay stage actor Blueprint")
-
+   ![Open the nDisplay Blueprint](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1b4acd8d-1045-4756-b5d7-29098a2ddbfc/ue5_05-ndisplay-blueprint.png)
 
    Click image to expand.
 4. Select your first **wall mesh** from the **Components** panel and double-click the corresponding **cluster** from the **Cluster** panel. This will give you the selected display's resolution.
@@ -88,20 +92,20 @@ Click image to expand.
 
     ![Select the nDisplay Blueprint](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8d1777e0-5699-4a41-a936-02adfd61e742/ue5_19-select-ndisplay-blueprint.png "Select the nDisplay Blueprint")
     ![Enable the Replace Viewport Textures and Enable Editor Preview checkboxes](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5ea76555-e3eb-493d-9b6a-783f1c2b9f1d/ue5_20-enable-replace-viewport-textures.png "Enable the Replace Viewport Textures and Enable Editor Preview checkboxes")
-
+    ![the ArUco markers on all display viewports](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/886c7962-9224-43e6-9044-bde616c8a57f/ue5_21-aruco-markers.png)
 
     Click image to expand.
 20. If you are using multiple render nodes, sync the project to the other computers now.
 21. In the **Outliner**, select the **nDisplay Blueprint** and go to the **Details** panel. Scroll down to the **Default** tab and enable the **Replace Viewport Textures** checkbox. The ArUco markers will now appear on the LED wall.
 
     ![Enable the Replace Viewport Textures checkbox](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5b619ae9-dc07-4175-9ae6-3f97f2e87614/ue5_22-replace-viewport-textures-checkbox.png "Enable the Replace Viewport Textures checkbox")
-
+    ![The ArUco markers now appear on the LED wall](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b4cb4dde-54f5-4318-8a1a-a52eae95f6b1/lwc-ndisplay7.png)
 
     Click image to expand.
 22. To see the ArUco markers in the Editor Viewport, scroll down to the **Editor Preview** section and enable the **Enable Editor Preview** checkbox.
 
     ![Enable Editor Preview checkbox](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bdd9be45-22a1-48cc-b208-ed75544b66cb/ue5_24-enable-editor-preview.png "Enable Editor Preview checkbox")
-
+    ![the ArUco markers in the Editor Viewport](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/59b9d364-bef2-40f2-b9dd-596fb243f7bf/ue5_25-aruco-markers-in-editor-viewport.png)
 
     Click image to expand.
 23. To check the alignment of the LED wall, it is helpful to see the points at the corners of the ArUco markers.
@@ -127,9 +131,11 @@ You generated the ArUco markers and are now ready to use them as part of your Le
 
 ## 3 - Calibrating your LED wall with the ArUco markers
 
-1. In the **Content Browser**, double-click the **Lens File** that was created in the [Camera Calibration for Production](https://dev.epicgames.com/documentation/unreal-engine/camera-lens-calibration-quick-start-for-unreal-engine?application_version=5.8) guide to open it. The Lens File should be attached to the camera under the LiveLinkController streaming the FIZ data.
+1. In the **Content Browser**, double-click the **Lens File** that was created in the [Camera Calibration for Production](camera-lens-calibration-quick-start-for-unreal-engine.md) guide to open it. The Lens File should be attached to the camera under the LiveLinkController streaming the FIZ data.
 
    1. Click the **Nodal Offset** tab.
+
+      ![Open the Lens File and click the Nodal Offset tab](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/40c40172-fe27-42c8-9619-54cb17190a44/lwc-arucos1.png)
 
       Click image to expand.
    2. Go to the **Viewport Settings** and set the **Transparency** to **0**. This will turn off the CG overlay of the ArUco markers that are displayed in the Editor.
@@ -141,6 +147,8 @@ You generated the ArUco markers and are now ready to use them as part of your Le
 
       ![Adjust the Nodal Offset settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3e349a46-fe41-4791-a63e-1ef1cce108fc/ue5_31-nodal-offset-settings.png "Adjust the Nodal Offset settings")
 2. Point the production camera at the LED wall that is displaying the ArUcos markers. You will now collect images of the ArUco markers across the LED wall. Click the mouse inside the viewport to capture an image. A preview of the captured image will be displayed. Click the **OK** button.
+
+   ![A preview of the captured image will be displayed](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e32fefa0-006f-4d43-9d76-849dae6264ec/lwc-arucos3a.png)
 
    Click image to expand.
 3. Repeat the previous step multiple times to capture several images across the LED wall. You will see the captured images displayed under the **Nodal Offset** section.

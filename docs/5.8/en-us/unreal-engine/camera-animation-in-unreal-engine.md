@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of camera animation
+
 Conceptually, a **CameraAnim** is simply an animation that can be layered onto the in-game camera. You can animate the camera position and rotation, FOV, and post process settings.
 A CameraAnim's position, rotation, and FOV changes are applied additively to the game camera. These keyframes are treated as "relative to initial", which means that only the delta
 from time 0.0 in the animation will be applied.

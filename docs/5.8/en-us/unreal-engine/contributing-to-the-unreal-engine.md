@@ -4,12 +4,14 @@
 
 > Application Version: 5.8
 
+Describes how to use the GitHub Pull Request mechanism to submit changes you've made to the Unreal Engine source back to Epic.
+
 If you have made a fix or new feature in the **Unreal Engine (UE)** source code, you can contribute your changes back to **Epic Games** and get them published into the next release of Unreal Engine.
 
 Over the years, we've already welcomed thousands of contributions from the community. There are many good reasons to join in, for example:
 
 - Merging your fixes and features into the main source code repository can make it easier for you to pick up the latest changes to Unreal Engine. You won't have to keep merging your local changes with newer engine source, or risk that your custom fixes might not compile or work as expected against the latest engine code.
-- Improving the Unreal Engine and editing tools helps to strengthen the wider Unreal community, which makes your knowledge and expertise even more valuable.
+- Improving the Unreal Engine and editing tools helps to strengthen the wider Unreal Engine community, which makes your knowledge and expertise even more valuable.
 - If we accept your changes, we'll also list your name and GitHub handle in our Release Notes as a contributor.
 
 We use the GitHub Pull Request mechanism to manage, track, and evaluate submissions. This page tells you everything you need to know to get started.
@@ -32,11 +34,11 @@ Keep in mind that we don't guarantee that we'll accept your submission, even if 
 
 Use the following steps to get your changes applied to a new branch in your fork.
 
-1. Update the release branch in your fork with the latest changes in the release branch of the original Epic Games Unreal Engine repository. For details, see [Updating to the Latest Changes from Epic](https://dev.epicgames.com/documentation/unreal-engine/updating-to-the-latest-changes-from-epic-in-unreal-engine?application_version=5.8).
+1. Update the release branch in your fork with the latest changes in the release branch of the original Epic Games Unreal Engine repository. For details, see [Updating to the Latest Changes from Epic](updating-to-the-latest-changes-from-epic-in-unreal-engine.md).
 2. Create a new branch in your fork to hold your changes, based on the release branch. You can do this on the GitHub page for your fork, or you can do it on your local computer using the Git command-line tool or any visual Git tool.
 3. On your local computer, fetch the latest changes from your fork if necessary, and checkout your new branch.
 4. Make your changes in your local copy of the Unreal Engine source code.
-5. Compile the Unreal Engine and test to make sure your fix or feature is working as intended.
+5. Compile the Unreal Engine and test to make sure your fix or feature is working as intended. > [!NOTE] > Please do not skip this step! It may be tempting, especially if you're making a very small fix. But the release branch receives frequent updates, and any of them could potentially interfere with the changes you want to make.
 6. Commit your changes to your local branch, then push them back up to your GitHub repository.
 
 ## Start your Pull Request
@@ -44,7 +46,7 @@ Use the following steps to get your changes applied to a new branch in your fork
 Once you have your changes in a new branch in your fork, you can create a new pull request on the GitHub web site to ask us to merge those changes back into the original Unreal Engine repository.
 
 1. In a web browser, go to your repository's home page on [github.com](http://www.github.com). This typically follows the format `https://github.com/<username>/UnrealEngine`, where `<username>` is your GitHub user name.
-2. You may see a notification that your new branch was recently modified. If so, you can click the green **Compare & pull request** button. ![Compare and pull request](https://dev.epicgames.com/community/api/documentation/image/9b97cc8b-cc04-41c1-8073-698288aee311) If not, select the branch that contains your changes from the **Branch** drop-down list, and click **New Pull Request**. ![New pull request](https://dev.epicgames.com/community/api/documentation/image/638ef576-1b51-459e-b7ce-5899960f64c0)
+2. You may see a notification that your new branch was recently modified. If so, you can click the green **Compare & pull request** button. ![Compare and pull request](https://dev.epicgames.com/community/api/documentation/image/ec001452-54be-4802-9171-51a69729bfca) If not, select the branch that contains your changes from the **Branch** drop-down list, and click **New Pull Request**. ![New pull request](https://dev.epicgames.com/community/api/documentation/image/8cc36d9f-3537-488c-8ed0-3db8749bfe32)
 3. On the Open a Pull Request page, click the **base** drop-down list and select the **release** branch. This sets the branch you want to merge your changes into.
 4. With the release branch selected, you should see that your branch is **Able to merge** (1), and the list of commits at the bottom of the page (2) should contain only the changes that you have made in your branch.
 5. This is your opportunity to tell us everything we need to know about the intent and scope of your changes. Set a brief description for your pull request, and use the text box to provide more detailed information.
@@ -71,21 +73,5 @@ The Epic engineering team will look over your new pull request as soon as possib
 
 We may need to ask you some follow-up questions, or request that you make some additional changes. If so, we'll use the Conversation tab of your pull request to communicate. Keep an eye on the pull request, or subscribe to e-mail notifications from the GitHub site, so that you don't miss any messages from us.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If we do integrate your fix into our repository, your pull request will be set to <strong>Closed</strong> rather than <strong>Merged</strong>. This is normal and to be expected. The commit that integrates your changes will normally tag your pull request, so that there will be a record of your contribution.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If we do integrate your fix into our repository, your pull request will be set to **Closed** rather than **Merged**. This is normal and to be expected. The commit that integrates your changes will normally tag your pull request, so that there will be a record of your contribution.

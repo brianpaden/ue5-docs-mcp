@@ -4,9 +4,13 @@
 
 > Application Version: 5.8
 
+The Stats System collects and displays performance data to help optimize Unreal Engine projects
+
 The **Stats System** enables you to collect and display performance data so that it can be used to optimize your game.
 
-For help with Stat Commands, type `stat` into the console, or refer to the `PrintStatsHelpToOutputDevice();` method.
+> [!NOTE]
+>
+> For help with Stat Commands, type `stat` into the console, or refer to the `PrintStatsHelpToOutputDevice();` method.
 
 ## Types
 
@@ -38,7 +42,9 @@ Where:
 * `GroupCat` is reserved for future use
 * `CompileIn`, the compiler may strip it out if it is set to true
 
-Depending on the usage scope, grouping can be done in the source or header file.
+> [!NOTE]
+>
+> Depending on the usage scope, grouping can be done in the source or header file.
 
 ### Example Usage
 
@@ -115,7 +121,9 @@ First you need to add a new pool to `enum EMemoryCounterRegion`, which can be gl
 
 The following is an example that will allow using the pools everywhere (see `CORE_API`).
 
-The pool name must start with `MCR_`.
+> [!NOTE]
+>
+> The pool name must start with `MCR_`.
 
 ### Header File Sample
 
@@ -170,7 +178,9 @@ The pool name must start with `MCR_`.
 
 Or, if you prefer, you can `DECLARE_MEMORY_STAT_EXTERN` in the header file and then `DEFINE_STAT` in the source file.
 
-Updating the memory stats is done the same way as in the version with pools.
+> [!NOTE]
+>
+> Updating the memory stats is done the same way as in the version with pools.
 
 ## Performance Data Using Cycle Counters
 
@@ -232,7 +242,9 @@ You can also do the following:
 	}
 ```
 
-This is mostly used for temporary stats.
+> [!NOTE]
+>
+> This is mostly used for temporary stats.
 
 All of the previously mentioned cycle counters are used to generate the hierarchy so that you can get more detailed information about performance data. However, there is also the option of setting a flat cycle counter:
 
@@ -360,5 +372,5 @@ Then, to update and manage your counters, you can use the following methods:
 
 | Method | Description |
 | --- | --- |
-| `GET_STATID(StatId)` | Returns an instance of the `TStatId` of the stat.  This is advanced. |
+| `GET_STATID(StatId)` | Returns an instance of the `TStatId` of the stat.  [!NOTE]  This is advanced. |
 | `GET_STATDESCRIPTION(StatId)` | Returns a description of the stat. |

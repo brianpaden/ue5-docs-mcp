@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn about the design and components of Iris as well as how to configure your project to use Iris.
+
 **Iris** is an opt-in replication system that works alongside Unreal Engine's existing replication system. The system builds on Epic's experience with **Fortnite Battle Royale**, which supports up to 100 players per server instance. Iris supports robust multiplayer experiences with:
 
 * Larger, more interactive worlds.
@@ -12,10 +14,10 @@
 
 Current game code should work with minimal changes. Opting into Iris requires game code to use new engine APIs. However, existing **replicated properties** and **Remote Procedure Call (RPC)** definitions in C++ and Blueprints are compatible with minor modification. This document provides you with:
 
-* [An overview of the iris replication system.](https://dev.epicgames.com/documentation/unreal-engine/introduction-to-iris-in-unreal-engine?application_version=5.8#overview)
-* [How to get started with Iris in your project.](https://dev.epicgames.com/documentation/unreal-engine/introduction-to-iris-in-unreal-engine?application_version=5.8#useirisinyourproject)
-* [The design of iris, including several important concepts.](https://dev.epicgames.com/documentation/unreal-engine/introduction-to-iris-in-unreal-engine?application_version=5.8#design)
-* [The flow of Iris operation.](https://dev.epicgames.com/documentation/unreal-engine/introduction-to-iris-in-unreal-engine?application_version=5.8#flowofirisoperation)
+* [An overview of the iris replication system.](introduction-to-iris-in-unreal-engine.md#overview)
+* [How to get started with Iris in your project.](introduction-to-iris-in-unreal-engine.md#useirisinyourproject)
+* [The design of iris, including several important concepts.](introduction-to-iris-in-unreal-engine.md#design)
+* [The flow of Iris operation.](introduction-to-iris-in-unreal-engine.md#flowofirisoperation)
 
 ## Overview
 
@@ -83,6 +85,8 @@ Iris achieves replication performance improvements by:
 
 ## Design
 
+![Design of the Iris Replication System.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e148eaed-213b-4f06-b72e-0e6d34515ec8/iris-design.png)
+
 Click for full-size image. Important terms in this diagram are defined in the following two sections: Primary Components of Iris and Important Concepts.
 
 The **Iris Replication System** is the main interface for Iris in **Unreal Engine (UE)**. Iris's core goal is to minimize dependencies between the gameplay system and the replication system. Iris does this by keeping a full copy of all replicated state data in a quantized form. This minimizes the number of expensive operations and makes it possible to share work between connections, making it straightforward to do more work in parallel.
@@ -125,8 +129,8 @@ The **Replication Bridge** controls communication between gameplay code and the 
 
 Replicated actors and objects are internally represented in Iris as a Net Object. A **Net Object** consists of a:
 
-* [Replication Protocol](https://dev.epicgames.com/documentation/unreal-engine/introduction-to-iris-in-unreal-engine?application_version=5.8#replicationprotocol).
-* [Replication Instance Protocol](https://dev.epicgames.com/documentation/unreal-engine/introduction-to-iris-in-unreal-engine?application_version=5.8#replicationinstanceprotocol).
+* [Replication Protocol](introduction-to-iris-in-unreal-engine.md#replicationprotocol).
+* [Replication Instance Protocol](introduction-to-iris-in-unreal-engine.md#replicationinstanceprotocol).
 * Buffer to store quantized data.
 
 #### Replication State
@@ -184,8 +188,8 @@ Registering objects for replication with Iris requires actions from both the gam
 
 The sending side consists of two stages:
 
-1. [Pre-Send Update](https://dev.epicgames.com/documentation/unreal-engine/introduction-to-iris-in-unreal-engine?application_version=5.8#pre-sendupdate)
-2. [Send Update](https://dev.epicgames.com/documentation/unreal-engine/introduction-to-iris-in-unreal-engine?application_version=5.8#sendupdate)
+1. [Pre-Send Update](introduction-to-iris-in-unreal-engine.md#pre-sendupdate)
+2. [Send Update](introduction-to-iris-in-unreal-engine.md#sendupdate)
 
 #### Pre-Send Update
 

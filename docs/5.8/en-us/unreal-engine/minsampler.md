@@ -1,8 +1,10 @@
 # Min Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/MinSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/minsampler
 
 > Application Version: 5.8
+
+Min Sampler (v1) Min sampler results together
 
 ### Description
 

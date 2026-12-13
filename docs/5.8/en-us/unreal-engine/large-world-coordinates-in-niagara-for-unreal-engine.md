@@ -4,11 +4,15 @@
 
 > Application Version: 5.8
 
-**Large World Coordinates** are now implemented across Unreal Engine. To understand its implementation in the main engine, reference this [Large World Coordinates](https://dev.epicgames.com/documentation/unreal-engine/large-world-coordinates-in-unreal-engine-5?application_version=5.8) page. In brief, the data type FVector is now `double` instead of `float`.
+An overview of how to use the Large World Coordinate System with Niagara.
+
+**Large World Coordinates** are now implemented across Unreal Engine. To understand its implementation in the main engine, reference this [Large World Coordinates](large-world-coordinates-in-unreal-engine-5.md) page. In brief, the data type FVector is now `double` instead of `float`.
 
 The Niagara implementation differs from the main engine's. Because calculations need to be done efficiently, whether on the CPU or the GPU, there are limitations that prevent working in doubles. Instead, there is a new way of storing position data in Niagara.
 
 A sufficiently large world will be divided into a grid of tiles. When we conceive of a position in space, it has its own relative position within a tile unit, and also that tile's position in the world. See the following diagram for a conceptual representation of what this might look like.
+
+![Defining a Niagara system's position as a vector from the world origin and the tile origin](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/77df0121-213f-4c25-9a68-39cdfa04983a/world-and-tile-position.png)
 
 Click image for full size.
 
@@ -34,11 +38,15 @@ By default, Large World Coordinates are turned on in new projects. The system wi
 
 If your project is not large enough to require large world coordinate support, you can turn it off completely in **Edit > Project Settings**. Under **Plugins > Niagara**, locate the setting **System Support Large World Coordinates**, then disable it for your project.
 
+![Enabling support for large world coordinates in the Niagara plugin.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fe1c54cc-7259-4407-8c92-d254dfd2a478/niagara-plugin-lwc-support.png)
+
 Click image for full size.
 
 ### Large World Coordinates in a System
 
 You may want to have Large World Coordinates turned on for the project, but disabled for a specific, individual system. In this case, you can edit your Niagara system in the Niagara Editor. In the **System Properties**, under the **Rendering** section, you can disable **Support Large World Coordinates**.
+
+![disabling large world coordinates support for a Niagara system](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/78c56e2d-1706-4cec-9e25-ff9430cc2e4c/disable-lwc-support.png)
 
 Click image for full size.
 
@@ -62,6 +70,8 @@ If you wrote custom scripts in HLSL for your project, you need to update these t
 
 Instead, you can either disable large world coordinate support for that asset or convert the worldspace vector to a position.
 
+![Converting a worldspace vector to a position.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/34a8272b-31c4-4bad-af17-25bc1731dd86/convert-vector-position.png)
+
 Click image for full size.
 
 If you need to know what tile you are in, this is stored in `Engine.Owner.LWCTile`.
@@ -73,6 +83,8 @@ Using the **Niagara Script Editor**, or the **Scratch Pad**, you can create your
 The reason for this is the difference between position data, that includes the tile information, and normal vectors, that do not. Core parameters like `Particles.Position` are automatically converted to the type `position`, but custom vector inputs connected to them are not.
 
 In the following example, **Box Origin** uses `Particles.Position` as a default binding. However, it is not, itself, a `position` type.
+
+![A custom Niagara module using a normal vector](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/985f5fff-f832-4df3-8eed-5c2a7e3b9434/niagara-custom-module-lwc.png)
 
 Click image for full size.
 
@@ -86,9 +98,13 @@ In a Niagara Script, if you have existing modules you may want to update some pa
 2. In the **Parameter** tab, right-click the parameter(s) whose type you want to change.
 3. Select **Change Type > Position** from the contextual menu.
 
+![Changing a parameter's type to position](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6f9e2602-a17c-4250-a2dc-4ac8a2ec8a46/change-type-position.png)
+
 Click image for full size.
 
-If you change a parameter to type position, and it is connected to a parameter of a different type, it will create an orphaned pin connection. This way, you can decide what to do next: whether to change the other parameter type as well, or convert the data from one type to another.
+> [!NOTE]
+>
+> If you change a parameter to type position, and it is connected to a parameter of a different type, it will create an orphaned pin connection. This way, you can decide what to do next: whether to change the other parameter type as well, or convert the data from one type to another.
 
 You can only change parameters that are owned by this script. If you are inheriting a parameter from outside, you will see that parameter is locked and the type cannot be changed.
 
@@ -96,17 +112,25 @@ You can only change parameters that are owned by this script. If you are inherit
 
 If you connect together a `vector` and a `position` in a node graph, the system will add in a convert node, **Position -> Vector** or **Vector -> Position**. However, be aware this copies the values without taking into account the large world transformation if it takes place outside the origin tile. This could result in a loss of crucial information.
 
+![A position to vector Blueprint convert node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d4666afc-3b99-445c-9458-80078ea9b3b3/position-vector-convert-node.png)
+
 Click image for full size.
 
 If you want to convert a position type to a worldspace vector, you can use the function **Position to Vector**. In the reverse, to convert a worldspace vector to a position, you can use **Vector to Position**.
 
+![position-to-vector and vector-to-position Blueprint conversion functions](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e01843e5-f32c-4d7f-8c92-6af4114bd592/conversion-functions.png)
+
 Click image for full size.
 
-Whenever you convert from a position to a vector or the reverse, there's potentially a loss of data. This can result in a loss of precision, or some unpredictable behaviors when outside of the origin tile. To be safe, from start to end you should use positions without converting. Conversions to world space should ideally only take place in data interfaces or renderers.
+> [!WARNING]
+>
+> Whenever you convert from a position to a vector or the reverse, there's potentially a loss of data. This can result in a loss of precision, or some unpredictable behaviors when outside of the origin tile. To be safe, from start to end you should use positions without converting. Conversions to world space should ideally only take place in data interfaces or renderers.
 
 ### Export Particle Data Interface
 
 You can use the **Export Particle** data interface to send position data to blueprints. If you already used this previously, you will need to update your blueprint for large world coordinates.
+
+![Updating an export particle data Blueprint.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/34719cc7-3b77-462d-9bb7-d74f47c80f37/update-export-particle-data-blueprint.png)
 
 Click image for full size.
 
@@ -117,15 +141,19 @@ There is a parameter in the **Receive Particle Data** event node node called **S
 Position data carries additional information about the tile offset that cannot be linked directly to a vector that does not carry this information. If your project is set up so that you are exporting position data to a material by using a dynamic input to bind to that material in the renderer, then this will not work with large world coordinates. To fix this, you can convert the position data to a world space vector.
 
 ![Converting position data exported to a Material.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d369fdbb-eac4-44a3-ba70-18a57b4542fc/convert-material-export-data.png)
-
-
-For large coordinates, the additional offset information of which tile you are in is lost, so this can result in an overflow for large coordinates.
+> [!WARNING]
+>
+> For large coordinates, the additional offset information of which tile you are in is lost, so this can result in an overflow for large coordinates.
 
 If you still have a Material binding to use, you can link it to `Engine.Owner.LWCTile` to add this offset information back in again.
+
+![Linking a Material binding](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0498bee5-e1d5-4a6b-8167-68d820847a0d/link-material-binding.png)
 
 Click image for full size.
 
 In the Material itself, you can also use the **ConvertNiagaraPositionToWorldspace** Material function to add the tile offset to the simulation position.
+
+![The Convert Niagara Position to Worldspace Material function Blueprint node.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7e824871-232a-4a6c-bb66-983af46c2cc7/convert-niagara-worldspace-node.png)
 
 Click image for full size.
 

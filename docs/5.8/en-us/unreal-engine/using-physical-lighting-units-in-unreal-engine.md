@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-Lights in **Unreal Engine** (UE) are defined using physically based lighting units, making it possible to enter known, measurable values to achieve fully realistic lighting. In addition to light types supporting different lighting units, Post Process for [Eye Adaptation (or Auto Exposure)](https://dev.epicgames.com/documentation/unreal-engine/auto-exposure-in-unreal-engine?application_version=5.8) now supports an extended range of values and is expressed in EV100 (ISO 100). Between the physically based units for lighting and auto exposure, creating realistic lighting is much more achievable without "magic" numbers and artists having to "eyeball" different values.
+An overview of using physically based lighting units with light sources.
+
+Lights in **Unreal Engine** (UE) are defined using physically based lighting units, making it possible to enter known, measurable values to achieve fully realistic lighting. In addition to light types supporting different lighting units, Post Process for [Eye Adaptation (or Auto Exposure)](auto-exposure-in-unreal-engine.md) now supports an extended range of values and is expressed in EV100 (ISO 100). Between the physically based units for lighting and auto exposure, creating realistic lighting is much more achievable without "magic" numbers and artists having to "eyeball" different values.
 
 ## Lighting Units for Light Intensities
 
@@ -38,69 +40,21 @@ For [Emissive Materials applied to Static Meshes](designing-visuals-rendering-an
 
 For **Point**, **Spot**, and **Rect Lights**, you can specify the unit type of any Light that has **Inverse Squared Falloff** enabled. You can use the Details panel section Light to set the **Intensity Units** to **Candelas**, **Lumens**, **EV**, **Nits**, or **Unitless**. Rect Lights always use inverse squared falloff, so they can use any unit.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<strong>Inverse Squared Falloff</strong> is physically based distance falloff where the attenuation radius is only clamping the lights contribution supported by all three light unit types. When disabled, the light uses <strong>Unitless</strong> and <strong>Intensity Units</strong> is greyed out. Lights with Inverse Squared Falloff disabled are useful when placing low-intensity fill lights where you don't want a bright spot near the light.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> **Inverse Squared Falloff** is physically based distance falloff where the attenuation radius is only clamping the lights contribution supported by all three light unit types. When disabled, the light uses **Unitless** and **Intensity Units** is greyed out. Lights with Inverse Squared Falloff disabled are useful when placing low-intensity fill lights where you don't want a bright spot near the light.
 
 ![Selecting Light Type Units](https://dev.epicgames.com/community/api/documentation/image/ca480f02-f422-4292-826e-eac3981d7953)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The default unit type for Point, Spot, and Rect Lights can be set with the <strong>Light Units</strong> setting in <strong>Project Settings &gt; Rendering &gt; Default Settings</strong>. The default is Candelas.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> The default unit type for Point, Spot, and Rect Lights can be set with the **Light Units** setting in **Project Settings > Rendering > Default Settings**. The default is Candelas.
 
 The relationship between each unit is defined as follows:
 
 - 1 cd = 625 unitless
 - 1 cd = 1 lm/sr
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Note that when the intensity of a light is defined in <strong>Candelas</strong>, it is unaffected by its cone angle. Otherwise, when the light intensity is defined in <strong>Lumens</strong>, its luminous power only applies to the solid angle affected by the light, in <strong>Steradians</strong> (sr).",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Note that when the intensity of a light is defined in **Candelas**, it is unaffected by its cone angle. Otherwise, when the light intensity is defined in **Lumens**, its luminous power only applies to the solid angle affected by the light, in **Steradians** (sr).
 
 For **Point Lights**, the solid angle affected by the light is 4π sr :
 

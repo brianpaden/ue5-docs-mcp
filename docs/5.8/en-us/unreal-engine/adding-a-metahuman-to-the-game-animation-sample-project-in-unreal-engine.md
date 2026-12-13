@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
-The [Game Animation Sample Project](https://dev.epicgames.com/documentation/unreal-engine/game-animation-sample-project-in-unreal-engine?application_version=5.8) is an example project that you can download to access a suite of motion capture animations, and learn how to use Motion Matching in Unreal Engine. The project contains a sample MetaHuman, with preview meshes for all MetaHuman body types, that you can enable in the Game Utility Widget, to observe how the system functions when using a MetaHuman character. This example project exemplifies the premiere example for using a MetaHuman as the player character, with a high-fidelity animation system.
+How to add a MetaHuman to the Game Animation Sample project.
+
+The [Game Animation Sample Project](game-animation-sample-project-in-unreal-engine.md) is an example project that you can download to access a suite of motion capture animations, and learn how to use Motion Matching in Unreal Engine. The project contains a sample MetaHuman, with preview meshes for all MetaHuman body types, that you can enable in the Game Utility Widget, to observe how the system functions when using a MetaHuman character. This example project exemplifies the premiere example for using a MetaHuman as the player character, with a high-fidelity animation system.
 
 We also recommend you try adding and implementing your own MetaHuman character to observe how the system functions for your own character. You can use the following documentation to learn how to add and implement your own MetaHuman character to the Game Animation Sample Project.
 
 #### Prerequisites
 
-- You have downloaded and created a new project using the Game Animation Sample Project template. For more information about setting up the Game Animation Sample project for the first time, see the [Game Animation Sample Project](https://dev.epicgames.com/documentation/unreal-engine/game-animation-sample-project-in-unreal-engine?application_version=5.8) documentation.
+- You have downloaded and created a new project using the Game Animation Sample Project template. For more information about setting up the Game Animation Sample project for the first time, see the [Game Animation Sample Project](game-animation-sample-project-in-unreal-engine.md) documentation.
 - You have a MetaHuman character you would like to implement in the Game Animation Sample Project. For more information about creating and adding a MetaHuman to an Unreal Engine project, see the following documentation: [MetaHuman Creator](https://dev.epicgames.com/documentation/metahuman/metahuman-creator?application_version=5.6) [MetaHuman Animator](https://dev.epicgames.com/documentation/metahuman/metahuman-animator?application_version=5.6) [Animation](https://dev.epicgames.com/documentation/metahuman/animation?application_version=5.6)
 
 ## Implementing your MetaHuman

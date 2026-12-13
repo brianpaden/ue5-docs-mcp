@@ -1,6 +1,6 @@
 # Spawn Component
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SpawnComponent
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/spawncomponent
 
 > Application Version: 5.8
 

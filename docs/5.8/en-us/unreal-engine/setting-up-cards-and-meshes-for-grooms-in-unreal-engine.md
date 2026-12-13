@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-Grooms can have multiple levels of details (LODs) and each can use a strand, card, or mesh for their representation. The number of LODs a groom has is set up in the **LOD** panel of the [Groom Asset Editor](https://dev.epicgames.com/documentation/unreal-engine/groom-asset-editor-user-guide-in-unreal-engine?application_version=5.8). Card and mesh geometries are managed in their own **Cards** and **Meshes** panels. In each panel, you can add new entries and configure the mesh geometry and its material.
+Set up and assign cards and meshes to levels of detail for your groom.
+
+Grooms can have multiple levels of details (LODs) and each can use a strand, card, or mesh for their representation. The number of LODs a groom has is set up in the **LOD** panel of the [Groom Asset Editor](groom-asset-editor-user-guide-in-unreal-engine.md). Card and mesh geometries are managed in their own **Cards** and **Meshes** panels. In each panel, you can add new entries and configure the mesh geometry and its material.
 
 ## Cards Panel
 
@@ -22,7 +24,9 @@ The **Textures** section configures the input textures used for card geometry. T
 | Groom Textures Default Layout | Groom Textures Compact Layout |
 | Groom Textures Default Layout | Groom Textures Compact Layout |
 
-The textures in the list are automatically bound and sampled in a material when using the **Hair Attributes** expression. For more information on this material expression and its usage, see [Groom Material](https://dev.epicgames.com/documentation/unreal-engine/groom-materials-in-unreal-engine?application_version=5.8).
+> [!NOTE]
+>
+> The textures in the list are automatically bound and sampled in a material when using the **Hair Attributes** expression. For more information on this material expression and its usage, see [Groom Material](groom-materials-in-unreal-engine.md).
 
 The following properties are available in the **Cards** panel:
 
@@ -35,9 +39,9 @@ The following properties are available in the **Cards** panel:
 | **Mesh** | The mesh referenced by the card geometry. |
 | Textures |  |
 | **Layout** | This setting determines how the attributes of the groom are packed into textures. You can choose between Card or Mesh **Default** and **Compact**. Default packs attributes separately into textures where it makes sense. Compact groups more attributes into fewer textures. |
-| **Depth** | The depth texture used for the card asset. This texture is optional, but when set, the value is forwarded to the **Hair Attributes** node in the [Material Editor](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-editor-user-guide?application_version=5.8). |
-| **Coverage** | This texture is used for the card asset. This texture is optional, but when set, the value is forwarded to the **Hair Attributes** node in the [Material Editor](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-editor-user-guide?application_version=5.8). |
-| **Tangent** | This texture is used for the card asset. This texture is optional, but when set the value is forwarded to the **Hair Attributes** node in the [Material Editor](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-editor-user-guide?application_version=5.8). |
+| **Depth** | The depth texture used for the card asset. This texture is optional, but when set, the value is forwarded to the **Hair Attributes** node in the [Material Editor](unreal-engine-material-editor-user-guide.md). |
+| **Coverage** | This texture is used for the card asset. This texture is optional, but when set, the value is forwarded to the **Hair Attributes** node in the [Material Editor](unreal-engine-material-editor-user-guide.md). |
+| **Tangent** | This texture is used for the card asset. This texture is optional, but when set the value is forwarded to the **Hair Attributes** node in the [Material Editor](unreal-engine-material-editor-user-guide.md). |
 | **Attributes: RootUV / CoordU / Seed** | This texture is used for the card asset. This texture is optional, but when set the value is forwarded to the **Hair Attributes** node in the Material Editor. |
 | **Material: Color / Roughness** | This texture is used for the mesh asset. This texture is generated with the hair textures option on the Groom Asset. |
 | **Auxiliary** | This texture enables user data to be transferred for the card asset. It is an optional texture. When this value is set, it is forwarded to the Hair Attributes\*\* node in the Material Editor. |
@@ -47,9 +51,11 @@ The following properties are available in the **Cards** panel:
 
 ### Hair Card Generator Plugin
 
-This feature is experimental. Output results can vary depending on the complexity of the groom.
+> [!WARNING]
+>
+> This feature is experimental. Output results can vary depending on the complexity of the groom.
 
-Creating these hair cards can be a difficult and time-consuming task, especially when trying to match the volume and styling of a strand based groom counterpart. The **Hair Card Generator** plugin makes this process simpler by converting strand based grooms to card based representations within the [Groom Asset Editor](https://dev.epicgames.com/documentation/unreal-engine/groom-asset-editor-user-guide-in-unreal-engine?application_version=5.8).
+Creating these hair cards can be a difficult and time-consuming task, especially when trying to match the volume and styling of a strand based groom counterpart. The **Hair Card Generator** plugin makes this process simpler by converting strand based grooms to card based representations within the [Groom Asset Editor](groom-asset-editor-user-guide-in-unreal-engine.md).
 
 |  |  |
 | --- | --- |

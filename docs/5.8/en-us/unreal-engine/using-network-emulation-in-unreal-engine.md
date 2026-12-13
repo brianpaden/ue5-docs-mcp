@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Emulate network packet lag and loss in Unreal Engine.
+
 Testing multiplayer on a single machine requires you to run multiple instances of your game, with one acting as a server and the others acting as clients. Normally, this creates an environment with ideal conditions for your replicated data. Your replicated data will be passed through the appropriate systems, similar to a real networked environment, but there will be no lag or packet loss, which means you won't get an accurate idea of how it will behave when deployed to end-users. Similarly, LAN-based tests will not experience these conditions.
 
 **Network Emulation** simulates lag and packet loss for servers and clients. This is crucial in identifying issues that may arise in networking environments. The Network Emulation settings are configurable in the **Unreal Editor**, command-line, console, and configuration files.
@@ -13,6 +15,8 @@ Testing multiplayer on a single machine requires you to run multiple instances o
 ### Unreal Editor
 
 To use Network Emulation, from the **Menu Bar** navigate to **Edit > Editor Preferences > Level Editor > Play > Multiplayer Options** and enable the **Enable Network Emulation** checkbox. This enables the Network Emulation settings.
+
+![Unreal Editor Network Emulation Settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3defe285-8f6e-45d5-a150-093e9ca91f20/network-emulation.png)
 
 The editor includes pre-built **Network Emulation Profiles** including: **Custom**, **Average**, and **Bad**. These profiles use the provided fields to customize network emulation settings:
 

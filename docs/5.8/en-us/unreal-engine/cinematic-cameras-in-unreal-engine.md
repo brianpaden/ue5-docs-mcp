@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
-The **Cine Camera Actor** is a specialized **[Camera Actor](https://dev.epicgames.com/documentation/unreal-engine/camera-actors-in-unreal-engine?application_version=5.8)** with additional settings that replicate real-world film camera behavior. You can use the **[Filmback](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8#filmback)**, **[Lens](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8#lenssettings)**, and **[Focus](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8#focussettings)** settings to create realistic scenes, while adhering to industry standards.
+The Cine Camera Actor is used as the primary camera type for filming cinematic content in Unreal Engine.
+
+The **Cine Camera Actor** is a specialized **[Camera Actor](camera-actors-in-unreal-engine.md)** with additional settings that replicate real-world film camera behavior. You can use the **[Filmback](cinematic-cameras-in-unreal-engine.md#filmback)**, **[Lens](cinematic-cameras-in-unreal-engine.md#lenssettings)**, and **[Focus](cinematic-cameras-in-unreal-engine.md#focussettings)** settings to create realistic scenes, while adhering to industry standards.
 
 ## Create a Cine Camera Actor
 
-There are several ways to add a **Cine Camera Actor** to your level: [Place Actors](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8#placeactors), [Quick add](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8#quickadd), and **[Sequencer](https://dev.epicgames.com/documentation/unreal-engine/cinematics-and-movie-making-in-unreal-engine?application_version=5.8)**.
+There are several ways to add a **Cine Camera Actor** to your level: [Place Actors](cinematic-cameras-in-unreal-engine.md#placeactors), [Quick add](cinematic-cameras-in-unreal-engine.md#quickadd), and **[Sequencer](cinematics-and-movie-making-in-unreal-engine.md)**.
 
 ### Place Actors
 
@@ -33,7 +35,9 @@ To use Quick Add:
 
 If you are using **Sequencer**, you can create a **Cine Camera Actor** by clicking the **Camera** button in Sequencer's toolbar. This action creates a temporary **[Spawnable](https://dev.epicgames.com/documentation/404)** Cine Camera Actor in your current sequence. The created Cine Camera Actor becomes the current camera cut.
 
-You can specify whether or not to create the camera as a spawnable in the Sequencer **[Editor Preferences](https://dev.epicgames.com/documentation/unreal-engine/cinematic-editor-and-project-settings-in-unreal-engine?application_version=5.8)**, using the **Create Spawnable Cameras** preference.
+> [!TIP]
+>
+> You can specify whether or not to create the camera as a spawnable in the Sequencer **[Editor Preferences](cinematic-editor-and-project-settings-in-unreal-engine.md)**, using the **Create Spawnable Cameras** preference.
 
 ## Usage
 
@@ -41,7 +45,7 @@ The **Cine Camera Actor** has a few primary functions to aid your viewport filmi
 
 ### Piloting
 
-Similar to most other actors, the **Cine Camera Actor** can **Pilot** the preview of your camera's perspective and behavior from the [Viewport](https://dev.epicgames.com/documentation/unreal-engine/using-editor-viewports-in-unreal-engine?application_version=5.8). You can pilot any actor in your level using this piloting method.
+Similar to most other actors, the **Cine Camera Actor** can **Pilot** the preview of your camera's perspective and behavior from the [Viewport](using-editor-viewports-in-unreal-engine.md). You can pilot any actor in your level using this piloting method.
 
 To pilot the **Cine Camera Actor**,
 
@@ -56,22 +60,24 @@ You should be aware of the three components of the Camera Pilot menu:
 2. Stop piloting the camera (eject icon). Unlocks the **Viewport's** position and orientation from the actor that the Viewport is currently piloting. This action exits the camera pilot mode but keeps the camera selected.
 3. Camera icon indicates the exact camera view when using **Viewport** to pilot a camera (use the keyboard **Ctrl + Shift + C** to toggle as well).
 
-You can use the keyboard shortcut of **Ctrl + Shift + P** of the selected camera to jump into pilot mode.
+> [!TIP]
+>
+> You can use the keyboard shortcut of **Ctrl + Shift + P** of the selected camera to jump into pilot mode.
 
 ### Picture-in-Picture Display
 
-When you have selected a **Cine Camera Actor**, a **Picture-in-Picture** (PIP) window appears in the bottom right corner of the **Viewport**. This window displays a preview of the camera's view and lists information about the camera's name, [filmback](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8#filmback), and other properties.
+When you have selected a **Cine Camera Actor**, a **Picture-in-Picture** (PIP) window appears in the bottom right corner of the **Viewport**. This window displays a preview of the camera's view and lists information about the camera's name, [filmback](cinematic-cameras-in-unreal-engine.md#filmback), and other properties.
 
 ![Camera Viewport Picture-in-Picture](pip.png)
-
-
-When you've selected multiple **Cine Camera Actors**, multiple PIP windows with their respective views appear in the **Viewport**. The PIP isn't displayed when you are piloting a camera.
+> [!NOTE]
+>
+> When you've selected multiple **Cine Camera Actors**, multiple PIP windows with their respective views appear in the **Viewport**. The PIP isn't displayed when you are piloting a camera.
 
 You can pin a PIP window so that it remains visible even when the camera is not selected. To pin a PIP window, click the **Pin** button in the bottom-left corner of the picture-in-picture window. To unpin a PIP, click the pin icon again.
 
 ![picture in picture pin](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2ad17305-ed7d-48f1-89d6-c2b9d96dc181/pin_pip.png)
 
-You can customize or disable the PIP in Unreal Engine's **[Editor Preferences](https://dev.epicgames.com/documentation/unreal-engine/unreal-editor-preferences?application_version=5.8)**.
+You can customize or disable the PIP in Unreal Engine's **[Editor Preferences](unreal-editor-preferences.md)**.
 
 To adjust a PIP's appearance:
 
@@ -88,7 +94,7 @@ Picture-in-picture settings provide options for which camera actor is active and
 
 ### Post Processing
 
-All **Cine Camera Actors** have their own **[Post Processing](https://dev.epicgames.com/documentation/unreal-engine/post-process-effects-in-unreal-engine?application_version=5.8)** layer that is enabled when piloting them. Post processing provides options for additional camera effects to be displayed and adjusted, such as **[Bloom](https://dev.epicgames.com/documentation/unreal-engine/bloom-in-unreal-engine?application_version=5.8)**, **[Exposure](https://dev.epicgames.com/documentation/unreal-engine/auto-exposure-in-unreal-engine?application_version=5.8)**, **[Vignetting](https://dev.epicgames.com/documentation/unreal-engine/post-process-effects-in-unreal-engine?application_version=5.8)**, **[Color Grading](https://dev.epicgames.com/documentation/unreal-engine/color-grading-and-the-filmic-tonemapper-in-unreal-engine?application_version=5.8)**, and more.
+All **Cine Camera Actors** have their own **[Post Processing](post-process-effects-in-unreal-engine.md)** layer that is enabled when piloting them. Post processing provides options for additional camera effects to be displayed and adjusted, such as **[Bloom](bloom-in-unreal-engine.md)**, **[Exposure](auto-exposure-in-unreal-engine.md)**, **[Vignetting](post-process-effects-in-unreal-engine.md)**, **[Color Grading](color-grading-and-the-filmic-tonemapper-in-unreal-engine.md)**, and more.
 
 ![cine camera post process comparison](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4148be5e-3819-423f-a31a-859d666be522/post_process_comparison.png)
 
@@ -96,11 +102,11 @@ Comparing cine camera post process.
 No post processing.
 Temp set to 15,000 and Vignette Intensity set to 0.8.
 
-For more information on the post-processing effects available in Unreal Engine, see the **[Post Processing](https://dev.epicgames.com/documentation/unreal-engine/post-process-effects-in-unreal-engine?application_version=5.8)** page.
+For more information on the post-processing effects available in Unreal Engine, see the **[Post Processing](post-process-effects-in-unreal-engine.md)** page.
 
 ## Properties
 
-**Cine Camera Actor** have the following settings: **[Look at Tracking Settings](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8#lookattracking)**, **[Camera Options](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8#cameraoptions)**, **[Filmback](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8#filmback)**, **[Lens Settings](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8#lenssettings)**, **[Focus Settings](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8#focussettings)**, and **[Crop Settings](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8#cropsettings)** settings.
+**Cine Camera Actor** have the following settings: **[Look at Tracking Settings](cinematic-cameras-in-unreal-engine.md#lookattracking)**, **[Camera Options](cinematic-cameras-in-unreal-engine.md#cameraoptions)**, **[Filmback](cinematic-cameras-in-unreal-engine.md#filmback)**, **[Lens Settings](cinematic-cameras-in-unreal-engine.md#lenssettings)**, **[Focus Settings](cinematic-cameras-in-unreal-engine.md#focussettings)**, and **[Crop Settings](cinematic-cameras-in-unreal-engine.md#cropsettings)** settings.
 
 ### Look at Tracking
 
@@ -135,8 +141,8 @@ You have additional camera setting options that provide control for black bars, 
 | --- | --- |
 | **Constrain Aspect Ratio** | Enables the drawing of black bars which preview the **Sensor Dimension** and its base aspect ratio. |
 | **Use Pawn Control Rotation** | If the camera is being used as a component on a Pawn, then enabling this causes the pawn's rotation to influence the camera component. |
-| **Post Process Blend Weight** | Blends the influence of the camera's **[Post Process](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8#postprocessing)** layer between fully on and off. A weight of 1 causes it to be fully enabled, and 0 causes it to fall through to other layers. |
-| **Lock to Hmd** | Locks the camera's position and orientation to a connected head-mounted display, when a VR headset is connected for **[XR Development](https://dev.epicgames.com/documentation/unreal-engine/getting-started-with-xr-development-in-unreal-engine?application_version=5.8)**. |
+| **Post Process Blend Weight** | Blends the influence of the camera's **[Post Process](cinematic-cameras-in-unreal-engine.md#postprocessing)** layer between fully on and off. A weight of 1 causes it to be fully enabled, and 0 causes it to fall through to other layers. |
+| **Lock to Hmd** | Locks the camera's position and orientation to a connected head-mounted display, when a VR headset is connected for **[XR Development](getting-started-with-xr-development-in-unreal-engine.md)**. |
 | **Use Field Of View for LOD** | When enabled, the camera's field of view influences what level of detail the object should display, instead of relying on camera distance only. This fixes issues caused by low-quality objects that are rendered from far away cameras, and that are zoomed in on the subject. |
 
 ### Filmback
@@ -167,7 +173,7 @@ The **Focus settings** feature includes manual focus distance controls, actor tr
 
 | Name | Description |
 | --- | --- |
-| **Focus Method** | Focus Method controls the depth of field and focus settings that contains the following options:   * **Do Not Override**: Disables the camera-influencing depth of field.This still provides depth of field from other sources, such as from a post-process volume. * **Manual**: Enables depth of field and controls the focus, relative to the camera position, using the **[Manual Focus Distance](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8#manualfocusdistance)** property. * **Tracking**: Enables depth of field and controls the focus by tracking actors using the **Tracking Focus Settings** properties. * **Disable**: Disables depth of field entirely and does not allow any depth-of-field influence from other sources. |
+| **Focus Method** | Focus Method controls the depth of field and focus settings that contains the following options:   * **Do Not Override**: Disables the camera-influencing depth of field.This still provides depth of field from other sources, such as from a post-process volume. * **Manual**: Enables depth of field and controls the focus, relative to the camera position, using the **[Manual Focus Distance](cinematic-cameras-in-unreal-engine.md#manualfocusdistance)** property. * **Tracking**: Enables depth of field and controls the focus by tracking actors using the **Tracking Focus Settings** properties. * **Disable**: Disables depth of field entirely and does not allow any depth-of-field influence from other sources. |
 | **Manual Focus Distance** | Manually controls the focus distance relative to the camera's position in centimeters. This is a type-aware field, so you can input **5m** and it converts the value to **500cm**. You can use the eyedropper to pick an object from the Viewport and snap your camera's focus to it. To use it, click the button, and then left-click the object in your viewport. This property only appears if **Focus Method** is set to **Manual**. |
 | **Actor to Track** | Uses an actor as the focus point for the camera's depth of field. This is enabled only if **Focus Method** is set to **Tracking**. |
 | **Relative Offset** | A positional offset to apply to the tracked actor relative to its local space. This is enabled only if **Focus Method** is set to **Tracking** and is useful for fine-tuning the focus point on tracked actors. |
@@ -176,7 +182,7 @@ The **Focus settings** feature includes manual focus distance controls, actor tr
 | **Debug Focus Plane Color** | Specifies the color of the **Debug Focus Plane** with RGBA values. |
 | **Smooth Focus Changes** | Enables focus distance changes to be automatically interpolated over time, instead of instantaneously. |
 | **Focus Smoothing Interp Speed** | The speed of focus-change interpolation if **Smooth Focus Changes** is enabled. Lower numbers are slower, and higher numbers are faster. |
-| **Focus Offset** | Offsets the focus point relative to the position of the tracked actor, if **Tracking** focus is being used. Positive numbers increase the distance from the camera, and negative numbers decrease the distance. If **Manual** focus is enabled, the focus point instead uses the **[Manual Focus Distance](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8#manualfocusdistance)**. |
+| **Focus Offset** | Offsets the focus point relative to the position of the tracked actor, if **Tracking** focus is being used. Positive numbers increase the distance from the camera, and negative numbers decrease the distance. If **Manual** focus is enabled, the focus point instead uses the **[Manual Focus Distance](cinematic-cameras-in-unreal-engine.md#manualfocusdistance)**. |
 | **Current Focal Length** | The focal length property of the camera, which is limited based on the focal length range defined by the **Min/Max Focal Length** properties in **Lens Settings**. |
 | **Current Aperture** | The aperture or **FStop** property of the camera, which is limited based on the FStop range defined by the **Min/Max FStop** properties in **Lens Settings**. |
 | **Current Focus Distance** | A read-only property that displays the final focus distance output based on either the **Manual** or **Tracking** focus, including any additional offsets applied to them. |
@@ -230,4 +236,4 @@ The Render Target Highest Dimension and Follow Scene Capture render path setting
 
 ### OCIO
 
-You can apply OCIO transformations to Cine Camera captures. For more information, see **[Color Management with OpenColorIO](https://dev.epicgames.com/documentation/unreal-engine/color-management-with-opencolorio-in-unreal-engine?application_version=5.8)**.
+You can apply OCIO transformations to Cine Camera captures. For more information, see **[Color Management with OpenColorIO](color-management-with-opencolorio-in-unreal-engine.md)**.

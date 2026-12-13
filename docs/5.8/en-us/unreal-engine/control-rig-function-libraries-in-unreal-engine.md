@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-Similar to [Blueprints](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8), you can share user-created functions between asset graphs by making the function "public". Unlike Blueprints, which only share functions to child classes, Control Rig functions can be shared project-wide. You can create custom function libraries, and share them with all Control Rig graphs in your project.
+Construct and reference public Control Rig functions to speed up your rigging workflows.
+
+Similar to [Blueprints](blueprints-visual-scripting-in-unreal-engine.md), you can share user-created functions between asset graphs by making the function "public". Unlike Blueprints, which only share functions to child classes, Control Rig functions can be shared project-wide. You can create custom function libraries, and share them with all Control Rig graphs in your project.
 
 This document provides a guide for the best practices for creating function libraries in Control Rig, and shows how you can access the default engine-provided function library.
 
@@ -19,13 +21,13 @@ As custom functions can only exist inside Control Rig Assets, the first step wil
 In the [Content Browser](https://dev.epicgames.com/documentation/404), click **Add (+)**, then select **Animation > Control Rig**. In the **Create Control Rig Blueprint** dialog window, select **ControlRig** and click **Create**. Open the Control Rig after it is created.
 
 ![create control rig](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4ec9afad-26bc-4206-819a-a76d0842a919/createrig1.png)
-
-
-For the purposes of this asset, your function libraries *are* Control Rig Assets, and do not include dependencies on any particular skeleton. As a container of functions, this allows for the asset to be as lightweight as possible.
+> [!NOTE]
+>
+> For the purposes of this asset, your function libraries *are* Control Rig Assets, and do not include dependencies on any particular skeleton. As a container of functions, this allows for the asset to be as lightweight as possible.
 
 ### Create Public Function
 
-In the [Control Rig Editor](https://dev.epicgames.com/documentation/unreal-engine/control-rig-editor-in-unreal-engine?application_version=5.8), create a new function by clicking **Add (+)** on the **Functions** section of **My Blueprint**.
+In the [Control Rig Editor](control-rig-editor-in-unreal-engine.md), create a new function by clicking **Add (+)** on the **Functions** section of **My Blueprint**.
 
 ![create control rig function](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a72d9e45-b4b4-4135-a079-da0c7c72ea5b/createfunction1.png)
 
@@ -68,9 +70,9 @@ Optionally, you can also edit the **Node Settings** properties in the **Details*
 To add your shared function in another Control Rig, right-click in the **Rig Graph** and add your function from the context menu. Shared functions also display their folder path in the node header for reference.
 
 ![add function](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e26e4ae6-a66f-451b-8872-532abe43fe35/functionref1.png)
-
-
-Double-clicking on a shared function node opens the Control Rig Asset containing the function, and the function logic.
+> [!NOTE]
+>
+> Double-clicking on a shared function node opens the Control Rig Asset containing the function, and the function logic.
 
 ### Localizing Functions
 
@@ -99,6 +101,6 @@ Next, navigate to and open **StandardFunctionLibrary** located in **Engine > Plu
 Once open, you can view the various functions in the **My Blueprint** panel.
 
 ![standard functions](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/73c49b60-99c8-4804-9bfb-753679485fb1/standardlibrary3.png)
-
-
-Because the Standard Function Library is provided by **Engine Content**, any changes that you make in this asset will be overridden if you reinstall or update Unreal Engine. We reccomend instead to create your own Function Library and not modify the Engine Content one.
+> [!WARNING]
+>
+> Because the Standard Function Library is provided by **Engine Content**, any changes that you make in this asset will be overridden if you reinstall or update Unreal Engine. We reccomend instead to create your own Function Library and not modify the Engine Content one.

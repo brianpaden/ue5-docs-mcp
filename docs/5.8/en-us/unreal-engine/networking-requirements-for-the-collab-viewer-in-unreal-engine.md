@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+Describes requirements and considerations that apply when you connect multiple computers together into a design review experience.
+
 This page describes some of the network requirements and considerations involved in getting multiple computers to connect together into the same runtime design review session using the Collab Viewer Template.
 
 ## Connecting over a Local Area Network
 
-The instructions in the [Quick Start](https://dev.epicgames.com/documentation/unreal-engine/collab-viewer-template-quick-start-in-unreal-engine?application_version=5.8) page show how to connect multiple computers that are running within a simple local area network. You should have no problems connecting in this scenario as long as:
+The instructions in the [Quick Start](collab-viewer-template-quick-start-in-unreal-engine.md) page show how to connect multiple computers that are running within a simple local area network. You should have no problems connecting in this scenario as long as:
 
 1. All computers are connected to the same network.
 2. All computers have the standard Unreal Engine networking port **7777** open for communication within that network.
@@ -23,12 +25,14 @@ If you need to have computers join a session across multiple sub-nets or over th
 * Your server host needs to be visible to all clients from a specific IP address. This may involve setting up NAT traversal rules on your router and opening your firewall to external communications on port 7777.
 * Do not expect automatic server detection to work outside of the same network. Clients will need to manually specify the IP address of the server they want to connect to.
 
-To avoid latency and lags, the Collab Viewer is best used locally within the same network.
+> [!NOTE]
+>
+> To avoid latency and lags, the Collab Viewer is best used locally within the same network.
 
 ## Bandwidth Requirements
 
-Because the Collab Viewer Template only replicates lightweight data across the network, such as the 3D transforms of the users in the session and their laser pointers, network bandwidth usage should be relatively low. If you need exact measurements, you can profile how the template performs on your network using the [Network Profiler](https://dev.epicgames.com/documentation/unreal-engine/using-the-network-profiler-in-unreal-engine?application_version=5.8).
+Because the Collab Viewer Template only replicates lightweight data across the network, such as the 3D transforms of the users in the session and their laser pointers, network bandwidth usage should be relatively low. If you need exact measurements, you can profile how the template performs on your network using the [Network Profiler](using-the-network-profiler-in-unreal-engine.md).
 
 ## Other Resources
 
-For additional information on how networking works in the Unreal Engine, see the documentation in the [Networking and Multiplayer](https://dev.epicgames.com/documentation/unreal-engine/networking-and-multiplayer-in-unreal-engine?application_version=5.8) section.
+For additional information on how networking works in the Unreal Engine, see the documentation in the [Networking and Multiplayer](networking-and-multiplayer-in-unreal-engine.md) section.

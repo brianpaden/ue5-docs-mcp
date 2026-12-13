@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+All the options in the Unreal Game Sync menus
+
 This page provides a reference for the menus and options available in **UnrealGameSync (UGS)**.
 
 ![Unreal Game Sync main screen](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/88e2810e-38ab-4672-8e05-e53daa16b51d/ugs-menu-main.png)
@@ -98,13 +100,13 @@ The log of the current sync operations, including Perforce operations and build 
 
 | Option | Description |
 | --- | --- |
-| **Application Settings** | Refer to the [Application Settings](https://dev.epicgames.com/documentation/unreal-engine/unreal-game-sync-menu-reference-for-unreal-engine?application_version=5.8#applicationsettings) table. |
-| **Scheduled Sync** | Set what projects are synced and built, what changelist type, and when: Unreal Game Sync scheduled sync settings  This can also be used to turn off the scheduled syncs. |
+| **Application Settings** | Refer to the [Application Settings](unreal-game-sync-menu-reference-for-unreal-engine.md#applicationsettings) table. |
+| **Scheduled Sync** | Set what projects are synced and built, what changelist type, and when: Unreal Game Sync scheduled sync settings [!NOTE]  This can also be used to turn off the scheduled syncs. |
 | **Sync Precompiled Binaries** | Sync PCBs automatically if available. |
 | **Auto-Resolve Conflicts** | Automatically resolve Perforce conflicts. |
-| **Sync Filter…** | Open up the sync filter options dialog. For more information on this dialog and its usage, refer to the [UGS Sync Filter Setup](https://dev.epicgames.com/documentation/unreal-engine/unreal-game-sync-filters-for-unreal-engine?application_version=5.8) documentation. |
+| **Sync Filter…** | Open up the sync filter options dialog. For more information on this dialog and its usage, refer to the [UGS Sync Filter Setup](unreal-game-sync-filters-for-unreal-engine.md) documentation. |
 | **Editor Build Configuration** | Select from **Debug**, **DebugGame**, or **Development**. |
-| **Customize Build Steps…** | Refer to the [Custom Build Steps](https://dev.epicgames.com/documentation/unreal-engine/unreal-game-sync-menu-reference-for-unreal-engine?application_version=5.8#custombuildsteps) table |
+| **Customize Build Steps…** | Refer to the [Custom Build Steps](unreal-game-sync-menu-reference-for-unreal-engine.md#custombuildsteps) table |
 | **Editor Command Line Arguments…** | Unreal Game Sync command line arguments The **Command Line Arguments** window lets you edit, add, and remove command line arguments, as well as change the order they're passed. You can force this dialog on each launch if you find yourself editing command line arguments repeatedly. |
 | **Tab Names** | Select from **Stream**, **Workspace Name**, **Workspace Root**, or **Project File**. |
 | **Show Changes** | Independently toggle showing changes without reviews and showing changes by automated processes. |
@@ -135,7 +137,7 @@ The **Custom Build Steps** window lets you modify and add new build steps.
 | **Normal Sync** | Run the step every time a user syncs. |
 | **Scheduled Sync** | Run the step as part of a scheduled (automatic) sync. |
 | **Show as Tool** | The step will be displayed in the **Project Overview**'s **More…** option as a tool the user can run. |
-| **New Step…** | Refer to the [New Step](https://dev.epicgames.com/documentation/unreal-engine/unreal-game-sync-menu-reference-for-unreal-engine?application_version=5.8#newstep) table. |
+| **New Step…** | Refer to the [New Step](unreal-game-sync-menu-reference-for-unreal-engine.md#newstep) table. |
 
 #### New Step
 

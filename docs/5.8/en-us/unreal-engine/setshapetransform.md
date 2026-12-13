@@ -1,6 +1,6 @@
 # Set Shape Transform
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetShapeTransform
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setshapetransform
 
 > Application Version: 5.8
 

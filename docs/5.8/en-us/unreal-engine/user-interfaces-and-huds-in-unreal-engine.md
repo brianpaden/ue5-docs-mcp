@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Guides and information for artists and programmers creating user interfaces such as menus and HUDs
+
 The way in which the game communicates and interacts with the player is extremely important. **User Interfaces** (UIs) and **Heads-up Displays** (HUDs) are the games' way of providing information about the game to the player and in some cases allowing the player to interact with the game.
 
 Unreal Engine provides multiple means of creating UIs and HUDs. The `Canvas` class can be used to draw directly to the screen at a low level, overlaid onto the world.
@@ -41,4 +43,4 @@ made with Unreal Engine.
 
 **Slate** is a custom and platform agnostic user interface framework that is designed to make building the user interfaces for tools and applications such as Unreal Editor, or in-game user interfaces, fun and efficient. It combines a declarative syntax with the ability to easily design, lay out, and style components that provides a method for creating and iterating on UIs.
 
-[Refer to Slate UI Framework](https://dev.epicgames.com/documentation/unreal-engine/slate-user-interface-programming-framework-for-unreal-engine?application_version=5.8) for additional documentation.
+[Refer to Slate UI Framework](slate-user-interface-programming-framework-for-unreal-engine.md) for additional documentation.

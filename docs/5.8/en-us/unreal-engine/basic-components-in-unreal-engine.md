@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Describes the most common types of Components in Unreal Engine and where you can learn more about them.
+
 A **Component** is a piece of functionality that can be added to an Actor.
 
 When you add a Component to an Actor, the Actor can use the functionality that the Component provides. For example:
@@ -24,4 +26,6 @@ Contrary to the default behavior of sub-objects in general, Components created a
 
 A simple way to visualize this is to imagine the car from the example above above. A Car class might use Components to represent the wheels of the car. Four Wheel Components would be created as sub-objects in the default properties of the class and assigned to a "Wheels" array. When a new Car instance is created, new instances of the Wheel Components are created specifically for that particular Car. If this were not the case, when one Car in the world moved, the wheels of all Cars would turn; which is clearly not the desired behavior. Instancing of Components by default simplifies the process of quickly adding unique sub-objects to Actors.
 
-Without Component instancing, all Component variables would need to be declared using the `Instanced` [property specifier](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-uproperties?application_version=5.8#propertyspecifiers).
+> [!NOTE]
+>
+> Without Component instancing, all Component variables would need to be declared using the `Instanced` [property specifier](unreal-engine-uproperties.md#propertyspecifiers).

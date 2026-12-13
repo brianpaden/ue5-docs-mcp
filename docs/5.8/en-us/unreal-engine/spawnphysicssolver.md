@@ -1,6 +1,6 @@
 # Spawn Physics Solver
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SpawnPhysicsSolver
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/spawnphysicssolver
 
 > Application Version: 5.8
 

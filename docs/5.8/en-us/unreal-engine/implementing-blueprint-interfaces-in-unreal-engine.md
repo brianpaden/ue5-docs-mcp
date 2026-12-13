@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Implement interface functions in Blueprints that inherit from C++ or Blueprint interfaces.
+
 Interfaces are a common method of interacting with different types of objects that all share some specific functionality. This means you can enforce different types of objects to implement some of the same functionality, no matter how dissimilar the objects are. Blueprints can implement:
 
 * Blueprint Interfaces
@@ -13,7 +15,7 @@ Interfaces are a common method of interacting with different types of objects th
 
 To create an interface, see the following documentation:
 
-* [Create a Blueprint Interface](https://dev.epicgames.com/documentation/unreal-engine/blueprint-interface-in-unreal-engine?application_version=5.8)
+* [Create a Blueprint Interface](blueprint-interface-in-unreal-engine.md)
 * [Create an Unreal C++ Interface](https://dev.epicgames.com/documentation/404)
 
 ## Content Used on this Page
@@ -165,16 +167,20 @@ To add an interface to an existing Blueprint class, follow these steps:
    Add an interface you want this Blueprint to implement.
 4. Search for the interface you want your class to implement.
 
-   This example uses a C++ interface named `MyInterface` defined in `MyInterface.h`.
+   > [!TIP]
+   >
+   > This example uses a C++ interface named `MyInterface` defined in `MyInterface.h`.
 5. Once you have found the interface, choose the interface, then **Compile** and **Save** your Blueprint.
 
 Your Blueprint should now be configured to implement your interface. The **My Blueprint** tab should now display a category for the interface you selected and all the functions the interface provides for you to implement.
 
-The Inherited Interfaces section in the Interfaces category of the Class Settings automatically populates with any Interfaces that are inherited by this class through its parent Blueprint or C++ class. Below, a Blueprint actor inherits from the `MyInterfaceActor` C++ class thereby inheriting `MyInterface`.
-
-![Show inheritied interfaces](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a5cd1b2b-a6dd-47b4-af46-1f9e37bf0f82/inheritied-interfaces.png)
-
-List the inherited interfaces for this Blueprint.
+> [!NOTE]
+>
+> The Inherited Interfaces section in the Interfaces category of the Class Settings automatically populates with any Interfaces that are inherited by this class through its parent Blueprint or C++ class. Below, a Blueprint actor inherits from the `MyInterfaceActor` C++ class thereby inheriting `MyInterface`.
+>
+> ![Show inheritied interfaces](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a5cd1b2b-a6dd-47b4-af46-1f9e37bf0f82/inheritied-interfaces.png)
+>
+> List the inherited interfaces for this Blueprint.
 
 ## Remove an Interface
 
@@ -195,7 +201,7 @@ To implement an interface function in your Blueprint that inherits from an inter
 
 Open the function's Blueprint graph.
 
-Here you can implement the interface function for your class. See the [Blueprint Functions](https://dev.epicgames.com/documentation/unreal-engine/functions-in-unreal-engine?application_version=5.8) documentation for more information about implementing functions in Blueprint.
+Here you can implement the interface function for your class. See the [Blueprint Functions](functions-in-unreal-engine.md) documentation for more information about implementing functions in Blueprint.
 
 ![Implementation of interface function](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4f015ed8-7a52-46c9-83bc-da0fe7e009a3/implementable-function.png)
 
@@ -203,15 +209,15 @@ Default implementation of an interface function in Blueprint.
 
 ## Override Interface Functions
 
-Blueprint implementations of interface functions override implementations in parent classes by default. To first call the parent class’ implementation inside your Blueprint, see Step 4 in the [Blueprint Native Events](https://dev.epicgames.com/documentation/unreal-engine/implementing-blueprint-interfaces-in-unreal-engine?application_version=5.8#blueprintnativeevents) section.
+Blueprint implementations of interface functions override implementations in parent classes by default. To first call the parent class’ implementation inside your Blueprint, see Step 4 in the [Blueprint Native Events](implementing-blueprint-interfaces-in-unreal-engine.md#blueprintnativeevents) section.
 
 ## Blueprint Native Events
 
 `BlueprintNativeEvent` functions differ from `BlueprintImplementableEvent` functions. `BlueprintImplementableEvent` functions can only be implemented within Blueprint. `BlueprintNativeEvent` functions can be implemented in Blueprint, C++, or both. To implement a `BlueprintNativeEvent`, follow the steps for the context that best suits your needs:
 
-* To implement a `BlueprintNativeEvent` purely in Blueprint, follow the guidance in the [Implement Interface Functions](https://dev.epicgames.com/documentation/unreal-engine/implementing-blueprint-interfaces-in-unreal-engine?application_version=5.8#implementinterfacefunctions) section.
+* To implement a `BlueprintNativeEvent` purely in Blueprint, follow the guidance in the [Implement Interface Functions](implementing-blueprint-interfaces-in-unreal-engine.md#implementinterfacefunctions) section.
 * To implement a `BlueprintNativeEvent` in C++, see the [Unreal Interfaces](https://dev.epicgames.com/documentation/404) documentation.
-* To override a `BlueprintNativeEvent` in Blueprint and have the Blueprint call the C++ implementation contained in its parent class, see the [Override Blueprint Native Event in Blueprint](https://dev.epicgames.com/documentation/unreal-engine/implementing-blueprint-interfaces-in-unreal-engine?application_version=5.8#overrideblueprintnativeeventinblueprint) section.
+* To override a `BlueprintNativeEvent` in Blueprint and have the Blueprint call the C++ implementation contained in its parent class, see the [Override Blueprint Native Event in Blueprint](implementing-blueprint-interfaces-in-unreal-engine.md#overrideblueprintnativeeventinblueprint) section.
 
 ### Override Blueprint Native Event in Blueprint
 
@@ -263,4 +269,4 @@ Blueprint nodes corresponding to the different types of Blueprint interface func
 | --- | --- |
 | Object | Call on an object of the specified class that implements the interface. |
 | Interface | Call on an object that implements this interface. |
-| Message | Call on any object.  If the object does not implement the correct interface, the function fails silently. This method is also slower than the object and interface methods. |
+| Message | Call on any object.  [!NOTE]  If the object does not implement the correct interface, the function fails silently. This method is also slower than the object and interface methods. |

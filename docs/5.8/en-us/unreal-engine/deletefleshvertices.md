@@ -1,6 +1,6 @@
 # DeleteFleshVertices
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/DeleteFleshVertices
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/deletefleshvertices
 
 > Application Version: 5.8
 

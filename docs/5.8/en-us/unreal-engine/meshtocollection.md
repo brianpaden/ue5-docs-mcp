@@ -1,6 +1,6 @@
 # MeshToCollection
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/MeshToCollection
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/meshtocollection
 
 > Application Version: 5.8
 

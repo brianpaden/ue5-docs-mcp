@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
+Modularize your Animation Blueprint logic by using Animation Blueprint Linking and Templates.
+
 As you start to create more and more complex Animation Blueprints for your characters, there may be times when you want to reuse portions of an Animation Blueprint within another Animation Blueprint. There are a variety of ways you can do this, from linking specific Animation Blueprints, linking Animation Layers, or using Templates.
 
 This document provides an overview of modularizing your Animation Blueprints in various ways.
 
 #### Prerequisites
 
-* You have created and have an understanding of [Animation Blueprints](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8).
+* You have created and have an understanding of [Animation Blueprints](animation-blueprints-in-unreal-engine.md).
 
 ## Linked Anim Graph
 
@@ -29,21 +31,23 @@ The node contains the following properties in the **Details** panel. These setti
 | Name | Description |
 | --- | --- |
 | **Instance Class** | The Animation Blueprint class to use for this Linked Anim graph. |
-| **Receive Notifies from Linked Instances** | Whether [Skeleton Animation Notifies](https://dev.epicgames.com/documentation/unreal-engine/animation-notifies-in-unreal-engine?application_version=5.8#skeletonnotifies) will be received by this linked instance from other Linked Anims. This can be useful in situations where you want to encapsulate Animation Notify handling in one Linked Anim instance, while playback can happen in another. |
+| **Receive Notifies from Linked Instances** | Whether [Skeleton Animation Notifies](animation-notifies-in-unreal-engine.md#skeletonnotifies) will be received by this linked instance from other Linked Anims. This can be useful in situations where you want to encapsulate Animation Notify handling in one Linked Anim instance, while playback can happen in another. |
 | **Propagate Notifies to Linked Instances** | Whether Skeleton Animation Notifies will be sent from this linked instance to other linked instances. **Propagate Notifies to Linked Instances** must also be enabled on the target Linked Anim instance for notifies to successfully propagate. |
 
-Double-clicking a Linked Anim Graph node will open the linked Animation Blueprint asset, if one is assigned,
+> [!NOTE]
+>
+> Double-clicking a Linked Anim Graph node will open the linked Animation Blueprint asset, if one is assigned,
 
 ### Input Pose
 
 One of the ways you can use your Linked Anim Graph is by exposing animation inputs using the Input Pose node. Create this node by right-clicking in the **Anim Graph** of your linked Blueprint and select **Input Pose** from the **Misc.** category. You can then connect this node to an animation node.
 
 ![linked anim graph input pose](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/14503842-9310-429e-a237-226ae97fb646/linkedgraph3.png)
-
-
-You can optionally rename the Input Node by selecting it and changing the **Name** in the **Details** panel.
-
-![rename input pose](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/12ad194f-b567-41f4-aa32-d1cb9f482815/linkedgraph4.png)
+> [!NOTE]
+>
+> You can optionally rename the Input Node by selecting it and changing the **Name** in the **Details** panel.
+>
+> ![rename input pose](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/12ad194f-b567-41f4-aa32-d1cb9f482815/linkedgraph4.png)
 
 You can create as many Input Poses as needed, and all of them will display on the Linked Anim Graph Node as input pins.
 
@@ -51,7 +55,7 @@ You can create as many Input Poses as needed, and all of them will display on th
 
 ### Input Variables
 
-[Variables](https://dev.epicgames.com/documentation/unreal-engine/blueprint-variables-in-unreal-engine?application_version=5.8) can also be exposed to the Linked Anim Graph, in a process similar to the Blueprint process of [making a variable public](https://dev.epicgames.com/documentation/unreal-engine/blueprint-variables-in-unreal-engine?application_version=5.8#publicvariables). Select your variable and enable **Instance Editable**. This will expose the variable on the Linked Anim Graph.
+[Variables](blueprint-variables-in-unreal-engine.md) can also be exposed to the Linked Anim Graph, in a process similar to the Blueprint process of [making a variable public](blueprint-variables-in-unreal-engine.md#publicvariables). Select your variable and enable **Instance Editable**. This will expose the variable on the Linked Anim Graph.
 
 ![input variables](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2847b50e-8889-4463-acc9-90ea5135fce2/linkedgraph6.png)
 
@@ -65,7 +69,9 @@ You will typically want to use Linked Anim Layers when you are creating an anima
 
 Rather than continuously update and manage a single Animation Blueprint, you can separate your logic into these layers. This enables multi-user collaboration and memory savings, as the system will only load the relevant Animation Blueprints if they are being linked and used.
 
-You can control animation memory with Linked Anim Layers by breaking your Animation Blueprints into multiple asset files. An Animation Blueprint that contains linked layers can be loaded and unloaded when necessary using Unreal Engine's memory management systems. Therefore, you must set up additional streaming logic if you want to remove Animation Blueprints from memory when they are unlinked.
+> [!NOTE]
+>
+> You can control animation memory with Linked Anim Layers by breaking your Animation Blueprints into multiple asset files. An Animation Blueprint that contains linked layers can be loaded and unloaded when necessary using Unreal Engine's memory management systems. Therefore, you must set up additional streaming logic if you want to remove Animation Blueprints from memory when they are unlinked.
 
 ### Animation Layer Interface
 
@@ -76,9 +82,9 @@ To create a Linked Anim Layer system, you must create an Animation Layer Interfa
 Open the Asset to view the Animation Layer Interface editor. The primary way you will interact with this asset is by adding **Animation Layers**, which can be done by clicking **Add (+)** in the **My Blueprint** panel.
 
 ![add layer to interface](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/513cfa16-91f0-472a-8933-cd50d0101430/linking3.png)
-
-
-Layers under the same non-default **Group** name will share the same Animation Instance. It is recommended to use a new/non-default shared name for the layers in your Layer Interface.
+> [!NOTE]
+>
+> Layers under the same non-default **Group** name will share the same Animation Instance. It is recommended to use a new/non-default shared name for the layers in your Layer Interface.
 
 For some layers you may want to also expose pose and property inputs, as this may be necessary for the Linked Anim structure, such as if this layer is to modify an incoming pose. To do this, click **Add (+)** on the **Inputs** section of the selected layer's **Details** panel. You can also add property inputs under the **Inputs** property.
 
@@ -93,9 +99,9 @@ For an example Animation Layer setup, you may want to create a general system of
 In this case, your Animation Layer Interface may look like this:
 
 ![animation layer interface example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0d8bb932-284c-4efc-bd9a-ec11a593455f/linking5.png)
-
-
-The Animation Layer Interface graph is read-only and is only used to pre-define a list of shared Animation Layers and inputs for your Animation Blueprints.
+> [!NOTE]
+>
+> The Animation Layer Interface graph is read-only and is only used to pre-define a list of shared Animation Layers and inputs for your Animation Blueprints.
 
 ### Base Blueprint Setup
 
@@ -108,11 +114,11 @@ First, you need to bind the Animation Layer Interface to your Animation Blueprin
 You will now see your predefined layers appear in the Animation Layers section of your Blueprint. Drag these layers into your AnimGraph to build the base logic. In this example the overall structure order is **Full Body > Upper Body > IK**. Both the Upper Body and IK layers have pose inputs added to them to allow for animation to be passed through and modified.
 
 ![reference layers](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5f39e488-4b33-4112-8c7b-299f06fb961a/linking7.png)
-
-
-Depending on how complex and modular you want your setup, you can choose to not create any specific logic within your base Animation Blueprint. Your layers can be left empty and default, with the true logic coming from various linked Animation Blueprints.
-
-![no layer logic](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/12dc2aa5-304c-4abd-9f32-74879f5571ab/linking8.png)
+> [!NOTE]
+>
+> Depending on how complex and modular you want your setup, you can choose to not create any specific logic within your base Animation Blueprint. Your layers can be left empty and default, with the true logic coming from various linked Animation Blueprints.
+>
+> ![no layer logic](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/12dc2aa5-304c-4abd-9f32-74879f5571ab/linking8.png)
 
 ### Specific Blueprint Setup
 
@@ -128,7 +134,9 @@ Once you have created, opened, and bound the interface to the Blueprint, you can
 
 In this way, you partition the entirety of a weapon's Animation Blueprint logic into this Blueprint exclusively, enabling different users to work on these Blueprints. You can create as many different Animation Blueprints as required, with different logic in them depending on the context.
 
-For these logic-specific Animation Blueprints, you do not need to recreate the same Anim Graph logic that exists in the base Blueprint. Instead you can consider the base Blueprint to be a "parent" Blueprint in terms of maintaining that overall logic structure in the Anim Graph. You only use these specific Blueprints for creating logic within each linked layer.
+> [!NOTE]
+>
+> For these logic-specific Animation Blueprints, you do not need to recreate the same Anim Graph logic that exists in the base Blueprint. Instead you can consider the base Blueprint to be a "parent" Blueprint in terms of maintaining that overall logic structure in the Anim Graph. You only use these specific Blueprints for creating logic within each linked layer.
 
 ### Linking Anim Layers
 
@@ -139,7 +147,7 @@ The final step in using the Linked Anim Layers is adding the **Link Anim Class L
 * **Target** is where you connect your Skeletal Mesh component.
 * **In Class** is where you specify your Animation Blueprint class.
 
-Continuing the previous example, create a **Link Anim Class Layers** node, with the character mesh connected and the **In Class** input set to the specific weapon Animation Blueprint. In some cases, you may also want to play a [Montage](https://dev.epicgames.com/documentation/unreal-engine/animation-montage-in-unreal-engine?application_version=5.8) after the layers change, to help transition the change with an animation, such as a "weapon equip" animation.
+Continuing the previous example, create a **Link Anim Class Layers** node, with the character mesh connected and the **In Class** input set to the specific weapon Animation Blueprint. In some cases, you may also want to play a [Montage](animation-montage-in-unreal-engine.md) after the layers change, to help transition the change with an animation, such as a "weapon equip" animation.
 
 ![link anim class layers example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e1989d34-4860-48b1-8d6b-f2869f119eeb/linking11.png)
 
@@ -170,19 +178,19 @@ If a weapon doesn't need to override some states, then you don't need to connect
 
 Animation Blueprints can also be created as Templates, which are Blueprints that do not reference a specific Skeleton asset or animations. This means you can reuse Animation Blueprint logic in a more modular way.
 
-To create a Template Animation Blueprint, follow the [normal Animation Blueprint creation process](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8#animationblueprintcreation), but instead of specifying a Skeleton, click **Template**, then click **Create**.
+To create a Template Animation Blueprint, follow the [normal Animation Blueprint creation process](animation-blueprints-in-unreal-engine.md#animationblueprintcreation), but instead of specifying a Skeleton, click **Template**, then click **Create**.
 
 ![create animation blueprint template](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/41dff20c-48a8-4d52-8e68-e22da2aa7711/template1.png)
 
 ### Template Usage
 
-Animation Blueprint Templates contain the same [interface and editor](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-editor-in-unreal-engine?application_version=5.8) found in normal Animation Blueprints. However, because templates do not correspond to any Skeleton, you cannot directly reference animations or assets related to a specific Skeleton. Instead, you can parameterize your template logic and expose Variables that are set in another Blueprint.
+Animation Blueprint Templates contain the same [interface and editor](animation-blueprint-editor-in-unreal-engine.md) found in normal Animation Blueprints. However, because templates do not correspond to any Skeleton, you cannot directly reference animations or assets related to a specific Skeleton. Instead, you can parameterize your template logic and expose Variables that are set in another Blueprint.
 
 For example, you can create a **Sequence Player** node in the AnimGraph. Typically, this node is used to play Animation Sequences directly, but instead you can expose the **Sequence** property as a **Variable**. To do this, click the **Bind** dropdown menu in the Sequence Player's **Details** panel, and select **Expose As Pin**.
 
 ![create template sequence player](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4114d005-b497-4e8f-b101-e1cabcfb0373/template2.png)
 
-Next, right-click the newly exposed **pin** on the Sequence Player and select **Promote to Variable**, to create a Variable for the Animation Sequence to play. Similar to exposing Linked Anim Graph variables, you must also [make this Variable public](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-linking-in-unreal-engine?application_version=5.8#inputvariables).
+Next, right-click the newly exposed **pin** on the Sequence Player and select **Promote to Variable**, to create a Variable for the Animation Sequence to play. Similar to exposing Linked Anim Graph variables, you must also [make this Variable public](animation-blueprint-linking-in-unreal-engine.md#inputvariables).
 
 ![promote to variable](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/db5793a8-b44c-453d-8da4-71687d9cf52e/template3.png)
 

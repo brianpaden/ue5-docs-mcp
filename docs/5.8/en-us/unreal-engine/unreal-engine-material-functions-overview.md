@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of how Material functions work and some critical concepts for their use.
+
 **Material Functions** let you package parts of a Material graph into a reusable asset that you can share to a library and easily insert into other Materials. Their purpose is to streamline Material creation by giving instant access to commonly used networks of Material nodes.
 
 For example, the **Blend\_Overlay** function shown below contains the entire Material Expression network shown on the right side of the image. Instead of constructing this node network over and over, you can insert it directly into your graph from the Material Function library.
@@ -32,9 +34,11 @@ When your Material Function is finished, you can publish it to the **Material Fu
 
 You can hover over these entries to see their Description as a tooltip, or drag and drop one into your Material.
 
-In order for a Material function to appear in the Material Function Library, its **Expose to Library** property must be checked. In the Material Function editor, deselect all nodes by clicking an empty space in the graph to show the base properties for the Material Function. The Expose to Library option is found in the Details panel.
+> [!NOTE]
+>
+> In order for a Material function to appear in the Material Function Library, its **Expose to Library** property must be checked. In the Material Function editor, deselect all nodes by clicking an empty space in the graph to show the base properties for the Material Function. The Expose to Library option is found in the Details panel.
 
-For a full listing of the existing functions within the Material Function Library by default, please see the [Material Function Reference](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-functions-reference?application_version=5.8).
+For a full listing of the existing functions within the Material Function Library by default, please see the [Material Function Reference](unreal-engine-material-functions-reference.md).
 
 ## Function Related Nodes
 
@@ -74,7 +78,7 @@ FunctionInput nodes have the following properties and data pins:
 | Properties |  |
 | **Input Name** | The name of the input, which is visible as an output pin on the Material Function when it is used within a Material. |
 | **Description** | A description of the input, which is visible as a tooltip when you mouse over the corresponding input pin on the Material Function node. |
-| **Input Type** | This defines what type of data the input accepts. See [Input Types](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-functions-overview?application_version=5.8#inputtypes) below. |
+| **Input Type** | This defines what type of data the input accepts. See [Input Types](unreal-engine-material-functions-overview.md#inputtypes) below. |
 | **Preview Value** | This serves as a means of testing and a way to help visualize that the function is doing during the construction process. Any value entered here is used as if it was passed in from an input outside the function. |
 | **Use Preview Value as Default** | This checkbox allows the data set in the preview value to act as the default value. This is useful if you do not want to force the user to provide an input into the function for this value. |
 | **Sort Priority** | This number is used to control the order in which input pins are displayed on the Material Function node. The order is lowest to highest. |
@@ -159,7 +163,7 @@ Note that the input has an option in the details panel to **Use Preview Value As
 
 ## Parameters
 
-You can use [Parameters](https://dev.epicgames.com/documentation/unreal-engine/instanced-materials-in-unreal-engine?application_version=5.8) in a Material Function like you would in a regular Material. These parameters are passed directly to any Material for use. There are some slight differences in the procedure for using texture parameters.
+You can use [Parameters](instanced-materials-in-unreal-engine.md) in a Material Function like you would in a regular Material. These parameters are passed directly to any Material for use. There are some slight differences in the procedure for using texture parameters.
 
 ### Texture Parameters
 
@@ -204,15 +208,17 @@ You can add a name and description for the input and output pins on your Materia
 When this Material Function is used in a Material, the each input pin displays the name you entered, and the description is shown as a tooltip whe you mouse over the input.
 
 ![Input tooltip](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0d36aa69-b57e-4c02-bc19-513a2496e204/input-tooltips.png)
-
-
-While you are editing a Material Function, all tools for organizing and documenting your Material Graph are available to you. Read here about [organizing a Material Graph](https://dev.epicgames.com/documentation/unreal-engine/organizing-a-material-graph-in-unreal-engine?application_version=5.8).
+> [!TIP]
+>
+> While you are editing a Material Function, all tools for organizing and documenting your Material Graph are available to you. Read here about [organizing a Material Graph](organizing-a-material-graph-in-unreal-engine.md).
 
 ## Propagation
 
 When you edit a Material Function and click the **Save** button to recompile and apply the changes, the new version propagates to any loaded Materials or functions which reference this Material Function. Any unloaded Materials which reference the function will be updated with the changes when they are next loaded.
 
-When an input or output is deleted from a function and the changes are propagated, any links to these deleted connectors in Materials that use the function will be broken! It is important to consider this before you recompile a Material Function, because the propagation cannot be undone. The more Materials a function is used in, the bigger the potential for breakage, so be careful.
+> [!NOTE]
+>
+> When an input or output is deleted from a function and the changes are propagated, any links to these deleted connectors in Materials that use the function will be broken! It is important to consider this before you recompile a Material Function, because the propagation cannot be undone. The more Materials a function is used in, the bigger the potential for breakage, so be careful.
 
 All loaded Materials that use the function will be marked dirty when the function change is propagated, which can be used to see which packages could be resaved to prevent increased load times. You can find all the loaded Materials which use a function by **right-clicking** in the **Content Browser** and choosing **Find Materials Using This**.
 
@@ -227,18 +233,20 @@ You can nest Material functions within other functions, and chain them together 
 If there are errors within a Material Function, a compilation error dialog is generated when you attempt to compile the Material. A red error message also appears on top of the Material Function that did not compile correctly. You can hover the mouse over the error message to see a tooltip that describes the compilation error. In this example, the Material Function is not receiving data in either of its inputs, which causes the compilation to fail.
 
 ![Compilation error message](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d4017ce6-4075-427c-a769-d19a3962b8c9/compilation-error.png)
-
-
-You can avoid the above errors by supplying preview values for your inputs and then activating each input's **Use Preview Value as Default** property. However, this practice may serve as a double-edged sword, as there will be no highly obvious alert (such as an error message) to remind you that you have left an input unplugged.
-
-![Use preview value](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6657e8d9-d2f4-4e93-b758-c5e5fba67dfe/preview-value-default.png)
+> [!TIP]
+>
+> You can avoid the above errors by supplying preview values for your inputs and then activating each input's **Use Preview Value as Default** property. However, this practice may serve as a double-edged sword, as there will be no highly obvious alert (such as an error message) to remind you that you have left an input unplugged.
+>
+> ![Use preview value](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6657e8d9-d2f4-4e93-b758-c5e5fba67dfe/preview-value-default.png)
 
 ## Default Material Functions
 
-Unreal Engine includes several dozen premade default Material functions. These are accessible from the [Material Editor Palette](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-editor-ui?application_version=5.8#palettepanel), or the right-click search menu.
+Unreal Engine includes several dozen premade default Material functions. These are accessible from the [Material Editor Palette](unreal-engine-material-editor-ui.md#palettepanel), or the right-click search menu.
 
 If you would like to edit one of the default Material Functions, you can find the assets in the **Content Browser** within the **Engine > Content > Functions** folder.
 
-If any changes are made and saved to a default Material function, those changes will exist in all instances of the function. For this reason, it is strongly recommended that you make a duplicate copy of default functions when you want to make changes.
+> [!WARNING]
+>
+> If any changes are made and saved to a default Material function, those changes will exist in all instances of the function. For this reason, it is strongly recommended that you make a duplicate copy of default functions when you want to make changes.
 
-For more information about the default Material Functions included with Unreal Engine, please see the [Material Function Reference](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-functions-reference?application_version=5.8).
+For more information about the default Material Functions included with Unreal Engine, please see the [Material Function Reference](unreal-engine-material-functions-reference.md).

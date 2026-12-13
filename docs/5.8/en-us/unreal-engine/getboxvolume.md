@@ -1,6 +1,6 @@
 # Get Box Volume
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetBoxVolume
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getboxvolume
 
 > Application Version: 5.8
 

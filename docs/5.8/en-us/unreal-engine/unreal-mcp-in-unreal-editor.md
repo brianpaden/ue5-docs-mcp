@@ -4,40 +4,16 @@
 
 > Application Version: 5.8
 
+Overview of using MCP-compatible workflows to drive editor functionality.
+
 **Unreal MCP** embeds an MCP server inside the Unreal Editor process so that any MCP-compatible AI agent, such as Claude Code, Cursor, or the MCP Inspector, can drive the editor over a local HTTP connection. The plugin exposes engine functionality, such as spawning actors, configuring lighting, creating material instances, inspecting Slate widgets, and running automation tests, as Tools that an AI agent can invoke on the user's behalf and is also easy to extend with your own custom tools.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Keep in mind that many features are incomplete or missing. APIs and data formats are subject to change at any time as it matures.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "The plugin's identifier in the engine source tree, .uplugin files, C++ symbols, and console commands is ModelContextProtocol. The friendly name Unreal MCP is what surfaces in the Plugin Browser and in this documentation.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Toolsets and tools are not implemented by Unreal MCP itself; instead, the <b>AllToolsets</b> plugin must be used to enable them.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Keep in mind that many features are incomplete or missing. APIs and data formats are subject to change at any time as it matures.
+>
+> The plugin's identifier in the engine source tree, .uplugin files, C++ symbols, and console commands is ModelContextProtocol. The friendly name Unreal MCP is what surfaces in the Plugin Browser and in this documentation.
+>
+> Toolsets and tools are not implemented by Unreal MCP itself; instead, the **AllToolsets** plugin must be used to enable them.
 
 ## What is the Model Context Protocol?
 
@@ -49,13 +25,13 @@ The **Model Context Protocol** (MCP) is an open specification published at [mode
 
 Unreal MCP is an MCP server: it advertises Tools backed by Unreal Engine functionality and accepts connections from any client that speaks the protocol.
 
-The plugin runs inside the editor process. By default, the server only accepts connections from the same machine, has no authentication layer, and is not designed for remote use. The exact binding behavior is documented under [Limitations and Known Issues](https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor?application_version=5.8#limitations-and-known-issues).
+The plugin runs inside the editor process. By default, the server only accepts connections from the same machine, has no authentication layer, and is not designed for remote use. The exact binding behavior is documented under [Limitations and Known Issues](unreal-mcp-in-unreal-editor.md#limitations-and-known-issues).
 
 A key function of the MCP server is to synchronize external requests with the Unreal Engine game thread by executing Tool invocations on the game thread serially, meaning clients should not issue overlapping Tool calls.
 
 ## Setup
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/d90919c2-7f3a-4f8a-b07b-fbd0ac299117)
+![Image](https://dev.epicgames.com/community/api/documentation/image/37acb295-4ed0-41f7-bdc8-f344fe0bab5f)
 
 Setup follows these primary steps:
 
@@ -69,26 +45,10 @@ Setup follows these primary steps:
 
 Open **Edit > Plugins**, search for **Unreal MCP**, and check the **Enabled** box. Search for All Toolsets plugin and check the **Enabled** box. These plugins depend on the **Toolset Registry** plugin, which is enabled automatically. Restart the editor when prompted.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The <b>All Toolsets</b> plugin is a convenient way to load all of the default toolsets for Unreal Engine. However, if you only want certain toolsets to be available, you can find and enable them individually.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The **All Toolsets** plugin is a convenient way to load all of the default toolsets for Unreal Engine. However, if you only want certain toolsets to be available, you can find and enable them individually.
 
-![Enable the Unreal MCP Plugin in the Plugins browser.](https://dev.epicgames.com/community/api/documentation/image/c2f150f8-5d06-4e62-83c8-fce2ca2afcd5)
+![Enable the Unreal MCP Plugin in the Plugins browser.](https://dev.epicgames.com/community/api/documentation/image/e23b663f-d282-4e69-8b22-36f43dbbb652)
 
 _Enable the Unreal MCP Plugin in the Plugins browser._
 
@@ -98,7 +58,7 @@ Open **Edit > Editor Preferences**, scroll to the **General** group, and select 
 
 The same panel also exposes the listening port (default `8000`) and the URL path (default `/mcp`) for environments where those defaults conflict with another local service. The server name advertised in `serverInfo.name` is always `unreal-mcp`.
 
-![In Editor Preferences, enable Auto Start Server under Model Context Protocol.](https://dev.epicgames.com/community/api/documentation/image/fd1cae7e-b1d6-41a4-aef7-a4b9e08c01a9)
+![In Editor Preferences, enable Auto Start Server under Model Context Protocol.](https://dev.epicgames.com/community/api/documentation/image/3c088520-be42-423a-8c7e-2cda4bf19b4b)
 
 _In Editor Preferences, enable Auto Start Server under Model Context Protocol._
 
@@ -108,54 +68,27 @@ To start the server on demand instead, leave Auto Start Server off and enter `Mo
 
 Each AI agent expects its server list in a specific file format and at a specific location in the project tree. The plugin writes that file directly. From the editor console (open with the backtick key by default), enter:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "console_output",
-  "title": "",
-  "code_preview": "ModelContextProtocol.GenerateClientConfig ClaudeCode",
-  "lines_of_code": 1,
-  "id": 188182,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODgxODIsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMTo0OSswMDowMCJ9--d456c245c524192e058c49b9ef9b24aa809198161e82f7e4c16cb23981b0532f",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```text
+ModelContextProtocol.GenerateClientConfig ClaudeCode
 ```
 
 The command writes `.mcp.json` to the project root with the correct entry pointing at the running server. The supported client names are `ClaudeCode`, `Cursor`, `VSCode`, `Gemini`, `Codex`, and `All`. Use All when configuring multiple agents at once:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "console_output",
-  "title": "",
-  "code_preview": "ModelContextProtocol.GenerateClientConfig All",
-  "lines_of_code": 1,
-  "id": 188183,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODgxODMsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMTo0OSswMDowMCJ9--e76a7fc23ad3b1293a865dc2f296a4bdfc513eb123de29ea114031708251c3f0",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```text
+ModelContextProtocol.GenerateClientConfig All
 ```
 
 The generated `.mcp.json` for Claude Code looks like this:
 
-```json
+**mcp.json**
+
+```text
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "console_output",
-  "title": "mcp.json",
-  "code_preview": "{\n  &quot;mcpServers&quot;: {\n    &quot;unreal-mcp&quot;: {\n      &quot;type&quot;: &quot;http&quot;,\n      &quot;url&quot;: &quot;http://127.0.0.1:8000/mcp&quot;\n    }\n  }\n}\n",
-  "lines_of_code": 8,
-  "id": 188184,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODgxODQsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMTo0OSswMDowMCJ9--dd050410b6dab13a442bdb08f8fe422f2d14a14c91ae65dc370f04b8cd4ebdd3",
-  "settings": {
-    "is_hidden": false
+  "mcpServers": {
+    "unreal-mcp": {
+      "type": "http",
+      "url": "http://127.0.0.1:8000/mcp"
+    }
   }
 }
 ```
@@ -192,11 +125,11 @@ Within the Terminal editor preferences, add entries to the Startup Commands list
 
 The explicit `cd` is what makes the recipe portable: the Terminal panel starts new sessions in `FPaths::RootDir()`, which is the workspace root in source builds and the engine installation directory in installed builds, so the working directory does not always match where `.mcp.json` lives.
 
-![Enter the command ModelContextProtocol.GenerateClientConfig](https://dev.epicgames.com/community/api/documentation/image/b3a3ef12-96f9-4f3c-bdc6-a79425b7e195)
+![Enter the command ModelContextProtocol.GenerateClientConfig](https://dev.epicgames.com/community/api/documentation/image/d101d77c-4e2c-47b6-87e4-f96319c1ccb0)
 
 _Enter the command ModelContextProtocol.GenerateClientConfig_
 
-![Look at the log to see the output has been written.](https://dev.epicgames.com/community/api/documentation/image/020a9c57-75a7-412b-8202-0799bbc466ad)
+![Look at the log to see the output has been written.](https://dev.epicgames.com/community/api/documentation/image/5a6ffeb3-6623-4ecf-aabd-a252be706f71)
 
 _Look at the log to see the output has been written._
 
@@ -207,7 +140,7 @@ With the server running and an AI agent connected, you can begin interacting wit
 To start, try a simple question to confirm your AI agent is connected and receiving context from the editor, such as:
 
 - "What actors do I have selected?"
-- "What are a few things you can do in Unreal?"
+- "What are a few things you can do in Unreal Engine?"
 
 The rest is up to you! Results may vary depending on the AI agent you use.
 
@@ -233,21 +166,19 @@ Users working in Claude Code can scaffold a new toolset of either language with 
 
 Python toolsets live as .py modules under any plugin's `Content/Python/` directory. The registry discovers them at startup. The shipped `ActorTools` (currently in `Engine/Plugins/Experimental/ToolsetRegistry/Content/Python/toolset_registry/toolsets/core/actor.py`) is short enough to walk through:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "python",
-  "title": "",
-  "code_preview": "import unreal\nimport toolset_registry\nfrom toolset_registry.toolsets.core.utils import require_editable\n\n\n@unreal.uclass()\nclass ActorTools(unreal.ToolsetDefinition):\n    &quot;&quot;&quot;Provides tools for inspecting and modifying actors, including\n    their transforms, labels, parent-child relationships, and components.&quot;&quot;&quot;\n\n",
-  "lines_of_code": 38,
-  "id": 188185,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODgxODUsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMTo0OSswMDowMCJ9--c39ddd99f3fa4dc68d1c9a4b24248bb1e3af3ed985c80e74850d631d154f9dbd",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```python
+import unreal
+import toolset_registry
+from toolset_registry.toolsets.core.utils import require_editable
+
+
+@unreal.uclass()
+class ActorTools(unreal.ToolsetDefinition):
+    """Provides tools for inspecting and modifying actors, including
+    their transforms, labels, parent-child relationships, and components."""
 ```
+
+<!-- truncated: 9 of 38 lines --> — see [source](unreal-mcp-in-unreal-editor.md)
 
 The following conventions apply:
 
@@ -283,20 +214,9 @@ The following guidelines produce Tools that AI clients consume reliably, regardl
 
 For cases where reflection-driven discovery is not enough (Tools whose schemas are determined at runtime, Tools that come and go dynamically, or Tools backed by data outside the type system), implement `IModelContextProtocolTool` directly and register the implementation:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "TSharedRef&lt;IModelContextProtocolTool&gt; Tool = MakeShared&lt;FMyDynamicTool&gt;();\nIModelContextProtocolModule::GetChecked().AddTool(Tool);",
-  "lines_of_code": 2,
-  "id": 188186,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODgxODYsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMTo0OSswMDowMCJ9--186a21a46061ce7bb7047711664e32ed2800659b648d518f600e3798405dc9eb",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+TSharedRef<IModelContextProtocolTool> Tool = MakeShared<FMyDynamicTool>();
+IModelContextProtocolModule::GetChecked().AddTool(Tool);
 ```
 
 The caller takes responsibility for deregistration when the Tool's lifetime ends. The interface methods are invoked on the game thread (the HTTP server is ticked from the core ticker), the same as for Toolset Registry-discovered Tools.
@@ -319,7 +239,7 @@ The caller takes responsibility for deregistration when the Tool's lifetime ends
 | `ModelContextProtocol.StartServer [port]` | Start the server, optionally overriding the port. |
 | `ModelContextProtocol.StopServer` | Stop the server and close all sessions. |
 | `ModelContextProtocol.RefreshTools` | Re-poll registered tool providers. Use after authoring or hot-reloading toolsets. |
-| `ModelContextProtocol.GenerateClientConfig <Client|All>` | Generate a config file for the named MCP client in the project root. |
+| `ModelContextProtocol.GenerateClientConfig <Client\|All>` | Generate a config file for the named MCP client in the project root. |
 
 ### Command-line Flags
 

@@ -4,80 +4,82 @@
 
 > Application Version: 5.8
 
+Controlling the appearance of surfaces in the world using shaders.
+
 **Materials** in Unreal Engine define the surface properties of the objects in your scene. In the broadest sense, you can think of a Material as the "paint" that is applied to a mesh to control its visual appearance.
 
-In more technical terms, Materials tell the render engine exactly how a surface should interact with the light in your scene. Materials define every aspect of the surface including color, reflectivity, bumpiness, transparency, and so on. These calculations are done using data that is input to the Material from a variety of images (textures) and node-based **Material expressions**, as well as from various [property settings](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-properties?application_version=5.8) inherent to the Material itself.
+In more technical terms, Materials tell the render engine exactly how a surface should interact with the light in your scene. Materials define every aspect of the surface including color, reflectivity, bumpiness, transparency, and so on. These calculations are done using data that is input to the Material from a variety of images (textures) and node-based **Material expressions**, as well as from various [property settings](unreal-engine-material-properties.md) inherent to the Material itself.
 
 ## Getting Started
 
-Material creation is a broad topic, and the node-based workflow allows you to create an almost infinite variety of surface types. Beginners are recommended to start with with the pages linked in this section. The Essential Material Concepts and Physically Based Materials pages introduce the theory and ideas that form the foundation of Material creation in Unreal. The Material Editor User Guide is a set of tool-based documentation that teaches practical aspects of using the Material Editor.
+Material creation is a broad topic, and the node-based workflow allows you to create an almost infinite variety of surface types. Beginners are recommended to start with the pages linked in this section. The Essential Material Concepts and Physically Based Materials pages introduce the theory and ideas that form the foundation of Material creation in Unreal Engine. The Material Editor User Guide is a set of tool-based documentation that teaches practical aspects of using the Material Editor.
 
-- [Related Document](en-us/unreal-engine/essential-unreal-engine-material-concepts.md)
+- [Essential Material Concepts](essential-unreal-engine-material-concepts.md) — An introductory document on Materials in Unreal Engine.
 
-- [Related Document](en-us/unreal-engine/designing-visuals-rendering-and-graphics-with-unreal-engine.md)
+- [Designing Visuals, Rendering, and Graphics](designing-visuals-rendering-and-graphics-with-unreal-engine.md) — Rendering subsystem including lighting and shadowing, materials and textures, visual effects, and post processing.
 
-- [Related Document](en-us/unreal-engine/physically-based-materials-in-unreal-engine.md)
+- [Physically Based Materials](physically-based-materials-in-unreal-engine.md) — An overview of the primary physically based Material inputs and how best to use them.
 
-- [Related Document](en-us/unreal-engine/unreal-engine-material-editor-user-guide.md)
+- [Material Editor Guide](unreal-engine-material-editor-user-guide.md) — Learn about Unreal Engine's node-based material editor to create materials which define the appearance and surface properties of objects in your scene.
 
-- [Related Document](en-us/unreal-engine/unreal-engine-material-properties.md)
+- [Material Properties](unreal-engine-material-properties.md) — An introductory document on Material Properties in Unreal Engine.
 
-- [Related Document](en-us/unreal-engine/material-inputs-in-unreal-engine.md)
+- [Material Inputs](material-inputs-in-unreal-engine.md) — An in-depth look at the various inputs available on a Material and how they are used.
 
-- [Related Document](en-us/unreal-engine/material-data-types-in-unreal-engine.md)
+- [Material Data Types](material-data-types-in-unreal-engine.md) — An introduction to the four types of float data in the Material Editor
 
 ## Substrate Material Framework
 
-- Related Document
+- [Substrate Materials](substrate-materials-in-unreal-engine.md) — Topics and reference about using the Substrate Materials framework.
 
-- Related Document
+- [Substrate Materials](substrate-materials-in-unreal-engine.md) — Topics and reference about using the Substrate Materials framework.
 
-- [Related Document](en-us/unreal-engine/substrate-materials-in-unreal-engine.md)
+- [Substrate Materials](substrate-materials-in-unreal-engine.md) — Topics and reference about using the Substrate Materials framework.
 
 ## Material Workflow Concepts
 
 Once you understand the basic principles behind Material creation, the documents in this section are strongly recommended as a next step. **Material Instances** and **Material Functions** are foundational topics in Material creation, and help you optimize your workflow to save time and avoid doing the same work twice. Material Instances allow you or other artists on your team to quickly and easily customize Materials to produce multiple variations (or instances) from a single parent Material. Material Functions allow you to package parts of a Material graph into a single node, and share it to a common library for reuse in other Materials.
 
-- [Related Document](en-us/unreal-engine/instanced-materials-in-unreal-engine.md)
+- [Material Instances](instanced-materials-in-unreal-engine.md) — Hierarchical Material relationships help you alter the behavior and appearance of child Materials without recompiling the shader.
 
-- [Related Document](en-us/unreal-engine/material-functions-in-unreal-engine.md)
+- [Material Functions](material-functions-in-unreal-engine.md) — Snippets of Material that you can save in packages and reuse across multiple Materials.
 
-- [Related Document](en-us/unreal-engine/layering-materials-in-unreal-engine.md)
+- [Layered Materials](layering-materials-in-unreal-engine.md) — Two methods for layering Materials to create complex, unique surfaces.
 
 ## Tutorials Index
 
-The pages in this section are step-by-step, project based documents that walk you through some specific aspect of Material creation in Unreal. For example: [Animating UV Coordinates](https://dev.epicgames.com/documentation/unreal-engine/animating-uv-coordinates-in-unreal-engine?application_version=5.8), or [Using Texture Masks](https://dev.epicgames.com/documentation/unreal-engine/using-texture-masks-in-unreal-engine?application_version=5.8).
+The pages in this section are step-by-step, project-based documents that walk you through some specific aspect of Material creation in Unreal Engine. For example: [Animating UV Coordinates](animating-uv-coordinates-in-unreal-engine.md) or [Using Texture Masks](using-texture-masks-in-unreal-engine.md).
 
-- [Related Document](en-us/unreal-engine/unreal-engine-materials-tutorials.md)
+- [Materials Tutorials](unreal-engine-materials-tutorials.md) — Tutorials demonstrating various aspects of Material creation in Unreal Engine.
 
 ## Material Reference Pages
 
-The [Material Editor](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-editor-user-guide?application_version=5.8) provides dozens of **Material Expressions** and **Functions**, each meant to perform some specific task in your Material graph. If you are looking for information about how and when to use a specific node, start with the pages linked below. The Material Expression and Function reference pages are organized according to their categories in the Materials palette — for example, Blends, Gradients, Math, Coordinates, and so on.
+The [Material Editor](unreal-engine-material-editor-user-guide.md) provides dozens of **Material Expressions** and **Functions**, each meant to perform some specific task in your Material graph. If you are looking for information about how and when to use a specific node, start with the pages linked below. The Material Expression and Function reference pages are organized according to their categories in the Materials palette — for example, Blends, Gradients, Math, Coordinates, and so on.
 
-- [Related Document](en-us/unreal-engine/unreal-engine-material-expressions-reference.md)
+- [Material Expressions Reference](unreal-engine-material-expressions-reference.md) — Reference for all Material expressions available for use in the Material Editor.
 
-- [Related Document](en-us/unreal-engine/unreal-engine-material-functions-reference.md)
+- [Material Functions Reference](unreal-engine-material-functions-reference.md) — Reference pages for each of the default Material Functions, organized by category.
 
-- [Related Document](en-us/unreal-engine/unreal-engine-material-editor-ui.md)
+- [Material Editor UI](unreal-engine-material-editor-ui.md) — A breakdown of the Material Editor user interface.
 
-- [Related Document](en-us/unreal-engine/unreal-engine-material-instance-editor-ui.md)
+- [Material Instance Editor UI](unreal-engine-material-instance-editor-ui.md) — Guide to using the Material Instance Editor for modifying MaterialInstanceConstants.
 
 ## Additional Concepts and Tools
 
 Materials pages that do not fit more precisely into another category are found below. Many of these are intermediate to advanced topics that allow you to progress beyond the basics of Material creation and begin to develop more sophisticated Materials for your projects.
 
-- [Related Document](en-us/unreal-engine/bent-normal-maps-in-unreal-engine.md)
+- [Bent Normal Maps](bent-normal-maps-in-unreal-engine.md) — An overview of using Bent Normal maps in Unreal Engine.
 
-- [Related Document](en-us/unreal-engine/bump-mapping-without-tangent-space-in-unreal-engine.md)
+- [Bump Mapping Without Tangent Space](bump-mapping-without-tangent-space-in-unreal-engine.md) — How to achieve bump mapping from 3D procedural shaders where classic tangent space does not work.
 
-- [Related Document](en-us/unreal-engine/curve-atlases-in-unreal-engine-materials.md)
+- [Curve Atlases in Materials](curve-atlases-in-unreal-engine-materials.md) — Curve Atlases store a combination of Curve assets that enables you to access Curve Linear Color data through your Materials.
 
-- [Related Document](en-us/unreal-engine/customized-uvs-in-unreal-engine-materials.md)
+- [Customized UVs](customized-uvs-in-unreal-engine-materials.md) — Feature that allows running calculations in the vertex shader to increase performance over running them per-pixel.
 
-- [Related Document](en-us/unreal-engine/unreal-engine-material-analyzer-tool.md)
+- [Material Analyzer](unreal-engine-material-analyzer-tool.md) — This page describes how to locate and use the Material Analyzer tool.
 
-- [Related Document](en-us/unreal-engine/refraction-using-pixel-normal-offset-in-unreal-engine.md)
+- [Refraction Using Pixel Normal Offset](refraction-using-pixel-normal-offset-in-unreal-engine.md) — Overview of the Refraction Mode for Pixel Normal Offset in your Materials.
 
-- [Related Document](en-us/unreal-engine/storing-custom-data-in-unreal-engine-materials-per-primitive.md)
+- [Storing Custom Data in Materials Per-Primitive](storing-custom-data-in-unreal-engine-materials-per-primitive.md) — An overview of the Custom Primitive Data workflow for storing custom data per primitive that's accessible through Blueprint.
 
-- [Related Document](en-us/unreal-engine/lit-translucency-in-unreal-engine.md)
+- [Lit Translucency](lit-translucency-in-unreal-engine.md) — Explanation of how translucent surfaces are lit and cast shadows including self-shadows.

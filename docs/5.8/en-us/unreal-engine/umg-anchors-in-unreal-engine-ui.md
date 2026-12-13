@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Information on using and setting Anchors to keep UI Widgets in fixed locations based on different screen sizes and aspect ratios.
+
 Use **Anchors** to set location of the UI widgets on a **Canvas Panel**. The Anchors supports settings with different screen sizes and aspect ratios.
 
 **Minimum (X,Y)** and **Maximum (X,Y)** Anchors parameters and offset parameters determine location of each widget.
@@ -25,9 +27,9 @@ The vertical yellow line is Y-axis Button offset. It determines distance in Slat
 The offset parameters based on Canvas Panel size and adapt to size changes.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/347c6d83-fb04-4f2c-b1d4-e644f2884e10/button1.png)
-
-
-Click the **Screen Size** Button in the graph to change the currently used size. It is very useful to test the UI widget layout with different screen sizes or aspect ratios and adjust accordingly.
+> [!TIP]
+>
+> Click the **Screen Size** Button in the graph to change the currently used size. It is very useful to test the UI widget layout with different screen sizes or aspect ratios and adjust accordingly.
 
 It is important to take into account differences in device screen sizes and aspect ratios, when you set Anchors and offset parameters of the widgets. You should avoid shifting widget out of the viewport. It could happen in case innapropriate Anchors settings for some screen sizes.
 
@@ -43,7 +45,7 @@ These settings allow you to avoid cropped off screen, and the Image is shifted i
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/85f22635-3ff3-4c77-b603-b7cca8dbf1ba/ingamebutton2.png)
 
-This example shows the effect of the Anchors on widgets position in viewport, depending on aspect ratios. You can also split the Anchor Medallion into several components. With the help of this, you will be able to set more offset options to customize the display of widgets with different screen sizes and aspect ratios (see the [Manual Anchors](https://dev.epicgames.com/documentation/unreal-engine/umg-anchors-in-unreal-engine-ui?application_version=5.8#manualanchors) section for more information).
+This example shows the effect of the Anchors on widgets position in viewport, depending on aspect ratios. You can also split the Anchor Medallion into several components. With the help of this, you will be able to set more offset options to customize the display of widgets with different screen sizes and aspect ratios (see the [Manual Anchors](umg-anchors-in-unreal-engine-ui.md#manualanchors) section for more information).
 
 ## Preset Anchors
 
@@ -72,7 +74,9 @@ Image below shows the preset, which stretch Anchor of widget along bottom side o
 
 In this case, the stretching of the Anchor Medallion means splitting it into two pieces.
 
-You can split the Anchor Medallion by draging one of the pins.
+> [!TIP]
+>
+> You can split the Anchor Medallion by draging one of the pins.
 
 Progress Bar with Anchors settings, which is described before, in game process looks as following:
 
@@ -135,3 +139,5 @@ Fix the Image position based on Progress Bar position in X and Y direction, by s
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f3a4b84f-922f-43e8-b675-8f850e5b0df1/manual10.png)
 
 As a result, there is a proportional dependence of sizes in any direction between the Canvas Panel, the Progress Bar, and the Image. Also, there is fixed positions of each item.
+
+[Video: 0\_fto4dwvb](https://dev.epicgames.com/community/api/cms/videos/0_fto4dwvb/embed.html)

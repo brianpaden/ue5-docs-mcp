@@ -4,8 +4,9 @@
 
 > Application Version: 5.8
 
-![Graph Panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/39ae3438-0598-475e-8591-c013f977365a/k2_graphview.png)
+Uses events and function calls to perform actions in response to Blueprint events.
 
+![Graph Panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/39ae3438-0598-475e-8591-c013f977365a/k2_graphview.png)
 
 The **EventGraph** of a Blueprint contains a node graph that uses events and function calls to perform actions in response to gameplay events associated with the Blueprint. This is used to add functionality that is common to all instances of a Blueprint. This is where interactivity and dynamic responses are setup. For example, a light Blueprint could respond to a damage event by turning off its `LightComponent` and changing the material used by its mesh. This would automatically provide this behavior to all instances of the light Blueprint.
 
@@ -20,4 +21,4 @@ Calls, Flow Control nodes, and Variables to perform the desired actions.
 
 The **Graph** tab displays the visual representation of a particular graph of nodes as it shows all of the nodes contained in the graph as well as the connections between them. It provides editing capabilities for adding and removing nodes, arranging nodes, and creating links between nodes. Breakpoints can also be set in the **Graph** tab to aid in debugging Blueprints.
 
-See the [Blueprint Editor Graph Editor](https://dev.epicgames.com/documentation/unreal-engine/graph-editor-for-the-blueprints-visual-scripting-editor-in-unreal-engine?application_version=5.8) for a detailed guide to working with the **EventGraph** and other **Graphs** with Blueprints.
+See the [Blueprint Editor Graph Editor](graph-editor-for-the-blueprints-visual-scripting-editor-in-unreal-engine.md) for a detailed guide to working with the **EventGraph** and other **Graphs** with Blueprints.

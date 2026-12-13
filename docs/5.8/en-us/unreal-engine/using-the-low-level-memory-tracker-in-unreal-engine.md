@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Track memory usage in your Unreal Projects.
+
 The **Low-Level Memory Tracker (LLM)** is a tool that tracks memory usage in **Unreal Engine (UE)** projects. LLM uses a scoped-tag system to keep an account of all memory allocated by the Unreal Engine and the OS. LLM supports all platforms used by Unreal Engine.
 
 ## LLM Trackers
@@ -45,13 +47,13 @@ The tags are applied using tag-scope macros. Any allocation made within that sco
 
 ### Custom Tags
 
-When profiling memory usage for your project with [Unreal Insights](https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.8), you may discover that there is allocated memory tagged as LLM Untracked in Memory Insights. The `LLM_DECLARE_TAG` and `LLM_DEFINE_TAG` macros are used to create custom tags to help you discover untracked memory allocations. These macros do not require modifying the engine files and can be done in game modules or plugins. When you want to use the custom tag you created, use the `LLM_SCOPE_BYTAG` macro. The steps are summarized as follows:
+When profiling memory usage for your project with [Unreal Insights](unreal-insights-in-unreal-engine.md), you may discover that there is allocated memory tagged as LLM Untracked in Memory Insights. The `LLM_DECLARE_TAG` and `LLM_DEFINE_TAG` macros are used to create custom tags to help you discover untracked memory allocations. These macros do not require modifying the engine files and can be done in game modules or plugins. When you want to use the custom tag you created, use the `LLM_SCOPE_BYTAG` macro. The steps are summarized as follows:
 
 1. Declare a custom LLM tag in your header file with `LLM_DECLARE_TAG`.
 2. Define your custom LLM tag in the associated `.cpp` file with `LLM_DEFINE_TAG`.
 3. Use the `LLM_SCOPE_BYTAG` where you wish to track memory usage in your `.cpp` file with `LLM_SCOPE_BYTAG`.
 
-Refer to the [Example](https://dev.epicgames.com/documentation/unreal-engine/using-the-low-level-memory-tracker-in-unreal-engine?application_version=5.8#example) below for a small example declaring and using a custom tag.
+Refer to the [Example](using-the-low-level-memory-tracker-in-unreal-engine.md#example) below for a small example declaring and using a custom tag.
 
 #### Custom Tag Macros
 
@@ -99,7 +101,9 @@ CustomTagExample.cpp
 
 To use Tag Sets, define `LLM_ALLOW_ASSETS_TAGS` in `LowLevelMemTracker.h`. When using Tag Sets, each allocation will additionally store the Asset name or the Object class name.
 
-Using Tag Sets will add overhead to both memory usage and runtime performance.
+> [!NOTE]
+>
+> Using Tag Sets will add overhead to both memory usage and runtime performance.
 
 ## Technical Implementation Details
 

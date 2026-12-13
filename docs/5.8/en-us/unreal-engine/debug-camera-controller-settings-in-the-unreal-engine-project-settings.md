@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the Debug Camera Controller section of the Unreal Engine Project Settings.
+
 ## Debug Camera Controller
 
 ### General

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Automate your Asset preparation workflow by calling the Proxy Geometry tool from a Blueprint or Python script that you run in the Unreal Editor.
+
 You can invoke the Proxy Geometry tool from Blueprint and Python scripts. This can help you automate your Asset creation and data preparation pipeline, combining and simplifying Static Mesh Actors and their Materials from scripts that you run inside the Unreal Editor. This can significantly improve rendering performance at the cost of some visual precision.
 
 For example, this wheel assembly contains 147 separate Static Mesh Actors with a total of 900,000 triangles, with a separate Material for each mesh. This adds up to hundreds of heavy drawcalls on the GPU. After running the Proxy Geometry tool, the Actors are merged into a single model with a single Material, which can be rendered with one drawcall.
@@ -16,11 +18,12 @@ The triangle count is also reduced by 97%. This has caused some deformation, b
 
 Because the Proxy Geometry tool involves some relatively complex transformations to your geometry, and offers many settings to control its operation, we recommend getting started with the tool by using it through its UI in the Editor. Move on to invoking it from scripts only when you are confident that you understand the tool, its settings, and have a good idea of the effects you're expecting. See the rest of the guides in this section for more information.
 
-**Prerequisite:** If you haven't already done so, you'll need to install the Editor Scripting Utilities Plugin. For details, see [Scripting and Automating the Editor](https://dev.epicgames.com/documentation/unreal-engine/scripting-and-automating-the-unreal-editor?application_version=5.8).
+> [!NOTE]
+>
+> **Prerequisite:** If you haven't already done so, you'll need to install the Editor Scripting Utilities Plugin. For details, see [Scripting and Automating the Editor](scripting-and-automating-the-unreal-editor.md).
 
 Blueprints
 Python
-
 
 The Proxy Geometry tool is exposed through the **Editor Level Library > Create Proxy Mesh Actor** node.
 
@@ -32,17 +35,21 @@ You'll need to give this node the following inputs:
 * An **Editor Scripting Create Proxy Mesh Actor Options** object that contains the settings used by the proxy geometry tool. This object exposes most of the settings that are shown in the Proxy Geometry tool's UI.
   To get one of these objects, drag to the left from the **Merge Options** input, and choose **Make EditorScriptingCreateProxyMeshActorOptions**.
 
+  ![Make an options object](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9455ab92-a412-4867-9926-9b4b49b385a4/proxygeom-script-makeoptions.png)
+
   Click for full image.
 
   Use this object to provide the settings for the Proxy Geometry tool. Many of the detailed settings are provided in another object, which you pass to the **Mesh Proxy Settings** input. To get one of these objects, repeat what you did above: drag left from the **Mesh Proxy Settings** input, and choose **Make MeshProxySettings**.
+
+  ![Make a mesh settings object](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/761f5fbd-7403-4522-b822-67287eaf77ba/proxygeom-script-makemeshsettings.png)
 
   Click for full image.
 
 For example, the following snippet takes all the Actors that are currently selected in the Level Viewport and World Outliner, merges them together into a proxy mesh, saves the result to an Asset with a specified name and location, and replaces the original Static Mesh Actors in the Level with a single instance of the newly generated proxy Asset.
 
+![Proxy Geometry Blueprint example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4c67b55d-4655-4698-b220-a03fb40961ee/proxygeom-scripting-example.png)
+
 Click for full image.
-
-
 
 The Proxy Geometry tool is exposed through the `unreal.EditorLevelLibrary.create_proxy_mesh_actor()` function. You'll need to pass this function the following parameters:
 

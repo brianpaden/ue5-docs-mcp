@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
-Please refer to our PlayStation VR (PS VR) Spectator Screen documentation if you're developing for PlayStation.
+This document provides an Overview of the Virtual Reality Spectator Screen in Unreal Engine 4.
 
-
+> [!TIP]
+>
+> Please refer to our PlayStation VR (PS VR) Spectator Screen documentation if you're developing for PlayStation.
 
 If you've ever wanted to be a Virtual Reality (VR) Spectator (from a third-person perspective) while others are interacting with a VR environment (from a first-person perspective), then Unreal Engine 4's
 (UE4) **VR Spectator Screen** is the ideal feature for you. While running the VR Spectator Screen, you'll be able to observe other players with your computer monitor (or television), which is valuable
@@ -38,7 +40,9 @@ Although we expect this feature to be supported by other personal computing devi
 
 ## Getting Started with Spectator Screen Mode
 
-With the exception of PS VR, Spectator Screen Mode is enabled by default in UE4.
+> [!TIP]
+>
+> With the exception of PS VR, Spectator Screen Mode is enabled by default in UE4.
 
 When working with textures in Spectator Screen Mode, the upper left coordinate represents minimum coordinate values, while the lower right coordinate represents maximum coordinate values.
 
@@ -50,9 +54,9 @@ For the Example Usage, we're using the following Blueprint interface:
 
 | Node | Description |
 | --- | --- |
-| **[Set Spectator Screen Texture](https://dev.epicgames.com/documentation/unreal-engine/set-spectator-screen-texture-in-unreal-engine?application_version=5.8)** | This node changes the texture being displayed on the Social (Spectator) Screen. |
-| **[Set Spectator Screen Mode Texture Plus Eye Layout](https://dev.epicgames.com/documentation/unreal-engine/set-spectator-screen-mode-texture-plus-eye-layout-in-unreal-engine?application_version=5.8)** | This node sets up the layout for the TexturePlusEye function in ESpectatorScreenMode. |
-| **[Set Spectator Screen Mode](https://dev.epicgames.com/documentation/unreal-engine/set-spectator-screen-mode-in-unreal-engine?application_version=5.8)** | This node sets the Social (Spectator) Screen mode. |
+| **[Set Spectator Screen Texture](set-spectator-screen-texture-in-unreal-engine.md)** | This node changes the texture being displayed on the Social (Spectator) Screen. |
+| **[Set Spectator Screen Mode Texture Plus Eye Layout](set-spectator-screen-mode-texture-plus-eye-layout-in-unreal-engine.md)** | This node sets up the layout for the TexturePlusEye function in ESpectatorScreenMode. |
+| **[Set Spectator Screen Mode](set-spectator-screen-mode-in-unreal-engine.md)** | This node sets the Social (Spectator) Screen mode. |
 
 ### Example Usage
 
@@ -80,7 +84,9 @@ In summary, your new Blueprint sets the Spectator Screen's Texture (along with i
 
 Although the Texture can serve as a render target (which you can write to from a **SceneCaptureComponent2D**), or a container for User Interface elements, it's important to note that **SceneCapture** can be computationally expensive.
 
-If you want to test different Textures or layouts at runtime, you can switch the Texture (or even the layout) while Spectator Screen Mode is active.
+> [!TIP]
+>
+> If you want to test different Textures or layouts at runtime, you can switch the Texture (or even the layout) while Spectator Screen Mode is active.
 
 ## Switching Modes
 

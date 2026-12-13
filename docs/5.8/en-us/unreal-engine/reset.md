@@ -1,8 +1,10 @@
 # Reset
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Reset
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/reset
 
 > Application Version: 5.8
+
+Removes all elements from an array. Modifies the input array.
 
 ### Description
 

@@ -4,6 +4,9 @@
 
 > Application Version: 5.8
 
-- [Related Document](en-us/unreal-engine/capturing-media-in-unreal-engine.md)
+How to record media of your project
 
-- [Related Document](en-us/unreal-engine/movie-render-pipeline-in-unreal-engine.md)
+- [Taking Screenshots](taking-screenshots-in-unreal-engine.md) — Guide to taking in-game screenshots of environments and gameplay.
+- [Panoramic Capture Tool](panoramic-capture-tool-in-unreal-engine.md) — A look at how to use the Stereo Panoramic plugin to capture VR images.
+
+- [Movie Render Pipeline](movie-render-pipeline-in-unreal-engine.md) — Use the Movie Render Pipeline to render and export linear content.

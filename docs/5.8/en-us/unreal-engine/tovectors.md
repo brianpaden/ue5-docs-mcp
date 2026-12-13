@@ -1,8 +1,10 @@
 # To Vectors
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/ToVectors
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/tovectors
 
 > Application Version: 5.8
+
+2 nodes with name To Vectors
 
 ## To Vectors (FRigVMFunction\_MathMatrixToVectors)
 

@@ -4,11 +4,15 @@
 
 > Application Version: 5.8
 
+Overview of the Hierarchical Level of Detail system in Unreal Engine 4
+
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cdfb3352-dd83-4f4e-8c86-ffd83676c50b/hlod_howto_header.png)
 
-**Hierarchical Level of Detail** (or HLOD), in its simplest form, is a way to combine pre-existing [Static Mesh Actors](https://dev.epicgames.com/documentation/unreal-engine/static-mesh-actors-in-unreal-engine?application_version=5.8) into a single HLOD Proxy Mesh and Material (with atlased Textures). Using HLOD may lead to increased performance as they reduce draw calls down to one call per Proxy Mesh as opposed to a draw call for each individual Static Mesh Actor. When generating HLOD Proxy Meshes, there several parameters you can adjust which help define how Static Mesh Actors are grouped together as clusters that will ultimately be built into Proxy Meshes.
+**Hierarchical Level of Detail** (or HLOD), in its simplest form, is a way to combine pre-existing [Static Mesh Actors](static-mesh-actors-in-unreal-engine.md) into a single HLOD Proxy Mesh and Material (with atlased Textures). Using HLOD may lead to increased performance as they reduce draw calls down to one call per Proxy Mesh as opposed to a draw call for each individual Static Mesh Actor. When generating HLOD Proxy Meshes, there several parameters you can adjust which help define how Static Mesh Actors are grouped together as clusters that will ultimately be built into Proxy Meshes.
 
-To use HLOD, you will need to enable the HLOD system in each of the Levels you wish to take advantage of the system.
+> [!NOTE]
+>
+> To use HLOD, you will need to enable the HLOD system in each of the Levels you wish to take advantage of the system.
 
 ## Proxy Meshes
 
@@ -19,9 +23,9 @@ Proxy Meshes can be opened independently and their settings can be adjusted as 
 The Proxy Mesh above contains several elements that had their own Textures which were combined into a single texture (below).
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9320b825-5b04-48d6-8cce-88ead89c229e/image_17.png)
-
-
-For anything using **Mask** or **Opacity**, alpha channels are not passed to the merged Texture. If opacity or masked items are needed, disable the option for **Merge Textures**. When doing this the Proxy Mesh will assign the original material as a **Material Element ID** instead of combining them.
+> [!NOTE]
+>
+> For anything using **Mask** or **Opacity**, alpha channels are not passed to the merged Texture. If opacity or masked items are needed, disable the option for **Merge Textures**. When doing this the Proxy Mesh will assign the original material as a **Material Element ID** instead of combining them.
 
 ## Hierarchical LOD Volume
 
@@ -37,9 +41,13 @@ Below, we have several cubes and spheres within an HLOD Volume and one cube and 
 
 When we **Generate Clusters** inside the **HLOD Outliner**, we have two separate clusters: one containing the Static Mesh Actors inside the HLOD Volume, the other containing the Static Mesh Actors that are not inside the HLOD Volume.
 
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9c4a1543-fc55-484c-b91e-75b9934d19a7/hlodoverview_volume02-1.png)
+
 Click image for full view.
 
 Optionally, you can enable **Only Generate Clusters for Volumes** (below) to generate clusters for only Static Mesh Actors that exist within an HLOD Volume.
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5f11dada-3b55-4a1d-8d3a-28a0938c67dc/hlodoverview_volume03.png)
 
 Click image for full view.
 
@@ -69,15 +77,15 @@ Right-click on the **LODActor** in the HLOD Outliner and click on **Select Conta
 When you select an LOD Actor in the Level, inside the **Details** panel, you can override the **Hierarchical LODSettings** being used.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/59d56b39-b9c0-46b1-89c9-005f42ee5873/hlodoverview_overides.png "HLODOverview_Overides.png")
-
-
-Please see [Mesh Generation Settings](https://dev.epicgames.com/documentation/unreal-engine/hierarchical-level-of-detail-outliner-in-unreal-engine?application_version=5.8#meshgenerationsettings) and properties for more information.
+> [!NOTE]
+>
+> Please see [Mesh Generation Settings](hierarchical-level-of-detail-outliner-in-unreal-engine.md#meshgenerationsettings) and properties for more information.
 
 ## HLOD Visualization
 
 There are visualization modes you can use to view Mesh LODs and HLODs in the viewport. To access these, click the **View Mode** button in the upper-left corner of the viewport and select your perfered method of LOD Coloration.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d3b0b01a-2f5f-4ee6-9fb2-81a5c51054f6/levelofdetailcoloration.png)
-
-
-During a play session you can enter console command `viewmode hlodcoloration` to achieve the same result.
+> [!NOTE]
+>
+> During a play session you can enter console command `viewmode hlodcoloration` to achieve the same result.

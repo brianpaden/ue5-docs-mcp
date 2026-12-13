@@ -4,15 +4,21 @@
 
 > Application Version: 5.8
 
+A listing of features supported by Unreal Engine 5's rendering paths for Desktop and Desktop XR platforms.
+
 The tables found in this page lists features of Unreal Engine 5 and the rendering paths they support.
 
-The features listed in this page are intended to give you a general idea of what features are supported by the different rendering paths available in Unreal Engine 5. Some features may not fully support a rendering path, even if it indicates it does. It's recommended to check the documentation for each feature in cases where it may not be clear. For example, in the case of Lumen, Nanite, Virtual Shadow Maps, and Ray Tracing.
+> [!NOTE]
+>
+> The features listed in this page are intended to give you a general idea of what features are supported by the different rendering paths available in Unreal Engine 5. Some features may not fully support a rendering path, even if it indicates it does. It's recommended to check the documentation for each feature in cases where it may not be clear. For example, in the case of Lumen, Nanite, Virtual Shadow Maps, and Ray Tracing.
 
 ## Top Rendering Features of UE5 Quick Reference
 
 The following table is a quick reference of selected new Unreal Engine 5 features and their supported rendering paths.
 
-Some features of Unreal Engine 5 require DirectX 12 with Shader Model 6 (SM6) to work, such as [Nanite](https://dev.epicgames.com/documentation/404) and [Virtual Shadow Maps](https://dev.epicgames.com/documentation/404). Refer to [Hardware and Software Specifications](https://dev.epicgames.com/documentation/404) more specific requirements.
+> [!NOTE]
+>
+> Some features of Unreal Engine 5 require DirectX 12 with Shader Model 6 (SM6) to work, such as [Nanite](https://dev.epicgames.com/documentation/404) and [Virtual Shadow Maps](https://dev.epicgames.com/documentation/404). Refer to [Hardware and Software Specifications](https://dev.epicgames.com/documentation/404) more specific requirements.
 
 | Property | Desktop Deferred (SM5/SM6: DirectX 12, macOS, Vulkan Desktop) | Desktop Deferred (SM5: DirectX 11, macOS Metal, Vulkan Desktop) | Desktop Forward | Desktop XR Deferred | Desktop XR Forward |
 | --- | --- | --- | --- | --- | --- |
@@ -27,7 +33,7 @@ Some features of Unreal Engine 5 require DirectX 12 with Shader Model 6 (SM6) to
 
 Post Processing enables artists to control the overall look and feel of their scene using placed volumes. Each volume contains lighting and rendering features that affect the look of the scene for things such as type of global illumination and reflections that are used, color grading, amongst other lighting effects.
 
-See [Post Process Effects](https://dev.epicgames.com/documentation/unreal-engine/post-process-effects-in-unreal-engine?application_version=5.8) to learn more about the available post-processing options.
+See [Post Process Effects](post-process-effects-in-unreal-engine.md) to learn more about the available post-processing options.
 
 ### Lens
 
@@ -52,7 +58,7 @@ The **Lens** category contains properties that affect the look of the scene that
 
 The **Color Grading** category enables color styling and color palettes to be applied on top of the rendered scene without making direct changes to the content in the scene itself. Artistic choices can be made to adjust things such as color temperature, saturation, contrast, and more. Color grading can also be used to adjust those highlights, midtones, or even shadows without being destructive to the content in the scene.
 
-See [Color Grading](https://dev.epicgames.com/documentation/unreal-engine/color-grading-and-the-filmic-tonemapper-in-unreal-engine?application_version=5.8) to learn more.
+See [Color Grading](color-grading-and-the-filmic-tonemapper-in-unreal-engine.md) to learn more.
 
 | Property | Desktop Deferred (SM5/SM6: DirectX 12, macOS, Vulkan Desktop) | Desktop Deferred (SM5: DirectX 11, macOS Metal, Vulkan Desktop) | Desktop Forward | Desktop XR Deferred | Desktop XR Forward |
 | --- | --- | --- | --- | --- | --- |
@@ -70,13 +76,13 @@ The **Film** category enables artistic choices to map the scene colors to match 
 
 The **Global Illumination** category primarily contains properties for selecting the type of global illumination to use for the Post Process Volume.
 
-For general support of Global Illumination features, see the [General Engine Features](https://dev.epicgames.com/documentation/unreal-engine/supported-features-by-rendering-path-for-desktop-with-unreal-engine?application_version=5.8#generalenginefeatures) section of this page.
+For general support of Global Illumination features, see the [General Engine Features](supported-features-by-rendering-path-for-desktop-with-unreal-engine.md#generalenginefeatures) section of this page.
 
 ### Post Process Reflections
 
 The **Reflections** category primarily contains properties for selecting the type of reflections to use for the Post Process Volume.
 
-For general support of Reflections features, see the [General Engine Features](https://dev.epicgames.com/documentation/unreal-engine/supported-features-by-rendering-path-for-desktop-with-unreal-engine?application_version=5.8#generalenginefeatures) section of this page.
+For general support of Reflections features, see the [General Engine Features](supported-features-by-rendering-path-for-desktop-with-unreal-engine.md#generalenginefeatures) section of this page.
 
 ### Rendering Features
 
@@ -95,7 +101,9 @@ The **Rendering Features** category contains features that are specific to the P
 | **Ray Tracing Translucency Properties** | Y | N | N | N | N |
 | **Path Tracing Properties** | Y | N | N | N | N |
 
-For Ray Tracing and Path Tracer features that have additional requirements, see [Hardware Ray Tracing and Path Tracing](https://dev.epicgames.com/documentation/404) for complete specifications.
+> [!NOTE]
+>
+> For Ray Tracing and Path Tracer features that have additional requirements, see [Hardware Ray Tracing and Path Tracing](https://dev.epicgames.com/documentation/404) for complete specifications.
 
 ### Film Grain
 
@@ -151,7 +159,7 @@ The following are general features of Unreal Engine 5 that work in conjunction w
 
 Different **Visibility and Occlusion Culling** methods are used to reduce the number of rendered objects in the scene to improve performance. Culling is handled in a few different ways depending on the chosen method: size and distance, and visibility from the player camera. Some methods are only available — even, better suited — for some platforms over others. Some culling methods can be used in conjunction with another method.
 
-See [Visibility and Occlusion Culling](https://dev.epicgames.com/documentation/unreal-engine/visibility-and-occlusion-culling-in-unreal-engine?application_version=5.8) to learn more about them.
+See [Visibility and Occlusion Culling](visibility-and-occlusion-culling-in-unreal-engine.md) to learn more about them.
 
 | Property | Desktop Deferred (SM5/SM6: DirectX 12, macOS, Vulkan Desktop) | Desktop Deferred (SM5: DirectX 11, macOS Metal, Vulkan Desktop) | Desktop Forward | Desktop XR Deferred | Desktop XR Forward |
 | --- | --- | --- | --- | --- | --- |
@@ -192,7 +200,9 @@ See [Global Illumination](https://dev.epicgames.com/documentation/404) to learn 
 | **Screen Space Global Illumination** | Y | Y | N | Y | N |
 | **Ray Tracing Global Illumination (Deprecated)** | Y | N | N | Y | N |
 
-Some features of Hardware Ray Tracing have been deprecated and may be removed in later versions of the engine. Lumen Global Illumination is the replacement for these features.
+> [!NOTE]
+>
+> Some features of Hardware Ray Tracing have been deprecated and may be removed in later versions of the engine. Lumen Global Illumination is the replacement for these features.
 
 ### Shadowing
 
@@ -230,7 +240,9 @@ See [Reflections Environment](https://dev.epicgames.com/documentation/404) to le
 | **Reflection Capture Resolution** | Y | Y | Y | Y | Y |
 | **HDR Cubemaps** | Y | Y | Y | Y | Y |
 
-Some features of Hardware Ray Tracing have been deprecated and may be removed in later versions of the engine. Lumen Global Illumination is the replacement for these features.
+> [!NOTE]
+>
+> Some features of Hardware Ray Tracing have been deprecated and may be removed in later versions of the engine. Lumen Global Illumination is the replacement for these features.
 
 ## Light Type and Mobility Features
 
@@ -338,13 +350,13 @@ For more details, see [Movable Light Mobility](https://dev.epicgames.com/documen
 
 Materials and Textures are applied to surfaces to control the visual representation of a surface and typically how it interacts with lighting. There are a variety of material and texture types that can be used in your projects.
 
-See [Materials](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-materials?application_version=5.8) and [Textures](https://dev.epicgames.com/documentation/unreal-engine/textures-in-unreal-engine?application_version=5.8) to learn about them.
+See [Materials](unreal-engine-materials.md) and [Textures](textures-in-unreal-engine.md) to learn about them.
 
 ### Material Domain
 
 The **Material Domain** defines what the material will be used for in your project.
 
-See [Material Properties](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-properties?application_version=5.8) for more information.
+See [Material Properties](unreal-engine-material-properties.md) for more information.
 
 | Property | Desktop Deferred (SM5/SM6: DirectX 12, macOS, Vulkan Desktop) | Desktop Deferred (SM5: DirectX 11, macOS Metal, Vulkan Desktop) | Desktop Forward | Desktop XR Deferred | Desktop XR Forward |
 | --- | --- | --- | --- | --- | --- |
@@ -359,7 +371,7 @@ See [Material Properties](https://dev.epicgames.com/documentation/unreal-engine/
 
 The **Blend Mode** describes how the output of the current material will blend over what is already being drawn in the background. It allows you to control how the engine will combine this material (source color) with what is already in the frame buffer (destination color) when rendered.
 
-See [Material Properties](https://dev.epicgames.com/documentation/unreal-engine/material-blend-modes-in-unreal-engine?application_version=5.8) for more information.
+See [Material Properties](material-blend-modes-in-unreal-engine.md) for more information.
 
 | Property | Desktop Deferred (SM5/SM6: DirectX 12, macOS, Vulkan Desktop) | Desktop Deferred (SM5: DirectX 11, macOS Metal, Vulkan Desktop) | Desktop Forward | Desktop XR Deferred | Desktop XR Forward |
 | --- | --- | --- | --- | --- | --- |
@@ -375,7 +387,7 @@ See [Material Properties](https://dev.epicgames.com/documentation/unreal-engine/
 
 The **Shading Model** determines how material inputs are combined to make the final color.
 
-See [Shading Models](https://dev.epicgames.com/documentation/unreal-engine/shading-models-in-unreal-engine?application_version=5.8) for more information.
+See [Shading Models](shading-models-in-unreal-engine.md) for more information.
 
 | Property | Desktop Deferred (SM5/SM6: DirectX 12, macOS, Vulkan Desktop) | Desktop Deferred (SM5: DirectX 11, macOS Metal, Vulkan Desktop) | Desktop Forward | Desktop XR Deferred | Desktop XR Forward |
 | --- | --- | --- | --- | --- | --- |
@@ -397,7 +409,7 @@ See [Shading Models](https://dev.epicgames.com/documentation/unreal-engine/shadi
 
 **Material Inputs** are the inputs being fed data through the Main Material node to define surface properties and how they interact with light. The types of inputs available are determined by the materials set domain, blend mode, and shading model.
 
-See [Material Inputs](https://dev.epicgames.com/documentation/unreal-engine/material-inputs-in-unreal-engine?application_version=5.8) to learn more about them.
+See [Material Inputs](material-inputs-in-unreal-engine.md) to learn more about them.
 
 | Property | Desktop Deferred (SM5/SM6: DirectX 12, macOS, Vulkan Desktop) | Desktop Deferred (SM5: DirectX 11, macOS Metal, Vulkan Desktop) | Desktop Forward | Desktop XR Deferred | Desktop XR Forward |
 | --- | --- | --- | --- | --- | --- |
@@ -427,9 +439,9 @@ See [Material Inputs](https://dev.epicgames.com/documentation/unreal-engine/mate
 
 ### Textures
 
-**Textures** are image assets that are primarily used in [Materials](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-materials?application_version=5.8) but can also be directly applied to components in some situations. For Materials, textures are mapped to surfaces which the material is applied to. Textures can be used for a variety of calculations within a Material, such as a base color, normal map, and mask.
+**Textures** are image assets that are primarily used in [Materials](unreal-engine-materials.md) but can also be directly applied to components in some situations. For Materials, textures are mapped to surfaces which the material is applied to. Textures can be used for a variety of calculations within a Material, such as a base color, normal map, and mask.
 
-See [Textures](https://dev.epicgames.com/documentation/unreal-engine/textures-in-unreal-engine?application_version=5.8) for more information on using them.
+See [Textures](textures-in-unreal-engine.md) for more information on using them.
 
 | Property | Desktop Deferred (SM5/SM6: DirectX 12, macOS, Vulkan Desktop) | Desktop Deferred (SM5: DirectX 11, macOS Metal, Vulkan Desktop) | Desktop Forward | Desktop XR Deferred | Desktop XR Forward |
 | --- | --- | --- | --- | --- | --- |
@@ -449,7 +461,7 @@ See [Textures](https://dev.epicgames.com/documentation/unreal-engine/textures-in
 
 ### Decals
 
-**Decals** are [Materials](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-materials?application_version=5.8) that are projected surfaces in your Level. Decals can even be applied to some geometry as a placed mesh decal.
+**Decals** are [Materials](unreal-engine-materials.md) that are projected surfaces in your Level. Decals can even be applied to some geometry as a placed mesh decal.
 
 | Property | Desktop Deferred (SM5/SM6: DirectX 12, macOS, Vulkan Desktop) | Desktop Deferred (SM5: DirectX 11, macOS Metal, Vulkan Desktop) | Desktop Forward | Desktop XR Deferred | Desktop XR Forward |
 | --- | --- | --- | --- | --- | --- |

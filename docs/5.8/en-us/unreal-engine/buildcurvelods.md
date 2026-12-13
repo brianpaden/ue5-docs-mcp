@@ -1,6 +1,6 @@
 # BuildCurveLODs
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/BuildCurveLODs
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/buildcurvelods
 
 > Application Version: 5.8
 

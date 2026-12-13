@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-The instructions in the [Multi-User Editing Quick Start](https://dev.epicgames.com/documentation/unreal-engine/getting-started-with-multi-user-editing-in-unreal-engine?application_version=5.8) show how to work with the **Multi-User Editing** system in a simple Local Area Network (LAN), where clients can automatically discover the Multi-User Editing server. However, automatic server discovery is not always possible. Sometimes, you may need to do some extra configuration on the computers that you want to connect through Multi-User Editing.
+Things to try if you can't connect to a Multi-User Editing Server.
+
+The instructions in the [Multi-User Editing Quick Start](getting-started-with-multi-user-editing-in-unreal-engine.md) show how to work with the **Multi-User Editing** system in a simple Local Area Network (LAN), where clients can automatically discover the Multi-User Editing server. However, automatic server discovery is not always possible. Sometimes, you may need to do some extra configuration on the computers that you want to connect through Multi-User Editing.
 
 This page contains some strategies that may help you successfully establish a connection when the **Unreal Editor** cannot automatically discover your Multi-User Editing server.
 
@@ -57,10 +59,12 @@ You need to configure your Multi-User server to use a pre-defined port for its u
 * If you want to launch your Multi-User server manually, you can follow the same procedure given in the previous section for setting up the unicast endpoint in the configuration file. However, instead of port `0`, use a different port number in the range `50000` - `60000`.
 * If you want to launch your Multi-User server from the Unreal Editor, the easiest approach is to set the port number you want to use in the **Server Port** setting that you can find in the **Project Settings** window under the **Plugins > Multi-User Editing** section. This value will automatically override any port value you set for the unicast endpoint in the **Plugins > UDP Messaging** section.
 
-  See also the [Multi-User Editing Reference](https://dev.epicgames.com/documentation/unreal-engine/multi-user-editing-reference-for-unreal-engine?application_version=5.8#multi-usereditingsettings)
+  See also the [Multi-User Editing Reference](multi-user-editing-reference-for-unreal-engine.md#multi-usereditingsettings)
 * Alternatively, you could follow the procedure given in the previous section for setting up the unicast endpoint in the **Project Settings** window under the **Plugins > UDP Messaging** section. However, instead of port `0`, use a different port number in the range `50000` - `60000`.
 
-  If you choose this third approach, the server will always use a port number one higher than the one you set. This ensures that there won't be a conflict between the Editor and the server when they run on the same machine. When you configure the static endpoint for your other Unreal Editor instances in the following section, you will need to remember to add one to the port number you set in the **Project Settings**. For example, if you set `50000` as the port number for the unicast endpoint in the Editor that you use to launch the server, you will need to configure other instances of the Editor to connect to the static endpoint with port `50001`.
+  > [!NOTE]
+  >
+  > If you choose this third approach, the server will always use a port number one higher than the one you set. This ensures that there won't be a conflict between the Editor and the server when they run on the same machine. When you configure the static endpoint for your other Unreal Editor instances in the following section, you will need to remember to add one to the port number you set in the **Project Settings**. For example, if you set `50000` as the port number for the unicast endpoint in the Editor that you use to launch the server, you will need to configure other instances of the Editor to connect to the static endpoint with port `50001`.
 
 ### Configuring the Editor
 

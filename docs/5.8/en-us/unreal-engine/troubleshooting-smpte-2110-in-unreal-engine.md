@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A guide for resolving common problems when using SMPTE 2110 in Unreal Engine.
+
 This guide is for troubleshooting problems you might encounter when using SMPTE 2110 with NVIDIA Rivermax.
 
 - In the log, if you expect your system to support GPUDirect but you see the following message: `Cuda device doesn't support RDMA. GPUDirect won't be available for Rivermax` Verify your environment variables and make sure `RIVERMAX_ENABLE_CUDA` is set to 1.

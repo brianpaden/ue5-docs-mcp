@@ -4,33 +4,39 @@
 
 > Application Version: 5.8
 
+Describes how to set up collision properties for a Static Mesh in the Unreal Editor using Blueprints or Python.
+
 In order to make a Static Mesh part of the physics simulation in a Level, you have to set it up with a **Collision Mesh**. This represents the bounds of the Static Mesh object within the physics simulation. The physics system uses this Collision Mesh whenever it needs to check whether other physical objects collide with your mesh, and whenever you conduct a high-performance raycast to test for collisions against your mesh. You could use the visible geometry of the Static Mesh as its Collision Mesh, but the visible geometry is typically far too detailed. Physical interactions do not usually need this high level of accuracy in order to provide realistic results. Therefore, you can improve the performance of the physics system by making your Collision Meshes as simple as possible.
 
 You can create simplified collision representations for your Static Meshes automatically in the Static Mesh Editor:
 
+![Set Collisions Menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/da8f38b9-f0d3-455f-99d2-ad1ddb0f5db2/01-set-collisions-menu.png)
+
 Click image for full size.
 
-For details, see [Setting Up Collisions With Static Meshes](https://dev.epicgames.com/documentation/unreal-engine/setting-up-collisions-with-static-meshes-in-unreal-engine?application_version=5.8).
+For details, see [Setting Up Collisions With Static Meshes](setting-up-collisions-with-static-meshes-in-unreal-engine.md).
 
 In some cases, you may need to create these Collision Mesh representations programmatically, instead of doing it by hand in the Static Mesh Editor. For example, if you need to set up a large number of Static Mesh objects in the same Project, it may not be feasible to open each one in turn. Or, you may want to carry out the collision setup as one step in a larger automated pipeline for importing and managing content.
 
 The following sections illustrate how you can use Blueprints and Python to apply the different types of Collision Meshes shown above to your Static Mesh Assets automatically in the Unreal Editor.
 
-You can't yet use Blueprint or Python to import another Static Mesh and use it as a custom Collision Mesh. To do this, you have to either:
+> [!NOTE]
+>
+> You can't yet use Blueprint or Python to import another Static Mesh and use it as a custom Collision Mesh. To do this, you have to either:
+>
+> * Use the Static Mesh Editor user interface to import the Collision Mesh from a supported file format.
+> * Import the Collision Mesh at the same time as the visible Static Mesh, using a special naming convention to indicate that it represents the geometry you want to use for collision testing. For details, see [FBX Static Mesh Pipeline](fbx-static-mesh-pipeline-in-unreal-engine.md#collision), or [Datasmith Overview](datasmith-plugins-overview.md).
 
-* Use the Static Mesh Editor user interface to import the Collision Mesh from a supported file format.
-* Import the Collision Mesh at the same time as the visible Static Mesh, using a special naming convention to indicate that it represents the geometry you want to use for collision testing. For details, see [FBX Static Mesh Pipeline](https://dev.epicgames.com/documentation/unreal-engine/fbx-static-mesh-pipeline-in-unreal-engine?application_version=5.8#collision), or [Datasmith Overview](https://dev.epicgames.com/documentation/unreal-engine/datasmith-plugins-overview?application_version=5.8).
 Blueprints
 Python
 
-
 You'll find the nodes you'll need to manage Static Mesh collisions under the **Editor Scripting > Static Mesh** category.
 
-To use these nodes, your Blueprint class must be derived from an Editor-only class, such as the **PlacedEditorUtilityBase** class. For details, see [Scripting the Editor using Blueprints](https://dev.epicgames.com/documentation/unreal-engine/scripting-and-automating-the-unreal-editor?application_version=5.8).
+> [!NOTE]
+>
+> To use these nodes, your Blueprint class must be derived from an Editor-only class, such as the **PlacedEditorUtilityBase** class. For details, see [Scripting the Editor using Blueprints](scripting-and-automating-the-unreal-editor.md).
 
 Setting up collisions modifies the Static Mesh Asset. Assuming you want to keep the changes you make, you'll also need to use a node like **Save Asset** or **Save Loaded Asset** afterward.
-
-
 
 You'll find most of the functions you'll need to manage Static Mesh collisions in the `unreal.EditorStaticMeshLibrary` class.
 
@@ -40,9 +46,9 @@ Setting up LODs modifies the Static Mesh Asset. Assuming you want to keep the ch
 
 To add a new simplified collision shape to a Static Mesh, use the **Add Simple Collisions** node (you need to add **Static Mesh Editor Subsystem** as a target for this node to work). Use the **Shape Type** input to control what kind of collision shape you want to add. These options match the ones available in the **Collision** menu of the Static Mesh Editor:
 
+![Set Collisions Simple Blueprint](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7e855280-5bde-42e9-85fc-a9e87fb7dda6/02-set-collisions-simple-bp.png)
+
 Click image for full size.
-
-
 
 To add a new simplified collision shape to a Static Mesh, use the `unreal.EditorStaticMeshLibrary.add_simple_collisions()` function. Pass it:
 
@@ -68,17 +74,19 @@ list(map(add\_box\_collision, static\_mesh\_assets))
 
 Note that this adds a new collision shape to whatever other simplified collision shapes already existed for the Static Mesh, if any. If you want to remove the existing collision shapes first, see *Removing All Simple Collisions* below.
 
+![Set Collisions Simple Result](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/59725e91-b328-420b-8e04-af5c381b3116/03-set-collisions-simple-result.png)
+
 Click image for full size.
 
 ## Auto-Generating Convex Collisions
 
 To auto-generate a convex collision shape for a Static Mesh from its visible geometry, use the **Set Convex Decomposition Collisions** node (you need to add **Static Mesh Editor Subsystem** as a target for this node to work).
 
+![Set Convex Decomposition Collisions Blueprint](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/08d101ae-68fe-44d1-aab5-c0304dd14298/04-set-convex-decomposition-collisions-bp.png)
+
 Click image for full size.
 
 The inputs in this node exactly match the options you are asked to supply when you choose **Collisions > Auto Convex Collisions** in the Static Mesh Editor user interface. They control the complexity and fidelity of the generated Collision Meshes. In general, larger values lead to Collision Meshes that are closer to the visible geometry of the Static Mesh, but more expensive to simulate at runtime.
-
-
 
 To auto-generate a convex collision shape for a Static Mesh from its visible geometry, use the `unreal.EditorStaticMeshLibrary.set_convex_decomposition_collisions()` function. Pass it:
 
@@ -101,17 +109,19 @@ All existing Collision Meshes are automatically removed from the Static Mesh bef
 
 Note that this method tends to produce less predictable and regular results than using a simplified collision primitive. It's best used on irregular meshes, or when you can tune the generation settings visually in order to make sure that the results you generate are simple enough and a good match for the visible geometry of your Static Mesh.
 
+![Set Collisions Convex Result](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9c16e416-cd86-4a8d-b9e6-2b91996f031c/05-set-collisions-convex-result.png)
+
 Click image for full size.
 
 ## Removing All Simple Collisions
 
 You can clear all the Collision Meshes assigned to your Static Mesh using the **Remove Collisions** node (you need to add **Static Mesh Editor Subsystem** as a target for this node to work).
 
+![Set Collisions Remove Blueprint](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/14f17cb9-313c-4abd-9bc5-8c07a06294f0/06-set-collisions-remove-bp.png)
+
 Click image for full size.
 
-After this, the mesh will not be found by any "simple" physics collision tests, but will still be found by "detailed" tests that consider the visible geometry of the Static Mesh. See also [Simple vs Complex Collision](https://dev.epicgames.com/documentation/unreal-engine/simple-versus-complex-collision-in-unreal-engine?application_version=5.8).
-
-
+After this, the mesh will not be found by any "simple" physics collision tests, but will still be found by "detailed" tests that consider the visible geometry of the Static Mesh. See also [Simple vs Complex Collision](simple-versus-complex-collision-in-unreal-engine.md).
 
 You can clear all the Collision Meshes assigned to your Static Mesh using the `unreal.EditorStaticMeshLibrary.remove_collisions()` function.
 
@@ -128,9 +138,7 @@ all\_assets\_loaded = [unreal.EditorAssetLibrary.load\_asset(a) for a in all\_as
 static\_mesh\_assets = unreal.EditorFilterLibrary.by\_class(all\_assets\_loaded, unreal.StaticMesh)# run the function above on each Static Mesh in the list.
 list(map(remove\_collision, static\_mesh\_assets))
 
-After this, the mesh will not be found by any "simple" physics collision tests, but will still be found by "detailed" tests that consider the visible geometry of the Static Mesh. See also [Simple vs Complex Collision](https://dev.epicgames.com/documentation/unreal-engine/simple-versus-complex-collision-in-unreal-engine?application_version=5.8).
-
-
+After this, the mesh will not be found by any "simple" physics collision tests, but will still be found by "detailed" tests that consider the visible geometry of the Static Mesh. See also [Simple vs Complex Collision](simple-versus-complex-collision-in-unreal-engine.md).
 
 ## Using an LOD for Collisions
 
@@ -152,11 +160,11 @@ static\_mesh\_assets = unreal.EditorFilterLibrary.by\_class(all\_assets\_loaded,
 # run the function above on each Static Mesh in the list.
 list(map(use\_lod\_for\_collision, static\_mesh\_assets))
 
-See also [How To Set LOD Collision](https://dev.epicgames.com/documentation/unreal-engine/creating-and-using-lods-in-unreal-engine?application_version=5.8).
+See also [How To Set LOD Collision](creating-and-using-lods-in-unreal-engine.md).
 
-
-
-You can't yet set up a custom Collision Mesh via Blueprint or Python. To import a custom mesh and use it for a Static Mesh's Collision Mesh in the physics simulation, you have to either:
-
-* Use the Static Mesh Editor user interface to import the Collision Mesh from a supported file format.
-* Import the Collision Mesh at the same time as the visible Static Mesh, using a special naming convention to indicate that it represents the geometry you want to use for collision testing. For details, see [FBX Static Mesh Pipeline](https://dev.epicgames.com/documentation/unreal-engine/fbx-static-mesh-pipeline-in-unreal-engine?application_version=5.8#collision), or [Datasmith Overview](https://dev.epicgames.com/documentation/unreal-engine/datasmith-plugins-overview?application_version=5.8).
+> [!NOTE]
+>
+> You can't yet set up a custom Collision Mesh via Blueprint or Python. To import a custom mesh and use it for a Static Mesh's Collision Mesh in the physics simulation, you have to either:
+>
+> * Use the Static Mesh Editor user interface to import the Collision Mesh from a supported file format.
+> * Import the Collision Mesh at the same time as the visible Static Mesh, using a special naming convention to indicate that it represents the geometry you want to use for collision testing. For details, see [FBX Static Mesh Pipeline](fbx-static-mesh-pipeline-in-unreal-engine.md#collision), or [Datasmith Overview](datasmith-plugins-overview.md).

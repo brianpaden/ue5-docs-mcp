@@ -1,6 +1,6 @@
 # MeshToSkeletalMeshTerminal
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/MeshToSkeletalMeshTerminal
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/meshtoskeletalmeshterminal
 
 > Application Version: 5.8
 

@@ -4,16 +4,18 @@
 
 > Application Version: 5.8
 
+A reference guide for Unreal Engine's Audio Engine console commands.
+
 When debugging games or other projects in Unreal Engine, it can be helpful to send commands to your game or the editor directly while it is running. This is especially true for audio. If you are trying to trace a bug that only occurs in narrow or unknown circumstances, console commands can help by enabling or disabling specific functionalities, or by altering a significant parameter in real time.
 
 ## How to Use the Console
 
 By default, the **Command Console** is included in the Bottom Toolbar. It is located at the bottom of the Unreal Editor window. You can jump directly to the Command Console entry field by pressing the **tilde** key ( **~** ) on the keyboard. Note that on British English keyboards, the key used is the **grave** key ( **`** ).
 
-![The Command Console in the Bottom Toolbar](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5cb9cd0c-7800-4845-a949-5592e020e01e/01-command-console-in-the-bottom-toolbar.png)
+![The Command Console in the Bottom Toolbar](https://dev.epicgames.com/community/api/documentation/image/83506528-5f2b-4e0d-ad96-252e2ddf254b)
 
-
-If the tilde key does not open the console, or if you want to use a different key, you can change your keyboard bindings by going to **Project Settings > Engine > Input > Console Keys**.
+> [!NOTE]
+> If the tilde key does not open the console, or if you want to use a different key, you can change your keyboard bindings by going to **Project Settings > Engine > Input > Console Keys**.
 
 When using the console commands, you may also want to open the **Output Log**. Click the shortcut located to the left of the Command Console. Pressing the **tilde** key ( **~** ) twice will open the output log drawer as well. This can be also set at **Window > Output Log**.
 
@@ -29,9 +31,9 @@ Commands that you type into the console will affect your editor in real time. Co
 
 With the exception of a handful of older functions, console commands and variables that are audio specific have the `au.` prefix. Because the console supports autosuggestion, you can get a list of available commands by typing `au.` in the console and scrolling through the listed commands.
 
-* `au.Debug.SoundMixes` — This variable, when set to `1`, provides information on the currently active sound class mixes. As sound mixes are objects that can impact many sounds in the level at once, glitches with them can be hard to trace. By displaying information on sound mixes, it is easy to tell if any unexpected sound mixes are getting triggered, a sound mix is failing to be pushed and popped off the sound mix modifiers list as expected, or multiple instances of the same mix being active simultaneously. This is often a good first step if attempting to debug a situation such as a single class of sounds suddenly becoming inaudible.
-* `au.DumpActiveSounds` — When set to `1`, this variable provides a list of all sounds currently playing. You can use this to narrow down possible sources of errors for issues that sound identical to the human ear, but have different causes. For example, if a sound can no longer be heard, dumping active sounds can clarify whether it is an issue of a sound not being played or if the sound is playing at an inaudibly low level. Similarly, it can help distinguish between loud sounds that are the result of volume modifiers set to unreasonable volumes, and loud sounds that are the result of multiple instances of the same sound playing simultaneously which you might perceive as one very loud sound.
-* `au.Debug.AudioMemReport` — Use this command without additional arguments to generate a detailed document on the memory usage of active sound objects. This is useful for tracking down unexpectedly large amounts of memory usage in the audio system. It is also useful for general audio optimization.
+- `au.Debug.SoundMixes` — This variable, when set to `1`, provides information on the currently active sound class mixes. As sound mixes are objects that can impact many sounds in the level at once, glitches with them can be hard to trace. By displaying information on sound mixes, it is easy to tell if any unexpected sound mixes are getting triggered, a sound mix is failing to be pushed and popped off the sound mix modifiers list as expected, or multiple instances of the same mix being active simultaneously. This is often a good first step if attempting to debug a situation such as a single class of sounds suddenly becoming inaudible.
+- `au.DumpActiveSounds` — When set to `1`, this variable provides a list of all sounds currently playing. You can use this to narrow down possible sources of errors for issues that sound identical to the human ear, but have different causes. For example, if a sound can no longer be heard, dumping active sounds can clarify whether it is an issue of a sound not being played or if the sound is playing at an inaudibly low level. Similarly, it can help distinguish between loud sounds that are the result of volume modifiers set to unreasonable volumes, and loud sounds that are the result of multiple instances of the same sound playing simultaneously which you might perceive as one very loud sound.
+- `au.Debug.AudioMemReport` — Use this command without additional arguments to generate a detailed document on the memory usage of active sound objects. This is useful for tracking down unexpectedly large amounts of memory usage in the audio system. It is also useful for general audio optimization.
 
 ## Audio Console Commands
 
@@ -70,25 +72,25 @@ With the exception of a handful of older functions, console commands and variabl
 | `au.Debug.Generator` | If enabled, activates debug sound generation. | `0`: Disable, `1`: Sine Tone, `2`: White Noise |
 | `au.Debug.Generator.Channel` | Sets the channel output index of debug audio. If input is beyond supported channel range, defaults to 0. | `<Value>`: Channel Index (Left = `0`, Right = `1`, and so on) |
 | `au.Debug.Generator.Freq` | Sets the debug sound generation frequency. | `0`: Disable, `1`: Sine Tone, `2`: White Noise |
-| `au.Debug.PlaySoundCue` | Plays a Sound Cue. | * `-Name`: Plays the sound with the specified name (if it is in audio settings). * `-Path`: Plays the sound at the specified path. * `-Radius`: (Optional): Radial distance between listener and source. * `-Azimuth`: (Optional) Azimuth angle between listener and source (in degrees, where 0 is straight ahead, negative to left, positive to right). * `-Elevation`: (Optional) The elevation between listener and source. * `-AllViews`: (Optional) Plays through all viewports. * `-LogSubtitles`: (Optional) Logs the sound's subtitle. |
-| `au.Debug.PlaySoundWave` | Plays a Sound Wave. | * `-Name`: Plays the sound with the specified name (if it is in audio settings). * `-Path`: Plays the sound at the specified path. * `-Radius`: (Optional): Radial distance between listener and source. * `-Azimuth`: (Optional) Azimuth angle between listener and source (in degrees, where 0 is straight ahead, negative to left, positive to right). * `-Elevation`: (Optional) The elevation between listener and source. * `-AllViews`: (Optional) Plays through all viewports. * `-LogSubtitles`: (Optional) Logs the sound's subtitle. |
-| `au.Debug.SoundCues` | If enabled, displays Sound Cue information on viewports. | * `0`: Disable * `1`: Enable * `-AllViews`: (Optional) Apply changes to all viewports. |
+| `au.Debug.PlaySoundCue` | Plays a Sound Cue. | `-Name`: Plays the sound with the specified name (if it is in audio settings). `-Path`: Plays the sound at the specified path. `-Radius`: (Optional): Radial distance between listener and source. `-Azimuth`: (Optional) Azimuth angle between listener and source (in degrees, where 0 is straight ahead, negative to left, positive to right). `-Elevation`: (Optional) The elevation between listener and source. `-AllViews`: (Optional) Plays through all viewports. `-LogSubtitles`: (Optional) Logs the sound's subtitle. |
+| `au.Debug.PlaySoundWave` | Plays a Sound Wave. | `-Name`: Plays the sound with the specified name (if it is in audio settings). `-Path`: Plays the sound at the specified path. `-Radius`: (Optional): Radial distance between listener and source. `-Azimuth`: (Optional) Azimuth angle between listener and source (in degrees, where 0 is straight ahead, negative to left, positive to right). `-Elevation`: (Optional) The elevation between listener and source. `-AllViews`: (Optional) Plays through all viewports. `-LogSubtitles`: (Optional) Logs the sound's subtitle. |
+| `au.Debug.SoundCues` | If enabled, displays Sound Cue information on viewports. | `0`: Disable `1`: Enable `-AllViews`: (Optional) Apply changes to all viewports. |
 | `au.Debug.SoundCues.Minimal` | If enabled, uses the Sound Cue debug compact view. | `0`: Disable, `1`: Enable |
 | `au.Debug.Soundcues.ShowDistance` | If enabled, displays Sound Cue distances. | `0`: Disable, `1`: Enable |
 | `au.Debug.Soundcues.ShowPath` | If enabled, displays full Sound Cue paths. | `0`: Disable, `1`: Enable |
 | `au.Debug.SoundCues.Spacing.Char` | Sets the compact view character size (in pixels). | `<Value>`: Character Size (Default = `7`) |
 | `au.Debug.SoundCues.Spacing.Tab` | Sets the compact view tab size (in characters). | `<Value>`: Tab Size (Default = `5`) |
-| `au.Debug.SoundMixes` | If enabled, displays sound mix information on viewports. | * `0`: Disable * `1`: Enable * `-AllViews`: (Optional) Apply changes to all viewports. |
-| `au.Debug.SoundModulators` | If enabled, displays modulation information on viewports. | * `0`: Disable * `1`: Enable * `-AllViews`: (Optional) Apply changes to all viewports. |
-| `au.Debug.SoundReverb` | If enabled, displays reverb information on viewports. | * `0`: Disable * `1`: Enable * `-AllViews`: (Optional) Apply changes to all viewports. |
-| `au.Debug.Sounds` | If enabled, displays sound information on viewports. | * `0`: Disable * `1`: Enable * `-AllViews`: (Optional) Apply changes to all viewports. |
+| `au.Debug.SoundMixes` | If enabled, displays sound mix information on viewports. | `0`: Disable `1`: Enable `-AllViews`: (Optional) Apply changes to all viewports. |
+| `au.Debug.SoundModulators` | If enabled, displays modulation information on viewports. | `0`: Disable `1`: Enable `-AllViews`: (Optional) Apply changes to all viewports. |
+| `au.Debug.SoundReverb` | If enabled, displays reverb information on viewports. | `0`: Disable `1`: Enable `-AllViews`: (Optional) Apply changes to all viewports. |
+| `au.Debug.Sounds` | If enabled, displays sound information on viewports. | `0`: Disable `1`: Enable `-AllViews`: (Optional) Apply changes to all viewports. |
 | `au.Debug.Sounds.Max` | Sets the maximum number of sounds to display in the full sound debugger view. | `<Value>`: Maximum Number (Default = `32`) |
 | `au.Debug.Sounds.ShowPath` | If enabled, displays full paths of sounds in the debugger list. | `0`: Disable, `1`: Enable |
 | `au.Debug.Sounds.Sort` | Sets the sound stat sorting attribute. | `Class`, `Distance`, `Name` (Default), `Time`, `Waves`, `Volume`, `Priority` (Highest of Wave Instances per Sound) |
 | `au.Debug.Sounds.TextColor` | Sets the body text color in audio debug views. | `White`, `Red`, `Orange`, `Yellow`, `Blue`, `Magenta`, `Purple`, `Black` |
-| `au.Debug.SoundWaves` | If enabled, displays Sound Wave information on viewports. | * `0`: Disable * `1`: Enable * `-AllViews`: (Optional) Apply changes to all viewports. |
+| `au.Debug.SoundWaves` | If enabled, displays Sound Wave information on viewports. | `0`: Disable `1`: Enable `-AllViews`: (Optional) Apply changes to all viewports. |
 | `au.Debug.StopSound` | Stops debug sound. | `-AllViews`: (Optional) Stops sound in all viewports. |
-| `au.Debug.Streaming` | If enabled, displays stream caching information on viewports. | * `0`: Disable * `1`: Enable * `-AllViews`: (Optional) Apply changes to all viewports. |
+| `au.Debug.Streaming` | If enabled, displays stream caching information on viewports. | `0`: Disable `1`: Enable `-AllViews`: (Optional) Apply changes to all viewports. |
 | `au.DecompressionThreshold` | If set, overrides the maximum decompression duration (in seconds) in either the sound group or the platform's runtime settings. | `<Value>`: Maximum Duration |
 | `au.DefaultModulationPlugin` | Sets the default modulation plugin to load and use (overridden by platform-specific implementation name in config). | `<Value>`: Plugin Name |
 | `au.DisableAppVolume` | If enabled, disables external volume changes. | `0`: Disable, `1`: Enable |

@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+Create characters by combining multiple skeletal mesh components.
+
 When creating characters in **Unreal Engine** whose appearance can be customized by a player or a game system, such as different outfits or models, you'll want to consider constructing your characters using a **Modular Character blueprint**.
 
-Using a Modular Character blueprint, you can construct a character at runtime using multiple [Skeletal Mesh assets](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-assets-in-unreal-engine?application_version=5.8) that are able to be swapped using blueprint logic, rather than importing a single Skeletal Mesh model for the full character. Using a Modular Character blueprint is a more flexible option when creating characters with a modular appearance and performs more efficiently than swapping an entire mesh.
+Using a Modular Character blueprint, you can construct a character at runtime using multiple [Skeletal Mesh assets](skeletal-mesh-assets-in-unreal-engine.md) that are able to be swapped using blueprint logic, rather than importing a single Skeletal Mesh model for the full character. Using a Modular Character blueprint is a more flexible option when creating characters with a modular appearance and performs more efficiently than swapping an entire mesh.
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f620cd80-ca33-4cb1-8026-7c7a9c2318f4/overview.png)
 
@@ -14,9 +16,9 @@ Using a Modular Character blueprint, you can construct a character at runtime us
 
 When creating Modular Character systems in Unreal Engine, you can select from a few different set-up methods, that each cater to different project needs and scopes. The following are brief descriptions of each method, along with its strengths and weaknesses.
 
-* [Set Leader Pose Component](https://dev.epicgames.com/documentation/unreal-engine/working-with-modular-characters-in-unreal-engine?application_version=5.8#leaderposecomponet) constructs the character by parenting skeletal mesh objects to a parent skeletal mesh object, and runs the animations exclusively on the parent. This offers the quickest set-up time but does not support isolated animation playback or physics rendering, and can carry an expensive Render Thread performance cost. The Set Leader Pose is a good starting point for setting up your first Modular Character in Unreal Engine.
-* [Copy Pose from Mesh](https://dev.epicgames.com/documentation/unreal-engine/working-with-modular-characters-in-unreal-engine?application_version=5.8#copyposefrommesh) offers a middle ground solution, that you can use to build physics simulation on each of the Skeletal Mesh objects that comprise the character, in addition to optional isolated animation playback, but is the most expensive for your projects computational processes on both the Game Thread and the Render Thread.
-* [Merging Skeletal Mesh](https://dev.epicgames.com/documentation/unreal-engine/working-with-modular-characters-in-unreal-engine?application_version=5.8#skeletalmeshmerge) objects at runtime provides the most comprehensive solution with relatively low performance costs on both the Game Thread and the Render Thread, by combining multiple skeletal mesh objects to render a character whole at runtime. This method however, requires the most set-up and comes at the cost of not being able to utilize a character's morph targets.
+* [Set Leader Pose Component](working-with-modular-characters-in-unreal-engine.md#leaderposecomponet) constructs the character by parenting skeletal mesh objects to a parent skeletal mesh object, and runs the animations exclusively on the parent. This offers the quickest set-up time but does not support isolated animation playback or physics rendering, and can carry an expensive Render Thread performance cost. The Set Leader Pose is a good starting point for setting up your first Modular Character in Unreal Engine.
+* [Copy Pose from Mesh](working-with-modular-characters-in-unreal-engine.md#copyposefrommesh) offers a middle ground solution, that you can use to build physics simulation on each of the Skeletal Mesh objects that comprise the character, in addition to optional isolated animation playback, but is the most expensive for your projects computational processes on both the Game Thread and the Render Thread.
+* [Merging Skeletal Mesh](working-with-modular-characters-in-unreal-engine.md#skeletalmeshmerge) objects at runtime provides the most comprehensive solution with relatively low performance costs on both the Game Thread and the Render Thread, by combining multiple skeletal mesh objects to render a character whole at runtime. This method however, requires the most set-up and comes at the cost of not being able to utilize a character's morph targets.
 
 Here you can reference a chart to illustrate each methods strengths, weaknesses and performance costs:
 
@@ -53,9 +55,9 @@ After importing your Skeletal Mesh assets into your Unreal Engine project, creat
 In the **Components** panel select the mesh component, then in the **Details** panel, define a Skeletal Mesh using the **Skeletal Mesh Asset** property. It is recommended to select a foundational component of the character, such as a head, that will not change based on your game's structure.
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d8afff91-38d7-4f94-9ffb-71aeff3e175c/selecthead.png)
-
-
-If you expect to change all visible components of a character, you can create an empty Skeletal Mesh object as the root skeletal mesh, and use this object as your foundational asset. An empty Skeletal Mesh object may contain a very small amount of geometry that is not visible at runtime, that the other visible meshes can be oriented around.
+> [!NOTE]
+>
+> If you expect to change all visible components of a character, you can create an empty Skeletal Mesh object as the root skeletal mesh, and use this object as your foundational asset. An empty Skeletal Mesh object may contain a very small amount of geometry that is not visible at runtime, that the other visible meshes can be oriented around.
 
 Adjust the foundational mesh's placement in the **Viewport** panel.
 
@@ -68,9 +70,9 @@ In the Components panel, **right-click** the mesh, and select **Duplicate** from
 In the **Components** panel select the duplicated mesh component and then in the **Details** panel navigate to the **Mesh** section and select another segment of the modular character in the **Skeletal Mesh Asset** property. In this workflow example the head component was swapped for the torso for the duplicated mesh component.
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/54b1c66e-0355-4f35-a0b4-2ae64d529459/selecttorso.png)
-
-
-If your character's mesh components were exported properly the mesh should snap into the correct position in the **Viewport** panel. If this does not occur, you will need to manually align the mesh components.
+> [!NOTE]
+>
+> If your character's mesh components were exported properly the mesh should snap into the correct position in the **Viewport** panel. If this does not occur, you will need to manually align the mesh components.
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/12755d8c-8a1c-45b2-b530-4edb93200d6a/addtorso.png)
 
@@ -121,13 +123,13 @@ After importing your Skeletal Mesh assets into your Unreal Engine project, creat
 Create an Animation Blueprint for the foundational mesh component and assign it in the Mesh Component's **Details** panel, by setting the **Animation Mode** property to **Use Animation Blueprint**, and then selecting your main animation blueprint using the **Anim Class** property.
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7606a284-5fec-42f1-910e-f03c9fd69908/assignabp.png)
-
-
-In this workflow example, the modular character mesh uses the template mannequin's Skeleton asset, and can be assigned to use the `ThirdPerson_AnimBP` animation blueprint found in the [Third Person Template project](https://dev.epicgames.com/documentation/404).
-
-After assigning this animation blueprint, the foundation mesh, in this case the characters head, will begin to animate leaving the remaining mesh components to output their reference pose.
-
-![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2e0de22f-3fc2-4e1e-84e6-b614196582b5/headanimating.gif)
+> [!NOTE]
+>
+> In this workflow example, the modular character mesh uses the template mannequin's Skeleton asset, and can be assigned to use the `ThirdPerson_AnimBP` animation blueprint found in the [Third Person Template project](https://dev.epicgames.com/documentation/404).
+>
+> After assigning this animation blueprint, the foundation mesh, in this case the characters head, will begin to animate leaving the remaining mesh components to output their reference pose.
+>
+> ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2e0de22f-3fc2-4e1e-84e6-b614196582b5/headanimating.gif)
 
 Now create an Animation Blueprint asset that will drive the animation pose for each of the remaining child mesh components of the modular character. Create this asset using (**+**) **Add** in the **Content Browser**, and selecting **Animation** > **Animation Blueprint**. Then assign your modular character's Skeleton asset. In this workflow example the mannequin character's skeleton is used.
 
@@ -152,15 +154,15 @@ In the **AnimGraph**, create a **Copy Pose From Mesh** node. Add your reference 
 In your character blueprint, set each child mesh component to use the new animation blueprint to run on each of your child mesh components. To set the animation blueprint, select each child mesh component in the **Components** panel, and then set the **Animation Mode** property to **Use Animation Blueprint** and the **Anim Class** property to your child mesh animation blueprint.
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7cd2eb97-0b33-4fad-8b0f-dfc3077532c0/setchildabp.gif)
+> [!NOTE]
+>
+> When using Copy Pose From Mesh to synchronize animations across multiple mesh components, you will want to make sure that the Skeletal Mesh Component you are coping from has already ticked, otherwise you will copy the last frame's animation. To ensure the foundational mesh has ticked, you can parent the child mesh components to the foundational mesh component by dragging each child mesh object onto the foundational mesh component in the **Comments** panel in the character blueprint.
+>
+> ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/85ed7db7-3e34-4118-ad7e-b7b99f7c76a9/parentmeshobjects.gif)
+>
+> You could also set this relationship in code by setting the foundational mesh's tick as a prerequisite for the child mesh evaluation. See the [Tick Dependency](actor-ticking-in-unreal-engine.md#tickdependency) documentation for more information.
 
-
-When using Copy Pose From Mesh to synchronize animations across multiple mesh components, you will want to make sure that the Skeletal Mesh Component you are coping from has already ticked, otherwise you will copy the last frame's animation. To ensure the foundational mesh has ticked, you can parent the child mesh components to the foundational mesh component by dragging each child mesh object onto the foundational mesh component in the **Comments** panel in the character blueprint.
-
-![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/85ed7db7-3e34-4118-ad7e-b7b99f7c76a9/parentmeshobjects.gif)
-
-You could also set this relationship in code by setting the foundational mesh's tick as a prerequisite for the child mesh evaluation. See the [Tick Dependency](https://dev.epicgames.com/documentation/unreal-engine/actor-ticking-in-unreal-engine?application_version=5.8#tickdependency) documentation for more information.
-
-When building modular characters using the Copy Pose from Mesh method, you have access to a full animation graph for each of the mesh components, which enables you more dynamic control of isolating animation playback. Additionally you are able to build light physics simulations for each mesh component independently, using the [RigidBody](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-rigid-body-in-unreal-engine?application_version=5.8) or [AnimDynamics](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-animdynamics-in-unreal-engine?application_version=5.8) nodes.
+When building modular characters using the Copy Pose from Mesh method, you have access to a full animation graph for each of the mesh components, which enables you more dynamic control of isolating animation playback. Additionally you are able to build light physics simulations for each mesh component independently, using the [RigidBody](animation-blueprint-rigid-body-in-unreal-engine.md) or [AnimDynamics](animation-blueprint-animdynamics-in-unreal-engine.md) nodes.
 
 It is important to note however, that using Copy Pose From Mesh is a more performance expensive process than using the Leader Pose Component system because an animation graph evaluation must run on each child.
 
@@ -172,13 +174,13 @@ For example, if you have a character composed of three Components (head, body an
 
 When using `FSkeletalMeshMerge`, your main mesh component must contain a full skeleton with all of the character's animations because the merged mesh will only use the Skeleton that's set to the main mesh component. Even if you have extra joints for certain body parts, a successful mesh merge requires that you still have to have all the animations contained and running on the main mesh component.
 
-It is also important to note that a merged mesh only run one animation at once and transferring [Morph Targets](https://dev.epicgames.com/documentation/unreal-engine/morph-target-previewer?application_version=5.8) to the merged mesh is not supported. However, you can create a workaround to apply Morph Targets to a merged skeletal mesh by looking at `FSkeletalMeshMerge::GenerateLODModel`. After a merged mesh has been created at runtime, you can apply Morph Targets by calculating the `FMorphTargetDelta` between your base mesh and any morphs.
+It is also important to note that a merged mesh only run one animation at once and transferring [Morph Targets](morph-target-previewer.md) to the merged mesh is not supported. However, you can create a workaround to apply Morph Targets to a merged skeletal mesh by looking at `FSkeletalMeshMerge::GenerateLODModel`. After a merged mesh has been created at runtime, you can apply Morph Targets by calculating the `FMorphTargetDelta` between your base mesh and any morphs.
 
-Additionally when using `FSkeletalMeshMerge` you will likely need to tailor build your content with this method in mind from the start. It is recommended that you use one common [Material](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-materials?application_version=5.8) for your merged characters and decide on an **atlas** for your [Textures](https://dev.epicgames.com/documentation/unreal-engine/textures-in-unreal-engine?application_version=5.8). This way textures can be cut and applied at runtime to create a more dynamic system for rendering your merged characters as one mesh.
+Additionally when using `FSkeletalMeshMerge` you will likely need to tailor build your content with this method in mind from the start. It is recommended that you use one common [Material](unreal-engine-materials.md) for your merged characters and decide on an **atlas** for your [Textures](textures-in-unreal-engine.md). This way textures can be cut and applied at runtime to create a more dynamic system for rendering your merged characters as one mesh.
 
 ### Set-Up Skeletal Mesh Merging
 
-After importing your Skeletal Mesh assets into your Unreal Engine project, enable the **Skeletal Merging** [plugin](https://dev.epicgames.com/documentation/unreal-engine/working-with-plugins-in-unreal-engine?application_version=5.8). To enable the plugin, navigate in the **Menu Bar** to **Edit > Plugins** and locate the Skeletal Merge plugin, listed under the **Other** section**,** or by using the **Search Bar**. After enabling the Plugin, restart the editor.
+After importing your Skeletal Mesh assets into your Unreal Engine project, enable the **Skeletal Merging** [plugin](working-with-plugins-in-unreal-engine.md). To enable the plugin, navigate in the **Menu Bar** to **Edit > Plugins** and locate the Skeletal Merge plugin, listed under the **Other** section**,** or by using the **Search Bar**. After enabling the Plugin, restart the editor.
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ff453d69-4976-4401-a551-7f574c81b63d/plugin.png)
 
@@ -209,9 +211,9 @@ You can then replace the empty skeletal mesh component with the generated merged
 You can now add your Merged Mesh Blueprint to a level and observe the whole skeletal mesh playing animations in real time.
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5fec625f-d88a-4239-a859-d1c8ea9f68ac/meshmergedemo.gif)
-
-
-If your merged mesh does not align to the capsule component correctly you can adjust its positioning by moving the empty skeletal mesh component in the character blueprint's **Viewport** panel.
+> [!TIP]
+>
+> If your merged mesh does not align to the capsule component correctly you can adjust its positioning by moving the empty skeletal mesh component in the character blueprint's **Viewport** panel.
 
 ### Skeletal Mesh Merge Parameter Reference
 

@@ -1,8 +1,10 @@
 # TriangleBoundaryIndices
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/TriangleBoundaryIndices
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/triangleboundaryindices
 
 > Application Version: 5.8
+
+TriangleBoundaryIndices (v1) Experimental Outputs boundary nodes of a triangle mesh
 
 ### Description
 

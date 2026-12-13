@@ -22,7 +22,9 @@ def test_no_command_prints_help(capsys: pytest.CaptureFixture[str]) -> None:
     assert "serve" in capsys.readouterr().out
 
 
-@pytest.mark.parametrize("command", ["serve", "index", "scrape", "guide", "versions"])
+@pytest.mark.parametrize(
+    "command", ["serve", "index", "scrape", "guide", "render", "audit", "eval", "versions"]
+)
 def test_subcommand_help(command: str, capsys: pytest.CaptureFixture[str]) -> None:
     with pytest.raises(SystemExit) as exc:
         cli.main([command, "--help"])

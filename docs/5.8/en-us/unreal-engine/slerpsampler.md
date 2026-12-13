@@ -1,6 +1,6 @@
 # SLerp Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SLerpSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/slerpsampler
 
 > Application Version: 5.8
 

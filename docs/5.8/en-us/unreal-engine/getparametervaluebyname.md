@@ -1,6 +1,6 @@
 # Get Parameter Value By Name
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetParameterValueByName
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getparametervaluebyname
 
 > Application Version: 5.8
 

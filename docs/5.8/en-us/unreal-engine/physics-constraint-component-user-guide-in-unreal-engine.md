@@ -4,14 +4,18 @@
 
 > Application Version: 5.8
 
+A user guide on using the Physics Constraint Component in Blueprints.
+
 ## Overview
 
-Physics Constraint Components operate just like **[Physics Constraints Actors](https://dev.epicgames.com/documentation/unreal-engine/constraints-user-guide-in-unreal-engine?application_version=5.8)**, except they are used in Blueprints or can be
+Physics Constraint Components operate just like **[Physics Constraints Actors](constraints-user-guide-in-unreal-engine.md)**, except they are used in Blueprints or can be
 created in C++. Given the flexibility of Blueprints and the power of C++, you can constrain just about any Physics Body in your project using Physics Constraint Components.
 
 This document will cover Physics Constraint Component basic creation in a Blueprint.
 
-This document assumes that the user has some knowledge of **Blueprints** and the **Blueprint Editor**.
+> [!NOTE]
+>
+> This document assumes that the user has some knowledge of **Blueprints** and the **Blueprint Editor**.
 
 ## Usage
 
@@ -38,9 +42,9 @@ This document assumes that the user has some knowledge of **Blueprints** and the
 7. Select the Physics Constraint component and move its location to the bottom of the StableMesh component. This will place the anchor point at the bottom of the cube.
 
    ![Select the Physics Constraint component and move its location to the bottom of the StableMesh component](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9f8a4073-45e4-4ca4-89d1-6d4e8686bd61/physics-constraint-blueprint-components.png)
-
-
-   Want to know what all the properties on a Physics Constraint Component affect? See the **[Physics Constraint Reference](https://dev.epicgames.com/documentation/unreal-engine/physics-constraint-reference-in-unreal-engine?application_version=5.8)** for specific details.
+   > [!NOTE]
+   >
+   > Want to know what all the properties on a Physics Constraint Component affect? See the **[Physics Constraint Reference](physics-constraint-reference-in-unreal-engine.md)** for specific details.
 8. Rotate the Physics Constraint Component as necessary to account for Linear and Angular Limits.
 
    ![Rotate the Physics Constraint Component](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c44daee5-e5d2-426c-8f07-2f865acf3e31/physics-constraint-blueprint-rotated.png)

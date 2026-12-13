@@ -1,8 +1,10 @@
 # Get Pose Cache
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetPoseCache
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getposecache
 
 > Application Version: 5.8
+
+2 nodes with name Get Pose Cache
 
 ## Get Pose Cache (FRigUnit\_HierarchyGetPoseItemArray)
 

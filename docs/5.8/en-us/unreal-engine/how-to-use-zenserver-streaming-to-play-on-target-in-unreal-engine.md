@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-Before taking steps to stream data from the Zen Storage Server (Zenserver), ensure you enabled [Zenserver as Cooked Output Store](https://dev.epicgames.com/documentation/unreal-engine/using-zen-storage-server-as-cooked-output-store-for-unreal-engine?application_version=5.8) per the directions on this page.
+Use Zen Storage Server to stream data to a target device.
+
+Before taking steps to stream data from the Zen Storage Server (Zenserver), ensure you enabled [Zenserver as Cooked Output Store](using-zen-storage-server-as-cooked-output-store-for-unreal-engine.md) per the directions on this page.
 
 The purpose of using Zenserver streaming is to:
 
@@ -14,6 +16,8 @@ The purpose of using Zenserver streaming is to:
 ## Understanding Cook/Stage/Deploy
 
 When using Zenserver as cooked output store and staging to container files (`*.pak`, `*.utoc`, `*.ucas`), you can visualize the content pipeline as follows:
+
+![Zenserver cooked output store and staging content pipeline](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9c932914-07fc-479f-b7f0-fa17431116dc/image_0.jpg)
 
 The cooked data is written into Zenserver at high granularity by the cook phase, then read from Zenserver and written out into aggregated `.pak`/`.utoc`/`.ucas` files by the stage phase.
 
@@ -42,13 +46,15 @@ By default, Zenserver is set up to:
 * Only listen to requests from the local machine, not other machines on the network.
 * Only stay running as long as a process on the local machine wants to use it.
 
-You need to change both of these details to use Zenserver streaming so that Zenserver is running and can be reached when the game is launched on your target platform (console or mobile). The way to change the default setup is described under [Enabling Zen Streaming](https://dev.epicgames.com/documentation/unreal-engine/how-to-use-zenserver-streaming-to-play-on-target-in-unreal-engine?application_version=5.8#enablingzenstreaming) below.
+You need to change both of these details to use Zenserver streaming so that Zenserver is running and can be reached when the game is launched on your target platform (console or mobile). The way to change the default setup is described under [Enabling Zen Streaming](how-to-use-zenserver-streaming-to-play-on-target-in-unreal-engine.md#enablingzenstreaming) below.
 
 When using Zenserver streaming, the content pipeline can be visualized as follows:
 
+![Zenserver streaming content pipeline](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1ccd842d-218e-4a39-ada2-3fb731bed316/image_1.jpg)
+
 ## Enabling Zenserver Streaming
 
-If you have established that you are on a trusted network (as discussed above under [Environment, Security, and Use Case](https://dev.epicgames.com/documentation/unreal-engine/how-to-use-zenserver-streaming-to-play-on-target-in-unreal-engine?application_version=5.8#environmentsecurityandusecase)), you should change configuration to allow Zenserver to be launched in a way that service requests from other machines on your network are recognized and keep running even if Unreal Editor is no longer running.
+If you have established that you are on a trusted network (as discussed above under [Environment, Security, and Use Case](how-to-use-zenserver-streaming-to-play-on-target-in-unreal-engine.md#environmentsecurityandusecase)), you should change configuration to allow Zenserver to be launched in a way that service requests from other machines on your network are recognized and keep running even if Unreal Editor is no longer running.
 
 Both of these are controlled by means of Unreal Engine’s config, which influences how Zenserver is started up by Unreal Editor or other tools. Put the following into your project's `DefaultEngine.ini`:
 
@@ -91,11 +97,13 @@ You can check or confirm that configuration using the **Edit | Editor Preference
 
 ![Pack Files for Launch setting](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/dcd824c5-28b2-434b-a224-677fc82ac989/image_2.png)
 
-To use Zenserver Streaming from the editor, this setting must be set to **Use loose files**. If this is configured correctly, you can use the mechanism described [here to launch on a target platform](https://dev.epicgames.com/documentation/unreal-engine/launching-unreal-engine-projects-on-devices?application_version=5.8).
+To use Zenserver Streaming from the editor, this setting must be set to **Use loose files**. If this is configured correctly, you can use the mechanism described [here to launch on a target platform](launching-unreal-engine-projects-on-devices.md).
 
 ## In ushell
 
-[ushell](https://dev.epicgames.com/documentation/unreal-engine/how-to-use-ushell-for-unreal-engine?application_version=5.8) is a command line interface for Unreal Engine with brief commands and extensive tab completion. It can be found under `Engine/Extras/ushell`. Quick Start and documentation can be found in the Engine/Extras/ushell/README.txt.
+> [!NOTE]
+>
+> [ushell](how-to-use-ushell-for-unreal-engine.md) is a command line interface for Unreal Engine with brief commands and extensive tab completion. It can be found under `Engine/Extras/ushell`. Quick Start and documentation can be found in the Engine/Extras/ushell/README.txt.
 
 When you have configured Zenserver as cooked output store, ushell’s `.stage` command automatically uses the non-container (or Zenserver streaming) workflow by default.
 
@@ -152,6 +160,8 @@ When using Zenserver streaming, you should be able to observe that your project�
 
 Aside from the directory contents, when you have a game runtime (debug or development, not test), you can observe the "ZenServer streaming from …" text in the top left of the screen.
 
+![The ](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cda34724-f9d0-4d36-b4e6-c7efcb98de6c/image_3.png)
+
 You can also issue the console command:
 
 Console Command
@@ -161,3 +171,5 @@ Console Command
 ```
 
 You’ll see an on-screen plot of the streaming throughput from Zenserver over time.
+
+![Zenserver throughput over time.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/630cbb99-d7dc-47d6-abf6-a5524d5c2eaf/image_4.png)

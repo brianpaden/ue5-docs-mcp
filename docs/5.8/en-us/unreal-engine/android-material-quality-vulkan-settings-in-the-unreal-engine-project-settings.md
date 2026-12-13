@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the Android Material Quality - Vulkan section of the Unreal Engine Project Settings.
+
 ## Android Material Quality - Vulkan
 
 ### Forward Rendering Overrides

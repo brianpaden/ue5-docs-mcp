@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the Paper 2D section of the Unreal Engine Project Settings.
+
 ## Paper 2D
 
 ### Experimental
@@ -11,7 +13,7 @@
 | **Setting** | **Description** |
 | --- | --- |
 | **Enable Sprite Atlas Groups** | Enables experimental (incomplete and unsupported) texture atlas groups that sprites can be assigned to. |
-| **Enable Terrain Spline Editing** | Enables experimental (incomplete and unsupported) 2D terrain spline.  You need to restart the Editor after enabling this setting for the change to fully take effect. |
+| **Enable Terrain Spline Editing** | Enables experimental (incomplete and unsupported) 2D terrain spline.  [!NOTE]  You need to restart the Editor after enabling this setting for the change to fully take effect. |
 
 ### Settings
 

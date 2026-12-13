@@ -1,6 +1,6 @@
 # Exponential
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Exponential
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/exponential
 
 > Application Version: 5.8
 

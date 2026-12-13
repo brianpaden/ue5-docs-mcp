@@ -4,26 +4,12 @@
 
 > Application Version: 5.8
 
+Create a Provisioning Profile and Signing Certificate so you can package iOS, iPadOS, and tvOS applications.
+
 To publish iOS, iPadOS, and tvOS games, you need a **Code Signing Certificate** identifying you as a valid Apple developer, as well as a **Provisioning Profile** identifying the services and permissions needed for your app. While **Xcode** automatically manages this process for building code, you need to provide these manually in your **Unreal Engine** project settings so that the Unreal Engine build system can cook and package a project. This guide will explain all the steps needed to set up valid Certificates and Provisioning Profiles.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This guide covers the full setup for building Unreal Engine C++ projects with MacOS and Xcode. While you need a MacOS machine with Xcode to build your project to ship on the app store, Unreal Engine provides several other paths for building iOS apps for development and testing purposes, including paths for working on Windows. Refer to <a data-anchor-id=\"24254\" data-document-id=\"3235311\" href=\"https://dev.epicgames.com/documentation/unreal-engine/setting-up-ios-tvos-and-ipados-provisioning-profiles-and-signing-certificates-for-unreal-engine-projects?application_version=5.8#appendix-b-additional-build-options\">Appendix B: Additional Build Options</a> for more information.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This guide covers the full setup for building Unreal Engine C++ projects with MacOS and Xcode. While you need a MacOS machine with Xcode to build your project to ship on the app store, Unreal Engine provides several other paths for building iOS apps for development and testing purposes, including paths for working on Windows. Refer to [Appendix B: Additional Build Options](setting-up-ios-tvos-and-ipados-provisioning-profiles-and-signing-certificates-for-unreal-engine-projects.md#appendix-b-additional-build-options) for more information.
 
 ## 1. Overview and Requirements
 
@@ -38,24 +24,8 @@ Refer to the [iOS, iPadOS, and tvOS Development Requirements](sharing-and-releas
 
 You need an Apple Developer Account to create code signing certificates and provisioning profiles. If you do not already have one, visit [developer.apple.com](https://developer.apple.com/) and create an Apple ID and a Developer Account.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "While Epic's software is available free of charge, Apple Developer accounts cost a fee of $99 per year. Keep this in mind when registering your account.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> While Epic's software is available free of charge, Apple Developer accounts cost a fee of $99 per year. Keep this in mind when registering your account.
 
 Finally, you need to do the following on your Apple Developer Account:
 
@@ -84,7 +54,7 @@ All iOS apps require an Identifier with a Bundle ID. Your Provisioning Profile r
 3. Click **Identifiers**, then click **Register an App ID**. ![Registering an Identifier in the Identifiers page](https://dev.epicgames.com/community/api/documentation/image/fcf3e50c-a815-42ed-a298-66a3424b0722)
 4. Select **App IDs** and click **Continue**.
 5. Select **App** and click **Continue**.
-6. In the **Register an App ID** menu, fill in your **Description** and **Bundle ID**. The Bundle ID should be a reverse-domain string taking the format `com.(OrganizationDomainName).(AppName)`. In this example, the app is called `com.YourCompany.MobileTestGame`.
+6. In the **Register an App ID** menu, fill in your **Description** and **Bundle ID**. The Bundle ID should be a reverse-domain string taking the format `com.(OrganizationDomainName).(AppName)`. In this example, the app is called `com.YourCompany.MobileTestGame`. > [!NOTE] > Take note of the application name you provide for the App ID, as this information must match the name of your Unreal Engine project. Specifically, you need the name of the `.uproject`, without the extension. You also need the Bundle ID to match in both your Xcode project and the **Project Settings** in Unreal Editor.
 7. Select any permissions and services your app needs, then click **Continue**.
 8. Confirm that all your settings are correct, then click **Register**.
 
@@ -117,9 +87,9 @@ Follow these steps to manually create a Certificate with your Apple Developer ac
 Your app's Provisioning Profile ties together your identity as an Apple Developer, information about your test devices, and information about the app's entitlements.To create a Provisioning Profile, follow these steps:
 
 1. In the **Certificates, Identifiers & Profiles** menu on the Apple Developer page, click **Profiles**, then click **Generate a Profile**.
-2. Select **iOS App Development,** then click **Continue**. ![Creating a Provisioning Profile](https://dev.epicgames.com/community/api/documentation/image/c2b5f2bc-2e60-4218-9b07-1c6d586d5e29)
+2. Select **iOS App Development,** then click **Continue**. ![Creating a Provisioning Profile](https://dev.epicgames.com/community/api/documentation/image/c2b5f2bc-2e60-4218-9b07-1c6d586d5e29) > [!NOTE] > This page uses an iOS app as an example, but you can select the provisioning profile type that is appropriate to your target device. For example, if you are creating a tvOS app, choose **tvOS App Development**.
 3. Click the **App ID** dropdown and select the App ID you generated in the previous section, then click **Continue**. ![Choosing the Identifier for your app for your Provisioning Profile](https://dev.epicgames.com/community/api/documentation/image/f95801ca-4974-4119-b118-6679c54bd059)
-4. Choose the **Signing Certificate** for **Development** that you generated in the previous section, then click **Continue**.
+4. Choose the **Signing Certificate** for **Development** that you generated in the previous section, then click **Continue**. > [!NOTE] > If you need to share your Signing Certificate and Provisioning Profile with your team, create a Certificate manually.
 5. Choose your registered device as a test device, then click **Continue**.
 6. Provide a **Provisioning Profile Name**. In this example, the profile is called **MobileTestGame\_Development**. Click **Generate**.
 7. Download the Provisioning Profile and place it in a convenient location. Click and drag it onto the Xcode app icon in your dock to install it.
@@ -131,43 +101,11 @@ Xcode does not need a Provisioning Profile to build code if you have it set to a
 1. Open Unreal Editor, then open **Project Settings** > **Platforms** > **iOS**. Make sure your **Bundle Identifier** is set to the same name as in both Xcode and your Apple Developer Account.
 2. Wait for a moment for the editor to discover your Provisioning Profile and Signing Certificate. If the entries for your Provisioning Profile and your Certificate both turn green, they are recognized as valid profiles and will be used automatically. You can select the check box to manually set them as well.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can perform the steps in this section on a Windows machine for Blueprint-only projects and remote builds.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You can perform the steps in this section on a Windows machine for Blueprint-only projects and remote builds.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Signing Certificate you select in your Project Settings must match the one used to generate your Provisioning Profile, otherwise your project will fail to package.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> The Signing Certificate you select in your Project Settings must match the one used to generate your Provisioning Profile, otherwise your project will fail to package.
 
 ## 8. Package Your Project
 
@@ -189,8 +127,8 @@ Apple requires an [Apple Worldwide Developer Relations Certificate](https://deve
 
 The steps in this guide are for the full Signing and Provisioning process needed to distribute an app. There are several other options available during development and testing:
 
-- Blueprint-only iOS projects do not need to go through the Signing and Provisioning process to package builds or push them to devices for testing – you can package them directly out of the box. This path will also work on Windows. Refer to [Building for iOS on Windows](https://dev.epicgames.com/documentation/unreal-engine/creating-remote-builds-of-unreal-engine-projects-for-ios?application_version=5.8) for more information.
-- Because most teams using Unreal Engine use Windows machines for development, a remote build process is available. This will create a secure connection with a MacOS device and have it automate a build. Refer to the [Building for iOS on Windows guide](https://dev.epicgames.com/documentation/unreal-engine/creating-remote-builds-of-unreal-engine-projects-for-ios?application_version=5.8) for more information.
+- Blueprint-only iOS projects do not need to go through the Signing and Provisioning process to package builds or push them to devices for testing – you can package them directly out of the box. This path will also work on Windows. Refer to [Building for iOS on Windows](creating-remote-builds-of-unreal-engine-projects-for-ios.md) for more information.
+- Because most teams using Unreal Engine use Windows machines for development, a remote build process is available. This will create a secure connection with a MacOS device and have it automate a build. Refer to the [Building for iOS on Windows guide](creating-remote-builds-of-unreal-engine-projects-for-ios.md) for more information.
 
 ## Appendix C: Sharing Your Signing Certificates With Your Team
 

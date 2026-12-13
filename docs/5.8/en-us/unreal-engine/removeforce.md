@@ -1,6 +1,6 @@
 # Remove Force
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/RemoveForce
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/removeforce
 
 > Application Version: 5.8
 

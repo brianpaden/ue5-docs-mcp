@@ -1,6 +1,6 @@
 # StaticMeshTerminal
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/StaticMeshTerminal
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/staticmeshterminal
 
 > Application Version: 5.8
 

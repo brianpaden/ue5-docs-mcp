@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Tool that captures state from actors and then displays it visually in game or editor.
+
 The **Visual Logger** is a powerful debugging tool that creates and records visual representations of the gameplay state, and provides the ability to review this data in the Editor. Developers can see debug output live during a play session, or review it in the Editor after the session is over, making it much easier to resolve gameplay bugs that are hard to track down based only on user reports or game footage. The ability to record information for later review is especially important when working with rare or difficult-to-reproduce bugs. For example, an unexpected AI behavior may be caused by a game state variable that changes for a single frame can be studied after the fact by recording the data and scrubbing through the frames around the moment when the bug happened.
 
 To activate the Visual Logger, use the menu in **Windows > Developer Tools > Visual Logger**. In Unreal Engine versions prior to 4.7, enter the console command "VisLog". If you are in the Editor, the Visual Logger viewport will also open.
@@ -34,7 +36,9 @@ The Actor list and its search bar.
 
 Any data that an Actor collects with the `UE_VLOG` macro will appear in the highlighted area of the following image. The Visual Logger will display data coming from the Actor selected in the Actor list, at the time indicated by the timeline scrubber. Data that the Visual Logger captures as part of the snapshot can be categorized and customized in your game's code, and you can expand or collapse these categories.
 
-Making multiple visual logging calls in the same frame and from the same Actor will overwrite the previously-captured data.
+> [!NOTE]
+>
+> Making multiple visual logging calls in the same frame and from the same Actor will overwrite the previously-captured data.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d3794db2-1315-4be9-bbc0-cd253dc36483/image_6.png)
 
@@ -100,7 +104,9 @@ The following sample code was part of a GDC demo that added Visual Logging to a 
 	#endif
 ```
 
-This function will run automatically on the first call to the Visual Logger. Add any information that you want to see in the Actor Snapshot View into this function.
+> [!NOTE]
+>
+> This function will run automatically on the first call to the Visual Logger. Add any information that you want to see in the Actor Snapshot View into this function.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/abb16f79-eab5-4e89-a84a-88a74bd5c519/image_6.png)
 
@@ -138,7 +144,9 @@ UE\_VLOG(this, LogFPChar, Verbose, TEXT("Fired projectile (%s) from location (%s
 
 Visual Logger showing debug text from our AGDCCharacter.
 
-If you want to send a duplicate message to the standard log, you can use the `UE_VLOG_UELOG` macro instead of calling `UE_VLOG` followed by `UE_LOG` with the same data.
+> [!NOTE]
+>
+> If you want to send a duplicate message to the standard log, you can use the `UE_VLOG_UELOG` macro instead of calling `UE_VLOG` followed by `UE_LOG` with the same data.
 
 ### Drawing Debug Shapes
 

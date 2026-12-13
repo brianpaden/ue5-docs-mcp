@@ -1,8 +1,10 @@
 # GetRootIndexFromCollection
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/GetRootIndexFromCollection
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getrootindexfromcollection
 
 > Application Version: 5.8
+
+GetRootIndexFromCollection (v1) Get the root node index
 
 ### Description
 

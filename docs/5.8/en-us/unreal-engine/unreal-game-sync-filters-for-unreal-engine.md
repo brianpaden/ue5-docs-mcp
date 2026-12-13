@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This document has information on how to set up Sync Filters for UnrealGameSync (UGS).
+
 **Sync Filters** enable developers to update the client workspace with syntax that can be customized with **UnrealGameSync (UGS)**. Keep reading to learn more about setting up Sync Filters for UGS.
 
 ## User Interface
@@ -43,7 +45,7 @@ These syntax rules are available within the UGS UI as well in case you don't wan
 
 ## UnrealGameSync.ini
 
-For a quick primer on creating and editing a project-specific `UnrealGameSync.ini`, located at `[Unreal Project Root Directory]\Build\UnrealGameSync.ini` (and submitted to Perforce), read about [Customizing for Your Project](https://dev.epicgames.com/documentation/unreal-engine/unreal-game-sync-reference-guide-for-unreal-engine?application_version=5.8#customizingforyourproject).
+For a quick primer on creating and editing a project-specific `UnrealGameSync.ini`, located at `[Unreal Project Root Directory]\Build\UnrealGameSync.ini` (and submitted to Perforce), read about [Customizing for Your Project](unreal-game-sync-reference-guide-for-unreal-engine.md#customizingforyourproject).
 
 ### Additional Reference Information
 
@@ -74,7 +76,7 @@ When adding Build or Sync Steps, the following attributes are possible to use wi
 | **Description** | Displays in the UGS UI. |
 | **StatusText** | Displays when this step is being executed. |
 | **EstimatedDuration** | How long the step will last in minutes, used for advancing the progress bar in the UGS UI the correct amount |
-| **Type** | When a build step is created, it will have the type of **Compile** (default), **Cook**, or **Other**, which is used for deciding which attributes are valid to leverage. See the [Types table](https://dev.epicgames.com/documentation/unreal-engine/unreal-game-sync-filters-for-unreal-engine?application_version=5.8#typestable) below for details. |
+| **Type** | When a build step is created, it will have the type of **Compile** (default), **Cook**, or **Other**, which is used for deciding which attributes are valid to leverage. See the [Types table](unreal-game-sync-filters-for-unreal-engine.md#typestable) below for details. |
 | **bNormalSync** | Sets the flag that determines if the step should be run on each normal (user-initiated) sync. |
 | **bScheduledSync** | Sets the flag that determines if the step should be run on each scheduled sync. |
 | **bShowAsTool** | Sets the flag that determines if the steps should be shown as a tool in the "more tools" menu in the UGS status panel. |
@@ -107,4 +109,6 @@ These are files that should be excluded from the sync if using precompiled binar
 	ZippedBinariesSyncFilter=-/FolderToFilter/...
 ```
 
-Use the same syntax for custom filters in the UGS UI.
+> [!NOTE]
+>
+> Use the same syntax for custom filters in the UGS UI.

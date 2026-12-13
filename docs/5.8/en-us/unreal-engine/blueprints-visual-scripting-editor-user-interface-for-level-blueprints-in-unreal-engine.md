@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A breakdown of the UI elements of the Blueprint Editor when working on Level Blueprints.
+
 A **Level Blueprint** is a specialized type of **Blueprint** that acts as a level-wide global event graph.
 Each level in your project has its own Level Blueprint created by default that can be edited within the Unreal Editor, however new Level Blueprints
 cannot be created through the editor interface.
@@ -13,7 +15,7 @@ used to fire off sequences of actions in the form of Function Calls or Flow Cont
 Those familiar with Unreal Engine 3 should be very familiar with this concept as this is very similar
 to how Kismet worked in Unreal Engine 3.
 
-Level Blueprints also provide a control mechanism for level streaming and [Sequencer](https://dev.epicgames.com/documentation/unreal-engine/real-time-compositing-with-sequencer-in-unreal-engine?application_version=5.8) as well
+Level Blueprints also provide a control mechanism for level streaming and [Sequencer](real-time-compositing-with-sequencer-in-unreal-engine.md) as well
 as for binding events to Actors placed within the level.
 
 ## Interface
@@ -24,4 +26,4 @@ The Blueprint Editor contains the following sections when editing Level Blueprin
 
 | Default Visible UI Components | Available in the Window Menu |
 | --- | --- |
-| 1. [Menu](https://dev.epicgames.com/documentation/unreal-engine/menu-for-the-blueprints-visual-scripting-editor-in-unreal-engine?application_version=5.8) 2. [Toolbar](https://dev.epicgames.com/documentation/unreal-engine/toolbar-in-the-blueprints-visual-scripting-editor-for-unreal-engine?application_version=5.8) 3. [My Blueprint](https://dev.epicgames.com/documentation/unreal-engine/my-blueprint-panel-in-the-blueprints-visual-scripting-editor-for-unreal-engine?application_version=5.8) 4. [Details](https://dev.epicgames.com/documentation/unreal-engine/details-panel-in-the-blueprints-visual-scriting-editor-for-unreal-engine?application_version=5.8) 5. [Graph Editor](https://dev.epicgames.com/documentation/unreal-engine/graph-editor-for-the-blueprints-visual-scripting-editor-in-unreal-engine?application_version=5.8) | * [Compiler Results](https://dev.epicgames.com/documentation/unreal-engine/compiler-results-in-the-blueprints-visual-scripting-editor-for-unreal-engine?application_version=5.8) * [Debug](https://dev.epicgames.com/documentation/unreal-engine/debug-panel-in-the-blueprints-visual-scripting-editor-for-unreal-engine?application_version=5.8) * [Find Results](https://dev.epicgames.com/documentation/unreal-engine/find-result-panel-in-the-blueprints-visual-scripting-editor-for-unreal-engine?application_version=5.8) * [Palette](https://dev.epicgames.com/documentation/unreal-engine/palette-in-the-bleprints-visual-scripting-editor-for-unreal-engine?application_version=5.8) * [Viewport](https://dev.epicgames.com/documentation/unreal-engine/components-mode-viewport-in-the-blueprints-visual-scripting-editor-for-unreal-engine?application_version=5.8) |
+| 1. [Menu](menu-for-the-blueprints-visual-scripting-editor-in-unreal-engine.md) 2. [Toolbar](toolbar-in-the-blueprints-visual-scripting-editor-for-unreal-engine.md) 3. [My Blueprint](my-blueprint-panel-in-the-blueprints-visual-scripting-editor-for-unreal-engine.md) 4. [Details](details-panel-in-the-blueprints-visual-scriting-editor-for-unreal-engine.md) 5. [Graph Editor](graph-editor-for-the-blueprints-visual-scripting-editor-in-unreal-engine.md) | * [Compiler Results](compiler-results-in-the-blueprints-visual-scripting-editor-for-unreal-engine.md) * [Debug](debug-panel-in-the-blueprints-visual-scripting-editor-for-unreal-engine.md) * [Find Results](find-result-panel-in-the-blueprints-visual-scripting-editor-for-unreal-engine.md) * [Palette](palette-in-the-bleprints-visual-scripting-editor-for-unreal-engine.md) * [Viewport](components-mode-viewport-in-the-blueprints-visual-scripting-editor-for-unreal-engine.md) |

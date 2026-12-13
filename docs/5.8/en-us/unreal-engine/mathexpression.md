@@ -1,8 +1,10 @@
 # MathExpression
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/MathExpression
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/mathexpression
 
 > Application Version: 5.8
+
+MathExpression (v1) Expression node for floats
 
 ### Description
 

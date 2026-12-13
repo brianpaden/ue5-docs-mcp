@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+Setting up and using depth of field on desktop and console platforms.
+
 The following depth of field methods provides a cinematic look that closely resembles photography and film for desktop and console platforms using the Deferred Shading renderer and Clustered Forward renderer.
 
 ## Cinematic
 
-**Cinematic** DOF closely matches real-world cameras, similarly to Circle and Bokeh DOF, you can see circular-shaped Bokeh (out-of-focus areas) with sharp [High Dynamic Range](https://dev.epicgames.com/documentation/unreal-engine/high-dynamic-range-display-output-in-unreal-engine?application_version=5.8) (HDR) content. This method uses a procedural Bokeh simulation that provides dynamic resolution stability and alpha channel support while being faster, scalable, and optimized for projects developing on desktops and consoles.
+**Cinematic** DOF closely matches real-world cameras, similarly to Circle and Bokeh DOF, you can see circular-shaped Bokeh (out-of-focus areas) with sharp [High Dynamic Range](high-dynamic-range-display-output-in-unreal-engine.md) (HDR) content. This method uses a procedural Bokeh simulation that provides dynamic resolution stability and alpha channel support while being faster, scalable, and optimized for projects developing on desktops and consoles.
 
 ![Depth of Field Disabled](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5f6cf3fb-259d-4211-9fba-2fe5bda60072/dof_cine_disabled.png)
 
@@ -37,7 +39,9 @@ Let's break down the elements that make up the camera and scene being captured t
 6. Filmback / Image Sensor
 7. Final Image Result
 
-Take note that the rendered image on the right is inverted through the camera lens. Red is part of the background and more out of focus, and Green is part of the foreground and marginally out of focus.
+> [!NOTE]
+>
+> Take note that the rendered image on the right is inverted through the camera lens. Red is part of the background and more out of focus, and Green is part of the foreground and marginally out of focus.
 
 Here we have the multiple points (1) representing objects captured by the camera to a defined **Focus Distance** (2), in this case, the blue subject. The **Aperture** (4) defines how blurred objects in the foreground and background will be that are not in focus, and, finally, the **Focal Length** (5) of the lens controls the field of view, or how zoomed in the image will be.
 
@@ -59,14 +63,13 @@ Two elements make up the Aperture; the **F-stop** number and the **Diaphragm**.
 1. The **Aperture** is the diameter of the opening through which light passes. The Aperture is defined by Focal Length divided by an **F-stop** number.
 2. The **Diaphragm** is a mechanical structure made up of multiple blades used to block light. It opens and closes based on the supplied F-stop.
 
-The lens Aperture is defined by the diameter of the Diaphragm which decreases as the F-stop number increases controlling how shallow or deep the depth of field effect is. See [Focus Distance](https://dev.epicgames.com/documentation/unreal-engine/cinematic-depth-of-field-in-unreal-engine?application_version=5.8#focusdistance) for a diagram showing this effect.
+The lens Aperture is defined by the diameter of the Diaphragm which decreases as the F-stop number increases controlling how shallow or deep the depth of field effect is. See [Focus Distance](cinematic-depth-of-field-in-unreal-engine.md#focusdistance) for a diagram showing this effect.
 
 To demonstrate how the Aperture works, drag the slider to change the F-stop number between 1.4, 2.8, and 5.6. Smaller F-stop numbers create a shallower DOF with more background and foreground blur. Larger F-stops increase the depth of DOF with less blur.
 
-Note that only the F-stop is being changed here, the Focus Distance and Focal Length remain constant at 7m and 75mm, respectively.
-
-
-
+> [!NOTE]
+>
+> Note that only the F-stop is being changed here, the Focus Distance and Focal Length remain constant at 7m and 75mm, respectively.
 
 ![Camera Element Aperture](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4ea092c8-1d2c-435f-af62-4cdb10186a7e/cameraelement_aperture_1_4.png)
 ![Camera Element Aperture](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/70360590-ee0a-4433-a952-3a74db407aa0/cameraelement_aperture_2_8.png)
@@ -74,7 +77,9 @@ Note that only the F-stop is being changed here, the Focus Distance and Focal Le
 
 Drag the slider to change the Aperture F-stop.
 
-Normally when you would adjust the Aperture settings of a real camera, you'd have to also adjust the Exposure settings at the same time to maintain the same light intensity received by the filmback/image sensor. However, in Unreal Engine this is not a real camera, so adjusting the F-stop and Diaphragm does not control the light intensity.
+> [!NOTE]
+>
+> Normally when you would adjust the Aperture settings of a real camera, you'd have to also adjust the Exposure settings at the same time to maintain the same light intensity received by the filmback/image sensor. However, in Unreal Engine this is not a real camera, so adjusting the F-stop and Diaphragm does not control the light intensity.
 
 #### Focal Length
 
@@ -87,10 +92,9 @@ The **Focal Length** is the distance from the center of the lens to the **Filmba
 
 To demonstrate how this works, drag the slider to change the Lens Focal Length to be between 50mm, 75mm, and 100mm. Notice how effectively it changes the shot's Field of View (FOV); as the focal length increases, the FOV decreases. You can think of the focal length as being similar to zooming in with a camera, except when doing so, the out-of-focus areas of the shot in the background and foreground are becoming more pronounced. In the example below, you can see this when changing between a focal length of 50mm and 100mm; the shot appears mostly in focus throughout the foreground but when using a 100mm focal length, it's easier to see that the background is more out of focus and the foreground has a minimal amount of blur too.
 
-Note that the diagram and example here are only changing the lens Focal Length; the Focus Distance and F-stop remain constant at 7m and f/2.8, respectively.
-
-
-
+> [!NOTE]
+>
+> Note that the diagram and example here are only changing the lens Focal Length; the Focus Distance and F-stop remain constant at 7m and f/2.8, respectively.
 
 ![Camera Elements Focal Length](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9ce9a856-405c-425a-bd7d-878ee07302d5/cameraelements_focallength_50mm.png)
 ![Camera Elements Focal Length](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3037af21-e922-44d2-a5b4-7602425e9741/cameraelements_focallength_75mm.png)
@@ -119,10 +123,9 @@ We can visualize the DOF Layers by using the **Show** dropdown in the **Viewport
 
 To demonstrate how this works, drag the slider to change the Focus Distance between 4m, 7m, and 10m. Adjusting the Focus Distance adjusts the Focal Plane (purple dotted line) in the scene, indicating where the in-focus region of the shot is. The blue reference point in the diagram uses the Character as the focal subject here, so as the camera shifts shot focus (black/gray area above) to different parts of the scene, objects in the foreground and background will shift too. Starting with 4m, the Police car in the foreground is in sharp focus and the character is out of focus in the background. The blue reference in the diagram indicates this with its focal point intersection in front of the filmback. At 7m, the character is completely in focus with background and foreground objects out of focus. At 10m, the construction barriers are in sharp focus and the character and a Police car are out of focus in the foreground. The blue reference in the diagram indicates this since the intersection point extends beyond the filmback. Through all these Focus Distance changes, the DOF effect increases or decreases depending on an object being in the foreground or background.
 
-Note that only the Focus Distance is being changed here; the F-stop and Focal Length remain constant at f/1.4 and 75mm, respectively.
-
-
-
+> [!NOTE]
+>
+> Note that only the Focus Distance is being changed here; the F-stop and Focal Length remain constant at f/1.4 and 75mm, respectively.
 
 ![Focus Distance](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d5cdc7b4-8721-473a-a906-84e9b5430c22/focusdistance_4m-2.png)
 ![Focus Distance](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/11b3f63e-42f3-4f40-b300-8ebb05a35bf6/focusdistance_7m-2.png)
@@ -191,13 +194,15 @@ In this example, a Cine Camera Actor is being used with the following values:
 
 With these values, the F-stop can only accept values between **1.4** and **4.0**. As the depth of field effect is deepened with a larger F-stop (smaller aperture), the diaphragm blades become more visible in the Bokeh shapes.
 
-Keep in mind that the aperture is not controlling the light intensity. This choice has been made so that you don't have to continually adjust the exposure at the same time as with a real camera.
+> [!NOTE]
+>
+> Keep in mind that the aperture is not controlling the light intensity. This choice has been made so that you don't have to continually adjust the exposure at the same time as with a real camera.
 
 ### Cinematic DOF Settings
 
 #### Cinematic Camera
 
-The following settings are specific to the [Cinematic Camera Actor](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8). Note that you have access to the Camera and Depth of Field settings as well.
+The following settings are specific to the [Cinematic Camera Actor](cinematic-cameras-in-unreal-engine.md). Note that you have access to the Camera and Depth of Field settings as well.
 
 | Property | Description |
 | --- | --- |
@@ -226,7 +231,7 @@ The following settings are specific to the [Cinematic Camera Actor](https://dev.
 
 #### Post Process Volume and Camera Actor
 
-The following settings are available with the [Cine Camera Actor](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8), [Camera](https://dev.epicgames.com/documentation/unreal-engine/movie-and-cinematic-cameras-in-unreal-engine?application_version=5.8), and [Post Process Volumes](https://dev.epicgames.com/documentation/unreal-engine/post-process-effects-in-unreal-engine?application_version=5.8).
+The following settings are available with the [Cine Camera Actor](cinematic-cameras-in-unreal-engine.md), [Camera](movie-and-cinematic-cameras-in-unreal-engine.md), and [Post Process Volumes](post-process-effects-in-unreal-engine.md).
 
 | Property | Description |
 | --- | --- |
@@ -251,17 +256,19 @@ Below are some console variables that can be useful for binding Cinematic DOF pe
 * **r.DOF.Kernel.MaxForegroundRadius:** The maximum size of the foreground blurring radius in horizontal screen space.
 * **r.DOF.Scatter.MaxSpriteRatio:** The maximum ratio of scattered pixel quads as sprites. Useful to control DOFs scattering upper bound.
 
-Note that these are a good starting point and additional console variables can be found under **r.DOF.**\*.
+> [!NOTE]
+>
+> Note that these are a good starting point and additional console variables can be found under **r.DOF.**\*.
 
 ## Bokeh DOF Method (Legacy)
 
-As of Unreal Engine 4.23, Bokeh DOF has been removed from Unreal Engine and the source code. If using 4.22 and 4.21, Bokeh DOF has been deprecated for the Deferred Desktop Renderer and the Forward Rendering path.
+> [!WARNING]
+>
+> As of Unreal Engine 4.23, Bokeh DOF has been removed from Unreal Engine and the source code. If using 4.22 and 4.21, Bokeh DOF has been deprecated for the Deferred Desktop Renderer and the Forward Rendering path.
 
 **Bokeh** DOF refers to the name of the shape that can be seen in photos or movies when objects are out of focus. This method renders a textured quad for each pixel using a user-specified texture to define a shape with which to reproduce the effect of a camera lens.
 
 The implementation only uses half-resolution to perform this intensive effect. It attempts to save render performance in areas where the effect is not noticeable by using Adaptive Depth of Field. Bokeh DOF is more costly than other DOF methods available in Unreal Engine making this a prime candidate for cinematics and showcases where appealing visuals often outweigh any performance concerns in those situations.
-
-
 
 ![Depth of Field Disabled](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8e1604fb-32bd-43a5-b348-3febb1097e8b/dof_bokeh_disabled.png)
 
@@ -297,8 +304,8 @@ The following settings are available with the Cine Camera, Camera, and Post Proc
 | **Near Transition Region** | The distance in Unreal Units from the focal region on the side nearer to the camera over which the scene transitions from focused to blurred when using Bokeh or Gaussian DOF. |
 | **Far Transition Region** | The distance in Unreal units from the focal region on the side farthest from the camera over which the scene transitions from focused to blurred when using Bokeh or Gaussian DOF. |
 | **Scale** | An overall scaling factor for Bokeh-based blurring. |
-| **Max Bokeh Size** | The maximum size (in percent of the view width) of the blur for the Bokeh-based DOF.  Note that performance scales with the size. |
-| **Shape Texture** | A texture that defines the shape of the Bokeh when objects get out of focus.  Note that these cannot be blended with other Post Process Volumes. |
+| **Max Bokeh Size** | The maximum size (in percent of the view width) of the blur for the Bokeh-based DOF.  [!NOTE]  Note that performance scales with the size. |
+| **Shape Texture** | A texture that defines the shape of the Bokeh when objects get out of focus.  [!NOTE]  Note that these cannot be blended with other Post Process Volumes. |
 | **Occlusion** | Controls how much the blurred geometry extends beyond its usual silhouette and its opacity. A value of 0.18 gives a fairly natural occlusion result. A value of 0.4 may be necessary to solve layer color leaking issues. Very small values (less than 0.18) generally result in negating the blur effect, though can work well when objects are very near to the camera. |
 | **Color Threshold** | Controls the threshold where adaptive DOF switches to using full resolution based on color. Smaller values cause more of the scene to use full-resolution processing. |
 | **Size Threshold** | Controls the threshold where adaptive DOF switches to using full-resolution based on size. Larger values cause more of the scene to use full-resolution processing. |

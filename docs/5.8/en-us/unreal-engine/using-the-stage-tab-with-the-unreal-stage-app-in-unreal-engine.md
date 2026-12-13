@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use the Stage tab to interact with your stage and see a live preview of changes.
+
 ## Editor Preview
 
 The Stage tab shows a live preview of nDisplay's output on the LED wall with touch-capable, interactive ICVFX content. This is the same preview shown in Unreal Engine's nDisplay Editor Preview and ICVFX Editor on the desktop.

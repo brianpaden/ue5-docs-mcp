@@ -4,7 +4,11 @@
 
 > Application Version: 5.8
 
-Nanite and Lumen on XR are considered experimental and are not officially supported.
+Learn about experimental Nanite and Lumen support.
+
+> [!NOTE]
+>
+> Nanite and Lumen on XR are considered experimental and are not officially supported.
 
 ## Requirements
 

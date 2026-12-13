@@ -4,54 +4,19 @@
 
 > Application Version: 5.8
 
-```json
-{
-  "type": "callout",
-  "callout_type": "alert",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "All APIs in this guide are marked experimental. Signatures, flags, and editor surfaces may change in a future release. Pin your code to a specific engine revision if you depend on them.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "This feature was previously named <b>MetaSound Configurations</b>. It was renamed to <b>MetaSound Templates</b> to avoid collision with the unrelated <i>Node Configurations</i> system in MetaSounds. <code class=\"inline-code\">…Configuration…</code> type, header, and interface has been renamed to <code class=\"inline-code\">…Template…</code>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+Learn how to use a MetaSound Template to customize procedural sounds, such as footsteps with effects, randomized weapon fire, ambient layers, and more.
+
+> [!NOTE]
+> All APIs in this guide are marked experimental. Signatures, flags, and editor surfaces may change in a future release. Pin your code to a specific engine revision if you depend on them.
+>
+> This feature was previously named **MetaSound Configurations**. It was renamed to **MetaSound Templates** to avoid collision with the unrelated *Node Configurations* system in MetaSounds. `…Configuration…` type, header, and interface has been renamed to `…Template…`.
 
 A **MetaSound Template** is a `USTRUCT` that lives on a MetaSound asset and procedurally generates or mutates the asset's graph, interface, and properties whenever a designer edits the template's exposed fields — and again at cook time. By isolating a small set of `UPROPERTY` fields that drive the template's `ConfigureDocument()` call, a template author shields end-users from the full MetaSound graph and exposes only the knobs that matter.
 
 Templates enable developers to templatize procedural sounds (footsteps with effects, randomized weapon fire, ambient layers), let non-audio programmers or designers tweak variations without touching the graph, automate repetitive audio setups, hide implementation details that should not be edited, and version template behavior so fixes and deprecations can roll out without touching individual assets. The existing **MetaSound Preset** system is now itself a template (`FMetaSoundFrontendPresetTemplate`) — Presets are just a more sophisticated template characterization.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If your sound design is trivial (one or two nodes), authoring a regular MetaSound by hand is still faster. Templates shine when graph logic gets cumbersome or repetitive to maintain across many assets.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If your sound design is trivial (one or two nodes), authoring a regular MetaSound by hand is still faster. Templates shine when graph logic gets cumbersome or repetitive to maintain across many assets.
 
 ## Workflows
 
@@ -73,14 +38,14 @@ _The MetaSound Editor toolbar Template dropdown opened over a MetaSound Source a
 ### Create a MetaSound from a Template
 
 1. In the **Content Browser**, right-click and choose **Audio → MetaSound Source** (or **MetaSound Patch**).
-2. When the asset is created, open it. New MetaSounds start with an unset **Template**.
+2. When the asset is created, open it. New MetaSounds start with an unset **Template**. > [!NOTE] > A Template can be registered to appear directly in the Content Browser right-click menu, and creation of a MetaSound (with that template already applied) can be done in a single step.
 
 ### Apply or Switch a Template on an Existing Asset
 
 Open the MetaSound asset and click the **Template** dropdown in the top-left of the toolbar. You will see up to two sections:
 
 - **Set Template**: Replaces the current template with the one you select. This **discards** the current graph content so that the new template can regenerate the graph from scratch using its `ConfigureDocument()` rules. Use this when you know you want the new template's topology.
-- **Convert Template**: Appears only when a Template is set. Clears template, preserving the underlying MetaSound in its last state as applied by the Template, preserving designer intent while exposing the underlying MetaSound for further manipulation and customization otherwise hidden by the Template settings.
+- **Convert Template**: Appears only when a Template is set. Clears template, preserving the underlying MetaSound in its last state as applied by the Template, preserving designer intent while exposing the underlying MetaSound for further manipulation and customization otherwise hidden by the Template settings. > [!NOTE] > If a menu entry is greyed out or missing, the current template author has restricted which templates can be set on this asset class — see Troubleshooting.
 
 ### Edit Template Properties
 
@@ -88,77 +53,24 @@ Once a Template is applied, you have up to three editor surfaces to interact wit
 
 - **Details panel** **→ Template category**: The template's exposed `UPROPERTY` fields appear here by default. This is your primary edit location for most templates.
 - **Custom Template tab**: If the template ships a custom UMG widget, a dedicated **Template** tab appears (alongside the graph editor if the graph has not been hidden by the template author), giving you a purpose-built UI (sliders, previews, array editors) for that template.
-- **Graph editor, Interfaces panel, Members panel**: These traditional MetaSound panels and tabs may be hidden, read-only, or fully editable (depending on `FEditorOptions` flags set by the author). A template that hides the graph editor is doing so intentionally — it expects the designer to drive behavior purely through properties.
+- **Graph editor, Interfaces panel, Members panel**: These traditional MetaSound panels and tabs may be hidden, read-only, or fully editable (depending on `FEditorOptions` flags set by the author). A template that hides the graph editor is doing so intentionally — it expects the designer to drive behavior purely through properties. > [!NOTE] > Any edit to a template property rebuilds the underlying MetaSound graph, inputs, etc. procedurally. You do not need to hit **Save** to observe changes — just audition.
 
 ### Worked example: the Randomizer Template
 
 The Randomizer is a reference template. It is hidden by default.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Because this is also an Unreal Engine feature and can be compiled with code there, the \"Hidden\" keyword must be removed in code and the project recompiled to enable the \"Randomizer\". Keep in mind, this struct is only included in <a data-document-id=\"4787790\" href=\"https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-8-documentation?application_version=5.8\">Unreal Engine 5.8</a>, this example has not been tested in a production-ready environment.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26963229,
-      "caption": "",
-      "alt_text": "",
-      "image": {
-        "id": 26963229,
-        "file_name": "image.png",
-        "file_size": 22088,
-        "content_type": "image/png",
-        "created_at": "2026-06-23T15:44:26.711+00:00",
-        "height": 70,
-        "width": 751,
-        "storage_key": "d20e6ff8-0dfb-49d2-86af-1ac649ebda17",
-        "context": "documentation"
-      },
-      "storage_key": "d20e6ff8-0dfb-49d2-86af-1ac649ebda17",
-      "context": "documentation",
-      "width": 600,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Because this is also an Unreal Engine feature and can be compiled with code there, the "Hidden" keyword must be removed in code and the project recompiled to enable the "Randomizer". Keep in mind, this struct is only included in [Unreal Engine 5.8](unreal-engine-5-8-documentation.md), this example has not been tested in a production-ready environment.
+>
+> ![Image](https://dev.epicgames.com/community/api/documentation/image/d20e6ff8-0dfb-49d2-86af-1ac649ebda17)
 
 1. Create a new MetaSound Source.
 2. Toolbar → Template dropdown → under Set Template, pick Randomizer.
 3. In the Details panel, locate the Randomizer Options category and: Toggle **Is One Shot** — off plays a continuous loop, on triggers a single pick per play. Expand **Sounds** and add `USoundWave` references. The Randomizer will discard anything that is not exactly a `USoundWave` (e.g. `USoundSourceBus`, derived `UMetaSoundSource`) the next time the template runs. **Adjust Pitch** — the X component is the minimum semitone offset, the Y the maximum. Defaults are `-3.0` to `3.0`. The template clamps to `-36 / +36`.
 4. Audition. Each play picks a random sound from the list and applies a random pitch offset inside your range.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Under the hood, every property change you make invokes <code>FMetaSoundRandomizerTemplate::ConfigureDocument()</code>, which rewrites the MetaSound graph topology to match. Users never need to open or interact with the graph editor.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Under the hood, every property change you make invokes `FMetaSoundRandomizerTemplate::ConfigureDocument()`, which rewrites the MetaSound graph topology to match. Users never need to open or interact with the graph editor.
 
 ### Presets are Templates
 
@@ -180,24 +92,8 @@ The MetaSound **Preset** system is now fully integrated with the template system
 
 Audience: plugin and project developers. Requires C++.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "All of the public symbols below are marked <code class=\"inline-code\">UE_EXPERIMENTAL</code>. Expect breaking changes in a future release and guard yourself against header drift.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> All of the public symbols below are marked `UE_EXPERIMENTAL`. Expect breaking changes in a future release and guard yourself against header drift.
 
 ### Prerequisites
 
@@ -209,42 +105,25 @@ Audience: plugin and project developers. Requires C++.
 
 Create a `USTRUCT` that inherits from `FMetaSoundFrontendDocumentTemplate`, declare the `UPROPERTY` fields you want to expose to designers, and override `ConfigureDocument()`. The following excerpt is adapted from the shipped Randomizer at `MetasoundRandomizerTemplate.h:18-53`:
 
-```json
+```cpp
+// YourModule/Public/DocumentTemplates/MyProceduralTemplate.h
+#pragma once
+#include "DocumentTemplates/MetasoundFrontendDocumentTemplate.h"
+#include "Sound/SoundWave.h"
+#include "UObject/ObjectPtr.h"
+#include "MyProceduralTemplate.generated.h"
+USTRUCT(BlueprintType, meta = (Hidden, DisplayName = "My Procedural"))
+struct FMyProceduralTemplate : public FMetaSoundFrontendDocumentTemplate
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "// YourModule/Public/DocumentTemplates/MyProceduralTemplate.h\n#pragma once\n#include &quot;DocumentTemplates/MetasoundFrontendDocumentTemplate.h&quot;\n#include &quot;Sound/SoundWave.h&quot;\n#include &quot;UObject/ObjectPtr.h&quot;\n#include &quot;MyProceduralTemplate.generated.h&quot;\nUSTRUCT(BlueprintType, meta = (Hidden, DisplayName = &quot;My Procedural&quot;))\nstruct FMyProceduralTemplate : public FMetaSoundFrontendDocumentTemplate\n{\n    GENERATED_BODY()\n",
-  "lines_of_code": 29,
-  "id": 186094,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODYwOTQsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0MTozNSswMDowMCJ9--2d49f68bd6c52dc7482a42b9fe678cf537e8b18f2c088cb5db3288e2da49611d",
-  "settings": {
-    "is_hidden": false
-  }
-}
+    GENERATED_BODY()
 ```
+
+<!-- truncated: 10 of 29 lines --> — see [source](metasound-templates-quick-start-in-unreal-engine.md)
 
 Implement `ConfigureDocument()` using the `FMetaSoundFrontendDocumentBuilder` API (see the MetaSound Builder API reference for the full set of operations — adding nodes, wiring inputs, setting defaults, etc.). The builder is the only way you should mutate the document: direct pointer manipulation is not supported.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<code class=\"inline-code\">ConfigureDocument()</code> is called both interactively when the user edits a property <i>and</i> at cook time. It must be deterministic for identical input properties, otherwise cooked output will delta differently between patches.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> `ConfigureDocument()` is called both interactively when the user edits a property *and* at cook time. It must be deterministic for identical input properties, otherwise cooked output will delta differently between patches.
 
 Two further virtuals you may override:
 
@@ -269,46 +148,29 @@ Override `GetEditorOptions()` to return a configured `FEditorOptions` that tailo
 
 Return a `static` local `FEditorOptions` configured once:
 
-```json
+```cpp
+const FMetaSoundFrontendDocumentTemplate::FEditorOptions& FMyProceduralTemplate::GetEditorOptions() const
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "const FMetaSoundFrontendDocumentTemplate::FEditorOptions&amp; FMyProceduralTemplate::GetEditorOptions() const\n{\n    static const FEditorOptions Options = []\n    {\n        FEditorOptions Opts;\n        Opts.ToolTip = NSLOCTEXT(&quot;MyTemplates&quot;, &quot;MyProcedural_Tip&quot;,\n            &quot;Randomly selects a sound from a list with pitch variation.&quot;);\n        Opts.bGraphEditorVisible = false;  // hide the graph — designers only touch properties\n        return Opts;\n    }();\n",
-  "lines_of_code": 12,
-  "id": 186095,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODYwOTUsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0MTozNSswMDowMCJ9--eb07ef9c948d821867debc4997c24dc062a14b1922bf3365805265eeddce38fa",
-  "settings": {
-    "is_hidden": false
-  }
-}
+    static const FEditorOptions Options = []
+    {
+        FEditorOptions Opts;
+        Opts.ToolTip = NSLOCTEXT("MyTemplates", "MyProcedural_Tip",
+            "Randomly selects a sound from a list with pitch variation.");
+        Opts.bGraphEditorVisible = false;  // hide the graph — designers only touch properties
+        return Opts;
+    }();
 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<b>Debug Tip</b>: The console variable <code>au.MetaSound.Editor.IgnoreTemplateVisibilitySettings</code> (declared at MetasoundEditor.cpp:136-139) forces every visibility flag to <code>true</code> at runtime. Useful when debugging a template that has hidden your graph.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+<!-- truncated: 10 of 12 lines --> — see [source](metasound-templates-quick-start-in-unreal-engine.md)
+
+> [!TIP]
+> **Debug Tip**: The console variable `au.MetaSound.Editor.IgnoreTemplateVisibilitySettings` (declared at MetasoundEditor.cpp:136-139) forces every visibility flag to `true` at runtime. Useful when debugging a template that has hidden your graph.
 
 ### Topology-Manipulating Templates
 
 For templates that do non-trivial graph manipulation, two utilities are available:
 
-- `MetasoundDocumentConfigurator.h` — higher-level builder helper for common graph shapes. Start here before reaching for raw `FMetaSoundFrontendDocumentBuilder` calls.
+- `MetasoundDocumentConfigurator.h` — higher-level builder helper for common graph shapes. Start here before reaching for raw `FMetaSoundFrontendDocumentBuilder` calls. > [!TIP] > Code for the Document Configurator is easily reflected from existing MetaSound content by selecting nodes in the MetaSound Asset Editor and using the right-click option “Copy Selected As Configurator Code to Clipboard".
 - `FMetaSoundFrontendDocumentVertexTemplate` (header) — extend from this instead of FMetaSoundFrontendDocumentTemplate when your template needs to attach **per-vertex** metadata (one payload per input or per output). It stores a `TMap<FGuid, TInstancedStruct>` keyed by vertex GUID and exposes `OnDefaultReset` / `OnDefaultUpdated` hooks so your template can react when a vertex's default value is modified. The shipped Preset template extends this variant.
 
 Prefer the base `FMetaSoundFrontendDocumentTemplate` unless you specifically need per-vertex data — it's lighter weight and avoids the vertex-lifecycle complexity.
@@ -319,7 +181,7 @@ Shipping custom in-editor UI for your template is a three-layer task: the templa
 
 #### The Template struct (Model)
 
-Use the `USTRUCT` from [Minimum Viable Template](https://dev.epicgames.com/documentation/unreal-engine/metasound-templates-quick-start-in-unreal-engine?application_version=5.8#the-minimum-viable-template). Every property you want bound into the UI must be a `UPROPERTY`.
+Use the `USTRUCT` from [Minimum Viable Template](metasound-templates-quick-start-in-unreal-engine.md#the-minimum-viable-template). Every property you want bound into the UI must be a `UPROPERTY`.
 
 #### The ViewModel
 
@@ -332,39 +194,37 @@ The Randomizer at `RandomizerConfigurationViewModel.h:18-70` shows two binding p
 
 Excerpted from the Randomizer:
 
-```json
+```cpp
+UCLASS(MinimalAPI, DisplayName = "MetaSound Randomizer ViewModel")
+class UMetaSoundRandomizerViewModel : public UMetaSoundTemplateViewModelBase
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "UCLASS(MinimalAPI, DisplayName = &quot;MetaSound Randomizer ViewModel&quot;)\nclass UMetaSoundRandomizerViewModel : public UMetaSoundTemplateViewModelBase\n{\n    GENERATED_BODY()\n\npublic:\n    UFUNCTION(BlueprintPure, FieldNotify, Category = &quot;MetaSound|Randomizer&quot;)\n    float GetPitchMin() const;\n\n    UFUNCTION(BlueprintCallable, Category = &quot;MetaSound|Randomizer&quot;)\n",
-  "lines_of_code": 24,
-  "id": 186113,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODYxMTMsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0MTozNSswMDowMCJ9--41b38c04b19d533dba1d973956262be80196ecd8baeb2ccbd82e37a9fbb608cd",
-  "settings": {
-    "is_hidden": false
-  }
-}
+    GENERATED_BODY()
+
+public:
+    UFUNCTION(BlueprintPure, FieldNotify, Category = "MetaSound|Randomizer")
+    float GetPitchMin() const;
+
+    UFUNCTION(BlueprintCallable, Category = "MetaSound|Randomizer")
 ```
+
+<!-- truncated: 10 of 24 lines --> — see [source](metasound-templates-quick-start-in-unreal-engine.md)
 
 In your `.cpp`:
 
-```json
+```cpp
+bool UMetaSoundRandomizerViewModel::IsSupportedTemplate(const UScriptStruct& InStruct) const
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "bool UMetaSoundRandomizerViewModel::IsSupportedTemplate(const UScriptStruct&amp; InStruct) const\n{\n    return InStruct.IsChildOf(FMetaSoundRandomizerTemplate::StaticStruct());\n}\n\nfloat UMetaSoundRandomizerViewModel::GetPitchMin() const\n{\n    if (const FMetaSoundRandomizerTemplate* Template = GetConstTemplate&lt;FMetaSoundRandomizerTemplate&gt;())\n    {\n        return Template-&gt;Pitch.X;\n",
-  "lines_of_code": 21,
-  "id": 186114,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODYxMTQsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0MTozNSswMDowMCJ9--45e2c8f7156cae03588a148580ff73e5115ee54030c7a0087e4e528c0dd90a9d",
-  "settings": {
-    "is_hidden": false
-  }
+    return InStruct.IsChildOf(FMetaSoundRandomizerTemplate::StaticStruct());
 }
+
+float UMetaSoundRandomizerViewModel::GetPitchMin() const
+{
+    if (const FMetaSoundRandomizerTemplate* Template = GetConstTemplate<FMetaSoundRandomizerTemplate>())
+    {
+        return Template->Pitch.X;
 ```
+
+<!-- truncated: 10 of 21 lines --> — see [source](metasound-templates-quick-start-in-unreal-engine.md)
 
 The pattern: **getters read from** `GetConstTemplate<T>()`**; setters write back through** `Builder->SetTemplateProperties<T>(…)` so that the Template's `ConfigureDocument()` runs and the asset is marked dirty.
 

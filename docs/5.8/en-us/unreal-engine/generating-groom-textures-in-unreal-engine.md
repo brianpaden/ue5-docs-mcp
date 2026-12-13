@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Create follicle and strands textures for groom assets.
+
 A Groom asset includes added functionality to create their textures based on the strands data in your groom. You can create **Follicle** and **Strands** textures to use with your groom. This is important for creating the groom's level of detail (LOD) meshes. Follicle textures create a mask for a skeletal mesh to better blend hair with its surface. Strands textures create multiple textures from projected strands data onto meshes, which is useful for creating card and hair helmet meshes.
 
 ## Creating Groom Textures In-Editor

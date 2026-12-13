@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A short guide to setting up autocomplete for editor Python scripting.
+
 ## Prerequisite: Enable Developer Mode
 
 Before setting up autocomplete, you will need to tell the **Unreal Engine (UE) Python Plugin** to generate the necessary stubs. You can do this by checking **Developer Mode** in **Editor Preferences > Plugins > Python**, then restarting the editor. The generated stub file will be located at `PROJECT_DIRECTORY/Intermediate/PythonStub`.
@@ -45,4 +47,6 @@ By default, the **Type Hinting Mode** is set to **Auto-Completion**.
 
 Note that hinting is not perfect. In some cases, types are not known when generating the stub. In other cases, the C++ reflection API does not provide enough information to accurately hint when a parameter or the return value of a method can be `None`.
 
-The stub file is regenerated each time the editor is started. As a result, you can restart the editor after exposing new functions to Python or enabling new plugins to ensure the stub file is up to date.
+> [!NOTE]
+>
+> The stub file is regenerated each time the editor is started. As a result, you can restart the editor after exposing new functions to Python or enabling new plugins to ensure the stub file is up to date.

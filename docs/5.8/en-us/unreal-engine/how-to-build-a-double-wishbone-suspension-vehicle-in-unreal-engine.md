@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+Description of how to set up a Double Wish Bone suspension vehicle with Unreal Engine.
+
 This tutorial will walk you through the details of the **Advanced Vehicle** template. When we are done, you should have a pretty good idea of how it works in theory, and how to build and configure something similar yourself. The main focus is going to be on the suspension.
 
 All the FBX assets used in the vehicle template are available **[here for download](https://d1iv7db44yhgxn.cloudfront.net/documentation/attachments/1c79390b-3757-40ec-ac67-1ffa4a1c40fe/doublewishbonevehicle_files.zip)**. You should be able to analyze the originals and experiment with your own designs in any modeling package that is capable of reading and writing FBX files. These FBX files should be used with the **Advanced Vehicle** project template available in Unreal Engine.
 
-Before we get started, you should be aware that a double wishbone suspension is quite a bit more complex to set up than the standard Unreal Engine vehicle, so if you have not successfully set one of those up before, you are strongly encouraged to do that first. Refer to the [How to Setup Vehicles](https://dev.epicgames.com/documentation/unreal-engine/how-to-set-up-vehicles-in-unreal-engine?application_version=5.8) documentation for more information.
+Before we get started, you should be aware that a double wishbone suspension is quite a bit more complex to set up than the standard Unreal Engine vehicle, so if you have not successfully set one of those up before, you are strongly encouraged to do that first. Refer to the [How to Setup Vehicles](how-to-set-up-vehicles-in-unreal-engine.md) documentation for more information.
 
 Once you have read that documentation and have successfully set up a base vehicle, you will be ready to look at the double wishbone design discussed here. We will start with some fundamental theory.
 
@@ -205,8 +207,10 @@ Import options used for the prototype vehicle.
 
 ...and with that, you should have a pretty good idea about how to build your own advanced vehicle. Good luck!
 
-**Credit**
-
-This project and tutorial are based on work provided by community member Xenome, and are published here with permission.
-
-Thank you, Xenome!
+> [!NOTE]
+>
+> **Credit**
+>
+> This project and tutorial are based on work provided by community member Xenome, and are published here with permission.
+>
+> Thank you, Xenome!

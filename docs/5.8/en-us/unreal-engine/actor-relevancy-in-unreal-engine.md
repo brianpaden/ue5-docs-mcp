@@ -4,66 +4,22 @@
 
 > Application Version: 5.8
 
+Determine whether an actor is currently relevant for replication to a connection.
+
 Unreal Engine levels can be very large. At any time, a player might only see a small fraction of the total number of actors in a level. Most of the actors are not visible or audible, nor do they have a significant effect on the current player. The set of actors the server determines are capable of affecting a client in any significant way are considered **relevant** for this client. The set of relevant actors is determined on a per-client, or, in networking terms, a per-connection basis. Unreal Engine only replicates actors to a client if they are relevant for that client.
 
 The following image comparison showcase a contrived example that uses *distance-based* relevancy. The primary actor (in the middle of the frame) is set to have replicated actors remain relevant if they are within 300 centimeters (3 meters). In the before image, the secondary actor is within 300 cm, and is relevant. This means that the secondary actor is replicated to the primary actor’s connection and is visible. In the after image, the secondary actor has traveled beyond 300 cm from the primary actor; therefore, the actor is no longer relevant to the primary actor, is not replicated to the primary actor’s connection, and is not visible.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26338744,
-  "caption_left": "Actor relevant",
-  "image_right_id": 26338745,
-  "caption_right": "Actor not relevant",
-  "image_left": {
-    "id": 26338744,
-    "file_name": "actor-relevant.png",
-    "file_size": 859446,
-    "content_type": "image/png",
-    "created_at": "2025-12-10T16:56:39.531+00:00",
-    "height": 630,
-    "width": 1200,
-    "storage_key": "f8226a97-92d4-48f0-a3d4-c28254f266cc",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26338745,
-    "file_name": "actor-not-relevant.png",
-    "file_size": 853035,
-    "content_type": "image/png",
-    "created_at": "2025-12-10T16:56:39.738+00:00",
-    "height": 630,
-    "width": 1200,
-    "storage_key": "395c9fa9-f98a-4bd7-8a76-61be5a142333",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "f8226a97-92d4-48f0-a3d4-c28254f266cc",
-  "image_right_storage_key": "395c9fa9-f98a-4bd7-8a76-61be5a142333",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Actor relevant](https://dev.epicgames.com/community/api/documentation/image/f8226a97-92d4-48f0-a3d4-c28254f266cc)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Dynamically spawned, replicated actors are destroyed on the client when they are no longer relevant. This is why the secondary actor is no longer visible to the primary actor in this case.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+_Actor relevant_
+
+![Actor not relevant](https://dev.epicgames.com/community/api/documentation/image/395c9fa9-f98a-4bd7-8a76-61be5a142333)
+
+_Actor not relevant_
+
+> [!NOTE]
+> Dynamically spawned, replicated actors are destroyed on the client when they are no longer relevant. This is why the secondary actor is no longer visible to the primary actor in this case.
 
 ## Obtain an Actor’s Relevancy
 
@@ -77,24 +33,8 @@ You can force any actor to be relevant by calling [AActor::ForceNetRelevant](htt
 
 You can customize actor relevancy by overriding the virtual function `AActor::IsNetRelevantFor` in your `AActor`-derived class.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Use caution when overriding <code>AActor::IsNetRelevantFor</code>. This may have unintended consequences if you are not familiar with Unreal Engine's replication system.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Use caution when overriding `AActor::IsNetRelevantFor`. This may have unintended consequences if you are not familiar with Unreal Engine's replication system.
 
 ## How Relevancy is Determined
 
@@ -118,27 +58,11 @@ For a given actor and connection, the following tests are performed:
 - If the following conditions hold, then the replication system uses the current actor’s owner’s relevancy to determine whether it is relevant for this connection: The current actor has an owner. The current actor is set to use its owner’s net relevancy.
 - If the following conditions hold, then the current actor is not relevant for this connection: The current actor is only relevant to its owner. The current actor does not have an owner. The current actor’s owner is not relevant.
 - If the following condition holds, then the system uses the current actor’s base relevancy to determine whether it is relevant for this connection: The current actor is attached to the skeleton of another actor.
-- If the following conditions hold, then the current actor is not relevant for this connection: The current actor is hidden. The current actor does not have a root component or the root component does not have collision enabled.
+- If the following conditions hold, then the current actor is not relevant for this connection: The current actor is hidden. The current actor does not have a root component or the root component does not have collision enabled. > [!NOTE] > If the current actor has no root component, then `AActor::IsNetRelevantFor` logs a warning and asks if the actor should be always relevant.
 - If the following conditions hold, then the current actor is relevant for this connection: The Game Network Manager ([AGameNetworkManager](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/AGameNetworkManager?application_version=5.5)) is set to use distance-based relevancy. The current actor is within the relevancy distance.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This relevancy logic is for the base <code>AActor</code> class. Other <code>AActor</code>-derived classes may contain different network relevancy logic. For example, the <code>APawn</code> and <code>APlayerController</code> classes override <code>AActor::IsNetRelevantFor</code>. Therefore, they have different conditions for relevancy. See <code>Pawn.cpp</code> and <code>PlayerController.cpp</code> for more information.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This relevancy logic is for the base `AActor` class. Other `AActor`-derived classes may contain different network relevancy logic. For example, the `APawn` and `APlayerController` classes override `AActor::IsNetRelevantFor`. Therefore, they have different conditions for relevancy. See `Pawn.cpp` and `PlayerController.cpp` for more information.
 
 ## Customize Relevancy Settings
 

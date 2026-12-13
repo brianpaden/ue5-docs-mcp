@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of the Offset modeling tool.
+
 The **Offset** tool adjusts the position of a mesh's vertices by a specified amount along its normal, such as creating additional details, like a cobblestone pattern, in highly tessellated geometry.
 
 |  |  |
@@ -15,14 +17,14 @@ The tool is additionally helpful for:
 
 * Adding thickness to a mesh, such as a wall.
 * Growing or shrinking a solid object.
-* Creating custom [Volume Actors](https://dev.epicgames.com/documentation/unreal-engine/volume-actors-in-unreal-engine?application_version=5.8) and [Cutting Actors for fracturing](https://dev.epicgames.com/community/learning/tutorials/k84m/unreal-engine-chaos-destruction-fracture-and-clustering#:~:text=Play%20Video-,MESH%20CUT,-The%20Mesh%20fracture).
+* Creating custom [Volume Actors](volume-actors-in-unreal-engine.md) and [Cutting Actors for fracturing](https://dev.epicgames.com/community/learning/tutorials/k84m/unreal-engine-chaos-destruction-fracture-and-clustering#:~:text=Play%20Video-,MESH%20CUT,-The%20Mesh%20fracture).
 
 ## Accessing the Tool
 
 You can access the Offset tool from the following:
 
-* The **Deform** category in **Modeling Mode**. To learn more about Modeling Mode and how to access it, see [Modeling Mode Overview](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8).
-* The **Editing Tools** tab in the **Skeleton Editor**. To learn more, see [Skeleton Editing](https://dev.epicgames.com/documentation/unreal-engine/skeleton-editing-in-unreal-engine?application_version=5.8).
+* The **Deform** category in **Modeling Mode**. To learn more about Modeling Mode and how to access it, see [Modeling Mode Overview](modeling-mode-in-unreal-engine.md).
+* The **Editing Tools** tab in the **Skeleton Editor**. To learn more, see [Skeleton Editing](skeleton-editing-in-unreal-engine.md).
 
 ## Using Offset
 
@@ -37,7 +39,7 @@ To help visualize the effect of the brush on your mesh, you can toggle **Show Wi
 
 ![Weight Map](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5075d603-1ca3-44e4-8d9a-c5d66741bc5c/map-paint-tool.png)
 
-Once you are done using the tool, accept or cancel the changes in the [Tool Confirmation](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8#toolsundohistoryandacceptingchanges) panel.
+Once you are done using the tool, accept or cancel the changes in the [Tool Confirmation](modeling-mode-in-unreal-engine.md#toolsundohistoryandacceptingchanges) panel.
 
 | **Key Command** | **Operation** |
 | --- | --- |

@@ -4,15 +4,17 @@
 
 > Application Version: 5.8
 
-An example on [Event Dispatchers](https://dev.epicgames.com/documentation/unreal-engine/event-dispatchers-and-delegates-quick-start-guide-in-unreal-engine?application_version=5.8) from the [Blueprint Actor Communication](https://dev.epicgames.com/documentation/unreal-engine/actor-communication-in-unreal-engine?application_version=5.8) page demonstrates both languages of Blueprint and C++ in a feature-oriented way. This page should be considered a supplemental helper for Blueprint Scripting.
+Allows a Blueprint Class to report on its state to the Level Blueprint.
 
-
+> [!NOTE]
+>
+> An example on [Event Dispatchers](event-dispatchers-and-delegates-quick-start-guide-in-unreal-engine.md) from the [Blueprint Actor Communication](actor-communication-in-unreal-engine.md) page demonstrates both languages of Blueprint and C++ in a feature-oriented way. This page should be considered a supplemental helper for Blueprint Scripting.
 
 By binding one or more events to an **Event Dispatcher**, you can cause all of those events to fire once the Event Dispatcher is called. These events can be bound within a Blueprint Class, but Event Dispatchers also allow events to be fired within the Level Blueprint.
 
 ## Creating Event Dispatchers
 
-Event Dispatchers are created in the Blueprint Editor's [Blueprint Editor My Blueprint Panel](https://dev.epicgames.com/documentation/unreal-engine/my-blueprint-panel-in-the-blueprints-visual-scripting-editor-for-unreal-engine?application_version=5.8) tab.
+Event Dispatchers are created in the Blueprint Editor's [Blueprint Editor My Blueprint Panel](my-blueprint-panel-in-the-blueprints-visual-scripting-editor-for-unreal-engine.md) tab.
 
 To create a new Event Dispatcher:
 
@@ -40,7 +42,9 @@ To add your own inputs to the Event Dispatcher:
 3. You can also set a default value and indicate whether or not to pass the parameter by reference by expanding the entry for the parameter.
 
    ![](expanded_input_Dispatcher.png)
-   To change the location of the pin for this parameter on the edge of the node, use the up and down arrows in the expanded **Details** pane entry.
+   > [!NOTE]
+   >
+   > To change the location of the pin for this parameter on the edge of the node, use the up and down arrows in the expanded **Details** pane entry.
 
 ## Using Event Dispatchers
 
@@ -52,4 +56,10 @@ Event, bind, and unbind nodes can be added in both the Blueprint Class and the L
 
 * In the Blueprint Class, this pin is automatically set to **Self**. This means that the event list is changed for the class, so every instance of the class will be changed.
 * In the Level Blueprint, this pin must be connected to a reference to an instance of the class in the level. This means that the event list will only be changed for that particular instance of the class.
-  The [Level Blueprint documentation](https://dev.epicgames.com/documentation/unreal-engine/level-blueprint-in-unreal-engine?application_version=5.8#referencingactors) explains how to create any **Actor** references you might need.
+  The [Level Blueprint documentation](level-blueprint-in-unreal-engine.md#referencingactors) explains how to create any **Actor** references you might need.
+
+- [Binding and Unbinding Events](binding-and-unbinding-events-in-unreal-engine.md) — Adding and removing events from an Event Dispatcher's events list.
+
+- [Calling Event Dispatchers](calling-event-dispatchers-in-unreal-engine.md) — Calling the Event Dispatcher executes all of the currently bound events in the events list.
+
+- [Creating Dispatcher Events](creating-dispatcher-events-in-unreal-engine.md) — Creating events that can be bound and added to the Event Dispatcher's events list.

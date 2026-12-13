@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Manage relationships with friends and blocked users.
+
 The **Online Services Social Interface** manages relationships between users. This includes:
 
 - Retrieving and viewing a player's friends list.
@@ -44,7 +46,7 @@ The social interface communicates its functionality primarily through the [FFrie
 | --- | --- | --- |
 | `FriendId` | `FAccountId` | Account ID of this friend. |
 | `DisplayName` | `FString` | Display the name of this friend. |
-| `Nickname` | `FString` | Local nickname for this friend. |
+| `Nickname` | `FString` | Local nickname for this friend. > [!NOTE] > Consult the documentation for your platform's online services for availability. |
 | `Relationship` | `ERelationship` | Relationship to this friend. |
 
 ### Enumerated Classes
@@ -77,28 +79,12 @@ Meanwhile, the second online player accepts the invitation. A call to `AcceptFri
 
 While playing with their new friend, the player meets another online player. This time, the player decides they do not wish to interact with this online player in the future. The player proceeds to block this online player. The player can see the online players they have blocked by querying their blocked list. `QueryBlockedUsers` caches the information in the interface and a subsequent call to `GetBlockedUsers` retrieves the list of blocked players. If the online player in question does not appear in this list, a call to `BlockUser` adds the online player to the player's blocked list.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Depending on your platform, the Invite and Block APIs may bring up a platform dialogue to perform the associated action. Consult the documentation for your particular platform for more information.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Depending on your platform, the Invite and Block APIs may bring up a platform dialogue to perform the associated action. Consult the documentation for your particular platform for more information.
 
 ## Converting Code from Online Subsystem
 
-The Online Services Social Interface is responsible for all code previously handled by the [Online Subsystem](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-in-unreal-engine?application_version=5.8) [Friends Interface](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-friends-interface-in-unreal-engine?application_version=5.5).
+The Online Services Social Interface is responsible for all code previously handled by the [Online Subsystem](online-subsystem-in-unreal-engine.md) [Friends Interface](online-subsystem-friends-interface-in-unreal-engine.md).
 
 ## More Information
 
@@ -106,24 +92,12 @@ The Online Services Social Interface is responsible for all code previously hand
 
 Consult the `Social.h` header file directly for more information as needed. The social interface header file `Social.h` is located in the directory:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "Engine\\Plugins\\Online\\OnlineServices\\Source\\OnlineServicesInterface\\Public\\Online",
-  "lines_of_code": 1,
-  "id": 150053,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTAwNTMsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNjo0NCswMDowMCJ9--06fd097e5f6e52c32e4cda3fac0eac3c1691c46eb11b1d6515ba32f5a12f859c",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+Engine\Plugins\Online\OnlineServices\Source\OnlineServicesInterface\Public\Online
 ```
 
-For instructions on how to obtain the UE source code, see our documentation on [Downloading Unreal Engine Source Code](https://dev.epicgames.com/documentation/unreal-engine/downloading-source-code-in-unreal-engine?application_version=5.8).
+For instructions on how to obtain the UE source code, see our documentation on [Downloading Unreal Engine Source Code](downloading-source-code-in-unreal-engine.md).
 
 ### Function Parameters and Return Types
 
-See the [Functions](https://dev.epicgames.com/documentation/unreal-engine/overview-of-online-services-in-unreal-engine?application_version=5.5#functions) section of the Online Services Overview page for an explanation of function parameters and return types, including how to pass parameters and processing the results when functions return.
+See the [Functions](overview-of-online-services-in-unreal-engine.md#functions) section of the Online Services Overview page for an explanation of function parameters and return types, including how to pass parameters and processing the results when functions return.

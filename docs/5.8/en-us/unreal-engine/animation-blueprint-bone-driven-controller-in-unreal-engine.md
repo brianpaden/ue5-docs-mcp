@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
-With the **Bone Driven Controller** [Animation Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8) node, you can dynamically affect the motion of a **Target Object**, such as another [Bone](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8), **Morph Target** or **Material Parameter**.
+Describes the Bone Driven Controller node which allows a 'Driver' bone to dynamically affect the motion of a target object.
+
+With the **Bone Driven Controller** [Animation Blueprint](animation-blueprints-in-unreal-engine.md) node, you can dynamically affect the motion of a **Target Object**, such as another [Bone](skeletons-in-unreal-engine.md), **Morph Target** or **Material Parameter**.
 
 ## Overview
 
-With this node, you can apply motion data from the **Source Bone** to dynamically adjust another object on the [Skeletal Mesh](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-assets-in-unreal-engine?application_version=5.8), such as a character's accessory object, to avoid geometry intersections during an animation.
+With this node, you can apply motion data from the **Source Bone** to dynamically adjust another object on the [Skeletal Mesh](skeletal-mesh-assets-in-unreal-engine.md), such as a character's accessory object, to avoid geometry intersections during an animation.
 
 ![bone driven controller animation blueprint node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a1f6d7cd-0b5d-49b8-add0-379e75484c8d/bonedrivencontroller.png)
 
@@ -21,7 +23,7 @@ Here the character's arm bone has been selected as the **Source Bone**, and the 
 
 ## Set Up
 
-The Bone Driven Controller node operates within **Component Space**, so a [space conversion](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-component-space-conversion-in-unreal-engine?application_version=5.8) will need to occur to implement the node within your character's Animation Blueprint.
+The Bone Driven Controller node operates within **Component Space**, so a [space conversion](animation-blueprint-component-space-conversion-in-unreal-engine.md) will need to occur to implement the node within your character's Animation Blueprint.
 
 With the **Alpha** property or pin, you can control the degree of the applied driven motion on the generated output pose. A value of **1** will fully use the generated output pose, while a value of **0** will output the source pose.
 
@@ -32,9 +34,9 @@ In the **Detail** panel of the Bone Driven Controller node, you first declare th
 With the **Multiplier** property you can declare a set value with which to multiply the **Source Bone** motion as it drives the target object.
 
 ![miltiplier properties in the details panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8f32e584-344d-40aa-9ee4-d3c85773c6d3/multi.png)
-
-
-If the **Multiplier** property is a value of 0, no motion will occur. The **Multiplier** property is ignored when a **Driving Curve** is selected.
+> [!NOTE]
+>
+> If the **Multiplier** property is a value of 0, no motion will occur. The **Multiplier** property is ignored when a **Driving Curve** is selected.
 
 You can assign a curve to modify the **Source Bone** motion within the **Driving Curve** property. Curves can provide more precise control over how the **Source Bone**'s motion data is used to drive the target object.
 
@@ -43,9 +45,9 @@ You can assign a curve to modify the **Source Bone** motion within the **Driving
 If the **Destination Mode** property is set to **Bone**, an applied motion type must be defined. You can define how the **Source Bone** motion drives the **Target Bone**, by toggling the different axis of motion in the **Translation**, **Rotation** and **Scale** properties. You can enable any combination of these properties, and the source bone motion data will be applied to each additively.
 
 ![motion properties attributes values axis axes translation rotation scale in the details panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/73bf6c22-17cd-4a99-a74a-03a40d187d21/matrix.png)
-
-
-If there are no applied motion types selected, no motion will occur.
+> [!NOTE]
+>
+> If there are no applied motion types selected, no motion will occur.
 
 ### Debug
 
@@ -66,7 +68,7 @@ Here you can reference a list of the Bone Driven Controller node's properties.
 | **Driving Curve** | Here you can select a curve to map the **Source Bone** attribute to the target object attributes. If no curve is selected, the Bone Driven Controller node will default to using the **Multiplier** property to determine the degree of effect the **Source Bone** attribute has on the target object attributes. |
 | **Remap Source** | If enabled, the Bone Drive Controller node will clamp the **Source Bone** attribute and remap them to the curve **before** scaling the values. |
 | **Multiplier** | Applies the assigned value as a multiplier to the **Source Bone** attribute to drive the target object. |
-| **Destination Mode** | Select the type of object the **Source Bone** motion will drive. You can choose another another [Bone](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8), **Morph Target** or **Material Parameter**. |
+| **Destination Mode** | Select the type of object the **Source Bone** motion will drive. You can choose another another [Bone](skeletons-in-unreal-engine.md), **Morph Target** or **Material Parameter**. |
 | **Target Bone** | When **Bone** is selected in the **Destination Mode** property, you can select a bone to drive with the **Source Bone**. |
 | **Target Component Space** | Here you can reference the **Target Bone**'s component space. |
 | **Modification Mode** | Toggle any of the **Translation** axes (**X**, **Y**, **Z**) you want driven by the **Source Bone**. |

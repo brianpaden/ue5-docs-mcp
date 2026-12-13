@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Describes how to export a SketchUp Pro scene to a Datasmith file that you can import into Unreal Engine.
+
 Once you've installed the Datasmith Exporter plugin for SketchUp, you'll have a new *.UDATASMITH* file type available to you when you export a scene.
 
 Installing the Datasmith plugin for SketchUp adds a new toolbar.
@@ -24,6 +26,8 @@ Follow the steps below in SketchUp to export your scene using this new file type
 
 ### End Result
 
-You should now be ready to try importing your new *.udatasmith* file into the Unreal Editor. See [Importing Datasmith Content into Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/importing-datasmith-content-into-unreal-engine?application_version=5.8).
+You should now be ready to try importing your new *.udatasmith* file into the Unreal Editor. See [Importing Datasmith Content into Unreal Engine](importing-datasmith-content-into-unreal-engine.md).
 
-Along with your new `.udatasmith` file, you'll see a folder that has the same name but with the suffix `_Assets`. If you move your `.udatasmith` file to a new location, make sure that you also move this folder to the same location.
+> [!NOTE]
+>
+> Along with your new `.udatasmith` file, you'll see a folder that has the same name but with the suffix `_Assets`. If you move your `.udatasmith` file to a new location, make sure that you also move this folder to the same location.

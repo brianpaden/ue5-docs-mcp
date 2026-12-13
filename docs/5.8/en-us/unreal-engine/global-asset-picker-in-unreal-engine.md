@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use the Global Asset Picker to quickly find Assets from any folder in the Asset Tree.
+
 The **Global Asset Picker** (**Ctrl-P**) is a fast-access means of editing assets or bringing them into your levels. In some ways, it is similar to the **Content Browser** but without limiting itself to the current folder you have selected in the **Asset Tree**. So not only can you pull assets specific to your game, but also anything from `Engine`, like lights or sound emitters. Because it offers all available assets in a list format, it is not intended to be used as means for browsing. Instead, it is perfect for those moments when you know the asset (or asset type) you need and just want to quickly type part of its name into the Search Line.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/247eb728-a262-46db-833c-1e91ce483d11/gap_thegap01.png)

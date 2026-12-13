@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Misc Material Functions that do not fall into existing categories.
+
 The Misc Material functions category includes a variety of one-off functions that do not readily fit into any of the other existing categories. They are placed here to avoid too many categories with only one function inside.
 
 ## TimeWithSpeedVariable
@@ -19,9 +21,9 @@ The **TimeWithSpeedVariable** functions just like a time node, but with an optio
 | **Time (Scalar)** | The result of time multiplied by the *Speed* input. |
 
 ![Time with Speed Offset](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5d2e6ff2-9f53-4ab4-be23-4927130b67a0/time-with-speed.png)
-
-
-The Output Result will preview the node by default. In this case, the node will flicker.
+> [!NOTE]
+>
+> The Output Result will preview the node by default. In this case, the node will flicker.
 
 ## OffsetAndScaleTo1
 

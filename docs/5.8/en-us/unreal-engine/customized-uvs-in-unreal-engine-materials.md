@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Feature that allows running calculations in the vertex shader to increase performance over running them per-pixel.
+
 On GPU's, the vertex shader is run for every vertex, and the pixel shader is run for every pixel. Almost all the material nodes in Unreal Engine 4 are run for every pixel. While a **UV Coordinate** node can be either part of the vertex or pixel shader, the **CustomizedUVs** feature is only run in the vertex shader, and offers a performance increase over running the same calculations in the pixel shader. This offers an excellent way to speed up even just tiling a texture. While the system is not limited in the math you run on the UVs, the result will depend on the tessellation of your mesh.
 
 Note: Customized UVs are currently only implemented for certain component types: Static Meshes, Skeletal Meshes, BSP, landscape, and mesh particles. Notably Sprite particles do not support Customized UVs yet.
@@ -24,11 +26,14 @@ Whether or not non-linear math will produce a desirable result will depend on th
 
 *The mesh on the left is a 9x9 polygon grid, while the one on the right is a 4x4 polygon grid.*
 
+![Customized UVs Graph Example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9b4023a9-c1ce-43e2-80a6-55240cb84b07/customized-uv-graph-01.png)
+
 Click to enlarge image.
 
 In contrast, if this same math is directly inputted into a texture, it will be evaluated in the pixel shader producing the same result regardless of mesh detail.
 
-
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/44ad584b-0e7d-4eb6-b950-df1202d0ff2f/cuvs_perpixel.png)
+![Customized UVs Graph Per Pixel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ea6b9807-d5b9-49c2-972e-1567bb913e29/customized-uv-graph-02.png)
 
 Click to enlarge image.
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Understand the differences between the movement systems.
+
 We intend for the **Mover** plugin to succeed the **Character Movement Component (CMC)** system. This document aims to help you better understand the two systems' differences.
 
 ## High-Level Comparison
@@ -20,7 +22,9 @@ With Mover and Network Prediction, the server and clients simulate on a shared t
 
 Unlike CMC, the state of the Mover actor is not directly modifiable externally at any time. For example, there is no velocity property to manipulate directly. Instead, developers must use modes, instant effects, and other mechanisms to affect change during the next available simulation tick. Additionally, player-provided inputs, such as move input and button presses, must be combined into a single input command for the movement simulation tick rather than immediately affecting the Mover actor's state.
 
-Depending on your project settings, you may have player input from several game world frames contributing to a single movement simulation tick.
+> [!NOTE]
+>
+> Depending on your project settings, you may have player input from several game world frames contributing to a single movement simulation tick.
 
 ![Replication Model](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/163d6dcf-adbd-488f-bba8-3188178a6548/replication-model.png)
 
@@ -28,13 +32,13 @@ This diagram only shows the Network Prediction model, but Chaos’ Network Physi
 
 ## Other Notable Comparisons
 
-* [Movement modes](https://dev.epicgames.com/documentation/unreal-engine/mover-features-and-concepts-in-unreal-engine?application_version=5.8#movementmodes) are similar in both systems but are modular in Mover.
-* [Layered moves](https://dev.epicgames.com/documentation/unreal-engine/mover-features-and-concepts-in-unreal-engine?application_version=5.8#layeredmoves) found in Mover are similar to CMC's Root Motion Sources (RMS).
-* [Transitions](https://dev.epicgames.com/documentation/unreal-engine/mover-features-and-concepts-in-unreal-engine?application_version=5.8#transitions), [Instant Effects](https://dev.epicgames.com/documentation/unreal-engine/mover-features-and-concepts-in-unreal-engine?application_version=5.8#instanteffects), and [Movement Modifiers](https://dev.epicgames.com/documentation/unreal-engine/mover-features-and-concepts-in-unreal-engine?application_version=5.8#movementmodifiers) are new concepts implemented in Mover.
+* [Movement modes](mover-features-and-concepts-in-unreal-engine.md#movementmodes) are similar in both systems but are modular in Mover.
+* [Layered moves](mover-features-and-concepts-in-unreal-engine.md#layeredmoves) found in Mover are similar to CMC's Root Motion Sources (RMS).
+* [Transitions](mover-features-and-concepts-in-unreal-engine.md#transitions), [Instant Effects](mover-features-and-concepts-in-unreal-engine.md#instanteffects), and [Movement Modifiers](mover-features-and-concepts-in-unreal-engine.md#movementmodifiers) are new concepts implemented in Mover.
 * In CMC, the Controller and Pawn handle the basic move inputs. Mover does not make assumptions about input, leaving additional work to the project to translate inputs into the movement simulation.
 * In Mover, you can mix movement from modes and layered moves together.
 * Mover makes it easier to add custom movement modes, even from plugins and at runtime.
-* [MoverComponent](https://dev.epicgames.com/documentation/unreal-engine/mover-features-and-concepts-in-unreal-engine?application_version=5.8#movercomponent) does not require or assume a skeletal mesh as the visual representation.
+* [MoverComponent](mover-features-and-concepts-in-unreal-engine.md#movercomponent) does not require or assume a skeletal mesh as the visual representation.
 * MoverComponent requires a root SceneComponent, but it does not have to be a singular vertically-oriented capsule or even a PrimitiveComponent. This is particularly useful for creating non-humanoid characters like dogs or horses.
 * You are free to create Mover actors without collision primitives with Mover.
 * With Mover, the positive Z-axis does not have to be up.

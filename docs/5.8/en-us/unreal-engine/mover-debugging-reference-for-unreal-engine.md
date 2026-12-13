@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
+Learn how to debug your Mover project.
+
 This document covers some debugging options to help you solve problems with your **Mover** project.
 
 ## Visualization and State Readout Information
 
 ![Visualization](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6c97529f-43fe-46f8-a1e3-db0acc9b5ccd/visualization.png)
 
-You can review visualization and state readout information through the [Gameplay Debugger Tool (GDT)](https://dev.epicgames.com/documentation/unreal-engine/using-the-gameplay-debugger-in-unreal-engine?application_version=5.8).
+You can review visualization and state readout information through the [Gameplay Debugger Tool (GDT)](using-the-gameplay-debugger-in-unreal-engine.md).
 
 To activate GDT for Mover during Play In Editor (PIE):
 
@@ -18,7 +20,9 @@ To activate GDT for Mover during Play In Editor (PIE):
 2. In the GDT panel, find the number associated with the Mover category.
 3. Press the Mover category number on your numpad.
 
-GDT selects the locally-controlled player character by default, but you can change this via GDT input and `gdt.*` console commands.
+> [!NOTE]
+>
+> GDT selects the locally-controlled player character by default, but you can change this via GDT input and `gdt.*` console commands.
 
 You can find Mover logging information in the Output Log by filtering with the **LogMover** category.
 

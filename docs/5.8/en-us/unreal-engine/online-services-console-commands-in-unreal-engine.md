@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use console commands to debug and test the Online Services plugin during gameplay.
+
 You can use Online Services console commands to debug and test the Online Services plugin during gameplay.
 
 ## Execute a Console Command
@@ -22,10 +24,10 @@ The table below describes the parameters that make up an Online Services plugin 
 | --- | --- | --- |
 | `NUM` | Index number of the services you want to access. | * You can retrieve the list of services along with their numbers with the console command `OnlineServices List`. * Under normal operation, `Index=0` is the default platform service. |
 | `INTERFACE` | Interface whose functionality you want to access. | * Examples include Auth, Presence, Stats, and so on. * For a full list of interfaces, see the Interfaces section of the [Online Services Overview](https://dev.epicgames.com/documentation/404) documentation. |
-| `FUNCTION` | Function within the specified interface you want to use. | * Examples include: `UpdatePresence` within the Presence interface, `Login` within the Auth interface, and so on. * For a full list of functions available in your chosen interface, see your interface's documentation page. * You can find all available interfaces on the [Online Services Interface](https://dev.epicgames.com/documentation/unreal-engine/online-services-interfaces-in-unreal-engine?application_version=5.8) landing page. |
-| `ARG1`, `ARG2`, … | Arguments that compose the associated `Param` struct of `FUNCTION` in declared order. | * For a full list of parameters, see the [Unreal Engine API Documentation](https://docs.unrealengine.com/API/) for your desired function. * For more information about passing complex argument types, see the [Arguments](https://dev.epicgames.com/documentation/unreal-engine/online-services-console-commands-in-unreal-engine?application_version=5.8#arguments) section below. |
+| `FUNCTION` | Function within the specified interface you want to use. | * Examples include: `UpdatePresence` within the Presence interface, `Login` within the Auth interface, and so on. * For a full list of functions available in your chosen interface, see your interface's documentation page. * You can find all available interfaces on the [Online Services Interface](online-services-interfaces-in-unreal-engine.md) landing page. |
+| `ARG1`, `ARG2`, … | Arguments that compose the associated `Param` struct of `FUNCTION` in declared order. | * For a full list of parameters, see the [Unreal Engine API Documentation](https://docs.unrealengine.com/API/) for your desired function. * For more information about passing complex argument types, see the [Arguments](online-services-console-commands-in-unreal-engine.md#arguments) section below. |
 
-For examples of Online Services Console Commands, see the [Console Command Examples](https://dev.epicgames.com/documentation/unreal-engine/online-services-console-commands-in-unreal-engine?application_version=5.8#consolecommandexamples) section of this page.
+For examples of Online Services Console Commands, see the [Console Command Examples](online-services-console-commands-in-unreal-engine.md#consolecommandexamples) section of this page.
 
 ## Arguments
 
@@ -46,9 +48,9 @@ The table below provides more information about passing each of these special ty
 | **Type** | **Information** | **Examples** |
 | --- | --- | --- |
 | `FAccountId` | For an `FAccountId`, you can pass one of the following:   * Any integer from 0 to 9 to refer to the nth local user. * The output of a handle's `ToString` method prefixed by the name of the service, for example, `epic:<EPIC_ID>`. The prefix is intended to differentiate between different platforms that use a standard integer for IDs. |  |
-| `TSharedPtr` | Type in the parameter name as you normally would.  `TSharedRef` is technically implemented; however, using a `TSharedRef` will cause a crash because you cannot default construct shared references. At the moment, we recommend all console commands with shared pointers use `TSharedPtr` instead of `TSharedRef`. |  |
+| `TSharedPtr` | Type in the parameter name as you normally would.  [!WARNING]  `TSharedRef` is technically implemented; however, using a `TSharedRef` will cause a crash because you cannot default construct shared references. At the moment, we recommend all console commands with shared pointers use `TSharedPtr` instead of `TSharedRef`. |  |
 | `TOptional` | Use `null` to pass the optional value unset. |  |
-| `TVariant` | The syntax to pass a TVariant is `<TYPE>:<VALUE>`. The currently implemented types are:   * `s`: string * `i`: int64 * `i32`: int32 * `b`: bool * `u`: user (FAccountId) * `d`: double * `f`: float * `e`: enum   If you have a custom enum, you must use the macro `MAKE_VARIANT_ENUM_INFO(<YOUR_ENUM_NAME>)` for it to work properly with the Online Services console commands. If you have more than one enum, you must qualify the entire enum name, for example, `ELoginStatus::Unknown` is the fully qualified name for `Unknown`. Using `e:` with a variant with more than one enum is undefined behavior. | Here are some examples of each type with a type and value pair:   * `s:MyString` * `i:42000000000` * `i32:42` * `b:true` * `u:0` * `d:2.718` * `f:3.14` * `e:Unknown` |
+| `TVariant` | The syntax to pass a TVariant is `<TYPE>:<VALUE>`. The currently implemented types are:   * `s`: string * `i`: int64 * `i32`: int32 * `b`: bool * `u`: user (FAccountId) * `d`: double * `f`: float * `e`: enum   [!NOTE]  If you have a custom enum, you must use the macro `MAKE_VARIANT_ENUM_INFO(<YOUR_ENUM_NAME>)` for it to work properly with the Online Services console commands. If you have more than one enum, you must qualify the entire enum name, for example, `ELoginStatus::Unknown` is the fully qualified name for `Unknown`. Using `e:` with a variant with more than one enum is undefined behavior. | Here are some examples of each type with a type and value pair:   * `s:MyString` * `i:42000000000` * `i32:42` * `b:true` * `u:0` * `d:2.718` * `f:3.14` * `e:Unknown` |
 | `Objects` | Use brace-delimited syntax for objects with online metadata to declare all parameters flatly. Objects support internal objects and arrays. | Here are some examples for objects:   * `{true "AuthLogin" s:username s:password}` * `{{5 3} {4 false}}` |
 | `TArray` | Use bracket-delimited syntax for a `TArray`. Commas for separating values in the list are optional. | Here are two examples of the same `TArray` that are equivalent to each other:   * `[5, 3, 7, 9]` * `[5 3 7 9]` |
 | `TMap` | Use brace-delimited syntax for a `TMap`. `TMap` does not support rich syntax, so nested objects, arrays, and so on may not parse properly. | Here is an example of a `TMap`:   * `{licenseData=licenseDataText, kNumUsers=5}` |
@@ -61,7 +63,9 @@ This section contains a few examples of console commands that you can use with t
 * Configured the plugin for use in your project.
 * Obtained a reference to the services you wish to use in your project's code.
 
-These console commands might not behave as they do below in your project if you have not retrieved a reference to the services you wish to use and configured each interface appropriately.
+> [!WARNING]
+>
+> These console commands might not behave as they do below in your project if you have not retrieved a reference to the services you wish to use and configured each interface appropriately.
 
 ### List Available Online Services
 
@@ -119,5 +123,5 @@ This output shows that there is a single Title File registered with the backend 
 For more information about the topics discussed on this page, see the following pages:
 
 * [Online Services Overview](https://dev.epicgames.com/documentation/404)
-* [Online Services Interface](https://dev.epicgames.com/documentation/unreal-engine/online-services-interfaces-in-unreal-engine?application_version=5.8)
-* [Console Variables](https://dev.epicgames.com/documentation/unreal-engine/console-variables-cplusplus-in-unreal-engine?application_version=5.8)
+* [Online Services Interface](online-services-interfaces-in-unreal-engine.md)
+* [Console Variables](console-variables-cplusplus-in-unreal-engine.md)

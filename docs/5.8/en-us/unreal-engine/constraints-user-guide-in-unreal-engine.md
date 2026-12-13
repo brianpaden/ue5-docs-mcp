@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Physical joints used to connect two simulated rigid body objects together.
+
 If you need to create a swinging chandelier, a water wheel, or just want to keep a **Physics Body** in a general area, the **Physics Constraint Actor** is what you need. This document will cover the usage of the Physics Constraint Actor.
 
 A constraint is a type of joint. It allows you to connect two Actors (presumably one physically simulating), and also apply limits or forces. Unreal Engine has a very flexible and data-driven constraint system that allows designers to make many different types of joints simply by changing some options. The engine has a few default joint types (ball-and-socket, hinge, prismatic) but they only differ in their settings. You should feel free to start with any joint type and experiment with making your configurations.
@@ -19,6 +21,8 @@ A constraint is a type of joint. It allows you to connect two Actors (presumably
 
    ![You can designate what two Actors it will constrain by using the Details pane and expanding the Constraint category](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cd59b23d-5f0b-4e8c-8086-d726819e073a/physics-constraint-constraint-actor-properties.png)
 4. You can either use the pull-down to search for the Actor you wish to select or use the Eyedropper ![Eyedropper](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9f0f142f-e0eb-412d-bcf6-b937b6420782/eyedropper-button.png) icon to select an Actor from the viewport.
+
+   ![Select Actor 1](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c76592ac-5bfb-4ef8-b2c1-47f05880e2a2/physics-constraint-select-actor-1.png)
 5. Repeat step 4 for **Constraint Actor 2**.
 
    ![Repeat step 4 for Constraint Actor 2](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a74821f3-66b4-46b0-ab7d-c2543d3bc580/physics-constraint-selected-2.png)
@@ -40,7 +44,7 @@ A constraint is a type of joint. It allows you to connect two Actors (presumably
 
    ![Angular Limits](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6c75cadc-1e1d-4b33-9004-8ee82c45b4ca/angular-limits-1.png) ![Physics Constraint Angular](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7adb6e70-1299-46bb-b5a1-5b24aea498ce/physics-constraint-angular-cone-3.png)
 
-   Want to know what all the properties on a Physics Constraint affect? See the [Constraints Reference](https://dev.epicgames.com/documentation/unreal-engine/physics-constraint-reference-in-unreal-engine?application_version=5.8) for specific details.
+   Want to know what all the properties on a Physics Constraint affect? See the [Constraints Reference](physics-constraint-reference-in-unreal-engine.md) for specific details.
 9. Test the Physics Constraint in **Play in Editor** or **Simulate in Editor**.
 
    You may need a way to apply force to the constrained Actors depending on how you have them arranged and not all project templates have a way to do that. A **RadialForceActor** can be used. It is found in the **All Classes** tab just like the Physics Constraint Actor and is placed in the same way.
@@ -51,6 +55,8 @@ A constraint is a type of joint. It allows you to connect two Actors (presumably
 ### Skeletal Mesh Considerations
 
 If you are constraining a Skeletal Mesh, you will need to provide a **Constraint Bone** name to the appropriate property. A Bone in this case is a Physics Body in the Skeletal Mesh Physics Asset. The reason for specifying this is while the Physics Bodies will be named after the *Skinned Bone* they are associated with, a Physics Asset does not need a Physics Body for every *Skinned Bone*.
+
+![You will need to provide a Constraint Bone name to the appropriate property](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4dfe19d4-8c2c-4712-9478-9f8a9d86d919/physics-constraint-skeletal-constraint.png)
 
 ### Components in Actors
 

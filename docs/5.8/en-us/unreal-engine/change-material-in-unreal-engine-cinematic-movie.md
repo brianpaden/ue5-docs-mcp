@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to change materials for an Actor in a Sequence.
+
 The **Material Element Switcher** track is a Sequencer track that you can use to animate Materials on an Actor. This enables you to change materials on an Actor by adding keys for specific materials on the track.
 
 For this how to, we can use the Paragon Phase and Fey materials from the Epic Marketplace. You can see that we already have a Material Element Switcher for Phase's Skirt. This is so we can easily see the change in materials in contrast with the jacket.
@@ -42,3 +44,5 @@ In this example, we change the material to the **M\_Fey\_Plantseed** material.
 You can now playback the sequence and watch the materials change.
 
 ## End Result
+
+[Video: 1\_gm9lpkn2](https://dev.epicgames.com/community/api/cms/videos/1_gm9lpkn2/embed.html)

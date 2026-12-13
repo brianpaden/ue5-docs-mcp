@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+See live sound parameters, mute or solo individual sounds, and track virtualized sounds that aren't currently audible.
+
 When used together, the **Sounds**, **Plots**, and **Virtual Loops** tabs give you a full picture of every sound in your project, including what's currently playing, how it sounds the way it does, and why it might not be playing at all.
 
 The **Sounds** tab lists every currently-playing sound with its live parameters, and lets you mute or solo sounds. From there, you can send any sound's data to the **Plots** tab to see how a parameter like volume or pitch changes over time. Virtual Loops covers the sounds Unreal Engine is still tracking but not currently outputting.
@@ -28,24 +30,8 @@ Click the Filter button to filter the sounds listed. The sound filter category o
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/236e6a97-10cb-412d-a283-2c6446a1c789)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can right-click a sound to pin it and then use the filter button to filter for pinned sounds.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> You can right-click a sound to pin it and then use the filter button to filter for pinned sounds.
 
 ### Sounds Toolbar
 
@@ -65,31 +51,10 @@ Customize the data columns in the **Sounds** tab with the **Settings** menu in t
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/70eef956-f5ef-402a-8d41-96fa342bb028)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "In a hierarchical sound asset (such as a Sound Cue with several child Sound Waves), the Volume and Pitch columns show different values depending on the row you're looking at. ",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "The Sound Cue's row shows its own top-level Volume and Pitch. Each child Sound Wave's row shows an aggregated value instead. This value combines the Sound Cue's top-level value with any additional modulation applied specifically to that child Sound Wave.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> In a hierarchical sound asset (such as a Sound Cue with several child Sound Waves), the Volume and Pitch columns show different values depending on the row you're looking at.
+>
+> The Sound Cue's row shows its own top-level Volume and Pitch. Each child Sound Wave's row shows an aggregated value instead. This value combines the Sound Cue's top-level value with any additional modulation applied specifically to that child Sound Wave.
 
 | Column Name | Description |
 | --- | --- |

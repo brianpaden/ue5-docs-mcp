@@ -4,18 +4,23 @@
 
 > Application Version: 5.8
 
+Unreal Automation Tool is a generic system used to automate processes, including testing and building games.
+
 ## Overview
 
-- [Related Document](en-us/unreal-engine/unreal-automation-tool-overview-for-unreal-engine.md)
+- [Automation Tool Overview](unreal-automation-tool-overview-for-unreal-engine.md) — A host program and a set of utility libraries that enable you to script unattended processes related to Unreal Engine.
 
-- [Related Document](en-us/unreal-engine/buildgraph-for-unreal-engine.md)
+- [BuildGraph](buildgraph-for-unreal-engine.md) — Customize your builds with the BuildGraph scripting system.
 
 ## BuildGraph Reference
 
-- [Related Document](en-us/unreal-engine/buildgraph-script-anatomy-for-unreal-engine.md)
+- [BuildGraph Script Conditions](buildgraph-script-conditions-reference-for-unreal-engine.md) — Learn syntax to write BuildGraph script conditions.
+- [BuildGraph Script Types](buildgraph-script-types-reference-for-unreal-engine.md) — Learn about valid data types for BuildGraph attributes.
+- [BuildGraph Script Tasks](buildgraph-script-tasks-reference-for-unreal-engine.md) — Learn how BuildGraph can help you create custom tasks.
+- [BuildGraph Script Elements](buildgraph-script-elements-reference-for-unreal-engine.md) — Learn about BuildGraph Elements.
 
 ## Guides
 
-- [Related Document](en-us/unreal-engine/create-an-automation-project-in-unreal-engine.md)
+- [Create an Automation Project](create-an-automation-project-in-unreal-engine.md) — Add automation scripts to be compiled and run with Unreal Automation Tool.
 
-- [Related Document](en-us/unreal-engine/how-to-use-buildgraph-for-unreal-engine.md)
+- [BuildGraph Usage](how-to-use-buildgraph-for-unreal-engine.md) — This page provides sample BuildGraph Script usage.

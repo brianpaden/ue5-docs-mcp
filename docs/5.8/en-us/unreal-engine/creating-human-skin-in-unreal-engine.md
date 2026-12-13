@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Guide for setting up Human Skin Materials.
+
 ![Not using SubsurfaceProfile](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9ff88467-3616-4ec5-b6ce-76b3df2762b7/results_1.png)
 
 ![Using SubsurfaceProfile](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/49e944da-c285-4e97-aa1a-a627b08c6bd6/results_2.png)
@@ -20,15 +22,19 @@ This is because it is usually best to start with multiple photo references that 
 If at all possible, having scanned and calibrated source data would be ideal as this will help to make sure that you are getting the best possible results.
 When viewing your content inside the editor, make sure to disable the **Editor Eye Adaptation** for a more controlled environment: *Edit Menu > Project Settings > Rendering > Default Post Processing Settings > Auto Exposure*
 
-A calibrated environment can be helpful in making sure that you get the colors correct but it is not required.
+> [!TIP]
+>
+> A calibrated environment can be helpful in making sure that you get the colors correct but it is not required.
 
 For the following example, we will be working with the Skin Rendering Content example.
 If have not done so, please go ahead and download the Content Examples from the Marketplace now and open up the Skin Rendering Map.
 Also please keep in mind that the images in this document are explicitly low resolution and are not meant to be used as source work.
 
-It is extremely important that you make sure the Normal Map is correctly setup for use inside Unreal Engine. Some engines use a Normal Map where the green channel has been inverted. You can check to see if the green channel of your Normal Map has been inverted or not by comparing the colors in the following image to your Normal.
-
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5bfb6f23-7f7a-490b-bdcf-68daddb84a12/normalsetup.png)
+> [!NOTE]
+>
+> It is extremely important that you make sure the Normal Map is correctly setup for use inside Unreal Engine. Some engines use a Normal Map where the green channel has been inverted. You can check to see if the green channel of your Normal Map has been inverted or not by comparing the colors in the following image to your Normal.
+>
+> ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5bfb6f23-7f7a-490b-bdcf-68daddb84a12/normalsetup.png)
 
 Here is a list of some things that you need to be aware of before you begin to create your Skin Textures and Materials.
 
@@ -47,6 +53,8 @@ Here is a list of some things that you need to be aware of before you begin to c
 
 Below is an image of the completed Material from the Content Example map.
 While this Material does look complex, we will be breaking down what each section of the Material does in the following sections.
+
+![Skin Material Graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8cf04952-e9e0-4091-8df2-4c1202fd1a62/skin-material-graph-full-small.png)
 
 Click image for full size.
 
@@ -83,6 +91,8 @@ The number 0.35 was used as it was derived from real world Specular values that 
 
 ### Normal
 
+![Normals graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a0310dec-64a2-4de3-9c90-09beaf2e2bd2/normals-graph.png)
+
 Click image for full size.
 
 In order for your Normal Map to work correctly for skin, you need to make sure that your Normal map meets the following criteria.
@@ -104,6 +114,8 @@ A value of 1 or pure white means that the Subsurface Scattering should come thro
 A value of 0 or pure black means no Subsurface Scattering should come through.
 
 ### Pores
+
+![Pores graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2e44fe23-1538-4b34-888e-07b8165430ca/pores-graph.png)
 
 Click image for full size.
 
@@ -127,6 +139,8 @@ This computation is similar to Fresnel and was implemented like this in the Skin
 
 The Material graph components for the skin pores and fresnel effect are blended back into the broader graph using the logic shown below.
 
+![Pore Blending Logic](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/db74f8e5-cf07-4b0a-ad83-c0cf9075e82b/pore-blending-logic.png)
+
 Click image for full size.
 
 ## Using a Subsurface Profile
@@ -139,6 +153,8 @@ To change this in a Material, all you need to do is supply the Subsurface Profil
 ![Add Subsurface Profile](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c8b796e3-0ee4-41be-b688-5487125de68e/subsurface-profile.png)
 
 To change what Subsurface Profile is used inside of a Material Instance all you need to do is first check the **Override Subsurface Profile** and then supply the Subsurface Profile that you want to use in the **Subsurface Profile** section of the Material Instance.
+
+![Subsurface Profile Material Instance](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9def2140-170e-4ccc-8e21-a30ccd2244c5/subsurface-profile-instance.png)
 
 Click image for full size.
 

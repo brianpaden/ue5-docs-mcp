@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of the sample-accurate scheduling system.
+
 **Quartz** is a Blueprint-exposed scheduling system that solves timing issues between the game, audio logic, and audio rendering threads to provide sample-accurate audio playback.
 
 Quartz has many applications. For example, you can use Quartz to:
@@ -27,7 +29,9 @@ Additionally, commands issued from the game thread take time to get to the audio
 
 To further complicate matters, game thread ticks are highly variable, decoupled from audio thread timings, and susceptible to hitches during garbage collection, asset loading, and so on.
 
-These latency issues are not significant for some audio applications. Depending on CPU load or platform constraints, you might be able to tweak buffer sizes and counts to make the latency imperceptible.
+> [!NOTE]
+>
+> These latency issues are not significant for some audio applications. Depending on CPU load or platform constraints, you might be able to tweak buffer sizes and counts to make the latency imperceptible.
 
 ## How Quartz Works
 

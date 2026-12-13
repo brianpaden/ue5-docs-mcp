@@ -4,26 +4,12 @@
 
 > Application Version: 5.8
 
+Browse trace sessions to analyze with Unreal Insights.
+
 When you launch Unreal Insights, it opens to the **Session Browser** window, where you can select which trace session you want to view. This page provides a reference for the Session Browser window, for how to use it to load traces and connect to live trace sessions.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For a full overview of Unreal Insights's workflow, see the <a data-document-id=\"3234805\" href=\"https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.8\">Unreal Insights Overview</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> For a full overview of Unreal Insights's workflow, see the [Unreal Insights Overview](unreal-insights-in-unreal-engine.md).
 
 ## Connection Tab
 
@@ -56,24 +42,8 @@ A command line parameter can now start Unreal Insights in **Direct Trace** mode 
 
 For information on Trace Servers, see the [Trace](testing-and-optimizing-your-content/unreal-insights/trace-in-unreal-engine] documentation.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Connecting to a device running a game or editor, by using a device running an Unreal Insights trace server, requires that the connection details of both devices closely match. This means if they are both hardwired, they need to be on the same local network. If the device running the game is a mobile device, it must be connected using a 5G wi-fi connection (if working from home) or using a secure internal wi-fi network (working in office), not guest wi-fi access with low privileges.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Connecting to a device running a game or editor, by using a device running an Unreal Insights trace server, requires that the connection details of both devices closely match. This means if they are both hardwired, they need to be on the same local network. If the device running the game is a mobile device, it must be connected using a 5G wi-fi connection (if working from home) or using a secure internal wi-fi network (working in office), not guest wi-fi access with low privileges.
 
 ## Trace Store Tab
 
@@ -121,7 +91,7 @@ You can use the following options to load a trace for analysis:
 - If you are using Windows, drag-and-drop a `.utrace` file from Explorer over the Unreal Insights window to start analysis of the trace file.
 - Search for `.utrace` files in other locations by using the **Open Trace dropdown**.
 
-When you open a trace session, Unreal Insights opens [Timing Insights](https://dev.epicgames.com/documentation/unreal-engine/timing-insights-in-unreal-engine?application_version=5.8), which provides Insights' main profiling tools.
+When you open a trace session, Unreal Insights opens [Timing Insights](timing-insights-in-unreal-engine.md), which provides Insights' main profiling tools.
 
 ### Open Trace Dropdown
 

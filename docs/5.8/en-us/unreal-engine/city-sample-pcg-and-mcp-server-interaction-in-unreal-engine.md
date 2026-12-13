@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+An overview of using prompts with the MCP server to modify the City Sample PCG.
+
 ## Introduction
 
-The City Sample PCG and its PCG primitive framework are designed to work with an MCP server. Using the PCG graph generation skill and the shape grammar definition skill, a LLM can interact with the different PCG graphs present in the level. From basic prompts that alter a few parameters to more complex endeavors like modifying the structure of a PCG graph, the MCP server can help explore the possibilities of procedural generation with PCG and UE. Before proceeding with interacting with the City Sample PCG and an MCP server, we strongly suggest you read [Working with PCG and LLMs Using Unreal MCP](https://dev.epicgames.com/documentation/unreal-engine/working-with-pcg-and-llms-using-unreal-mcp-in-unreal-engine?application_version=5.8).
+The City Sample PCG and its PCG primitive framework are designed to work with an MCP server. Using the PCG graph generation skill and the shape grammar definition skill, a LLM can interact with the different PCG graphs present in the level. From basic prompts that alter a few parameters to more complex endeavors like modifying the structure of a PCG graph, the MCP server can help explore the possibilities of procedural generation with PCG and UE. Before proceeding with interacting with the City Sample PCG and an MCP server, we strongly suggest you read [Working with PCG and LLMs Using Unreal MCP](working-with-pcg-and-llms-using-unreal-mcp-in-unreal-engine.md).
 
 ## Basic Prompting
 

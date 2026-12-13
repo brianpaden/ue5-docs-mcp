@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Explanation of random streams and how to use them in Blueprints.
+
 **RandomStreams** allow repeatable, random numbers to be generated and used inside of Blueprints and Level Blueprints, as well as AnimBlueprints for animations. This can be extremely useful when
 setting up effects, such as scattering objects or building procedural environments, where you want a random effect, but also a consistent distribution each time the graph is evaluated. Previously,
 using random values would result in a different distribution each time the graph was evaluated, meaning moving the Blueprint or performing any action which caused the graph to be re-evaluated
@@ -16,7 +18,7 @@ RandomStreams are available as a special type of struct variable in Blueprints. 
 
 ![RandomStream Variable](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4030a77b-0038-44f9-9106-ef530cd4fc6b/variable.png)
 
-See [Creating Variables](https://dev.epicgames.com/documentation/unreal-engine/blueprint-variables-in-unreal-engine?application_version=5.8#creatingvariables) for complete instructions on how to add new variables inside Blueprint Classes or Level Blueprints.
+See [Creating Variables](blueprint-variables-in-unreal-engine.md#creatingvariables) for complete instructions on how to add new variables inside Blueprint Classes or Level Blueprints.
 
 ## RandomStream Functions
 

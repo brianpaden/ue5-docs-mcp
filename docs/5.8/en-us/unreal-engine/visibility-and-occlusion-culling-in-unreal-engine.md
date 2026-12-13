@@ -4,40 +4,55 @@
 
 > Application Version: 5.8
 
-Unreal Engine provides methods of culling for visibility and occlusion. These culling methods are useful for optimizing game performance. Each method works to reduce the number of visible Actors in the Level by setting whether they should be drawn to the screen or not. Some of these methods (such as [View Frustum](https://dev.epicgames.com/documentation/unreal-engine/visibility-and-occlusion-culling-in-unreal-engine?application_version=5.8#viewfrustum) and [Hardware Occlusion Queries](https://dev.epicgames.com/documentation/unreal-engine/visibility-and-occlusion-culling-in-unreal-engine?application_version=5.8#hardwareocclusionqueries)) can work simultaneously or are better suited to specific devices and platforms (such as [Round Robin Occlusion](https://dev.epicgames.com/documentation/unreal-engine/visibility-and-occlusion-culling-in-unreal-engine?application_version=5.8#roundrobinocclusionforvr) for virtual reality).
+An overview of available visibility and occlusion culling methods.
+
+Unreal Engine provides methods of culling for visibility and occlusion. These culling methods are useful for optimizing game performance. Each method works to reduce the number of visible Actors in the Level by setting whether they should be drawn to the screen or not. Some of these methods (such as [View Frustum](visibility-and-occlusion-culling-in-unreal-engine.md) and [Hardware Occlusion Queries](visibility-and-occlusion-culling-in-unreal-engine.md)) can work simultaneously or are better suited to specific devices and platforms (such as [Round Robin Occlusion](visibility-and-occlusion-culling-in-unreal-engine.md) for virtual reality).
 
 ## How Culling Works
 
-To get a sense of what Unreal Engine offers by default without any setup, we'll look specifically at View Frustum culling and Hardware Occlusion Queries.
+> [!NOTE]
+> To get a sense of what Unreal Engine offers by default without any setup, we'll look specifically at View Frustum culling and Hardware Occlusion Queries.
 
 The general idea of visibility and occlusion culling methods is to reduce the number of visible objects at any given time with the goal of gaining performance.
 
 For example, if we start with only what the camera can see from its position, there are only a handful of objects visible (Scene View). However, we know that is not entirely the case because there are a lot of objects around that make up the scene that just are not visible from this position (Top Down Scene View).
 
+![Scene View](https://dev.epicgames.com/community/api/documentation/image/a50ca34a-e401-4cad-a331-ebce62417fd0)
+
 Scene View
+
+![Top-down Scene View](https://dev.epicgames.com/community/api/documentation/image/daae7ce2-0eba-4819-a711-1adb571f4e91)
 
 Top Down Scene View
 
 The objects outside of the camera's field of view (the view frustum) aren't visible, and can be culled (objects outlined in red).
 
-![Scene View](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3763eb52-9920-4cdb-aa94-227288e65480/sceneviewbase.png)
+![Scene View](https://dev.epicgames.com/community/api/documentation/image/81116f1f-0e3c-4110-b578-e6b152b14738)
 
-![Scene View with | View Frustum Culled Objects Removed](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/035f4536-c514-4abf-ac47-a7637ffde718/sceneview_viewfrustumculled.png)
+_Scene View_
+
+![Scene View with | View Frustum Culled Objects Removed](https://dev.epicgames.com/community/api/documentation/image/80befeb7-18ae-4e0e-8e02-4fa7b5fc6506)
+
+_Scene View with | View Frustum Culled Objects Removed_
 
 Culled objects outside of the camera's view frustum are no longer rendered, leaving only a handful of objects within this view that are occluded by another object that need to be checked for visibility. So, during this pass, a query will be sent to the GPU to test each of these object's visibility state. Those that are occluded by another are culled from view (objects outlined in blue).
 
-![Scene View with | only objects in the View Frustum](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6d935140-811d-4d5c-a8d3-6b621649b0cb/sceneviewwithonlyoccludedobjects.png)
+![Scene View with | only objects in the View Frustum](https://dev.epicgames.com/community/api/documentation/image/23a66e1e-3772-419f-afc0-099c43d84c83)
 
-![Occluded Objects within | the View Frustum Culled](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/270e1d44-45a6-40b7-997e-6556059a53fc/sceneview_occludedobjectsremoved.png)
+_Scene View with | only objects in the View Frustum_
+
+![Occluded Objects within | the View Frustum Culled](https://dev.epicgames.com/community/api/documentation/image/033594b4-bac7-4f27-b382-5979c0f5c8b8)
+
+_Occluded Objects within | the View Frustum Culled_
 
 All objects that are outside of the view frustum or that are occluded are now culled from view. The final scene view now matches the objects we know to be visible in the scene from the camera's position.
 
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ae447558-0f06-4b44-a930-73d29fa7f264/vis_finalsceneview.png "Vis_FinalSceneView.png")
+![Image](https://dev.epicgames.com/community/api/documentation/image/1b30beb9-b02a-4270-84c9-e87b510ced37)
 
-
-Unreal Engine provides a number of culling methods, each with their own advantages and disadvantages where some are available for specific platforms.
-
-For additional information, see [Culling Methods](https://dev.epicgames.com/documentation/unreal-engine/visibility-and-occlusion-culling-in-unreal-engine?application_version=5.8#cullingmethods) below.
+> [!NOTE]
+> Unreal Engine provides a number of culling methods, each with their own advantages and disadvantages where some are available for specific platforms.
+>
+> For additional information, see [Culling Methods](visibility-and-occlusion-culling-in-unreal-engine.md) below.
 
 ### Testing Visibility with an Actor's Bounds
 
@@ -45,22 +60,19 @@ Each Actor placed in a Level has a set of bounds using a box and a sphere that 
 
 Visualize bounds of Actors in the Level Viewport by selecting **Show > Advanced > Bounds**. Alternatively, in the Skeletal Mesh Editor you can select **Character > Bounds** and in the Static Mesh Editor, select **Bounds** in the main toolbar.
 
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/de92f6cc-01ab-4e16-9971-9611bc6f6aac/actorbounds.png "ActorBounds.png")
+![Image](https://dev.epicgames.com/community/api/documentation/image/d1987f09-536f-47db-9e80-83f5c9486e3c)
 
-An Actor with its bounds (sphere and box) displayed.
+*An Actor with its bounds (sphere and box) displayed.*
 
 Each Static Mesh and Skeletal Mesh has its own bounding box and sphere that automatically scales to the size of the geometry when imported, or when scaled or rotated in the viewport.
 
 You can edit an Actor's bounds using the following ways:
 
-* By setting the **Bounds Scale** from its **Details** panel when it's selected in a Level or in a Blueprint. The **Bounds Scale** uniformly scales the bounds of an Actor, acting as a multiplier of the original scale values.
+- By setting the **Bounds Scale** from its **Details** panel when it's selected in a Level or in a Blueprint. The **Bounds Scale** uniformly scales the bounds of an Actor, acting as a multiplier of the original scale values. ![PerActorBoundsSettingsDetailsPanel.png](https://dev.epicgames.com/community/api/documentation/image/ebf41d35-8b57-48e8-8964-c819f63a23a6) *Click image for full size.*
+- By opening the Static Mesh or Skeletal Mesh Editors to apply non-uniform scaling for **Positive Bounds Extension** and **Negative Bounds Extensions** using the **Details** panel. ![Image](https://dev.epicgames.com/community/api/documentation/image/0eea8148-6a70-4319-8594-995a0dd8821d)
 
-  Click image for full size.
-* By opening the Static Mesh or Skeletal Mesh Editors to apply non-uniform scaling for **Positive Bounds Extension** and **Negative Bounds Extensions** using the **Details** panel.
-
-  ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/58ba56f1-8514-442d-b082-385d1c8869c7/actoreditorboundsextension.png "ActorEditorBoundsExtension.png")
-
-Increasing an Actor's bounds can potentially impact performance and shadow quality by keeping the Actor from being culled sooner than it would otherwise have been.
+> [!WARNING]
+> Increasing an Actor's bounds can potentially impact performance and shadow quality by keeping the Actor from being culled sooner than it would otherwise have been.
 
 ## Culling Methods
 
@@ -68,58 +80,62 @@ A culling method is used to track the visibility state of each Actor in your lev
 
 The following culling methods are applied in this order based on their cost:
 
-* [Distance](https://dev.epicgames.com/documentation/unreal-engine/visibility-and-occlusion-culling-in-unreal-engine?application_version=5.8#distance)
-* [View Frustum](https://dev.epicgames.com/documentation/unreal-engine/visibility-and-occlusion-culling-in-unreal-engine?application_version=5.8#viewfrustum)
-* [Precomputed Visibility](https://dev.epicgames.com/documentation/unreal-engine/visibility-and-occlusion-culling-in-unreal-engine?application_version=5.8#precomputedvisibility)
-* [Dynamic Occlusion](https://dev.epicgames.com/documentation/unreal-engine/visibility-and-occlusion-culling-in-unreal-engine?application_version=5.8#dynamicocclusion)
+- [Distance](visibility-and-occlusion-culling-in-unreal-engine.md#distance)
+- [View Frustum](visibility-and-occlusion-culling-in-unreal-engine.md)
+- [Precomputed Visibility](visibility-and-occlusion-culling-in-unreal-engine.md)
+- [Dynamic Occlusion](visibility-and-occlusion-culling-in-unreal-engine.md)
 
-Unreal Engine uses View Frustum culling and Hardware Occlusion Queries (Dynamic Occlusion) by default for any project. If your project has a lot of Actors this can come at a cost to GPU performance, especially in instances where there are a lot of Actors visible within the scene view.
+> [!NOTE]
+> Unreal Engine uses View Frustum culling and Hardware Occlusion Queries (Dynamic Occlusion) by default for any project. If your project has a lot of Actors this can come at a cost to GPU performance, especially in instances where there are a lot of Actors visible within the scene view.
 
 ### Distance
 
-Distance culling methods, like per-Actor settings and [Cull Distance Volumes](https://dev.epicgames.com/documentation/unreal-engine/visibility-and-occlusion-culling-in-unreal-engine?application_version=5.8#culldistancevolumes), render or don't render Actors based on the Actor's distance from the camera.
+Distance culling methods, like per-Actor settings and [Cull Distance Volumes](visibility-and-occlusion-culling-in-unreal-engine.md), render or don't render Actors based on the Actor's distance from the camera.
 
 #### Per-Actor Instance
 
 Each Actor in the level has its own settings for draw distance that can be set using the **Details** panel. There, you can set a minimum and maximum draw distance from the camera (in Unreal Units) for which this Actor should be rendered.
 
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ca1bfe44-bff1-46f4-9155-a2e53fdae9c4/peractordistancecullingsettings.png "PerActorDistanceCullingSettings.png")
+![Image](https://dev.epicgames.com/community/api/documentation/image/214a5629-bab1-4ecc-9d7a-b2ec2a79a4ae)
 
 Set the following with the Actor's draw distance settings:
 
-* The **Minimum Draw Distance** an Actor should be visible from the camera. It is the closest you can get to an Actor before it is no longer rendered.
-* The **Maximum Draw Distance** an Actor should be visible from the camera. It is the farthest you can get from an Actor before it is no longer rendered.
-* And you can view (but not edit) the **Current Maximum Draw Distance**. It displays the stored cull distance set by a [Cull Distance Volume](https://dev.epicgames.com/documentation/unreal-engine/visibility-and-occlusion-culling-in-unreal-engine?application_version=5.8#culldistancevolumes), if one exists.
+- The **Minimum Draw Distance** an Actor should be visible from the camera. It is the closest you can get to an Actor before it is no longer rendered.
+- The **Maximum Draw Distance** an Actor should be visible from the camera. It is the farthest you can get from an Actor before it is no longer rendered.
+- And you can view (but not edit) the **Current Maximum Draw Distance**. It displays the stored cull distance set by a [Cull Distance Volume](visibility-and-occlusion-culling-in-unreal-engine.md), if one exists.
 
 #### Cull Distance Volumes
 
 **Cull Distance Volumes** use an array of distances and sizes to set whether an Actor is rendered or not when within the volume. This culling method is ideal for large outdoor levels where you would have buildings or structures of some type with detailed interiors where you'd wanted to cull those objects that are too small to consider important at far distances.
 
-For additional information, see [Cull Distance Volumes](https://dev.epicgames.com/documentation/unreal-engine/cull-distance-volumes-in-unreal-engine?application_version=5.8).
+> [!NOTE]
+> For additional information, see [Cull Distance Volumes](cull-distance-volumes-in-unreal-engine.md).
 
 ### View Frustum
 
 **View Frustum** culling uses the visible screen area of the camera's field of view (FOV) to cull objects not within this space. The view frustum is a pyramidal shape that includes a near and far clipping plane which defines the closest and farthest any object should be visible within this space. All other objects are removed to save processing time.
 
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c3240e7c-664c-432c-8df4-72b408f86a17/viewfrustumdiagram.png "ViewFrustumDiagram.png")
+![Image](https://dev.epicgames.com/community/api/documentation/image/d13ebe2f-b86f-4e1a-bb6e-17dc8a2977ba)
 
 1. The **Near Clipping Plane** is the closest point to the camera that objects will be visible.
-2. The **Camera Frustum** is the pyramidal shaped representation of the visible viewing area between the near and far clip planes.
+2. The **Camera Frustum** is the pyramidal shaped representation of the visible viewing area between the near and far clip planes.
 3. The **Far Clipping Plane** is the farthest point from the camera that objects will be visible.
 
 Visualize the view frustum while editing in the Level Viewport by selecting   **Show > Advanced** and enable **Camera Frustum**.
 
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0e5dd46f-54e1-4eb6-842f-07a2e60b7b15/viewfrustumscenecamerafrustum.png "ViewFrustumSceneCameraFrustum.png")
+![Image](https://dev.epicgames.com/community/api/documentation/image/be288436-eb23-4543-b876-3ba9c55eb592)
 
-Camera frustum visualization enabled.
+*Camera frustum visualization enabled.*
 
-For additional information, see the [How Culling Works](https://dev.epicgames.com/documentation/unreal-engine/visibility-and-occlusion-culling-in-unreal-engine?application_version=5.8#howcullingworks) section above.
+> [!NOTE]
+> For additional information, see the [How Culling Works](visibility-and-occlusion-culling-in-unreal-engine.md) section above.
 
 ### Precomputed Visibility
 
 **Precomputed Visibility Volumes** store the visibility state of non-movable Actors in cells placed above shadow casting surfaces. This culling method generates visibility data offline (during a lighting build) and works best for small to medium-sized levels. Precomputed visibility is ideal for lower-end hardware and mobile devices. For such hardware and devices, when considering performance costs, you'll gain the most by trading rendering thread costs that are more expensive for runtime memory ones where there is more flexibility with regards to performance.
 
-For additional information, see [Precomputed Visibility Volumes](https://dev.epicgames.com/documentation/unreal-engine/precomputed-visibility-volumes-in-unreal-engine?application_version=5.8).
+> [!NOTE]
+> For additional information, see [Precomputed Visibility Volumes](precomputed-visibility-volumes-in-unreal-engine.md).
 
 ### Dynamic Occlusion
 
@@ -131,13 +147,14 @@ Unreal Engine uses the scene depth buffer when issuing occlusion queries. It ena
 
 The primary dynamic occlusion method employed is **Hardware Occlusion Queries**, which issues visibility checks to the GPU each frame as a query per-Actor. The Actor's visibility is read back one frame later—which can sometimes have the adverse effect of causing them to "pop" in if the camera is moving very fast. The cost of hardware occlusion scales with the number of queries performed on the GPU. Use Distance and Precomputed Visibility methods to reduce the number of queries performed each frame by the GPU.
 
-Hardware occlusion queries are enabled by default and will work on any platform that supports it, including some higher-end mobile devices that support **ES 3.1** or higher on [iOS](https://dev.epicgames.com/documentation/unreal-engine/ios-ipados-and-tvos-in-unreal-engine?application_version=5.8) and **Vulkan** on [Android](https://dev.epicgames.com/documentation/404). Devices that do not support hardware occlusion queries can disable it from the **Project Settings** under **Rendering > Culling** by unchecking **Occlusion Culling** or by setting the following console variable in a device config file:
+Hardware occlusion queries are enabled by default and will work on any platform that supports it, including some higher-end mobile devices that support **ES 3.1** or higher on [iOS](sharing-and-releasing-projects\iOS-and-tvOS) and **Vulkan** on [Android](sharing-and-releasing-projects\android). Devices that do not support hardware occlusion queries can disable it from the **Project Settings** under **Rendering > Culling** by unchecking **Occlusion Culling** or by setting the following console variable in a device config file:
 
-```
+```cpp
       r.AllowOcclusionQueries=0
 ```
 
-For additional information on the cost of dynamic occlusion, see [Performance Statistics](https://dev.epicgames.com/documentation/unreal-engine/visibility-and-occlusion-culling-in-unreal-engine?application_version=5.8#performancestatistics)  below.
+> [!NOTE]
+> For additional information on the cost of dynamic occlusion, see [Performance Statistics](visibility-and-occlusion-culling-in-unreal-engine.md)  below.
 
 ##### Hierarchical Z-Buffer Occlusion
 
@@ -145,7 +162,7 @@ For additional information on the cost of dynamic occlusion, see [Performance St
 
 HZB Occlusion can be enabled by using the following console command:
 
-```
+```cpp
       r.HZBOcclusion=1
 ```
 
@@ -155,7 +172,7 @@ HZB Occlusion can be enabled by using the following console command:
 
 Enable Round Robine Occlusion in your .ini config file or at runtime using the following console variable:
 
-```
+```cpp
      vr.RoundRobinOcclusion=1
 ```
 
@@ -167,25 +184,25 @@ For example, for Precomputed Visibility, you would want to keep an eye on how m
 
 Call the stats window by entering **stat initviews** into the console window.
 
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ac11539c-7b29-4d90-8e3a-2148b15f9bcc/statinitviews.png "StatInitViews.png")
+![Image](https://dev.epicgames.com/community/api/documentation/image/965e34ea-a45a-46a1-a9d6-83d982031c6e)
 
 The stats displayed are broken up into two sections: **Cycle Counters** and **Counters**. The Cycle Counter stats focus on the number of rendering cycles in milliseconds (ms) that it took to process primitives. There you'll focus on the **View Visibility**, **Occlusion Cull**, **View Relevance**, and **Frustum Cull**. The Counter stats add all the primitives that have been processed in the current view.
 
 Keep the following in mind when testing visibility and occlusion culling:
 
-* Occlusion culling is disabled in **Wireframe** view mode.
-* Use the hotkey **G** to switch to gamemode view while working in the viewport to see some culling methods, like Cull Distance Volumes or Precomputed Visibility Volumes.
-* For the most accurate results, use Stat InitViews statistics when in **Play-In-Editor** (PIE) or **Standalone Game**. Geometry for the Actors that represent Lights, Cameras, and others will be included when calculating visibility and occlusion culling results.
-* Keep an eye on **Visible Static Mesh Elements** because it is the single biggest contributor to rendering thread time and should be carefully watched and optimized.
+- Occlusion culling is disabled in **Wireframe** view mode.
+- Use the hotkey **G** to switch to gamemode view while working in the viewport to see some culling methods, like Cull Distance Volumes or Precomputed Visibility Volumes.
+- For the most accurate results, use Stat InitViews statistics when in **Play-In-Editor** (PIE) or **Standalone Game**. Geometry for the Actors that represent Lights, Cameras, and others will be included when calculating visibility and occlusion culling results.
+- Keep an eye on **Visible Static Mesh Elements** because it is the single biggest contributor to rendering thread time and should be carefully watched and optimized.
 
 | Stat Name | Description |
 | --- | --- |
-| Cycle Counters |  |
+| Cycle Counters |   |
 | **View Visibility** | The amount of frame time spent to process Actor visibility queries. |
 | **Occlusion Cull** | The amount of frame time spent to query the scene for Actors within the view frustum that were occluded by other Actors. |
 | **Frustum Cull** | The amount of frame time spent to query if an Actor's bounds were within the view frustum. |
 | **Decompress Occlusion** | The amount of frame time it took to load the precomputed visibility. |
-| Counters |  |
+| Counters |   |
 | **Processed Primitives** | The total number of Actors that are being processed in the scene. |
 | **Frustum Culled Primitives** | The number of primitives culled when not within the view frustum FOV. |
 | **Occluded Primitives** | The number of Actors that are occluded by other Actors from within the view frustum FOV. |
@@ -201,19 +218,22 @@ Below are debugging options you can use for visibility and occlusion culling.
 
 You can use a visualization command while working in the Editor to check if an Actor is occluded.
 
-```
+```cpp
      r.VisualizeOccludedPrimitives 1
 ```
 
 When enabled, a green bounding box is drawn around any occluded Actor.
 
-If you have a lot of Actors in your Level, this visualization may not be a useful debugging method without hiding some parts of your Level and their contained Actors.
+> [!NOTE]
+> If you have a lot of Actors in your Level, this visualization may not be a useful debugging method without hiding some parts of your Level and their contained Actors.
 
+![Visualized Occluded Actors](https://dev.epicgames.com/community/api/documentation/image/fac9e065-900e-47e8-8f0b-bd5e4100043a)
 
+_Visualized Occluded Actors_
 
-![Visualized Occluded Actors](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ca7a33c6-bf70-4251-96a7-6a4dfc1870c9/visoccludedactors1.png)
+![Hidden Geometry to | show occluded Actors](https://dev.epicgames.com/community/api/documentation/image/549728ef-616e-4c2e-9ab8-6593d481b265)
 
-![Hidden Geometry to | show occluded Actors](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/50269d6b-ce10-4155-bb8e-00a1b384fcf9/visoccludedactors2.png)
+_Hidden Geometry to | show occluded Actors_
 
 In this example, note that only Actors fully occluded by the walls and doors are occluded. The ones on the right visible through the hole in the wall are not fully occluded.
 
@@ -223,13 +243,17 @@ You can "freeze" the rendering state for Actors in your Level while working in t
 
 Enter the command `FreezeRendering` from the view you want, like the example below.
 
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/df4ccbd5-efff-4976-aeca-a4c654a806b8/freezerendering.png "FreezeRendering.png")
+![Image](https://dev.epicgames.com/community/api/documentation/image/d03b65b9-2f17-48df-8f20-fa9dd765f276)
 
 Once entered, freely move around the scene to see the occlusion result. When moving the view to be behind the wall, objects fully occluded are not rendered and the Actors that were not fully occluded still are.
 
-![Normal Scene View](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/945afd8e-b9a2-4b5a-8942-6872e197e5ad/freezerenderingstate2.png)
+![Normal Scene View](https://dev.epicgames.com/community/api/documentation/image/652cf7e1-ad72-4ee7-99f3-bf0cc56a070d)
 
-![Freeze Rendering from | original camera view](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0bf45cd2-b635-49f6-bf39-1b933c8c7998/freezerenderingstate1.png)
+_Normal Scene View_
+
+![Freeze Rendering from | original camera view](https://dev.epicgames.com/community/api/documentation/image/2aaca700-bff2-4b4d-a1a4-85ec0fdbc5d3)
+
+_Freeze Rendering from | original camera view_
 
 Use the following commands to freeze rendering states for other types of Actors:
 
@@ -247,8 +271,12 @@ You can use **Game View** mode to get a sense of what the game will look like wh
 
 Enable Game View using the keyboard shortcut **G** or use the viewport dropdown menu and select **Game View** while working in the Editor.
 
-![Editor View](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1bce56cc-9de4-416f-bb70-d159830eea75/gameview1.png)
+![Editor View](https://dev.epicgames.com/community/api/documentation/image/b88cae57-2279-4f10-b528-55a42128644b)
 
-![Game View ](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/798bd856-c9d9-41d0-8f47-4bd1b80c2de0/gameview2.png)
+_Editor View_
 
-When **Game View** is enabled, Actor icons are hidden (like they would be in-game), such as those for Lights and Particle Systems. If you're using [Cull Distance Volumes](https://dev.epicgames.com/documentation/unreal-engine/visibility-and-occlusion-culling-in-unreal-engine?application_version=5.8#culldistancevolumes) or [Precomputed Visibility Volumes](https://dev.epicgames.com/documentation/unreal-engine/visibility-and-occlusion-culling-in-unreal-engine?application_version=5.8#precomputedvisibility) (and are in the cell), you'll immediately see the culling results of those volumes depending on their culling aggressiveness.
+![Game View](https://dev.epicgames.com/community/api/documentation/image/264dd2cd-ec76-4235-acf3-16c13dd352c1)
+
+_Game View_
+
+When **Game View** is enabled, Actor icons are hidden (like they would be in-game), such as those for Lights and Particle Systems. If you're using [Cull Distance Volumes](visibility-and-occlusion-culling-in-unreal-engine.md) or [Precomputed Visibility Volumes](visibility-and-occlusion-culling-in-unreal-engine.md) (and are in the cell), you'll immediately see the culling results of those volumes depending on their culling aggressiveness.

@@ -1,6 +1,6 @@
 # Visual Log Oriented Box
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/VisualLogOrientedBox
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/visuallogorientedbox
 
 > Application Version: 5.8
 

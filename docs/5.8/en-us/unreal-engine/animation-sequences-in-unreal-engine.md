@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+Animation assets that contains animations for skeletal meshes.
+
 ## Overview
 
-An Animation Sequence is an animation asset that contains animation data that can be played on a [Skeletal Mesh](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-assets-in-unreal-engine?application_version=5.8) to animate a character. An Animation Sequence contains keyframes that specify the position, rotation, and scale of the Skeletal Mesh's [Skeleton](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8) at specific points in time. By blending between keyframes during sequential playback, the Skeleton's motion animates the Mesh.
+An Animation Sequence is an animation asset that contains animation data that can be played on a [Skeletal Mesh](skeletal-mesh-assets-in-unreal-engine.md) to animate a character. An Animation Sequence contains keyframes that specify the position, rotation, and scale of the Skeletal Mesh's [Skeleton](skeletons-in-unreal-engine.md) at specific points in time. By blending between keyframes during sequential playback, the Skeleton's motion animates the Mesh.
 
 ![animation sequence demo](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/04aa9a45-2d88-45f7-8d4c-d2fdba103c37/sequencedemo.gif)
 
@@ -41,7 +43,7 @@ The **FBX Import Options** window contains the following configurable properties
 | **Frame Import Range** | Defines the frame range that will be used when importing animations. Only used when **Animation Length** is set to **Set Range**. |
 | **Default Sample Rate** | If enabled, all present animation curves will be sampled at 30fps. |
 | **Custom Sample Rate** | Defines a custom sample rate to import animation data. If this is set to 0, Unreal Engine will automatically find the best sample rate. |
-| **Import Custom Attribute** | If enabled, imports any FBX attribute as a [Curve](https://dev.epicgames.com/documentation/unreal-engine/animation-curves-in-unreal-engine?application_version=5.8), or as an [Animation Attribute](https://dev.epicgames.com/documentation/unreal-engine/fbx-attributes-in-unreal-engine?application_version=5.8). |
+| **Import Custom Attribute** | If enabled, imports any FBX attribute as a [Curve](animation-curves-in-unreal-engine.md), or as an [Animation Attribute](fbx-attributes-in-unreal-engine.md). |
 | **Delete Existing Custom Attribute Curves** | If enabled when re-importing, any present custom-attribute curves will be deleted. |
 | **Delete Existing Non Curve Custom Attributes** | If enabled when re-importing, all previous non-curve attributes will be deleted. |
 | **Import Bone Tracks** | If enabled, bone transform tracks will be imported. If disabled, all bone transform tracks will be discarded. It can be useful to discard bone transform tracks when working with curves-only animations. |
@@ -55,30 +57,32 @@ The **FBX Import Options** window contains the following configurable properties
 Using the **Skeleton** property in the **Import Settings** window, you can choose a Skeleton which drives your imported animations. Leaving this property blank will import any skeletal structure found in the FBX file as a new Skeleton.
 
 ![select skeleton option when importing an fbx file](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ce1882dc-d611-40e1-93e3-09736dc95cbb/skeletonselection.png)
-
-
-In order to drive any imported animations using an existing Skeleton, the animation must be using a similar skeleton. Unreal Engine will automatically match bones from the animation to match the existing Skeleton's bones using the bone **names** and **hierarchy** in the [Skeleton Tree](https://dev.epicgames.com/documentation/unreal-engine/skeleton-editor-in-unreal-engine?application_version=5.8#skeletontree).
+> [!NOTE]
+>
+> In order to drive any imported animations using an existing Skeleton, the animation must be using a similar skeleton. Unreal Engine will automatically match bones from the animation to match the existing Skeleton's bones using the bone **names** and **hierarchy** in the [Skeleton Tree](skeleton-editor-in-unreal-engine.md#skeletontree).
 
 Ensure the **Import Animation** option is enabled and select **Import**.
 
 ![enable import animations and click import](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/df6f17ff-2c43-4c12-bbbe-3cf596d55595/importanimations.png)
-
-
-When importing multiple FBX files at once, you can use **Import All** to import all selected FBX files with the same **FBX Import Options**.
+> [!NOTE]
+>
+> When importing multiple FBX files at once, you can use **Import All** to import all selected FBX files with the same **FBX Import Options**.
 
 After the import process is complete, your animation will now appear as an Animation Sequence Asset in the Content Browser.
 
-Animations with non-whole end frame values will not import into Unreal Engine correctly.
+> [!WARNING]
+>
+> Animations with non-whole end frame values will not import into Unreal Engine correctly.
+>
+> ![maya timeline showing an animation ending frame value of a decimal error importing animation](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/42d95520-ddcf-4bdd-9b6c-5832fac6fd9f/endingframe.png)
+>
+> You can correct this issue by importing the animation Sequenece into an external DCC and editing the end frame to a whole frame value or by setting the **Animation Length** property in the FBX Import Options to **Frame Range** and manually setting the **Frame Import Range** property in the Advanced section.
 
-![maya timeline showing an animation ending frame value of a decimal error importing animation](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/42d95520-ddcf-4bdd-9b6c-5832fac6fd9f/endingframe.png)
-
-You can correct this issue by importing the animation Sequenece into an external DCC and editing the end frame to a whole frame value or by setting the **Animation Length** property in the FBX Import Options to **Frame Range** and manually setting the **Frame Import Range** property in the Advanced section.
-
-For more information on importing animations into Unreal Engine, see [FBX Animation Pipeline](https://dev.epicgames.com/documentation/unreal-engine/fbx-animation-pipeline-in-unreal-engine?application_version=5.8) and [Importing Animations Using FBX](https://dev.epicgames.com/documentation/unreal-engine/importing-animations-using-fbx-in-unreal-engine?application_version=5.8).
+For more information on importing animations into Unreal Engine, see [FBX Animation Pipeline](fbx-animation-pipeline-in-unreal-engine.md) and [Importing Animations Using FBX](importing-animations-using-fbx-in-unreal-engine.md).
 
 ### Sequencer
 
-Using [Sequencer](https://dev.epicgames.com/documentation/unreal-engine/fk-control-rig-in-unreal-engine?application_version=5.8), you can create animations in Unreal Engine with just a Skeletal Mesh. This can be useful if you want to save animations as a new Animation Sequence, when using the [Animation Track](https://dev.epicgames.com/documentation/unreal-engine/cinematic-animation-track-in-unreal-engine?application_version=5.8), or when animating using [Control Rig](https://dev.epicgames.com/documentation/unreal-engine/animating-with-control-rig-in-unreal-engine?application_version=5.8).
+Using [Sequencer](fk-control-rig-in-unreal-engine.md), you can create animations in Unreal Engine with just a Skeletal Mesh. This can be useful if you want to save animations as a new Animation Sequence, when using the [Animation Track](cinematic-animation-track-in-unreal-engine.md), or when animating using [Control Rig](animating-with-control-rig-in-unreal-engine.md).
 
 To create a new Animation Sequence from an animation created using Sequencer, **right-click** the Skeletal Mesh Actor track and select **Bake Animation Sequence** from the context menu.
 
@@ -86,11 +90,11 @@ To create a new Animation Sequence from an animation created using Sequencer, **
 
 You can also create unique variants and modified versions of Sequences by editing existing animations with FK Control Rig.
 
-For more information on Control Rig and how you can use Control Rig to animate characters in Unreal Engine, see the [Control Rig](https://dev.epicgames.com/documentation/unreal-engine/control-rig-in-unreal-engine?application_version=5.8) documentation.
+For more information on Control Rig and how you can use Control Rig to animate characters in Unreal Engine, see the [Control Rig](control-rig-in-unreal-engine.md) documentation.
 
 ## Editing Animation Sequences
 
-When working with Animation Sequences, you can make additive edits and adjustments to existing animations using the [Animation Sequence Editor](https://dev.epicgames.com/documentation/unreal-engine/animation-sequence-editor-in-unreal-engine?application_version=5.8). Within the Animation Sequence Editor, you can preview playback, tweak animations with additive layers, and add notfies and curves.
+When working with Animation Sequences, you can make additive edits and adjustments to existing animations using the [Animation Sequence Editor](animation-sequence-editor-in-unreal-engine.md). Within the Animation Sequence Editor, you can preview playback, tweak animations with additive layers, and add notfies and curves.
 
 ![animation sequence editor window](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/59cc759e-cfe7-48e9-81f6-1a1b80063d67/animationsequenceeditor.png)
 
@@ -108,7 +112,7 @@ After manipulating a bone, add a key with **Add Key** in the **Toolbar** to save
 
 The additive track will blend the bones' positions to match their manipulated positions at the added keyframes.
 
-For more information about Bone Manipulation, see the [Bone Manipulation](https://dev.epicgames.com/documentation/unreal-engine/skeleton-editor-in-unreal-engine?application_version=5.8#bonemanipulation) section of the Skeleton Editor documentation.
+For more information about Bone Manipulation, see the [Bone Manipulation](skeleton-editor-in-unreal-engine.md#bonemanipulation) section of the Skeleton Editor documentation.
 
 ### Record Feature
 
@@ -130,11 +134,13 @@ If your project is using a combination of different Skeletons and Skeletal Meshe
 
 ![IK rig retargeting example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f39f30e7-6d54-48d1-9e42-b084f3f517af/retargeter3.gif)
 
-For Skeletal Meshes that do not share the same Skeleton but have **identical skeletal structures**, you can define their Skeletons as **Compatible** to share Animation Sequences. See the [Compatible Skeletons](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8#compatibleskeletons) section of the **Skeleton** documentation for more information.
+For Skeletal Meshes that do not share the same Skeleton but have **identical skeletal structures**, you can define their Skeletons as **Compatible** to share Animation Sequences. See the [Compatible Skeletons](skeletons-in-unreal-engine.md#compatibleskeletons) section of the **Skeleton** documentation for more information.
 
 %animating-characters-and-objects/SkeletalMeshAnimation/AssetsFeatures/Skeleton:topic%
 
-To share Animation Sequences between Skeletal Meshes that share the same Skeleton but possess **different mesh proportions**, you can use Animation Retargeting. See the [Animation Retargeting](https://dev.epicgames.com/documentation/unreal-engine/animation-retargeting-in-unreal-engine?application_version=5.8) documentation for more information.
+To share Animation Sequences between Skeletal Meshes that share the same Skeleton but possess **different mesh proportions**, you can use Animation Retargeting. See the [Animation Retargeting](animation-retargeting-in-unreal-engine.md) documentation for more information.
+
+- [Animation Retargeting](animation-retargeting-in-unreal-engine.md) — Describes how retargeted animations can be used with multiple Skeletal Meshes, allowing you to share animations.
 
 You can use Animation Sequences from one Skeletal Mesh to create **new Animation Sequences** for another Skeletal Mesh using a different Skeleton with IK Rig Retargeting. See the [IK Rig Retargeting](https://dev.epicgames.com/documentation/404) documentation for more information.
 
@@ -160,7 +166,7 @@ The Bone Compression Settings Asset has the following configurable properties:
 
 | Property | Description |
 | --- | --- |
-| **Codecs** | Here you can define a list of animation bone compression codecs to try when compressing bone data in an Animation Sequence. The available Codes are as follows:  **Anim Compress Bitwise Compress Only**: Focuses on Bitwise compression and retains all keys. **Anim Compress Least Destructive**: Restores any present animation compression to raw data. **Anim Compress Per Track Compression**: Focuses compression to a per- track basis, and compresses each track individually. **Anim Compress Removes Every Second Key**: Removes every second key present in the animation. **Anim Compress Revolve Linear Keys**: Removes any keys that are unchanged from surrounding keys. **Anim Compress Removes Trivial Keys**: Removes any keys where position and orientation of Assets are unchanged from surrounding keys.  Empty entries in the list are ignored when running bone compression on the Animation Sequence. However, the list must contain at least one codec in order to compress the bone data. |
+| **Codecs** | Here you can define a list of animation bone compression codecs to try when compressing bone data in an Animation Sequence. The available Codes are as follows:  **Anim Compress Bitwise Compress Only**: Focuses on Bitwise compression and retains all keys. **Anim Compress Least Destructive**: Restores any present animation compression to raw data. **Anim Compress Per Track Compression**: Focuses compression to a per- track basis, and compresses each track individually. **Anim Compress Removes Every Second Key**: Removes every second key present in the animation. **Anim Compress Revolve Linear Keys**: Removes any keys that are unchanged from surrounding keys. **Anim Compress Removes Trivial Keys**: Removes any keys where position and orientation of Assets are unchanged from surrounding keys.  [!NOTE]  Empty entries in the list are ignored when running bone compression on the Animation Sequence. However, the list must contain at least one codec in order to compress the bone data. |
 | **Error Threshold** | When enabled and triggered during compression, this property will use the best codec below this error threshold. The default error threshold value is 0.1. |
 | **Force Below Threshold** | If enabled, any codec with a lower error threshold will be used until it falls below the threshold. |
 
@@ -190,3 +196,11 @@ You can apply a Curve Compression Settings Asset in the Animation Sequence's Ass
 ## Animation Sequence Features
 
 Here, you can find related Animation Sequence features you can use when working with Animation Sequences in your project.
+
+- [Animation Attributes](fbx-attributes-in-unreal-engine.md) — Import and use custom animated FBX attributes in your Animation Sequences.
+
+- [Animation Curves](animation-curves-in-unreal-engine.md) — Animate Material Parameters, Morph Targets, and other properties synchronized to your animations using Animation Curves.
+
+- [Retarget Manager](retarget-manager-in-unreal-engine.md) — Breaks down the Retarget Manager options within the Skeleton Editor.
+
+- [Animation Notifies](animation-notifies-in-unreal-engine.md) — Send and receive events synchronized to Animation Sequences using Animation Notifies.

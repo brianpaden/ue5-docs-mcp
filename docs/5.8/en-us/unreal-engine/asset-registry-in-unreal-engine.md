@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How assets are discovered by the editor and how to make it know more about asset types before they are loaded.
+
 The **Asset Registry** is an editor subsystem which gathers information about unloaded assets asynchronously as the editor loads.
 This information is stored in memory so the editor can create lists of assets without loading them.
 The information is authoritative and is kept up to date automatically as assets are changed in memory or files are changed on disk.
@@ -33,7 +35,7 @@ Here is a list of its members and descriptions:
 | `FName GroupNames` | The '`.`' delimited list of group names in which the asset is found. `NAME_None` if there were no groups. |
 | `FName AssetName` | The name of the asset without the package or groups. |
 | `FName AssetClass` | The name of the asset's class. |
-| `TMap<FName, FString> TagsAndValues` | The map of values for properties that were marked `AssetRegistrySearchable`. See [Tags and Values](https://dev.epicgames.com/documentation/unreal-engine/asset-registry-in-unreal-engine?application_version=5.8#tagsandvalues) for more information. |
+| `TMap<FName, FString> TagsAndValues` | The map of values for properties that were marked `AssetRegistrySearchable`. See [Tags and Values](asset-registry-in-unreal-engine.md#tagsandvalues) for more information. |
 
 You can also form lists using other criteria by invoking one of the following functions:
 
@@ -45,7 +47,9 @@ You can also form lists using other criteria by invoking one of the following fu
 | `GetAssetsByTagValues()` | Returns a list of assets with the specified set of tags and values. |
 | `GetAllAssets()` | Returns a list of all assets. This can be slow. |
 
-If you need to form a list of assets using multiple criteria, use `GetAssets()` and supply a `FARFilter` struct as described in the [Creating a Filter](https://dev.epicgames.com/documentation/unreal-engine/asset-registry-in-unreal-engine?application_version=5.8#creatingafilter) section.
+> [!TIP]
+>
+> If you need to form a list of assets using multiple criteria, use `GetAssets()` and supply a `FARFilter` struct as described in the [Creating a Filter](asset-registry-in-unreal-engine.md#creatingafilter) section.
 
 ## Converting FAssetData to UObject\*
 
@@ -104,7 +108,9 @@ For example (from `UTexture`):
 
 Once this flag was added to the Filter property of `UTexture`, all `UTextures` that were saved thereafter now have an entry in their `FAssetData`'s `TagsAndValues` map whose key is `Filter` and whose value is the string representation of the enum value, such as `"TF_Linear"`.
 
-This requires assets to be resaved before their properties will be discovered by the Asset Registry.
+> [!NOTE]
+>
+> This requires assets to be resaved before their properties will be discovered by the Asset Registry.
 
 If you want the Asset Registry to be able to search for information that is not directly a UProperty,
 your asset's class can implement the virtual function: GetAssetRegistryTags() to manually add key/value
@@ -166,4 +172,4 @@ For example:
 
 The Asset Registry can be used in commandlets, but gathers information synchronously instead. The `LoadModule()` call will block until the gather is complete.
 
-If your code waits for assets to be discovered asynchronously and has a [Slate UI](https://dev.epicgames.com/documentation/unreal-engine/slate-user-interface-programming-framework-for-unreal-engine?application_version=5.8) frontend, it should contain an `SAssetDiscoveryIndicator` widget to convey progress to the user.
+If your code waits for assets to be discovered asynchronously and has a [Slate UI](slate-user-interface-programming-framework-for-unreal-engine.md) frontend, it should contain an `SAssetDiscoveryIndicator` widget to convey progress to the user.

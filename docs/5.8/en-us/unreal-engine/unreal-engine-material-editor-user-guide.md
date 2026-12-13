@@ -4,22 +4,27 @@
 
 > Application Version: 5.8
 
+Learn about Unreal Engine's node-based material editor to create materials which define the appearance and surface properties of objects in your scene.
+
 The **Material Editor** is a node-based graph interface with which you can create **Materials** (also called shaders) for your project. Materials define the appearance and surface properties of the objects in your scene, including Static and Skeletal Meshes, Landscapes, UI, and VFX.
 
 The pages of this user guide will introduce you to the Material Editor interface while providing a high level overview of Material creation in Unreal Engine.
 
-It is recommended that you read the [Essential Material Concepts](https://dev.epicgames.com/documentation/unreal-engine/essential-unreal-engine-material-concepts?application_version=5.8) page before continuing below. This page provides critical background information about the Materials workflow in Unreal.
+> [!NOTE]
+> It is recommended that you read the [Essential Material Concepts](designing-visuals-rendering-and-graphics/materials/essential-concepts) page before continuing below. This page provides critical background information about the Materials workflow in Unreal Engine.
 
 ## Material Creation Workflow
 
 A very simple demonstration of the Material creation process is shown in the video below.
 
+[Video: 1_343ihe1h](https://dev.epicgames.com/community/api/cms/videos/1_343ihe1h/embed.html)
+
 As shown above, these are the steps to create a simple Material:
 
 1. Create a new **Material** asset in the Content Browser.
-2. Open the [Material Editor](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-editor-ui?application_version=5.8).
-3. Place [Material Expressions and Functions](https://dev.epicgames.com/documentation/unreal-engine/placing-material-expressions-and-functions-in-unreal-engine?application_version=5.8) in the Material Graph.
-4. Connect Material Expressions to inputs on the [Main Material Node](https://dev.epicgames.com/documentation/unreal-engine/using-the-main-material-node-in-unreal-engine?application_version=5.8) to define the Material's attributes.
+2. Open the [Material Editor](unreal-engine-material-editor-ui.md).
+3. Place [Material Expressions and Functions](designing-visuals-rendering-and-graphics/materials/material-editor-user-guide/placing-expressions-functions) in the Material Graph.
+4. Connect Material Expressions to inputs on the [Main Material Node](using-the-main-material-node-in-unreal-engine.md) to define the Material's attributes.
 5. Compile and Save the Material.
 6. Apply the Material to objects in the Level.
 
@@ -27,44 +32,46 @@ The bulk of the Material creation process occurs during steps three and four, an
 
 ## Creating a new Material
 
-1. There are two ways to create a new Material asset:
-
-   1. Click the **Add (+)** button on the left side of the Content Browser and select **Material** from the list.
-
-      ![Add menu in Content Browser](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/512d041d-e269-4642-84af-5bca771ba4d3/create-material-add.png)
-   2. You can also **right-click** anywhere in the background of the **Content Browser** and select **Material** from the context menu.
-
-      ![Right-click context menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fc70c947-b8cd-41c3-8096-98c7926eba73/create-material-right-click.png)
-2. A Material is created in the Content Browser. Rename the Material and then double-click the thumbnail to open the Material Editor.
-
-   ![Material thumbnail in Content Browser](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6bcd8714-bf1a-4394-8c8e-ebfe185ae768/double-click-thumbnail.png)
-3. The **Material Editor** opens.
+1. There are two ways to create a new Material asset: Click the **Add (+)** button on the left side of the Content Browser and select **Material** from the list. ![Add menu in Content Browser](https://dev.epicgames.com/community/api/documentation/image/c11464e9-92e0-4fc6-bb2f-6119e2243b58) You can also **right-click** anywhere in the background of the **Content Browser** and select **Material** from the context menu. ![Right-click context menu](https://dev.epicgames.com/community/api/documentation/image/57738032-59e5-4fbf-932e-fc426b93d255)
+2. A Material is created in the Content Browser. Rename the Material and then double-click the thumbnail to open the Material Editor. ![Material thumbnail in Content Browser](https://dev.epicgames.com/community/api/documentation/image/99b30bf3-37c6-40d8-8d38-b7879ba4a9e4)
+3. The **Material Editor** opens. ![Material Editor interface](https://dev.epicgames.com/community/api/documentation/image/e10aae35-ee1c-44f2-98b3-5ba429b70363)
 
 ## Using the Material Editor
 
 The five pages linked here provide detailed information about how to use the various parts of the Material Editor. These documents elaborate on the steps shown in the video at the top of the page, and are meant to teach you the practical mechanics of Material creation. It is recommended you read them in the order presented below to gain a thorough understanding of how to interact with the tools available in the Material Editor.
 
-%designing-visuals-rendering-and-graphics/materials/material-editor-user-guide/placing-expressions-functions:topic%
+- [Material Editor UI](unreal-engine-material-editor-ui.md) — A breakdown of the Material Editor user interface.
+
+- [Placing Material Expressions and Functions](placing-material-expressions-and-functions-in-unreal-engine.md) — Guide for placing Material Expressions and Functions inside the Material graph.
+
+- [Using the Main Material Node](using-the-main-material-node-in-unreal-engine.md) — Guide for setting up and using the Main Material Node
+
+- [Previewing and Applying your Materials](previewing-and-applying-your-materials-in-unreal-engine.md) — A guide for previewing Materials and applying them to Actors.
+
+- [Organizing a Material Graph](organizing-a-material-graph-in-unreal-engine.md) — How to use commenting, reroutes, and other strategies to organize Material Graphs and keep them easy to read and edit.
 
 ## Live Update Options
 
-![Material Editor Live Update options](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/29aeba0c-ff68-4b9e-af7b-06017a6b5fe6/live-update.png)
+![Material Editor Live Update options](https://dev.epicgames.com/community/api/documentation/image/bb9c8079-6fa4-420f-9625-9f1778e1de5c)
 
 When making changes to a Material network, it is useful to see immediate feedback from each change in realtime. The Material Editor offers three options under the **Live Update** menu to control which elements in the Material Editor update in real time — **Preview Material**, **Realtime Nodes**, and **All Node Previews**.
 
 Each of these options gives you the ability to toggle instantaneous feedback for a different part of the Material Editor.
 
-* **Preview Material -** This option allows for any changes to update automatically in the Material Preview viewport in real time without having to use the **Save** or **Apply** buttons.
-* **Realtime Nodes -** Nodes affected by time-based functions, such as panners, will update in realtime.
-* **All Node Previews -** This option allows for each node within the network to have its shader recompiled whenever a change is made. These changes include creation of new nodes, deletion of nodes, node connections and disconnections, and changes in properties. This recompilation is necessary so that the Material Preview drawn at that node is up to date. However, recompiling these intermediate shaders can be time-consuming, especially if your Material contains a large network. If you're experiencing long wait times after every change, you may want to deactivate **All Node Previews** option.
+- **Preview Material -** This option allows for any changes to update automatically in the Material Preview viewport in real time without having to use the **Save** or **Apply** buttons.
+- **Realtime Nodes -** Nodes affected by time-based functions, such as panners, will update in realtime.
+- **All Node Previews -** This option allows for each node within the network to have its shader recompiled whenever a change is made. These changes include creation of new nodes, deletion of nodes, node connections and disconnections, and changes in properties. This recompilation is necessary so that the Material Preview drawn at that node is up to date. However, recompiling these intermediate shaders can be time-consuming, especially if your Material contains a large network. If you're experiencing long wait times after every change, you may want to deactivate **All Node Previews** option.
 
 Consider the example below, in which a panning grid texture is multiplied by a vector expression, which supplies color.
 
-* In this example, activating **Realtime Nodes** causes the texture to pan in real time in the node's preview thumbnail. If **Realtime Nodes** is deactivated, the texture remains stationary even though the Panner is telling it to move. You may, however, notice small updates as you move your mouse around the graph area.
-* If you change the color in the vector expression, the change only appears in downstream nodes if **All Node Previews** is enabled. With this option disabled, the change in color does not propagate to node thumbnails even though the color in the vector expression indeed changed.
+[Video: 1_lopw2095](https://dev.epicgames.com/community/api/cms/videos/1_lopw2095/embed.html)
 
-When **All Node Previews** is deactivated, you can force-update all previews manually by pressing **Spacebar**. Fast iteration can be achieved by disabling **All Node Previews** and then pressing
-spacebar whenever you want to view your changes.
+- In this example, activating **Realtime Nodes** causes the texture to pan in real time in the node's preview thumbnail. If **Realtime Nodes** is deactivated, the texture remains stationary even though the Panner is telling it to move. You may, however, notice small updates as you move your mouse around the graph area.
+- If you change the color in the vector expression, the change only appears in downstream nodes if **All Node Previews** is enabled. With this option disabled, the change in color does not propagate to node thumbnails even though the color in the vector expression indeed changed.
+
+> [!TIP]
+> When **All Node Previews** is deactivated, you can force-update all previews manually by pressing **Spacebar**. Fast iteration can be achieved by disabling **All Node Previews** and then pressing
+> spacebar whenever you want to view your changes.
 
 ## Compiler Errors
 
@@ -72,14 +79,14 @@ Each time a change is made to the Material network, the Material must be compile
 
 These types of errors are indicated in two places.
 
-* The node that is generating the error will display **"ERROR!"** along its bottom.
-* The **Stats** panel will also display an error message that identifies what is causing the compiler to fail. If your Stats window is not opened, you can open it by going to **Window** > **Stats**.
+- The node that is generating the error will display **"ERROR!"** along its bottom.
+- The **Stats** panel will also display an error message that identifies what is causing the compiler to fail. If your Stats window is not opened, you can open it by going to **Window** > **Stats**.
 
 Compiler errors let you know that a problem exists and provide information about the type of Material expression they occurred on and the description of the error.
 
-![Compiler error messages on Sine node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/eed3dfc1-a7d1-4e82-85d0-4c8baa1a7735/compiler-errors.png)
+![Compiler error messages on Sine node](https://dev.epicgames.com/community/api/documentation/image/ef7914be-4a15-48a7-9b3f-b88f1d94b268)
 
-Sine node displays an error message becuase a required input is not receiving any data. This error is also displayed in the Stats panel.
+*Sine node displays an error message becuase a required input is not receiving any data. This error is also displayed in the Stats panel.*
 
 ## Material Graph Search
 
@@ -92,9 +99,11 @@ You can open this tab by going to **Window** > **Find Results**.
 Typing a full or partial keyword into the search box will perform a search against the properties of the nodes present within you your material graph. The currently selected result will be
 brought into view and highlighted.
 
+[Video: 1_fffc5daj](https://dev.epicgames.com/community/api/cms/videos/1_fffc5daj/embed.html)
+
 Searches are performed against the following property values:
 
-| **Searched Properties** | **Expression Type** |
+| Searched Properties | Expression Type |
 | --- | --- |
 | **Desc** | All Nodes |
 | **Texture** | Texture Sample |
@@ -106,8 +115,8 @@ Searches are performed against the following property values:
 You can also search for specific types of expressions by using the `NAME=` switch with your search. For example, to find all texture samples, you could use
 the following search:
 
-```
-	NAME=texture
+```cpp
+NAME=texture
 ```
 
 When a new match is clicked in the **Search** panel, it is brought into view in the graph table if it is not already visible.

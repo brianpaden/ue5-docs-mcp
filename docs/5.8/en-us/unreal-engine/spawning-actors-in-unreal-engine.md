@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Methods of creating new instances of Actors in gameplay code.
+
 ## SpawnActor Method
 
 The process of creating a new instance of an **Actor** is known as **spawning**. Spawning of Actors is performed using the `UWorld::SpawnActor()` function. This function creates a new instance
@@ -41,7 +43,7 @@ hierarchy.
 | `Instigator` | (Optional) The `APawn` that is responsible for damage done by the spawned Actor. |
 | `bNoFail` | (Optional) A `bool` that determines whether spawning will not fail if certain conditions are not met. If `true`, spawning will not fail because the class being spawned is `bStatic=true` or because the class of the template Actor is not the same as the class of the Actor being spawned. |
 | `OverrideLevel` | (Optional) The `ULevel` to spawn the Actor in, i.e. the `Outer` of the Actor. If no level is specified, the `Outer` of the `Owner` is used. If no `Owner` is specified, the persistent level is used. |
-| `bDeferConstruction` | (Optional) A `bool` that determines whether the construction script will be run. If `true`, the construction script will not be run on the spawned Actor. Only applicable if the Actor is being spawned from a [Blueprint](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8). |
+| `bDeferConstruction` | (Optional) A `bool` that determines whether the construction script will be run. If `true`, the construction script will not be run on the spawned Actor. Only applicable if the Actor is being spawned from a [Blueprint](blueprints-visual-scripting-in-unreal-engine.md). |
 | **Return Value** |  |
 | The spawned Actor in the form of an `AActor` pointer. The return value must be cast to convert to the derived type specified by `Class` parameter. |  |
 

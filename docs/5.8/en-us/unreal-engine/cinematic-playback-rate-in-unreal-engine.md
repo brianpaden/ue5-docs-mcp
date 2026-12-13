@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Speed up or slow down your Cinematics with the Time Dilation Track.
+
 The **Time Dilation Track** allows you to speed up or slow down a Cinematic Sequence. Keyframes can also be added in order to add a time warp effect to the sequence.
 
 This document explains how to create, use, and understand the Time Dilation Track.

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Sample project that demonstrates specific concepts and techniques to use in Unreal Engine.
+
 The **Content Examples** project is designed as a showcase of different technology available to you in Unreal Engine (UE). The project is set up as a collection of levels, with each level teaching a different aspect of the engine. As you move through the level, you will see a series of numbered stands that have its own example asset.
 
 Content examples are designed to be an interactive method of learning. For some of them, you must play the level in order to interact with the assets.
@@ -15,12 +17,12 @@ Open any examples within the Content Example levels, change or edit them, make y
 To create a project with the Content Examples sample project, follow these steps:
 
 1. Access the [Content Examples sample](https://fab.com/s/d435deb8d960) from **Fab** and click **Add to My Library** for the project file to show in the **Epic Games Launcher**. Alternatively, you can search for the sample project using Fab in Launcher, or the Fab plugin for UE.
-2. From the **Epic Games Launcher**, go to **Unreal Engine > Library > Fab Library** to access the project.
+2. From the **Epic Games Launcher**, go to **Unreal Engine > Library > Fab Library** to access the project. > [!NOTE] > Sample projects only appear in **Fab Library** when you install the compatible engine version.
 3. Click **Create Project** and follow the on-screen instructions to download the sample and start a new project.
 4. When the project opens, navigate the entry hallway to learn how to use the project file. Select **File > Open Level** to browse all the available content. ![Open Level](https://dev.epicgames.com/community/api/documentation/image/80477c02-9b24-46a4-b0e3-a87c9251108a)
 5. From the **Maps** folder, choose a level to explore. Click **Open** to open that level. ![Available Levels](https://dev.epicgames.com/community/api/documentation/image/6b347e71-2657-4b1a-8f4b-a188743a359c)
 
-To learn more about accessing sample content from Fab, see [Samples and Tutorials](https://dev.epicgames.com/documentation/unreal-engine/samples-and-tutorials-for-unreal-engine?application_version=5.8).
+To learn more about accessing sample content from Fab, see [Samples and Tutorials](samples-and-tutorials-for-unreal-engine.md).
 
 ## Available Content
 

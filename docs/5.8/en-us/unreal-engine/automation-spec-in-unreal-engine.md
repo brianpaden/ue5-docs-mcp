@@ -4,13 +4,17 @@
 
 > Application Version: 5.8
 
+Overview covering a new type of automation test, known as a 'Spec', which has been added to our existing automation testing framework.
+
 We have added a new type of automation test to our existing automation testing framework. This new type is known as a **Spec**. "Spec" is a term for a test that is built following the [Behavior Driven Design (BDD)](https://en.wikipedia.org/wiki/Behavior-driven_development) methodology. It is a very common methodology used in web development testing, which we adapted to our C++ framework.
 
 There are several reasons to start writing Specs, including that they:
 
 * Are self-documenting
 * Are fluent and often DRYer
-  DRY (Don't Repeat Yourself)
+  > [!NOTE]
+  >
+  > DRY (Don't Repeat Yourself)
 * Are much easier when writing threaded or latent test code
 * Isolate expectations (tests)
 * Can be used for nearly all flavors of tests (Functional, Integration, and Unit)
@@ -45,7 +49,9 @@ The only other callout is that you need to write the implementation for the `Def
 
 Specs should be defined in a file with the `.spec.cpp` extension and not have the word "Test" in the name. For example, the `FItemCatalogService` class might have the files `ItemCatalogService.h`, `ItemCatalogService.cpp`, and `ItemCatalogService.spec.cpp`.
 
-This is a suggested guideline and not a technical restriction.
+> [!NOTE]
+>
+> This is a suggested guideline and not a technical restriction.
 
 ## How to Define Your Expectations
 
@@ -71,7 +77,9 @@ Keep in mind that `Describe()` is not a test and is not executed during an actua
 
 `It()` is the bit of code that defines an actual expectation for the Spec. You can call `It()` from the root `Define()` method or from within any `Describe()` lambda. `It()` should be used ideally to just assert the expectation, but can also be used to do the final bits of setup for the scenario being tested.
 
-Generally, it is a best practice to start an `It()` call description string with the word "should", which implies "it should".
+> [!TIP]
+>
+> Generally, it is a best practice to start an `It()` call description string with the word "should", which implies "it should".
 
 ### Defining a Basic Expectation
 
@@ -129,18 +137,20 @@ The Spec test type offers several other features that make it easier to write co
 
 Here are a list of features supported by the Spec test type that can help with more complicated scenarios:
 
-* [BeforeEach and AfterEach](https://dev.epicgames.com/documentation/unreal-engine/automation-spec-in-unreal-engine?application_version=5.8#bookmark1)
-* [AsyncExecution](https://dev.epicgames.com/documentation/unreal-engine/automation-spec-in-unreal-engine?application_version=5.8#bookmark2)
-* [Latent Completion](https://dev.epicgames.com/documentation/unreal-engine/automation-spec-in-unreal-engine?application_version=5.8#bookmark3)
-* [Parameterized Tests](https://dev.epicgames.com/documentation/unreal-engine/automation-spec-in-unreal-engine?application_version=5.8#bookmark4)
-* [Redefine](https://dev.epicgames.com/documentation/unreal-engine/automation-spec-in-unreal-engine?application_version=5.8#bookmark5)
-* [Disabling Tests](https://dev.epicgames.com/documentation/unreal-engine/automation-spec-in-unreal-engine?application_version=5.8#bookmark6)
+* [BeforeEach and AfterEach](automation-spec-in-unreal-engine.md#bookmark1)
+* [AsyncExecution](automation-spec-in-unreal-engine.md#bookmark2)
+* [Latent Completion](automation-spec-in-unreal-engine.md#bookmark3)
+* [Parameterized Tests](automation-spec-in-unreal-engine.md#bookmark4)
+* [Redefine](automation-spec-in-unreal-engine.md#bookmark5)
+* [Disabling Tests](automation-spec-in-unreal-engine.md#bookmark6)
 
 #### BeforeEach and AfterEach
 
 `BeforeEach()` and `AfterEach()` are core functions to writing anything beyond the most trivial Spec. `BeforeEach()` enables you to run code before the subsequent `It()` code runs. The `AfterEach()` does the same thing, but will run the code after the `It()` code runs.
 
-Remember that each "test" is only composed of a single It() call.
+> [!NOTE]
+>
+> Remember that each "test" is only composed of a single It() call.
 
 For example:
 
@@ -303,7 +313,7 @@ For example:
 
 Each of the above code blocks will execute differently but in a guaranteed sequential order. The `BeforeEach()` block will run as a task in the `TaskGraph`, the `It()` will run on an open thread in the thread pool, and the `AfterEach()` will spin up its own dedicated thread just to run a block of code.
 
-These options are extremely handy when having to simulate scenarios that are thread sensitive, such as with the [Automation Driver](https://dev.epicgames.com/documentation/unreal-engine/automation-driver-in-unreal-engine?application_version=5.8).
+These options are extremely handy when having to simulate scenarios that are thread sensitive, such as with the [Automation Driver](automation-driver-in-unreal-engine.md).
 
 The `AsyncExecution` feature can be combined with the `Latent Completion` feature.
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Guide to taking in-game screenshots of environments and gameplay.
+
 Unreal Engine 5 (UE5) offers a multitude of different ways of taking in-game screenshots of your project.
 This document describes which tools are available for taking screenshots in UE5 and how you can use them.
 
@@ -34,40 +36,16 @@ The default behavior is to take a screenshot with a resolution 4 times greater t
 
 When running the game through the editor (PIE) or as standalone, open the command console by hitting **~** (*tilde*) and type:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "HighResShot",
-  "lines_of_code": 1,
-  "id": 75160,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo3NTE2MCwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAxOjU2OjIwKzAwOjAwIn0=--e08777cda2bcc8d713ae79278740248a278a23aa7027e2add5b0adca8f72ad1a",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+HighResShot
 ```
 
 ### Parameters
 
 The HighResShot console command takes a number of optional parameters that can control how the screenshot is taken:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "HighResShot filename=PATH (XxY OR Multiplier) CaptureX CaptureY CaptureW CaptureH bMaskUsingCustomDepth bDumpBufferVisualizationTargets bCaptureHDR bDateTimeAsFilename",
-  "lines_of_code": 1,
-  "id": 75161,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo3NTE2MSwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAxOjU2OjIwKzAwOjAwIn0=--779e6199b1739c535c6362dda908e9b5bb270c7c0c69910d9425958a155ad37d",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+HighResShot filename=PATH (XxY OR Multiplier) CaptureX CaptureY CaptureW CaptureH bMaskUsingCustomDepth bDumpBufferVisualizationTargets bCaptureHDR bDateTimeAsFilename
 ```
 
 | Parameter | Description |
@@ -82,38 +60,14 @@ The HighResShot console command takes a number of optional parameters that can c
 
 Typing the following will take a screenshot that is twice as big as the screen resolution:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "HighResShot 2",
-  "lines_of_code": 1,
-  "id": 75162,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo3NTE2MiwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAxOjU2OjIwKzAwOjAwIn0=--168c69587075a71c67548dc0f0f5b5f14a32c0ca609f8fff6cc98d0c4a6fd0ed",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+HighResShot 2
 ```
 
 Similarly, the command below will take a screenshot at 3840 wide by 2160 high:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "HighResShot 3840x2160",
-  "lines_of_code": 1,
-  "id": 75163,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo3NTE2MywidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAxOjU2OjIwKzAwOjAwIn0=--72b47ff9855dccffd99486b75a3f428b045f92159238ea389ac151a0e180eff3",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+HighResShot 3840x2160
 ```
 
 ## High Resolution Screenshot Tool
@@ -132,24 +86,8 @@ Once you have selected the **High Resolution Screenshot**, the HRSST will be dis
 
 ![Numbered explanation of the HRSST window](https://dev.epicgames.com/community/api/documentation/image/144376a2-dfa2-49ed-b229-809d4b697484)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can move the HRSST anywhere inside of UE5. However, be aware of its position as sometime the HRSST can become hidden by other floating windows like the <strong>Content Browser</strong>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You can move the HRSST anywhere inside of UE5. However, be aware of its position as sometime the HRSST can become hidden by other floating windows like the **Content Browser**.
 
 | Number | Description |
 | --- | --- |
@@ -158,30 +96,14 @@ Once you have selected the **High Resolution Screenshot**, the HRSST will be dis
 | 3 | Tells the tool to include each pass in the GBuffer as an image that gets exported. |
 | 4 | Writes all exported images into .EXR format and enables full 16 bit color depth (HDR) export of all of available intermediate rendering stages. |
 | 5 | Forces full 128bpp rendering. |
-| 6 | Captures certain objects in the scene. See [Custom Depth Mask](https://dev.epicgames.com/documentation/unreal-engine/taking-screenshots-in-unreal-engine?application_version=5.8) |
+| 6 | Captures certain objects in the scene. See [Custom Depth Mask](taking-screenshots-in-unreal-engine.md) |
 | 7 | Specifies a region within the viewport that you wish to capture. You define a region by first clicking on the tool and selecting a region to capture. Do this by holding down the **Left Mouse Button** and dragging in the Editor viewport. |
 | 8 | Clears any previous capture regions that you might have created. This button will only be visible when you have a region selected. |
 | 9 | Expands the capture region to the entire editor window. This button will only be visible when you have a region selected. |
 | 10 | Click this to take the screenshot. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Due to the high system requirements of a high resolution screenshot, very large multipliers might cause the graphics driver to become unresponsive and possibly crash. In these circumstances, please try using a lower number.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Due to the high system requirements of a high resolution screenshot, very large multipliers might cause the graphics driver to become unresponsive and possibly crash. In these circumstances, please try using a lower number.
 
 ### Using the High Resolution Screenshot Tool
 

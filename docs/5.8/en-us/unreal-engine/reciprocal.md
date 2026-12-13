@@ -1,8 +1,10 @@
 # Reciprocal
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/Reciprocal
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/reciprocal
 
 > Application Version: 5.8
+
+Reciprocal (v1) Reciprocal( 1 / A ) if A is equal to 0, returns Fallback
 
 ### Description
 

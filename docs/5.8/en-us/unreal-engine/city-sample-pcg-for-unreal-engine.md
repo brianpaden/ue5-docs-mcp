@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+An overview of the features used to create the City Sample PCG learning example.
+
 ## Introduction
 
 The City Sample PCG demo is a re-imagining of the original City Sample demo. Its plugin contains all the PCG graphs and assets required to recreate the city sample using the PCG tools. The original city sample delivered with Unreal Engine 5.0 was produced with Houdini; the PCG version, by contrast, relies exclusively on internal Unreal Engine systems. You can now generate this city entirely within PCG without any external software, which provides a fully independent, procedural, and infinitely regenerable workflow.
 
-This procedural city is designed for full compatibility with the Unreal MCP server. We used the MCP server for Unreal Engine to assist in the city’s development and creation and fully leverages the PCG Primitive plugin. For more information on developing with PCG and MCP, see [Working with PCG and LLMs Using Unreal MCP](https://dev.epicgames.com/documentation/unreal-engine/working-with-pcg-and-llms-using-unreal-mcp-in-unreal-engine?application_version=5.8).
+This procedural city is designed for full compatibility with the Unreal MCP server. We used the MCP server for Unreal Engine to assist in the city’s development and creation and fully leverages the PCG Primitive plugin. For more information on developing with PCG and MCP, see [Working with PCG and LLMs Using Unreal MCP](working-with-pcg-and-llms-using-unreal-mcp-in-unreal-engine.md).
 
 ### Key Features
 
@@ -21,89 +23,22 @@ This procedural city is designed for full compatibility with the Unreal MCP serv
 
 We featured the City Sample PCG demo plugin in the State of Unreal 2026 in Chicago, to illustrate the new MCP server functionality.
 
-```json
-{
-  "type": "external_video",
-  "url": "https://www.youtube-nocookie.com/embed/F2cWJFcTft4?feature=oembed",
-  "original_url": "https://youtu.be/F2cWJFcTft4?si=_mHwOsDWx0_15fks",
-  "caption": "Model Context Protocol (MCP) Server Support in UE 5.8 | State of Unreal | Unreal Fest Chicago 2026",
-  "autoplay": false,
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+[Video: Model Context Protocol (MCP) Server Support in UE 5.8 | State of Unreal | Unreal Fest Chicago 2026](https://youtu.be/F2cWJFcTft4?si=_mHwOsDWx0_15fks)
 
 The demo plugin is also the main subject of our technical talk From Words to Worlds: Integrating MCP into the Unreal Editor at Unreal Fest Chicago 2026.
 
-```json
-{
-  "type": "external_video",
-  "url": "https://www.youtube-nocookie.com/embed/lDf_y-YPELo?feature=oembed",
-  "original_url": "https://youtu.be/lDf_y-YPELo?si=O-fUAQweacPglTCr",
-  "caption": "From Words to Worlds: Integrating MCP into the Unreal Editor | Unreal Fest Chicago 2026",
-  "autoplay": false,
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+[Video: From Words to Worlds: Integrating MCP into the Unreal Editor | Unreal Fest Chicago 2026](https://youtu.be/lDf_y-YPELo?si=O-fUAQweacPglTCr)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<b>Using Nanite Foliage</b>",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "By default when loading the demo plugin, the black alder trees from Quixel are featured in the different levels and the PCG graph. You can instead use Megaplants trees using Nanite foliage. If you want to use the Megaplants trees, you need to enable the options in the respective PCG graph and enable Nanite foliage at the project level in the project settings.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "All the screenshots in this documentation feature the Megaplants trees.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 27002636,
-      "caption": "Enable Nanite foliage",
-      "alt_text": "Enable Nanite foliage",
-      "image": {
-        "id": 27002636,
-        "file_name": "pcg-city-nanite-foliage.png",
-        "file_size": 84245,
-        "content_type": "image/png",
-        "created_at": "2026-08-18T18:42:08.149+00:00",
-        "height": 514,
-        "width": 1055,
-        "storage_key": "9dd7e49b-74f8-4ee5-8af6-f2fb0f5e5d7d",
-        "context": "documentation"
-      },
-      "storage_key": "9dd7e49b-74f8-4ee5-8af6-f2fb0f5e5d7d",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> **Using Nanite Foliage**
+>
+> By default when loading the demo plugin, the black alder trees from Quixel are featured in the different levels and the PCG graph. You can instead use Megaplants trees using Nanite foliage. If you want to use the Megaplants trees, you need to enable the options in the respective PCG graph and enable Nanite foliage at the project level in the project settings.
+>
+> All the screenshots in this documentation feature the Megaplants trees.
+>
+> ![Enable Nanite foliage](https://dev.epicgames.com/community/api/documentation/image/9dd7e49b-74f8-4ee5-8af6-f2fb0f5e5d7d)
+>
+> _Enable Nanite foliage_
 
 ## PCG Primitives
 
@@ -263,7 +198,7 @@ _City Sample PCG dependency flow._
 
 ##### PCG\_1\_1\_Terrain
 
-This PCG graph procedurally shapes the [mesh terrain](https://dev.epicgames.com/documentation/unreal-engine/mesh-terrain-in-unreal-engine?application_version=5.8) to create the island base on which the city will exist. It shapes the island using the TerrainShaping spline.
+This PCG graph procedurally shapes the [mesh terrain](mesh-terrain-in-unreal-engine.md) to create the island base on which the city will exist. It shapes the island using the TerrainShaping spline.
 
 ![PCG_1_1_Terrain graph](https://dev.epicgames.com/community/api/documentation/image/93aed20a-8afc-4452-86e2-4af79ae2ce12)
 
@@ -385,24 +320,8 @@ You must manually enable a specific collision generation checkbox for the buildi
 
 Once fully partitioned and populated, the complete city environment comprises approximately 2,600 individual actors.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To fully take advantage of the partitioned actors, you must <b>enable streaming</b> in the world settings. ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> To fully take advantage of the partitioned actors, you must **enable streaming** in the world settings.
 
 ![PCG graph partition settings.](https://dev.epicgames.com/community/api/documentation/image/cf50b112-0428-475e-8332-1d2b2375c047)
 
@@ -422,30 +341,14 @@ _Open the World Partition editor._
 
 _Manually load actors._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To regenerate a given PCG graph, you must ensure all its actors are loaded in the world. Usually that means loading the entire world's actors before iterating on the PCG generation. While iterating on the city shape or PCG generation, we advise disabling streaming temporarily so all actors are always loaded. ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> To regenerate a given PCG graph, you must ensure all its actors are loaded in the world. Usually that means loading the entire world's actors before iterating on the PCG generation. While iterating on the city shape or PCG generation, we advise disabling streaming temporarily so all actors are always loaded.
 
 ## Shape Grammar Definition
 
 A **Shape Grammar Definition** is a data asset that procedurally arranges modular meshes along a spline (open, closed, or polygon) using a grammar-string language, rather than manual placement. It divides the spline's cross-section into slots (for example, sidewalk, lane, curb), each driven by a rule asset that defines its own modules (mesh and symbol) and a grammar string controlling how those modules repeat, randomize, or prioritize to fill the available space.
 
-This is a built-in PCG framework to streamline the creation of 2 dimensional grammar. Typical uses include roads (lane, curb, or sidewalk cross-sections), building facades (window, wall, or door sequences per floor), and fences or railings — anywhere a repeatable, rule-driven module pattern needs to follow a spline, and needs made into an asset for ease of use. For more information about the semantics of shape-grammar building rules in this documentation from PCG, see [Using Shape Grammar With PCG](https://dev.epicgames.com/documentation/unreal-engine/using-shape-grammar-with-pcg-in-unreal-engine?application_version=5.8).
+This is a built-in PCG framework to streamline the creation of 2 dimensional grammar. Typical uses include roads (lane, curb, or sidewalk cross-sections), building facades (window, wall, or door sequences per floor), and fences or railings — anywhere a repeatable, rule-driven module pattern needs to follow a spline, and needs made into an asset for ease of use. For more information about the semantics of shape-grammar building rules in this documentation from PCG, see [Using Shape Grammar With PCG](using-shape-grammar-with-pcg-in-unreal-engine.md).
 
 In a PCG graph, the shape grammar definition is consumed by the `Assign_ShapeGrammarDefinition` primitive, which applies the definition to a spline within a max cross-section size and outputs both spawn points and a 2D footprint, which is reusable as an exclusion zone by other systems.
 
@@ -461,7 +364,7 @@ You can find the shape grammar definition skill asset here:
 
 `/PCGToolset/Skills/Skill_PCGShapeGrammarDefinition.Skill_PCGShapeGrammarDefinition`
 
-For more information on using City Sample PCG with a MCP Server, see [City Sample PCG and MCP Server Interaction](https://dev.epicgames.com/documentation/unreal-engine/city-sample-pcg-and-mcp-server-interaction-in-unreal-engine?application_version=5.8).
+For more information on using City Sample PCG with a MCP Server, see [City Sample PCG and MCP Server Interaction](city-sample-pcg-and-mcp-server-interaction-in-unreal-engine.md).
 
 #### Shape Grammar Definition Creation Process
 
@@ -519,38 +422,12 @@ This primitive accepts building footprints defined as splines as its input. It e
 | **SFE** | San Francisco 1980's office building built with large black glass and white stone panels and hosting a bank on the ground floor. |
 | **SFJ** | San Francisco early 1900's bank built with large white stone blocks and hosting stores on the ground floor. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To function properly, the primitive needs this subgraph as a second input : ",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "<code class=\"inline-code\">/CitySamplePCG/PCG/Primitives/Buildings/Subgraphs/LoadCitySampleData.LoadCitySampleData</code>",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "This is the repository of all the building shape-grammer for the different styles available. It is gathered in one single external subgraph to prevent PCG loading multiple instances of this database whenever you use the primitive several times in a graph.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> To function properly, the primitive needs this subgraph as a second input :
+>
+> `/CitySamplePCG/PCG/Primitives/Buildings/Subgraphs/LoadCitySampleData.LoadCitySampleData`
+>
+> This is the repository of all the building shape-grammer for the different styles available. It is gathered in one single external subgraph to prevent PCG loading multiple instances of this database whenever you use the primitive several times in a graph.
 
 ![Examples of some of the building styles.](https://dev.epicgames.com/community/api/documentation/image/3a29ed6c-e059-4b8c-af5c-52becd860876)
 

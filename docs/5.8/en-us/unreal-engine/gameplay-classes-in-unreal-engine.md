@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for creating and implementing gameplay classes.
+
 Every gameplay class in Unreal Engine consists of a class header file (`.h`) and a class source
 file (`.cpp`). The class header contains the declarations of the class and its members, such as variables and functions,
 while the class source file is where the functionality of the class is defined by implementing the functions
@@ -15,11 +17,11 @@ by looking at the first letter, or prefix. The prefixes for gameplay classes are
 | Prefix | Meaning |
 | --- | --- |
 | `A` | Extends from the base class of spawnable gameplay objects. These are Actors, and can be spawned directly into the world. |
-| `U` | Extend from the base class of all gameplay objects. These cannot be directly instanced into the world; they must belong to an Actor. These are generally objects like [Components](https://dev.epicgames.com/documentation/unreal-engine/components-in-unreal-engine?application_version=5.8). |
+| `U` | Extend from the base class of all gameplay objects. These cannot be directly instanced into the world; they must belong to an Actor. These are generally objects like [Components](components-in-unreal-engine.md). |
 
 ## Adding Classes
 
-The [C++ Class Wizard](https://dev.epicgames.com/documentation/unreal-engine/using-the-cplusplus-class-wizard-in-unreal-engine?application_version=5.8) sets up the header file and source file you need for your new class, and also updates your game module accordingly.
+The [C++ Class Wizard](using-the-cplusplus-class-wizard-in-unreal-engine.md) sets up the header file and source file you need for your new class, and also updates your game module accordingly.
 The header file and source file automatically include the class declaration and class constructor, as well as Unreal Engine-specific code like the `UCLASS()` macro.
 
 ## Class Headers
@@ -39,7 +41,7 @@ At the top of each gameplay class header file, the generated header file (create
 ### Class Declaration
 
 The class declaration defines the name of the class, what class it inherits from and, thus, any functions and variables it inherits. The class declaration also defines other engine and editor
-specific behavior that may be desired via [class specifiers](https://dev.epicgames.com/documentation/unreal-engine/gameplay-classes-in-unreal-engine?application_version=5.8#classspecifiers) and metadata.
+specific behavior that may be desired via [class specifiers](gameplay-classes-in-unreal-engine.md#classspecifiers) and metadata.
 
 The syntax for declaring a class is as follows:
 
@@ -62,7 +64,7 @@ When declaring classes, **Class Specifiers** can be added to the declaration to 
 | Class Specifier | Effect |
 | --- | --- |
 | `Abstract` | The **Abstract** Specifier declares the class as an "abstract base class", preventing the user from adding Actors of this class to Levels. This is useful for classes which are not meaningful on their own. For example, the `ATriggerBase` base class is abstract, while the `ATriggerBox` subclass is not abstract and can be placed in a Level. |
-| `AdvancedClassDisplay` | The **AdvancedClassDisplay** Specifier forces all properties of the class to show only in the advanced sections of any [details panel](https://dev.epicgames.com/documentation/unreal-engine/level-editor-details-panel-in-unreal-engine?application_version=5.8) where they appear. To override this on an individual property, use the `SimpleDisplay` specifier on that property. |
+| `AdvancedClassDisplay` | The **AdvancedClassDisplay** Specifier forces all properties of the class to show only in the advanced sections of any [details panel](level-editor-details-panel-in-unreal-engine.md) where they appear. To override this on an individual property, use the `SimpleDisplay` specifier on that property. |
 | `AutoCollapseCategories=(Category1, Category2, ...)` | The `AutoCollapseCategories` Specifier negates the effects, for the listed categories, of the **AutoExpandCategories** Specifier on a parent class. |
 | `AutoExpandCategories=(Category1, Category2, ...)` | Specifies one or more categories that should be automatically expanded in the Unreal Editor Property window for Objects of this class. To auto-expand variables declared with no category, use the name of the class which declares the variable. |
 | `Blueprintable` | Exposes this class as an acceptable base class for creating Blueprints. The default is `NotBlueprintable`, unless inherited otherwise. This Specifier is inherited by subclasses. |
@@ -101,7 +103,9 @@ When declaring classes, **Class Specifiers** can be added to the declaration to 
 
 When declaring classes, interfaces, structs, enums, enum values, functions, or properties, you can add **Metadata Specifiers** to control how they interact with various aspects of the engine and editor. Each type of data structure or member has its own list of Metadata Specifiers.
 
-Metadata only exists in the editor; do not write game logic that accesses metadata.
+> [!WARNING]
+>
+> Metadata only exists in the editor; do not write game logic that accesses metadata.
 
 Classes can use the following Metatag Specifiers:
 
@@ -149,8 +153,10 @@ You may also need to include additional files if you reference other classes in 
 `UObjects` use **Constructors** to set default values for properties and other variables as well as perform other necessary initialization. The class constructor is generally placed within the class
 implementation file, e.g. the `AActor::AActor` constructor is in `Actor.cpp`.
 
-Some constructors may be located in a special "constructors" file on a per-module basis. For example, the `AActor::AActor` constructor may be found in `EngineConstructors.cpp`. This is the
-result of an automatic conversion process from the previous use of a `DEFAULTS` block to the use of constructors. Over time, these will be moved to their respective class source files.
+> [!NOTE]
+>
+> Some constructors may be located in a special "constructors" file on a per-module basis. For example, the `AActor::AActor` constructor may be found in `EngineConstructors.cpp`. This is the
+> result of an automatic conversion process from the previous use of a `DEFAULTS` block to the use of constructors. Over time, these will be moved to their respective class source files.
 
 It is also possible to place the constructor inline in the class header file. However, if the constructor is in the class header file, the UClass must be declared with the `CustomConstructor`
 specifier as this prevents the automatic code generator from creating a constructor declaration in the header.

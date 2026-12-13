@@ -1,6 +1,6 @@
 # Get Control Integer
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetControlInteger
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getcontrolinteger
 
 > Application Version: 5.8
 

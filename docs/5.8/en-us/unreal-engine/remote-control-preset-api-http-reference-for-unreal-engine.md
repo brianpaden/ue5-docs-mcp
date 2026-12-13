@@ -4,14 +4,18 @@
 
 > Application Version: 5.8
 
-This page describes the HTTP endpoints offered by the [Remote Control API](https://dev.epicgames.com/documentation/unreal-engine/remote-control-for-unreal-engine?application_version=5.8) for [Remote Control Presets](https://dev.epicgames.com/documentation/unreal-engine/remote-control-presets-and-web-application-for-unreal-engine?application_version=5.8) and details the format of the message body you need to include when you call each endpoint.
+Details about the HTTP endpoints offered by the Remote Control API for accessing properties and functions exposed in a Remote Control Preset.
 
-The examples in this page are using the **Blueprint Third-Person** Template. To follow along with the examples, add a **Remote Control Preset** to the project, name it MyPreset, and expose the following properties and functions:
+This page describes the HTTP endpoints offered by the [Remote Control API](remote-control-for-unreal-engine.md) for [Remote Control Presets](remote-control-presets-and-web-application-for-unreal-engine.md) and details the format of the message body you need to include when you call each endpoint.
 
-* Directional Light's rotation property, renamed as **Directional Light Rotation**
-* Print Text function from the Kismet System Library, with **Print to Log** enabled
-
-![Screenshot of Remote Control Preset with a Directional Light's rotation property and Print Text function exposed](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/92a3682b-4b8f-4d60-9006-20ec853af030/01_remotecontrolpreset1.png)
+> [!NOTE]
+>
+> The examples in this page are using the **Blueprint Third-Person** Template. To follow along with the examples, add a **Remote Control Preset** to the project, name it MyPreset, and expose the following properties and functions:
+>
+> * Directional Light's rotation property, renamed as **Directional Light Rotation**
+> * Print Text function from the Kismet System Library, with **Print to Log** enabled
+>
+> ![Screenshot of Remote Control Preset with a Directional Light's rotation property and Print Text function exposed](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/92a3682b-4b8f-4d60-9006-20ec853af030/01_remotecontrolpreset1.png)
 
 ## GET remote/presets
 
@@ -36,13 +40,15 @@ Send the request with an empty request body. A successful request returns a 200 
 
 Use this endpoint to get details on specific presets in your project. In the URL, replace `insert_preset_name` with the name of a **Remote Control Preset** in your project. If the preset is found with the name specified, the call returns a JSON payload with information on the preset.
 
-If a preset cannot be found with the specified name, the call returns a JSON payload with an error message:
-
-```
-	{
-		"errorMessage": "Preset insert_preset_name could not be found."
-	}
-```
+> [!NOTE]
+>
+> If a preset cannot be found with the specified name, the call returns a JSON payload with an error message:
+>
+> ```
+> 	{
+> 		"errorMessage": "Preset insert_preset_name could not be found."
+> 	}
+> ```
 
 ### Example
 
@@ -155,7 +161,9 @@ Sending the request GET `http://localhost:30010/remote/preset/MyPreset/metadata`
 	}
 ```
 
-Once you add Metadata entries with `PUT remote/preset/insert_preset_name/metadata/insert_metadata_key`, calling this endpoint will include those key-value pairs in this result.
+> [!NOTE]
+>
+> Once you add Metadata entries with `PUT remote/preset/insert_preset_name/metadata/insert_metadata_key`, calling this endpoint will include those key-value pairs in this result.
 
 ## PUT remote/preset/insert\_preset\_name/metadata/insert\_metadata\_key
 

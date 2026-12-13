@@ -4,19 +4,21 @@
 
 > Application Version: 5.8
 
+An overview of how to use a Navigation Mesh with World Partition.
+
 ## Overview
 
 This document provides an overview of how to use a world-partitioned **Navigation Mesh** with Unreal Engine's **World Partition** system.
 
 World Partition is an automatic data management and distance-based level streaming system that provides a complete solution for large world management. The system removes the need to divide large levels into sublevels by storing your world in a single persistent level separated into grid cells, and provides an automatic streaming system to load and unload those cells based on distance from a streaming source.
 
-Learn more about the system by reading the [World Partition](https://dev.epicgames.com/documentation/unreal-engine/world-partition-in-unreal-engine?application_version=5.8) documentation.
+Learn more about the system by reading the [World Partition](world-partition-in-unreal-engine.md) documentation.
 
 ## World-Partitioned Navigation Mesh
 
 A World Partition Navmesh is split into several Navmesh chunk Actors that are loaded / unloaded like other world partitioned resources.
 
-A World Partition Navmesh only makes sense in the context of a world partitioned map. To convert a map so it uses World Partition, refer to the [World Partition](https://dev.epicgames.com/documentation/unreal-engine/world-partition-in-unreal-engine?application_version=5.8) documentation.
+A World Partition Navmesh only makes sense in the context of a world partitioned map. To convert a map so it uses World Partition, refer to the [World Partition](world-partition-in-unreal-engine.md) documentation.
 
 Alternatively, you can create a world partitioned map by creating a new Level and selecting the Open World template.
 
@@ -42,13 +44,13 @@ Navigation-relevant objects outside of Data Layers will be included in the Base 
 
 Finally, any layers (including runtime Data Layers) in the Base Navmesh Data Layers list will also be considered in the Base Navmesh.
 
-Learn more about World Partition Data Layers by reading the [Data Layers](https://dev.epicgames.com/documentation/unreal-engine/world-partition-data-layers-in-unreal-engine?application_version=5.8) documentation.
+Learn more about World Partition Data Layers by reading the [Data Layers](world-partition-data-layers-in-unreal-engine.md) documentation.
 
 ## External Packaging
 
 When building a World Partitioned Navmesh, the navigation data actor (ANavigationData) is externally packaged. This means that building a World Partitioned Navmesh does not dirty the main map.
 
-For more information on external packaging see the [One File Per Actor](https://dev.epicgames.com/documentation/unreal-engine/one-file-per-actor-in-unreal-engine?application_version=5.8) documentation.
+For more information on external packaging see the [One File Per Actor](one-file-per-actor-in-unreal-engine.md) documentation.
 
 ## Create a World Partitioned Navigation Mesh
 
@@ -158,7 +160,7 @@ In the next section, you will learn how to build navigation outside of the edito
 
 It is also possible to build a world partitioned static Navigation Mesh outside the editor by using the **WorldPartitionBuilderCommandlet** with the **WorldPartitionNavigationDataBuilder**.
 
-Follow the instructions in the [World Partition](https://dev.epicgames.com/documentation/unreal-engine/world-partition-in-unreal-engine?application_version=5.8) documentation, under the **World Partition Navigation Data Builder** section to learn how to do this.
+Follow the instructions in the [World Partition](world-partition-in-unreal-engine.md) documentation, under the **World Partition Navigation Data Builder** section to learn how to do this.
 
 ### 6 - Additional settings for your Navigation Mesh
 

@@ -1,6 +1,6 @@
 # SkinningBlend
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SkinningBlend
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/skinningblend
 
 > Application Version: 5.8
 

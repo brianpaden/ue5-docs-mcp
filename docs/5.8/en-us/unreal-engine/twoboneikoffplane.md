@@ -1,6 +1,6 @@
 # Two Bone IK Off Plane
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/TwoBoneIKOffPlane
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/twoboneikoffplane
 
 > Application Version: 5.8
 

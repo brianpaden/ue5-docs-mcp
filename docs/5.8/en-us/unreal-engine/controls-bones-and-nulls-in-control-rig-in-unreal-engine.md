@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
+Learn about the primary Rig Elements you can use for constructing Control Rigs.
+
 The primary rig elements used when creating robust rigs in Control Rig are **Controls**, **Bones**, and **Nulls**. Each of these elements have wide-ranging applications and can be used together to create complete rigs.
 
 This document provides an overview of Controls, Bones, and Nulls, and provides simple workflow examples for using them.
 
 #### Prerequisites
 
-* You have created and opened a [Control Rig](https://dev.epicgames.com/documentation/unreal-engine/rigging-with-control-rig-in-unreal-engine?application_version=5.8#createcontrolrigasset) for a skeletal mesh.
+* You have created and opened a [Control Rig](rigging-with-control-rig-in-unreal-engine.md#createcontrolrigasset) for a skeletal mesh.
 
 ## Elements Overview
 
@@ -38,7 +40,7 @@ Elements can be re-organized by dragging them in the **Rig Hierarchy**.
 
 ## Controls
 
-**Controls** are the main elements used for your Control Rig interaction. They are used to drive your Bone chains, animate in **Sequencer**, and provide additional custom attributes. You can also customize your Controls to have different [shapes and colors](https://dev.epicgames.com/documentation/unreal-engine/control-shapes-and-control-shape-library-in-unreal-engine?application_version=5.8), property types, and transform limits.
+**Controls** are the main elements used for your Control Rig interaction. They are used to drive your Bone chains, animate in **Sequencer**, and provide additional custom attributes. You can also customize your Controls to have different [shapes and colors](control-shapes-and-control-shape-library-in-unreal-engine.md), property types, and transform limits.
 
 ### Creation Context
 
@@ -48,7 +50,7 @@ When creating Controls relative to a Bone, the Control will automatically inheri
 
 #### Creating Multiple Controls
 
-In addition to the normal creation method, you can also create Controls when multiple Bones are selected using a provided [Python script](https://dev.epicgames.com/documentation/unreal-engine/control-rig-python-scripting-in-unreal-engine?application_version=5.8#editorstartup). In the [Rig Hierarchy](https://dev.epicgames.com/documentation/unreal-engine/control-rig-editor-in-unreal-engine?application_version=5.8#righierarchy), select multiple Bones, then right-click on them and select **New > Add Controls For Selected**. This will create Controls for all selected Bones, matching their names with the suffix `_ctrl`, and matching the hierarchy structure.
+In addition to the normal creation method, you can also create Controls when multiple Bones are selected using a provided [Python script](control-rig-python-scripting-in-unreal-engine.md#editorstartup). In the [Rig Hierarchy](control-rig-editor-in-unreal-engine.md#righierarchy), select multiple Bones, then right-click on them and select **New > Add Controls For Selected**. This will create Controls for all selected Bones, matching their names with the suffix `_ctrl`, and matching the hierarchy structure.
 
 ![add controls for selected](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/da17696a-edeb-4014-bcb3-f988f3ca3281/addcontrolsselected.gif)
 
@@ -82,9 +84,9 @@ In addition to the Animation Type, you can also adjust the **Value Type**, which
 | Name | Description |
 | --- | --- |
 | **Bool** | Makes the Control become a **bool-type**, where you can set **True / False** states in animation. Bool-type Controls are not visible in the **Viewport**. control type bool |
-| **Float** | Makes the Control become a **float-type**, where you can animate the Control along a single position axis. If **Animation Type** is set to **Animation Control**, then you can specify which axis by selecting an axis from the **Primary Axis** property. The range you can move the Control when using this type is [limited by default](https://dev.epicgames.com/documentation/unreal-engine/controls-bones-and-nulls-in-control-rig-in-unreal-engine?application_version=5.8#transformlimits) between **0 - 100**. Floats can be useful if you are wanting to create a slider Control. control type float |
-| **Integer** | Makes the Control become an **integer-type**, where you can animate the Control along a single position axis, incrementing by one. If **Animation Type** is set to **Animation Control**, then you can specify which axis by selecting an axis from the **Primary Axis** property. The range you can move the Control when using this type is [limited by default](https://dev.epicgames.com/documentation/unreal-engine/controls-bones-and-nulls-in-control-rig-in-unreal-engine?application_version=5.8#transformlimits) between **0 - 100**. You can also convert this Control Type to an Enum by referencing an **Enumeration** in the **Control Enum** property. control type integer enum |
-| **Vector 2D** | Makes the Control become a **vector 2d-type**, where you can animate the Control along two position axes. If **Animation Type** is set to **Animation Control**, then the axis specified in **Primary Axis** will not be used, with the remaining axes being the ones providing the 2D plane. The range you can move the Control on both axes when using this type are [limited by default](https://dev.epicgames.com/documentation/unreal-engine/controls-bones-and-nulls-in-control-rig-in-unreal-engine?application_version=5.8#transformlimits) to between **0 - 100**. control type vector 2d |
+| **Float** | Makes the Control become a **float-type**, where you can animate the Control along a single position axis. If **Animation Type** is set to **Animation Control**, then you can specify which axis by selecting an axis from the **Primary Axis** property. The range you can move the Control when using this type is [limited by default](controls-bones-and-nulls-in-control-rig-in-unreal-engine.md#transformlimits) between **0 - 100**. Floats can be useful if you are wanting to create a slider Control. control type float |
+| **Integer** | Makes the Control become an **integer-type**, where you can animate the Control along a single position axis, incrementing by one. If **Animation Type** is set to **Animation Control**, then you can specify which axis by selecting an axis from the **Primary Axis** property. The range you can move the Control when using this type is [limited by default](controls-bones-and-nulls-in-control-rig-in-unreal-engine.md#transformlimits) between **0 - 100**. You can also convert this Control Type to an Enum by referencing an **Enumeration** in the **Control Enum** property. control type integer enum |
+| **Vector 2D** | Makes the Control become a **vector 2d-type**, where you can animate the Control along two position axes. If **Animation Type** is set to **Animation Control**, then the axis specified in **Primary Axis** will not be used, with the remaining axes being the ones providing the 2D plane. The range you can move the Control on both axes when using this type are [limited by default](controls-bones-and-nulls-in-control-rig-in-unreal-engine.md#transformlimits) to between **0 - 100**. control type vector 2d |
 | **Position** | Makes the Control become a **position-type**, where you can only animate the Control's location. control type position |
 | **Scale** | Makes the Control become a **scale-type**, where you can only animate the Control's scale. control type scale |
 | **Rotator** | Makes the Control become a **rotator-type**, where you can only animate the Control's rotation. control type rotator |
@@ -118,20 +120,22 @@ Enable **Draw Limits** to visualize the limits of all Controls in the Viewport.
 
 Separate from normal Bones that are included in your skeleton, new Bones can also be created in Control Rig. These Bones can be used in an auxiliary manner to provide extra Bones for specific rigging behavior, such as making ending effectors in an IK-chain, or making "dummy" Bones in order to control "real" Bones in a consolidated manner.
 
-Bones created in the Control Rig editor have their hierarchy icons displayed hollow to differentiate them from normal Skeletal Mesh Bones.
+> [!NOTE]
+>
+> Bones created in the Control Rig editor have their hierarchy icons displayed hollow to differentiate them from normal Skeletal Mesh Bones.
 
-After creating a new Bone, you can move it in the viewport by entering into the **Setup Event** mode, which enables the ability to edit the **Initial Pose** of an element in the viewport. In the toolbar, click the [Solve Direction](https://dev.epicgames.com/documentation/unreal-engine/control-rig-forwards-solve-and-backwards-solve-in-unreal-engine?application_version=5.8) drop-down menu and select **Setup Event**.
+After creating a new Bone, you can move it in the viewport by entering into the **Setup Event** mode, which enables the ability to edit the **Initial Pose** of an element in the viewport. In the toolbar, click the [Solve Direction](control-rig-forwards-solve-and-backwards-solve-in-unreal-engine.md) drop-down menu and select **Setup Event**.
 
 ![setup event](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2b547859-a51c-429b-a4d5-c22b8fc768a3/setupevent.png)
 
 Once **Setup Event** is enabled, you can move your Bone in the viewport.
 
 ![setup event bone manipulation](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bf86cde1-83f8-4bb5-bb08-206cf12c9f27/setuptoe.gif)
-
-
-By default, only selected Bones are displayed in the viewport. You can change this view mode by clicking **Character > Bones** in the viewport toolbar, then select your desired Bone drawing setting.
-
-![bone display](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/05f7fa33-f6a5-41fe-ad9f-91bbf4d717c8/bonedisplay.png)
+> [!NOTE]
+>
+> By default, only selected Bones are displayed in the viewport. You can change this view mode by clicking **Character > Bones** in the viewport toolbar, then select your desired Bone drawing setting.
+>
+> ![bone display](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/05f7fa33-f6a5-41fe-ad9f-91bbf4d717c8/bonedisplay.png)
 
 ### Workflow Example
 
@@ -149,12 +153,12 @@ By default, Nulls are not visible in the viewport. To view nulls, you can enable
 
 ![display nulls](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4dd6cbe7-d05e-472a-ad24-c907bc949041/nulldisplay1.png)
 
-Similar to Bones, Nulls can be edited by enabling **Setup Event** from the [Solve Direction](https://dev.epicgames.com/documentation/unreal-engine/control-rig-forwards-solve-and-backwards-solve-in-unreal-engine?application_version=5.8) dropdown menu. Once **Setup Event** is enabled, you can move your Null in the viewport.
+Similar to Bones, Nulls can be edited by enabling **Setup Event** from the [Solve Direction](control-rig-forwards-solve-and-backwards-solve-in-unreal-engine.md) dropdown menu. Once **Setup Event** is enabled, you can move your Null in the viewport.
 
 ![setup event null move](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/03cb60ec-2476-408f-9f64-813ec227007f/null2.gif)
-
-
-Enabling **Setup Event** will also enable visibility on all Nulls in the Viewport.
+> [!NOTE]
+>
+> Enabling **Setup Event** will also enable visibility on all Nulls in the Viewport.
 
 ### Workflow Example
 
@@ -168,20 +172,20 @@ The position, rotation, and scale of rig elements are determined from multiple t
 
 ![initial current offset transform](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1c976f9c-f39a-4c0d-81b7-f2ebaadd95bd/valuetypes1.png)
 
-When a different [Control type](https://dev.epicgames.com/documentation/unreal-engine/controls-bones-and-nulls-in-control-rig-in-unreal-engine?application_version=5.8#controltypes) is specified for a Control, you can only specify **Initial** and **Current Values**.
+When a different [Control type](controls-bones-and-nulls-in-control-rig-in-unreal-engine.md#controltypes) is specified for a Control, you can only specify **Initial** and **Current Values**.
 
 ![initial current value](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/557f7e68-9cbd-43c3-8f9c-d95a16058094/valuetypes2.png)
-
-
-Holding **Shift** and clicking the different types will display them alongside each other in the Details panel.
-
-![multiple type display](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/175b5310-b60f-4c6c-83f4-e323f91c25bc/shifttypes.png)
+> [!NOTE]
+>
+> Holding **Shift** and clicking the different types will display them alongside each other in the Details panel.
+>
+> ![multiple type display](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/175b5310-b60f-4c6c-83f4-e323f91c25bc/shifttypes.png)
 
 ### Initial
 
 **Initial** is the starting value of the element before control rig logic from the rig graph executes. It also specifies the default value of a rig element within its range of operation, and will affect the default value of **Current**.
 
-You can edit the Initial value by either editing it from the Details panel, or by enabling [Setup Event](https://dev.epicgames.com/documentation/unreal-engine/control-rig-forwards-solve-and-backwards-solve-in-unreal-engine?application_version=5.8#setupevent) and manipulating the element in the Viewport, if it has a Transform.
+You can edit the Initial value by either editing it from the Details panel, or by enabling [Setup Event](control-rig-forwards-solve-and-backwards-solve-in-unreal-engine.md#setupevent) and manipulating the element in the Viewport, if it has a Transform.
 
 ![initial transform](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fafcda8e-6a64-4777-8b39-02c1f049ccb0/initial.png)
 
@@ -190,17 +194,17 @@ You can edit the Initial value by either editing it from the Details panel, or b
 **Current** is the value of the element when operating in the **Forwards Solve** mode. It is meant to be the real-time actual transform of your Control, and manipulating Controls in the viewport will edit the Current pose. Within the Control rig editor, the Current pose is temporary and can be reset by recompiling or reopening the asset.
 
 ![current transform](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2df27d40-07cc-4993-99ba-2db5a3a80d2d/current.png)
-
-
-When animating a Control Rig within Sequencer, you are animating the Current value.
+> [!NOTE]
+>
+> When animating a Control Rig within Sequencer, you are animating the Current value.
 
 ### Offset Transform
 
 **Offset** only appears for Controls with **Control Type** set to **Euler Transform**. It is used to spatially offset controls without changing the Initial or Current values, and provides the ability to change a Control's "zero position". In other rigging tools such as Autodesk Maya, Offset is analogous to **Freeze Transformations**, or **Transform Offset Parent Matrix**.
 
 ![offset transform](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8c2f6a22-ef75-44f0-8c33-0a81b8b0e0ce/offset.png)
-
-
-If you are outputting Transform values from a Control with an offset specified, the resulting transform will combine both **Offset** and **Current** for its final calculated transform. You can change this by setting the **Space** property to **Local Space**, which will then only output **Current**.
-
-![transform pin](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f65887a6-4385-4046-9144-8eeaf363dcc4/offset2.png)
+> [!NOTE]
+>
+> If you are outputting Transform values from a Control with an offset specified, the resulting transform will combine both **Offset** and **Current** for its final calculated transform. You can change this by setting the **Space** property to **Local Space**, which will then only output **Current**.
+>
+> ![transform pin](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f65887a6-4385-4046-9144-8eeaf363dcc4/offset2.png)

@@ -1,6 +1,6 @@
 # Spring IK
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SpringIK
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/springik
 
 > Application Version: 5.8
 

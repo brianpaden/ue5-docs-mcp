@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Guide for setting up and using the Main Material Node
+
 **Materials** are created using a specialized coding language called **High Level Shading Language** or HLSL. HLSL allows Materials to send instructions directly to the graphics hardware, giving artists and coders control over what is displayed on screen. Inside Unreal Engine 5 (UE5) the **Material Expression** nodes that are used to create Materials contain small snippets of this HLSL code.
 
 The inputs on the **Main Material Node** are the last stop in a UE5 Material graph. Whatever combination of Material Expression nodes is connected to the inputs on the Main Material Node is what determines the overall appearance of the final Material when it is compiled and used in your Level.
@@ -46,8 +48,8 @@ By changing the values, you can alter the appearance and surface properties of t
 
 UE5 uses a **Physically Based Rendering** (PBR) workflow for Materials, meaning Materials closely approximate the way surfaces interact with light in the real world. To create Materials effectively it is important to understand exactly how each input affects the final Material. These two pages provide foundational information about the PBR Materials workflow in Unreal Engine 5.
 
-* Read the [Physically Based Materials](https://dev.epicgames.com/documentation/unreal-engine/physically-based-materials-in-unreal-engine?application_version=5.8) overview to learn best practices for creating Materials in a PBR workflow.
-* Read the [Material Inputs](https://dev.epicgames.com/documentation/unreal-engine/material-inputs-in-unreal-engine?application_version=5.8) page for examples and descriptions of what each input on the Main Material Node does.
+* Read the [Physically Based Materials](physically-based-materials-in-unreal-engine.md) overview to learn best practices for creating Materials in a PBR workflow.
+* Read the [Material Inputs](material-inputs-in-unreal-engine.md) page for examples and descriptions of what each input on the Main Material Node does.
 
 ### Enabled and Disabled Inputs
 
@@ -67,7 +69,9 @@ In the middle example, changing the Blend Mode from **Opaque** to **Translucent*
 
 On the far right, selecting the **Clear Coat Shading Model** enables the inputs for Clear Coat and Clear Coat Roughness.
 
-You must select the Main Material Node to access these properties in the **Details** panel. To select the Main Material Node, click it with the **left mouse button** or click anywhere in the background of the Material graph.
+> [!NOTE]
+>
+> You must select the Main Material Node to access these properties in the **Details** panel. To select the Main Material Node, click it with the **left mouse button** or click anywhere in the background of the Material graph.
 
 ### Nodes Connected to Disabled Inputs are Ignored
 
@@ -106,7 +110,7 @@ Here is a brief breakdown of what each section in the Main Material Node Details
 | **Previewing** | Change the Static Mesh used to preview the Material in the Material Editor viewport. |
 | **Import Settings** | A selection of import data types and options relevant to the selection for use with this Material. |
 
-Read more about these settings on the [Material Properties](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-properties?application_version=5.8) page.
+Read more about these settings on the [Material Properties](unreal-engine-material-properties.md) page.
 
 ## Using the Main Material Node
 
@@ -121,10 +125,12 @@ To connect a Material Expression to an input in the Main Material Node:
 
    ![Connect Material node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1799d479-d384-4c02-b71a-4dade55e94d3/connect-node.png)
 
-If you do not know how to place Material Expressions and Functions in your Material graph, [read here](https://dev.epicgames.com/documentation/unreal-engine/placing-material-expressions-and-functions-in-unreal-engine?application_version=5.8).
+> [!NOTE]
+>
+> If you do not know how to place Material Expressions and Functions in your Material graph, [read here](placing-material-expressions-and-functions-in-unreal-engine.md).
 
 ## Previewing and Applying Materials
 
 The Main Material node is the end-point of a UE5 Material graph. The information that you pass into the inputs on the Main Material node is what ultimately determines the appearance of the Material. As you connect Material expressions to the Main Material node, the preview in the Material Editor viewport updates continuously so you can evaluate your changes and make sure you are getting the desired results.
 
-Continue reading about the [various ways to preview Materials](https://dev.epicgames.com/documentation/unreal-engine/previewing-and-applying-your-materials-in-unreal-engine?application_version=5.8) and how to apply them to the Actors in your Level.
+Continue reading about the [various ways to preview Materials](previewing-and-applying-your-materials-in-unreal-engine.md) and how to apply them to the Actors in your Level.

@@ -1,6 +1,6 @@
 # Item Type Not Equals
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/ItemTypeNotEquals
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/itemtypenotequals
 
 > Application Version: 5.8
 

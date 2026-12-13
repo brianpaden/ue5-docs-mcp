@@ -4,16 +4,19 @@
 
 > Application Version: 5.8
 
+Learn how to package iOS Projects in Unreal Engine
+
 Windows
 macOS
 Linux
-
 
 ## Steps
 
 In the following section, we will take a look at using the UE Editor to create an **.IPA** of your project, which can be installed later without the need for the Editor.
 
-If you are localizing your iOS project, you will need to also translate strings in your code. See the [Localize 'plist' and 'NSLocalizedString' in an iOS Project](https://dev.epicgames.com/documentation/unreal-engine/localizing-plist-and-nslocalizedstring-in-an-ios-project-in-unreal-engine?application_version=5.8) page for instructions on how to do this.
+> [!NOTE]
+>
+> If you are localizing your iOS project, you will need to also translate strings in your code. See the [Localize 'plist' and 'NSLocalizedString' in an iOS Project](localizing-plist-and-nslocalizedstring-in-an-ios-project-in-unreal-engine.md) page for instructions on how to do this.
 
 1. Connect your device to your computer if it is not already connected.
 2. Open your project in Unreal Editor.  
@@ -26,15 +29,11 @@ If you are localizing your iOS project, you will need to also translate strings 
 6. A message is displayed when the project is successfully packaged.  
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/32c9c4fb-8315-4280-9612-a7af618bf908/package_complete.png)
 
-
-
 ## End Result
 
 When completed you will now have an .IPA that is ready to be deployed to your iOS device.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/663edc41-c600-4f24-a611-533ae87ccde6/app_install_xcode_6.png)
-
-
 
 ## Steps
 
@@ -57,8 +56,6 @@ In the following section, we will take a look at creating a **.IPA** of your pro
 9. Locate and select the **.ipa** file that UE4 created and then press the **Open** button to begin the install process.  
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cdac607d-25fe-4625-a0fb-3f7243cc251c/app_install_xcode_3.png)
 10. The progress of the install will be displayed across the top of the **Devices** window.
-
-
 
 ## End Result
 

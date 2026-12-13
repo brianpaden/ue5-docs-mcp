@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Material expressions that are used to create or execute Materials Functions.
+
 ## FunctionInput
 
 The **FunctionInput** expression can only be placed in a material function, where it defines one of the function's inputs.
@@ -18,7 +20,7 @@ The **FunctionInput** expression can only be placed in a material function, wher
 | **Use Preview Value As Default** | If enabled, **Preview Value** will be used as the default value for this input if no data is passed in. |
 | **Sort Priority** | Specifies the priority for this input to use when determining the order of the inputs to be displayed on a MaterialFunctionCall expression. |
 
-This node is used with [Material Functions](https://dev.epicgames.com/documentation/unreal-engine/material-functions-in-unreal-engine?application_version=5.8).
+This node is used with [Material Functions](material-functions-in-unreal-engine.md).
 
 ## FunctionOutput
 
@@ -31,20 +33,20 @@ The **FunctionOutput** expression can only be placed in a material function, whe
 | **Description** | A description of the output, which will be displayed as a tooltip when the connector for this output on a MaterialFunction Call expression is hovered over with the mouse. |
 | **Sort Priority** | Specifies the priority for this output to use when determining the order of the outputs to be displayed on a MaterialFunctionCall expression. |
 
-This node is used with [Material Functions](https://dev.epicgames.com/documentation/unreal-engine/material-functions-in-unreal-engine?application_version=5.8).
+This node is used with [Material Functions](material-functions-in-unreal-engine.md).
 
 ## MaterialFunctionCall
 
-The **MaterialFunctionCall** expression allows you to use an external [Material Function](https://dev.epicgames.com/documentation/unreal-engine/material-functions-in-unreal-engine?application_version=5.8) from another material or function. The external function's input and output nodes become inputs and outputs of the function call node. If a MaterialFunction is selected in the **Content Browser** when placing one of these expressions, it will automatically be assigned.
+The **MaterialFunctionCall** expression allows you to use an external [Material Function](material-functions-in-unreal-engine.md) from another material or function. The external function's input and output nodes become inputs and outputs of the function call node. If a MaterialFunction is selected in the **Content Browser** when placing one of these expressions, it will automatically be assigned.
 
 **Shortcut:** *F + Left Mouse Click*
 
 | Item | Description |
 | --- | --- |
 | Properties |  |
-| **Material Function** | Specifies the [Material Function](https://dev.epicgames.com/documentation/unreal-engine/material-functions-in-unreal-engine?application_version=5.8) to be used. |
+| **Material Function** | Specifies the [Material Function](material-functions-in-unreal-engine.md) to be used. |
 
-This node is used with [Material Functions](https://dev.epicgames.com/documentation/unreal-engine/material-functions-in-unreal-engine?application_version=5.8).
+This node is used with [Material Functions](material-functions-in-unreal-engine.md).
 
 ## StaticBool
 
@@ -55,7 +57,7 @@ The **StaticBool** expression is used to provide a default bool value for a stat
 | Properties |  |
 | **Value** | The value of the bool, *True* (checked) or *False*. |
 
-This node is used with [Material Functions](https://dev.epicgames.com/documentation/unreal-engine/material-functions-in-unreal-engine?application_version=5.8).
+This node is used with [Material Functions](material-functions-in-unreal-engine.md).
 
 ## StaticSwitch
 
@@ -70,7 +72,7 @@ The **StaticSwitch** expression works like a StaticSwitchParameter, except that 
 | **False** | The input that is used when the **Value** of the switch is *False*. |
 | **Value** | Takes in a bool value that determines which input is active. |
 
-This node is used with [Material Functions](https://dev.epicgames.com/documentation/unreal-engine/material-functions-in-unreal-engine?application_version=5.8).
+This node is used with [Material Functions](material-functions-in-unreal-engine.md).
 
 ## TextureObject
 

@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
+An overview of creating 2D and 2D/3D projects using the Paper 2D plugin.
+
 **Paper 2D** is a plugin for **Unreal Engine (UE)** that you can use to create 2D and 2D/3D hybrid gameplay and animation systems. The Paper 2D plugin contains support for the various 2D asset types, such as Sprites for 2D characters and objects, Flipbooks for animating Sprites, TileSets, and TileMaps, which you can use to create 2D levels and environments, along with all of the associated editors you will need to create and edit your assets.
 
-- [Related Document](en-us/unreal-engine/paper-2d-overview-in-unreal-engine.md)
+- [Paper 2D](paper-2d-overview-in-unreal-engine.md) — Paper 2D is a sprite-based system for creating 2D and 2D/3D hybrid games in Unreal Engine.
 
 The Paper 2D system offers many choices when building projects with 2D elements. The plugin is feature-rich with assets and editors that you can use to create high-quality 2D content, from characters to environments. The plugin is also completely compatible with UE’s 3D rendering capabilities, meaning 2D elements can be seamlessly integrated with 3D characters, objects, or environments.
 
-![paper 2d hybrid example](https://dev.epicgames.com/community/api/documentation/image/d7a58e09-5d77-4f2b-b243-586179078dbf)
+![paper 2d hybrid example](https://dev.epicgames.com/community/api/documentation/image/0e31ead4-c337-496a-a3de-3da6b2dad977)
 
 #### Prerequisites
 
@@ -18,37 +20,21 @@ To start creating 2D and 2D/3D hybrid projects in UE, ensure the Paper 2D plugin
 
 - In the Unreal Editor, navigate to the **Menu Bar** to **Edit** > **Plugins** and locate the **Paper 2D** plugin in the **2D section** or by using the **Search Bar**. If the plugin is not enabled, enable it by checking the box then restart the editor.
 
-![paper 2d plugin](https://dev.epicgames.com/community/api/documentation/image/1f5f76b3-2ca1-46df-8467-631f43db5b02)
+![paper 2d plugin](https://dev.epicgames.com/community/api/documentation/image/26720145-19b7-4f07-9e40-3e2bf5ea3109)
 
 ## Migrating Projects from Unity
 
 When migrating a 2D project from Unity to UE, use the following steps:
 
-1. Locate your 2D assets’ associated image files in your Unity Project’s **Assets** folder, which is found in the root directory of your Unity project.
+1. Locate your 2D assets’ associated image files in your Unity Project’s **Assets** folder, which is found in the root directory of your Unity project. > [!NOTE] > All 2D image files that Unity supports are also supported in UE, such as `.jpg` and `.png`.
 2. After locating your image files in your Unity project folder, you can drag and drop them into your UE project’s **Content Browser** or browse to the file's location on your computer using the Content Browser’s **Import** button.
 
 Image files imported to UE will be imported as Texture Assets, which can be used to create Paper 2D assets such as Sprites, Flipbooks, and TileMaps.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When importing low-resolution images, such as sprite-based artwork, you can apply sprite-specific settings to the texture to sharpen and enhance the look of pixel art, by right-clicking the asset in the Content Browser and selecting the <strong>Sprite Actions</strong> &gt; <strong>Apply Paper 2D Import Settings</strong> option in the Context Menu.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> When importing low-resolution images, such as sprite-based artwork, you can apply sprite-specific settings to the texture to sharpen and enhance the look of pixel art, by right-clicking the asset in the Content Browser and selecting the **Sprite Actions** > **Apply Paper 2D Import Settings** option in the Context Menu.
 
-For more information about importing sprite-based assets into UE, see the [Importing Sprites section](https://dev.epicgames.com/documentation/unreal-engine/how-to-import-and-use-paper-2d-sprites-in-unreal-engine?application_version=5.8) of the Paper 2D Sprites document.
+For more information about importing sprite-based assets into UE, see the [Importing Sprites section](how-to-import-and-use-paper-2d-sprites-in-unreal-engine.md) of the Paper 2D Sprites document.
 
 After importing your image assets into UE, you can create Sprite and TileSet assets and use their respective editors to begin building your game objects.
 
@@ -60,23 +46,23 @@ The following sections provide a quick overview of the Paper 2D system and conta
 
 Like Unity, the main asset you can use to create 2D characters and objects is called a **Sprite** asset. Sprites are a planer game object that you can map an image to be used as a character or an object. While any image can be used as a Sprite asset, the Paper 2D plugin comes packaged with specialized settings and materials to help improve the look of low-resolution pixel style graphics typically found in 2D style projects.
 
-![manny sprite](https://dev.epicgames.com/community/api/documentation/image/3fcd2996-1cff-4cc7-a695-968b96226763)
+![manny sprite](https://dev.epicgames.com/community/api/documentation/image/5c9f76e0-1ff9-493f-b3fa-8bf48d1c501c)
 
 Sprites can then be added to any UE **Actor** or **Paper 2D Character Actor**, as a **Sprite Component**.
 
 For more information about Sprites in UE, such as settings, and a reference to using the Sprite Editor, see the following documentation:
 
-- [Related Document](en-us/unreal-engine/how-to-import-and-use-paper-2d-sprites-in-unreal-engine.md)
+- [Paper 2D Sprites](how-to-import-and-use-paper-2d-sprites-in-unreal-engine.md) — How to import and use Paper 2D Sprites in Unreal Engine.
 
 ### Flipbooks
 
 Sprite actors can be animated using **Flipbooks** assets, which store a linear sequential playback of different sprite assets. Unlike Unity, Flipbooks are unique assets that can be used independently of an individual Sprite asset or even Actor object. This means animations are more versatile and reusable and can be played anytime using Blueprints or C++ code.
 
-![manny flipbook](https://dev.epicgames.com/community/api/documentation/image/251702f1-b451-4beb-b3e0-b56fdacd642c)
+![manny flipbook](https://dev.epicgames.com/community/api/documentation/image/a192609a-5485-4f80-b442-7de93570aab1)
 
 For more information about creating, using and editing Flipbooks in UE, see the following documentation:
 
-- [Related Document](en-us/unreal-engine/paper-2d-flipbooks-in-unreal-engine.md)
+- [Paper 2D Flipbooks](paper-2d-flipbooks-in-unreal-engine.md) — Description of Paper 2D Flipbooks and how to create them.
 
 ### TileSets and TileMaps
 
@@ -84,8 +70,8 @@ The Paper 2D plugin also contains the TileSet and TileMap assets, along with the
 
 You can then assemble the tiles into a TileMap asset to build levels, using tools like layers to build dynamic and interesting environments for your project.
 
-![tilemap in unreal engine](https://dev.epicgames.com/community/api/documentation/image/079a4fee-bcdd-4ca3-bfdd-ce1a708e3f8e)
+![tilemap in Unreal Engine](https://dev.epicgames.com/community/api/documentation/image/96a2a03b-9260-4334-9bcf-782555cbbe8d)
 
 For more information about using TileSets and TileMaps in UE, see the following documentation:
 
-- [Related Document](en-us/unreal-engine/paper-2d-tile-sets-and-tile-maps-in-unreal-engine.md)
+- [Paper 2D Tile Sets / Tile Maps](paper-2d-tile-sets-and-tile-maps-in-unreal-engine.md) — Overview of how to create Tile Sets and Tile Maps for use within Paper 2D.

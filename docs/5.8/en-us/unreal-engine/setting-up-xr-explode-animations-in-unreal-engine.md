@@ -4,7 +4,11 @@
 
 > Application Version: 5.8
 
+Describes how to set up an "exploded" view of an assembly or a group of objects.
+
 A common way to interact with an assembly made up of smaller parts is to *explode* it: to break its component parts apart from each other in space, so that viewers can see each individual part on its own as well as how they all fit together.
+
+[Video: 1\_jqajkzp9](https://dev.epicgames.com/community/api/cms/videos/1_jqajkzp9/embed.html)
 
 The Collab Viewer Template includes a Blueprint class that you can use to set up an exploded view of your parts, and to toggle the assembly smoothly between its default view and its exploded view at runtime.
 
@@ -35,18 +39,24 @@ To set up an exploded view for your own content:
 
    For example, in the image shown above for the previous step, the **Building\_Parrent** Actor is selected. This Actor is the parent of all the default content items that are part of the building. This makes the Blueprint capable of animating all the Actors that make up that building, but not the trees, the transmission assembly, or the exterior ground.
 8. When you have all the Actors you need in the list, move them all in the Viewport (if necessary) so that they appear in the arrangement that you want to be their default starting position. Click the **Set Initial Location** button to record these transforms.
+
+   ![Set initial positions](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/89593077-011e-404c-b725-ed15aeba0aa9/06-set-initial-location_ue5.png)
 9. Now, move all the Actors in the Viewport to the positions you want them to be in when exploded. Click the **Set Explode Location** button to lock in these transforms.
+
+   ![Set exploded positions](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a4971665-6bd8-4a73-acbd-0680a80da8a0/07-explode-location_ue5.png)
 10. You can test the recorded transforms in the Unreal Editor by clicking the **View Explode** and **View Initial Location** buttons. When you click these buttons, all the animated parts should swap between the preset positions in the Level Viewport. They won't animate smoothly the way they do at runtime, but you'll be able to check that the Actor positions in 3D space are set up the way you're expecting.
 
     ![Select View Explode](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/66e5002c-fbf1-49e9-b404-372085e9bdfd/08-view-explode_ue5.png "Select View Explode")
 
-The **BP\_Explode** Actor keeps lists of the Actors it manages. If you need to modify the objects owned by the **BP\_Explode**—for example, to delete some Actors from the Level or change their parenting hierarchy—you must re-set **both** the initial and explode locations right away *before* you attempt to view either the initial or explode locations in the Editor. If you don't, these lists of Actors may become out of date. This may result in losing the desired placement of some Actors in your scene.
+> [!WARNING]
+>
+> The **BP\_Explode** Actor keeps lists of the Actors it manages. If you need to modify the objects owned by the **BP\_Explode**—for example, to delete some Actors from the Level or change their parenting hierarchy—you must re-set **both** the initial and explode locations right away *before* you attempt to view either the initial or explode locations in the Editor. If you don't, these lists of Actors may become out of date. This may result in losing the desired placement of some Actors in your scene.
 
-
-
-You can add multiple **BP\_Explode** Actors to your Level to animate different parts of your assembly. However, only the first one will appear in the Interaction Menu.
-
-If you do create multiple **BP\_Explode** Actors, don't include any Actor in more than one **BP\_Explode**. If you do, its positions may not end up where you're expecting.
+> [!NOTE]
+>
+> You can add multiple **BP\_Explode** Actors to your Level to animate different parts of your assembly. However, only the first one will appear in the Interaction Menu.
+>
+> If you do create multiple **BP\_Explode** Actors, don't include any Actor in more than one **BP\_Explode**. If you do, its positions may not end up where you're expecting.
 
 ## Switching Between Positions at Runtime
 
@@ -62,3 +72,5 @@ To switch between the exploded and default views at runtime:
    ![Back to default](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/30a2774e-70b5-40f7-aacf-7cc9c14855e5/collabviewer-explode-menubuild.png "Back to default")
 
 The following video shows the custom animation we built in the previous section in operation at runtime.
+
+[Video: 1\_ixtxhbab](https://dev.epicgames.com/community/api/cms/videos/1_ixtxhbab/embed.html)

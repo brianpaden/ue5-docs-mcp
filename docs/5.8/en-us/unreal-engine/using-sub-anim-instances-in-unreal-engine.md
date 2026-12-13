@@ -4,12 +4,16 @@
 
 > Application Version: 5.8
 
+Showcases how you can use Sub Animation Blueprint Instances within other Animation Blueprints.
+
 As you start to create more and more complex Animation Blueprints for your characters, there may be times when you want to re-use portions of an Animation Blueprint within another Animation Blueprint.
 Rather than re-creating the node network, you can split that network off into its own Animation Blueprint and use a **Sub Anim Instance** to access the Animation Blueprint when it is needed.
 
 In this how-to we create an Animation Blueprint with logic to affect our playable character, then use a Sub Anim Instance inside the template's Animation Blueprint to call that logic.
 
-For this guide, we are using the **Blueprint Third Person** template with **Starter Content** enabled.
+> [!NOTE]
+>
+> For this guide, we are using the **Blueprint Third Person** template with **Starter Content** enabled.
 
 ## Steps
 
@@ -19,8 +23,10 @@ For this guide, we are using the **Blueprint Third Person** template with **Star
 
    This AltAnimBP will be used as our Sub Anim Instance that will be called from the ThirdPerson\_AnimBP.
 
-   When creating an Animation Blueprint to use as a Sub Anim Instance, you must use the same Skeleton Asset as the one in the Animation Blueprint you plan to incorporate it in.
-   In our example, we duplicated the template's Animation Blueprint, however, when creating Animation Blueprints from scratch you will need to select a Skeleton.
+   > [!WARNING]
+   >
+   > When creating an Animation Blueprint to use as a Sub Anim Instance, you must use the same Skeleton Asset as the one in the Animation Blueprint you plan to incorporate it in.
+   > In our example, we duplicated the template's Animation Blueprint, however, when creating Animation Blueprints from scratch you will need to select a Skeleton.
 2. In the **AnimGraph** of **AltAnimBP**, **Right-click** and add a **Sub-Graph Input** node.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/60d2e7c8-8722-4fef-8ea7-23d40266c7a0/subanimbp02.png)
@@ -79,3 +85,5 @@ For this guide, we are using the **Blueprint Third Person** template with **Star
 
 Below, as our character's speed increases it is divided by the specified amount before being used to drive the amount of Skeletal Control applied inside our Sub Anim Instance network.
 In this example we used the **Sub-Graph** input node to determine the resulting pose data, however, you can create an Animation Blueprint with its own State Machine and logic to generate the resulting pose data as well.
+
+[Video: 0\_pikr7612](https://dev.epicgames.com/community/api/cms/videos/0_pikr7612/embed.html)

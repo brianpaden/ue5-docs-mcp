@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+Customize Details Panels with Slate in Unreal Engine.
+
 This tutorial guides you in creating a **Details Panel Customization** for a custom property type (a struct) and an Actor class.
 
 ## Required Setup
 
-Before you begin this tutorial, set up a runtime module and a corresponding editor module. This tutorial uses the **CustomGameplay** and **CustomGameplayEditor** modules, both defined in the [Editor Modules](https://dev.epicgames.com/documentation/unreal-engine/setting-up-editor-modules-for-customizing-the-editor-in-unreal-engine?application_version=5.8) tutorial. Your folder structure should appear as follows:
+Before you begin this tutorial, set up a runtime module and a corresponding editor module. This tutorial uses the **CustomGameplay** and **CustomGameplayEditor** modules, both defined in the [Editor Modules](setting-up-editor-modules-for-customizing-the-editor-in-unreal-engine.md) tutorial. Your folder structure should appear as follows:
 
 * Project Source Folder
   + CustomGameplay
@@ -57,7 +59,9 @@ To make a custom Details Panel for a struct, follow these steps:
         };
    ```
 
-   Make sure `FCustomDataProperty` has the `BlueprintType` specifier and all of its properties have a `UPROPERTY` macro with the `EditAnywhere` specifier. This is necessary to make `FCustomDataProperty` accessible in Blueprint classes and display the struct's properties.
+   > [!NOTE]
+   >
+   > Make sure `FCustomDataProperty` has the `BlueprintType` specifier and all of its properties have a `UPROPERTY` macro with the `EditAnywhere` specifier. This is necessary to make `FCustomDataProperty` accessible in Blueprint classes and display the struct's properties.
 3. Create a new header (`.h`) file in the CustomGameplayEditor module's `Public` folder. Name it `CustomDataPropertyCustomization.h`.
 4. Add the following C++ code to `CustomDataPropertyCustomization.h`:
 
@@ -244,7 +248,7 @@ To make a custom Details Panel for a struct, follow these steps:
         };
    ```
 
-Just like in the [Property Type Customization](https://dev.epicgames.com/documentation/unreal-engine/details-panel-quickstart-guide-for-unreal-engine?application_version=5.8#customizepropertytypedetails), this class includes an `FCustomClassDetailsCustomization::MakeInstance` function to register it with the editor module later.
+Just like in the [Property Type Customization](details-panel-quickstart-guide-for-unreal-engine.md#customizepropertytypedetails), this class includes an `FCustomClassDetailsCustomization::MakeInstance` function to register it with the editor module later.
 
 1. Create a new body (`.cpp`) file in the CustomGameplayEditor module's `Private` folder. Name it `CustomActorClassCustomization.cpp`.
 2. Add the following C++ code to `CustomActorClassCustomization.cpp`:
@@ -318,5 +322,5 @@ As expected, the custom data type appears first, with the "Hello, World!" string
 The following pages explore common operations when creating custom Details Panels:
 
 * [Reordering and Hiding Properties](https://dev.epicgames.com/documentation/404)
-* [Refreshing the Details Panel](https://dev.epicgames.com/documentation/unreal-engine/refreshing-custom-details-panels-in-unreal-engine?application_version=5.8)
-* [Edit Conditions](https://dev.epicgames.com/documentation/unreal-engine/edit-conditions-for-properties-in-the-details-panel-in-unreal-engine?application_version=5.8)
+* [Refreshing the Details Panel](refreshing-custom-details-panels-in-unreal-engine.md)
+* [Edit Conditions](edit-conditions-for-properties-in-the-details-panel-in-unreal-engine.md)

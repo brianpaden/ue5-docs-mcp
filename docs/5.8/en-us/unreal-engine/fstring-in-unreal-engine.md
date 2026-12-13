@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for creating, converting, comparing, and more with FStrings in Unreal Engine.
+
 Unlike `FName` and `FText`, `FString` can be searched, modified, and compared against other strings. However, these manipulations can make `FStrings` more expensive than the immutable string classes. This is because `FString` objects store their own character arrays, while `FName` and `FText` objects store an index to a shared character array, and can establish equality based purely on this index value.
 
 ## Creating FStrings
@@ -22,15 +24,15 @@ You can declare an `FString` using the following syntax:
 
 | From | To | Example |
 | --- | --- | --- |
-| FString | FName | `TestHUDName = FName(*TestHUDString);`  FString -> FName is dangerous as the conversion is lossy as FName's are case insensitive. |
-| FString | FText | `TestHUDText = FText::FromString(TestHUDString);`  FString -> FText is valid in some cases, but be aware that the FString's content will not benefit from the FText's "auto localization". |
+| FString | FName | `TestHUDName = FName(*TestHUDString);`  [!WARNING]  FString -> FName is dangerous as the conversion is lossy as FName's are case insensitive. |
+| FString | FText | `TestHUDText = FText::FromString(TestHUDString);`  [!WARNING]  FString -> FText is valid in some cases, but be aware that the FString's content will not benefit from the FText's "auto localization". |
 
 #### To FString
 
 | From | To | Example |
 | --- | --- | --- |
-| FName | FString | `TestHUDName = TestHUDText.ToString();`  FName -> FString is dangerous as it is a potentially lossy conversion for some languages. |
-| FText | FString | `TestHUDString = TestHUDText.ToString();`  FText -> FString is dangerous as it is a potentially lossy conversion for some languages. |
+| FName | FString | `TestHUDName = TestHUDText.ToString();`  [!WARNING]  FName -> FString is dangerous as it is a potentially lossy conversion for some languages. |
+| FText | FString | `TestHUDString = TestHUDText.ToString();`  [!WARNING]  FText -> FString is dangerous as it is a potentially lossy conversion for some languages. |
 
 ### Numeric and Other Variables
 
@@ -103,7 +105,7 @@ There are two operators for concatenating strings:
 
 ### Printf
 
-FStrings constructed with **FString::Printf** can be stored into FStrings, as well as displayed to the screen with [UE\_LOG debug messaging](https://dev.epicgames.com/documentation/unreal-engine/fstring-in-unreal-engine?application_version=5.8#debugmessaging). The format argument has the same specifiers
+FStrings constructed with **FString::Printf** can be stored into FStrings, as well as displayed to the screen with [UE\_LOG debug messaging](fstring-in-unreal-engine.md#debugmessaging). The format argument has the same specifiers
 as the C++ printf function, as seen in the below example.
 
 ```
@@ -119,7 +121,9 @@ as the C++ printf function, as seen in the below example.
 	}
 ```
 
-When using %s parameters to include FStrings, the `*` operator must be used to return the TCHAR\* required for the %s parameter.
+> [!TIP]
+>
+> When using %s parameters to include FStrings, the `*` operator must be used to return the TCHAR\* required for the %s parameter.
 
 ## Manipulating FStrings
 
@@ -132,13 +136,15 @@ Case conversion is done by using **ToUpper** and **ToLower**, converting the str
 
 ### Canvas
 
-To display an FString in a HUD using [Canvas](https://dev.epicgames.com/documentation/unreal-engine/user-interfaces-and-huds-in-unreal-engine?application_version=5.8#canvas), call the **FCanvas::DrawText()** function:
+To display an FString in a HUD using [Canvas](user-interfaces-and-huds-in-unreal-engine.md#canvas), call the **FCanvas::DrawText()** function:
 
 ```
 	Canvas->DrawText(BigFont, TestHUDString, 110.0f,110.0f);
 ```
 
-You must call the **DrawText()** function within your HUD class's **DrawHUD()** function, or call it in a function chain that begins with DrawHUD().
+> [!NOTE]
+>
+> You must call the **DrawText()** function within your HUD class's **DrawHUD()** function, or call it in a function chain that begins with DrawHUD().
 
 ## Debug Messaging
 
@@ -177,7 +183,9 @@ To print debug messages to the **Viewport**, use **UEngine::AddOnScreenDebugMess
 * Log is the verbosity level to use. Verbosity is defined in the **ELogVerbosity** enum. Valid values are Fatal, Error, Warning, Display, Log, Verbose, or VeryVerbose.
 * The next argument is the text you wish to output, including the markup for the parameters.
 
-This example uses a %s parameter, so the `*` operator is used to return the TCHAR\* required for a %s parameter.
+> [!TIP]
+>
+> This example uses a %s parameter, so the `*` operator is used to return the TCHAR\* required for a %s parameter.
 
 Messages printed with UE\_LOG can be found in the **Output Log** (**Window > Output Log** in Unreal Editor).
 
@@ -194,11 +202,13 @@ The common conversion macros are:
 * TCHAR\_TO\_ANSI - Converts an engine string (TCHAR\*) to an ANSI one.
 * ANSI\_TO\_TCHAR - Converts an ANSI string to an engine string (TCHAR\*).
 
-The objects these macros declare have very short lifetimes. They are meant to be used as parameters to functions. You cannot assign a variable to the contents of the converted string as the
-object will go out of scope and the string will be released.
+> [!NOTE]
+>
+> The objects these macros declare have very short lifetimes. They are meant to be used as parameters to functions. You cannot assign a variable to the contents of the converted string as the
+> object will go out of scope and the string will be released.
 
-
-
-The parameter you pass in must be a proper string, as the parameter is typecast to a pointer. If you pass in a TCHAR instead of a TCHAR\*, it will compile and then crash at runtime.
-
-Usage: **SomeApi(TCHAR\_TO\_ANSI(SomeUnicodeString));**
+> [!WARNING]
+>
+> The parameter you pass in must be a proper string, as the parameter is typecast to a pointer. If you pass in a TCHAR instead of a TCHAR\*, it will compile and then crash at runtime.
+>
+> Usage: **SomeApi(TCHAR\_TO\_ANSI(SomeUnicodeString));**

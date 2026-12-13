@@ -4,13 +4,19 @@
 
 > Application Version: 5.8
 
-This guide is for Windows 10 64-bit users.
+A how-to guide for configuring the Unreal Engine Movie Render Queue feature to get high-quality cinematics—particularly when using ray tracing.
+
+> [!NOTE]
+>
+> This guide is for Windows 10 64-bit users.
 
 When the objective is to achieve a quality render offline, you do not have to be concerned with the cost of real-time rendering. This provides an opportunity to use settings and commands that greatly increase the quality, precision, and look for features like *Ray-Tracing Global Illumination*  and *Ray-Tracing Reflections*. You can also get improved *Motion Blur*, and remove unwanted anti-aliasing artifacts.
 
 The guide will take you through some of the settings you can use to produce a high-quality render outside of real-time concerns. You will learn to use the Movie Render Queue to configure a sample sequence using custom settings and console variables.
 
 For a sense of what a full, high-quality render would look like, watch this video:
+
+[Video: 1\_hxzs6ifs](https://dev.epicgames.com/community/api/cms/videos/1_hxzs6ifs/embed.html)
 
 This guide follows a process similar to the one used to generate the video above. The primary difference is that you will be using Movie Render Queue instead of the Blueprint Director.
 
@@ -35,7 +41,9 @@ When GPU commands take too long to execute, Windows will assume that the graphic
 
 Increasing the amount of time it takes before Windows detects a GPU Timeout can be done by changing the Timeout Detection and Recovery (TDR) time in the Windows Registry.
 
-You will need admin rights on your computer to make these edits.
+> [!NOTE]
+>
+> You will need admin rights on your computer to make these edits.
 
 To edit the TDR (before loading the sample project):
 
@@ -46,8 +54,10 @@ To edit the TDR (before loading the sample project):
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bdad6a5b-a36f-4339-a8d9-1844914c2316/registryeditor.png)
 4. This value is measured in seconds. Select **Decimal**, set a **Value data** of **60**, then click **OK**.
 
-Additional information on TDR can be found in the [Microsoft Timeout Detection and Recovery (TDR) Registry Keys](https://docs.microsoft.com/en-us/windows-hardware/drivers/display/tdr-registry-keys)
-documentation.
+> [!TIP]
+>
+> Additional information on TDR can be found in the [Microsoft Timeout Detection and Recovery (TDR) Registry Keys](https://docs.microsoft.com/en-us/windows-hardware/drivers/display/tdr-registry-keys)
+> documentation.
 
 ### Download the Sample Project
 
@@ -59,7 +69,9 @@ This guide uses **ArchViz Interior** as the sample project to generate the final
 2. Scroll down to the **Engine Feature Samples** section, then select **ArchViz Interior**. When the **CONTENT DETAIL** window opens, click **Free** to download the project, then click **Create Project**. For this guide, leave the project name as **ArchVizInterior**.
 3. Browse to select the download location or accept the default.
 
-The project requires a ray tracing-compatible card with DirectX 12 ray-tracing support. For more information on ray tracing system requirements, see [Real-Time Ray Tracing](https://dev.epicgames.com/documentation/404).
+> [!NOTE]
+>
+> The project requires a ray tracing-compatible card with DirectX 12 ray-tracing support. For more information on ray tracing system requirements, see [Real-Time Ray Tracing](https://dev.epicgames.com/documentation/404).
 
 To learn more about the Archviz Interior project and how it was developed, see Archviz Interior Rendering.
 
@@ -77,23 +89,33 @@ Before you can use the **Movie Render Queue**, the **Movie Render Pipeline** plu
 
 In this step, you will work with a **cinematic sequence**, or **cinematic** for short, that has been set up in the Archviz Interior project.
 
-If you are not already familiar with the Sequencer and Movie Render Queue features, you might find it helpful to explore the prerequisite documents listed at the top of this page.
+> [!NOTE]
+>
+> If you are not already familiar with the Sequencer and Movie Render Queue features, you might find it helpful to explore the prerequisite documents listed at the top of this page.
 
 1. With the Archviz Interior project open, locate the level sequences in **Content Browser**. For this project, all level sequences are in the **Content > Cinematic** folder.
+
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/927a0b4e-7c9e-488e-8d9e-10d8580599a0/contentcinematic.png)
 2. Double-click the **archviz\_cine\_MASTER** sequence to open it in the **Sequencer Editor**. It should look similar to the image below.
+
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1d231a16-1c83-45b7-8fc3-ddeb055c707a/sequencershotspanel.png)
 
    This master sequence contains all of the individual shots used in this sample project.
 
-Another way to access a master sequence is from the Level Editor. Click the Cinematics dropdown to select and access any existing master sequence in an open project.
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b6f267c4-03a4-4619-a801-c2c970528cb5/cinematicsdropdown.png)
+> [!TIP]
+>
+> Another way to access a master sequence is from the Level Editor. Click the Cinematics dropdown to select and access any existing master sequence in an open project.
+> ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b6f267c4-03a4-4619-a801-c2c970528cb5/cinematicsdropdown.png)
 
 ### The Sequencer Editor
 
 The **Sequence Editor** provides an effective way to visually examine established shots, which can help you decide a frame range to render when using the Movie Render Queue.
 
-For this exercise, the frame range will be specified, but later, you will probably want to select your own range of frames for rendering. If you are new to the Sequencer Editor, familiarize yourself with the features described below. Otherwise, go directly to [Step 3: Add a Sequence to the Movie Render Queue](https://dev.epicgames.com/documentation/unreal-engine/rendering-high-quality-frames-with-movie-render-queue-in-unreal-engine?application_version=5.8#step3:addasequencetothemovierenderqueue).
+For this exercise, the frame range will be specified, but later, you will probably want to select your own range of frames for rendering. If you are new to the Sequencer Editor, familiarize yourself with the features described below. Otherwise, go directly to [Step 3: Add a Sequence to the Movie Render Queue](rendering-high-quality-frames-with-movie-render-queue-in-unreal-engine.md#step3:addasequencetothemovierenderqueue).
 
 The **Shots Track** contains information for all cameras used in the cinematic. In this cinematic, each shot contains the camera that will be used when rendering. Click the dropdowns on the left to view any nested tracks.
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/af45cb67-2c6b-4cd9-bf69-761f61893fb8/sequencershotspanel.png)
 
 Clicking the **Camera button** for any camera in the panel will snap the Level viewport to the perspective of that camera.
 
@@ -102,21 +124,23 @@ Clicking the **Camera button** for any camera in the panel will snap the Level v
 Use the **playback control panel** or the **slider** to scrub the timeline and view shots and frame ranges. Note that the slider shows the current frame number.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9760b041-c113-45d4-acac-b76c0f6b121e/sequencerscrub.png)
-
-
-With the Sequencer open, from the Level Editor, select **Perspective > Cinematic Viewport**.
-
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/54405813-47ee-4a58-b224-6ef5638852c1/perspectiveselectcinematic.png)
-
-This opens a playback control panel in the viewport, with additional information on the cinematic.
-
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/44f67f6a-2d38-44aa-9e6a-82342be4f1d0/perspectivecinematic.png)
+> [!TIP]
+>
+> With the Sequencer open, from the Level Editor, select **Perspective > Cinematic Viewport**.
+>
+> ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/54405813-47ee-4a58-b224-6ef5638852c1/perspectiveselectcinematic.png)
+>
+> This opens a playback control panel in the viewport, with additional information on the cinematic.
+>
+> ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/44f67f6a-2d38-44aa-9e6a-82342be4f1d0/perspectivecinematic.png)
 
 ## Step 3: Add a Sequence to the Movie Render Queue
 
 Next, you will add a sequence to the Movie Render Queue. This is the sequence from which you will render a high-quality set of images.
 
-If you are accustomed to the [movie rendering workflow in Sequencer](https://dev.epicgames.com/documentation/unreal-engine/old-render-movie-in-unreal-engine?application_version=5.8), note that the Movie Render Queue has a very different access path and user interface.
+> [!NOTE]
+>
+> If you are accustomed to the [movie rendering workflow in Sequencer](old-render-movie-in-unreal-engine.md), note that the Movie Render Queue has a very different access path and user interface.
 
 1. From the editor menu bar, select **Window > Cinematics > Movie Render Queue**.
 
@@ -128,9 +152,9 @@ If you are accustomed to the [movie rendering workflow in Sequencer](https://dev
 2. Click the **+ Render** button, then click the **archviz\_cine\_MASTER Level Sequence** file from the dropdown list to add it to the queue.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a585e05d-43f8-4da7-84bb-6d7b325a450e/mrq_selectsequence.png)
-
-
-   You can also add a sequence to the queue by dragging the sequence into the queue window from the Content Browser.
+   > [!TIP]
+   >
+   > You can also add a sequence to the queue by dragging the sequence into the queue window from the Content Browser.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/174331c7-2fb5-44fc-a768-2942ecd2dd4c/movierenderqueue_content.png)
 
@@ -164,11 +188,13 @@ The first step is to select the settings you will want to configure.
 4. To move one of these options from this list to the Setting/Presets window, click the entry in the dropdown. When you add an item to the window, it is removed from this list.
 5. Repeat steps 3 and 4 to add more options to the list.
 
-Each option that you add to the Setting/Presets window has a **toggle switch**. Use these toggles to **enable** or **disable** the option for the rendering process. This will turn the setting off for that render only, without removing the option completely from these presets.
-
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1677287d-5301-43e1-b893-c95290df4a0b/mrq_toggles.png)
-
-**To remove an item** from the Setting/Presets window, highlight the item, then press the **Del** key. It will be removed from the Setting/Presets window, and added back to the list of options.
+> [!NOTE]
+>
+> Each option that you add to the Setting/Presets window has a **toggle switch**. Use these toggles to **enable** or **disable** the option for the rendering process. This will turn the setting off for that render only, without removing the option completely from these presets.
+>
+> ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1677287d-5301-43e1-b893-c95290df4a0b/mrq_toggles.png)
+>
+> **To remove an item** from the Setting/Presets window, highlight the item, then press the **Del** key. It will be removed from the Setting/Presets window, and added back to the list of options.
 
 ### Output Settings Explained
 
@@ -188,11 +214,13 @@ Another consideration is whether the format is lossless or lossy. *Lossless comp
 | **.exr Sequence [16bit]** | Yes | Lossless | A high-dynamic range format developed by Industrial Light and Magic and used in video compositing. |
 | **.wav Audio** | N/A | N/A | For audio output. |
 
-More information about image types can be found in the [Movie Render Queue Export Formats Guide](https://dev.epicgames.com/documentation/unreal-engine/cinematic-rendering-export-formats-in-unreal-engine?application_version=5.8).
+More information about image types can be found in the [Movie Render Queue Export Formats Guide](cinematic-rendering-export-formats-in-unreal-engine.md).
 
-Both .png and .exr image formats offer the ability to output the alpha channel with the image, but first you will need to enable this support. From the editor menu bar, select **Edit > Project Settings > Engine > Rendering > Postprocessing > Enable alpha channel support in post processing (experimental) > Linear color space only**.
-
-Once this change is applied, you will be prompted to restart the engine. To create a transparent background, you will need to hide opaque objects in your scene such as Sky and Atmospheric Fog.
+> [!NOTE]
+>
+> Both .png and .exr image formats offer the ability to output the alpha channel with the image, but first you will need to enable this support. From the editor menu bar, select **Edit > Project Settings > Engine > Rendering > Postprocessing > Enable alpha channel support in post processing (experimental) > Linear color space only**.
+>
+> Once this change is applied, you will be prompted to restart the engine. To create a transparent background, you will need to hide opaque objects in your scene such as Sky and Atmospheric Fog.
 
 You can select more than one output format, but for this exercise, we will only use one.
 
@@ -224,7 +252,7 @@ With the **Settings options**, you can specify additional configurable items to 
 
 You will only use a couple of these in this exercise, but you can (and should) explore all options later on your own.
 
-For more information on these settings, see the [Movie Render Queue Image Settings Guide](https://dev.epicgames.com/documentation/unreal-engine/cinematic-rendering-image-quality-settings-in-unreal-engine?application_version=5.8).
+For more information on these settings, see the [Movie Render Queue Image Settings Guide](cinematic-rendering-image-quality-settings-in-unreal-engine.md).
 
 ## Step 5: Select Your Options
 
@@ -248,11 +276,13 @@ This is what your Setting/Presets window should look like at this point.
 * **Spatial samples** work by rendering the same moment in time but with slightly different camera position offsets, and with no amount of time passing between two different spatial samples while accumulating samples from different offset positions.
 * **Temporal samples** work by slicing the camera shutter open time into specified sub-frames, and using engine motion blur to interpolate between the smaller slices. It is particularly suitable for increasing motion blur quality.
 
-For more on the distinctions between temporal and spatial sampling, and guidelines on when to use one method over the other, see the [Anti-Aliasing Movie Render Queue Settings](https://dev.epicgames.com/documentation/unreal-engine/cinematic-rendering-image-quality-settings-in-unreal-engine?application_version=5.8#anti-aliasing).
+For more on the distinctions between temporal and spatial sampling, and guidelines on when to use one method over the other, see the [Anti-Aliasing Movie Render Queue Settings](cinematic-rendering-image-quality-settings-in-unreal-engine.md#anti-aliasing).
 
 The values used in this guide are a combination of both methods.
 
-This guide was developed using an RTX-2080 Ti graphics card. Depending on your own setup, you may need to lower some values here to produce a final frame render, or, if you are using a higher-end card, like a Quadro RTX, you can push the sample count higher.
+> [!NOTE]
+>
+> This guide was developed using an RTX-2080 Ti graphics card. Depending on your own setup, you may need to lower some values here to produce a final frame render, or, if you are using a higher-end card, like a Quadro RTX, you can push the sample count higher.
 
 1. From the **Movie Render Queue** window, click the **Unsaved Config *\*\*link to open the settings. (The \*\****  indicates that these settings have not yet been saved. You will save the presets once all settings have been entered.)
 2. On the **Setting/Presets** window, click **Anti-aliasing** to open a settings dialog.
@@ -271,15 +301,19 @@ These settings will render a high-quality image. The goal here is to demonstrate
 
 This tradeoff in quality versus performance, however, does mean that the higher the sample count, the longer the render takes for each frame.
 
-It is recommended that you test initially using a few frames rather than by setting everything to its highest value before starting. Your aim should be to find settings that work best for your project based on your GPU and setup.
+> [!WARNING]
+>
+> It is recommended that you test initially using a few frames rather than by setting everything to its highest value before starting. Your aim should be to find settings that work best for your project based on your GPU and setup.
 
 ## Step 7: Configure the Console Variables
 
 You can call most of the **console variables (CVARs)** that you will want to execute when rendering from the Movie Render Queue. This is extremely useful for rendering high-quality results that are too expensive for real time.
 
-The CVARs listed in the queue will only execute when the image is rendered from the queue. These settings do not permanently change anything in the level that has already been set up—it works with existing settings and only overrides those settings indicated in the queue for the final image output.
-
-This approach is particularly valuable with ray tracing, where increased sample counts and bounces directly affect performance but greatly improve the quality and precision of the lighting result.
+> [!NOTE]
+>
+> The CVARs listed in the queue will only execute when the image is rendered from the queue. These settings do not permanently change anything in the level that has already been set up—it works with existing settings and only overrides those settings indicated in the queue for the final image output.
+>
+> This approach is particularly valuable with ray tracing, where increased sample counts and bounces directly affect performance but greatly improve the quality and precision of the lighting result.
 
 1. Click **Console Variables** to open a settings dialog.
 
@@ -296,8 +330,9 @@ This approach is particularly valuable with ray tracing, where increased sample 
    * r.RayTracing.Reflections.MaxRoughness: **1**
    * r.RayTracing.Reflections.MaxBounces: **2**
    * r.RayTracing.Reflections.Shadows: **2**
-
-   The fastest and most accurate way to enter these CVARs is to cut and paste from this document, then press the **Tab** key to move the cursor to the value field.
+   > [!TIP]
+   >
+   > The fastest and most accurate way to enter these CVARs is to cut and paste from this document, then press the **Tab** key to move the cursor to the value field.
 3. Repeat Step 2 until all have been added.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fdba11ad-463e-46b8-b6f3-66cde17021d5/mrq_configure_consolefull.png)
@@ -324,9 +359,11 @@ For example, if you input `r.RayTracing.GlobalIllumination ?`, the output of the
 
 The result of this query will display in the **Output Log**. To access, go to **Window > Developer Tools > Output Log**.
 
-All of the variables and values chosen for this guide offer a high-quality starting point for rendering out from the project.
-
-As you work with your own projects, you may want to experiment with different variables and values. For CVARs specific to ray tracing, see [On Your Own!](https://dev.epicgames.com/documentation/unreal-engine/rendering-high-quality-frames-with-movie-render-queue-in-unreal-engine?application_version=5.8#onyourown!) at the end of this guide.
+> [!NOTE]
+>
+> All of the variables and values chosen for this guide offer a high-quality starting point for rendering out from the project.
+>
+> As you work with your own projects, you may want to experiment with different variables and values. For CVARs specific to ray tracing, see [On Your Own!](rendering-high-quality-frames-with-movie-render-queue-in-unreal-engine.md#onyourown!) at the end of this guide.
 
 ## Step 8. Configure the Output
 
@@ -346,7 +383,7 @@ You can render the entire sequence, a range of frames, or individual frames. Sin
    * **Override Existing Output:** Click this box to enable.
 3. Under **Frames**, enter:
 
-   * **Handle Frame Count:** Not used in this exercise. Leave at default value of 0. To learn more about this option, see [Sequencer Overview](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-sequencer-movie-tool-overview?application_version=5.8).
+   * **Handle Frame Count:** Not used in this exercise. Leave at default value of 0. To learn more about this option, see [Sequencer Overview](unreal-engine-sequencer-movie-tool-overview.md).
    * **Output Frame Step:** Not used in this exercise. Leave at default value of 1.
    * **Use Custom Playback Range:** Click to enable.
    * **Custom Start Frame:** Sets the first frame for the render range. Enter **450**.
@@ -365,15 +402,17 @@ You can also edit the settings and save or save-as later as you find ways to twe
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c1ae3534-0f1e-4b66-82e5-8adca76997bf/savepreset.png)
 3. In the **Save Config Preset** window, give your preset Asset a name.
 
-   A new directory path will be automatically generated in the project Content Browser: **Cinematics > MoviePipeline > Presets**. Accept the default location, or use the Content navigation panel on the left to choose a different directory.
+   > [!NOTE]
+   >
+   > A new directory path will be automatically generated in the project Content Browser: **Cinematics > MoviePipeline > Presets**. Accept the default location, or use the Content navigation panel on the left to choose a different directory.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/be135f4a-115b-43b5-ba73-99db3a53f941/savepresetdefaultdirectory.png)
 4. Click **Save**.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/35f47fbd-0044-442e-a739-af047720f641/savedpresetsload.png)
-
-
-Because this preset is now an Asset, it can be opened in the Content Browser and copied into another project, independent of a sequence file.
+> [!NOTE]
+>
+> Because this preset is now an Asset, it can be opened in the Content Browser and copied into another project, independent of a sequence file.
 
 If your saved preset does not show, click the dropdown to open a list of any presets saved for this project.
 
@@ -399,10 +438,14 @@ For this exercise, you will **render locally** for easy preview.
 
    The status information displays at the bottom on the left, and sequence information on the right.
 
-   This render output was set up for quality, not speed. If it seems like your computer is taking a long time, be patient—it can be a slow process.
+   > [!NOTE]
+   >
+   > This render output was set up for quality, not speed. If it seems like your computer is taking a long time, be patient—it can be a slow process.
 3. Once the render is complete, the preview window will close. The captured frames can be found in your **saved output** directory. To navigate to that folder quickly, click the link in the Movie Render Queue window under the **Output** column.
 
 Here is a video clip showing the final result of the 100-frame shot render.
+
+[Video: 1\_i17ougsv](https://dev.epicgames.com/community/api/cms/videos/1_i17ougsv/embed.html)
 
 You may see some artifacts that still need to be addressed, such as reflections that seem to flicker on the gold cup. Such issues can be optimized or addressed using other techniques in the Material. (For more on these techniques, see
 ArchViz Interior Rendering.
@@ -457,7 +500,7 @@ You have learned a basic workflow for the Movie Render Queue, but settings you u
 
 ### Rendering Locally versus Remotely
 
-In [Step 10: Final Output and Results](https://dev.epicgames.com/documentation/unreal-engine/rendering-high-quality-frames-with-movie-render-queue-in-unreal-engine?application_version=5.8#step10:finaloutputandresults), you output your render locally. This method is good for previewing while still providing a high quality result. However, using remote rendering does not run the Unreal Editor render code during the process.
+In [Step 10: Final Output and Results](rendering-high-quality-frames-with-movie-render-queue-in-unreal-engine.md#step10:finaloutputandresults), you output your render locally. This method is good for previewing while still providing a high quality result. However, using remote rendering does not run the Unreal Editor render code during the process.
 
 If you have access to a render farm, then you can implement your own handling of the **Render (Remote)** command to have the job sent to a render farm. At this time Unreal Engine does not include support for any existing third-party render farm software. Unreal Engine 4.25 currently requires writing new implementations using C++. We are looking to add support for writing implementations in Python in the near future.
 
@@ -516,4 +559,6 @@ The following CVARs can enable additional skylight options in ray-tracing when w
 * **r.RayTracing.Reflections.RayTraceSkyLightContribution**
 * **r.RayTracing.SkyLight.EnableMaterials**
 
-These are a few of the CVARs available. You can explore others by opening the console window and typing `r.RayTracing` to see a list of available variables.
+> [!TIP]
+>
+> These are a few of the CVARs available. You can explore others by opening the console window and typing `r.RayTracing` to see a list of available variables.

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to use Datasmith functionality from within an Unreal-based application at runtime.
+
 ## What is Datasmith Runtime?
 
 **Datasmith Runtime** is a collection of Datasmith features that are available at runtime (as opposed to an in-editor workflow) in an Unreal Engine-based application. You can use these features to create applications that can import `.udatasmith` files and manipulate them using Blueprints.
@@ -12,7 +14,7 @@
 
 Datasmith Direct Link is accessible in a cooked Unreal Engine-based application using Datasmith Runtime and Blueprints.
 
-With Datasmith Runtime, you can create custom applications that take advantage of [Datasmith Direct Link](https://dev.epicgames.com/documentation/unreal-engine/using-datasmith-direct-link-in-unreal-engine?application_version=5.8) or visualize Datasmith data on demand as part of an iterative 3D workflow.
+With Datasmith Runtime, you can create custom applications that take advantage of [Datasmith Direct Link](using-datasmith-direct-link-in-unreal-engine.md) or visualize Datasmith data on demand as part of an iterative 3D workflow.
 
 Enable the following plugins in your project to work with Datasmith Runtime:
 
@@ -20,7 +22,9 @@ Enable the following plugins in your project to work with Datasmith Runtime:
 * Datasmith Importer
 * Datasmith Runtime
 
-Datasmith Runtime is officially supported in Unreal Engine 4 and Unreal Engine 5 using Windows and MacOS. While Datasmith Runtime will work with Linux, this is experimental and you may experience instability and performance issues.
+> [!NOTE]
+>
+> Datasmith Runtime is officially supported in Unreal Engine 4 and Unreal Engine 5 using Windows and MacOS. While Datasmith Runtime will work with Linux, this is experimental and you may experience instability and performance issues.
 
 ## Using Datasmith Runtime with Blueprints
 
@@ -43,7 +47,9 @@ Exposes several import parameters and converts them to a data structure:
 | **Collision Type** | Determines the type of collision used for Static Meshes.   * **Project Default**: Uses the project's physics settings. * **Simple and Complex**: Uses both simple and complex shapes. Simple shapes are used for regular scene queries and collisions. Complex (per-poly) shapes are used for complex scene queries. * **Use Simple Collision as Complex**: Uses only simple shapes for all scene queries and collision tests. * **Use Complex Collision as Simple**: Uses complex (per-poly) shapes for all scene queries and collision tests. Can be used for simulation in static shapes only. Might be necessary if precise collision is needed while navigating a scene. |
 | **Import Metadata** | Reads and imports metadata for Actors. Increases load time. |
 
-The **Tesselation Options** input is currently not used.
+> [!NOTE]
+>
+> The **Tesselation Options** input is currently not used.
 
 ### Set Import Options
 
@@ -62,9 +68,9 @@ Loads the `.udatasmith` file located at the specified file path. Requires a **Fi
 Opens a File Browser window so you can browse to a location and select a `.udatasmith` file. Requires a **Datasmith Runtime Actor** as input. A **Default File Path** is optional.
 
 ![Load File from Explorer](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5a4b30b2-b2c0-4d0b-bf10-cab1590f47be/5-0-050-datasmith-load-file-from-explorer-node.png "The Load File from Explorer")
-
-
-Though it works with both Windows and Mac operating systems in Play In Editor (PIE), Load File from Explorer works only with Windows at runtime.
+> [!NOTE]
+>
+> Though it works with both Windows and Mac operating systems in Play In Editor (PIE), Load File from Explorer works only with Windows at runtime.
 
 ### Get Direct Link Proxy
 
@@ -94,6 +100,8 @@ Closes an open Direct Link connection associated with a specified **Datasmith Ru
 
 Using Datasmith Runtime, you can load Datasmith content inside a cooked application while having access to the hierarchy and Actor properties.
 
+![Load Datasmith Content Blueprint](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0cef480c-225d-4205-bfe4-774e51327a97/5-0-100-spawn-datasmith-runtime-object-graph.png)
+
 Click for full image.
 
 To load Datasmith content using Blueprints:
@@ -101,9 +109,9 @@ To load Datasmith content using Blueprints:
 1. Create a new **Actor Blueprint** to contain the anchor point for the Datasmith content. You can do this by right-clicking in the **Content Browser** and selecting **Blueprint Class** from the context menu. In the **Pick Parent Class** window, select **Actor** and name the new Blueprint class **DatasmithActor**. Double-click the new Blueprint to open the editor.
 
    ![Pick Parent Class](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/422083f5-4eb2-4c55-8631-83efca6becb3/5-0-110-create-actor.png "Pick Parent Class menu")
-
-
-   This anchor will serve as the origin point for the imported Datasmith content. If your content is offset from the origin in your source application, then Unreal Engine will maintain that offset from the anchor when the content is imported.
+   > [!TIP]
+   >
+   > This anchor will serve as the origin point for the imported Datasmith content. If your content is offset from the origin in your source application, then Unreal Engine will maintain that offset from the anchor when the content is imported.
 2. Select the **Event Graph** tab and remove every event except Event **BeginPlay**. Drag a connection from Event BeginPlay and add the **Spawn Actor From Class** node. Open the **Class** dropdown menu and select **DatasmithRuntimeActor**. Promote the **Return Value** to a variable and name it **Anchor**.
 
    ![Runtime Spawn Actor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5f659e99-4184-43a3-ae85-977e59f23554/5-0-120-spawn-datasmith-actor.png "Using Spawn Actor From Class to spawn the Anchor at Runtime")
@@ -114,6 +122,8 @@ To load Datasmith content using Blueprints:
 
    ![Runtime Load Datasmith](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/15cf87b3-c9e7-4653-8a12-000dd5c62555/5-0-140-add-load-file-from-explorer.png "Finishing the Blueprint with the Load File From Explorer node.")
 5. **Save** and **Compile** the Blueprint. Add a copy of your Anchor Blueprint to the level and press **Play** to test.
+
+[Video: 1\_tzfi3uk5](https://dev.epicgames.com/community/api/cms/videos/1_tzfi3uk5/embed.html)
 
 Unreal Engine will open a File Explorer window and ask you to select a file.
 
@@ -152,11 +162,17 @@ You can also open a Datasmith Direct Link between one or more source application
     ![Connecting the Source Index](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3616d15d-04de-4933-9bcc-1110c31e9632/5-0-220-direct-link-set-source-index.png "Connecting the Source Index")
 12. Finally, click on the **DirectLinkUpdate** function in My Blueprints and enable **Call In Editor** in the **Details** panel. This option makes the function available at runtime in the Details of the Anchor object.
 
+    ![Call In Editor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/81f12faf-7bd0-477e-9ffc-b80d7b19c941/5-0-230-direct-link-call-in-editor.png)
+
     Click for full image.
 13. **Save** and **Compile**. The finished Blueprint should look like the example below:
+
+![Final Blueprint Function](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ba2a33bc-040c-4051-8496-3b4755bac133/5-0-240-direct-link-function-blueprint.png)
 
 Click for full image.
 
 Start your source application and run the project by clicking the **Play** button. Select your Anchor in the **World Outliner** and click the **Direct Link Update** button in the **Details** panel. Then, click the **Synchronize with Direct Link** button in your source application. You will see your Datasmith content appear in your Level using the import options specified in the Blueprint.
 
-Disabling the **Use Less CPU when in Background** option enables the engine to update the 3D viewport when the Unreal Engine window is not focused and when a Pawn in the level is not possessed. This option is found in the **Editor Preferences** under **General > Performance**.
+> [!TIP]
+>
+> Disabling the **Use Less CPU when in Background** option enables the engine to update the 3D viewport when the Unreal Engine window is not focused and when a Pawn in the level is not possessed. This option is found in the **Editor Preferences** under **General > Performance**.

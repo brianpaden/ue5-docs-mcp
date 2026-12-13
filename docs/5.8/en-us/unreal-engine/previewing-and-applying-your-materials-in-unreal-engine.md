@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A guide for previewing Materials and applying them to Actors.
+
 Previewing and applying your Materials is of critical importance to the Material creation process because it allows you see the results of the changes you make in the Material Graph. This is something you should do quite often to make sure that you are getting the exact results you want. This guide explains how to preview your Materials in the Material Editor viewport, and then shows how to apply a Material to meshes in Unreal Engine.
 
 ## Previewing in the Material Editor Viewport
@@ -21,17 +23,21 @@ The easiest way to preview a Material is in the Material Editor **viewport** win
 | 5 | Preview Mesh | This is a preview mesh that you can use to examine how your Material will look on different objects. |
 | 6 | Preview Mesh Options | Select from five different preview mesh options: cylinder, sphere, plane, cube, or a custom mesh. |
 
-While inside the Material Editor, hover your mouse cursor over any icon to display a tooltip description explaining what each of the properties does. Some of these tooltips contain links to relevant documentation.
+> [!TIP]
+>
+> While inside the Material Editor, hover your mouse cursor over any icon to display a tooltip description explaining what each of the properties does. Some of these tooltips contain links to relevant documentation.
 
 While you are creating your Materials in the Material Editor, the viewport window will show your changes immediately if you have the **Realtime** option enabled. Realtime is enabled by default. You can toggle this option on and off from the **Viewport Options** menu.
 
 ![Realtime Preview](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/92a541a0-ebde-4dfd-9ebb-2bc960d9b96a/toggle-realtime.png)
 
-Adjust the values in any Material Expression currently hooked up to the [Main Material Node](https://dev.epicgames.com/documentation/unreal-engine/using-the-main-material-node-in-unreal-engine?application_version=5.8) to preview changes in the viewport.
+Adjust the values in any Material Expression currently hooked up to the [Main Material Node](using-the-main-material-node-in-unreal-engine.md) to preview changes in the viewport.
 
+[Video: 1\_pla8kuo0](https://dev.epicgames.com/community/api/cms/videos/1_pla8kuo0/embed.html)
 
-
-When making changes to your Material Network, it can take some time for the changes to render correctly in the viewport. The more complex a Material becomes, the longer it can take for the preview window to update. If you find that you need a quicker update, consider making your Material into a [Material Instance](https://dev.epicgames.com/documentation/unreal-engine/instanced-materials-in-unreal-engine?application_version=5.8).
+> [!NOTE]
+>
+> When making changes to your Material Network, it can take some time for the changes to render correctly in the viewport. The more complex a Material becomes, the longer it can take for the preview window to update. If you find that you need a quicker update, consider making your Material into a [Material Instance](instanced-materials-in-unreal-engine.md).
 
 ### Preview Scene Settings
 
@@ -55,7 +61,7 @@ This lets you view a Material under very different lighting conditions without c
 
 ### Previewing a Specific Node in the Material Graph
 
-There are times when you may want to see the results of a single node in your Material graph. For example, if you are creating a Material that uses the [Fresnel Material expression](https://dev.epicgames.com/documentation/unreal-engine/using-fresnel-in-your-unreal-engine-materials?application_version=5.8), you might want to preview the node so you can accurately fine-tune the falloff of the Fresnel effect.
+There are times when you may want to see the results of a single node in your Material graph. For example, if you are creating a Material that uses the [Fresnel Material expression](using-fresnel-in-your-unreal-engine-materials.md), you might want to preview the node so you can accurately fine-tune the falloff of the Fresnel effect.
 
 **Right-click** a Material Expression and choose **Start Previewing Node** from the menu to preview that node in the viewport.
 
@@ -122,20 +128,28 @@ You can also apply a Material from the object's **Details** panel by clicking th
 
 ## Previewing Material Parameters in the Level
 
-The following feature requires you to use Scalar or Vector parameters, which can be updated dynamically without recompiling a Material. Read the documentation about [Material Instances](https://dev.epicgames.com/documentation/unreal-engine/instanced-materials-in-unreal-engine?application_version=5.8) to learn about parameterization.
+> [!WARNING]
+>
+> The following feature requires you to use Scalar or Vector parameters, which can be updated dynamically without recompiling a Material. Read the documentation about [Material Instances](instanced-materials-in-unreal-engine.md) to learn about parameterization.
 
 You can adjust **Scalar** and **Vector** parameters inside the Material Editor and see the results instantly in all 3D viewports.
 
-This is especially useful for [Material Functions](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-functions-overview?application_version=5.8) that implement layers, as you can see the results of a tweak to the layer on all the Materials using that function instantly instead of having to wait for the Material to recompile.
+This is especially useful for [Material Functions](unreal-engine-material-functions-overview.md) that implement layers, as you can see the results of a tweak to the layer on all the Materials using that function instantly instead of having to wait for the Material to recompile.
 
 To preview parameters in the Level, create a parameterized Material using Scalar or Vector Parameters and apply it to an object in your scene.
 
 1. First make sure that the Material that you want to preview is applied to something in the level.
+
+   [Video: 1\_cltz6mg9](https://dev.epicgames.com/community/api/cms/videos/1_cltz6mg9/embed.html)
 2. Inside the Material, make sure that you are using **Scalar** or **Vector Parameters** as inputs for the properties you want to change.
    Previewing like this will not work with **Constant** Material Expression nodes. Only **parameters** can be previewed in the Level without recompiling the Material.
    Make sure your parameters have unique, descriptive names.
+
+   [Video: 1\_136cegou](https://dev.epicgames.com/community/api/cms/videos/1_136cegou/embed.html)
 3. To see the changes happen in real time in the Level viewport, adjust the value of the Scalar or Vector parameters inside the Material.
    The adjustments that you make are displayed, in real time, in the Level viewport.
+
+[Video: 1\_p0z5yev3](https://dev.epicgames.com/community/api/cms/videos/1_p0z5yev3/embed.html)
 
 ## Conclusion
 

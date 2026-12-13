@@ -4,11 +4,15 @@
 
 > Application Version: 5.8
 
+Refresh the Details Panel in response to property changes.
+
 Normally, the **Details Panel** rebuilds itself only when you select an object. This means that if you use edit conditions to add, hide, or skip adding a field in a Details Panel customization, the Details Panel updates even when you change the variables used in your edit condition. Instead, the Details Panel updates when you de-select and re-select the object.
 
 To update the **Details Panel** manually, add a delegate that calls `IDetailLayoutBuilder::ForceRefreshDetails` to any properties that you want to trigger an update. This tutorial provides a on how to create this kind of delegate.
 
-This tutorial builds on the code from the [Details Panel Quickstart](https://dev.epicgames.com/documentation/unreal-engine/details-panel-quickstart-guide-for-unreal-engine?application_version=5.8).
+> [!NOTE]
+>
+> This tutorial builds on the code from the [Details Panel Quickstart](details-panel-quickstart-guide-for-unreal-engine.md).
 
 ## Steps
 

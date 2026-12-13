@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn how to set up pre-roll for your Niagara system.
+
 ## Pre-Roll
 
 Use **pre-roll warm up** to ensure simulations are ready before the Sequence begins.
@@ -16,6 +18,8 @@ There are a few ways we can handle pre-roll of Niagara Systems. There are pros a
 
 Each system can define a **Warmup Time**. This tells Niagara to tick for a period of time before being rendered. As a result the system has performed a pre-roll before sequencer starts playing it.
 
+[Video: V\_uqeWvE](https://dev.epicgames.com/community/api/cms/videos/V_uqeWvE/embed.html)
+
 Warmup can be defined inside the **Niagara system** or on the **Niagara system instance** in the level. Search for "warmup" on the component:
 
 ![Warmup settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/505ea5ce-9ca5-454a-a58c-2d80e2879b0d/warmupcomponentsettings.png)
@@ -24,11 +28,15 @@ Warmup can be defined inside the **Niagara system** or on the **Niagara system i
 
 A similar method to the Warmup Time is to use the **System Life Cycle Track** to offset the system before the start of the shot. This method can be more intuitive as the start and end times for the system are clearly visible from Sequencer.
 
+[Video: V\_wz8EMh](https://dev.epicgames.com/community/api/cms/videos/V_wz8EMh/embed.html)
+
 ## Niagara Pre-Roll vs Engine Pre-Roll
 
 Both the Warmup Time and System Life Cycle Track pre-roll methods suffer from the fact that only the Niagara System is performing the pre-roll. If there is anything in the world influencing the system, collisions or a parent transform for example, the pre-roll will not take it into account.
 
 In the video below you'll notice that the 'rolling balls' do not collide against the cubes until the shot starts.
+
+[Video: V\_9Bfubw](https://dev.epicgames.com/community/api/cms/videos/V_9Bfubw/embed.html)
 
 ## MRQ: Use Camera Cut for Warm Up
 
@@ -45,5 +53,7 @@ The most obvious case is when using **Depth Map collisions**. For a depth map to
 Other use cases include any time you are querying the **GBuffer** for Scene Color etc.
 
 In the Anti-aliasing settings block, activate the **Render Warm Up Frames** option.
+
+[Video: V\_EkYpIJ](https://dev.epicgames.com/community/api/cms/videos/V_EkYpIJ/embed.html)
 
 The MRQ Warm Up is a powerful tool, but it is not possible to preview in editor. However, in many cases this may be the most reliable approach.

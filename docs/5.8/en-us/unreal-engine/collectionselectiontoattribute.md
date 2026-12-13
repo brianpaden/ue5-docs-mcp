@@ -1,6 +1,6 @@
 # CollectionSelectionToAttribute
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/CollectionSelectionToAttribute
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/collectionselectiontoattribute
 
 > Application Version: 5.8
 

@@ -4,17 +4,34 @@
 
 > Application Version: 5.8
 
+Create tracks that affect your actors in Sequencer.
+
 In Sequencer, Actor properties and other elements are accessed by the adding of tracks to your timeline. Depending on the track's type, they can be used to organize your tracks, create keyframes, or enable other auxiliary functions.
 
 #### Prerequisites
 
-- You have an understanding of [Sequencer](https://dev.epicgames.com/documentation/unreal-engine/how-to-make-movies-in-unreal-engine?application_version=5.8) and its [Interface](https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-toolbar-in-unreal-engine?application_version=5.8).
+- You have an understanding of [Sequencer](how-to-make-movies-in-unreal-engine.md) and its [Interface](sequencer-cinematic-toolbar-in-unreal-engine.md).
 
 ## Track List
 
 Below is a list of the main tracks you can add in Sequencer.
 
-- Related Document
+- [Object Binding Track](cinematic-actor-tracks-in-unreal-engine.md) — The Object Binding Track is a track that binds Actors and Objects to Sequencer and provides controls to manipulate their specialized properties or components.
+- [Animation Track](cinematic-animation-track-in-unreal-engine.md) — The Animation Track enables the adding of Animation Sequences to your Skeletal Mesh track.
+- [Audio Track](cinematic-audio-track-in-unreal-engine.md) — An overview of the animation blending tools for non-linear animation.
+- [Event Track](cinematic-event-track-in-unreal-engine.md) — Event Tracks support the creation of custom events that are scripted in a dedicated Sequencer Blueprint layer.
+- [Geometry Cache Track](cinematic-geometry-cache-track-in-unreal-engine.md) — The Geometry Cache Track enables the scrubbing and playback of cloth and other Alembic mesh simulations on Static Meshes.
+- [Fade Track](cinematic-color-fade-track-in-unreal-engine.md) — The Fade Track in Sequencer is used to fade the entire screen to a solid color. With it, you can fade to black, white, or any other color.
+- [Level Visibility Track](cinematic-level-visibility-track-in-unreal-engine.md) — Set the contents of Levels to be visible or hidden with the Level Visibility track.
+- [Material Tracks](animate-materials-in-unreal-engine-cinematic.md) — Animate Materials in Sequencer in various ways using Material Tracks with different features.
+- [Time Dilation Track](cinematic-playback-rate-in-unreal-engine.md) — Speed up or slow down your Cinematics with the Time Dilation Track.
+- [Subsequences Track](https://dev.epicgames.com/documentation/unreal-engine/cinematic-subscequences-track-in-unreal-engine?application_version=5.5) — Organize and enable multiple artists to work in the same sequence by using the Subsequences Track.
+- [Media Track](cinematic-movie-media-track-in-unreal-engine.md) — The Media Track provides controls for the playback of movies and images from Sequencer using Unreal Engine's Media Framework features.
+- [Camera Cut Track](cinematic-camera-cut-track-in-unreal-engine.md) — The Camera Cut Track controls which Cine Camera Actor is currently active during playback in Sequencer.
+- [Folder Track](organize-cinematic-tracks-in-unreal-engine.md) — Folder Tracks allow for the organization of your tracks within Sequencer's Outliner.
+- [Transform and Property Tracks](cinematic-transform-and-property-tracks-in-unreal-engine.md) — Sequencer's Property Tracks are used to animate an Actor's common variables or properties such as transform, floats, or color.
+- [Console Variable Track](cinematic-console-variable-track-in-unreal-engine.md) — Adjust render settings and other console variables in your real-time cinematic using the Console Variable Track
+- [Customizable Sequencer Track](customizable-sequencer-track-in-unreal-engine.md) — Create your own tracks for use in Sequencer using Blueprints and the Customizable Sequencer Track feature.
 
 ## Adding Tracks
 
@@ -30,36 +47,20 @@ Right-clicking in the empty region of the outliner will also bring up the track 
 
 ### Adding Actors
 
-One of the most common track Sequencer uses is the [Object Binding Track](https://dev.epicgames.com/documentation/unreal-engine/cinematic-actor-tracks-in-unreal-engine?application_version=5.8). These are tracks that bind to **Skeletal Meshes**, **Static Meshes**, **Effects**, **Blueprints**, **Components** and other objects in a Level.
+One of the most common track Sequencer uses is the [Object Binding Track](cinematic-actor-tracks-in-unreal-engine.md). These are tracks that bind to **Skeletal Meshes**, **Static Meshes**, **Effects**, **Blueprints**, **Components** and other objects in a Level.
 
 You can add Actors to your sequence by navigating in the **Add Track (+)** menu to the **Actor To Sequencer** submenu. Here you can choose any Actor currently in your Level to add to your sequence, or you can also search for a specific Actor using the search bar.
 
 ![actor to sequencer](https://dev.epicgames.com/community/api/documentation/image/ab19bad3-d3ee-4ee8-99e5-7b070734ce5a)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If an Actor is already selected in your Level, then it will be listed at the top of the <strong>Actor To Sequencer</strong> list for convenience.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If an Actor is already selected in your Level, then it will be listed at the top of the **Actor To Sequencer** list for convenience.
 
 You can also drag Actors from other windows, like the  and add them into Sequencer.
 
 ![actor to sequencer drag drop](https://dev.epicgames.com/community/api/documentation/image/dbb54013-10df-4e51-b2a0-9503b147f9a4)
 
-Actors can also be added as [Spawnables](animating-characters-and-objects/Sequencer/Overview/SpawnablesPossessables) by dragging them from the [Content Browser](https://dev.epicgames.com/documentation/unreal-engine/content-browser-in-unreal-engine?application_version=5.5) or [Place Actors](https://dev.epicgames.com/documentation/unreal-engine/placing-actors-in-unreal-engine?application_version=5.8) panels.
+Actors can also be added as [Spawnables](animating-characters-and-objects/Sequencer/Overview/SpawnablesPossessables) by dragging them from the [Content Browser](content-browser-in-unreal-engine.md) or [Place Actors](placing-actors-in-unreal-engine.md) panels.
 
 ![actor to sequencer content browser place actor](https://dev.epicgames.com/community/api/documentation/image/ee3e0f6b-0f27-4861-a1ff-b835ef429ab4)
 
@@ -85,48 +86,10 @@ To assist in organization, all top-level tracks and components can be renamed in
 
 ![rename track](https://dev.epicgames.com/community/api/documentation/image/396bc178-1814-4d4c-b3b5-88571aff54eb)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When renaming a track bound to an Actor in the Level, the Actor in the level also renames.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26971057,
-      "caption": "",
-      "alt_text": "rename track renames actor",
-      "image": {
-        "id": 26971057,
-        "file_name": "Rename3.gif",
-        "file_size": 56192,
-        "content_type": "image/gif",
-        "created_at": "2026-06-26T12:39:59.467+00:00",
-        "height": 240,
-        "width": 599,
-        "storage_key": "640fea49-6a70-4d69-8234-bc1053c96a36",
-        "context": "documentation"
-      },
-      "storage_key": "640fea49-6a70-4d69-8234-bc1053c96a36",
-      "context": "documentation",
-      "width": null,
-      "autoplay": true,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> When renaming a track bound to an Actor in the Level, the Actor in the level also renames.
+>
+> ![rename track renames actor](https://dev.epicgames.com/community/api/documentation/image/640fea49-6a70-4d69-8234-bc1053c96a36)
 
 Most, but not all tracks can be renamed. Typically, you cannot rename a track if it is a property. However, some property tracks can be renamed, such as Transform.
 
@@ -146,24 +109,8 @@ You can **Pin** tracks so that they will appear in a separate outliner section a
 
 ![pin track](https://dev.epicgames.com/community/api/documentation/image/b264e393-a6c4-4eec-abea-db69520d48ea)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Only one track can be pinned within each sequence.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Only one track can be pinned within each sequence.
 
 ### Mute
 
@@ -171,24 +118,8 @@ Muting tracks causes them to become inactive and to not display any of their pro
 
 ![mute track](https://dev.epicgames.com/community/api/documentation/image/93a92080-1e07-410f-b807-d891a37979b5)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If the <strong><a data-document-id=\"3231543\" href=\"https://dev.epicgames.com/documentation/unreal-engine/cinematic-actor-tracks-in-unreal-engine?application_version=5.8\">Object Binding Track</a></strong> is muted, it will also hide the Actor in the viewport.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If the **[Object Binding Track](cinematic-actor-tracks-in-unreal-engine.md)** is muted, it will also hide the Actor in the viewport.
 
 ### Solo
 
@@ -196,24 +127,8 @@ When you **Solo** a track, all other tracks will be muted, allowing for the solo
 
 ![solo track](https://dev.epicgames.com/community/api/documentation/image/a51a35bb-c912-4729-9d75-286590984600)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Soloing and muting are editor-only operations and do not impact the Level at runtime, unless you are previewing through <strong><a href=\"building-virtual-worlds/level-editor/in-editor-testing\">Play In Editor</a></strong>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Soloing and muting are editor-only operations and do not impact the Level at runtime, unless you are previewing through **[Play In Editor](building-virtual-worlds/level-editor/in-editor-testing)**.
 
 ### Reordering
 
@@ -231,47 +146,10 @@ Clicking the **Filters** button will also reveal a list of common track types th
 
 ![filter track](https://dev.epicgames.com/community/api/documentation/image/e8659893-72d7-44d5-a084-a1650901df35)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When a filter is applied, the <strong>Filter</strong> button will indicate with a red dot.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26971066,
-      "caption": "",
-      "alt_text": "filter indication",
-      "image": {
-        "id": 26971066,
-        "file_name": "Filter2.png",
-        "file_size": 8237,
-        "content_type": "image/png",
-        "created_at": "2026-06-26T12:40:00.586+00:00",
-        "height": 108,
-        "width": 339,
-        "storage_key": "f3d88e9e-0060-4250-aa7d-f6d82314ae9f",
-        "context": "documentation"
-      },
-      "storage_key": "f3d88e9e-0060-4250-aa7d-f6d82314ae9f",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> When a filter is applied, the **Filter** button will indicate with a red dot.
+>
+> ![filter indication](https://dev.epicgames.com/community/api/documentation/image/f3d88e9e-0060-4250-aa7d-f6d82314ae9f)
 
 ## Adding Conditions
 
@@ -281,440 +159,58 @@ To add a condition to a track, right-click the track, go to **Edit Track**, and 
 
 ![The Condition dropdown](https://dev.epicgames.com/community/api/documentation/image/ba7d0242-f32e-4ffe-9a84-4df879b05b76)
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 2903,
-  "excerpt_assignment_id": 3363,
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can either pick an existing condition class, or create a custom condition class. The existing condition classes include the following:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "<b>Group Condition</b>: Set multiple conditions using logic gates.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "<b>Platform Condition</b>: Set whether the section is active on different platforms.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "<b>Scalability Condition</b>: Set whether the section is active on different scalability levels, based on the engine scalability settings.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Every condition has the following options: ",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "<b>Editor Force True</b>: A checkbox that forces the condition to always be true while playing in the editor. In play outside of the editor, the checkbox status is ignored.  ",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "<b>Invert</b>: A checkbox that will invert the condition result behavior. For example, if the condition returns false, then the active state is set to true.  ",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "You can also create a custom condition class, either in the level sequence Director Blueprint or a custom Blueprint. Both options can be found in the Condition dropdown:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "To create a custom condition in the Director Blueprint, click <b>Director Blueprint Condition</b> &gt; <b>Create New Condition Endpoint</b>.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "To create a custom condition Blueprint class, click <b>Condition Class</b> &gt; <b>Create new Condition Blueprint Class</b>.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Sections that have conditions have a condition icon on the left side of the section row.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26970879,
-      "caption": "",
-      "alt_text": "The condition icon on the left side of the section row",
-      "image": {
-        "id": 26970879,
-        "file_name": "image.png",
-        "file_size": 4752,
-        "content_type": "image/png",
-        "created_at": "2026-06-26T12:16:50.837+00:00",
-        "height": 61,
-        "width": 329,
-        "storage_key": "951e7bd2-1d34-4595-8393-636d6a348b09",
-        "context": "documentation"
-      },
-      "storage_key": "951e7bd2-1d34-4595-8393-636d6a348b09",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "By default, conditions work for sections that have been converted to ECS.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "header",
-      "content": "Creating a Custom Condition",
-      "level": 4,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "When the user creates a custom condition in the Director Blueprint, it creates a new function named <b>Evaluate Condition</b>. For Blueprint asset conditionals, it will create a function override for <b>On Evaluate Condition</b>.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26970872,
-      "caption": "",
-      "alt_text": "The On Evaluate Condition node and the Return Node in the Blueprint editor",
-      "image": {
-        "id": 26970872,
-        "file_name": "image.png",
-        "file_size": 363015,
-        "content_type": "image/png",
-        "created_at": "2026-06-26T12:14:41.628+00:00",
-        "height": 948,
-        "width": 1481,
-        "storage_key": "ca4668dd-c690-4423-b732-fa0d00652a7d",
-        "context": "documentation"
-      },
-      "storage_key": "ca4668dd-c690-4423-b732-fa0d00652a7d",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "On the <b>On Evaluate Condition</b> node, the<b> Condition Context</b> pin has a struct that breaks out into the following pins:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "<b>World Context</b>: The world context object instance where the condition is being evaluated.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "<b>Binding</b>: The binding where this condition exists.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "<b>Bound Objects</b>: An array of the objects bound by the binding.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26970874,
-      "caption": "",
-      "alt_text": "The World Context, Binding, and Bound Object pins under Condition Context",
-      "image": {
-        "id": 26970874,
-        "file_name": "image.png",
-        "file_size": 67005,
-        "content_type": "image/png",
-        "created_at": "2026-06-26T12:14:41.759+00:00",
-        "height": 259,
-        "width": 364,
-        "storage_key": "87507ebb-2fe8-4182-8ec9-0329ae8bb240",
-        "context": "documentation"
-      },
-      "storage_key": "87507ebb-2fe8-4182-8ec9-0329ae8bb240",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "To pass the result, pass the <b>Return Value</b> bool to the <b>Return Node</b>. Here are some examples:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26970877,
-      "caption": "This condition checks whether the binding is a static mesh actor and whether the static mesh is a cube.",
-      "alt_text": "The example condition described in the caption",
-      "image": {
-        "id": 26970877,
-        "file_name": "image.png",
-        "file_size": 337693,
-        "content_type": "image/png",
-        "created_at": "2026-06-26T12:14:41.853+00:00",
-        "height": 594,
-        "width": 1508,
-        "storage_key": "6a07ce8d-9a2b-43e4-a08a-17e8637d44ea",
-        "context": "documentation"
-      },
-      "storage_key": "6a07ce8d-9a2b-43e4-a08a-17e8637d44ea",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26970876,
-      "caption": "This condition checks the current game instance to see whether the player is hurt.",
-      "alt_text": "The example condition described in the caption",
-      "image": {
-        "id": 26970876,
-        "file_name": "image.png",
-        "file_size": 268574,
-        "content_type": "image/png",
-        "created_at": "2026-06-26T12:14:41.847+00:00",
-        "height": 525,
-        "width": 1423,
-        "storage_key": "9521ff71-285e-4b63-9d9b-9e9968fa9c2c",
-        "context": "documentation"
-      },
-      "storage_key": "9521ff71-285e-4b63-9d9b-9e9968fa9c2c",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Custom Director Blueprint conditions have the following settings:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "<b>Scope</b>: Sets where the condition should get its result based on the world, on the binding, or on the owner object.",
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "image",
-            "image_id": 26970881,
-            "caption": "",
-            "alt_text": "The options under Scope (Global, Binding, Owner Object)",
-            "image": {
-              "id": 26970881,
-              "file_name": "image.png",
-              "file_size": 14190,
-              "content_type": "image/png",
-              "created_at": "2026-06-26T12:21:51.268+00:00",
-              "height": 136,
-              "width": 445,
-              "storage_key": "5da3609b-0ce8-4836-abd5-89fbc7ccec4c",
-              "context": "documentation"
-            },
-            "storage_key": "5da3609b-0ce8-4836-abd5-89fbc7ccec4c",
-            "context": "documentation",
-            "width": null,
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "Check Frequency: Sets whether the condition should be checked once, or on every tick.",
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "image",
-            "image_id": 26970880,
-            "caption": "",
-            "alt_text": "The options under Check Frequency (Once, On Tick)",
-            "image": {
-              "id": 26970880,
-              "file_name": "image.png",
-              "file_size": 12490,
-              "content_type": "image/png",
-              "created_at": "2026-06-26T12:20:50.196+00:00",
-              "height": 117,
-              "width": 428,
-              "storage_key": "45bef6b6-5df3-4904-8b2e-c732649d3260",
-              "context": "documentation"
-            },
-            "storage_key": "45bef6b6-5df3-4904-8b2e-c732649d3260",
-            "context": "documentation",
-            "width": null,
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Blueprint conditions don't have these settings by default, but they can access these settings using function overrides.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26970878,
-      "caption": "",
-      "alt_text": "The function overrides for Get Check Frequency and Get Scope",
-      "image": {
-        "id": 26970878,
-        "file_name": "image.png",
-        "file_size": 129733,
-        "content_type": "image/png",
-        "created_at": "2026-06-26T12:14:41.998+00:00",
-        "height": 516,
-        "width": 554,
-        "storage_key": "f2abb6a3-bd1b-4d23-9fcd-d37e3b26c7ba",
-        "context": "documentation"
-      },
-      "storage_key": "f2abb6a3-bd1b-4d23-9fcd-d37e3b26c7ba",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "5db9",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+You can either pick an existing condition class, or create a custom condition class. The existing condition classes include the following:
+
+- **Group Condition**: Set multiple conditions using logic gates.
+- **Platform Condition**: Set whether the section is active on different platforms.
+- **Scalability Condition**: Set whether the section is active on different scalability levels, based on the engine scalability settings.
+
+Every condition has the following options:
+
+- **Editor Force True**: A checkbox that forces the condition to always be true while playing in the editor. In play outside of the editor, the checkbox status is ignored.
+- **Invert**: A checkbox that will invert the condition result behavior. For example, if the condition returns false, then the active state is set to true.
+
+You can also create a custom condition class, either in the level sequence Director Blueprint or a custom Blueprint. Both options can be found in the Condition dropdown:
+
+- To create a custom condition in the Director Blueprint, click **Director Blueprint Condition** > **Create New Condition Endpoint**.
+- To create a custom condition Blueprint class, click **Condition Class** > **Create new Condition Blueprint Class**.
+
+Sections that have conditions have a condition icon on the left side of the section row.
+
+![The condition icon on the left side of the section row](https://dev.epicgames.com/community/api/documentation/image/951e7bd2-1d34-4595-8393-636d6a348b09)
+
+By default, conditions work for sections that have been converted to ECS.
+
+#### Creating a Custom Condition
+
+When the user creates a custom condition in the Director Blueprint, it creates a new function named **Evaluate Condition**. For Blueprint asset conditionals, it will create a function override for **On Evaluate Condition**.
+
+![The On Evaluate Condition node and the Return Node in the Blueprint editor](https://dev.epicgames.com/community/api/documentation/image/ca4668dd-c690-4423-b732-fa0d00652a7d)
+
+On the **On Evaluate Condition** node, the **Condition Context** pin has a struct that breaks out into the following pins:
+
+- **World Context**: The world context object instance where the condition is being evaluated.
+- **Binding**: The binding where this condition exists.
+- **Bound Objects**: An array of the objects bound by the binding.
+
+![The World Context, Binding, and Bound Object pins under Condition Context](https://dev.epicgames.com/community/api/documentation/image/87507ebb-2fe8-4182-8ec9-0329ae8bb240)
+
+To pass the result, pass the **Return Value** bool to the **Return Node**. Here are some examples:
+
+![The example condition described in the caption](https://dev.epicgames.com/community/api/documentation/image/6a07ce8d-9a2b-43e4-a08a-17e8637d44ea)
+
+_This condition checks whether the binding is a static mesh actor and whether the static mesh is a cube._
+
+![The example condition described in the caption](https://dev.epicgames.com/community/api/documentation/image/9521ff71-285e-4b63-9d9b-9e9968fa9c2c)
+
+_This condition checks the current game instance to see whether the player is hurt._
+
+Custom Director Blueprint conditions have the following settings:
+
+- **Scope**: Sets where the condition should get its result based on the world, on the binding, or on the owner object. ![The options under Scope (Global, Binding, Owner Object)](https://dev.epicgames.com/community/api/documentation/image/5da3609b-0ce8-4836-abd5-89fbc7ccec4c)
+
+- Check Frequency: Sets whether the condition should be checked once, or on every tick. ![The options under Check Frequency (Once, On Tick)](https://dev.epicgames.com/community/api/documentation/image/45bef6b6-5df3-4904-8b2e-c732649d3260)
+
+Blueprint conditions don't have these settings by default, but they can access these settings using function overrides.
+
+![The function overrides for Get Check Frequency and Get Scope](https://dev.epicgames.com/community/api/documentation/image/f2abb6a3-bd1b-4d23-9fcd-d37e3b26c7ba)

@@ -4,30 +4,16 @@
 
 > Application Version: 5.8
 
+Describes how to make the Unreal Engine adopt timecode from an AJA video input, and how to lock the Engine's frame rate to match the source video.
+
 By default, the Unreal Editor generates its own timecode, based on the current system time on your computer. This timecode is set by default to run at 30 frames per second, but the engine typically renders many more frames than 30 in any given second. So, typically multiple consecutive frames in the output will get assigned the same timecode value.
 
 When you're working with professional video, you often have to keep timecode in sync between multiple different video feeds and signal processing devices. To do this, you may need to make the Unreal Engine's timecode match the timecode of the video feed you're working with. In some cases, you may want to go even further, and lock the engine so that it only produces one single frame for each frame of video that comes in through a reference input — we refer to this as *genlock*.
 
 This page describes how to make the Unreal Engine adopt the timecode values from a port that you specify on your AJA card instead of generating its own, and how to genlock the Unreal Engine to that timecode signal.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Timecode and genlock management is under active development, and is likely to change in future versions.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Timecode and genlock management is under active development, and is likely to change in future versions.
 
 ## Visualizing Timecode in the Unreal Editor
 
@@ -39,20 +25,8 @@ It displays the current timecode, the timecode provider (the source of the timec
 
 Alternatively, you can use the following console command:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "stat timecode",
-  "lines_of_code": 1,
-  "id": 162546,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNjI1NDYsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0MjowMCswMDowMCJ9--229316000878e472008df9b70f5b3b6483290100eaa7aea63587d194c9498352",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+stat timecode
 ```
 
 You'll see the values printed in the Unreal Editor viewport, in **HH:MM:SS:FF** format:
@@ -79,30 +53,14 @@ The following steps show how to make the Unreal Engine adopt its timecode values
 8. If you want to genlock the Unreal Engine to your video source, find the **Framerate** section above, and expand the advanced properties at the bottom of the section. From the **Custom TimeStep** drop-down list, select the genlock port Asset that you created. ![Set the Custom TimeStep in the Project Settings](https://dev.epicgames.com/community/api/documentation/image/d43b3da0-6740-425a-8a66-1a459470cf9c)
 9. Close the Unreal Editor and restart your Project.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you use Media Profiles to set up multiple different media configurations for your Project, you can also override these default Project-level settings for Timecode and Timestep Providers in each Media Profile. For more information, see <a data-document-id=\"3233352\" href=\"https://dev.epicgames.com/documentation/unreal-engine/supporting-multiple-media-configurations-in-unreal-engine?application_version=5.8\">Supporting Multiple Media Configurations</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> If you use Media Profiles to set up multiple different media configurations for your Project, you can also override these default Project-level settings for Timecode and Timestep Providers in each Media Profile. For more information, see [Supporting Multiple Media Configurations](supporting-multiple-media-configurations-in-unreal-engine.md).
 
 ### End Result
 
 As long as you have video input coming in to the port you set up for the timecode provider and custom timestep classes, and that video has the resolution, frame rate and timecode format that you specified, the Unreal Engine should adopt your video's timecode and lock its frame update frequency so that it generates one output frame for each input frame.
 
-To verify that this is working, use one of the options described under [Visualizing Timecode in the Unreal Editor](https://dev.epicgames.com/documentation/unreal-engine/timecode-and-genlock-in-unreal-engine?application_version=5.8).
+To verify that this is working, use one of the options described under [Visualizing Timecode in the Unreal Editor](timecode-and-genlock-in-unreal-engine.md).
 
 ## Timecode Texel Encoding
 

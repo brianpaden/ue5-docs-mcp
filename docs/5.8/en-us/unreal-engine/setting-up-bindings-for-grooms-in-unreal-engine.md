@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn how to bind groom components to skeletal meshes.
+
 **Groom Binding** assets are used to attach and skin a Groom component to a Skeletal Mesh component. No binding is needed if a groom asset only needs to be “rigidly” attached to a skeletal mesh.
 
 ## Creating a Binding Asset
@@ -17,7 +19,9 @@ To create a Binding asset:
    ![Groom Binding Options](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0c45470c-d312-46b8-bdfc-32fcf0df4987/groom-binding-options-example.png)
    * Set **Groom Binding Type** to **Skeletal Mesh** or **Geometry Cache** to bind the groom to.
 
-     Selecting **Geometry Cache** as the Groom Binding Type requires the **Geometry Cache** plugin to be enabled.
+     > [!WARNING]
+     >
+     > Selecting **Geometry Cache** as the Groom Binding Type requires the **Geometry Cache** plugin to be enabled.
    * Set **Target Skeletal Mesh / Target Geometry Cache** to select which skeletal mesh or geometry cache asset this groom should be bound to. You must select a skeletal mesh or geometry cache to create a binding asset.
 
 ### Advanced Options for Creating a Binding Asset
@@ -45,11 +49,13 @@ To use a groom binding asset to bind a groom to a skinned mesh:
 Your groom should look attached similarly to how the one pictured below is:
 
 ![Groom Attached to a Skeletal Mesh](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fa874164-20a8-4b89-bd05-88ef37d9cc79/groom-skel-mesh.png)
-
-
-The binding data is only used if the current level of detail (LOD) **Binding Type** is set to **Skinning**. This can be set up separately for each LOD in the [Groom Asset Editor](https://dev.epicgames.com/documentation/unreal-engine/groom-asset-editor-user-guide-in-unreal-engine?application_version=5.8) under the **LOD** panel settings. You can verify the current active binding type in the level by selecting **Lit > Instances** in the viewport menus and visualizing the Binding Type for each.
-
-Click image for full size.
+> [!NOTE]
+>
+> The binding data is only used if the current level of detail (LOD) **Binding Type** is set to **Skinning**. This can be set up separately for each LOD in the [Groom Asset Editor](groom-asset-editor-user-guide-in-unreal-engine.md) under the **LOD** panel settings. You can verify the current active binding type in the level by selecting **Lit > Instances** in the viewport menus and visualizing the Binding Type for each.
+>
+> ![Groom Instances Stats](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/11885894-865e-44de-96b6-2984e608439d/groom-instances-stats.png)
+>
+> Click image for full size.
 
 ## Previewing Groom Bindings in Groom Asset Editor
 

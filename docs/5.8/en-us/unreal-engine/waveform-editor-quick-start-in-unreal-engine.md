@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Get started with the Waveform Editor.
+
 The Waveform Editor is an Unreal Engine plugin that lets you view, preview, and edit Sound Wave assets directly inside the editor. You can also export .wav files for use outside of the editor without losing transformation metadata.
 
 ## Enable Waveform Editor
@@ -19,33 +21,12 @@ To open Waveform Editor, you must have a Sound Wave asset in your project. In th
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/eacb37e5-1a83-4111-9b0e-24f8739db92c)
 
-You can learn more about importing Sound Waves in [Importing Audio Files](https://dev.epicgames.com/documentation/unreal-engine/importing-audio-files?application_version=5.8).
+You can learn more about importing Sound Waves in [Importing Audio Files](importing-audio-files.md).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you encounter issues locating the plugin through the editor, you can find the Waveform Editor in your engine’s root folder at the following path:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "<code class=\"inline-code\">\\Engine\\Plugins\\Editor\\WaveformEditor</code>",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> If you encounter issues locating the plugin through the editor, you can find the Waveform Editor in your engine’s root folder at the following path:
+>
+> `\Engine\Plugins\Editor\WaveformEditor`
 
 ## Waveform Editor UI
 
@@ -58,12 +39,12 @@ With the Waveform Editor open, take a moment to get familiar with the user inter
 | 1 | File Controls | Save the current Sound Wave or locate it in the Content Browser. |
 | 2 | Playback Controls | Play, pause, and stop the active Sound Wave. |
 | 3 | Zoom Controls | Zoom the waveform timeline in or out. |
-| 4 | Export/Reimport Options | Export or Reimport the current Sound Wave. |
+| 4 | Export/Reimport Options | Export or Reimport the current Sound Wave. > [!NOTE] > You can learn more about exporting and reimporting Sound Waves in [Export and Reimport](waveform-editor-quick-start-in-unreal-engine.md#export-and-reimport). |
 | 5 | Fade In/Fade Out Options | Toggle fade in/fade out for current Sound Wave, and curve options. |
 | 6 | Marker/Loop Region Options | Create or delete markers and loop regions. |
 | 7 | Details Panel | View or modify the Sound Wave asset details (including transformations). |
 | 8 | Processing Panel | View or apply waveform transformations. |
-| 9 | Timeline | Display the timing of the current Sound Wave. Track and change playback by moving the playhead. |
+| 9 | Timeline | Display the timing of the current Sound Wave. Track and change playback by moving the playhead. > [!TIP] > To change the unit from seconds to frames, right-click the playhead. |
 
 You can change colors, line thickness, and other display settings for the Waveform Editor in **Edit > Editor Preferences > Waveform Editor Display**.
 
@@ -71,10 +52,10 @@ You can change colors, line thickness, and other display settings for the Wavefo
 
 **Transformations** are effects that you can stack on a Sound Wave. Sound Waves can have up to one instance of each of the following transformations, in this order:
 
-1. [Trim Fade](https://dev.epicgames.com/documentation/unreal-engine/waveform-editor-quick-start-in-unreal-engine?application_version=5.8#trim-fade)
-2. [Markers and Loop Regions](https://dev.epicgames.com/documentation/unreal-engine/waveform-editor-quick-start-in-unreal-engine?application_version=5.8#marker-and-loop-regions)
-3. [Normalize](https://dev.epicgames.com/documentation/unreal-engine/waveform-editor-quick-start-in-unreal-engine?application_version=5.8#normalize)
-4. [Fade](https://dev.epicgames.com/documentation/unreal-engine/waveform-editor-quick-start-in-unreal-engine?application_version=5.8#fade)
+1. [Trim Fade](waveform-editor-quick-start-in-unreal-engine.md#trim-fade)
+2. [Markers and Loop Regions](waveform-editor-quick-start-in-unreal-engine.md#marker-and-loop-regions)
+3. [Normalize](waveform-editor-quick-start-in-unreal-engine.md#normalize)
+4. [Fade](waveform-editor-quick-start-in-unreal-engine.md#fade)
 
 You can choose which transformations are added automatically the first time you open a Sound Wave by selecting them in **Launch Transformations**. To open this menu, follow these steps:
 
@@ -98,26 +79,10 @@ In either panel, Trim Fade appears as one transformation with both a Trim group 
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/2500d28d-e0dd-4401-b160-a0d309adc369)
 
-For more information on editing fades and an explanation of curve control options, see [Fade](https://dev.epicgames.com/documentation/unreal-engine/waveform-editor-quick-start-in-unreal-engine?application_version=5.8#fade).
+For more information on editing fades and an explanation of curve control options, see [Fade](waveform-editor-quick-start-in-unreal-engine.md#fade).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Trim Fade is applied by default and is automatically removed if unused. Because of this, it does not appear in the Launch Transformations menu.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Trim Fade is applied by default and is automatically removed if unused. Because of this, it does not appear in the Launch Transformations menu.
 
 ### Marker and Loop Regions
 
@@ -134,43 +99,11 @@ You can add, edit, or remove markers and loop regions in a four places:
 - In the **Waveform Editor toolbar**, using the create and delete marker/loop buttons. ![Image](https://dev.epicgames.com/community/api/documentation/image/094c8f1a-cbd8-4c35-8ee4-5380865aa949)
 - In the **Timeline**.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If a loop region is selected, playback in the Waveform Editor will loop infinitely within that region. Clearing the selection allows playback to run through all active wave data, ignoring loop regions.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> If a loop region is selected, playback in the Waveform Editor will loop infinitely within that region. Clearing the selection allows playback to run through all active wave data, ignoring loop regions.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Marker and loop region display parameters can be adjusted under <b>Edit &gt; Editor Preferences &gt; Waveform Transformations Display</b>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Marker and loop region display parameters can be adjusted under **Edit > Editor Preferences > Waveform Transformations Display**.
 
 #### Converting Between Markers and Loop Regions
 
@@ -226,24 +159,8 @@ Under Normalization you’ll find three options to control the transformation:
 | **Max Gain** | The maximum target gain. |
 | **Mode** | The type of analysis used to find the peak volume: **Peak**: Finds the single loudest sample in the file and normalizes based on that. **RMS**: Measures average signal power over time rather than just the single highest peak. **DWeighted Loudness**: Applies a frequency-dependent filter that approximates how the human ear perceives loudness. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When applied after a Trim Fade transformation, Normalization will apply only to the trimmed section of the waveform.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> When applied after a Trim Fade transformation, Normalization will apply only to the trimmed section of the waveform.
 
 ### Fade
 
@@ -275,24 +192,8 @@ You can adjust the duration and shape of curves in the Details or Processing pan
 
 [Video: V_Zo9G3H](https://dev.epicgames.com/community/api/cms/videos/V_Zo9G3H/embed.html)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Selecting a triangle handle and scrolling changes the Fade Curve.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Selecting a triangle handle and scrolling changes the Fade Curve.
 
 ## Export and Reimport
 
@@ -315,62 +216,14 @@ To locate the reimport options, navigate to the editor toolbar and click the thr
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/604ee94c-2efe-435b-bd4f-2b85f2608eab)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Markers and loop regions can also be exported back out to .wav files as cue and smpl chunk data.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Markers and loop regions can also be exported back out to .wav files as cue and smpl chunk data.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The number of times to play the loop from the smpl chunk is ignored. Looped playback is instead controlled by the Waveform Editor.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The number of times to play the loop from the smpl chunk is ignored. Looped playback is instead controlled by the Waveform Editor.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If the Start Time is set past a Cue Marker and you export it, that Cue Marker will default to a Frame Position of 0.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If the Start Time is set past a Cue Marker and you export it, that Cue Marker will default to a Frame Position of 0.
 
 ## Audio Analysis
 
@@ -382,7 +235,7 @@ Audio analysis is triggered in three cases:
 
 - On asset import or reimport (per asset)
 - When opening an asset in the Waveform Editor (per asset)
-- Using the [ResaveSoundWaveLoudness](https://dev.epicgames.com/documentation/unreal-engine/waveform-editor-quick-start-in-unreal-engine?application_version=5.8#resave-sound-wave-loudness) commandlet (bulk analysis)
+- Using the [ResaveSoundWaveLoudness](waveform-editor-quick-start-in-unreal-engine.md#resave-sound-wave-loudness) commandlet (bulk analysis)
 
 ## Commandlets
 
@@ -392,20 +245,8 @@ This commandlet fixes LogSlate warnings from USoundWave::TimecodeInfo caused by 
 
 To use the commandlet, run the following command from your OS command line:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "UnrealEditor-Cmd.exe &quot;Path\\To\\YourProject.uproject&quot; -run=FixSoundWaveTimecodeInfoCommandlet",
-  "lines_of_code": 1,
-  "id": 187981,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODc5ODEsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0MToyOSswMDowMCJ9--5f97a880514dd484f4842a76c5647dba943b2baed450efd3a06db305fff9c19f",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+UnrealEditor-Cmd.exe "Path\To\YourProject.uproject" -run=FixSoundWaveTimecodeInfoCommandlet
 ```
 
 To confirm the commandlet was successful, check the log output for the category LogFixSoundWaveTimecodeInfoCommandlet — that's where this commandlet writes its output. When the commandlet starts, you'll see this line first:
@@ -420,38 +261,14 @@ This commandlet analyzes legacy USoundWaves and updates their metadata to includ
 
 To use the commandlet, run the following command from your OS command line:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "UnrealEditor-Cmd.exe &quot;Path\\To\\YourProject.uproject&quot; -run=ResaveSoundWaveLoudness",
-  "lines_of_code": 1,
-  "id": 187982,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODc5ODIsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0MToyOSswMDowMCJ9--5420a1f6d1291c5cb90b5ebc36a1b6f5f91c9cc9861e5963b495a4eb7e57ad23",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+UnrealEditor-Cmd.exe "Path\To\YourProject.uproject" -run=ResaveSoundWaveLoudness
 ```
 
 If your project uses source control (like Perforce), this commandlet needs to check out any Sound Wave files it modifies before it can save changes to them. Add the -AutoCheckOut flag to the command above to have it do this automatically, for example:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "UnrealEditor-Cmd.exe &quot;Path\\To\\YourProject.uproject&quot; -run=ResaveSoundWaveLoudness -AutoCheckOut",
-  "lines_of_code": 1,
-  "id": 187983,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODc5ODMsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0MToyOSswMDowMCJ9--47644d79c94a36d8b92b9703d24c395ee4632ad18783d48e3c0305a05c5db2c3",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+UnrealEditor-Cmd.exe "Path\To\YourProject.uproject" -run=ResaveSoundWaveLoudness -AutoCheckOut
 ```
 
 Without this flag, the commandlet may fail to save changes to files that are still checked in.
@@ -482,21 +299,5 @@ You can customize the following default shortcuts under **Edit > Editor Preferen
 | Delete | Delete selected marker or loop region. |
 | Right-click + drag | Pan. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "A <b>zero crossing</b> is a point where the waveform's amplitude passes through zero — snapping edits to these points helps avoid audible clicks or pops at cut points.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> A **zero crossing** is a point where the waveform's amplitude passes through zero — snapping edits to these points helps avoid audible clicks or pops at cut points.

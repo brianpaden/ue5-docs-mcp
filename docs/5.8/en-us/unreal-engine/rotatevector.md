@@ -1,8 +1,10 @@
 # Rotate Vector
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/RotateVector
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/rotatevector
 
 > Application Version: 5.8
+
+Rotates a given vector by the quaternion Rotates a given vector (direction) by the transform
 
 ### Description
 

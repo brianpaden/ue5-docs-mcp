@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Driving gameplay elements using externally stored data.
+
 **Data Driven Gameplay** helps mitigate the amount of work and complexity involved for games that have an extended lifetime. For example, some games may offer updates to users through an online service model. This model may adjust certain data parameters within that game to balance or add content based on user feedback.
 
 Data Driven gameplay provides you with an interface to visualize and parameterize data creation and progression. You can move data to **Microsoft Excel** or other spreadsheet document that can be maintained and then imported to automatically take effect in the game.
@@ -24,58 +26,34 @@ The first column is expected to be named Name and contains the names by which ea
 
 We created the following CSV document to showcase a Gameplay Data example where a character may gain experience points in order to attain a "level up":
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "/** Structure that defines a level up table entry */\n\tUSTRUCT(BlueprintType)\n\tstruct FLevelUpData : public FTableRowBase\n\t{\n\t\tGENERATED_USTRUCT_BODY()\n\n\tpublic:\n\n\t\tFLevelUpData()\n\t\t: XPtoLvl(0)\n",
-  "lines_of_code": 27,
-  "id": 231138,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzExMzgsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTozNToyOCswMDowMCJ9--b4fc1ed9d6c687813d9b903907f9adeb6863edb6ab92b106070f6b53d7e92251",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+/** Structure that defines a level up table entry */
+	USTRUCT(BlueprintType)
+	struct FLevelUpData : public FTableRowBase
+	{
+		GENERATED_USTRUCT_BODY()
+
+	public:
+
+		FLevelUpData()
+		: XPtoLvl(0)
 ```
+
+<!-- truncated: 10 of 27 lines --> — see [source](data-driven-gameplay-elements-in-unreal-engine.md)
 
 **CSV Document:**
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "Name,XPtoLvl,AdditionalHP,AchievementIcon\n\t1,0,0,&quot;Texture2d&#39;/Game/Textures/AchievementIcon1&#39;&quot;\n\t2,1000,9,&quot;Texture2d&#39;/Game/Textures/AchievementIcon2&#39;&quot;\n\t3,1000,10,&quot;Texture2D&#39;/Game/Textures/AchievementIcon3&#39;&quot;\n\t4,1500,12,&quot;Texture2D&#39;/Game/Textures/AchievementIcon4&#39;&quot;\n\t5,2000,14,&quot;Texture2D&#39;/Game/Textures/AchievementIcon5&#39;&quot;",
-  "lines_of_code": 6,
-  "id": 231139,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzExMzksInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTozNToyOCswMDowMCJ9--38226fd1824b3ef851a3d9f55cb0b8324197058c125f8e84e77aa1b67f3f03e6",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+Name,XPtoLvl,AdditionalHP,AchievementIcon
+	1,0,0,"Texture2d'/Game/Textures/AchievementIcon1'"
+	2,1000,9,"Texture2d'/Game/Textures/AchievementIcon2'"
+	3,1000,10,"Texture2D'/Game/Textures/AchievementIcon3'"
+	4,1500,12,"Texture2D'/Game/Textures/AchievementIcon4'"
+	5,2000,14,"Texture2D'/Game/Textures/AchievementIcon5'"
 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The double quotes around the asset type are important for the property importing pipeline. Without them, the text is imported as <code>Texture2d</code>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> The double quotes around the asset type are important for the property importing pipeline. Without them, the text is imported as `Texture2d`.
 
 ### Data Table Importing Process
 
@@ -85,9 +63,9 @@ Follow the steps below to Import a CSV file:
 2. Open Unreal Editor, and click on **Import** in the **Content Browser**.
 3. Navigate and select the CSV file you want to import as a DataTable. You can choose from the following **Import As** options: **DataTable** **CurveTable** **Float Curve** **Vector Curve** **Linear Color Curve** ![Image](https://dev.epicgames.com/community/api/documentation/image/fa014363-6413-4015-a901-a581fdc5da8e)
 4. You can choose the **DataTable Row Type** from the drop down list. ![Image](https://dev.epicgames.com/community/api/documentation/image/3f163dc7-34c8-45bd-be6d-3268c65407e6)
-5. Additional **Import Options** are available to use: ![Image](https://dev.epicgames.com/community/api/documentation/image/82fc7e72-a188-4bdd-a40d-7b015f0c1ab4)
+5. Additional **Import Options** are available to use: ![Image](https://dev.epicgames.com/community/api/documentation/image/82fc7e72-a188-4bdd-a40d-7b015f0c1ab4) | Import Option | Description | | --- | --- | | **Ignore Extra fields** | Set to true to ignore extra fiels in the import data, if false it will warn about them | | **Ignore Missing Fields** | Set to true to ignore any fields that are expected but missing, if false it will warn about them | | **Import Key Field** | Explicit field in import data to use as key. If this is empty it uses Name for `.JSON` and the field field found for `.CSV` |
 6. This creates a DataTable object in the current directory of the **Content Browser**. ![Image](https://dev.epicgames.com/community/api/documentation/image/c8b6f81a-3535-4557-9cd3-664e8c16937f)
-7. You can view the contents of the DataTable in the editor by **Double-clicking** on the object. You can update the object by **Right-clicking** on the object and selecting **Reimport** from the menu. ![Image](https://dev.epicgames.com/community/api/documentation/image/12becae9-24e9-4b47-baf8-2f92e2c9c9c3)
+7. You can view the contents of the DataTable in the editor by **Double-clicking** on the object. You can update the object by **Right-clicking** on the object and selecting **Reimport** from the menu. ![Image](https://dev.epicgames.com/community/api/documentation/image/12becae9-24e9-4b47-baf8-2f92e2c9c9c3) > [!NOTE] > The original file path is used when reimporting the object.
 
 ## Data Curves
 
@@ -121,7 +99,7 @@ Follow the steps below to Import a CSV file:
 1. Save your file out of Excel or another spreadsheet software with the `.csv` extension.
 2. Open Unreal Editor, and click on **Import** in the **Content Browser**.
 3. Navigate and select the CSV file you want to import as a Curve Table. You can choose from the following **Import As** options: **DataTable** **CurveTable** **Float Curve** **Vector Curve** **Linear Color Curve** ![Image](https://dev.epicgames.com/community/api/documentation/image/7d4bd224-80da-48bd-a15f-eefa4c1d8459)
-4. Choose the **Curve Table Type** from the drop down list. Once selected, you will be prompted to choose your interpolation type between **Constant**, **Linear**, or **Cubic**. ![curve-table-creation](https://dev.epicgames.com/community/api/documentation/image/beef153c-fb12-4f4f-a3fd-63eed1892cec)
+4. Choose the **Curve Table Type** from the drop down list. Once selected, you will be prompted to choose your interpolation type between **Constant**, **Linear**, or **Cubic**. ![curve-table-creation](https://dev.epicgames.com/community/api/documentation/image/beef153c-fb12-4f4f-a3fd-63eed1892cec) | Interpolation Type | Description | | --- | --- | | **Constant** | Values in Y Will not be interpolated between datapoints in X. They will clamp to the previous-known value of X. | | **Linear** | Values in Y will be linrearly interpolated between datapoints in X. | | **Cubic** | Values in Y will be cubic interpolated between datapoints in X. |
 5. This creates a Curve Table object in the current directory of the **Content Browser**. ![curve-table-content-browser](https://dev.epicgames.com/community/api/documentation/image/59f24cb0-0a25-46ec-b861-0cafc8c107f9)
 6. You can double-click your Curve Table to open the Curve Table editor. ![curve-table-editor-view](https://dev.epicgames.com/community/api/documentation/image/4090233a-7749-4445-81e7-b91f42706839)
 7. To see your Curve Table data in graph form, click the graph button. ![curve-table-graph-view](https://dev.epicgames.com/community/api/documentation/image/2beffe8c-5f84-494e-bb31-e91b6ebc8795)
@@ -153,4 +131,4 @@ All structures and curves returned should not be cached further than the local s
 In the above DataTable example, the asset that is referenced is a lazy loaded asset (`TSoftObjectPtr` handles this).
 If the Asset field type was set to `UTexture`, all of the assets would be loaded whenever the DataTable was loaded.
 
-- [Related Document](en-us/unreal-engine/data-driven-gameplay-elements-in-unreal-engine.md)
+- [Data Registries](data-registries-in-unreal-engine.md) — Use Data Registries to store, combine, read, and manage data from various sources.

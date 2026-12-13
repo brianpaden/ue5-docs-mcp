@@ -1,8 +1,10 @@
 # Abs
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/Abs
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/abs
 
 > Application Version: 5.8
+
+Abs (v1) Absolute value ( |A| )
 
 ### Description
 

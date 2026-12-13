@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Take a look at the settings within Unreal Stage that can be customized to improve your experience
+
 ## Settings Menu
 
 In the top right of the app's menu bar, you can access the app settings as well as two convenient buttons that allow quick access to the Slider Sensitivity and Lock options.

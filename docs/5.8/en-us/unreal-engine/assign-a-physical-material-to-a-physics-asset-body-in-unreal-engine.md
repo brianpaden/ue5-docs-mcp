@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to assign a Physical Material to a specific Physics Body in a Physics Asset using the Physics Asset Editor.
+
 If specific **Physics Bodies** need different **Physical Materials**, you can adjust them individually.
 
 1. Double-click a **Physics Asset** in the **Content Drawer** to open it in the **Physics Asset Editor**.

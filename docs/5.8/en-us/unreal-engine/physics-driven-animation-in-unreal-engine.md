@@ -4,15 +4,19 @@
 
 > Application Version: 5.8
 
+You can blend the results of physics-based animations to ragdoll your characters.
+
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8243c15b-2ff3-49eb-9c4f-ff87480e9483/physicsblend.png)
 
 This document covers how to apply physics-driven animation to your characters and Skeletal Meshes. The concept is that you can blend in the result of a simulation along with your keyframed animation to have a naturally simulated feel for characters that need to exhibit a "ragdoll" effect.
 
-An example of this concept in action can be seen in the [Content Examples](https://dev.epicgames.com/documentation/unreal-engine/content-examples-sample-project-for-unreal-engine?application_version=5.8) project, within the map named PhysicalAnimation.umap. In this map, we have a series of Skeletal Meshes to which animation has been applied. In each one, we can also interact in some way and see physics animation take over the existing motion.
+An example of this concept in action can be seen in the [Content Examples](content-examples-sample-project-for-unreal-engine.md) project, within the map named PhysicalAnimation.umap. In this map, we have a series of Skeletal Meshes to which animation has been applied. In each one, we can also interact in some way and see physics animation take over the existing motion.
 
-Be aware that the use of physics on a Skeletal Mesh in any form requires that the mesh have a Physics Asset set up and applied to it. Please see the associated documentation for the [Physics Asset Tool (PhAT)](https://dev.epicgames.com/documentation/unreal-engine/physics-asset-editor-in-unreal-engine?application_version=5.8).
+Be aware that the use of physics on a Skeletal Mesh in any form requires that the mesh have a Physics Asset set up and applied to it. Please see the associated documentation for the [Physics Asset Tool (PhAT)](physics-asset-editor-in-unreal-engine.md).
 
-Skeletal Meshes are used in this example for overall simplicity. The same techniques can be applied to a Character or Pawn, simply by utilizing the **Set All Bodies Simulate Physics** and **Set All Bodies Below Physics Blend Weight** nodes within the Animation Blueprint's Event Graph, rather than on a simple Blueprint Actor's Event Graph, as we do in this example.
+> [!NOTE]
+>
+> Skeletal Meshes are used in this example for overall simplicity. The same techniques can be applied to a Character or Pawn, simply by utilizing the **Set All Bodies Simulate Physics** and **Set All Bodies Below Physics Blend Weight** nodes within the Animation Blueprint's Event Graph, rather than on a simple Blueprint Actor's Event Graph, as we do in this example.
 
 ## Setup
 
@@ -37,4 +41,6 @@ Hit-based physics reactions are a common use case for simulation on characters, 
 * Control the Physics Blend Weight property via a Set All Below Physics Blend Weight node. Generally, you want to quickly animate this going up to 1.0 and then back down to 0.0 so that the physics reaction blends in and then back out. This would generally be done within the Animation Blueprint's Event Graph.
 * Once the reaction is complete and the Physics Blend Weight returns to 0, you should use the Set All Bodies Below Simulate Physics node once more to deactivate the simulation.
 
-You can see an example of this technique in Example 1.2 of the PhysicalAnimation.umap level, found within the Content Examples project.
+> [!NOTE]
+>
+> You can see an example of this technique in Example 1.2 of the PhysicalAnimation.umap level, found within the Content Examples project.

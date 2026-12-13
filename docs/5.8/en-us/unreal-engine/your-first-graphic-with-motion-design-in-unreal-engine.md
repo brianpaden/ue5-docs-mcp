@@ -4,16 +4,18 @@
 
 > Application Version: 5.8
 
+Learn how to create your first graphic using Motion Design.
+
 This tutorial provides a set of step-by-step instructions about how to use Unreal Engine's Motion Design tools to create an animated 2D graphic that you can control in real time, causing it to enter the screen, leave the screen, and transform on screen. This workflow is a foundation you can build on to create more advanced and complex animations in both 2D and 3D using Motion Design.
 
 ## Getting Started
 
-This tutorial assumes you are familiar with the content of the [Motion Design Quickstart](https://dev.epicgames.com/documentation/unreal-engine/motion-design-quickstart-guide-in-unreal-engine?application_version=5.8). If you haven't read it already, start there. When you have enabled the required plugins, and reviewed the sections on creating a new level and the Motion Design UI, continue below.
+This tutorial assumes you are familiar with the content of the [Motion Design Quickstart](motion-design-quickstart-guide-in-unreal-engine.md). If you haven't read it already, start there. When you have enabled the required plugins, and reviewed the sections on creating a new level and the Motion Design UI, continue below.
 
 There are two ways to continue with this tutorial, both equally valid.
 
-1. Use Motion Design in an [existing level](https://dev.epicgames.com/documentation/unreal-engine/your-first-graphic-with-motion-design-in-unreal-engine?application_version=5.8).
-2. Create a new level using the [Motion Design template](https://dev.epicgames.com/documentation/unreal-engine/your-first-graphic-with-motion-design-in-unreal-engine?application_version=5.8).
+1. Use Motion Design in an [existing level](your-first-graphic-with-motion-design-in-unreal-engine.md).
+2. Create a new level using the [Motion Design template](your-first-graphic-with-motion-design-in-unreal-engine.md).
 
 ### Use Motion Design in an Existing Level
 
@@ -90,24 +92,8 @@ You should now see an empty Viewport similar to the following image.
 
 _The Motion Design template after deleting the Starter Content group._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Viewport might display as a black screen. You can switch it to the checkerboard pattern using the <strong>View</strong> options in the lower-right of the Viewport.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The Viewport might display as a black screen. You can switch it to the checkerboard pattern using the **View** options in the lower-right of the Viewport.
 
 You must set your canvas dimensions.
 
@@ -149,31 +135,15 @@ Your canvas should now resemble the image below.
 
 _Moving the rectangle by moving the group._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can hold down your middle mouse button to pan around the canvas. The shaded areas represent the _offscreen _region. In this tutorial, you are going to set up your graphic to slide offscreen, so keep the boundaries of your canvas in mind.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> You can hold down your middle mouse button to pan around the canvas. The shaded areas represent the \_offscreen \_region. In this tutorial, you are going to set up your graphic to slide offscreen, so keep the boundaries of your canvas in mind.
 
 Next, size your rectangle:
 
 1. Click on the **BG\_Main** actor, and click the **Shape** button.
 2. In the Motion Design Outlines, make sure that **Size Type** is set to **Pixels**. This is the first setting under **Shapes**.
 3. Unlink your **Pixel Size** property by changing the Pixel Size from **XY** to **Free**.
-4. Set the **Pixel Size** property to 1842 x 132. ![Setting your unlinked Pixel Size property](https://dev.epicgames.com/community/api/documentation/image/87366a09-f160-4636-b5bc-6730928e161f)
+4. Set the **Pixel Size** property to 1842 x 132. > [!NOTE] > You can size your shapes using either Unreal units or pixels. This walkthrough assumes you are using pixels, but all the features described here work for both. ![Setting your unlinked Pixel Size property](https://dev.epicgames.com/community/api/documentation/image/87366a09-f160-4636-b5bc-6730928e161f)
 
 You are creating a lower-third graphic, so move the position of the entire group to where they typically live.
 
@@ -251,7 +221,7 @@ By default, it creates a texture. When you click on the dropdown, several option
 
 Next, you need to do some rotation and scaling of the UVs to get the type of pattern you want for this walkthrough.
 
-1. Disable the layer mask for this layer by toggling the mask off and unlinking the scale. ![Toggle off the mask and unlink the scale](https://dev.epicgames.com/community/api/documentation/image/c6c8aa73-3df2-4dee-9c71-d566c5e956fd)
+1. Disable the layer mask for this layer by toggling the mask off and unlinking the scale. ![Toggle off the mask and unlink the scale](https://dev.epicgames.com/community/api/documentation/image/c6c8aa73-3df2-4dee-9c71-d566c5e956fd) > [!TIP] > You can also do this by creating a new layer and choosing **Texture No Alpha**.
 2. Set the **Properties** for the texture to the following: Type: Texture Texture: 2 Offset: 0.0, 0.0 Rotation: 45.0 Scale: 0.035, 0.035 Pivot: 0.5, 0.5 Mirror on X: disabled Mirror on Y: disabled Clamp Texture: disabled ![Your new texture layer's properties](https://dev.epicgames.com/community/api/documentation/image/31a46089-1c26-4762-9376-0dd87ecc380a)
 3. Set the **Blend** for the gradient layer to **Multiply** as shown in the image below. ![Blend layer set to Multiply](https://dev.epicgames.com/community/api/documentation/image/7919c84c-17c8-448a-8712-90ded10f3fdb)
 
@@ -288,47 +258,12 @@ Next, you’ll round the edges and skew the shape slightly.
 1. Expand the options for **Top Right** and **Bottom Right** at the bottom of the **Shape** settings.
 2. Set their values as follows: **Type:** Curve In **Size:** 13.0 **Subdivisions:** 8 ![Your values should match those shown in this screenshot](https://dev.epicgames.com/community/api/documentation/image/c3b71495-807e-48b2-98ab-1c4597a9664c)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can change the Viewport background from a checkerboard to solid black in the <strong>Viewport Utility Bar &gt; RGB</strong>. This makes it easier to view your graphic.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26262913,
-      "caption": "Set the Viewport to a black background using the RGB setting.",
-      "alt_text": "Set the Viewport to a black background using the RGB setting",
-      "image": {
-        "id": 26262913,
-        "file_name": "image_34.png",
-        "file_size": 77640,
-        "content_type": "image/png",
-        "created_at": "2025-11-12T17:11:31.170+00:00",
-        "height": 742,
-        "width": 1212,
-        "storage_key": "2377165b-c313-4cdd-aa71-0701aea2a1a4",
-        "context": "documentation"
-      },
-      "storage_key": "2377165b-c313-4cdd-aa71-0701aea2a1a4",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> You can change the Viewport background from a checkerboard to solid black in the **Viewport Utility Bar > RGB**. This makes it easier to view your graphic.
+>
+> ![Set the Viewport to a black background using the RGB setting](https://dev.epicgames.com/community/api/documentation/image/2377165b-c313-4cdd-aa71-0701aea2a1a4)
+>
+> _Set the Viewport to a black background using the RGB setting._
 
 1. To recreate the background bar, **right-click** on your **L3\_BG group** and select **duplicate**. The bar’s color will be white, and the bar itself will be offset slightly.
 2. Rename the actor to **L3\_BG\_Bar\_Offset**.
@@ -356,47 +291,15 @@ Next, you will add a logo and some text to the bar graphics you already created.
 
 To create some text, return to the **Toolbox**.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When working with text, remember that for a given text actor, all the characters will share the same settings. If you want individual characters to use different fonts, colors, sizing, and so on, you need to use separate text actors for each character that requires different settings.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> When working with text, remember that for a given text actor, all the characters will share the same settings. If you want individual characters to use different fonts, colors, sizing, and so on, you need to use separate text actors for each character that requires different settings.
 
 ![The Motion Design user interface](https://dev.epicgames.com/community/api/documentation/image/5c06000f-40fd-4fa1-bc7e-f18049eb2b34)
 
 _The Motion Design user interface._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Motion Design interface is fully described in the <a data-document-id=\"3232791\" href=\"https://dev.epicgames.com/documentation/unreal-engine/motion-design-quickstart-guide-in-unreal-engine?application_version=5.8\">Motion Design Quick Start</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The Motion Design interface is fully described in the [Motion Design Quick Start](motion-design-quickstart-guide-in-unreal-engine.md).
 
 1. In the Toolbox (#2 in the image above, to the left of the Viewport), there is an **Actors** button. Click that button to show all of the different types of actors you can add to your design.
 2. Double-click on the **Text Actor** to add it to the root level of your Motion Design Outliner.
@@ -439,55 +342,16 @@ In this section, you can set a variety of common text properties. You are going 
 
 Kerning, Line Spacing, and Word Spacing are also all available here, but you aren’t going to use those now.
 
-1. Manually position Text\_Line1 and Text\_Line2 apart, so that they aren’t right on top of each other.
+1. Manually position Text\_Line1 and Text\_Line2 apart, so that they aren’t right on top of each other. > [!TIP] > You can also use the [Grid Arrange modifier](your-first-graphic-with-motion-design-in-unreal-engine.md) to position the text actors.
 2. Use the **Max Width** setting to ensure your text stays confined within the layout.
-3. Set the value so the text is retained within the borders of your graphics. ![Setting the Max Width value for your text layout](https://dev.epicgames.com/community/api/documentation/image/3fdb846c-6860-49e0-9f71-13f522f5486e)
+3. Set the value so the text is retained within the borders of your graphics. > [!TIP] > You can reduce guessing the required Max Width value by typing a random number until you run off the edge of your layout. Then, you can refine the valueuntil it restricts the text to within your desired bounds. ![Setting the Max Width value for your text layout](https://dev.epicgames.com/community/api/documentation/image/3fdb846c-6860-49e0-9f71-13f522f5486e)
 
 Here is a comparison of before and after setting the Max Width value to 1550 and adjusting the text position.
 
-```json
-{
-  "type": "sequence_slider",
-  "caption": "Before and after adjusting your text layout.",
-  "images": [
-    {
-      "image_id": 26262997,
-      "storage_key": "9d9aacbf-2848-459f-bc82-4ec608bcde47",
-      "context": "documentation",
-      "image": {
-        "id": 26262997,
-        "file_name": "image_43.png",
-        "file_size": 77207,
-        "content_type": "image/png",
-        "created_at": "2025-11-12T17:11:41.976+00:00",
-        "height": 220,
-        "width": 1260,
-        "storage_key": "9d9aacbf-2848-459f-bc82-4ec608bcde47",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 26262998,
-      "storage_key": "ca5f8499-a9eb-4fd7-babf-2c2260b223fa",
-      "context": "documentation",
-      "image": {
-        "id": 26262998,
-        "file_name": "image_44.png",
-        "file_size": 106568,
-        "content_type": "image/png",
-        "created_at": "2025-11-12T17:11:42.094+00:00",
-        "height": 220,
-        "width": 1260,
-        "storage_key": "ca5f8499-a9eb-4fd7-babf-2c2260b223fa",
-        "context": "documentation"
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+_Before and after adjusting your text layout._
+
+1. ![Step 1](https://dev.epicgames.com/community/api/documentation/image/9d9aacbf-2848-459f-bc82-4ec608bcde47)
+2. ![Step 2](https://dev.epicgames.com/community/api/documentation/image/ca5f8499-a9eb-4fd7-babf-2c2260b223fa)
 
 Make sure to leave space to the left of your bar for when you add the logo and show name.
 
@@ -503,24 +367,8 @@ The two settings that you need to learn to use here are the **Count** and **Spre
 
 - Set the **Count** to **(1, 2)** and the **Spread** to **(0.0, 31.0)**.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When you added the Grid Arrange modifier, the Motion Design Outliner changed. Both the eyeball icons for the editor and runtime visibility for the second actor were disabled. This is because the count for both width and height was set to 1, so these settings were no longer required to be visible.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> When you added the Grid Arrange modifier, the Motion Design Outliner changed. Both the eyeball icons for the editor and runtime visibility for the second actor were disabled. This is because the count for both width and height was set to 1, so these settings were no longer required to be visible.
 
 ![Text line actor arrangement after changing the Count and Spread settings](https://dev.epicgames.com/community/api/documentation/image/69aa9959-f3b6-4215-b3f8-b6cb3188e6c7)
 
@@ -528,24 +376,8 @@ _Text line actor arrangement after changing the Count and Spread settings._
 
 This change arranged the text actors, spaced them out, and enabled their visibility in the Details panel. For more dynamic layouts, this sort of logic is necessary, but even for a comparatively more static layout like this tutorial project, it’s an effective tool.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can disable a modifier by clicking the checkmark on either the entire modifier stack or on the individual modifier. This is useful for experimenting and debugging.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> You can disable a modifier by clicking the checkmark on either the entire modifier stack or on the individual modifier. This is useful for experimenting and debugging.
 
 ### Adding a Logo to the Layout
 
@@ -571,84 +403,20 @@ With those elements in place, you can start building your logo. Click on the log
 4. Click the dropdown in the properties, and browse to the **UE\_Logo\_icon-only** asset in the **EDC\_Content** folder. You can also drag and drop the texture onto your canvas. Your result should resemble this image: ![Adding the UE_Logo_icon-only asset to the canvas](https://dev.epicgames.com/community/api/documentation/image/83e91164-2e32-472a-90b9-233a66d15dba)
 5. Clamp the texture in the Material Designer property list for that layer. ![Enable the Clamp Texture setting](https://dev.epicgames.com/community/api/documentation/image/919c218d-8629-4cf4-937f-bed0c840677b)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can always check the key and fill of your level by selecting <strong>Alpha</strong> using the <strong>Viewport Utility</strong> <strong>Toolbar</strong>:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26262927,
-      "caption": "Changing the Viewport to display the Alpha channel.",
-      "alt_text": "Changing the Viewport to display the Alpha channel",
-      "image": {
-        "id": 26262927,
-        "file_name": "image_50.png",
-        "file_size": 37098,
-        "content_type": "image/png",
-        "created_at": "2025-11-12T17:11:33.034+00:00",
-        "height": 411,
-        "width": 1479,
-        "storage_key": "f26d08ea-421e-4b03-999f-45046698f0ad",
-        "context": "documentation"
-      },
-      "storage_key": "f26d08ea-421e-4b03-999f-45046698f0ad",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "The Viewport changes to show you a view that resembles this image:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26262928,
-      "caption": "The Viewport displaying the Alpha channel",
-      "alt_text": "The Viewport displaying the Alpha channel",
-      "image": {
-        "id": 26262928,
-        "file_name": "image_51.png",
-        "file_size": 25315,
-        "content_type": "image/png",
-        "created_at": "2025-11-12T17:11:33.125+00:00",
-        "height": 765,
-        "width": 1252,
-        "storage_key": "36c5fda0-eb02-4484-892d-31220dc0bdb5",
-        "context": "documentation"
-      },
-      "storage_key": "36c5fda0-eb02-4484-892d-31220dc0bdb5",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Remember to switch the Viewport back to RGB before continuing to work.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> You can always check the key and fill of your level by selecting **Alpha** using the **Viewport Utility** **Toolbar**:
+>
+> ![Changing the Viewport to display the Alpha channel](https://dev.epicgames.com/community/api/documentation/image/f26d08ea-421e-4b03-999f-45046698f0ad)
+>
+> _Changing the Viewport to display the Alpha channel._
+>
+> The Viewport changes to show you a view that resembles this image:
+>
+> ![The Viewport displaying the Alpha channel](https://dev.epicgames.com/community/api/documentation/image/36c5fda0-eb02-4484-892d-31220dc0bdb5)
+>
+> _The Viewport displaying the Alpha channel_
+>
+> Remember to switch the Viewport back to RGB before continuing to work.
 
 Since the **Material Designer** defaults to translucent materials, you can move the logo into your layout, and it will be sorted correctly as long as it is near the top of the list.
 
@@ -657,24 +425,8 @@ Since the **Material Designer** defaults to translucent materials, you can move 
 3. Move the whole **Show\_ID** group, using either the handles in the Viewport or by using Transform settings under General in the Details panel, so that the logo is on the left side of your graphic. Your interim result will need further adjustment, and should resemble the following image: ![Work in progress with the banner icon and text needing transforms](https://dev.epicgames.com/community/api/documentation/image/0ab073d6-25f1-434c-8fbc-cbfc5cfbcc1e)
 4. Click on your logo to select it.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you find selecting a logo is difficult, you might not have<strong> Translucent Selection </strong>enabled. Enable it by pressing the <strong>T</strong> key on your keyboard, and try selecting it again.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If you find selecting a logo is difficult, you might not have **Translucent Selection** enabled. Enable it by pressing the **T** key on your keyboard, and try selecting it again.
 
 You can resize the logo in two ways:
 
@@ -717,24 +469,8 @@ To access Viewport snapping options, right-click on the magnet icon. Each of the
 
 - For this example, right-click on the magnet icon and select **Screen & Guide**.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Left-clicking on the magnet icon disables whichever options you’ve selected.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Left-clicking on the magnet icon disables whichever options you’ve selected.
 
 The grid-and-magnet icon immediately to the right provides the option to snap to a grid of a specified size.
 
@@ -796,24 +532,8 @@ Your result should resemble the following image:
 
 _The drop shadow result._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "A drop shadow like this doesn’t need to be texture gradient-based, and can use normal scene lighting with a real-time shadow. It involves using duplicate geometry for the green backplate, and setting it to be opaque rather than translucent (translucent materials are incapable of casting shadows). Feel free to experiment!",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> A drop shadow like this doesn’t need to be texture gradient-based, and can use normal scene lighting with a real-time shadow. It involves using duplicate geometry for the green backplate, and setting it to be opaque rather than translucent (translucent materials are incapable of casting shadows). Feel free to experiment!
 
 ## Animating your Design
 
@@ -831,7 +551,7 @@ First, select the entire graphic, and set a keyframe where you want it to land.
 6. Drag your playhead back to frame 0, and expand your Null Actor1 Transform Location settings in Sequencer: ![Null actor Transform Location settings](https://dev.epicgames.com/community/api/documentation/image/383257f7-81fd-4789-a7a2-f998612ce670)
 7. Change your keyframe **Y value** for the root null actor to **-1500**. This takes the entire graphic off-screen, and creates a keyframe at that value, because you enabled Auto-key. You can also set that keyframe by changing the value in the Motion Design Outliner, and clicking the keyframe diamond icon.
 8. To have your animation ease into frame, click on the keyframe at the beginning of the move (frame 0 in this case). You should see a graph view in your selection section on the right. ![Graph view of your selection](https://dev.epicgames.com/community/api/documentation/image/31cb859e-53b8-417e-935e-e3b1848d72aa)
-9. Clicking the **Selection** drop down menu shows you several options that will save you time when animating. For this example, select **Cubic**. ![The Cubic option in the Selection menu options](https://dev.epicgames.com/community/api/documentation/image/4e4358e7-13b4-4b6a-bd8b-f7becc82d321) ![The Cubic option in the UI after selecting it](https://dev.epicgames.com/community/api/documentation/image/b7e933e9-6e68-4daa-8cd6-776503f1d35e)
+9. Clicking the **Selection** drop down menu shows you several options that will save you time when animating. For this example, select **Cubic**. ![The Cubic option in the Selection menu options](https://dev.epicgames.com/community/api/documentation/image/4e4358e7-13b4-4b6a-bd8b-f7becc82d321) ![The Cubic option in the UI after selecting it](https://dev.epicgames.com/community/api/documentation/image/b7e933e9-6e68-4daa-8cd6-776503f1d35e) > [!TIP] > You can click the **Play** button in Sequencer to see how each option looks.
 10. Next, add a pause to this animation so that you can start working on animating the off-animation. Move the playhead to frame 30, then right-click on it and select **Add Mark**. This creates a mark labeled **A**. You can change the label by right-clicking the A and changing the **Label** property. For now, A is fine as the label. ![Add a mark](https://dev.epicgames.com/community/api/documentation/image/793e970e-e380-4890-accb-c3584f4450c6) ![Your new mark](https://dev.epicgames.com/community/api/documentation/image/150aac62-d2d1-41f0-ac65-4a1879f7010b)
 11. Click the button to open the **Sequence** tab, on the right side of the Sequencer panel. ![The Sequence tab](https://dev.epicgames.com/community/api/documentation/image/c1111b29-c37a-40cd-86c2-45f6a9d77a27)
 12. Click the **Role** dropdown, and select **Stop**. Marks can have several roles. These include: Mark (default, no function) Stop Pause Jump Reverse ![Mark role options](https://dev.epicgames.com/community/api/documentation/image/4e9bb502-eef3-422a-ae8e-c7fe1d6cb3b1) Choosing Stop means the animation will stop at that point, until you choose to continue and start the off-animation you're going to make.
@@ -853,49 +573,10 @@ The images below show the beginning and end values for your move animation. The 
 - Opacity value 0.0 -> Opacity value 1.0
 - Scale X value 2.786 -> X value 1.0 Y value 2.786 -> Y value 1.0
 
-```json
-{
-  "type": "sequence_slider",
-  "caption": "Beginning and end values for your move animation.",
-  "images": [
-    {
-      "image_id": 26262999,
-      "storage_key": "5cee594d-64ea-4635-a14c-f81947202e70",
-      "context": "documentation",
-      "image": {
-        "id": 26262999,
-        "file_name": "image_84.png",
-        "file_size": 43764,
-        "content_type": "image/png",
-        "created_at": "2025-11-12T17:11:42.246+00:00",
-        "height": 813,
-        "width": 368,
-        "storage_key": "5cee594d-64ea-4635-a14c-f81947202e70",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 26263000,
-      "storage_key": "3cb51ec9-008b-4cbd-be57-431b5c02c24e",
-      "context": "documentation",
-      "image": {
-        "id": 26263000,
-        "file_name": "image_85.png",
-        "file_size": 36343,
-        "content_type": "image/png",
-        "created_at": "2025-11-12T17:11:42.324+00:00",
-        "height": 813,
-        "width": 368,
-        "storage_key": "3cb51ec9-008b-4cbd-be57-431b5c02c24e",
-        "context": "documentation"
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+_Beginning and end values for your move animation._
+
+1. ![Step 1](https://dev.epicgames.com/community/api/documentation/image/5cee594d-64ea-4635-a14c-f81947202e70)
+2. ![Step 2](https://dev.epicgames.com/community/api/documentation/image/3cb51ec9-008b-4cbd-be57-431b5c02c24e)
 
 Your next task is animating the logo mask using the opacity tab.
 
@@ -907,24 +588,8 @@ _Using the opacity tab again._
 
 By adding this tearing texture to the material, no matter what you do in the underlying RGB tab, the texture will mask it.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "What you can do here is limited only by your creativity, and we encourage experimenting with all of the ways you can use keyframes - there’s a huge variety!",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> What you can do here is limited only by your creativity, and we encourage experimenting with all of the ways you can use keyframes - there’s a huge variety!
 
 ## Rigging your Layout and Content with Remote Control
 
@@ -951,24 +616,8 @@ Begin with the two text lines.
 - To **Expose a Property** to **Remote Control**, go into your Motion Design Outliner and select the **Text\_Line\_1** actor.
 - When you look at the Details panel, you will see joystick icons. Navigate to the property settings buttons and click **Text**.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "These joystick icons are widespread - Remote Control can control many parts of your project.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> These joystick icons are widespread - Remote Control can control many parts of your project.
 
 ![Joystick icons indicate a setting you can control using the Remote Control feature](https://dev.epicgames.com/community/api/documentation/image/129d578d-844a-4e68-aa03-b05c6d793751)
 
@@ -999,94 +648,17 @@ _After changing the Controller ID and Description text fields._
 
 - Repeat the process for your Line 2 text.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Alternatively, instead of repeating the entire process, you can achieve the same result by a more complex but also more efficient means.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "Delete the Text_Line_2 actor.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "Copy and paste the Text_Line_1 actor.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "Rename the duplicate actor to Text_Line_2.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "By doing so, a <strong>Tracker Component</strong> is added to the duplicate actor. This process duplicated the actor, and exposed the same properties to Remote Control. The only additional steps to this workflow you need to do are:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "Check your grid modifier is still spacing out the lines appropriately.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "Drag the new actor's exposed group from your <strong>Properties </strong>panel into your <strong>Controller </strong>column.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Alternatively, instead of repeating the entire process, you can achieve the same result by a more complex but also more efficient means.
+>
+> - Delete the Text\_Line\_2 actor.
+> - Copy and paste the Text\_Line\_1 actor.
+> - Rename the duplicate actor to Text\_Line\_2.
+>
+> By doing so, a **Tracker Component** is added to the duplicate actor. This process duplicated the actor, and exposed the same properties to Remote Control. The only additional steps to this workflow you need to do are:
+>
+> - Check your grid modifier is still spacing out the lines appropriately.
+> - Drag the new actor's exposed group from your **Properties** panel into your **Controller** column.
 
 Your interface should resemble the following image:
 
@@ -1108,24 +680,8 @@ With that in mind, you will rig up the logic that will drive the items on the le
 2. Clicking the Remote Control button associated with the logo texture adds a texture controller to your Remote Control panel.
 3. In your Remote Control Properties column, highlight the newly exposed texture. Set your property ID (currently listed as **None**) to **100.Logo**.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "100 is the most important part here, but you can use a period to further describe the property in case you have multiple images or colors that you want to label and control.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> 100 is the most important part here, but you can use a period to further describe the property in case you have multiple images or colors that you want to label and control.
 
 #### The Show Title text
 
@@ -1203,24 +759,8 @@ Click **Import** to populate your Content Browser with the necessary files.
 
 ## Rundown Tool UI Overview
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Before starting this section, we strongly recommend a two-monitor setup. This will mean you can use one monitor to operate as an output monitor, while the other functions as a place to operate your graphics. Without a two-monitor setup, you will have difficulty following this tutorial.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Before starting this section, we strongly recommend a two-monitor setup. This will mean you can use one monitor to operate as an output monitor, while the other functions as a place to operate your graphics. Without a two-monitor setup, you will have difficulty following this tutorial.
 
 With everything set up, all that remains is for you to play out your customized content using the **Rundown** tool.
 
@@ -1288,24 +828,8 @@ _The Broadcast window._
 
 Under the **Output Devices** list on the right side, you should see the displays that you have available
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "As mentioned previously, you need more than one display.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> As mentioned previously, you need more than one display.
 
 1. Click the display that you want to output to, and drag it into the Channel\_0 viewport. Your result should resemble the following image: ![The Channel_0 viewport after you drag in your output display](https://dev.epicgames.com/community/api/documentation/image/9820d7d1-2bad-4f5b-b658-26a44c91f659)
 2. With your output set up, click the **Start All Channels** button. ![The Start All Channels button](https://dev.epicgames.com/community/api/documentation/image/9fedd569-5db2-415e-a11e-336ad9e1f961)
@@ -1333,21 +857,5 @@ The graphic on your Program display animates the off-animation, and leaves the d
 
 Now that your graphics are set up, play around with the options here to learn how to operate your graphics.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can call up pages from your page list by using your number pad. CTRL+Enter activates Preview In for that page, and Shift+Enter activates Take In to send that page to your Program display. Hover over the other buttons to see their respective shortcuts.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> You can call up pages from your page list by using your number pad. CTRL+Enter activates Preview In for that page, and Shift+Enter activates Take In to send that page to your Program display. Hover over the other buttons to see their respective shortcuts.

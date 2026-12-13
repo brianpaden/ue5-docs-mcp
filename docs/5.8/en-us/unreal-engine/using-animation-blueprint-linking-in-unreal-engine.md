@@ -4,15 +4,21 @@
 
 > Application Version: 5.8
 
-The **Animation Blueprint Linking** system is an extension of [Sub Anim Instances](https://dev.epicgames.com/documentation/unreal-engine/using-sub-anim-instances-in-unreal-engine?application_version=5.8). It enables dynamic switching of sub-sections on an Animation Graph, making possible both multi-user-collaboration and memory savings, as the Animation Blueprint will no longer load animation assets that are not in use.
+Illustrates how you can dynamically switch between subsections of an Animation Graph.
+
+The **Animation Blueprint Linking** system is an extension of [Sub Anim Instances](using-sub-anim-instances-in-unreal-engine.md). It enables dynamic switching of sub-sections on an Animation Graph, making possible both multi-user-collaboration and memory savings, as the Animation Blueprint will no longer load animation assets that are not in use.
 
 In this how-to, we create an Animation Blueprint that retrieves an animation pose contained in a Linked Animation Blueprint by way of an **Animation Layer Interface**.
 
-The **Content Examples** project on the **Learn Tab** of the **Epic Games Launcher** also contains an example of Animation Blueprint Linking inside the **Animation** map.
+> [!TIP]
+>
+> The **Content Examples** project on the **Learn Tab** of the **Epic Games Launcher** also contains an example of Animation Blueprint Linking inside the **Animation** map.
 
 ## Steps
 
-For this guide, we are using the **Blueprint Third Person** template with **Starter Content** enabled. We also added the **Animation Starter Pack**, which is available for free in the **Marketplace** on the **Epic Games Launcher** for the project.
+> [!NOTE]
+>
+> For this guide, we are using the **Blueprint Third Person** template with **Starter Content** enabled. We also added the **Animation Starter Pack**, which is available for free in the **Marketplace** on the **Epic Games Launcher** for the project.
 
 1. Inside your project, under **Content > AnimStarterPack**, add the **Ue4ASP\_Character** to the Level. In the **Details** panel, set **Auto Possess Player** to **Player 0**.
 
@@ -23,7 +29,7 @@ For this guide, we are using the **Blueprint Third Person** template with **Star
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/65837345-ab65-4553-af1d-e8092f7136d9/animationlayer_02.png)
 
-   These assets are analogous to [Blueprint Interfaces](https://dev.epicgames.com/documentation/unreal-engine/blueprint-interface-in-unreal-engine?application_version=5.8), and you can use them to define the number of Layers, their names, and which groups they belong to, as well as any inputs.
+   These assets are analogous to [Blueprint Interfaces](blueprint-interface-in-unreal-engine.md), and you can use them to define the number of Layers, their names, and which groups they belong to, as well as any inputs.
 3. Inside the **MyLayerInterface** asset, name the Layer **ExampleLayer**. In **Details** panel, click the **+** (plus) sign to add an **Input**, then click **Compile**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/58df3fb2-abb6-4672-aa14-3431c154276f/animationlayer_03.png)
@@ -38,6 +44,8 @@ For this guide, we are using the **Blueprint Third Person** template with **Star
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/569235cd-7da2-47ce-ba30-eadea1622633/animationlayer_05.png)
 6. In the **Example Layer**, add the **Hit\_React\_1** animation from the **Asset Browser** to the graph and connect to the **Output Pose**.
+
+   ![AnimationLayer_06](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/62d2e440-4657-42dd-b39f-6dd77e5739c1/animationlayer_06.png)
 
    The **Input Pose** from the Layer Interface can bring in pose data, and can be used to blend with any logic or other pose data defined within this layer.
 7. In the **Content > AnimStarterPack** folder, open the **UE4ASP\_HeroTPP\_AnimBlueprint** and add the **MyLayerInterface** from the **Class Settings**.
@@ -54,7 +62,9 @@ For this guide, we are using the **Blueprint Third Person** template with **Star
 
    The **Default** state machine will pass a pose through the Linked Animation Layer and out to the **Output Pose**. When **Link Anim Class Layers** is called, the underlying Animation Blueprint will be executed.
 
-   The Linked Anim Layer node has an **Instance Class** property that you can use to specify a default Layer override. This is especially useful when you want to break up your logic into multiple Animation Blueprints. For example, if you have some IK logic that gets changed frequently, you can move it out to a separate Animation Blueprint and set it to run by default in your main Animation Blueprint.
+   > [!TIP]
+   >
+   > The Linked Anim Layer node has an **Instance Class** property that you can use to specify a default Layer override. This is especially useful when you want to break up your logic into multiple Animation Blueprints. For example, if you have some IK logic that gets changed frequently, you can move it out to a separate Animation Blueprint and set it to run by default in your main Animation Blueprint.
 10. In the **Content > AnimStarterPack** folder, open the **Ue4ASP\_Character** Character Blueprint.
 11. Add an **H** keyboard event (or any other keyboard event), then drag in the **Mesh** component and add both the **Link Anim Class Layers** and **Unlink Anim Class Layers** nodes set to **HitReact\_AnimBP**.
 
@@ -62,12 +72,16 @@ For this guide, we are using the **Blueprint Third Person** template with **Star
 
     When H is pressed and held, the Linked Anim BP specified as the **In Class** will be set up as a linked instance and executed. When releasing H, any Layer nodes running the specified class will be unlinked and reset back to its default value.
 
-    Optionally, we also added a **C** keyboard event for the crouch to resolve the warning message.
+    > [!NOTE]
+    >
+    > Optionally, we also added a **C** keyboard event for the crouch to resolve the warning message.
 12. **Compile** and **Play** in the editor.
 
 ## End Result
 
 Below, our Animation Blueprint executes normally until we press the H key to activate the Layer Node and the underlying Animation Blueprint setup (which plays a Hit React animation).
+
+[Video: 1\_1v5mc9pr](https://dev.epicgames.com/community/api/cms/videos/1_1v5mc9pr/embed.html)
 
 Animation Layers and Linked Animation Blueprints may provide a way to maintain scalability and organization within complex characters. With Layers and Linked Animation Blueprints, logic can be sectioned off within an Animation Blueprint through a layer, or split off entirely in another Animation Blueprint and linked from within a Master Animation Blueprint.
 

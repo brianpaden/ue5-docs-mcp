@@ -4,14 +4,16 @@
 
 > Application Version: 5.8
 
+Create OpenColorIO Configuration Assets from OpenColorIO configuration files.
+
 This page guides you through getting started with OpenColorIO (OCIO) in Unreal Engine (UE). It shows you how to create an **\*\*OpenColor Configuration Asset**\*\* from an OCIO Config.
 
-After creating this file, you can use OCIO to apply color transformations by using [Blueprints](https://dev.epicgames.com/documentation/unreal-engine/converting-colors-in-unreal-engine-blueprints?application_version=5.8) and in UE's [Viewport and Play in Editor modes](https://dev.epicgames.com/documentation/unreal-engine/apply-color-conversion-to-the-level-viewport-and-play-in-editor-with-opencolorio-in-unreal-engine?application_version=5.8).
+After creating this file, you can use OCIO to apply color transformations by using [Blueprints](converting-colors-in-unreal-engine-blueprints.md) and in UE's [Viewport and Play in Editor modes](apply-color-conversion-to-the-level-viewport-and-play-in-editor-with-opencolorio-in-unreal-engine.md).
 
 ## Prerequisites
 
 The OpenColorIO plugin is automatically enabled by UE when you create a new project.
-If the OpenColorIO plugin is disabled, you must enable it to use OCIO in UE. For information about enabling plugins in UE, see [Working with Plugins](https://dev.epicgames.com/documentation/unreal-engine/working-with-plugins-in-unreal-engine?application_version=5.8).
+If the OpenColorIO plugin is disabled, you must enable it to use OCIO in UE. For information about enabling plugins in UE, see [Working with Plugins](working-with-plugins-in-unreal-engine.md).
 
 ## OCIO Configs
 
@@ -29,7 +31,9 @@ You can use one of the built-in OCIO configs by entering one of the following st
 
 To add an OCIO config (`ocio` or `.ocioz`) file to your project, you must use your computer's file explorer to add the file to your project's Content folder. UE does not automatically recognize `.ocio` or `.ocioz` files, so you cannot add them to your project by using the Content Drawer within UE.
 
-The OCIO plugin also supports `.ocioz` archive files. These can be useful if you want to compress a config file and its LUT texture folder into a single archive.
+> [!NOTE]
+>
+> The OCIO plugin also supports `.ocioz` archive files. These can be useful if you want to compress a config file and its LUT texture folder into a single archive.
 
 ## Example OCIO Config File
 
@@ -66,7 +70,9 @@ To create an OpenColorIO Configuration Asset:
 
    ![Add extra color spaces](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1114d195-9078-4264-83da-97ff44345c16/ocio-config-asset-with-color-spaces-added.png)
 
-Only set up the color profiles you actually need to use in UE. This helps your configuration Asset remain as lightweight as possible.
+> [!TIP]
+>
+> Only set up the color profiles you actually need to use in UE. This helps your configuration Asset remain as lightweight as possible.
 
 Your OpenColorIO Configuration Asset is now set up so you can use it to apply color transformations to different systems in the engine.
 

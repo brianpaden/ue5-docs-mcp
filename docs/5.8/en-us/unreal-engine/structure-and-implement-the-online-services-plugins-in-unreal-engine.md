@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Guide to organizing and implementing your Online Services plugin code.
+
 ## Overview
 
 ### What This Page Covers
@@ -14,17 +16,19 @@ This page guides you through structuring and implementing some online services f
 2. Retrieve a title file from the backend services.
 3. Display the title file contents in your game.
 
-This guide uses a project titled **OnlineSample** and the **Online Services Null** plugin.
+> [!NOTE]
+>
+> This guide uses a project titled **OnlineSample** and the **Online Services Null** plugin.
 
 ### Before You Begin
 
-Make sure that you have enabled and configured the Online Services plugin for use in your game. If you have not already done so, see the [Setup and Configure the Online Services Plugins](https://dev.epicgames.com/documentation/unreal-engine/setup-and-configure-the-online-services-plugins-in-unreal-engine?application_version=5.8) documentation page.
+Make sure that you have enabled and configured the Online Services plugin for use in your game. If you have not already done so, see the [Setup and Configure the Online Services Plugins](setup-and-configure-the-online-services-plugins-in-unreal-engine.md) documentation page.
 
 ### What You Will Do
 
 First, you retrieve information about the local player that is currently logged in. The account ID of this local player is used as a parameter for all other Online Services plugin operations. Once you know how to obtain this information, you can perform all other Online Services functions. This guide uses the Online Services Null plugin. Users are automatically registered with the Null services so they do not need to call a login function. As a result, you do not need to make an explicit login call, but you do need to obtain the online information about local users from the online services.
 
-Next, you retrieve a title file from the backend online services. Since this tutorial uses the Online Services Null plugin, the title file and its contents are added to [Engine Configuration](https://dev.epicgames.com/documentation/unreal-engine/configuration-files-in-unreal-engine?application_version=5.8). The Title File interface handles querying and reading title files from the backend online services.
+Next, you retrieve a title file from the backend online services. Since this tutorial uses the Online Services Null plugin, the title file and its contents are added to [Engine Configuration](configuration-files-in-unreal-engine.md). The Title File interface handles querying and reading title files from the backend online services.
 
 Finally, you display the title file on-screen. This is visual confirmation that the file has been retrieved successfully.
 
@@ -52,27 +56,29 @@ To add a Title File to the Null plugin, follow these steps:
 
 To use the Online Services plugins features, you need to create a C++ class to implement the online services you want to use. This tutorial uses a **Game Instance** class. Most game framework classes are re-instantiated between levels or maps. This means that information contained in game framework classes is reset or lost between levels or maps. Game Instances and their subsystems persist across the entire lifetime of your game, from initialization to shutdown. As a result, they can act as persistent structures to help you pass information from one map or level to another. In this walkthrough, the game instance class is named **OnlineSampleGameInstance**.
 
-To add a Game Instance class, use the [C++ Class Wizard](https://dev.epicgames.com/documentation/unreal-engine/using-the-cplusplus-class-wizard-in-unreal-engine?application_version=5.8) in the Unreal Editor to create a new C++ class with the following information:
+To add a Game Instance class, use the [C++ Class Wizard](using-the-cplusplus-class-wizard-in-unreal-engine.md) in the Unreal Editor to create a new C++ class with the following information:
 
 * Class: **Game Instance**
 * Name: **OnlineSampleGameInstance**
 * Path: **../OnlineSample/Source/OnlineSample/GameInstance**
 
-The Unreal Editor adds the new class to your Unreal Engine project code and initializes [**Live Coding**](https://dev.epicgames.com/documentation/unreal-engine/using-live-coding-to-recompile-unreal-engine-applications-at-runtime?application_version=5.8). This recompiles your Visual Studio code so that your new class appears while the Unreal Editor is still open. Your new `.cpp` and `.h` files should also open in Visual Studio, ready for you to add code to your new class files.
+The Unreal Editor adds the new class to your Unreal Engine project code and initializes [**Live Coding**](using-live-coding-to-recompile-unreal-engine-applications-at-runtime.md). This recompiles your Visual Studio code so that your new class appears while the Unreal Editor is still open. Your new `.cpp` and `.h` files should also open in Visual Studio, ready for you to add code to your new class files.
 
-A pop-up window may appear in Visual Studio stating that the solution file has been updated and the project needs to be reloaded. Choose "Reload All" to reload your project in Visual Studio. If your build failed because the system cannot open include file "GameInstance/OnlineSampleGameInstance.h", go to your "OnlineSampleGameInstance.cpp" and edit the line:
-
-```
-#include "GameInstance/OnlineSampleGameInstance.h"
-```
-
-to:
-
-```
-#include "OnlineSample/GameInstance/OnlineSampleGameInstance.h"
-```
-
-where `OnlineSample` is the name of your project. Once you have changed this, go back to the Unreal Editor and recompile your project with Live Coding. Your project should now properly locate the header file and build successfully.
+> [!NOTE]
+>
+> A pop-up window may appear in Visual Studio stating that the solution file has been updated and the project needs to be reloaded. Choose "Reload All" to reload your project in Visual Studio. If your build failed because the system cannot open include file "GameInstance/OnlineSampleGameInstance.h", go to your "OnlineSampleGameInstance.cpp" and edit the line:
+>
+> ```
+> #include "GameInstance/OnlineSampleGameInstance.h"
+> ```
+>
+> to:
+>
+> ```
+> #include "OnlineSample/GameInstance/OnlineSampleGameInstance.h"
+> ```
+>
+> where `OnlineSample` is the name of your project. Once you have changed this, go back to the Unreal Editor and recompile your project with Live Coding. Your project should now properly locate the header file and build successfully.
 
 #### Specify Your Project's Game Instance Class
 
@@ -83,7 +89,7 @@ To specify your project's game instance class, follow these steps:
 1. Navigate to the Unreal Editor.
 2. From the menu bar, select **Edit > Project Settings**.
 3. On the left side, choose **Project > Maps & Modes**.
-4. Find the **Game Instance** section and choose your **Game Instance Class** that you created in the [Add a Game Instance](https://dev.epicgames.com/documentation/unreal-engine/structure-and-implement-the-online-services-plugins-in-unreal-engine?application_version=5.8#addagameinstance) section above. If you used the same name as this guide, choose **OnlineSampleGameInstance**.
+4. Find the **Game Instance** section and choose your **Game Instance Class** that you created in the [Add a Game Instance](structure-and-implement-the-online-services-plugins-in-unreal-engine.md#addagameinstance) section above. If you used the same name as this guide, choose **OnlineSampleGameInstance**.
 
 Your project now uses your custom game instance class by default.
 
@@ -91,7 +97,7 @@ Your project now uses your custom game instance class by default.
 
 This walkthrough uses a **Game Instance Subsystem** to organize the online code within the game instance structure. Programming Subsystems help you to organize your code into modular systems, each with a particular focus.
 
-To add a Game Instance Subsystem class, use the [C++ Class Wizard](https://dev.epicgames.com/documentation/unreal-engine/using-the-cplusplus-class-wizard-in-unreal-engine?application_version=5.8) in the Unreal Editor to create a new C++ class with the following information:
+To add a Game Instance Subsystem class, use the [C++ Class Wizard](using-the-cplusplus-class-wizard-in-unreal-engine.md) in the Unreal Editor to create a new C++ class with the following information:
 
 * Class: **Game Instance Subsystem**
 * Name: **OnlineSampleOnlineSubsystem**
@@ -103,7 +109,7 @@ The Unreal Editor adds the new class to your Unreal Engine project code, initial
 
 The **Player Controller** class is an abstraction of the physical person playing your game in the game code. This class provides a `BeginPlay` function where online user registration and title file reading is called in your game.
 
-To add a Player Controller class, use the [C++ Class Wizard](https://dev.epicgames.com/documentation/unreal-engine/using-the-cplusplus-class-wizard-in-unreal-engine?application_version=5.8) in the Unreal Editor to create a new C++ class with the following information:
+To add a Player Controller class, use the [C++ Class Wizard](using-the-cplusplus-class-wizard-in-unreal-engine.md) in the Unreal Editor to create a new C++ class with the following information:
 
 * Class: **Player Controller**
 * Name: **OnlineSamplePlayerController**
@@ -113,11 +119,13 @@ As before, the Unreal Editor adds the new class to your Unreal Engine project co
 
 ## Add Code
 
-Now that you have set up the structure of your project and the various files needed, the next step is to implement the functionality. This section contains subsections that have sample code for the header and source files for each C++ class created in the [Structure Your Project](https://dev.epicgames.com/documentation/unreal-engine/structure-and-implement-the-online-services-plugins-in-unreal-engine?application_version=5.8#structureyourproject) section as well as subsections for editing existing project files.
+Now that you have set up the structure of your project and the various files needed, the next step is to implement the functionality. This section contains subsections that have sample code for the header and source files for each C++ class created in the [Structure Your Project](structure-and-implement-the-online-services-plugins-in-unreal-engine.md#structureyourproject) section as well as subsections for editing existing project files.
 
 These files contain code comments, logging, and error handling to help you learn more about the objects involved, track activity and problems in the logs, and diagnose errors.
 
-If you are using Live Coding and you receive a log message reading "Build failed" in the Live Coding console for which you cannot diagnose the failure reason, try closing the Unreal Editor and Build with Visual Studio instead.
+> [!TIP]
+>
+> If you are using Live Coding and you receive a log message reading "Build failed" in the Live Coding console for which you cannot diagnose the failure reason, try closing the Unreal Editor and Build with Visual Studio instead.
 
 ### Game Instance
 
@@ -818,7 +826,7 @@ AOnlineSampleGameMode::AOnlineSampleGameMode()
 
 ## Build
 
-You are now ready to build your project. If you opened Visual Studio from within the Unreal Editor, you can use [Live Coding](https://dev.epicgames.com/documentation/unreal-engine/using-live-coding-to-recompile-unreal-engine-applications-at-runtime?application_version=5.8) to compile your project's C++ and immediately start a game in the Unreal Editor. If the Unreal Editor is closed, use Visual Studio to build your project. For more information, see the [Compiling Game Projects in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/compiling-game-projects-in-unreal-engine-using-cplusplus?application_version=5.8) documentation.
+You are now ready to build your project. If you opened Visual Studio from within the Unreal Editor, you can use [Live Coding](using-live-coding-to-recompile-unreal-engine-applications-at-runtime.md) to compile your project's C++ and immediately start a game in the Unreal Editor. If the Unreal Editor is closed, use Visual Studio to build your project. For more information, see the [Compiling Game Projects in Unreal Engine](compiling-game-projects-in-unreal-engine-using-cplusplus.md) documentation.
 
 ## Test
 
@@ -834,7 +842,9 @@ Once you have successfully compiled your project, you are ready to test your pro
 1. Open your project in the Unreal Editor.
 2. Begin Play In Editor to test your project.
 
-For more information about testing your project, see the [Playing and Simulating in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.8) documentation.
+> [!TIP]
+>
+> For more information about testing your project, see the [Playing and Simulating in Unreal Engine](playing-and-simulating-in-unreal-engine.md) documentation.
 
 ### Begin Play
 
@@ -848,4 +858,4 @@ You can also use console commands to debug and test the current online services 
 
 ![Online Services Console Commands](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9ebd0cd4-b742-4845-acdc-2d06df31f7fa/console-commands.png)
 
-For more information about how to use console commands with the Online Services plugin, see the [Online Services Console Commands](https://dev.epicgames.com/documentation/unreal-engine/online-services-console-commands-in-unreal-engine?application_version=5.8) documentation page.
+For more information about how to use console commands with the Online Services plugin, see the [Online Services Console Commands](online-services-console-commands-in-unreal-engine.md) documentation page.

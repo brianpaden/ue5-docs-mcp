@@ -1,6 +1,6 @@
 # CCDIK
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/CCDIK
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/ccdik
 
 > Application Version: 5.8
 

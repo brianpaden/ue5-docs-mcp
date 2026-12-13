@@ -1,8 +1,10 @@
 # Sign Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SignSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/signsampler
 
 > Application Version: 5.8
+
+Sign Sampler (v1) Output an Sign float sampler
 
 ### Description
 

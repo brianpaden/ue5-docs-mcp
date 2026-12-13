@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-The clipping system in UMG uses [Slate's Clipping System](https://dev.epicgames.com/documentation/unreal-engine/using-the-slate-clipping-system-in-unreal-engine?application_version=5.8) as a framework to control how text, images, or content is shown for Widgets (as well as the rest of the
+An overview of using the Clipping properties within the UMG UI Designer.
+
+The clipping system in UMG uses [Slate's Clipping System](using-the-slate-clipping-system-in-unreal-engine.md) as a framework to control how text, images, or content is shown for Widgets (as well as the rest of the
 Editor). **Clipping** works by restricting rendered objects (graphics and text) to a region using a bounding box so that anything outside of it is not shown. The clipping system is now axis-aligned
 meaning that it can clip any rotation, which was not possible before because of the way transforms were handled.
 
@@ -17,6 +19,8 @@ In this example, each of the buttons is a parent to the displayed text. These ex
 * Right - Clipping is enabled on the button.
 
 The **Canvas** panel (or clipping zone), outlined in blue, represents your game screen and will clip (or not draw) anything outside of this area for your game.
+
+![Canvas panel in the Widget Editor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b1ea7d4c-b25b-4a55-b9b1-93d9b04176f6/ue5_1-02-widget-editor.png)
 
 In the UMG Designer Graph, the Canvas panel (blue) represents the clipping zone for your game screen.
 Click image for full view.
@@ -44,9 +48,9 @@ You can change how clipping is handled based on the Widget selected in the UMG *
 | --- | --- |
 | **Inherit** | This widget does not clip children and obeys whatever clipping / culling it was passed in from a parent widget. |
 | **Clip to Bounds** | This widget clips content to the bounds of the widget. It intersects those bounds with any previous clipping area. |
-| **Clip to Bounds - Without Intersecting** | This widget clips to its bounds. It does not intersect with any existing clipping geometry, it pushes a new clipping state. Effectively allowing it to render outside the bounds of hierarchy that does clip.  This will not allow you to ignore the clipping zone that is set to **Clip to Bounds - Always** |
-| **Clip to Bounds - Always** | This widget clips to its bounds. It intersects those bounds with any previous clipping area.  This clipping area cannot be ignored, it will always clip children. This is useful for hard barriers in the UI where you never want animations or other effects to break this region. |
-| **On Demand** | This widget clips to its bound when it's Desired Size is larger than the allocated geometry the widget is given. If that occurs, it will work like **Clip to Bounds**.  This mode was primarily added for **Text**, which is often placed into containers that eventually are resized to not be able to support the length of the text. So rather than needing to tag every container that could contain text with [YES], which would result in almost no batching, this mode was added to dynamically adjust the clipping if needed. The reason not every is not set to **On Demand** is because not every panel returns a Desired Size that matches what it plans to render at. |
+| **Clip to Bounds - Without Intersecting** | This widget clips to its bounds. It does not intersect with any existing clipping geometry, it pushes a new clipping state. Effectively allowing it to render outside the bounds of hierarchy that does clip.  [!NOTE]  This will not allow you to ignore the clipping zone that is set to **Clip to Bounds - Always** |
+| **Clip to Bounds - Always** | This widget clips to its bounds. It intersects those bounds with any previous clipping area.  [!NOTE]  This clipping area cannot be ignored, it will always clip children. This is useful for hard barriers in the UI where you never want animations or other effects to break this region. |
+| **On Demand** | This widget clips to its bound when it's Desired Size is larger than the allocated geometry the widget is given. If that occurs, it will work like **Clip to Bounds**.  [!NOTE]  This mode was primarily added for **Text**, which is often placed into containers that eventually are resized to not be able to support the length of the text. So rather than needing to tag every container that could contain text with [YES], which would result in almost no batching, this mode was added to dynamically adjust the clipping if needed. The reason not every is not set to **On Demand** is because not every panel returns a Desired Size that matches what it plans to render at. |
 
 ## Additonal Considerations
 

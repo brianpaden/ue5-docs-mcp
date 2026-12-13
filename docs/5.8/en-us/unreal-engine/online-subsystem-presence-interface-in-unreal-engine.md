@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of the presence interface.
+
 When logged into an online service, users can often see information about their friends and other users they've met online, such as whether these users are online, what they're doing, if they're available to join matches, and so on.
 The **Presence Interface** provides the Online Subsystem with access to these features.
 
@@ -25,24 +27,9 @@ The basic flow for collecting presence information about a specific user begins 
 Once that operation finishes, the provided `FOnPresenceTaskCompleteDelegate` will be called, indicating the user and whether the request succeeded or failed.
 If successful, the local presence information cache will contain up-to-date presence information, which is available through the `GetCachedPresence` function.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Some online services proactively notify the Online Subsystem about user presence.\nOn these services, although you don't actually have to call <code>QueryPresence</code> or wait for its delegate, the usual code flow should remain unchanged so that it will work across multiple services.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Some online services proactively notify the Online Subsystem about user presence.
+> On these services, although you don't actually have to call `QueryPresence` or wait for its delegate, the usual code flow should remain unchanged so that it will work across multiple services.
 
 ### Setting a User's Presence
 

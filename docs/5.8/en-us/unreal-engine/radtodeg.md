@@ -1,8 +1,10 @@
 # RadToDeg
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/RadToDeg
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/radtodeg
 
 > Application Version: 5.8
+
+RadToDeg (v1) RadToDeg(A) convert radians to degrees
 
 ### Description
 

@@ -13,21 +13,5 @@ To gain access to Nintendo Switch documentation:
 - If your company has already completed the console request process, ask your administrator to grant you Nintendo Switch documentation access from the [Epic Developer Portal](https://dev.epicgames.com/portal).
 - If you or your company have not already begun the console request process then submit a **first time** or **additional access** request at [forms.unrealengine.com/s/form-console-access-request](https://forms.unrealengine.com/s/form-console-access-request) You will need to provide confirmation of you or your company’s approved Nintendo Switch developer status and may need to accept an Epic Games Console NDA. Epic staff will guide you through the process.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you have already been granted the appropriate console permission, log into your account to view the private console documentation pages in the table of contents.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If you have already been granted the appropriate console permission, log into your account to view the private console documentation pages in the table of contents.

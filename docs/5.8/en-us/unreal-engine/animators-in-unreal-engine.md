@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+All about Animators for use in your Motion Design projects.
+
 **Animators** provide a variety of ways to do loopable, sequencer-controllable, and one-off animations, defined by parameters rather than keyframes.
 
-For example, animating something like a bouncing ball using standard [Sequencer](https://dev.epicgames.com/documentation/unreal-engine/cinematics-and-movie-making-in-unreal-engine?application_version=5.8) techniques requires creating multiple keyframes and manipulating animation curves. Using animators, you can select from a list of templated presets with customizable parameters to achieve the same effect.
+For example, animating something like a bouncing ball using standard [Sequencer](cinematics-and-movie-making-in-unreal-engine.md) techniques requires creating multiple keyframes and manipulating animation curves. Using animators, you can select from a list of templated presets with customizable parameters to achieve the same effect.
 
-You can access the animators from the [Operator Stack](https://dev.epicgames.com/documentation/unreal-engine/operator-stack-in-unreal-engine?application_version=5.8) window, along with the [modifiers](https://dev.epicgames.com/documentation/unreal-engine/modifiers-in-unreal-engine?application_version=5.8).
+You can access the animators from the [Operator Stack](operator-stack-in-unreal-engine.md) window, along with the [modifiers](modifiers-in-unreal-engine.md).
 
 ## Adding Animators
 
@@ -40,24 +42,8 @@ The basic operation of any animator is defined by two global settings: **Global 
 
 This property determines how much movement the animations you create show when applied to actors in your level. The value is a float with a range from 0.0 and 1.0. If you have several animators, this global setting affects all of them. The higher the value, the more all your animations move the actors you apply them to.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Global magnitude stacks multiplicatively with the magnitude properties of animators and with the magnitude of the linked properties of those animators.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Global magnitude stacks multiplicatively with the magnitude properties of animators and with the magnitude of the linked properties of those animators.
 
 ### Global Time Source Name
 
@@ -160,47 +146,15 @@ You can enable the **Frame Rate** global property to control the frame rate of y
 
 [Video: V_PFKM2h](https://dev.epicgames.com/community/api/cms/videos/V_PFKM2h/embed.html)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The functional value of this property is limited by the maximum frame rate of your project and hardware, regardless of the numerical value you enter. You can make it slower than your project's maximum, but not faster.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The functional value of this property is limited by the maximum frame rate of your project and hardware, regardless of the numerical value you enter. You can make it slower than your project's maximum, but not faster.
 
 ## Numeric Common Properties
 
 This section describes the shared properties common to Numeric animators, including functionality and basic examples.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "A given Numeric animator does not necessarily use all of the common properties. However, those common properties an animator does use will always function in a similar way. Refer to the description for each specific animator to see which of the common properties it uses.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> A given Numeric animator does not necessarily use all of the common properties. However, those common properties an animator does use will always function in a similar way. Refer to the description for each specific animator to see which of the common properties it uses.
 
 ### Magnitude
 
@@ -212,24 +166,8 @@ Here is the ball bouncing with a .5 value for magnitude.
 
 ![Animator magnitude at 0.5](https://dev.epicgames.com/community/api/documentation/image/9cb5ea7e-6008-4290-ade5-1123471f2382)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Remember the magnitude setting for a particular animation is different from the global magnitude, and they affect your animation together multiplicatively. For example, setting both the global magnitude and the magnitude of a specific animation to 0.5 results in an animation with a magnitude of 0.25, a quarter of its normal effect.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Remember the magnitude setting for a particular animation is different from the global magnitude, and they affect your animation together multiplicatively. For example, setting both the global magnitude and the magnitude of a specific animation to 0.5 results in an animation with a magnitude of 0.25, a quarter of its normal effect.
 
 ### Cycle Mode
 
@@ -375,24 +313,8 @@ The **Amplitude Max** property provides you with control of the maximum effect o
 
 The **Magnitude** property provides a way for you to regulate how much your linked property affects your animation. Each linked property can have a different magnitude value, which you can use to make fine changes to your animation.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Remember the magnitude of a linked property is affected by both the global magnitude setting and the magnitude property of the animator, multiplicatively.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Remember the magnitude of a linked property is affected by both the global magnitude setting and the magnitude property of the animator, multiplicatively.
 
 ### Time Offset
 
@@ -511,7 +433,7 @@ Enabling the **Invert Effect** property changes the behavior. Rather than fallin
 
 #### Bounce Common Properties
 
-Refer to the [Common Properties](https://dev.epicgames.com/documentation/unreal-engine/animators-in-unreal-engine?application_version=5.8#numeric-common-properties) section for details.
+Refer to the [Common Properties](animators-in-unreal-engine.md#numeric-common-properties) section for details.
 
 - Magnitude
 - Cycle Mode
@@ -587,7 +509,7 @@ There are many different curves available for use with the In and Out properties
 
 #### Curve Common Properties
 
-Refer to the [Common Properties](https://dev.epicgames.com/documentation/unreal-engine/animators-in-unreal-engine?application_version=5.8#numeric-common-properties) section for details.
+Refer to the [Common Properties](animators-in-unreal-engine.md#numeric-common-properties) section for details.
 
 - Magnitude
 - Cycle Mode
@@ -654,7 +576,7 @@ The Triangle function oscillates back and forth between the minimum and maximum 
 
 #### Oscillate Common Properties
 
-Refer to the [Common Properties](https://dev.epicgames.com/documentation/unreal-engine/animators-in-unreal-engine?application_version=5.8#numeric-common-properties) section for details.
+Refer to the [Common Properties](animators-in-unreal-engine.md#numeric-common-properties) section for details.
 
 - Magnitude
 - Cycle Mode
@@ -734,7 +656,7 @@ The video below shows some comparisons between using the In and Out Easing Type 
 
 #### Pulse Common Properties
 
-Refer to the [Common Properties](https://dev.epicgames.com/documentation/unreal-engine/animators-in-unreal-engine?application_version=5.8#numeric-common-properties) section for details.
+Refer to the [Common Properties](animators-in-unreal-engine.md#numeric-common-properties) section for details.
 
 - Magnitude
 - Cycle Mode
@@ -759,7 +681,7 @@ The **Sampled Sound Wave** property is how you choose what sound to drive the an
 
 ![Soundwave animator sampled soundwave property](https://dev.epicgames.com/community/api/documentation/image/dcd1b1d8-3356-42ea-a1ab-b6f8fd78d63e)
 
-When you expand the dropdown menu, you are presented with several options. You can create a new [MetaSound](https://dev.epicgames.com/documentation/unreal-engine/metasounds-in-unreal-engine?application_version=5.8) or [Source Bus](https://dev.epicgames.com/documentation/unreal-engine/audio-bus-overview?application_version=5.8) asset, or select any of the existing sounds available in Unreal Engine, either by selecting them from the list or browsing for one using the search bar. You can adjust your search parameters using the available settings by clicking the gear icon.
+When you expand the dropdown menu, you are presented with several options. You can create a new [MetaSound](metasounds-in-unreal-engine.md) or [Source Bus](audio-bus-overview.md) asset, or select any of the existing sounds available in Unreal Engine, either by selecting them from the list or browsing for one using the search bar. You can adjust your search parameters using the available settings by clicking the gear icon.
 
 ![Soundwave animator sound source options](https://dev.epicgames.com/community/api/documentation/image/c40b652b-8e01-4d02-8713-98e95a49e86b)
 
@@ -769,7 +691,7 @@ You can loop your soundwave animation by enabling the **Loop** property.
 
 #### Soundwave Common Properties
 
-Refer to the [Common Properties](https://dev.epicgames.com/documentation/unreal-engine/animators-in-unreal-engine?application_version=5.8#numeric-common-properties) section for details.
+Refer to the [Common Properties](animators-in-unreal-engine.md#numeric-common-properties) section for details.
 
 - Magnitude
 - Seed
@@ -810,7 +732,7 @@ Notice the range of values from the Amplitude Min property value of -180 to the 
 
 #### Time Common Properties
 
-Refer to the [Common Properties](https://dev.epicgames.com/documentation/unreal-engine/animators-in-unreal-engine?application_version=5.8#numeric-common-properties) section for details.
+Refer to the [Common Properties](animators-in-unreal-engine.md#numeric-common-properties) section for details.
 
 - Magnitude
 - Cycle Mode
@@ -832,7 +754,7 @@ The Wiggle animator has one unique property, **Frequency**, measured in Hz. The 
 
 #### Wiggle Common Properties
 
-Refer to the [Common Properties](https://dev.epicgames.com/documentation/unreal-engine/animators-in-unreal-engine?application_version=5.8#numeric-common-properties) section for details.
+Refer to the [Common Properties](animators-in-unreal-engine.md#numeric-common-properties) section for details.
 
 - Magnitude
 - Seed
@@ -901,7 +823,7 @@ The **Local Time** option is the default for system time. Unlike the World optio
 
 ##### Countdown
 
-The **Countdown** option, as the name reveals, counts down from the time you enabled the Time Source Name property. The Countdown option provides access to two additional subproperties, **Countdown Format** and **Countdown Time**. These function identically to how they function for the [Global Time Source Name Countdown](https://dev.epicgames.com/documentation/unreal-engine/animators-in-unreal-engine?application_version=5.8#countdown) option, except limited to only their respective text animator.
+The **Countdown** option, as the name reveals, counts down from the time you enabled the Time Source Name property. The Countdown option provides access to two additional subproperties, **Countdown Format** and **Countdown Time**. These function identically to how they function for the [Global Time Source Name Countdown](animators-in-unreal-engine.md#countdown) option, except limited to only their respective text animator.
 
 ![Countdown subproperties](https://dev.epicgames.com/community/api/documentation/image/eafd0db2-1fa9-4b38-af02-e2a0aa610d25)
 
@@ -917,24 +839,8 @@ When using the System option, you can enable the **UTC time** property to show t
 
 Text animators use linked properties to control the text of text actors. The first step to using any text animator is to link its properties to the text actor you added it to.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The example here uses a Clock animator, but the workflow applies to Counter animators as well.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The example here uses a Clock animator, but the workflow applies to Counter animators as well.
 
 After you add a text animator to a text actor, you see the same error message as for numeric animators, **No properties are currently linked to this animator**, as shown in the image below.
 
@@ -962,24 +868,8 @@ The Absolute option for the Mode property replaces the displayed text of the tex
 
 The Additive option appends the output of the text animator to the existing text of the actor. The effects of the Additive option create results similar to the Display Format or Display Pattern properties, but by modifying the text actor instead of the text animator.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "We don't recommend using both the Display Format or Display Pattern and Additive Mode to modify the text simultaneously, as this is likely to have inconsistent or unpredictable results.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> We don't recommend using both the Display Format or Display Pattern and Additive Mode to modify the text simultaneously, as this is likely to have inconsistent or unpredictable results.
 
 ### Clock
 
@@ -1032,7 +922,7 @@ If your goal is to control the time value shown on the clock rather than display
 
 ![Clock animator Sequencer Create Track](https://dev.epicgames.com/community/api/documentation/image/bcd8b1a5-d72d-4151-89cf-c36f2fa41da6)
 
-After creating a track, you can directly control the displayed time by scrubbing in Sequencer (as shown above in the Text Common Properties under [Sequencer](https://dev.epicgames.com/documentation/unreal-engine/animators-in-unreal-engine?application_version=5.8#sequencer)).
+After creating a track, you can directly control the displayed time by scrubbing in Sequencer (as shown above in the Text Common Properties under [Sequencer](animators-in-unreal-engine.md#sequencer)).
 
 | Clock Properties | Description |
 | --- | --- |

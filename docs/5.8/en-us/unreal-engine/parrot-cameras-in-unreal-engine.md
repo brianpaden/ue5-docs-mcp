@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-There are many different ways to work with a **camera** in games, and it can vary a lot depending on the type of game that you’re making. In Unreal Engine, cameras are typically composed of an actor with a spring-arm component, and a camera component, which renders the view. For basic camera setup, check out [Using Cameras in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/using-cameras-in-unreal-engine?application_version=5.8).
+All about the Project Parrot cameras.
+
+There are many different ways to work with a **camera** in games, and it can vary a lot depending on the type of game that you’re making. In Unreal Engine, cameras are typically composed of an actor with a spring-arm component, and a camera component, which renders the view. For basic camera setup, check out [Using Cameras in Unreal Engine](using-cameras-in-unreal-engine.md).
 
 In this document, the developers will cover how they decided to implement the camera for Parrot specifically, and any settings of note worth pointing out.
 
@@ -14,7 +16,7 @@ To start, each map that may have camera settings specific to the world was ident
 
 The developers created `UParrotCameraSubsystem` which shares the lifetime of the world and initializes the camera with these settings on `BeginPlay`. The map specific settings are stored on `AParrotWorldSettings`, which is useful for storing any per map data. For the camera, this is the desired camera class, the movement mode, and the upper/lower boundary on Z where we no longer want the camera to follow the player. The class itself is optional and not providing one is a valid path. This is done on the main menu.
 
-For the reasoning on choosing to use a subsystem, refer to the [Subsystems in Parrot](https://dev.epicgames.com/documentation/unreal-engine/subsystems-in-parrot-in-unreal-engine?application_version=5.8) documentation.
+For the reasoning on choosing to use a subsystem, refer to the [Subsystems in Parrot](subsystems-in-parrot-in-unreal-engine.md) documentation.
 
 The world settings can be found in the **World Settings** panel in the editor.
 

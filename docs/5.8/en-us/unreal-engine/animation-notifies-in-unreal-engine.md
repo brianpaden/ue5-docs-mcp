@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
+Send and receive events synchronized to Animation Sequences using Animation Notifies.
+
 **Animation Notifications** (Animation Notifies or just Notifies) provide a way for you to create repeatable events synchronized to **Animation Sequences**. These events can be sounds (such as footsteps for walk or run animations), spawning particles, and other types. Animation Notifies have any number of different uses, and the system can be extended with custom types.
 
 This document provides an overview of the different types of Animation Notifies, how to create them, and how to use them in a variety of ways.
 
 #### Prerequisites
 
-* Animation Notifies are created within [Animation Sequences](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8), therefore your project needs a **Skeletal Mesh** and an **Animation Sequence**.
+* Animation Notifies are created within [Animation Sequences](animation-sequences-in-unreal-engine.md), therefore your project needs a **Skeletal Mesh** and an **Animation Sequence**.
 
 ## Getting Started
 
@@ -21,11 +23,11 @@ Animation Notifies are commonly accessed and created within Animation Sequences.
 The Notifies track itself is a parent group for individual child tracks below, which contain the actual notify keyframes. By default, a single child track should exist (named **1**). If no child tracks exist, or if you want to add extra notify tracks, click **Add Track (+) > Add Notify Track** on the Notifies track.
 
 ![child notify tracks](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/eeda4ef2-f99d-4228-8c8e-609b92b8815f/start2.png)
-
-
-You can also insert or remove notify tracks by clicking the **Add Track (+) dropdown menu** on the child track itself and selecting either **Insert Notify Track** or **Remove Notify Track**.
-
-![insert and remove notify tracks](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/00f1ca05-8a68-4474-9815-d2b4bcf0f46e/start3.png)
+> [!NOTE]
+>
+> You can also insert or remove notify tracks by clicking the **Add Track (+) dropdown menu** on the child track itself and selecting either **Insert Notify Track** or **Remove Notify Track**.
+>
+> ![insert and remove notify tracks](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/00f1ca05-8a68-4474-9815-d2b4bcf0f46e/start3.png)
 
 To rename a Notify track, triple-click on the track text to enable text editing.
 
@@ -51,7 +53,7 @@ Notify keyframes can be edited by dragging them in the timeline. You can also ho
 
 **Particle Effect** Notifies are used to spawn and play non-looping particle systems. You can select either:
 
-* **Play Niagara Particle Effect**, which spawns [Niagara particles](https://dev.epicgames.com/documentation/unreal-engine/creating-visual-effects-in-niagara-for-unreal-engine?application_version=5.8).
+* **Play Niagara Particle Effect**, which spawns [Niagara particles](creating-visual-effects-in-niagara-for-unreal-engine.md).
 * **Play Particle Effect**, which spawns [legacy Cascade particles](https://docs.unrealengine.com/4.27/RenderingAndGraphics/ParticleSystems).
 
 This Notify is useful for creating repeatable particle effects, such as an effect when a character lands from jumping, shooting effects for a Skeletal Mesh weapon, or other similar effects.
@@ -66,12 +68,12 @@ When selecting the Particle Notify keyframe, the following relevant properties a
 | --- | --- |
 | **Particle System / Niagara System** | The Cascade or Niagara system to spawn for this Notify. |
 | **Location / Rotation / Scale Offset** | An array of location, rotation, and scale transform properties to offset the system from its spawn point. |
-| **Attached** | When spawned on a [Socket](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-sockets-in-unreal-engine?application_version=5.8), enabling this causes the particle system to follow the Socket for its full duration. Disabling this still spawns the particle system at the Socket location, but the system does not continue to follow the Socket. |
-| **Socket Name** | You can specify a bone or [Socket](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-sockets-in-unreal-engine?application_version=5.8) here, which spawns the particle system at its location. If nothing is specified here, then the system spawns at the root of the object. |
+| **Attached** | When spawned on a [Socket](skeletal-mesh-sockets-in-unreal-engine.md), enabling this causes the particle system to follow the Socket for its full duration. Disabling this still spawns the particle system at the Socket location, but the system does not continue to follow the Socket. |
+| **Socket Name** | You can specify a bone or [Socket](skeletal-mesh-sockets-in-unreal-engine.md) here, which spawns the particle system at its location. If nothing is specified here, then the system spawns at the root of the object. |
 
 #### Sound
 
-**Sound** Notifies are used to play sound effects from imported Sound Waves, [Sound Cues](https://dev.epicgames.com/documentation/unreal-engine/sound-cues-in-unreal-engine?application_version=5.8), and [MetaSounds](https://dev.epicgames.com/documentation/unreal-engine/metasounds-in-unreal-engine?application_version=5.8). These Notifies are useful for synchronizing foley-type sounds to animations, such as footsteps, cloth movements, and similar repeatable sounds.
+**Sound** Notifies are used to play sound effects from imported Sound Waves, [Sound Cues](sound-cues-in-unreal-engine.md), and [MetaSounds](metasounds-in-unreal-engine.md). These Notifies are useful for synchronizing foley-type sounds to animations, such as footsteps, cloth movements, and similar repeatable sounds.
 
 When selecting the Sound Notify keyframe, the following relevant properties are located in the **Details** panel:
 
@@ -83,7 +85,7 @@ When selecting the Sound Notify keyframe, the following relevant properties are 
 | **Volume Multiplier** | A multiplier to increase or decrease the volume of the playing sound. |
 | **Pitch Multiplier** | A multiplier to increase or decrease the pitch of the playing sound. |
 | **Follow** | If enabled, the sound effect source follows the animated mesh as it moves. If disabled, the sound remains behind at the location it spawned. |
-| **Preview Ignore Attenuation** | If enabled, [sound attenuation](https://dev.epicgames.com/documentation/unreal-engine/sound-attenuation-in-unreal-engine?application_version=5.8) is disabled when playing the sound. This setting is editor-only and does not impact normal sound attenuation operation when playing or simulating the game. |
+| **Preview Ignore Attenuation** | If enabled, [sound attenuation](sound-attenuation-in-unreal-engine.md) is disabled when playing the sound. This setting is editor-only and does not impact normal sound attenuation operation when playing or simulating the game. |
 | **Attach Name** | If **Follow** is enabled, you can specify a bone or Socket to attach to. If nothing is specified here, then the sound spawns at the root of the object. |
 
 #### Clothing Simulation
@@ -100,11 +102,11 @@ You can select the following Notifies:
 
 #### Reset Dynamics
 
-The **Reset Dynamics** Notify can be used to restore any [AnimDynamics](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-animdynamics-in-unreal-engine?application_version=5.8) used on this Skeletal Mesh back to their original state. This Notify is useful if your animations are causing the AnimDynamic simulation to overreact or enter broken-looking states.
+The **Reset Dynamics** Notify can be used to restore any [AnimDynamics](animation-blueprint-animdynamics-in-unreal-engine.md) used on this Skeletal Mesh back to their original state. This Notify is useful if your animations are causing the AnimDynamic simulation to overreact or enter broken-looking states.
 
 ### Skeleton Notify
 
-**Skeleton** Notifies are custom Notifies saved on the [Skeleton Asset](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8), and then used as events within your [Animation Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8). These Notifies are useful for creating any arbitrary Blueprint logic you want a Notify to execute.
+**Skeleton** Notifies are custom Notifies saved on the [Skeleton Asset](skeletons-in-unreal-engine.md), and then used as events within your [Animation Blueprint](animation-blueprints-in-unreal-engine.md). These Notifies are useful for creating any arbitrary Blueprint logic you want a Notify to execute.
 
 To create a Skeleton Notify, right-click on a Notify track, then select **Add Notify > New Notify…**
 
@@ -113,21 +115,21 @@ To create a Skeleton Notify, right-click on a Notify track, then select **Add No
 You will be prompted to enter a name for the newly created Notify. Name it and press **Enter** to create the Skeleton Notify.
 
 ![skeleton notify creation](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9abec0ed-37cb-40f7-823e-68adf2f46c37/skelnot2.png)
-
-
-Skeleton Notifies are stored on the **Skeleton Asset**. Therefore, when creating them, you are also editing the [Skeleton](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8), which requires you to save it.
+> [!NOTE]
+>
+> Skeleton Notifies are stored on the **Skeleton Asset**. Therefore, when creating them, you are also editing the [Skeleton](skeletons-in-unreal-engine.md), which requires you to save it.
 
 You can also add currently-existing Skeleton Notifies to the timeline by right-clicking a Notify track, then selecting one from the **Add Notify > Skeleton Notifies** menu.
 
 ![add pre-exiting skeleton notify](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8d7f5ada-edf6-4fb2-9c6c-b1ce427af085/skelnot3.png)
 
-Skeleton Notifies are used as **Notify Events** within Animation Blueprints, either in the [Event Graph](https://dev.epicgames.com/documentation/unreal-engine/graphing-in-animation-blueprints-in-unreal-engine?application_version=5.8#eventgraph) or [Transition Graph](https://dev.epicgames.com/documentation/unreal-engine/transition-rules-in-unreal-engine?application_version=5.8). To add a **Skeleton Notify Event**, right-click in the **Event** or **Transition Graph** of your **Animation Blueprint** and select the **Notify** from the **Add Anim Notify Event** menu. This adds the event node to the Graph which is executed when the Notify is called from the animation it resides in.
+Skeleton Notifies are used as **Notify Events** within Animation Blueprints, either in the [Event Graph](graphing-in-animation-blueprints-in-unreal-engine.md#eventgraph) or [Transition Graph](transition-rules-in-unreal-engine.md). To add a **Skeleton Notify Event**, right-click in the **Event** or **Transition Graph** of your **Animation Blueprint** and select the **Notify** from the **Add Anim Notify Event** menu. This adds the event node to the Graph which is executed when the Notify is called from the animation it resides in.
 
 ![skeleton notify animation blueprint event](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/37cb7236-0d4a-485d-94a9-5af7864a349e/skelnot4.png)
 
 ### Notify State
 
-**Notify States** work similar to standard Notifies, however they operate over a duration, rather than a single event. Because of this, they provide three distinct events: a **start**, an **update**, and an **end**. These events can be accessed when creating [Notify State child classes](https://dev.epicgames.com/documentation/unreal-engine/animation-notifies-in-unreal-engine?application_version=5.8#customnotifyclasses).
+**Notify States** work similar to standard Notifies, however they operate over a duration, rather than a single event. Because of this, they provide three distinct events: a **start**, an **update**, and an **end**. These events can be accessed when creating [Notify State child classes](animation-notifies-in-unreal-engine.md#customnotifyclasses).
 
 Also like standard Notifies, they provide several different pre-made classes to choose from. You can find the following notifies when viewing the **Add Notify State…** menu. Selecting one creates the Notify keyframes at your cursor position.
 
@@ -139,10 +141,10 @@ Notify State keyframes are edited similar to normal Notifies by dragging them in
 
 #### Timed Particle Effect
 
-Similar to [Particle Effect](https://dev.epicgames.com/documentation/unreal-engine/animation-notifies-in-unreal-engine?application_version=5.8#particleeffect) Notifies, **Timed Particle / Niagara Effects** Notifies are used to play particles during an animation. The main difference is that you can also define the duration of the particle, if the particle is set to loop. You can select the following types of Particle Notifies:
+Similar to [Particle Effect](animation-notifies-in-unreal-engine.md#particleeffect) Notifies, **Timed Particle / Niagara Effects** Notifies are used to play particles during an animation. The main difference is that you can also define the duration of the particle, if the particle is set to loop. You can select the following types of Particle Notifies:
 
 * **Timed Particle Effect**, which spawns [legacy Cascade particles](https://docs.unrealengine.com/4.27/RenderingAndGraphics/ParticleSystems).
-* **Timed Niagara Effect**, which spawns [Niagara particles](https://dev.epicgames.com/documentation/unreal-engine/creating-visual-effects-in-niagara-for-unreal-engine?application_version=5.8).
+* **Timed Niagara Effect**, which spawns [Niagara particles](creating-visual-effects-in-niagara-for-unreal-engine.md).
 * **Advanced Timed Niagara Effect**, which spawns Niagara particles with extra options for driving parameters within them.
 
 Timed Particle Notifies share the same details with normal Particle Effect Notifies, however Advanced Timed Niagara Notifies contain the following additional properties:
@@ -151,9 +153,9 @@ Timed Particle Notifies share the same details with normal Particle Effect Notif
 
 | Name | Description |
 | --- | --- |
-| **Enable Normalized Notify Progress** | When enabled, causes the Notify state to output a normalized (0-1) value over the duration of the Notify to the Niagara [User Parameter](https://dev.epicgames.com/documentation/unreal-engine/overview-of-niagara-effects-for-unreal-engine?application_version=5.8#parametersandparametertypes) specified in **User Parameter**. The parameter starts at **0** and interpolates to **1** upon the notify finishing. This property is useful if you want to link certain particle parameters to the lifetime of the notify. |
+| **Enable Normalized Notify Progress** | When enabled, causes the Notify state to output a normalized (0-1) value over the duration of the Notify to the Niagara [User Parameter](overview-of-niagara-effects-for-unreal-engine.md#parametersandparametertypes) specified in **User Parameter**. The parameter starts at **0** and interpolates to **1** upon the notify finishing. This property is useful if you want to link certain particle parameters to the lifetime of the notify. |
 | **User Parameter** | The name of the Niagara User Parameter to drive if **Enable Normalized Notify Progress** is enabled. |
-| **Anim Curve Parameters** | An array where you can link [Animation Curve](https://dev.epicgames.com/documentation/unreal-engine/animation-curves-in-unreal-engine?application_version=5.8) values to Niagara User Parameters. You can add items to the array by clicking **Add (+)**, then specify the following properties:   * **Anim Curve Name**, which is the Animation Curve that drives the Niagara parameter. * **Niagara User Float**, which is the Niagara User Parameter controlled by the Animation Curve. |
+| **Anim Curve Parameters** | An array where you can link [Animation Curve](animation-curves-in-unreal-engine.md) values to Niagara User Parameters. You can add items to the array by clicking **Add (+)**, then specify the following properties:   * **Anim Curve Name**, which is the Animation Curve that drives the Niagara parameter. * **Niagara User Float**, which is the Niagara User Parameter controlled by the Animation Curve. |
 
 #### Trail
 
@@ -170,7 +172,7 @@ Selecting the Trail Notify reveals the following properties in the **Details** p
 | **PSTemplate** | The AnimTrail Cascade Particle system to use. |
 | **First / Second Socket Name** | You can specify a separate bone or Socket here for each property, which are used to define the attach points for the AnimTrail. This also defines the trail's default width, based on the distance between these two attach points. |
 | **Width Scale Mode** | If **Width Scale Curve** is used, this defines the relative scale point of the trail's width. You can select the following options:   * From Centre, which scales the trail relative to the **center point** between the two sockets. * From First Socket, which scales the trail relative to the location of the **first Socket**. * From Second Socket, which scales the trail relative to the location of the **second Socket**. |
-| **Width Scale Curve** | You can optionally specify an [Animation Curve](https://dev.epicgames.com/documentation/unreal-engine/animation-curves-in-unreal-engine?application_version=5.8) here, which can be used to animate the scale width of the trail during the animation. A value of **1.0** maintains the default width, higher numbers increase the width, and lower numbers decrease the width. |
+| **Width Scale Curve** | You can optionally specify an [Animation Curve](animation-curves-in-unreal-engine.md) here, which can be used to animate the scale width of the trail during the animation. A value of **1.0** maintains the default width, higher numbers increase the width, and lower numbers decrease the width. |
 | **Render Geometry** | Enables rendering of the main trail geometry, leave this enabled. |
 | **Render Spawn Points** | Enables debug rendering of the primary spawn points for the trail. |
 | **Render Tangents** | Enables debug rendering of the curve tangents. |
@@ -178,15 +180,15 @@ Selecting the Trail Notify reveals the following properties in the **Details** p
 
 ### Sync Marker
 
-Sync Markers are Notifies used to inform [marker-based animation syncing](https://dev.epicgames.com/documentation/unreal-engine/animation-sync-groups-in-unreal-engine?application_version=5.8#marker-basedsyncing), which is useful for blending animations together and keeping overall motion synchronized. Similar to [Skeleton Notifies](https://dev.epicgames.com/documentation/unreal-engine/animation-notifies-in-unreal-engine?application_version=5.8#skeletonnotifes), Sync Markers save to the Skeleton Asset, which requires you to save the Skeleton when adding them. You can then use the same Sync Markers repeatedly in any animation you want to synchronize while blending.
+Sync Markers are Notifies used to inform [marker-based animation syncing](animation-sync-groups-in-unreal-engine.md#marker-basedsyncing), which is useful for blending animations together and keeping overall motion synchronized. Similar to [Skeleton Notifies](animation-notifies-in-unreal-engine.md#skeletonnotifes), Sync Markers save to the Skeleton Asset, which requires you to save the Skeleton when adding them. You can then use the same Sync Markers repeatedly in any animation you want to synchronize while blending.
 
 ![sync marker notify](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fb9c2821-fabc-4aa1-a378-097eb759afea/markers1.png)
 
-To learn more about using Sync Markers, refer to the [Sync Groups](https://dev.epicgames.com/documentation/unreal-engine/animation-sync-groups-in-unreal-engine?application_version=5.8) page.
+To learn more about using Sync Markers, refer to the [Sync Groups](animation-sync-groups-in-unreal-engine.md) page.
 
 ## Montage Notifies
 
-When creating [Animation Montages](https://dev.epicgames.com/documentation/unreal-engine/animation-montage-in-unreal-engine?application_version=5.8), additional Animation Notify types are available to you to support montage-specific workflows. The following Notifies can be added in montages:
+When creating [Animation Montages](animation-montage-in-unreal-engine.md), additional Animation Notify types are available to you to support montage-specific workflows. The following Notifies can be added in montages:
 
 * **Montage Notify**, which can be added by right-clicking on the Notify timeline and selecting **Add Notify > Montage Notify**.
 * **Montage Notify Window**, which can be added by right-clicking on the Notify timeline and selecting **Add Notify State > Montage Notify Window**.
@@ -194,7 +196,7 @@ When creating [Animation Montages](https://dev.epicgames.com/documentation/unrea
 
 ### Montage Notify
 
-A **Montage Notify** operates similarly to standard Notifies in that it executes an event upon reaching the Notify keyframe. When reached, the **On Notify Begin** event is executed on the [Play Montage](https://dev.epicgames.com/documentation/unreal-engine/animation-montage-editor-in-unreal-engine?application_version=5.8#playinganimationmontages) Blueprint function. This requires playing the montage using the **Play Montage** node, instead of the **Play Anim Montage** node.
+A **Montage Notify** operates similarly to standard Notifies in that it executes an event upon reaching the Notify keyframe. When reached, the **On Notify Begin** event is executed on the [Play Montage](animation-montage-editor-in-unreal-engine.md#playinganimationmontages) Blueprint function. This requires playing the montage using the **Play Montage** node, instead of the **Play Anim Montage** node.
 
 ![montage notify](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/031243f2-6b16-4e69-a853-d635f3fb8973/montagenotify1.png)
 
@@ -245,17 +247,17 @@ In addition to the properties that can be modified for each type of Notify, Noti
 | **Should Fire in Editor** | Enables the Notify executing when previewing it in the Editor. This does not impact normal gameplay or simulation. |
 | **Notify Trigger Chance** | Defines the chance of the Notify executing successfully. A value of **0** means the Notify never executes, and **1** means the Notify always executes. |
 | **Trigger on Dedicated Server** | Enabling this causes the Notify to execute on dedicated servers. |
-| **Trigger on Follower** | If enabled, this Notify also triggers when the animation is a follower, when using [Sync Groups](https://dev.epicgames.com/documentation/unreal-engine/animation-sync-groups-in-unreal-engine?application_version=5.8). By default, only Sync Group leader animations execute their Notifies. |
-| **Notify Filter Type** | Defines a method for filtering Notifies to control if they should execute or not. You can filter by [LOD](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-lods-in-unreal-engine?application_version=5.8) and specify the maximum LOD to filter the Notify from. |
+| **Trigger on Follower** | If enabled, this Notify also triggers when the animation is a follower, when using [Sync Groups](animation-sync-groups-in-unreal-engine.md). By default, only Sync Group leader animations execute their Notifies. |
+| **Notify Filter Type** | Defines a method for filtering Notifies to control if they should execute or not. You can filter by [LOD](skeletal-mesh-lods-in-unreal-engine.md) and specify the maximum LOD to filter the Notify from. |
 | **Trigger Weight Threshold** | Determines how much weight (between **0** and **1**) the animation needs to trigger the Notify. This is only relevant if the animation is blended with another. The default value of **0.00001** means that even if this animation is barely blended in, the Notify still executes. Setting it to higher values means the animation must be blended in more fully for the Notify to successfully execute. |
 | **Montage Tick Type** | When using Montage Notifies, this property determines how the Notify is ticked and executed in regards to its accuracy and sequential ordering. You can select either:   * **Queued**, which is a less precise, asynchronous, but more performant ticking method. Select this if you are okay with minor frame inaccuracy when your Notify executes. * **Branching Point**, is a more precise, synchronous, and higher-cost ticking method. Select this if you want to ensure your Notify executes with maximum frame accuracy, which can be useful if you are using the Notify to execute other events in a controlled sequence. For example, Branching Point is useful when making gameplay-altering decisions, such as branching a decision based on this Notify. |
-| **Slot** | When using Montage Notifies, this property links the Notify to an animation within a specific Slot, as [some montages can have more than one Slot](https://dev.epicgames.com/documentation/unreal-engine/animation-montage-editor-in-unreal-engine?application_version=5.8#usingmultipleslots). |
+| **Slot** | When using Montage Notifies, this property links the Notify to an animation within a specific Slot, as [some montages can have more than one Slot](animation-montage-editor-in-unreal-engine.md#usingmultipleslots). |
 | **Link Method** | When using Montage Notifies, this property defines the method to link a Notify to an animation. Linking will cause the Notify keyframes to follow the montage animation section if they are adjusted. You can select from:   * **Absolute**, which disables any automatic adjustment. * **Relative**, which will move the notify with the segment, but not adjust if the scale changes. * **Proportional**, which will both move and adjust with the segment location and scale. |
 | **Linked Sequence** | A read-only property that displays the currently-linked Animation Sequence. This changes if you align the Notify with a different sequence in a multiple-sequence montage. |
 
 ### Animation Notify Panel
 
-The Animation Notifies panel can be used to manage your currently existing [Skeleton Notifies](https://dev.epicgames.com/documentation/unreal-engine/animation-notifies-in-unreal-engine?application_version=5.8#skeletonnotifies). You can access it by right-clicking in the Notify timeline area and selecting **Manage Notifies**.
+The Animation Notifies panel can be used to manage your currently existing [Skeleton Notifies](animation-notifies-in-unreal-engine.md#skeletonnotifies). You can access it by right-clicking in the Notify timeline area and selecting **Manage Notifies**.
 
 ![animation notify panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9e71c83f-be55-4308-8018-0e2522998458/managing3.png)
 
@@ -268,13 +270,13 @@ You can right-click on a Notify and perform the following actions:
 | **New…** | Creates a new Skeleton Notify. |
 | **Rename** | Renames the currently-selected Skeleton Notify. |
 | **Delete** | Deletes the currently-selected Skeleton Notify. |
-| **Find References** | Opens the [Animation Asset Browser Panel](https://dev.epicgames.com/documentation/unreal-engine/animation-sequence-editor-in-unreal-engine?application_version=5.8#assetbrowser) and filters the list to only show animation assets that use this Notify. |
+| **Find References** | Opens the [Animation Asset Browser Panel](animation-sequence-editor-in-unreal-engine.md#assetbrowser) and filters the list to only show animation assets that use this Notify. |
 
 ## Custom Notify Classes
 
 If your project requires different Notify classes from those provided, you can create custom Notifies and Notify States with their own pre-defined Blueprint logic. This is a way for you to extend and create different Notify templates.
 
-To create new Notify classes, navigate to the [Content Browser](https://dev.epicgames.com/documentation/404) and click **Add (+) > Blueprint Class**. Navigate in the **All Classes** section and select either **AnimNotify**, to create a child class of a [Notify](https://dev.epicgames.com/documentation/unreal-engine/animation-notifies-in-unreal-engine?application_version=5.8#notify), or **AnimNotifyState**, to create a child class of a [Notify State](https://dev.epicgames.com/documentation/unreal-engine/animation-notifies-in-unreal-engine?application_version=5.8#notifystate).
+To create new Notify classes, navigate to the [Content Browser](https://dev.epicgames.com/documentation/404) and click **Add (+) > Blueprint Class**. Navigate in the **All Classes** section and select either **AnimNotify**, to create a child class of a [Notify](animation-notifies-in-unreal-engine.md#notify), or **AnimNotifyState**, to create a child class of a [Notify State](animation-notifies-in-unreal-engine.md#notifystate).
 
 ![create new notify class](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8748e8f5-0aa6-4140-ab32-61eaed71d664/notifyclass1.png)
 
@@ -286,7 +288,7 @@ You can override and implement the following functions in either **AnimNotify** 
 
 | Function | Description |
 | --- | --- |
-| **Get Default Trigger Weight Threshold** | This function sets the default value of **Trigger Weight Threshold** for this Notify, however it can be overridden in the [Notify keyframe details](https://dev.epicgames.com/documentation/unreal-engine/animation-notifies-in-unreal-engine?application_version=5.8#commonnotifyproperties). |
+| **Get Default Trigger Weight Threshold** | This function sets the default value of **Trigger Weight Threshold** for this Notify, however it can be overridden in the [Notify keyframe details](animation-notifies-in-unreal-engine.md#commonnotifyproperties). |
 | **Get Notify Name** | This function sets the name of the Notify or State keyframe in the timeline. |
 | **Received Notify** | Used in standard Notifies, this function executes once when the Notify keyframe is reached. |
 | **Received Notify Begin** | Used in Notify States, this function executes once when the Notify region begins. |

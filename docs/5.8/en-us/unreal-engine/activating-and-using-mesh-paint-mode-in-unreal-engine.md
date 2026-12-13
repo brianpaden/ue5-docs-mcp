@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of activating and using the mesh painting tools.
+
 The level viewport contains a selection of modes to choose from that allow for content to be interactively edited directly in the viewport. The **Mesh Paint** mode contains tools that allow for painting directly on a mesh’s vertices and textures within the viewport. You can paint multiple instances of a single mesh with colors and alpha values unique to each instance, enabling this data to be used however you want in a material you create. Color values can also be painted into the meshes' vertices or into its assigned textures. You can visualize this color data directly, so that you can edit multiple meshes at the same time.
 
 ## Mesh Paint Workflow
@@ -11,9 +13,9 @@ The level viewport contains a selection of modes to choose from that allow for c
 Most painting features are designed to be intuitive enough for you to jump right into using them, with little to no setup required. The general workflow is:
 
 1. Select the type of mesh painting you want to perform.
-   * If using Vertex Color or Vertex Weights, you’ll need to set up a [vertex color material](https://dev.epicgames.com/documentation/unreal-engine/setting-up-a-vertex-color-material-for-mesh-painting-in-unreal-engine?application_version=5.8).
-   * If using Texture Color, you’ll need to set up a [texture color material and mesh](https://dev.epicgames.com/documentation/unreal-engine/setting-up-a-material-and-mesh-for-texture-color-painting-in-unreal-engine?application_version=5.8).
-   * If using both, you’ll need to set up your a [material that handles both vertex color and texture color](https://dev.epicgames.com/documentation/unreal-engine/how-to-share-vertex-color-data-between-instances-in-unreal-engine?application_version=5.8#settingupamaterialforbothvertexcolorandtexturecolor).
+   * If using Vertex Color or Vertex Weights, you’ll need to set up a [vertex color material](setting-up-a-vertex-color-material-for-mesh-painting-in-unreal-engine.md).
+   * If using Texture Color, you’ll need to set up a [texture color material and mesh](setting-up-a-material-and-mesh-for-texture-color-painting-in-unreal-engine.md).
+   * If using both, you’ll need to set up your a [material that handles both vertex color and texture color](how-to-share-vertex-color-data-between-instances-in-unreal-engine.md#settingupamaterialforbothvertexcolorandtexturecolor).
 2. Activate **Mesh Paint** mode in the level editor and a painting method.
 3. Select a **Paint Method** tab.
 4. Select a **mesh** you want to paint.
@@ -26,10 +28,10 @@ The following are additional requirements that must be met before you can use ce
 
 * **Texture Color painting requires Virtual Textures to be enabled for the project.**
   + You can enable Virtual Textures with the project setting **Enable virtual texture support** under the **Engine - Rendering** section.
-  + For more information, see [Virtual Textures](https://dev.epicgames.com/documentation/unreal-engine/virtual-texturing-in-unreal-engine?application_version=5.8).
+  + For more information, see [Virtual Textures](virtual-texturing-in-unreal-engine.md).
 * **Vertex Color painting with Nanite-enabled meshes.**
   + Per-instance vertex color data cannot be visualized for any Nanite-enabled mesh, even if the data exists. Nanite should be temporarily disabled to view and paint this type of data.
-  + For more information, see the [Painting on Nanite Meshes](https://dev.epicgames.com/documentation/unreal-engine/activating-and-using-mesh-paint-mode-in-unreal-engine?application_version=5.8#paintingonnanitemeshes) section of this page.
+  + For more information, see the [Painting on Nanite Meshes](activating-and-using-mesh-paint-mode-in-unreal-engine.md#paintingonnanitemeshes) section of this page.
 
 ## Activating Mesh Paint Mode
 
@@ -45,9 +47,11 @@ Mesh Paint Tab
 
 While Mesh Paint mode is active, you can still perform the most common actions of the editor, such as camera movement and selection of some level actors. However, features such as translating and scaling are disabled. The **Create** toolbar menu remains available to add and place objects when Mesh Paint mode is active.
 
-The Perspective viewport forces realtime mode by default when Mesh Paint mode is activated. You can change this, and other viewport settings, with **Disable Realtime Override** in the viewport settings.
-
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/151e3e3c-33a5-45fa-82f4-cd3c7072ee87/mp-viewport-controls.png)
+> [!NOTE]
+>
+> The Perspective viewport forces realtime mode by default when Mesh Paint mode is activated. You can change this, and other viewport settings, with **Disable Realtime Override** in the viewport settings.
+>
+> ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/151e3e3c-33a5-45fa-82f4-cd3c7072ee87/mp-viewport-controls.png)
 
 ## Mesh Painting and its Tools
 
@@ -84,7 +88,9 @@ Each mesh painting method includes a toolbar with a set of tools specific to tha
 
 When **Paint** is selected, the mesh painting method settings will populate the panel below the tool selection.
 
-For more information on individual properties and settings of the mesh painting tools, see [Mesh Paint Mode Tools and Settings](https://dev.epicgames.com/documentation/unreal-engine/mesh-paint-tool-reference-in-unreal-engine?application_version=5.8).
+> [!NOTE]
+>
+> For more information on individual properties and settings of the mesh painting tools, see [Mesh Paint Mode Tools and Settings](mesh-paint-tool-reference-in-unreal-engine.md).
 
 ## Painting on Instances
 
@@ -103,7 +109,9 @@ When painting vertex colors, the **Instance Color Size** field displays the numb
 
 When painting texture colors, the **Mesh Paint Texture Resources Size** field displays the size of the texture resource in bytes. This value reflects the total for all instances currently selected.
 
-For texture colors, the Mesh Paint Texture Resource Size isn’t the *final* size in a staged package because it doesn’t take into account packaging compression that happens for all textures in the project. Also, this is not the size in memory because this mode uses virtual texturing, which has a fixed memory cost overhead defined by shared virtual texture pools.
+> [!NOTE]
+>
+> For texture colors, the Mesh Paint Texture Resource Size isn’t the *final* size in a staged package because it doesn’t take into account packaging compression that happens for all textures in the project. Also, this is not the size in memory because this mode uses virtual texturing, which has a fixed memory cost overhead defined by shared virtual texture pools.
 
 ### Painting Controls
 
@@ -160,9 +168,9 @@ The **Swap** icon switches the locations of the paint and erases colors.This is 
 These are some things to consider when painting on Nanite-enabled meshes:
 
 * **Nanite meshes do not support Vertex Color painting:**
-  + Nanite meshes should use Texture Color for mesh painting. This also requires that [Virtual Textures](https://dev.epicgames.com/documentation/unreal-engine/virtual-texturing-in-unreal-engine?application_version=5.8) be enabled for the project since Mesh Paint Textures of Texture Color are always virtual textures.
+  + Nanite meshes should use Texture Color for mesh painting. This also requires that [Virtual Textures](virtual-texturing-in-unreal-engine.md) be enabled for the project since Mesh Paint Textures of Texture Color are always virtual textures.
 * **If you’re using Vertex Color and Texture Color, you can set up some material logic to handle them both:**
-  + For a simplified example of how to set this up, see the “Setting up a Material for both Vertex Color and Texture Color” section of [Sharing Data between Vertex Color and Texture Color](https://dev.epicgames.com/documentation/unreal-engine/how-to-share-vertex-color-data-between-instances-in-unreal-engine?application_version=5.8).
+  + For a simplified example of how to set this up, see the “Setting up a Material for both Vertex Color and Texture Color” section of [Sharing Data between Vertex Color and Texture Color](how-to-share-vertex-color-data-between-instances-in-unreal-engine.md).
 * **Vertex Color cannot be visualized per-instance, even if the data exists, when Nanite is enabled:**
   + Nanite should be temporarily disabled in the editor to visualize any vertex color data. When disabled, the fallback mesh is used to visualize this color data. To disable Nanite temporarily:
     - Use the console to set `r.Nanite` to 0. Set it back to 1 to re-enable it.

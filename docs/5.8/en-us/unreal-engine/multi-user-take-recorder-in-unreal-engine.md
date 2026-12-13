@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-During a [Multi-User Editing](https://dev.epicgames.com/documentation/unreal-engine/multi-user-editing-in-unreal-engine?application_version=5.8) session, you can control which nodes are included in a [Take Recording](https://dev.epicgames.com/documentation/unreal-engine/take-recorder-in-unreal-engine?application_version=5.8) session. You can assign nodes as recording nodes which may contain additional data not visible in the **Operator** session, such as with **nDisplay** or game nodes in a multi-user session.
+How to enable Take Recording in a Multi-User Editing session.
+
+During a [Multi-User Editing](multi-user-editing-in-unreal-engine.md) session, you can control which nodes are included in a [Take Recording](take-recorder-in-unreal-engine.md) session. You can assign nodes as recording nodes which may contain additional data not visible in the **Operator** session, such as with **nDisplay** or game nodes in a multi-user session.
 
 In the example below, there are two nodes connected to the session.
 
@@ -32,12 +34,14 @@ In a connected session when Synchronize Take Recorder Transaction is enabled, co
 
 Once you have assigned sources and specified at least one node that is recording, the multi-user record icon will reappear, and you can begin recording.
 
-It is possible to have multiple recording nodes active simultaneously. However, this configuration will produce multiple Take Recorder assets which will have the name of the recording node appended.  
-For example, `Scene_01_03` will become `Scene_01_03_computer_A` and `Scene_01_03_computer_B` if both `computer_A` and `computer_B` are Recording.  
-The user is shown a warning if they have multiple active recording nodes.
+> [!NOTE]
+>
+> It is possible to have multiple recording nodes active simultaneously. However, this configuration will produce multiple Take Recorder assets which will have the name of the recording node appended.  
+> For example, `Scene_01_03` will become `Scene_01_03_computer_A` and `Scene_01_03_computer_B` if both `computer_A` and `computer_B` are Recording.  
+> The user is shown a warning if they have multiple active recording nodes.
 
-
-
-If you do not provide a source, it is not possible to start a recording.
-
-![No source, recording impossible](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/adcf5ea5-60f9-4b41-b145-6f23763b6bfe/04-provide-source-to-record.png)
+> [!WARNING]
+>
+> If you do not provide a source, it is not possible to start a recording.
+>
+> ![No source, recording impossible](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/adcf5ea5-60f9-4b41-b145-6f23763b6bfe/04-provide-source-to-record.png)

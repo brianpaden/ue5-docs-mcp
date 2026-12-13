@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Write maintainable code by adhering to established standards and best practices.
+
 At Epic Games, we have a few simple coding standards and conventions. This document reflects the state of Epic Games' current coding standards. Following the coding standards is mandatory.
 
 Code conventions are important to programmers for several reasons:
@@ -20,40 +22,26 @@ The coding standards below are C++-centric; however, the standard is expected to
 
 **Classes** should be organized with the reader in mind rather than the writer. Since most readers will use the public interface of the class, the public implementation should be declared first, followed by the class's private implementation.
 
-```json
+```cpp
+UCLASS()
+
+class EXAMPLEPROJECT_API AExampleActor : public AActor
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "UCLASS()\n\nclass EXAMPLEPROJECT_API AExampleActor : public AActor\n{\n    GENERATED_BODY()\n    \npublic:\t\n    // Sets default values for this actor&#39;s properties\n    AExampleActor();\n\n",
-  "lines_of_code": 15,
-  "id": 45859,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NTg1OSwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAxOjM0OjA4KzAwOjAwIn0=--2b31aaa6d05043f25a7fe2bd1eb9fbeb85cc53bd03684724a17969dc42ee2522",
-  "settings": {
-    "is_hidden": false
-  }
-}
+    GENERATED_BODY()
+    
+public:	
+    // Sets default values for this actor's properties
+    AExampleActor();
 ```
+
+<!-- truncated: 9 of 15 lines --> — see [source](epic-cplusplus-coding-standard-for-unreal-engine.md)
 
 ## Copyright Notice
 
 Any source file (`.h`, `.cpp`, `.xaml`) provided by Epic Games for public distribution must contain a copyright notice as the first line in the file. The format of the notice must exactly match that shown below:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "// Copyright Epic Games, Inc. All Rights Reserved.",
-  "lines_of_code": 1,
-  "id": 45860,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NTg2MCwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAxOjM0OjA4KzAwOjAwIn0=--c1a8752ced32f2eb4854b250fcf958c7e8b8ca438114283ac412a296b93483e4",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+// Copyright Epic Games, Inc. All Rights Reserved.
 ```
 
 If this line is missing or not formatted properly, CIS will generate an error and fail.
@@ -62,27 +50,27 @@ If this line is missing or not formatted properly, CIS will generate an error an
 
 When using Naming Conventions, all code and comments should use U.S. English spelling and grammar.
 
-- The first letter of each word in a name (such as type name or variable name) is capitalized. There is usually no underscore between words. For example, `Health` and `UPrimitiveComponent` are correct, but `lastMouseCoordinates` or `delta_coordinates` are not.
+- The first letter of each word in a name (such as type name or variable name) is capitalized. There is usually no underscore between words. For example, `Health` and `UPrimitiveComponent` are correct, but `lastMouseCoordinates` or `delta_coordinates` are not. > [!NOTE] > This is PascalCase formatting for users who may be familiar with other object oriented programming languages
 - Type names are prefixed with an additional upper-case letter to distinguish them from variable names. For example, `FSkin` is a type name, and `Skin` is an instance of type `FSkin`.
-- Template classes are prefixed by T.
-- Classes that inherit from [UObject](https://dev.epicgames.com/documentation/unreal-engine/objects-in-unreal-engine?application_version=5.8) are prefixed by U.
-- Classes that inherit from [AActor](https://dev.epicgames.com/documentation/unreal-engine/actors-in-unreal-engine?application_version=5.8) are prefixed by A.
-- Classes that inherit from [SWidget](https://dev.epicgames.com/documentation/unreal-engine/slate-user-interface-programming-framework-for-unreal-engine?application_version=5.8) are prefixed by S.
-- Classes that are abstract interfaces are prefixed by I.
-- Epic's concept-alike struct types are prefixed by C.
-- Enums are prefixed by E.
-- Boolean variables must be prefixed by b.
+- Template classes are prefixed by T. ```cpp template <typename ObjectType> class TAttribute ```
+- Classes that inherit from [UObject](objects-in-unreal-engine.md) are prefixed by U. ```cpp class UActorComponent ```
+- Classes that inherit from [AActor](actors-in-unreal-engine.md) are prefixed by A. ```cpp class AActor ```
+- Classes that inherit from [SWidget](slate-user-interface-programming-framework-for-unreal-engine.md) are prefixed by S. ```cpp class SCompoundWidget ```
+- Classes that are abstract interfaces are prefixed by I. ```cpp class IAnalyticsProvider ```
+- Epic's concept-alike struct types are prefixed by C. ```cpp struct CStaticClassProvider { template <typename T> auto Requires(UClass*& ClassRef) -> decltype( ClassRef = T::StaticClass() ); }; ```
+- Enums are prefixed by E. ```cpp enum class EColorBits { ECB_Red, ECB_Green, ECB_Blue }; ```
+- Boolean variables must be prefixed by b. ```cpp bPendingDestruction bHasFadedIn ```
 - Most other classes are prefixed by F, though some subsystems use other letters.
 - Typedefs should be prefixed by whatever is appropriate for that type, such as: F for typedef of a struct U for typedef of a `UObject`
-- A typedef of a particular template instantiation is no longer a template and should be prefixed accordingly.
+- A typedef of a particular template instantiation is no longer a template and should be prefixed accordingly. ```cpp typedef TArray<FMytype> FArrayOfMyTypes; ```
 - Prefixes are omitted in C#.
 - Unreal Header Tool requires the correct prefixes in most cases, so it's important to provide them.
 - Type template parameters and nested type aliases based on those template parameters are not subject to the above prefix rules, as the type category is unknown.
 - Prefer a Type suffix after a descriptive term.
-- Disambiguate template parameters from aliases by using an In prefix:
+- Disambiguate template parameters from aliases by using an In prefix: ```cpp template <typename InElementType> class TContainer { public: using ElementType = InElementType; }; ```
 - Type and variable names are nouns.
 - Method names are verbs that either describe the method's effect, or the return value of a method without an effect.
-- Macro names should be fully capitalized with words separated by underscores, and prefixed with `UE_`.
+- Macro names should be fully capitalized with words separated by underscores, and prefixed with `UE_`. ```cpp #define UE_AUDIT_SPRITER_IMPORT ```
 
 Variable, method, and class names should be:
 
@@ -94,24 +82,8 @@ The greater the scope of the name, the greater the importance of a good, descrip
 
 All variables should be declared on their own line so that you can provide comment on the meaning of each variable.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The JavaDocs style requires it.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The JavaDocs style requires it.
 
 You can use multi-line or single-line comments before a variable Blank lines are optional for grouping variables.
 
@@ -130,21 +102,20 @@ If an In or Out parameter is also a boolean, put "b" before the In/Out prefix, s
 
 Functions that return a value should describe the return value. The name should make clear what value the function returns. This is particularly important for boolean functions. Consider the following two example methods:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "// what does true mean?\nbool CheckTea(FTea Tea);\n\n// name makes it clear true means tea is fresh\nbool IsTeaFresh(FTea Tea);\n\nfloat TeaWeight;\nint32 TeaCount;\nbool bDoesTeaStink;\nFName TeaName;\n",
-  "lines_of_code": 14,
-  "id": 45872,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NTg3MiwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAxOjM0OjA4KzAwOjAwIn0=--4e86a70cb3d9593025906d9b4ecbfaba97d257c679aaaf273ae6a00ccdc68a90",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+// what does true mean?
+bool CheckTea(FTea Tea);
+
+// name makes it clear true means tea is fresh
+bool IsTeaFresh(FTea Tea);
+
+float TeaWeight;
+int32 TeaCount;
+bool bDoesTeaStink;
+FName TeaName;
 ```
+
+<!-- truncated: 10 of 14 lines --> — see [source](epic-cplusplus-coding-standard-for-unreal-engine.md)
 
 ## Inclusive Word Choice
 
@@ -198,24 +169,8 @@ The following list identifies some terminology that we have used in the Unreal E
 | Master | *primary*, *source*, *controller*, *template*, *reference*, *main*, *leader*, *original*, *base* |
 | Slave | *secondary*, *replica*, *agent*, *follower*, *worker*, *cluster node*, *locked*, *linked*, *synchronized* |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "We are actively working to bring our code in line with the principles laid out above.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> We are actively working to bring our code in line with the principles laid out above.
 
 ## Portable C++ code
 
@@ -260,24 +215,8 @@ Avoid mixing UE idioms and standard library idioms in the same API. The followin
 | `<cmath>` | All floating point functions from this header may be used. |
 | `<cstring>`: `memcpy()` and `memset()` | These idioms can be used instead of `FMemory::Memcpy` and `FMemory::Memset` respectively, when they have a demonstrable performance benefit. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Standard containers and strings should be avoided except in interop code.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Standard containers and strings should be avoided except in interop code.
 
 ## Comments
 
@@ -285,10 +224,10 @@ Comments are communication and communication is vital. The following sections de
 
 ### Guidelines
 
-- Write self-documenting code. For example:
-- Write useful comments. For example:
-- Do not over comment bad code — rewrite it instead. For example:
-- Do not contradict the code. For example:
+- Write self-documenting code. For example: ```cpp // Bad: t = s + l - b; // Good: TotalLeaves = SmallLeaves + LargeLeaves - SmallAndLargeLeaves; ```
+- Write useful comments. For example: ```cpp // Bad: // increment Leaves ++Leaves; // Good: // we know there is another tea leaf ++Leaves; ```
+- Do not over comment bad code — rewrite it instead. For example: ```cpp // Bad: // total number of leaves is sum of // small and large leaves less the // number of leaves that are both t = s + l - b; // Good: TotalLeaves = SmallLeaves + LargeLeaves - SmallAndLargeLeaves; ```
+- Do not contradict the code. For example: ```cpp // Bad: // never increment Leaves! ++Leaves; // Good: // we know there is another tea leaf ++Leaves; ```
 
 ### Const Correctness
 
@@ -300,37 +239,29 @@ Const is documentation as much as it is a compiler directive. All code should st
 
 Const Example:
 
-```json
+```cpp
+void SomeMutatingOperation(FThing& OutResult, const TArray<Int32>& InArray)
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "void SomeMutatingOperation(FThing&amp; OutResult, const TArray&lt;Int32&gt;&amp; InArray)\n{\n    // InArray will not be modified here, but OutResult probably will be\n}\n\nvoid FThing::SomeNonMutatingOperation() const\n{\n    // This code will not modify the FThing it is invoked on\n}\n\n",
-  "lines_of_code": 15,
-  "id": 45877,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NTg3NywidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAxOjM0OjA4KzAwOjAwIn0=--bbcb7501d426b13233f2c98cb73af2f6e9aacbfb0d6b677834e68ffe0da5641c",
-  "settings": {
-    "is_hidden": false
-  }
+    // InArray will not be modified here, but OutResult probably will be
+}
+
+void FThing::SomeNonMutatingOperation() const
+{
+    // This code will not modify the FThing it is invoked on
 }
 ```
 
+<!-- truncated: 9 of 15 lines --> — see [source](epic-cplusplus-coding-standard-for-unreal-engine.md)
+
 Const is also preferred for by-value function parameters and locals. This tells the reader that the variable will not be modified in the body of the function, which makes it easier to understand. If you do this, make sure that the declaration and the definition match, as this can affect the JavaDoc process.
 
-```json
+```cpp
+void AddSomeThings(const int32 Count);
+
+void AddSomeThings(const int32 Count)
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "void AddSomeThings(const int32 Count);\n\nvoid AddSomeThings(const int32 Count)\n{\n    const int32 CountPlusOne = Count + 1;\n    // Neither Count nor CountPlusOne can be changed during the body of the function\n}",
-  "lines_of_code": 7,
-  "id": 45878,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NTg3OCwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAxOjM0OjA4KzAwOjAwIn0=--e8146d872880c499f32d6395f09ade30064bfa7c5a3302a1875533faca495274",
-  "settings": {
-    "is_hidden": false
-  }
+    const int32 CountPlusOne = Count + 1;
+    // Neither Count nor CountPlusOne can be changed during the body of the function
 }
 ```
 
@@ -338,19 +269,10 @@ One exception to this is pass-by-value parameters, which are moved into a contai
 
 Example:
 
-```json
+```cpp
+void FBlah::SetMemberArray(TArray<FString> InNewArray)
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "void FBlah::SetMemberArray(TArray&lt;FString&gt; InNewArray)\n{\n    MemberArray = MoveTemp(InNewArray);\n}",
-  "lines_of_code": 4,
-  "id": 45879,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NTg3OSwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAxOjM0OjA4KzAwOjAwIn0=--7a6db10601e117a213e8c4f6397033a3608245974b8c983a9f92619fe5f040dc",
-  "settings": {
-    "is_hidden": false
-  }
+    MemberArray = MoveTemp(InNewArray);
 }
 ```
 
@@ -358,41 +280,32 @@ Put the const keyword on the end when making a pointer itself const (rather than
 
 Example:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "// Const pointer to non-const object - pointer cannot be reassigned, but T can still be modified\nT* const Ptr = ...;\n\n// Illegal\nT&amp; const Ref = ...;",
-  "lines_of_code": 5,
-  "id": 45880,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NTg4MCwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAxOjM0OjA4KzAwOjAwIn0=--5464258a99fe8f241842d5d8e4f8f93e151ad978109c8754c919111c1496df52",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+// Const pointer to non-const object - pointer cannot be reassigned, but T can still be modified
+T* const Ptr = ...;
+
+// Illegal
+T& const Ref = ...;
 ```
 
 Never use const on a return type. This inhibits move semantics for complex types, and will give compile warnings for built-in types. This rule only applies to the return type itself, not the target type of a pointer or reference being returned.
 
 Example:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "// Bad - returning a const array\nconst TArray&lt;FString&gt; GetSomeArray();\n\n// Fine - returning a reference to a const array\nconst TArray&lt;FString&gt;&amp; GetSomeArray();\n\n// Fine - returning a pointer to a const array\nconst TArray&lt;FString&gt;* GetSomeArray();\n\n// Bad - returning a const pointer to a const array\n",
-  "lines_of_code": 11,
-  "id": 45881,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NTg4MSwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAxOjM0OjA4KzAwOjAwIn0=--cf66478eac2090d156afbd817615453083a3c7ac18670f11640c3aed1ec793fb",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+// Bad - returning a const array
+const TArray<FString> GetSomeArray();
+
+// Fine - returning a reference to a const array
+const TArray<FString>& GetSomeArray();
+
+// Fine - returning a pointer to a const array
+const TArray<FString>* GetSomeArray();
+
+// Bad - returning a const pointer to a const array
 ```
+
+<!-- truncated: 10 of 11 lines --> — see [source](epic-cplusplus-coding-standard-for-unreal-engine.md)
 
 ### Example Formatting
 
@@ -460,41 +373,39 @@ This is preferred to keep the code easier to understand and more maintainable. W
 
 Example:
 
-```json
+```cpp
+TMap<FString, int32> MyMap;
+    
+// Old style
+for (auto It = MyMap.CreateIterator(); It; ++It)
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "TMap&lt;FString, int32&gt; MyMap;\n    \n// Old style\nfor (auto It = MyMap.CreateIterator(); It; ++It)\n{\n    UE_LOG(LogCategory, Log, TEXT(&quot;Key: %s, Value: %d&quot;), It.Key(), *It.Value());\n}\n\n// New style\nfor (TPair&lt;FString, int32&gt;&amp; Kvp : MyMap)\n",
-  "lines_of_code": 13,
-  "id": 45882,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NTg4MiwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAxOjM0OjA4KzAwOjAwIn0=--fec1ac3edd09aadfd0d7f81ae2426fd5451ed9b07b99d3855ef3ad249b855d85",
-  "settings": {
-    "is_hidden": false
-  }
+    UE_LOG(LogCategory, Log, TEXT("Key: %s, Value: %d"), It.Key(), *It.Value());
 }
+
+// New style
+for (TPair<FString, int32>& Kvp : MyMap)
 ```
+
+<!-- truncated: 10 of 13 lines --> — see [source](epic-cplusplus-coding-standard-for-unreal-engine.md)
 
 We also have range replacements for some standalone iterator types.
 
 Example:
 
-```json
+```cpp
+// Old style
+for (TFieldIterator<UProperty> PropertyIt(InStruct, EFieldIteratorFlags::IncludeSuper); PropertyIt; ++PropertyIt)
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "// Old style\nfor (TFieldIterator&lt;UProperty&gt; PropertyIt(InStruct, EFieldIteratorFlags::IncludeSuper); PropertyIt; ++PropertyIt)\n{\n    UProperty* Property = *PropertyIt;\n    UE_LOG(LogCategory, Log, TEXT(&quot;Property name: %s&quot;), *Property-&gt;GetName());\n}\n\n// New style\nfor (UProperty* Property : TFieldRange&lt;UProperty&gt;(InStruct, EFieldIteratorFlags::IncludeSuper))\n{\n",
-  "lines_of_code": 12,
-  "id": 45883,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NTg4MywidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAxOjM0OjA4KzAwOjAwIn0=--03ebd766b7bd6c8fbc2e81afe005f99dc96187c6cd688f62e329e19cc4501040",
-  "settings": {
-    "is_hidden": false
-  }
+    UProperty* Property = *PropertyIt;
+    UE_LOG(LogCategory, Log, TEXT("Property name: %s"), *Property->GetName());
 }
+
+// New style
+for (UProperty* Property : TFieldRange<UProperty>(InStruct, EFieldIteratorFlags::IncludeSuper))
+{
 ```
+
+<!-- truncated: 10 of 12 lines --> — see [source](epic-cplusplus-coding-standard-for-unreal-engine.md)
 
 ### Lambdas and Anonymous Functions
 
@@ -502,23 +413,15 @@ Lambdas can be used freely but come with additional safety concerns. The best la
 
 Example:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "// Find first Thing whose name contains the word &quot;Hello&quot;\nThing* HelloThing = ArrayOfThings.FindByPredicate([](const Thing&amp; Th){ return Th.GetName().Contains(TEXT(&quot;Hello&quot;)); });\n    \n// Sort array in reverse order of name    \nAlgo::Sort(ArrayOfThings, [](const Thing&amp; Lhs, const Thing&amp; Rhs){ return Lhs.GetName() &gt; Rhs.GetName(); });|",
-  "lines_of_code": 5,
-  "id": 45884,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NTg4NCwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAxOjM0OjA4KzAwOjAwIn0=--46d396ecb271f228643e19562839e58a26ea6d0510527f9da6889260bfb871a7",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+// Find first Thing whose name contains the word "Hello"
+Thing* HelloThing = ArrayOfThings.FindByPredicate([](const Thing& Th){ return Th.GetName().Contains(TEXT("Hello")); });
+    
+// Sort array in reverse order of name    
+Algo::Sort(ArrayOfThings, [](const Thing& Lhs, const Thing& Rhs){ return Lhs.GetName() > Rhs.GetName(); });|
 ```
 
-Be aware that stateful lambdas can't be assigned to function pointers, which we tend to use a lot. Non-trivial lambdas should be documented in the same manner as regular functions. Lambdas can also be used as [Delegates](https://dev.epicgames.com/documentation/unreal-engine/delegates-and-lambda-functions-in-unreal-engine?application_version=5.8) for deferred execution using functions like `BindWeakLambda` where captured variables function as a payload.
+Be aware that stateful lambdas can't be assigned to function pointers, which we tend to use a lot. Non-trivial lambdas should be documented in the same manner as regular functions. Lambdas can also be used as [Delegates](delegates-and-lambda-functions-in-unreal-engine.md) for deferred execution using functions like `BindWeakLambda` where captured variables function as a payload.
 
 #### Captures and Return Types
 
@@ -538,93 +441,58 @@ Explicit return types should be used for large lambdas or when you are returning
 
 Enumerated (Enum) classes are a replacement for old-style namespaced enums, both for regular enums and `UENUMs`. For example:
 
-```json
+```cpp
+// Old enum
+UENUM()
+namespace EThing
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "// Old enum\nUENUM()\nnamespace EThing\n{\n    enum Type\n    {\n        Thing1,\n        Thing2\n    };\n}\n",
-  "lines_of_code": 18,
-  "id": 45885,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NTg4NSwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAxOjM0OjA4KzAwOjAwIn0=--e268d91bb18fadf114a73f8cbd7bbb7b7c652dfe75da93a897fb0d1f58020df5",
-  "settings": {
-    "is_hidden": false
-  }
+    enum Type
+    {
+        Thing1,
+        Thing2
+    };
 }
 ```
+
+<!-- truncated: 10 of 18 lines --> — see [source](epic-cplusplus-coding-standard-for-unreal-engine.md)
 
 Enums are supported as `UPROPERTYs`, and replace the old `TEnumAsByte<>` workaround. Enum properties can also be any size, not just bytes:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "// Old property\nUPROPERTY()\nTEnumAsByte&lt;EThing::Type&gt; MyProperty;\n\n// New property\nUPROPERTY()\nEThing MyProperty;",
-  "lines_of_code": 7,
-  "id": 45886,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NTg4NiwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAxOjM0OjA4KzAwOjAwIn0=--f6ede366d1b4f9891cc2ff8cf163c9b4989922e6b88fd4ab585719c7cb583d18",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+// Old property
+UPROPERTY()
+TEnumAsByte<EThing::Type> MyProperty;
+
+// New property
+UPROPERTY()
+EThing MyProperty;
 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Enums exposed to Blueprints must continue to be based on <code>uint8</code>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Enums exposed to Blueprints must continue to be based on `uint8`.
 
 Enum classes used as flags can take advantage of the `ENUM_CLASS_FLAGS(EnumType)` macro to automatically define all of the bitwise operators:
 
-```json
+```cpp
+enum class EFlags
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "enum class EFlags\n{\n    None = 0x00,\n    Flag1 = 0x01,\n    Flag2 = 0x02,\n    Flag3 = 0x04\n};\n\nENUM_CLASS_FLAGS(EFlags)",
-  "lines_of_code": 9,
-  "id": 45887,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NTg4NywidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAxOjM0OjA4KzAwOjAwIn0=--6d1f3d91457f59de93109aaad1c00edfb39f61b2596883faa580817ba1a12101",
-  "settings": {
-    "is_hidden": false
-  }
-}
+    None = 0x00,
+    Flag1 = 0x01,
+    Flag2 = 0x02,
+    Flag3 = 0x04
+};
+
+ENUM_CLASS_FLAGS(EFlags)
 ```
 
 The one exception to this is the use of flags in a *truth* context - this is a limitation of the language. Instead, all enum flags should have an enumerator called `None` which is set to 0 for comparisons:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "// Old\nif (Flags &amp; EFlags::Flag1)\t\n\n// New\nif ((Flags &amp; EFlags::Flag1) != EFlags::None)",
-  "lines_of_code": 5,
-  "id": 45888,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NTg4OCwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAxOjM0OjA4KzAwOjAwIn0=--63adb90d20976df299cce564bc35dcf43095fb9d1905eeaea0699efc115b5c95",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+// Old
+if (Flags & EFlags::Flag1)	
+
+// New
+if ((Flags & EFlags::Flag1) != EFlags::None)
 ```
 
 ### Move Semantics
@@ -637,21 +505,20 @@ Returning containers or strings by value can be beneficial for expressivity, wit
 
 Default member initializers can be used to define the defaults of a class inside the class itself:
 
-```json
+```cpp
+UCLASS()
+class UTeaOptions : public UObject
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "UCLASS()\nclass UTeaOptions : public UObject\n{\n    GENERATED_BODY()\n\npublic:\n    UPROPERTY()\n    int32 MaximumNumberOfCupsPerDay = 10;\n\n    UPROPERTY()\n",
-  "lines_of_code": 18,
-  "id": 45889,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NTg4OSwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAxOjM0OjA4KzAwOjAwIn0=--f6b04fe70342bcb01341871d350394998e1f31ba0d40b5ceed1cb3caf9267e20",
-  "settings": {
-    "is_hidden": false
-  }
-}
+    GENERATED_BODY()
+
+public:
+    UPROPERTY()
+    int32 MaximumNumberOfCupsPerDay = 10;
+
+    UPROPERTY()
 ```
+
+<!-- truncated: 10 of 18 lines --> — see [source](epic-cplusplus-coding-standard-for-unreal-engine.md)
 
 Code written like this has the following benefits:
 
@@ -666,24 +533,9 @@ However, there are also some downsides:
 - Some things can't be initialized in this way, such as base classes, `UObject` subobjects, pointers to forward-declared types, values deduced from constructor arguments, and members initialized over multiple steps.
 - Putting some initializers in the header and the rest in constructors in the `.cpp` file, can reduce readability and maintainability.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Use your best judgment when deciding whether to use default member initializers.\nAs a rule of thumb, default member initializers make more sense with in-game code than engine code. Consider using config files for default values.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Use your best judgment when deciding whether to use default member initializers.
+> As a rule of thumb, default member initializers make more sense with in-game code than engine code. Consider using config files for default values.
 
 ## Third Party Code
 
@@ -691,20 +543,15 @@ Whenever you modify the code to a library that we use in the engine, be sure to 
 
 Any third party code included in the engine should be marked with comments formatted to be easily searchable. For example:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "// @third party code - BEGIN PhysX\n#include &lt;physx.h&gt;\n// @third party code - END PhysX\n// @third party code - BEGIN MSDN SetThreadName\n// [http://msdn.microsoft.com/en-us/library/xcb2z8hs.aspx]\n// Used to set the thread name in the debugger\n...\n//@third party code - END MSDN SetThreadName",
-  "lines_of_code": 8,
-  "id": 45890,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NTg5MCwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAxOjM0OjA4KzAwOjAwIn0=--1b9f881557b15c76d6cb56dd79713fd3acc2ab04cc023cb8534d1ac53838e098",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+// @third party code - BEGIN PhysX
+#include <physx.h>
+// @third party code - END PhysX
+// @third party code - BEGIN MSDN SetThreadName
+// [http://msdn.microsoft.com/en-us/library/xcb2z8hs.aspx]
+// Used to set the thread name in the debugger
+...
+//@third party code - END MSDN SetThreadName
 ```
 
 ## Code Formatting
@@ -713,37 +560,23 @@ Any third party code included in the engine should be marked with comments forma
 
 Avoid brace conflicts. Epic Games has a long standing usage pattern of putting braces on a new line. Please adhere to this usage, regardless of the size of the function or block. For example:
 
-```json
+```cpp
+// Bad
+int32 GetSize() const { return Size; }
+
+// Good
+int32 GetSize() const
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "// Bad\nint32 GetSize() const { return Size; }\n\n// Good\nint32 GetSize() const\n{\n    return Size;\n}",
-  "lines_of_code": 8,
-  "id": 45891,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NTg5MSwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAxOjM0OjA4KzAwOjAwIn0=--5ee166cbfdd31a829c2d869564446dc3acd7d178f959ef54da65a5122f535620",
-  "settings": {
-    "is_hidden": false
-  }
+    return Size;
 }
 ```
 
 Always include braces in single-statement blocks. For example:
 
-```json
+```cpp
+if (bThing)
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "if (bThing)\n{\n    return;\n}",
-  "lines_of_code": 4,
-  "id": 45892,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NTg5MiwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAxOjM0OjA4KzAwOjAwIn0=--377c63952b8176a20b2d5d362c0bf2105686b301c6a894bcf95063b0b413614c",
-  "settings": {
-    "is_hidden": false
-  }
+    return;
 }
 ```
 
@@ -751,39 +584,33 @@ Always include braces in single-statement blocks. For example:
 
 Each block of execution in an if-else statement should be in braces. This helps prevent editing mistakes. When braces are not used, someone could unwittingly add another line to an if block. The extra line wouldn't be controlled by the if expression, which would be bad. It's also bad when conditionally compiled items cause if/else statements to break. So always use braces.
 
-```json
+```cpp
+if (bHaveUnrealLicense)
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "if (bHaveUnrealLicense)\n{\n    InsertYourGameHere();\n}\nelse\n{\n    CallMarkRein();\n}",
-  "lines_of_code": 8,
-  "id": 45893,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NTg5MywidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAxOjM0OjA4KzAwOjAwIn0=--5b0c3261a152365fdb5e77eb4ad9685f2f26eaed3ae48ddc08ef49fc067a1832",
-  "settings": {
-    "is_hidden": false
-  }
+    InsertYourGameHere();
+}
+else
+{
+    CallMarkRein();
 }
 ```
 
 A multi-way if statement should be indented with each `else if` indented the same amount as the first `if`; this makes the structure clear to a reader:
 
-```json
+```cpp
+if (TannicAcid < 10)
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "if (TannicAcid &lt; 10)\n{\n    UE_LOG(LogCategory, Log, TEXT(&quot;Low Acid&quot;));\n}\nelse if (TannicAcid &lt; 100)\n{\n    UE_LOG(LogCategory, Log, TEXT(&quot;Medium Acid&quot;));\n}\nelse\n{\n",
-  "lines_of_code": 12,
-  "id": 45894,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NTg5NCwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAxOjM0OjA4KzAwOjAwIn0=--c584053a9f0400507409fa27c50b57ab7b0783bcd1b3e876542cb28c053b6eec",
-  "settings": {
-    "is_hidden": false
-  }
+    UE_LOG(LogCategory, Log, TEXT("Low Acid"));
 }
+else if (TannicAcid < 100)
+{
+    UE_LOG(LogCategory, Log, TEXT("Medium Acid"));
+}
+else
+{
 ```
+
+<!-- truncated: 10 of 12 lines --> — see [source](epic-cplusplus-coding-standard-for-unreal-engine.md)
 
 ### Tabs and Indenting
 
@@ -799,21 +626,19 @@ Except for empty cases (multiple cases having identical code), switch case state
 
 Always have a default case. Include a break just in case someone adds a new case after the default.
 
-```json
+```cpp
+switch (condition)
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "switch (condition)\n{\n    case 1:\n        ...\n        // falls through\n\n    case 2:\n        ...\n        break;\n\n",
-  "lines_of_code": 22,
-  "id": 45895,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NTg5NSwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAxOjM0OjA4KzAwOjAwIn0=--6939a07cb4c0eea8554803d059b98fb058414b368934aa64754b5d84d9a26d46",
-  "settings": {
-    "is_hidden": false
-  }
-}
+    case 1:
+        ...
+        // falls through
+
+    case 2:
+        ...
+        break;
 ```
+
+<!-- truncated: 9 of 22 lines --> — see [source](epic-cplusplus-coding-standard-for-unreal-engine.md)
 
 ## Namespaces
 
@@ -834,14 +659,14 @@ You can use namespaces to organize your classes, functions and variables where a
 ## Physical Dependencies
 
 - File names should not be prefixed where possible. For example, `Scene.cpp` instead of `UScene.cpp`. This makes it easy to use tools like Workspace Whiz or Visual Assist's Open File in Solution, by reducing the number of letters needed to identify the file you want.
-- All headers should protect against multiple includes with the `#pragma once` directive. Note that all compilers we use support `#pragma once`.
+- All headers should protect against multiple includes with the `#pragma once` directive. Note that all compilers we use support `#pragma once`. ```cpp #pragma once //<file contents> ```
 - Try to minimize physical coupling. In particular, avoid including standard library headers from other headers.
 - Forward declarations are preferred to including headers.
 - When including a header, be as fine grained as possible. For example, do not include `Core.h`. Instead, you should include the specific headers in Core that you need definitions from.
 - Try to include every header you need directly to make fine-grained inclusion easier.
 - Don't rely on a header that is included indirectly by another header you include.
 - Don't rely on anything being included through another header. Include everything you need.
-- Modules have Private and Public source directories. Any definitions that are needed by other modules must be in headers in the Public directory. Everything else should be in the Private directory. In older Unreal modules, these directories may still be called "Src" and "Inc", but those directories are meant to separate private and public code in the same way, and are not meant to separate header files from source files.
+- Modules have Private and Public source directories. Any definitions that are needed by other modules must be in headers in the Public directory. Everything else should be in the Private directory. In older Unreal Engine modules, these directories may still be called "Src" and "Inc", but those directories are meant to separate private and public code in the same way, and are not meant to separate header files from source files.
 - Don't worry about setting up your headers for precompiled header generation. Unreal Build Tool can do a better job of this than you can.
 - Split large functions into logical sub-functions. One area of compilers' optimizations is the elimination of common subexpressions. The larger your functions are, the more work the compiler has to do to identify them. This leads to greatly inflated build times.
 - Don't use a large number of inline functions. Inline functions force rebuilds even in files which don't use them. Inline functions should only be used for trivial accessors and when profiling shows there is a benefit to doing so.
@@ -866,61 +691,40 @@ Use final if your class is not designed to be derived from.
 - Always use the `TEXT()` macro around string literals. Without the `TEXT()` macro, code that constructs `FStrings` from literals will cause an undesirable string conversion process.
 - Avoid repeating the same operation redundantly in loops. Move common subexpressions out of loops to avoid redundant calculations. Make use of statics in some cases, to avoid globally-redundant operations across function calls, such as constructing an `FName` from a string literal.
 - Be mindful of hot reload. Minimize dependencies to cut down on iteration time. Don't use inlining or templates for functions which are likely to change over a reload. Only use statics for things which are expected to remain constant over a reload.
-- Use intermediate variables to simplify complicated expressions. If you have a complicated expression, it can be easier to understand if you split it into sub-expressions, that are assigned to intermediate variables, with names describing the meaning of the sub-expression within the parent expression. For example: Should be replaced with:
+- Use intermediate variables to simplify complicated expressions. If you have a complicated expression, it can be easier to understand if you split it into sub-expressions, that are assigned to intermediate variables, with names describing the meaning of the sub-expression within the parent expression. For example: ```cpp if ((Blah->BlahP->WindowExists->Etc && Stuff) && !(bPlayerExists && bGameStarted && bPlayerStillHasPawn && IsTuesday()))) { DoSomething(); } ``` Should be replaced with: ```cpp const bool bIsLegalWindow = Blah->BlahP->WindowExists->Etc && Stuff; const bool bIsPlayerDead = bPlayerExists && bGameStarted && bPlayerStillHasPawn && IsTuesday(); if (bIsLegalWindow && !bIsPlayerDead) { DoSomething(); } ```
 
-- Pointers and references should only have one space to the right of the pointer or reference. This makes it easy to quickly use **Find in Files** for all pointers or references to a certain type. For example:
-- Shadowed variables are not allowed. C++ allows variables to be shadowed from an outer scope, but this makes usage ambiguous to a reader. For example, there are three usable `Count` variables in this member function:
-- Avoid using anonymous literals in function calls. Prefer named constants which describe their meaning. This makes intent more obvious to a casual reader as it avoids the need to look up the function declaration to understand it.
-- Avoid defining non-trivial static variables in headers. Non-trivial static variables cause an instance to be compiled into in every translation unit that includes that header:
+- Pointers and references should only have one space to the right of the pointer or reference. This makes it easy to quickly use **Find in Files** for all pointers or references to a certain type. For example: ```cpp // Use this FShaderType* Ptr // Do not use these: FShaderType *Ptr FShaderType * Ptr ```
+- Shadowed variables are not allowed. C++ allows variables to be shadowed from an outer scope, but this makes usage ambiguous to a reader. For example, there are three usable `Count` variables in this member function: ```cpp class FSomeClass { public: void Func(const int32 Count) { for (int32 Count = 0; Count != 10; ++Count) { // Use Count } } ``` <!-- truncated: 10 of 14 lines --> — see [source](epic-cplusplus-coding-standard-for-unreal-engine.md)
+- Avoid using anonymous literals in function calls. Prefer named constants which describe their meaning. This makes intent more obvious to a casual reader as it avoids the need to look up the function declaration to understand it. ```cpp // Old style Trigger(TEXT("Soldier"), 5, true);. // New style const FName ObjectName = TEXT("Soldier"); const float CooldownInSeconds = 5; const bool bVulnerableDuringCooldown = true; Trigger(ObjectName, CooldownInSeconds, bVulnerableDuringCooldown); ```
+- Avoid defining non-trivial static variables in headers. Non-trivial static variables cause an instance to be compiled into in every translation unit that includes that header: ```cpp // SomeModule.h static const FString GUsefulNamedString = TEXT("String"); // *Replace the above with:* // SomeModule.h extern SOMEMODULE_API const FString GUsefulNamedString; // SomeModule.cpp const FString GUsefulNamedString = TEXT("String"); ```
 - Avoid making extensive changes which do not change the code's behavior (for example: changing whitespace or mass renaming of private variables) as these cause unnecessary noise in source history and are disruptive when merging. If such a change is important, for example fixing broken indentation caused by an automated merge tool, it should be submitted on its own and not mixed with behavioral changes. Prefer to fix whitespace or other minor coding standard violations only when other edits are being made to the same lines or nearby code.
 
 ## API Design Guidelines
 
-- Boolean function parameters should be avoided. In particular, boolean parameters should be avoided for flags passed to functions. These have the same anonymous literal problem as mentioned previously, but they also tend to multiply over time as APIs get extended with more behavior. Instead, prefer an enum (see the advice on use of enums as flags in the [Strongly-Typed Enums](https://dev.epicgames.com/documentation/unreal-engine/epic-cplusplus-coding-standard-for-unreal-engine?application_version=5.8) section):
+- Boolean function parameters should be avoided. In particular, boolean parameters should be avoided for flags passed to functions. These have the same anonymous literal problem as mentioned previously, but they also tend to multiply over time as APIs get extended with more behavior. Instead, prefer an enum (see the advice on use of enums as flags in the [Strongly-Typed Enums](epic-cplusplus-coding-standard-for-unreal-engine.md) section): ```cpp // Old style FCup* MakeCupOfTea(FTea* Tea, bool bAddSugar = false, bool bAddMilk = false, bool bAddHoney = false, bool bAddLemon = false); FCup* Cup = MakeCupOfTea(Tea, false, true, true); // New style enum class ETeaFlags { None, Milk = 0x01, Sugar = 0x02, ``` <!-- truncated: 10 of 17 lines --> — see [source](epic-cplusplus-coding-standard-for-unreal-engine.md)
 - This form prevents the accidental transposing of flags, avoids accidental conversion from pointer and integer arguments, removes the need to repeat redundant defaults, and is more efficient.
 - It is acceptable to use `bools` as arguments when they are the complete state to be passed to a function like a setter, such as `void FWidget::SetEnabled(bool bEnabled)`. Though consider refactoring if this changes.
-- Avoid overly-long function parameter lists. If a function takes many parameters then consider passing a dedicated struct instead:
-- Avoid overloading functions by `bool` and `FString`. This can have unexpected behavior:
+- Avoid overly-long function parameter lists. If a function takes many parameters then consider passing a dedicated struct instead: ```cpp // Old style TUniquePtr<FCup[]> MakeTeaForParty(const FTeaFlags* TeaPreferences, uint32 NumCupsToMake, FKettle* Kettle, ETeaType TeaType = ETeaType::EnglishBreakfast, float BrewingTimeInSeconds = 120.0f); // New style struct FTeaPartyParams { const FTeaFlags* TeaPreferences = nullptr; uint32 NumCupsToMake = 0; FKettle* Kettle = nullptr; ETeaType TeaType = ETeaType::EnglishBreakfast; ``` <!-- truncated: 10 of 13 lines --> — see [source](epic-cplusplus-coding-standard-for-unreal-engine.md)
+- Avoid overloading functions by `bool` and `FString`. This can have unexpected behavior: ```cpp void Func(const FString& String); void Func(bool bBool); Func(TEXT("String")); // Calls the bool overload! ```
 - Interface classes should always be abstract. Interface classes are prefixed with "I" and must not have member variables. Interfaces are allowed to contain methods that are not pure-virtual, and can contain methods that are non-virtual or static, as long as they are implemented inline.
-- Use the `virtual` and `override` keywords when declaring an overriding method. When declaring a virtual function in a derived class that overrides a virtual function in the parent class, you must use both the `virtual` and the `override` keywords. For example:
+- Use the `virtual` and `override` keywords when declaring an overriding method. When declaring a virtual function in a derived class that overrides a virtual function in the parent class, you must use both the `virtual` and the `override` keywords. For example: ```cpp class A { public: virtual void F() {} }; class B : public A { public: virtual void F() override; ``` <!-- truncated: 10 of 11 lines --> — see [source](epic-cplusplus-coding-standard-for-unreal-engine.md) > [!NOTE] > There is a lot of existing code that doesn't follow this yet, due to the recent addition of the `override` keyword. The `override` keyword should be added to that code when convenient.
 
-- UObjects should be passed around by pointer, not reference. If null is not expected by a function, this should be documented by the API or handled appropriately. For example:
+- UObjects should be passed around by pointer, not reference. If null is not expected by a function, this should be documented by the API or handled appropriately. For example: ```cpp // Bad void AddActorToList(AActor& Obj); // Good void AddActorToList(AActor* Obj); ```
 
 ## Platform-Specific Code
 
 Platform-specific code should always be abstracted and implemented in platform-specific source files in appropriately named subdirectories, for example:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "Engine/Platforms/[PLATFORM]/Source/Runtime/Core/Private/[PLATFORM]PlatformMemory.cpp",
-  "lines_of_code": 1,
-  "id": 45908,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NTkwOCwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAxOjM0OjA4KzAwOjAwIn0=--87064832125f76102625be000365d13bddc65937423885b4ed6adebd170b2c0e",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+Engine/Platforms/[PLATFORM]/Source/Runtime/Core/Private/[PLATFORM]PlatformMemory.cpp
 ```
 
 In general, you should avoid adding any uses of `PLATFORM_[PLATFORM]`. For example, avoid adding `PLATFORM_XBOXONE` to code outside of a directory named `[PLATFORM]`. Instead, extend the hardware abstraction layer to add a static function, for example in FPlatformMisc:
 
-```json
+```cpp
+FORCEINLINE static int32 GetMaxPathLength()
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "FORCEINLINE static int32 GetMaxPathLength()\n{\n    return 128;\n}",
-  "lines_of_code": 4,
-  "id": 45909,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NTkwOSwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAxOjM0OjA4KzAwOjAwIn0=--4b9e02832e53c5d75da7d5e246f8f0042408dfdf63459080f2980b62825724c9",
-  "settings": {
-    "is_hidden": false
-  }
+    return 128;
 }
 ```
 
@@ -930,56 +734,24 @@ In cases where a define is absolutely necessary, create new `#define` directives
 
 For example, in `Platform.h` we have:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "#ifndef PLATFORM_USE_PTHREADS \n    #define PLATFORM_USE_PTHREADS 1\n#endif",
-  "lines_of_code": 3,
-  "id": 45910,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NTkxMCwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAxOjM0OjA4KzAwOjAwIn0=--7af0896b9b7eae8c2cdaf85bd5946129bfec277891819087c59bb68e6cc0b2c3",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+#ifndef PLATFORM_USE_PTHREADS 
+    #define PLATFORM_USE_PTHREADS 1
+#endif
 ```
 
 `WindowsPlatform.h` has:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "#define PLATFORM_USE_PTHREADS 0",
-  "lines_of_code": 1,
-  "id": 45911,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NTkxMSwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAxOjM0OjA4KzAwOjAwIn0=--bcb2cd12e8f220411cd62d85117cbef5b47d8bf6c30fc081ea000cb646a08f00",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+#define PLATFORM_USE_PTHREADS 0
 ```
 
 Cross-platform code can then use the define directly without needing to know the platform.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "#if PLATFORM_USE_PTHREADS \n    #include &quot;HAL/PThreadRunnableThread.h&quot;\n#endif",
-  "lines_of_code": 3,
-  "id": 45912,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NTkxMiwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAxOjM0OjA4KzAwOjAwIn0=--a0b5a85cfc10cb4aca8dd349ac589e7a8ea43cbfc91d2e3cd1d5003a794d38ea",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+#if PLATFORM_USE_PTHREADS 
+    #include "HAL/PThreadRunnableThread.h"
+#endif
 ```
 
 We centralize the platform-specific details of the engine which allows details to be contained entirely within platform-specific source files. Doing so makes it easier to maintain the engine across multiple platforms, additionally you are able to port code to new platforms without the need to scour the codebase for platform-specific defines.

@@ -1,6 +1,6 @@
 # Set Module Metadata
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetModuleMetadata
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setmodulemetadata
 
 > Application Version: 5.8
 

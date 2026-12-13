@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
+A quick guide on getting started with Audio Gameplay Volumes.
+
 Using **Audio Gameplay Volumes** you can define physical regions that apply effects to sounds, relative to the listener's position.
 
 In this guide, you'll learn how to set up a basic Audio Gameplay Volume with a **Reverb** component to simulate sound waves bouncing within the space.
 
 ## Prerequisites
 
-* A brand new project created using the [First Person Template](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-templates-reference?application_version=5.8).
+* A brand new project created using the [First Person Template](unreal-engine-templates-reference.md).
 
   ![Project Template](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4ded5c4a-4063-4ace-816f-a0e726c954c1/project_template.png)
 * The Audio Gameplay Volumes plugin is disabled by default. To enable it, open the **Plugin** panel by selecting **Edit > Plugins**, use the search bar to find the plugin, and then click the corresponding checkbox.
@@ -21,7 +23,9 @@ In this guide, you'll learn how to set up a basic Audio Gameplay Volume with a *
 
 Audio Gameplay Volumes require **Sound Wave** assets as part of a properly set up **Sound Class** in order to function.
 
-For more information on Sound Classes, see [Sound Classes](https://dev.epicgames.com/documentation/unreal-engine/sound-classes-in-unreal-engine?application_version=5.8).
+> [!NOTE]
+>
+> For more information on Sound Classes, see [Sound Classes](sound-classes-in-unreal-engine.md).
 
 1. The First Person Template has a single Sound Wave asset which plays when you fire the weapon. Using the **Content Browser**, go to **Content/FPWeapon/Audio**.
 2. Double-click the **FirstPersonTemplateWeaponFire02** Sound Wave to open the **Sound Wave Details** panel.
@@ -92,6 +96,8 @@ The Reverb component applies its effect using a **Reverb Effect** asset, so you'
 2. Move your character into the `BP_Pickup_Rifle` to pick up the weapon.
 3. Left-click to fire while inside or outside of the volume and listen to the difference in the sound.
 
+[Video: 1\_cn4rlfzy](https://dev.epicgames.com/community/api/cms/videos/1_cn4rlfzy/embed.html)
+
 ## 6 - On Your Own!
 
 Now that you've finished creating a basic Audio Gameplay Volume, consider taking it even further.
@@ -103,6 +109,8 @@ Try adding these other Audio Gameplay Volume component types to a new or existin
 * **Attenuation**: Interpolates the audio's current volume (loudness) to a target volume (loudness). You can configure the effect to apply to sounds inside of the volume while the listener is outside, or the other way around.
 * **Filter**: Applies a low pass filter to the audio. You can configure the effect to apply to sounds inside of the volume while the listener is outside, or the other way around.
 
-You will need at least one sound positioned away from the player to hear the effects of some of the component types, such as **Attenuation** and **Filter**. The First Person Template doesn't come with any sounds set up this way by default, so some additional work is required.
-
-There are a lot of ways to do this, but for a simple option, try importing an ambient sound file as a **Sound Wave** asset and then place it either inside or outside of the volume within the level. See [Importing Audio Files](https://dev.epicgames.com/documentation/unreal-engine/importing-audio-files?application_version=5.8) for information on how to import audio files.
+> [!NOTE]
+>
+> You will need at least one sound positioned away from the player to hear the effects of some of the component types, such as **Attenuation** and **Filter**. The First Person Template doesn't come with any sounds set up this way by default, so some additional work is required.
+>
+> There are a lot of ways to do this, but for a simple option, try importing an ambient sound file as a **Sound Wave** asset and then place it either inside or outside of the volume within the level. See [Importing Audio Files](importing-audio-files.md) for information on how to import audio files.

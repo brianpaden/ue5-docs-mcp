@@ -1,6 +1,6 @@
 # Damp
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Damp
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/damp
 
 > Application Version: 5.8
 

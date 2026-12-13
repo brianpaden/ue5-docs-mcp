@@ -4,9 +4,13 @@
 
 > Application Version: 5.8
 
+Information on attaching items to any HMD.
+
 No matter which Head Mounted Display (HMD) you are developing for Unreal Engine 4 (UE4) offers a unified approach to attaching items to the HMD. Not only will this unified approach work with any HMD, the items that are attached will move perfectly in-sync with the HMD. In the following document, we will go over all you need to know about attaching items to the HMD.
 
-Now if you want to get the position of the player in the world you can just get the Camera Actor's position.
+> [!NOTE]
+>
+> Now if you want to get the position of the player in the world you can just get the Camera Actor's position.
 
 ## Setting Up Objects To Follow The HMD
 
@@ -14,14 +18,20 @@ You can setup a Static Mesh, Particle Effect, UI elements and many more items to
 
 1. First open up your Pawn Blueprint and navigate to the **Viewport** tab.
 
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/77804a7d-b9a3-4e6c-9d95-3f130650b76e/vr_follow_hmd_setup_00.png)
+
    Click for full image.
 2. From the **Component** tab, click on **Add Component** and then input the word **Cube** into the search box clicking on the **Cube** mesh that is displayed to add it as a component
+
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/885e2921-e934-4092-a977-c93e04f0c9bf/vr_follow_hmd_setup_01.png)
 
    Click for full image.
 3. Select the Cube Static Mesh and drag it onto the Camera so that the Cmera is now the parent of the Cube Static Mesh.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e53d993f-1c46-43b0-884e-43742d72545c/vr_follow_hmd_setup_02.png)
 4. Now compile your Blueprint and then launch your project using the VR preview option from inside the UE4 editor. When you put an HMD on then move your head around the Cube you attached will now accurately follow your head movements like in the video below.
+
+[Video: 0\_p48djxrv](https://dev.epicgames.com/community/api/cms/videos/0_p48djxrv/embed.html)
 
 ## HMD and Player World Position
 

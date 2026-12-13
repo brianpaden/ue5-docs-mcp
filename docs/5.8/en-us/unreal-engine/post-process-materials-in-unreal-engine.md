@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to author and blend custom Post Process passes with the Material Editor.
+
 Post Process Materials enable you to set up materials that can be used with your post process to create visual screen effects for damage, area type effects, or overall look for your game
 that can only be achieved via Post Process Materials.
 
@@ -12,67 +14,18 @@ Materials using different buffers, blending between Post Process Materials, and 
 
 ## Post Processing Graph
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 1928,
-  "excerpt_assignment_id": 1498,
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The engine already features complex post processing based on a graph of post processing nodes. The <strong>Post Processing Materials</strong>\ncan be additionally inserted in some specific position. See <a data-anchor-id=\"17831\" data-document-id=\"3225817\" href=\"https://dev.epicgames.com/documentation/unreal-engine/post-process-materials-in-unreal-engine?application_version=5.8#faq\">Frequently Asked Questions section</a> for <strong>r.CompositionGraphDebug</strong> to get a dump of the full graph.\nThe graph is actually not only doing post processing but also some parts of the lighting.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "EGl",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+The engine already features complex post processing based on a graph of post processing nodes. The **Post Processing Materials**
+can be additionally inserted in some specific position. See [Frequently Asked Questions section](post-process-materials-in-unreal-engine.md#faq) for **r.CompositionGraphDebug** to get a dump of the full graph.
+The graph is actually not only doing post processing but also some parts of the lighting.
 
 Most of the time the graph is automatically creating intermediate render targets. This means if you want to blend with the former
 color, you need to do the blending in the shader (using the input from PostProcessInput0).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can create your own intermediate render targets with <a data-document-id=\"3940494\" href=\"https://dev.epicgames.com/documentation/unreal-engine/post-process-material-user-scene-textures-in-unreal-engine?application_version=5.8\">User Scene Textures</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> You can create your own intermediate render targets with [User Scene Textures](post-process-material-user-scene-textures-in-unreal-engine.md).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Post Process Materials should be used sparingly and only when you really need them. Whenever possible, such as for color correction or adjustments, bloom, depth of field, and various other effects, you should use the settings inherent to the Post Process Volume, which have been optimized and are more efficient.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Post Process Materials should be used sparingly and only when you really need them. Whenever possible, such as for color correction or adjustments, bloom, depth of field, and various other effects, you should use the settings inherent to the Post Process Volume, which have been optimized and are more efficient.
 
 ## Using a Post Process Material
 
@@ -107,7 +60,7 @@ The typical postprocess input comes from the pass before. That color can be acce
 
 ## Blending Between Different Material Instances
 
-[Using A Post Process Material](https://dev.epicgames.com/documentation/unreal-engine/post-process-materials-in-unreal-engine?application_version=5.8)
+[Using A Post Process Material](post-process-materials-in-unreal-engine.md)
 
 With postprocess volumes, it is easy to setup soft transitions between multiple postprocess materials. Here we use one volume that is marked unbound and one volume that has larger blend radius (e.g. 1000):
 
@@ -116,7 +69,7 @@ With postprocess volumes, it is easy to setup soft transitions between multiple 
 | ![Image](https://dev.epicgames.com/community/api/documentation/image/60e62b32-d868-4ffa-a7d6-174ef86d65c9) | ![Image](https://dev.epicgames.com/community/api/documentation/image/7f697ef1-e15c-4362-b24c-73363a3fe381) |
 | Post Process Set to Unbound | Post Process Bound Volume |
 
-The Priority on the Post Process Volume affects the *order of blending* for multiple instances of the same blendable material, in comparison to the Blendable Priority on the material, which affects the *order of rendering* between different blendable materials. Blending can be disabled by setting **Is Blendable** to **false** in the material properties, which causes each instance of the material to render independently (this can be potentially costly). Materials that write to a [User Scene Texture](https://dev.epicgames.com/documentation/unreal-engine/post-process-material-user-scene-textures-in-unreal-engine?application_version=5.8) aren't blended.
+The Priority on the Post Process Volume affects the *order of blending* for multiple instances of the same blendable material, in comparison to the Blendable Priority on the material, which affects the *order of rendering* between different blendable materials. Blending can be disabled by setting **Is Blendable** to **false** in the material properties, which causes each instance of the material to render independently (this can be potentially costly). Materials that write to a [User Scene Texture](post-process-material-user-scene-textures-in-unreal-engine.md) aren't blended.
 
 Each volume we specify a different material instance of the same material. The color is specified as a material parameter which allows different settings for the two material instances.
 
@@ -140,43 +93,13 @@ The fuzzy borders are defined by the Blend Radius property specified in the volu
 
 With the correct setup all blending happens as expected.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 25777805,
-  "caption_left": "Bad Setup",
-  "image_right_id": 25777806,
-  "caption_right": "Good Setup",
-  "image_left": {
-    "id": 25777805,
-    "file_name": "VolumeBlendBad.png",
-    "file_size": 28137,
-    "content_type": "image/png",
-    "created_at": "2025-07-03T18:27:03.732+00:00",
-    "height": 289,
-    "width": 404,
-    "storage_key": "21f11bc7-df33-4e24-95f8-fa4929a2a3e3",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 25777806,
-    "file_name": "VolumeBlendGood.png",
-    "file_size": 34260,
-    "content_type": "image/png",
-    "created_at": "2025-07-03T18:27:03.827+00:00",
-    "height": 289,
-    "width": 404,
-    "storage_key": "24ee3cfd-f44a-4a25-b871-fb4b1eedb3a6",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "21f11bc7-df33-4e24-95f8-fa4929a2a3e3",
-  "image_right_storage_key": "24ee3cfd-f44a-4a25-b871-fb4b1eedb3a6",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Bad Setup](https://dev.epicgames.com/community/api/documentation/image/21f11bc7-df33-4e24-95f8-fa4929a2a3e3)
+
+_Bad Setup_
+
+![Good Setup](https://dev.epicgames.com/community/api/documentation/image/24ee3cfd-f44a-4a25-b871-fb4b1eedb3a6)
+
+_Good Setup_
 
 The difference between the both setup is the default value specified on the material (scalar or vector) parameters.
 The good setup has values that make the pass appear to not have any effect (e.g. multiply with white or lerp with 0).
@@ -188,24 +111,10 @@ If we are fully inside either of the volumes we also see the correct blending.
 
 **The good setup :** The transition of entering the camera the influence radius is well hidden and we see a smooth transition to the volume colors.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "All material instances properties are blended, no matter if the property checkbox is checked or not (in that case it blends the\nproperty from the parent). This is different from the post processing settings where an unchecked property is not having any effect.\nThis means if you blend a material instance, all properties are getting blended.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> All material instances properties are blended, no matter if the property checkbox is checked or not (in that case it blends the
+> property from the parent). This is different from the post processing settings where an unchecked property is not having any effect.
+> This means if you blend a material instance, all properties are getting blended.
 
 ## The Material Expression "SceneTexture"
 
@@ -330,65 +239,26 @@ The values are exposed as material parameters and need to have the exact name.
 
 Vector parameter:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "Engine.FilmWhitePoint",
-  "lines_of_code": 1,
-  "id": 73797,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo3Mzc5NywidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjMxOjA4KzAwOjAwIn0=--3bf50a99f2a4482397fcf41d30c1b10aba4a9dc1406e0cf44a00b519417af20d",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+Engine.FilmWhitePoint
 ```
 
 Scalar parameter:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "Engine.FilmSaturation\n\tEngine.FilmContrast",
-  "lines_of_code": 2,
-  "id": 73798,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo3Mzc5OCwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjMxOjA4KzAwOjAwIn0=--100742b2eeda6c8bf54b0e5d3cc513959486a90bef91aacf70d128516b2e8278",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+Engine.FilmSaturation
+	Engine.FilmContrast
 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "In order to get the parameters you need to create a material instance from the post process material.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> In order to get the parameters you need to create a material instance from the post process material.
 
 You still can use your own parameters and get them blended like other post process material settings.
 
 ## Known Issues
 
 - **Material expression SceneTexture** Separate Translucency does not work Certain lookups do not work in certain passes Material Functions may report an error but can still be used in a Material with the Post Process domain.
-- **Material** UV in the Post Process Material might not be in the 0-1 range (for example, in the editor when reducing the viewport size), which aligns with the lookup but makes it hard to implement something like a vignette effect. Outputting alpha is not yet supported. Use Opacity instead. Using World Position with [Temporal Anti-Aliasing Upsampling](https://dev.epicgames.com/documentation/unreal-engine/screen-percentage-with-temporal-upscale-in-unreal-engine?application_version=5.8) requires sampling the depth buffer after temporal upscaling (TAAU, DLSS, and Temporal Super Resolution) that will cause aliasing in the output since the use of it can not be anti-aliased. For this reason, we recommend making the effect take place before temporal upscaling.
+- **Material** UV in the Post Process Material might not be in the 0-1 range (for example, in the editor when reducing the viewport size), which aligns with the lookup but makes it hard to implement something like a vignette effect. Outputting alpha is not yet supported. Use Opacity instead. Using World Position with [Temporal Anti-Aliasing Upsampling](screen-percentage-with-temporal-upscale-in-unreal-engine.md) requires sampling the depth buffer after temporal upscaling (TAAU, DLSS, and Temporal Super Resolution) that will cause aliasing in the output since the use of it can not be anti-aliased. For this reason, we recommend making the effect take place before temporal upscaling.
 - **Blending** When blending two post process volumes with a Blend Radius, it is possible to see a non-soft transition. This can be avoided by using an unbound volume with a material instance setting that represents the default.
 
 ## FAQ
@@ -400,4 +270,4 @@ You still can use your own parameters and get them blended like other post proce
 - **How many passes I can use?** Each pass adds to the performance cost. Try to combine passes and activate passes only if needed. General game features e.g. noise could be added to the engine passes for better performance.
 - **How much CPU performance do I pay per post process and for blending?** Blending materials is very cheap. All material instances properties are getting blended and only one post process material pass with those settings gets rendered.
 - **I need to use "Before Tonemapper" to get proper TemporalAA. When I use a color, it is tone mapped and therefore looks different. How can I prevent that?** There is no easy solution. You would need to do an inverse tonemaping operation (expensive). The color also might appear different depending on eye adaptation. You could expose the EyeAdaptation level to the SceneTextures to compensate for that.
-- **How can I get a full dump of the post processing graph?** **r.CompositionGraphDebug** can log the graph into the console. Example:
+- **How can I get a full dump of the post processing graph?** **r.CompositionGraphDebug** can log the graph into the console. Example: ```cpp FRenderingCompositePassContext:Debug 'PostProcessing' --------- Node#1 'SceneColor' ePId_Output0 (2D 1136x768 PF_FloatRGBA RT) SceneColor Dep: 2 Node#4 'Velocity' ePId_Output0 (2D 1136x768 PF_G16R16 RT) Velocity Dep: 1 Node#2 'SceneDepthZ' ePId_Output0 (2D 1136x768 PF_DepthStencil) SceneDepthZ Dep: 1 Node#5 'MotionBlurSetup0MotionBlurSetup1' ePId_Input0: Node#4 @ ePId_Output0 'Velocity' ePId_Input1: Node#1 @ ePId_Output0 'SceneColor' ``` <!-- truncated: 10 of 22 lines --> — see [source](post-process-materials-in-unreal-engine.md)

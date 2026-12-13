@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of how to create Tile Sets and Tile Maps for use within Paper 2D.
+
 **Tile Sets** and **Tile Maps** within **Paper 2D**, provide a quick and easy way to layout the framework or "general layout" of your 2D levels.
 By creating and using a Tile Set (a collection of tiles pulled from a texture) with a Tile map (a 2D grid with a defined width and height in tiles), you can select various tiles to "paint" onto the Tile Map which can be used for your level layout.
 You can also paint tiles on multiple layers, each of which can specify which tile should appear in each cell of the map for that particular layer.
@@ -39,9 +41,9 @@ You can create Tile Sets inside the **Content Browser**, similar to other assets
 2. The Tile Set will automatically be created/named based on the Texture you supplied.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4e75f21d-13cd-4aa8-9b27-e5e931ce6fb1/autocreate.png)
-
-
-   You can rename the asset by selecting it and pressing **F2** or **Right-clicking** on it and choosing **Rename**.
+   > [!NOTE]
+   >
+   > You can rename the asset by selecting it and pressing **F2** or **Right-clicking** on it and choosing **Rename**.
 3. **Double-click** on the asset to open it up in the **Tile Set Editor** window.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fddef5f1-732c-486f-8dab-380833be6d24/createdtitleset.png)
@@ -61,9 +63,9 @@ You will more than likely need to configure your Tile Set to ensure that you are
 Inside the **Viewport**, **Left-clicking** on your Tile Sheet will display a white tile selection box indicating the currently selected tile.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7a12b3ec-11b6-4b4a-9cfa-0a777fb842cc/defaultsettings.png)
-
-
-**Right Mouse Button** drag inside the Viewport to pan and use the **Mouse Wheel** to zoom in/out on your Tile Sheet.
+> [!TIP]
+>
+> **Right Mouse Button** drag inside the Viewport to pan and use the **Mouse Wheel** to zoom in/out on your Tile Sheet.
 
 Above, the default **Tile Width** and **Tile Height** (in pixels) of 32 is being used represented by the white selection box. Unfortunately our tiles are larger than the default values and we want our Tile Width and Height to encompass our entire tile (represented by the yellow box outline).
 
@@ -72,6 +74,8 @@ Inside the **Tile Editor** preview window the currently selected Tile and its as
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/50518b29-5e64-4051-9221-5a2b8d1381d5/currentlyselectedtile.png)
 
 In our example, we've increased the *Tile Width* and *Tile Height* to 64 to match our tile size.
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f4ca6373-5ccf-4ebf-ae7d-e8e1776ae263/updatedtilesheet.png)
 
 *Click for full view.*
 
@@ -105,9 +109,9 @@ Also inside the **Details** panel, you can specify per tile settings (such as ap
 3. In the **Details** panel under the **Sprite** section, find the selected tile and change to the desired **Geometry Type**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/76fe6478-c778-46c9-8a08-d5e5cb22bdd1/collision_3.png)
-
-
-   For information on sprite collision types, see the [**Sprite Collision**](https://dev.epicgames.com/documentation/unreal-engine/paper-2d-sprite-collision-in-unreal-engine?application_version=5.8) documentation.
+   > [!NOTE]
+   >
+   > For information on sprite collision types, see the [**Sprite Collision**](paper-2d-sprite-collision-in-unreal-engine.md) documentation.
 
 This will set this tile up for collision based on the specified geometry type and shape used. For the collision to actually take effect in-game, when creating your **Tile Map** you will need to set the **Sprite Collision Domain** (see below for information on creating/using Tile Maps).
 
@@ -164,7 +168,9 @@ As noted in the Tile Set section, once you've specified which tiles use collisio
 
 You can set the collision thickness (which is the extrusion thickness of collision geometry when using a 3D collision domain) as well as the Collision Domain itself (which determines if the Tile Map should have collision geometry and participate in the physical world).
 
-The **Use 2D Physics** option is currently experimental and may not work properly, it is suggested that the **Use 3D Physics** option be used instead.
+> [!WARNING]
+>
+> The **Use 2D Physics** option is currently experimental and may not work properly, it is suggested that the **Use 3D Physics** option be used instead.
 
 When you play in your level, you can check which tiles have collision and which do not with the **Show Collision** console command.
 
@@ -210,9 +216,9 @@ Below is an example of a typical workflow for creating a Tile Map.
 8. Be sure to enable collision from the **Collision** section of the **Details** panel.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5c3289d1-00cf-4aa3-b83b-a0fb20cfd75b/collision_4.png)
-
-
-   You must have specified in your Tile Set which tiles have collision and which do not for collision to take effect.
+   > [!NOTE]
+   >
+   > You must have specified in your Tile Set which tiles have collision and which do not for collision to take effect.
 9. Drag the Tile Map asset into your level and scale or move based on your needs.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/caadea1a-2ceb-451a-9d11-5bbf7cfc68ff/examplegameimage.png)

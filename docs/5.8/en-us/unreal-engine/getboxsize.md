@@ -1,6 +1,6 @@
 # Get Box Size
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetBoxSize
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getboxsize
 
 > Application Version: 5.8
 

@@ -4,14 +4,16 @@
 
 > Application Version: 5.8
 
+An Overview of the Context Switches in Unreal Insights.
+
 ## Context Switches
 
 A **Context Switch** stores the state of a process or a thread, so it can be restored and resume execution at a later point. When attempting to profile Context Switches with a Launcher Build, You will want to ensure that you enable "Editor Symbols for Debugging" from the Options for your Engine Version.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0e816fdb-8978-426b-aa47-4f14f27a85f5/editorsymbolsfordebugging.png)
-
-
-Context Switches are supported on Windows, XB1/XSX, and PS4/PS5 platforms.
+> [!NOTE]
+>
+> Context Switches are supported on Windows, XB1/XSX, and PS4/PS5 platforms.
 
 1. You can enable the **ContextSwitch** trace channel in the command line:
 
@@ -20,7 +22,9 @@ Context Switches are supported on Windows, XB1/XSX, and PS4/PS5 platforms.
    		
    ```
 
-   On Windows, depending on your user permission settings your project runtime should be "run as administrator".
+   > [!WARNING]
+   >
+   > On Windows, depending on your user permission settings your project runtime should be "run as administrator".
 2. Open your trace file in Unreal Insights, If a session has the `ContextSwitch` trace event enabled, then the following information will be displayed in the Timing Insights view:
 
 a) Additional CPU Core tracks. One for each CPU core in the recorded trace; shows timing events indicating what thread does execute on the respective CPU core. "Unknown" timing events indicate execution of threads from other applications / processes or from the OS.

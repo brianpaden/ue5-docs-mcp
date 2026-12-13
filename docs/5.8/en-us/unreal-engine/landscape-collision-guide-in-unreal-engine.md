@@ -4,11 +4,15 @@
 
 > Application Version: 5.8
 
+Collision settings for Landscape.
+
 ## Landscape Collision
 
 The Unreal Engine 5 (UE5) Landscape system enables you to specify the detail level of the geometry used for both simple and complex collisions for the entire Landscape as a whole or on a per-Component basis. In the following sections, we will go over how to use the system as well as any relevant information you must know before using this in your UE5 projects.
 
-For this example, we are using the Content Examples project, specifically the Landscapes map, that can be found in the **Learn** tab of the UE5 Launcher.
+> [!NOTE]
+>
+> For this example, we are using the Content Examples project, specifically the Landscapes map, that can be found in the **Learn** tab of the UE5 Launcher.
 
 ### Collision Mip Level
 
@@ -23,6 +27,8 @@ If you select any Landscape Actor that has been placed in a level and go to the 
 
 You can visualize the Landscape collision geometry using the Playeer Collision Viewmode. To enable this view mode, go to the **View Mode** menu in the Editor viewport toolbar and select either **Player Collision** or **Visibility Collision**.
 
+![Collision Visualization](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3dfb2fe2-8733-4cce-abb0-e9328237a652/13-collision-visualization.png)
+
 Click image for full size.
 
 |  |  |
@@ -35,6 +41,8 @@ Click image for full size.
 To set the complexity for both simple and complex Landscape collision you will need to do the following:
 
 1. Select your Landscape Terrain in the Editor viewport. In the **Details** panel, expand the **Collision** section.
+
+   ![Details Panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b524ebe8-0618-45ac-b9cc-7b71f8856cca/16-lsc-collision.png)
 
    Click for full image.
 2. Under the **Collision** section, find the **Collision Mip Level** option. Set the value from **0** to **5** and then press the **Enter** key to apply the change. The gray collision mesh in the level updates automatically to reflect the changes.
@@ -49,8 +57,12 @@ You can set the complexity of both the simple and complex Landscape collision me
 
 1. Select your Landscape and in the **Details** panel and expand the **Collision** section.
 
+   ![Details Panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4906addb-a212-4ee8-b747-e63d918e4063/19-lsc-collision-01.png)
+
    Click for full image.
 2. Set the **Collision Mip Level** to a value of **0** and **Simple Collision Mip Level** to a value of **2**.
+
+   ![Details Panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/93cc19bb-6874-45e6-b39f-132b3c540b82/20-lsc-collision-04.png)
 
    Click for full image.
 
@@ -60,9 +72,9 @@ In the following image comparison, you can see what happens to the Landscape col
 
 ![Visibility Collision|Collision Mip Level = 0](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/80502a7c-536d-4c4d-859c-e9c60858abc2/22-collision-mip-level-0.png "Visibility Collision Collision Mip Level 0")
 
-
-
-For most cases, you will want to leave the **Collision Mip Level** at 0 and then use 1 or 2 for the **Simple Collision Mip Level**. Using any higher numbers will start to show inaccuracies between the player and collision.
+> [!NOTE]
+>
+> For most cases, you will want to leave the **Collision Mip Level** at 0 and then use 1 or 2 for the **Simple Collision Mip Level**. Using any higher numbers will start to show inaccuracies between the player and collision.
 
 ### Setting Collision Mip Level Per Landscape Components
 
@@ -72,23 +84,37 @@ To set the Collision Mip Level for an individual component in your project, you 
 
 1. From the **Modes** dropdown, click on the Landscape option and make sure the **Manage** tab is selected.
 
+   ![Modes Panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e0a699ae-e711-4b89-98e9-a2cff01c1a58/23-landscape-cc-1.png)
+
    Click for full image.
+
+   ![Landscape Panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/390357e8-2227-4510-8f01-08affdff0b2f/24-select.png)
 
    Click for full image.
 2. Select a few Landscape components by clicking on them with the **Left Mouse Button**. The selected Landscape Components are highlighted in red.
 
+   ![Select a few Landscape components](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/baa08444-d4d8-4ce2-883f-a0b4656a5c2c/25-select-cc.png)
+
    Click for full image.
 3. In the **Details** panel, expand the **Landscape Component** section and change both the **Collision Mip Level** and **Simple Collision Mip Level** to **5**.
+
+   ![Details Panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/735ac615-f898-4a42-b91c-b9df2d377e3e/26-collision-mip-level-cc.png)
 
    Click for full image.
 4. In the Landscape **Manage** section under **Tool Settings**, press the **Clear Component Selection** button to deselect any currently selected Landscape components.
 
+   ![Clear Selected Component](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/78c8b43e-e8a3-4817-9cb3-c1b6a399d02a/27-clear-selected-comps.png)
+
    Click for full image.
 5. Select a few more Landscape components and this time set both Collision Mip levels to a value of 2.
+
+   ![Landscape Component](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e116619c-4e4b-4237-8b32-b588be3a7410/28-landscape-component-cc.png)
 
    Click for full image.
 
 In the following image, the Collision Mip level for each of the four outlined Landscape Component has been set to a different level.
+
+![Collision Mip level](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/40310b65-c6e6-439e-90dc-2f827e4805f5/29-collision-cc.png)
 
 Click for full image.
 

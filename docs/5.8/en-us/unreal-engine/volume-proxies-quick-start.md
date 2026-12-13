@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A quick guide on getting started with Audio Gameplay Volume Proxies.
+
 You can use **Volume Proxy Components** to interact with the **Audio Gameplay Volume** system without a traditional Audio Gameplay Volume object.
 
 This guide will teach you how to create dynamic volumes using both Proxy types: **Primitive** and **Condition**.
@@ -11,7 +13,7 @@ This guide will teach you how to create dynamic volumes using both Proxy types: 
 ## Prerequisites
 
 * Create a new [First Person Template](https://dev.epicgames.com/documentation/404) project.
-* Enable the Audio Gameplay Volumes [plugin](https://dev.epicgames.com/documentation/unreal-engine/working-with-plugins-in-unreal-engine?application_version=5.8) from the **Plugin** panel by selecting **Edit > Plugins**, using the search bar to find the plugin, and then clicking the corresponding checkbox.
+* Enable the Audio Gameplay Volumes [plugin](working-with-plugins-in-unreal-engine.md) from the **Plugin** panel by selecting **Edit > Plugins**, using the search bar to find the plugin, and then clicking the corresponding checkbox.
 
 ## 1 - Set Up an Ambient Volume Sound Class
 
@@ -37,7 +39,9 @@ Create and configure a new **Sound Class** for the project to support Audio Game
 
 Create a new Blueprint Actor with a Reverb Component as a base for the Proxy Components you will add in following steps.
 
-You can add Proxy Components to **any** Blueprint Actor. Audio Gameplay Volume Components attached to that Proxy Actor will function as if they were on a traditional Audio Gameplay Volume object.
+> [!NOTE]
+>
+> You can add Proxy Components to **any** Blueprint Actor. Audio Gameplay Volume Components attached to that Proxy Actor will function as if they were on a traditional Audio Gameplay Volume object.
 
 1. Create a new Blueprint Actor for the Audio Gameplay Volume Proxy.
 
@@ -83,7 +87,9 @@ Add the base Volume Proxy Component and then set its type to Primitive.
 
 Add a Static Mesh and configure its collision so you can enter and exit it.
 
-Primitive Proxies do not currently support Actors with multiple Static Mesh components. A warning will appear in the Output log if you use such an Actor.
+> [!WARNING]
+>
+> Primitive Proxies do not currently support Actors with multiple Static Mesh components. A warning will appear in the Output log if you use such an Actor.
 
 1. Add any Static Mesh Component.
 

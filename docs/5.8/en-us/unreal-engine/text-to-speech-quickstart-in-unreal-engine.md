@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to create and enable a simple Text To Speech widget.
+
 This guide describes how to create and enable a simple **Text To Speech** widget with two buttons. Each button vocalizes a text string when a user clicks it.
 
 ## Required Knowledge and Setup
@@ -12,7 +14,7 @@ Before you can complete the steps outlined on this page:
 
 1. Make sure you're familiar with the basic principles of the Unreal Motion Graphics (UMG) UI Editor.
 2. Create a new Unreal Engine project. You can use any template you like.
-3. Enable the Text To Speech plugin for your project. If you need more help with completing this step, refer to the [Working with Plugins](https://dev.epicgames.com/documentation/unreal-engine/working-with-plugins-in-unreal-engine?application_version=5.8) page.
+3. Enable the Text To Speech plugin for your project. If you need more help with completing this step, refer to the [Working with Plugins](working-with-plugins-in-unreal-engine.md) page.
 
 ## Create a New Widget Blueprint
 
@@ -47,9 +49,9 @@ Next, add your widget to the Level Blueprint so that it will be drawn on-screen 
 4. Drag from the **Add to Viewport** node's execute pin and create a **Set Input Mode UI Only** node.
 
    ![Create a Set Input Mode UI Only node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/907e1d57-d129-4396-ba8e-9d6e306a6d34/7-set-input-mode-ui-only.png)
-
-
-   This node tells your Widget the only game element that responds to player input is the UI. Any other input from the user will not translate to gameplay actions, even if an action is bound to that control.
+   > [!TIP]
+   >
+   > This node tells your Widget the only game element that responds to player input is the UI. Any other input from the user will not translate to gameplay actions, even if an action is bound to that control.
 5. Right-click in a free area of the **Blueprint Editor** and create a **Get Player Controller** node.
 
    ![Create a Get Player Controller node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/14da65bf-179c-4c2e-8933-716c052b8c8c/8-create-get-player-controller-node.png)
@@ -73,6 +75,8 @@ Next, add your widget to the Level Blueprint so that it will be drawn on-screen 
 
 Your finished Level Blueprint should look like this:
 
+![Finished Level Blueprint](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ec224b95-aae4-45d7-a433-ecf898bc1e30/12-finished-level-blueprint.png)
+
 Click the image for full size.
 
 You can now close the Level Blueprint.
@@ -90,9 +94,9 @@ Next, create a channel for each button to "speak" on, and enter the text strings
 3. Right-click in the graph and create a new **Get TextToSpeechEngineSubsystem** node.
 
    ![Create a Get Text To Speech Engine Subsystem node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/faed9bdb-bc5a-4040-b4b5-23b9afc1a580/14-create-get-tts-subsystem-node.png)
-
-
-   If you can't see this node, make sure that the **Text To Speech** plugin is enabled for your project.
+   > [!TIP]
+   >
+   > If you can't see this node, make sure that the **Text To Speech** plugin is enabled for your project.
 4. Drag from the **Text to Speech Engine Subsystem** node and create a new **Add Default Channel** node. Connect the **On Clicked** event to the **Add Default Channel** node **input** pin.
 
    ![Create an Add Default Channel node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/242e86d9-c772-492f-80ab-cafe45ff2c5c/15-create-add-default-channel-node.png)
@@ -108,6 +112,8 @@ Next, create a channel for each button to "speak" on, and enter the text strings
 8. Connect the **Channel One** variable you created in step 4 to the **Channel ID** pin on the **Activate Channel** node.
 
    At this stage, your Blueprint should look like this:
+
+   ![Partial Widget Blueprint](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/807728bf-ab28-4fc8-9cc9-74149d676ec6/19-partial-widget-blueprint.png)
 
    Click the image for full size.
 9. Drag again from the **Text to Speech Engine Subsystem** node and create a new **Speak on Channel** node. Connect the **Activate Channel** node output pin to the **Speak on Channel** node input pin.
@@ -125,10 +131,14 @@ Next, create a channel for each button to "speak" on, and enter the text strings
     ![Enter the string to be spoken](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d6b8ae78-89af-4a9f-9b0d-bbfeb54535c8/23-enter-string-to-speak.png)
 14. Repeat steps 1-12 above for the second button you created, changing Channel One to Channel Two where appropriate.
 
-    You can click and drag to select multiple Blueprint nodes, then copy and paste them. This reduces the need for manual step duplication.
+    > [!TIP]
+    >
+    > You can click and drag to select multiple Blueprint nodes, then copy and paste them. This reduces the need for manual step duplication.
 15. **Compile** and **Save** the Blueprint.
 
 Your finished Widget Blueprint should now look like this:
+
+![Finished Widget Blueprint](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b4c17fd2-1d07-4010-9a8f-6de321421298/23-finished-widget-blueprint.png)
 
 Click the image for full size.
 

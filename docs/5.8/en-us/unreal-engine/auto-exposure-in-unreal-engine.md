@@ -4,7 +4,11 @@
 
 > Application Version: 5.8
 
+The automatic adjustment of scene exposure to simulate eye adaptation from changes in brightness.
+
 The **Post Process Volume** provides controls for setting up **Exposure** (more commonly called eye adaptation), which automatically adjusts how bright or darker the scene looks. This effect recreates the experience of human eyes adjusting to different lighting conditions, like when walking from a dimly lit interior to a brightly lit exterior, or the other way around.
+
+[Video: 1\_h5de96jc](https://dev.epicgames.com/community/api/cms/videos/1_h5de96jc/embed.html)
 
 ## Exposure Metering Modes
 
@@ -45,9 +49,11 @@ Exposure in the following formula defines the relationship between the scene sur
 	B = Exposure * L
 ```
 
-You can verify this formula's result by disabling the tonemapper through the viewport show flags (**Show > Post Processing**), and inspect the scene brightness using the Pixel Inspector. Also note that the [editor EV100 override setting](https://dev.epicgames.com/documentation/unreal-engine/auto-exposure-in-unreal-engine?application_version=5.8#editorviewportoverride) directly sets the EV100 exposure used in this equation.
+You can verify this formula's result by disabling the tonemapper through the viewport show flags (**Show > Post Processing**), and inspect the scene brightness using the Pixel Inspector. Also note that the [editor EV100 override setting](auto-exposure-in-unreal-engine.md#editorviewportoverride) directly sets the EV100 exposure used in this equation.
 
-The **Exposure Compensation** (also called **ExpComp** for short) defines an additional scale of 2^ExpComp on top of the exposure computed from the current metering mode, except when using the EV100 editor override.
+> [!NOTE]
+>
+> The **Exposure Compensation** (also called **ExpComp** for short) defines an additional scale of 2^ExpComp on top of the exposure computed from the current metering mode, except when using the EV100 editor override.
 
 ## Local Exposure
 
@@ -59,11 +65,11 @@ Projects using dynamic time-of-day systems can encounter scenes with both under 
 
 ![With Local Exposure](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/57fe6a7b-bc9c-41e0-b71a-007c535d051f/local-exposure-enabled.png)
 
+> [!NOTE]
+>
+> Local Exposure helps achieve a more consistent final image when carefully crafted lighting per scene is not feasible, and it should always be set up when using [Lumen Global Illumination](https://dev.epicgames.com/documentation/404).
 
-
-Local Exposure helps achieve a more consistent final image when carefully crafted lighting per scene is not feasible, and it should always be set up when using [Lumen Global Illumination](https://dev.epicgames.com/documentation/404).
-
-[Local Exposure settings](https://dev.epicgames.com/documentation/unreal-engine/auto-exposure-in-unreal-engine?application_version=5.8#localexposuresettings) are found in the Post Process Volume settings under the **\*Lens > Local Exposure** category.
+[Local Exposure settings](auto-exposure-in-unreal-engine.md#localexposuresettings) are found in the Post Process Volume settings under the **\*Lens > Local Exposure** category.
 
 ![Post Process Volume Local Exposure settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9afc8642-9022-4fba-ada5-0ef62fd41793/local-exposure-settings.png)
 
@@ -92,6 +98,8 @@ In the Level Viewport with the "HDR (Eye Adaptation)" visualization mode enabled
 
 The example scene above shows the **Average Scene EV100** is 0.548, which translates to the plugged-in value of the X-axis of the Curve Asset (shown below). This also returns the value of 0.864 for the **Exposure Compensation (Curve)** value.
 
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0d0c9b8f-9d8f-40e3-8d8e-f86927fdf7f3/expcompcurveasset2.png)
+
 Click image for full size.
 
 The Exposure Compensation values are split into their own *settings* and *curve* values, giving you more precise control over how you adjust them. They also provide an explanation why the exposure compensation is behaving in a specific way by separating these values.
@@ -118,9 +126,9 @@ By weighting pixels in the mask toward the center of the screen, bright objects 
 
 ![With an Exposure Metering Mask](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6da66722-733f-483b-a434-8b9be6396a2f/expmetmask_enabled.png)
 
-
-
-The console command **r.EyeAdaptation.Focus** was removed from Unreal Engine 4.25 and newer. This command applied weighting values uniformly across the screen, providing similar functionality that is now handled by creating your own metering mask. Also, this command only supported Auto Exposure Basic metering mode, while the exposure metering mask supports both Histogram and Basic metering modes.
+> [!NOTE]
+>
+> The console command **r.EyeAdaptation.Focus** was removed from Unreal Engine 4.25 and newer. This command applied weighting values uniformly across the screen, providing similar functionality that is now handled by creating your own metering mask. Also, this command only supported Auto Exposure Basic metering mode, while the exposure metering mask supports both Histogram and Basic metering modes.
 
 ### Exposure Change Speed and Movement
 
@@ -175,7 +183,9 @@ For any Unreal Engine project which has **Mobile HDR** enabled in the project se
 * Set the console variable **r.Mobile.EyeAdaptation** to be **1**. This should be enabled by default.
 * Set the console variable **r.EyeAdaptationQuality** should be set to a value greater than 0.
 
-Configure these console variables in your `BaseScalability.ini` configuration file under the **[PostProcessQuality]** section. When using defined profiles for specific devices, set the console variable **sg.PostProcessQuality** in the `BaseDeviceProfiles.ini`. Note that all devices are enabled by default, except **Android\_Low**.
+> [!NOTE]
+>
+> Configure these console variables in your `BaseScalability.ini` configuration file under the **[PostProcessQuality]** section. When using defined profiles for specific devices, set the console variable **sg.PostProcessQuality** in the `BaseDeviceProfiles.ini`. Note that all devices are enabled by default, except **Android\_Low**.
 
 ## Game Settings
 
@@ -311,6 +321,8 @@ The histogram chart consists of a range of exposure values measured in the curre
 * The **white** line is the *final* EV100 exposure value after adjusting the exposure compensation in the post process settings.
   + This is the actual exposure value in the current view after exposure compensation. The white and purple lines will maintain a distance set by the exposure compensation. In the example above, there is an exposure compensation of 2 where the white and purple lines keep that distance from one another.
 
+[Video: 1\_51mdcjip](https://dev.epicgames.com/community/api/cms/videos/1_51mdcjip/embed.html)
+
 In this example scene, if the Exposure Compensation is changed in the Post Process Volume **Exposure** settings, that value is reflected in the list of exposure settings in the Level Viewport. The difference offset for exposure compensation is reflected in the chart by the separation of the actual exposure (purple) and final exposure (white) lines.
 
 In the chart, the far edges represents the auto exposure adaptation ranges set by **Histogram Log Min** and **Histogram Log Max** (or **Histogram Min EV100** and **Histogram Max EV100** when the project setting **Extend default luminance range in Auto Exposure settings** is enabled).
@@ -323,6 +335,8 @@ This mode provides a visualization of different pixel values to ensure that very
 
 Red pixels represent anything *below* the auto exposure adaptation ranges set by **Histogram Log Min** (or **Histogram Min EV100**). Blue pixels represent anything *above* the auto exposure adaptation ranges set by **Histogram Log Max** (or **Histogram Max EV100**). These pixel ranges ensures that the values set for **Low Percent** and **High Percent** are removing these unwanted pixels from being calculated.
 
-This debug visualization mode requires that the **HDR (Eye Adaptation)** visualization mode first be enabled.
+> [!NOTE]
+>
+> This debug visualization mode requires that the **HDR (Eye Adaptation)** visualization mode first be enabled.
 
 Enable this visualization mode using the command **r.EyeAdaptation.VisualizeDebugType 1**.

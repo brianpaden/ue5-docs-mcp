@@ -1,6 +1,6 @@
 # SetVertexColorFromVertexIndices
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SetVertexColorFromVertexIndices
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setvertexcolorfromvertexindices
 
 > Application Version: 5.8
 

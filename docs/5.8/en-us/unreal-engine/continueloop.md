@@ -1,6 +1,6 @@
 # Continue Loop
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/ContinueLoop
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/continueloop
 
 > Application Version: 5.8
 

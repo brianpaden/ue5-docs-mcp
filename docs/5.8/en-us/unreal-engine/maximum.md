@@ -1,8 +1,10 @@
 # Maximum
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Maximum
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/maximum
 
 > Application Version: 5.8
+
+Returns the larger of the two values Returns the larger of the two values each component
 
 ### Description
 

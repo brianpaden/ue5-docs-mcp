@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Audio Volume reference details
+
 Several properties can be adjusted from the **Details** panel on this volume to allow for more control over its effects as seen below.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/27a57d29-946c-4210-9ff9-9062419139eb/audiovolume.png)

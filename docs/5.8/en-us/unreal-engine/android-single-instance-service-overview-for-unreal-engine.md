@@ -4,14 +4,16 @@
 
 > Application Version: 5.8
 
+A plugin that enables Unreal Engine to run as an Android Service.
+
 **Android Single Instance Service** (ASIS) is a plugin that enables you to run Unreal Engine as an Android service. Instead of shipping a self-contained full-screen application (app for short), the engine runs inside a long-lived Android Service, which native Android applications then connect to. This allows for the service to render content from Unreal Engine into external Android surfaces that the native app owns and sizes to that surface.
 
-Normally, each Unreal Android app is a self-contained APK that owns the whole screen and runs its own engine process. However, that model doesn’t fit systems where the Android side owns the user interface (UI) and wants Unreal-rendered content embedded inside native app windows. For example, an automotive HMI / vehicle cockpit where the Android system UI arranges the surfaces and Unreal fills them with live 3D content.
+Normally, each Unreal Android app is a self-contained APK that owns the whole screen and runs its own engine process. However, that model doesn’t fit systems where the Android side owns the user interface (UI) and wants Unreal-rendered content embedded inside native app windows. For example, an automotive HMI / vehicle cockpit where the Android system UI arranges the surfaces and Unreal Engine fills them with live 3D content.
 
 ASIS splits the system into two cooperating apps:
 
 - **The Unreal APK** runs the engine inside an Android Service — a single, long-lived engine instance.
-- **A separate native “client” APK** (yours) binds to that service, hands it Android surfaces (SurfaceView / TextureView), and drives them. The client owns the Android UI and layout, Unreal only renders into the surface it is given.
+- **A separate native “client” APK** (yours) binds to that service, hands it Android surfaces (SurfaceView / TextureView), and drives them. The client owns the Android UI and layout, Unreal Engine only renders into the surface it is given.
 
 ## What Purpose Does ASIS Serve?
 
@@ -38,24 +40,8 @@ Below are the essential concepts of how ASIS operates.
 | **Client ID / Attach ID** | The client identifies each surface with a Client ID (an int32 that you choose). Internally, the engine pairs the surface (`AttachId`) with a registered client source that shares the same client ID. The surface and the client source can arrive in either order, the view is created once both are present. |
 | **Helper Libraries** | Two AARs (Android Archives) are generated alongside the APK: `asiscommon` shared message types) and `asisclientlib` (client-side connection API). Your client app links against these to talk to the service. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The service runs as a foreground service of type <code class=\"inline-code\">mediaPlayback</code>. It requires the corresponding runtime permissions, which are automatically added by the plugin. See <a data-document-id=\"4986629\" href=\"https://dev.epicgames.com/documentation/unreal-engine/packaging-and-running-an-asis-project-with-unreal-engine?application_version=5.8\">Packaging and Running an ASIS Project</a> for more information. ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The service runs as a foreground service of type `mediaPlayback`. It requires the corresponding runtime permissions, which are automatically added by the plugin. See [Packaging and Running an ASIS Project](packaging-and-running-an-asis-project-with-unreal-engine.md) for more information.
 
 ### ASIS System Architecture
 
@@ -63,22 +49,22 @@ One Unreal APK hosts a single engine instance behind a bound foreground service.
 
 On Unreal Engine’s side, every extra view is paired with a **client source**, such as a camera, player controller, or game instance viewport) that shares the same **client ID** as the surface.
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/26b419b2-665d-4562-9002-5f414a496aba)
+![Image](https://dev.epicgames.com/community/api/documentation/image/a8a6f034-7eae-43be-9030-c53ee179d57f)
 
 ## About the ASIS Plugin and Toolchain
 
 Here are few things you’ll need to get you started using ASIS with your project:
 
 - **ASIS requires a source build of Unreal Engine 5.8 or later.** The plugin modifies the engine’s Android platform code base (engine Android runtime and Java GameActivity-level integration. For licensees, you can access the source code through Perforce with your credentials, or for non-licensees, you can access source code through the Epic Games GitHub repository. Additionally, the plugin itself is located here, which is only present in a source build: `Engine\Restricted\LimitedAccess\Plugins\HMI`. For information on this procedure, see Building Unreal Engine from Source.
-- **Setup the Android SDK / NDK / JDK** Setup the Android toolchain using these guides: [Automated Android SDK, NDK, and JDK Setup](https://dev.epicgames.com/documentation/unreal-engine/automated-android-sdk-ndk-and-jdk-setup-in-unreal-engine?application_version=5.8) (recommended) [Manual Android SDK Setup with Android Studio](https://dev.epicgames.com/documentation/unreal-engine/manual-android-sdk-setup-with-android-studio-for-unreal-engine?application_version=5.8)
+- **Setup the Android SDK / NDK / JDK** Setup the Android toolchain using these guides: [Automated Android SDK, NDK, and JDK Setup](automated-android-sdk-ndk-and-jdk-setup-in-unreal-engine.md) (recommended) [Manual Android SDK Setup with Android Studio](manual-android-sdk-setup-with-android-studio-for-unreal-engine.md)
 
-For additional information and steps, see [Setting Up an ASIS Project](https://dev.epicgames.com/documentation/unreal-engine/setting-up-an-asis-project-in-unreal-engine?application_version=5.8).
+For additional information and steps, see [Setting Up an ASIS Project](setting-up-an-asis-project-in-unreal-engine.md).
 
 ## PLUGIN PROJECT SETTINGS
 
 In **Edit > Project Settings > Plugins > Android Single Instance Service**, enable:
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/a2c02161-8583-4753-93bc-e53fed7b41c9)
+![Image](https://dev.epicgames.com/community/api/documentation/image/76edaa84-1c75-4bf0-979f-fffedcd4f2b6)
 
 | Setting | Config Key | Purpose |
 | --- | --- | --- |
@@ -88,18 +74,9 @@ In **Edit > Project Settings > Plugins > Android Single Instance Service**, enab
 
 These project settings map to `UAndroidSingleInstanceServiceRuntimeSettings` and are written to **DefaultEngine.ini.**
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "config",
-  "title": "",
-  "code_preview": "[/Script/AndroidSingleInstanceServiceEditor.AndroidSingleInstanceServiceRuntimeSettings]\nbEnableASISPlugin=True\nbCompileASISProject=True\nbEnableAsisLibGeneration=True\n",
-  "lines_of_code": 4,
-  "id": 223548,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMjM1NDgsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo1Mjo0MiswMDowMCJ9--64450f600a1c9069a9431d8e77e48fe642381e430aeead4bfe55f7cb2de84bc6",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```ini
+[/Script/AndroidSingleInstanceServiceEditor.AndroidSingleInstanceServiceRuntimeSettings]
+bEnableASISPlugin=True
+bCompileASISProject=True
+bEnableAsisLibGeneration=True
 ```

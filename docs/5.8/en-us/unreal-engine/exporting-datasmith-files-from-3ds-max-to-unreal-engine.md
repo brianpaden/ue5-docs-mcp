@@ -4,15 +4,19 @@
 
 > Application Version: 5.8
 
+Describes how to export a 3ds Max scene to a Datasmith file that you can import into Unreal Engine.
+
 You can export **3ds Max** content as `.udatasmith` files that you can import into **Unreal Engine**. You can export an entire scene, or a specific selection. In either case, **Datasmith** only exports objects that are visible in 3ds Max.
 
-To import a `.udatasmith` file into Unreal Engine, your Unreal Engine project must have the Datasmith Importer plugin enabled. If you don't enable the plugin, you won't see the Datasmith options in Unreal Engine. For more information, see [Enable the Datasmith Importer Plugin](https://dev.epicgames.com/documentation/unreal-engine/using-datasmith-with-3ds-max-in-unreal-engine?application_version=5.8#enablethedatasmithimporterplugin).
+> [!NOTE]
+>
+> To import a `.udatasmith` file into Unreal Engine, your Unreal Engine project must have the Datasmith Importer plugin enabled. If you don't enable the plugin, you won't see the Datasmith options in Unreal Engine. For more information, see [Enable the Datasmith Importer Plugin](using-datasmith-with-3ds-max-in-unreal-engine.md#enablethedatasmithimporterplugin).
 
 ## Export a .udatasmith File
 
 From the Datasmith tab of the 3ds Max ribbon, do the following:
 
-1. Configure the export settings as needed (see [Export Settings](https://dev.epicgames.com/documentation/unreal-engine/exporting-datasmith-files-from-3ds-max-to-unreal-engine?application_version=5.8#exportsettings) below).
+1. Configure the export settings as needed (see [Export Settings](exporting-datasmith-files-from-3ds-max-to-unreal-engine.md#exportsettings) below).
 2. If you plan to export a specific selection, select the objects you want to export. If you plan to export the entire scene, skip this step.
 3. Do one of the following:
    a. To export the entire scene, click **Export**.
@@ -31,7 +35,7 @@ Expand the File Export panel to display the following settings:
 | --- | --- |
 | Export | Exports the 3ds Max Scene to a `.udatasmith` file that you can import into Unreal Engine, or an Unreal Engine-based application such as Twinmotion, or an Unreal Engine runtime application. Datasmith only exports visible objects. |
 | Export Selected | Exports currently selected objects in the 3ds Max scene to a `.udatasmith` file that you can import into Unreal Engine, or an Unreal Engine-based application such as Twinmotion, or an Unreal Engine runtime application. Datasmith only exports visible objects. |
-| Animated Transforms | Specifies how the Datasmith exporter handles objects with animated 3D transforms.   * **Current Frame Only**: Datasmith exports objects in the scene as they appear in the current frame, without any animation data. * **Active Time Segment**: Datasmith exports animation data for any objects whose 3D transforms are animated in the active time segment in the 3ds Max timeline.   The Datasmith importer converts animation data into a [Level Sequence](https://dev.epicgames.com/documentation/unreal-engine/creating-level-sequences-with-dynamic-transforms-in-unreal-engine?application_version=5.8), which you can use to play back the animations in Unreal Engine. |
+| Animated Transforms | Specifies how the Datasmith exporter handles objects with animated 3D transforms.   * **Current Frame Only**: Datasmith exports objects in the scene as they appear in the current frame, without any animation data. * **Active Time Segment**: Datasmith exports animation data for any objects whose 3D transforms are animated in the active time segment in the 3ds Max timeline.   The Datasmith importer converts animation data into a [Level Sequence](creating-level-sequences-with-dynamic-transforms-in-unreal-engine.md), which you can use to play back the animations in Unreal Engine. |
 
 ### Settings panel Settings
 

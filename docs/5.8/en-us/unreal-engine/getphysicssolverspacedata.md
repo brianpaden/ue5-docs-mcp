@@ -1,6 +1,6 @@
 # Get Physics Solver Space Data
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetPhysicsSolverSpaceData
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getphysicssolverspacedata
 
 > Application Version: 5.8
 

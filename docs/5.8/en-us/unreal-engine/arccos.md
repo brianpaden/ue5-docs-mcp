@@ -1,8 +1,10 @@
 # ArcCos
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/ArcCos
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/arccos
 
 > Application Version: 5.8
+
+ArcCos (v1) ArcCos(A) returns a value in radians
 
 ### Description
 

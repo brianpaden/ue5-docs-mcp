@@ -1,6 +1,6 @@
 # Remap
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Remap
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/remap
 
 > Application Version: 5.8
 

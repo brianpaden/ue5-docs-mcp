@@ -1,6 +1,6 @@
 # Transform Array to SRT
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/TransformArraytoSRT
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/transformarraytosrt
 
 > Application Version: 5.8
 

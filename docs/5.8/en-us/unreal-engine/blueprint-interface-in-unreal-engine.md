@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Blueprints that declare functions to define an interface between Blueprints.
+
 A **Blueprint Interface** is a collection of one or more functions - name only, no implementation - that can be added to
 other Blueprints. Any Blueprint that has the Interface added is guaranteed to have those functions. The functions
 of the Interface can be given functionality in each of the Blueprints that added it. This is essentially like the
@@ -22,16 +24,16 @@ some specific functionality. This means you can have completely different types 
 share one specific thing like they can both be shot by weapon fire and take damage. By creating a Blueprint Interface that
 contains an `OnTakeWeaponFire` function, and having both the car and the tree implement that Blueprint Interface, you can treat the
 car and the tree as the same type and simply call the `OnTakeWeaponFire` function when either of them is shot. Read about how to implement
-Blueprint Interfaces on the [Implement Interface in Blueprint](https://dev.epicgames.com/documentation/unreal-engine/implementing-blueprint-interfaces-in-unreal-engine?application_version=5.8) page.
+Blueprint Interfaces on the [Implement Interface in Blueprint](implementing-blueprint-interfaces-in-unreal-engine.md) page.
 
 ## Creating Blueprint Interfaces
 
 Click the **Add** in the **Content Browser**, then select **Blueprints > Blueprint Interface**. Name your new Blueprint Interface.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f58b3f2b-2e0a-4124-b784-acdac8e7f6ce/createinterface.png)
-
-
-You can also add a Blueprint Interface by right-clicking into **Content Browser**, then **Blueprints > Blueprint Interface**.
+> [!NOTE]
+>
+> You can also add a Blueprint Interface by right-clicking into **Content Browser**, then **Blueprints > Blueprint Interface**.
 
 ![](createdblueprintinterface.png)
 

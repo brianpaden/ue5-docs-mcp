@@ -4,15 +4,19 @@
 
 > Application Version: 5.8
 
+Setup your projects to import and render groom assets.
+
 Before you can start using grooms in your Unreal Engine projects, you'll first need to enable some project settings and plugins that help you import and render them.
 
 ## Project Settings
 
-When you enable grooms for your project, a basic skinning system is embedded for forwarding skin deformation to the groom system. However, this system only supports bone-based deformation. To use more advanced skin deformation, such as morph targets and deformers, you'll want to enable the [Skin Cache](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-rendering-paths-in-unreal-engine?application_version=5.8) system.
+When you enable grooms for your project, a basic skinning system is embedded for forwarding skin deformation to the groom system. However, this system only supports bone-based deformation. To use more advanced skin deformation, such as morph targets and deformers, you'll want to enable the [Skin Cache](skeletal-mesh-rendering-paths-in-unreal-engine.md) system.
 
 In the **Project Settings** under **Rendering > Optimizations**, you can enable the Skin Cache system by checking the box for **Support Compute Skin Cache**.
 
-This setting requires the editor to be restarted.
+> [!WARNING]
+>
+> This setting requires the editor to be restarted.
 
 ![Groom Project Settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0ee3a4eb-4e36-4ff6-9669-f43f5be6f54a/grooms-project-settings.png)
 
@@ -23,15 +27,15 @@ The **Plugins** browser includes required and optional plugins that support usin
 The following Groom plugins are available:
 
 ![Groom Plugins](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a55f795b-27e8-4f33-bbb4-e62f81c897e0/groom-plugins-browser.png)
-
-
-Enabling these plugins requires the editor to be restarted.
+> [!WARNING]
+>
+> Enabling these plugins requires the editor to be restarted.
 
 | Plugin Name | Description | Default Status |
 | --- | --- | --- |
 | Geometry |  |  |
 | **Alembic Groom Importer** | Enables you to import Alembic (\*.abc) files that contain groom data sets into Unreal Engine. | Disabled |
 | **Groom** | Enables rendering and simulation of imported grooms. | Disabled |
-| [Optional] **Hair Card Generator** | Enables generation of cards from strands in your groom. You can configure parameters to determine how the cards are generated from your groom, which can also be used to generate different levels of detail. To learn more about how to generate groom cards, see [Groom Cards and Meshes](https://dev.epicgames.com/documentation/unreal-engine/setting-up-cards-and-meshes-for-grooms-in-unreal-engine?application_version=5.8) | Disabled |
+| [Optional] **Hair Card Generator** | Enables generation of cards from strands in your groom. You can configure parameters to determine how the cards are generated from your groom, which can also be used to generate different levels of detail. To learn more about how to generate groom cards, see [Groom Cards and Meshes](setting-up-cards-and-meshes-for-grooms-in-unreal-engine.md) | Disabled |
 | Animation |  |  |
-| [Optional] **Deformer Graph** | Enables deformation graphs that you can use to perform and customize mesh deformations for any skinned mesh. To learn more about how to use this with your grooms, see [Groom Deformer](https://dev.epicgames.com/documentation/unreal-engine/setting-up-a-groom-deformer-graph-in-unreal-engine?application_version=5.8). | Enabled |
+| [Optional] **Deformer Graph** | Enables deformation graphs that you can use to perform and customize mesh deformations for any skinned mesh. To learn more about how to use this with your grooms, see [Groom Deformer](setting-up-a-groom-deformer-graph-in-unreal-engine.md). | Enabled |

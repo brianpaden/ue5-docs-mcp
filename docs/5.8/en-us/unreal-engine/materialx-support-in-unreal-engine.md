@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Settings and configurations support for using MaterialX in Unreal Engine.
+
 The MaterialX™ format is an open standard for representing rich material and look-development content in computer graphics, enabling its platform-independent description and exchange across applications and renderers. The project is now open-source, hosted by the Academy Software Foundation, and is ongoing development.
 
 MaterialX allows the description of materials through graphs. Those graphs are fully built using MaterialX nodes describing a surface or a volume shader, combined with or without predefined distribution functions (BXDFs).
@@ -145,7 +147,7 @@ Channel nodes:
 
 |   |
 | --- |
-| blur heighttonormal If the direct input is an **image** node, then the `NormalFromHeight`map material function is used. Otherwise, `HeightToNormalSmooth` material function is used. and or xor not |
+| blur > [!WARNING] > Size is inconsistent when zooming in the viewport, as stated [here](https://github.com/AcademySoftwareFoundation/MaterialX/issues/1551). heighttonormal If the direct input is an **image** node, then the `NormalFromHeight`map material function is used. Otherwise, `HeightToNormalSmooth` material function is used. and or xor not |
 
 **Organization nodes**:
 
@@ -165,4 +167,5 @@ All nodes are supported.
 
 General nodes are used when the MaterialX file does not use one of the predefined BXDFs.
 
-- [Related Document](en-us/unreal-engine/materialx-support-in-unreal-engine.md)
+- [Importing MaterialX Files](importing-materialx-files-in-unreal-engine.md) — Workflows for importing MaterialX files into Unreal Engine.
+- [MaterialX Extensions](materialx-extensions-in-unreal-engine.md) — Nodes definitions and custom attributes for using MaterialX in Unreal Engine.

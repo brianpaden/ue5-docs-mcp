@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+This tutorial covers using a Multi Line Trace by Object Blueprint node to return all World Dynamic Actors it hits, and prints their names.
+
 **Multi LineTrace For Objects** will perform a collision trace along a given line and return all hits encountered, returning only objects that match one of the specified Object Types. Below, you will find steps for setting up a **Multi LineTrace For Objects** Blueprint.
 
 ## Steps
 
-1. Follow the steps used for the [Line Trace By Channel](https://dev.epicgames.com/documentation/unreal-engine/using-a-single-line-trace-raycast-by-channel-in-unreal-engine?application_version=5.8) example to set up a trace.
+1. Follow the steps used for the [Line Trace By Channel](using-a-single-line-trace-raycast-by-channel-in-unreal-engine.md) example to set up a trace.
 2. Replace the **Line Trace By Channel** node with the **Multi Line Trace For Objects** node.
 3. Drag off the **Object Types** pin and add a **Make Array** node, then use the drop-down menus to add Objects to the Array.
 
@@ -22,9 +24,13 @@
    This will allow us to do something for each of the Actors hit by the trace.
 5. Drag off the **Array Element** and add a **Break Hit Result** node. Then, drag off the **Hit Actor**, add a **Get Display Name (Object)** node and connect to a **Print String** node.
 
+   ![Drag off the Array Element and add a Break Hit Result node then drag off the Hit Actor and add a Get Display Name Object node and connect to a Print String node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/72076e41-d2e5-4cfd-8627-77e2b5ea4f62/guide-how-to-2b-23.png)
+
    Click image for a full view.
 
-   This will now print to the screen each of the Actors hit by the array.
+   > [!NOTE]
+   >
+   > This will now print to the screen each of the Actors hit by the array.
 
 ## Result
 

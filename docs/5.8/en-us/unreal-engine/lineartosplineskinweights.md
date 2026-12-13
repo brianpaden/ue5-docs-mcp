@@ -1,6 +1,6 @@
 # LinearToSplineSkinWeights
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/LinearToSplineSkinWeights
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/lineartosplineskinweights
 
 > Application Version: 5.8
 

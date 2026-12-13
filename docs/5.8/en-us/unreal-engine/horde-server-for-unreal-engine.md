@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of Horde Server for use with Unreal Engine.
+
 ## Installation
 
 ### MSI Installer (Windows)
@@ -32,7 +34,7 @@ Note that in this form, an external MongoDB and Redis instance must be configure
 
 Running multiple Horde servers behind a load balancer does not require explicit configuration as long as each server points to the same MongoDB and Redis instance.
 
-Using Docker containers on Linux is [Epic's preferred way of running Horde](https://dev.epicgames.com/documentation/unreal-engine/horde-deployment-for-unreal-engine?application_version=5.8).
+Using Docker containers on Linux is [Epic's preferred way of running Horde](horde-deployment-for-unreal-engine.md).
 
 ### Docker Compose (Linux)
 
@@ -108,7 +110,7 @@ RunUAT.bat BuildGraph -Script=Engine/Source/Programs/Horde/BuildHorde.xml -Targe
 
 ### General
 
-Server settings are configured through the [`Server.json`](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#serversettings) file. On Windows, this file is stored at `C:\ProgramData\Epic\Horde\Server\Server.json`. On other platforms, it is stored in the `Data` folder under the application directory by default. Settings in this file are applied on top of the `appsettings.json` file distributed alongside the server executable.
+Server settings are configured through the [`Server.json`](horde-settings-for-unreal-engine.md#serversettings) file. On Windows, this file is stored at `C:\ProgramData\Epic\Horde\Server\Server.json`. On other platforms, it is stored in the `Data` folder under the application directory by default. Settings in this file are applied on top of the `appsettings.json` file distributed alongside the server executable.
 
 All Horde-specific settings are stored under the `Horde` top-level key, with middleware and standard .NET settings under other root keys.
 
@@ -118,11 +120,11 @@ As an ASP.NET application, Horde's application configuration supports the follow
 * The deployment environment can be configured using the ASPNETCORE\_ENVIRONMENT environment variable. Standard values for Horde are `Production`, `Development`, and `Local`.
 * A deployment-specific configuration file can be created called `appsettings.{Environment}.json` (e.g. `appsettings.Local.json`), which will be merged with other settings.
 
-Note that the server configuration files (`Server.json`, `appsettings.json`, etc.) differ from the global configuration file (`globals.json`). The server configuration file is deployed alongside the server. It contains deployment/infrastructure settings, whereas the global configuration file can be stored in revision control and updated dynamically during the server's lifetime. See [Config > Orientation](https://dev.epicgames.com/documentation/unreal-engine/horde-orientation-for-unreal-engine?application_version=5.8) for more information.
+Note that the server configuration files (`Server.json`, `appsettings.json`, etc.) differ from the global configuration file (`globals.json`). The server configuration file is deployed alongside the server. It contains deployment/infrastructure settings, whereas the global configuration file can be stored in revision control and updated dynamically during the server's lifetime. See [Config > Orientation](horde-orientation-for-unreal-engine.md) for more information.
 
 ### MongoDB
 
-The MongoDB connection string can be specified via the `MongoConnectionString` property in the [Server.json](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#serversettings) file or the `Horde__MongoConnectionString` environment variable. The connection string should be in standard [MongoDB syntax](https://www.mongodb.com/docs/manual/reference/connection-string/), e.g.:
+The MongoDB connection string can be specified via the `MongoConnectionString` property in the [Server.json](horde-settings-for-unreal-engine.md#serversettings) file or the `Horde__MongoConnectionString` environment variable. The connection string should be in standard [MongoDB syntax](https://www.mongodb.com/docs/manual/reference/connection-string/), e.g.:
 
 ```
 mongodb://username:password@host:27017?replicaSet=rs0&readPreference=primary
@@ -134,7 +136,7 @@ The MongoDB connection can be configured to use a trusted set of certificates vi
 
 ### Redis
 
-The Redis server is configured through the RedisConnectionConfig property in the [Server.json](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#serversettings) file or via the `Horde__MongoConnectionString` environment variable. This string is formatted as a plain server and port, e.g.:
+The Redis server is configured through the RedisConnectionConfig property in the [Server.json](horde-settings-for-unreal-engine.md#serversettings) file or via the `Horde__MongoConnectionString` environment variable. This string is formatted as a plain server and port, e.g.:
 
 ```
 127.0.0.1:6379
@@ -146,14 +148,14 @@ By default, Horde is configured to serve data over unencrypted HTTP using port 5
 
 A separate port is used for gRPC since Kestrel (the .NET web server) does not support unencrypted HTTP/2 traffic over the same port as HTTP/1 traffic. This separate port for non-TLS HTTP/2 traffic can be useful when putting Horde behind a reverse proxy. If an HTTPS port is configured, all traffic can use that port.
 
-Settings for port usage are defined in [Server.json](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#serversettings):
+Settings for port usage are defined in [Server.json](horde-settings-for-unreal-engine.md#serversettings):
 
 * To disable serving data over HTTP, set the `HttpPort` property to zero.
 * To configure the secondary HTTP/2 port used, set the `Http2Port` property (or set it to zero to disable it).
 
 ### HTTPS
 
-To serve data over HTTPS, set the `HttpsPort` property in the [Server.json](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#serversettings) file.
+To serve data over HTTPS, set the `HttpsPort` property in the [Server.json](horde-settings-for-unreal-engine.md#serversettings) file.
 
 Configure the certificate for [Kestrel](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel?view=aspnetcore-8.0) (the NET Core web server) by setting the default certificate in the same file.
 
@@ -187,7 +189,9 @@ Windows (using the system certificate store):
 }
 ```
 
-The `Kestrel` object must be added at the root scope of the file, not within the `Horde` object.
+> [!NOTE]
+>
+> The `Kestrel` object must be added at the root scope of the file, not within the `Horde` object.
 
 Other ways to configure certificates for Kestrel are listed on [MSDN](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel/endpoints?view=aspnetcore-8.0#configure-https).
 
@@ -195,25 +199,25 @@ Both HTTP/1.1 and HTTP/2.0 traffic can be served over the `HttpsPort`. Unencrypt
 
 There are occasions where the server provides links back to itself (the OIDC discovery document used when using Horde's internal account system, for example), and it's important that these URLs match the HTTPS certificate. By default, this URL is derived from the server's reported DNS name, but this can be overridden through the `ServerUrl` property.
 
-To set up a self-signed certificate for testing see [Tutorials > Self Signed Certs](https://dev.epicgames.com/documentation/unreal-engine/horde-self-signed-certs-tutorial-for-unreal-engine?application_version=5.8).
+To set up a self-signed certificate for testing see [Tutorials > Self Signed Certs](horde-self-signed-certs-tutorial-for-unreal-engine.md).
 
 ### Monitoring
 
-Horde uses [Serilog](https://serilog.net/) for logging and is configured to generate plain text and JSON log files to the application directory on Linux and the `C:\ProgramData\HordeServer` folder on Windows. Plain text output is written to stdout by default, though Json output can be enabled using the `LogJsonToStdOut` property in [Server.json](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#serversettings).
+Horde uses [Serilog](https://serilog.net/) for logging and is configured to generate plain text and JSON log files to the application directory on Linux and the `C:\ProgramData\HordeServer` folder on Windows. Plain text output is written to stdout by default, though Json output can be enabled using the `LogJsonToStdOut` property in [Server.json](horde-settings-for-unreal-engine.md#serversettings).
 
-Profiling and telemetry data for the server is routed through [OpenTelemetry](https://opentelemetry.io/). Settings for telemetry capture are [listed here](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#opentelemetrysettings).
+Profiling and telemetry data for the server is routed through [OpenTelemetry](https://opentelemetry.io/). Settings for telemetry capture are [listed here](horde-settings-for-unreal-engine.md#opentelemetrysettings).
 
 ### RunModes
 
-In order to separate lighter request traffic from heavier background operations, the Horde server can be configured to run in different RunModes. You can configure these via the [RunMode](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#serversettings) setting.
+In order to separate lighter request traffic from heavier background operations, the Horde server can be configured to run in different RunModes. You can configure these via the [RunMode](horde-settings-for-unreal-engine.md#serversettings) setting.
 
 ### Authentication
 
 Horde supports [OpenID Connect (OIDC)](https://openid.net/developers/how-connect-works/) for authentication using an external identity provider. OIDC is a widely used auth standard, and Okta, AWS, Azure, Google, Facebook, and many others implement identity providers compatible with it.
 
-The [Getting Started > Authentication](https://dev.epicgames.com/documentation/unreal-engine/horde-authentication-tutorial-for-unreal-engine?application_version=5.8) page explains how to configure Horde's internal account system and OIDC provider.
+The [Getting Started > Authentication](horde-authentication-tutorial-for-unreal-engine.md) page explains how to configure Horde's internal account system and OIDC provider.
 
-The following settings in [Server.json](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#serversettings) are required to configure an external OIDC provider:
+The following settings in [Server.json](horde-settings-for-unreal-engine.md#serversettings) are required to configure an external OIDC provider:
 
 * `AuthMethod`: Set this to `OpenIdConnect`.
 * `OidcAuthority`: URL of the OIDC authority. You can check the URL specified here is correct by navigating to `{{Url}}/.well-known/openid-configuration` in a browser, which should return the OIDC discovery document.
@@ -227,8 +231,8 @@ In addition, the following settings can be specified:
 * `OidcClaimEmailMapping`: Specifies a list of claims to check, in order of preference, when trying to show a user's email address.
 * `OidcClaimHordePerforceUserMapping`: Specifies a list of claims to check, in order of preference, when trying to determine a user's Perforce username.
 
-See [Config > Permissions](https://dev.epicgames.com/documentation/unreal-engine/horde-permissions-for-unreal-engine?application_version=5.8) for other authentication options.
+See [Config > Permissions](horde-permissions-for-unreal-engine.md) for other authentication options.
 
 ### Reference
 
-For a full list of valid properties in the server configuration file, see [Server.json (Server)](https://dev.epicgames.com/documentation/unreal-engine/horde-settings-for-unreal-engine?application_version=5.8#serversettings).
+For a full list of valid properties in the server configuration file, see [Server.json (Server)](horde-settings-for-unreal-engine.md#serversettings).

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Interchange Settings section of the Unreal Engine Project Settings.
+
 ## Interchange
 
 Interchange is a new import system that you can use to import Assets directly into the Level. Currently, this system is in development and will be refined in the next versions of Unreal Engine.

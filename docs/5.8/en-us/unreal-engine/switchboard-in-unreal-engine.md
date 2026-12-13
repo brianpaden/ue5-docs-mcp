@@ -4,93 +4,90 @@
 
 > Application Version: 5.8
 
+Control multiple remote machines from one application with Switchboard.
+
 **Switchboard** is a Python application for controlling multiple remote devices and relies on the companion application SwitchboardListener to communicate with them. **SwitchboardListener** is an Unreal Engine C++ application that runs a TCP socket server on each device to share JSON messages with Switchboard.
 
 Switchboard's features include:
 
-* Start Unreal Engine remotely on a device in a [Multi-User session](https://dev.epicgames.com/documentation/unreal-engine/multi-user-editing-in-unreal-engine?application_version=5.8).
-* Launch [nDisplay](https://dev.epicgames.com/documentation/unreal-engine/rendering-to-multiple-displays-with-ndisplay-in-unreal-engine?application_version=5.8) on multiple devices.
-* Record with embedded [Take Recorder](https://dev.epicgames.com/documentation/unreal-engine/record-gameplay-in-unreal-engine?application_version=5.8) controls.
-* Sync all devices to a specific changelist and build your Project and Unreal Engine from source.
-* Connect to and control the following devices: [KiPro](https://www.aja.com/family/digital-recorders), [Live Link Face](https://dev.epicgames.com/documentation/unreal-engine/recording-face-animation-on-ios-device-in-unreal-engine?application_version=5.8), [Shogun](https://www.vicon.com/software/shogun/), and [SoundDevices](https://www.sounddevices.com/).
-* Add your own device plugins and extend Switchboard and SwitchboardListener for custom controls.
+- Start Unreal Engine remotely on a device in a [Multi-User session](multi-user-editing-in-unreal-engine.md).
+- Launch [nDisplay](working-with-media/integrating-media/nDisplay) on multiple devices.
+- Record with embedded [Take Recorder](record-gameplay-in-unreal-engine.md) controls.
+- Sync all devices to a specific changelist and build your Project and Unreal Engine from source.
+- Connect to and control the following devices: [KiPro](https://www.aja.com/family/digital-recorders), [Live Link Face](recording-face-animation-on-ios-device-in-unreal-engine.md), [Shogun](https://www.vicon.com/software/shogun/), and [SoundDevices](https://www.sounddevices.com/).
+- Add your own device plugins and extend Switchboard and SwitchboardListener for custom controls.
 
-This page covers some of the features available in Switchboard. For getting started with Switchboard, follow the steps in the [Switchboard Quick Start](https://dev.epicgames.com/documentation/unreal-engine/switchboard-quick-start-for-unreal-engine?application_version=5.8). See the [Switchboard Settings Reference](https://dev.epicgames.com/documentation/unreal-engine/switchboard-settings-reference-for-unreal-engine?application_version=5.8) for specific details on all the settings available.
+This page covers some of the features available in Switchboard. For getting started with Switchboard, follow the steps in the [Switchboard Quick Start](working-with-media/communicating-with-media-components/Switchboard/switchboard_quick_start). See the [Switchboard Settings Reference](working-with-media/communicating-with-media-components/Switchboard/switchboard_settings_reference) for specific details on all the settings available.
 
 ## Virtual Production Roles
 
 The **Switchboard** application requires each user to occupy a **VP Role**, such as an **Editor** or **Render**, to differentiate and identify connected users.
 
-1. On your primary workstation in the Unreal Editor, navigate to the Toolbar, and select the **VP Roles**, then select (**+**) **Add Role** from the drop-down menu. Give the new role a name. In this workflow example the primary workstation is named Editor.
+1. On your primary workstation in the Unreal Editor, navigate to the Toolbar, and select the **VP Roles**, then select (**+**) **Add Role** from the drop-down menu. Give the new role a name. In this workflow example the primary workstation is named Editor. ![Image](https://dev.epicgames.com/community/api/documentation/image/c576c77f-fb6e-4d14-a11b-5b3b94de16c5) ![Image](https://dev.epicgames.com/community/api/documentation/image/dcb2af16-a4e2-4951-8865-a60625b80910)
+2. Using the same steps, add a second **Role** for your secondary device to occupy. In this workflow example, the secondary workstation is named Render. ![Image](https://dev.epicgames.com/community/api/documentation/image/60a3a0f8-7ecc-4b0e-97cf-88f5ad066a00)
+3. In the **Menu Bar**, navigate to **Edit** > **Project Settings**, and under the **Multi-User Editing** section,set the **Validation Mode** property to **Soft**, using the drop-down menu. ![Image](https://dev.epicgames.com/community/api/documentation/image/64897658-2a64-427c-a6f7-896981a116fa)
 
-   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fbfaba06-6a7b-49bd-b46b-1b2e08d6cc6d/addnewrole.png)
-   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3eb1705d-860b-4e1a-8866-473012869138/editorprodrole.png)
-2. Using the same steps, add a second **Role** for your secondary device to occupy. In this workflow example, the secondary workstation is named Render.
-
-   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/44d66b75-4608-400a-b75f-fda481bd802a/renderprodrole.png)
-3. In the **Menu Bar**, navigate to **Edit** > **Project Settings**, and under the **Multi-User Editing** section,set the **Validation Mode** property to **Soft**, using the drop-down menu.
-
-   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e7c959b4-3377-4fb1-981b-566175874b4d/softauto.png)
-
-If your project contains any dirty packages, an error prompt displays when you join a multi-user session. You then have the opportunity to cancel the connection or to fix any present issues. If you choose to proceed any dirty packages will be deleted.
+> [!NOTE]
+> If your project contains any dirty packages, an error prompt displays when you join a multi-user session. You then have the opportunity to cancel the connection or to fix any present issues. If you choose to proceed any dirty packages will be deleted.
 
 Your project is now ready to connect other devices using Switchboard.
 
 ## Take Recording with Switchboard
 
-You can record takes in a connected Unreal device using the TakeRecorder functionality embedded in Switchboard. Switchboard uses [OSC](https://dev.epicgames.com/documentation/unreal-engine/osc-plugin-overview-for-unreal-engine?application_version=5.8) to communicate with the Unreal Instance for recording. The Switchboard plugin includes a default **OSC Listener** to create this connection for you.
+You can record takes in a connected Unreal device using the TakeRecorder functionality embedded in Switchboard. Switchboard uses [OSC](osc-plugin-overview-for-unreal-engine.md) to communicate with the Unreal Instance for recording. The Switchboard plugin includes a default **OSC Listener** to create this connection for you.
 
-Make sure the following settings are set up properly:
-
-* Enable **Start an OSC Server when the editor launches** in the **Virtual Production Editor** plugin.
-* The **OSC Server Port** in the **Virtual Production Editor** plugin matches the **OSC Client Port** in the [Switchboard Settings](https://dev.epicgames.com/documentation/unreal-engine/switchboard-settings-reference-for-unreal-engine?application_version=5.8).
-* The **OSC Server Address** is reachable by Switchboard.
-
-Click image to expand.
-
-![Virtual production editor port settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8597bb88-99df-4c26-a6a5-ddc26f3dc55c/virtual_production_editor_port_settings.png)
+> [!TIP]
+> Make sure the following settings are set up properly:
+>
+> - Enable **Start an OSC Server when the editor launches** in the **Virtual Production Editor** plugin.
+> - The **OSC Server Port** in the **Virtual Production Editor** plugin matches the **OSC Client Port** in the [Switchboard Settings](working-with-media/communicating-with-media-components/Switchboard/switchboard_settings_reference).
+> - The **OSC Server Address** is reachable by Switchboard.
+>
+> ![Virtual production editor settings](https://dev.epicgames.com/community/api/documentation/image/44bef405-1b5c-44c1-9389-4e8bb580aadc)
+>
+> *Click image to expand.*
+>
+> ![Virtual production editor port settings](https://dev.epicgames.com/community/api/documentation/image/1873a798-4e76-478a-8097-f532bfe15fe7)
 
 In Switchboard, the status icon turns green if the OSC connection is successful for the device.
 
-![Not connected](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/04766e2a-f89c-4847-9c34-57c7f1854b4f/switchboard_osc_status_1.png)
-![Attempting to connect](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/28767d18-06ec-43ff-9ef1-ab17b27ffb2a/switchboard_osc_status_2.png)
-![Successfully connected](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1fb9ca46-7273-4517-8f3c-d3a1c8e6866b/switchboard_osc_status_3.png)
+_Comparing the Switchboard status icons._
 
-Comparing the Switchboard status icons.
+1. ![Step 1](https://dev.epicgames.com/community/api/documentation/image/0f35264a-7824-491f-a99b-ba483fbf5740)
+2. ![Step 2](https://dev.epicgames.com/community/api/documentation/image/cb945597-22a5-4e58-91d1-4b438cfd024b)
+3. ![Step 3](https://dev.epicgames.com/community/api/documentation/image/9ac39e62-bbf7-48d5-81ea-bb415a090f55)
 
+> [!TIP]
+> The status icon will turn orange after starting Unreal Engine if the OSC connection is unsuccessful.
+>
+> ![Unsuccessful connection](https://dev.epicgames.com/community/api/documentation/image/3e9c66b5-00ce-4ebe-a0b1-5be2610e6fe2)
 
+- At the top of Switchboard, you can set the **Sequence** name, **Slate** name, and **Take** number.
+- The names should immediately be reflected in the **TakeRecorder** of the OSC-connected Unreal device.
+- Press the red button on the right to start and stop recording.
+- If a device is recording, its background is set to red in Switchboard.
+- After each recording, the **Take** number is incremented. ![Switchboard device recording](https://dev.epicgames.com/community/api/documentation/image/8b55f43d-f19f-49d1-8bdd-08fb91c953a2)
 
-The status icon will turn orange after starting Unreal if the OSC connection is unsuccessful.
-
-![Unsuccessful connection](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/55684340-1bc0-44bf-94dd-47d80b792c72/switchboard_osc_status_fail.png)
-
-* At the top of Switchboard, you can set the **Sequence** name, **Slate** name, and **Take** number.
-* The names should immediately be reflected in the **TakeRecorder** of the OSC-connected Unreal device.
-* Press the red button on the right to start and stop recording.
-* If a device is recording, its background is set to red in Switchboard.
-* After each recording, the **Take** number is incremented.
-
-  ![Switchboard device recording](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/33a0abd3-30c6-4717-b188-67be9138236f/switchboard_device_recording.png)
-
-Check the Debug log to verify expected status changes for devices.
-
-![Switchboard debug log](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/38d879f5-dfd7-4279-bb74-4975306d0089/switchboard_debug_log.png)
+> [!TIP]
+> Check the Debug log to verify expected status changes for devices.
+>
+> ![Switchboard debug log](https://dev.epicgames.com/community/api/documentation/image/d649f119-d870-423a-be9f-8083cdc4de4c)
 
 ## Launching nDisplay with Switchboard
 
-You can set up Switchboard to communicate with all your nDisplay devices. When you choose to add an nDisplay device in Switchboard, you add the location of your [nDisplay config file](https://dev.epicgames.com/documentation/unreal-engine/ndisplay-configuration-file-reference-for-unreal-engine?application_version=5.8). Switchboard parses the config file and converts the cluster nodes specified in the file to Switchboard devices. See [Switchboard Settings](https://dev.epicgames.com/documentation/unreal-engine/switchboard-settings-reference-for-unreal-engine?application_version=5.8) for more details on how the nDisplay devices can be further configured in Switchboard.
+You can set up Switchboard to communicate with all your nDisplay devices. When you choose to add an nDisplay device in Switchboard, you add the location of your [nDisplay config file](working-with-media/integrating-media/nDisplay/Configuration). Switchboard parses the config file and converts the cluster nodes specified in the file to Switchboard devices. See [Switchboard Settings](working-with-media/communicating-with-media-components/Switchboard/switchboard_settings_reference) for more details on how the nDisplay devices can be further configured in Switchboard.
 
-![nDisplay device list](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c19151cd-98ed-4e64-9876-e8a9f3419cc9/ndisplay_device_list.png)
+![nDisplay device list](https://dev.epicgames.com/community/api/documentation/image/91e3ea50-16a6-4e05-a516-da1f117b9eb6)
 
 In addition to adding nDisplay devices, information on the status of the nDisplay cluster appears on the right side of the Switchboard window in the nDisplay Monitor panel. The following table describes the information included in the monitor. Whenever the values are unexpected, the color of the cell turns yellow as a warning.
 
 You can execute commands remotely to the nDisplay cluster by entering a command in the **Console** text box (such as "stat fps" or "r.RayTracing.SceneCaptures 0") and clicking **Exec**.
 
-![nDisplay monitor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/31cfd1c2-7803-48ce-abfe-1d212157793c/ndisplay_monitor.png)
+![nDisplay monitor](https://dev.epicgames.com/community/api/documentation/image/ca9d81ac-cb97-45c4-8eb4-121772267e66)
 
-| **Column** | **Description** |
+| Column | Description |
 | --- | --- |
-| Node | The nDisplay [scene node](https://dev.epicgames.com/documentation/unreal-engine/ndisplay-configuration-file-reference-for-unreal-engine?application_version=5.8#scenenodeconfigurations). |
+| Node | The nDisplay [scene node](working-with-media/integrating-media/nDisplay/Configuration#scenenodeconfigurations). |
 | Host | The device's IP address. |
 | Connected | Displays **yes** or **no**. |
 | Driver | The NVIDIA driver version. |
@@ -118,32 +115,27 @@ Follow these steps to add your source control information to Switchboard:
 
 1. Open **Switchboard Settings**.
 2. In the Switchboard Settings dialog, check the box next to **Source Control**.
-3. In the section under **Source Control**:
-   1. Set **P4 Project Path** to your project's Perforce Stream.
-   2. If you want to build the engine from source, set **P4 Engine Path** to your engine's Perforce Stream. Setting this path is not required if you only plan to sync and build your project.
-   3. Set **Workspace Name** to the name of your Perforce Workspace.![Switchboard source control paths](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9fa8dbfd-253c-42ef-83db-ef6faf501fd2/switchboard_source_control_paths.png)
-4. In the section under **Project Settings**:
-   1. Set **UProject** to the location of your Unreal Engine project.
-   2. Set **Engine Dir** to the directory where the binary release of the engine is located.
-   3. If you want to build the engine from source, check the **Build Engine** checkbox. If you are only building your project, leave it unchecked.![Switchboard project paths](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/df780176-1b47-4d3a-ac68-4d597fed8209/switchboard_project_paths.png)
+3. In the section under **Source Control**: Set **P4 Project Path** to your project's Perforce Stream. If you want to build the engine from source, set **P4 Engine Path** to your engine's Perforce Stream. Setting this path is not required if you only plan to sync and build your project. Set **Workspace Name** to the name of your Perforce Workspace. ![Switchboard source control paths](https://dev.epicgames.com/community/api/documentation/image/be1fe822-f810-4c5e-ba7f-96320a9e5843)
+4. In the section under **Project Settings**: Set **UProject** to the location of your Unreal Engine project. Set **Engine Dir** to the directory where the binary release of the engine is located. If you want to build the engine from source, check the **Build Engine** checkbox. If you are only building your project, leave it unchecked. ![Switchboard project paths](https://dev.epicgames.com/community/api/documentation/image/d4f2756e-9cdd-4eed-a50f-76ed24bb4ab6)
 
 When your source control information is added, the Engine and Project changelists appear in Switchboard above the list of devices. This means that there is only one place where the current changelist for all devices is specified.
 
-![Switchboard changelists](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ebcecc7c-f855-40d1-bec4-fa71f28e6e4a/switchboard_changelists.png)
+![Switchboard changelists](https://dev.epicgames.com/community/api/documentation/image/ae7b120d-72a9-4310-b88f-2e154e0ed6ea)
 
-In this screenshot, the Project changelist and Engine changelist are shown.
+*In this screenshot, the Project changelist and Engine changelist are shown.*
 
 Each device also shows what Engine and Project changelists it has. If a device's changelist is behind the one selected at the top of Switchboard, its text color turns red.
 
-![Switchboard device changelist](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6288ea90-4253-4c4e-aa98-f79b59f460b7/switchboard_device_changelist.png)
+![Switchboard device changelist](https://dev.epicgames.com/community/api/documentation/image/02823f14-742e-4e35-b0ad-3fe2fa94aba1)
 
 ### Source Control Buttons
 
-| **Icon** | **Action** | **Description** |
+| Icon | Action | Description |
 | --- | --- | --- |
-| Refresh | Refresh | Updates the source control information in Switchboard. |
-| Sync | Sync | Syncs all connected devices to the changelist. If this button is on the device's row, Switchboard only syncs that device. Controls on the devices are locked during a sync. |
-| Build | Build | Builds on all connected devices. If this button is on the device's row, Switchboard only builds on that device. Controls on the devices are locked during a build. |
-| Sync and Build | Sync and Build | Syncs and builds on all connected devices. If you enabled Build Engine in the settings, this option will sync and build the engine before the project. |
+| ![Refresh](https://dev.epicgames.com/community/api/documentation/image/44156741-e5d3-4d22-97ca-41d7c60b6988) | Refresh | Updates the source control information in Switchboard. |
+| ![Sync](https://dev.epicgames.com/community/api/documentation/image/4249f451-fa9c-412a-9921-2bfadc5df481) | Sync | Syncs all connected devices to the changelist. If this button is on the device's row, Switchboard only syncs that device. Controls on the devices are locked during a sync. |
+| ![Build](https://dev.epicgames.com/community/api/documentation/image/5b615d96-f87b-438f-80e4-c83fe44adf15) | Build | Builds on all connected devices. If this button is on the device's row, Switchboard only builds on that device. Controls on the devices are locked during a build. |
+| ![Sync and Build](https://dev.epicgames.com/community/api/documentation/image/c62dcfe8-6d26-4c9c-becb-4a25cf04c435) | Sync and Build | Syncs and builds on all connected devices. If you enabled Build Engine in the settings, this option will sync and build the engine before the project. |
 
-If you don't want to sync the engine or the project, select the **--None--** entry in the changelist dropdown to ignore the engine or project in the next sync and build operation.
+> [!TIP]
+> If you don't want to sync the engine or the project, select the **--None--** entry in the changelist dropdown to ignore the engine or project in the next sync and build operation.

@@ -4,24 +4,10 @@
 
 > Application Version: 5.8
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Asynchronous (async) loading is experimental. You might encounter race conditions and other issues when using this feature.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+Enable asynchronous loading to improve loading times when opening levels.
+
+> [!WARNING]
+> Asynchronous (async) loading is experimental. You might encounter race conditions and other issues when using this feature.
 
 To improve loading times when opening levels in the editor, Unreal Engine supports asynchronous (async) loading.
 
@@ -33,29 +19,13 @@ For more details on how async loading works in Unreal Engine, and how this featu
 
 ## Set up Async Loading
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To detect race conditions with the async loading tool, we recommend that your system has between 24 and 32GB of free memory after you have your editor running and your map loaded.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> To detect race conditions with the async loading tool, we recommend that your system has between 24 and 32GB of free memory after you have your editor running and your map loaded.
 
 The async loading tool includes an instrumenting compiler and runtime race detection. Follow these steps to set up the tool:
 
-1. To activate the compiler, set `bEnableInstrumentation` to `true` in the `BuildConguration.xml` file in the branch you’re working on, then compile your project:
-2. After you have compiled your project with instrumentation enabled, run the following command line to activate race detection:
+1. To activate the compiler, set `bEnableInstrumentation` to `true` in the `BuildConguration.xml` file in the branch you’re working on, then compile your project: **BuildConfiguration.xml** ```xml <?xml version="1.0" encoding="utf-8" ?> <Configuration xmlns="https://www.unrealengine.com/BuildConfiguration"> <BuildConfiguration> <bEnableInstrumentation>true</bEnableInstrumentation> </BuildConfiguration> </Configuration> ```
+2. After you have compiled your project with instrumentation enabled, run the following command line to activate race detection: ```shell -asyncloadingthread -dpcvars=s.DetectRaceDuringLoading=1 ``` > [!NOTE] > The compiler is Clang based, so you might have to fix some compilation errors if you were only compiling with MSVC before.
 
 This command runs race detection only when async loading is active to improve editor performance. Running an instrumented build when race detection is active is typically 10 to 20 times slower than a normal build. When race detection is not active, the instrumented build slowdown is only 1.5 to 3 times slower.
 
@@ -65,20 +35,11 @@ Running the race detection is not mandatory, but is considered best practice if 
 
 After you test async loading using the console, you can set your project to use async loading by default by editing your DefaultEngine.ini and adding the following:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "config",
-  "title": "",
-  "code_preview": "[/Script/Engine.EditorStreamingSettings]\ns.AsyncLoadingThreadEnabled=True\n \ns.AllowMultithreadedLoading=True\n",
-  "lines_of_code": 4,
-  "id": 170631,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNzA2MzEsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo1MjozMiswMDowMCJ9--8dc4e4b68f17722e6b96febba02d587d8d6917ae8066438c4bcdebaed4ad5eb0",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```ini
+[/Script/Engine.EditorStreamingSettings]
+s.AsyncLoadingThreadEnabled=True
+ 
+s.AllowMultithreadedLoading=True
 ```
 
 ## Async Loading Best Practices

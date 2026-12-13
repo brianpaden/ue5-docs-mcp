@@ -1,8 +1,10 @@
 # Dot
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Dot
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/dot
 
 > Application Version: 5.8
+
+2 nodes with name Dot
 
 ## Dot (FRigVMFunction\_MathQuaternionDot)
 

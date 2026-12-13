@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Expressions that perform mathematical operations on one or more inputs.
+
 ## Abs
 
 **Abs** is an abbreviation for the mathematical term "absolute value". The Abs expression outputs the absolute, or unsigned, value of the input it receives. Essentially, this means it turns negative numbers into positive numbers by dropping the minus sign, while positive numbers and zero remain unchanged.
@@ -53,7 +55,9 @@ The **AppendVector** expression enables you to combine channels together to crea
 
 The **Arccosine** expression outputs the inverse cosine function.
 
-This is an expensive operation that is not reflected by the instruction count. Use [ArccosineFast](https://dev.epicgames.com/documentation/unreal-engine/math-material-expressions-in-unreal-engine?application_version=5.8#arccosinefast) for a faster but less accurate alternative.
+> [!NOTE]
+>
+> This is an expensive operation that is not reflected by the instruction count. Use [ArccosineFast](math-material-expressions-in-unreal-engine.md#arccosinefast) for a faster but less accurate alternative.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9b308526-e300-4fad-8b0a-aefdd4c7df96/men_arccosine.png)
 
@@ -64,7 +68,7 @@ The image above shows two different visualizations of the result of applying th
 
 ## ArccosineFast
 
-The **ArccosineFast** expression outputs an approximation of the inverse cosine function that is faster to calculate than the more accurate [Arccosine](https://dev.epicgames.com/documentation/unreal-engine/math-material-expressions-in-unreal-engine?application_version=5.8#arccosine) expression. Input must be between -1 and 1.
+The **ArccosineFast** expression outputs an approximation of the inverse cosine function that is faster to calculate than the more accurate [Arccosine](math-material-expressions-in-unreal-engine.md#arccosine) expression. Input must be between -1 and 1.
 
 See the **Arccosine**expression above for a visualization of the output values.
 
@@ -72,7 +76,9 @@ See the **Arccosine**expression above for a visualization of the output values.
 
 The **Arcsine** expression outputs the inverse sine function.
 
-This is an expensive operation that is not reflected by the instruction count. Use [ArcsineFast](https://dev.epicgames.com/documentation/unreal-engine/math-material-expressions-in-unreal-engine?application_version=5.8#arcsinefast) for a faster but less accurate alternative.
+> [!NOTE]
+>
+> This is an expensive operation that is not reflected by the instruction count. Use [ArcsineFast](math-material-expressions-in-unreal-engine.md#arcsinefast) for a faster but less accurate alternative.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fc205984-6046-4c7d-8eec-74deef90e9ed/men_arcsine.png)
 
@@ -83,7 +89,7 @@ The image above shows two different visualizations of the result of applying th
 
 ## ArcsineFast
 
-The **ArcsineFast** expression outputs an approximation of the inverse sine function that is faster to calculate than the more accurate [Arcsine](https://dev.epicgames.com/documentation/unreal-engine/math-material-expressions-in-unreal-engine?application_version=5.8#arcsine) expression. Input must be between -1 and 1.
+The **ArcsineFast** expression outputs an approximation of the inverse sine function that is faster to calculate than the more accurate [Arcsine](math-material-expressions-in-unreal-engine.md#arcsine) expression. Input must be between -1 and 1.
 
 See the **Arcsine**expression above for a visualization of the output values.
 
@@ -91,7 +97,9 @@ See the **Arcsine**expression above for a visualization of the output values.
 
 The **Arctangent** expression outputs the inverse tangent function.
 
-This is an expensive operation that is not reflected by the instruction count. Use [ArctangentFast](https://dev.epicgames.com/documentation/unreal-engine/math-material-expressions-in-unreal-engine?application_version=5.8#arctangentfast) for a faster but less accurate alternative.
+> [!NOTE]
+>
+> This is an expensive operation that is not reflected by the instruction count. Use [ArctangentFast](math-material-expressions-in-unreal-engine.md#arctangentfast) for a faster but less accurate alternative.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/76afd95b-b07b-46c7-893c-2b70a746e664/men_arctangent.png)
 
@@ -104,7 +112,9 @@ The image above shows two different visualizations of the result of applying th
 
 The **Arctangent2** expression outputs the inverse tangent of x / y where input signs are used to determine quadrant.
 
-This is an expensive operation that is not reflected by the instruction count. Use Arctangent2Fast for a faster but less accurate alternative.
+> [!NOTE]
+>
+> This is an expensive operation that is not reflected by the instruction count. Use Arctangent2Fast for a faster but less accurate alternative.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/95b2dc8b-e039-458b-9a73-18e247e2b9b8/men_arctangent2.png)
 
@@ -115,19 +125,19 @@ The image above shows two different visualizations of the result of applying th
 
 ## Arctangent2Fast
 
-The **Arctangent2Fast** expression outputs an approximation of the inverse tangent of X / Y where input signs are used to determine quadrant. It is faster to calculate but less accurate than the [Arctangent2](https://dev.epicgames.com/documentation/unreal-engine/math-material-expressions-in-unreal-engine?application_version=5.8#arctangent2) expression.
+The **Arctangent2Fast** expression outputs an approximation of the inverse tangent of X / Y where input signs are used to determine quadrant. It is faster to calculate but less accurate than the [Arctangent2](math-material-expressions-in-unreal-engine.md#arctangent2) expression.
 
 See the **Arctangent2** expression above for a visualization of the output values.
 
 ## ArctangentFast
 
-The **ArctangentFast** expression outputs an approximation of the inverse tangent function that is faster to calculate than the more accurate [Arctangent](https://dev.epicgames.com/documentation/unreal-engine/math-material-expressions-in-unreal-engine?application_version=5.8#arctangent) expression.
+The **ArctangentFast** expression outputs an approximation of the inverse tangent function that is faster to calculate than the more accurate [Arctangent](math-material-expressions-in-unreal-engine.md#arctangent) expression.
 
 See the **Arctangent**expression above for a visualization of the output values.
 
 ## Ceil
 
-The **Ceil** expression takes in value(s), rounds them **up** to the next integer, and outputs the result. See also [Floor](https://dev.epicgames.com/documentation/unreal-engine/math-material-expressions-in-unreal-engine?application_version=5.8#floor) and [Frac](https://dev.epicgames.com/documentation/unreal-engine/math-material-expressions-in-unreal-engine?application_version=5.8#frac).
+The **Ceil** expression takes in value(s), rounds them **up** to the next integer, and outputs the result. See also [Floor](math-material-expressions-in-unreal-engine.md#floor) and [Frac](math-material-expressions-in-unreal-engine.md#frac).
 
 **Examples:** Ceil of 0.2 is 1.0; Ceil of (0.2,1.6) is (1.0,2.0).
 
@@ -180,6 +190,8 @@ The **Cosine** expression outputs the value of a cosine wave over the input rang
 
 **Example Usage:** This expression is useful anytime an oscillating effect is needed. The speed and amplitude of the oscillation can easily be controlled dynamically by multiplying the time input (speed) or the output (amplitude).
 
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e685af1e-6e69-42b6-aa00-e7280f646767/cosineexample.png)
+
 In the example above, the color would oscillate with co-sinusoidal frequency.
 
 ## CrossProduct
@@ -205,7 +217,9 @@ If you pass values with multiple channels, each channel is divided separately. F
 
 Both inputs must have the same number of values, unless one of the values is a single float value. In that case, each channel of the multi-channeled input is divided by the single float value, and the result is stored in a separate channel of the output value.
 
-If the divisor is between 0 and 0.00001 in any channel, it is raised to 0.00001. If the divisor is between 0 and -0.00001 in any channel, it is lowered to -0.00001. This avoids the possibility of division by zero errors. However, it also means that the output value for the channel may be very large.
+> [!NOTE]
+>
+> If the divisor is between 0 and 0.00001 in any channel, it is raised to 0.00001. If the divisor is between 0 and -0.00001 in any channel, it is lowered to -0.00001. This avoids the possibility of division by zero errors. However, it also means that the output value for the channel may be very large.
 
   
 
@@ -220,7 +234,6 @@ If the divisor is between 0 and 0.00001 in any channel, it is raised to 0.00001
 **Examples:** Using Divide with A=(1.0) and B=(5.0) outputs (0.2), which appears as a dark gray.
 
 ![Divide Material Expression example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ffc4a396-138d-4819-82a6-b3b852d51e2a/divide.png)
-
 
 ## DotProduct
 
@@ -237,7 +250,7 @@ The **DotProduct** expression computes the dot product, which can be described a
 
 ## Floor
 
-The **Floor** expression takes in value(s), rounds them **down** to the previous integer, and outputs the result. See also [Ceil](https://dev.epicgames.com/documentation/unreal-engine/math-material-expressions-in-unreal-engine?application_version=5.8#ceil) and [Frac](https://dev.epicgames.com/documentation/unreal-engine/math-material-expressions-in-unreal-engine?application_version=5.8#frac).
+The **Floor** expression takes in value(s), rounds them **down** to the previous integer, and outputs the result. See also [Ceil](math-material-expressions-in-unreal-engine.md#ceil) and [Frac](math-material-expressions-in-unreal-engine.md#frac).
 
 **Examples:** Floor of 0.2 is 0.0; Floor of (0.2,1.6) is (0.0, 1.0).
 
@@ -247,11 +260,13 @@ The **Floor** expression takes in value(s), rounds them **down** to the previous
 
 The **Fmod** expression returns the floating-point remainder of the division operation of the two inputs. The Dividend (input "A") can be any value, but negative Dividends will result in negative results. The Divisor (second input) should not be zero as this implies a division by zero, but whether the Divisor is negative or positive will not affect the result. A common use case is to make a material that brightens up to a maximum value, then immediately drops back to the minimum value on the next frame, only to begin climbing toward the maximum again.
 
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b1c6e49f-8439-42b4-b458-16ce087408af/fmodexample.png)
+
 In this example, FMod takes a zero-to-one UV progression and converts it into a repeating cycle every 0.2 UV units on the X axis in the green channel.
 
 ## Frac
 
-The **Frac** expression takes in values and outputs the fractional portion of those values. In other words, for an input value "X", the result is "X minus Floor of X". The output value will range from zero to one, inclusive on the low end, but not the high end. See also [Ceil](https://dev.epicgames.com/documentation/unreal-engine/math-material-expressions-in-unreal-engine?application_version=5.8#ceil) and [Floor](https://dev.epicgames.com/documentation/unreal-engine/math-material-expressions-in-unreal-engine?application_version=5.8#floor).
+The **Frac** expression takes in values and outputs the fractional portion of those values. In other words, for an input value "X", the result is "X minus Floor of X". The output value will range from zero to one, inclusive on the low end, but not the high end. See also [Ceil](math-material-expressions-in-unreal-engine.md#ceil) and [Floor](math-material-expressions-in-unreal-engine.md#floor).
 
 **Examples:** Frac of (0.2) is (0.2). Frac of (-0.2) is (0.8). Frac of (0.0,1.6,1.0) is (0.0,0.6,0.0).
 
@@ -299,17 +314,21 @@ The **LinearInterpolate** expression blends between two input value(s) based on 
 
 The **Logarithm10** node returns the base-10 logarithm, also called the common logarithm, of the input value. That is, if you take a base value of 10 and raise it to the power of the number returned by this expression, you would get the input value.
 
-Only use positive input values for this expression.
+> [!NOTE]
+>
+> Only use positive input values for this expression.
 
-
+![log10.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1669c434-4fc9-4427-b1eb-c7681172110e/log10.png)
 
 ## Logarithm2
 
 The Logarithm2 node returns the base-2 logarithm of the input value. That is, if you take a base value of 2 and raise it to the power of the number returned by this expression, you would get the input value.
 
-Only use positive input values for this expression.
+> [!NOTE]
+>
+> Only use positive input values for this expression.
 
-
+![log2.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f7e2fedc-ec4d-4723-a375-9217a6600f7f/log2.png)
 
 ## Max
 
@@ -380,8 +399,6 @@ Do not forget that Materials in Unreal Engine are not limited to [0,1]. If color
 
 **Note how texture scale changes when the UVs are multiplied by one and then two.**
 
-
-
 ## Normalize
 
 The **Normalize** expression calculates and outputs the normalized value of its input. Normalized vectors (also called "unit vectors") have an overall length of 1.0. This means each component of the input is divided by the total magnitude (length) of the vector.
@@ -392,9 +409,9 @@ The **Normalize** expression calculates and outputs the normalized value of its 
 
 ![Non-Normalized Input Vector](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6b592d1a-e274-4883-a552-394e7e50b2e9/normalizeexample2.png)
 
-
-
-It is not necessary to normalize an expression that plugs into the Normal material output.
+> [!NOTE]
+>
+> It is not necessary to normalize an expression that plugs into the Normal material output.
 
 ## OneMinus
 
@@ -495,9 +512,11 @@ The **Sign** node indicates whether a numeric input is negative, positive, or ex
 * If the input is exactly 0, this node outputs 0.
 * If the input is positive, this node outputs 1.
 
+![sign.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d1aa1a3f-7bf2-497a-af3e-eeeff0c5fe76/sign.png)
+
 ## Sine
 
-The **Sine** expression outputs the value of a Sine wave over the input range of [0, 1] and the output range of [-1, 1], both repeating. The difference between this and the output of the [Cosine](https://dev.epicgames.com/documentation/unreal-engine/math-material-expressions-in-unreal-engine?application_version=5.8#cosine) expression is the output waveform is offset by one-quarter of the period, meaning that `Cos(X)` is equal to `Sin(X + 0.25)`. Most commonly, this is used to output a continuous oscillating waveform by connecting a **Time**expression to its input, but it can also be used to create ripples in worldspace or screenspace, or any other application where a continuous, smooth cycle is needed. A visual representation of the wave is shown below, scaled to the [0, 1] output range:
+The **Sine** expression outputs the value of a Sine wave over the input range of [0, 1] and the output range of [-1, 1], both repeating. The difference between this and the output of the [Cosine](math-material-expressions-in-unreal-engine.md#cosine) expression is the output waveform is offset by one-quarter of the period, meaning that `Cos(X)` is equal to `Sin(X + 0.25)`. Most commonly, this is used to output a continuous oscillating waveform by connecting a **Time**expression to its input, but it can also be used to create ripples in worldspace or screenspace, or any other application where a continuous, smooth cycle is needed. A visual representation of the wave is shown below, scaled to the [0, 1] output range:
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b243c13f-a20e-4817-8198-b662018d5d0b/sinewave.png)
   
@@ -507,6 +526,8 @@ The **Sine** expression outputs the value of a Sine wave over the input range of
 | **Period** | Specifies the period of the resultant wave. In other words, this is how long one full oscillation takes to occur, or the time between each successive crest or each successive trough in the waveform. For example, in the image above, the period is one second. |
 
 **Example Usage:** This expression is useful anytime an oscillating effect is needed. The speed and amplitude of the oscillation can easily be controlled dynamically by multiplying the time input (speed) or the output (amplitude).
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/80df07f2-3a2e-4ea2-8186-53ed80a4e6b9/sineexample.png)
 
 ## SquareRoot
 

@@ -1,8 +1,10 @@
 # Attribute
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/Attribute
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/attribute
 
 > Application Version: 5.8
+
+Attribute (v2) Experimental Create a new attribute for the specified group.
 
 ### Description
 

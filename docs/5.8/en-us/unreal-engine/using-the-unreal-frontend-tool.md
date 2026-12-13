@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Tool for managing applications and deploying to consoles.
+
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/02f56aaa-30e0-42a6-b3fb-8ab1ec11e6b0/unrealfrontend.png)
 
 **UnrealFrontend** (UFE) is a tool intended to simplify and speed up daily video game development and testing tasks, such as preparing game builds, deploying them to a device, and launching them. UFE is designed to be the central interface for all game deployment, profiling, and testing tasks.
@@ -29,9 +31,9 @@ Unreal Frontend is available as both a tab for Unreal Editor and a standalone ap
 The standalone application is located in the /Engine/Binaries/Win64 and /Engine/Binaries/Mac directories:
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e6e1e6c6-4972-4f47-a8fb-fa280c6ea5b8/explorer.png)
-
-
-Please note that if you are using a source build of the engine, you will need to build UnrealFrontend from Visual Studio or XCode first.
+> [!NOTE]
+>
+> Please note that if you are using a source build of the engine, you will need to build UnrealFrontend from Visual Studio or XCode first.
 
 ## Interface
 
@@ -39,11 +41,11 @@ The UnrealFrontend user interface is made up of the following components:
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7b1d02d2-ec5a-4710-a535-81fcfb525721/unrealfrontend_ui.png)
 
-1. [Device Browser](https://dev.epicgames.com/documentation/unreal-engine/using-the-unreal-frontend-tool?application_version=5.8#devicebrowser)
-2. [Launcher](https://dev.epicgames.com/documentation/unreal-engine/using-the-unreal-frontend-tool?application_version=5.8#launcher)
-3. [Session Browser](https://dev.epicgames.com/documentation/unreal-engine/using-the-unreal-frontend-tool?application_version=5.8#sessionbrowser)
-4. [Automation](https://dev.epicgames.com/documentation/unreal-engine/using-the-unreal-frontend-tool?application_version=5.8#automation)
-5. [Session Console](https://dev.epicgames.com/documentation/unreal-engine/using-the-unreal-frontend-tool?application_version=5.8#sessionconsole)
+1. [Device Browser](using-the-unreal-frontend-tool.md#devicebrowser)
+2. [Launcher](using-the-unreal-frontend-tool.md#launcher)
+3. [Session Browser](using-the-unreal-frontend-tool.md#sessionbrowser)
+4. [Automation](using-the-unreal-frontend-tool.md#automation)
+5. [Session Console](using-the-unreal-frontend-tool.md#sessionconsole)
 
 ## Launcher
 
@@ -70,7 +72,7 @@ Once a profile is created, a number of settings categories will be shown:
 
 |  |  |
 | --- | --- |
-|  | * **Cooked Platforms**: Specifies which platforms the game content is to be cooked for.  Uncooked content is currently unsupported on any platform. * **Cooked Languages**: Specifies the language the game content is to be cooked for. * **Cooked Maps**: Specifies the maps to cook. * **Only cook modified content**: If enabled, the cooker will ignore any content that has not been modified. * **Save packages without versions** * **Cooker Build Configuration**: Sets the configuration to determine which binary to use for cooking. * **Additional Cooker Options** |
+|  | * **Cooked Platforms**: Specifies which platforms the game content is to be cooked for.  [!NOTE]  Uncooked content is currently unsupported on any platform. * **Cooked Languages**: Specifies the language the game content is to be cooked for. * **Cooked Maps**: Specifies the maps to cook. * **Only cook modified content**: If enabled, the cooker will ignore any content that has not been modified. * **Save packages without versions** * **Cooker Build Configuration**: Sets the configuration to determine which binary to use for cooking. * **Additional Cooker Options** |
 
 ## Device Browser
 
@@ -79,9 +81,9 @@ The **Device Browser** is currently quite limited in functionally, but it will e
 There is currently no true concept of device ownership. To what extent we will implement it (including the locking of devices that are shared amongst multiple developers) is still TBD.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4e9f4941-09f9-45e4-af19-d02ab01a207d/device_browser.png)
-
-
-Currently, we only support devices that can be discovered locally. At the time of this writing, this includes the local Windows PC (both Win32 and Win64 platforms) and selected console devices on the network.
+> [!NOTE]
+>
+> Currently, we only support devices that can be discovered locally. At the time of this writing, this includes the local Windows PC (both Win32 and Win64 platforms) and selected console devices on the network.
 
 ## Session Browser
 
@@ -91,16 +93,18 @@ When launching a game on one or more devices, the Launcher will create a new ses
 
 Like the Device Browser, the Session Browser is still limited in functionally. It currently consists of a split list layout. The top list shows all discovered sessions and the bottom list shows the game instances that are part of a selected session. A session does not necessarily consist of only games, but may also include auxiliary tools, such as content cookers and file servers.
 
-When running UFE from within the Unreal Editor, there is currently always an *Unnamed Session* being shown (which represents the Unreal Editor instance itself).
+> [!NOTE]
+>
+> When running UFE from within the Unreal Editor, there is currently always an *Unnamed Session* being shown (which represents the Unreal Editor instance itself).
 
 ## Session Console
 
 The **Session Console** is the central hub for gathering the log output from all game instances that are currently selected in the Session Browser. Which logs are being displayed depends on the currently selected instances in the Session Browser. The list of log messages (4a) can then be filtered using a search string or category and verbosity filters (4b). It is possible to send console commands to selected game instances (4c). Commands sent to multiple instances will be executed by each instance. Last but not least, it is also possible to export all or selected log messages to a file (4d).
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/23dc5c92-dfbb-44ef-8152-5280670d8989/console.png)
-
-
-As of this writing, only the log since the discovery of a session will be available. We will change this soon to allow for retrieving log that was generated prior to running UFE.
+> [!NOTE]
+>
+> As of this writing, only the log since the discovery of a session will be available. We will change this soon to allow for retrieving log that was generated prior to running UFE.
 
 ## Automation
 
@@ -115,7 +119,9 @@ The **Automation** panel provides access to automated testing functionality. Eac
 
 After selecting one or more instances in the Session Browser, the Test List will display all tests that are available for those instances. You can then select which tests you actually want to run by selecting the checkbox of one or more tests, or you can filter the list of tests using the Filter Panel. To execute the selected tests, press the start button in the **Control Panel**. The results of the tests (including error messages) are then aggregated in the **Results View**.
 
-It is possible to run automated tests on multiple instances in parallel (by selecting multiple instances). We are currently working on the implementation of test groups that will allow for different levels of parallelization (various types of load balancing, redundant testing etc.). Please check the documentation for the Automation system on details about how to create new tests.
+> [!NOTE]
+>
+> It is possible to run automated tests on multiple instances in parallel (by selecting multiple instances). We are currently working on the implementation of test groups that will allow for different levels of parallelization (various types of load balancing, redundant testing etc.). Please check the documentation for the Automation system on details about how to create new tests.
 
 ## Unreal Remote Agent
 

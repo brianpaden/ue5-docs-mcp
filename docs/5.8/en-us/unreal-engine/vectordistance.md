@@ -1,6 +1,6 @@
 # VectorDistance
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/VectorDistance
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/vectordistance
 
 > Application Version: 5.8
 

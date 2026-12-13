@@ -4,33 +4,36 @@
 
 > Application Version: 5.8
 
+Learn how to install the OpenXR runtime and set up your projects for OpenXR.
+
 OpenXR Runtime
 
 To develop OpenXR projects in Unreal Engine (UE), you must install the OpenXR runtime for the platform and hardware you are developing for. The following sections cover how to install the correct OpenXR runtime and which plugins are needed for each platform.
 
-Currently, some of the platform-specific plugins in UE are incompatible with the OpenXR plugin. Make sure you disable the Oculus, SteamVR and Windows Mixed Reality plugins when using the OpenXR plugin in your Unreal project.
+> [!WARNING]
+> Currently, some of the platform-specific plugins in UE are incompatible with the OpenXR plugin. Make sure you disable the Oculus, SteamVR and Windows Mixed Reality plugins when using the OpenXR plugin in your Unreal Engine project.
 
 ## Windows Mixed Reality
 
 Complete the following items to begin using your Windows Mixed Reality devices with OpenXR in the Unreal Editor:
 
-* Complete the steps in Microsoft's [Getting Started with OpenXR](https://docs.microsoft.com/en-us/windows/mixed-reality/develop/native/openxr-getting-started#getting-started-with-openxr-for-windows-mixed-reality-headsets) documentation to install the **OpenXR** runtime for **Windows Mixed Reality** on your computer.
-* Enable the **OpenXR** plugin in your Unreal project.
-* Optional:Install the [Microsoft OpenXR Plugin](https://www.fab.com/listings/8c00dec5-60fa-4b23-b861-98ee885419ce)
+- Complete the steps in Microsoft's [Getting Started with OpenXR](https://docs.microsoft.com/en-us/windows/mixed-reality/develop/native/openxr-getting-started#getting-started-with-openxr-for-windows-mixed-reality-headsets) documentation to install the **OpenXR** runtime for **Windows Mixed Reality** on your computer.
+- Enable the **OpenXR** plugin in your Unreal Engine project.
+- Optional:Install the [Microsoft OpenXR Plugin](https://www.fab.com/listings/8c00dec5-60fa-4b23-b861-98ee885419ce)
 
 ## Oculus
 
 Complete the following items to begin using your Oculus devices with OpenXR in the Unreal Editor:
 
-* Complete the steps in [Oculus Prerequisites](https://dev.epicgames.com/documentation/unreal-engine/oculus-prerequisites-in-unreal-engine?application_version=5.8) to set up your computer and device.
-* Enable the **OpenXR** plugin in your Unreal project.
+- Complete the steps in [Oculus Prerequisites](sharing-and-releasing-projects/xr-development/supported-xr-platforms/developing-for-oculus/OculusRift/Prerequisites) to set up your computer and device.
+- Enable the **OpenXR** plugin in your Unreal Engine project.
 
 ## SteamVR
 
 Complete the following items to begin using your SteamVR devices with OpenXR in the Unreal Editor:
 
-* Complete the steps in [SteamVR Prerequisites](https://dev.epicgames.com/documentation/unreal-engine/steamvr-prerequisites-in-unreal-engine?application_version=5.8) to set up your computer and device.
-* Enable the **OpenXR** plugin in your Unreal project.
+- Complete the steps in [SteamVR Prerequisites](steamvr-prerequisites-in-unreal-engine.md) to set up your computer and device.
+- Enable the **OpenXR** plugin in your Unreal Engine project.
 
 ## OpenXR Runtime Environment Variable
 

@@ -4,14 +4,16 @@
 
 > Application Version: 5.8
 
+Use Control Rig in Blueprints using the Control Rig Component.
+
 **Control Rig** can be called in Blueprints using the **Control Rig Component**. Using this component, you can drive Control Rigs with gameplay logic in Blueprints, reinitialize Control Rigs to fit differently proportioned characters, and attach non-skeletal mesh objects to the Control Rig hierarchy.
 
 This document provides an overview of the Control Rig Component, how to add it to your Blueprint, and the features it enables.
 
 #### Prerequisites
 
-* You have created a Control Rig asset for a character and know how to create controls. See the **[Control Rig Quick Start](https://dev.epicgames.com/documentation/unreal-engine/how-to-create-control-rigs-in-unreal-engine?application_version=5.8)** page for information on how to do this.
-* You have created an **Actor Blueprint** that contains a skeletal mesh component, and have an understanding of **[Blueprints Visual Scripting](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8)**.
+* You have created a Control Rig asset for a character and know how to create controls. See the **[Control Rig Quick Start](how-to-create-control-rigs-in-unreal-engine.md)** page for information on how to do this.
+* You have created an **Actor Blueprint** that contains a skeletal mesh component, and have an understanding of **[Blueprints Visual Scripting](blueprints-visual-scripting-in-unreal-engine.md)**.
 
 ## Component Setup
 
@@ -22,11 +24,11 @@ The **Control Rig Component** is created by clicking the **Add (+)** button in t
 Next, select the **Control Rig Component** and assign your default **Control Rig Class** in the **Details** panel. Click the dropdown menu next to Control Rig Class and assign your class.
 
 ![control rig class](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bce65278-78ea-48cf-9d7e-df841ef00e8c/class.png)
-
-
-After assigning the Control Rig Class, bones from the Control Rig will be visible in the viewport. You can hide these by disabling **Draw Bones** in the Control Rig Component Details panel.
-
-![draw bones](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/542cac33-3c9b-46f4-a9cf-b6c0506c24c1/drawbones2.gif)
+> [!NOTE]
+>
+> After assigning the Control Rig Class, bones from the Control Rig will be visible in the viewport. You can hide these by disabling **Draw Bones** in the Control Rig Component Details panel.
+>
+> ![draw bones](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/542cac33-3c9b-46f4-a9cf-b6c0506c24c1/drawbones2.gif)
 
 ### Mapping Setup
 
@@ -42,7 +44,7 @@ Next, drag from the **Component** pin and select **Add Mapped Skeletal Mesh** fr
 
 ## Overview
 
-Once you have completed the [**Component Setup**](https://dev.epicgames.com/documentation/unreal-engine/control-rig-in-blueprints-in-unreal-engine?application_version=5.8#componentsetup), you can start using the Control Rig Component in your blueprints. With it, you can use basic functions, such as getting or setting **[Rig Elements](https://dev.epicgames.com/documentation/unreal-engine/controls-bones-and-nulls-in-control-rig-in-unreal-engine?application_version=5.8)**, editing details, and creating new mapping connections.
+Once you have completed the [**Component Setup**](control-rig-in-blueprints-in-unreal-engine.md#componentsetup), you can start using the Control Rig Component in your blueprints. With it, you can use basic functions, such as getting or setting **[Rig Elements](controls-bones-and-nulls-in-control-rig-in-unreal-engine.md)**, editing details, and creating new mapping connections.
 
 ![control rig functions](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a4657d7b-1798-45c6-bf20-38515c56864a/overview.png)
 
@@ -131,13 +133,13 @@ This node takes a Skeletal Mesh Component and maps the bones of the Skeletal Mes
 This node maps either an array of **Bones** or **Curves** between a Skeletal Mesh Component and Control Rig Component. Additionally, you can specify **Source** and **Target** names if the Control Rig Skeleton and Skeletal Mesh Skeleton contain different bone or curve names from one another. This provides a similar workflow to "Find and Replace" names, however it operates only for individual bones or curves.
 
 ![add mapped skeletal mesh bone array](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8248530f-b335-44b5-a2c2-aafe9c2c18ee/map_skelmesharray.png)
-
-
-Only the bones or curves from either array will be mapped. If you want to map the entire skeleton as well, then you can follow this node with [**Add Mapped Skeletal Mesh**](https://dev.epicgames.com/documentation/unreal-engine/control-rig-in-blueprints-in-unreal-engine?application_version=5.8#addmappedskeletalmesh).
+> [!NOTE]
+>
+> Only the bones or curves from either array will be mapped. If you want to map the entire skeleton as well, then you can follow this node with [**Add Mapped Skeletal Mesh**](control-rig-in-blueprints-in-unreal-engine.md#addmappedskeletalmesh).
 
 #### Add Mapped Elements
 
-This node maps an array of Blueprint Components to the Control Rig Component. These components are defined by the **Make ComponentReference** and **Make ControlRigComponentMappedElement** structs. The properties and format of these structs are the same as when [**mapping from the Details panel**](https://dev.epicgames.com/documentation/unreal-engine/control-rig-in-blueprints-in-unreal-engine?application_version=5.8#manualdetailsmapping).
+This node maps an array of Blueprint Components to the Control Rig Component. These components are defined by the **Make ComponentReference** and **Make ControlRigComponentMappedElement** structs. The properties and format of these structs are the same as when [**mapping from the Details panel**](control-rig-in-blueprints-in-unreal-engine.md#manualdetailsmapping).
 
 ![add mapped elements](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1ca719ee-f615-4a7a-85b2-b8d65139e8b4/map_elements.png)
 

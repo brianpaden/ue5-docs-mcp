@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Online subsystems for reading and updating leaderboards.
+
 Leaderboards give players a way to compete with their friends or the rest of the world for the top score in your game.
 Games can feature multiple modes that award scores, and each mode can have its own leaderboard.
 Scoring modes can be ranked highest-to-lowest, as in traditional point-based games, or lowest-to-highest, such as in timed or racing games.
@@ -38,5 +40,7 @@ To write a score for an individual player, use `WriteLeaderboards` to cache an u
 Each `FOnlineLeaderboardWrite` object is associated with a session name and a player (identified by an `FUniqueNetId`).
 When the game is ready to commit the session data to the online service's records, `FlushLeaderboards` will send the cached data and clear it from the local system, calling the Online Subsystem's `OnLeaderboardFlushComplete` delegate upon completion.
 
-Only five updates can be cached by `WriteLeaderboards` at a time.
-Any updates beyond that will be discarded, so be sure to call `FlushLeaderboards` before that happens.
+> [!NOTE]
+>
+> Only five updates can be cached by `WriteLeaderboards` at a time.
+> Any updates beyond that will be discarded, so be sure to call `FlushLeaderboards` before that happens.

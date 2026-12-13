@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Create and manage online game sessions.
+
 The **Online Services Session Interface** handles the creation, destruction, and management of online game sessions. A **session** is the representation of an online match in a game, running on either a player's machine or a dedicated server. Sessions can have the following join policies:
 
 - **Invite Only**: Players with an invitation can join the session.
@@ -115,57 +117,55 @@ You can access the Sessions Interface through a reference to an OnlineServices i
 
 ### Get Session By Name
 
-```json
+```cpp
+UE::Online::IOnlineServicesPtr OnlineServices = UE::Online::GetServices();
+UE::Online::ISessionsPtr SessionsInterface = OnlineServices->GetSessionsInterface();
+UE::Online::FGetSessionByName::Params Params;
+Params.SessionName = FName(TEXT("MySession"));
+
+UE::Online::TOnlineResult<UE::Online::FGetSessionByName> Result = SessionsInterface->GetSessionByName(MoveTemp(Params));
+if(Result.IsOk())
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "UE::Online::IOnlineServicesPtr OnlineServices = UE::Online::GetServices();\nUE::Online::ISessionsPtr SessionsInterface = OnlineServices-&gt;GetSessionsInterface();\nUE::Online::FGetSessionByName::Params Params;\nParams.SessionName = FName(TEXT(&quot;MySession&quot;));\n\nUE::Online::TOnlineResult&lt;UE::Online::FGetSessionByName&gt; Result = SessionsInterface-&gt;GetSessionByName(MoveTemp(Params));\nif(Result.IsOk())\n{\n\tTSharedRef&lt;const UE::Online::ISession&gt; Session = Result.GetOkValue().Session;\n\t// now we can read information from the session\n",
-  "lines_of_code": 11,
-  "id": 150750,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTA3NTAsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNjo0MCswMDowMCJ9--d4b8995d2829a88162f0eecb9e770742b59396b3fc8855e1bcd80df9f0ac250b",
-  "settings": {
-    "is_hidden": false
-  }
-}
+	TSharedRef<const UE::Online::ISession> Session = Result.GetOkValue().Session;
+	// now we can read information from the session
 ```
+
+<!-- truncated: 10 of 11 lines --> — see [source](sessions-interface-in-unreal-engine.md)
 
 #### Walkthrough
 
-1. Use the default online services by calling `GetServices` with no parameters specified:
-2. Access the Sessions interface for the default online services:
-3. Initialize a `FGetSessionByName` struct using the necessary parameters to call `GetSessionByName`:
-4. Call `GetSessionByName` passing in the parameters from the previous step and save the result:
-5. Process the result of the call to `GetSessionByName` after ensuring the function call did not throw an error and the result can be accessed:
+1. Use the default online services by calling `GetServices` with no parameters specified: ```cpp UE::Online::IOnlineServicesPtr OnlineServices = UE::Online::GetServices(); ```
+2. Access the Sessions interface for the default online services: ```cpp UE::Online::ISessionsPtr SessionsInterface = OnlineServices->GetSessionsInterface(); ```
+3. Initialize a `FGetSessionByName` struct using the necessary parameters to call `GetSessionByName`: ```cpp UE::Online::FGetSessionByName::Params Params; Params.SessionName = FName(TEXT("MySession")); ```
+4. Call `GetSessionByName` passing in the parameters from the previous step and save the result: ```cpp UE::Online::TOnlineResult<UE::Online::FGetSessionByName> Result = SessionsInterface->GetSessionByName(MoveTemp(Params)); ```
+5. Process the result of the call to `GetSessionByName` after ensuring the function call did not throw an error and the result can be accessed: ```cpp if(Result.IsOk()) { TSharedRef<const UE::Online::ISession> Session = Result.GetOkValue().Session; // now we can read information from the session } ```
 
 ### Update Session Settings
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "UE::Online::IOnlineServicesPtr OnlineServices = UE::Online::GetServices();\nUE::Online::ISessionsPtr SessionsInterface = OnlineServices-&gt;GetSessionsInterface();\n\nUE::Online::FUpdateSessionSettings::Params Params;\nParams.LocalAccountId = AccountId;\nParams.SessionName = FName(TEXT(&quot;MySession&quot;));\nParams.Mutations.bAllowNewMembers = false;\n\nSessionsInterface-&gt;UpdateSessionSettings(MoveTemp(Params))\n.OnComplete([this](const UE::Online::TOnlineResult&lt;UE::Online::FUpdateSessionSettings&gt;&amp; Result)\n",
-  "lines_of_code": 19,
-  "id": 150756,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTA3NTYsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNjo0MCswMDowMCJ9--1fc647b59020a2236169645254f29bc34b2d4e63d4ca7b2a1d966e09a0f472b3",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+UE::Online::IOnlineServicesPtr OnlineServices = UE::Online::GetServices();
+UE::Online::ISessionsPtr SessionsInterface = OnlineServices->GetSessionsInterface();
+
+UE::Online::FUpdateSessionSettings::Params Params;
+Params.LocalAccountId = AccountId;
+Params.SessionName = FName(TEXT("MySession"));
+Params.Mutations.bAllowNewMembers = false;
+
+SessionsInterface->UpdateSessionSettings(MoveTemp(Params))
+.OnComplete([this](const UE::Online::TOnlineResult<UE::Online::FUpdateSessionSettings>& Result)
 ```
+
+<!-- truncated: 10 of 19 lines --> — see [source](sessions-interface-in-unreal-engine.md)
 
 #### Walkthrough
 
-1. Use the default online services by calling `GetServices` with no parameters specified and access the Sessions interface for the default online services:
-2. Initialize a struct using the necessary parameters to call `UpdateSessionSettings`:
-3. Handle the `UpdateSessionSettings.OnComplete` callback by processing the error or the queried stats if it resulted in an error, or the result if it returns okay with a lambda function:
+1. Use the default online services by calling `GetServices` with no parameters specified and access the Sessions interface for the default online services: ```cpp UE::Online::IOnlineServicesPtr OnlineServices = UE::Online::GetServices(); UE::Online::ISessionsPtr SessionsInterface = OnlineServices->GetSessionsInterface(); ```
+2. Initialize a struct using the necessary parameters to call `UpdateSessionSettings`: ```cpp UE::Online::FUpdateSessionSettings::Params Params; Params.LocalAccountId = AccountId; Params.SessionName = FName(TEXT("MySession")); Params.Mutations.bAllowNewMembers = false; ```
+3. Handle the `UpdateSessionSettings.OnComplete` callback by processing the error or the queried stats if it resulted in an error, or the result if it returns okay with a lambda function: ```cpp SessionsInterface->UpdateSessionSettings(MoveTemp(Params)) .OnComplete([this](const UE::Online::TOnlineResult<UE::Online::FUpdateSessionSettings>& Result) { if(Result.IsError()) { const UE::Online::FOnlineError OnlineError = Result.GetErrorValue(); // update was not successful, process OnlineError return; } // update was successful ``` <!-- truncated: 10 of 11 lines --> — see [source](sessions-interface-in-unreal-engine.md)
 
 ## Converting Code from Online Subsystem
 
-The Online Services Sessions Interface is responsible for all code owned by the [Online Subsystem Sessions Interface](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-session-interface-in-unreal-engine?application_version=5.8).
+The Online Services Sessions Interface is responsible for all code owned by the [Online Subsystem Sessions Interface](online-subsystem-session-interface-in-unreal-engine.md).
 
 ## More Information
 
@@ -173,24 +173,12 @@ The Online Services Sessions Interface is responsible for all code owned by the 
 
 Consult the `Sessions.h` header file directly for more information as needed. The Sessions Interface header file `Sessions.h` is located in the directory:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "Engine\\Plugins\\Online\\OnlineServices\\Source\\OnlineServicesInterface\\Public\\Online",
-  "lines_of_code": 1,
-  "id": 150760,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTA3NjAsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNjo0MCswMDowMCJ9--07ad5207cc7a363c880cdd46bc2e51b97bf9b24153de1889b02da184323fb20b",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+Engine\Plugins\Online\OnlineServices\Source\OnlineServicesInterface\Public\Online
 ```
 
-For instructions on how to obtain the UE source code, refer to our documentation on [Downloading Unreal Engine Source Code](https://dev.epicgames.com/documentation/unreal-engine/downloading-source-code-in-unreal-engine?application_version=5.8).
+For instructions on how to obtain the UE source code, refer to our documentation on [Downloading Unreal Engine Source Code](downloading-source-code-in-unreal-engine.md).
 
 ### Function Parameters and Return Types
 
-Refer to the [Functions](https://dev.epicgames.com/documentation/unreal-engine/overview-of-online-services-in-unreal-engine?application_version=5.5#functions) section of the Online Services Overview page for an explanation of function parameters and return types, including how to pass parameters and processing the results when functions return.
+Refer to the [Functions](overview-of-online-services-in-unreal-engine.md#functions) section of the Online Services Overview page for an explanation of function parameters and return types, including how to pass parameters and processing the results when functions return.

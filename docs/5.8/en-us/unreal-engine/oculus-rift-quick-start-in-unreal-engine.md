@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Instructions on setting up and launching UE projects with the Oculus Rift.
+
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8dbbd506-5d74-4ea2-8f93-368db6b537ce/oculus_topic_image.png)
 
 ### Goals
@@ -20,15 +22,19 @@ The Oculus Quick Start will walk you through setting up your computer and your O
 
 In the following section, we will take a look at what software you need to install so that your Oculus Rift will work with UE.
 
-You will need to be connected to the internet for 30 to 60 minutes while the Oculus runtimes are installing.
+> [!NOTE]
+>
+> You will need to be connected to the internet for 30 to 60 minutes while the Oculus runtimes are installing.
 
 1. Visit the [Oculus Setup page](https://www.oculus.com/setup/) and download the Oculus runtimes by clicking on the **Start Download** button in the center of the page.  
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/76a6c268-3e0a-4693-973a-24a3c543112e/or_download_runtimes_00.png)
 2. Once the **Oculus Setup** executable has finished downloading, double click on it to begin the install process.  
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/434177e8-f893-44b8-9f0e-f760477433b2/oculus_rift_exe_00.png "Oculus_Rift_Exe_00.png")
 
-   During the install process, you will be asked to install device software from **Oculus VR, LLC**. When this is displayed, press the **Install** button to continue the installation.  
-   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/17637c66-a805-4091-8abf-18c6fe874429/rift_device_software_install_00.png)
+   > [!NOTE]
+   >
+   > During the install process, you will be asked to install device software from **Oculus VR, LLC**. When this is displayed, press the **Install** button to continue the installation.  
+   > ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/17637c66-a805-4091-8abf-18c6fe874429/rift_device_software_install_00.png)
 
 ### End Result
 
@@ -47,15 +53,17 @@ In the following section, we will go over How To set up a new UE project to work
 
 When the VR Preview launches, put on your HMD and you should now see the basic level being displayed. You should also have the ability to rotate your head around in any direction like in the video below.
 
+[Video: 0\_l96okg4c](https://dev.epicgames.com/community/api/cms/videos/0_l96okg4c/embed.html)
+
 ## 3 - On Your Own!
 
 Here are some additional resources that provide useful information for developing VR projects inside of Unreal Engine.
 
 ### Documentation
 
-* [Virtual Reality Development](https://dev.epicgames.com/documentation/unreal-engine/developing-for-xr-experiences-in-unreal-engine?application_version=5.8)
-  + [VR Cheat Sheet](https://dev.epicgames.com/documentation/unreal-engine/xr-best-practices-in-unreal-engine?application_version=5.8)
-  + [Oculus Rift Best Practices](https://dev.epicgames.com/documentation/unreal-engine/xr-best-practices-in-unreal-engine?application_version=5.8)
+* [Virtual Reality Development](developing-for-xr-experiences-in-unreal-engine.md)
+  + [VR Cheat Sheet](xr-best-practices-in-unreal-engine.md)
+  + [Oculus Rift Best Practices](xr-best-practices-in-unreal-engine.md)
 * [Oculus Documentation](https://developer.oculus.com/documentation/)
   + [User Guide](https://support.oculus.com/857827607684748/)
   + [Developer Guide](https://developer.oculus.com/documentation/unreal/latest/concepts/unreal-engine/)

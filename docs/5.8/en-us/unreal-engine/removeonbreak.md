@@ -1,6 +1,6 @@
 # RemoveOnBreak
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/RemoveOnBreak
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/removeonbreak
 
 > Application Version: 5.8
 

@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
-With the **Twist Corrective** [Animation Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8) node, you can drive [Animation Curves](https://dev.epicgames.com/documentation/unreal-engine/animation-curves-in-unreal-engine?application_version=5.8), like [Morph Targets](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8), using the transform of a delta angle calculated using a **Base Frame** and **Twist Frame** against the direction of a **Twist Planer**.
+Describes how the Twist Corrective control can be used to drive curve values based on the twist of one bone relative to another.
+
+With the **Twist Corrective** [Animation Blueprint](animation-blueprints-in-unreal-engine.md) node, you can drive [Animation Curves](animation-curves-in-unreal-engine.md), like [Morph Targets](skeletons-in-unreal-engine.md), using the transform of a delta angle calculated using a **Base Frame** and **Twist Frame** against the direction of a **Twist Planer**.
 
 ![twist corrective animation blueprint node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7ff9b523-9459-47c0-a14a-994017d89b96/twist.png)
 
 ## Overview
 
-Using the Twist Corrective node, you can drive [Animation Curves](https://dev.epicgames.com/documentation/unreal-engine/animation-curves-in-unreal-engine?application_version=5.8) values, such as [Morph Targets](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8), based on the twist of one bone relative to another.
+Using the Twist Corrective node, you can drive [Animation Curves](animation-curves-in-unreal-engine.md) values, such as [Morph Targets](skeletons-in-unreal-engine.md), based on the twist of one bone relative to another.
 
 Here is an example of a character's scarph morph targets adjusting as the head bone is twisted, to create a more natural look.
 
@@ -21,7 +23,7 @@ Here is an example of a character's scarph morph targets adjusting as the head b
 
 ### Example Workflow
 
-The Twist Corrective node operates within **Component Space**, so a [space conversion](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-component-space-conversion-in-unreal-engine?application_version=5.8) will need to occur to implement the node within your character's Animation Blueprint.
+The Twist Corrective node operates within **Component Space**, so a [space conversion](animation-blueprint-component-space-conversion-in-unreal-engine.md) will need to occur to implement the node within your character's Animation Blueprint.
 
 First, you must select a bone to act as the **Base Frame**, to calculate the twisting bone's alpha from. It is also important to define on what axis the motion the twist alpha will be in reference to. In the Axis property define which axis the motion will occur by setting the value to **1**. In the provided example the `neck_02` bone was used and the **Z**-axis was given a value of **1**.
 
@@ -35,7 +37,7 @@ You must also set the twist plane as a reference point, to calculate the alpha m
 
 ![twist plane normal axis settings in the twist corrective animation blueprint node details panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8edf106b-9ae4-4804-86db-5dc7d3b2b70f/twistplane.png)
 
-Finally, you must input the name of the [Animation Curves](https://dev.epicgames.com/documentation/unreal-engine/animation-curves-in-unreal-engine?application_version=5.8). In the workflow example, the morph target `C_BipedHeadNeck_A_NeckMid_Jnt_n11_44_n1` is used.
+Finally, you must input the name of the [Animation Curves](animation-curves-in-unreal-engine.md). In the workflow example, the morph target `C_BipedHeadNeck_A_NeckMid_Jnt_n11_44_n1` is used.
 
 ![curve name settings in the twist corrective animation blueprint node details panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6c8c3d7a-527c-46b6-8f28-b25368b238d2/curvename.png)
 
@@ -49,10 +51,10 @@ Here you can reference a list of the Twist Corrective node's properties.
 
 | Property | Description |
 | --- | --- |
-| **Base Frame** | The Base Frame series of properties defines the reference point to calculate the motion alpha of the **Twist Frame**.  In the **Bone** property, you can select the bone to use as the Base Frame from the characters [skeleton](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8).  In the **Axis** property, you can select what axes of motion to calculate motion. A value of **0** will not calculate motion, a value of **1** will calculate positive motion, and a value of **-1** will calculate negative motion.  You can also enable the **In Local Space** property to calculate motion in local space, or disable **In Local Space** to calculate motion in world space. |
-| **Twist Frame** | The Twist Frame series of properties defines the twisting bone to calculate the motion alpha from in relation to the **Base Frame** and **Twist Planer Normal Axis**.  In the **Bone** property, you can select the bone to use as the Twist Frame from the characters [skeleton](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8).  In the **Axis** property, you can select what axes of motion to calculate motion. A value of **0** will not calculate motion, a value of **1** will calculate positive motion, and a value of **-1** will calculate negative motion.  You can also enable the **In Local Space** property to calculate motion in local space, or disable **In Local Space** to calculate motion in world space. |
+| **Base Frame** | The Base Frame series of properties defines the reference point to calculate the motion alpha of the **Twist Frame**.  In the **Bone** property, you can select the bone to use as the Base Frame from the characters [skeleton](skeletons-in-unreal-engine.md).  In the **Axis** property, you can select what axes of motion to calculate motion. A value of **0** will not calculate motion, a value of **1** will calculate positive motion, and a value of **-1** will calculate negative motion.  You can also enable the **In Local Space** property to calculate motion in local space, or disable **In Local Space** to calculate motion in world space. |
+| **Twist Frame** | The Twist Frame series of properties defines the twisting bone to calculate the motion alpha from in relation to the **Base Frame** and **Twist Planer Normal Axis**.  In the **Bone** property, you can select the bone to use as the Twist Frame from the characters [skeleton](skeletons-in-unreal-engine.md).  In the **Axis** property, you can select what axes of motion to calculate motion. A value of **0** will not calculate motion, a value of **1** will calculate positive motion, and a value of **-1** will calculate negative motion.  You can also enable the **In Local Space** property to calculate motion in local space, or disable **In Local Space** to calculate motion in world space. |
 | **Twist Planer Normal Axis** | Here you can set the normal of the plane to calculate the angle alpha of the **Twist Frame** from the **Base Frame**.  In the **Axis** property, you can select what axes of motion to calculate motion. A value of **0** will not calculate motion, a value of **1** will calculate positive motion, and a value of **-1** will calculate negative motion.  You can also enable the **In Local Space** property to calculate motion in local space, or disable **In Local Space** to calculate motion in world space. |
 | **Max Angle in Degree** | Set the maximum limit of the twist that will output a value to the **Curve**. For example, the degree at which the twist should result in the maximum curve value being outputted. Values cannot exceed 180. |
 | **Mapped Range Min** | Minimum value to apply to the curve. A value of 0 being the beginning of the curve and a value of **1** being the end of the curve. |
 | **Mapped Range Max** | Maximum value to apply to the curve. A value of 0 being the beginning of the curve and a value of **1** being the end of the curve. |
-| **Curve** | Input the name of the [Curve](https://dev.epicgames.com/documentation/unreal-engine/animation-curves-in-unreal-engine?application_version=5.8) or [Morph Targets](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8) you wish to apply the **Mapped Range Min** and **Mapped Range Max** based on the calculated twist alpha from the **Twist Frame Bone**. |
+| **Curve** | Input the name of the [Curve](animation-curves-in-unreal-engine.md) or [Morph Targets](skeletons-in-unreal-engine.md) you wish to apply the **Mapped Range Min** and **Mapped Range Max** based on the calculated twist alpha from the **Twist Frame Bone**. |

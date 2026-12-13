@@ -1,6 +1,6 @@
 # SetDynamicState
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SetDynamicState
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setdynamicstate
 
 > Application Version: 5.8
 

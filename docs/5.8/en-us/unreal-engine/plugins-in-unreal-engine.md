@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+How to create Unreal Engine plugins.
+
 This page describes the development and management of **Plugins** for use with **Unreal Engine (UE)** tools and runtime.
 
 In Unreal Engine, Plugins are collections of code and data that developers can easily enable or disable within the Editor on a per-project basis. Plugins can add runtime gameplay functionality, modify built-in Engine features (or add new ones), create new file types, and extend the capabilities of the Editor with new menus, tool bar commands, and sub-modes. Many existing Unreal Engine subsystems were designed to be extensible using Plugins.
 
-If you want to jump right in and create a Plugin now, please see the [Creating New Plugins](https://dev.epicgames.com/documentation/unreal-engine/plugins-in-unreal-engine?application_version=5.8#creatingnewplugins) section.
+If you want to jump right in and create a Plugin now, please see the [Creating New Plugins](plugins-in-unreal-engine.md#creatingnewplugins) section.
 
 ## Plugin UI in the Editor
 
@@ -32,16 +34,18 @@ You can enable or disable a Plugin for use with your active project by toggling 
 
 ## Anatomy of a Plugin
 
-Plugins with code will have a Source folder. This folder will contain one or more directories with module source code for the Plugin. Note that, although Plugins often contain code, this is not actually a requirement. See the [Code in Plugins](https://dev.epicgames.com/documentation/unreal-engine/plugins-in-unreal-engine?application_version=5.8#codeinplugins) section for more information.
+Plugins with code will have a Source folder. This folder will contain one or more directories with module source code for the Plugin. Note that, although Plugins often contain code, this is not actually a requirement. See the [Code in Plugins](plugins-in-unreal-engine.md#codeinplugins) section for more information.
 
 Plugins with code will have a `Binaries` folder that contains compiled code for that Plugin, and temporary build product files will be stored in a separate `Intermediate` folder under the Plugin's directory.
 
-Plugins can have their own Content folder that contains Asset files specific to that Plugin. See the [Content in Plugins](https://dev.epicgames.com/documentation/unreal-engine/plugins-in-unreal-engine?application_version=5.8#contentinplugins) section for more information. Plugin configuration files should be placed using the same convention as other configuration files:
+Plugins can have their own Content folder that contains Asset files specific to that Plugin. See the [Content in Plugins](plugins-in-unreal-engine.md#contentinplugins) section for more information. Plugin configuration files should be placed using the same convention as other configuration files:
 
 * Engine plugins: `[PluginName]/Config/Base[PluginName].ini`
 * Game plugins: `[PluginName]/Config/Default[PluginName].ini`
 
-Plugins do not support their own Derived Data Cache distribution.
+> [!WARNING]
+>
+> Plugins do not support their own Derived Data Cache distribution.
 
 ## Plugin Folders
 
@@ -54,7 +58,7 @@ In order for Plugins to be found, they must be located in one of the search path
 
 You can also organize Plugins into subdirectories under the base Plugins folder. The engine will scan all of your sub-folders under the base Plugins folder for Plugins to load, but it will never scan subdirectories beneath a Plugin that has already been found.
 
-Unreal Engine finds your Plugin by searching for `.uplugin` files on disk. We call these files **Plugin Descriptors**. They are text files that provide basic information about your Plugin. Plugin Descriptors are discovered and loaded automatically by the Engine, Editor, and **UnrealBuildTool** (UBT), whenever those programs are run. See the section on [Plugin Descriptors](https://dev.epicgames.com/documentation/unreal-engine/plugins-in-unreal-engine?application_version=5.8#plugindescriptorfiles) to learn about creating and customizing these files.
+Unreal Engine finds your Plugin by searching for `.uplugin` files on disk. We call these files **Plugin Descriptors**. They are text files that provide basic information about your Plugin. Plugin Descriptors are discovered and loaded automatically by the Engine, Editor, and **UnrealBuildTool** (UBT), whenever those programs are run. See the section on [Plugin Descriptors](plugins-in-unreal-engine.md#plugindescriptorfiles) to learn about creating and customizing these files.
 
 ## Code in Plugins
 
@@ -88,7 +92,9 @@ If the Plugin contains modules that have `Source` folders (and `.Build.cs` files
 
 Plugins that do not have a `Source` folder are ignored by the project generator and will not appear in your C++ project files, but they will still be loaded at start-up as long as binary files exist.
 
-At present, Plugin configuration files are not packaged with projects. This may be supported in the future, but currently requires manually copying the files to the project's `Config` folder.
+> [!WARNING]
+>
+> At present, Plugin configuration files are not packaged with projects. This may be supported in the future, but currently requires manually copying the files to the project's `Config` folder.
 
 ## Distributing a Plugin on the Epic Marketplace
 
@@ -144,7 +150,9 @@ The descriptor file is a JSON-formatted list of variables from the `FPluginDescr
 
 For details about the other supported fields, see the  API reference page.
 
-Field names for Boolean variables lose the initial "b" in the variable name. For example the variable `bEnabledByDefault` corresponds to the "EnabledByDefault" field.
+> [!NOTE]
+>
+> Field names for Boolean variables lose the initial "b" in the variable name. For example the variable `bEnabledByDefault` corresponds to the "EnabledByDefault" field.
 
 #### Module Descriptors
 

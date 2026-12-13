@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of Horde build health for use with Unreal Engine.
+
 # Build Health
 
 Epic Games has a large development team working on products that are continously shipping. We use a trunk-based development model with branches for each release, with commits to release branches automatically being merged back to the mainline.
@@ -41,7 +43,7 @@ Build errors are ingested and attached to spans via their **fingerprint**. Finge
 A fingerprint contains the following data (see `IIssueFingerprint.cs`):
 
 * **Type**: A string identifying the type of issue. Fingerprints only match with other fingerprints of the same type. One of the most commonly encountered issue types is `Compile`, indicating a compile error in one or more source files.
-* **SummaryTemplate**: A string that is used to populate an issue's description in the Horde dashboard and notifications. May contain placeholder strings that will be expanded when fingerprints are merged together (see [Summary Templates](https://dev.epicgames.com/documentation/unreal-engine/horde-build-health-for-unreal-engine?application_version=5.8#summary-templates)).
+* **SummaryTemplate**: A string that is used to populate an issue's description in the Horde dashboard and notifications. May contain placeholder strings that will be expanded when fingerprints are merged together (see [Summary Templates](horde-build-health-for-unreal-engine.md#summary-templates)).
 * **Keys**: Pieces of identifying data used to match and group fingerprints, such as the name of a file associated with the error. Each key has a name and type.
 * **RejectKeys**: Set of keys that this fingerprint should *not* match with.
 * **Metadata**: Arbitrary key/value data that can be aggregated for use in summary templates and for debugging.
@@ -66,8 +68,8 @@ Fingerprints are matched by logic in `IIssueFingerprint.cs`. The pipeline is as 
 
 Fingerprints may be created for errors in two ways:
 
-* By including fingerprint information directly in the [structured log event](https://dev.epicgames.com/documentation/unreal-engine/horde-structured-logging-for-unreal-engine?application_version=5.8) at the point that it is generated.
-* By post-processing [structured log events](https://dev.epicgames.com/documentation/unreal-engine/horde-structured-logging-for-unreal-engine?application_version=5.8) in the Horde server once a build step completes.
+* By including fingerprint information directly in the [structured log event](horde-structured-logging-for-unreal-engine.md) at the point that it is generated.
+* By post-processing [structured log events](horde-structured-logging-for-unreal-engine.md) in the Horde server once a build step completes.
 
 Including fingerprints directly in structured log events is preferred, since it allows for more extensibility and gives the most control over adding fine-grained context.
 
@@ -109,9 +111,9 @@ The following placeholder variables can be used in summary templates:
 
 Workflows define how and where developers are notified about build health issues.
 
-Workflows are configured via the [`Workflows`](https://dev.epicgames.com/documentation/unreal-engine/horde-schema-for-unreal-engine?application_version=5.8#streams) property in the stream configuration file, and jobs are configured to use them through the job template's [`WorkflowId`](https://dev.epicgames.com/documentation/unreal-engine/horde-schema-for-unreal-engine?application_version=5.8#templaterefconfig) property.
+Workflows are configured via the [`Workflows`](horde-schema-for-unreal-engine.md#streams) property in the stream configuration file, and jobs are configured to use them through the job template's [`WorkflowId`](horde-schema-for-unreal-engine.md#templaterefconfig) property.
 
-Individual nodes within a job may be configured to use a workflow using an [annotation](https://dev.epicgames.com/documentation/unreal-engine/horde-build-health-for-unreal-engine?application_version=5.8#annotations) in the BuildGraph script.
+Individual nodes within a job may be configured to use a workflow using an [annotation](horde-build-health-for-unreal-engine.md#annotations) in the BuildGraph script.
 
 ### Notifications
 

@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-This page describes two of the most common methods of importing content into **Unreal Engine 5**. There are other, more advanced methods of importing specialized content, such as using [Datasmith](https://dev.epicgames.com/documentation/unreal-engine/datasmith-plugins-overview?application_version=5.8) to import content from CAD applications. However, for most types of basic content – such as Textures or Static Meshes – the methods described on this page should be enough.
+Describes two methods of importing small sets of Assets into your Unreal Engine project.
+
+This page describes two of the most common methods of importing content into **Unreal Engine 5**. There are other, more advanced methods of importing specialized content, such as using [Datasmith](datasmith-plugins-overview.md) to import content from CAD applications. However, for most types of basic content – such as Textures or Static Meshes – the methods described on this page should be enough.
 
 ## Required Setup
 
@@ -18,10 +20,14 @@ To import one or more Assets using the **Content Browser**'s **Import** button, 
 
 1. Open an instance of the **Content Drawer** or **Content Browser**. To do this, click the **Content Drawer** button in the lower left corner of the Unreal Editor.
 
-   Location of the Content Drawer button. Click the image for full size.
-2. In the [**Sources**](https://dev.epicgames.com/documentation/unreal-engine/sources-panel-reference-in-unreal-engine?application_version=5.8) panel on the right, from your project's folder tree, select the folder where you want to import your Asset.
+   ![Content Drawer button](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/05443f6e-d7ad-4d2f-b92c-a3a4356c4fbb/content-drawer-button.png)
 
-   If the folder you selected cannot contain any Assets, clicking the **Add** and **Import** buttons will have no effect. For example, you cannot import Assets into a project's top-level folder (`All`, in the screenshot below).
+   Location of the Content Drawer button. Click the image for full size.
+2. In the [**Sources**](sources-panel-reference-in-unreal-engine.md) panel on the right, from your project's folder tree, select the folder where you want to import your Asset.
+
+   > [!NOTE]
+   >
+   > If the folder you selected cannot contain any Assets, clicking the **Add** and **Import** buttons will have no effect. For example, you cannot import Assets into a project's top-level folder (`All`, in the screenshot below).
 
    ![Sources panel in the Content Browser](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8a420b37-c510-4089-9dee-3a6d5e9d1fc5/content-browser-select-folder.png)
 
@@ -30,11 +36,15 @@ To import one or more Assets using the **Content Browser**'s **Import** button, 
 
    * Click the **Add** button. Then, from the context menu, select **Import to [folder path]**.
 
+     ![Add menu in the Content Browser](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/502ab843-611f-4ccb-a079-a1ed78bd7a80/content-browser-add-button.png)
+
      Click the image for full size.
 
      Note that the folder path displayed in this menu option is different from what you see in the folder tree of the Content Browser. `/Game/` is the equivalent of `All/Content/`.
 
-     You can also open this context menu by right-clicking inside the folder window in the Content Browser, or by right-clicking any folder in the tree and hovering over **Add/Import Content**.
+     > [!TIP]
+     >
+     > You can also open this context menu by right-clicking inside the folder window in the Content Browser, or by right-clicking any folder in the tree and hovering over **Add/Import Content**.
    * Click the **Import** button.
 
      ![Import button in the Content Browser](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/98f44e0d-ded1-484e-99e9-3fc0f1f80770/import-button.png)
@@ -44,7 +54,7 @@ To import one or more Assets using the **Content Browser**'s **Import** button, 
 
 #### Step Result
 
-After you click **Open**, Unreal Engine will display a dialog with import options for the Assets you selected. Refer to the [Importing the Assets](https://dev.epicgames.com/documentation/unreal-engine/importing-assets-directly-into-unreal-engine?application_version=5.8#importingtheassets) section below.
+After you click **Open**, Unreal Engine will display a dialog with import options for the Assets you selected. Refer to the [Importing the Assets](importing-assets-directly-into-unreal-engine.md#importingtheassets) section below.
 
 ### Importing Using Drag and Drop
 
@@ -52,10 +62,14 @@ To import one or more Assets using drag and drop, follow these steps:
 
 1. Open an instance of the **Content Drawer** or **Content Browser**. To do this, click the **Content Drawer** button in the lower left corner of the Unreal Editor.
 
-   Location of the Content Drawer button. Click the image for full size.
-2. In the [**Sources**](https://dev.epicgames.com/documentation/unreal-engine/sources-panel-reference-in-unreal-engine?application_version=5.8) panel on the right, from your project's folder tree, select the folder where you want to import your Asset.
+   ![Content Drawer button](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/daf3ac49-cb5c-496a-80eb-0b3f2b20afec/content-drawer-button.png)
 
-   If the folder you selected cannot contain any Assets, clicking the **Add** and **Import** buttons will have no effect. For example, you cannot import Assets into a project's top-level folder (`All`, in the screenshot below).
+   Location of the Content Drawer button. Click the image for full size.
+2. In the [**Sources**](sources-panel-reference-in-unreal-engine.md) panel on the right, from your project's folder tree, select the folder where you want to import your Asset.
+
+   > [!NOTE]
+   >
+   > If the folder you selected cannot contain any Assets, clicking the **Add** and **Import** buttons will have no effect. For example, you cannot import Assets into a project's top-level folder (`All`, in the screenshot below).
 
    ![Sources panel in the Content Browser](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/48aa0469-0c3f-41fe-9138-c96cd34dc85a/content-browser-select-folder.png)
 
@@ -63,20 +77,22 @@ To import one or more Assets using drag and drop, follow these steps:
 3. Open your operating system's file manager (**Windows Explorer** on Windows, or **Finder** on macOS). Then, navigate to the folder where your Assets are located.
 4. Select your Assets, then drag and drop them into the **Content Browser**.
 
+   ![Importing Assets with drag-and-drop](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5a2eb482-3989-4f8c-93f3-ac1299cd3019/explorer-drag-and-drop.png)
+
    Click the image for full size.
 
 #### Step Result
 
-After you click **Open**, Unreal Engine will display a dialog with import options for the Assets you selected. Refer to the [Importing the Assets](https://dev.epicgames.com/documentation/unreal-engine/importing-assets-directly-into-unreal-engine?application_version=5.8#importingtheassets) section below.
+After you click **Open**, Unreal Engine will display a dialog with import options for the Assets you selected. Refer to the [Importing the Assets](importing-assets-directly-into-unreal-engine.md#importingtheassets) section below.
 
 ## Importing the Assets
 
 Regardless of the method you used, after you selected the files you want to import, the **Import Options** window will appear. These options will change depending on which type of file you are importing. For example, the screenshot below shows import options for an FBX file.
 
 ![FBX import options window](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9422003d-f976-423d-9d04-caf50b90e057/fbx-import-options.png)
-
-
-To learn more about these import options, refer to the [FBX Import Options Reference](https://dev.epicgames.com/documentation/unreal-engine/fbx-import-options-reference-in-unreal-engine?application_version=5.8) page.
+> [!NOTE]
+>
+> To learn more about these import options, refer to the [FBX Import Options Reference](fbx-import-options-reference-in-unreal-engine.md) page.
 
 To complete the import process, you can either:
 
@@ -95,7 +111,9 @@ Unreal Engine creates `.uasset` files in your project that hold the contents of 
 
 After you finish importing your Assets, you will notice that their icons are marked with an asterisk (\*) in the Content Browser. The asterisk means that the Assets are not saved yet.
 
-Unreal Engine doesn't move the files you selected into your project folder. Instead, it creates `.uasset` files to store the newly imported Assets.
+> [!NOTE]
+>
+> Unreal Engine doesn't move the files you selected into your project folder. Instead, it creates `.uasset` files to store the newly imported Assets.
 
 ![Unsaved Assets in the Content Browser](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fed39a10-ae9b-47bf-b13b-dffd11105899/unsaved-assets.png)
 

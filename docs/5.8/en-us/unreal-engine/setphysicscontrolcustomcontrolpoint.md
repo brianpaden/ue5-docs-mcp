@@ -1,6 +1,6 @@
 # Set Physics Control Custom Control Point
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetPhysicsControlCustomControlPoint
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setphysicscontrolcustomcontrolpoint
 
 > Application Version: 5.8
 

@@ -1,8 +1,10 @@
 # SelectionSet
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SelectionSet
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/selectionset
 
 > Application Version: 5.8
+
+SelectionSet (v1) Selection Set Dataflow Node
 
 ### Description
 

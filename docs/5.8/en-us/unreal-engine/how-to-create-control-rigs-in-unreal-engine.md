@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn the basic fundamentals of Control Rig in Unreal Engine.
+
 This page provides an overview of Control Rig, and shows how to create and animate rigs in Unreal Engine.
 
 ## What is a Control Rig?
@@ -42,48 +44,10 @@ This creates a control at the same location and orientation of the bone. The con
 
 ![create new control](https://dev.epicgames.com/community/api/documentation/image/04df25db-6876-4e85-b42d-9ccfa25ceb5f)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Although you can keep the control nested within the skeleton hierarchy, it is best practice to remove it from the hierarchy and build your own control rig hierarchy adjacent to the skeleton. Select the control and press <strong>Shift+P</strong> to unparent the control from the skeleton.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26229031,
-      "caption": "",
-      "alt_text": "unparent control",
-      "image": {
-        "id": 26229031,
-        "file_name": "ShiftP.gif",
-        "file_size": 79624,
-        "content_type": "image/gif",
-        "created_at": "2025-11-05T19:12:33.275+00:00",
-        "height": 301,
-        "width": 427,
-        "storage_key": "284efd06-e51c-4cf2-92ad-24521d6bb1c4",
-        "context": "documentation"
-      },
-      "storage_key": "284efd06-e51c-4cf2-92ad-24521d6bb1c4",
-      "context": "documentation",
-      "width": null,
-      "autoplay": true,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Although you can keep the control nested within the skeleton hierarchy, it is best practice to remove it from the hierarchy and build your own control rig hierarchy adjacent to the skeleton. Select the control and press **Shift+P** to unparent the control from the skeleton.
+>
+> ![unparent control](https://dev.epicgames.com/community/api/documentation/image/284efd06-e51c-4cf2-92ad-24521d6bb1c4)
 
 ### Edit Control Shape
 
@@ -111,24 +75,8 @@ You can now manipulate the control in the viewport and see the control driving t
 
 ![test control](https://dev.epicgames.com/community/api/documentation/image/233c2b8d-7536-4114-a12a-43d3e266a3c7)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Clicking <strong>Compile </strong>resets the control position back to default.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Clicking **Compile** resets the control position back to default.
 
 ### Animate Control in Sequencer
 
@@ -136,7 +84,7 @@ Now that your control is appropriately manipulating a character's bone, you can 
 
 ![Animate-control-in-sequencer](https://dev.epicgames.com/community/api/documentation/image/7c0520e9-07c5-4b45-8eb8-eb411718d520)
 
-Drag the **Control Rig Asset** from the **Content Browser** into the Level viewport. Once this is done, Sequencer opens with the character added to it as a **[Track](https://dev.epicgames.com/documentation/unreal-engine/sequencer-track-list-in-unreal-engine?application_version=5.5)**.
+Drag the **Control Rig Asset** from the **Content Browser** into the Level viewport. Once this is done, Sequencer opens with the character added to it as a **[Track](sequencer-track-list-in-unreal-engine.md)**.
 
 [Video: V_LfEtbF](https://dev.epicgames.com/community/api/cms/videos/V_LfEtbF/embed.html)
 
@@ -144,7 +92,7 @@ Expand the **Control Rig** track to locate the controls you created. You can eit
 
 ![control rig in sequencer](https://dev.epicgames.com/community/api/documentation/image/65269ed8-f1b7-40e2-9383-6708e70c381d)
 
-With the control selected in the Viewport, press the **S** key to create a transform **Keyframe** for the selected control at the [Playhead](https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-editor-unreal-engine?application_version=5.5#playhead). Afterward, drag the **Playhead** to a different location in the sequence, manipulate your control, then press **S** again to set a second **Keyframe**.
+With the control selected in the Viewport, press the **S** key to create a transform **Keyframe** for the selected control at the [Playhead](sequencer-cinematic-editor-unreal-engine.md#playhead). Afterward, drag the **Playhead** to a different location in the sequence, manipulate your control, then press **S** again to set a second **Keyframe**.
 
 [Video: V_0EKVEB](https://dev.epicgames.com/community/api/cms/videos/V_0EKVEB/embed.html)
 

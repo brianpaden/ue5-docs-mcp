@@ -4,30 +4,16 @@
 
 > Application Version: 5.8
 
+RenderDoc is a standalone open-source graphics debugger that you can use to perform single-frame captures and inspect them.
+
 RenderDoc is a free standalone open-source graphics debugger that you can use to perform single-frame captures of an application, such as Unreal Engine. The capture is loaded into RenderDoc to inspect what is happening on the GPU through the events, API, and much more, in full detail.
 
 ## Install RenderDoc
 
 RenderDoc is an open-source graphics debugger that is free, and available to download and install from [RenderDoc.org](https://renderdoc.org/).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The list of supported operating systems and APIs below reflect what RenderDoc currently supports, which may differ from what Unreal Engine supports. For the latest updates, see <a href=\"https://renderdoc.org/docs/getting_started/faq.html?highlight=support#what-apis-does-renderdoc-support\">RenderDoc's FAQ</a> page.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The list of supported operating systems and APIs below reflect what RenderDoc currently supports, which may differ from what Unreal Engine supports. For the latest updates, see [RenderDoc's FAQ](https://renderdoc.org/docs/getting_started/faq.html?highlight=support#what-apis-does-renderdoc-support) page.
 
 RenderDoc supports the following Operating Systems:
 
@@ -83,28 +69,12 @@ The following steps are used to capture a frame using Unreal Engine's RenderDoc 
 
 The following are the high-level steps required to capture a frame using Unreal Engine with the standalone RenderDoc executable:
 
-1. Configure RenderDoc to launch your game or the UEEditor.exe with the appropriate command line arguments.
+1. Configure RenderDoc to launch your game or the UEEditor.exe with the appropriate command line arguments. > [!NOTE] > Enable **Capture Child Processes** when launching with the UEEditor.exe.
 2. Launch the executable.
 3. Press the **F12** hotkey to perform a frame capture.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For full details on setting up RenderDoc, launching an application and performing a frame capture, see the <a href=\"https://renderdoc.org/docs/getting_started/quick_start.html\">RenderDoc Getting Started Guide</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For full details on setting up RenderDoc, launching an application and performing a frame capture, see the [RenderDoc Getting Started Guide](https://renderdoc.org/docs/getting_started/quick_start.html).
 
 ## Project Settings
 
@@ -117,12 +87,12 @@ Use the Project Settings window to set additional RenderDoc Plugin settings. Fro
 | Frame Capture Settings |   |
 | **Capture all activity** | When enabled, RenderDoc captures all activity in all viewports and Editor windows for the entire frame instead of only the current viewport. |
 | **Capture all call stacks** | When enabled, RenderDoc captures call stacks for all API calls. |
-| **Reference all resources** | When enabled, RenderDoc includes all rendering resources in the capture, even those that have not been used during the frame. |
-| **Save all initial states** | When enabled, RenderDoc always captures the initial state of all rendering resources, even if they are not likely to be used during the frame. |
+| **Reference all resources** | When enabled, RenderDoc includes all rendering resources in the capture, even those that have not been used during the frame. > [!WARNING] > Enabling this property will significantly increase capture size. |
+| **Save all initial states** | When enabled, RenderDoc always captures the initial state of all rendering resources, even if they are not likely to be used during the frame. > [!WARNING] > Enabling this property will significantly increase capture size. |
 | Advanced Settings |   |
 | **Show help on startup** | When enabled, a help window with RenderDoc is shown on Editor startup. |
-| **Use the RenderDoc crash handler** | If enabled, the RenderDoc crash handler is used if a crash occurs. |
-| **RenderDoc executable path** | Sets the path to the RenderDoc executable to use. |
+| **Use the RenderDoc crash handler** | If enabled, the RenderDoc crash handler is used if a crash occurs. > [!NOTE] > This should only be used if you know the problem is with the RenderDoc application and would like to notify the RenderDoc developers. |
+| **RenderDoc executable path** | Sets the path to the RenderDoc executable to use. > [!NOTE] > This should automatically fill in when with the correct path when RenderDoc is installed. |
 
 ## Additional Notes and Resources
 

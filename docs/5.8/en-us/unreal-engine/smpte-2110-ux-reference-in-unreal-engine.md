@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A UX refence for using SMPTE 2110 in Unreal Engine
+
 This page provides a guide to the UX for SMPTE 2110 with NVIDIA Rivermax in Unreal Engine.
 
 ## Settings
@@ -25,24 +27,8 @@ _Settings for the NVIDIA Rivermax plugin._
 
 The following sections describe asset types for NVIDIA Rivermax, which you can create and access in the Content Browser.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Media Source Details panel settings are shared for all capture cards, so some of the settings will be nonfunctional. Check carefully what settings are appropriate for your Rivermax capture card.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The Media Source Details panel settings are shared for all capture cards, so some of the settings will be nonfunctional. Check carefully what settings are appropriate for your Rivermax capture card.
 
 #### Rivermax Media Source
 
@@ -58,7 +44,7 @@ Use the Rivermax media source settings to configure a stream you want to receive
 | **Video Stream** | An expandable section that contains all the settings for the inbound ST 2110-20 video stream. This includes: Frame Rate Resolution Pixel Format Use GPU Direct Interface Address Stream Address Port |
 | **Frame Rate** | The frame rate of the video stream. |
 | **Resolution** | **If enabled**, the resolution entered is compared against the incoming video stream. If it doesn’t match, errors are logged. **If not enabled**, media automatically adjusts to the incoming stream detecting its resolution using RTP headers. |
-| **Pixel Format** | The pixel format of the video stream. A subset of the formats supported in the 2110-20 standard are supported in Unreal Engine. Options are: 8bit YUV422 10bit YUV422 8bit RGB 10bit RGB 16bit Float RGB ![Supported pixel formats](https://dev.epicgames.com/community/api/documentation/image/10970810-d5b3-4739-9b6b-774e91c44a4e) |
+| **Pixel Format** | The pixel format of the video stream. A subset of the formats supported in the 2110-20 standard are supported in Unreal Engine. Options are: 8bit YUV422 10bit YUV422 8bit RGB 10bit RGB 16bit Float RGB ![Supported pixel formats](https://dev.epicgames.com/community/api/documentation/image/10970810-d5b3-4739-9b6b-774e91c44a4e) > [!NOTE] > When using 10 bit streams, make sure to disable the **Receivers Apply OCIO** feature, otherwise you might encounter issues with clipping. |
 | **Use GPU Direct** | When enabled and if supported, sample memory will go directly from the network card memory to GPU memory, bypassing system memory. Currently globally disabled using a CVAR because of performance problems when receiving more than one stream. |
 | **Interface Address (Video)** | This is the IP address of the network interface you want to use. That is, the IP address where the video stream will be coming in. Wildcards (`*` and `?`) are supported so the system can reuse configurations from different machines with different interface IPs. |
 | **Stream Address (Video)** | This is the IP address the stream is read from. This is usually a multicast address to which the sender is broadcasting. |
@@ -73,11 +59,11 @@ Use the Rivermax media source settings to configure a stream you want to receive
 | **Port (ANC)** | The UDP port for this ANC flow. |
 | Color Management |   |
 | **OpenColorIO Override** | An expandable section that contains all the settings for OpenColorIO. This includes: Configuration Source Transform Source Transform Destination |
-| **Configuration Source** | Use this property to define your OCIO configuration. See the [OCIO documentation](https://dev.epicgames.com/documentation/unreal-engine/color-management-with-opencolorio-in-unreal-engine?application_version=5.8) for more information. |
-| **Transform Source** | Use this property to define your OCIO transform source. See the [OCIO documentation](https://dev.epicgames.com/documentation/unreal-engine/color-management-with-opencolorio-in-unreal-engine?application_version=5.8) for more information. |
-| **Transform Destination** | Use this property to define your OCIO transform destination. See the [OCIO documentation](https://dev.epicgames.com/documentation/unreal-engine/color-management-with-opencolorio-in-unreal-engine?application_version=5.8) for more information. |
-| **Encoding** **Override** | Only use this property if you are not using OCIO Encoding. See the [OCIO documentation](https://dev.epicgames.com/documentation/unreal-engine/color-management-with-opencolorio-in-unreal-engine?application_version=5.8) for more information. |
-| **Color Space** **Override** | Only use this property if you are not using OCIO Encoding. See the [OCIO documentation](https://dev.epicgames.com/documentation/unreal-engine/color-management-with-opencolorio-in-unreal-engine?application_version=5.8) for more information. |
+| **Configuration Source** | Use this property to define your OCIO configuration. See the [OCIO documentation](color-management-with-opencolorio-in-unreal-engine.md) for more information. |
+| **Transform Source** | Use this property to define your OCIO transform source. See the [OCIO documentation](color-management-with-opencolorio-in-unreal-engine.md) for more information. |
+| **Transform Destination** | Use this property to define your OCIO transform destination. See the [OCIO documentation](color-management-with-opencolorio-in-unreal-engine.md) for more information. |
+| **Encoding** **Override** | Only use this property if you are not using OCIO Encoding. See the [OCIO documentation](color-management-with-opencolorio-in-unreal-engine.md) for more information. |
+| **Color Space** **Override** | Only use this property if you are not using OCIO Encoding. See the [OCIO documentation](color-management-with-opencolorio-in-unreal-engine.md) for more information. |
 | **Chromatic Adaptation Method** | Not available when using Rivermax. |
 | Synchronization |   |
 | **Time Synchronization** | This property must be enabled to use Rivermax. When enabled, media sources rely on ptp/frame time data to synchronize incoming streams. Rivermax synchronizes based on the frame number. |
@@ -85,7 +71,7 @@ Use the Rivermax media source settings to configure a stream you want to receive
 | **Time Delay** | This property is not supported for Rivermax. It should always be grayed out. |
 | Synchronization - Advanced |   |
 | **Just in Time Rendering** | Enabling this option defers the processing of the media source’s pixels to the last possible point in the current frame pipeline, which provides more time for pixels to arrive from external sources and be rendered in the current frame on the playback device. This is always on by default, and is the only type of rendering Rivermax media support. |
-| **Framelock** | Enable to ensure the frame number of the sender to match the frame number of the receiver. For the Rivermax source and output to match, this property must be enabled, but see below about using [third-party media sources](https://dev.epicgames.com/documentation/unreal-engine/smpte-2110-ux-reference-in-unreal-engine?application_version=5.5). |
+| **Framelock** | Enable to ensure the frame number of the sender to match the frame number of the receiver. For the Rivermax source and output to match, this property must be enabled, but see below about using [third-party media sources](smpte-2110-ux-reference-in-unreal-engine.md). |
 | **Sample Evaluation Type** | For use with Rivermax, you must set this property to Timecode. |
 
 ##### Streaming from Media Servers
@@ -116,7 +102,7 @@ _Rivermax Media Output settings._
 | **Video Stream** | An expandable section that contains all the settings for the inbound ST 2110-20 video stream. This includes: Frame Rate Resolution Pixel Format Use GPU Direct Interface Address Stream Address Port |
 | **Frame Rate** | The frame rate of the video stream. |
 | **Resolution** | If **enabled**, the captured texture size will be validated against the desired output resolution. If it doesn’t match, it will error out. If **disabled**, output stream resolution will be configured based on the incoming captured texture automatically. |
-| **Pixel Format** | The pixel format of the video stream. A subset of the formats supported in the 2110-20 standard are supported in Unreal Engine. ![Supported pixel formats](https://dev.epicgames.com/community/api/documentation/image/48f8c2d7-bd01-45b5-bca3-341726011a38) |
+| **Pixel Format** | The pixel format of the video stream. A subset of the formats supported in the 2110-20 standard are supported in Unreal Engine. ![Supported pixel formats](https://dev.epicgames.com/community/api/documentation/image/48f8c2d7-bd01-45b5-bca3-341726011a38) > [!NOTE] > When using 10 bit streams, make sure to disable the **Receivers Apply OCIO** feature, otherwise you might encounter issues with clipping. |
 | **Use GPUDirect** | When enabled and if supported, sample memory will go directly from GPU memory to the network card memory, bypassing system memory. |
 | **Interface Address (Video)** | This is the IP address of the network interface you want to use. That is, the IP address where the video stream will come from. Wildcards (`*` and `?`) are supported so the system can reuse configurations from different machines with different interface IPs. |
 | **Stream Address (Video)** | This is the IP address the stream is sent to. This is usually a multicast address where it will be broadcasted to. To really differentiate multicast groups, the address should be made different, not only the port. |

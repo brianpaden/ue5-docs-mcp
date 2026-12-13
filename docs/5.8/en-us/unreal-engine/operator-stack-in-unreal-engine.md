@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use the Operator Stack window to access Modifiers and Animators for your Motion Design project.
+
 The **Operator Stack** provides access to two different suites of tools for working with Motion Design projects, Modifiers and Animators.
 
 - The **Modifiers** include a variety of tools for working with both 2D and 3D projects, including modifying layouts, geometry, and rendering, as well as a modifier to assist with using transition logic.
@@ -28,4 +30,5 @@ The tab on the left in the Operator Stack window is for working with modifiers. 
 
 For more information about modifiers and animators, see the respective pages:
 
-- [Related Document](en-us/unreal-engine/operator-stack-in-unreal-engine.md)
+- [Modifiers](modifiers-in-unreal-engine.md) — All about Modifiers for use in your Motion Design projects.
+- [Animators](animators-in-unreal-engine.md) — All about Animators for use in your Motion Design projects.

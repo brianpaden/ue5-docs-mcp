@@ -4,102 +4,23 @@
 
 > Application Version: 5.8
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 2980,
-  "excerpt_assignment_id": 4462,
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<strong>Point Lights</strong> work much like a real world light bulb, emitting light in all directions from the light bulb's tungsten filament. However, for the sake of performance, Point Lights are simplified down emitting light equally in all directions from just a single point in space.  The Point Light when placed can be set to one of three Mobility settings:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "<strong>Static</strong> - (pictured left) which means that the light cannot be changed in game. This is the fastest method for rendering and allows for baked lighting.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "<strong>Stationary</strong> - (also pictured left) which means the light will only have its shadowing and bounced lighting from static geometry baked by <strong>Lightmass</strong>, all other lighting will be dynamic. This setting also allows for the light to change color and intensity in game, but, it does not move and allows partial baked lighting.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "<strong>Moveable</strong> - (pictured left) which means the light is totally dynamic and allows for dynamic shadowing. This is the slowest in terms of rendering but allows for the most flexibility during gameplay.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "akL8",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+The basics of understanding point lights.
+
+**Point Lights** work much like a real world light bulb, emitting light in all directions from the light bulb's tungsten filament. However, for the sake of performance, Point Lights are simplified down emitting light equally in all directions from just a single point in space. The Point Light when placed can be set to one of three Mobility settings:
+
+- **Static** - (pictured left) which means that the light cannot be changed in game. This is the fastest method for rendering and allows for baked lighting.
+- **Stationary** - (also pictured left) which means the light will only have its shadowing and bounced lighting from static geometry baked by **Lightmass**, all other lighting will be dynamic. This setting also allows for the light to change color and intensity in game, but, it does not move and allows partial baked lighting.
+- **Moveable** - (pictured left) which means the light is totally dynamic and allows for dynamic shadowing. This is the slowest in terms of rendering but allows for the most flexibility during gameplay.
 
 Two examples of a Point Light placed inside a level are shown below.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27104103,
-  "caption_left": "Point Light Without Radius Showing",
-  "image_right_id": 27104104,
-  "caption_right": "Point Light With Radius Showing.",
-  "image_left": {
-    "id": 27104103,
-    "file_name": "pointLight_004.png",
-    "file_size": 603529,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T22:58:00.584+00:00",
-    "height": 761,
-    "width": 849,
-    "storage_key": "bd856f0f-b756-4408-9402-e106fabed471",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27104104,
-    "file_name": "pointLight_005.png",
-    "file_size": 622282,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T22:58:00.746+00:00",
-    "height": 761,
-    "width": 849,
-    "storage_key": "bb0d31f8-3cd7-4e39-b1e8-1dcab57a6170",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "bd856f0f-b756-4408-9402-e106fabed471",
-  "image_right_storage_key": "bb0d31f8-3cd7-4e39-b1e8-1dcab57a6170",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Point Light Without Radius Showing](https://dev.epicgames.com/community/api/documentation/image/20c55cec-9f8e-460c-b2a1-3ada9b9988cd)
+
+_Point Light Without Radius Showing_
+
+![Point Light With Radius Showing.](https://dev.epicgames.com/community/api/documentation/image/ff8fae9d-1fca-4b01-a20d-1d9be315d421)
+
+_Point Light With Radius Showing._
 
 The image on the left is a Point Light without its radius showing, and the same light with it enabled is shown in the right image, giving a good impression of where the light will affect the world.
 
@@ -163,12 +84,12 @@ The **Light** category holds the settings you'll change most: how bright the lig
 
 ### Light Profiles
 
-Light profiles use IES data, measured from real-world light fixtures, to shape how light spreads from the light. For more information, see [IES Light Profiles](https://dev.epicgames.com/documentation/unreal-engine/using-ies-light-profiles-in-unreal-engine?application_version=5.8).
+Light profiles use IES data, measured from real-world light fixtures, to shape how light spreads from the light. For more information, see [IES Light Profiles](using-ies-light-profiles-in-unreal-engine.md).
 
 | Property | Description |
 | --- | --- |
-| **IES Texture** | The IES "Texture" used for the light profile. IES files are ASCII though Unreal represents them as textures, they are not image files. |
-| **Use IES Intensity** | If *false*, it will use the Intensity of the light to determine how much light to produce. If *true*, it will use the IES files brightness in Lumens (usually much larger than default values on lights in Unreal). |
+| **IES Texture** | The IES "Texture" used for the light profile. IES files are ASCII though the engine represents them as textures, they are not image files. |
+| **Use IES Intensity** | If *false*, it will use the Intensity of the light to determine how much light to produce. If *true*, it will use the IES files brightness in Lumens (usually much larger than default values on lights in Unreal Engine). |
 | **IES Intensity Scale** | Scale for IES brightness contribution, as they can seriously blow out a scene. |
 
 ### Lightmass
@@ -183,7 +104,7 @@ These settings control how Lightmass treats this light when you build lighting. 
 
 ### Light Function
 
-A light function uses a material to filter the light's intensity, for example to make a light flicker or to project a pattern. For more information, see [Light Functions](https://dev.epicgames.com/documentation/unreal-engine/using-light-functions-in-unreal-engine?application_version=5.8).
+A light function uses a material to filter the light's intensity, for example to make a light flicker or to project a pattern. For more information, see [Light Functions](using-light-functions-in-unreal-engine.md).
 
 | Property | Description |
 | --- | --- |

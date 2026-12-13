@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of Unreal Engine's scripting functionality for Maya users.
+
 Unreal Engine provides several ways for you to script functionality for your projects. Some are ideal for gameplay at runtime while others are only useful to build in-editor tools.
 
 ## Python Scripting
@@ -19,15 +21,15 @@ Python scripting can be used in Unreal Editor to do things like:
 
 Python scripting is a plugin, which you can enable from the main menu under the **Edit** menu in the **Plugins** browser when you enable the **Python Editor Script Plugin** and **Editor Scripting Utilities**.
 
-To learn more about getting started using Python in Unreal Engine, see [Scripting the Unreal Editor Using Python](https://dev.epicgames.com/documentation/unreal-engine/scripting-the-unreal-editor-using-python?application_version=5.5).
+To learn more about getting started using Python in Unreal Engine, see [Scripting the Unreal Editor Using Python](scripting-the-unreal-editor-using-python.md).
 
 For Maya users, Python workflows are integrated into key areas with animation, control rig, and IK rigs. You can find more information about how to use Python in these workflows in the links below:
 
-- [Python Scripting for Animating with Control Rig](https://dev.epicgames.com/documentation/unreal-engine/python-scripting-for-animating-with-control-rig-in-unreal-engine?application_version=5.8)
-- [Python Scripting for Rigging with Control Rig](https://dev.epicgames.com/documentation/unreal-engine/control-rig-python-scripting-in-unreal-engine?application_version=5.8)
-- [Python Scripting in Sequencer](https://dev.epicgames.com/documentation/unreal-engine/python-scripting-in-sequencer-in-unreal-engine?application_version=5.8)
-- [Using Python with IK Rigs](https://dev.epicgames.com/documentation/unreal-engine/using-python-to-create-and-edit-ik-rigs-in-unreal-engine?application_version=5.8)
-- [Using Python with the IK Retargeter](https://dev.epicgames.com/documentation/unreal-engine/using-python-to-create-and-edit-ik-retargeter-assets-in-unreal-engine?application_version=5.8)
+- [Python Scripting for Animating with Control Rig](python-scripting-for-animating-with-control-rig-in-unreal-engine.md)
+- [Python Scripting for Rigging with Control Rig](control-rig-python-scripting-in-unreal-engine.md)
+- [Python Scripting in Sequencer](python-scripting-in-sequencer-in-unreal-engine.md)
+- [Using Python with IK Rigs](using-python-to-create-and-edit-ik-rigs-in-unreal-engine.md)
+- [Using Python with the IK Retargeter](using-python-to-create-and-edit-ik-retargeter-assets-in-unreal-engine.md)
 
 ## Blueprint Visual Scripting
 
@@ -52,16 +54,16 @@ Here are handful of ways you can use Blueprints in the Editor or at runtime:
 
 With all this in mind, not every Blueprint is the same. There are several types to handle information and logic differently. These types include:
 
-- [Blueprint Class](https://dev.epicgames.com/documentation/unreal-engine/types-of-blueprints-in-unreal-engine?application_version=5.8): This type of Blueprint includes a viewport and node graph. It’s most useful for creators that want to add actors, such as player characters, enemies, weapon pick-ups, and so on that have logic applied to them.
-- [Data-Only Blueprint](https://dev.epicgames.com/documentation/unreal-engine/types-of-blueprints-in-unreal-engine?application_version=5.8): This is like a Blueprint Class but only with node graphs. It includes variables and components inherited from its parent. These Blueprints can only modify inherited properties, making them ideal for creating variations of a parent class. You can think of these like the relationship between Materials and Material Instances.
-- [Blueprint Interface](https://dev.epicgames.com/documentation/unreal-engine/types-of-blueprints-in-unreal-engine?application_version=5.8): This contains user-created functions you can use to share and send data between any Blueprints that use them. This is an asset you can create and reference in your Content Browser.
-- [Level Blueprint](https://dev.epicgames.com/documentation/unreal-engine/types-of-blueprints-in-unreal-engine?application_version=5.8): This is a specialized type of Blueprint that only exists in a loaded Level. It can act as a level-wide global event graph, such as triggering actors or other events, such as playing a Level Sequence.
-- [Animation Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8): This is a specialized Blueprint that is built into the [Animation Modes](https://dev.epicgames.com/documentation/unreal-engine/animation-editors-in-unreal-engine?application_version=5.8) editor. They are used to control animation of a skeleton mesh during simulation or gameplay. The difference in this Blueprint’s node graph is that it’s set up to blend animation, control the bones of a skeleton, and create logic that defines the final pose to use per-frame.
+- [Blueprint Class](types-of-blueprints-in-unreal-engine.md): This type of Blueprint includes a viewport and node graph. It’s most useful for creators that want to add actors, such as player characters, enemies, weapon pick-ups, and so on that have logic applied to them.
+- [Data-Only Blueprint](types-of-blueprints-in-unreal-engine.md): This is like a Blueprint Class but only with node graphs. It includes variables and components inherited from its parent. These Blueprints can only modify inherited properties, making them ideal for creating variations of a parent class. You can think of these like the relationship between Materials and Material Instances.
+- [Blueprint Interface](types-of-blueprints-in-unreal-engine.md): This contains user-created functions you can use to share and send data between any Blueprints that use them. This is an asset you can create and reference in your Content Browser.
+- [Level Blueprint](types-of-blueprints-in-unreal-engine.md): This is a specialized type of Blueprint that only exists in a loaded Level. It can act as a level-wide global event graph, such as triggering actors or other events, such as playing a Level Sequence.
+- [Animation Blueprint](animation-blueprints-in-unreal-engine.md): This is a specialized Blueprint that is built into the [Animation Modes](animation-editors-in-unreal-engine.md) editor. They are used to control animation of a skeleton mesh during simulation or gameplay. The difference in this Blueprint’s node graph is that it’s set up to blend animation, control the bones of a skeleton, and create logic that defines the final pose to use per-frame.
 
 For more information on using Blueprints in your projects, see the following topics:
 
-- [Blueprint Visual Scripting](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8)
-- [Types of Blueprints](https://dev.epicgames.com/documentation/unreal-engine/types-of-blueprints-in-unreal-engine?application_version=5.8)
+- [Blueprint Visual Scripting](blueprints-visual-scripting-in-unreal-engine.md)
+- [Types of Blueprints](types-of-blueprints-in-unreal-engine.md)
 
 ## Animation Blueprints
 
@@ -71,7 +73,7 @@ For more information on using Blueprints in your projects, see the following top
 
 _Example character, Echo from the Valley of the Ancients sample project, and the Animation Blueprint that drives her animations through movement._
 
-For more information on Animation Blueprints, see the Using Animations in Your Project section of this guide, or see [Animation Blueprints](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-editor-in-unreal-engine?application_version=5.8).
+For more information on Animation Blueprints, see the Using Animations in Your Project section of this guide, or see [Animation Blueprints](animation-blueprint-editor-in-unreal-engine.md).
 
 ## Editor Utility Widgets
 
@@ -81,13 +83,13 @@ For more information on Animation Blueprints, see the Using Animations in Your P
 
 For more information on these and how you can start using them, see the following:
 
-- [Scripting the Unreal Editor Using Blueprints](https://dev.epicgames.com/documentation/unreal-engine/scripting-the-unreal-editor-using-blueprints?application_version=5.8)
-- [Editor Utility Widgets](https://dev.epicgames.com/documentation/unreal-engine/editor-utility-widgets-in-unreal-engine?application_version=5.8)
-- [Editor Utility Blueprints](https://dev.epicgames.com/documentation/unreal-engine/scripted-actions-in-unreal-engine?application_version=5.8)
+- [Scripting the Unreal Editor Using Blueprints](scripting-the-unreal-editor-using-blueprints.md)
+- [Editor Utility Widgets](editor-utility-widgets-in-unreal-engine.md)
+- [Editor Utility Blueprints](scripted-actions-in-unreal-engine.md)
 
 ## Scriptable Tools System
 
-The **Scriptable Tools** system provides functions and an editor mode to create custom interactive tools, with the goal being to make it possible for non-C++ programmers to build interactive tools in the editor. This plugin exposes the Interactive Tools Framework to Blueprint, providing creators and technical artists the means to design tools that behave similar to those found in the [Modeling mode](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8).
+The **Scriptable Tools** system provides functions and an editor mode to create custom interactive tools, with the goal being to make it possible for non-C++ programmers to build interactive tools in the editor. This plugin exposes the Interactive Tools Framework to Blueprint, providing creators and technical artists the means to design tools that behave similar to those found in the [Modeling mode](modeling-mode-in-unreal-engine.md).
 
 These may appear similar to Editor Utility Widgets, but it uses a non-modal dialog window containing a custom built user interface where you can do different kinds of editor scripting. While powerful and useful in its own right, as a non-modal dialog, there are limitations to what it can do. The Scriptable Tools is modal, meaning that no other tool can be active while it’s in use. This also means the editor state is more strictly managed. Scriptable tools can more efficiently capture the mouse, the user interface has more structure than utility widgets, and you can use the tools you create at runtime.
 
@@ -96,10 +98,10 @@ Some use cases for Scriptable Tools are:
 - Draw basic 3D geometry, such as lines and points.
 - Add property sets to tools through Blueprint and have them act as user-visible tool settings.
 - Create one or more 3D gizmos, control their positions, and respond to transform changes.
-- Pair scriptable tools with other features of the engine, such as [Procedural Content Generation](https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-framework-in-unreal-engine?application_version=5.8) (PCG) and [Motion Design](https://dev.epicgames.com/documentation/unreal-engine/motion-design-in-unreal-engine?application_version=5.8).
+- Pair scriptable tools with other features of the engine, such as [Procedural Content Generation](procedural-content-generation-framework-in-unreal-engine.md) (PCG) and [Motion Design](motion-design-in-unreal-engine.md).
 
-For more information, see [Scriptable Tools System](https://dev.epicgames.com/documentation/unreal-engine/scriptable-tools-system-in-unreal-engine?application_version=5.8).
+For more information, see [Scriptable Tools System](scriptable-tools-system-in-unreal-engine.md).
 
 ## Next Page
 
-- [Related Document](en-us/unreal-engine/designing-and-building-worlds-in-unreal-engine-for-maya-users.md)
+- [Designing and Building Worlds in Unreal Engine for Maya Users](designing-and-building-worlds-in-unreal-engine-for-maya-users.md) — An overview of Unreal Engine's design tools to build scenes for Maya users.

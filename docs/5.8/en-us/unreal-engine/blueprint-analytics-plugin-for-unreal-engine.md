@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A set of Blueprint nodes for communicating with analytics services.
+
 The analytics APIs in the engine were designed to have no UObject dependencies. Because of that, you need a translation layer from Blueprints to the C++ code. We supply this translation layer as a Blueprint library plugin. Once you enable this plugin, you can start making analytics API calls from your Blueprints. The plugin translates the calls and sends them to the default analytics provider that you have registered for your project. If no default provider is registered, you will see a warning in your project's log files.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ec029b3e-4cd1-4c1d-a2db-12f85e004099/analytics_blueprint_plugin.png)
@@ -66,7 +68,7 @@ Some providers cache collected analytics data locally until a threshold is met o
 
 ## Record Item Purchase
 
-This records the purchase of an in-game item using in-game currency. This is not for real world money transactions. Instead it tracks which items are purchased using your in-game currencies. This in-game currency can be earned over time or be purchased directly using real world money. To track real world money purchases of in-game currency, use the [Record Currency Purchase](https://dev.epicgames.com/documentation/unreal-engine/blueprint-analytics-plugin-for-unreal-engine?application_version=5.8#recordcurrencypurchase) node.
+This records the purchase of an in-game item using in-game currency. This is not for real world money transactions. Instead it tracks which items are purchased using your in-game currencies. This in-game currency can be earned over time or be purchased directly using real world money. To track real world money purchases of in-game currency, use the [Record Currency Purchase](blueprint-analytics-plugin-for-unreal-engine.md#recordcurrencypurchase) node.
 
 | Inputs | Description |
 | --- | --- |

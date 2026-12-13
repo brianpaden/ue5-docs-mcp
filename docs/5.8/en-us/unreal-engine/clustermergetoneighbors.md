@@ -1,6 +1,6 @@
 # ClusterMergeToNeighbors
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/ClusterMergeToNeighbors
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/clustermergetoneighbors
 
 > Application Version: 5.8
 

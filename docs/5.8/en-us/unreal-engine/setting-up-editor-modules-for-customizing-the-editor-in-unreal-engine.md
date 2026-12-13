@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-**Editor modules** are **Unreal Engine (UE)** [C++modules](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-modules?application_version=5.8) whose code is only compiled for editor builds. This facilitates creating classes that support custom editor features without bloating runtime (shipping) builds.
+Set up C++ modules for adding custom editor tools.
+
+**Editor modules** are **Unreal Engine (UE)** [C++modules](unreal-engine-modules.md) whose code is only compiled for editor builds. This facilitates creating classes that support custom editor features without bloating runtime (shipping) builds.
 
 Setting up an editor module requires a few extra steps compared to runtime modules, as you will often want to use the module class to register details panel customizations or custom editor windows. This guide walks through the process of setting up an editor module with those goals in mind.
 
@@ -23,9 +25,11 @@ In this example, the CustomGameplay module is a runtime module, and the CustomGa
 
 CustomGameplay compiles for both editor and runtime builds, while CustomGameplayEditor only compiles for editor builds, as the code for editor customizations isn't necessary when shipping your project.
 
-We strongly recommend organizing your editor features into parallel runtime and editor modules. This makes it clear which classes or gameplay features any given editor module is supposed to support, and maintains a strong sense of encapsulation. Refer to [Unreal Engine Modules](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-modules?application_version=5.8) for more information about the benefits of runtime modules.
+We strongly recommend organizing your editor features into parallel runtime and editor modules. This makes it clear which classes or gameplay features any given editor module is supposed to support, and maintains a strong sense of encapsulation. Refer to [Unreal Engine Modules](unreal-engine-modules.md) for more information about the benefits of runtime modules.
 
-Make sure the Private and Public folders begin with uppercase lettering. While Windows is not case-sensitive, many source control systems are, and using uppercase letters at the start of folder names makes sure that they do not produce duplicate folders.
+> [!NOTE]
+>
+> Make sure the Private and Public folders begin with uppercase lettering. While Windows is not case-sensitive, many source control systems are, and using uppercase letters at the start of folder names makes sure that they do not produce duplicate folders.
 
 ## Populate Your Runtime Module
 
@@ -119,7 +123,9 @@ Setting up the boilerplate code for your editor module is similar to the process
 
    This implements the functions from `CustomGameplayEditorModule.h`.
 
-The name you provide in the second field for `IMPLEMENT_GAME_MODULE` must be valid, otherwise your project will crash at runtime with cooked data, which is difficult to debug. Make sure the name matches the module's folder name.
+> [!WARNING]
+>
+> The name you provide in the second field for `IMPLEMENT_GAME_MODULE` must be valid, otherwise your project will crash at runtime with cooked data, which is difficult to debug. Make sure the name matches the module's folder name.
 
 ## Register Your Modules in Your Project
 

@@ -1,6 +1,6 @@
 # Length Squared
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/LengthSquared
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/lengthsquared
 
 > Application Version: 5.8
 

@@ -1,8 +1,10 @@
 # Set Num
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetNum
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setnum
 
 > Application Version: 5.8
+
+Sets the numbers of elements of an array. Modifies the input array.
 
 ### Description
 

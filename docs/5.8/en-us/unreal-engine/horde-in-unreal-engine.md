@@ -4,17 +4,19 @@
 
 > Application Version: 5.8
 
+An infrastructure to improve your team's workflow.
+
 **Horde** is a set of services supporting workflows Epic Games uses to develop Fortnite, Unreal Engine, and other projects.
 
 ## Features
 
 Horde offers the following functionality, most of which can be enabled or disabled independently:
 
-* **Remote Execution**: Functionality to offload compute work to other machines, including C++ compilation with [Unreal Build Accelerator](https://dev.epicgames.com/documentation/unreal-engine/horde-unreal-build-accelerator-and-remote-compilation-tutorial-for-unreal-engine?application_version=5.8).
+* **Remote Execution**: Functionality to offload compute work to other machines, including C++ compilation with [Unreal Build Accelerator](horde-unreal-build-accelerator-and-remote-compilation-tutorial-for-unreal-engine.md).
 * **Build Automation (CI/CD)**: A build automation system designed for teams working with large Perforce repositories.
-* **Test Automation**: A frontend for querying automation results across streams and projects, integrated with [Automation Tool](https://dev.epicgames.com/documentation/unreal-engine/unreal-automation-tool-for-unreal-engine?application_version=5.8) and [Gauntlet](https://dev.epicgames.com/documentation/unreal-engine/gauntlet-automation-framework-in-unreal-engine?application_version=5.8).
+* **Test Automation**: A frontend for querying automation results across streams and projects, integrated with [Automation Tool](unreal-automation-tool-for-unreal-engine.md) and [Gauntlet](gauntlet-automation-framework-in-unreal-engine.md).
 * **Studio Analytics**: Received telemetry from Unreal Editor and shows charts for key workflow metrics.
-* **UnrealGameSync Metadata Server**: Various features for teams using [UnrealGameSync](https://dev.epicgames.com/documentation/unreal-engine/unreal-game-sync-ugs-for-unreal-engine?application_version=5.8), including build status reporting, comment aggregation, and crowdsourced build health functionality.
+* **UnrealGameSync Metadata Server**: Various features for teams using [UnrealGameSync](unreal-game-sync-ugs-for-unreal-engine.md), including build status reporting, comment aggregation, and crowdsourced build health functionality.
 * **Mobile/Console Device Manager**: A system for allocating and managing a farm of development kits and mobile devices.
 
 ## Goals & Philosophy
@@ -43,17 +45,31 @@ We distribute full source code for all Horde client and server functionality.
 
 Before getting started, download the [Horde Windows MSI Installer](https://github.com/EpicGames/UnrealEngine/releases/download/5.5.0-release/UnrealHordeServer.msi).
 
-Requires access to the EpicGames GitHub repository. If you need access to the repository, follow the instructions on the [UE on GitHub](https://www.unrealengine.com/ue-on-github) page.
+> [!NOTE]
+>
+> Requires access to the EpicGames GitHub repository. If you need access to the repository, follow the instructions on the [UE on GitHub](https://www.unrealengine.com/ue-on-github) page.
 
 After downloading Horde, we recommend starting with the following tutorials based on your needs:
 
-* [Install the Horde agent](https://dev.epicgames.com/documentation/unreal-engine/horde-installation-tutorial-for-unreal-engine?application_version=5.8)
-* [Enable remote C++ compilation with Unreal Build Accelerator](https://dev.epicgames.com/documentation/unreal-engine/horde-unreal-build-accelerator-and-remote-compilation-tutorial-for-unreal-engine?application_version=5.8)
-* [Set up build automation](https://dev.epicgames.com/documentation/unreal-engine/horde-build-automation-tutorial-for-unreal-engine?application_version=5.8)
-* [Enable test automation with Gauntlet](https://dev.epicgames.com/documentation/unreal-engine/horde-test-automation-tutorial-for-unreal-engine?application_version=5.8)
-* [Get telemetry and analytics for your team](https://dev.epicgames.com/documentation/unreal-engine/horde-analytics-tutorial-for-unreal-engine?application_version=5.8)
-* [Work with mobile and console devices](https://dev.epicgames.com/documentation/unreal-engine/horde-device-manager-tutorial-for-unreal-engine?application_version=5.8)
-* [Install UnrealGameSync and distribute Unreal Editor to your team](https://dev.epicgames.com/documentation/unreal-engine/horde-unrealgamesync-tutorial-for-unreal-engine?application_version=5.8)
-* [Enable authentication](https://dev.epicgames.com/documentation/unreal-engine/horde-authentication-tutorial-for-unreal-engine?application_version=5.8)
+* [Install the Horde agent](horde-installation-tutorial-for-unreal-engine.md)
+* [Enable remote C++ compilation with Unreal Build Accelerator](horde-unreal-build-accelerator-and-remote-compilation-tutorial-for-unreal-engine.md)
+* [Set up build automation](horde-build-automation-tutorial-for-unreal-engine.md)
+* [Enable test automation with Gauntlet](horde-test-automation-tutorial-for-unreal-engine.md)
+* [Get telemetry and analytics for your team](horde-analytics-tutorial-for-unreal-engine.md)
+* [Work with mobile and console devices](horde-device-manager-tutorial-for-unreal-engine.md)
+* [Install UnrealGameSync and distribute Unreal Editor to your team](horde-unrealgamesync-tutorial-for-unreal-engine.md)
+* [Enable authentication](horde-authentication-tutorial-for-unreal-engine.md)
 
 ## Topic Directory
+
+- [Horde Deployment](horde-deployment-for-unreal-engine.md) — An overview of deploying Horde for use with Unreal Engine.
+
+- [Horde Configuration](horde-configuration-for-unreal-engine.md) — An overview of Horde configuration options for use with Unreal Engine.
+
+- [Horde Internals](horde-internals-for-unreal-engine.md) — An overview of Horde internals for use with Unreal Engine.
+
+- [Horde Tutorials](horde-tutorials-for-unreal-engine.md) — An overview of Horde tutorials for use with Unreal Engine.
+
+- [Horde Frequently Asked Questions](horde-frequently-asked-questions-for-unreal-engine.md) — Frequently asked questions about Horde for use with Unreal Engine.
+
+- [Horde Glossary](horde-glossary-for-unreal-engine.md) — A glossary of terms for Horde for use with Unreal Engine.

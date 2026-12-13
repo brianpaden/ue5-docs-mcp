@@ -4,9 +4,12 @@
 
 > Application Version: 5.8
 
-This document explains how to integrate third-party libraries, including standard patterns for adding libraries, special considerations for dynamic libraries, dependency staging, and helpful information for errors you may encounter while integrating a third-party library into your Unreal project.
+Integrating third-party libraries into Unreal Engine
 
-The **Unreal Engine (UE)** source code includes several third-party libraries, which are stored under `UnrealEngine/Engine/Source/ThirdParty/..` This is a convention for engine modules, and not required. When developing plugins that use third-party libraries, it is more convenient to include the third-party software within the plugin directory.
+This document explains how to integrate third-party libraries, including standard patterns for adding libraries, special considerations for dynamic libraries, dependency staging, and helpful information for errors you may encounter while integrating a third-party library into your Unreal Engine project.
+
+> [!NOTE]
+> The **Unreal Engine (UE)** source code includes several third-party libraries, which are stored under `UnrealEngine/Engine/Source/ThirdParty/..` This is a convention for engine modules, and not required. When developing plugins that use third-party libraries, it is more convenient to include the third-party software within the plugin directory.
 
 ## Third-Party Plugin Template
 
@@ -16,8 +19,8 @@ The plugin browser in the editor has a template for integrating third-party libr
 
 Regular Unreal Engine C++ modules are configured using a `.build.cs` file, and third-party libraries are no different. To create a module that doesn't have any source code and exists for consumption by other modules, create a `.build.cs` for your plugin like this:
 
-```
-	using System;
+```cpp
+using System;
 	using System.IO;
 	using UnrealBuildTool;
 
@@ -26,18 +29,9 @@ Regular Unreal Engine C++ modules are configured using a `.build.cs` file, and t
 		public MyThirdPartyLibrary(ReadOnlyTargetRules Target) : base(Target)
 		{
 			Type = ModuleType.External;
-
-			// Add any macros that need to be set
-			PublicDefinitions.Add("WITH_MYTHIRDPARTYLIBRARY=1");
-
-			// Add any include paths for the plugin
-			PublicIncludePaths.Add(Path.Combine(ModuleDirectory, "inc"));
-
-			// Add any import libraries or static libraries
-			PublicAdditionalLibraries.Add(Path.Combine(ModuleDirectory, "lib", "foo.a"));
-		}
-	}
 ```
+
+<!-- truncated: 9 of 20 lines --> — see [source](integrating-third-party-libraries-into-unreal-engine.md)
 
 The `.build.cs` should be in a normal folder where the engine looks for modules, such as `Engine/Source` or `MyProject/Source`.
 
@@ -69,8 +63,8 @@ This mechanism is not possible if you access variables in the DLL. The linker wi
 
 Delay-loaded DLLs can be specified from a `build.cs` file using a declaration like this:
 
-```
-	PublicDelayLoadDLLs.Add("foo.dll")
+```cpp
+PublicDelayLoadDLLs.Add("foo.dll")
 ```
 
 Note that a path to the DLL is unnecessary (only the name is used) since the linker does not concern itself with how the operating system resolves the DLL dependencies it adds to the import table.
@@ -83,19 +77,20 @@ Note that a path to the DLL is unnecessary (only the name is used) since the lin
 
 macOS executables and dylibs store the list of the dylibs they depend on in the form of install names. The install name can be an absolute or relative path to the dylib, or a path relative to one of three install paths: `@executable_path`, `@load_path` or `@rpath`. The most flexible of these options is `@rpath`, and that's what Unreal Engine uses.
 
-[UnrealBuildTool](https://dev.epicgames.com/documentation/unreal-engine/unreal-build-tool-in-unreal-engine?application_version=5.8) will automatically add `RPATH` search paths to the executable and dylibs it builds for all the third-party dylibs that are outside of `Engine/Source` and `MyProject/Source` subfolders. Storing third-party dylibs in `Source` subfolders is supported, but not recommended, as these folders are not part of the packaged game or binary version of the plugin, so the build system needs to handle them differently, copy them to a different location, among other things.
+[UnrealBuildTool](setting-up-your-production-pipeline/unreal-build-system/unreal-build-tool) will automatically add `RPATH` search paths to the executable and dylibs it builds for all the third-party dylibs that are outside of `Engine/Source` and `MyProject/Source` subfolders. Storing third-party dylibs in `Source` subfolders is supported, but not recommended, as these folders are not part of the packaged game or binary version of the plugin, so the build system needs to handle them differently, copy them to a different location, among other things.
 
 Install names are read from dylibs during linking, so the third-party library needs to have its install name set to `@rpath/libfoo.dylib`. This can be done in two ways, either by using `-install_name` linker option when building the library, or by using `install_name_tool` to modify it after the dylib was created, like this:
 
-```
-	install_name_tool -id @rpath/libfoo.dylib /path/to/libfoo.dylib
+```cpp
+install_name_tool -id @rpath/libfoo.dylib /path/to/libfoo.dylib
 ```
 
 For frameworks, you should use `PublicFrameworks` instead of `PublicAdditionalLibraries` in the `.build.cs` file, but other than that, the same rules apply, so it's best to use `@rpath` for the framework install name as well.
 
 #### Delay Loading DLLs
 
-Delay loading DLLs is not fully supported on macOS.
+> [!WARNING]
+> Delay loading DLLs is not fully supported on macOS.
 
 There's no equivalent of Windows `/DELAYLOAD`, so only one specific use of this feature is supported on macOS: linking with a library that may be unavailable on runtime. To implement that, UE uses weak linking.
 
@@ -130,14 +125,14 @@ All Unreal Engine modules will be dlopened as `RTLD_LAZY | RTLD_LOCAL`, while no
 
 To stage your third-party DLL next to the executable when you package your game, you can declare it as a runtime dependency from your `build.cs` file:
 
-```
-	RuntimeDependencies.Add(Path.Combine(PluginDirectory, "Binaries/Win64/Foo.dll"));
+```cpp
+RuntimeDependencies.Add(Path.Combine(PluginDirectory, "Binaries/Win64/Foo.dll"));
 ```
 
 This assumes that the DLL already exists in the given directory, and that the plugin will manually load it from that location. If you want to have the DLL copied to the same output directory as the executable at build time, you do so via an overload of the `RuntimeDependencies.Add` method:
 
-```
-	RuntimeDependencies.Add("$(TargetOutputDir)/Foo.dll", Path.Combine(PluginDirectory, "Source/ThirdParty/bin/Foo.dll"));
+```cpp
+RuntimeDependencies.Add("$(TargetOutputDir)/Foo.dll", Path.Combine(PluginDirectory, "Source/ThirdParty/bin/Foo.dll"));
 ```
 
 Other variables can be used for output paths of the DLL:
@@ -151,17 +146,17 @@ Other variables can be used for output paths of the DLL:
 | `$(BinaryOutputDir)` | Directory containing the binary that this module is compiled into (for example, the path to the DLL for editor builds, and path to the executable (EXE) for packaged builds) |
 | `$(TargetOutputDir)` | Directory containing the executable (including in editor builds) |
 
-The `RuntimeDependencies` field is not limited to staging DLLs; you can also use it to inject additional files into the staging process. Those files can be stored in Unreal's [PAK files](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/PakFile?application_version=5.8), or kept loose on disk. DLLs are loaded by the operating system, so they can't normally be stored in the PAK file.
+The `RuntimeDependencies` field is not limited to staging DLLs; you can also use it to inject additional files into the staging process. Those files can be stored in [PAK files](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/PakFile?application_version=5.5), or kept loose on disk. DLLs are loaded by the operating system, so they can't normally be stored in the PAK file.
 
-```
-	RuntimeDependencies.Add(Path.Combine(PluginDirectory, "Extras/..."), StagedFileType.UFS);
+```cpp
+RuntimeDependencies.Add(Path.Combine(PluginDirectory, "Extras/..."), StagedFileType.UFS);
 ```
 
 Possible values for StagedFileType are:
 
 | Value | Description |
 | --- | --- |
-| `StagedFileType.UFS` | Only accessed through Unreal filesystem functions, and may be included in a PAK file. |
+| `StagedFileType.UFS` | Only accessed through Unreal Engine filesystem functions, and may be included in a PAK file. |
 | `StagedFileType.NonUFS` | Must be kept as part of the loose filesystem. |
 | `StagedFileType.DebugNonUFS` | Debug file which must be kept as part of the loose filesystem. Will not be included unless debug files are set to be staged. |
 | `StagedFileType.SystemNonUFS` | System file which must be kept as part of the loose filesystem. System files are not subject to automatic remapping or renaming by the platform layer. |
@@ -172,24 +167,24 @@ Possible values for StagedFileType are:
 
 The standard Windows header (`Windows.h`) is not included by default in most UE code. If you need it for third-party libraries, include it through the `WindowsHWrapper.h` file from the `Core` module.
 
-```
-	#include "Windows/WindowsHWrapper.h"
+```cpp
+#include "Windows/WindowsHWrapper.h"
 ```
 
 Many Windows functions are defined as macros for switching between ANSI and Unicode variants, which can create issues when unrelated code defines symbols with the same name. To prevent this, we undefine many macros defined by `Windows.h`. We recommend that you explicitly call the `...A` and `...W` variants of functions where possible (for example, `GetCommandLineA()` or `GetCommandLineW()`).
 
 Windows macros for `TRUE` and `FALSE` are not portable and are redefined to a value that causes a compile error if used. If you need to enable them for a block of code, wrap it in includes of `AllowWindowsPlatformTypes.h` and `HideWindowsPlatformTypes.h`, like this:
 
-```
-	#include "Windows/AllowWindowsPlatformTypes.h"
+```cpp
+#include "Windows/AllowWindowsPlatformTypes.h"
 	int Foo = TRUE;
 	#include "Windows/HideWindowsPlatformTypes.h"
 ```
 
 Similarly, Windows macros for atomic functions conflict with function names defined in `WindowsPlatformAtomics.h`. To restore those defines to their original values, include `AllowWindowsPlatformAtomics.h/HideWindowsPlatformAtomics.h`:
 
-```
-	#include "Windows/AllowWindowsPlatformAtomics.h"
+```cpp
+#include "Windows/AllowWindowsPlatformAtomics.h"
 	//Code using InterlockedIncrement, ...
 	#include "Windows/HideWindowsPlatformAtomics.h"
 ```
@@ -198,8 +193,8 @@ Similarly, Windows macros for atomic functions conflict with function names defi
 
 The Unreal Engine codebase has many warnings treated as errors by default. To relax some of these restrictions for third-party code, there are cross-platform macros to temporarily disable common warnings:
 
-```
-	THIRD_PARTY_INCLUDES_START
+```cpp
+THIRD_PARTY_INCLUDES_START
 	#include <openssl.h>
 	THIRD_PARTY_INCLUDES_END
 ```
@@ -208,8 +203,8 @@ The Unreal Engine codebase has many warnings treated as errors by default. To re
 
 For legacy reasons, Unreal Engine forces 4-byte packing on Win32. This can result in hard-to-debug alignment issues in classes that use 8-byte types such as doubles or longs. To restore the default packing around third-party code that defines 8-byte types in public structs, use the following macros:
 
-```
-	PRAGMA_PUSH_PLATFORM_DEFAULT_PACKING
+```cpp
+PRAGMA_PUSH_PLATFORM_DEFAULT_PACKING
 	#include <thirdparty.h>
 	PRAGMA_POP_PLATFORM_DEFAULT_PACKING
 ```

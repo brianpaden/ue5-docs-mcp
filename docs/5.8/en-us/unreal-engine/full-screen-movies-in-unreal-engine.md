@@ -4,23 +4,25 @@
 
 > Application Version: 5.8
 
-The **Image Plate Actor** supports the playback of movies and image sequences from a plate attached to the frustum of a **[Cine Camera Actor](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8)**. Using these image plates, you can playback full-screen videos and image sequences, as well as including foreground elements within the camera's perspective.
+Play full screen videos and image sequences on your cameras using Image Plates.
+
+The **Image Plate Actor** supports the playback of movies and image sequences from a plate attached to the frustum of a **[Cine Camera Actor](cinematic-cameras-in-unreal-engine.md)**. Using these image plates, you can playback full-screen videos and image sequences, as well as including foreground elements within the camera's perspective.
 
 #### Prerequisites
 
 * The Image Plate plugin must be enabled prior to use. Navigate in the Unreal Engine menu to **Edit > Plugins**, locate **Image Plate** in the **Rendering** section, and enable it. You may need to restart the editor for this change to come into effect.
 
   ![image plate plugin](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f3d309ec-4ca2-417f-9f05-a62fcb7f53ca/plugin.png)
-* You are familiar with **[how to set up a video asset for playback](https://dev.epicgames.com/documentation/unreal-engine/play-a-video-file-in-unreal-engine?application_version=5.8)**, or **[how to set up image sequences for playback](https://dev.epicgames.com/documentation/unreal-engine/play-an-image-sequence-in-unreal-engine?application_version=5.8)**.
-* You are familiar with the usage of the **[Media Track](https://dev.epicgames.com/documentation/unreal-engine/cinematic-movie-media-track-in-unreal-engine?application_version=5.8)**.
-* You are familiar with the basics of **[Materials](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-materials?application_version=5.8)**.
-* You have an understanding of **[Sequencer](https://dev.epicgames.com/documentation/unreal-engine/how-to-make-movies-in-unreal-engine?application_version=5.8)** and its **[Interface](https://dev.epicgames.com/documentation/404)**.
+* You are familiar with **[how to set up a video asset for playback](play-a-video-file-in-unreal-engine.md)**, or **[how to set up image sequences for playback](play-an-image-sequence-in-unreal-engine.md)**.
+* You are familiar with the usage of the **[Media Track](cinematic-movie-media-track-in-unreal-engine.md)**.
+* You are familiar with the basics of **[Materials](unreal-engine-materials.md)**.
+* You have an understanding of **[Sequencer](how-to-make-movies-in-unreal-engine.md)** and its **[Interface](https://dev.epicgames.com/documentation/404)**.
 
 ## Creation
 
-To fully set up the Image Plate Actor, you will need to add both a **[Cine Camera Actor](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8)** and an **Image Plate Actor** to a Level, then attach the plate to the Cine Camera Actor.
+To fully set up the Image Plate Actor, you will need to add both a **[Cine Camera Actor](cinematic-cameras-in-unreal-engine.md)** and an **Image Plate Actor** to a Level, then attach the plate to the Cine Camera Actor.
 
-First, add a Cine Camera Actor to your Level by navigating to the **Cinematic** tab in the **[Place Actors](https://dev.epicgames.com/documentation/unreal-engine/placing-actors-in-unreal-engine?application_version=5.8)** panel, and locate **Cine Camera Actor**. Drag it from the panel and into your viewport.
+First, add a Cine Camera Actor to your Level by navigating to the **Cinematic** tab in the **[Place Actors](placing-actors-in-unreal-engine.md)** panel, and locate **Cine Camera Actor**. Drag it from the panel and into your viewport.
 
 ![create cine camera](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e7ccf323-5c7f-47e0-9f6e-1e2d0b68e165/createcam.png)
 
@@ -28,13 +30,13 @@ Next, add an **Image Plate** to your Level by dragging it from the **Place Actor
 
 ![create image plate](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ab270fba-039f-47be-a1ee-ddfc140cb0c5/createplate.png)
 
-After both Actors have been added to your Level, attach the plate to the camera by dragging it onto the camera in the [World Outliner](https://dev.epicgames.com/documentation/unreal-engine/outliner-in-unreal-engine?application_version=5.8) panel. Once that is done, the Image Plate will snap to the front of the camera and resize to fit its view frustum.
+After both Actors have been added to your Level, attach the plate to the camera by dragging it onto the camera in the [World Outliner](outliner-in-unreal-engine.md) panel. Once that is done, the Image Plate will snap to the front of the camera and resize to fit its view frustum.
 
 ![attach image plate to camera](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/180ba7ee-3621-4911-9eb8-dc75a9e1058c/attachplate.gif)
 
 ## Behavior
 
-By default, the Image Plate will automatically adjust its size to fit the Cine Camera Actor's [**Sensor Dimensions**](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8#properties), ensuring it will always be fully in the camera's view.
+By default, the Image Plate will automatically adjust its size to fit the Cine Camera Actor's [**Sensor Dimensions**](cinematic-cameras-in-unreal-engine.md#properties), ensuring it will always be fully in the camera's view.
 
 ![image plate sensor size](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/19aa1155-8ee7-48fe-8c33-5cd807ceb197/sensorsize.gif)
 
@@ -96,7 +98,7 @@ Lastly, you will need to assign the media material to the **Material** property 
 
 ## Playback
 
-Videos and image sequences can be played on the image plate through Sequencer's **[Media Track](https://dev.epicgames.com/documentation/unreal-engine/cinematic-movie-media-track-in-unreal-engine?application_version=5.8)**.
+Videos and image sequences can be played on the image plate through Sequencer's **[Media Track](cinematic-movie-media-track-in-unreal-engine.md)**.
 
 ### Media Track Setup
 
@@ -104,7 +106,7 @@ Start by creating a new Level Sequence, then click **+ Track** and select **Medi
 
 ![image plate media track](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/75ac2d6a-a225-4e23-b51a-1aafae581d5a/createmedia.png)
 
-Next select a **File Media Source** (for videos) or **Image Media Source** (for image sequences) asset to play by clicking **+ Media** and selecting a source. If you do not have one of these assets, refer to their setup instructions in either the **[Video](https://dev.epicgames.com/documentation/unreal-engine/play-a-video-file-in-unreal-engine?application_version=5.8)** or **[Image](https://dev.epicgames.com/documentation/unreal-engine/play-an-image-sequence-in-unreal-engine?application_version=5.8)** playback documents.
+Next select a **File Media Source** (for videos) or **Image Media Source** (for image sequences) asset to play by clicking **+ Media** and selecting a source. If you do not have one of these assets, refer to their setup instructions in either the **[Video](play-a-video-file-in-unreal-engine.md)** or **[Image](play-an-image-sequence-in-unreal-engine.md)** playback documents.
 
 ![media track add media](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/45815e46-9168-4022-9ffb-bf2df30335fd/mediaselector.png)
 

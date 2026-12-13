@@ -1,6 +1,6 @@
 # EditSkeletonBones
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/EditSkeletonBones
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/editskeletonbones
 
 > Application Version: 5.8
 

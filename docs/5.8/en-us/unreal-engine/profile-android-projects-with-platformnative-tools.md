@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use Android profiling tools to capture your app's runtime performance data and identify performance improvements in mobile projects.
+
 **Profiling** is the process of measuring your app's runtime behavior to identify performance bottlenecks. Common metrics to capture include CPU usage, GPU workload, memory consumption, and thread activity. Always approach profiling with specific questions in mind (for example, “what is consuming memory between levels?”) rather than collecting data without a clear goal.
 
 Some mobile-specific performance metrics such as CPU scheduling, GPU driver activity, memory pressure, thermal throttling, and power draw across the system-on-a-chip (SoC) must be collected with platform-native tools instead of Unreal Engine’s (UE) built-in profiling tools. In this guide, you’ll learn about Android profiling tools, when to use each of them, and how to correlate platform traces with Unreal Insights data.
@@ -34,29 +36,13 @@ Each tool has a dedicated section below covering setup, device connection, and w
 
 To follow this guide, make sure you have the following:
 
-- A development host (Windows, Linux, or macOS) with Unreal Engine and the Android SDK toolchain installed. See the [Android Quick Start](https://dev.epicgames.com/documentation/unreal-engine/android-quick-start?application_version=5.5) page for more details.
-- An [Android device set up for development](https://dev.epicgames.com/documentation/unreal-engine/setting-up-your-android-device-for-developing-applications-in-unreal-engine?application_version=5.8): In Developer Mode. Connected with a USB cable. USB Debugging enabled.
-- An Unreal Engine Android build packaged in **Development**, **Test**, or **Shipping** configuration, installed on the device you want to profile on.
+- A development host (Windows, Linux, or macOS) with Unreal Engine and the Android SDK toolchain installed. See the [Android Quick Start](android-quick-start.md) page for more details.
+- An [Android device set up for development](setting-up-your-android-device-for-developing-applications-in-unreal-engine.md): In Developer Mode. Connected with a USB cable. USB Debugging enabled.
+- An Unreal Engine Android build packaged in **Development**, **Test**, or **Shipping** configuration, installed on the device you want to profile on. > [!NOTE] > **Development** includes debug symbols that improve callstack symbolization in Android Studio, Perfetto, and Arm’s Streamline. A **Shipping** build more accurately reflects production performance. **Test** is similar to shipping but with some profiling hooks and stats enabled.
 - If using a **Development** build, debug symbol compression must be disabled so CPU sampling profilers can attach symbols correctly. In Unreal Editor, go to **Edit > Project Settings**, go to **Platforms > Android**, and ensure that the **Enable compression of debug symbols** checkbox is disabled.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Some tools (Arm Performance Studio, Snapdragon Profiler) may require additional permissions, vendor-specific debug layer APKs, or registration with the tool's developer to enable profiling on production-signed builds. ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Some tools (Arm Performance Studio, Snapdragon Profiler) may require additional permissions, vendor-specific debug layer APKs, or registration with the tool's developer to enable profiling on production-signed builds.
 
 ### Debuggable/Profilable Build Requirements
 
@@ -83,24 +69,8 @@ Profiling tools where a profileable build is sufficient:
 
 [Android Performance Analyzer](https://developer.android.com/android-performance-analyzer) (APA) is Google's local system profiler for Android. It runs as a Windows or macOS desktop app, connects to a single Android device over Android Debug Bridge (`adb`), and records system traces with breakdowns for frame timing, memory efficiency, texture and vertex memory bandwidth, and thread scheduling. APA organizes captures into projects for comparison and supports AI-assisted analysis using Perfetto SQL.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Android SDK platform tools include the <code class=\"inline-code\">adb</code> command-line tool.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The Android SDK platform tools include the `adb` command-line tool.
 
 ### Record a System Trace in Android Performance Analyzer
 
@@ -136,24 +106,8 @@ APS has five components, each answering a different profiling question:
 
 For example, in a typical APS workflow on UE Android projects, you’d start in Streamline to find the bottleneck system, use Frame Advisor or RenderDoc for Arm GPUs to inspect the offending frame, and then use Mali Offline Compiler to analyze specific shaders.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Frame Advisor and RenderDoc for Arm GPUs are complementary. Frame Advisor focuses on Arm-opinionated advice and offline analysis; RenderDoc covers broader graphics-debugger workflows including the newest Vulkan extensions.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Frame Advisor and RenderDoc for Arm GPUs are complementary. Frame Advisor focuses on Arm-opinionated advice and offline analysis; RenderDoc covers broader graphics-debugger workflows including the newest Vulkan extensions.
 
 APS tools work on any Android device for their SoC-agnostic features. The Mali-specific counters (hardware counters, Mali Timeline, and tile-memory traffic) are only available when capturing against a Mali or Immortalis GPU.
 
@@ -161,47 +115,15 @@ APS tools work on any Android device for their SoC-agnostic features. The Mali-s
 
 Go to the [Arm Performance Studio website](https://developer.arm.com/Tools%20and%20Software/Arm%20Performance%20Studio) to download and install APS, and then learn more about using each APS component below. Ensure you have APS installed and a USB-connected Android device in Developer mode before continuing.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "We recommend closing Android Studio when running APS tools; otherwise, Android Studio interferes with APS debugging by attaching to the package itself.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> We recommend closing Android Studio when running APS tools; otherwise, Android Studio interferes with APS debugging by attaching to the package itself.
 
 ### Streamline
 
 [Streamline](https://developer.arm.com/Tools%20and%20Software/Streamline%20Performance%20Analyzer) is APS's system-wide profiler and your starting point for determining whether a performance issue is CPU- or GPU-bound. It samples CPU hardware counters and captures Mali and Immortalis GPU counters including shader-core utilization, memory bandwidth, and GPU scheduling.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Streamline requires a debuggable build. For more information, see the <b>Prerequisites </b>section near the top of this page.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Streamline requires a debuggable build. For more information, see the **Prerequisites** section near the top of this page.
 
 To connect Streamline to a UE Android build and capture a profile, follow [Capture a profile](https://developer.arm.com/documentation/102477/0900/Capture-a-profile) in the APS Developer documentation.
 
@@ -213,141 +135,24 @@ Streamline is best at correlating CPU and GPU work at counter level. In the char
 
 For more information about navigating charts data in Streamline, see [Analyze the Profile](https://developer.arm.com/documentation/102477/0900/Analyze-the-profile) in the APS Developer documentation.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To learn how to use Performance Advisor’s <code class=\"inline-code\">streamline_me.py</code> script to integrate Streamline profile captures into your automated CI pipeline, see the following pages in Arm’s Performance Advisor documentation:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "<a href=\"https://developer.arm.com/documentation/102009/9-7/Running-Performance-Advisor-in-continuous-integration-workflows\">Running Performance Advisor in continuous integration workflows</a>",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "<a href=\"https://developer.arm.com/documentation/102478/9-3/Run-the-streamline-me-py-script\">Run the streamline_me.py script</a>",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "<a href=\"https://developer.arm.com/documentation/102009/9-7/Command-line-options/The-streamline-me-py-script-options\">streamline_me.py script options</a> ",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> To learn how to use Performance Advisor’s `streamline_me.py` script to integrate Streamline profile captures into your automated CI pipeline, see the following pages in Arm’s Performance Advisor documentation:
+>
+> - [Running Performance Advisor in continuous integration workflows](https://developer.arm.com/documentation/102009/9-7/Running-Performance-Advisor-in-continuous-integration-workflows)
+> - [Run the streamline\_me.py script](https://developer.arm.com/documentation/102478/9-3/Run-the-streamline-me-py-script)
+> - [streamline\_me.py script options](https://developer.arm.com/documentation/102009/9-7/Command-line-options/The-streamline-me-py-script-options)
 
 ### Frame Advisor
 
 [Frame Advisor](https://developer.arm.com/Tools%20and%20Software/Frame%20Advisor) is APS's frame analyzer for Mali and Immortalis GPUs. Use it after Streamline reveals a slow frame; Frame Advisor captures a short multi-frame window and lets you analyze it offline. You get a visual breakdown of your render passes, tile-memory traffic, and Arm's built-in advice flags problem areas. Its frame hierarchy view is designed for multi-threaded command submission, making it well-suited for UE's Vulkan renderer.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To use Frame Advisor, you need the following:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "Android 11 or later.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "A device without permission monitoring. If your phone has <b>Settings &gt; Developer options &gt; Disable permission monitoring</b>, ensure that <b>Disable permission monitoring</b> is selected. If you do not have the option to disable permission monitoring, you can ignore this step.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "A UE project with PSO caching disabled. To disable PSO caching, add the following arguments to your <code class=\"inline-code\">DefaultEngine.ini</code> and <code class=\"inline-code\">DefaultGame.ini</code> files:",
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "code_snippet",
-            "description": "",
-            "snippet_type": "command_line",
-            "title": "",
-            "code_preview": "[/Script/Engine.RendererSettings]\nr.psoprecaching=0\n\n[/Script/AndroidRuntimeSettings.AndroidRuntimeSettings]\nAndroid.Vulkan.NumRemoteProgramCompileServices=0",
-            "lines_of_code": 5,
-            "id": 185894,
-            "url_signature": "eyJzbmlwcGV0X2lkIjoxODU4OTQsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo1Mjo0MCswMDowMCJ9--fe815b4818a325ea84f77edd2d0b8aa46e57e0cfa12e6b2240197bda5dda2a38",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "A debuggable build. For more information, see the <b>Prerequisites </b>section near the top of this page.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> To use Frame Advisor, you need the following:
+>
+> - Android 11 or later.
+> - A device without permission monitoring. If your phone has **Settings > Developer options > Disable permission monitoring**, ensure that **Disable permission monitoring** is selected. If you do not have the option to disable permission monitoring, you can ignore this step.
+> - A UE project with PSO caching disabled. To disable PSO caching, add the following arguments to your `DefaultEngine.ini` and `DefaultGame.ini` files: ```shell [/Script/Engine.RendererSettings] r.psoprecaching=0 [/Script/AndroidRuntimeSettings.AndroidRuntimeSettings] Android.Vulkan.NumRemoteProgramCompileServices=0 ```
+> - A debuggable build. For more information, see the **Prerequisites** section near the top of this page.
 
 To connect Frame Advisor to a UE Android build and capture a trace, follow [Capture your frames](https://developer.arm.com/documentation/102693/2026-1/Get-started-with-Frame-Advisor/Capture-your-frames) in the Arm Frame Advisor User Guide.
 
@@ -366,7 +171,7 @@ RenderDoc for Arm GPUs embeds the Mali Offline Compiler as a shader-view tool, s
 
 To connect RenderDoc for Arm GPUs to a UE Android build and capture frames, follow these steps:
 
-1. On your device, ensure the Mali GPU debug layers are available. In your device **Settings**, go to **Developer Options**, and turn on **Enable GPU Debug Layers**. For some devices this requires a userdebug build or a vendor-provided debug layer APK.
+1. On your device, ensure the Mali GPU debug layers are available. In your device **Settings**, go to **Developer Options**, and turn on **Enable GPU Debug Layers**. For some devices this requires a userdebug build or a vendor-provided debug layer APK. > [!NOTE] > **Enable GPU Debug Layers** can impact GPU performance, so remember to turn this setting off when not using Frame Advisor or RenderDoc.
 2. Launch RenderDoc for Arm GPUs from Arm Performance Studio and follow the instructions in [Capture frames from your application](https://developer.arm.com/documentation/109669/2026-1/Get-started-with-Arm-RenderDoc-for-Arm-GPUs/Capture-frames-from-your-application) in the Arm RenderDoc Documentation. In the **Launch Application** tab, you can set the **Executable Path** to the UE app and Android activity you want to profile and keep all other default settings before clicking **Launch**. When RenderDoc launches the app on your device, navigate to the area that you want a frame capture of, and click **Capture Frame(s) Immediately** in RenderDoc’s capture frame controls.
 3. In RenderDoc, double-click a capture’s thumbnail to load and play it back on your connected device.
 
@@ -382,24 +187,8 @@ RenderDoc for Arm GPUs shows the full Vulkan command stream that Unreal Engine s
 
 [Mali Offline Compiler](https://developer.arm.com/Tools%20and%20Software/Mali%20Offline%20Compiler) (malioc) is APS's offline shader analyzer. It does not require a device. Give it a compiled shader (GLSL ESSL, Vulkan SPIR-V, or an OpenCL kernel) and a target Mali generation, and it returns a static estimate of cycle cost, register pressure, and which pipeline stage is bound (ALU, load-store, varying, or texture). For UE projects, malioc is most useful in continuous integration (CI) workflows.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "On Linux or macOS, add the install location of Mali Offline Compiler to your PATH environment variable so you can compile from any directory. If on Windows, this step is done automatically. If you omit this step, you must navigate to the <code class=\"inline-code\">&lt;install_location&gt;/mali_offline_compiler</code> directory each time you want to run the tool.  ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> On Linux or macOS, add the install location of Mali Offline Compiler to your PATH environment variable so you can compile from any directory. If on Windows, this step is done automatically. If you omit this step, you must navigate to the `<install_location>/mali_offline_compiler` directory each time you want to run the tool.
 
 To catch Material regressions over time using malioc, follow these steps:
 
@@ -409,24 +198,8 @@ To catch Material regressions over time using malioc, follow these steps:
 
 In the output, the **Bound** column maps directly to a Material-graph optimization strategy. For example, ALU-bound shaders want simpler math, texture-bound shaders want fewer samples, and so on.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "malioc analyzes shaders in isolation and cannot account for optimizations the driver applies at runtime. Treat its output as a useful estimate, not a guarantee of on-device performance.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> malioc analyzes shaders in isolation and cannot account for optimizations the driver applies at runtime. Treat its output as a useful estimate, not a guarantee of on-device performance.
 
 For more information about JSON reports in Mali, see the following pages in the [Arm Mali Offline Compiler User Guide](https://developer.arm.com/documentation/101863/8-8):
 
@@ -456,7 +229,7 @@ In a typical workflow with UE Android projects, you would start with Live Teleme
 
 To connect a profiler to an Unreal Engine Android build and start a task, follow these steps:
 
-1. Package your UE Android build with debug symbols preserved and native libraries left uncompressed. UE strips and compresses `.so` files by default.
+1. Package your UE Android build with debug symbols preserved and native libraries left uncompressed. UE strips and compresses `.so` files by default. > [!NOTE] > To find these UE build settings, in Unreal Editor, go to **Edit > Project Settings**, then go to **Platforms > Android**.
 2. In Android Studio's welcome window, click **Profile** or **Debug APK** and select your packaged UE Android APK. Android Studio unpacks it into `~/ApkProjects/`.
 3. In the **Project** pane, expand **cpp** and double-click **libUnreal.so**. The editor shows an ABI table with a missing debug symbols banner.
 4. Click **Add.** In your project's `Intermediate/Android` directory, navigate to the unstripped `libUnreal.so`, then click **OK** to attach.
@@ -472,24 +245,8 @@ The following sections cover each task and what to look for when profiling Unrea
 
 Use Live Telemetry as a first check after a build. If CPU or memory looks reasonable at idle and during gameplay, you can move on. If CPU or memory spikes or trends in unexpected ways, switch to one of the other Android Studio Profiler tasks.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Live Telemetry shows a general trend, not precise measurements — treat the numbers as an initial signal.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Live Telemetry shows a general trend, not precise measurements — treat the numbers as an initial signal.
 
 ### Find CPU Hotspots: Callstack Sample
 
@@ -497,24 +254,8 @@ The [Callstack Sample](https://developer.android.com/studio/profile/sample-calls
 
 If you attached debug symbols to `libUnreal.so`, the **Threads** timeline shows symbolicated UE function names for every sample.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To sample the callstack, API level 26 or higher is required on the device.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> To sample the callstack, API level 26 or higher is required on the device.
 
 To investigate what a specific thread is doing during a stall, follow these steps:
 
@@ -547,24 +288,8 @@ System Trace is the broadest tool inside Android Studio. Look for the following:
 
 [Power Rails](https://developer.android.com/studio/profile/power-profiler) data appears in System Trace on supported physical devices. It breaks down power draw by SoC subsystem, letting you correlate power consumption with thread and frame activity in the same trace. Use it to validate battery optimization changes on an Unreal Engine build. Sustained high GPU power draw correlates with thermal throttling and shorter play sessions.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Power Rails requires a Pixel 6 or later running Android 10 (API 29) or higher. On other physical devices, the Battery row shows overall battery gauge data instead. Power Rails data is not available on emulators.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Power Rails requires a Pixel 6 or later running Android 10 (API 29) or higher. On other physical devices, the Battery row shows overall battery gauge data instead. Power Rails data is not available on emulators.
 
 ### Find CPU Hotspots: Java/Kotlin Method Recording
 
@@ -580,24 +305,8 @@ The Native Allocations task tracks every malloc/new and free/delete during the r
 
 If you attached debug symbols to `libUnreal.so`, Native Allocations shows native memory activity by callsite.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To capture Unreal Engine allocations in Android Studio, add <code class=\"inline-code\">`Target.StaticAllocator = StaticAllocatorType.Ansi;`</code> to your project's <code class=\"inline-code\">Target.cs</code> for non-Shipping Android builds (arm64) and repackage. UE's binned allocator manages memory in its own arena and bypasses libc malloc otherwise, so without this override, UE allocations will not appear. Note that this substitutes UE's real allocator with bionic libc, so allocation patterns, fragmentation, and per-allocation overhead will not reflect production. Use this override for profiling only and revert when done.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> To capture Unreal Engine allocations in Android Studio, add `` `Target.StaticAllocator = StaticAllocatorType.Ansi;` `` to your project's `Target.cs` for non-Shipping Android builds (arm64) and repackage. UE's binned allocator manages memory in its own arena and bypasses libc malloc otherwise, so without this override, UE allocations will not appear. Note that this substitutes UE's real allocator with bionic libc, so allocation patterns, fragmentation, and per-allocation overhead will not reflect production. Use this override for profiling only and revert when done.
 
 By default, every time 2048 bytes of memory are allocated, a snapshot of memory is taken. To change this sample size, open the profiler’s **Task Settings** and change **Native Allocations > Sample interval**. Decrease the sample size for more accurate data on small allocations or increase it to reduce profiling overhead.
 
@@ -609,24 +318,8 @@ The **Visualization** tab aggregates allocations by call stack, revealing the UE
 
 The [Java/Kotlin Allocations](https://developer.android.com/studio/profile/record-java-kotlin-allocations) task records every Java or Kotlin object allocated during the recording window with a callstack.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This task requires a debuggable build.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This task requires a debuggable build.
 
 In the **Allocation Tracking** dropdown, use **Sampled** allocation tracking to reduce overhead in allocation-heavy apps. **Full** mode captures every allocation but can visibly slow the app.
 
@@ -636,24 +329,8 @@ For UE projects, this task is useful for the Java side only (GameActivity, third
 
 The [Heap Dump](https://developer.android.com/studio/profile/capture-heap-dump) task captures a single snapshot of every live Java or Kotlin object in the process, with reference chains showing what holds each object in memory. Use it to identify memory leaks by finding objects that should have been released but are still referenced.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This task requires a debuggable build.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This task requires a debuggable build.
 
 The Java heap is small relative to Unreal Engine’s native heap, so heap dumps are mainly useful for plugin issues. For example, a third-party Android SDK holding strong references that prevent activity teardown, leftover bitmap allocations from UI overlays, or similar.
 
@@ -661,43 +338,11 @@ The Java heap is small relative to Unreal Engine’s native heap, so heap dumps 
 
 [Perfetto](https://perfetto.dev/) is the system-wide tracing tool that ships with Android and is supported on every modern device. It captures kernel scheduling events, ftrace data, CPU frequency changes, GPU memory usage, ATRACE markers from UE, and more. Use it to understand how your UE app interacts with the rest of the Android system.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Perfetto UI requires an Android device running Android 11 (API 30) or higher. If using an older version of Android, use the command line instructions in <a href=\"https://perfetto.dev/docs/getting-started/system-tracing\">Perfetto’s System Tracing</a> documentation.  ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Perfetto UI requires an Android device running Android 11 (API 30) or higher. If using an older version of Android, use the command line instructions in [Perfetto’s System Tracing](https://perfetto.dev/docs/getting-started/system-tracing) documentation.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you are already familiar with Perfetto, use this guide to connect it with your UE Android builds. However, we recommend Android Performance Analyzer instead when possible — it provides similar system-wide trace data with a more accessible interface. ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> If you are already familiar with Perfetto, use this guide to connect it with your UE Android builds. However, we recommend Android Performance Analyzer instead when possible — it provides similar system-wide trace data with a more accessible interface.
 
 To connect Perfetto to a UE Android Build and record a trace, follow these steps:
 
@@ -716,7 +361,7 @@ Unreal Engine emits ATRACE markers from its named threads (GameThread, RenderThr
 
 To connect Snapdragon Profiler to a UE Android build and start a capture, follow these steps:
 
-1. Download Qualcomm Software Center and Snapdragon Profiler from the [Qualcomm Developer Network](https://www.qualcomm.com/developer/software/snapdragon-profiler). Install on your development host (Windows, Linux).
+1. Download Qualcomm Software Center and Snapdragon Profiler from the [Qualcomm Developer Network](https://www.qualcomm.com/developer/software/snapdragon-profiler). Install on your development host (Windows, Linux). > [!TIP] > If you have trouble downloading the Qualcomm Software Center, try a different web browser.
 2. Launch your UE app on your device.
 3. In Snapdragon Profiler, click **Connect**, select your device, then select your UE app's process.
 4. Choose a session type: **Realtime**: Live counters and graphs across CPU, GPU, and memory while the app runs. **Trace Capture**: System-wide trace covering CPU, GPU, kernel scheduling, and Vulkan / OpenGL ES calls over a span of time. **Snapshot Capture**: Single-frame GPU capture for offline inspection.
@@ -742,6 +387,6 @@ For Perfetto specifically, Unreal Engine emits its own ATRACE scopes for major e
 
 For a workflow that uses Mali Offline Compiler to improve shader performance, see [Authoring Efficient Shaders for Optimal Mobile Performance](https://gdcvault.com/play/1028113/Authoring-Efficient-Shaders-for-Optimal) by Zandro Fargnoli (Arm) and David Sena (NaturalMotion), GDC 2022.
 
-- [Related Document](en-us/unreal-engine/profiling-ios-projects-with-platformnative-tools.md)
+- [Profiling iOS Projects with Platform-Native Tools](profiling-ios-projects-with-platformnative-tools.md) — Perform diagnostics on Unreal Engine iOS projects using Xcode and Instruments.
 
-- [Related Document](en-us/unreal-engine/unreal-insights-in-unreal-engine.md)
+- [Unreal Insights](unreal-insights-in-unreal-engine.md) — Profile your project's performance with Unreal Insights.

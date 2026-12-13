@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+Project Parrot's pawns, player controller, and character movement functionality.
+
 ## What are the pieces of a character in Unreal Engine?
 
-As mentioned in the **Game Mode** / **Game State** section, the [Unreal Engine Gameplay Framework](https://dev.epicgames.com/documentation/unreal-engine/gameplay-framework-in-unreal-engine?application_version=5.8) helps in understanding how characters work in Unreal Engine. Conceptually, a player consists of a pawn representing the physical presence in the game world, and a controller determines the behavior. This decoupling is useful for AI as well as network replication. For reference, the hierarchy looks like this:
+As mentioned in the **Game Mode** / **Game State** section, the [Unreal Engine Gameplay Framework](gameplay-framework-in-unreal-engine.md) helps in understanding how characters work in Unreal Engine. Conceptually, a player consists of a pawn representing the physical presence in the game world, and a controller determines the behavior. This decoupling is useful for AI as well as network replication. For reference, the hierarchy looks like this:
 
 ![Character components tree with player controller at the top.](https://dev.epicgames.com/community/api/documentation/image/17fa50e8-54ed-4aa9-96f2-fd3a6bfbda63)
 
@@ -22,11 +24,11 @@ For cleanliness, **Animation Sequence** files are located underneath the **Anima
 
 ## Skeleton, Skeletal Mesh, and Physics Assets
 
-A Skeleton is a hierarchy that is used to define Bones (sometimes called joints) in a [Skeletal Mesh](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-assets-in-unreal-engine?application_version=5.8). These bones should match the rig in your 3D modeling tool. Skeletons can be reused across Skeletal Meshes so long as the rigs are compatible. You will also notice a created [Physics Asset](https://dev.epicgames.com/documentation/unreal-engine/physics-asset-editor-in-unreal-engine?application_version=5.8). Physics Assets define the physics and collision used by a Skeletal Mesh. They contain rigid bodies and constraints for simulation. You can only have one Physics Asset per Skeletal Mesh and they can conditionally be toggled on or off. You can adjust Physics Assets as they’re imported or create new assets from a skeletal mesh.
+A Skeleton is a hierarchy that is used to define Bones (sometimes called joints) in a [Skeletal Mesh](skeletal-mesh-assets-in-unreal-engine.md). These bones should match the rig in your 3D modeling tool. Skeletons can be reused across Skeletal Meshes so long as the rigs are compatible. You will also notice a created [Physics Asset](physics-asset-editor-in-unreal-engine.md). Physics Assets define the physics and collision used by a Skeletal Mesh. They contain rigid bodies and constraints for simulation. You can only have one Physics Asset per Skeletal Mesh and they can conditionally be toggled on or off. You can adjust Physics Assets as they’re imported or create new assets from a skeletal mesh.
 
 ## Animation Blueprint
 
-Now that there is a Skeletal Mesh to work with, you can start animating it with the [Animation Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8). The Animation Blueprint is similar to Unity’s **Mecanim Animation System**. The **Animation Graph** in **Animation Blueprints** should look familiar and function in a similar way. Both systems have conditional logic flow that can transition animation states to a final output pose. In your folder, create a new Animation Blueprint from the context menu and select your Skeleton. Our Animation Blueprint will be called `ABP_Captain_Barbarossa` under ****Content/Blueprints/Player****.
+Now that there is a Skeletal Mesh to work with, you can start animating it with the [Animation Blueprint](animation-blueprints-in-unreal-engine.md). The Animation Blueprint is similar to Unity’s **Mecanim Animation System**. The **Animation Graph** in **Animation Blueprints** should look familiar and function in a similar way. Both systems have conditional logic flow that can transition animation states to a final output pose. In your folder, create a new Animation Blueprint from the context menu and select your Skeleton. Our Animation Blueprint will be called `ABP_Captain_Barbarossa` under ****Content/Blueprints/Player****.
 
 ![Image of animation blueprint option in the cascading menu.](https://dev.epicgames.com/community/api/documentation/image/e5011e22-193b-4808-85be-3502ece08a52)
 
@@ -36,7 +38,7 @@ The configured Animation Blueprint for Barbarossa is worth exploring further on 
 
 ## Pawn
 
-Now that there is a Skeletal Mesh that can animate, you can begin creating your [Pawn](https://dev.epicgames.com/documentation/unreal-engine/pawn-in-unreal-engine?application_version=5.8) that will be used by the Game Mode. The developers chose to build on Unreal Engine's default [Character](https://dev.epicgames.com/documentation/unreal-engine/characters-in-unreal-engine?application_version=5.8) which is a child class of the default Pawn C++ class. The Character class has a **Character Movement** component which is especially useful for this game and is another class to be built on.
+Now that there is a Skeletal Mesh that can animate, you can begin creating your [Pawn](pawn-in-unreal-engine.md) that will be used by the Game Mode. The developers chose to build on Unreal Engine's default [Character](characters-in-unreal-engine.md) which is a child class of the default Pawn C++ class. The Character class has a **Character Movement** component which is especially useful for this game and is another class to be built on.
 
 Both the player and enemy pawns have some shared functionality such as hitpoints, getting hit, and death. This functionality is shared by creating a `AParrotCharacterBase` C++ class which inherits from `ACharacter`. This class provides a good baseline to build from as enemy and player pawns diverge in behavior.
 
@@ -62,7 +64,7 @@ You won’t need any C++ logic in the player controller, so just create a bluepr
 
 ![Inheritance hierarchy for the Player Controller.](https://dev.epicgames.com/community/api/documentation/image/ad181a96-7793-4a51-b4c5-a2b83b5dd9f3)
 
-Inside the Blueprint, notice there are input event nodes that lead to some basic gameplay logic. These input events are specifically related to **Enhanced Input**. You can learn more about how that is configured in the [Enhanced Input](https://dev.epicgames.com/documentation/unreal-engine/enhanced-input-in-parrot-for-unreal-engine?application_version=5.8) documentation. Caching the Parrot Player Character Pawn on Begin Play, we can use that to call base movement functions later. Such as **Add Movement Input**, **Jump**, and **StopJump**.
+Inside the Blueprint, notice there are input event nodes that lead to some basic gameplay logic. These input events are specifically related to **Enhanced Input**. You can learn more about how that is configured in the [Enhanced Input](enhanced-input-in-parrot-for-unreal-engine.md) documentation. Caching the Parrot Player Character Pawn on Begin Play, we can use that to call base movement functions later. Such as **Add Movement Input**, **Jump**, and **StopJump**.
 
 Time to test! In the Game Mode BP, set the new player controller class and then verify you can use the controller in game:
 

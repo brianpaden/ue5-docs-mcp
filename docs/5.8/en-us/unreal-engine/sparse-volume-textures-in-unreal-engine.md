@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An asset that stores baked simulation data representing volumetric media, such as smoke, fire, and water.
+
 A **Sparse Volume Texture** (SVT) is a texture that stores texels (voxels) in a 3D data structure. You can index SVTs' data with three-dimensional UV coordinates, similar to 3D textures and volume textures. Unlike standard (dense) Volume Textures, SVTs only spend memory on regions of the volume with "interesting" data (those in which voxel data is present), allowing for much larger volumes, or even ones with the same extents, to use less memory when compared to the density of standard volume textures.
 
 ## Types of Sparse Volume Textures
@@ -12,24 +14,8 @@ You can use static or animated volumes to represent Sparse Volume Textures. A st
 
 [Video: V_gULIW4](https://dev.epicgames.com/community/api/cms/videos/V_gULIW4/embed.html)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "These SVTs are rendered using Heterogeneous Volume Actors. For more information on using them, see <a data-document-id=\"4987144\" href=\"https://dev.epicgames.com/documentation/unreal-engine/heterogeneous-volumes-in-unreal-engine?application_version=5.8\">Heterogeneous Volumes</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> These SVTs are rendered using Heterogeneous Volume Actors. For more information on using them, see [Heterogeneous Volumes](heterogeneous-volumes-in-unreal-engine.md).
 
 ## Composition of Sparse Volume Textures
 
@@ -48,55 +34,39 @@ The two tile data textures of SVTs (Attributes A and B) can have different pixel
 
 You can work with Sparse Volume Textures in the following ways:
 
-- Volume-Domain Materials [Heterogeneous Volume actor](https://dev.epicgames.com/documentation/unreal-engine/sparse-volume-textures-in-unreal-engine?application_version=5.8) [Volumetric Fog](https://dev.epicgames.com/documentation/unreal-engine/sparse-volume-textures-in-unreal-engine?application_version=5.8) [Volumetric Clouds](https://dev.epicgames.com/documentation/unreal-engine/sparse-volume-textures-in-unreal-engine?application_version=5.8#volumetric-clouds)
-- [Sparse Volume Texture Viewer](https://dev.epicgames.com/documentation/unreal-engine/sparse-volume-textures-in-unreal-engine?application_version=5.8)
+- Volume-Domain Materials [Heterogeneous Volume actor](sparse-volume-textures-in-unreal-engine.md) [Volumetric Fog](sparse-volume-textures-in-unreal-engine.md) [Volumetric Clouds](sparse-volume-textures-in-unreal-engine.md#volumetric-clouds)
+- [Sparse Volume Texture Viewer](sparse-volume-textures-in-unreal-engine.md)
 
 ## Heterogeneous Volume Actor and Component
 
 Heterogeneous Volumes are placeable actors that leverage SVTs by incorporating Sparse Volume Texture material nodes in their volume domain materials. This actor-type renders the SVTs and its attributes using logic setup in its material. Heterogeneous Volume actors can also play and loop animated SVTs without any additional setup required.
 
-Heterogeneous volume rendering is partly limited by deferred rendering features for real-time. However, the [Path Tracer](https://dev.epicgames.com/documentation/unreal-engine/path-tracer-in-unreal-engine?application_version=5.8) offers more complete support for rendering volumes, such as accurately simulating scattering, shadows and global illumination.
+Heterogeneous volume rendering is partly limited by deferred rendering features for real-time. However, the [Path Tracer](path-tracer-in-unreal-engine.md) offers more complete support for rendering volumes, such as accurately simulating scattering, shadows and global illumination.
 
 [Video: V_9UqMLX](https://dev.epicgames.com/community/api/cms/videos/V_9UqMLX/embed.html)
 
-For more information and details on usage and setup, see [Heterogeneous Volumes](https://dev.epicgames.com/documentation/unreal-engine/heterogeneous-volumes-in-unreal-engine?application_version=5.8).
+For more information and details on usage and setup, see [Heterogeneous Volumes](heterogeneous-volumes-in-unreal-engine.md).
 
 ### Volumetric Fog
 
-SVTs support [Volumetric Fog](https://dev.epicgames.com/documentation/unreal-engine/volumetric-fog-in-unreal-engine?application_version=5.8), a feature of Exponential Height Fog, when its volume domain material is applied to a mesh. SVTs can have a higher amount of detail than the volumetric fog's resolution, so it's possible to see discrepancies when using this method over a Heterogeneous Volume.
+SVTs support [Volumetric Fog](volumetric-fog-in-unreal-engine.md), a feature of Exponential Height Fog, when its volume domain material is applied to a mesh. SVTs can have a higher amount of detail than the volumetric fog's resolution, so it's possible to see discrepancies when using this method over a Heterogeneous Volume.
 
 ![SVT rendered as volumetric fog.](https://dev.epicgames.com/community/api/documentation/image/a68c89b1-0689-4876-87ab-bbc87acb88ea)
 
 _Left, Heterogeneous Volume actor displaying an SVT; Right, an SVT material applied to a mesh and rendered with Volumetric Fog._
 
-To set up volumetric fog with an SVT material, see the [Viewing Sparse Volume Textures with Volumetric Fog](https://dev.epicgames.com/documentation/unreal-engine/sparse-volume-textures-in-unreal-engine?application_version=5.8) section of this page.
+To set up volumetric fog with an SVT material, see the [Viewing Sparse Volume Textures with Volumetric Fog](sparse-volume-textures-in-unreal-engine.md) section of this page.
 
 ### Volumetric Clouds
 
-SVTs support [Volumetric Clouds](https://dev.epicgames.com/documentation/unreal-engine/volumetric-cloud-component-in-unreal-engine?application_version=5.8) automatically when its volume domain material is applied to a Heterogeneous Volume actor.
+SVTs support [Volumetric Clouds](volumetric-cloud-component-in-unreal-engine.md) automatically when its volume domain material is applied to a Heterogeneous Volume actor.
 
 ![SVT cloud example rendered with Heterogeneous Volume actor.](https://dev.epicgames.com/community/api/documentation/image/2dbf856a-9b63-42d9-b6ec-d65023999643)
 
 ### Sparse Volume Texture Viewer
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Sparse Volume Texture Viewer is most useful as a previewer and is not optimized, or ideal, for use with the rest of the scene. Instead, the best course of action is to create a material to properly display the SVT and apply that to a <a data-document-id=\"4987144\" href=\"https://dev.epicgames.com/documentation/unreal-engine/heterogeneous-volumes-in-unreal-engine?application_version=5.8\">Heterogeneous Volume</a>, or use one of the methods mentioned under <a data-document-id=\"4987061\" href=\"https://dev.epicgames.com/documentation/unreal-engine/sparse-volume-textures-in-unreal-engine?application_version=5.8\">Ways to view Sparse Volume Textures</a> section.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The Sparse Volume Texture Viewer is most useful as a previewer and is not optimized, or ideal, for use with the rest of the scene. Instead, the best course of action is to create a material to properly display the SVT and apply that to a [Heterogeneous Volume](heterogeneous-volumes-in-unreal-engine.md), or use one of the methods mentioned under [Ways to view Sparse Volume Textures](sparse-volume-textures-in-unreal-engine.md) section.
 
 The **Sparse Volume Texture Viewer** provides a way to preview an SVT asset directly without needing to set up a material. With the viewer, you can preview individual attribute texture channels of the SVT and play its animation, if there is one. This makes the viewer an ideal choice for quickly debugging SVT assets without any required setup.
 
@@ -109,24 +79,8 @@ The SVT is displayed within the viewer.
 
 ![SVT Previewer](https://dev.epicgames.com/community/api/documentation/image/837b5d72-e6ef-46c6-a05b-195a2955ff9b)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Adjust the value of the <strong>Extinction</strong> property to adjust how visible the volume is by setting how much it absorbs light.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Adjust the value of the **Extinction** property to adjust how visible the volume is by setting how much it absorbs light.
 
 For SVTs with more than one frame, use the **Playing** and **Looping** checkboxes to play a loop of the SVT's frames. The **Frame Rate** property specifies how many frames per second (fps) it should play. The previewer is set to 24fps by default. If **Playing** is left unchecked, you can use the **Frame** property value to scrub through the frames in the SVT.
 
@@ -146,11 +100,11 @@ The Sparse Volume Texture Viewer has the following properties:
 | --- | --- |
 | Asset Preview |   |
 | **Sparse Volume Texture Preview** | The SVT Asset to be used with the previewer. |
-| **Blocking Streaming Requests** | Informs the SVT streaming manager to block (wait for) all streaming requests immediately after issuing them. For more information on effectively using this property, see the [Streaming Performance Notes](https://dev.epicgames.com/documentation/unreal-engine/sparse-volume-textures-in-unreal-engine?application_version=5.8) section. |
+| **Blocking Streaming Requests** | Informs the SVT streaming manager to block (wait for) all streaming requests immediately after issuing them. For more information on effectively using this property, see the [Streaming Performance Notes](sparse-volume-textures-in-unreal-engine.md) section. |
 | **Apply Per Frame Transforms** | Applies the transform attached to a given Sparse Volume Texture frame. This transform is relative to the transform of the Sparse Volume Texture Viewer component. |
 | **Pivot at Centroid** | Moves the pivot to the center of the volume. Note that transforms were authored with the pivot being at the origin, which is usually one of the corners of the volume, depending on how it was authored. Forcing the pivot to the volume center may break transforms. |
 | **Voxel Size** | Uniform scale to apply to all the voxels. This is a quick way of scaling the whole volume to debug scaling related issues. |
-| **Preview Attribute** | Choose which Attribute is being previewed. Only one can be previewed at a time, even when there are multiple contained within a single SVT. |
+| **Preview Attribute** | Choose which Attribute is being previewed. Only one can be previewed at a time, even when there are multiple contained within a single SVT. > [!NOTE] > If the Alpha channel of Attributes A or B is set to **None**, you may see black blocky visuals when previewing them in the viewer. This is because the GPU usually returns 0 for non-existing texture channels, except with Alpha channels, which returns 1 by default. This shouldn't present a problem by leaving it set to **None** because the channel is essentially undefined. |
 | **Mip Level** | Sets at which mip level to view the SVT. |
 | **Extinction** | Sets how opaque the volume is. Extinction is the sum of absorption (light rays hitting particles and being absorbed) and scattering (rays hitting particles and scattered/deflected into a different direction that no longer reaches the camera). Higher values appear more opaque than lower values. |
 | Animation |   |
@@ -168,45 +122,13 @@ VDB files contain so-called "grids" — another name for volumes. These grids ca
 
 You can also create SVTs inside Unreal Engine by baking a Niagara simulation with the **Niagara Baker**, using its **SparseVolume Texture Output**. Niagara systems can read SVTs with the **Sparse Volume Texture Sample** data interface.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "While Unreal Engine supports importing VDBs of all types, SVT does not currently support double formats. The data is converted to 8/16/32bit on import.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> While Unreal Engine supports importing VDBs of all types, SVT does not currently support double formats. The data is converted to 8/16/32bit on import.
 
 Each grid can also have its own transform. The VDB format allows for a wide range of transform types, including perspective / frustum transitions. Unreal Engine currently supports transforms with scaling, rotation, and translation. These transforms can vary across frames, so the imported SVT can scale / rotate / translate across its animation timeline.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Although transforms can vary across multiple frames, all transforms of all grids used within a single given frame are expected to be identical.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Although transforms can vary across multiple frames, all transforms of all grids used within a single given frame are expected to be identical.
 
 ### Importing VDB Files
 
@@ -217,24 +139,8 @@ You can perform one of the following actions to import a VDB file:
 
 VDBs have their own import window for importing static and animated VDB files.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When importing an animated VDB file that contains the same name except for their numbered frame, you can import any one of the files from the animated sequence, the importer will recognize it as belonging to a sequence of VDBs. If you were to select all the files in an animated VDB sequence and import all at once, each file would create its own sequence, thus creating multiple identical animated SVTs.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> When importing an animated VDB file that contains the same name except for their numbered frame, you can import any one of the files from the animated sequence, the importer will recognize it as belonging to a sequence of VDBs. If you were to select all the files in an animated VDB sequence and import all at once, each file would create its own sequence, thus creating multiple identical animated SVTs.
 
 |   |   |
 | --- | --- |
@@ -247,52 +153,20 @@ The import options include the following information and settings:
 | --- | --- |
 | **Import Static / Animated** | Displays the type of VDB being imported, static or animated. |
 | **Current Asset** | The file path of the VDB being imported. |
-| **Import Sequence** | Imports multiple sequentially labeled VDB files as a single animated Sparse Volume Texture sequence. |
+| **Import Sequence** | Imports multiple sequentially labeled VDB files as a single animated Sparse Volume Texture sequence. > [!NOTE] > Animated SVTs are created when importing a source file that is part of a sequentially numbered sequence VDB files (file0.vdb, file1.vdb, file2.vdb, and so on). The importer automatically detects if a file is part of a sequence and sets the **Import Sequence** checkbox. |
 | **Attributes A** | Allows the user to assign individual channels from the source grids to the (RGBA) channels of the resulting SVT. Each attribute represents the tile data textures read by the Page Table Texture. The format dropdown next to this property selects which kind of format each tile data texture should use, such as 16bit float , 32bit float, and 8bit unorm. 8bit unorm is used for data or attributes that are in the 0 to 1 range. |
 | **Attributes B** | Shows the grids present in the source file and allows the user to assign individual channels from the source grids to the (RGBA) channels of the resulting SVT. Each attribute represents the tile data textures read by the Page Table Texture. The format dropdown next to this property selects which kind of format each tile data texture should use, such as 16bit float , 32bit float, and 8bit unorm. 8bit unorm is used for data or attributes that are in the 0 to 1 range. |
 | **Source File Grid Info** | Displays information about the grids of the VDB file to import, such as the named index, type, and dimensions. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The amount of time it takes to import and create an SVT depends on the dimensions and number of frames of the source VDB file.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The amount of time it takes to import and create an SVT depends on the dimensions and number of frames of the source VDB file.
 
 A **Sparse Volume Texture** asset is created during the import process. Opening the file reveals information about it, such as the resolution of its volume, number of mip levels, number of frames, and more.
 
 ![Sparse Volume Texture Asset Editor](https://dev.epicgames.com/community/api/documentation/image/28022936-0657-4a82-a2a8-82864904909d)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Changing the sampler addressing/tiling method can take some time because it has to regenerate the runtime SVT data.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Changing the sampler addressing/tiling method can take some time because it has to regenerate the runtime SVT data.
 
 ### Using Sparse Volume Textures in Materials
 
@@ -300,7 +174,7 @@ Materials can sample Sparse Volume Textures using the **Sparse Volume Texture Ob
 
 ![SVT Material Nodes](https://dev.epicgames.com/community/api/documentation/image/7b0619fb-f5d1-42f2-947b-3f439d1968b4)
 
-You can use SVTs with [Heterogeneous Volumes](https://dev.epicgames.com/documentation/unreal-engine/heterogeneous-volumes-in-unreal-engine?application_version=5.8), [Volumetric Fog](building-virtual-worlds\lighting-and-shadows\environmental-lighting\volumetric-fog), and [Volumetric Clouds](https://dev.epicgames.com/documentation/unreal-engine/volumetric-cloud-component-in-unreal-engine?application_version=5.8). Their materials are set up similarly by setting their Material Domain to **Volume** and their Blend Mode to **Additive**.
+You can use SVTs with [Heterogeneous Volumes](heterogeneous-volumes-in-unreal-engine.md), [Volumetric Fog](building-virtual-worlds\lighting-and-shadows\environmental-lighting\volumetric-fog), and [Volumetric Clouds](volumetric-cloud-component-in-unreal-engine.md). Their materials are set up similarly by setting their Material Domain to **Volume** and their Blend Mode to **Additive**.
 
 The **Sparse Volume Texture Sample** node takes in some UV coordinates (must be three-dimensional) and retrieves the resulting data from Attributes A and Attributes B output pins — both of which are float4. You can use SVTs as parameters in a material graph and can sample them in any type of material. However, they are most useful when used in materials with their material domain set to Volume, such as those with heterogeneous volumes, volumetric fog, and volumetric clouds.
 
@@ -340,7 +214,7 @@ To use SVTs with Heterogeneous Volumes, follow these steps:
 2. In the **Details** panel, navigate to the **Materials** section.
 3. Assign a SVT-based material to the **Element 0** slot.
 
-For more information on using Heterogeneous Volumes and its properties, see [Heterogeneous Volumes](https://dev.epicgames.com/documentation/unreal-engine/heterogeneous-volumes-in-unreal-engine?application_version=5.8).
+For more information on using Heterogeneous Volumes and its properties, see [Heterogeneous Volumes](heterogeneous-volumes-in-unreal-engine.md).
 
 ### Viewing SVTs with Volumetric Fog
 
@@ -348,7 +222,7 @@ To use SVTs with Volumetric Fog, follow these steps:
 
 1. Add an **Exponential Height Fog** to your scene.
 2. In the **Details** panel, enable **Volumetric Fog**.
-3. Apply an SVT material to a mesh.
+3. Apply an SVT material to a mesh. > [!NOTE] > If you need a mesh, you can use the **Cube** shape in the **Place Actors** panel under the **Shape** category.
 
 Because SVTs can have a higher amount of detail than the Volumetric Fog resolution, you may need to scale the mesh up to get better results. Also, you may want to use these console variables to increase the resolution of Volumetric Fog:
 
@@ -357,38 +231,17 @@ Because SVTs can have a higher amount of detail than the Volumetric Fog resoluti
 
 ### Playing back Animated Sparse Volume Textures
 
-Playing back animated SVTs requires using [Material Instance Dynamics](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-instance-editor-ui?application_version=5.8) (MIDs) with Blueprint. An SVTs animation is driven using the **Sparse Volume Texture Parameter** node in its material. This makes it possible to switch out the SVT parameter every tick, with the idea being that each frame of an animated SVT is itself a static SVT.
+Playing back animated SVTs requires using [Material Instance Dynamics](unreal-engine-material-instance-editor-ui.md) (MIDs) with Blueprint. An SVTs animation is driven using the **Sparse Volume Texture Parameter** node in its material. This makes it possible to switch out the SVT parameter every tick, with the idea being that each frame of an animated SVT is itself a static SVT.
 
 There are two parts to consider when setting up the logic to animate an SVT:
 
 - Event BeginPlay constructs an Animated Sparse Volume Texture Controller, which is a class that has functionality for playing back an animated SVT. To facilitate this, it can extract frames from the assigned SVT. The extracted frame also implements the SVT shader interface and can, themselves, be bound to SVT material parameters. An MID is needed in order to update the SVT parameter.
 - Event Tick calls for an update on the controller variable, which fetches the current frame and applies it to the Sparse Volume Texture Parameter node in the Material Instance Dynamic.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The example that follows demonstrates how to set up a SVT material apply it to a mesh, and rendered with Volumetric Fog. This is just one workflow example. If you want to use Volumetric Clouds or any other use case where you might want to use animated SVTs, you would need to assign the MID to whatever actor or component is used to render the material. For example, with a cloud material, you would update the cloud material of the Volumetric Cloud component.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Heterogeneous Volumes are an exception since its component implements all this logic already, you only need to create the material with an SVT parameter and assign the animated SVT to it. The heterogeneous volume component automatically creates a MID in the background in order to update the SVT parameter.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The example that follows demonstrates how to set up a SVT material apply it to a mesh, and rendered with Volumetric Fog. This is just one workflow example. If you want to use Volumetric Clouds or any other use case where you might want to use animated SVTs, you would need to assign the MID to whatever actor or component is used to render the material. For example, with a cloud material, you would update the cloud material of the Volumetric Cloud component.
+>
+> Heterogeneous Volumes are an exception since its component implements all this logic already, you only need to create the material with an SVT parameter and assign the animated SVT to it. The heterogeneous volume component automatically creates a MID in the background in order to update the SVT parameter.
 
 To set up the Material Instance Dynamic construction Blueprint logic for use with Volumetric Fog, follow these steps:
 
@@ -402,8 +255,8 @@ To set up the Material Instance Dynamic construction Blueprint logic for use wit
 8. Drag off the **Set Controller** node and add a **Set Sparse Volume Texture** node.
 9. Connect the output pin of the **Set Controller** node to the **Target** input of the **Set Sparse Volume Texture** node.
 10. On the **Set Sparse Volume Texture** node, right-click the **Sparse Volume Texture** pin and choose **Promote to Variable**.
-11. In the **My Blueprint** panel under **Components**, click on the **Sparse Volume Texture** variable. In the **Details** panel under **Default Value**, set a **Sparse Volume Texture**.
-12. Drag off the **Set Sparse Volume Texture** node and add a **Play** node.
+11. In the **My Blueprint** panel under **Components**, click on the **Sparse Volume Texture** variable. In the **Details** panel under **Default Value**, set a **Sparse Volume Texture**. > [!WARNING] > Leaving the **Sparse Volume Texture** slot empty causes the SVT material not to update and play its animation.
+12. Drag off the **Set Sparse Volume Texture** node and add a **Play** node. > [!NOTE] > The Play node causes the Controller to update an internal timer each time you call Update() on the Controller. This timer defines which frame is considered as "current" when extracting the current frame. There are also Pause and Stop nodes that can control the SVT's playback.
 13. On the **Set Controller** node, drag off the controller output pin and connect it to the **Target** pin on the **Play** node.
 14. Drag off the **Play** node and add a **Create Dynamic Material Instance** node.
 15. On the **Create Dynamic Material Instance** node, set the **Parent** dropdown to your **SVT Material**.
@@ -436,51 +289,11 @@ When you **Simulate** or **Play-in-Editor (PIE)**, the SVT should play its anima
 
 [Video: V_fsnVAZ](https://dev.epicgames.com/community/api/cms/videos/V_fsnVAZ/embed.html)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To get a good result, you may need to adjust a few things:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "In your Blueprint, adjust the size of the mesh to get a better volume resolution when using Volumetric Fog. The example above scales the cube mesh to 20 times its original size.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "In your SVT material, use a higher multiply value for the last multiply before plugging into the Extinction input. The example above uses 7.5 instead of the original value of 2.5.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> To get a good result, you may need to adjust a few things:
+>
+> - In your Blueprint, adjust the size of the mesh to get a better volume resolution when using Volumetric Fog. The example above scales the cube mesh to 20 times its original size.
+> - In your SVT material, use a higher multiply value for the last multiply before plugging into the Extinction input. The example above uses 7.5 instead of the original value of 2.5.
 
 In addition to the examples above you can also do the following:
 
@@ -490,7 +303,7 @@ In addition to the examples above you can also do the following:
 
 #### Using an Animated Sparse Volume Texture with Sequencer
 
-Using the animated SVT Blueprint created in the previous section, you can extend it for playback to be controlled from Sequencer. You'll create a new variable that is set as Expose to Cinematics and replace parts of the Event Tick logic. This workflow is similar to how [Skeletal Mesh Anim Blueprints are controlled with Sequencer](https://dev.epicgames.com/documentation/unreal-engine/control-animation-blueprint-parameters-from-sequencer-in-unreal-engine?application_version=5.8).
+Using the animated SVT Blueprint created in the previous section, you can extend it for playback to be controlled from Sequencer. You'll create a new variable that is set as Expose to Cinematics and replace parts of the Event Tick logic. This workflow is similar to how [Skeletal Mesh Anim Blueprints are controlled with Sequencer](control-animation-blueprint-parameters-from-sequencer-in-unreal-engine.md).
 
 To extend the animated SVT Blueprint playback to be controlled by Sequencer:
 

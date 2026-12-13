@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of the REST API for the HTTP Streamer
+
 The following requests will be made by the **HTTP Streamer** and must be handled by your replay server. In most cases, simply recording the information given in the appropriate location, or providing that information back to a viewer upon request, will be sufficient. It is good to note at this point that replays are not generally stored as a single file. Each individual chunk of a replay generally occupies its own file. Event data, although associated with a replay, is stored separately, since events can be searched without knowing what replay they belong to. Even event groups should be stored as separate files with lists of all events (across all replays) belonging to that group.
 
 The HTTP Streamer's REST API provides functionality for streaming replays from the game server to the replay server (uploading), for streaming live or pre-recorded replays from the replay server to the game, or viewer, server (downloading), or for querying information about the replays available on the server (searching). To implement your own replay server, you will need to respond to the following HTTP requests, as well as any additional requests specific to your game.
@@ -76,11 +78,13 @@ Sends a request to upload the binary data constituting the archive header, which
 
 Sends a request to flush the stream. The content is binary replay data, which can be compressed. This data represents the chunk indicated by **Stream Chunk Index**. Since chunks can vary in data size as well as the length of time they cover, it is recommended that each chunk be stored in a separate file. The HTTP Streamer will attempt to flush its current stream data via this system every ten seconds. The interval between flushes can be adjusted by changing the console variable `httpReplay.ChunkUploadDelayInSeconds`
 
-To enable compression, three functions must be overridden in a child class of `FHttpNetworkReplayStreamer`:
-
-* `SupportsCompression` must return `true`.
-* `CompressBuffer` must perform compression and return `true`, except in the case of an error.
-* `DecompressBuffer` must perform decompression and return `true`, except in the case of an error.
+> [!NOTE]
+>
+> To enable compression, three functions must be overridden in a child class of `FHttpNetworkReplayStreamer`:
+>
+> * `SupportsCompression` must return `true`.
+> * `CompressBuffer` must perform compression and return `true`, except in the case of an error.
+> * `DecompressBuffer` must perform decompression and return `true`, except in the case of an error.
 
 #### Syntax
 
@@ -112,7 +116,9 @@ To enable compression, three functions must be overridden in a child class of `F
 
 Sends a request to add or update a replay event. Content contains binary event data to be recorded. This data can be sent through DemoNetDriver and is be user-defined. The second version of this HTTP request can be used to modify or update an existing event, whereas the first version is used to create a new event.
 
-Note that events are meant to be stored separately from replays, which is why event names use GUIDs. Each event knows what replay it belongs to, which is why events are not embedded in the replays themselves.
+> [!NOTE]
+>
+> Note that events are meant to be stored separately from replays, which is why event names use GUIDs. Each event knows what replay it belongs to, which is why events are not embedded in the replays themselves.
 
 #### Syntax
 
@@ -266,7 +272,9 @@ Expects a response of type `FHttpResponsePtr` containing checkpoint data as a JS
 | time1 | Integer | Start time (in MS) of the event. |
 | time2 | Integer | End time (in MS) of the event. Often the same as the start time. |
 
-Note that this is technically a generic request for a group of events. While "checkpoint" is explicitly specified here, the replay server should be able to handle other values for "group" and report all events for any given group.
+> [!NOTE]
+>
+> Note that this is technically a generic request for a group of events. While "checkpoint" is explicitly specified here, the replay server should be able to handle other values for "group" and report all events for any given group.
 
 ### Request Stream Chunk
 
@@ -305,11 +313,13 @@ The expected response has a header with some information about the chunk, and it
 | MTime1 | The start time of the stream, in MS. Can be non-zero for live replay streams. This variable will only be checked if a chunk of data sent, and either this is the first chunk the streamer has downloaded, or the stream is live. |
 | MTime2 | The end time of the stream, in MS. Can change as more chunks come in. This variable will always be checked if a chunk of data is sent, or if the replay is live. |
 
-To enable compression, three functions must be overridden in a child class of `FHttpNetworkReplayStreamer`:
-
-* `SupportsCompression` must return `true`.
-* `CompressBuffer` must perform compression and return `true`, except in the case of an error.
-* `DecompressBuffer` must perform decompression and return `true`, except in the case of an error.
+> [!NOTE]
+>
+> To enable compression, three functions must be overridden in a child class of `FHttpNetworkReplayStreamer`:
+>
+> * `SupportsCompression` must return `true`.
+> * `CompressBuffer` must perform compression and return `true`, except in the case of an error.
+> * `DecompressBuffer` must perform decompression and return `true`, except in the case of an error.
 
 ### Enumerate Events for Replay
 

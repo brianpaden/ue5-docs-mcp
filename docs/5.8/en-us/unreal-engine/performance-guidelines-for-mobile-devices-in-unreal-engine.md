@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Optimizing content and features for mobile games.
+
 When developing for Mobile platforms, there are some things you should keep in mind when targeting specific devices or that are general good practices depending on the
 list of devices you want to release your title for. This includes developing with a specific lighting tier to get the most out of performance on a
 device and why a particular lighting tier may work best for your target audience. You will also find some suggestions to keep in mind for any project you work on that will
@@ -20,7 +22,7 @@ for more information on what devices have been tested here at Epic and which tie
 
 **Low Dynamic Range** (LDR) mode is the lowest performance tier supported in UE and is recommended for games that do not require lighting or Post Processing features.
 
-To use this mode, you must disable **Mobile HDR** for your project in the **Rendering** section of the [Project Settings](https://dev.epicgames.com/documentation/unreal-engine/project-settings-in-unreal-engine?application_version=5.8).
+To use this mode, you must disable **Mobile HDR** for your project in the **Rendering** section of the [Project Settings](project-settings-in-unreal-engine.md).
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cda5782c-be22-490d-815d-e103dfd45ec7/01-mdv-perfom-disable-mob-hdr.png)
 
@@ -32,7 +34,7 @@ To use this mode, you must disable **Mobile HDR** for your project in the **Rend
 
 In this tier, you will leverage **Static Lighting** and fully rough Materials to create **Levels** with interesting lighting while maximizing performance to reach a broader range of mobile devices.
 
-To use this mode, you must enable **Mobile HDR** for your project in the **Rendering** section of the [Project Settings](https://dev.epicgames.com/documentation/unreal-engine/project-settings-in-unreal-engine?application_version=5.8).
+To use this mode, you must enable **Mobile HDR** for your project in the **Rendering** section of the [Project Settings](project-settings-in-unreal-engine.md).
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9e907ba5-08f5-4f1e-b04f-7f385125cead/02-mdv-perfom-enable-mob-hdr.png)
 
@@ -45,30 +47,30 @@ To use this mode, you must enable **Mobile HDR** for your project in the **Rende
 In this tier, you take advantage of most of the HDR lighting features available for mobile in UE, as well as some of the Post Processing features. Using these features requires quite a bit of performance
 in exchange for high-quality lighting features.
 
-To use this mode, you must enable **Mobile HDR** for your project in the **Rendering** section of the [Project Settings](https://dev.epicgames.com/documentation/unreal-engine/project-settings-in-unreal-engine?application_version=5.8).
+To use this mode, you must enable **Mobile HDR** for your project in the **Rendering** section of the [Project Settings](project-settings-in-unreal-engine.md).
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ce95a18b-3040-409d-9ca8-53e27e7a9fab/02-mdv-perfom-enable-mob-hdr.png)
 
 | Advantages | Recommendations |
 | --- | --- |
-| * Access to Static Lighting and **Global Illumination** features. * Full HDR pipeline with access to some Post Processing features. * Translucent is blended in linear space, enabling you to author content as you normally would for Desktop. * Realistic specular reflections on surfaces with support for varying roughness. | * Consider enabling **Bloom** to take full advantage of the HDR lighting pipeline. * Realistic specular reflections in combination with HDR lighting can lead to specular aliasing. To reduce this effect, enable the Material property for **Normal Curvature to Roughness** to reduce specular aliasing due to high-frequency information in your normal map. You can also consider enabling anti-aliasing via the **Project Settings > Rendering** to help reduce the artifact. * Take time to consider the placement of **Reflection Capture Actors** to achieve the best results. See [Reflections: Placing Reflection Captures](https://dev.epicgames.com/documentation/unreal-engine/samples-and-tutorials-for-unreal-engine?application_version=5.8#placingreflectioncaptures) for more information. * Use only Static Lights and Lightmaps in your scene for the best performance. |
+| * Access to Static Lighting and **Global Illumination** features. * Full HDR pipeline with access to some Post Processing features. * Translucent is blended in linear space, enabling you to author content as you normally would for Desktop. * Realistic specular reflections on surfaces with support for varying roughness. | * Consider enabling **Bloom** to take full advantage of the HDR lighting pipeline. * Realistic specular reflections in combination with HDR lighting can lead to specular aliasing. To reduce this effect, enable the Material property for **Normal Curvature to Roughness** to reduce specular aliasing due to high-frequency information in your normal map. You can also consider enabling anti-aliasing via the **Project Settings > Rendering** to help reduce the artifact. * Take time to consider the placement of **Reflection Capture Actors** to achieve the best results. See [Reflections: Placing Reflection Captures](samples-and-tutorials-for-unreal-engine.md#placingreflectioncaptures) for more information. * Use only Static Lights and Lightmaps in your scene for the best performance. |
 
 ### Full HDR Lighting with per-pixel lighting from the Sun
 
-In this tier, you take advantage of all of the HDR lighting features available for mobile in UE. This tier is the same as [Full HDR Lighting](https://dev.epicgames.com/documentation/unreal-engine/performance-guidelines-for-mobile-devices-in-unreal-engine?application_version=5.8#fullhdr_highdynamicrange_lighting) and has the same advantages and
+In this tier, you take advantage of all of the HDR lighting features available for mobile in UE. This tier is the same as [Full HDR Lighting](performance-guidelines-for-mobile-devices-in-unreal-engine.md#fullhdr_highdynamicrange_lighting) and has the same advantages and
 recommendations with the exception that here you can add a single **Directional Light** to your scene that automatically uses per-pixel lighting for higher quality.
 
-To use this mode, you must enable **Mobile HDR** for your project in the **Rendering** section of the [Project Settings](https://dev.epicgames.com/documentation/unreal-engine/project-settings-in-unreal-engine?application_version=5.8).
+To use this mode, you must enable **Mobile HDR** for your project in the **Rendering** section of the [Project Settings](project-settings-in-unreal-engine.md).
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/426b3eee-9ef5-4531-805b-0fa5c47f125a/02-mdv-perfom-enable-mob-hdr.png)
 
 | Advantages | Recommendations |
 | --- | --- |
-| * All of the features and advantages listed for the [Full HDR](https://dev.epicgames.com/documentation/unreal-engine/performance-guidelines-for-mobile-devices-in-unreal-engine?application_version=5.8#fullhdr_highdynamicrange_lighting) tier. * Per-pixel diffuse and specular lighting for a single Directional Light. * High-quality precomputed **Distance Field** shadows for a single Directional Light. | * All of the recommendations and advantages of the [Full HDR](https://dev.epicgames.com/documentation/unreal-engine/performance-guidelines-for-mobile-devices-in-unreal-engine?application_version=5.8#fullhdr_highdynamicrange_lighting) tier. * Use only Static Lights in your except for a single Directional Light, which should be set to **Stationary**. |
+| * All of the features and advantages listed for the [Full HDR](performance-guidelines-for-mobile-devices-in-unreal-engine.md#fullhdr_highdynamicrange_lighting) tier. * Per-pixel diffuse and specular lighting for a single Directional Light. * High-quality precomputed **Distance Field** shadows for a single Directional Light. | * All of the recommendations and advantages of the [Full HDR](performance-guidelines-for-mobile-devices-in-unreal-engine.md#fullhdr_highdynamicrange_lighting) tier. * Use only Static Lights in your except for a single Directional Light, which should be set to **Stationary**. |
 
 ## Shader Complexity View Mode
 
-The [Shader Complexity](https://dev.epicgames.com/documentation/unreal-engine/viewport-modes-in-unreal-engine?application_version=5.8#shadercomplexity) view mode in the [Mobile Previewer](https://dev.epicgames.com/documentation/404) to get a
+The [Shader Complexity](viewport-modes-in-unreal-engine.md#shadercomplexity) view mode in the [Mobile Previewer](https://dev.epicgames.com/documentation/404) to get a
 sense of what your Material costs will be for specific devices you are targeting. The colors indicated on screen will tell you how expensive the Material is for the device you're targeting; green means good
 performance, bright red means very expensive, and white or pink means that the Material is very expensive.
 
@@ -86,7 +88,7 @@ These are some examples taken from **Mobile Sun Temple** to give you an idea of 
 ## Mobile Content Scale Factor
 
 **Mobile Content Scale Factor** is a way to scale the resolution of your project to best fit the screen resolution of the mobile device being used to view your project.
-You can [create and store multiple device profiles](https://dev.epicgames.com/documentation/unreal-engine/setting-up-device-profiles-in-unreal-engine?application_version=5.8) by creating a new configuration (.ini) file called **DefaultDeviceProfiles.ini** in your project's
+You can [create and store multiple device profiles](setting-up-device-profiles-in-unreal-engine.md) by creating a new configuration (.ini) file called **DefaultDeviceProfiles.ini** in your project's
 config folder.
 
 Inside of this file, you can specify what will happen to the resolution of your project for specific devices by entering the following command followed by one of the values from the iOS and Android sections below:
@@ -96,6 +98,8 @@ Inside of this file, you can specify what will happen to the resolution of your 
 ```
 
 In the following image, you can see an example of the Mobile Content Scale Factor being set in a configuration file:
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/979bded8-076f-4a66-a4b5-720660cd9013/07-mdv-perfom-example-mcf-ini-file.png)
 
 Click for full image.
 
@@ -107,8 +111,10 @@ is used after the command to determine if the project's resolution should be sca
 
 For iOS devices, inputting the following numbers will produce the following results:
 
-The iOS scale factor is directly related to Apple's scale factor system and the actual resolution for any scale factor other than 0.0 will be corrected to match the aspect ratio of the screen and clamped to
-the native resolution of the device.
+> [!NOTE]
+>
+> The iOS scale factor is directly related to Apple's scale factor system and the actual resolution for any scale factor other than 0.0 will be corrected to match the aspect ratio of the screen and clamped to
+> the native resolution of the device.
 
 | Value | Result |
 | --- | --- |
@@ -121,7 +127,9 @@ the native resolution of the device.
 
 For Android devices, inputting the following numbers will produce the following results:
 
-Please note that inputting values other than 0.0 will use this value as the scale factor for a standard 1280x720 or 720x1280 resolution depending on the orientation of the device.
+> [!NOTE]
+>
+> Please note that inputting values other than 0.0 will use this value as the scale factor for a standard 1280x720 or 720x1280 resolution depending on the orientation of the device.
 
 | Value | Result |
 | --- | --- |
@@ -170,7 +178,9 @@ Bring up the console by hitting the **`** (backtick) key and entering **r.Materi
 | **2** | Medium |
 | **3** | Epic |
 
-Please note that 1 for high and 2 for medium is correct and not a typo.
+> [!NOTE]
+>
+> Please note that 1 for high and 2 for medium is correct and not a typo.
 
 ##### From Device Profiles
 
@@ -204,6 +214,8 @@ higher-end mobile devices but not on lower-end ones. You can use this node to sp
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3c635dbc-c303-4d86-af63-a5e0bdab9b15/15-mdv-perfom-quality-switch-node.png)
 
 To use the Quality Switch in your Materials, you will need to first add the Quality Switch Material Expression node to the **Material Graph** and then plug its output into any of the inputs on the Main Material node. In the following image, the **M\_Brick\_Clay\_Old Material** (that can be found in the Starter Content) is setup so that when the Quality Level is switched, the complexity of the Material will be reduced.
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/78dc96ff-a376-41ce-8b4c-db460f83d046/16-mdv-perfom-mqs-material-setup.png)
 
 Click for full image.
 
@@ -276,12 +288,14 @@ Materials, which in-turn will reduce app size, save memory and improve load time
 | **Misc Lighting** | The listed options found under the **Misc Lighting** section of the Project Settings that should be adjusted for mobile performance.   * **Allow Static Lighting**: Whether to allow any static lighting to be generated and used, like lightmaps and shadow maps. Games that only use dynamic lighting or that are unlit should set this to 0 to save some static lighting overhead. |
 | **Mobile Shader Permutation Reduction** | The listed options found under **Mobile Shader Permutation Reduction** that should be adjusted for mobile performance.   * **Support Combined Static and CSM Shadowing**: Allows primitives to receive both static and CSM shadows from a stationary light. Disabling will free a mobile texture sampler and reduce shader permutation. * **Support CSM on levels with Force No Precomputed Lighting enabled**: When Allow Static Lighting is enabled, shaders to support CSM without any precomputed lighting are not normally generated. This setting allows CSM for this case at the cost of extra shader permutations. * **Support Pre-baked Distance Field Shadow Maps**: Generates shaders for static primitives render Lightmass-baked distance field shadow maps from stationary directional lights. * **Support Movable Directional Light**: Generates shaders for primitives to receive movable directional lights. * **Max Movable Point Lights**: The number of dynamic spotlights or point lights to support on mobile devices. Setting this to 0 for games which do not require dynamic spotlights or point lights will reduce the number of shaders generated. * **Support Movable Spotlights**: Generates shaders for primitives to receive lighting from movable spotlights. This incurs an additional cost when processing movable lights. |
 
-Changing any of these settings will require you to restart the editor before they take effect.
+> [!NOTE]
+>
+> Changing any of these settings will require you to restart the editor before they take effect.
 
-
-
-If you disable a shader permutation that your lighting setup requires, your lighting or shadowing will not render correctly and there will be an on-screen message indicating
-the setting that needs to be re-enabled for it to work properly.
+> [!WARNING]
+>
+> If you disable a shader permutation that your lighting setup requires, your lighting or shadowing will not render correctly and there will be an on-screen message indicating
+> the setting that needs to be re-enabled for it to work properly.
 
 ## Additional Suggestions
 

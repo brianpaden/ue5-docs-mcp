@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
-**Unreal Engine (UE)** supports using the **Clang** compiler on Windows to build [supported Microsoft platforms](https://dev.epicgames.com/documentation/unreal-engine/sharing-and-releasing-projects-for-unreal-engine?application_version=5.5). You can enable Clang with:
+Specify Clang options through build configuration, command-line arguments, or engine configuration.
 
-- [Build Configuration](https://dev.epicgames.com/documentation/unreal-engine/use-clang-to-build-microsoft-platforms-in-unreal-engine?application_version=5.8)
-- [Command-Line Arguments](https://dev.epicgames.com/documentation/unreal-engine/use-clang-to-build-microsoft-platforms-in-unreal-engine?application_version=5.8)
-- [Engine Configuration](https://dev.epicgames.com/documentation/unreal-engine/use-clang-to-build-microsoft-platforms-in-unreal-engine?application_version=5.8)
+**Unreal Engine (UE)** supports using the **Clang** compiler on Windows to build [supported Microsoft platforms](sharing-and-releasing-projects-for-unreal-engine.md). You can enable Clang with:
+
+- [Build Configuration](use-clang-to-build-microsoft-platforms-in-unreal-engine.md)
+- [Command-Line Arguments](use-clang-to-build-microsoft-platforms-in-unreal-engine.md)
+- [Engine Configuration](use-clang-to-build-microsoft-platforms-in-unreal-engine.md)
 
 This page also includes a table of additional options, such as specifying:
 
@@ -17,7 +19,7 @@ This page also includes a table of additional options, such as specifying:
 - MSVC version
 - Toolchain version
 
-For more information, see the [Additional Options](https://dev.epicgames.com/documentation/unreal-engine/use-clang-to-build-microsoft-platforms-in-unreal-engine?application_version=5.8) section below. As of UE 5.3, the latest supported version of Clang is [Clang 16](https://releases.llvm.org/16.0.0/tools/clang/docs/index.html).
+For more information, see the [Additional Options](use-clang-to-build-microsoft-platforms-in-unreal-engine.md) section below. As of UE 5.3, the latest supported version of Clang is [Clang 16](https://releases.llvm.org/16.0.0/tools/clang/docs/index.html).
 
 ## What is Clang
 
@@ -29,50 +31,34 @@ You can install Clang through [Visual Studio](https://learn.microsoft.com/en-us/
 
 ## Enable Clang
 
-Once you have installed Clang, follow any one of the methods below to enable Clang in your Unreal project.
+Once you have installed Clang, follow any one of the methods below to enable Clang in your Unreal Engine project.
 
 ### Build Configuration
 
-To enable Clang in [Build Configuration](https://dev.epicgames.com/documentation/unreal-engine/build-configuration-for-unreal-engine?application_version=5.8), navigate to an engine `BuildConfiguration.xml` file, and add the following:
+To enable Clang in [Build Configuration](build-configuration-for-unreal-engine.md), navigate to an engine `BuildConfiguration.xml` file, and add the following:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot; ?&gt;\n&lt;Configuration xmlns=&quot;https://www.unrealengine.com/BuildConfiguration&quot;&gt;\n\t...\n\t&lt;WindowsPlatform&gt;\n      \t\t&lt;Compiler&gt;Clang&lt;/Compiler&gt;\n\t&lt;/WindowsPlatform&gt;\n...\n&lt;/Configuration&gt;",
-  "lines_of_code": 8,
-  "id": 166980,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNjY5ODAsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0MzoxNiswMDowMCJ9--14f355230c1e05e6314473c27231fa7dfe826707b929c593e3c480fd517ebab6",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+<?xml version="1.0" encoding="utf-8" ?>
+<Configuration xmlns="https://www.unrealengine.com/BuildConfiguration">
+	...
+	<WindowsPlatform>
+      		<Compiler>Clang</Compiler>
+	</WindowsPlatform>
+...
+</Configuration>
 ```
 
 ### Command-Line Arguments
 
-To enable Clang with [Command-Line Arguments](https://dev.epicgames.com/documentation/unreal-engine/commandline-arguments-in-unreal-engine?application_version=5.8), pass the `-Compiler=Clang` option.
+To enable Clang with [Command-Line Arguments](commandline-arguments-in-unreal-engine.md), pass the `-Compiler=Clang` option.
 
 ### Engine Configuration
 
-To enable Clang in [Engine Configuration](https://dev.epicgames.com/documentation/unreal-engine/configuration-files-in-unreal-engine?application_version=5.8), navigate to an engine configuration file, such as `DefaultEngine.ini`, and add the following:
+To enable Clang in [Engine Configuration](configuration-files-in-unreal-engine.md), navigate to an engine configuration file, such as `DefaultEngine.ini`, and add the following:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "[/Script/WindowsTargetPlatform.WindowsTargetSettings]\nCompiler=Clang",
-  "lines_of_code": 2,
-  "id": 166981,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNjY5ODEsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0MzoxNiswMDowMCJ9--d7bb8f343de863320e0c0339a6d39abd1f1a2c7ee60e52cffe19755d109127d4",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+[/Script/WindowsTargetPlatform.WindowsTargetSettings]
+Compiler=Clang
 ```
 
 ## Additional Options
@@ -119,5 +105,5 @@ The Toolchain version is a string option that determines which version of the MS
 Follow these links for information about:
 
 - [Windows Platform](setting-up-your-production-pipeline/unreal-build-system/unreal-build-tool/build-configuration/#windowsplatform) section of [Build Configuration](setting-up-your-production-pipeline/unreal-build-system/unreal-build-tool/build-configuration)
-- [Command-Line Arguments](https://dev.epicgames.com/documentation/unreal-engine/commandline-arguments-in-unreal-engine?application_version=5.8)
-- [Engine Configuration Files](https://dev.epicgames.com/documentation/unreal-engine/configuration-files-in-unreal-engine?application_version=5.8)
+- [Command-Line Arguments](commandline-arguments-in-unreal-engine.md)
+- [Engine Configuration Files](configuration-files-in-unreal-engine.md)

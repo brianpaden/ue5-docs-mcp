@@ -4,23 +4,25 @@
 
 > Application Version: 5.8
 
-**Blend Spaces** are used in Unreal Engine by placing nodes in the [AnimGraph](https://dev.epicgames.com/documentation/unreal-engine/graphing-in-animation-blueprints-in-unreal-engine?application_version=5.8) of [Animation Blueprints](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8) which take input data to drive the blending of the samples used in the **Blend Graph**. They can also be created directly in the AnimGraph without needing a pre-existing Blend Space.
+Start using Blend Spaces in Unreal Engine by referencing or creating them in Animation Blueprints.
+
+**Blend Spaces** are used in Unreal Engine by placing nodes in the [AnimGraph](graphing-in-animation-blueprints-in-unreal-engine.md) of [Animation Blueprints](animation-blueprints-in-unreal-engine.md) which take input data to drive the blending of the samples used in the **Blend Graph**. They can also be created directly in the AnimGraph without needing a pre-existing Blend Space.
 
 This page provides an overview of the different types of Blend Space nodes in Animation Blueprints, and how to use them.
 
 #### Prerequisites
 
-* You have created and have an understanding of [Animation Blueprints](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8).
-* You have created a [Blend Space](https://dev.epicgames.com/documentation/unreal-engine/blend-spaces-in-unreal-engine?application_version=5.8) or [Aim Offset](https://dev.epicgames.com/documentation/unreal-engine/aim-offset-in-unreal-engine?application_version=5.8).
+* You have created and have an understanding of [Animation Blueprints](animation-blueprints-in-unreal-engine.md).
+* You have created a [Blend Space](blend-spaces-in-unreal-engine.md) or [Aim Offset](aim-offset-in-unreal-engine.md).
 
 ## Blend Space Player
 
-**Blendspace Players** are nodes which reference a currently existing Blend Space Asset. They contain data pin inputs for both axes, or one axis if using a [1D Blend Space](https://dev.epicgames.com/documentation/unreal-engine/blend-spaces-in-unreal-engine?application_version=5.8#1d). The node outputs the resulting pose based on those inputs.
+**Blendspace Players** are nodes which reference a currently existing Blend Space Asset. They contain data pin inputs for both axes, or one axis if using a [1D Blend Space](blend-spaces-in-unreal-engine.md#1d). The node outputs the resulting pose based on those inputs.
 
 ![blendspace player](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4b51d5d4-e7e3-4580-b534-cf2aa9a01dcd/player1.png)
-
-
-Aim Offsets can also be used as players.
+> [!NOTE]
+>
+> Aim Offsets can also be used as players.
 
 ### Creation and Usage
 
@@ -59,9 +61,9 @@ Selecting the Blendspace Player will reveal the following properties relevant to
 While Blendspace Players are nodes that reference currently existing Blend Spaces, **Blend Space Graphs** are nodes that contain Blend Spaces within the Animation Blueprint. Using them, you can create bespoke Blend Spaces for your Animation Blueprint, diverge them from other assets, and edit sample logic.
 
 ![blend space graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8d2c7cf1-8b6b-49d4-a6d2-ea153d87d275/animgraph1.png)
-
-
-Aim Offsets can also be used in this manner.
+> [!NOTE]
+>
+> Aim Offsets can also be used in this manner.
 
 ### Creation
 
@@ -71,7 +73,7 @@ To create this Blend Space type, right-click in the AnimGraph and select **Blend
 
 ### Usage
 
-As Blend Space Graphs are meant to be created and managed within your Animation Blueprint, you can open the Blend Space interface by double-clicking on the Blend Space entry in the **My Blueprint** panel. From here, you can [add samples](https://dev.epicgames.com/documentation/unreal-engine/blend-spaces-in-unreal-engine?application_version=5.8#addinganimationstothegraph), [define your axis values](https://dev.epicgames.com/documentation/unreal-engine/blend-spaces-in-unreal-engine?application_version=5.8#definingaxisnamesandranges), and [edit other properties](https://dev.epicgames.com/documentation/unreal-engine/blend-spaces-in-unreal-engine?application_version=5.8#assetdetails) just like a Blend Space asset.
+As Blend Space Graphs are meant to be created and managed within your Animation Blueprint, you can open the Blend Space interface by double-clicking on the Blend Space entry in the **My Blueprint** panel. From here, you can [add samples](blend-spaces-in-unreal-engine.md#addinganimationstothegraph), [define your axis values](blend-spaces-in-unreal-engine.md#definingaxisnamesandranges), and [edit other properties](blend-spaces-in-unreal-engine.md#assetdetails) just like a Blend Space asset.
 
 ![add samples to blend space graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b23b1850-200b-454d-a695-e04f5a97c596/animgraph3.gif)
 

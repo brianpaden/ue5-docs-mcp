@@ -4,22 +4,28 @@
 
 > Application Version: 5.8
 
+This tutorial covers the procedures for editing the Physics Constraints of a Physics Asset.
+
 Below are several common procedures, and steps, associated with editing **Physics Constraints** in the **Physics Asset Editor**.
 
 ## Editing Physics Constraints
 
-The use of Physics Constraints is covered in the [Physics Constraints User Guide](https://dev.epicgames.com/documentation/unreal-engine/constraints-user-guide-in-unreal-engine?application_version=5.8) and their properties are covered in the [Physics Constraint Reference](https://dev.epicgames.com/documentation/unreal-engine/physics-constraint-reference-in-unreal-engine?application_version=5.8). This section will only cover workflows that are specific to the Physics Asset Tool or ones that have deviated substantially from the norm.
+> [!NOTE]
+>
+> The use of Physics Constraints is covered in the [Physics Constraints User Guide](constraints-user-guide-in-unreal-engine.md) and their properties are covered in the [Physics Constraint Reference](physics-constraint-reference-in-unreal-engine.md). This section will only cover workflows that are specific to the Physics Asset Tool or ones that have deviated substantially from the norm.
 
 1. Double-click your **Physics Asset** to open it in the Physics Asset Editor.
 2. Select a **Physics Constraint** in the **Viewport** or in the **Skeleton Tree** panel.
 3. **Move and rotate** the Physics Constraint using the **Translation** and **Rotation** tools to create the rotational point of the "joint" the Physics Constraint will form.
 4. Edit the Physics Constraint's properties in the **Details** panel.
 
-   You can switch Swing1, Swing2, and Twist from Limited to Locked quickly by using the "**1**", "**2**", and "**3**" keys respectively. The "**4**" key can be used cycle through
-   them setting one to limited and the other two to locked.
+   > [!TIP]
+   >
+   > You can switch Swing1, Swing2, and Twist from Limited to Locked quickly by using the "**1**", "**2**", and "**3**" keys respectively. The "**4**" key can be used cycle through
+   > them setting one to limited and the other two to locked.
 5. **Save** often.
 
-See the [Physics Constraint Reference](https://dev.epicgames.com/documentation/unreal-engine/physics-constraint-reference-in-unreal-engine?application_version=5.8) for more information on the Physics Constraint properties in the Physics Asset Editor.
+See the [Physics Constraint Reference](physics-constraint-reference-in-unreal-engine.md) for more information on the Physics Constraint properties in the Physics Asset Editor.
 
 ## Aligning Physics Constraints
 
@@ -29,7 +35,7 @@ If you are using the Physics Constraint's **Linear** or **Angular** limits, you 
 
 By then translating and rotating the Physics Constraint, you can align the limits to give the desired results. In the most basic of terms, when a Physics Constraint is limited, you can see a yellow line suspended in a green arc or cone structure. The line will be "constrained" within this arc or cone.
 
-For more information on Physics Constraints and their properties, see the [Physics Constraints User Guide](https://dev.epicgames.com/documentation/unreal-engine/constraints-user-guide-in-unreal-engine?application_version=5.8).
+For more information on Physics Constraints and their properties, see the [Physics Constraints User Guide](constraints-user-guide-in-unreal-engine.md).
 
 ## Copying Physics Constraints
 
@@ -42,7 +48,9 @@ While in either mode, properties from one Constraint can be copied to other Cons
 
 ## Deleting Physics Constraints
 
-There is no easy way to recreate a Physics Constraint, be mindful of this when deleting them.
+> [!NOTE]
+>
+> There is no easy way to recreate a Physics Constraint, be mindful of this when deleting them.
 
 1. Double-click your **Physics Asset** to open it in the Physics Asset Editor.
 2. Select the **Physics Constraint** you want to delete in the **Viewport** or in the **Skeleton Tree** panel.
@@ -50,6 +58,8 @@ There is no easy way to recreate a Physics Constraint, be mindful of this when d
 
 ## Recreating a Physics Constraint
 
-There is no easy way to recreate a Physics Constraint, be mindful of this when deleting them.
+> [!NOTE]
+>
+> There is no easy way to recreate a Physics Constraint, be mindful of this when deleting them.
 
 Physics Constraints are only created on the generation of a Physics Body and are only generated upstream. So, if you remove a Physics Constraint from the shoulder, you would have to remove the upper arm Physics Body (which will remove the elbow Physics Constraint), then re-create the upper arm Physics Body. This would create the shoulder Physics Constraint, but not the elbow Physics Constraint, so you would have to continue this process down the arm.

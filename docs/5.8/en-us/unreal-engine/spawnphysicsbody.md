@@ -1,6 +1,6 @@
 # Spawn Physics Body
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SpawnPhysicsBody
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/spawnphysicsbody
 
 > Application Version: 5.8
 

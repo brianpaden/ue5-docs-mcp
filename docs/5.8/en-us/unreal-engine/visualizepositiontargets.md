@@ -1,8 +1,10 @@
 # VisualizePositionTargets
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/VisualizePositionTargets
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/visualizepositiontargets
 
 > Application Version: 5.8
+
+VisualizePositionTargets (v1) Visualizes position target vectors from GeometryCollection.
 
 ### Description
 

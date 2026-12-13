@@ -4,15 +4,17 @@
 
 > Application Version: 5.8
 
+Use Motion Matching Debugging tools to observe and make adjustments to your Motion Matching animation systems.
+
 The Pose Search plugin comes packaged with a suite of debugging tools and options you can use to edit and tune your Motion Matching system in Unreal Engine. Additionally the plugin features a custom Rewind Debugger implementation designed to observe the Motion Matching node’s pose selections during a recorded segment of gameplay.
 
 #### Prerequisite
 
-* Enable the Animation Insights [Plugin](https://dev.epicgames.com/documentation/unreal-engine/working-with-plugins-in-unreal-engine?application_version=5.8). Navigate in the Menu Bar to **Edit** > **Plugins** and locate the Pose Search plugin in the Animation section, or use the Search Bar. **Enable** the Plugin and restart the editor.
+* Enable the Animation Insights [Plugin](working-with-plugins-in-unreal-engine.md). Navigate in the Menu Bar to **Edit** > **Plugins** and locate the Pose Search plugin in the Animation section, or use the Search Bar. **Enable** the Plugin and restart the editor.
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d910dbf6-bd5f-4bc2-84d2-352c929f3337/image_0.png)
 
-* Enable the Pose Search [Plugin](https://dev.epicgames.com/documentation/unreal-engine/working-with-plugins-in-unreal-engine?application_version=5.8). Navigate in the Menu Bar to **Edit** > **Plugins** and locate the Animation Insights plugin in the Animation section, or use the Search Bar. **Enable** the Plugin and restart the editor.
+* Enable the Pose Search [Plugin](working-with-plugins-in-unreal-engine.md). Navigate in the Menu Bar to **Edit** > **Plugins** and locate the Animation Insights plugin in the Animation section, or use the Search Bar. **Enable** the Plugin and restart the editor.
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3ee9751a-fffd-4606-9ddc-66455292d156/image_1.png)
 

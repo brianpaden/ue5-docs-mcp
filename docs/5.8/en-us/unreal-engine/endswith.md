@@ -1,8 +1,10 @@
 # EndsWith
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/EndsWith
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/endswith
 
 > Application Version: 5.8
+
+Tests whether this name ends with given name Tests whether this string ends with given string
 
 ### Description
 

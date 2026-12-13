@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn about crash reports and how to use the Crash Reporter in your projects.
+
 When your game crashes, Unreal Engine creates a crash report, which it can send to the **Crash Report Client**. The Crash Report Client is an application that prompts users to provide optional comments and submit the crash report to Epic Games. You can customize the Crash Report Client packaged with your game to send crash report data to your own server to help with debugging your games.
 
 This guide provides:
@@ -41,9 +43,9 @@ The following are the most common causes of crash reports that you will encounte
 
 | **Crash Source** | **Description** | **Example Image (Click to Enlarge)** |
 | --- | --- | --- |
-| **Crash** | Something has happened that the program can’t handle, so it shuts down. Reasons crashes occur include:   * Accessing null objects. * Attempting to write data to objects that do not exist. * Accessing corrupted objects or data. * Stack overflows, usually due to infinite loops or infinite recursion. * Out-of-memory (OOM) errors. |  |
-| **Assert** | Caused by an assert statement that a developer put in the code to purposefully crash the program based on a certain condition. This is useful for checking something that you can predict will cause problems later during runtime, giving you an opportunity to catch it early. For example:  `check(Mesh != nullptr)`  For more information about asserts in Unreal Engine, see the [documentation page on asserts](https://dev.epicgames.com/documentation/unreal-engine/asserts-in-unreal-engine?application_version=5.8). |  |
-| **Ensure** | Ensures check for a certain condition, but do NOT crash if they resolve false. Instead, they produce a message to the Output Log and send a report to the Crash Reporter in unattended mode. These are useful for something you want to monitor, but not necessarily crash execution for. For example:  `ensure(Number >= 0)`  For more information about Ensures in Unreal Engine, see the [documentation page on asserts](https://dev.epicgames.com/documentation/unreal-engine/asserts-in-unreal-engine?application_version=5.8). |  |
+| **Crash** | Something has happened that the program can’t handle, so it shuts down. Reasons crashes occur include:   * Accessing null objects. * Attempting to write data to objects that do not exist. * Accessing corrupted objects or data. * Stack overflows, usually due to infinite loops or infinite recursion. * Out-of-memory (OOM) errors. | Example of a Crash report |
+| **Assert** | Caused by an assert statement that a developer put in the code to purposefully crash the program based on a certain condition. This is useful for checking something that you can predict will cause problems later during runtime, giving you an opportunity to catch it early. For example:  `check(Mesh != nullptr)`  For more information about asserts in Unreal Engine, see the [documentation page on asserts](asserts-in-unreal-engine.md). | Example of a Crash report |
+| **Ensure** | Ensures check for a certain condition, but do NOT crash if they resolve false. Instead, they produce a message to the Output Log and send a report to the Crash Reporter in unattended mode. These are useful for something you want to monitor, but not necessarily crash execution for. For example:  `ensure(Number >= 0)`  For more information about Ensures in Unreal Engine, see the [documentation page on asserts](asserts-in-unreal-engine.md). | Example of an Ensure report |
 
 ## Add Custom Context to Crash Reports
 
@@ -146,7 +148,9 @@ DefaultEngine.ini
 	bSendLogFile=true
 ```
 
-The above is an example of an entry for the CrashReportClient, and not all of the values shown are mandatory.
+> [!NOTE]
+>
+> The above is an example of an entry for the CrashReportClient, and not all of the values shown are mandatory.
 
 #### Config Variable Reference
 
@@ -170,7 +174,7 @@ Below is a table of available settings. These should be added to your project’
 
 Editor builds always include the Crash Report Client, but including it in packaged builds is optional. The Crash Report Client sends crash reports and telemetry to different destinations depending on what type of build they occur in.
 
-Packaged builds always use the Crash Reporter configuration values specified for your project, see [Configure the Crash Reporter](https://dev.epicgames.com/documentation/unreal-engine/crash-reporting-in-unreal-engine?application_version=5.8#configurethecrashreporter). As of UE 5.4, Epic Games does not receive reports from packaged builds, regardless of whether they’re development or shipping builds, as there is no way for us to determine whether a packaged game is intended for end users or for testing.
+Packaged builds always use the Crash Reporter configuration values specified for your project, see [Configure the Crash Reporter](crash-reporting-in-unreal-engine.md#configurethecrashreporter). As of UE 5.4, Epic Games does not receive reports from packaged builds, regardless of whether they’re development or shipping builds, as there is no way for us to determine whether a packaged game is intended for end users or for testing.
 
 By default, Editor builds distributed from the Epic Games Launcher send bug reports to Epic Games to help identify issues with the public release of Unreal Engine. To opt out of unattended bug reports, follow these steps:
 

@@ -4,30 +4,16 @@
 
 > Application Version: 5.8
 
-This document contains references for the settings of several basic Media assets. For capture cards, refer instead to the [Professional Video I/O](https://dev.epicgames.com/documentation/unreal-engine/professional-video-io-in-unreal-engine?application_version=5.8) documentation.
+Information about Media asset settings.
+
+This document contains references for the settings of several basic Media assets. For capture cards, refer instead to the [Professional Video I/O](professional-video-io-in-unreal-engine.md) documentation.
 
 ## Player Overrides
 
-Many of the Media Source assets provide Player Override settings, which you can use to control which player to use to play the asset. Each platform has its own options which you can set separately using a dropdown menu. In all cases, the Automatic option means playback uses the UE default player. Refer to the [Electra Protron Player](https://dev.epicgames.com/documentation/unreal-engine/electra-protron-player-in-unreal-engine?application_version=5.8) documentation for more information on setting the default player.
+Many of the Media Source assets provide Player Override settings, which you can use to control which player to use to play the asset. Each platform has its own options which you can set separately using a dropdown menu. In all cases, the Automatic option means playback uses the UE default player. Refer to the [Electra Protron Player](electra-protron-player-in-unreal-engine.md) documentation for more information on setting the default player.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Capture card players (AJA and Blackmagic) are only available when the associated capture card hardware is installed and the plugin is enabled. Similarly, NDI is only available when the associated plugin is enabled.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Capture card players (AJA and Blackmagic) are only available when the associated capture card hardware is installed and the plugin is enabled. Similarly, NDI is only available when the associated plugin is enabled.
 
 | Platform | Options |
 | --- | --- |
@@ -41,17 +27,17 @@ Many of the Media Source assets provide Player Override settings, which you can 
 
 ## Player Details
 
-A Media Player asset's settings control basic aspects of the media playback. Media Source assets have a Player Details panel with the same settings, which are used by the Media Player when playing back those Media Source assets. For more information on Media Player settings, see the [Media Editor Reference](https://dev.epicgames.com/documentation/unreal-engine/media-editor-reference-for-unreal-engine?application_version=5.8)
+A Media Player asset's settings control basic aspects of the media playback. Media Source assets have a Player Details panel with the same settings, which are used by the Media Player when playing back those Media Source assets. For more information on Media Player settings, see the [Media Editor Reference](media-editor-reference-for-unreal-engine.md)
 
 ## File Media Source
 
-Uses the [Player Details](https://dev.epicgames.com/documentation/unreal-engine/media-asset-reference-for-unreal-engine?application_version=5.8#media-player) panel. For step-by-step instructions for using a File Media Source, see the [Play a Video File](https://dev.epicgames.com/documentation/unreal-engine/play-a-video-file-in-unreal-engine?application_version=5.8) tutorial.
+Uses the [Player Details](media-asset-reference-for-unreal-engine.md#media-player) panel. For step-by-step instructions for using a File Media Source, see the [Play a Video File](play-a-video-file-in-unreal-engine.md) tutorial.
 
 | Setting | Description |
 | --- | --- |
 | **File Path** | The path to the media file. If the media file is not in the `…/Content/Movies` directory, the media file will not be included in the packaged project, and a warning icon is displayed. |
 | **Precache File** | When enabled, the entire media file is loaded into memory for playback (when possible). |
-| **Player Overrides** | See [Player Overrides](https://dev.epicgames.com/documentation/unreal-engine/media-asset-reference-for-unreal-engine?application_version=5.8#player-overrides) above. |
+| **Player Overrides** | See [Player Overrides](media-asset-reference-for-unreal-engine.md#player-overrides) above. |
 
 ## File Media Output
 
@@ -70,11 +56,11 @@ Uses the [Player Details](https://dev.epicgames.com/documentation/unreal-engine/
 
 ## Img Media Source
 
-Uses the [Player Details](https://dev.epicgames.com/documentation/unreal-engine/media-asset-reference-for-unreal-engine?application_version=5.8#media-player) panel. For step-by-step instructions for using an Img Media Source, see the [Play an Image Sequence](https://dev.epicgames.com/documentation/unreal-engine/play-an-image-sequence-in-unreal-engine?application_version=5.8) tutorial.
+Uses the [Player Details](media-asset-reference-for-unreal-engine.md#media-player) panel. For step-by-step instructions for using an Img Media Source, see the [Play an Image Sequence](play-an-image-sequence-in-unreal-engine.md) tutorial.
 
 | Setting | Description |
 | --- | --- |
-| **Player Overrides** | See [Player Overrides](https://dev.epicgames.com/documentation/unreal-engine/media-asset-reference-for-unreal-engine?application_version=5.8#player-overrides) above. |
+| **Player Overrides** | See [Player Overrides](media-asset-reference-for-unreal-engine.md#player-overrides) above. |
 | **Fill Gaps in Sequence** | When enabled, any gaps in the sequence are filled with blank frames. |
 | **Sequence Path** | The path to the image sequence. If the image sequence is not in the `…/Content/Movies` directory, the image sequence will not be included in the packaged project, and a warning icon is displayed. |
 | **Frame Rate Override** | Overrides the default frame rate stored in the image sequence. Defaults to no override. Options are: 12 fps (animation) 15 fps 24 fps (film) 25 fps (PAL/25) 30 fps 48 fps 50 fps (PAL/50) 60 fps 100 fps 120 fps 240 fps 23.976 fps (NTSC/24) 29.97 fps (NTSC/30) 59.94 fps (NTSC/60) Custom |
@@ -85,28 +71,12 @@ Uses the [Player Details](https://dev.epicgames.com/documentation/unreal-engine/
 | **Chromatic Adaptation Method** | Determines the chromatic adaptation method applied if the source white point differs from the working color space white point. Not always modifiable, depending on the value of the Color Space Override. Options are: None Bradford CAT02 |
 | **Start Timecode** | Specifies a timecode associated with the start of the sequence. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For more information on Color Space Overrides, refer to the <a data-document-id=\"3358551\" href=\"https://dev.epicgames.com/documentation/unreal-engine/working-color-space-in-unreal-engine?application_version=5.8\">Working Color Space</a> documentation.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For more information on Color Space Overrides, refer to the [Working Color Space](working-color-space-in-unreal-engine.md) documentation.
 
 ## Media Playlist
 
-For step-by-step instructions for using a Media Playlist, see the [Using Media Playlists](https://dev.epicgames.com/documentation/unreal-engine/using-media-playlists-in-unreal-engine?application_version=5.8) tutorial.
+For step-by-step instructions for using a Media Playlist, see the [Using Media Playlists](using-media-playlists-in-unreal-engine.md) tutorial.
 
 | Setting | Description |
 | --- | --- |
@@ -114,17 +84,17 @@ For step-by-step instructions for using a Media Playlist, see the [Using Media P
 
 ## Platform Media Source
 
-Uses the [Player Details](https://dev.epicgames.com/documentation/unreal-engine/media-asset-reference-for-unreal-engine?application_version=5.8#media-player) panel. For step-by-step instructions for using a Platform Media Source, see the [Playing Platform Specific Media](https://dev.epicgames.com/documentation/unreal-engine/playing-platform-specific-media-in-unreal-engine?application_version=5.8) tutorial.
+Uses the [Player Details](media-asset-reference-for-unreal-engine.md#media-player) panel. For step-by-step instructions for using a Platform Media Source, see the [Playing Platform Specific Media](playing-platform-specific-media-in-unreal-engine.md) tutorial.
 
 | Setting | Description |
 | --- | --- |
-| **Player Overrides** | See [Player Overrides](https://dev.epicgames.com/documentation/unreal-engine/media-asset-reference-for-unreal-engine?application_version=5.8#player-overrides) above. |
+| **Player Overrides** | See [Player Overrides](media-asset-reference-for-unreal-engine.md#player-overrides) above. |
 
 ## Stream Media Source
 
-Uses the [Player Details](https://dev.epicgames.com/documentation/unreal-engine/media-asset-reference-for-unreal-engine?application_version=5.8#media-player) panel. For step-by-step instructions for using a Stream Media Source, see the [Play a Video Stream](https://dev.epicgames.com/documentation/unreal-engine/play-a-video-stream-in-unreal-engine?application_version=5.8) tutorial.
+Uses the [Player Details](media-asset-reference-for-unreal-engine.md#media-player) panel. For step-by-step instructions for using a Stream Media Source, see the [Play a Video Stream](play-a-video-stream-in-unreal-engine.md) tutorial.
 
 | Setting | Description |
 | --- | --- |
-| **Player Overrides** | See [Player Overrides](https://dev.epicgames.com/documentation/unreal-engine/media-asset-reference-for-unreal-engine?application_version=5.8#player-overrides) above. |
+| **Player Overrides** | See [Player Overrides](media-asset-reference-for-unreal-engine.md#player-overrides) above. |
 | **Stream URL** | Defines the URL sending the media stream. |

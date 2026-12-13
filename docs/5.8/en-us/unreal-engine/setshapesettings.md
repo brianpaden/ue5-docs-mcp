@@ -1,6 +1,6 @@
 # Set Shape Settings
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetShapeSettings
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setshapesettings
 
 > Application Version: 5.8
 

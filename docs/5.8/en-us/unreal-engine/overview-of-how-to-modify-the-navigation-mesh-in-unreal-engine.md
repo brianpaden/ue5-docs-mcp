@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This guide shows how to modify the Navigation Mesh in Unreal Engine.
+
 ## Overview
 
 Unreal Engine's **Navigation System** provides pathfinding capabilities to Artificial Intelligence Agents. To make it possible to find a path between a start location and a destination, a Navigation Mesh is generated from the world's collision geometry.
@@ -51,9 +53,9 @@ You will now start by using the built-in classes to modify the Navigation Mesh i
 5. Duplicate the volume twice to form the following shape around the sphere. This will force the Agent to navigate around the volumes to reach the sphere.
 
    ![Duplicate the volume twice](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/131110ea-41aa-42ef-bc09-c5b588271ef4/mod-nav-mod-obs-3.png)
-
-
-   If you completely block the area around the sphere with another volume, the Agent will still reach its destination because the volumes represent a valid path. In contrast, if you were to change the Area Class of the volumes to NavArea\_Null, the Agent will not be able to reach its destination as it will not be able to find a suitable path to its target. This is because the NavArea\_Null applies an infinite cost which causes the Navigation Mesh to not be generated in the affected area.
+   > [!NOTE]
+   >
+   > If you completely block the area around the sphere with another volume, the Agent will still reach its destination because the volumes represent a valid path. In contrast, if you were to change the Area Class of the volumes to NavArea\_Null, the Agent will not be able to reach its destination as it will not be able to find a suitable path to its target. This is because the NavArea\_Null applies an infinite cost which causes the Navigation Mesh to not be generated in the affected area.
 6. Click **Simulate** and notice how your Agent moves between the spheres. This illustrates how your changes have affected the way the Navigation Mesh was generated.
 
    ![Click Simulate and notice how your Agent moves between the spheres](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/617c15d9-357f-44ce-aa1d-1d32751e95b2/mod-nav-mod-demo.gif)
@@ -88,15 +90,17 @@ Navigation Link Proxies are commonly used to build bridges between areas with se
 3. Duplicate the **cube** and move it to the other side of the Level, as shown below.
 
    ![Duplicate the cube and move it to the other side of the Level](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b5180149-8f55-4e6f-a4b2-407ec81846a7/mod-nav-link-cube-2.png)
-
-
-   These Cube Actors serve as a visual representation of the Navigation Link Proxies in the Level. You are not required to use them in conjunction with Navigation Link Proxies.
+   > [!NOTE]
+   >
+   > These Cube Actors serve as a visual representation of the Navigation Link Proxies in the Level. You are not required to use them in conjunction with Navigation Link Proxies.
 4. Go to the **Place Actors** panel and search for **Nav Link Proxy**. Drag the **Nav Link Proxy** Actor into your Level.
 
    ![Drag the Nav Link Proxy Actor into your Level](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/958bff43-e713-497d-a9f5-08ee0cdf540e/mod-nav-link-drag.png)
 5. With the **Nav Link Proxy** selected, click the **PointLinks[0].Left** handle and move it so it's placed on one side of the mesh. Click the **PointLinks[0].Right** handle and move it so it's placed on the opposite side of the mesh, as shown below.
 
-   The green arrow will disappear if the Nav Link Proxy doesn't connect with the surface of the Navigation Mesh.
+   > [!NOTE]
+   >
+   > The green arrow will disappear if the Nav Link Proxy doesn't connect with the surface of the Navigation Mesh.
 
    ![Click the PointLinks[0].Left handle and move it so it's placed on one side of the mesh and the PointLinks[0].Right handle on the opposite side](mod-nav-link-bridge-1.png)(convert:false)
 
@@ -202,9 +206,9 @@ In this section, you will learn how to use a **Smart Link** on a **Nav Link Prox
 21. Click **Simulate** and watch as your Agent can now jump to reach the last sphere.
 
     ![Click Simulate and watch as your Agent can now jump to reach the last sphere](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/eb585471-5878-4bfb-958f-578cfbaa8587/mod-nav-link-demo-3.gif)
-
-
-    Nav Link Proxies can only connect adjacent Navigation Mesh tiles. You can visualize the tiles by selecting the RecastNavMesh-Default Actor and enabling the Draw Tile Bounds checkbox.
+    > [!WARNING]
+    >
+    > Nav Link Proxies can only connect adjacent Navigation Mesh tiles. You can visualize the tiles by selecting the RecastNavMesh-Default Actor and enabling the Draw Tile Bounds checkbox.
 
 ### Section Results
 
@@ -254,7 +258,9 @@ By default, the Navigation Mesh is configured to be **Static**. However, you can
    ![Click the Add Component dropdown and search for and select Nav Modifier](nav-modifier.png)(convert:false)
 10. **Compile** and **Save** the Blueprint. Click **Simulate** to see the difference. You should now see the Navigation Mesh correctly updating as the mesh rotates in the Level.
 
-    Notice how no new Navigation Mesh is being generated in the Level (the tiles being generated are displayed in red). The Navigation Modifier is simply changing the existing Navigation Mesh.
+    > [!NOTE]
+    >
+    > Notice how no new Navigation Mesh is being generated in the Level (the tiles being generated are displayed in red). The Navigation Modifier is simply changing the existing Navigation Mesh.
 
     ![You should now see the Navigation Mesh correctly updating as the mesh rotates in the Level](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c7dea215-4bac-4201-8415-df5de8770775/mod-rot-demo-2.gif)
 
@@ -343,7 +349,9 @@ In this section, you learned how to make the Navigation Mesh regenerate during g
     ![Click the Runtime Generation dropdown and select Dynamic](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8a9d6c6d-67fd-4297-9fd0-57f294639dfc/mod-dyn-project-settings-3.png)
 24. Go back to the Level and click **Simulate**. You should now see the Navigation Mesh update correctly.
 
-    The examples used in this section force the constant runtime generation of the Navigation Mesh which has a high computational cost. These examples do not represent best practices and are used for demonstration purposes only.
+    > [!WARNING]
+    >
+    > The examples used in this section force the constant runtime generation of the Navigation Mesh which has a high computational cost. These examples do not represent best practices and are used for demonstration purposes only.
 
     ![The Navigation Mesh updates correctly with the moving Actor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/acbc95cd-e45b-47f7-bc43-365b5af25c1e/mod-moving-demo-2.gif)
     ![The Navigation Mesh updates correctly with the rotating Actor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/79f5cc3e-bede-4c51-8334-2cac7323ebf5/mod-moving-demo-3.gif)

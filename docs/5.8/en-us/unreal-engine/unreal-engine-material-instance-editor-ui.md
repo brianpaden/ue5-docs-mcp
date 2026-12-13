@@ -4,10 +4,12 @@
 
 > Application Version: 5.8
 
+Guide to using the Material Instance Editor for modifying MaterialInstanceConstants.
+
 The Material Instance Editor is used for modifying parameters in Material Instances. If you are unfamiliar with Material parameterization and instancing, read the following pages:
 
-1. [Material Instances Overview](https://dev.epicgames.com/documentation/unreal-engine/instanced-materials-in-unreal-engine?application_version=5.8)
-2. [Creating and Using Material Instances](https://dev.epicgames.com/documentation/unreal-engine/creating-and-using-material-instances-in-unreal-engine?application_version=5.8)
+1. [Material Instances Overview](instanced-materials-in-unreal-engine.md)
+2. [Creating and Using Material Instances](creating-and-using-material-instances-in-unreal-engine.md)
 
 ## Opening the Material Instance Editor
 
@@ -21,10 +23,12 @@ You can also **Right-click** the Material Instance thumbnail in the Content Brow
 
 The Material Instance Editor is comprised of these regions:
 
-1. [Toolbar](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-instance-editor-ui?application_version=5.8#toolbar) - Save your asset, locate it in the Content Browser, show hidden parameters, display inheritance hierarchy and platform stats.
-2. [Viewport](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-instance-editor-ui?application_version=5.8#viewport) - A realtime viewport showing a preview of the Material instance.
-3. [Viewport display options](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-instance-editor-ui?application_version=5.8#viewportdisplayoptions) - Allows you to edit the camera and display settings in the viewport, and change the mesh used for the Material preview.
-4. [Details Panel](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-instance-editor-ui?application_version=5.8#detailspanel) - All exposed Material parameters and properties are found here.
+![Material Instance Editor UI](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/db641b1f-22b5-4ff7-bea7-d9f1428b39b7/material-instance-editor-sm.png)
+
+1. [Toolbar](unreal-engine-material-instance-editor-ui.md#toolbar) - Save your asset, locate it in the Content Browser, show hidden parameters, display inheritance hierarchy and platform stats.
+2. [Viewport](unreal-engine-material-instance-editor-ui.md#viewport) - A realtime viewport showing a preview of the Material instance.
+3. [Viewport display options](unreal-engine-material-instance-editor-ui.md#viewportdisplayoptions) - Allows you to edit the camera and display settings in the viewport, and change the mesh used for the Material preview.
+4. [Details Panel](unreal-engine-material-instance-editor-ui.md#detailspanel) - All exposed Material parameters and properties are found here.
 
 ### Toolbar
 
@@ -33,7 +37,7 @@ The Material Instance Editor is comprised of these regions:
 | Save icon | Saves the current asset. |
 | Content Browser | Finds and selects the Material instance in the **Content Browser**. |
 | Show hidden | Displays inactive parameters that are hidden behind static swtiches. |
-| Hierarchy | Shows the inheritance hierarchy of the Material instance. [See below](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-instance-editor-ui?application_version=5.8#hierarchymenu). |
+| Hierarchy | Shows the inheritance hierarchy of the Material instance. [See below](unreal-engine-material-instance-editor-ui.md#hierarchymenu). |
 | Platform Stats | Opens a window displaying render statistcs for different target platforms. |
 
 #### Hierarchy Menu
@@ -105,11 +109,11 @@ There are three main subsections in the Details Panel:
 
 #### Parameter Groups
 
-Material attributes that you have exposed through parameters in your parent Material are listed here. To override the value in a parameter, check the box to the left of the parameter name and modify the value in the field. [See here](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-instance-editor-ui?application_version=5.8#overridingmaterialinstanceparameters) for more information about overriding parameters.
+Material attributes that you have exposed through parameters in your parent Material are listed here. To override the value in a parameter, check the box to the left of the parameter name and modify the value in the field. [See here](unreal-engine-material-instance-editor-ui.md#overridingmaterialinstanceparameters) for more information about overriding parameters.
 
 #### General
 
-The General section allows you to select a different Parent Material, or Physical Material. You can also adjust how this Material Instance will influence the Lightmass build and override some of the properties inherited from the parent Material. Read more about [these settings here](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-instance-editor-ui?application_version=5.8#overridingmaterialinstancelightmasssettings).
+The General section allows you to select a different Parent Material, or Physical Material. You can also adjust how this Material Instance will influence the Lightmass build and override some of the properties inherited from the parent Material. Read more about [these settings here](unreal-engine-material-instance-editor-ui.md#overridingmaterialinstancelightmasssettings).
 
 #### Previewing
 

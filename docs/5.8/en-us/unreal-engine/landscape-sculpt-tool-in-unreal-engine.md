@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This is an overview of the Landscape Sculpt and Landscape Erase painting tools.
+
 The **Sculpt** tool gives you a way to raise and lower the height of the landscape heightmap in the shape of the currently selected brush and falloff.
 
 ## Using the Sculpt Tool

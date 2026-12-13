@@ -4,7 +4,11 @@
 
 > Application Version: 5.8
 
+A reference guide outlining the interface and options when importing content using Interchange
+
 The **Interchange Pipeline Configuration** window opens when you import a file of a supported file type into Unreal Engine.
+
+![Interchange Pipeline Configuration Window](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e6480cec-1cb2-42e6-8ed2-8264f27bb4fe/interchange-import-reference.png)
 
 The Interchange Pipeline Configuration window
 
@@ -13,7 +17,9 @@ The options displayed in the window are dependent on two factors:
 * The file format of the imported file.
 * The Interchange Pipeline Stack you selected to process the import.
 
-For more information on the import process using Interchange, see [Importing Assets Using Interchange](https://dev.epicgames.com/documentation/unreal-engine/importing-assets-using-interchange-in-unreal-engine?application_version=5.8).
+> [!NOTE]
+>
+> For more information on the import process using Interchange, see [Importing Assets Using Interchange](importing-assets-using-interchange-in-unreal-engine.md).
 
 ## Common
 
@@ -29,7 +35,7 @@ For more information on the import process using Interchange, see [Importing Ass
 
 | **Option** | **Description** |
 | --- | --- |
-| **Force All Mesh as Type** | Converts the imported meshes to the specified type.  The dropdown menu contains the following options:   * **None** (default) * [Static Mesh](https://dev.epicgames.com/documentation/unreal-engine/static-meshes?application_version=5.8) * [Skeletal Mesh](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-assets-in-unreal-engine?application_version=5.8) |
+| **Force All Mesh as Type** | Converts the imported meshes to the specified type.  The dropdown menu contains the following options:   * **None** (default) * [Static Mesh](static-meshes.md) * [Skeletal Mesh](skeletal-mesh-assets-in-unreal-engine.md) |
 | **Import Lods** | Imports any LODs with imported meshes found in the source. Requires you to set the **Bake Meshes** option to true in the selected pipeline. This option is true and hidden by default. |
 | **Vertex Color Import Option** | Specifies how vertex colors are handled on import.  The dropdown menu contains the following options:   * **Replace**: Uses the vertex colors from the imported source. * **Ignore**: Ignores any vertex colors from the imported source. If reimporting, keeps existing mesh vertex colors. * **Override**: Overrides all vertex colors with the specified color. |
 | **Vertex Override Color** | Defines the vertex color used when the **Vertex Color Import Option** is set to **Override**. |
@@ -51,9 +57,9 @@ For more information on the import process using Interchange, see [Importing Ass
 | **Convert Statics with Morph Targets to Skeletals** | Converts static meshes using morph targets to skeletal meshes. |
 | **Import Static Meshes** | Imports static mesh assets found in the source. |
 | **Combine Static Meshes** | Combines imported static meshes into a single static mesh. |
-| **Lod Groups** | Defines which [LOD Group](https://dev.epicgames.com/documentation/unreal-engine/creating-and-using-lods-in-unreal-engine?application_version=5.8) imported static meshes are assigned to.  The dropdown menu contains the following options:   * **Deco** * **Foliage** * **High Detail** * **Large Prop** * **Level Architecture** * **None** * **Small Prop** * **Vista** |
+| **Lod Groups** | Defines which [LOD Group](creating-and-using-lods-in-unreal-engine.md) imported static meshes are assigned to.  The dropdown menu contains the following options:   * **Deco** * **Foliage** * **High Detail** * **Large Prop** * **Level Architecture** * **None** * **Small Prop** * **Vista** |
 | **Collision** | Defines how custom collision meshes are handled during import.  This menu contains the following options:   * **Import Collision**: Imports custom collision. If no custom collision is present, one will be created. * **Import Collision According to Mesh Name**: Imports meshes with specific prefixes as collision meshes. Supports the following prefixes:   + **UBX\_**: Box Collision   + **UCP\_**: Capsule Collision   + **USP\_**: Sphere Collision   + **UCX\_**: Convex Collision * **One Convex Hull Per UCX**: Imports convex collision as a single hull. If false, Unreal Engine breaks down the collision and creates a hull for each piece. |
-| **Build** | Defines how [Nanite](https://dev.epicgames.com/documentation/404), lightmaps, and [distance fields](https://dev.epicgames.com/documentation/404) are handled during the import process.  This menu contains the following options:   * **Build Nanite**: Toggles [Nanite](https://dev.epicgames.com/documentation/404) rendering at runtime for imported meshes. * **Build Reverse Index Buffer**: Builds a reverse index buffer for imported static meshes. * **Generate Lightmap UVs**: Generates lightmap UVS for imported static meshes. * **Two-Sided Distance Field Generation**: Generates the distance field while treating every triangle as a front face. This prevents the distance field from being discarded due to the mesh being open, but lowers distance field ambient occlusion quality. * **Enable Physical Material Mask**: Toggles a physical material mask for imported meshes. * **Min Lightmap Resolution**: Defines the default texture resolution for the baked light and shadow texture generated by Lightmass. For more information, see [Understanding Lightmapping in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/understanding-lightmapping-in-unreal-engine?application_version=5.8). * **Source Lightmap Index**: Defines the source UV channel to use when generating lightmaps. * **Destination Lightmap Index**: Defines the UV channel index where the newly generated lightmap is stored. * **Build Scale**: Defines the local scale applied when building the imported meshes. * **Distance Field Resolution Scale**: Defines the scale value applied to [distance fields](https://dev.epicgames.com/documentation/404) volume textures for imported meshes. The default value is 1.0 and assumes the mesh has not been scaled in the world. * **Distance Field Replacement Mesh**: Defines the static mesh to use when calculating ambient occlusion and shadowing using [distance fields](https://dev.epicgames.com/documentation/404). When undefined, LOD 0 of the imported mesh is used. * **Max Lumen Mesh Cards**: Defines the max number of Lumen mesh cards generated for that mesh. |
+| **Build** | Defines how [Nanite](https://dev.epicgames.com/documentation/404), lightmaps, and [distance fields](https://dev.epicgames.com/documentation/404) are handled during the import process.  This menu contains the following options:   * **Build Nanite**: Toggles [Nanite](https://dev.epicgames.com/documentation/404) rendering at runtime for imported meshes. * **Build Reverse Index Buffer**: Builds a reverse index buffer for imported static meshes. * **Generate Lightmap UVs**: Generates lightmap UVS for imported static meshes. * **Two-Sided Distance Field Generation**: Generates the distance field while treating every triangle as a front face. This prevents the distance field from being discarded due to the mesh being open, but lowers distance field ambient occlusion quality. * **Enable Physical Material Mask**: Toggles a physical material mask for imported meshes. * **Min Lightmap Resolution**: Defines the default texture resolution for the baked light and shadow texture generated by Lightmass. For more information, see [Understanding Lightmapping in Unreal Engine](understanding-lightmapping-in-unreal-engine.md). * **Source Lightmap Index**: Defines the source UV channel to use when generating lightmaps. * **Destination Lightmap Index**: Defines the UV channel index where the newly generated lightmap is stored. * **Build Scale**: Defines the local scale applied when building the imported meshes. * **Distance Field Resolution Scale**: Defines the scale value applied to [distance fields](https://dev.epicgames.com/documentation/404) volume textures for imported meshes. The default value is 1.0 and assumes the mesh has not been scaled in the world. * **Distance Field Replacement Mesh**: Defines the static mesh to use when calculating ambient occlusion and shadowing using [distance fields](https://dev.epicgames.com/documentation/404). When undefined, LOD 0 of the imported mesh is used. * **Max Lumen Mesh Cards**: Defines the max number of Lumen mesh cards generated for that mesh. |
 
 ## Skeletal Meshes
 
@@ -77,7 +83,7 @@ For more information on the import process using Interchange, see [Importing Ass
 | **Animation Length** | Defines which animation time range to import.  The dropdown menu contains the following options:   * **Source Timeline**: Imports the range of frames based on the timeline definitions found in the source. * **Animation Time**: Imports the range of frames that contain animation. * **Set Range**: Imports the range of frames defined by the **Frame Import Range**. |
 | **Frame Import Range** | Defines the frame range to use when you select **Set Range** for **Animation Length**. |
 | **Use 30Hz to Bake Bone Animation** | Samples all animation curves at 30 frames per second. |
-| **Custom Bone Animation Sample Rate** | Samples all [FBX animation data](https://dev.epicgames.com/documentation/unreal-engine/fbx-animation-pipeline-in-unreal-engine?application_version=5.8) in the source at the specified rate. If set to 0, automatically finds the best rate. |
+| **Custom Bone Animation Sample Rate** | Samples all [FBX animation data](fbx-animation-pipeline-in-unreal-engine.md) in the source at the specified rate. If set to 0, automatically finds the best rate. |
 | **Snap to Closest Frame Boundary** | Snaps the animation to the closest frame boundary using the specified **Animation Sample Rate**. |
 | **Import Attributes as Curves or Animation Attribute** | Imports node attributes as either animation curves or animation attributes. |
 | **Add Curve Metadata to Skeleton** | Adds curve metadata to an animation's skeleton automatically. If false, curve metadata is added to the skeleton for morph targets, but no metadata is created for general animation curves. |
@@ -95,7 +101,7 @@ For more information on the import process using Interchange, see [Importing Ass
 | --- | --- |
 | **Import Materials** | Imports any material assets found in the source. |
 | **Material Import** | Defines what is created when a material asset is imported.  The dropdown menu contains the following options:   * **Import as Material**: Imports material assets from the source as separate materials. * **Import as Material Instance**: Imports material assets from the source as material instances. |
-| **Parent Material** | Defines the parent material to use when importing materials as a material instance. If you select None, one will automatically be chosen during the import process.  Unreal Engine chooses from the following shader models:   * **Lambert and Phong**: `PhongSurfaceMaterial` * **Unlit**: `UnlitMaterial` * **Metallic/Roughness PBR**:   + `ClearCoatMaterial_MR`   + `PBRSurfaceMaterial_MR`   + `SheenMaterial_MR`   + `ThinTranslucentMaterial_MR` * **Specular/Glossiness PBR**:   + `PBRSurfaceMaterial_SG`   + `ClearCoatMaterial_SG`   + `SheenMaterial_SG`   + `SubsurfaceMaterial_SG`   + `ThinTranslucentMaterial_SG`   These Materials are found in the `/Interchange/Materials` folder. |
+| **Parent Material** | Defines the parent material to use when importing materials as a material instance. If you select None, one will automatically be chosen during the import process.  Unreal Engine chooses from the following shader models:   * **Lambert and Phong**: `PhongSurfaceMaterial` * **Unlit**: `UnlitMaterial` * **Metallic/Roughness PBR**:   + `ClearCoatMaterial_MR`   + `PBRSurfaceMaterial_MR`   + `SheenMaterial_MR`   + `ThinTranslucentMaterial_MR` * **Specular/Glossiness PBR**:   + `PBRSurfaceMaterial_SG`   + `ClearCoatMaterial_SG`   + `SheenMaterial_SG`   + `SubsurfaceMaterial_SG`   + `ThinTranslucentMaterial_SG`   [!NOTE]  These Materials are found in the `/Interchange/Materials` folder. |
 
 ## Textures
 
@@ -112,12 +118,14 @@ For more information on the import process using Interchange, see [Importing Ass
 
 Assets can also be imported using the **File > Import Into Level** option.
 
+![Interchange Import Into Level Window](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4044b4b1-c2b6-47ed-9aac-4256a67ae06c/interchange-import-into-level.png)
+
 The Interchange Import Into Level window
 
 Import Into Level works with the following file formats:
 
-* [FBX](https://dev.epicgames.com/documentation/unreal-engine/fbx-content-pipeline?application_version=5.8)
-* [glTF](https://dev.epicgames.com/documentation/unreal-engine/the-gl-transmission-format-gltf-in-unreal-engine?application_version=5.8)
+* [FBX](fbx-content-pipeline.md)
+* [glTF](the-gl-transmission-format-gltf-in-unreal-engine.md)
 * **GLB**
 * **MaterialX**
 

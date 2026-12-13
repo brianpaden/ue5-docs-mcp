@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Methods for loading and unloading assets during runtime.
+
 There are several methods in **Unreal Engine (UE)** that simplify the process of asynchronously loading asset data. These methods work identically in development and with cooked data on devices, so you do not need to maintain two code paths for loading data on demand. There are two general methods you can use to refer to and load data on demand:
 
 ## FSoftObjectPaths and TSoftObjectPtr

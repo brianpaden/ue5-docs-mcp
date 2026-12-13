@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to debug your Android project in Android Studio
+
 You can use Android Studio to debug the C++ and Java code used in your Unreal Engine (UE) projects. This tutorial will guide you on how to set up Android Studio for this process.
 
 ## Reduce Iteration Times
@@ -12,20 +14,9 @@ To reduce the build time for Android projects during iteration, you can set your
 
 \*Engine.ini
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "[[/Script/AndroidRuntimeSettings.AndroidRuntimeSettings]\n\tbDontBundleLibrariesInAPK=True",
-  "lines_of_code": 2,
-  "id": 185473,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODU0NzMsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo0MzowNSswMDowMCJ9--095c6c079f6e9f47d4713498eb03ad6ded81a7f6a66d8657e2872fb7a0df6438",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+[[/Script/AndroidRuntimeSettings.AndroidRuntimeSettings]
+	bDontBundleLibrariesInAPK=True
 ```
 
 If you are using Unreal Build Tool directly, you can also pass `-ForceDontBundleLibrariesInAPK=true` to enable this setting.
@@ -42,7 +33,7 @@ To set up Android Studio to debug a UE project, follow these steps:
 4. From the **Open File or Project** menu, navigate to **C:\YourProjectName\Intermediate\Android\APK\Gradle** and select the **Gradle** directory, then press the **OK** button. ![Navigate to Grandle directory](https://dev.epicgames.com/community/api/documentation/image/146106b3-e04c-403b-b098-0fb2e1cd0e41)
 5. Once Android Studio is open, go to the **Run Menu** and select the **Edit Configurations** option. ![Select the Edit Configurations option](https://dev.epicgames.com/community/api/documentation/image/b10da59f-04c2-4aa3-a8f8-ada52a26664e) *Click image for full size.*
 6. Click on the **Debugger** tab and set the debug type to **Dual**. ![Set Debug Type](https://dev.epicgames.com/community/api/documentation/image/448d3171-82da-4640-b5f6-414692aa4988) *Click image for full size.*
-7. Next, go to the **LLDB Startup Command** tab, press **plus** icon (+) and then input the following line, pressing the **OK** button to complete the process. ![Add input to the LLDB Startup Command tab](https://dev.epicgames.com/community/api/documentation/image/f58ec9cd-1ba5-42de-a443-ecbc38977047) *Click image for full size.*
+7. Next, go to the **LLDB Startup Command** tab, press **plus** icon (+) and then input the following line, pressing the **OK** button to complete the process. ```cpp command script import "C:\PathToYourUE4EngineInstall\Engine\Extras/LLDBDataFormatters\UE4DataFormatters_2ByteChars.py" ``` > [!NOTE] > Note that TEXT("string") should be used instead of L("string") in your C++ code. ![Add input to the LLDB Startup Command tab](https://dev.epicgames.com/community/api/documentation/image/f58ec9cd-1ba5-42de-a443-ecbc38977047) *Click image for full size.* > [!NOTE] > Make sure to press the **Enter** key or the command will not take.
 8. Now, open up any of your project's `.cpp` files and add breakpoints to items you want to debug. ![Open CPP file and add breakpoints](https://dev.epicgames.com/community/api/documentation/image/a95ede83-65d0-4799-a7df-8e7f1cabcc4e) *Click image for full size.*
 9. From the main menu, select **Run** > **Debug 'app-app'**.
 

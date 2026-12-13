@@ -1,6 +1,6 @@
 # All
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/All
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/all
 
 > Application Version: 5.8
 

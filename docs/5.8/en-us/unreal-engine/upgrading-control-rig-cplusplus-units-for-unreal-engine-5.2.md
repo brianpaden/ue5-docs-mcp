@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-In **Unreal Engine** 5.2, significant changes have been made to the way a [Control Rig](https://dev.epicgames.com/documentation/unreal-engine/control-rig-in-unreal-engine?application_version=5.8) `FRigVMStruct` and `FRigUnit` are implemented in your project's **C++** code base. The terminology and the extended use of the notion of a **Context** inside of custom `FRigVMStruct` structures have required these structs to be refactored.
+Upgrading your Control Rig's C++ units from unreal engine 5.0 and 5.1 to 5.2.
+
+In **Unreal Engine** 5.2, significant changes have been made to the way a [Control Rig](control-rig-in-unreal-engine.md) `FRigVMStruct` and `FRigUnit` are implemented in your project's **C++** code base. The terminology and the extended use of the notion of a **Context** inside of custom `FRigVMStruct` structures have required these structs to be refactored.
 
 You can use this document to learn more about migrating your Control Rig code to be compatible in Unreal Engine 5.2.
 
@@ -12,7 +14,7 @@ You can use this document to learn more about migrating your Control Rig code to
 
 In previous versions of Unreal Engine, `FRigVMExecuteContext` members were treated as parameters to each RigVM method. In Unreal Engine 5.2 the execute context members are no longer passed. Instead a single parameter called `ExecuteContext` is passed to any RigVM method. The parameter will be a **Constant** (**const**) or **Mutable** depending on its use in the structure.
 
-To see changes related to the `FRigUnitContext`, see the [Opaque Arguments and FRigUnitContext](https://dev.epicgames.com/documentation/unreal-engine/upgrading-control-rig-cplusplus-units-for-unreal-engine-5.2?application_version=5.8#opaqueargumentsandfrigunitcontext) section.
+To see changes related to the `FRigUnitContext`, see the [Opaque Arguments and FRigUnitContext](upgrading-control-rig-cplusplus-units-for-unreal-engine-5.2.md#opaqueargumentsandfrigunitcontext) section.
 
 Here you can reference an example signature change from Unreal Engine 5.1 to 5.2, where a `FRigUnit` such as `FRigUnit_SendEvent` is the signature for `FRigUnit_SendEvent::Execute`:
 
@@ -20,7 +22,9 @@ Here you can reference an example signature change from Unreal Engine 5.1 to 5.2
 | --- | --- |
 | ``` void FRigUnit_SendEvent::StaticExecute( 	const FRigVMExecuteContext& RigVMExecuteContext, 	const ERigEvent Event, 	const FRigElementKey& Item, 	const float OffsetInSeconds, 	const bool bEnable, 	const bool bOnlyDuringInteraction, 	FControlRigExecuteContext& ExecuteContext, 	const FRigUnitContext & Context ) ``` | ``` void FRigUnit_SendEvent::StaticExecute( 	FControlRigExecuteContext& ExecuteContext, 	const ERigEvent Event, 	const FRigElementKey& Item, 	const float OffsetInSeconds, 	const bool bEnable, 	const bool bOnlyDuringInteraction ) ``` |
 
-Since the new `ExecuteContext` parameter provides access to a **const** or **mutable** context already we've removed the `RigVMExecuteContext` parameter.
+> [!WARNING]
+>
+> Since the new `ExecuteContext` parameter provides access to a **const** or **mutable** context already we've removed the `RigVMExecuteContext` parameter.
 
 ### Opaque Arguments and FRigUnitContext
 
@@ -48,7 +52,9 @@ Here you can reference a list of the members that have moved from the `FRigUnitC
 | `FRigUnitContext::Log` | `FRigVMExecuteContext::GetLog();` |
 | `FRigUnitContext::NameCache` | `FRigVMExecuteContext::GetNameCache();` |
 
-All transform conversion related helper functions also have moved to the `FRigVMExecuteContext`.
+> [!NOTE]
+>
+> All transform conversion related helper functions also have moved to the `FRigVMExecuteContext`.
 
 ## FRigUnitContext.State Removal
 

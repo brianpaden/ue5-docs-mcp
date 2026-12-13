@@ -1,8 +1,10 @@
 # MakeCollection
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/MakeCollection
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/makecollection
 
 > Application Version: 5.8
+
+MakeCollection (v1) Make an empty ManagedArrayCollection
 
 ### Description
 

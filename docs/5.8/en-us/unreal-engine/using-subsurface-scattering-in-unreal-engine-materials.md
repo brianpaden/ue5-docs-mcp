@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+Guide for using the Subsurface Shading Model in your Materials.
+
 Subsurface scattering is the term used to describe the lighting phenomenon where light scatters as it passes through a translucent / semi translucent surface.
 
-Unreal Engine offers a special [Shading Model](https://dev.epicgames.com/documentation/unreal-engine/shading-models-in-unreal-engine?application_version=5.8)  called [Subsurface](https://dev.epicgames.com/documentation/unreal-engine/subsurface-shading-model-in-unreal-engine?application_version=5.8) that is used specifically for Materials that need this interaction like skin or wax.
+Unreal Engine offers a special [Shading Model](shading-models-in-unreal-engine.md)  called [Subsurface](subsurface-shading-model-in-unreal-engine.md) that is used specifically for Materials that need this interaction like skin or wax.
 
 The following tutorial will walk you through all you need to know about how to use subsurface scattering in your Materials.
 
@@ -33,9 +35,9 @@ Continuing with our Material from above that has Subsurface Scattering enabled, 
 
    * **Vector Parameter** x 2
    * **Scalar Parameter** x 2![Required nodes](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/03f7650a-c805-4703-9db3-a7c9a02aafbf/required-nodes.png)
-
-
-   The reason that we are using Parameter Material nodes instead of regular Material nodes is so that we can make a Material Instance out of this Material for easier tweaking inside the editor.
+   > [!TIP]
+   >
+   > The reason that we are using Parameter Material nodes instead of regular Material nodes is so that we can make a Material Instance out of this Material for easier tweaking inside the editor.
 2. Before we start to connect the nodes, we first need to name them as well as set default values for them. The names and default values for the nodes are as follows.
 
    ![Node setup](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/04b5db61-5260-4fe1-8e25-4d883a794307/node-setup.png)
@@ -109,9 +111,9 @@ The following example shows light being scattered through the statue mesh with t
 Notice as the numbers go from 0 to 1, the amount of light we see passing through the object becomes less and less.
 
 ![Subsurface Opacity comparison](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9923bc52-fad6-4dfd-9c52-ab693d8fc5ee/sss-opacity-comparison.png)
-
-
-While the Opacity does help to get rid of a lot of the scattered light, you might notice that there is still some Subsurface scattering happening. To get completely rid of the effect, you are also going to have to adjust the **Value** of the Subsurface Color (More on this in the Subsurface Color Value section below.)
+> [!TIP]
+>
+> While the Opacity does help to get rid of a lot of the scattered light, you might notice that there is still some Subsurface scattering happening. To get completely rid of the effect, you are also going to have to adjust the **Value** of the Subsurface Color (More on this in the Subsurface Color Value section below.)
 
 ### Subsurface Color Value
 
@@ -127,6 +129,8 @@ For example, setting the Opacity to a value of 1.0 and setting the Subsurface Co
 
 Here is an example of adjusting the value in real time. Notice how as the Value of the color is adjusted from Red to Black, the amount of Subsurface scattering influence is affected.
 
+[Video: 1\_5m2mhvlz](https://dev.epicgames.com/community/api/cms/videos/1_5m2mhvlz/embed.html)
+
 ## Using a Texture as a Subsurface Influence Mask
 
 You can use a Texture as a Mask to have more control over what areas receive or do not receive Subsurface scattering.
@@ -134,9 +138,9 @@ To do this, all you need to do is plug the Texture you want to use as the Mask i
 In the following example, not only are we using a Mask texture, we are also using a Scalar value to control the intensity of the Mask so that we can have more control over the amount of Subsurface scattering that is happening.
 
 ![Masked Subsurface graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bd84f2ab-7e65-46ba-a17a-d7fb91a159fd/subsurface-masked-graph.png)
-
-
-Mask textures work based on values going from Black to White. Values that are closer to Black will allow the Subsurface effect to come through while values that are closer to White will not allow the Subsurface effect to come through.
+> [!TIP]
+>
+> Mask textures work based on values going from Black to White. Values that are closer to Black will allow the Subsurface effect to come through while values that are closer to White will not allow the Subsurface effect to come through.
 
 Here is what the Material above, using the Mask Texture, looks like in the level.
 Notice the Black spots on the cube.

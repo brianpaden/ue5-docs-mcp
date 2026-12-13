@@ -1,6 +1,6 @@
 # OutfitAssetTerminal
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/OutfitAssetTerminal
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/outfitassetterminal
 
 > Application Version: 5.8
 

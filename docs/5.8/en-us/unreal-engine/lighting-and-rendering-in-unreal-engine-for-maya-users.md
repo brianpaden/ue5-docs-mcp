@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of Unreal Engine's lighting and rendering features for Maya users.
+
 Unreal Engine’s lighting and rendering features prioritize real-time workflows optimized for games and interactive environments where there is often a balance between performance and quality over offline rendered workflows. This means you can see results while working in the editor without waiting to render a complete scene when using an offline-rendered workflow.
 
 Even so, while the engine prioritizes real-time workflows where you get what you see, there is support for features and workflows that more closely align with offline workflows to push quality of the final rendered image further. This includes using image output through features like Movie Render Queue or Movie Render Graph in conjunction with ray tracing features or the standalone Path Tracer.
@@ -12,7 +14,7 @@ Even so, while the engine prioritizes real-time workflows where you get what you
 
 Unreal Engine’s lighting is primarily driven by these components:
 
-- **Global Illumination**: **Lumen Global Illumination** is a real-time global illumination and reflections system. It provides options that work with a broad range of hardware. For higher quality results, use Lumen with [Hardware Ray Tracing](https://dev.epicgames.com/documentation/unreal-engine/lumen-technical-details-in-unreal-engine?application_version=5.5#hardware-ray-tracing) for high quality reflections.
+- **Global Illumination**: **Lumen Global Illumination** is a real-time global illumination and reflections system. It provides options that work with a broad range of hardware. For higher quality results, use Lumen with [Hardware Ray Tracing](lumen-technical-details-in-unreal-engine.md#hardware-ray-tracing) for high quality reflections.
 - **Shadowing**: **Virtual Shadow Maps** deliver consistent, high-resolution shadowing that works with film-quality assets and large, dynamically lit open worlds and is supported by Nanite Virtualized Geometry and Lumen Global Illumination. Virtual shadow maps are on by default in projects that support DirectX 12.
 - **Render Settings**: **Post Process Volumes** include a lot of rendering settings that can affect the rendering of a scene globally or in isolated parts of a level. This includes settings for depth of field, bloom, exposure, color grading, reflections, and many other feature areas.
 - **Placeable Lights**: There are a variety of light types you can place to achieve different results. This includes directional lights, sky light, point and spot lights, and area lights.
@@ -53,11 +55,11 @@ You can enable the Light Mixer panel as a dockable panel from the main menu unde
 
 For more information on Lighting and its components in Unreal Engine, see the following topics:
 
-- [Light Types and Their Mobility](https://dev.epicgames.com/documentation/unreal-engine/light-types-and-their-mobility-in-unreal-engine?application_version=5.5)
-- [Lumen Global Illumination and Reflections](https://dev.epicgames.com/documentation/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine?application_version=5.5)
-- [Virtual Shadow Maps](https://dev.epicgames.com/documentation/unreal-engine/virtual-shadow-maps-in-unreal-engine?application_version=5.5)
-- [Shadowing](https://dev.epicgames.com/documentation/unreal-engine/shadowing-in-unreal-engine?application_version=5.5)
-- [Light Mixer](https://dev.epicgames.com/documentation/unreal-engine/using-the-light-mixer-in-unreal-engine?application_version=5.5)
+- [Light Types and Their Mobility](light-types-and-their-mobility-in-unreal-engine.md)
+- [Lumen Global Illumination and Reflections](lumen-global-illumination-and-reflections-in-unreal-engine.md)
+- [Virtual Shadow Maps](virtual-shadow-maps-in-unreal-engine.md)
+- [Shadowing](shadowing-in-unreal-engine.md)
+- [Light Mixer](using-the-light-mixer-in-unreal-engine.md)
 
 ### Post Process Volumes
 
@@ -73,11 +75,11 @@ You can enable the Color Grading Panel as a dockable panel from the main menu un
 
 For more information on Post Processing in Unreal Engine, see the following topics:
 
-- [Post Process Effects](https://dev.epicgames.com/documentation/unreal-engine/post-process-effects-in-unreal-engine?application_version=5.8)
-- [Post Process Materials](https://dev.epicgames.com/documentation/unreal-engine/post-process-materials-in-unreal-engine?application_version=5.8)
-- [Color Grading and the Filmic Tonemapper](https://dev.epicgames.com/documentation/unreal-engine/color-grading-and-the-filmic-tonemapper-in-unreal-engine?application_version=5.8)
-- [Color Grading Panel](https://dev.epicgames.com/documentation/unreal-engine/color-grading-panel-in-unreal-engine?application_version=5.8)
-- [Depth of Field](https://dev.epicgames.com/documentation/unreal-engine/depth-of-field-in-unreal-engine?application_version=5.8)
+- [Post Process Effects](post-process-effects-in-unreal-engine.md)
+- [Post Process Materials](post-process-materials-in-unreal-engine.md)
+- [Color Grading and the Filmic Tonemapper](color-grading-and-the-filmic-tonemapper-in-unreal-engine.md)
+- [Color Grading Panel](color-grading-panel-in-unreal-engine.md)
+- [Depth of Field](depth-of-field-in-unreal-engine.md)
 
 ### Environment Lighting Features
 
@@ -93,14 +95,14 @@ You can enable the Environment Light Mixer panel as a dockable panel from the ma
 
 For more information on using these lighting components that make up large environments, see the following topics:
 
-- [Environment Light Mixer](https://dev.epicgames.com/documentation/unreal-engine/environment-light-mixer-in-unreal-engine?application_version=5.5)
-- [Environmental Light with Fog, Clouds, Sky and Atmosphere](https://dev.epicgames.com/documentation/unreal-engine/environmental-light-with-fog-clouds-sky-and-atmosphere-in-unreal-engine?application_version=5.5)
-- [Sky Atmosphere Component](https://dev.epicgames.com/documentation/unreal-engine/sky-atmosphere-component-in-unreal-engine?application_version=5.5)
-- [Volumetric Cloud Component](https://dev.epicgames.com/documentation/unreal-engine/volumetric-cloud-component-in-unreal-engine?application_version=5.8)
-- [Volumetric Cloud Material](https://dev.epicgames.com/documentation/unreal-engine/volumetric-cloud-material-in-unreal-engine?application_version=5.5)
-- [Sky Lights](https://dev.epicgames.com/documentation/unreal-engine/sky-lights-in-unreal-engine?application_version=5.5)
-- [Exponential Height Fog](https://dev.epicgames.com/documentation/unreal-engine/exponential-height-fog-in-unreal-engine?application_version=5.5)
-- [Local Fog Volumes](https://dev.epicgames.com/documentation/unreal-engine/local-fog-volumes-in-unreal-engine?application_version=5.5)
+- [Environment Light Mixer](environment-light-mixer-in-unreal-engine.md)
+- [Environmental Light with Fog, Clouds, Sky and Atmosphere](environmental-light-with-fog-clouds-sky-and-atmosphere-in-unreal-engine.md)
+- [Sky Atmosphere Component](sky-atmosphere-component-in-unreal-engine.md)
+- [Volumetric Cloud Component](volumetric-cloud-component-in-unreal-engine.md)
+- [Volumetric Cloud Material](volumetric-cloud-material-in-unreal-engine.md)
+- [Sky Lights](sky-lights-in-unreal-engine.md)
+- [Exponential Height Fog](exponential-height-fog-in-unreal-engine.md)
+- [Local Fog Volumes](local-fog-volumes-in-unreal-engine.md)
 
 ## Time of Day System with Day Sequence
 
@@ -108,8 +110,8 @@ For those looking for something that is quicker to setup and apply for your scen
 
 [Video: V_hG8Ddz](https://dev.epicgames.com/community/api/cms/videos/V_hG8Ddz/embed.html)
 
-For more information on using the built-in time of day system, see [Setting Up A Time Of Day With Day Sequence](https://dev.epicgames.com/documentation/unreal-engine/day-sequence-time-of-day-plugin-for-unreal-engine?application_version=5.8).
+For more information on using the built-in time of day system, see [Setting Up A Time Of Day With Day Sequence](day-sequence-time-of-day-plugin-for-unreal-engine.md).
 
 ## Next Page
 
-- [Related Document](en-us/unreal-engine/scripting-in-unreal-engine-for-maya-users.md)
+- [Scripting in Unreal Engine for Maya Users](scripting-in-unreal-engine-for-maya-users.md) — An overview of Unreal Engine's scripting functionality for Maya users.

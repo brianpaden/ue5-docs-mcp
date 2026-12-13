@@ -1,8 +1,10 @@
 # Exp
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/Exp
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/exp
 
 > Application Version: 5.8
+
+Exp (v1) Exponential ( Exp(A) )
 
 ### Description
 

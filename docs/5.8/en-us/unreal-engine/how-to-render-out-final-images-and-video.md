@@ -4,34 +4,20 @@
 
 > Application Version: 5.8
 
+Learn about Unreal Engine's Movie Render Pipeline and how to use it to render out images and video.
+
 Unreal Engine’s [Movie Render Pipeline](https://dev.epicgames.com/documentation/unreal-engine/BlueprintAPI/MovieRenderPipeline?application_version=5.6) is an offline image sequence and movie rendering solution. When creating linear content using its 3D rendering and lighting capabilities, you can use this pipeline to achieve higher quality results when compared to traditional real-time rendering.
 
 Using the offline rendering with Movie Render Pipeline provides an opportunity to use settings and commands that greatly increase quality, precision, and look for features like ray tracing with Lumen Global Illumination and Reflections. Offline rendering in Unreal Engine also provides improved motion blur while removing unwanted anti-aliasing artifacts.
 
 Unreal Engine’s Movie Render Pipeline offers three tools you can use to render your project. Each offers different features to meet your project’s needs:
 
-- [Movie Render Graph](https://dev.epicgames.com/documentation/unreal-engine/movie-render-pipeline-in-unreal-engine?application_version=5.8#movie-render-graph) (MRG) is a graph-based interface you can use to build logic to execute render operations.
-- [Movie Render Queue](https://dev.epicgames.com/documentation/unreal-engine/movie-render-pipeline-in-unreal-engine?application_version=5.8) (MRQ) is a tool you can use to create presets and scripts to queue render processes and then export high-quality images. This is a plugin you’ll need to enable for the project if you want to use it.
-- [Quick Render](https://dev.epicgames.com/documentation/unreal-engine/movie-render-pipeline-in-unreal-engine?application_version=5.8#quick-render) is a tool inside of Sequencer you can use to render the project quickly with one-click and some customizable parameters.
+- [Movie Render Graph](movie-render-pipeline-in-unreal-engine.md#movie-render-graph) (MRG) is a graph-based interface you can use to build logic to execute render operations.
+- [Movie Render Queue](movie-render-pipeline-in-unreal-engine.md) (MRQ) is a tool you can use to create presets and scripts to queue render processes and then export high-quality images. This is a plugin you’ll need to enable for the project if you want to use it.
+- [Quick Render](movie-render-pipeline-in-unreal-engine.md#quick-render) is a tool inside of Sequencer you can use to render the project quickly with one-click and some customizable parameters.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For the purposes of this guide, we’ll use the Quick Render tool in Sequencer to demonstrate how you can render your scene. We recommend taking a look at MRG and MRQ documentation on your own to learn more about these and all the parameters you can set to render at even higher levels of quality afforded an offline rendering option while enjoying the flexibility a real-time engine brings to your process.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For the purposes of this guide, we’ll use the Quick Render tool in Sequencer to demonstrate how you can render your scene. We recommend taking a look at MRG and MRQ documentation on your own to learn more about these and all the parameters you can set to render at even higher levels of quality afforded an offline rendering option while enjoying the flexibility a real-time engine brings to your process.
 
 ## Using Quick Render
 

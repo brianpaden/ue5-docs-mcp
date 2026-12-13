@@ -1,6 +1,6 @@
 # Distance From Box Float Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/DistanceFromBoxFloatSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/distancefromboxfloatsampler
 
 > Application Version: 5.8
 

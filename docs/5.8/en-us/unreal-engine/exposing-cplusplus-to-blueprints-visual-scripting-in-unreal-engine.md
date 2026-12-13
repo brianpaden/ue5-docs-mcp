@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Tips and tricks for how best to write a Blueprint-friendly API
+
 There are two driving considerations when deciding to use C++ or Blueprints:
 
 * Speed

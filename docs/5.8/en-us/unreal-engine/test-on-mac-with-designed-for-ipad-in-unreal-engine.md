@@ -4,37 +4,23 @@
 
 > Application Version: 5.8
 
+Use Apple's Designed for iPad mode to test your iPad or iPhone project on your Apple Silicon Mac without using a physical device.
+
 **Designed for iPad** and **Designed for iPhone** modes run your iOS or iPadOS application in a new window on your Mac workstation. These modes simulate running your app on an iPad or iPhone with no separate Mac-specific build required.
 
 While this is an Apple feature available in Xcode, you can set up your environment to directly access these modes from within Unreal Editor.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This workflow replaces the Xcode iOS Simulator.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This workflow replaces the Xcode iOS Simulator.
 
 ## Prerequisites
 
 To follow this guide, make sure you have the following:
 
-- An Apple Silicon Mac (M1/M2/M3/M4) with Unreal Engine and the required version of Xcode installed. For more information about Xcode version requirements, see [iOS, iPadOS, and tvOS Development Requirements](https://dev.epicgames.com/documentation/unreal-engine/ios-ipados-and-tvos-development-requirements-for-unreal-engine?application_version=5.8).
+- An Apple Silicon Mac (M1/M2/M3/M4) with Unreal Engine and the required version of Xcode installed. For more information about Xcode version requirements, see [iOS, iPadOS, and tvOS Development Requirements](ios-ipados-and-tvos-development-requirements-for-unreal-engine.md).
 - Your Mac must be registered as a development device on the Apple Developer team that signs your iOS builds. Without this, macOS refuses to launch the application.
 - Xcode signed in to your Apple Developer account in Xcode.
-- A UE project that is [set up for mobile development](https://dev.epicgames.com/documentation/unreal-engine/setting-up-an-unreal-engine-project-for-mobile-platforms?application_version=5.8).
+- A UE project that is [set up for mobile development](setting-up-an-unreal-engine-project-for-mobile-platforms.md).
 
 Additionally, we recommend enabling automatic code signing in Xcode.
 
@@ -47,30 +33,14 @@ To enable support for iPad and iPhone in your Unreal Engine project, follow thes
 1. In Unreal Editor, go to **Edit > Project Settings > Platforms > iOS Settings**.
 2. In the **Build** section, set the following: **Supports iPad**: Enable to launch as Designed for iPad. **Supports iPhone**: Enable to launch as Designed for iPhone.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you enable both, Designed for iPad takes priority. This matches Apple's behavior in Xcode.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If you enable both, Designed for iPad takes priority. This matches Apple's behavior in Xcode.
 
 ## Launch Simulation from Unreal Editor
 
 To launch your game on your Mac as a Designed for iPad or Designed for iPhone application directly from Unreal Editor, follow these steps:
 
-1. Go to **Platforms > Quick Launch Current Level > IOS**. ![Image](https://dev.epicgames.com/community/api/documentation/image/b51dd4ed-be5a-4f61-a83a-93ccc8e1c0b5) ![The My Mac (Designed for iPad) option in Unreal Editor's Platforms > Quick Launch Current Level > IOS menu](https://dev.epicgames.com/community/api/documentation/image/17ac9b9e-ddc5-4e30-82c2-195f87cbd2fb)
+1. Go to **Platforms > Quick Launch Current Level > IOS**. > [!NOTE] > The Designed for iPad or iPhone launch options may appear directly in the **Platforms > Quick Launch Current Level** menu if this platform mode is the only deployment target available for iOS. ![Image](https://dev.epicgames.com/community/api/documentation/image/b51dd4ed-be5a-4f61-a83a-93ccc8e1c0b5) ![The My Mac (Designed for iPad) option in Unreal Editor's Platforms > Quick Launch Current Level > IOS menu](https://dev.epicgames.com/community/api/documentation/image/17ac9b9e-ddc5-4e30-82c2-195f87cbd2fb)
 2. Select your Mac from the device list. Your device appears as one of the following: **My Mac (Designed for iPad)** if your project supports iPad. **My Mac (Designed for iPhone)** if your project is iPhone-only.
 
 Unreal Engine creates a build of your app and installs it directly on your Mac. The app launches as a window on the desktop and runs as if it were an iOS app on an iPad or iPhone.
@@ -107,7 +77,7 @@ Designed for iPad and Designed for iPhone modes run your iOS app on Mac hardware
 
 Or
 
-- Sign your iOS builds with a Personal Team that already includes this Mac. In **Edit > Project Settings > Platforms > iOS**, set your **Bundle Identifier** to one your Personal Team owns (for example, `com.<your-apple-id>.[ProjectName]`) and update the signing certificate and provisioning profile accordingly. Personal Team profiles expire every seven days, so you must re-sign your build weekly. For more information, see [Provisioning Profiles and Signing Certificates](https://dev.epicgames.com/documentation/unreal-engine/setting-up-ios-tvos-and-ipados-provisioning-profiles-and-signing-certificates-for-unreal-engine-projects?application_version=5.8).
+- Sign your iOS builds with a Personal Team that already includes this Mac. In **Edit > Project Settings > Platforms > iOS**, set your **Bundle Identifier** to one your Personal Team owns (for example, `com.<your-apple-id>.[ProjectName]`) and update the signing certificate and provisioning profile accordingly. Personal Team profiles expire every seven days, so you must re-sign your build weekly. For more information, see [Provisioning Profiles and Signing Certificates](setting-up-ios-tvos-and-ipados-provisioning-profiles-and-signing-certificates-for-unreal-engine-projects.md).
 
 Designed for iPad is also available as a run destination within Xcode.
 

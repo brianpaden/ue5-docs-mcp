@@ -4,11 +4,15 @@
 
 > Application Version: 5.8
 
+A Debugging and Troubleshooting guide of the Gameplay Targeting System plugin framework in Unreal Engine.
+
 ## Debugging and Troubleshooting
 
 You can enable debugging from the Editor by pressing the tilde (~) key. See the table below for a complete list of Console Commands.
 
-Currently debug visualizations only run on targeting requests on the client.
+> [!NOTE]
+>
+> Currently debug visualizations only run on targeting requests on the client.
 
 | Console Command | Description |
 | --- | --- |
@@ -20,4 +24,4 @@ Currently debug visualizations only run on targeting requests on the client.
 
 ## Developer Reference
 
-For an in-depth Engineering reference guide, see the [Gameplay Targeting Plugin Reference](https://dev.epicgames.com/documentation/unreal-engine/gameplay-targeting-system-reference-in-unreal-engine?application_version=5.8) documentation.
+For an in-depth Engineering reference guide, see the [Gameplay Targeting Plugin Reference](gameplay-targeting-system-reference-in-unreal-engine.md) documentation.

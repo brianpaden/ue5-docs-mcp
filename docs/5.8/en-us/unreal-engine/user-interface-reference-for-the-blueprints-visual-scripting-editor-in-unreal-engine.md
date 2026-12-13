@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+The Blueprint Editor Reference page outlines the Blueprint Editor's Interface elements and its basic usage instructions.
+
 ![Image](https://dev.epicgames.com/community/api/documentation/image/58b397f3-e62b-48be-804f-1dad20b85569)
 
 Blueprint visual scripting is a system that is used throughout Unreal Engine in different ways. Blueprints can drive level-based events, control internally scripted behaviors for in-game Actors, and control complex animations across highly realistic game character systems. For each of these Blueprint applications, the location where you edit that Blueprint script, as well as the tools available to you, will change depending on your needs. This means that there are multiple places and different ways within Unreal Engine that the Blueprint Editor can appear. However, no matter the differences, the Blueprint Editor can create and edit powerful visual scripts to drive various aspects of your game.
@@ -16,37 +18,21 @@ Here are some critical things to know about the Blueprint Editor:
 - It has a variety of debugging and analysis tools built into it to help you quickly debug and improve data flow in your networks.
 - Within Unreal Engine, the Blueprint Editor comes in a variety of different specialized forms depending on the types of Blueprint networks you are editing.
 
-Before you get too far into the Blueprint Editor, you should make sure you have a solid understanding of Blueprints themselves. For more information, refer to [Getting Started with Blueprints](https://dev.epicgames.com/documentation/unreal-engine/introduction-to-blueprints-visual-scripting-in-unreal-engine?application_version=5.8), and [Blueprints Overview](https://dev.epicgames.com/documentation/unreal-engine/overview-of-blueprints-visual-scripting-in-unreal-engine?application_version=5.8).
+Before you get too far into the Blueprint Editor, you should make sure you have a solid understanding of Blueprints themselves. For more information, refer to [Getting Started with Blueprints](introduction-to-blueprints-visual-scripting-in-unreal-engine.md), and [Blueprints Overview](overview-of-blueprints-visual-scripting-in-unreal-engine.md).
 
 ## Interface Breakdown
 
 The Blueprint Editor's location and available toolset will be different based on the type of Blueprint you are currently editing, our goal in this document is to allow you the freedom to choose whether you want to see a UI breakdown for a specific form of the Blueprint Editor, or if you would just like to get a sequential list of everything available.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you are completely new to Blueprint editing, or are unsure what type of Blueprint you are currently working on, it will be useful to familiarize yourself with the various <a data-document-id=\"3227985\" href=\"https://dev.epicgames.com/documentation/unreal-engine/types-of-blueprints-in-unreal-engine?application_version=5.8\">Blueprint Types</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If you are completely new to Blueprint editing, or are unsure what type of Blueprint you are currently working on, it will be useful to familiarize yourself with the various [Blueprint Types](types-of-blueprints-in-unreal-engine.md).
 
-- [Related Document](en-us/unreal-engine/blueprints-visual-scripting-editor-user-interface-for-level-blueprints-in-unreal-engine.md)
+- [Blueprint Editor Level Blueprint UI](blueprints-visual-scripting-editor-user-interface-for-level-blueprints-in-unreal-engine.md) — A breakdown of the UI elements of the Blueprint Editor when working on Level Blueprints.
 
-- [Related Document](en-us/unreal-engine/blueprints-visual-scripting-user-interface-for-blueprint-classes-in-unreal-engine.md)
+- [Blueprint Editor Blueprint Class UI](blueprints-visual-scripting-user-interface-for-blueprint-classes-in-unreal-engine.md) — A breakdown of the UI elements of the Blueprint Editor when working on Blueprint Classes.
 
-- [Related Document](en-us/unreal-engine/blueprints-visual-scripting-editor-user-interface-for-blueprint-interfaces-in-unreal-engine.md)
+- [Blueprint Editor Blueprint Interface UI](blueprints-visual-scripting-editor-user-interface-for-blueprint-interfaces-in-unreal-engine.md) — A breakdown of the UI elements of the Blueprint Editor when working on Blueprint Interfaces.
 
-- [Related Document](en-us/unreal-engine/blueprints-visual-scripting-editor-user-interface-for-macro-libraries-in-unreal-engine.md)
+- [Blueprint Editor Macro Library UI](blueprints-visual-scripting-editor-user-interface-for-macro-libraries-in-unreal-engine.md) — A breakdown of the UI elements of the Blueprint Editor when working on Blueprint Macro Libraries.
 
-- [Related Document](en-us/unreal-engine/animation-blueprint-editor-in-unreal-engine.md)
+- [Animation Blueprint Editor](animation-blueprint-editor-in-unreal-engine.md) — An overview of the Animation Blueprint Editor and its user interface.

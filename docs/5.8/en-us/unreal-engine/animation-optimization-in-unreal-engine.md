@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-When developing animation systems in **Unreal Engine** using [Animation Blueprints](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8) you can use several animation optimization techniques to increase your project's performance.
+Use a variety of methods and techniques to optimize Animation Blueprint's performance and stability.
+
+When developing animation systems in **Unreal Engine** using [Animation Blueprints](animation-blueprints-in-unreal-engine.md) you can use several animation optimization techniques to increase your project's performance.
 
 You can use the following document to learn more about a few best-practice techniques to optimize your animation system in Unreal Engine.
 
@@ -14,7 +16,7 @@ Your project's Animation System performance, or how efficiently each frame is ev
 
 Animations are added to an Animation Blueprint, where they will be evaluated and played back on the character at runtime. Additional processes, such as animation blends, IK evaluations, physics simulations, and more, will each subtract from your project's performance budget in order to be evaluated. Some processes are simple and don't require much performance budget to evaluate, other processes perform more advanced operations that result in better looking animations, but may require a lot of your performance budget. All animation system features have an associated performance cost.
 
-Generally speaking, the most performance-expensive operation of an Animation Blueprint is the **Event Graph** logic. While **AnimGraph** logic can be optimized using systems like [Fast Path](https://dev.epicgames.com/documentation/unreal-engine/animation-optimization-in-unreal-engine?application_version=5.8#aniamtionfastpath), it is recommended that you reduce your Event Graph logic as much as possible to achieve the best performance. The Event Graph is evaluated each Tick, with each process occurring sequentially on the **Game Thread**.
+Generally speaking, the most performance-expensive operation of an Animation Blueprint is the **Event Graph** logic. While **AnimGraph** logic can be optimized using systems like [Fast Path](animation-optimization-in-unreal-engine.md#aniamtionfastpath), it is recommended that you reduce your Event Graph logic as much as possible to achieve the best performance. The Event Graph is evaluated each Tick, with each process occurring sequentially on the **Game Thread**.
 
 The following diagram is a conceptual breakdown of a single frame of animation. Each frame of animation contains several Ticks, and with each Tick the Event Graph is evaluated. Event Graph evaluations are typically the largest operation performed each tick. Event Graph evaluations are sequential, meaning each Tick's evaluation takes longer to complete.
 
@@ -30,7 +32,9 @@ The following diagram illustrates the drastic reduction in the time each Tick ta
 
 Animation Blueprint Event Graphs always run on the **Game Thread**. In order to optimize the logic within the Event Graph to take advantage of multi-threading, you can instead build logic using **Thread Safe functions**.
 
-To ensure thread safety, all references to data derived from other blueprints and components within your project, such as variables, must be called by your Animation Blueprint, rather than pushed to it.
+> [!WARNING]
+>
+> To ensure thread safety, all references to data derived from other blueprints and components within your project, such as variables, must be called by your Animation Blueprint, rather than pushed to it.
 
 ### Blueprint Thread Safe Update Animation
 
@@ -40,7 +44,7 @@ You can use the **Blueprint Thread Safe Update Animation** override function to 
 
 ### Thread Safe Functions
 
-Thread Safe functions are [Blueprint Functions](https://dev.epicgames.com/documentation/unreal-engine/functions-in-unreal-engine?application_version=5.8) you can use to perform logic to set variables and properties that can be used by your animation system, in addition to performing other operations typically performed in the Event Graph.
+Thread Safe functions are [Blueprint Functions](functions-in-unreal-engine.md) you can use to perform logic to set variables and properties that can be used by your animation system, in addition to performing other operations typically performed in the Event Graph.
 
 To create a Thread Safe function in your Animation Blueprint, create a new function in the **My Blueprint** panel using (**+**) **Add**.After creating a new function, open its **Details** panel and enable the **Thread Safe** property.
 
@@ -71,9 +75,9 @@ You can now use a bound Property Access reference to set additional properties o
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a172c903-2937-482e-acf1-84512bd8a737/boundnode.png)
 
-For more information about using [Thread Safe functions](https://dev.epicgames.com/documentation/unreal-engine/graphing-in-animation-blueprints-in-unreal-engine?application_version=5.8#threadsafeupdateanimation), and [Property Access data](https://dev.epicgames.com/documentation/unreal-engine/graphing-in-animation-blueprints-in-unreal-engine?application_version=5.8#propertyaccess), see the [Graphing in Animation Blueprints](https://dev.epicgames.com/documentation/unreal-engine/graphing-in-animation-blueprints-in-unreal-engine?application_version=5.8) documentation.
+For more information about using [Thread Safe functions](graphing-in-animation-blueprints-in-unreal-engine.md#threadsafeupdateanimation), and [Property Access data](graphing-in-animation-blueprints-in-unreal-engine.md#propertyaccess), see the [Graphing in Animation Blueprints](graphing-in-animation-blueprints-in-unreal-engine.md) documentation.
 
-For a workflow example of using Thread Safe functions and Property Access nodes to get Animation Variables, see the [How to Get Animation Variables](https://dev.epicgames.com/documentation/unreal-engine/how-to-get-animation-variables-in-animation-blueprints-in-unreal-engine?application_version=5.8) documentation.
+For a workflow example of using Thread Safe functions and Property Access nodes to get Animation Variables, see the [How to Get Animation Variables](how-to-get-animation-variables-in-animation-blueprints-in-unreal-engine.md) documentation.
 
 For a workflow example of optimizing an Unreal Engine project to use Thread Safe functions, see the [Adapting Lyra's Animation System](https://www.unrealengine.com/en-US/tech-blog/adapting-lyra-animation-to-your-ue5-game) blog post.
 
@@ -110,9 +114,9 @@ You can use Fast Path by directly accessing and reading the value of a variable 
 You can break nested structs, such as a rotator variable, to directly access its components while still using Fast Path. You can break a struct directly by right-clicking the variable in the graph, and selecting **Split Struct Pin** from the context menu or by using a **Break** node. You can now access its component values directly.
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/831ef43a-8d90-4249-88de-0d6750487840/split.png)
-
-
-Some **Break Struct** nodes like **Break Transform** will not use Fast Path as they perform conversions internally rather than simply copying data.
+> [!NOTE]
+>
+> Some **Break Struct** nodes like **Break Transform** will not use Fast Path as they perform conversions internally rather than simply copying data.
 
 ### Warn About Blueprint Usage
 
@@ -138,6 +142,8 @@ You can use the Rewind Debugger to record segments of **Play in Editor** (**PIE*
 
 For more information about setting up and using the Rewind Debugger, see the following documentation:
 
+%animating-characters-and-objects/SkeletalMeshAnimation/Debugging/Rewind:topic%
+
 ## General Tips
 
 As you start to consider the performance of your project's animation system, you can consider the following guidelines during the optimization process. Each project has unique optimization requirements, based on the size and scope of your project, more invasive changes may be needed, however, the following guidelines provide a general approach most projects can benefit from.
@@ -155,11 +161,11 @@ As you start to consider the performance of your project's animation system, you
 * Optionally, you can also enable the **Display Debug Update Rate Optimizations** property, in the skeletal mesh components details panel, to enable an onscreen debug display of the rate of URO that is applied to your project during simulation.
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/82bf432a-23e0-47f3-8d6b-c98c6484f00e/enableurodebug.png)
+> [!NOTE]
+>
+> Instead of using URO, it is recommended to use the [Animation Budget Allocator plugin](animation-budget-allocator-in-unreal-engine.md), to control the tick rate of Animation Blueprint evaluations.
 
-
-Instead of using URO, it is recommended to use the [Animation Budget Allocator plugin](https://dev.epicgames.com/documentation/unreal-engine/animation-budget-allocator-in-unreal-engine?application_version=5.8), to control the tick rate of Animation Blueprint evaluations.
-
-* Enable **Component Use Fixed Skel Bounds**, when your character does not need access to its [Physics Asset](https://dev.epicgames.com/documentation/unreal-engine/physics-asset-editor-in-unreal-engine?application_version=5.8).
+* Enable **Component Use Fixed Skel Bounds**, when your character does not need access to its [Physics Asset](physics-asset-editor-in-unreal-engine.md).
 
   + In your Skeletal Mesh Component's **Details** panel, enable the **Component Use Fixed Skel Bounds** property.![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4dd3f604-3f5d-40a4-85bb-37937fe9a07d/fixedskel.png)
   + This will skip using a Physics Asset and will instead always use the fixed bounds defined in the Skeletal Mesh.
@@ -167,7 +173,7 @@ Instead of using URO, it is recommended to use the [Animation Budget Allocator p
 
 ### Other Considerations
 
-When profiling your project, using [Animation Insights](https://dev.epicgames.com/documentation/unreal-engine/animation-insights-in-unreal-engine?application_version=5.8), you may see that FParallelAnimationCompletionTask is being run for Skeletal Meshes on the Main Thread after Worker Threads have completed their processes. This process will be the bulk of the main thread work that you will see in your profile once the conditions for parallel updates are satisfied. It will typically consist of a few things, depending on your setup:
+When profiling your project, using [Animation Insights](animation-insights-in-unreal-engine.md), you may see that FParallelAnimationCompletionTask is being run for Skeletal Meshes on the Main Thread after Worker Threads have completed their processes. This process will be the bulk of the main thread work that you will see in your profile once the conditions for parallel updates are satisfied. It will typically consist of a few things, depending on your setup:
 
 * Calculating the movements of your project's components, such as updating physics objects.
 

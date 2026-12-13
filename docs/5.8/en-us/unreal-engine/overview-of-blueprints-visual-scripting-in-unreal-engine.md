@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn about Unreal Engine's Blueprint Scripting System.
+
 The **Blueprint Visual Scripting** system in Unreal Engine (often referred to as just “**Blueprints**”) is a visual scripting language that uses a node-based interface to create gameplay functionality without writing code. Similar to a written scripting language, the Blueprints system works with typed data like numbers, booleans, arrays, and structs. Logic flows through execution wires, meaning each node runs only when something explicitly tells it to run.
 
 With Blueprint Classes, you can pair physical components with scripted behavior. For example, a Blueprint could contain a coin static mesh and behavior that makes the player pick up the coin when they touch it.
@@ -26,19 +28,19 @@ This is the most common type you’ll be working with is a Blueprint Class, ofte
 
 Blueprint Classes can be **data-only** when they contain no execution logic and only override variables or components inherited from a parent Blueprint. Data-Only Blueprint Classes open in a compact editor, but convert to a full Blueprint Editor if you add new logic, graphs, or other scripted elements.
 
-Refer to [Class Blueprint](https://dev.epicgames.com/documentation/unreal-engine/blueprint-class-assets-in-unreal-engine?application_version=5.8) for additional documentation.
+Refer to [Class Blueprint](blueprint-class-assets-in-unreal-engine.md) for additional documentation.
 
 ### Level Blueprint
 
 Every level has a **Level Blueprint**. When you create a new level, Unreal Engine automatically creates a Level Blueprint for that level. This type of Blueprint acts as a level-wide global event graph.
 
-Level Blueprints also provide a control mechanism for level streaming and [Sequencer](https://dev.epicgames.com/documentation/unreal-engine/how-to-make-movies-in-unreal-engine?application_version=5.8) cinematics as well as for binding events to Actors placed within the level.
+Level Blueprints also provide a control mechanism for level streaming and [Sequencer](how-to-make-movies-in-unreal-engine.md) cinematics as well as for binding events to Actors placed within the level.
 
 To open a level's Level Blueprint, use the **Blueprint** menu in the level editor's Main Toolbar.
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/b8dccb6c-5d09-420b-a99d-300099711f33)
+![Image](https://dev.epicgames.com/community/api/documentation/image/12633ccb-9b40-44fc-8d24-94a03c80db61)
 
-Refer to [Level Blueprint](https://dev.epicgames.com/documentation/unreal-engine/level-blueprint-in-unreal-engine?application_version=5.8) for additional documentation.
+Refer to [Level Blueprint](level-blueprint-in-unreal-engine.md) for additional documentation.
 
 ### Blueprint Interface
 
@@ -50,7 +52,7 @@ Blueprint Interfaces can not:
 - Edit graphs
 - Add Components
 
-Refer to [Blueprint Interface](https://dev.epicgames.com/documentation/unreal-engine/blueprint-interface-in-unreal-engine?application_version=5.8) and [Interface Quick Start Guide](https://dev.epicgames.com/documentation/unreal-engine/interface-quick-start-guide-in-unreal-engine?application_version=5.8) for additional documentation.
+Refer to [Blueprint Interface](blueprint-interface-in-unreal-engine.md) and [Interface Quick Start Guide](https://dev.epicgames.com/documentation/unreal-engine/interface-quick-start-guide-in-unreal-engine?application_version=5.8) for additional documentation.
 
 ### Blueprint Libraries
 
@@ -68,26 +70,10 @@ A **Blueprint Macro Library** is a container that holds a collection of **Mac
 
 Macros are shared among all graphs that reference them, but they are auto-expanded into graphs as if they were a collapsed node during compiling. This means that Blueprint Macro Libraries do not need to be compiled. However, changes to a Macro are only reflected in graphs that reference that Macro when the Blueprint containing those graphs is recompiled.
 
-Refer to [Blueprint Macro Library](https://dev.epicgames.com/documentation/unreal-engine/blueprint-macro-library-in-unreal-engine?application_version=5.8) and [Making Macros](https://dev.epicgames.com/documentation/unreal-engine/making-macros-in-unreal-engine?application_version=5.8) for additional documentation.
+Refer to [Blueprint Macro Library](blueprint-macro-library-in-unreal-engine.md) and [Making Macros](making-macros-in-unreal-engine.md) for additional documentation.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Functions are reusable blocks of logic that take inputs, run once, and can return a result. They are ideal for calculations or checks. Macros are reusable graph layouts that expand directly into the Blueprint where they’re used. They can have multiple execution outputs and are useful for visual flow control.   ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Functions are reusable blocks of logic that take inputs, run once, and can return a result. They are ideal for calculations or checks. Macros are reusable graph layouts that expand directly into the Blueprint where they’re used. They can have multiple execution outputs and are useful for visual flow control.
 
 ### Blueprint Utilities
 
@@ -97,7 +83,7 @@ A **Blueprint Utility** (or **Editor Utility**), is an editor-only Blueprint t
 
 Before you begin, you’ll need a Unreal Editor project based on the **First Person** or **Third Person** template (any variant).
 
-For help creating a new project in Unreal Engine, see [Create your First Project in Unreal](https://dev.epicgames.com/documentation/unreal-engine/create-your-first-project-in-unreal-engine?application_version=5.8)
+For help creating a new project in Unreal Engine, see [Create your First Project in Unreal Engine](create-your-first-project-in-unreal-engine.md)
 
 ### Open an Existing Blueprint
 
@@ -107,14 +93,14 @@ To open the Jump Pad Blueprint, follow these steps:
 
 1. In Unreal Engine, click the **Content Drawer** button at the bottom-left corner of the screen. Alternatively, you can hold down **CTRL** and press **Space**.
 2. Navigate to the **Content > LevelPrototyping > Interactable > JumpPad** folder.
-3. You will see a `BP_JumpPad` asset, which is a Blueprint Class. Double-click the asset to open it in the **Blueprint Editor**. ![BP_JumpPad](https://dev.epicgames.com/community/api/documentation/image/701373b2-6062-4716-98cc-547a3dbec934)
+3. You will see a `BP_JumpPad` asset, which is a Blueprint Class. Double-click the asset to open it in the **Blueprint Editor**. ![BP_JumpPad](https://dev.epicgames.com/community/api/documentation/image/ee2214b4-8bc8-411f-970c-5a16ada026d1)
 4. By default, the blueprint opens in a new window. You can dock a window by dragging the tab with the asset’s name next to the level’s tab in the main editor. [Video: V_EBWUmK](https://dev.epicgames.com/community/api/cms/videos/V_EBWUmK/embed.html)
 
 In the Blueprint Editor, you can define Components, perform setup operations, respond to events, organize and modularize operations, define properties, and more. Visuals and functionality you add to the Blueprint applies to all instances of that Blueprint that are in your game.
 
 Let’s take a look at `BP_JumpPad`. At the top portion of the window, you can see three tabs: **Viewport**, **EventGraph**, and **Construction** **Script**.
 
-![Blueprint Editor](https://dev.epicgames.com/community/api/documentation/image/2f7145a6-4b61-4f94-b9f2-74db5f48b259)
+![Blueprint Editor](https://dev.epicgames.com/community/api/documentation/image/e94a14fa-0d15-454d-ae0f-510c13f52080)
 
 ### Build a Level Object With Components
 
@@ -124,7 +110,7 @@ In this tab, you'll see the jump pad’s visual representation which includes a 
 
 On the left side of the window, you'll also see the Blueprint’s **Components**, or the pieces that define what the Blueprint is made from and what appears in your level. Use the **Components** panel to add, remove, and reorganize the Blueprint’s components.
 
-![Components Panel and Viewport of BP_JumpPad](https://dev.epicgames.com/community/api/documentation/image/416d3a3b-81c5-46ed-ac35-b51ae927fa97)
+![Components Panel and Viewport of BP_JumpPad](https://dev.epicgames.com/community/api/documentation/image/0b20df3b-278e-42a7-a459-99bb036d336b)
 
 The building blocks you can add to your Blueprint with components includes:
 
@@ -132,30 +118,14 @@ The building blocks you can add to your Blueprint with components includes:
 - Rendered geometry in the form of Static Mesh Components or Skeletal Mesh Components.
 - Movement controls with Movement Components.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can create a Blueprint that only contains components and no scripted behavior, acting as a reusable level object that can be edited in one place.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> You can create a Blueprint that only contains components and no scripted behavior, acting as a reusable level object that can be edited in one place.
 
 You can also reference your Blueprint's components or their properties in the EventGraph, so you can perform actions on those components during runtime.
 
 Let’s take a closer look at the components that are part of `BP_JumpPad`:
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/a03f39d8-0f4e-4fa6-8449-f8c52561da55)
+![Image](https://dev.epicgames.com/community/api/documentation/image/bce93e3c-0a06-4d26-be52-79e0268befb4)
 
 `BP_JumpPad` has a **Point Light** component. Click the **Point Light** object in the **Components** list or **Viewport**. You can use the **Transform** tools to move and rotate this light source.
 
@@ -163,7 +133,7 @@ Let’s take a closer look at the components that are part of `BP_JumpPad`:
 
 On the right side of the Blueprint Editor, you will see the **Details** panel, which lists the properties related to the selected component. You can edit the **Intensity** of this light source, the **Light Color**, and more.
 
-![Details Panel of BP_JumpPad](https://dev.epicgames.com/community/api/documentation/image/04aab6e0-3f19-4900-84db-00dd0d7914ac)
+![Details Panel of BP_JumpPad](https://dev.epicgames.com/community/api/documentation/image/f4b2b4c5-d01f-4f94-8904-37d1f988a73f)
 
 ### Create Blueprint Functionality
 
@@ -171,24 +141,8 @@ Next to the **Viewport** tab, you can see the **EventGraph** and **Construction 
 
 Graphs contain the design-time and game-time behavior and functionality of your Blueprints. Here, you’ll create the logic that tells the Blueprint’s components how to behave.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<b>Logic</b> refers to a Blueprint's nodes and connections. ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> **Logic** refers to a Blueprint's nodes and connections.
 
 #### Construction Script
 
@@ -196,80 +150,16 @@ When a Blueprint actor spawns in the level, either in the level editor viewport 
 
 If you click `BP_JumpPad`'s **Construction Script** tab, you will see a **Construction Script** node that executes a chain of actions that set up the jump pad’s color and other properties when it first appears (or spawns) in the level.
 
-![BP_JumpPad Construction](https://dev.epicgames.com/community/api/documentation/image/9d432044-7dee-4cd2-a0db-7413524ab4d1)
+![BP_JumpPad Construction](https://dev.epicgames.com/community/api/documentation/image/95586f6e-ab9c-46cf-892c-679efc4a503a)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Navigating Blueprint graphs:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "<b>Pan: </b>Right-click and drag.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "<b>Zoom: </b>Use the mouse wheel.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "<b>Frame selection:</b> Press <b>F</b> to center on selected nodes.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "<b>Fit all: </b>Press <b>A</b> to view the entire graph.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "J<b>ump to: </b>Double-click a function or event node to find it in a graph or its graph tab.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Navigating Blueprint graphs:
+>
+> - **Pan:** Right-click and drag.
+> - **Zoom:** Use the mouse wheel.
+> - **Frame selection:** Press **F** to center on selected nodes.
+> - **Fit all:** Press **A** to view the entire graph.
+> - J**ump to:** Double-click a function or event node to find it in a graph or its graph tab.
 
 #### Event Graph
 
@@ -277,70 +167,23 @@ The **Event Graph** of a Blueprint contains a node graph that uses events and fu
 
 All logic in the Event Graph is a response to something happening during gameplay, such as responding to player input, triggering animations, or playing sounds. Any time you think, “when this happens, I want to do that,” you need to start with an **event**.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "A Blueprint can contain multiple Event Graphs that all run as part of the same Blueprint. Multiple Event Graphs are used only to organize logic into separate sections and don't affect how the Blueprint behaves.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> A Blueprint can contain multiple Event Graphs that all run as part of the same Blueprint. Multiple Event Graphs are used only to organize logic into separate sections and don't affect how the Blueprint behaves.
 
 In the `BP_JumpPad` **EventGraph** tab, you will see a sequence of nodes that get executed when an actor overlaps with this Blueprint, like when the player walks over the jump pad in-game. When this event happens, the Blueprint makes that actor perform a jump move, but with a higher velocity than normal.
 
-![BP_JumpPad EventGraph](https://dev.epicgames.com/community/api/documentation/image/1fca07ed-b2ee-476e-a30e-a4872c48a90a)
+![BP_JumpPad EventGraph](https://dev.epicgames.com/community/api/documentation/image/cb2b64b0-e519-4ae9-9bcb-52fca9946b1b)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To find a specific node in a graph, use the <b>CTRL + F</b> shortcut in the graph views to search for a node. For example, to take a look at the <b>Event ActorBeginOverlap</b> node, use the <b>CTRL + F</b> shortcut and type <b>Event ActorBeginOverlap</b> in the search field. Select the result to pan the view to that node.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "video",
-      "video_id": "V_qkIK2H",
-      "provider": "kaltura",
-      "caption": "",
-      "autoplay": false,
-      "loop": false,
-      "width": null,
-      "video": {
-        "height": 1440,
-        "width": 2560,
-        "identifier": "V_qkIK2H"
-      },
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> To find a specific node in a graph, use the **CTRL + F** shortcut in the graph views to search for a node. For example, to take a look at the **Event ActorBeginOverlap** node, use the **CTRL + F** shortcut and type **Event ActorBeginOverlap** in the search field. Select the result to pan the view to that node.
+>
+> [Video: V_qkIK2H](https://dev.epicgames.com/community/api/cms/videos/V_qkIK2H/embed.html)
 
 A node that can execute (or run) actions has an **Execution pin**, also known as an **exec** pin, represented by the white triangle on the node. If a node’s exec pin is not connected to another node, the triangle has white outline.
 
 | Connected Nodes | Disconnected Nodes |
 | --- | --- |
-| ![Two Connected Nodes](https://dev.epicgames.com/community/api/documentation/image/d334b796-40f4-494f-8053-468def77812d) | ![Two Disconnected Nodes](https://dev.epicgames.com/community/api/documentation/image/5892ac6c-2747-4535-aed3-1804fdc6fafa) |
+| ![Two Connected Nodes](https://dev.epicgames.com/community/api/documentation/image/d9c7fdf5-ec41-422a-96f0-7cf7b322bdf5) | ![Two Disconnected Nodes](https://dev.epicgames.com/community/api/documentation/image/a2872b02-44ff-40ff-980c-3a8cc79b7452) |
 
 You’ll notice that the Event node does not have an input exec pin. This is because an Event node runs as soon as the defined event has been triggered in the game world. In this example, when an actor overlaps with `BP_JumpPad`’s actor in-game, this event will trigger.
 
@@ -348,107 +191,22 @@ A node can also have **data pins**. For example, the **Event ActorBeginOverlap**
 
 The **Event ActorBeginOverlap** node’s exec pin is connected to the **Cast To Character** node. This means that when an actor in the world, like the player, overlaps with the jump pad actor, this Blueprint will execute the **Cast To Character** node.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Connections between notes are often referred to as <b>wires</b>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Connections between notes are often referred to as **wires**.
 
 If you disconnect the **Event ActorBeginOverlap** node’s **exec** pin from the **Cast To Character** node, but keep the **Other Actor** pin connected, nothing will happen since the exec pins are not connected — meaning that the **Event** node does not trigger the **Cast To Character** node.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To remove a connection, or wire, hold <b>Alt </b>and click that wire. Drag from one pin to another to connect a wire. ",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26493379,
-      "caption": "",
-      "alt_text": "",
-      "image": {
-        "id": 26493379,
-        "file_name": "bp10.gif",
-        "file_size": 573932,
-        "content_type": "image/gif",
-        "created_at": "2026-03-11T17:04:18.967+00:00",
-        "height": 196,
-        "width": 562,
-        "storage_key": "c13c2056-3fe9-4114-98dc-de5f57796d43",
-        "context": "documentation"
-      },
-      "storage_key": "c13c2056-3fe9-4114-98dc-de5f57796d43",
-      "context": "documentation",
-      "width": null,
-      "autoplay": true,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> To remove a connection, or wire, hold **Alt**and click that wire. Drag from one pin to another to connect a wire.
+>
+> ![Image](https://dev.epicgames.com/community/api/documentation/image/88214194-0534-43ff-babc-f57c5f093f8d)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To reroute a wire, double-click the wire to create a reroute node. Hover over the reroute note so your cursor changes to four arrows, and then drag the reroute node to move it.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "video",
-      "video_id": "V_qui8aP",
-      "provider": "kaltura",
-      "caption": "",
-      "autoplay": false,
-      "loop": false,
-      "width": null,
-      "video": {
-        "height": 1440,
-        "width": 2560,
-        "identifier": "V_qui8aP"
-      },
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> To reroute a wire, double-click the wire to create a reroute node. Hover over the reroute note so your cursor changes to four arrows, and then drag the reroute node to move it.
+>
+> [Video: V_qui8aP](https://dev.epicgames.com/community/api/cms/videos/V_qui8aP/embed.html)
 
-To learn more about working with node actions in the Event Graph, see [Placing Nodes](https://dev.epicgames.com/documentation/unreal-engine/placing-nodes-in-unreal-engine?application_version=5.8) and [Connecting Nodes](https://dev.epicgames.com/documentation/unreal-engine/connecting-nodes-in-unreal-engine?application_version=5.8).
+To learn more about working with node actions in the Event Graph, see [Placing Nodes](placing-nodes-in-unreal-engine.md) and [Connecting Nodes](connecting-nodes-in-unreal-engine.md).
 
 #### Variables
 
@@ -461,13 +219,13 @@ You can set up variables to only be accessible to Blueprints, or make them edita
 
 In `BP_JumpPad`'s **EventGraph** tab, take a look at the **My Blueprint** panel on the left side of the Blueprint Editor.
 
-![BP_JumpPad My Blueprint Panel](https://dev.epicgames.com/community/api/documentation/image/5d0d4751-4206-44a3-a0ec-ad0e4730fec6)
+![BP_JumpPad My Blueprint Panel](https://dev.epicgames.com/community/api/documentation/image/2e2ae7b7-cbba-4a13-9659-2538af92feee)
 
 In the **Variables** section, you can see two variables: **Velocity** and **Color Target**.
 
 Click the **Velocity** variable to select it. In the **Details** panel, there various properties related to this variable. At the very bottom of the list, you will see the **Default Value** category, where you can set the **Velocity** variable's value.
 
-![BP_JumpPad Velocity Default Value](https://dev.epicgames.com/community/api/documentation/image/99c3f9b8-8105-4aa7-96ba-8fe8a96610c3)
+![BP_JumpPad Velocity Default Value](https://dev.epicgames.com/community/api/documentation/image/9aef0332-25cf-4e7d-8d34-0c953e9ef946)
 
 In this case, **Velocity** is set to **0**, **0**, **800**. This means that the velocity that’s applied to the player is **800** units in the **Z axis**, or **upwards**.
 
@@ -475,7 +233,7 @@ So, the jump pad’s functionality says, “when the player walks over this jump
 
 If you look at the jump pad’s variables, you’ll see they have open **Eye** icons next to them. This means that these variables are **public and editable** variables, which makes them editable on all instances of that Blueprint in your level.
 
-![BP_JumpPad Editable and Public Variables](https://dev.epicgames.com/community/api/documentation/image/e2271533-bfdc-498b-8c7f-6573f3966230)
+![BP_JumpPad Editable and Public Variables](https://dev.epicgames.com/community/api/documentation/image/b56829e3-b558-465b-b8ea-87f3069756cb)
 
 You can override an editable variable's default values per-instance from the Level Editor without needing to open and edit the Blueprint.
 
@@ -483,39 +241,23 @@ To see an example of how you can edit variables outside of a Blueprint, follow t
 
 1. Click your level’s tab near the top-left corner of Unreal Editor to go back to the Level Editor.
 2. Open the **Content Browser** and, in the **JumpPad** folder, drag the `BP_JumpPad` asset into the level on the ground. Make sure it’s selected. [Video: V_xWDNWw](https://dev.epicgames.com/community/api/cms/videos/V_xWDNWw/embed.html)
-3. In the **Details** panel, find the category named **Default**. Under this category, you can see the two variables you saw earlier — **Velocity** and **Color Target**. These are visible here since these two variables are set up as editable in the Blueprint (their **eye** icon is open). ![Editable variables appearing in the Level Editor](https://dev.epicgames.com/community/api/documentation/image/5389357f-fa0c-4c9c-8417-0fbedd61dea8)
-4. Go back to the `BP_JumpPad` tab. Under the **My Blueprint > Variables** section, click the **Velocity** variable's e**ye** icon to make it not public and not editable. The open eye changes to a closed eye. ![Image](https://dev.epicgames.com/community/api/documentation/image/66052282-eb3c-4c6d-ae58-707829347aff)
-5. To apply your changes, click the **Compile** button in the top-left corner of the Blueprint Editor. ![Image](https://dev.epicgames.com/community/api/documentation/image/164e9728-7667-4987-90c9-906323cd3ed0)
+3. In the **Details** panel, find the category named **Default**. Under this category, you can see the two variables you saw earlier — **Velocity** and **Color Target**. These are visible here since these two variables are set up as editable in the Blueprint (their **eye** icon is open). ![Editable variables appearing in the Level Editor](https://dev.epicgames.com/community/api/documentation/image/aca411f0-6a8e-4d20-b13a-3128f4e51fc3)
+4. Go back to the `BP_JumpPad` tab. Under the **My Blueprint > Variables** section, click the **Velocity** variable's e**ye** icon to make it not public and not editable. The open eye changes to a closed eye. ![Image](https://dev.epicgames.com/community/api/documentation/image/7ce2dcb5-a1c6-4dc3-8c50-384fb766626d)
+5. To apply your changes, click the **Compile** button in the top-left corner of the Blueprint Editor. ![Image](https://dev.epicgames.com/community/api/documentation/image/412f9ae1-ad47-4991-b99c-4388a483e7ac) > [!TIP] > Compiling checks your Blueprint for errors and updates it so the latest changes work in your level.
 6. Return to the Level Editor, select the **BP\_JumpPad** actor, and look under the **Details > Default** section again. The **Velocity** variable is missing because it’s no longer instance editable.
 7. To restore the Blueprints to their original set up, return to the Blueprint Editor and click the eye icon next to the **Velocity** variable again.
 8. Click **Compile** and **Save**.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When variables are public and editable, they can also be used by other Blueprints. For example, your level's Level Blueprint could access and use the jump pad's <b>Color Target</b> variable to change the pad's color.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> When variables are public and editable, they can also be used by other Blueprints. For example, your level's Level Blueprint could access and use the jump pad's **Color Target** variable to change the pad's color.
 
-For more information about variable types, creating and editing variables, and referencing variables in your Blueprint graphs, see [Blueprint Variables](https://dev.epicgames.com/documentation/unreal-engine/blueprint-variables-in-unreal-engine?application_version=5.8).
+For more information about variable types, creating and editing variables, and referencing variables in your Blueprint graphs, see [Blueprint Variables](blueprint-variables-in-unreal-engine.md).
 
 #### Functions
 
 **Functions** are node graphs belonging to a particular Blueprint that can be executed, or called, from another graph within the Blueprint. Functions have a single entry point designated by a node with the name of the function containing a single exec output pin. Calling the function from another graph executes the logic in the function, starting with the **function entry node**.
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/e4d71b02-c160-46a1-ae4f-01f07fad629a)
+![Image](https://dev.epicgames.com/community/api/documentation/image/cc225570-b97b-4799-b9c1-5f01799923cc)
 
 When building Blueprint Classes, you may want to reuse some of the Event Graph’s logic in multiple locations or even in other Blueprints. Instead of rebuilding the same logic in many places, you can create a function where you add the nodes, and then call that function from any blueprint.
 
@@ -523,26 +265,10 @@ When you call a function that lives in another blueprint, the function still run
 
 For example, you could create a `HasKey` function in a player character blueprint that takes a required key, compares that key to the player's inventory, and then returns true or false. Then, other blueprints (a door, a chest, a NPC character) could all call that function to check if the player has a certain key before performing some other behavior. Each of these different level objects can reuse the logic in the player character's `HasKey` function without needing to recreate it in their blueprints.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you find yourself using the same set of nodes more than twice in a graph, consider making it a function or a macro so you can reuse it.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> If you find yourself using the same set of nodes more than twice in a graph, consider making it a function or a macro so you can reuse it.
 
-For more information, see [Functions](https://dev.epicgames.com/documentation/unreal-engine/functions-in-unreal-engine?application_version=5.8).
+For more information, see [Functions](functions-in-unreal-engine.md).
 
 ### Add Comments to Blueprint Logic
 
@@ -562,37 +288,21 @@ You can also select one or multiple nodes and press **C** to add a comment that 
 
 [Video: V_ch6pfu](https://dev.epicgames.com/community/api/cms/videos/V_ch6pfu/embed.html)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can also change the color of comments to help identify different areas of your graph at a glance.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> You can also change the color of comments to help identify different areas of your graph at a glance.
 
 ## Continue Exploring Blueprints
 
 Now that you know the basics, continue learning about Blueprints by exploring the topics or tutorials below.
 
-- [Related Document](en-us/unreal-engine/blueprint-workflows-in-unreal-engine.md)
+- [Blueprints Workflows](blueprint-workflows-in-unreal-engine.md) — The Blueprint Tutorial page provides several short step-by-step guides for working with Blueprints.
 
-- [Related Document](en-us/unreal-engine/specialized-blueprint-visual-scripting-node-groups-in-unreal-engine.md)
+- [Specialized Blueprint Node Groups](specialized-blueprint-visual-scripting-node-groups-in-unreal-engine.md) — The User Guide is the go-to source to learn the different parts of Blueprints and nodes that are available to use within Blueprint graphs.
 
-- Related Document
+- [Blueprint Editor Reference](user-interface-reference-for-the-blueprints-visual-scripting-editor-in-unreal-engine.md) — The Blueprint Editor Reference page outlines the Blueprint Editor's Interface elements and its basic usage instructions.
 
-- [Related Document](en-us/unreal-engine/design-a-puzzle-adventure-game-in-unreal-engine.md)
+- [Design a Puzzle Adventure](design-a-puzzle-adventure-game-in-unreal-engine.md) — Learn how to design a full level and gameplay loop in this getting started tutorial!
 
-- [Related Document](en-us/unreal-engine/quick-start-guide-for-blueprints-visual-scripting-in-unreal-engine.md)
+- [Blueprints Quick Start Guide](quick-start-guide-for-blueprints-visual-scripting-in-unreal-engine.md) — Get up and running by creating your first Blueprint.
 
-- [Related Document](en-us/unreal-engine/user-interface-reference-for-the-blueprints-visual-scripting-editor-in-unreal-engine.md)
+- [Blueprint Editor Reference](user-interface-reference-for-the-blueprints-visual-scripting-editor-in-unreal-engine.md) — The Blueprint Editor Reference page outlines the Blueprint Editor's Interface elements and its basic usage instructions.

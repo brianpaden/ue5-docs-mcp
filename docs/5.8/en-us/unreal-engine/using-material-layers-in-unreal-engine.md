@@ -4,13 +4,17 @@
 
 > Application Version: 5.8
 
-The **Material Layers** system in **Unreal Engine** is a powerful tool that allows you to layer and blend textures and properties together to create unique Materials for the objects in your levels. Material Layers are similar to the [Layered Materials](https://dev.epicgames.com/documentation/unreal-engine/creating-layered-materials-in-unreal-engine?application_version=5.8) workflow using [Material Functions](https://dev.epicgames.com/documentation/unreal-engine/material-functions-in-unreal-engine?application_version=5.8), however this alternative approach simplifies the process and provides far more flexibility to artists.
+Build complex layered and blended Materials that take advantage of Material instancing.
 
-Unlike traditional Layered Materials, which must be edited directly in the Material node graph, the Material Layers system provides a user interface tab in the [Material Instance Editor](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-instance-editor-ui?application_version=5.8). This interface allows artists to quickly and easily swap out layers in Material Instances. Because Material Layers are exposed in the Instance Editor, this workflow drastically reduces the technical knowledge and time required to customize a layered Material, leading to a more iterative user experience.
+The **Material Layers** system in **Unreal Engine** is a powerful tool that allows you to layer and blend textures and properties together to create unique Materials for the objects in your levels. Material Layers are similar to the [Layered Materials](creating-layered-materials-in-unreal-engine.md) workflow using [Material Functions](material-functions-in-unreal-engine.md), however this alternative approach simplifies the process and provides far more flexibility to artists.
+
+Unlike traditional Layered Materials, which must be edited directly in the Material node graph, the Material Layers system provides a user interface tab in the [Material Instance Editor](unreal-engine-material-instance-editor-ui.md). This interface allows artists to quickly and easily swap out layers in Material Instances. Because Material Layers are exposed in the Instance Editor, this workflow drastically reduces the technical knowledge and time required to customize a layered Material, leading to a more iterative user experience.
+
+[Video: 1\_ma9psph7](https://dev.epicgames.com/community/api/cms/videos/1_ma9psph7/embed.html)
 
 ## Key Benefits
 
-One of the benefits to using Material Layers is the ability to create what would otherwise be an overly complicated Material, while keeping it much more manageable from a future editability standpoint. While it's possible to create the same type of Material using the [Layered Materials](https://dev.epicgames.com/documentation/unreal-engine/creating-layered-materials-in-unreal-engine?application_version=5.8) workflow or in a conventional Material (without layers and Material Functions), the Material Layers workflow provides better control, flexibility, and reduced complexity.
+One of the benefits to using Material Layers is the ability to create what would otherwise be an overly complicated Material, while keeping it much more manageable from a future editability standpoint. While it's possible to create the same type of Material using the [Layered Materials](creating-layered-materials-in-unreal-engine.md) workflow or in a conventional Material (without layers and Material Functions), the Material Layers workflow provides better control, flexibility, and reduced complexity.
 
 For instance, the images below show the difference between a traditional Layered Material using the graph-based approach, and one using GUI-based Material Layers (pictured right). It is readily apparent that using Material Layers reduces the amount of work required in the base Material, leaving the work and functionality to be done in the assets themselves.
 
@@ -19,17 +23,23 @@ For instance, the images below show the difference between a traditional Layered
 | Belica original layered material | Belica with Material Layers |
 | Base Material using Material Function workflow | Base Material using Material Layers workflow |
 
-Due to limitations in the way [Material Functions](https://dev.epicgames.com/documentation/unreal-engine/material-functions-in-unreal-engine?application_version=5.8) work when creating Material Instances, parameters created in a Material Function cannot be referenced in an instanced Material without first being duplicated in the base Material. In contrast, you can instance any parameters set up in a **Material Layer Asset**, and only the base Material Layer needs to be referenced in the base Material for the input that it will affect.
+Due to limitations in the way [Material Functions](material-functions-in-unreal-engine.md) work when creating Material Instances, parameters created in a Material Function cannot be referenced in an instanced Material without first being duplicated in the base Material. In contrast, you can instance any parameters set up in a **Material Layer Asset**, and only the base Material Layer needs to be referenced in the base Material for the input that it will affect.
 
 When opening a Material Layer or **Material Layer Blend Asset,** the node graph is similar to the one in the Material Editor. This is where you can set up and employ all of the logic for this Material, including the parameterization of attributes. This allows you to control things such as texture inputs, vector and constant values, and more. Setting up your logic primarily in the Material Layer Asset means that it's less complicated to manage when making big or small changes in your Materials. It also means that you can use similar Material Layers across multiple Materials without duplicating your work. This is similar to how Material Functions work, but with much more flexibility in application and usage.
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5e6a2e87-2511-4d3a-93fb-8fc013512e1a/belica-layer-gem.png)
 
 The Material Graph for a single Material Layer asset.
 
 All of the parameters set up here are referenced in the **Layers** added to the stack in a Material Instance of a base Material that is using Material Layers. This means there is no need to duplicate any of these parameters in your base Material when creating its Material Instance. When you open the Material Instance, the **Layer Parameters** tab displays all the Material Layers and parameters that you have added to this instance.
 
+![Layer parameters interface](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/826ff22f-3a77-4e97-9c1b-a600b6a53085/layer-parameters.png)
+
 Click image for full size.
 
 The **Material Layer Blend Asset** is used to control masking for the Layers referenced in this Material Instance. Each Layer can have its own Material Layer Blend; you are not limited to a single blend asset for all layers in the stack. Without a blend asset assigned to a layer, the topmost layer without a blend asset will always override any layers below it. Like the Material Layer Asset, Material Layer Blends have their own node graph where you can set up your own blending and masking logic for defaults and parameterization, which you can instance and reuse across multiple Materials.
+
+![Material Layers blend asset](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/59b80fd2-cd22-48a8-856a-2ad54cc6f1e1/blend-asset.png)
 
 Click image for full size.
 
@@ -59,13 +69,17 @@ You can add both of these asset types to your project from the Content Browser. 
 
 #### Material Layer Asset
 
-The Material Layer Asset, like a [Material Function](https://dev.epicgames.com/documentation/unreal-engine/material-functions-in-unreal-engine?application_version=5.8), has its own Material Graph where you can set up your node graph logic and preview it for the Material. For each type of Material that you want to create, you can use the Make or Set [Material Attributes expresion](https://dev.epicgames.com/documentation/unreal-engine/material-attributes-expressions-in-unreal-engine?application_version=5.8) to handle the logic and output that result. For instance, if you wanted to create a chrome or emissive Material, you'd set up your textures and parameters in this graph like you would in any normal base Material graph.
+The Material Layer Asset, like a [Material Function](material-functions-in-unreal-engine.md), has its own Material Graph where you can set up your node graph logic and preview it for the Material. For each type of Material that you want to create, you can use the Make or Set [Material Attributes expresion](material-attributes-expressions-in-unreal-engine.md) to handle the logic and output that result. For instance, if you wanted to create a chrome or emissive Material, you'd set up your textures and parameters in this graph like you would in any normal base Material graph.
+
+![Chrome Material layer](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2ac48fde-3bcc-4015-8e15-d8fd8eb79c3d/chrome-material-layer.png)
 
 The Material Graph for a simple chrome-like Material Layer.
 
 ### Material Layer Blend Asset
 
-The Material Layer Blend Asset, like a [Material Function](https://dev.epicgames.com/documentation/unreal-engine/material-functions-in-unreal-engine?application_version=5.8), has its own graph where you can set up your node graph logic and preview it for the Material. Material Layer Blend assets automatically include an **Input Bottom Layer** and **Input Top Layer** setup with a **BlendMaterialAttributes** expression. You can apply additional logic for those inputs or simply use the **Alpha** input to drive your own masks and blends for the layers in the Material Instance layer stack.
+The Material Layer Blend Asset, like a [Material Function](material-functions-in-unreal-engine.md), has its own graph where you can set up your node graph logic and preview it for the Material. Material Layer Blend assets automatically include an **Input Bottom Layer** and **Input Top Layer** setup with a **BlendMaterialAttributes** expression. You can apply additional logic for those inputs or simply use the **Alpha** input to drive your own masks and blends for the layers in the Material Instance layer stack.
+
+![Material Layer Blend Asset](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7fe98d85-4451-4b02-b48b-2664e59f95d6/material-layer-blend.png)
 
 A simple Material Graph using a mask to drive the alpha for the BlendMaterialAttributes expression in the Material Layer Blend graph.
 
@@ -91,7 +105,9 @@ The **Material Attributes Layer** expression is used to evaluate the active Mate
 
 When you create your Material Instance or apply this Material directly to an object in your project, the default Material Layers are used.
 
-For more complex Materials that you set up, the **Get Material Attributes** and **Set Material Attributes** expressions can add and accept Material Attributes you want to set up in your base Material rather than setting it up specifically in the Material Layer. In this example, an additional Normal map is blended with the Normal Map from the Material Layer. The Set Material Attributes node accepts the new blended normals, and outputs the updated Material Attributes. Read more about [Material Attribute](https://dev.epicgames.com/documentation/unreal-engine/material-attributes-expressions-in-unreal-engine?application_version=5.8) expressions here.
+For more complex Materials that you set up, the **Get Material Attributes** and **Set Material Attributes** expressions can add and accept Material Attributes you want to set up in your base Material rather than setting it up specifically in the Material Layer. In this example, an additional Normal map is blended with the Normal Map from the Material Layer. The Set Material Attributes node accepts the new blended normals, and outputs the updated Material Attributes. Read more about [Material Attribute](material-attributes-expressions-in-unreal-engine.md) expressions here.
+
+![Get and set Material Attributes](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ce6b8d85-7640-4c33-9672-2abb3820ce64/get-material-attributes.png)
 
 Click image to enlarge.
 
@@ -101,14 +117,16 @@ Just like you can instance a Material to create unique Material instances from s
 
 You can create an instance of a Material Layer or Material Layer Blend by **right-clicking** it in the Content Browser and selecting **Create Layer Instance** or **Create Blend Instance**, respectively.
 
+![Material Layer instance](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c14b9ce9-4d43-4ce3-ae56-447816b4f44b/material-layer-instance.png)
+
 Click image to enlarge.
 
-When you parameterize nodes in your base Material Layer graph, those parameters become accessible to any child [Material Instances](https://dev.epicgames.com/documentation/unreal-engine/instanced-materials-in-unreal-engine?application_version=5.8) you create. For Material Layers and Blends, you'll find you parameters listed in the **Layer Parameters** tab in the Material Instance Editor. All parameters for any given Material Layer are listed here.
+When you parameterize nodes in your base Material Layer graph, those parameters become accessible to any child [Material Instances](instanced-materials-in-unreal-engine.md) you create. For Material Layers and Blends, you'll find you parameters listed in the **Layer Parameters** tab in the Material Instance Editor. All parameters for any given Material Layer are listed here.
 
 ![Layer parameters tab](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bd0b282b-b470-42da-81ce-4618620c9c0c/layer-parameters-tab.png)
-
-
-Each layer's parameters are exclusive to that layer. If you have multiple layers in the stack using the same Material Layer, setting an overridden parameter value in one layer in the stack will not override that Material Layer's parameters elsewhere in the same layer stack.
+> [!TIP]
+>
+> Each layer's parameters are exclusive to that layer. If you have multiple layers in the stack using the same Material Layer, setting an overridden parameter value in one layer in the stack will not override that Material Layer's parameters elsewhere in the same layer stack.
 
 #### Passing Parameters
 
@@ -140,9 +158,13 @@ Then, within the Material Layer Asset, the input and blend in can be set using t
 
 In the **Layer Parameters** tab of the Material Instance Editor, you can toggle the visibility of Material Layers, assign new Material Layer Blend Assets, or rearrange the layers in the stack for top-down dependency.
 
+![Layer Parameters tab](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/84f57af1-8c95-46cc-b3fe-bba8bea751a6/layer-parameters-stack.png)
+
 Click image for full size.
 
 From the Layer Parameters tab, you can override and edit any parameters exposed for that Material Layer or Material Layer Blend. These parameters are exclusive to the layer. So, even if you were to add the same Material Layer to this layer stack multiple times, the parameters would be uniquely set for that layer in the panel.
+
+![Material Layer parameters override](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/de404011-1220-4a4a-ae1f-064a2cdca626/material-layer-parameters.png)
 
 Click image for full size.
 
@@ -159,4 +181,8 @@ Toggling visibility of a layer disables it and displays the next layer in the st
 You can drag and drop layers to arrange the order, with the top-most layer taking priority over any below it.
 Lastly, each layer in the stack can be dragged and dropped with the top-most layer taking priority over any below it. Note that you cannot move the **Background** layer. The Background layer is set in the base parent Material as the default material when no other Material Layers are present.
 
+[Video: 1\_lo70nzp8](https://dev.epicgames.com/community/api/cms/videos/1_lo70nzp8/embed.html)
+
 ## Additional Resources
+
+[Video: V\_UsFjNh](https://dev.epicgames.com/community/api/cms/videos/V_UsFjNh/embed.html)

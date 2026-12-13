@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Product documentation including reference and guides for Unreal Engine 4
+
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6134570a-6510-4200-bdf2-0531b1af87e3/bookmarksheroimage.png)
 
 With **Blueprint Bookmarks** you can create named Bookmarks in any function graph in the Blueprint Editor. This bookmark will capture the position and zoom level of the Viewport and the active tab you were viewing when you created the bookmark. Bookmarks are stored locally on your machine, so they won't affect the Blueprint itself, and syncing your content will not overwrite your Bookmarks with another user's Bookmarks.
@@ -25,7 +27,7 @@ To view or use a previously created Bookmark, select the **Bookmarks** option fr
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0f266d95-09b5-49e3-b577-5c4621ac66b9/blueprintbookmarks_using_01.png "BlueprintBookmarks_Using_01.png")
 
-This will open the **Bookmarks** menu that displays all the Bookmarks for the current asset as well as any [Comment Nodes](https://dev.epicgames.com/documentation/unreal-engine/comments-in-unreal-engine?application_version=5.8#commentboxes).
+This will open the **Bookmarks** menu that displays all the Bookmarks for the current asset as well as any [Comment Nodes](comments-in-unreal-engine.md#commentboxes).
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/90849468-0ffe-4057-bb9c-237387fa151b/blueprintbookmarks_using_02.png "BlueprintBookmarks_Using_02.png")
 
@@ -43,9 +45,9 @@ The right-click context menu enables you to **Delete** or **Rename** Bookmarks, 
 Double-click on a Bookmark or Comment Node block to jump to that section of your Graph.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cb55e2e3-b0be-4808-bdfe-4c55c979c655/blueprintbookmarks_using_05.png "BlueprintBookmarks_Using_05.png")
-
-
-When jumping to a Bookmark, the **Star** icon in the upper-left of the Graph will also be filled indicating you are at the Bookmark.
+> [!NOTE]
+>
+> When jumping to a Bookmark, the **Star** icon in the upper-left of the Graph will also be filled indicating you are at the Bookmark.
 
 ## Quick Jump Bookmarks
 
@@ -56,9 +58,12 @@ To assign and use a Quick Jump Bookmark:
 1. With a Graph open, press **Ctrl + 0-9** (any number key) to remember your current Blueprint, Graph location and Zoom level.
 2. Inside any Graph, press **Shift + 0-9** (the same number from previous step) to return to that Blueprint, Graph location and Zoom level.
 
-Quick Jump Bookmarks do not require you to have the asset open. They will automatically open the asset, Graph location and Zoom level (as shown in the example video below).
+> [!NOTE]
+>
+> Quick Jump Bookmarks do not require you to have the asset open. They will automatically open the asset, Graph location and Zoom level (as shown in the example video below).
 
+[Video: 0\_mh71xlw9](https://dev.epicgames.com/community/api/cms/videos/0_mh71xlw9/embed.html)
 
-
-
-As of 4.21, Quick Jump Bookmarks are currently not displayed in the Bookmarks window.
+> [!WARNING]
+>
+> As of 4.21, Quick Jump Bookmarks are currently not displayed in the Bookmarks window.

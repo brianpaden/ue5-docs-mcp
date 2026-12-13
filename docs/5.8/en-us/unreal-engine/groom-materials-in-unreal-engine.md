@@ -4,16 +4,18 @@
 
 > Application Version: 5.8
 
-The **Material** panel in the [Groom Asset Editor](https://dev.epicgames.com/documentation/unreal-engine/groom-asset-editor-user-guide-in-unreal-engine?application_version=5.8) regroups all the materials a groom uses. You can add material slots with the **Add (+)** icon and remove them with the **Remove (trash bin)** icon. Each material has a unique name, which appears as a dropdown menu in the **Cards**, **Meshes**, and **Strands** panels. On each Groom component, a material slot can override the ones set in the Groom Asset Editor.
+Manage materials for your grooms.
+
+The **Material** panel in the [Groom Asset Editor](groom-asset-editor-user-guide-in-unreal-engine.md) regroups all the materials a groom uses. You can add material slots with the **Add (+)** icon and remove them with the **Remove (trash bin)** icon. Each material has a unique name, which appears as a dropdown menu in the **Cards**, **Meshes**, and **Strands** panels. On each Groom component, a material slot can override the ones set in the Groom Asset Editor.
 
 ![Groom Asset Editor Material Slots](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5c332868-17d9-494e-8710-b2196b555712/groom-asset-editor-material-slots.png)
 
 For a material to be valid for use with a groom, the material must use the **Hair** shading model.
 
 ![Material Shader Model Selection set to Hair](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a87627dc-6c0f-4d46-bdfa-c494da124d26/hair-shading-model-setting.png)
-
-
-The flag **Use with Hair Strands** must also be enabled in the **Usage** section of the Material Editor. This flag is automatically set when you apply the material to a groom for the first time, but if not, you can enable it manually.
+> [!NOTE]
+>
+> The flag **Use with Hair Strands** must also be enabled in the **Usage** section of the Material Editor. This flag is automatically set when you apply the material to a groom for the first time, but if not, you can enable it manually.
 
 In a Material Graph, you can access hair attributes with the **Hair Attributes** expression.
 

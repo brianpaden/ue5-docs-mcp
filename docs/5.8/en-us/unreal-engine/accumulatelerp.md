@@ -1,6 +1,6 @@
 # AccumulateLerp
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/AccumulateLerp
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/accumulatelerp
 
 > Application Version: 5.8
 

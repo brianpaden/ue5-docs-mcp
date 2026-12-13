@@ -4,10 +4,12 @@
 
 > Application Version: 5.8
 
+How To add a custom physics object channel to Unreal Engine.
+
 There will be times where 6 Object Response Channels and 2 Trace Response Channels simply are not granular enough for what you want to create. This is what the Collision Editor in your Project Settings is for. You can access them from the **Edit Menu** -> **Project Settings** -> **Collision**:
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2559c1a6-8123-4448-b2fa-7328a639a959/col_projectsettings_1.png)
-
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c0601bd1-18da-4789-8dd7-569365cd6d5d/col_projectsettings_2.png)
 
 From here you can add new Object Response Channels and Trace Response Channels. Click the **New Object Channel...** or **New Trace Channel...** button, provide a name, select a **Default Response**, and click **Accept**.
 

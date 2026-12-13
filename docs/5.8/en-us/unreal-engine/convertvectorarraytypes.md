@@ -1,6 +1,6 @@
 # ConvertVectorArrayTypes
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/ConvertVectorArrayTypes
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/convertvectorarraytypes
 
 > Application Version: 5.8
 

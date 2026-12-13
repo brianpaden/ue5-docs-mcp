@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-In this tutorial, you’ll learn how to record and play back an application in real time using **[Chaos Visual Debugger](https://dev.epicgames.com/documentation/unreal-engine/chaos-visual-debugger-in-unreal-engine?application_version=5.8)** (**CVD**). Unlike [recording to file](https://dev.epicgames.com/documentation/unreal-engine/recording-to-file?application_version=5.8), recording a live session can be done **locally** (on your machine) or **remotely** (over a network). This is useful for live debugging on the fly but also saves the recording as a `.utrace` file for you to review and share later on.
+Record a live session with Chaos Visual Debugger
+
+In this tutorial, you’ll learn how to record and play back an application in real time using **[Chaos Visual Debugger](chaos-visual-debugger-in-unreal-engine.md)** (**CVD**). Unlike [recording to file](recording-to-file.md), recording a live session can be done **locally** (on your machine) or **remotely** (over a network). This is useful for live debugging on the fly but also saves the recording as a `.utrace` file for you to review and share later on.
 
 ![Recording a Live Session](https://dev.epicgames.com/community/api/documentation/image/ae8844cb-a23d-480c-9cb5-8d6933123a5e)
 
@@ -19,7 +21,7 @@ To record and play back a live PIE session on a local or a remote machine, follo
 1. In CVD, toggle the data channels you want to record. ![Toggle Data Channels](https://dev.epicgames.com/community/api/documentation/image/d7f37ce6-fe06-4924-aacb-574b3b8917ac)
 2. In Unreal Editor, click the **Play** button in the main toolbar to begin a PIE session. You can start the PIE session before or after beginning a recording in CVD ![Play Button](https://dev.epicgames.com/community/api/documentation/image/47e06c72-8aec-4e57-891b-46dc007a8d12)
 3. Since the Local Editor target is already selected by default, you can begin the recording by clicking **Record Live Session**. While recording, this button turns into a red recording icon. ![Record Live Session](https://dev.epicgames.com/community/api/documentation/image/0ea42f7e-95d0-41ab-a5d6-5c08bc12020c)
-4. To stop recording, highlight the recording icon and click the red square icon. This process outputs a single `.utrace` file. ![Stop Recording](https://dev.epicgames.com/community/api/documentation/image/d48c70cd-0587-4d4c-9a8d-3c47edbeab78) [Video: V_RcyXCr](https://dev.epicgames.com/community/api/cms/videos/V_RcyXCr/embed.html)
+4. To stop recording, highlight the recording icon and click the red square icon. This process outputs a single `.utrace` file. ![Stop Recording](https://dev.epicgames.com/community/api/documentation/image/d48c70cd-0587-4d4c-9a8d-3c47edbeab78) [Video: V_RcyXCr](https://dev.epicgames.com/community/api/cms/videos/V_RcyXCr/embed.html) > [!TIP] > If you are currently recording, you can quit an existing PIE session and begin a new one — CVD automatically connects to it.
 
 ### All Other Targets
 
@@ -31,24 +33,8 @@ To record and playback a game client, server, or packaged build on a local or re
 4. To begin a recording, in CVD’s main toolbar, click **Record Live Session**. While recording, this button turns into a red recording icon. ![Record Live Session](https://dev.epicgames.com/community/api/documentation/image/f0edea29-2309-44de-8563-feddcd89175d)
 5. To stop recording, highlight the recording icon and click the red square icon. This process outputs one or more `.utrace` files. ![Stop Recording](https://dev.epicgames.com/community/api/documentation/image/96245b53-8d1a-4d82-9bba-627ab9f65758)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The game client and CVD compete for GPU resources. If the playback in CVD is struggling, you can limit the game client’s framerate or reduce the graphics quality.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> The game client and CVD compete for GPU resources. If the playback in CVD is struggling, you can limit the game client’s framerate or reduce the graphics quality.
 
 ## (Legacy) Record a Live Session with the Command Line Interface
 
@@ -91,4 +77,4 @@ The following example enables the Integrate and Scene Queries channels:
 
 In the next tutorial, you’ll learn how to locate your `.utrace` files and play back your recordings.
 
-- [Related Document](en-us/unreal-engine/playback-in-chaos-visual-debugger.md)
+- [Playback in Chaos Visual Debugger](playback-in-chaos-visual-debugger.md) — Play back recordings in Chaos Visual Debugger.

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn how to drive runtime functional tests.
+
 **Gauntlet Controllers** are C++ objects that drive automated tasks outside the Automation Test Framework. They are intended for runtime functional tests, especially when networking is involved.
 
 You can create a Gauntlet Controller by reimplementing the class `UGauntletTestController`, typically in a custom plugin.
@@ -27,4 +29,6 @@ UnrealTestRole ClientRole = Config.RequireRole(UnrealTargetRole.Client);
 ClientRole.Controllers.Add("MyControllerName");
 ```
 
-Several Roles can have different controllers.
+> [!NOTE]
+>
+> Several Roles can have different controllers.

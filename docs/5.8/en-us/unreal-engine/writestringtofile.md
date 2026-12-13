@@ -1,6 +1,6 @@
 # Write String to File
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/WriteStringtoFile
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/writestringtofile
 
 > Application Version: 5.8
 

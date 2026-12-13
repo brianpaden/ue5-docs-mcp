@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn how to use the PCG framework with the PCG Biome Core and Sample Plugins.
+
 The PCG Biome Core and Sample Plugins are examples of how to use the  [PCG Framework](building-virtual-worlds/procedural-generation/procedural-content-generation-overview) with features like Attribute Set Tables, Feedback loops, Recursive Sub-graphs and [Runtime Hierarchical Generation](building-virtual-worlds/procedural-generation/pcg-development-guides/using-pcg-generation-modes).
 
 This quick start guide explains how to use the biome creation tool from scratch, followed by instructions on how to add new biomes and assets.
@@ -72,7 +74,7 @@ The PCG Biome Sample plugin contains additional data, including a BiomeMaptextur
 To set up a world and start using the PCG Biome Core, follow these steps:
 
 1. Create a new level or open an existing world. The PCG Biome Core works with both [World Partitioned](building-virtual-worlds/world-partition) and non-partitioned levels.
-2. Add a new Landscape and set the world scale through the Landscape Editor mode. If you are starting from the Open World template or any existing level with an existing landscape, this step is not required.
+2. Add a new Landscape and set the world scale through the Landscape Editor mode. If you are starting from the Open World template or any existing level with an existing landscape, this step is not required. > [!NOTE] > The presence of a landscape is **optional** when working with the PCG Biome Core.
 3. Add or drag a **BP\_PCGBiomeCore** actor into the level. The provided BP\_PCGBiomeCore blueprint class is located in the following folder: `/Script/Engine.Blueprint'/PCGBiomeCore/Blueprints/BP_PCGBiomeCore.BP_PCGBiomeCore'`
 4. Adjust the BP\_PCGBiomeCore actor's **Volume** component scale to change the world coverage. The tool uses this volume to constrain its generation and output.
 
@@ -93,24 +95,8 @@ The blueprint classes are available in the following folders:
 
 Next, you need to create a set of data assets for the biome definition, generators, and assets. Data assets can be added from the Content Browser, from the right-click menu, or by duplicating existing assets of the same class.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "In Unreal Engine 5.6 and later, biome actors support local biome assets and a local default biome definition that is saved in the actor directly. This removes the need for separate data assets for biome definitions and biome assets. Having separate assets is still supported, and can be used for sharing and maintenance when working with multiple levels or instances.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> In Unreal Engine 5.6 and later, biome actors support local biome assets and a local default biome definition that is saved in the actor directly. This removes the need for separate data assets for biome definitions and biome assets. Having separate assets is still supported, and can be used for sharing and maintenance when working with multiple levels or instances.
 
 ### Set the Biome Definition
 
@@ -126,7 +112,7 @@ Optionally, you can overwrite the default definition by creating a separate data
 
 The definition asset can be shared and re-used in multiple biome volumes, splines, and worlds.
 
-For more information about biome definitions, see [Biome Definition](https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-pcg-biome-core-and-sample-plugins-reference-guide-in-unreal-engine?application_version=5.8#biome-definition).
+For more information about biome definitions, see [Biome Definition](procedural-content-generation-pcg-biome-core-and-sample-plugins-reference-guide-in-unreal-engine.md#biome-definition).
 
 ### Create a Biome Generator
 
@@ -144,7 +130,7 @@ To set the **GeneratorGraph** property, create a new PCG graph using the **TPL\_
 
 ![The generator graph template.](https://dev.epicgames.com/community/api/documentation/image/6493d1f7-ce27-4e4a-adcc-7db29deacd44)
 
-For more information about Biome generators, see [Biome Generator](https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-pcg-biome-core-and-sample-plugins-reference-guide-in-unreal-engine?application_version=5.6#generators).
+For more information about Biome generators, see [Biome Generator](procedural-content-generation-pcg-biome-core-and-sample-plugins-reference-guide-in-unreal-engine.md#generators).
 
 ### Create a Biome Asset
 
@@ -164,7 +150,7 @@ In the data asset, the **Biome Assets** array is the collection of assets to pro
 
 ![The Generator and Mesh properties in a Biome Assets array entry.](https://dev.epicgames.com/community/api/documentation/image/83c694c8-ef1d-4314-9628-de3fe9b38378)
 
-For more information about biome assets, see [Biome Assets](https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-pcg-biome-core-and-sample-plugins-reference-guide-in-unreal-engine?application_version=5.6#biome-assets-and-structures).
+For more information about biome assets, see [Biome Assets](procedural-content-generation-pcg-biome-core-and-sample-plugins-reference-guide-in-unreal-engine.md#biome-assets-and-structures).
 
 ### Biome Generation
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Recompile and patch your game's binaries at runtime.
+
 **Unreal Engine (UE)** supports **Live Coding** using an integration of [Live++](https://liveplusplus.tech/index.html). Live Coding is a system that can rebuild your application's C++ code and patch its binaries while the engine is running. This functionality is available during the following scenarios:
 
 * Editing your application in Unreal Editor.
@@ -64,11 +66,15 @@ The **Modules** section designates which modules should be pre-loaded for Live C
 | Project Modules | Modules that are part of the current project's source code. This includes your primary module as well as any additional modules you create in your Source directory. |
 | Project Plugin Modules | Modules associated with plugins located in your project's directory, under (Project Name)/Plugins. |
 
-You should avoid preloading Engine modules unless you are actively iterating on the engine's source code.
+> [!NOTE]
+>
+> You should avoid preloading Engine modules unless you are actively iterating on the engine's source code.
 
 In addition to these sets of modules, you can use the **Preload Named Modules** array to choose specific modules that you want to load. This is useful if you are working only in a few specific modules within a large project, or if you want to load specific engine modules without loading the entire engine.
 
-For more information about using Modules, refer to the [Unreal Engine Modules guide](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-modules?application_version=5.8).
+> [!TIP]
+>
+> For more information about using Modules, refer to the [Unreal Engine Modules guide](unreal-engine-modules.md).
 
 ## Object Reinstancing With Live Coding
 

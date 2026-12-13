@@ -4,26 +4,12 @@
 
 > Application Version: 5.8
 
+An overview of the planar reflections actor that can be used to create mirror-like reflections.
+
 Unreal Engine supports real-time **Planar Reflection** that can give more accurate looking reflections than **Screen Space Reflections** (SSR) provide but come with a higher rendering cost. This higher rendering cost is due to how Planar Reflection works, as Planar Reflection actually renders the level again from the direction of the reflection.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Planar Reflections are composited in the same pass as Reflection Captures, which the renderer skips when Lumen Global Illumination and Reflections are enabled. To use Planar Reflections, use a project or scalability setting where Lumen Global Illumination and Lumen Reflections is off.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Planar Reflections are composited in the same pass as Reflection Captures, which the renderer skips when Lumen Global Illumination and Reflections are enabled. To use Planar Reflections, use a project or scalability setting where Lumen Global Illumination and Lumen Reflections is off.
 
 ![Banner image](https://dev.epicgames.com/community/api/documentation/image/76686ee1-2ab6-4666-861c-72b529bf73cc)
 
@@ -31,43 +17,13 @@ Unreal Engine supports real-time **Planar Reflection** that can give more accur
 
 Screen Space Reflections (SSR) are much more efficient than Planar Reflections when it comes to rendering, but are also much less reliable.The image comparison below shows the limits of SSR versus Planar Reflections.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27104581,
-  "caption_left": "Screen Space Reflections",
-  "image_right_id": 27104582,
-  "caption_right": "Planar Reflections",
-  "image_left": {
-    "id": 27104581,
-    "file_name": "01-plan-refl-scene-disabled.png",
-    "file_size": 1064593,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T23:32:01.933+00:00",
-    "height": 636,
-    "width": 1200,
-    "storage_key": "73f75890-43ad-4609-9126-eb1dcb205f09",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27104582,
-    "file_name": "02-plan-refl-scene-enabled.png",
-    "file_size": 1063161,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T23:32:02.000+00:00",
-    "height": 636,
-    "width": 1200,
-    "storage_key": "c7b8a9f0-ec76-4094-8c91-6bef9bc3dd96",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "73f75890-43ad-4609-9126-eb1dcb205f09",
-  "image_right_storage_key": "c7b8a9f0-ec76-4094-8c91-6bef9bc3dd96",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Screen Space Reflections](https://dev.epicgames.com/community/api/documentation/image/73f75890-43ad-4609-9126-eb1dcb205f09)
+
+_Screen Space Reflections_
+
+![Planar Reflections](https://dev.epicgames.com/community/api/documentation/image/c7b8a9f0-ec76-4094-8c91-6bef9bc3dd96)
+
+_Planar Reflections_
 
 - **Screen Space Reflections:** The image on the left shows the limitation of Screen Space Reflections. Notice the significant amount of 'leaking' that happens at the edges of the image or the part of the pool towards the camera view where reflections start to fade out. This happens because SSR can not reflect objects that are off-screen.
 - **Planar Reflections:** The image on the right shows the same level, however, this time, Planar Reflections have been enabled. Notice how there is no leaking in the image, even at the sides and edges of the pool, the reflection is consistent and accurate. This is because Planar Reflections can reflect objects that are off-screen regardless of camera view.
@@ -78,29 +34,13 @@ To enable and use Planar Reflections in your project you will need to do the fol
 
 1. Click the **Edit** in the **Main** menu panel, select **Project Settings**. ![Open Project Setting menu](https://dev.epicgames.com/community/api/documentation/image/3f110659-46e5-41ee-85a2-dfb588456643)
 2. In the **Project Settings** menu, navigate to the **Rendering > Reflections** section. ![Navigate to the Rendering > Reflections section](https://dev.epicgames.com/community/api/documentation/image/c8b8c7a9-ca9d-468d-863e-bd7346775845) *Click image for full size.*
-3. Click on the check box next to **Support global clip plane for Planar Reflections**. ![Enable support global clip plane for Planar Reflections](https://dev.epicgames.com/community/api/documentation/image/e1eca612-455d-4cef-9887-a2cb8779483b) *Click image for full size.*
+3. Click on the check box next to **Support global clip plane for Planar Reflections**. ![Enable support global clip plane for Planar Reflections](https://dev.epicgames.com/community/api/documentation/image/e1eca612-455d-4cef-9887-a2cb8779483b) *Click image for full size.* > [!WARNING] > Failing to restart the UE Editor after Planar Reflections are enabled will result in Planar Reflections not working.
 4. Restart the UE Editor when prompted. ![Restart UE Editor](https://dev.epicgames.com/community/api/documentation/image/61e6a521-9644-47ef-9613-c30b4487e7eb)
 5. Once the UE Editor has restarted, go to the **Place Actors** panel and in the **Visual Effects** tab, select and drag a **Planar Reflection Actor** to the Level. ![Select and drag a Planar Reflection Actor to the Level](https://dev.epicgames.com/community/api/documentation/image/df91eac2-55e2-442f-907e-2c664dbe4ec4) *Click image for full size.*
 6. With the Planar Reflection Actor now placed in the level, you can now use the **G** key to hide and unhide the Actor. You can also use the **Move**, **Rotate**, and **Scale** tools to better position and size the Planar Reflection Actor to meet your level's needs. [Video: 0_w7py3vxb](https://dev.epicgames.com/community/api/cms/videos/0_w7py3vxb/embed.html)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Any nearby reflective Materials will automatically be affected by the Planar Reflection Actor as soon as it is added to the level. Static Meshes that are placed in the level will also have their normals used to distort the reflection, allowing for the simulation of waves.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Any nearby reflective Materials will automatically be affected by the Planar Reflection Actor as soon as it is added to the level. Static Meshes that are placed in the level will also have their normals used to distort the reflection, allowing for the simulation of waves.
 
 ### Planar Reflection Actor Properties
 
@@ -171,66 +111,20 @@ While Planar Reflections offer some very realistic reflections, these features d
 
 While enabling and using Planar Reflections in your project will give you crisp and reasonably accurate reflections, this option will have a direct impact on the project's performance. In the following section, we will take a look at the performance impact enabling Planar Reflections will have in a high-end PC project as well as a project that is geared towards mobile devices.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Examples below use the <strong>Kite & Infinity Blade Grass Lands</strong> project for demonstrating the performance impact of the Planar Reflections. You can find this project in the <strong>Marketplace</strong> of the <strong>Epic Games Launcher</strong>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Examples below use the **Kite & Infinity Blade Grass Lands** project for demonstrating the performance impact of the Planar Reflections. You can find this project in the **Marketplace** of the **Epic Games Launcher**.
 
 ### Planar Reflection Performance & Kite Demo
 
 Due to the size and varying height of the Kite demos Landscape terrain, adding and then scaling a single Planar Reflection Actor to encompass the entire level would not work and could lead to very poor performance. Instead, Planar Reflection Actors were strategically placed and scaled to fit areas of the level that needed them. In the following image, we can see what the visual impact Planar Reflections have on water used the Kite demo.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27104583,
-  "caption_left": "Planar Reflections Off",
-  "image_right_id": 27104584,
-  "caption_right": "Planar Reflections On",
-  "image_left": {
-    "id": 27104583,
-    "file_name": "10-plan-refl-ssr-reflections.png",
-    "file_size": 1846746,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T23:32:02.065+00:00",
-    "height": 700,
-    "width": 1280,
-    "storage_key": "8ea92990-a683-43ac-91a8-827aaadc6572",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27104584,
-    "file_name": "11-plan-refl-pr-reflections.png",
-    "file_size": 1824155,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T23:32:02.145+00:00",
-    "height": 700,
-    "width": 1280,
-    "storage_key": "ec76e187-4ca6-48a5-aaa9-c66602655f83",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "8ea92990-a683-43ac-91a8-827aaadc6572",
-  "image_right_storage_key": "ec76e187-4ca6-48a5-aaa9-c66602655f83",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Planar Reflections Off](https://dev.epicgames.com/community/api/documentation/image/8ea92990-a683-43ac-91a8-827aaadc6572)
+
+_Planar Reflections Off_
+
+![Planar Reflections On](https://dev.epicgames.com/community/api/documentation/image/ec76e187-4ca6-48a5-aaa9-c66602655f83)
+
+_Planar Reflections On_
 
 While the visual impact Planar Reflections have on the level is quite dramatic, so is the impact they have on performance. If you take a look at the left hand image below, **Planar Reflection Off**, you will see that the entire level is taking 31 ms to render. If you take a look at the right hand image, **Planar Reflections On**, you will see that the entire level is taking 29.19 ms to render. On top of that, Planar Reflection are adding an additional 23.07 ms of rendering time bring the total time to render the scene with Planar Reflections enabled to around 52 ms.
 
@@ -246,43 +140,13 @@ The reason why Planar Reflections are taking around 31 ms to render is due to th
 
 Due to the size and layout of the Infinity Blade Elven Ruins map, only one Planar Reflection was needed and it was scaled to match the already existing water Static Mesh that was placed in the level. In the following images, we can see the visual impact adding a Planar Reflection has on the look of the water in the Elven Ruins map.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27104585,
-  "caption_left": "Planar Reflections Off",
-  "image_right_id": 27104586,
-  "caption_right": "Planar Reflections On",
-  "image_left": {
-    "id": 27104585,
-    "file_name": "14-plan-refl-ssr-reflections-1.png",
-    "file_size": 2232043,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T23:32:02.222+00:00",
-    "height": 700,
-    "width": 1280,
-    "storage_key": "f7c04fcb-9a62-4f1c-b678-7febf0212f4e",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27104586,
-    "file_name": "15-plan-refl-pr-reflections-1.png",
-    "file_size": 2203111,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T23:32:02.299+00:00",
-    "height": 700,
-    "width": 1280,
-    "storage_key": "3e1ca6d5-b2ce-4968-a0f1-b4e7fcf5968b",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "f7c04fcb-9a62-4f1c-b678-7febf0212f4e",
-  "image_right_storage_key": "3e1ca6d5-b2ce-4968-a0f1-b4e7fcf5968b",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Planar Reflections Off](https://dev.epicgames.com/community/api/documentation/image/f7c04fcb-9a62-4f1c-b678-7febf0212f4e)
+
+_Planar Reflections Off_
+
+![Planar Reflections On](https://dev.epicgames.com/community/api/documentation/image/3e1ca6d5-b2ce-4968-a0f1-b4e7fcf5968b)
+
+_Planar Reflections On_
 
 While adding a Planar Reflection makes the water look more lifelike, the impact it has on performance is quite small when compared to the Kite Demo. If you take a look at the image on the left hand side below, Planar Reflections Off, you can see that without Planar Reflections the scene is costing around 11 ms to render. If you take a look at the image on the right hand side, Planar Reflections On, you can see that with Planar Reflections cost around 1.67 ms to rendering bring the total time to render the level to around 13 ms.
 

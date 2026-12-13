@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Replace assets on a per-culture basis
+
 Asset localization allows you to completely replace one Asset with another on a per-culture basis.
 
 Localized Assets exist in per-culture folders under the **"L10N"** folder within your project Content folder. So if you have an Asset named `/Game/MyFolder/MyAsset` and you want to localize the Asset for French ("fr"), then the localized Asset would be `/Game/L10N/fr/MyFolder/MyAsset`.
@@ -12,13 +14,15 @@ The **Content Browser** has options to help you manage localized Assets. These c
 
 Localized Assets are not hot-reloaded if the culture is changed at runtime, as content hot-reloading is only available in the Editor. If you plan to support dynamic culture changing at runtime, you might need to restart your game for those changes to take effect. Restarting the game purges and reloads the localized Assets.
 
-Assets containing bytecode (such as Blueprints) cannot be localized, as these can be nativized into C++. These Assets cannot be replaced at runtime.
+> [!NOTE]
+>
+> Assets containing bytecode (such as Blueprints) cannot be localized, as these can be nativized into C++. These Assets cannot be replaced at runtime.
 
 ## Localizing Fonts
 
 Font localization can happen in one of two ways:
 
-* You can use [composite fonts](https://dev.epicgames.com/documentation/unreal-engine/font-asset-and-editor-in-unreal-engine?application_version=5.8) to produce a single font Asset that works for all cultures.
+* You can use [composite fonts](font-asset-and-editor-in-unreal-engine.md) to produce a single font Asset that works for all cultures.
 * You can use Asset localization to produce separate font Assets for each culture.
 
 The second option is only recommended if your project doesn't support dynamic culture changing at runtime, and doesn't display any unrestricted user-defined text (such as player names, or a chat window). In all other cases the first option will provide a better result.
@@ -27,7 +31,9 @@ The second option is only recommended if your project doesn't support dynamic cu
 
 Dialogue localization is centered around the **Dialogue Wave** Asset type, which allows you to define spoken text (and optional subtitle overrides) that are gathered through the standard localization pipeline gather step.
 
-Dialogue Waves themselves are not a full dialogue or conversation system. They simply provide a way to say "Line **X** is spoken from person **A** to persons **B**, **C**, or **D**", using a designated Sound Wave for each combination. The number of unique Sound Waves that you need for each language might vary, depending on the rules of the language. However, that concern is encapsulated within the Dialogue Wave. As a result, you only need to play it with the correct context, and you'll get the accurately localized result.
+> [!NOTE]
+>
+> Dialogue Waves themselves are not a full dialogue or conversation system. They simply provide a way to say "Line **X** is spoken from person **A** to persons **B**, **C**, or **D**", using a designated Sound Wave for each combination. The number of unique Sound Waves that you need for each language might vary, depending on the rules of the language. However, that concern is encapsulated within the Dialogue Wave. As a result, you only need to play it with the correct context, and you'll get the accurately localized result.
 
 **Unreal Engine (UE)** also provides a series of utilities to aid in the recording and management of localized dialogue. You do not have to use these utilities to localize dialogue in UE, but they do automate a lot of the work.
 
@@ -40,7 +46,9 @@ Keep in mind the following information about Dialogue Sheets:
 
 Once audio has been recorded from these Dialogue Sheets, the audio file should be named as defined by the **AudioFileName** field, and placed into a culture sub-folder (for example, `MyRecordedAudio/fr`). This can then be imported into UE using the import dialogue step, to produce the correct **Dialogue** and **Sound Wave Assets** (this can be done iteratively as new audio becomes available).
 
-The default dialogue filename format guarantees uniqueness, but is not very readable by users. This can be changed using the **Dialogue Filename Format** setting under the **Audio** section of your **Project Settings**. The filename format you use should be decided before starting to record any audio, because it will be difficult to change later.
+> [!NOTE]
+>
+> The default dialogue filename format guarantees uniqueness, but is not very readable by users. This can be changed using the **Dialogue Filename Format** setting under the **Audio** section of your **Project Settings**. The filename format you use should be decided before starting to record any audio, because it will be difficult to change later.
 
 Due to the relatively high cost of translating dialogue compared to translating text, it is expected that dialogue localization will only begin once the script is finalized, and will follow this workflow.
 
@@ -63,4 +71,4 @@ A common use-case of this would be allowing the player to choose to have audio i
 	+Audio=DialogueWave
 ```
 
-Now you can assign a unique culture to this Asset group, without affecting the rest of your project. See the [Managing the Active Culture](https://dev.epicgames.com/documentation/unreal-engine/managing-the-active-culture-at-runtime?application_version=5.8) page for more information.
+Now you can assign a unique culture to this Asset group, without affecting the rest of your project. See the [Managing the Active Culture](managing-the-active-culture-at-runtime.md) page for more information.

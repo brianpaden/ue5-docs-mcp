@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+API references for visual scripting node references in Unreal Engine
+
 ## Overview
 
 Unreal Engine provides several different node-based visual scripting tools to help you perform various tasks directly within the Unreal Editor. Below is a table of various node references available for you to use in the Unreal Editor.

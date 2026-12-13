@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+The User Guide is the go-to source to learn the different parts of Blueprints and nodes that are available to use within Blueprint graphs.
+
 ## Blueprint Classes
 
 A **Blueprint Class**, often shortened as **Blueprint**, is an asset that allows content creators to easily add functionality on top of existing gameplay classes.
@@ -23,12 +25,18 @@ enabling you to dynamically adjust the look and feel of the new Object or Actor.
 
 The **EventGraph** of a Blueprint contains a node graph that uses events and function calls to perform actions in response to gameplay events associated with the Blueprint. This is used to add functionality that is common to all instances of a Blueprint. This is where interactivity and dynamic responses are setup. For example, a light Blueprint could respond to a damage event by turning off its `LightComponent` and changing the material used by its mesh. This would automatically provide this behavior to all instances of the light Blueprint.
 
+- [EventGraph](event-graph-in-unreal-engine.md) — Uses events and function calls to perform actions in response to Blueprint events.
 
+- [Graphs](graphs-in-unreal-engine.md) — Node graph that uses events and function calls to perform actions in response to events associated with the Blueprint.
 
 ## Organizing and Reusing Script
 
 As you create more script in your Blueprints, you may find there are certain sections of script you frequently reuse. **Functions** and **Macros** both enable you to reuse sections of script,
 although each method has different strengths and use cases.
-For more on the key differences between Functions and Macros, see the [Blueprint Best Practices guide](https://dev.epicgames.com/documentation/unreal-engine/blueprint-best-practices-in-unreal-engine?application_version=5.8).
+For more on the key differences between Functions and Macros, see the [Blueprint Best Practices guide](blueprint-best-practices-in-unreal-engine.md).
 
 You can also collapse sections of your Graph into nested Graphs for organization.
+
+- [Function Calls](function-calls-in-unreal-engine.md) — Nodes that execute both code-defined and user-defined functions of a target Actor or Object.
+
+- [Using Macro Libraries](using-macro-libraries-in-unreal-engine.md) — Macros inside a Macro Library are used to increase the health and scale of an Actor.

@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+Learn about common situations that can impact your application's performance, and techniques to avoid performance issues.
+
 Each section below outlines a situation that can impact your application's performance, and gives guidelines for alternative approaches and workarounds that can help deal with any issues you may be experiencing.
 
 ## Before You Proceed
 
-If you are unfamiliar with performance profiling in Unreal Engine, we strongly recommend that you read [Introduction to Performance Profiling and Configuration](https://dev.epicgames.com/documentation/unreal-engine/introduction-to-performance-profiling-and-configuration-in-unreal-engine?application_version=5.8) to establish foundational knowledge in this topic before you continue reading the sections below.
+If you are unfamiliar with performance profiling in Unreal Engine, we strongly recommend that you read [Introduction to Performance Profiling and Configuration](introduction-to-performance-profiling-and-configuration-in-unreal-engine.md) to establish foundational knowledge in this topic before you continue reading the sections below.
 
 ## Managed Objects, Garbage Collection, and Processing Spikes
 
@@ -55,73 +57,76 @@ The Tick event in tickable UObjects and Actors provides a way to create logic th
 
 In particular, it is often suboptimal to use logic that checks if a variable has changed on each frame, such as in the following example. One class uses Tick to repeatedly check to see when another class's variable changes.
 
-```json
+**AMyActor class**
+
+```cpp
+UCLASS()
+class AMyActor : public AActor
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "AMyActor class",
-  "code_preview": "UCLASS()\nclass AMyActor : public AActor\n{\n\tGENERATED_BODY()\npublic:\n\t//Set this reference in the details panel.\n\tUPROPERTY(BlueprintReadOnly, EditAnywhere)\n\tAChildActor* ChildActor;\n\nprotected:\n",
-  "lines_of_code": 23,
-  "id": 44641,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NDY0MSwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjQ0OjUyKzAwOjAwIn0=--97030f06939dd60f0ef0fa6b35b713147022dae46a5ef8574c178231a80af0ca",
-  "settings": {
-    "is_hidden": false
-  }
-}
+	GENERATED_BODY()
+public:
+	//Set this reference in the details panel.
+	UPROPERTY(BlueprintReadOnly, EditAnywhere)
+	AChildActor* ChildActor;
+
+protected:
 ```
 
-```json
+<!-- truncated: 10 of 23 lines --> — see [source](common-memory-and-cpu-performance-considerations-in-unreal-engine.md)
+
+**AChildActor class**
+
+```cpp
+UCLASS()
+class AChildActor : public AActor
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "AChildActor class",
-  "code_preview": "UCLASS()\nclass AChildActor : public AActor\n{\n\tGENERATED_BODY()\npublic:\nint32 getMyInt(){\n\treturn MyInt;\n}\nprivate:\n\tint32 myInt = 0;\n",
-  "lines_of_code": 11,
-  "id": 44642,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NDY0MiwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjQ0OjUyKzAwOjAwIn0=--65609ed084ac3823febf5ad45182aae94f837c7d67f5eded22d30a103e15fc6f",
-  "settings": {
-    "is_hidden": false
-  }
+	GENERATED_BODY()
+public:
+int32 getMyInt(){
+	return MyInt;
 }
+private:
+	int32 myInt = 0;
 ```
+
+<!-- truncated: 10 of 11 lines --> — see [source](common-memory-and-cpu-performance-considerations-in-unreal-engine.md)
 
 Instead of using tick to monitor the value, you can create a custom setter function to wrap around the operation to change the variable, then call another function or event that performs the needed logic only when you change that value.
 
 The following example includes the classes from the last example, but now uses a callback to perform an action only when a variable has changed:
 
-```json
+**AMyActor class**
+
+```cpp
+UCLASS()
+class AMyActor : public AActor
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "AMyActor class",
-  "code_preview": "UCLASS()\nclass AMyActor : public AActor\n{\n\tGENERATED_BODY()\n\npublic:\n\tvoid OnChildIntChanged(int32 NewValue)\n{\n\t\tif (newValue &gt; 3)\n\t\t{\n",
-  "lines_of_code": 20,
-  "id": 44643,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NDY0MywidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjQ0OjUyKzAwOjAwIn0=--b0dbac0da296f876b17dd0b8c17741067d615ffaa87f3dfe72e9320b4beadfb7",
-  "settings": {
-    "is_hidden": false
-  }
-}
+	GENERATED_BODY()
+
+public:
+	void OnChildIntChanged(int32 NewValue)
+{
+		if (newValue > 3)
+		{
 ```
 
-```json
+<!-- truncated: 10 of 20 lines --> — see [source](common-memory-and-cpu-performance-considerations-in-unreal-engine.md)
+
+**AChildActor class**
+
+```cpp
+UCLASS()
+class AChildActor : public AActor
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "AChildActor class",
-  "code_preview": "UCLASS()\nclass AChildActor : public AActor\n{\n\tGENERATED_BODY()\n\npublic:\n\t//Set this reference in the details panel.\n\tUPROPERTY(BlueprintReadOnly, EditAnywhere)\n\tAMyActor* ParentActor;\n\n",
-  "lines_of_code": 24,
-  "id": 44644,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NDY0NCwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjQ0OjUyKzAwOjAwIn0=--c8f02b0ca69ef98ca3f20cd6fb20c30f79c914e92d396147aaa49c12ee5d028f",
-  "settings": {
-    "is_hidden": false
-  }
-}
+	GENERATED_BODY()
+
+public:
+	//Set this reference in the details panel.
+	UPROPERTY(BlueprintReadOnly, EditAnywhere)
+	AMyActor* ParentActor;
 ```
+
+<!-- truncated: 9 of 24 lines --> — see [source](common-memory-and-cpu-performance-considerations-in-unreal-engine.md)
 
 This ensures that the logic only runs when your variable changes instead of querying a value each frame.
 
@@ -172,32 +177,16 @@ Because the game thread handles a large amount of logic, it is important to prof
 
 UE has several resources for adding your own parallel processing logic:
 
-- [Tasks System](https://dev.epicgames.com/documentation/unreal-engine/tasks-systems-in-unreal-engine?application_version=5.8) provides a robust and relatively lightweight framework for dividing up logic into tasks that can be executed in parallel on separate threads.
+- [Tasks System](tasks-systems-in-unreal-engine.md) provides a robust and relatively lightweight framework for dividing up logic into tasks that can be executed in parallel on separate threads.
 - [FRunnable](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/HAL/FRunnable?application_version=5.5) provides the most direct, low-level interface for executing a function on an arbitrary thread. This should be avoided unless you know what you’re doing, and have justification for using a dedicated thread instead of the thread pool.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Use caution when creating your own threaded logic, as it can result in <i>race conditions</i>, where errors occur if operations happen in an unexpected order.  ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Use caution when creating your own threaded logic, as it can result in *race conditions*, where errors occur if operations happen in an unexpected order.
 
-Additionally, the [Threaded Rendering](https://dev.epicgames.com/documentation/unreal-engine/threaded-rendering-in-unreal-engine?application_version=5.8) page provides insight into rendering-specific threaded logic.
+Additionally, the [Threaded Rendering](threaded-rendering-in-unreal-engine.md) page provides insight into rendering-specific threaded logic.
 
 ## Shader Compilation, Framerate Hitches, and PSO Caching
 
 Unreal Engine compiles material instructions into shaders to prepare them for execution on the GPU. While materials' overall performance improves significantly once compilation is finished, the act of compiling shaders can result in significant processing spikes, which in turn causes momentary but noticeable framerate hitches.
 
-To counteract this, UE implements **PSO caching**. You can either [gather PSOs manually](https://dev.epicgames.com/documentation/unreal-engine/manually-creating-bundled-pso-caches-in-unreal-engine?application_version=5.8) by playing and testing your application, or use [PSO precaching](https://dev.epicgames.com/documentation/unreal-engine/pso-precaching-for-unreal-engine?application_version=5.8) to automatically generate them. In either case, the idea is to make a recording of every possible state that your graphics card will render when the application is running, then cache that data and bundle it up to use in subsequent builds. This dramatically reduces the amount of shader compilation that has to happen at runtime, as you can load most of them in advance instead, and therefore reduces the amount of hitching users experience when loading new areas and materials.
+To counteract this, UE implements **PSO caching**. You can either [gather PSOs manually](manually-creating-bundled-pso-caches-in-unreal-engine.md) by playing and testing your application, or use [PSO precaching](pso-precaching-for-unreal-engine.md) to automatically generate them. In either case, the idea is to make a recording of every possible state that your graphics card will render when the application is running, then cache that data and bundle it up to use in subsequent builds. This dramatically reduces the amount of shader compilation that has to happen at runtime, as you can load most of them in advance instead, and therefore reduces the amount of hitching users experience when loading new areas and materials.

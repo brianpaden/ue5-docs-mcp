@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn to create vertex colors with the Paint Vertex Colors modeling tool.
+
 The **Paint Vertex Colors** tool adds color values to the vertices of a mesh (including nanite meshes). The painted values are stored in the R, G, B, and A channels. You can use the tool for many workflows, such as:
 
 - Editing imported vertex colors
@@ -12,81 +14,25 @@ The **Paint Vertex Colors** tool adds color values to the vertices of a mesh (in
 
 ![Paint Vertex Colors Tool](https://dev.epicgames.com/community/api/documentation/image/be27773f-f37f-4828-b4ba-b029ec49261e)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To visualize vertex colors outside of the tool, from the <strong>Viewport</strong> toolbar, click <strong>Show &gt; Advance &gt; Vertex Colors</strong>. However, the visibility feature does not work on Nanite-enabled meshes.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> To visualize vertex colors outside of the tool, from the **Viewport** toolbar, click **Show > Advance > Vertex Colors**. However, the visibility feature does not work on Nanite-enabled meshes.
 
 ## Asset and Instance Vertex Colors
 
-The Paint Vertex Colors tool is similar to the **Mesh Paint Mode**. However, the tool only adds vertex colors to the static mesh asset and does not create unique vertex colors for static mesh instances. Instances of a static mesh asset share the same vertex data, making the Paint Vertex Colors tool available for Nanite geometry. To learn more about Nanite and its supported features, see [Nanite Virtualized Geometry.](https://dev.epicgames.com/documentation/unreal-engine/nanite-virtualized-geometry-in-unreal-engine?application_version=5.5)
+The Paint Vertex Colors tool is similar to the **Mesh Paint Mode**. However, the tool only adds vertex colors to the static mesh asset and does not create unique vertex colors for static mesh instances. Instances of a static mesh asset share the same vertex data, making the Paint Vertex Colors tool available for Nanite geometry. To learn more about Nanite and its supported features, see [Nanite Virtualized Geometry.](nanite-virtualized-geometry-in-unreal-engine.md)
 
-To perform instance vertex painting (vertex colors stored on the component in the level), use the **Mesh Paint Mode**. To learn more, see [Mesh Paint Mode](https://dev.epicgames.com/documentation/unreal-engine/mesh-paint-mode-in-unreal-engine?application_version=5.8).
+To perform instance vertex painting (vertex colors stored on the component in the level), use the **Mesh Paint Mode**. To learn more, see [Mesh Paint Mode](mesh-paint-mode-in-unreal-engine.md).
 
 | Color Type | Description |
 | --- | --- |
 | **Asset Vertex Colors** | Vertex colors stored on the asset. All instances of the asset share the same data set. Usable on nanite meshes. |
 | **Instance Vertex Colors** | Unique vertex colors are created per instance of an asset. Usable in the Mesh Paint Mode only. You cannot use it for Nanite-enabled meshes as per-component vertex colors are not supported. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Although instance color vertex data is not available, you can establish unique vertex colors for an asset using the following:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "Storing data in individual R, G, B, or A channels",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "Setting <a href=\"working-with-content/modeling-and-geometry-scripting/modeling-mode/understanding-polygroups\">PolyGroup layers</a>",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Although instance color vertex data is not available, you can establish unique vertex colors for an asset using the following:
+>
+> - Storing data in individual R, G, B, or A channels
+> - Setting [PolyGroup layers](working-with-content/modeling-and-geometry-scripting/modeling-mode/understanding-polygroups)
 
 ## Accessing the Tool
 
@@ -94,8 +40,8 @@ To perform instance vertex painting (vertex colors stored on the component in th
 
 You can access the **Paint Vertex Colors** tool from the following:
 
-- **Modeling Mode** ****>**Deform** category. To learn more, see [Modeling Mode Overview](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8).
-- **Skeleton Editor** ****>**Editing Tools **> Skin**** category. To learn more, see [Skeleton Editing](https://dev.epicgames.com/documentation/unreal-engine/skeleton-editing-in-unreal-engine?application_version=5.8).
+- **Modeling Mode** ****>**Deform** category. To learn more, see [Modeling Mode Overview](modeling-mode-in-unreal-engine.md).
+- **Skeleton Editor** ****>**Editing Tools **> Skin**** category. To learn more, see [Skeleton Editing](skeleton-editing-in-unreal-engine.md).
 
 ## Using Paint Vertex Colors
 
@@ -138,26 +84,10 @@ The tool consists of **Quick Actions** and **Utility** sections to help create a
 | **Copy to other LODs** | Copy current values to any LODs defined on the mesh. |
 | **Copy to High Res LOD** | Copy current values to a specific LOD defined on the mesh. |
 
-Once you are done using the tool, you can accept or cancel the changes in the [Tool Confirmation](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8) panel.
+Once you are done using the tool, you can accept or cancel the changes in the [Tool Confirmation](modeling-mode-in-unreal-engine.md) panel.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can use the <strong>Bake Vertex Colors</strong> tool to copy your vertex color data to another static mesh. However, the more the vertex positions differ, the less accurate the vertex colors will be.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> You can use the **Bake Vertex Colors** tool to copy your vertex color data to another static mesh. However, the more the vertex positions differ, the less accurate the vertex colors will be.
 
 ### Hotkeys
 

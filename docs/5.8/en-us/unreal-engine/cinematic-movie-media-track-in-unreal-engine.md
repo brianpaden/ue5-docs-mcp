@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+The Media Track provides controls for the playback of movies and images from Sequencer using Unreal Engine's Media Framework features.
+
 Sequencer can control the playback of any Media Source by using a **Media Track**and assigned **Media Source** and **Media Texture** assets. Sequencer will also create internal Media Players when playing back your media source so you do not need to create a Media Player asset.
 
 In this How-to, we create a new Level Sequence, assign a Media Track and point it to our EXR image sequence which plays back when we play in our Level.
@@ -12,7 +14,9 @@ In this How-to, we create a new Level Sequence, assign a Media Track and point i
 
 ## Steps
 
-For this How-to, we are using a new **Blank Blueprint Project**. You will also need a series of EXR or PNG  images to use for your Media Source. If you do not have a set of images to use, you can download this [UE4 Logo](https://epicgames.box.com/s/fsxw4c9llathxzk8dwof302d1tba4ow1) set of images for use in this guide.
+> [!NOTE]
+>
+> For this How-to, we are using a new **Blank Blueprint Project**. You will also need a series of EXR or PNG  images to use for your Media Source. If you do not have a set of images to use, you can download this [UE4 Logo](https://epicgames.box.com/s/fsxw4c9llathxzk8dwof302d1tba4ow1) set of images for use in this guide.
 
 1. Inside your project, right-click in the **Content Browser** and under **Media**, select **Img Media Source** and give it any name.
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/90458b48-82a8-45da-8d97-1c1e2d080a8f/mediatrack_02.png "MediaTrack_02.png")
@@ -21,7 +25,9 @@ For this How-to, we are using a new **Blank Blueprint Project**. You will also 
 3. In the **Content Browser**, right-click then under **Media**, create a **Media Texture** asset.
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/938bacc9-546d-490f-8761-6cb1270da4fc/mediatrack_04-1.png "MediaTrack_04-1.png")
 
-   Typically you would create a **Media Player** asset and an associated **Media Texture**. When we use the **Media Track** in **Sequencer**, each Media Track will automatically create an internal Media Player to handle playback on-demand.
+   > [!NOTE]
+   >
+   > Typically you would create a **Media Player** asset and an associated **Media Texture**. When we use the **Media Track** in **Sequencer**, each Media Track will automatically create an internal Media Player to handle playback on-demand.
 4. From the Main Toolbar, click **Cinematics** then select **Add Level Sequence** and choose any name and save location. 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b0e4c1af-bd49-4c0f-9d0f-c860fda02587/mediatrack_06.png "MediaTrack_06.png")
 5. Open the Level Sequence, then click the **Track** button and select the **Media Track** option. 
@@ -34,12 +40,16 @@ For this How-to, we are using a new **Blank Blueprint Project**. You will also 
 7. Stretch the Media to frame **520** and move the end marker to the end of the sequence. 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8e1fb61f-1346-46eb-b660-7fe00ab415ab/mediatrack_10.png "MediaTrack_10.png")
 
-   Currently, the Media section does not automatically size itself to the length of the Media which is why we are stretching it to fill the section.  In a future release, we hope to have it automatically resize itself.
+   > [!NOTE]
+   >
+   > Currently, the Media section does not automatically size itself to the length of the Media which is why we are stretching it to fill the section.  In a future release, we hope to have it automatically resize itself.
 8. Right-click on the Media, then under **Properties**, set the **Media Texture** to your **Media Player** asset. 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9df49272-c060-4778-94dd-2ed23bd9cc4f/mediatrack_11-1.png "MediaTrack_11-1.png")
    Whenever you add a Media Track, you will need to go into the  **Properties** and define the **Media Texture** to associate the Media Track with. This Media Texture will receive the video output of the video that is being played.
 
-   You can reuse the same Media Texture from multiple sections, but you will need to make sure that no two sections write to the same Media Texture at the same time.
+   > [!TIP]
+   >
+   > You can reuse the same Media Texture from multiple sections, but you will need to make sure that no two sections write to the same Media Texture at the same time.
 9. Select your Level Sequence in the Level, then in the **Details**panel, enable **Auto Play**.
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7e0faef2-091d-4628-b986-2d4f91dc23a7/mediatrack_12.png "MediaTrack_12.png")
 10. From the **Modes**panel under **Basic**, drag a **Plane** into the Level and resize and rotate as desired.
@@ -54,11 +64,15 @@ For this How-to, we are using a new **Blank Blueprint Project**. You will also 
 
 When you play in the Editor, the video will start playing back as indicated by the Level Sequence which is set to auto play. You can also scrub through the Media inside the Sequencer Editor which will scrub the video playback.
 
+[Video: 0\_8777j7c4](https://dev.epicgames.com/community/api/cms/videos/0_8777j7c4/embed.html)
+
 ## Additional Information
 
 The **Media Track** currently works best with **Img Media Source** objects for images sequences, particularly EXR sequences.
 
-MP4 movies and other movie formats are supported but are experimental, as is rendering out Media Tracks.
+> [!WARNING]
+>
+> MP4 movies and other movie formats are supported but are experimental, as is rendering out Media Tracks.
 
 When optimizing playback of Media Tracks, there are a few things to configure.
 

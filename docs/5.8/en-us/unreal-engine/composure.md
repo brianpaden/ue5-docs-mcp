@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+The new Composure plugin renews support for real‑time compositing pipelines in Unreal Engine, and intends to replace the Legacy Composure plugin.
+
 ### Our Motivation
 
 **Composure** provides a viable platform for real-time compositing with both live video input as well as file / image media plates. This fills a critical gap in Unreal Engine's **virtual production** capabilities.
@@ -31,7 +33,7 @@ While final-quality composited shots will be possible, it is more likely that Fi
 
 While the reintroduced Composure in Unreal Engine 5.7 is technically Experimental, the existing feature set is officially documented and is prioritized to avoid confusion about versions. Going forward, the prior / existing system will be branded as **Legacy Composure**. Documentation for Legacy Composure will not be updated. You can find Legacy Composure in the Unreal Engine 5.6 documentation here:
 
-[Real-Time Compositing with Composure](https://dev.epicgames.com/documentation/unreal-engine/realtime-compositing-with-composure-in-unreal-engine?application_version=5.5)
+[Real-Time Compositing with Composure](realtime-compositing-with-composure-in-unreal-engine.md)
 
 The prior / existing Legacy Composure can still be accessed from the **Virtual Production** menu for any user who still relies on it. The old system will likely remain for several releases until the new system takes hold.
 
@@ -64,14 +66,14 @@ Users may skip meshes, and composite scene capture layers in 2D over the main re
 
 ## Getting Started
 
-1. Add a **Cine Camera Actor** to your level. This camera should mirror the real camera. It will be used as the source of projection for other renders. Optional: Calibrated lens file component. Follow our [Lens Calibration Quick Start Guide](https://dev.epicgames.com/documentation/en-us/unreal-engine/camera-lens-calibration-quick-start-for-unreal-engine) to match the lens distortion between the physical camera lens and the engine cine camera for accurate compositing and occlusion. Optional: Live link components for tracking & FIZ data.
+1. Add a **Cine Camera Actor** to your level. This camera should mirror the real camera. It will be used as the source of projection for other renders. Optional: Calibrated lens file component. Follow our [Lens Calibration Quick Start Guide](camera-lens-calibration-quick-start-for-unreal-engine.md) to match the lens distortion between the physical camera lens and the engine cine camera for accurate compositing and occlusion. Optional: Live link components for tracking & FIZ data.
 2. Open the Composure window, under **Window > Virtual Production > Composure**.
 3. Click **Place Composite Actor** to add to your level: ![Place-composite-mesh-actor](https://dev.epicgames.com/community/api/documentation/image/c24b254b-dcef-43a8-92a9-02a71a3b8bd3) It should come preconfigured with 3 layers: ![Composite-actor-layers](https://dev.epicgames.com/community/api/documentation/image/081a1a66-fe5d-41cb-b166-cb368fe6b652) Main Render Layer: `MainRenderLayer` Shadow & Reflection Catcher Layer (deselected): `ShadowReflectionLayer` **Plate Laye****r**: `PlateLayer`
 4. Point the **Composite Actor** to your `CineCameraActor`, and update the **Render Resolution** to match your desired output resolution. ![Point-the-cine-camera](https://dev.epicgames.com/community/api/documentation/image/3787f0db-7df4-440a-8082-5fd8e8312b39)
 5. Select the `PlateLayer` and click **+** to **Place** **Composite Mesh Actor** in your level. ![Place-composite-mesh-actor-in-menu](https://dev.epicgames.com/community/api/documentation/image/b144b32e-6d28-43e4-ad17-7f5125379c74) Right-click the actor and select **Default Lit Masked** material type to catch CG shadows & reflections, and rough keying with alpha-masked edges. Right-click the actor and select **Default Unlit Alpha Composite** material type for keying plates while preserving good alpha quality (no shadows and reflections). Optionally update its **Material Type** given your use case, by right-clicking on the added mesh (or with the Material Type option exposed on the Composite Mesh Actor). ![Default-lit-and-unlit-options](https://dev.epicgames.com/community/api/documentation/image/689eb7fe-5229-47f4-aad2-2c6ea9e51740)
 6. On the `PlateLayer`, update the **Texture** with your live video input. Note that a (live video) media profile texture can be selected here directly. ![Texture-input-menu](https://dev.epicgames.com/community/api/documentation/image/bc79cb98-0cc3-45b1-9ee6-74ecaa0d8776)
 7. Add a **Hero CG Mesh** into the scene (for example, **SM\_MatPreviewMesh\_01**).
-8. Optionally **select** the `ShadowReflectionCatcher` layer, then select the CG actor from which we want to catch shadows & reflections. ![Shadow-reflection-layer-selected](https://dev.epicgames.com/community/api/documentation/image/df8b24c2-559f-41b8-8738-8decc4171751)
+8. Optionally **select** the `ShadowReflectionCatcher` layer, then select the CG actor from which we want to catch shadows & reflections. > [!NOTE] > The **Shadow Reflection Catcher** layer is the most expensive layer, since it creates two scene captures. It can be replaced with the much faster **Single Light Shadow** layer to trade quality for performance. ![Shadow-reflection-layer-selected](https://dev.epicgames.com/community/api/documentation/image/df8b24c2-559f-41b8-8738-8decc4171751)
 9. Pilot the cine camera. ![Image-of-airplane-icon-in-the-composure-tab](https://dev.epicgames.com/community/api/documentation/image/8adc7ad1-b8a1-45d5-a7c8-4b2c788ed36b)
 
 Example resulting composite:
@@ -102,24 +104,9 @@ A **Composite Mesh Actor** with its built-in composite mesh component are conven
 
 ![Material-type-for-the-composite-mesh-actor](https://dev.epicgames.com/community/api/documentation/image/4c637831-1c05-4411-8221-29473f1c73e0)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This actor is only exposed for convenient access to plugin materials: any mesh / material combination can be used as a plate layer composite mesh. \n\nMaterial instances can also be created from the default plugin materials to adjust properties such as <b>Metallic</b>, <b>Specular</b> and <b>Roughness</b>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This actor is only exposed for convenient access to plugin materials: any mesh / material combination can be used as a plate layer composite mesh. 
+> Material instances can also be created from the default plugin materials to adjust properties such as **Metallic**, **Specular** and **Roughness**.
 
 ### Automatically Managed Components
 
@@ -179,7 +166,7 @@ The **Layer Base Class** exposes default properties such as **Enabled**, **Solo*
 
 | Property | Description |
 | --- | --- |
-| **Composite Meshes** | Receives the projected plate texture, marked as holdout in the main render, but re-renders separately in a built-in custom render pass. |
+| **Composite Meshes** | Receives the projected plate texture, marked as holdout in the main render, but re-renders separately in a built-in custom render pass. > [!NOTE] > The separate render is automatically dilated to hide aliasing artifacts under smoothed **Temporal Super Resolution (TSR)** primitive alpha holdout edges. |
 | **Texture** | Plate source texture (`Texture2D` or `MediaTexture`), usually selected from a **Media Profile** video input. |
 | **Media Passes** | Passes applied before rendering as a series of pre-processing steps onto the plate. Media passes will usually host passes such as the **Centered Scale** pass (to counteract overscan) or the **Color Keyer** pass. |
 | **Layer Passes** | Passes applied during post-processing, before integration with other layers. |
@@ -205,7 +192,7 @@ For comparison, when the **Texture** mode is enabled on the plate layer, the pi
 | --- | --- |
 | **Actors** | List of meshes that auto‑drives the capture’s `ShowOnlyComponents`. |
 | **Custom Render Pass** | Optionally runs as a **Custom Render Pass** inline with the main renderer. Custom Render Passes are fast, minimal scene captures without lighting and anti-aliasing. |
-| **Layer Passes** | Render target processing passes, for example **SMAA** or **FXAA** on an aliased custom render pass. |
+| **Layer Passes** | Render target processing passes, for example **SMAA** or **FXAA** on an aliased custom render pass. > [!NOTE] > The **Scene Capture** layer automatically creates a scene capture component on the **Composite Actor**. Its properties can be further adjusted as needed. |
 
 ### Single Light Shadow
 
@@ -219,7 +206,7 @@ Through its use of custom render passes for depth rendering, this layer is signi
 
 | Property | Description |
 | --- | --- |
-| **Light** | The reference light, whose exact transform will be used to render a shadow map. |
+| **Light** | The reference light, whose exact transform will be used to render a shadow map. > [!WARNING] > Please make sure the light is aligned to your shadow-casting scene by **piloting the light**. Only directional lights are currently supported. |
 | **Orthographic Width** | The desired width (in world units) of the shadow map view (ignored if light is not directional). Reduce size to only contain the shadow casting geometry in view of the light. |
 | **Shadow Map Resolution** | Resolution of the shadow map texture. Lower resolutions will cause more blurry shadows, but require a higher shadow bias. |
 | **Shadow Strength** | Basic shadow strength multiplier, from 0 to 1. |
@@ -253,49 +240,17 @@ Through its use of custom render passes for depth rendering, this layer is signi
 
 ![Pipeline-with-a-special-layer](https://dev.epicgames.com/community/api/documentation/image/2037cbca-500d-4c78-8e8a-e879f882c3b5)
 
-For more information, see the next section on [Passes](https://dev.epicgames.com/documentation/unreal-engine/composure?application_version=5.8#passes).
+For more information, see the next section on [Passes](composure.md#passes).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "One important use case involves two <b>OpenColorIO (OCIO)</b> passes to preserve the Unreal Engine’s tonecurve look while forcing the render to be HDR Linear (on the Composite Actor). Without <b>Academy Color Encoding Specification (ACES 2.0)</b>, the colors are not perfectly preserved—however, this works well enough in practice.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> One important use case involves two **OpenColorIO (OCIO)** passes to preserve the Unreal Engine’s tonecurve look while forcing the render to be HDR Linear (on the Composite Actor). Without **Academy Color Encoding Specification (ACES 2.0)**, the colors are not perfectly preserved—however, this works well enough in practice.
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/055c6083-0633-4d9c-9d35-7dcfc6591cf5)
 
-Please refer to the Open Color IO documentation: [Color Management with Open Color IO](https://dev.epicgames.com/documentation/unreal-engine/color-management-with-opencolorio-in-unreal-engine?application_version=5.8).
+Please refer to the Open Color IO documentation: [Color Management with Open Color IO](color-management-with-opencolorio-in-unreal-engine.md).
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Forcing the main render to HDR Linear can help avoid incorrect blending artifacts, which could manifest as overlight bright colors in alpha gradients.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Forcing the main render to HDR Linear can help avoid incorrect blending artifacts, which could manifest as overlight bright colors in alpha gradients.
 
 ## Passes
 
@@ -338,11 +293,11 @@ Please refer to the Open Color IO documentation: [Color Management with Open Col
 
 ### Color Grade
 
-`UCompositePassColorGrade`: Apply regular Unreal Engine color grading. See tonemapper documentation for color grading controls: [Color Grading and the Filmic Tonemapper](https://dev.epicgames.com/documentation/unreal-engine/color-grading-and-the-filmic-tonemapper-in-unreal-engine?application_version=5.8).
+`UCompositePassColorGrade`: Apply regular Unreal Engine color grading. See tonemapper documentation for color grading controls: [Color Grading and the Filmic Tonemapper](color-grading-and-the-filmic-tonemapper-in-unreal-engine.md).
 
 ### OpenColorIO
 
-`UCompositePassOpenColorIO`: Applies an `OpenColorIO` transform. See our documentation on `OpenColorIO` here: [OpenColorIO Quick Start Guide](https://dev.epicgames.com/documentation/unreal-engine/opencolorio-quick-start-for-unreal-engine?application_version=5.8).
+`UCompositePassOpenColorIO`: Applies an `OpenColorIO` transform. See our documentation on `OpenColorIO` here: [OpenColorIO Quick Start Guide](opencolorio-quick-start-for-unreal-engine.md).
 
 ### FXAA
 
@@ -356,21 +311,6 @@ Please refer to the Open Color IO documentation: [Color Management with Open Col
 
 `UCompositePassDistortion`: Applies Distort using the lens distortion scene-view extension.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This pass is automatically applied, and only accessible via code or Blueprint. \n\nFollow our <a href=\"https://dev.epicgames.com/documentation/en-us/unreal-engine/camera-lens-calibration-quick-start-for-unreal-engine\">Lens Calibration Quick Start Guide</a> to learn more about lens distortion.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This pass is automatically applied, and only accessible via code or Blueprint. 
+> Follow our [Lens Calibration Quick Start Guide](camera-lens-calibration-quick-start-for-unreal-engine.md) to learn more about lens distortion.

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Configuring Capture Manager in Live Link Hub.
+
 ## General Settings
 
 The **Capture Manager** settings in **Live Link Hub** can be accessed through the **Settings** menu.

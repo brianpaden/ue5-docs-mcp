@@ -4,11 +4,15 @@
 
 > Application Version: 5.8
 
+Adjust performance in project-specific ways with the Significance Manager
+
 Meeting performance targets for a shipping game generally includes reducing scene complexity in order to meet the target resolution or frame rate. Level-of-detail systems for geometry, animation, and even audio are commonly used, but there are some cases where these distance-based, per-Actor methods are not sufficient. This is especially true in the case of multiplayer games with high numbers of players or AI-controlled characters that can converge in a single area.
 
 The **Significance Manager** provides a centralized framework that supports the ability to write flexible, project-specific code for evaluating and prioritizing Objects relative to one another. Using this evaluation, Objects can modify their behavior by doing things like shutting off **Components** like **Particle Emitters**, or by running complex AI code less frequently.
 
-The Significance Manager itself does not actually improve performance; rather, it provides a system that can be overridden and customized to suit your project's specific needs.
+> [!NOTE]
+>
+> The Significance Manager itself does not actually improve performance; rather, it provides a system that can be overridden and customized to suit your project's specific needs.
 
 ## Setup
 
@@ -18,7 +22,9 @@ Because the Significance Manager exists within a Plugin, it must be enabled in t
 
 *The Significance Manager is located in the Programming section of the Plugins menu.*
 
-After enabling the Significance Manager Plugin, you may need to restart the Engine.
+> [!NOTE]
+>
+> After enabling the Significance Manager Plugin, you may need to restart the Engine.
 
 With the Plugin enabled, add "SignficanceManager" to `PublicDependencyModuleNames` in your project's `*.Build.cs` file. The following example line comes from the "Basic C++" project template, modified to use the Significance Manager:
 
@@ -44,34 +50,36 @@ This function takes an array of Transforms and evaluates each managed Object for
 
 Significance-evaluation and post-significance-evaluation functions run in parallel, which adds the requirement that these functions be thread-safe. Post-significance-evaulation functions can avoid this requirement by running sequentially (see the `FPostSignificanceFunction` section below for details).
 
-The `Update` function does not run automatically. In most cases, developers will want to call it every frame, and only once per frame. A good place to call it might be in an overridden version of `UGameViewportClient`, as demonstrated in the following code:
-
-```
-	#include "MyGameViewportClient.h"
-	#include "SignificanceManager.h"
-	#include "Kismet/GameplayStatics.h"
-	void UMyGameViewportClient::Tick(float DeltaTime)
-	{
-		// Call the superclass' Tick function.
-		Super::Tick(DeltaTime);
-		// Ensure that we have a valid World and Significance Manager instance.
-		if (UWorld* World = GetWorld())
-		{
-			if (USignificanceManager* SignificanceManager = FSignificanceManagerModule::Get(World))
-			{
-				// Update once per frame, using only Player 0's world transform.
-				if (APawn *PlayerPawn = UGameplayStatics::GetPlayerPawn(World, 0))
-				{
-					// The Significance Manager uses an ArrayView. Construct a one-element Array to hold the Transform.
-					TArray<FTransform> TransformArray;
-					TransformArray.Add(PlayerPawn->GetTransform());
-					// Update the Significance Manager with our one-element Array passed in through an ArrayView.
-					SignificanceManager->Update(TArrayView<FTransform>(TransformArray));
-				}
-			}
-		}
-	}
-```
+> [!NOTE]
+>
+> The `Update` function does not run automatically. In most cases, developers will want to call it every frame, and only once per frame. A good place to call it might be in an overridden version of `UGameViewportClient`, as demonstrated in the following code:
+>
+> ```
+> 	#include "MyGameViewportClient.h"
+> 	#include "SignificanceManager.h"
+> 	#include "Kismet/GameplayStatics.h"
+> 	void UMyGameViewportClient::Tick(float DeltaTime)
+> 	{
+> 		// Call the superclass' Tick function.
+> 		Super::Tick(DeltaTime);
+> 		// Ensure that we have a valid World and Significance Manager instance.
+> 		if (UWorld* World = GetWorld())
+> 		{
+> 			if (USignificanceManager* SignificanceManager = FSignificanceManagerModule::Get(World))
+> 			{
+> 				// Update once per frame, using only Player 0's world transform.
+> 				if (APawn *PlayerPawn = UGameplayStatics::GetPlayerPawn(World, 0))
+> 				{
+> 					// The Significance Manager uses an ArrayView. Construct a one-element Array to hold the Transform.
+> 					TArray<FTransform> TransformArray;
+> 					TransformArray.Add(PlayerPawn->GetTransform());
+> 					// Update the Significance Manager with our one-element Array passed in through an ArrayView.
+> 					SignificanceManager->Update(TArrayView<FTransform>(TransformArray));
+> 				}
+> 			}
+> 		}
+> 	}
+> ```
 
 ## Project-Side Functionality
 
@@ -94,4 +102,4 @@ A function of this type will be supplied with the Object itself, its old signifi
 | --- | --- |
 | **None** | Function is expected to be null. No post-significance-evaluation callback. |
 | **Concurrent** | Function is expected not to be null, and will be called immediately upon evaluating the Object's significance. Functions called this way must be thread-safe, as they will run in parallel. |
-| **Sequential** | Function is expected not to be null, and will be called in sorted order with other Sequential Objects after all are evaluated for significance.  The requirement for thread-safe code is waived in this case. |
+| **Sequential** | Function is expected not to be null, and will be called in sorted order with other Sequential Objects after all are evaluated for significance.  [!NOTE]  The requirement for thread-safe code is waived in this case. |

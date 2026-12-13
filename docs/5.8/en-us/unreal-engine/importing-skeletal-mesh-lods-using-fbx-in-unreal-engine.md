@@ -4,13 +4,17 @@
 
 > Application Version: 5.8
 
+Learn how to import Skeletal Mesh LODs.
+
 Windows
 macOS
 Linux
 
 We can import Skeletal Mesh Levels of Detail (LOD) into Unreal Engine from external 3D modeling applications, such as **3DS Max**, **Maya** or **Blender**. Although we're using 3DS Max and Maya to illustrate this lesson's goal, you can import Skeletal Mesh LODs into Unreal Engine from any 3D modeling application with a save feature.
 
-Before getting started: Please make sure you have access to a 3D modeling application.
+> [!NOTE]
+>
+> Before getting started: Please make sure you have access to a 3D modeling application.
 
 ## Goals
 
@@ -24,7 +28,9 @@ After going through this guide, you'll know:
 * How to export Skeletal Mesh LODs from external 3D modeling applications.
 * How to import Skeletal Mesh LODs into Unreal Editor from external 3D modeling applications.
 
-The Unreal Engine FBX import pipeline uses **FBX 2020.2**. Using a different version during export may result in incompatibilities.
+> [!WARNING]
+>
+> The Unreal Engine FBX import pipeline uses **FBX 2020.2**. Using a different version during export may result in incompatibilities.
 
 Autodesk Maya
 Autodesk 3ds Max
@@ -37,8 +43,6 @@ Autodesk 3ds Max
 2. You should now have the meshes all grouped under the LOD Group.
 
    ![maya_lod_contents.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bab02f5f-8386-488f-8707-37913ae7246e/maya_lod_contents.jpg)
-
-
 
 1. Select all of the meshes (base plus LODs - the order is not important) and then select the *Group* command from the *Group* menu.
 
@@ -53,9 +57,9 @@ Autodesk 3ds Max
 
    ![max_lod_contents.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fa72d169-3a59-487b-a5a4-0ff215533023/max_lod_contents.jpg)
 
-
-
-Setting up LODs for **Multi-Part Skeletal Meshes** is almost identical to setting up LODs for a full mesh with the exception that each individual part containing LODs will have an LOD group created for it. The process for setting up those LOD groups is identical to the process outlined above.
+> [!NOTE]
+>
+> Setting up LODs for **Multi-Part Skeletal Meshes** is almost identical to setting up LODs for a full mesh with the exception that each individual part containing LODs will have an LOD group created for it. The process for setting up those LOD groups is identical to the process outlined above.
 
 ## Exporting Skeletal Mesh LODs
 
@@ -63,18 +67,20 @@ Setting up LODs for **Multi-Part Skeletal Meshes** is almost identical to settin
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b4ef524c-e5f4-4b2e-bdca-746efdea67a4/log_joint_selection.png)
 
-   Follow the same export steps used for the base mesh (described in the [Export Mesh from 3D App](https://dev.epicgames.com/documentation/unreal-engine/fbx-skeletal-mesh-pipeline-in-unreal-engine?application_version=5.8#exportmeshfrom3dapp) section).
+   Follow the same export steps used for the base mesh (described in the [Export Mesh from 3D App](fbx-skeletal-mesh-pipeline-in-unreal-engine.md#exportmeshfrom3dapp) section).
 2. Select the group of meshes that comprise the LOD Set and the bones to be exported.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/130aac8d-9728-49c5-8231-e5310f4d3b01/lod_meshset_bones_selection.png)
 
-   Follow the same export steps used for the base mesh (described in the [Export Mesh from 3D App](https://dev.epicgames.com/documentation/unreal-engine/fbx-skeletal-mesh-pipeline-in-unreal-engine?application_version=5.8#exportmeshfrom3dapp) section).
+   Follow the same export steps used for the base mesh (described in the [Export Mesh from 3D App](fbx-skeletal-mesh-pipeline-in-unreal-engine.md#exportmeshfrom3dapp) section).
 
 ## Importing Skeletal Mesh LODs
 
 **Skeletal Mesh LODs** can be imported through the **Mesh Details** panel in **Persona** under **LOD Settings**.
 
-Persona is the animation editing toolset within UE4. Refer to the [Animation Editors](https://dev.epicgames.com/documentation/unreal-engine/animation-editors-in-unreal-engine?application_version=5.8) for additional information.
+> [!NOTE]
+>
+> Persona is the animation editing toolset within UE4. Refer to the [Animation Editors](animation-editors-in-unreal-engine.md) for additional information.
 
 1. To apply an **LOD** to a skeletal mesh, double-click the animation asset from the **Content Browser** to open **Persona** (example sequence pictured below).
 
@@ -92,9 +98,9 @@ Persona is the animation editing toolset within UE4. Refer to the [Animation Edi
 5. Under each LOD, the **Display Factor** setting indicates when to use the LOD. In the example pictured below, LOD0 is used when your position is closer to the **Skeletal Mesh**, whereas LOD1 is used when your position is further away from the **Skeletal Mesh**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fd66d1e9-a22f-4a9f-8e1b-31d5f93100e7/lods_set.png)
-
-
-   Using a small **Display Factor** tells Unreal Engine to use the LOD when your position is further away from the **Skeletal Mesh**. Larger **Display Factors** tell Unreal Engine to use the LOD when your position is closer to the **Skeletal Mesh**.
+   > [!NOTE]
+   >
+   > Using a small **Display Factor** tells Unreal Engine to use the LOD when your position is further away from the **Skeletal Mesh**. Larger **Display Factors** tell Unreal Engine to use the LOD when your position is closer to the **Skeletal Mesh**.
 
 Now that we've reached the end of this tutorial, you've learned:
 

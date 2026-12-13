@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A summary of groom's features supported on various platforms.
+
 This page contains information on various platforms that support different features of grooms.
 
 ## Groom Geometry Types
@@ -17,24 +19,8 @@ Strands rendering is only supported on the following platforms:
 - Linux
 - Current generation console, such as PlayStation 5 and Xbox Series S/X.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For more general information about what hardware and software Unreal Engine supports, see Unreal Engine's <a href=\"understanding-the-basics\\installing-unreal-engine\\hardware-software-specifications\">Hardware and Software Specifications</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For more general information about what hardware and software Unreal Engine supports, see Unreal Engine's [Hardware and Software Specifications](understanding-the-basics\installing-unreal-engine\hardware-software-specifications).
 
 ## Groom Binding
 
@@ -47,73 +33,25 @@ These bindings attachments support the following platforms:
 
 Similar to Skinned attachment, **Global Interpolation** (also called RBF) is supported on all platforms except Nintendo Switch and mobile.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To learn more about groom bindings and how they are used, see <a data-document-id=\"3223404\" href=\"https://dev.epicgames.com/documentation/unreal-engine/setting-up-bindings-for-grooms-in-unreal-engine?application_version=5.8\">Setting up Bindings for Grooms</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> To learn more about groom bindings and how they are used, see [Setting up Bindings for Grooms](setting-up-bindings-for-grooms-in-unreal-engine.md).
 
 ## Simulation
 
 Groom simulation is supported on all platforms.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To learn more about using simulation with grooms, see <a data-document-id=\"3223408\" href=\"https://dev.epicgames.com/documentation/unreal-engine/enabling-physics-simulation-on-grooms-in-unreal-engine?application_version=5.8\">Enabling Physics Simulation on Grooms</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> To learn more about using simulation with grooms, see [Enabling Physics Simulation on Grooms](enabling-physics-simulation-on-grooms-in-unreal-engine.md).
 
 ## Groom Cache
 
 Using a Groom Cache allows for pre-computed simulation / animation. This is achieved at the Guide level or Strands level.
 
-- The **Strands Cache** is available only on platforms that support Strand rendering (see ["Groom Geometry Types"](https://dev.epicgames.com/documentation/unreal-engine/groom-platform-support-in-unreal-engine?application_version=5.8) above).
+- The **Strands Cache** is available only on platforms that support Strand rendering (see ["Groom Geometry Types"](groom-platform-support-in-unreal-engine.md) above).
 - The **Guides Cache** is supported on all platforms.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To learn more about the grooms cache and its function, see <a data-document-id=\"3223442\" href=\"https://dev.epicgames.com/documentation/unreal-engine/using-groom-caches-with-hair-in-unreal-engine?application_version=5.8\">Groom Caches</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> To learn more about the grooms cache and its function, see [Groom Caches](using-groom-caches-with-hair-in-unreal-engine.md).
 
 ## Known Platform Limitations
 

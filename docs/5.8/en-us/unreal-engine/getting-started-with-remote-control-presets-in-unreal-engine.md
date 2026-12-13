@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+With Remote Control Preset, collect and organize any UI parameters or functions in a single panel and expose them to the Remote Control API.
+
 With **Remote Control Preset**, you can collect and organize any UI parameters or functions in a single panel and expose them to the Remote Control API. These parameters and functions can be connected to widgets in a companion web application provided by the **Remote Control Web Interface** plugin to control the engine remotely.
 
 ![Remote Control panel in action](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1b7be262-eb05-4873-b222-391a9966407c/rem-con.gif)
 
-This page covers how to expose properties and functions from the Unreal Editor to the Remote Control API. For more details on all the settings in the Remote Control Panel, refer to [Remote Control Panel Reference](https://dev.epicgames.com/documentation/unreal-engine/remote-control-panel-reference-for-unreal-engine?application_version=5.8).
+This page covers how to expose properties and functions from the Unreal Editor to the Remote Control API. For more details on all the settings in the Remote Control Panel, refer to [Remote Control Panel Reference](remote-control-panel-reference-for-unreal-engine.md).
 
 ## Prerequisites
 
@@ -60,15 +62,21 @@ Follow these steps to add a **Remote Control Preset** and open the **Remote Cont
 
 ## Exposing Properties and Functions via Blueprint Library
 
-This feature is experimental and may change in the next release.
+> [!WARNING]
+>
+> This feature is experimental and may change in the next release.
 
 You can use a Blueprint Library to expose properties, functions, and Actors to the Remote Control API and automate the process of populating a Remote Control Preset. Refer to [Blueprint API](https://docs.unrealengine.com/BlueprintAPI/) for more details on how to expose these using Blueprints.
 
 In the following example Blueprint, the function is set up to expose all trees of the class **Light\_BP**.
 
+![Remote Control Blueprint](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/84c83e93-73f3-46b3-b897-1de3812f9e87/bp-cl.png)
+
 Click image to expand.
 
 When the function is run, the Remote Control Preset will show all the trees of the class **Light\_BP**.
+
+![Results of the Remote Control Blueprint](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d1f4b52e-4d95-4768-b175-c1f2ce711e6a/bp-res.png)
 
 Click image to expand.
 
@@ -76,5 +84,5 @@ Click image to expand.
 
 In this guide, you learned how to expose properties to the Remote Control API and create a Remote Control Preset. Refer to the following documentation for using these exposed properties in a live environment:
 
-* [Remote Control Web Application](https://dev.epicgames.com/documentation/unreal-engine/remote-control-web-application-for-unreal-engine?application_version=5.8)
-* [Remote Control Protocols](https://dev.epicgames.com/documentation/unreal-engine/remote-control-protocols-in-unreal-engine?application_version=5.8)
+* [Remote Control Web Application](remote-control-web-application-for-unreal-engine.md)
+* [Remote Control Protocols](remote-control-protocols-in-unreal-engine.md)

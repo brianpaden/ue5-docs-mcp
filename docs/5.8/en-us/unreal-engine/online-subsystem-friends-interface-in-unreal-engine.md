@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of the friend interface
+
 Playing games with your friends and meeting new players online is an important part of many online services.
 The **Friends Interface** contains features to manage a user's list of social contacts, including adding, removing, and blocking other users.
 
@@ -18,48 +20,19 @@ The first step in dealing with a user's friends lists is generally to call `Read
 Valid list names can be found in the [EFriendsList](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/OnlineSubsystem/Interfaces/EFriendsLists__Type?application_version=5.5) enumerated type, and can be converted into strings by the provided `ToString`function.
 Because it queries a remote machine, the `ReadFriendsList` is asynchronous and will call a delegate of type `FOnReadFriendsListComplete` when complete.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "On success, this call caches the list so that it can be examined later without repeatedly querying the remote machine, or requiring developers to write their own caching code.\nIt also updates <a data-document-id=\"3228320\" href=\"https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-presence-interface-in-unreal-engine?application_version=5.8\">presence</a> status data for the users on the list.\nThe data returned by <code>FOnReadFriendsListComplete</code> only contains information regarding the success or failure of the <code>ReadFriendsList</code> operation.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> On success, this call caches the list so that it can be examined later without repeatedly querying the remote machine, or requiring developers to write their own caching code.
+> It also updates [presence](online-subsystem-presence-interface-in-unreal-engine.md) status data for the users on the list.
+> The data returned by `FOnReadFriendsListComplete` only contains information regarding the success or failure of the `ReadFriendsList` operation.
 
 ### Examining Friends Lists
 
 After a successful call to `ReadFriendsList` retrieves and caches a list, developers can use `GetFriendsList` to get a copy of the list itself, or `GetFriend` to retrieve an individual friend from the list.
 In addition, a known user's `FUniqueNetId` can be passed to the `IsFriend` function to check a specified list for that user.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Friends lists can change at any time, both from in-game events like meeting new players, and from out-of-game events like the user modifying the account from a separate system.\nCalling <code>ReadFriendsList</code> to keep the cached lists up-to-date should be considered.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Friends lists can change at any time, both from in-game events like meeting new players, and from out-of-game events like the user modifying the account from a separate system.
+> Calling `ReadFriendsList` to keep the cached lists up-to-date should be considered.
 
 ## Inviting a Friend
 
@@ -68,24 +41,9 @@ Upon acceptance, the user will be added to the specified list by the online serv
 A delegate of type `FOnSendInviteComplete` will be called when this operation finishes, but this only means that the invitation has been sent (or has failed to send), not that the intended recipient has received or responded to it.
 Some online services may have custom user interfaces for sending invitations, and these may open automatically when `SendInvite` is called.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "All <code>SendInvite</code> calls will eventually trigger the <code>FOnSendInviteComplete</code> delegate.\nThis includes cases where an external UI is opened and the user cancels it.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> All `SendInvite` calls will eventually trigger the `FOnSendInviteComplete` delegate.
+> This includes cases where an external UI is opened and the user cancels it.
 
 ### Accepting or Rejecting an Invitation
 

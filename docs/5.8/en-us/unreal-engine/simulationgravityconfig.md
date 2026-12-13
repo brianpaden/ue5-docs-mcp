@@ -1,8 +1,10 @@
 # SimulationGravityConfig
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SimulationGravityConfig
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/simulationgravityconfig
 
 > Application Version: 5.8
+
+SimulationGravityConfig (v1) Gravity properties configuration node.
 
 ### Description
 

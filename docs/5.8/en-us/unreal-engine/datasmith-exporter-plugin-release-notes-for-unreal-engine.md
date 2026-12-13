@@ -4,24 +4,10 @@
 
 > Application Version: 5.8
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To view the release notes for the Datasmith Exporter Plugins for Twinmotion, see <a data-document-id=\"4781163\" href=\"https://dev.epicgames.com/documentation/twinmotion/datasmith-explorer-plugin-release-notes-for-twinmotion\">Datasmith Release Notes for Twinmotion</a> in the Twinmotion documentation.\n",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+Information about the latest updates to the Datasmith Exporter plugins.
+
+> [!NOTE]
+> To view the release notes for the Datasmith Exporter Plugins for Twinmotion, see [Datasmith Release Notes for Twinmotion](https://dev.epicgames.com/documentation/twinmotion/datasmith-explorer-plugin-release-notes-for-twinmotion) in the Twinmotion documentation.
 
 ## Datasmith exporter Plugin: SketchUp 5.7.300
 
@@ -51,7 +37,7 @@
 - Direct Link for Unreal Engine 5.7 updates lights on settings change in Rhino.
 - Fixed UV repetition on objects for Datasmith (.udatasmith files)
 - Allow Install of Datasmith Exporter plugin if previous install is not found.
-- Material Handling: Custom Materials Exported as expected. Double Sided Materials Currently exports only the front face.
+- Material Handling: Custom Materials Exported as expected. Double Sided Materials Currently exports only the front face. > [!NOTE] > Rhinoʼs “Double Sided” material actually uses two different materials, one per face. This is not currently supported in UE and TM.
 - Emission: Only intensity = 1 is supported.
 - Gem and Glass: Partially supported. Generates a material with some opacity, which is not equivalent to true clarity. Refraction values cannot be exported due to a limitation in the Datasmith material, where refraction mode is not exposed or changeable.
 - Metal: Exported as expected.

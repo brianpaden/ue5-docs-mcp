@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Using in-game advertisements to monetize your game.
+
 In-game advertisements enable you to display ads to players of your game on mobile platforms. This provides a means of monetizing your game while allowing it to remain completsharing-and-releasing-projects/general-mobile-development/supporting-mobile-services
 
 ![Banner Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/466479f4-ac6f-4eaf-b95c-f82eec6657c6/ads-banner.png "Banner Image")
@@ -12,7 +14,7 @@ In-game advertisements enable you to display ads to players of your game on mobi
 
 See the appropriate platform-specific page below for details on configuring in-game advertisements for each platform:
 
-* [Using Ad Mob In-Game Ads on Android](https://dev.epicgames.com/documentation/unreal-engine/using-ad-mob-for-in-game-ads-on-android-with-unreal-engine?application_version=5.8)
+* [Using Ad Mob In-Game Ads on Android](using-ad-mob-for-in-game-ads-on-android-with-unreal-engine.md)
 
 ## Showing the Ad Banner
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Define how a groom's curves should move with respect to skinned meshes and phyics simulation.
+
 Groom **Interpolation** settings define how the groom curves should move with respect to skinning and physics simulation. Depending on the skinning deformation and length of curves, you may need different settings.
 
 ![Groom Interpolation Properties Panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b69b1a4f-d519-4512-aa19-9c7ce26463d4/groom-interpolation.png)
@@ -27,7 +29,9 @@ The example below shows the rendering strands and the guides and how the guides 
 | Groom Rendering Strands | Groom Guides |
 | Rendering Strands | Guides |
 
-For look or performance reasons, you can use the setting **Use Unique Guide** to reduce the cost of hair interpolation.
+> [!TIP]
+>
+> For look or performance reasons, you can use the setting **Use Unique Guide** to reduce the cost of hair interpolation.
 
 ## Global Interpolation
 
@@ -74,4 +78,4 @@ The **LOD** panel contains the following properties that relate to groom interpo
 
 | Property | Description |
 | --- | --- |
-| **RBF Interpolation** | Sets the global interpolation mode to represent this level of detail. This selection overrides the default RBF interpolation value set in the [Interpolation](https://dev.epicgames.com/documentation/unreal-engine/groom-interpolation-in-unreal-engine?application_version=5.8#groomasseteditorinterpolationsettings) panel. The following options are available:   * **Auto:** Uses the set global value. * **Enable:** Force enables RBF interpolation. * **Disable:** Force disables RBF interpolation. |
+| **RBF Interpolation** | Sets the global interpolation mode to represent this level of detail. This selection overrides the default RBF interpolation value set in the [Interpolation](groom-interpolation-in-unreal-engine.md#groomasseteditorinterpolationsettings) panel. The following options are available:   * **Auto:** Uses the set global value. * **Enable:** Force enables RBF interpolation. * **Disable:** Force disables RBF interpolation. |

@@ -1,6 +1,6 @@
 # Set Physics Body Target Bone
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetPhysicsBodyTargetBone
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setphysicsbodytargetbone
 
 > Application Version: 5.8
 

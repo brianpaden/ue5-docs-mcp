@@ -4,12 +4,16 @@
 
 > Application Version: 5.8
 
-Animation Layer Editing allows you to modify any existing [Animation Sequences](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8) inside Unreal Engine as part of **Additive Layer Tracks**.
+An idle animation is edited to create a new reload animation through Animation Layer Editing.
+
+Animation Layer Editing allows you to modify any existing [Animation Sequences](animation-sequences-in-unreal-engine.md) inside Unreal Engine as part of **Additive Layer Tracks**.
 With Animation Layer Editing you can take an existing animation and adjust it to produce a different take on that animation, or you can create a separate, new animation with its own motion you provide based off the original.
 
 This page will show you how to use the Animation Layer Editing tools to take an Idle animation and repurpose it into a Reload animation.
 
-For this guide, we created a New Project using the **Blueprint First Person** template with **Starter Content** enabled.
+> [!NOTE]
+>
+> For this guide, we created a New Project using the **Blueprint First Person** template with **Starter Content** enabled.
 
 ## Steps
 
@@ -50,7 +54,7 @@ For this guide, we created a New Project using the **Blueprint First Person** te
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f4e87f21-20da-498f-9fba-f357423fddc6/layeranimation_09.png)
 
-   Below, the Animation Blueprint assigned to the template character is set up to use a [Slot Node](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-blend-nodes-in-unreal-engine?application_version=5.8#slot) to play any Anim Montages assigned to the "Arms" slot.
+   Below, the Animation Blueprint assigned to the template character is set up to use a [Slot Node](animation-blueprint-blend-nodes-in-unreal-engine.md#slot) to play any Anim Montages assigned to the "Arms" slot.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/31ee0bd2-a217-4c81-857a-437b499b6be3/layeranimation_13.png)
 
@@ -75,6 +79,8 @@ For this guide, we created a New Project using the **Blueprint First Person** te
 ## End Result
 
 When playing in the editor, pressing the **R** key will drop the character's hand off screen before bringing it back up to the gun, simulating a reload motion.
+
+[Video: 0\_ak38brs8](https://dev.epicgames.com/community/api/cms/videos/0_ak38brs8/embed.html)
 
 You can continue to modify this animation by moving to a frame on the timeline and selecting the Bone you want to modify and keying it, then moving the timeline forward some and moving the Bone to a new location and keying it again. The Bone will move from your first key to your second key along the curve created as the timeline progresses. You can modify as many Bones as you wish for more precision than our example, but the process of keying is the same.
 

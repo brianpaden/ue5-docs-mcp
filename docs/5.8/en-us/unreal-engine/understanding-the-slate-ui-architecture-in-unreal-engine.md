@@ -4,13 +4,17 @@
 
 > Application Version: 5.8
 
+Core ideas guiding Slate design.
+
 ## How to Read This Page
 
 Core ideas guiding **Slate** design are found here. They are found in no particular order.
 There is no rigid structure or grand theory here; it is just a collection of principles that
 arise from UI tinkering experience.
 
-You may find it helpful to re-read this page from time to time as you gain experience with Slate.
+> [!NOTE]
+>
+> You may find it helpful to re-read this page from time to time as you gain experience with Slate.
 
 ## Motivation
 
@@ -64,7 +68,7 @@ The STextBlock uses a delegate called **Text** for this purpose.
 The STextBlock reads the framerate as a string.
 
 Consider also that in the example above the Text is a string, while the framerate is most likely stored as a `float` or an `integer`. The use of delegates offers us the flexibility to perform the conversion whenever the value is read.
-This immediately conjures up performance concerns which are addressed in the [Performance Considerations](https://dev.epicgames.com/documentation/unreal-engine/understanding-the-slate-ui-architecture-in-unreal-engine?application_version=5.8#performanceconsiderations) section below.
+This immediately conjures up performance concerns which are addressed in the [Performance Considerations](understanding-the-slate-ui-architecture-in-unreal-engine.md#performanceconsiderations) section below.
 
 **SEditableText** is a Slate widget responsible for both input and output. Just like STextBlock, it uses the Text delegate for visualizing data.
 The user types some text into the editable text field, and when they hit enter, SEditableText invokes the **OnTextChanged** delegate.
@@ -83,7 +87,7 @@ We encapsulate this notion via the `TAttribute < T >` class. An attribute can be
 
 ## Performance Considerations
 
-After reading the [Polling Data Flow and Delegates](https://dev.epicgames.com/documentation/unreal-engine/understanding-the-slate-ui-architecture-in-unreal-engine?application_version=5.8#pollingdataflowanddelegates) section, one might have serious concerns about performance.
+After reading the [Polling Data Flow and Delegates](understanding-the-slate-ui-architecture-in-unreal-engine.md#pollingdataflowanddelegates) section, one might have serious concerns about performance.
 
 Consider the following observations:
 
@@ -216,7 +220,9 @@ Composition is the notion that any slot should be able to contain arbitrary widg
 This affords users of Slate a great deal of flexibility. Composition is used whenever possible
 in core Slate widgets.
 
-If you are ever thinking that you want a widget to take a string argument to be used as a label, ask yourself if it would not be better off taking an SWidget instead.
+> [!NOTE]
+>
+> If you are ever thinking that you want a widget to take a string argument to be used as a label, ask yourself if it would not be better off taking an SWidget instead.
 
 Specific use-cases often demand that widgets contain children of a specific type, in which
 case composition requirements no longer apply. These should never be widgets in the core of slate, but rather

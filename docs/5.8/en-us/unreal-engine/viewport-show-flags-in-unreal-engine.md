@@ -4,13 +4,21 @@
 
 > Application Version: 5.8
 
+Descriptions of all of the available Show Flags for the viewports.
+
+![Show Flag Header](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/602d0ae5-daed-467e-97e4-833b0f20b156/01-show-flag-header.png)
+
 Click image for full size.
 
 The Show Flags are found under the Viewport **Show** menu. They are a means by which you can show and hide many of the items that are viewed within the viewport. For example, you can hide all particles, all landscape objects, or something a bit more advanced like turning off all of the sprite icons.
 
+![Show Flag](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/204f6c59-8b23-49bb-b6f1-7557f22872ba/02-show-flag.png)
+
 Click image for full size.
 
 ## Common
+
+![Common Menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ed0ec7d9-7e26-4bdd-bf13-07afe038ad25/03-common.png)
 
 Click image for full size.
 
@@ -34,6 +42,8 @@ Click image for full size.
 | **Widget Components** | Shows/. |
 
 ## Post Processing
+
+![Post Processing Menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/968ad171-c2af-4a9a-b550-bd2f47191e96/04-post-processing.png)
 
 Click image for full size.
 
@@ -59,6 +69,8 @@ Click image for full size.
 
 ## Light Types
 
+![Light Types Menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6b02d0f6-8f53-4d3d-9681-1b70ebaafa1b/05-light-types.png)
+
 Click image for full size.
 
 | Lighting Types |  |
@@ -71,6 +83,8 @@ Click image for full size.
 | **Spot Lights** | Shows/hides the result of lighting from the Spot Light actor in the scene. |
 
 ## Lighting Components
+
+![Lighting Components Menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/85d0789e-e0fc-426e-9cf7-ee6bef07f673/06-lighting-components.png)
 
 Click image for full size.
 
@@ -85,6 +99,8 @@ Click image for full size.
 | **Specular** | Shows/Hides the result of specularity in the scene. |
 
 ## Lighting Features
+
+![Lighting Features Menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1bda3e84-ddba-47f0-9abb-6fb75b88dbd1/07-lighting-features.png)
 
 Click image for full size.
 
@@ -111,6 +127,8 @@ Click image for full size.
 
 ## Lumen
 
+![Lumen Menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8af4ade9-0cce-4224-8099-a34a190d1670/08-lumen.png)
+
 Click image for full size.
 
 | Lumen |  |
@@ -125,6 +143,8 @@ Click image for full size.
 | **Secondary Bounces** | Shows/. |
 
 ## Developer
+
+![Developer Menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a9ecb9c4-fabc-468c-9ef7-e76f0682f12c/09-developer.png)
 
 Click image for full size.
 
@@ -153,6 +173,8 @@ Click image for full size.
 | **Visualize Calibration Grayscale** | Shows/. |
 
 ## Visualize
+
+![Visualize Menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7d364b94-16ad-4195-aeb4-a25bb07dcb5f/10-visualize.png)
 
 Click image for full size.
 
@@ -187,6 +209,8 @@ Click image for full size.
 | **Volume Lighting Samples** | Shows a visualization of the volume lighting samples that are placed within a Lightmass Importance Volume when static lighting is built. |
 
 ## Advanced
+
+![Advanced Menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3811c2f3-fcad-4964-8eab-b8c38bcf0219/11-advanced.png)
 
 Click image for full size.
 
@@ -239,6 +263,8 @@ Click image for full size.
 
 ## Volumes
 
+![Volumes Menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e5a47ebd-1cf6-453a-8991-171c2f15eb03/12-volumes.png)
+
 Click image for full size.
 
 | Volumes |  |
@@ -272,6 +298,8 @@ Click image for full size.
 
 ## Layers
 
+![Layers Menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/df80c36a-e695-4393-a4f1-5e4413ebd714/13-layers.png)
+
 Click image for full size.
 
 | Layers |  |
@@ -285,9 +313,13 @@ Click image for full size.
 
 ## Sprites
 
+![Sprites Menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5676d1e8-e945-4df0-a991-5d8ce39062ce/14-sprites.png)
+
 Click image for full size.
 
-Billboard sprites are generally in-editor icons used for placement of various object types. In this case, they do not refer to sprite particles.
+> [!NOTE]
+>
+> Billboard sprites are generally in-editor icons used for placement of various object types. In this case, they do not refer to sprite particles.
 
 | Billboard Sprites |  |
 | --- | --- |
@@ -316,6 +348,8 @@ Billboard sprites are generally in-editor icons used for placement of various ob
 | **Wind** | Shows/hides Wind billboard sprites. |
 
 ## Foliage Types
+
+![Foliage Types Menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6b94e886-afe3-4d2c-96f0-dd075a78bc6e/15-foliage-types.png)
 
 Click image for full size.
 

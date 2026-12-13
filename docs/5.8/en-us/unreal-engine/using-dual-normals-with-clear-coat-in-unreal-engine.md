@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A guide for using dual Normal Maps in your Clear Coat Materials.
+
 When using the **Clear Coat** Shading Model, you can enable an option to use a second normal map for the surface beneath the clear coat layer. This option provides a more accurate model for complex Materials like carbon fiber, in which the underlying layer has different geometric surface properties than the clear coat layer. This tutorial covers how you can enable dual normals in the **Clear Coat Shading Model** and how to use this feature in your projects.
 
 ## What the Second Normal Does
@@ -20,7 +22,7 @@ In the image on the right, **Clear Coat Bottom Normal** is enabled. You will not
 
 ## Required Files
 
-To follow this tutorial, you will need to download, extract, and then import the following texture files into your Unreal Engine project. If you are unfamilar with how to do this, read the [Texture Import Guide](https://dev.epicgames.com/documentation/unreal-engine/textures-in-unreal-engine?application_version=5.8#importingtextures) for more information.
+To follow this tutorial, you will need to download, extract, and then import the following texture files into your Unreal Engine project. If you are unfamilar with how to do this, read the [Texture Import Guide](textures-in-unreal-engine.md#importingtextures) for more information.
 
 **[Required Textures Download](https://d1iv7db44yhgxn.cloudfront.net/documentation/attachments/f3a7d1d8-91df-41d5-95ed-7b5210d193e7/clearcoatdualnormaltextures.zip)** (Right-click and save link as.)
 
@@ -98,10 +100,16 @@ Use the following steps to create a Clear Coat Material that uses a second norma
    | FlattenNormal | N/A | N/A |
    | ClearCoatBottomNormal (ClearCoatNormalCustomOutput) | N/A | N/A |
 
+   ![Carbon Fiber normals setup](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f322e1fd-3d04-42ab-9be3-b72b4613e651/carbon-fiber-normals.png)
+
    Click image for full size.
 
-   Make sure you have added the **ClearCoatBottomNormal** Material Expression node to the Material Graph and that you have connected the Normal map you want to use to its input. Failing to do this will result in you not being able to see the second Normal map in your Material.
+   > [!NOTE]
+   >
+   > Make sure you have added the **ClearCoatBottomNormal** Material Expression node to the Material Graph and that you have connected the Normal map you want to use to its input. Failing to do this will result in you not being able to see the second Normal map in your Material.
 8. With all the individual sections of the Material Graph now complete, connect the output of the **Lerp** in the Roughness section to the **Roughness** input on the Main Material Node. Connect the output of the **FlattenNormal** node to the **Normal** input on the Main Material Node. You do not need any additional connections for the carbon fiber normal map, because it is already connected to the **ClearCoatBottomNormal** custom output node. The final Material Graph is pictured below.
+
+   ![Final Clear Coat Dual Normals setup](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d7f66c8f-6ca9-4bd8-9fc4-80cebb92508f/clear-coat-dual-normals-graph.png)
 
    Click image for full size.
 9. Click **Apply** and **Save** in the Material Editor toolbar to compile the Material and save the asset. The finished carbon fiber Material should look like the preview shown below.

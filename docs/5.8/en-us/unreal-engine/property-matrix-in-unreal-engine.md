@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Tool for viewing and editing multiple properties of multiple actors at the same time.
+
 While working in a level with multiple actors, updating individual properties at once can become time-consuming. You can use the **Property Matrix** to complete bulk edits and compare values for large numbers of objects or actors. It displays a configurable set of properties for a collection of objects as columns in a table view. The Property Matrix also provides a standard property editor that displays all properties for the current selection set.
 
 ![Propterty Matrix in Unreal Engine](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8734893a-452a-4522-8fbc-bdea22f16f05/ue-5-3-property-matrix-gif.gif)
@@ -64,7 +66,9 @@ Additional editing features include:
 * Comparing property values deep in an object.
 * The handling of array indices.
 
-To view the path of a property in your column, hover the cursor over the header name.
+> [!TIP]
+>
+> To view the path of a property in your column, hover the cursor over the header name.
 
 Your level updates as properties are changed; however, you must click the save icon to apply the settings officially.
 

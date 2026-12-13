@@ -1,8 +1,10 @@
 # AppendPoints
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/AppendPoints
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/appendpoints
 
 > Application Version: 5.8
+
+AppendPoints (v1) Combine two arrays of points into one
 
 ### Description
 

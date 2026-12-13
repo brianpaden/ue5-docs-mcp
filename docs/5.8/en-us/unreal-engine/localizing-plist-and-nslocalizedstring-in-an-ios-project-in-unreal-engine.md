@@ -4,18 +4,24 @@
 
 > Application Version: 5.8
 
+Identify strings in your project code that need to be translated.
+
 Localization files can be added to Unreal Engine to identify and translate strings in an iOS projects code.
 
 This document describes how to set up string translation through the creation of localization files and folders.
 
-Developers are required to add localization files for at least one language prior to submitting their iOS project.
+> [!NOTE]
+>
+> Developers are required to add localization files for at least one language prior to submitting their iOS project.
 
 ## Steps
 
 1. Create a Localizations folder in the Unreal Engine project directory (if one does not already exist) under the following path: `{UEProjectDir}/Build/IOS/Resources/Localizations/`.
 2. Navigate to the `Localizations` folder and create one folder per language. These folders must be named according to the following format: `{LanguageCode}.lproj`. For example, an English language localization folder should be named `EN.lproj`, where `EN` is the language code for English.
 
-   Localization folders must be named using the language's two-character code as listed in the [ISO 639-2 standard](http://www.loc.gov/standards/iso639-2/php/code_list.php).
+   > [!NOTE]
+   >
+   > Localization folders must be named using the language's two-character code as listed in the [ISO 639-2 standard](http://www.loc.gov/standards/iso639-2/php/code_list.php).
 3. In each language folder create a text file named `InfoPlist.strings`. This file is used to translate strings listed in the `info.plist` file of your iOS project.
 4. In each language folder create a text file named `Localizable.strings`. This file is used to translate strings from all the code files of your iOS project.
 

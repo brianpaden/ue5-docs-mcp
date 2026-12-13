@@ -4,11 +4,15 @@
 
 > Application Version: 5.8
 
+Describes the Alembic File import process along with import options.
+
 The Alembic file format (ABC) is an open computer graphics interchange framework that distills complex, animated scenes into a non-procedural, application-independent set of baked geometric results. **Unreal Engine 4** (UE4) enables you to import your Alembic files through the Alembic Importer, which gives you the freedom to create complex animations externally, then bring them into UE4 and render them in real-time.
 
-Import Alembic files in a similar manner to several of the other forms of [importing content](https://dev.epicgames.com/documentation/unreal-engine/working-with-content-in-unreal-engine?application_version=5.8) into UE4.
+Import Alembic files in a similar manner to several of the other forms of [importing content](working-with-content-in-unreal-engine.md) into UE4.
 
 You can also watch the Unreal Engine Live Stream on Animation Topics which include the Alembic File Importer:
+
+[Video: https://www.youtube.com/watch?v=h2egrj1pXzw](https://www.youtube.com/watch?v=h2egrj1pXzw)
 
 ## Exporting Alembic Caches
 
@@ -33,7 +37,9 @@ To import an Alembic File into Unreal Engine 4:
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7e91e88c-1842-4a3d-bebf-9a24c65bc5e9/alembicimport_01.png "AlembicImport_01.png")
 
-Currently, Unreal Engine only supports meshes containing three and four-sided polygons. Your Alembic data will fail to load if your geometry contains any polygons with greater than four sides, or if your geometry is made from NURBS or SubDiv surfaces.
+> [!WARNING]
+>
+> Currently, Unreal Engine only supports meshes containing three and four-sided polygons. Your Alembic data will fail to load if your geometry contains any polygons with greater than four sides, or if your geometry is made from NURBS or SubDiv surfaces.
 
 ## Import as Static Mesh
 
@@ -49,7 +55,7 @@ Importing an Alembic cache as a Static Mesh will import a single frame, specifie
 | --- | --- |
 | **Merge Meshes** | Enable to merge the Static Meshes on import (this can cause problems with overlapping UV sets). |
 | **Propagate Matrix Transformations** | Enable to apply matrix transformations to the meshes before merging them. (See Propagate Matrix Transformations.) |
-| **Generate Lightmap UVs** | Enable to create [lightmap UVs](https://dev.epicgames.com/documentation/unreal-engine/understanding-lightmapping-in-unreal-engine?application_version=5.8) on import. |
+| **Generate Lightmap UVs** | Enable to create [lightmap UVs](understanding-lightmapping-in-unreal-engine.md) on import. |
 
 When importing an Alembic file as a Static Mesh, if your data contains several meshes within it, you can choose **Merge Meshes** to create a single Static Mesh inside Unreal Engine. If you disable this option, each mesh within your Alembic file will be imported into UE4 as an individual Static Mesh instead.
 
@@ -108,11 +114,13 @@ The following is a high-level overview of how normals are calculated based on th
 
 When enabling Recompute Normals, the path specified above is used (for no normals).
 
-When importing as a **Skeletal Mesh**, if your animation has a large normal delta, you may run into issues getting correct-looking normals. This is a known issue caused by the way morph-targets can alter the face and vertex normals. As a workaround, you can bypass this problem by using the (experimental) skin cache feature.
-
-You can enable this feature in your **Project Settings** using the **Support Compute Skincache** and **Force all skinned meshes to recompute tangents** options.
-
-This should recompile shaders the next time you start the editor. When you open the Skeletal Mesh asset, you should be able to enable the **Recompute Tangent** option for each material or section.
+> [!WARNING]
+>
+> When importing as a **Skeletal Mesh**, if your animation has a large normal delta, you may run into issues getting correct-looking normals. This is a known issue caused by the way morph-targets can alter the face and vertex normals. As a workaround, you can bypass this problem by using the (experimental) skin cache feature.
+>
+> You can enable this feature in your **Project Settings** using the **Support Compute Skincache** and **Force all skinned meshes to recompute tangents** options.
+>
+> This should recompile shaders the next time you start the editor. When you open the Skeletal Mesh asset, you should be able to enable the **Recompute Tangent** option for each material or section.
 
 ##### How Smoothing Groups are Calculated
 
@@ -128,7 +136,9 @@ To calculate Smoothing Groups, first, the vertex and face normals are calculated
 
 Knowing this, we use a dot product to generate a range from 0 to 1 as a threshold to define when an edge should be hard versus soft. For example, a value closer to 1 would mean that the angle is larger resulting in a hard edge, while closer to 0 would mean a soft edge. This information is then used to generate groups of normals that share soft edges. For each of these groups, we smooth the normals across the faces creating smooth faces.
 
-Forcing one smoothing group per object makes each individual object completely smooth (all soft edges).
+> [!NOTE]
+>
+> Forcing one smoothing group per object makes each individual object completely smooth (all soft edges).
 
 ## Import as Geometry Cache
 
@@ -152,7 +162,9 @@ Geometry Cache includes the same **Sampling** and **Normal Calculation** setting
 
 Include motion vectors to calculate the vertex velocities of your model and use them to calculate motion blur.
 
-Currently, Geometry Cache assets do not support an adjacency buffer, which is required for tessellation setup. As a workaround, you can import an animation as a **Skeletal Mesh** with morph targets (which is a more compressed way of importing) as this will support tessellation.
+> [!NOTE]
+>
+> Currently, Geometry Cache assets do not support an adjacency buffer, which is required for tessellation setup. As a workaround, you can import an animation as a **Skeletal Mesh** with morph targets (which is a more compressed way of importing) as this will support tessellation.
 
 ## Import as Skeletal
 
@@ -172,4 +184,6 @@ During import, your animation sequence will be compressed using a Principal Comp
 | **Percentage (Max Number) of Total Bases** | Generates the given percentage or fixed number of bases as morph targets.  This is one of the more important aspects for the level of compression. Entering a low amount of bases compresses the animation more, but fine animation detail may be lost. Conversely, entering a high number of bases results in less compression, but retains more animation detail. |
 | **Minimum Number Of Vertex Influence Percentage** | Sets the minimum percentage of influenced vertices required for a morph target to be valid.  This setting allows you to determine when a base or morph target is imported based on your defined percentage of influence. For example, if we have a model with 1000 |
 
-Animations containing significant vertex displacement from the origin may cause distortion to the Skeletal Mesh. You can mitigate this by choosing the No Compression option for Base Calculation Type and enable Merge Meshes.
+> [!WARNING]
+>
+> Animations containing significant vertex displacement from the origin may cause distortion to the Skeletal Mesh. You can mitigate this by choosing the No Compression option for Base Calculation Type and enable Merge Meshes.

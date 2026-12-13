@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-Within the Environment Query System (EQS), **Contexts** provide a frame of reference for any [Tests](https://dev.epicgames.com/documentation/unreal-engine/eqs-node-reference-tests-in-unreal-engine?application_version=5.8) or [Generators](https://dev.epicgames.com/documentation/unreal-engine/eqs-node-reference-generators-in-unreal-engine?application_version=5.8) used. A Context can be as simple as the **Querier**(who is performing the Test) or more complex such as **All Actors of a Type**. A Generator, such as a **Points: Grid**, can use a Context that returns multiple locations or Actors. This will create a grid (of the defined size and density) at the location of each Context. In addition to Engine supplied Contexts, you can create custom Contexts in Blueprint with the **EnvQueryContext\_BlueprintBase**class or through C++ code.
+Describes how Contexts are used within Tests and Generators in the EQS system.
+
+Within the Environment Query System (EQS), **Contexts** provide a frame of reference for any [Tests](eqs-node-reference-tests-in-unreal-engine.md) or [Generators](eqs-node-reference-generators-in-unreal-engine.md) used. A Context can be as simple as the **Querier**(who is performing the Test) or more complex such as **All Actors of a Type**. A Generator, such as a **Points: Grid**, can use a Context that returns multiple locations or Actors. This will create a grid (of the defined size and density) at the location of each Context. In addition to Engine supplied Contexts, you can create custom Contexts in Blueprint with the **EnvQueryContext\_BlueprintBase**class or through C++ code.
 
 ## EnvQueryContext\_Item
 
@@ -12,7 +14,7 @@ Within the Environment Query System (EQS), **Contexts** provide a frame of re
 
 ## EnvQueryContext\_Querier
 
-The **Querier** is the Pawn that is currently possessed by an AI Controller and is executing the [Behavior Tree](https://dev.epicgames.com/documentation/unreal-engine/behavior-trees-in-unreal-engine?application_version=5.8) that initiated the Environment Query. An example of where Querier as the Context could be used is if you want to search the environment around the AI character for an item they can use or find a place that provides cover from the player, or just to determine the current location of the AI performing the query.
+The **Querier** is the Pawn that is currently possessed by an AI Controller and is executing the [Behavior Tree](behavior-trees-in-unreal-engine.md) that initiated the Environment Query. An example of where Querier as the Context could be used is if you want to search the environment around the AI character for an item they can use or find a place that provides cover from the player, or just to determine the current location of the AI performing the query.
 
 In the **Details** panel for a Generator type, you can assign the Querier as a Context for the following properties:
 

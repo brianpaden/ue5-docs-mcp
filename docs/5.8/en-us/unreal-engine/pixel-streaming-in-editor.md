@@ -4,14 +4,16 @@
 
 > Application Version: 5.8
 
+Editor streaming is an experimental feature that leverages the power of Pixel Streaming to allow users to stream and interact with the Unreal Editor remotely. Additionally, there is now a new toolbar specifically for Pixel Streaming functions within the editor.
+
 ## Pixel Streaming Toolbar
 
 The Pixel Streaming Toolbar is your primary means for controlling Pixel Streaming within the editor.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a6c9c93b-eb2e-41c9-8527-8b1fe4eba9c4/pstoolbarexpandedfull.jpg)
-
-
-To access the Pixel Streaming toolbar, make sure you have the Pixel Streaming plugin enabled.
+> [!NOTE]
+>
+> To access the Pixel Streaming toolbar, make sure you have the Pixel Streaming plugin enabled.
 
 #### Use Remote Signalling Server
 
@@ -27,17 +29,19 @@ These values specify the ports of the embedded signalling server created when yo
 
 Due to Unreal Editor not running as sudo on Linux, it cannot create port bindings below 1000. As port 80 is the default viewer port for streaming, we've changed the default editor streaming viewer port to 8080 on Linux. You must specify this port in your browser URL when connecting to the stream.
 
-This only applies to the embedded signaling server. An external signaling server will still use port 80, which does not need to be specified in the browser.
+> [!NOTE]
+>
+> This only applies to the embedded signaling server. An external signaling server will still use port 80, which does not need to be specified in the browser.
 
 #### Virtual Camera
 
-The virtual camera is a new experimental feature added to Pixel Streaming. For more detail on how to use this feature, please refer to the [Virtual Camera](https://dev.epicgames.com/documentation/unreal-engine/experimental-pixel-streaming-features?application_version=5.8) page.
+The virtual camera is a new experimental feature added to Pixel Streaming. For more detail on how to use this feature, please refer to the [Virtual Camera](experimental-pixel-streaming-features.md) page.
 
 #### Codecs
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/52dbe792-230e-4b80-a992-5c63702bb755/codecs.jpg)
 
-These options specify what encoder your stream will use. For more information about each codec as well as comparisons, please refer to the [Support Codecs](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-pixel-streaming-reference?application_version=5.8#supportedencoders)  page.
+These options specify what encoder your stream will use. For more information about each codec as well as comparisons, please refer to the [Support Codecs](unreal-engine-pixel-streaming-reference.md#supportedencoders)  page.
 
 ## Editor Streaming
 
@@ -65,7 +69,9 @@ Editor streaming is designed to be as easy to use as possible. To start editor s
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ab79121d-9d16-48c2-b3ba-d0378c51793c/connectoptions.jpg)
 
-The above steps will launch a signaling server that is embedded within Unreal Editor. If you prefer a workflow that uses the signaling server found in the **PixelStreamingInfrastructure** repo, check the **Use Remote Signaling Server** check box and enter the IP address of this signaling server before beginning streaming.
+> [!NOTE]
+>
+> The above steps will launch a signaling server that is embedded within Unreal Editor. If you prefer a workflow that uses the signaling server found in the **PixelStreamingInfrastructure** repo, check the **Use Remote Signaling Server** check box and enter the IP address of this signaling server before beginning streaming.
 
 ### How do I stream my editor in the cloud?
 
@@ -77,7 +83,9 @@ Streaming the editor from a cloud instance can be achieved in much the same mann
 * If you want to use a signaling server that isn't the server embedded within the engine, you'll want to add `-EditorPixelStreamingUseRemoteSignallingServer=true`
 * An example of what your final command will look like is: `Engine\Binaries\Win64\UnrealEditor-Cmd.exe -project Path\To\Your\Project.uproject -RenderOffscreen -EditorPixelStreamingRes=1920x1080 -EditorPixelStreamingStartOnLaunch=true -PixelStreamingURL=ws://127.0.0.1:8888`
 
-Editor streaming when rendering off screen is currently experimental and may be unstable.
+> [!NOTE]
+>
+> Editor streaming when rendering off screen is currently experimental and may be unstable.
 
 ### Stream Level Editor
 

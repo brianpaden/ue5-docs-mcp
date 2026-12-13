@@ -1,6 +1,6 @@
 # Set Physics Body Collision Mode
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetPhysicsBodyCollisionMode
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setphysicsbodycollisionmode
 
 > Application Version: 5.8
 

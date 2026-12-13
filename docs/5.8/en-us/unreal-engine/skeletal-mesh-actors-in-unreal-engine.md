@@ -4,9 +4,13 @@
 
 > Application Version: 5.8
 
+Use Skeletal Mesh Actors to create player avatars and populate your game world.
+
 The **Skeletal Mesh Actor** displays an animated mesh whose geometry can be deformed, typically through the use of control points during animation sequences. These can either be created and exported from external 3D animation applications, or programmed directly in Unreal Engine.
 
-To learn more about how to import content into Unreal Engine, refer to the [Importing Assets Directly](https://dev.epicgames.com/documentation/unreal-engine/importing-assets-directly-into-unreal-engine?application_version=5.8) page.
+> [!TIP]
+>
+> To learn more about how to import content into Unreal Engine, refer to the [Importing Assets Directly](importing-assets-directly-into-unreal-engine.md) page.
 
 Like the name suggests, Skeletal Meshes have a **skeleton** that consists of a number of **bones**. These are used in the animation process.
 
@@ -17,18 +21,20 @@ Skeletal Mesh Actors are commonly used to represent player characters, NPCs, oth
 The quickest way to place a Skeletal Mesh Actor is to drag it into the Level Viewport from the [Content Browser](https://dev.epicgames.com/documentation/404). You can then use its Transform properties to place it where it needs to be.
 
 ![Placing a Skeletal Mesh Actor from the Content Browser](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cc760f3e-3c9f-4f4e-b472-2421f9b64575/placing-skeletal-mesh.gif)
-
-
-To learn about other methods for placing Actors, refer to the [Placing Actors](https://dev.epicgames.com/documentation/unreal-engine/placing-actors-in-unreal-engine?application_version=5.8) page.
+> [!TIP]
+>
+> To learn about other methods for placing Actors, refer to the [Placing Actors](placing-actors-in-unreal-engine.md) page.
 
 ## Animating a Skeletal Mesh Actor
 
 There are two basic ways to animate a Skeletal Mesh Actor in Unreal Engine:
 
-* Using an [Animation Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8) to play and blend multiple animations together.
-* Using an Animation Asset to play a single [Animation Sequence](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8) one time or in a loop.
+* Using an [Animation Blueprint](animation-blueprints-in-unreal-engine.md) to play and blend multiple animations together.
+* Using an Animation Asset to play a single [Animation Sequence](animation-sequences-in-unreal-engine.md) one time or in a loop.
 
-To learn more about animating Skeletal Meshes, refer to the [Skeletal Mesh Animation System](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-animation-system-in-unreal-engine?application_version=5.8) page.
+> [!TIP]
+>
+> To learn more about animating Skeletal Meshes, refer to the [Skeletal Mesh Animation System](skeletal-mesh-animation-system-in-unreal-engine.md) page.
 
 ## Changing a Skeletal Mesh Actor's Material
 
@@ -47,13 +53,17 @@ To use a Material with a Skeletal Mesh Actor, you need to enable the **Used with
 1. In the **Content Browser**, double click the **Material** to open it in the **Material Editor**.
 2. In the **Details** panel, enable the **Used with Skeletal Mesh** option.
 
+![The Used with Skeletal Mesh option in the Material Editor.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8b54fcf2-b8c5-451f-adea-bfae2ca9b847/material-used-with-skeletal-mesh.png)
+
 The Used with Skeletal Mesh option in the Material Editor. Click for full size.
 
 ## Skeletal Mesh Actor Collision
 
 Normal collision creation and detection does not work with Skeletal Mesh Actors. To have your Skeletal Meshes collide with objects in the Level, your Skeletal Mesh Actors need to have a **Physics Asset** that is specifically created for them.
 
-To learn more about Physics Assets and their use, refer to the [Physics Asset Editor](https://dev.epicgames.com/documentation/unreal-engine/physics-asset-editor-in-unreal-engine?application_version=5.8) documentation.
+> [!TIP]
+>
+> To learn more about Physics Assets and their use, refer to the [Physics Asset Editor](physics-asset-editor-in-unreal-engine.md) documentation.
 
 To create and assign a Physics Asset to a Skeletal Mesh Actor, follow these steps:
 

@@ -1,6 +1,6 @@
 # Add Tag
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/AddTag
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/addtag
 
 > Application Version: 5.8
 

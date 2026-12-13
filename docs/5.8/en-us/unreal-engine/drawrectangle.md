@@ -1,6 +1,6 @@
 # Draw Rectangle
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/DrawRectangle
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/drawrectangle
 
 > Application Version: 5.8
 

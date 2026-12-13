@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of the Trace logging framework in Unreal Insights.
+
 **Trace** is a structured logging framework for tracing instrumentation events from a running process. The modules **TraceLog** and **TraceAnalysis** are the principal modules that constitute the framework.
 The **Unreal Trace Server** runs in the background as a single server instance and can be shared between multiple projects or branches. It is an optimized program that has minimal impact on performance and does not include a user interface.
 
@@ -18,20 +20,8 @@ The Trace Server has two components:
 
 An example of the path to the trace folder is:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "C:/Users/&lt;user&gt;/AppData/Local/UnrealEngine/Common/UnrealTrace/Store/001/",
-  "lines_of_code": 1,
-  "id": 109853,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMDk4NTMsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0NDozMyswMDowMCJ9--9042041b2abe15b92f26a0b77f24a95b339a2415a37e4715406001c61305c7ff",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+C:/Users/<user>/AppData/Local/UnrealEngine/Common/UnrealTrace/Store/001/
 ```
 
 ## Unreal Trace Server
@@ -46,24 +36,8 @@ You can shut down Unreal Trace Server by accessing your system's Task Manager, a
 
 Unreal Trace Server runs in the background as a single instance that does not need to be terminated in order to launch a new version. It can receive and record data from multiple sources simultaneously.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Currently, we only support Unreal Trace Server for one user per machine. If multiple users are logged in simultaneously, then traces will be stored in the first user's trace directory, therefore leaving them inaccessible to other users.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Currently, we only support Unreal Trace Server for one user per machine. If multiple users are logged in simultaneously, then traces will be stored in the first user's trace directory, therefore leaving them inaccessible to other users.
 
 ## Trace Insights Widget
 
@@ -89,748 +63,43 @@ Channels control the data rate when tracing. Each event type is tied to one or m
 
 **Channel presets** group channels together to provide scenario-based entry points.
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 2511,
-  "excerpt_assignment_id": 1868,
-  "blocks": [
-    {
-      "type": "enhanced_table",
-      "widths": null,
-      "rows": [
-        [
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Channel",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": "Description",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Animation</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Animation Insights Plugin.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>AssetLoadTime</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Contains named CPU timers for <code class=\"inline-code\">UObject::Serialize</code>.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>AssetMetadata</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Asset Names and Class Names as metadata for memory allocations. Requires <strong>Metadata</strong> channel. Used by <strong>Memalloc</strong> channel.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Audio</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Audio Insights Plugin.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>AudioMixer</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "AudioMixer Insights Plugin.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Bookmark</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Low-frequency markers to signify important transitions. Bookmarks provide a quick overview of features such as level loading or engine boot phases.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Callstack</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Callstack descriptions. Allows allocations to be associated with callstacks.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>ContextSwitch</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Trace context switch events. On Windows, game or editor runtime should be run as administrator.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Cook</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Displays named CPU timers specific to cooking. This requires the CPU channel to be enabled. Cook will add the both the <code>CookByTheBook</code> and <code>SaveCookedPackage</code> CPU timing events.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Counters</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Generic counters. Traces float and integer values over time. Counters Trace API. It enables the CSV Profiler Trace.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Cpu</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Named CPU timers. Additional timers can be added by enabling the Stat Named Events channel from the Insights Widget or using the <code>-statnamedevents</code> command line argument.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>File</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "File I/O trace channel that contains Open, ReOpen, Read, Write, Close events.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Frame</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Game and Rendering frames.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Gpu</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Named GPU timers. Based on GpuProfiler data.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>LoadTime</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Asset Loading Insights trace channel. Only works for runtime loading from the pak/iostore.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Log</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Logs Messages.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>MemAlloc</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Memory allocations. Uses Module and Callstack.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>MemTag</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Memory tag statistics. Traces snapshots of memory usage per tag at regular rate. Relies on LLM subsystem for tracing. Implies \"-llm\". Available after <code>Init()</code>.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Messaging</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "UDP Messaging plugin.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Metadata</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Support for generic metadata scopes.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Module</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Module loading information.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Net</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Networking trace channel.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Niagara</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Niagara Plugin.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Object</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "GameplayInsights/RewindDebugger plugin. <code>UObject</code> classes, worlds, instances, and events.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Physics</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "<a data-document-id=\"3229676\" href=\"https://dev.epicgames.com/documentation/unreal-engine/chaos-visual-debugger-in-unreal-engine?application_version=5.8\">Chaos Visual Debugger</a>.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>RDG</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "RDG Insights Plugin.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>RHICommands</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "CPU or GPU named timers for RHI commands.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>RenderCommands</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "CPU or GPU named timers for commands executed on the rendering thread.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>SaveTime</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Named CPU timers specific to package saving.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Screenshot</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Captures screenshots triggered with <code>Trace.Screenshot</code> console command or using the  <code>TRACE_SCREENSHOT()</code> API.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Slate</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Slate Insights Plugin.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>StackSampling</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Trace stack sampling events based on Event Tracing for Windows (ETW).",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Stats</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Stats counters. Based on the Stats system.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>Task</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Task Graph trace channel.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "paragraph",
-              "content": "<strong>VisualLogger</strong>",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "paragraph",
-              "content": "Visual Logger starts recording to file.",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "n3oX",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+| Channel | Description |
+| --- | --- |
+| **Animation** | Animation Insights Plugin. |
+| **AssetLoadTime** | Contains named CPU timers for `UObject::Serialize`. |
+| **AssetMetadata** | Asset Names and Class Names as metadata for memory allocations. Requires **Metadata** channel. Used by **Memalloc** channel. |
+| **Audio** | Audio Insights Plugin. |
+| **AudioMixer** | AudioMixer Insights Plugin. |
+| **Bookmark** | Low-frequency markers to signify important transitions. Bookmarks provide a quick overview of features such as level loading or engine boot phases. |
+| **Callstack** | Callstack descriptions. Allows allocations to be associated with callstacks. |
+| **ContextSwitch** | Trace context switch events. On Windows, game or editor runtime should be run as administrator. |
+| **Cook** | Displays named CPU timers specific to cooking. This requires the CPU channel to be enabled. Cook will add the both the `CookByTheBook` and `SaveCookedPackage` CPU timing events. |
+| **Counters** | Generic counters. Traces float and integer values over time. Counters Trace API. It enables the CSV Profiler Trace. |
+| **Cpu** | Named CPU timers. Additional timers can be added by enabling the Stat Named Events channel from the Insights Widget or using the `-statnamedevents` command line argument. |
+| **File** | File I/O trace channel that contains Open, ReOpen, Read, Write, Close events. |
+| **Frame** | Game and Rendering frames. |
+| **Gpu** | Named GPU timers. Based on GpuProfiler data. |
+| **LoadTime** | Asset Loading Insights trace channel. Only works for runtime loading from the pak/iostore. |
+| **Log** | Logs Messages. |
+| **MemAlloc** | Memory allocations. Uses Module and Callstack. |
+| **MemTag** | Memory tag statistics. Traces snapshots of memory usage per tag at regular rate. Relies on LLM subsystem for tracing. Implies "-llm". Available after `Init()`. |
+| **Messaging** | UDP Messaging plugin. |
+| **Metadata** | Support for generic metadata scopes. |
+| **Module** | Module loading information. |
+| **Net** | Networking trace channel. |
+| **Niagara** | Niagara Plugin. |
+| **Object** | GameplayInsights/RewindDebugger plugin. `UObject` classes, worlds, instances, and events. |
+| **Physics** | [Chaos Visual Debugger](chaos-visual-debugger-in-unreal-engine.md). |
+| **RDG** | RDG Insights Plugin. |
+| **RHICommands** | CPU or GPU named timers for RHI commands. |
+| **RenderCommands** | CPU or GPU named timers for commands executed on the rendering thread. |
+| **SaveTime** | Named CPU timers specific to package saving. |
+| **Screenshot** | Captures screenshots triggered with `Trace.Screenshot` console command or using the `TRACE_SCREENSHOT()` API. |
+| **Slate** | Slate Insights Plugin. |
+| **StackSampling** | Trace stack sampling events based on Event Tracing for Windows (ETW). |
+| **Stats** | Stats counters. Based on the Stats system. |
+| **Task** | Task Graph trace channel. |
+| **VisualLogger** | Visual Logger starts recording to file. |
 
 The following channels are enabled by default:
 
@@ -842,43 +111,11 @@ The following channels are enabled by default:
 - Region
 - Screenshot
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The MemAlloc, MemTag, and Module channels are grey because they must be run from the command the prompt. See <a data-document-id=\"3234851\" href=\"https://dev.epicgames.com/documentation/unreal-engine/trace-in-unreal-engine-5?application_version=5.8\">From the Command Prompt</a>",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The MemAlloc, MemTag, and Module channels are grey because they must be run from the command the prompt. See [From the Command Prompt](trace-in-unreal-engine-5.md)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can define your own presets using config files added to the <code>[Trace.ChannelPresets]</code> category. See the <a data-document-id=\"3234852\" href=\"https://dev.epicgames.com/documentation/unreal-engine/developer-guide-to-tracing-in-unreal-engine?application_version=5.8\">Trace Developer Guide</a> for documentation.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You can define your own presets using config files added to the `[Trace.ChannelPresets]` category. See the [Trace Developer Guide](developer-guide-to-tracing-in-unreal-engine.md) for documentation.
 
 #### Trace Screenshot
 
@@ -953,7 +190,7 @@ The **Options** category controls automation, such as automatically opening Unre
 
 | Option | Description |
 | --- | --- |
-| **Open Live Session on Trace Start** | When tracing is started, the live session automatically opens in Unreal Insights. |
+| **Open Live Session on Trace Start** | When tracing is started, the live session automatically opens in Unreal Insights. > [!NOTE] > This option only applies when Tracing in the Trace Store. |
 | **Open Insights after Trace** | When tracing is stopped or a snapshot is saved, the recorded session automatically opens in Unreal Insights. |
 | **Shown in Explorer after Trace** | When tracing is stopped or a snapshot is saved, the folder containing the recorded session automatically opens. |
 
@@ -991,7 +228,7 @@ You can check information about your **Connection**, **Memory Used**, **Importan
 To run Unreal Insights from the Command Prompt, follow these steps:
 
 1. Navigate to your `Engine\Binaries\Win64` folder and double-click `UnrealInsights.exe`. ![unreal-insights-executable-in-binaries-folder](https://dev.epicgames.com/community/api/documentation/image/5b618536-1e69-4eed-9a40-f358b21347ee)
-2. Launch the **Command Prompt** from your operating system and run your project. In the following example, replace the installation path and project name with your own:
+2. Launch the **Command Prompt** from your operating system and run your project. In the following example, replace the installation path and project name with your own: ```cpp cd C:\[MyEngineInstallLocation]\ Samples\Games\Binaries\Win64\[YourProject].exe ```
 
 ## Tail Tracing
 
@@ -1017,8 +254,8 @@ Unreal Insights has a file-based caching system that makes it possible for the a
 
 ## Trace User Guide
 
-You can use different workflows to run traces in Unreal Insights. See the [Trace User Guide](https://dev.epicgames.com/documentation/unreal-engine/trace-quick-start-guide-in-unreal-engine?application_version=5.8) for documentation.
+You can use different workflows to run traces in Unreal Insights. See the [Trace User Guide](trace-quick-start-guide-in-unreal-engine.md) for documentation.
 
 ## Trace Developer Guide
 
-You can develop your own traces in Unreal Insights. See the [Trace Developer Guide](https://dev.epicgames.com/documentation/unreal-engine/developer-guide-to-tracing-in-unreal-engine?application_version=5.8) for documentation.
+You can develop your own traces in Unreal Insights. See the [Trace Developer Guide](developer-guide-to-tracing-in-unreal-engine.md) for documentation.

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Generate a State Object Database from your cooked build to enable stores to precompile its shaders ahead of time.
+
 When a Direct3D 12 (D3D12) game is launched for the first time, the GPU driver compiles shaders into GPU-specific code as the game creates Pipeline State Objects (PSOs). This can cause long first-launch load times and hitches.
 
 **DirectX Advanced Shader Delivery (ASD)** moves this work out of the game; the shaders are compiled ahead of time for each GPU and driver, and the store downloads the results alongside your game.
@@ -17,7 +19,7 @@ In Unreal Engine 5.8, the ASD Tool (`ASDTool`) generates an SODB from a cooked W
 
 ASD only applies to **Windows D3D12 SM6** (PCD3D\_SM6). Ray tracing PSOs are not supported.
 
-ASD works alongside [PSO precaching](https://dev.epicgames.com/documentation/unreal-engine/pso-precaching-for-unreal-engine?application_version=5.8) and [bundled PSO caches](https://dev.epicgames.com/documentation/unreal-engine/manually-creating-bundled-pso-caches-in-unreal-engine?application_version=5.8) and does not replace them. Your bundled PSO cache provides the graphics PSOs that the store precompiles. At runtime, your game still creates PSOs as usual. If a PSO is in the installed PSDB, the driver loads it quickly instead of compiling it. Otherwise, the driver compiles it as usual.
+ASD works alongside [PSO precaching](pso-precaching-for-unreal-engine.md) and [bundled PSO caches](manually-creating-bundled-pso-caches-in-unreal-engine.md) and does not replace them. Your bundled PSO cache provides the graphics PSOs that the store precompiles. At runtime, your game still creates PSOs as usual. If a PSO is in the installed PSDB, the driver loads it quickly instead of compiling it. Otherwise, the driver compiles it as usual.
 
 We recommend keeping PSO precaching enabled in builds that use ASD. PSO precaching still creates PSOs ahead of time, which avoids small hitches from loading precompiled shaders from disk, and it covers any PSOs that are missing from the PSDB.
 
@@ -35,7 +37,7 @@ For all SODBs:
 
 If you use `-BundleDir` to include graphics PSOs:
 
-- A PSO cache for the Windows D3D12 SM6 build. The ASD Tool reads both recorded caches (`.rec.upipelinecache`) and cooked stable caches (`.stable.upipelinecache`). For setup and collection steps, see [Creating a Bundled PSO Cache](https://dev.epicgames.com/documentation/unreal-engine/manually-creating-bundled-pso-caches-in-unreal-engine?application_version=5.8).
+- A PSO cache for the Windows D3D12 SM6 build. The ASD Tool reads both recorded caches (`.rec.upipelinecache`) and cooked stable caches (`.stable.upipelinecache`). For setup and collection steps, see [Creating a Bundled PSO Cache](manually-creating-bundled-pso-caches-in-unreal-engine.md).
 
 If you use -ValidatePSOs:
 
@@ -54,20 +56,8 @@ You can combine both to cover all compute shaders plus the graphics PSOs recorde
 
 The ASD Tool is a program target in the engine (`Engine/Source/Programs/Windows/ASDTool`). To build it, run the following from your engine root:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "Engine\\Build\\BatchFiles\\Build.bat ASDTool Win64 Development",
-  "lines_of_code": 1,
-  "id": 231596,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzE1OTYsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo1Mjo0NCswMDowMCJ9--e7479f0017e7e6dba6abb897f66e1d4c64f323e0dc402f46e46a171e1d316063",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+Engine\Build\BatchFiles\Build.bat ASDTool Win64 Development
 ```
 
 This produces `Engine\Binaries\Win64\ASDTool.exe`.
@@ -76,20 +66,8 @@ This produces `Engine\Binaries\Win64\ASDTool.exe`.
 
 Run the `generatesodb` command on the output of a cooked Windows build:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "ASDTool.exe generatesodb -ShaderCodeDir=&lt;dir&gt; -OutputDir=&lt;dir&gt; -Name=&lt;string&gt; -ExeFilename=&lt;string&gt; -Engine=&lt;string&gt; -AllCompute -BundleDir=&lt;dir&gt;",
-  "lines_of_code": 1,
-  "id": 231597,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzE1OTcsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo1Mjo0NCswMDowMCJ9--d411094daa1336e56147091c6c328544fa054e5b0da490377eddddd07697f389",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+ASDTool.exe generatesodb -ShaderCodeDir=<dir> -OutputDir=<dir> -Name=<string> -ExeFilename=<string> -Engine=<string> -AllCompute -BundleDir=<dir>
 ```
 
 ### Required Arguments
@@ -127,40 +105,12 @@ The tool writes a single `default.sodb` file. At the end, the tool prints a summ
 
 The following generates an SODB with all compute shaders and the PSOs from the bundled PSO cache:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "ASDTool.exe generatesodb -ShaderCodeDir=D:\\MyGame\\Saved\\Cooked\\Windows\\MyGame\\Content -BundleDir=D:\\MyGame\\Saved\\Cooked\\Windows\\MyGame\\Content\\PipelineCaches\\Windows -OutputDir=D:\\MyGame\\SODB -Name=MyGame -ExeFilename=MyGame.exe -Engine=UnrealEngine5.8 -AllCompute -Clean",
-  "lines_of_code": 1,
-  "id": 231598,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzE1OTgsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo1Mjo0NCswMDowMCJ9--a4612e3b6d19feba082a65ce86bdcd565c6c335c5a79ca000099ca8aeedbfdc1",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+ASDTool.exe generatesodb -ShaderCodeDir=D:\MyGame\Saved\Cooked\Windows\MyGame\Content -BundleDir=D:\MyGame\Saved\Cooked\Windows\MyGame\Content\PipelineCaches\Windows -OutputDir=D:\MyGame\SODB -Name=MyGame -ExeFilename=MyGame.exe -Engine=UnrealEngine5.8 -AllCompute -Clean
 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<code class=\"inline-code\">-BundleDir</code> reads the <code class=\"inline-code\">.upipelinecache</code> files in a single directory. By default, Unreal Engine writes the stable PSO cache to <code class=\"inline-code\">Content/PipelineCaches/&lt;Platform&gt;</code> in the cooked output and recorded PSO caches to <code class=\"inline-code\">Saved/CollectedPSOs</code>. To include both, copy them into one directory and pass that directory to <code class=\"inline-code\">-BundleDir</code>. ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> `-BundleDir` reads the `.upipelinecache` files in a single directory. By default, Unreal Engine writes the stable PSO cache to `Content/PipelineCaches/<Platform>` in the cooked output and recorded PSO caches to `Saved/CollectedPSOs`. To include both, copy them into one directory and pass that directory to `-BundleDir`.
 
 You can now submit the resulting SODB to the store, which compiles it into PSDBs for each supported GPU family.
 
@@ -174,56 +124,13 @@ When you publish your game, the store compiles your SODB into PSDBs, and the sto
 
 To check that your SODB works before you publish, the ASD Tool has two commands that do the same steps on your development machine. After you run them, the D3D12 runtime picks up the PSDBs when you launch your game, the same way it would on a player’s machine. Both commands require the D3D12 compiler plugins from GPU vendors in `Engine/Binaries/ThirdParty/D3D12CompilerPlugins`.
 
-- `compilepsdbs` compiles an SODB into PSDBs, similar to what the store does. Use it to verify that the generated SODB compiles. Add `-LocalAdapter` to only compile for the GPUs installed in your machine.
-- `registerpsdbs` registers the PSDBs for your local GPU with the D3D12 runtime, for a specific game executable. When you launch that executable, the driver uses the precompiled shaders, just like on a player’s machine after a store download.
+- `compilepsdbs` compiles an SODB into PSDBs, similar to what the store does. Use it to verify that the generated SODB compiles. Add `-LocalAdapter` to only compile for the GPUs installed in your machine. ```shell ASDTool.exe compilepsdbs -SODBPath=<file_or_dir> -OutputDir=<dir> -Name=<string> -ExeFilename=<string> -Engine=<string> -LocalAdapter ```
+- `registerpsdbs` registers the PSDBs for your local GPU with the D3D12 runtime, for a specific game executable. When you launch that executable, the driver uses the precompiled shaders, just like on a player’s machine after a store download. ```cpp ASDTool.exe registerpsdbs -PSDBDir=<dir> -SODBPath=<file> -Name=<string> -ExeFilename=<string> -ExePath=<path> -Engine=<string> ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "<code class=\"inline-code\">-ExePath</code> must be the full path to your game executable. The D3D12 runtime uses this path to match the registered PSDBs to your game.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "Use <code class=\"inline-code\">-ListOnly</code> to list existing registrations and -Unregister to remove the registration for an executable.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "Use the same <code class=\"inline-code\">-Name</code>, <code class=\"inline-code\">-ExeFilename</code>, and <code class=\"inline-code\">-Engine</code> values for all commands. Run any command with <code class=\"inline-code\">-Help</code> to see all its arguments.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> - `-ExePath` must be the full path to your game executable. The D3D12 runtime uses this path to match the registered PSDBs to your game.
+> - Use `-ListOnly` to list existing registrations and -Unregister to remove the registration for an executable.
+> - Use the same `-Name`, `-ExeFilename`, and `-Engine` values for all commands. Run any command with `-Help` to see all its arguments.
 
 ### Verifying That the PSDB Is Used
 

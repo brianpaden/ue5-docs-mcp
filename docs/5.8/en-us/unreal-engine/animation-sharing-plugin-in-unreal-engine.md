@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
-When creating animation systems for large crowds of characters, you can use the **Animation Sharing Plugin** to significantly reduce your projects performance cost. Rather than performing individual evaluations of an [Animation Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8) for each character in your level, you can share animations from a single evaluation across many characters, resulting in a system where the difference between 100 characters and 1000 characters results in a minimum increase in performance cost.
+Create a character animation system that can be efficiently shared across multiple characters.
 
-Utalizing the [Leader Pose Component system](https://dev.epicgames.com/documentation/unreal-engine/working-with-modular-characters-in-unreal-engine?application_version=5.8), Animation Sharing utilizes a set of animation state buckets for which animation instances are evaluated. The resulting poses are then transferred to all child components that are part of the bucket. You can then implement blending and playback position randomization techniques to give your crowd a more diverse animation playback.
+When creating animation systems for large crowds of characters, you can use the **Animation Sharing Plugin** to significantly reduce your projects performance cost. Rather than performing individual evaluations of an [Animation Blueprint](animation-blueprints-in-unreal-engine.md) for each character in your level, you can share animations from a single evaluation across many characters, resulting in a system where the difference between 100 characters and 1000 characters results in a minimum increase in performance cost.
+
+Utalizing the [Leader Pose Component system](working-with-modular-characters-in-unreal-engine.md), Animation Sharing utilizes a set of animation state buckets for which animation instances are evaluated. The resulting poses are then transferred to all child components that are part of the bucket. You can then implement blending and playback position randomization techniques to give your crowd a more diverse animation playback.
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a0418ea5-b8ee-449f-ba06-67e76cf2e6b2/sharingdemo.gif)
 
@@ -23,7 +25,7 @@ The following diagram provides a high-level breakdown of how the system works wi
 
 #### Prerequisite
 
-* Enable the **Animation Sharing** [Plugin](https://dev.epicgames.com/documentation/unreal-engine/working-with-plugins-in-unreal-engine?application_version=5.8). Navigate in the **Menu Bar** to **Edit** > **Plugins** and locate the Animation Sharing plugin, listed under the **Animation** section, or by using the **Search Bar**. **Enable** the Plugin and restart the editor.
+* Enable the **Animation Sharing** [Plugin](working-with-plugins-in-unreal-engine.md). Navigate in the **Menu Bar** to **Edit** > **Plugins** and locate the Animation Sharing plugin, listed under the **Animation** section, or by using the **Search Bar**. **Enable** the Plugin and restart the editor.
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f17af05c-1b88-43ea-86c6-354ed71fcad3/plugin.png)
 
@@ -113,12 +115,12 @@ Use the **Search Bar** to locate and select the `AnimationSharingStateProcessor`
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8ba80d10-21c5-45fe-9447-c3f25a80af1b/createclassbp.png)
 
-**Name** the blueprint and open it in the [Blueprint Editor](https://dev.epicgames.com/documentation/unreal-engine/user-interface-reference-for-the-blueprints-visual-scripting-editor-in-unreal-engine?application_version=5.8).
+**Name** the blueprint and open it in the [Blueprint Editor](user-interface-reference-for-the-blueprints-visual-scripting-editor-in-unreal-engine.md).
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c73a682f-9a98-4036-92e9-a0a23350acf0/proccessorasset.png)
-
-
-The Animation Sharing State Processor Blueprint should only be used for prototyping. Runtime performance will be greatly improved by using the native implementation as opposed to the Blueprint implementation.
+> [!NOTE]
+>
+> The Animation Sharing State Processor Blueprint should only be used for prototyping. Runtime performance will be greatly improved by using the native implementation as opposed to the Blueprint implementation.
 
 In the Blueprint's **Class Defaults** panel, select the **Animation State Enum** drop down menu, and select your **Enumeration** asset.
 
@@ -153,9 +155,9 @@ Here you can reference a list of the Animation State array properties and a desc
 | Property | Description |
 | --- | --- |
 | **State** | Define which Enumeration State will activate the Animation State array using the drop-down menu. The available options are inherited based on the assigned **Animation State Processor**'s **Animation State Enum** property. |
-| **Animation Setups** | Here you can set the Animation States properties, such as the animation sequence to play, and the randomization applied. The following properties are available for each **Animation Setups** array added to your **Animation States** property:   * **Anim Sequence**: Set the **Animation Sequence** to play when this animation state is active. * **Anim Blueprint**: Set the Animation Sharing [Animation Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-sharing-plugin-in-unreal-engine?application_version=5.8#animationblueprintsetup) to playback the **Animation Sequence** when this animation state is active. * **Num Randomized Instances**: Set the number of random animation playback instances to generate when this animation state is active. A random instance will generate a unique **start time offset**, to diversify the look of the crowd. Using (**+**) **Add**, you can set this property on a per-platform basis. * **Enabled**: When enabled, this animation state will be activatable. Using (**+**) **Add**, you can set this property on a per-platform basis. |
+| **Animation Setups** | Here you can set the Animation States properties, such as the animation sequence to play, and the randomization applied. The following properties are available for each **Animation Setups** array added to your **Animation States** property:   * **Anim Sequence**: Set the **Animation Sequence** to play when this animation state is active. * **Anim Blueprint**: Set the Animation Sharing [Animation Blueprint](animation-sharing-plugin-in-unreal-engine.md#animationblueprintsetup) to playback the **Animation Sequence** when this animation state is active. * **Num Randomized Instances**: Set the number of random animation playback instances to generate when this animation state is active. A random instance will generate a unique **start time offset**, to diversify the look of the crowd. Using (**+**) **Add**, you can set this property on a per-platform basis. * **Enabled**: When enabled, this animation state will be activatable. Using (**+**) **Add**, you can set this property on a per-platform basis. |
 | **On Demand** | When enabled, this state is classified as **on-demand**, which means you can kick off a unique animation when needed. This spins up a unique instance per on-demand animation. When reaching the maximum value, it will snap to the nearest animation. |
-| **Additive** | When enabled, the state is an **additive** animation state. **On-demand** must also be enabled and you will need an [Additive Animation Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-sharing-plugin-in-unreal-engine?application_version=5.8#animsharingadditiveinstance) to handle blending. |
+| **Additive** | When enabled, the state is an **additive** animation state. **On-demand** must also be enabled and you will need an [Additive Animation Blueprint](animation-sharing-plugin-in-unreal-engine.md#animsharingadditiveinstance) to handle blending. |
 | **Blend Time** | Here you can set the duration of blending when blending to the state. |
 | **Maximum Number Of Concurrent Instances** | The number of instances that will be created for the state (platform-specific). |
 | **Requires Curves** | When enabled, this animation state requires curves or morph targets to function correctly for follower components. |
@@ -173,7 +175,7 @@ Here you can reference a list of the **Scalability Settings** properties and a d
 | **Use Blend Transitions** | When enabled, the animation will play a blend to transition from one state to another. |
 | **Blend Significance Value** | Here you can set a significance value tied to whether or not a transition should be blended. A value of 0 will result in no significance considered, a value of 1 will consider the significance first. |
 | **Maximum Number Concurrent Blends** | Here you can set the number of blends that can be running at the same time. Each animation that is over this limit will snap to the nearest one. |
-| **Tick Significance Value** | Here you can set a value that will be used with the [Significance Manager](https://dev.epicgames.com/documentation/unreal-engine/significance-manager-in-unreal-engine?application_version=5.8). Anything over the specified value will not be ticked. |
+| **Tick Significance Value** | Here you can set a value that will be used with the [Significance Manager](significance-manager-in-unreal-engine.md). Anything over the specified value will not be ticked. |
 
 ### Animation Blueprint Setup
 
@@ -211,9 +213,11 @@ You can now transition animation playback when sharing animations across multipl
 
 When using additive animations, you will need to set up an Animation Blueprint to handle the shared Additive Animations. This requires a special class of Animation Blueprint called an `AnimSharingAdditiveInstance` class.
 
-In order to mark your animations as additive, you will need to enable the **On Demand** and **Additive** properties in your Animation Sharing Setup asset on each additive animation's Animation State array.
-
-![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ce674482-8761-4cd8-9590-f320c85be06e/markadditive.png)
+> [!NOTE]
+>
+> In order to mark your animations as additive, you will need to enable the **On Demand** and **Additive** properties in your Animation Sharing Setup asset on each additive animation's Animation State array.
+>
+> ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ce674482-8761-4cd8-9590-f320c85be06e/markadditive.png)
 
 To create an Additive Animation Sharing Animation Blueprint, navigate in the **Content Browser**, select **Animation** > **Animation Blueprint**.
 
@@ -271,11 +275,11 @@ In the AnimGraph, right-click to create a **Sequence Player** node. In the Seque
 Right-click in the graph to create a **Permutation Time Offset** animation sharing variable, and connect it to the Sequence Player node's **Start Position** pin. Finally, connect the Sequence Player node's output to the **Output Pose** node.
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5df4623e-82bf-411a-b0b4-16e481d2dfcb/stateinstancegraphfull.png)
-
-
-The Animation Sharing Instance Graph's native implementation, exposes `GetInstancedActors` which returns all `AActor(s)` that are currently being driven by this state. This ensures all present [Notifies](https://dev.epicgames.com/documentation/unreal-engine/animation-notifies-in-unreal-engine?application_version=5.8) are handled correctly and propagated to the unique instances.
-
-This is achieved by overriding HandleNotify and handling it accordingly.
+> [!NOTE]
+>
+> The Animation Sharing Instance Graph's native implementation, exposes `GetInstancedActors` which returns all `AActor(s)` that are currently being driven by this state. This ensures all present [Notifies](animation-notifies-in-unreal-engine.md) are handled correctly and propagated to the unique instances.
+>
+> This is achieved by overriding HandleNotify and handling it accordingly.
 
 In the Animation Sharing Setup assets, in each Animation State you wish to randomize an animation playback offset, assign the Animation Sharing Animation Blueprint in the Blueprint property. Then set a value in the **Num Randomized Instances** property.
 

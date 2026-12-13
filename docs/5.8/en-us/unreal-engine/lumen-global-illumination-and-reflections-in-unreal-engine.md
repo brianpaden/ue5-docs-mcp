@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+Take a look at a high-level overview of Lumen's dynamic global illumination and reflections features.
+
 Lumen is Unreal Engine's fully dynamic global illumination and reflections system that is designed for next-generation consoles, and it is the default global illumination and reflections system. Lumen renders diffuse interreflection with infinite bounces and indirect specular reflections in large, detailed environments at scales ranging from millimeters to kilometers.
 
 ## Getting Started with Lumen
 
-Newly-created projects have Lumen Global Illumination and Reflections enabled by default, as well as their dependencies like [Generate Mesh Distance Fields](https://dev.epicgames.com/documentation/unreal-engine/mesh-distance-fields-in-unreal-engine?application_version=5.8). New projects also enable **Support Hardware Ray Tracing**, so Lumen uses Hardware Ray Tracing on supported hardware. Existing projects converted from Unreal Engine 4 to Unreal Engine 5 will **not** automatically enable Lumen features. This prevents breaking or changing any lighting paths within those projects.
+Newly-created projects have Lumen Global Illumination and Reflections enabled by default, as well as their dependencies like [Generate Mesh Distance Fields](mesh-distance-fields-in-unreal-engine.md). New projects also enable **Support Hardware Ray Tracing**, so Lumen uses Hardware Ray Tracing on supported hardware. Existing projects converted from Unreal Engine 4 to Unreal Engine 5 will **not** automatically enable Lumen features. This prevents breaking or changing any lighting paths within those projects.
 
 Lumen is enabled from the Project Settings under **Engine > Rendering**, in the **Global Illumination** and **Reflections** categories.
 
@@ -17,28 +19,12 @@ Lumen is enabled from the Project Settings under **Engine > Rendering**, in the 
 Global Illumination and Reflections can be set independently. In each category, set the following to enable Lumen:
 
 - Dynamic Global Illumination Method: **Lumen**
-- Reflection Method: **Lumen**
+- Reflection Method: **Lumen** > [!NOTE] > When enabled, the property **Generate Mesh Distance Fields** will be enabled, if it is not already. It is required for Lumen's [Software Ray Tracing](lumen-technical-details-in-unreal-engine.md#software-ray-tracing) mode. Requires the engine to be restarted. Setting **Dynamic Global Illumination Method** to **Lumen** also sets **Reflection Method** to **Lumen**, because Lumen Reflections are designed to work with Lumen Global Illumination.
 
 Lumen Global Illumination replaces [Distance Field Ambient Occlusion (DFAO)](https://dev.epicgames.com/documentation/unreal-engine/distance-field-ambient-occlusion-in-unreal-engine?application_version=5.8). Lumen Reflections replace Screen Space Reflections.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When Lumen is enabled for a project, precomputed static lighting contributions are disabled and all lightmaps are hidden.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> When Lumen is enabled for a project, precomputed static lighting contributions are disabled and all lightmaps are hidden.
 
 ## Lumen Lighting Features
 
@@ -54,7 +40,7 @@ Lumen provides infinite diffuse bounces, which are important in scenes with brig
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/883ae0c9-8c38-4f9d-93bd-b4fe4cccbd33)
 
-Unreal Engine 5's [Nanite Virtualized Geometry](https://dev.epicgames.com/documentation/unreal-engine/nanite-virtualized-geometry-in-unreal-engine?application_version=5.8) allows for geometry to be much more detailed than ever before. Lumen achieves full-resolution shading, while computing indirect lighting at a much lower resolution for real-time performance.
+Unreal Engine 5's [Nanite Virtualized Geometry](nanite-virtualized-geometry-in-unreal-engine.md) allows for geometry to be much more detailed than ever before. Lumen achieves full-resolution shading, while computing indirect lighting at a much lower resolution for real-time performance.
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/58193cf0-d628-49fc-954d-9a76c813db44)
 
@@ -64,7 +50,7 @@ Sky lighting is solved as part of Lumen's **Final Gather** process. It includes 
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/d4b22f77-346a-4a2e-b64e-5b5787c6d663)
 
-Lumen also provides lower-quality global illumination for [Lit Translucency](https://dev.epicgames.com/documentation/unreal-engine/using-transparency-in-unreal-engine-materials?application_version=5.8) and [Volumetric Fog](https://dev.epicgames.com/documentation/unreal-engine/volumetric-fog-in-unreal-engine?application_version=5.8).
+Lumen also provides lower-quality global illumination for [Lit Translucency](using-transparency-in-unreal-engine-materials.md) and [Volumetric Fog](volumetric-fog-in-unreal-engine.md).
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/22a63d87-a1f5-4018-b614-2f944479b046)
 
@@ -108,9 +94,9 @@ The **Two-Sided Foliage** shading model is solved by gathering lighting from the
 
 At a high level, Lumen supports the following:
 
-- All [Light Types](https://dev.epicgames.com/documentation/unreal-engine/light-types-and-their-mobility-in-unreal-engine?application_version=5.8) are supported, which includes Directional, Sky, Point, Spot, and Rect Lights.
-- [Light Functions](https://dev.epicgames.com/documentation/unreal-engine/using-light-functions-in-unreal-engine?application_version=5.8) are supported on all types of lights.
-- Lights with their [Mobility](https://dev.epicgames.com/documentation/unreal-engine/light-types-and-their-mobility-in-unreal-engine?application_version=5.8) set to **Static** are not supported because Static Lights are stored completely in lightmaps and their contribution is disabled when Lumen is enabled.
+- All [Light Types](light-types-and-their-mobility-in-unreal-engine.md) are supported, which includes Directional, Sky, Point, Spot, and Rect Lights.
+- [Light Functions](using-light-functions-in-unreal-engine.md) are supported on all types of lights.
+- Lights with their [Mobility](light-types-and-their-mobility-in-unreal-engine.md) set to **Static** are not supported because Static Lights are stored completely in lightmaps and their contribution is disabled when Lumen is enabled.
 
 ## Lumen Settings
 
@@ -131,7 +117,7 @@ Below is a listing of all settings that are needed by, or affect, Lumen:
 | Reflections |   |
 | **Reflection Method** | Choose the type of dynamic reflections you want to use in your project. |
 | Lumen |   |
-| **Use Hardware Ray Tracing when available** | Uses Hardware Ray Tracing for Lumen features when supported by the video card, RHI, and operating system. Lumen will fall back to Software Ray Tracing otherwise. Hardware Ray Tracing has significant scene update costs for scenes with more than 100,000 instances. See [Ray Tracing Performance Guide](https://dev.epicgames.com/documentation/unreal-engine/ray-tracing-performance-guide-in-unreal-engine?application_version=5.5) for information. |
+| **Use Hardware Ray Tracing when available** | Uses Hardware Ray Tracing for Lumen features when supported by the video card, RHI, and operating system. Lumen will fall back to Software Ray Tracing otherwise. Hardware Ray Tracing has significant scene update costs for scenes with more than 100,000 instances. See [Ray Tracing Performance Guide](ray-tracing-performance-guide-in-unreal-engine.md) for information. |
 | **Ray Lighting Mode** | Controls how Lumen Reflection rays are lit when Lumen is using Hardware Ray Tracing. By default, Lumen uses **Surface Cache** for best performance, but can be set to **Hit Lighting for Reflections** for higher quality. **Hit Lighting** evaluates lighting at the hit point for global illumination as well as reflections, which gives the highest quality at a much higher GPU cost. |
 | **High Quality Translucency Reflections** | Whether to use high quality mirror reflections on the front layer of translucent surfaces. Other layers will use the lower quality Radiance Cache method that can only produce glossy reflections. This increases GPU cost when enabled from the Post Process Volume settings. |
 | **Software Ray Tracing Mode** | Controls which tracing method Lumen uses when ray tracing the scene. **Detail Tracing** traces against individual mesh's Distance Fields for the highest quality. **Global Tracing** traces against the lower detail Global Distance Field for fastest traces. |
@@ -176,7 +162,7 @@ Below is a listing of all settings for Lumen found in the Post Process Volume:
 | **Screen Traces** | Whether to use screen space traces for Lumen Reflections. Screen space traces bypass Lumen Scene and instead sample Scene Depth and Color. This improves quality, as it bypasses Lumen Scene, but causes view-dependent lighting. |
 | **High Quality Translucency Reflections** | Whether to use high quality mirror reflections on the front layer of translucent surfaces. Other layers will use the lower quality Radiance Cache method that can only produce glossy reflections. This increases GPU cost when enabled. Requires that the Project Setting **High Quality Translucency Reflections** be enabled first. |
 | **Max Roughness To Trace** | Sets the maximum roughness value for which Lumen still traces dedicated reflection rays. Higher values improve reflection quality but greatly increase GPU cost. |
-| **Max Reflection Bounces** | Sets the maximum number of recursive reflection bounces. The default is 1, which means a single reflection ray with no secondary reflections in mirror-like surfaces. 2 or more bounces can prevent black areas in reflections when there is enough performance budget to allow it. This post process setting can be up to 8 bounces. You can use the `r.Lumen.Reflections.MaxBounces` to override the post process settings to allow up to 64 reflection bounces. Requires [Hardware Ray Tracing with Hit Lighting for reflections](https://dev.epicgames.com/documentation/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine?application_version=5.8) to be enabled in the project settings. |
+| **Max Reflection Bounces** | Sets the maximum number of recursive reflection bounces. The default is 1, which means a single reflection ray with no secondary reflections in mirror-like surfaces. 2 or more bounces can prevent black areas in reflections when there is enough performance budget to allow it. This post process setting can be up to 8 bounces. You can use the `r.Lumen.Reflections.MaxBounces` to override the post process settings to allow up to 64 reflection bounces. Requires [Hardware Ray Tracing with Hit Lighting for reflections](lumen-global-illumination-and-reflections-in-unreal-engine.md) to be enabled in the project settings. |
 | **Max Refraction Bounces** | The maximum count of refraction events to trace. When hit lighting is used, Translucent meshes are traced when Lumen Max Refraction Bounces are greater than 0, making the reflection tracing more expensive. Requires the **Ray Traced Translucent Refractions** project setting. |
 
 ## Additional Notes
@@ -185,36 +171,20 @@ The following are some additional considerations to keep in mind while working w
 
 ### Lumen Lighting Update Speed
 
-Lumen uses a number of caches to achieve real-time performance. While local lighting changes propagate quickly, global lighting changes, like disabling the Sun, can take multiple seconds to propagate. Projects can use the **Lumen Scene Lighting Update Speed** and **Final Gather Lighting Update Speed** [controls in the Post Process Volume](https://dev.epicgames.com/documentation/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine?application_version=5.8) to work around this delay at the cost of increased GPU cost.
+Lumen uses a number of caches to achieve real-time performance. While local lighting changes propagate quickly, global lighting changes, like disabling the Sun, can take multiple seconds to propagate. Projects can use the **Lumen Scene Lighting Update Speed** and **Final Gather Lighting Update Speed** [controls in the Post Process Volume](lumen-global-illumination-and-reflections-in-unreal-engine.md) to work around this delay at the cost of increased GPU cost.
 
 ### Disabling Static Lighting for the Project
 
 Precomputed lighting from Static lighting is removed when Lumen is enabled. You can disable precomputed lighting entirely for your project from the Project Setting under the **Engine > Rendering** section by disabling **Allow Static Lighting**.
 
-Disabling Static lighting also saves some static lighting overhead with shader permutations. It also allows [Material Ambient Occlusion](https://dev.epicgames.com/documentation/unreal-engine/material-inputs-in-unreal-engine?application_version=5.8) to work with Lumen Global Illumination.
+Disabling Static lighting also saves some static lighting overhead with shader permutations. It also allows [Material Ambient Occlusion](material-inputs-in-unreal-engine.md) to work with Lumen Global Illumination.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Projects that already use Static Lighting will have their lightmaps loaded into memory and on disk until <strong>Force No Precomputed Lighting</strong> is enabled in the <strong>World Settings</strong> of an already loaded Level. You then need to rebuild the lighting and save the Level to remove lightmap data.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Projects that already use Static Lighting will have their lightmaps loaded into memory and on disk until **Force No Precomputed Lighting** is enabled in the **World Settings** of an already loaded Level. You then need to rebuild the lighting and save the Level to remove lightmap data.
 
 ### Using Lumen Reflections with Baked Static Lighting
 
-Lumen Reflections can be used without Lumen Global Illumination. This is most beneficial for games and projects which use static lighting but want to scale up in reflection quality beyond the capabilities of placed reflection captures. Standalone Lumen Reflections require [Lumen Hardware Ray Tracing mode](https://dev.epicgames.com/documentation/unreal-engine/lumen-technical-details-in-unreal-engine?application_version=5.8#hardware-ray-tracing) to be enabled, which enables hit lighting for reflections automatically.
+Lumen Reflections can be used without Lumen Global Illumination. This is most beneficial for games and projects which use static lighting but want to scale up in reflection quality beyond the capabilities of placed reflection captures. Standalone Lumen Reflections require [Lumen Hardware Ray Tracing mode](lumen-technical-details-in-unreal-engine.md#hardware-ray-tracing) to be enabled, which enables hit lighting for reflections automatically.
 
 ### Clear Coat Materials
 
@@ -225,7 +195,7 @@ Lumen supports clear coat materials (with dual normals), but with some limitatio
 
 ### Material Ambient Occlusion
 
-Lumen Global Illumination supports [Material Ambient Occlusion](https://dev.epicgames.com/documentation/unreal-engine/material-inputs-in-unreal-engine?application_version=5.8), which provides reliable self-occlusion on Skeletal Meshes.
+Lumen Global Illumination supports [Material Ambient Occlusion](material-inputs-in-unreal-engine.md), which provides reliable self-occlusion on Skeletal Meshes.
 
 To use Material Ambient Occlusion with Lumen:
 
@@ -236,26 +206,10 @@ To use Material Ambient Occlusion with Lumen:
 
 _Left, Lumen GI on a Skeletal Mesh with only Screen Traces (Software Ray Tracing); Right, Material Ambient Occlusion._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Material Ambient Occlusion is not visible when using the Buffer Visualization <strong>Ambient Occlusion</strong> view mode.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Material Ambient Occlusion is not visible when using the Buffer Visualization **Ambient Occlusion** view mode.
 
-Lumen Global Illumination supports Material [Bent Normal Maps](https://dev.epicgames.com/documentation/unreal-engine/bent-normal-maps-in-unreal-engine?application_version=5.8). However, these are significantly more expensive than Material Ambient Occlusion with little visual improvement.
+Lumen Global Illumination supports Material [Bent Normal Maps](bent-normal-maps-in-unreal-engine.md). However, these are significantly more expensive than Material Ambient Occlusion with little visual improvement.
 
 To use Bent Normal Maps with Lumen:
 

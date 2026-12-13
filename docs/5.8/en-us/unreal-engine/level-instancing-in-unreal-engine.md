@@ -4,37 +4,23 @@
 
 > Application Version: 5.8
 
+An introduction to Level Instancing and how it can be used in your projects
+
 Level Instancing is a level-based workflow designed to improve and streamline the level editing experience. Use the Level Instancing workflow with one or more Actors to create Level Instances that can be placed down and repeated across your world.
 
 This workflow provides the following benefits:
 
 - Level Instances are edited in-context, letting you immediately see how your changes will affect your world. Changes made to one instance are repeated across all instances when saved.
-- Reuse a set of Actors as many times as you need: points of interest, houses, interiors, building floors, decoration sets, villages, and standalone gameplay setups. Level Instances are not prefabs. Every instance references the same source Level, and per-instance variation comes from Actor Filters and Property Overrides. For more information, see [Variants](https://dev.epicgames.com/documentation/unreal-engine/level-instancing-in-unreal-engine?application_version=5.8#variants).
-- Pack dense, visual-only static setups such as building facades, static buildings, and interior decoration sets into a single optimized Actor. For more information, see [Packed Level Actors](https://dev.epicgames.com/documentation/unreal-engine/level-instancing-in-unreal-engine?application_version=5.8#creating-a-packed-level-actor).
+- Reuse a set of Actors as many times as you need: points of interest, houses, interiors, building floors, decoration sets, villages, and standalone gameplay setups. Level Instances are not prefabs. Every instance references the same source Level, and per-instance variation comes from Actor Filters and Property Overrides. For more information, see [Variants](level-instancing-in-unreal-engine.md#variants).
+- Pack dense, visual-only static setups such as building facades, static buildings, and interior decoration sets into a single optimized Actor. For more information, see [Packed Level Actors](level-instancing-in-unreal-engine.md#creating-a-packed-level-actor).
 - Production-ready process used across Epic Games' own large open-world titles and in the [City Sample](https://www.fab.com/listings/4898e707-7855-404b-af0e-a505ee690e68) and [Valley of the Ancient](https://www.fab.com/listings/0c19880e-21bd-42ba-8287-1caccc3951b1) demos. Level Instances are used for individual buildings, houses, and points of interest, and Packed Level Actors for hand-crafted hero buildings and rooftop assemblies.
 
 ![An image of the City Sample Skyline](https://dev.epicgames.com/community/api/documentation/image/6c946a40-c0a6-4420-8889-dba3275e1927)
 
 _The City Sample skyline._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Level Instances do not have streaming management or streaming strategies outside of a <b>World Partition</b> main world, although you can use them with standard <b>Level Streaming</b>. Use Level Instances in World Partition Levels with One File Per Actor (OFPA) enabled. A non-OFPA Level Instance that is not embedded streams as a separate Level for every placed instance, which costs performance, and HLODs are not generated for it. For more information, see Level Behavior.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Level Instances do not have streaming management or streaming strategies outside of a **World Partition** main world, although you can use them with standard **Level Streaming**. Use Level Instances in World Partition Levels with One File Per Actor (OFPA) enabled. A non-OFPA Level Instance that is not embedded streams as a separate Level for every placed instance, which costs performance, and HLODs are not generated for it. For more information, see Level Behavior.
 
 ## Creating Level Instances
 
@@ -47,24 +33,8 @@ There are two types of Level Instances:
 
 You create Level Instances from selected Actors in either the Viewport or the Outliner. You can also drag a Level from the Content Browser into a World Partition Level to create a Level Instance Actor that references that Level.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Build and review Level Instances in a dedicated editor-only Level that contains your project's lighting and post-processing, away from the full world. Add a shared base Level Instance with <b>Is Main World Only</b> enabled so that it loads only when you open the Level Instance on its own, and reuse that setup as a template for new Level Instances. For more information, see <a data-anchor-id=\"27956\" data-document-id=\"3225332\" href=\"https://dev.epicgames.com/documentation/unreal-engine/level-instancing-in-unreal-engine?application_version=5.8#main-world-only-level-instances\">Main World Only Level Instances</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Build and review Level Instances in a dedicated editor-only Level that contains your project's lighting and post-processing, away from the full world. Add a shared base Level Instance with **Is Main World Only** enabled so that it loads only when you open the Level Instance on its own, and reuse that setup as a template for new Level Instances. For more information, see [Main World Only Level Instances](level-instancing-in-unreal-engine.md#main-world-only-level-instances).
 
 After selecting the Actors, right-click one of them to open the context menu. Navigate to **Level** and, in the **Actor Selection** section, select **Create Level Instance...**. The **New Level Instance** dialog opens.
 
@@ -80,7 +50,7 @@ _The new Level Instance dialog box._
 
 | Setting | Description |
 | --- | --- |
-| External Actors | Enables the One File Per Actor (OFPA) system for the new Level. In a World Partition Level this option is hidden and always enabled; in other Levels it is enabled by default. For more information, see the [One File Per Actor](https://dev.epicgames.com/documentation/unreal-engine/one-file-per-actor-in-unreal-engine?application_version=5.8) documentation. |
+| External Actors | Enables the One File Per Actor (OFPA) system for the new Level. In a World Partition Level this option is hidden and always enabled; in other Levels it is enabled by default. For more information, see the [One File Per Actor](one-file-per-actor-in-unreal-engine.md) documentation. |
 | Pivot Type | Sets where the pivot of the Level Instance is located: **Center Min Z**: The center of the Level Instance at its lowest Z value. This is the default. **Center**: The center of the Level Instance. **Actor**: The location of the Actor selected in **Pivot Actor**. **World Origin**: The world origin. |
 | Pivot Actor | Selects the Actor that is the pivot point of the Level Instance when **Pivot Type** is **Actor**. |
 | Choose Level Instance Template... | Selects the template for the new Level. This option appears only when your project defines Level Instance templates. |
@@ -196,24 +166,8 @@ Breaking a Level Instance removes the Level Instance Actor or Packed Level Actor
 
 To break one or more selected Level Instances, right-click one of them and select **Level > Break**. In the **Break Level Instance(s)** dialog, set **Depth** (use 1 to break only the top-level instance and keep nested Level Instances intact) and **Keep Folders** (keeps the Outliner folders of the released Actors), then click **Break Level Instance(s)** and confirm the prompt.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This operation cannot be undone.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> This operation cannot be undone.
 
 Not every Actor is released. The Level's default brush, its World Settings, and Actors with **Is Main World Only** enabled are dropped, and the released Actors inherit the Data Layers of the Level Instance Actor. You cannot break a Level Instance while it is being edited or overridden, or when a nested Level contains Level Blueprint logic; the editor reports `Failed to completely break Level Instance because some children have Level Scripts`.
 
@@ -233,24 +187,8 @@ Actor Filters (experimental) include or exclude Actors per Level Instance using 
 
 In the source Level, Private Data Layers and Data Layer Instances that are set to support Actor filtering appear as filters on every Level Instance Actor that references the Level. Each filter has a default state, and each Level Instance Actor can override it. Actor Filters are static: the editor applies them when it generates streaming for Play In Editor and when cooking, and filtered-out Actors are removed from the game entirely. Use them for alternate layouts, decoration sets, lighting sets, decals, and style changes.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "&nbsp;&nbsp;For content that you need to toggle at runtime, use Runtime Data Layers instead.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> For content that you need to toggle at runtime, use Runtime Data Layers instead.
 
 Actor Filters are available only on embedded Level Instances. They are not available on Standalone Level Instances or on Packed Level Actors.
 
@@ -262,20 +200,10 @@ Property Overrides (experimental) let you change properties of the Actors inside
 
 To enable Property Overrides, turn on the Level Instance Property Overrides editor flag, and set a policy class in your project's DefaultEngine.ini. There is no Project Settings entry for the policy class:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "[/Script/Engine.LevelInstanceSettings]\n\nPropertyOverridePolicyClass=/Script/Engine.LevelInstancePropertyOverrideSamplePolicy",
-  "lines_of_code": 3,
-  "id": 234616,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzQ2MTYsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyMDoxNiswMDowMCJ9--73433de4c6cdad22bbe0fc315c57853c2571ed7a61eadb8621e7b6d7e44c25db",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+[/Script/Engine.LevelInstanceSettings]
+
+PropertyOverridePolicyClass=/Script/Engine.LevelInstancePropertyOverrideSamplePolicy
 ```
 
 The sample policy allows every property to be overridden. To restrict overrides, create your own policy class and override `CanOverridePropertyImpl`; returning false prevents the property from being serialized as an override and makes it read-only in the Details panel.
@@ -317,24 +245,8 @@ Embedding requires the source Level to use One File Per Actor (OFPA) or, for a n
 
 Because embedded Actors are broken into the owning world, Level Instances do not support Level Blueprints. Static lighting with CPU Lightmass (experimental) supports World Partition Levels and Level Instances, including both lightmaps and volumetric lightmaps.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Some Actors that do not use OFPA are lost when a Level Instance is embedded. The Level's World Settings, its default brush, and Actors with <b>Is Main World Only</b> enabled do not exist at runtime, and the engine does not warn about it. Do not rely on these Actors, or set <b>Level Behavior</b> to <b>Standalone</b> when you need them.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Some Actors that do not use OFPA are lost when a Level Instance is embedded. The Level's World Settings, its default brush, and Actors with **Is Main World Only** enabled do not exist at runtime, and the engine does not warn about it. Do not rely on these Actors, or set **Level Behavior** to **Standalone** when you need them.
 
 #### Standalone
 
@@ -344,21 +256,5 @@ The HLODs of a Standalone Level Instance are visible before the Level streams in
 
 Standalone streaming has an added runtime cost because every instance adds a Level to stream. Avoid a high density of Standalone Level Instances.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Embedded Level Instances with <a data-document-id=\"3225384\" href=\"https://dev.epicgames.com/documentation/unreal-engine/world-partition-data-layers-in-unreal-engine?application_version=5.8\">World Partition: Data Layers</a> approximate what dynamically loaded Levels did before. Use Actor Filters for static variation that is baked when streaming is generated, and Runtime Data Layers for content that you toggle in game.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Embedded Level Instances with [World Partition: Data Layers](world-partition-data-layers-in-unreal-engine.md) approximate what dynamically loaded Levels did before. Use Actor Filters for static variation that is baked when streaming is generated, and Runtime Data Layers for content that you toggle in game.

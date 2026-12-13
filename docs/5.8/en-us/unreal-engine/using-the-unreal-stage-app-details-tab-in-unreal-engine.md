@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+The Details tab offers the full set of Actor properties available to modify within the scene via the Unreal Stage app.
+
 ## Details Tab Properties
 
 The available properties match the equivalent properties in the desktop Unreal Engine scene and will vary based on the type of content selected.

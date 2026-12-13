@@ -4,25 +4,27 @@
 
 > Application Version: 5.8
 
+An overview of using Device Properties
+
 **Device Properties** represent the physical properties of an input deviceThese include properties such as light color display or haptic trigger resistance. You can activate device properties by:
 
-* Using the **Input Device subsystem**.
-* Adding to an existing [Force Feedback Asset](https://dev.epicgames.com/documentation/404) in the Device Properties category.
-* Using a **Burst Gameplay Cue Notify Blueprint**.
+- Using the **Input Device subsystem**.
+- Adding to an existing [Force Feedback Asset](making-interactive-experiences\Input\force-feedback) in the Device Properties category.
+- Using a **Burst Gameplay Cue Notify Blueprint**.
 
-The list of devices is populated by a config file so third-party vendors can add their own devices as an option. By default, Unreal has console support. You can see these config settings in the editor by navigating to **Project Settings** > **Input** > **Platform Settings** > (**Platform**) > **Hardware**.
+The list of devices is populated by a config file so third-party vendors can add their own devices as an option. By default, Unreal Engine has console support. You can see these config settings in the editor by navigating to **Project Settings** > **Input** > **Platform Settings** > (**Platform**) > **Hardware**.
 
 For example, a PlayStation5 can have a DualSense or a DualShock4 as an option.
 
-![Device Property Overview](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/04e05deb-1f77-46a0-b4d9-43f87f1de118/devicepropertyoverview.png)
+![Device Property Overview](https://dev.epicgames.com/community/api/documentation/image/8a5385c4-4af7-4ef1-bd41-564991f8b0b2)
 
-
-You can make your input triggers have haptic resistance based on the type of weapon you have, or change light color over time for special effects, and other gameplay possibilities.
+> [!TIP]
+> You can make your input triggers have haptic resistance based on the type of weapon you have, or change light color over time for special effects, and other gameplay possibilities.
 
 You can use the Input Device Subsystem in Blueprints or C++. The system features:
 
-* The capability to create controller input functionality such as getting the "Most recently used hardware device".
-* A listener to the `OnInputHardwareDeviceChanged` delegate to make a responsive User Interface on a PC or Console for when a user changes input devices, such as changing from a keyboard to a controller, without having to use the [Common UI](https://dev.epicgames.com/documentation/unreal-engine/common-ui-plugin-for-advanced-user-interfaces-in-unreal-engine?application_version=5.8) plugin.
+- The capability to create controller input functionality such as getting the "Most recently used hardware device".
+- A listener to the `OnInputHardwareDeviceChanged` delegate to make a responsive User Interface on a PC or Console for when a user changes input devices, such as changing from a keyboard to a controller, without having to use the [Common UI](common-ui-plugin-for-advanced-user-interfaces-in-unreal-engine.md) plugin.
 
 ## The Lifetime of Device Properties
 
@@ -30,7 +32,7 @@ Device Properties have a simple lifetime that you can customize with exposed vir
 
 | Function | Description |
 | --- | --- |
-| `Evaluate Device Property` | Override the `EvaluateDeviceProperty()` function to change the data on your device property. The function is called every tick and gives access to the current duration so you can get state changes such as the value of curve types over time.  See the `UColorInputDeviceCurveProperty::EvaluateDeviceProperty` class Implementation for a simple example in C++, or the `B_TeamColor_DeviceProperty` Blueprint located in the [Lyra Game sample](https://dev.epicgames.com/documentation/unreal-engine/lyra-sample-game-in-unreal-engine?application_version=5.8). |
+| `Evaluate Device Property` | Override the `EvaluateDeviceProperty()` function to change the data on your device property. The function is called every tick and gives access to the current duration so you can get state changes such as the value of curve types over time. > [!NOTE] > See the `UColorInputDeviceCurveProperty::EvaluateDeviceProperty` class Implementation for a simple example in C++, or the `B_TeamColor_DeviceProperty` Blueprint located in the [Lyra Game sample](samples-and-tutorials\sample-games\lyra-game-sample). |
 | `Apply Device Property` | Override this function to change how the internals of your property are being passed along to the platform code. |
 | `Reset Device Property` | Called when the duration of your device property is reached. You can use this function as a chance to reset any state changes you may have made to your device property, such as resetting the light color back to what it was when it was first applied. |
 
@@ -54,8 +56,8 @@ You can manually activate input device properties with the Input Device Subsyste
 
 **ManualExample.h**
 
-```
-	| // In the header file...
+```cpp
+| // In the header file...
 	// An Instanced device property. Use this if you want to be able to edit the properties in the details panel
 	UPROPERTY(EditDefaultsOnly, Instanced, BlueprintReadOnly, Category = "Input Devices")
 	TObjectPtr<UInputDeviceProperty> DevicePropertyInstance;
@@ -67,8 +69,8 @@ You can manually activate input device properties with the Input Device Subsyste
 
 **ManualExample.cpp**
 
-```
-	| // In the cpp file...
+```cpp
+| // In the cpp file...
 	#include "GameFramework/InputDeviceSubsystem.h"
 	#include "GameFramework/InputDeviceProperties.h"
 	 
@@ -78,69 +80,53 @@ You can manually activate input device properties with the Input Device Subsyste
 	 
 		**if** (UserId.IsValid())
 		{
-			**if** (UInputDeviceSubsystem* InputDeviceSubsystem = UInputDeviceSubsystem::Get())
-			{    
-					FActivateDevicePropertyParams Params = {};
-					Params.UserId = UserId;
-	 
-					// By default, the device property will be played on the Platform User's Primary Input Device.
-					// If you want to override this and set a specific device, then you can set the DeviceId parameter.
-					//Params.DeviceId = <some specific device id>;
-				 
-					// Uses the given instanced property and modifies it. Use this carefully
-					FInputDevicePropertyHandle Handle = InputDeviceSubsystem->ActivateDeviceProperty(DeviceProp, Params);
-	 
-					// Spawns a new instance of this device property class and uses that
-					FInputDevicePropertyHandle Handle = InputDeviceSubsystem->ActivateDevicePropertyOfClass(DeviceProp, Params);    
-		 } 
-		}
-	}
-	 |
 ```
 
-  
+<!-- truncated: 10 of 28 lines --> — see [source](device-properties-in-unreal-engine.md)
 
-See the LyraWeaponInstance.cpp from the [Lyra Game Sample](https://dev.epicgames.com/documentation/unreal-engine/lyra-inventory-and-equipment-in-unreal-engine?application_version=5.8) for an example where device properties are applied as weapons are equipped and unequipped.
+> [!NOTE]
+> See the LyraWeaponInstance.cpp from the [Lyra Game Sample](lyra-inventory-and-equipment-in-unreal-engine.md) for an example where device properties are applied as weapons are equipped and unequipped.
 
 #### Blueprints
 
-You can make your own Blueprints using Device Properties to create custom gameplay experiences. For example, using the `B_TeamColor_DeviceProperty` variable located in the [Lyra Game Sample](https://dev.epicgames.com/documentation/unreal-engine/lyra-sample-game-in-unreal-engine?application_version=5.8), we set the light color of the controller to match your team color (red or blue).
+You can make your own Blueprints using Device Properties to create custom gameplay experiences. For example, using the `B_TeamColor_DeviceProperty` variable located in the [Lyra Game Sample](samples-and-tutorials\sample-games\lyra-game-sample), we set the light color of the controller to match your team color (red or blue).
 
-![Lyra Device Property](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/360bc213-efa2-465e-8971-8af3ebaad96d/lyrabpdevice.png)
+![Lyra Device Property](https://dev.epicgames.com/community/api/documentation/image/0bd17d60-519d-49d5-beb2-e728962d0c52)
 
-Lyra Game Sample example of the Device Property system using a Blueprint script.
+*Lyra Game Sample example of the Device Property system using a Blueprint script.*
 
 Blueprints code can only use a subclass type to avoid harmful object referencing. This means that you will need to make a specific device property blueprint for these use cases.
 
-Call the function `RemoveDevicePropertyHandles()` on the subsystem if you want to manually remove an input device property.
+> [!TIP]
+> Call the function `RemoveDevicePropertyHandles()` on the subsystem if you want to manually remove an input device property.
 
 #### Force Feedback Asset
 
-You can activate device properties by adding to an existing [Force Feedback Asset](https://dev.epicgames.com/documentation/404) that you want to be applied to the player. To do this by navigate to the **Details** > **Device Properties** category.
+You can activate device properties by adding to an existing [Force Feedback Asset](making-interactive-experiences\Input\force-feedback) that you want to be applied to the player. To do this by navigate to the **Details** > **Device Properties** category.
 
-![Force Feedback Details](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/311093fe-8f6b-4bd5-a108-bd4a64390c2a/ffdetails.png)
+![Force Feedback Details](https://dev.epicgames.com/community/api/documentation/image/8faf78ac-ffe6-4680-b1b1-32e6059898c1)
 
 #### Burst Gameplay Effect Cue
 
 You can specify input device properties that you wish to have activated when a **Gameplay Cue Notify Burst** is applied by navigating to the **Details** > **GCN Effects** > **Burst Effects** > **Burst Device Property Effect** > **Device Properties** category.
 
-![Burst Gameplay Effect](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f6914c5f-7fd7-4217-b884-9c0a4e12b62c/burstgameplay.png)
+![Burst Gameplay Effect](https://dev.epicgames.com/community/api/documentation/image/40629f86-570c-4b25-a5f9-c31f0c54452e)
 
 ## Debugging
 
 To display information on the screen about what device properties are currently active. Press tilde(~) to open the console and use the console command
 
-```
-	| showdebug DeviceProperty |
+```cpp
+| showdebug DeviceProperty |
 ```
 
-![Debug Device Property Command](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9e69c2df-0830-4a6a-b2e0-7d3086895958/debugdeviceprop.png)
+![Debug Device Property Command](https://dev.epicgames.com/community/api/documentation/image/df8a853b-92b9-4fea-8421-4c8d7b4dcbe1)
 
-Typing the showdebug deviceproperty command to console.
+*Typing the showdebug deviceproperty command to console.*
 
 This command displays debug information on the viewport about what device properties are currently active. It displays what flags were used when the device was activated, the Input Device ID it is being applied to, and how long it has been activated.
 
-![Device Propery Debug Display](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bc00c004-fbb0-41c9-8f87-c102cb731ff9/debugdisplay.png)
+![Device Propery Debug Display](https://dev.epicgames.com/community/api/documentation/image/0f346654-78f8-4f3e-acda-1a411cd97271)
 
 ## Creating New Hardware Properties
 
@@ -148,4 +134,5 @@ The `UInputDeviceProperty` in the `Engine` module provides an abstraction for th
 
 When a new development kit is released, you can add support for it with different input device properties by overriding the `SetDeviceProperty()` function on the `IInputDevice` or `IInputInterface` for that hardware.
 
-If you are adding a new subclass of `FInputDeviceProperty`, then you will want to ensure that it is not device specific and can be referenced anywhere in the engine without breaking any NDA. If you have a project-specific piece of hardware, then declare it in your project code.
+> [!TIP]
+> If you are adding a new subclass of `FInputDeviceProperty`, then you will want to ensure that it is not device specific and can be referenced anywhere in the engine without breaking any NDA. If you have a project-specific piece of hardware, then declare it in your project code.

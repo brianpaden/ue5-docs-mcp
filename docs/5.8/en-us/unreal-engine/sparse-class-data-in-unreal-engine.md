@@ -4,13 +4,17 @@
 
 > Application Version: 5.8
 
-The **Sparse Class Data** system saves memory by eliminating redundant data on commonly-used **Actor** types. While developing a game, [Blueprint-exposed properties](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-uproperties?application_version=5.8) provide a great way for designers to iterate on Actor behavior. However, by the time the game ships, many of these properties may effectively be constants if their values do not vary across Actor instances or change during gameplay. With Sparse Class Data, you can transfer those properties into a single shared struct instance, keeping only one copy of the property in memory, while retaining the ability for designers to access its value in Blueprint graphs and edit it in the class defaults. To determine if a property is a good candidate for Sparse Class Data, use the following three-prong test. The property is a good candidate if:
+The Sparse Class Data system eliminates wasted memory from redundant properties.
+
+The **Sparse Class Data** system saves memory by eliminating redundant data on commonly-used **Actor** types. While developing a game, [Blueprint-exposed properties](unreal-engine-uproperties.md) provide a great way for designers to iterate on Actor behavior. However, by the time the game ships, many of these properties may effectively be constants if their values do not vary across Actor instances or change during gameplay. With Sparse Class Data, you can transfer those properties into a single shared struct instance, keeping only one copy of the property in memory, while retaining the ability for designers to access its value in Blueprint graphs and edit it in the class defaults. To determine if a property is a good candidate for Sparse Class Data, use the following three-prong test. The property is a good candidate if:
 
 1. It is a member of an Actor class that has many instances in-game at the same time, meaning that a significant amount of memory is tied up in redundant copies.
 2. It does not change on placed Actor instances. In other words, the property does not need the `EditInstanceOnly` or `EditAnywhere` UProperty Specifiers, because no instance of the Actor overrides or changes its base value.
 3. C++ code does not modify it. Any C++ code that directly accesses the variable must be replaced with calls to an accessor function.
 
-Implementing the Sparse Class Data feature requires native (C++) code. Any Blueprint-declared variables must move to C++ code to become eligible for this process.
+> [!NOTE]
+>
+> Implementing the Sparse Class Data feature requires native (C++) code. Any Blueprint-declared variables must move to C++ code to become eligible for this process.
 
 ## Implementation Example
 
@@ -86,7 +90,9 @@ After identifying candidate variables, create a struct to contain them, and mark
 	};
 ```
 
-Unless you specify categories for the properties in your Sparse Class Data struct, they will receive the default name. In the case of `FMySparseClassData`, this would appear as "My Sparse Class Data" in the editor.
+> [!NOTE]
+>
+> Unless you specify categories for the properties in your Sparse Class Data struct, they will receive the default name. In the case of `FMySparseClassData`, this would appear as "My Sparse Class Data" in the editor.
 
 The original class needs some modification to use this struct. There are three specific changes that the process requires:
 
@@ -173,6 +179,8 @@ The following function copies the existing values of all shared properties:
 	#endif // WITH_EDITOR
 ```
 
-You may need to include `Engine/BlueprintGeneratedClass.h` to compile the function above.
+> [!NOTE]
+>
+> You may need to include `Engine/BlueprintGeneratedClass.h` to compile the function above.
 
 At this point, Sparse Class Data is in place. Users editing or accessing the affected properties in the editor will not notice any difference in behavior, and memory usage in shipping builds will be reduced. If the properties are referenced in C++ code, replace any attempts to access the variable with a call to a getter function. For example, anywhere that the code used to access the `MyFloatProperty` variable should now call `GetMyFloatProperty` instead. UHT will automatically generate this function for you. If you have a non-trivial getter function and need to keep its behaviors, the `NoGetter` UProperty Metadata Specifier will instruct UHT not to generate its own getter functions. For variables that you want to access by const reference instead of by value, use the `GetByRef` UProperty Metadata Specifier.

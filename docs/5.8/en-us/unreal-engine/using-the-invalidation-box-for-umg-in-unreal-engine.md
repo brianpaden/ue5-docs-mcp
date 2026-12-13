@@ -4,28 +4,11 @@
 
 > Application Version: 5.8
 
+An overview of Invalidation Box, which helps developers optimize UI Widgets.
+
 ## Description
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 2707,
-  "excerpt_assignment_id": 2592,
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Widgets that are wrapped with an <strong>Invalidation Box</strong> allows the child widget geometry to be cached to speed up Slate rendering. Any widgets that are cached by an Invalidation Box are not pre-passed, ticked, or painted. In general, if you are looking to optimize your project, wrapping certain widgets with Invalidation Boxes may boost your performance (particularly for mobile projects or complicated UI displays). For widgets that do not change constantly, they can be placed inside an Invalidation Box and cached instead of considered during paint, tick, or prepass.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "Pe4M",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+Widgets that are wrapped with an **Invalidation Box** allows the child widget geometry to be cached to speed up Slate rendering. Any widgets that are cached by an Invalidation Box are not pre-passed, ticked, or painted. In general, if you are looking to optimize your project, wrapping certain widgets with Invalidation Boxes may boost your performance (particularly for mobile projects or complicated UI displays). For widgets that do not change constantly, they can be placed inside an Invalidation Box and cached instead of considered during paint, tick, or prepass.
 
 If the widget changes, however, it will become invalid and you will need to manually invalidate the cache which will throw it away essentially and force it to redraw on the next paint pass. Anything that changes the visual appearance of the widget requires it to be invalidated. The only exception to this is a change to the appearance that is not stored in the vertex buffer for those widgets (for example Materials, as changing a Material Parameter does not require invalidating the widget).
 
@@ -48,47 +31,15 @@ When using an **Invalidation Box**, it is up to the user to call [Invalidate](ht
 
 ![Invalidate node](https://dev.epicgames.com/community/api/documentation/image/452950e3-6b65-435e-a139-e26ff0b153b5)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Currently, some core widgets do this automatically when certain properties are changed, however more will do it over time.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Currently, some core widgets do this automatically when certain properties are changed, however more will do it over time.
 
 ## Debugging
 
 You can debug your Invalidation Boxes using the **Widget Reflector** (CTRL+Shift+W) and clicking the **Invalidation Debugging** toggle.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To display the legend when <code>SlateDebugger.Invalidate.Enable 1</code> is invoked, use <code>SlateDebugger.Invalidate.ToggleLegend</code>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> To display the legend when `SlateDebugger.Invalidate.Enable 1` is invoked, use `SlateDebugger.Invalidate.ToggleLegend`.
 
 ![Widget Reflector](https://dev.epicgames.com/community/api/documentation/image/1d3ac683-0d76-485e-977d-cea8288c29b4)
 
@@ -107,24 +58,8 @@ With the Widget Reflector up and Invalidation Debugging on, you will see the fol
 | **Blue** | Every widget was reordered. |
 | **Red** | Fully re-updated. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To debug InvalidationBox behavior, use <code>SlateDebugger.InvalidationRoot.Enable</code>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> To debug InvalidationBox behavior, use `SlateDebugger.InvalidationRoot.Enable`.
 
 Example below shows an image that is marked as volatile inside of a Border which is wrapped with an Invalidation Box.
 Since the image is marked as volatile, it can be updated dynamically during gameplay while the Border (or any other art assets that you wanted to appear around the image that do not change) is cached.

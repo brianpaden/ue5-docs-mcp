@@ -1,6 +1,6 @@
 # Chain Harmonics
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/ChainHarmonics
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/chainharmonics
 
 > Application Version: 5.8
 

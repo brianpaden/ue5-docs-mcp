@@ -1,6 +1,6 @@
 # GetMaterialAsset
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/GetMaterialAsset
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getmaterialasset
 
 > Application Version: 5.8
 

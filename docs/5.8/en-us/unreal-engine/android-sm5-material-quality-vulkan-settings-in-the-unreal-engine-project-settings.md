@@ -1,8 +1,10 @@
 # Android SM5 Material Quality - Vulkan
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/android-sm5-material-quality---vulkan-settings-in-the-unreal-engine-project-settings
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/android-sm5-material-quality-vulkan-settings-in-the-unreal-engine-project-settings
 
 > Application Version: 5.8
+
+Reference for the Android SM5 Material Quality - Vulkan section of the Unreal Engine Project Settings.
 
 ## Android SM5 Material Quality - Vulkan
 

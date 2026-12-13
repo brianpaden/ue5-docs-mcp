@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use Slate postbuffers to support UI materials with post-process effects.
+
 [Video: V_TmACwT](https://dev.epicgames.com/community/api/cms/videos/V_TmACwT/embed.html)
 
 **Slate postbuffers** sample the game scene for use in UI materials, similar to how SceneColor is used in postprocess materials. This makes it possible for you to create visual effects that apply to both your game world and your user interface. Slate postbuffers can also potentially apply a **Slate postprocess** class to handle a broad postprocess such as a blur effect.
@@ -15,24 +17,8 @@ Some example use cases for Slate postbuffers include the following:
 - A screen-wide blur that selectively obscures widgets as well as the game world.
 - A distortion filter that looks similar to a worn VHS tape.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Each of the above examples is available in the <strong>UI_SlatePostBuffer</strong> level in the <a href=\"samples-and-tutorials/content-examples\">Content Examples</a> project.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Each of the above examples is available in the **UI\_SlatePostBuffer** level in the [Content Examples](samples-and-tutorials/content-examples) project.
 
 This page provides:
 
@@ -42,24 +28,8 @@ This page provides:
 
 ## Overview
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Slate postbuffers and postprocessor classes are global resources, so you should communicate with your entire team about how your project uses them.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Slate postbuffers and postprocessor classes are global resources, so you should communicate with your entire team about how your project uses them.
 
 Unreal Engine supports up to 5 Slate postbuffers, which each sample the game scene for use in UI materials. You can set a Slate postprocessor class for each postbuffer to apply a broad postprocess to that buffer before you use it in a UI material. If there is no postprocessor, it will just sample a copy of the game scene.
 
@@ -79,61 +49,24 @@ As a more complex example, the following screenshot shows a widget distorting th
 
 ![Example of a Slate postbuffer creating a VHS blur](https://dev.epicgames.com/community/api/documentation/image/e330e559-c5d7-4630-b419-4ef6a7dd8fc4)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "By default, the GetPostBuffer nodes sample directly behind your UI widgets. To learn how to override them, see the section below on Tips for Using Postbuffers in UI Materials.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> By default, the GetPostBuffer nodes sample directly behind your UI widgets. To learn how to override them, see the section below on Tips for Using Postbuffers in UI Materials.
 
 ## Enable Slate Postbuffers
 
 To enable Slate postbuffers, add the following CVar to your project’s `*Engine.ini` file:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "DefaultEngine.ini",
-  "code_preview": "[ConsoleVariables]\n\tSlate.CopyBackbufferToSlatePostRenderTargets=1",
-  "lines_of_code": 2,
-  "id": 148916,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNDg5MTYsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNjoxMSswMDowMCJ9--6a9f1c8d8627d927e47f934d187bb316472181b4338cb026037724c85d3fbf9f",
-  "settings": {
-    "is_hidden": false
-  }
-}
+**DefaultEngine.ini**
+
+```cpp
+[ConsoleVariables]
+	Slate.CopyBackbufferToSlatePostRenderTargets=1
 ```
 
 Alternatively, you can use the following console command to enable this CVar:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "-dpcvars=Slate.CopyBackbufferToSlatePostRenderTargets=1",
-  "lines_of_code": 1,
-  "id": 148917,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNDg5MTcsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNjoxMSswMDowMCJ9--f25c2f76e0ddeec7bb6725ad183a01503e32a58600218aed3cf0556aa3a631f2",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+-dpcvars=Slate.CopyBackbufferToSlatePostRenderTargets=1
 ```
 
 ## Configure Slate Postbuffers in Your Project Settings
@@ -156,24 +89,8 @@ To create a new Slate postprocessor class:
 
 UE now uses your postprocessor to process the backbuffer before widgets copy it. In this case, it adds a gaussian blur.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You also can implement your own postprocessor by deriving a new C++ class from <code>USlateRHIPostBufferProcessor</code>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You also can implement your own postprocessor by deriving a new C++ class from `USlateRHIPostBufferProcessor`.
 
 ### Modify a Slate Post Processor at Runtime
 
@@ -184,24 +101,8 @@ You can modify your Slate postprocessors’ values at runtime using the **Slate 
 3. Cast the postprocessor to the appropriate class.
 4. Access the postprocessor’s parameters from the casted postprocessor object. ![Modifying a blur postprocessor at runtime in Blueprint.](https://dev.epicgames.com/community/api/documentation/image/e9f8c7ec-8707-4a01-a3b9-a967e9ee1a01) *The above image is only an example of how modifying a postprocessor at runtime looks. We do not recommend performing this operation on tick as depicted.*
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Because Slate postbuffers and postprocessors are global resources, if you modify a Slate Post Processor’s value as in the example above, it will change the value globally. Every instance of a Slate widget or UI material that uses this postprocess will therefore reflect that change. Use caution and communicate with your entire team before modifying Slate postprocess values at runtime.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Because Slate postbuffers and postprocessors are global resources, if you modify a Slate Post Processor’s value as in the example above, it will change the value globally. Every instance of a Slate widget or UI material that uses this postprocess will therefore reflect that change. Use caution and communicate with your entire team before modifying Slate postprocess values at runtime.
 
 ## Use the Postbuffer in a UI Material
 
@@ -232,7 +133,7 @@ To only capture the game scene, place the widget at the bottom of the hierarchy.
 If you want the widget to also contain the UI, then capture the UI in your postbuffer by following these steps:
 
 1. Find the **Post Buffer Update Widget** in the Palette in UMG Designer. ![The Post buffer update widget in the palette.](https://dev.epicgames.com/community/api/documentation/image/92f76ad6-a158-4577-aa9c-f55b972d5c56)
-2. Add the Widget wherever you want a current UI update. The Slate postbuffer will update wherever this widget is placed. ![An example of the update widget placed in the hierarchy.](https://dev.epicgames.com/community/api/documentation/image/309a9654-e38f-443b-802b-e5dbbf7a1fa6)
+2. Add the Widget wherever you want a current UI update. The Slate postbuffer will update wherever this widget is placed. ![An example of the update widget placed in the hierarchy.](https://dev.epicgames.com/community/api/documentation/image/309a9654-e38f-443b-802b-e5dbbf7a1fa6) > [!NOTE] > We recommend putting the update widget as the last element within your hierarchy to ensure it draws after (or on top of) whatever widgets you would like to sample.
 3. Configure the Post Buffer Update Widget in the Details panel. ![Configuring the details of the post buffer update widget.](https://dev.epicgames.com/community/api/documentation/image/c5ecc785-530f-46c3-8511-1da18f21a23e)
 
 The **Post Buffer Update Widget** has the following parameters:

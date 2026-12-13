@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Hierarchical tree view of all Actors within the current Level. Used for selection, attachment, and more.
+
 The **Outliner** panel displays all the Actors within the scene in a hierarchical tree view. Using the Outliner, you can:
 
 - Select and modify Actors.
@@ -36,7 +38,7 @@ You can perform the following actions on an Actor in the Outliner:
 
 Use the **Search** box in the Outliner to search and quickly filter the list of Actors in the scene. By default, searching displays all Actors with a partial match to the search term. If you use more than one search term, only Actors that match all the terms will appear.
 
-You can use all of the [advanced search syntax](https://dev.epicgames.com/documentation/unreal-engine/advanced-search-syntax-in-unreal-engine?application_version=5.8) operators when searching in the Outliner.
+You can use all of the [advanced search syntax](advanced-search-syntax-in-unreal-engine.md) operators when searching in the Outliner.
 
 Some of the most common operators are:
 
@@ -51,7 +53,7 @@ You can save your search as a **custom filter** and access custom filters from t
 
 _Filters menu in the Outliner._
 
-**Filtering** Actors in the Outliner works in the same way as [Asset filtering](https://dev.epicgames.com/documentation/unreal-engine/filters-and-collections-in-unreal-engine?application_version=5.8) in the Content Browser.
+**Filtering** Actors in the Outliner works in the same way as [Asset filtering](filters-and-collections-in-unreal-engine.md) in the Content Browser.
 
 ## Customizing the Outliner
 
@@ -61,24 +63,8 @@ _Filters menu in the Outliner._
 
 _Showing and hiding Outliner columns._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Searching matches terms in all columns in the Outliner, whether or not they are visible.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Searching matches terms in all columns in the Outliner, whether or not they are visible.
 
 **Left-click and drag** the edge of a column header to resize that column.
 

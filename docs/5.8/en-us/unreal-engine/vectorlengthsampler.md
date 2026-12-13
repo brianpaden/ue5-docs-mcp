@@ -1,8 +1,10 @@
 # Vector Length Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/VectorLengthSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/vectorlengthsampler
 
 > Application Version: 5.8
+
+Vector Length Sampler (v1) Dataflow Vector Length Sampler Node
 
 ### Description
 

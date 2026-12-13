@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+An overview of Unreal Swarm, our task distribution system for computationally expensive applications, including Unreal Lightmass, the high-quality static global illumination solver.
+
 ![Image](https://dev.epicgames.com/community/api/documentation/image/5cb17020-b00a-4dd7-b01d-b93a5eda90c1)
 
-Depending on your development environment, rendering large and open worlds can take a lot of time because computing lighting, shadows, and geometry can be expensive. There are several ways to reduce your project's build time, such as upgrading your hardware beyond our [recommended specifications](https://dev.epicgames.com/documentation/unreal-engine/hardware-and-software-specifications-for-unreal-engine?application_version=5.8) or by utilizing a task distribution system, which is where **Unreal Swarm** comes in, reducing the time it takes to perform expensive computations, such as solving for [high-quality static global illumination](https://dev.epicgames.com/documentation/unreal-engine/cpu-lightmass-global-illumination-in-unreal-engine?application_version=5.8).
+Depending on your development environment, rendering large and open worlds can take a lot of time because computing lighting, shadows, and geometry can be expensive. There are several ways to reduce your project's build time, such as upgrading your hardware beyond our [recommended specifications](hardware-and-software-specifications-for-unreal-engine.md) or by utilizing a task distribution system, which is where **Unreal Swarm** comes in, reducing the time it takes to perform expensive computations, such as solving for [high-quality static global illumination](cpu-lightmass-global-illumination-in-unreal-engine.md).
 
 ## What is Unreal Swarm?
 
@@ -20,47 +22,12 @@ After setting up the Swarm, a Swarm Coordinator will manage the job(s) and task
 
 Before you can begin setting up Unreal Swarm:
 
-- Install Unreal Engine (UE) on at least one Windows machine in your network. You'll use this machine to launch the Swarm Coordinator. See [Installing Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/installing-and-setting-up-a-project?application_version=5.8).
-- On each Windows machine that you want to act as a Swarm Agent, install the prerequisites required to run the Unreal Engine and editor. You can do this in any of the following ways: Install the required version of the DirectX End-User Runtimes, which you can download from the link on the [Hardware and Software Requirements](https://dev.epicgames.com/documentation/unreal-engine/hardware-and-software-specifications-for-unreal-engine?application_version=5.8) page. Run the prerequisite installer that is bundled with Unreal Engine, as decsribed on the [Hardware and Software Requirements](https://dev.epicgames.com/documentation/unreal-engine/hardware-and-software-specifications-for-unreal-engine?application_version=5.8) page. Install the Epic Games Launcher and Unreal Engine.
+- Install Unreal Engine (UE) on at least one Windows machine in your network. You'll use this machine to launch the Swarm Coordinator. See [Installing Unreal Engine](installing-and-setting-up-a-project.md).
+- On each Windows machine that you want to act as a Swarm Agent, install the prerequisites required to run the Unreal Engine and editor. You can do this in any of the following ways: Install the required version of the DirectX End-User Runtimes, which you can download from the link on the [Hardware and Software Requirements](hardware-and-software-specifications-for-unreal-engine.md) page. Run the prerequisite installer that is bundled with Unreal Engine, as decsribed on the [Hardware and Software Requirements](hardware-and-software-specifications-for-unreal-engine.md) page. Install the Epic Games Launcher and Unreal Engine.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "Unreal Swarm currently runs only under Windows. The machine that you use to start the light build, and all machines that you want to participate in the distributed computation, must be running a version of Windows that is supported by Unreal Engine.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "If you'd like to set up a render farm for computationally expensive tasks, please make sure to coordinate with your IT department to set up the appropriate permissions on machine(s) that will need to host Swarm Coordinator(s) and Agent(s).",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> - Unreal Swarm currently runs only under Windows. The machine that you use to start the light build, and all machines that you want to participate in the distributed computation, must be running a version of Windows that is supported by Unreal Engine.
+> - If you'd like to set up a render farm for computationally expensive tasks, please make sure to coordinate with your IT department to set up the appropriate permissions on machine(s) that will need to host Swarm Coordinator(s) and Agent(s).
 
 ## Setting up Swarm Coordinator
 
@@ -71,54 +38,14 @@ If you've identified the machines that you'd like to use, and if you've installe
 3. Now, move (or copy) the following files from the `[UE5ROOT]\Engine\Binaries\DotNET` folder into the newly created directory: **AgentInterface.dll** **SwarmCommonUtils.dll** **SwarmCoordinator.exe** **SwarmCoordinator.exe.config** **SwarmCoordinatorInterface.dll** **SwarmInterface.dll** **UnrealControls.dll**
 4. Finally, to verify that you can run the application on your machine, go ahead and double click on the **Swarm Coordinator** executable. ![Image](https://dev.epicgames.com/community/api/documentation/image/ee0b71cf-90b6-4489-97bc-6bbd5d6ef69c)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you already have Swarm Agents deployed, Swarm Coordinator displays its <strong>Agent Dialog Window</strong> (1) and <strong>Restart Options Area</strong> (2).",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 27104060,
-      "caption": "SwarmCoordinator_UIFinal.png",
-      "alt_text": "",
-      "image": {
-        "id": 27104060,
-        "file_name": "SwarmCoordinator_UIFinal.png",
-        "file_size": 22554,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T22:56:11.178+00:00",
-        "height": 180,
-        "width": 1289,
-        "storage_key": "8b327ef1-d12e-466b-a6a8-51a939234066",
-        "context": "documentation"
-      },
-      "storage_key": "8b327ef1-d12e-466b-a6a8-51a939234066",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "<em>Click for full image.</em>",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If you already have Swarm Agents deployed, Swarm Coordinator displays its **Agent Dialog Window** (1) and **Restart Options Area** (2).
+>
+> ![Image](https://dev.epicgames.com/community/api/documentation/image/8b327ef1-d12e-466b-a6a8-51a939234066)
+>
+> _SwarmCoordinator_UIFinal.png_
+>
+> *Click for full image.*
 
 At this point, you don't need to do anything with the application, so go ahead and move onto the next section, where you'll set up Swarm Agent(s).
 
@@ -130,8 +57,8 @@ Now that you've set up Swarm Coordinator, you're ready to deploy Swarm Agents. 
 2. Move (or copy) the following files from the `[UE5ROOT]\Engine\Binaries\DotNET` folder into the newly created directory: **SwarmAgent.exe**, **SwarmAgent.exe.config**, **AgentInterface.dll**, **SwarmCommonUtils.dll**, **SwarmCoordinatorInterface.dll**, **SwarmInterface.dll**, and **UnrealControls.dll**.
 3. To deploy an agent, double click on the **Swarm Agent** executable.
 4. After launching Swarm Agent, the **Swarm** icon appears in the **Windows Notification Area**. Double click the **Swarm** icon to open the application's main menu. ![Image](https://dev.epicgames.com/community/api/documentation/image/da3b1bdb-9e1b-4170-9561-9ee9a4327124)
-5. To configure Swarm Agent, click the **Settings** tab. ![Image](https://dev.epicgames.com/community/api/documentation/image/76081749-0f6c-4725-a51c-dc16274dd18d) When you update an Agent's settings, it's worth noting that Swarm Agent writes settings out to `SwarmAgent.Options.xml` (or, if Developer Settings are enabled, to `SwarmAgent.DeveloperOptions.xml`).
-6. In the **Distribution Settings** drop down menu, locate the **CoordinatorRemotingHost** field, entering the host computer's **IPv4 Address**. ![Image](https://dev.epicgames.com/community/api/documentation/image/c9a93b41-9b21-4f59-82ac-5a778e0415ef)
+5. To configure Swarm Agent, click the **Settings** tab. ![Image](https://dev.epicgames.com/community/api/documentation/image/76081749-0f6c-4725-a51c-dc16274dd18d) > [!NOTE] > To enable **Developer Settings**, set the **ShowDeveloperMenu** flag (in **Settings > Developer Settings**) to **True**. When you update an Agent's settings, it's worth noting that Swarm Agent writes settings out to `SwarmAgent.Options.xml` (or, if Developer Settings are enabled, to `SwarmAgent.DeveloperOptions.xml`).
+6. In the **Distribution Settings** drop down menu, locate the **CoordinatorRemotingHost** field, entering the host computer's **IPv4 Address**. ![Image](https://dev.epicgames.com/community/api/documentation/image/c9a93b41-9b21-4f59-82ac-5a778e0415ef) > [!TIP] > If you don't know your computer's **IPv4 Address**, go ahead and run `ipconfig` from the **Command Prompt**.
 7. If you don't want to enter the system's **IPv4 Address** into the **CoordinatorRemotingHost** field, you can enter the Coordinator's **DNS Name**.
 8. Finally, go ahead and open **Swarm Coordinator**, where you'll find details about deployed Swarm Agent(s). ![UnrealSwarm_AgentSetup_8-2.png](https://dev.epicgames.com/community/api/documentation/image/f2b21dd5-8cce-408c-8c91-4136a59a741a) *Click for full image.*
 
@@ -158,7 +85,7 @@ If you'd like to learn more about an Agent's **Distribution Settings**, the fol
 | **AgentGroupName** | Default | This is the name of the agent group that this Swarm Agent belongs to. |
 | **AllowedRemoteAgentGroup** | DefaultDeployed | This is the name of the agent group jobs that this Swarm Agent can be deployed to. |
 | **AllowedRemoteAgentNames** | RENDER\* | The filter string (' ', ',' or ';' delimited) being used by the remote machine. |
-| **AvoidLocalExecution** | False | Setting this flag to `True` means that you'd like to enable the distribution of jobs and tasks from this Swarm Agent (with no local execution). |
+| **AvoidLocalExecution** | False | Setting this flag to `True` means that you'd like to enable the distribution of jobs and tasks from this Swarm Agent (with no local execution). > [!NOTE] > Setting this flag is more of a suggestion (rather than a mandate) because it sets the thread priority to `Idle`, favoring other Agents connected on the Swarm over itself. This is due to the fact that if there aren't any other Agents available (or if Swarm can't find a Coordinator), you'll still get a build running on that Agent rather than an infinite wait time (or failure). |
 | **CoordinatorRemotingHost** | RENDER-01 | This is the name of the machine that's hosting Swarm Coordinator. You can enter one of two strings into this field, either the Coordinator's DNS Name or its IPv4 address. |
 | **EnableStandaloneMode** | False | Setting this flag to `True` disables the distribution system for outgoing and incoming tasks. |
 
@@ -186,24 +113,8 @@ Finally, if you want to validate the machine's cache, invoke the **Validate** co
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/5c28f218-a7a5-427c-ae2f-44b7ce28f5ae)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "It's good practice to clean and validate your Swarm Cache on a regular basis, especially if Unreal Lightmass is crashing and causing builds to fail.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> It's good practice to clean and validate your Swarm Cache on a regular basis, especially if Unreal Lightmass is crashing and causing builds to fail.
 
 ### Reading Agent Logs
 
@@ -237,24 +148,8 @@ When an agent is running, you'll see progress bars per machine, and for every p
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/718d893f-c298-40f8-bf07-8a30ed75d0ca)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To get more details about a job's progress, hover your mouse cursor over the progress bars.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> To get more details about a job's progress, hover your mouse cursor over the progress bars.
 
 Finally, the Distributed Progress bar located at the bottom tells you the percentage of a Job that has been completed (4) versus the percentage that is currently being worked on (5).
 
@@ -266,91 +161,38 @@ To stop a Swarm Agent, click **File > Exit** to close the application and kill i
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/2904143e-17fc-4915-a19a-a07162a54af0)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Alternatively, right&nbsp;click the <strong>Swarm</strong> icon in the <strong>Windows Notification Area</strong> and select its Exit command.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Alternatively, right click the **Swarm** icon in the **Windows Notification Area** and select its Exit command.
 
 At this point, Swarm Coordinator and Swarm Agent can run with minimal intervention. Given the number of lights, objects, and the quality of calculations that need processing, you'll find that with enough agents, Unreal Lightmass builds should only take a few minutes rather than a few hours.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Depending on your development environment (including the size and complexity of the scene that you're working on), you may&nbsp; want&nbsp;to update how many cores are reserved on your local machine to improve build performance. This can be done by tuning the <strong>LocalJobsDefaultProcessorCount</strong> variable, which is located in the <strong>Developer Settings &gt; Local Performance Settings</strong> menu.&nbsp;",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 27104079,
-      "caption": "",
-      "alt_text": "",
-      "image": {
-        "id": 27104079,
-        "file_name": "SwarmAgent_DeveloperSettings_LocalPerformanceSettings-1.png",
-        "file_size": 25149,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T22:56:12.138+00:00",
-        "height": 344,
-        "width": 707,
-        "storage_key": "07791e1a-baad-48f4-8ded-7694f1729d38",
-        "context": "documentation"
-      },
-      "storage_key": "07791e1a-baad-48f4-8ded-7694f1729d38",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Depending on your development environment (including the size and complexity of the scene that you're working on), you may  want to update how many cores are reserved on your local machine to improve build performance. This can be done by tuning the **LocalJobsDefaultProcessorCount** variable, which is located in the **Developer Settings > Local Performance Settings** menu.
+>
+> ![Image](https://dev.epicgames.com/community/api/documentation/image/07791e1a-baad-48f4-8ded-7694f1729d38)
 
 If you have some general questions about running Unreal Swarm, check out the following set of Frequently Asked Questions.
 
 ## Frequently Asked Questions
 
-- [What is Unreal Swarm?](https://dev.epicgames.com/documentation/unreal-engine/unreal-swarm-in-unreal-engine?application_version=5.8#what-is-unreal-swarm)
-- [Requirements](https://dev.epicgames.com/documentation/unreal-engine/unreal-swarm-in-unreal-engine?application_version=5.8#requirements)
-- [Setting up Swarm Coordinator](https://dev.epicgames.com/documentation/unreal-engine/unreal-swarm-in-unreal-engine?application_version=5.8#setting-up-swarm-coordinator)
-- [Deploying Swarm Agents](https://dev.epicgames.com/documentation/unreal-engine/unreal-swarm-in-unreal-engine?application_version=5.8#deploying-swarm-agents) [Setting up Agent Groups](https://dev.epicgames.com/documentation/unreal-engine/unreal-swarm-in-unreal-engine?application_version=5.8#setting-up-agent-groups) [Managing Swarm Cache](https://dev.epicgames.com/documentation/unreal-engine/unreal-swarm-in-unreal-engine?application_version=5.8#managing-swarm-cache) [Reading Agent Logs](https://dev.epicgames.com/documentation/unreal-engine/unreal-swarm-in-unreal-engine?application_version=5.8#reading-agent-logs) [Monitoring Progress](https://dev.epicgames.com/documentation/unreal-engine/unreal-swarm-in-unreal-engine?application_version=5.8#monitoring-progress)
-- [Stopping Swarm Agents](https://dev.epicgames.com/documentation/unreal-engine/unreal-swarm-in-unreal-engine?application_version=5.8#stopping-swarm-agents)
-- [Frequently Asked Questions](https://dev.epicgames.com/documentation/unreal-engine/unreal-swarm-in-unreal-engine?application_version=5.8#frequently-asked-questions) [What are some ways I can improve build times when using Swarm Agent(s) and Coordinator?](https://dev.epicgames.com/documentation/unreal-engine/unreal-swarm-in-unreal-engine?application_version=5.8) [Why am I not getting Agent distribution?](https://dev.epicgames.com/documentation/unreal-engine/unreal-swarm-in-unreal-engine?application_version=5.8#why-am-i-not-getting-agent-distribution) [How can I limit CPU usage when building lighting?](https://dev.epicgames.com/documentation/unreal-engine/unreal-swarm-in-unreal-engine?application_version=5.8#how-can-i-limit-cpu-usage-when-building-lighting) [When trying to launch Swarm Agent, I get a Windows application error for UnrealLightmass.exe, what does this mean?](https://dev.epicgames.com/documentation/unreal-engine/unreal-swarm-in-unreal-engine?application_version=5.8) [Are Swarm Agent and Coordinator supported for Mac or Linux?](https://dev.epicgames.com/documentation/unreal-engine/unreal-swarm-in-unreal-engine?application_version=5.8#are-swarm-agent-and-coordinator-supported-for-mac-or-linux) [Can my GPU be used to build lighting?](https://dev.epicgames.com/documentation/unreal-engine/unreal-swarm-in-unreal-engine?application_version=5.8#can-my-gpu-be-used-to-build-lighting) [What do the following errors mean?](https://dev.epicgames.com/documentation/unreal-engine/unreal-swarm-in-unreal-engine?application_version=5.8#what-do-the-following-errors-mean)
+- [What is Unreal Swarm?](unreal-swarm-in-unreal-engine.md#what-is-unreal-swarm)
+- [Requirements](unreal-swarm-in-unreal-engine.md#requirements)
+- [Setting up Swarm Coordinator](unreal-swarm-in-unreal-engine.md#setting-up-swarm-coordinator)
+- [Deploying Swarm Agents](unreal-swarm-in-unreal-engine.md#deploying-swarm-agents) [Setting up Agent Groups](unreal-swarm-in-unreal-engine.md#setting-up-agent-groups) [Managing Swarm Cache](unreal-swarm-in-unreal-engine.md#managing-swarm-cache) [Reading Agent Logs](unreal-swarm-in-unreal-engine.md#reading-agent-logs) [Monitoring Progress](unreal-swarm-in-unreal-engine.md#monitoring-progress)
+- [Stopping Swarm Agents](unreal-swarm-in-unreal-engine.md#stopping-swarm-agents)
+- [Frequently Asked Questions](unreal-swarm-in-unreal-engine.md#frequently-asked-questions) [What are some ways I can improve build times when using Swarm Agent(s) and Coordinator?](unreal-swarm-in-unreal-engine.md) [Why am I not getting Agent distribution?](unreal-swarm-in-unreal-engine.md#why-am-i-not-getting-agent-distribution) [How can I limit CPU usage when building lighting?](unreal-swarm-in-unreal-engine.md#how-can-i-limit-cpu-usage-when-building-lighting) [When trying to launch Swarm Agent, I get a Windows application error for UnrealLightmass.exe, what does this mean?](unreal-swarm-in-unreal-engine.md) [Are Swarm Agent and Coordinator supported for Mac or Linux?](unreal-swarm-in-unreal-engine.md#are-swarm-agent-and-coordinator-supported-for-mac-or-linux) [Can my GPU be used to build lighting?](unreal-swarm-in-unreal-engine.md#can-my-gpu-be-used-to-build-lighting) [What do the following errors mean?](unreal-swarm-in-unreal-engine.md#what-do-the-following-errors-mean)
 
 ##### What are some ways I can improve build times when using Swarm Agent(s) and Coordinator?
 
-- Adding [Lightmass Importance Volume(s)](https://dev.epicgames.com/documentation/unreal-engine/lightmass-basics-in-unreal-engine?application_version=5.8) in player-accessible areas: This volume is used to focus where Lightmass spends its time on for accuracy and quality. The idea is that these should cover an area where the player can be. Areas outside of the volume will receive fewer photons and thus a lower quality result. Note that using single large volumes to encompass an area defeats their purpose of focusing photon calculations in key areas.
-- Adjusting [Lightmap](https://dev.epicgames.com/documentation/unreal-engine/understanding-lightmapping-in-unreal-engine?application_version=5.8) Resolutions: Individual Static Meshes that have high Lightmap resolutions and a lot of light contributions in a scene can increase build times, not only for the scene, but for a single Actor. Where possible, lower Lightmap resolutions for a quality result and use the Statistics window to get an idea of how long it took to build a single Actor for the Level. To get a good result for large (or complex) Static Meshes where you find you are setting higher Lightmap resolutions, you may want to consider breaking it into separate smaller meshes or rework the Lightmap UV (where possible) to get better coverage for the parts that matter.
-- Enabling [Foliage Tool](https://dev.epicgames.com/documentation/unreal-engine/foliage-mode-in-unreal-engine?application_version=5.8) Lightmap Resolutions: Instanced Static Meshes used when you paint Foliage into your level automatically use the Lightmap resolution of the Static Mesh that it's referencing. When you have hundreds (or even thousands) of these painted into your level, that resolution can be too high for the system to handle. It will lead to exponentially longer build times, potential Lightmass crashes due to memory constraints, and higher texture memory consumption. It is recommended to enable the **Light Map Resolution** and use the default value of 8 or possibly set it to a lower value of 4. This lowers the resolution of all instances, but the perceivable quality loss is minimal since static shadowing only needs to be displayed at a distance while dynamic shadowing is handled near the camera. ![FoliageTool_LMResolution.png](https://dev.epicgames.com/community/api/documentation/image/4cf4db10-9227-41d9-863f-6f06c737e38a) *Click image for full size.*
-- Reducing the number of scene Actors and (or) Lights: The number of [shadow casting](https://dev.epicgames.com/documentation/unreal-engine/shadowing-in-unreal-engine?application_version=5.8) Actors and (or) Lights in the levels means that all these interactions have to be considered when calculating lighting. Reducing light is a key way to limit the number of Actors that a single light interacts with. Reducing the influence radius for lights that don't need to affect a large area can decrease the number of computations and thus increase the speed of the light build being processed.
+- Adding [Lightmass Importance Volume(s)](lightmass-basics-in-unreal-engine.md) in player-accessible areas: This volume is used to focus where Lightmass spends its time on for accuracy and quality. The idea is that these should cover an area where the player can be. Areas outside of the volume will receive fewer photons and thus a lower quality result. Note that using single large volumes to encompass an area defeats their purpose of focusing photon calculations in key areas.
+- Adjusting [Lightmap](understanding-lightmapping-in-unreal-engine.md) Resolutions: Individual Static Meshes that have high Lightmap resolutions and a lot of light contributions in a scene can increase build times, not only for the scene, but for a single Actor. Where possible, lower Lightmap resolutions for a quality result and use the Statistics window to get an idea of how long it took to build a single Actor for the Level. To get a good result for large (or complex) Static Meshes where you find you are setting higher Lightmap resolutions, you may want to consider breaking it into separate smaller meshes or rework the Lightmap UV (where possible) to get better coverage for the parts that matter.
+- Enabling [Foliage Tool](foliage-mode-in-unreal-engine.md) Lightmap Resolutions: Instanced Static Meshes used when you paint Foliage into your level automatically use the Lightmap resolution of the Static Mesh that it's referencing. When you have hundreds (or even thousands) of these painted into your level, that resolution can be too high for the system to handle. It will lead to exponentially longer build times, potential Lightmass crashes due to memory constraints, and higher texture memory consumption. It is recommended to enable the **Light Map Resolution** and use the default value of 8 or possibly set it to a lower value of 4. This lowers the resolution of all instances, but the perceivable quality loss is minimal since static shadowing only needs to be displayed at a distance while dynamic shadowing is handled near the camera. ![FoliageTool_LMResolution.png](https://dev.epicgames.com/community/api/documentation/image/4cf4db10-9227-41d9-863f-6f06c737e38a) *Click image for full size.*
+- Reducing the number of scene Actors and (or) Lights: The number of [shadow casting](shadowing-in-unreal-engine.md) Actors and (or) Lights in the levels means that all these interactions have to be considered when calculating lighting. Reducing light is a key way to limit the number of Actors that a single light interacts with. Reducing the influence radius for lights that don't need to affect a large area can decrease the number of computations and thus increase the speed of the light build being processed.
 - Using higher than recommended system specifications: Swarm Agent is a CPU intensive process that requires a lot of calculations. If you're only using your local machine, a good CPU and lots of RAM can improve build process time. Keep in mind, that the other factors previously mentioned also play a role in build processing time.
 
 ##### Why am I not getting Agent distribution?
 
-Remote Swarm Agents may decline to work on your job for a few different reasons, the most common among them is that they're already busy doing someone else's work. Another possibility is that they have determined that they are too busy to take on a job at that time, often caused by the machine doing something resource intensive, such as compiling or [cooking content](https://dev.epicgames.com/documentation/unreal-engine/sharing-and-releasing-projects-for-unreal-engine?application_version=5.5). In the **Swarm Status** tab of the Agent window, you should see a full list of all remote agents that could potentially help with your build. If one of them isn't currently available, you'll see a white bar ticking along with the rest of the build, and if you mouse over the bar, you will see "Waiting for remote to become available".
+Remote Swarm Agents may decline to work on your job for a few different reasons, the most common among them is that they're already busy doing someone else's work. Another possibility is that they have determined that they are too busy to take on a job at that time, often caused by the machine doing something resource intensive, such as compiling or [cooking content](sharing-and-releasing-projects-for-unreal-engine.md). In the **Swarm Status** tab of the Agent window, you should see a full list of all remote agents that could potentially help with your build. If one of them isn't currently available, you'll see a white bar ticking along with the rest of the build, and if you mouse over the bar, you will see "Waiting for remote to become available".
 
 Also, a more advanced way to peek at the available remote agents (even when you're not doing a build) is to click on the **Log** tab and select **Ping Remote Agents** from the **Network** menu. You'll see a list of the remote machines and their current state.
 

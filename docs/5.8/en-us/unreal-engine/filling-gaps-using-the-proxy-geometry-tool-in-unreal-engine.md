@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Using the Proxy Geometry tool to automatically fill in gaps when creating new geometry.
+
 For watertight geometry, the Proxy Geometry tool will automatically discard any inaccessible structures like interior walls, furniture, and anything within a closed structure. For ideal results source geometry should be constructed or altered with this in mind, but due to game production constraints that isn't always feasible. To facilitate the generation of efficient proxy LODs from source geometry that is nearly water-tight, the ProxyLOD tool can now optionally use the level set-based techniques of dilation and erosion, to close gaps. The intended use case is primarily doors and windows in distant buildings and in the following How-To we will take a look at how the Proxy Geometry Tool can be setup to automatically close any gaps that the generated geometry might have.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/75a08bbf-d5da-4799-9262-1f249c3c2b96/gapfilling_10.png)
@@ -27,9 +29,9 @@ In the following section we will take a look at how you can ensure that any ope
 5. In the Proxy Settings, set the **Merge Distance** value to **120**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d5124aaa-c801-4033-a28c-5b0744ae2b6a/gapfilling_05.png "GapFilling_05.png")
-
-
-   The Merge Distance parameter tells the Proxy Geometry tool the distance at which gaps should be closed. Smaller numbers will close smaller gaps while larger gaps will fill bigger gaps.
+   > [!NOTE]
+   >
+   > The Merge Distance parameter tells the Proxy Geometry tool the distance at which gaps should be closed. Smaller numbers will close smaller gaps while larger gaps will fill bigger gaps.
 6. Next, click the **Merge Actors** button and input a name and location in the **Content Browser** for the newly created Static Mesh. Then click the **Save** button to start the merging process.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9036e705-3e16-4c24-878f-22c735b621ec/gapfilling_06.png "GapFilling_06.png")
@@ -41,17 +43,18 @@ In the following section we will take a look at how you can ensure that any ope
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7bf86930-02ab-4175-9be5-047c963c7606/gapfilling_08.png "GapFilling_08.png")
 9. To fix issues like this, first re-select all the Static Meshes that make up your object. Then in the Merge Actors tool, and increase the **Merge Distance** to a value of **175.** Then enable the **Transfer Distance Override** and set it to a value of **100**.
 
-
-
-   To get a better idea of what values you should use, check the Output Log. The Output Log tells you what values are used for the **Spatial Sampling Distance** (Voxel size for re-meshing) and **Transfer Distance Override**(Material Distance). Once you know what values are used, you can either increase or decrease those values depending on what results you are looking for.
-
-   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/881905e2-5103-4f24-95e4-2c772d910d5d/samplingscalematdistance.png "SamplingScaleMatDistance.png")
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3100c613-b495-4a81-9125-ca040bdd45d8/gapfilling_06.png)
+   > [!NOTE]
+   >
+   > To get a better idea of what values you should use, check the Output Log. The Output Log tells you what values are used for the **Spatial Sampling Distance** (Voxel size for re-meshing) and **Transfer Distance Override**(Material Distance). Once you know what values are used, you can either increase or decrease those values depending on what results you are looking for.
+   >
+   > ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/881905e2-5103-4f24-95e4-2c772d910d5d/samplingscalematdistance.png "SamplingScaleMatDistance.png")
 10. Once that has been completed, click the Merge Actors button to begin the process again. When the Proxy Geometry generation has completed the object now looks like this.
 
     ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2b2a8d0f-b815-4a99-b51f-c28e7ac12a4d/gapfilling_10.png "GapFilling_10.png")
-
-
-    Depending on how your geometry is set up, you may need to repeat the above process a few times using different values for Merge Distance and Transfer Distance Override, until you get results you are happy with.
+    > [!NOTE]
+    >
+    > Depending on how your geometry is set up, you may need to repeat the above process a few times using different values for Merge Distance and Transfer Distance Override, until you get results you are happy with.
 
 ## End Results
 

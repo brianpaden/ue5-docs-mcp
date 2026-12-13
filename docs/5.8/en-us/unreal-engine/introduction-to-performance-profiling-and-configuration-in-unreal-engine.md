@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn about the tools and techniques you can use to profile and fine-tune your application's performance.
+
 *Performance* describes how smoothly your project runs on your target hardware. Unreal Engine simulates real time by repeatedly drawing, or *rendering*, an image of the game world to your screen. Like a flipbook, the engine displays frames in rapid succession, creating the effect of motion. Performance of the frames being rendered can be measured in a couple of ways: by *Frames Per Second* and by looking at *Frame Time*. These can help you understand your application's performance to target a certain number of frames per second, and where time within those frames is being spent, which is measured in milliseconds.
 
 The more frames you render within a second, the smoother the motion looks to the user, and the more responsive the application feels. Generally, applications will target 30, 60, and 120 frames per second when considering their performance budget and target hardware. To provide the best possible user experience, you want your framerate to be higher, but you also want it to be consistent. This document provides a primer of rendering performance considerations, as well as a walkthrough of several tools to analyze and manage your Unreal Engine application's rendering performance.
@@ -86,37 +88,21 @@ Profiling is the act of analyzing your application's use of system resources, su
 | Unreal Insights | Record and review performance data on a frame-by-frame basis. |
 | Stat Commands | Display performance statistics onscreen. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For information about using Unreal Insights with Android devices, see the <a data-document-id=\"3925218\" href=\"https://dev.epicgames.com/documentation/unreal-engine/how-to-use-unreal-insights-to-profile-android-games-for-unreal-engine?application_version=5.8\">Unreal Insights on Android Devices</a> page.  ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For information about using Unreal Insights with Android devices, see the [Unreal Insights on Android Devices](how-to-use-unreal-insights-to-profile-android-games-for-unreal-engine.md) page.
 
 You can also use a third-party tool for profiling, including the following:
 
 | Tool | Description |
 | --- | --- |
-| [RenderDoc](https://dev.epicgames.com/documentation/unreal-engine/using-renderdoc-with-unreal-engine?application_version=5.8) | Debug single-frame captures of your application's graphics. |
+| [RenderDoc](using-renderdoc-with-unreal-engine.md) | Debug single-frame captures of your application's graphics. |
 | [Perfetto](https://perfetto.dev/) | Create a full system profile and process trace data. |
 
 Keep in mind that profiling uses the same CPU, RAM, and disk that the game is also using. Running your game with a profiler attached will cause it to have slightly worse performance. This can be a good thing, though, as it results in a scenario where appearing to hit your performance goals actually means you have surpassed them, leaving some free resources with which the game can remain on target in cases of unforeseen system variability.
 
 ### Unreal Insights
 
-[Unreal Insights](https://dev.epicgames.com/documentation/unreal-engine/how-to-use-unreal-insights-to-profile-android-games-for-unreal-engine?application_version=5.8) is a robust and powerful suite of profiling tools available in Unreal Engine, offering tools for profiling individual threads, memory usage, and network bandwidth. You can see how many milliseconds each individual operation takes on the CPU or GPU, how much memory is being allocated in Memory Insights, and a breakdown of telemetry and packet data in Network Insights. There are also specialized modes for profiling task graphs, context switches, and Slate UI elements, which can help you perform a in-depth analysis of your application's performance.
+[Unreal Insights](how-to-use-unreal-insights-to-profile-android-games-for-unreal-engine.md) is a robust and powerful suite of profiling tools available in Unreal Engine, offering tools for profiling individual threads, memory usage, and network bandwidth. You can see how many milliseconds each individual operation takes on the CPU or GPU, how much memory is being allocated in Memory Insights, and a breakdown of telemetry and packet data in Network Insights. There are also specialized modes for profiling task graphs, context switches, and Slate UI elements, which can help you perform a in-depth analysis of your application's performance.
 
 ### Stat Commands
 
@@ -130,11 +116,11 @@ Keep in mind that profiling uses the same CPU, RAM, and disk that the game is al
 
 While using the Stat commands isn't as robust as working with Unreal Insights or RenderDoc, it is the quickest way to get data about what's happening in your application while you are running or testing it.
 
-For an exhaustive list of Stat Commands, see the [Stat Commands](https://dev.epicgames.com/documentation/unreal-engine/stat-commands-in-unreal-engine?application_version=5.8) page.
+For an exhaustive list of Stat Commands, see the [Stat Commands](stat-commands-in-unreal-engine.md) page.
 
 ### RenderDoc
 
-[RenderDoc](https://dev.epicgames.com/documentation/unreal-engine/using-renderdoc-with-unreal-engine?application_version=5.8) is an open-source graphics debugger which can attach to UE and provide output of single-frame captures.  It can do many operations, including the following:
+[RenderDoc](using-renderdoc-with-unreal-engine.md) is an open-source graphics debugger which can attach to UE and provide output of single-frame captures.  It can do many operations, including the following:
 
 - Inspecting textures, models, or shaders.
 - Showing individual draw events.
@@ -144,7 +130,7 @@ While Unreal Insights can give you a general idea of what rendering operations a
 
 ## Performance Configuration Tools
 
-Many instructions for adjusting your project's rendering and [scalability settings](https://dev.epicgames.com/documentation/unreal-engine/scalability-in-unreal-engine?application_version=5.8) refer to *console commands* and *variables*. This section provides an introduction on how to use them and resources for understanding them in depth.
+Many instructions for adjusting your project's rendering and [scalability settings](scalability-in-unreal-engine.md) refer to *console commands* and *variables*. This section provides an introduction on how to use them and resources for understanding them in depth.
 
 ### Console Commands and Variables
 
@@ -156,30 +142,18 @@ Commands in UE support a search/autocomplete feature, so you can type a partial 
 
 *Console Variables*, or *CVars*, are config variables that you can edit using console commands. You can directly change CVars in the console by typing the config path of the variable, then providing the value you want to set that variable to. For example:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "r.TemporalAA.Quality 0",
-  "lines_of_code": 1,
-  "id": 44337,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NDMzNywidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjQ0OjUxKzAwOjAwIn0=--c879816bb5fef48a03ec5bbff3f468d113a2b681b84a98cefac57f848a72285c",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+r.TemporalAA.Quality 0
 ```
 
 The command above sets the `r.TemporalAA.Quality` CVar to 0, effectively deactivating temporal anti-aliasing. This makes edges of objects appear more rigid and pixelated.
 
 See the following pages for more information about the console:
 
-- [Console Variables and Commands](https://dev.epicgames.com/documentation/unreal-engine/console-variables-cplusplus-in-unreal-engine?application_version=5.8) – An overview of how to work with the console in detail.
-- [Console Commands Reference](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-console-commands-reference?application_version=5.8) – A full list of console commands.
-- [Console Variables Reference](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-console-variables-reference?application_version=5.8) – A full list of console variables.
-- [Console Variables Editor](https://dev.epicgames.com/documentation/unreal-engine/console-variables-editor?application_version=5.8) – A plugin for editing console variables directly from Unreal Editor.
+- [Console Variables and Commands](console-variables-cplusplus-in-unreal-engine.md) – An overview of how to work with the console in detail.
+- [Console Commands Reference](unreal-engine-console-commands-reference.md) – A full list of console commands.
+- [Console Variables Reference](unreal-engine-console-variables-reference.md) – A full list of console variables.
+- [Console Variables Editor](console-variables-editor.md) – A plugin for editing console variables directly from Unreal Editor.
 
 You can also use console commands in Blueprint and C++ to change variables at any time, even when the console is disabled in shipping builds. This can be useful for selectively scaling your settings while your application is running.
 
@@ -195,7 +169,7 @@ Saved log files appear in the `Saved/Logs` folder of your project.
 
 ### Config Files
 
-Console Variables are stored in your config (`.ini`) files as key-value pairs, providing default settings for builds of your game. See [Configuration Files](https://dev.epicgames.com/documentation/unreal-engine/configuration-files-in-unreal-engine?application_version=5.8) for more information.
+Console Variables are stored in your config (`.ini`) files as key-value pairs, providing default settings for builds of your game. See [Configuration Files](configuration-files-in-unreal-engine.md) for more information.
 
 ### Device Profiles
 
@@ -203,11 +177,11 @@ Device Profiles are configuration files that contain settings for a specific dev
 
 Unreal Engine's device profiles mainly revolve around GPU families, such as the Adreno 7xx series, but you can add custom device profiles of your own and define rules for it as needed for your supported hardware.
 
-For more information, see [Customizing Device Profiles and Scalability on Android](https://dev.epicgames.com/documentation/unreal-engine/customizing-device-profiles-and-scalability-in-unreal-engine-projects-for-android?application_version=5.8).
+For more information, see [Customizing Device Profiles and Scalability on Android](customizing-device-profiles-and-scalability-in-unreal-engine-projects-for-android.md).
 
 ## Further Reading
 
-See [Common Performance Considerations](https://dev.epicgames.com/documentation/unreal-engine/common-memory-and-cpu-performance-considerations-in-unreal-engine?application_version=5.8) for more information about situations and factors that can affect your application's performance.
+See [Common Performance Considerations](common-memory-and-cpu-performance-considerations-in-unreal-engine.md) for more information about situations and factors that can affect your application's performance.
 
 ## Tips and Best Practices
 

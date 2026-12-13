@@ -1,6 +1,6 @@
 # Chain Info
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/ChainInfo
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/chaininfo
 
 > Application Version: 5.8
 

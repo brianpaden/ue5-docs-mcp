@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+UPL is a simple XML-based language for manipulating XML and returning strings.
+
 **Unreal Plugin Language** (UPL) is a simple XML-based language for manipulating XML and returning strings. It contains an section which is evaluated once per architecture before any other sections. The state is maintained and carried forward to the next section evaluated so the order the sections are executed matters. While UPL is a general system for modifying and querying XML it is specifically used to allow plug-ins to effect the global configuration of the package that they are a part of. For example, this allows a plug-in to modify an Android APK AndroidManfiest.xml file or an IOS IPA plist file. UBT will also query a plug-in's UPL xml file for strings to be included in files that must be common to the package such as some .java files on Android.
 
 ## Enable Tracing
@@ -43,7 +45,9 @@ The following variables are initialized automatically:
 	$B(Distribution) = true if distribution build
 ```
 
-With the exception of the above variables, all are in the context of the plugin to prevent namespace collision; trying to set a new value to any of the above, with the exception of Output, will only affect the current context.
+> [!NOTE]
+>
+> With the exception of the above variables, all are in the context of the plugin to prevent namespace collision; trying to set a new value to any of the above, with the exception of Output, will only affect the current context.
 
 ## Variable Manipulation
 
@@ -241,7 +245,9 @@ Loops can be created using these nodes:
 
 The `<while>` body will execute until the condition is false or a `<break/>` is hit. The `<continue></continue>` will restart execution of the loop if the condition is still true or exit.
 
-`<break/>` outside a `<while>` body will act the same as `<return></return>`.
+> [!NOTE]
+>
+> `<break/>` outside a `<while>` body will act the same as `<return></return>`.
 
 Here is an example loop which writes 1 to 5 to the log, skipping 3. Note the update of the while condition should be done before the continue otherwise it may not exit.
 

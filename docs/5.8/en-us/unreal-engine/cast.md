@@ -1,8 +1,10 @@
 # Cast
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Cast
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/cast
 
 > Application Version: 5.8
+
+4 nodes with name Cast
 
 ## Cast ()
 

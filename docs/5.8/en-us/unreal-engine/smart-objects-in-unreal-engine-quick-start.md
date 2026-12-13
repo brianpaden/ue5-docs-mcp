@@ -1,8 +1,10 @@
 # Smart Objects Quick Start
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/smart-objects-in-unreal-engine---quick-start
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/smart-objects-in-unreal-engine-quick-start
 
 > Application Version: 5.8
+
+This guide shows how to create and use Smart Objects with an AI Agent.
 
 ## Overview
 
@@ -73,9 +75,9 @@ In this section, you will create the Gameplay Behavior and Gameplay Config Bluep
 10. Click the **Montage to Play** dropdown on the **Play Montage** node. Select an animation montage from the list.
 
     ![Select an animation montage to play](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a3dab7eb-b233-4b95-9978-f3a7b3665958/so-qs-createbehavior-10.png)
-
-
-    If you don't have animations available, you can get free animation asset packs from [Fab](https://www.fab.com/), such as the [Animation Starter pack](https://www.fab.com/listings/98ff449d-79db-4f54-9303-75486c4fb9d9). You can also convert any Animation Sequence to an Animation Montage by right-clicking it and selecting **Create > Create AnimMontage**.
+    > [!NOTE]
+    >
+    > If you don't have animations available, you can get free animation asset packs from [Fab](https://www.fab.com/), such as the [Animation Starter pack](https://www.fab.com/listings/98ff449d-79db-4f54-9303-75486c4fb9d9). You can also convert any Animation Sequence to an Animation Montage by right-clicking it and selecting **Create > Create AnimMontage**.
 11. Drag the **Avatar** variable to the **Event Graph** and select **Get Avatar**. Drag from the **Avatar** node, then search for and select **End Behavior**.
 
     ![Add the End Behavior node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/232f8428-6da0-4f58-94d9-22244391a7db/so-qs-createbehavior-11.png)
@@ -84,7 +86,9 @@ In this section, you will create the Gameplay Behavior and Gameplay Config Bluep
     ![Connect On Completed and On Interrupted to the End Behavior node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ab1c3d7c-8785-4386-b317-3931d42ea8aa/so-qs-createbehavior-12.png)
 13. Compile and save the Blueprint.
 
-    This example uses the **Play Montage** node, as opposed to the **Play Anim Montage** node to use the **On Completed** and **On Interrupted** pins to end the behavior. This ensures the Smart Object remains occupied until the animation finishes playing.
+    > [!NOTE]
+    >
+    > This example uses the **Play Montage** node, as opposed to the **Play Anim Montage** node to use the **On Completed** and **On Interrupted** pins to end the behavior. This ensures the Smart Object remains occupied until the animation finishes playing.
 
 ### Section Results
 

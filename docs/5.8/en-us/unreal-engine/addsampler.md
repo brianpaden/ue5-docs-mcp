@@ -1,8 +1,10 @@
 # Add Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/AddSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/addsampler
 
 > Application Version: 5.8
+
+Add Sampler (v1) add sampler results together
 
 ### Description
 

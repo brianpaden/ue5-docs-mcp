@@ -1,8 +1,10 @@
 # RadialFalloffField
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/RadialFalloffField
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/radialfallofffield
 
 > Application Version: 5.8
+
+RadialFalloffField (v1) RadialFalloff Field Dataflow node
 
 ### Description
 

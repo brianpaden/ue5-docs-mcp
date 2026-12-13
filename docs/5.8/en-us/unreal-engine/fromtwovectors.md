@@ -1,6 +1,6 @@
 # From Two Vectors
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/FromTwoVectors
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/fromtwovectors
 
 > Application Version: 5.8
 

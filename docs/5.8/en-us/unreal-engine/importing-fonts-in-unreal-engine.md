@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Explains how to import your Font assets for use in your project.
+
 In this guide, you'll learn how to import your own Font files into **Unreal Engine**.
 
 ![Banner Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a414b54b-d929-4a88-9840-b9469ef88abb/ue5_1-importing-fonts-banner.png "Banner Image")
@@ -16,7 +18,9 @@ When you start to import your Fonts, you can choose between several methods and 
 
 You also have the choice between **TrueType Font** (`TTF`) and **OpenType Font** (`OTF`) files when importing your fonts. Choose the import method and font type that best fits your needs.
 
-For this how-to guide, we are using the **Blank Template** project, using no **Starter Content**, with default **Target Hardware** and **Project Settings**.
+> [!NOTE]
+>
+> For this how-to guide, we are using the **Blank Template** project, using no **Starter Content**, with default **Target Hardware** and **Project Settings**.
 
 ## Using the Content Browser
 
@@ -51,7 +55,7 @@ You can **Drag-and-drop** a `TTF` or `OTF` file directly into the Content Browse
 
 ## Using the Font Editor
 
-You can import and create Font Face assets directly from the [Default Font Family](https://dev.epicgames.com/documentation/unreal-engine/font-asset-and-editor-in-unreal-engine?application_version=5.8#defaultfontfamily) list in the **Font Editor** removing the need to
+You can import and create Font Face assets directly from the [Default Font Family](font-asset-and-editor-in-unreal-engine.md#defaultfontfamily) list in the **Font Editor** removing the need to
 import a font asset first then assign it.
 
 1. Open an existing **Font** asset or create a new one using the **+Add** button in the Content Browser.

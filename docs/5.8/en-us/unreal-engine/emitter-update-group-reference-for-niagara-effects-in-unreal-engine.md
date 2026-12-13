@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This document provides reference information for Emitter Update modules in a Niagara emitter.
+
 **Emitter Update** modules occur every time the emitter ticks on the CPU. Modules in this group should compute values for Particle Spawn or Update parameters in this frame. Modules are executed in order from the top to the bottom of the stack.
 
 Each of the module types in the Emitter Update group has its own section in this document, with tables that list and describe the default options available for that type of module. Keep in mind that you can create custom modules for any part of the Niagara emitter. The ones listed here are just the ones that are automatically included with Unreal Engine 4.
@@ -75,7 +77,9 @@ Selecting this item from the **Add** menu places a **Set Parameter** module in t
 
 When you select **Add Parameter**, you select from the parameters listed. This adds that parameter to the **Set Parameter** module in the Emitter Update group.
 
- Some of these parameters can be set or modified in other modules. Some are only set using a Set Parameter module. 
+> [!NOTE]
+>
+> Some of these parameters can be set or modified in other modules. Some are only set using a Set Parameter module.
 
 | Parameter | Description |
 | --- | --- |
@@ -123,10 +127,10 @@ When you select **Create New Parameter**, you select from the parameters listed.
 | **Mesh Tri Coordinate** | **Struct** | This is a simple struct containing a triangle index along with a barycentric coordinate on the face of that triangle. |
 | **Neighbor Grid 3D** | **Data Interface** | This is used with simulation stages. It enables the user to read or write to a 3D array of data, and then iterate over each pixel in the volume during a simulation stage. |
 | **Niagara ID** | **Struct** | This is a two-part struct used to track particles. Index in the indirection table for this particle. It allows fast access to this particle's data. It is always unique among currently living particles, but will be reused after the particle dies. **AcquireTag** is a unique tag for when this ID was acquired. It allows us to differentiate between particles when one dies and another particle reuses the dead particle's Index. |
-| **Occlusion Query** | **Data Interface** | This adds a new Occlusion Query data interface module to the emitter. The data interface is used to read depth buffer occlusion information. This can only be used with GPU emitters. |
+| **Occlusion Query** | **Data Interface** | This adds a new Occlusion Query data interface module to the emitter. The data interface is used to read depth buffer occlusion information.  [!NOTE] This can only be used with GPU emitters. |
 | **Particle Attribute Reader** | **Data Interface** | This adds a new Particle Attribute Reader data interface to the emitter. The data interface can be used to query particle payload values from other emitters, and can sometimes be easier to use than Events. |
 | **Quat** | **Primitive** | This creates a quaternion variable, used to represent rotations. |
-| **Simple Counter** | **Data Interface** | This adds a new Simple Counter data interface module to the emitter. This data interface enables you to increment a thread-safe counter. This can only be used with CPU emitter. |
+| **Simple Counter** | **Data Interface** | This adds a new Simple Counter data interface module to the emitter. This data interface enables you to increment a thread-safe counter.  [!NOTE] This can only be used with CPU emitter. |
 | **Skeletal Mesh** | **Data Interface** | This is a data interface with functions to interact with a skeletal mesh's bones or sockets and skinned geometry. |
 | **Spawn Info** | **Struct** | This is a structure used in spawning to specify the **Count** of particles to create, **InterpStartDt** or offset from the current frame begin time to start spawning, **IntervalDt** defining the time gap between particles being spawned, and **SpawnGroup** allowing spawned particles to belong to different categories. |
 | **Spline** | **Data Interface** | This is a data interface that interacts with a Spline Asset. |

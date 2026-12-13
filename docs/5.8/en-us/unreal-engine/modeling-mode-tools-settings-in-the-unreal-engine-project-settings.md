@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the Modeling Mode Tools section of the Unreal Engine Project Settings.
+
 ## Modeling Mode Tools
 
 ### Modeling Tools

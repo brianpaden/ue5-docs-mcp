@@ -4,15 +4,19 @@
 
 > Application Version: 5.8
 
+Learn how to use the Unreal Engine offline installer.
+
 Standalone, offline installers provide a means for customizing your organization's Unreal Engine (UE) installation. This document guides you through using an offline installer, how to handle silent installations through a command line, and how to update your installation and its components.
 
-The standalone installer does not include the Epic Games Launcher, which provides access to the Unreal Marketplace and many useful project management features.
+> [!NOTE]
+> The standalone installer does not include the Epic Games Launcher, which provides access to the Unreal Marketplace and many useful project management features.
 
 ## Required Setup
 
-To follow this guide, you must download an offline installer on a machine that meets or exceeds the [Hardware and Software Specifications](https://dev.epicgames.com/documentation/unreal-engine/hardware-and-software-requirements-for-container-deployments-in-unreal-engine?application_version=5.8).
+To follow this guide, you must download an offline installer on a machine that meets or exceeds the [Hardware and Software Specifications](setting-up-your-production-pipeline\deploying-the-engine\container-deployments\HardwareAndSoftwareRequirements).
 
-The offline installer is only available to administrators of organizations on the Developer Portal who have purchased Unreal seats or have otherwise been approved for access.
+> [!NOTE]
+> The offline installer is only available to administrators of organizations on the Developer Portal who have purchased Unreal Engine seats or have otherwise been approved for access.
 
 Once your organization is provisioned with UE offline installer access, your organization owner or administrator should do the following:
 
@@ -24,8 +28,8 @@ Once your organization is provisioned with UE offline installer access, your org
 
 After you download the offline installer, you can install UE using either of the following methods:
 
-* [Manual Installation](https://dev.epicgames.com/documentation/unreal-engine/offline-installer-of-unreal-engine?application_version=5.8#manualinstallation) - Run your installer directly on the computer where you want to install the engine.
-* [Silent Installation](https://dev.epicgames.com/documentation/unreal-engine/offline-installer-of-unreal-engine?application_version=5.8#silentinstallation) - Use a command line to perform a silent installation.
+- [Manual Installation](offline-installer-of-unreal-engine.md#manual-installation) - Run your installer directly on the computer where you want to install the engine.
+- [Silent Installation](offline-installer-of-unreal-engine.md#silent-installation) - Use a command line to perform a silent installation.
 
 ## Windows Installation
 
@@ -47,13 +51,14 @@ You can perform a silent installation by running the `UnrealEngineInstaller.msi`
 
 The base command to a silent installation is as follows:
 
-```
+```cpp
 msiexec /i path/to/your/UnrealEngineInstaller.msi /qn /l+ "PathToYour/Logname.log" /norestart
 ```
 
 The `/qn` parameter is necessary for a silent install, while the `/l+` parameter and the following path outputs a log for the installation.
 
-Use the `msiexec` command with the `/?` parameter to display a help menu containing a list of the standard parameters available for `.msi` files.
+> [!TIP]
+> Use the `msiexec` command with the `/?` parameter to display a help menu containing a list of the standard parameters available for `.msi` files.
 
 #### Unreal Engine-Specific .msi Parameters
 
@@ -76,19 +81,20 @@ When you perform a silent installation, you can configure any of the options ava
 
 For example, if you wanted to perform a silent installation to a custom install path and wanted to configure some of the installation settings, your command would resemble the following:
 
-```
+```cpp
 msiexec /i path/to/your/UnrealEngineInstaller.msi /qn /l+ 
 
-"PathToYour/Logname.log" /norestart INSTALLLOCATION="C:\Epic Games\[UE Version]" ENGINE_IOS_CHECKED=0 ENGINE_ANDROID_CHECKED=0 ENGINE_LUMIN_CHECKED=0 ENGINE_TVOS_CHECKED=0 INSTALL_CREATE_SHORTCUT=0
+"PathToYour/Logname.log" /norestart INSTALLLOCATION="C:\Epic Games\\[UE Version]" ENGINE_IOS_CHECKED=0 ENGINE_ANDROID_CHECKED=0 ENGINE_LUMIN_CHECKED=0 ENGINE_TVOS_CHECKED=0 INSTALL_CREATE_SHORTCUT=0
 ```
 
 The above command changes the defaults so that the installer:
 
-* Installs UE to `C:\Epic Games\[UE Version]`.
-* Excludes iOS, Android, tvOS, and MagicLeap support.
-* Does not create a desktop shortcut.
+- Installs UE to `C:\Epic Games\[UE Version]`.
+- Excludes iOS, Android, tvOS, and MagicLeap support.
+- Does not create a desktop shortcut.
 
-`ENGINE_SOURCE_CHECKED=1` is not required to create C++ projects. However, you can only edit your project's C++ and not UE's.
+> [!NOTE]
+> `ENGINE_SOURCE_CHECKED=1` is not required to create C++ projects. However, you can only edit your project's C++ and not UE's.
 
 ### Run Unreal Editor
 
@@ -125,7 +131,8 @@ To configure your installation with the wizard, do the following:
 2. Double-click `FullInstall_OnMac.pkg` to run the install wizard.
 3. Use the wizard to install UE with everything except the symbols.
 
-If you encounter issues during installation, you can review the log at `/var/log/install.log`.
+> [!NOTE]
+> If you encounter issues during installation, you can review the log at `/var/log/install.log`.
 
 ### Silent Installation
 
@@ -137,15 +144,16 @@ You can perform a silent installation on Mac by doing the following:
 2. Run `sudo installer -pkg ~/Downloads/FullInstall_OnMac.pkg -target /` in a terminal.
 3. Run `sudo chown -R $USER /Users/Shared/Epic\ Games/UE*_SI` in a terminal.
 
-If you encounter issues during installation, you can review the log at `/var/log/install.log`.
+> [!NOTE]
+> If you encounter issues during installation, you can review the log at `/var/log/install.log`.
 
 ### Run Unreal Editor
 
 After installation, you can start Unreal Editor from one of the following locations:
 
-* Launchpad
-* Install Folder (`/Users/Shared/Epic Games/UE_[version]_SI/Engine/Binaries/Mac/UnrealEditor.app`)
-* Spotlight with Command + Space, then search for UnrealEditor
+- Launchpad
+- Install Folder (`/Users/Shared/Epic Games/UE_[version]_SI/Engine/Binaries/Mac/UnrealEditor.app`)
+- Spotlight with Command + Space, then search for UnrealEditor
 
 ### How to Update UE
 
@@ -153,5 +161,5 @@ To update Unreal Engine from a `.pkg` install, perform the installation steps ag
 
 You can keep or remove the previous version. To remove the older version, do one of the following:
 
-* Drag and drop the older version into the trash.
-* In a terminal, use the command `rm -Rf /Users/Shared/Epic\ Games/UE*_SI`
+- Drag and drop the older version into the trash.
+- In a terminal, use the command `rm -Rf /Users/Shared/Epic\ Games/UE*_SI`

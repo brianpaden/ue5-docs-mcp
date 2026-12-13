@@ -1,6 +1,6 @@
 # Set Physics Body Material
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetPhysicsBodyMaterial
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setphysicsbodymaterial
 
 > Application Version: 5.8
 

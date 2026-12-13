@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Get started using the Live Link Hub application.
+
 This page provides the basic steps to set up and get started using Live Link Hub.
 
 ## Activate Required Plugins in Unreal Editor
@@ -14,24 +16,8 @@ To enable the Live Link Hub plugin navigate to **Edit** > **Plugins** and open t
 
 Enable the Live Link Hub plugin entry.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Live Link - this plugin is on by default in blank projects. You may have disabled it previously. If so, enable it now.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Live Link - this plugin is on by default in blank projects. You may have disabled it previously. If so, enable it now.
 
 Restart the editor.
 
@@ -81,7 +67,7 @@ And in UE, if you click the Live Link Hub section of the message bar or open the
 
 ![Live Link subjects listed in Unreal Engine](https://dev.epicgames.com/community/api/documentation/image/7b5ff639-a16c-4765-95f3-514ea47d4c38)
 
-Data is now streaming to your Unreal Editor(s), to be consumed as described in the [Live Link documentation](https://dev.epicgames.com/documentation/unreal-engine/using-live-link-data-in-unreal-engine?application_version=5.8).
+Data is now streaming to your Unreal Editor(s), to be consumed as described in the [Live Link documentation](using-live-link-data-in-unreal-engine.md).
 
 ## Advanced Topics
 
@@ -100,18 +86,6 @@ Press Windows+R and type CMD. Press enter to open a command line window.
 
 Type and execute the following command:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "[your install directory]\\Engine\\Binaries\\LiveLinkHub.exe -EnablePlugins=&quot;LiveLinkFreeD,LiveLinkPrestonMDR,LiveLinkMasterLockit,LiveLinkVRPN&quot;",
-  "lines_of_code": 1,
-  "id": 51819,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo1MTgxOSwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjM4OjUxKzAwOjAwIn0=--f2a7ae8f971fe7581d11e105a4a5b1fb65c31f5f1a523083043b5ce95c5a2d38",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+[your install directory]\Engine\Binaries\LiveLinkHub.exe -EnablePlugins="LiveLinkFreeD,LiveLinkPrestonMDR,LiveLinkMasterLockit,LiveLinkVRPN"
 ```

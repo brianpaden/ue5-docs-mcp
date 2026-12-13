@@ -1,6 +1,6 @@
 # GetSimulationTime
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/GetSimulationTime
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getsimulationtime
 
 > Application Version: 5.8
 

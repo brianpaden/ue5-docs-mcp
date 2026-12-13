@@ -4,14 +4,17 @@
 
 > Application Version: 5.8
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/2b66547a-e21e-47a0-9435-47efbab33945)
+Information on getting Unreal Engine to work with the Oculus Rift HMD.
+
+![Image](https://dev.epicgames.com/community/api/documentation/image/14e596ca-7c46-4f26-ad4c-395e490ce054)
 
 ## Starting Out
 
-- [Related Document](en-us/unreal-engine/oculus-rift-in-unreal-engine.md)
+- [Oculus Prerequisites](oculus-prerequisites-in-unreal-engine.md) — Information about setting up an Oculus headset with your Unreal Engine project.
 
 ## Oculus Rift Development
 
-- [Related Document](en-us/unreal-engine/oculus-rift-in-unreal-engine.md)
+- [Rift Command Reference](rift-command-reference-in-unreal-engine.md) — Information on the various commands you can use with the Rift.
 
-- [Related Document](en-us/unreal-engine/oculus-rift-in-unreal-engine.md)
+- [Oculus Prerequisites](oculus-prerequisites-in-unreal-engine.md)
+- [Rift Command Reference](rift-command-reference-in-unreal-engine.md)

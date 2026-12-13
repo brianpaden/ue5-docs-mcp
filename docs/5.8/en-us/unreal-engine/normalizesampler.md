@@ -1,8 +1,10 @@
 # Normalize Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/NormalizeSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/normalizesampler
 
 > Application Version: 5.8
+
+Normalize Sampler (v1) Output a normalize vector sampler
 
 ### Description
 

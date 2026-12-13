@@ -4,26 +4,28 @@
 
 > Application Version: 5.8
 
+An overview Root Motion Animations in Unreal Engine.
+
 With Root Motion animations, you can drive character movement with animation data to create more grounded movement within levels.
 
 This document provides an overview of Root Motion, and a quick explanation of how to enable Root Motion in compatible animations.
 
 #### Prerequisites
 
-* Your project contains a [character](https://dev.epicgames.com/documentation/unreal-engine/setting-up-a-character-in-unreal-engine?application_version=5.8) with a [Skeleton](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8) that has a [Root Bone](https://dev.epicgames.com/documentation/unreal-engine/root-motion-in-unreal-engine?application_version=5.8#root bone).
-* Your project contains an [Animation Sequence](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8) or a [Montage](https://dev.epicgames.com/documentation/unreal-engine/animation-montage-in-unreal-engine?application_version=5.8) with motion data assigned to the Skeleton's Root Bone.
+* Your project contains a [character](setting-up-a-character-in-unreal-engine.md) with a [Skeleton](skeletons-in-unreal-engine.md) that has a [Root Bone](https://dev.epicgames.com/documentation/unreal-engine/root-motion-in-unreal-engine?application_version=5.8#root bone).
+* Your project contains an [Animation Sequence](animation-sequences-in-unreal-engine.md) or a [Montage](animation-montage-in-unreal-engine.md) with motion data assigned to the Skeleton's Root Bone.
 
 ## Overview
 
-Within a level, a character is composed of many [Components](https://dev.epicgames.com/documentation/unreal-engine/basic-components-in-unreal-engine?application_version=5.8). A character's movement is often driven by the character's [Movement Component](https://dev.epicgames.com/documentation/404), with animation playback layered on top to communicate the visual feedback of motion.
+Within a level, a character is composed of many [Components](basic-components-in-unreal-engine.md). A character's movement is often driven by the character's [Movement Component](https://dev.epicgames.com/documentation/404), with animation playback layered on top to communicate the visual feedback of motion.
 
-Below is an example of a character rendered with a [Skeletal Mesh Component](https://dev.epicgames.com/documentation/unreal-engine/basic-components-in-unreal-engine?application_version=5.8) and a [Capsule Component](https://dev.epicgames.com/documentation/unreal-engine/components-in-unreal-engine?application_version=5.8#primitivecomponents) in the [Blueprint Viewport Editor](https://dev.epicgames.com/documentation/unreal-engine/components-mode-viewport-in-the-blueprints-visual-scripting-editor-for-unreal-engine?application_version=5.8).
+Below is an example of a character rendered with a [Skeletal Mesh Component](basic-components-in-unreal-engine.md) and a [Capsule Component](components-in-unreal-engine.md#primitivecomponents) in the [Blueprint Viewport Editor](components-mode-viewport-in-the-blueprints-visual-scripting-editor-for-unreal-engine.md).
 
 ![character mesh and capsule component](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a2ac6fbe-9c3c-4dbd-ab87-6193694eb9c7/charactercapsule.png)
 
 ### Root Bone
 
-Animations are driven by the [Skeletal Mesh](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-actors-in-unreal-engine?application_version=5.8)'s [Skeleton](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8), which is composed of bones. The **Root Bone** is the Skeleton's foundational bone; unlike other bones, the Root Bone is not built to represent an element of the Skeletal Mesh, like a leg or arm, but rather, is a reference point for the entire skeletal structure. Some animations do not have any animation data on the Root Bone, it remains stationary and grounds the skeleton and the animation to a single point, while others animate the Root Bone to follow the animation's displacement in 3D space.
+Animations are driven by the [Skeletal Mesh](skeletal-mesh-actors-in-unreal-engine.md)'s [Skeleton](skeletons-in-unreal-engine.md), which is composed of bones. The **Root Bone** is the Skeleton's foundational bone; unlike other bones, the Root Bone is not built to represent an element of the Skeletal Mesh, like a leg or arm, but rather, is a reference point for the entire skeletal structure. Some animations do not have any animation data on the Root Bone, it remains stationary and grounds the skeleton and the animation to a single point, while others animate the Root Bone to follow the animation's displacement in 3D space.
 
 Below is an example of a Skeletal Mesh with its Root Bone highlighted.
 
@@ -60,7 +62,7 @@ In order to enable and use Root Motion features, you must first have a Skeleton 
 
 ### Animation Sequence
 
-Each individual Animation Sequence or Montage must be toggled to **Enable** Root Motion. This property is found and modified within the **Asset Details** panel in the [Animation Sequence Editor](https://dev.epicgames.com/documentation/unreal-engine/animation-sequence-editor-in-unreal-engine?application_version=5.8).
+Each individual Animation Sequence or Montage must be toggled to **Enable** Root Motion. This property is found and modified within the **Asset Details** panel in the [Animation Sequence Editor](animation-sequence-editor-in-unreal-engine.md).
 
 ![root motion properties asset details](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/635fdd94-c256-4460-b471-2c60101a36f8/rootmotiondetails.png)
 
@@ -75,7 +77,7 @@ Below is a listing and explanation of the properties relating to Root Motion fou
 
 ### Animation Blueprint
 
-After enabling Root Motion within an individual Animation Sequence's parameters, you need to determine how that sequence is handled inside of the [Animation Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8) driving your object's animations. There are several different ways you can handle Root Motion within Animation Blueprints. To access these options, click **Class Defaults** in the [Animation Blueprint Editor](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprint-editor-in-unreal-engine?application_version=5.8)'s **Toolbar**. This opens a **Details** panel that contains a **Root Motion Mode** property with a drop down menu.
+After enabling Root Motion within an individual Animation Sequence's parameters, you need to determine how that sequence is handled inside of the [Animation Blueprint](animation-blueprints-in-unreal-engine.md) driving your object's animations. There are several different ways you can handle Root Motion within Animation Blueprints. To access these options, click **Class Defaults** in the [Animation Blueprint Editor](animation-blueprint-editor-in-unreal-engine.md)'s **Toolbar**. This opens a **Details** panel that contains a **Root Motion Mode** property with a drop down menu.
 
 ![open class defults](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3c70dcbc-b404-4eaf-afad-cd4d2c3675d5/classdefaults.png)
 
@@ -86,19 +88,23 @@ The options are as follows:
 | **No Root Motion Extraction** | Root Motion remains unchanged (applied to the root bone). |
 | **Ignore Root Motion** | Root Motion is extracted (and removed from the root bone), but not applied to the character. |
 | **Root Motion from everything** | Each Root Motion enabled animation asset that contributes to the final character pose has its Root Motion extracted. The extracted Root Motion is blended based on the weight of the source assets contributing to the pose. |
-| **Root Motion from Montages Only** | Root Motion is only extracted from Root Motion enabled [Animation Montages](https://dev.epicgames.com/documentation/unreal-engine/animation-montage-in-unreal-engine?application_version=5.8). |
+| **Root Motion from Montages Only** | Root Motion is only extracted from Root Motion enabled [Animation Montages](animation-montage-in-unreal-engine.md). |
 
-There is a performance cost to enabling Root Motion.
-
-When either **Root Motion from everything** or **Root Motion from Montages** is enabled, the Animation Graph is updated on the Game Thread instead of a Worker Thread. More work on the Game [Thread](https://dev.epicgames.com/documentation/unreal-engine/graphing-in-animation-blueprints-in-unreal-engine?application_version=5.8#cputhreadusageandperformance) can cause performance issues.
+> [!NOTE]
+>
+> There is a performance cost to enabling Root Motion.
+>
+> When either **Root Motion from everything** or **Root Motion from Montages** is enabled, the Animation Graph is updated on the Game Thread instead of a Worker Thread. More work on the Game [Thread](graphing-in-animation-blueprints-in-unreal-engine.md#cputhreadusageandperformance) can cause performance issues.
 
 ### Results
 
 Once Root Motion is enabled in your animation and the application method of Root Motion extraction is defined in the Animation Blueprint, the animation drives the Movement Component during playback.
 
-The physics state of the character is taken into account during Root Motion. For example, if a character is **Walking** or **Falling,** along an X and Y axis, then the Z-axis of Root Motion is ignored, and gravity is applied. This character will fall, go down slopes, or up stairs. If the character is **Flying,** in an unbound state, then the full Root Motion is applied and gravity is ignored.
-
-This is defined and adjusted within the character Blueprint with a **Movement Mode Node**.
+> [!NOTE]
+>
+> The physics state of the character is taken into account during Root Motion. For example, if a character is **Walking** or **Falling,** along an X and Y axis, then the Z-axis of Root Motion is ignored, and gravity is applied. This character will fall, go down slopes, or up stairs. If the character is **Flying,** in an unbound state, then the full Root Motion is applied and gravity is ignored.
+>
+> This is defined and adjusted within the character Blueprint with a **Movement Mode Node**.
 
 ## Debugging Root Motion
 
@@ -113,9 +119,9 @@ To render the character's Skeleton as an overlay over the Skeletal Mesh, navigat
 Below is a demonstration of enabling the **All Hierarchy** Bone Drawing Mode.
 
 ![show bones all hierarchy bone drawing mode](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/91dc4854-f152-4c70-acba-83f250b7f5f1/showbones.gif)
-
-
-The **Red Line** represents the Root Bone displacement due to enabling Root Motion. You can see the amount of displacement, and track the movement of the Root Bone during animations with Root Motion enabled.
+> [!NOTE]
+>
+> The **Red Line** represents the Root Bone displacement due to enabling Root Motion. You can see the amount of displacement, and track the movement of the Root Bone during animations with Root Motion enabled.
 
 To alter the playback settings of the Root Motion animation, navigate to the **Character** tab and open the **Animation** breakout menu. Under the **Root Motion** header you can toggle the preview playback options as shown and described below.
 
@@ -129,7 +135,9 @@ To alter the playback settings of the Root Motion animation, navigate to the **C
 
 You can enable a character's Capsule Component to display during run time with a **Console Command**.
 
-Although the Collision Component is not the character object, the Collision Component can be a quick and easy way to visualize the character object separately from the Mesh.
+> [!NOTE]
+>
+> Although the Collision Component is not the character object, the Collision Component can be a quick and easy way to visualize the character object separately from the Mesh.
 
 While a game is running in the editor, press the **Backtick** (**`**) key, to enable the console command window.
 

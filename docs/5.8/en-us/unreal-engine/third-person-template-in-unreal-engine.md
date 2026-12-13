@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Introduction to the Third Person template in Unreal Engine.
+
 ![Hero image of the Third Person arena with a mannequin running.](https://dev.epicgames.com/community/api/documentation/image/57d46f36-2800-4438-9ccc-c0df900114cd)
 
 When you create a new project, **Unreal Engine** gives you a list of templates you can choose from. These templates contain some ready-to-use assets, such as level geometry, a character you can control, and simple character animations. Many tutorials use one of these templates as a starting point.
@@ -35,7 +37,7 @@ The next set of options in creating your project are located in the **Variants**
 
 _Choose the None option for the standard template._
 
-For a deeper dive into the features of these variants, see [Variants in Games Templates](https://dev.epicgames.com/documentation/unreal-engine/variants-in-game-templates?application_version=5.8).
+For a deeper dive into the features of these variants, see [Variants in Games Templates](variants-in-game-templates.md).
 
 #### Combat Variant
 
@@ -55,28 +57,12 @@ The **Side Scrolle**r variant adapts the third-person perspective to a side-sc
 
 ![Image of a character moving through a side-view oriented gameplay space.](https://dev.epicgames.com/community/api/documentation/image/0bb13702-05cd-4630-a602-6b57a2340166)
 
-There are several additional settings you can configure for your Third Person project. For an overview of these, refer to the [Creating a New Project](https://dev.epicgames.com/documentation/en-us/unreal-engine/creating-a-new-project-in-unreal-engine?application_version=5.6) page.
+There are several additional settings you can configure for your Third Person project. For an overview of these, refer to the [Creating a New Project](creating-a-new-project-in-unreal-engine.md) page.
 
 After following these steps, you now have a basic level with a third-person character you can control.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Why don't you try out your new level? In the main toolbar at the top of the editor, click <b>Play</b>. Use the <b>WASD</b> keys to move your character, press the <b>Space</b> bar to jump, and look around by moving the mouse.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Why don't you try out your new level? In the main toolbar at the top of the editor, click **Play**. Use the **WASD** keys to move your character, press the **Space** bar to jump, and look around by moving the mouse.
 
 ## Template Contents
 
@@ -98,14 +84,14 @@ For example, applications targeting mobile platforms (Android, iOS) should use l
 
 Animations for Unreal Engine mannequins are located in the `Content/Characters/Mannequins/Animations` folder. There are two sets of animations specific to the two mannequins.
 
-The **Animation Blueprints** make full use of the new [IK Rig](https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-ik-rig?application_version=5.6) system in Unreal Engine. Unlike legacy animations, the IK Rig can be used to dynamically modify pose-based solver parameters. An example of this can be seen in the screenshots below: the position of Quinn's feet adjusts dynamically to match the kind of terrain she is standing on.
+The **Animation Blueprints** make full use of the new [IK Rig](unreal-engine-ik-rig.md) system in Unreal Engine. Unlike legacy animations, the IK Rig can be used to dynamically modify pose-based solver parameters. An example of this can be seen in the screenshots below: the position of Quinn's feet adjusts dynamically to match the kind of terrain she is standing on.
 
 | ![Quinn in a step position.](https://dev.epicgames.com/community/api/documentation/image/abd9e25e-d264-4db6-b99c-2083800e9910) | ![Quinn on an angled incline.](https://dev.epicgames.com/community/api/documentation/image/fc169ef8-55b2-447e-9c3c-ebb4b4a20337) | ![Quinn facing front with feet flat on ground.](https://dev.epicgames.com/community/api/documentation/image/974cfe58-0731-478b-bf19-9bc0a85557ed) |
 | --- | --- | --- |
 
 To see how this was implemented, have a look at the **CR\_Mannequin\_BasicFootIK** rig in the `Content/Mannequins/Rigs` folder.
 
-Also in the `Rigs` folder, the **CR\_Mannequin\_Body** Control Rig asset can be used to easily pose and animate the mannequin directly in the editor. To learn more about how to pose and animate with Control Rig, refer to the [Control Rig](https://dev.epicgames.com/documentation/en-us/unreal-engine/control-rig-in-unreal-engine?application_version=5.6) documentation.
+Also in the `Rigs` folder, the **CR\_Mannequin\_Body** Control Rig asset can be used to easily pose and animate the mannequin directly in the editor. To learn more about how to pose and animate with Control Rig, refer to the [Control Rig](control-rig-in-unreal-engine.md) documentation.
 
 ### Level
 
@@ -138,9 +124,9 @@ For an introductory tutorial on level design, see [Level Design Tutorial](http
 
 Now that you've gone through the basics of creating a third-person experience, here are some other things you can try:
 
-- In-depth tutorials: [Retarget animations](https://dev.epicgames.com/documentation/en-us/metahuman/retargeting-animations-to-a-metahuman-at-runtime) to a MetaHuman [Import and configure](https://dev.epicgames.com/documentation/en-us/unreal-engine/fbx-skeletal-mesh-pipeline-in-unreal-engine?application_version=5.6) a different FBX model for your player character
+- In-depth tutorials: [Retarget animations](https://dev.epicgames.com/documentation/en-us/metahuman/retargeting-animations-to-a-metahuman-at-runtime) to a MetaHuman [Import and configure](fbx-skeletal-mesh-pipeline-in-unreal-engine.md) a different FBX model for your player character
 - Download premade characters from [Fab](https://www.fab.com/)
-- Populate your level with free content and props from [Quixel Bridge](https://dev.epicgames.com/documentation/en-us/unreal-engine/quixel-bridge-plugin-for-unreal-engine?application_version=5.6). You can build a variety of indoor and outdoor environments, and new content is added regularly.
-- Add some fancy visual effects to your game, like motion blur or vignette, by using [post-processing effects](https://dev.epicgames.com/documentation/en-us/unreal-engine/post-process-effects-in-unreal-engine?application_version=5.6).
-- Refine how your [skeletal meshes](https://dev.epicgames.com/documentation/en-us/unreal-engine/skeletal-mesh-rendering-paths-in-unreal-engine) are rendered, or learn to update your 3D imported data through a [Datasmith tutorial](https://dev.epicgames.com/documentation/en-us/unreal-engine/datasmith-tutorials-in-unreal-engine).
-- Add AI characters using [Behavior Trees](https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-trees-in-unreal-engine?application_version=5.6). You can set them up to chase, flee, help, or harm the player.
+- Populate your level with free content and props from [Quixel Bridge](quixel-bridge-plugin-for-unreal-engine.md). You can build a variety of indoor and outdoor environments, and new content is added regularly.
+- Add some fancy visual effects to your game, like motion blur or vignette, by using [post-processing effects](post-process-effects-in-unreal-engine.md).
+- Refine how your [skeletal meshes](skeletal-mesh-rendering-paths-in-unreal-engine.md) are rendered, or learn to update your 3D imported data through a [Datasmith tutorial](datasmith-tutorials-in-unreal-engine.md).
+- Add AI characters using [Behavior Trees](behavior-trees-in-unreal-engine.md). You can set them up to chase, flee, help, or harm the player.

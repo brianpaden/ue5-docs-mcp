@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Details on applying color grading using volumes on your level's environment with Color Correct Regions.
+
 With **Color Correction Regions**, you can adjust and correct the colors of the environment and objects in your scene. For example, in an in-camera VFX scenario, you can match the lighting and shadows between the real-world set and the environment displayed on the LED walls.
 
 ![A scene with a Color Correction Region applying a fuchsia color in a sphere volume to the environment.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e6866a76-74c0-4ae0-8746-42b2a5f8d6db/ccr-example.png)
@@ -31,9 +33,9 @@ To add a **Color Correction Region** (Either CCR or CCW) to your scene, follow t
 5. In the **Project Settings** window, go to **Engine** > **Rendering**, and change the **Custom Depth Stencil Path** to **Enabled With Stencil**.
 
    ![The Project Settings window with the Custom Depth Stencil Path option highlighted](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/297e27a2-ddd1-4bd0-b9ae-f78e98b844f3/ccr-customdepth-setting.png)
-
-
-   **Custom Depth Stencil Path** must be set to **Enabled With Stencil**  to use Color Correct Regions.
+   > [!WARNING]
+   >
+   > **Custom Depth Stencil Path** must be set to **Enabled With Stencil**  to use Color Correct Regions.
 6. In the **Place Actors** panel, select the **Volumes** category.
 
    ![The Place Actors window with the CCR and CCW volumes highlighted](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3f506365-a97b-4266-ac67-eb9a1f08bb37/ccr-select-volume.png)

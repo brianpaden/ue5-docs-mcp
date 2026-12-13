@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of the Electra Protron player.
+
 ![Electra Protron in action](https://dev.epicgames.com/community/api/documentation/image/367a0ba4-129a-46d0-865c-7db159b87480)
 
 **Electra Protron** is a version of the Electra player optimized for local filesystems and container based media. It is meant to help you achieve smooth in-editor scrubbing, looping, and seeking performance, not only in-editor but also for live video performance. For best scrubbing performance, use the Apple Pro Res codec.

@@ -1,6 +1,6 @@
 # True
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/True
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/true
 
 > Application Version: 5.8
 

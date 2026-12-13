@@ -4,12 +4,18 @@
 
 > Application Version: 5.8
 
+This is an overview of the Retopologize painting tool.
+
 The **Retopologize** tool automatically adjusts Landscape vertices with an X/Y offset map to improve vertex density in areas that need it, like steep cliffs. This allows for reduced texture stretching in
 these types of areas by spreading the vertices into these areas that are less dense.
 
-An X/Y offset map will make the Landscape slower to render and paint on with other tools, so only use the Retopologize tool if needed.
+> [!NOTE]
+>
+> An X/Y offset map will make the Landscape slower to render and paint on with other tools, so only use the Retopologize tool if needed.
 
 ## Using the Retopologize Tool
+
+[Video: 1\_23izn8wp](https://dev.epicgames.com/community/api/cms/videos/1_23izn8wp/embed.html)
 
 In this example, we have a steep incline that was created by flattening an area, however, it left these vertical areas with fewer Landscape vertices spread across the surface which caused the textures to
 appear stretched and some jagged artifacts around the edges of the flattened area. By using the Retopologize tool the surrounding vertices have been pulled and redistributed without significantly altering the

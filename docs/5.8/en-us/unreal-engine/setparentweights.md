@@ -1,6 +1,6 @@
 # Set Parent Weights
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetParentWeights
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setparentweights
 
 > Application Version: 5.8
 

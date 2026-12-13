@@ -4,7 +4,11 @@
 
 > Application Version: 5.8
 
+This is an overview of the Mirror tool.
+
 The **Mirror** tool enables you to mirror or rotate the existing Landscape heightmap geometry along the X or Y axis.
+
+[Video: 1\_csxop0xe](https://dev.epicgames.com/community/api/cms/videos/1_csxop0xe/embed.html)
 
 In this example, the Mirror tool is used to mirror the entire entire Landscape Actor along the Y axis.
 
@@ -18,7 +22,9 @@ In this example, the Mirror tool is used to mirror the entire entire Landscape A
    ![Mirror Settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bbc968cb-390b-4a10-b580-0a5ec18a54d0/02-mirror-settings.png "Mirror Settings")
 3. If necessary, adjust the **Mirror Point** values for the mirror plane or Left-click and drag the directional arrow on mirror plane into the position you want to mirror.
 
-   Only the currently selected **Operation** axis will be used for the **Mirror Point**. For example, if the Operation method is "-X to +X" the X axis is the only active Mirror Point that will be affected.
+   > [!NOTE]
+   >
+   > Only the currently selected **Operation** axis will be used for the **Mirror Point**. For example, if the Operation method is "-X to +X" the X axis is the only active Mirror Point that will be affected.
 
    ![Setting the Mirror Point](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/85dda869-522c-4e7c-889f-3f200cbcad0e/03-setting-the-mirror-point.png "Setting the Mirror Point")
 4. Once you are satisfied with your edits, you can hit the **Apply** button to see the results.

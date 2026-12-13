@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+The basic gameplay elements, Actors and Objects
+
 An **Actor** is any object that can be placed into a level, such as a Camera, static mesh, or player start location. Actors support 3D transformations such as translation, rotation, and scaling. They can be created (spawned) and destroyed through gameplay code (C++ or Blueprints).
 
 In C++, `AActor` is the base class of all Actors.
@@ -18,15 +20,15 @@ See [Spawning and Destroying an Actor](https://dev.epicgames.com/documentation/u
 
 ## Components
 
-**Actors** can be thought of, in one sense, as containers that hold special types of **Objects** called [Components](https://dev.epicgames.com/documentation/unreal-engine/components-in-unreal-engine?application_version=5.8). Different types of Components
-can be used to control how Actors move, how they are rendered, etc. The other main function of Actors is the [replication](https://dev.epicgames.com/documentation/unreal-engine/actors-in-unreal-engine?application_version=5.8#replication) of properties and function calls across the network
+**Actors** can be thought of, in one sense, as containers that hold special types of **Objects** called [Components](components-in-unreal-engine.md). Different types of Components
+can be used to control how Actors move, how they are rendered, etc. The other main function of Actors is the [replication](actors-in-unreal-engine.md#replication) of properties and function calls across the network
 during play.
 
 Components are associated with their containing Actor when they are created.
 
 A few of the key types of Components are:
 
-* **UActorComponent** : This is the base Component. It can be included as part of an Actor. It can [Tick](https://dev.epicgames.com/documentation/unreal-engine/actors-in-unreal-engine?application_version=5.8#ticking) if you want it to. ActorComponents are associated with a specific Actor, but do not exist at any specific place in the world. They are generally used for conceptual functionality, like AI or interpreting player input.
+* **UActorComponent** : This is the base Component. It can be included as part of an Actor. It can [Tick](actors-in-unreal-engine.md#ticking) if you want it to. ActorComponents are associated with a specific Actor, but do not exist at any specific place in the world. They are generally used for conceptual functionality, like AI or interpreting player input.
 * **USceneComponent** : SceneComponents are ActorComponents that have transforms. A transform is a position in the world, defined by location, rotation, and scale. SceneComponents can be attached to each other in a hierarchical fashion. An Actor's location, rotation, and scale are taken from the SceneComponent that is at the root of the hierarchy.
 * **UPrimitiveComponent** : PrimitiveComponents are SceneComponents that have a graphical representation of some kind (e.g. a mesh or a particle system). Many of the interesting physics and collision settings are here.
 
@@ -42,12 +44,12 @@ An example Actor and hierarchy might look something like this:
 
 ## Ticking
 
-[Ticking](https://dev.epicgames.com/documentation/unreal-engine/actor-ticking-in-unreal-engine?application_version=5.8) refers to how Actors are updated in Unreal Engine. All Actors have the ability to be ticked each frame, or at a minimum, user-defined interval, allowing you to perform any update calculations or actions that are necessary.
+[Ticking](actor-ticking-in-unreal-engine.md) refers to how Actors are updated in Unreal Engine. All Actors have the ability to be ticked each frame, or at a minimum, user-defined interval, allowing you to perform any update calculations or actions that are necessary.
 
 Actors all have the ability to be ticked by default via the `Tick()` function.
 
 **ActorComponents** also have the ability to be updated by default, though they use the `TickComponent()` function to do so. See the
-[Updating section](https://dev.epicgames.com/documentation/unreal-engine/components-in-unreal-engine?application_version=5.8#updating) of the Components page for more information.
+[Updating section](components-in-unreal-engine.md#updating) of the Components page for more information.
 
 ## Lifecycle
 

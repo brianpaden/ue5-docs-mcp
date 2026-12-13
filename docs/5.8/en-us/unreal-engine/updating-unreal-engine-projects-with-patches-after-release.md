@@ -4,13 +4,17 @@
 
 > Application Version: 5.8
 
+Creating updated content packages for updating your project after release.
+
 Once you have released your project, you will probably make updates to it after the initial release. This process is known as **patching**. Patching usually includes new content that addresses known issues, or that fixes vulnerabilities in the original release.
 
 ## Different Methods for Patching
 
 There are several methods for creating patches, but they all use one of two approaches. One approach keeps files from the original release or previous patches, but adds a pointer to new content. The other approach is to transform the content in the original build using a binary patch.
 
-You can build patches in **Unreal Engine** (UE) for many different platforms. However, it does not support distribution of patches for your project. Each platform has their own system for uploading patch files, and for distributing those patch files to users. For information on these platform-specific distribution systems, see the documentation for that platform's **Software Development Kit (SDK)**.
+> [!NOTE]
+>
+> You can build patches in **Unreal Engine** (UE) for many different platforms. However, it does not support distribution of patches for your project. Each platform has their own system for uploading patch files, and for distributing those patch files to users. For information on these platform-specific distribution systems, see the documentation for that platform's **Software Development Kit (SDK)**.
 
 ## Platform-Agnostic Patching Method
 
@@ -18,6 +22,8 @@ There is a method for creating patches in Unreal Engine that will technically wo
 
 ### Windows Patching
 
-Windows uses the method described in [Platform-Agnostic Patching Method](https://dev.epicgames.com/documentation/unreal-engine/updating-unreal-engine-projects-with-patches-after-release?application_version=5.8#platform-agnosticpatchingmethod) .
+Windows uses the method described in [Platform-Agnostic Patching Method](updating-unreal-engine-projects-with-patches-after-release.md#platform-agnosticpatchingmethod) .
 
-For more information on platform-agnostic patching, see [How to Create a Patch](https://dev.epicgames.com/documentation/unreal-engine/how-to-create-a-patch-in-unreal-engine?application_version=5.8).
+> [!NOTE]
+>
+> For more information on platform-agnostic patching, see [How to Create a Patch](how-to-create-a-patch-in-unreal-engine.md).

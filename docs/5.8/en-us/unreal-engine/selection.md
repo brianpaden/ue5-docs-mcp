@@ -1,6 +1,6 @@
 # Selection
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/Selection
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/selection
 
 > Application Version: 5.8
 

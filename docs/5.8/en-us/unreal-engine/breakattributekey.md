@@ -1,8 +1,10 @@
 # BreakAttributeKey
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/BreakAttributeKey
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/breakattributekey
 
 > Application Version: 5.8
+
+BreakAttributeKey (v1) Break Attribute Key Dataflow Node
 
 ### Description
 

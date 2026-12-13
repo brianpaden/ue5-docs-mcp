@@ -1,6 +1,6 @@
 # MakeConvexDecompositionSettings
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/MakeConvexDecompositionSettings
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/makeconvexdecompositionsettings
 
 > Application Version: 5.8
 

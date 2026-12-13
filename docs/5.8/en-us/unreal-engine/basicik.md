@@ -1,8 +1,10 @@
 # Basic IK
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/BasicIK
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/basicik
 
 > Application Version: 5.8
+
+Solves the two bone IK given two bones. Note: This node operates in world space!
 
 ### Description
 

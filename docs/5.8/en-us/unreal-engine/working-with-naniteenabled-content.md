@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Some examples and use cases of how to work with Nanite content in your projects.
+
 In most cases, Nanite scales extremely well within screen resolution. It does so based on two techniques: fine-grained level of detail and occlusion culling. Typically, this means, regardless of the geometric complexity of the source data in the scene, the number of triangles Nanite attempts to actually draw to the screen is consistent and proportional to the number of pixels.
 
 Nanite follows the design principle that there is no use in drawing far more triangles than there are pixels.
@@ -16,7 +18,7 @@ Aggregate geometry is geometry that has many disjointed parts that become a volu
 
 Another optimization that aggregate geometry breaks is Occlusion Culling. Although it is very fine-grained, its granularity is not per-pixel. Geometry that is filled with holes — and worse yet, layers upon layers of geometry filled with holes — causes excessive overdraw because many depth layers need to build up before that area on the screen will block anything behind it. One way to think about this is to consider an 8x8 pixel region on screen and how many depth layers need to be drawn before every pixel is filled. Excessive overdraw means that for the same number of pixels covered, Nanite attempts to draw more triangles causing it to render slower.
 
-Foliage is the most obvious case for causing problems with occlusion culling, but even then, it does not mean that Nanite should not be used on foliage-type meshes at all. Refer to the [Foliage Using Nanite](https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine?application_version=5.5) section below for more. It is good to experiment with different use cases and see what works well for your projects. Use profiling tools to confirm good performance from Nanite with these types of meshes.
+Foliage is the most obvious case for causing problems with occlusion culling, but even then, it does not mean that Nanite should not be used on foliage-type meshes at all. Refer to the [Foliage Using Nanite](nanite-virtualized-geometry-in-unreal-engine.md) section below for more. It is good to experiment with different use cases and see what works well for your projects. Use profiling tools to confirm good performance from Nanite with these types of meshes.
 
 ## Closely Stacked Surfaces
 
@@ -62,130 +64,38 @@ Nanite Skeletal Meshes include support for:
 
 ## Foliage Using Nanite
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Foliage using Nanite is considered Beta and is being actively researched and developed. This section provides some guidance on using foliage geometry with Nanite, but is not the Nanite Foliage feature set.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Foliage using Nanite is considered Beta and is being actively researched and developed. This section provides some guidance on using foliage geometry with Nanite, but is not the Nanite Foliage feature set.
 
-For assets like trees with default Nanite settings you might find that the canopies tend to thin out with distance. These cases are a particular form of [Aggregate Geometry](https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine?application_version=5.5) where each disjoint part (a leaf or grass blade) has open edges at its boundary. Enabling Preserve Area is useful to prevent this thinning out when Nanite is enabled. When Nanite simplifies the geometry in the distance by reducing the number of triangles, it eventually needs to start removing some of these disjoint elements completely. Without Nanite having more information the result will look thinned out because there was major surface area loss. Preserve Area will redistribute that lost area to the remaining triangles by dilating out the open boundary edges. Dilation for symmetric shapes like leaves has the same effect as scaling them up. In non-symmetric cases like ribbons, for example, blades of grass, it has the effect of thickening them.
+For assets like trees with default Nanite settings you might find that the canopies tend to thin out with distance. These cases are a particular form of [Aggregate Geometry](nanite-virtualized-geometry-in-unreal-engine.md) where each disjoint part (a leaf or grass blade) has open edges at its boundary. Enabling Preserve Area is useful to prevent this thinning out when Nanite is enabled. When Nanite simplifies the geometry in the distance by reducing the number of triangles, it eventually needs to start removing some of these disjoint elements completely. Without Nanite having more information the result will look thinned out because there was major surface area loss. Preserve Area will redistribute that lost area to the remaining triangles by dilating out the open boundary edges. Dilation for symmetric shapes like leaves has the same effect as scaling them up. In non-symmetric cases like ribbons, for example, blades of grass, it has the effect of thickening them.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "We recommend using Preserve Area for all foliage meshes, but not for meshes that are not intended to be used as scene foliage.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> We recommend using Preserve Area for all foliage meshes, but not for meshes that are not intended to be used as scene foliage.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26376713,
-  "caption_left": "Without Preserve Area enabled.",
-  "image_right_id": 26376714,
-  "caption_right": "With Preserve Area enabled.",
-  "image_left": {
-    "id": 26376713,
-    "file_name": "unnamed (12).png",
-    "file_size": 2030572,
-    "content_type": "image/png",
-    "created_at": "2026-01-11T22:35:37.111+00:00",
-    "height": 757,
-    "width": 1600,
-    "storage_key": "7ebbf04b-b910-485b-84f1-034130359554",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26376714,
-    "file_name": "unnamed (13).png",
-    "file_size": 2036167,
-    "content_type": "image/png",
-    "created_at": "2026-01-11T22:35:40.178+00:00",
-    "height": 757,
-    "width": 1600,
-    "storage_key": "01e999a6-8892-4a21-a551-9db7259561a8",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "7ebbf04b-b910-485b-84f1-034130359554",
-  "image_right_storage_key": "01e999a6-8892-4a21-a551-9db7259561a8",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Without Preserve Area enabled.](https://dev.epicgames.com/community/api/documentation/image/7ebbf04b-b910-485b-84f1-034130359554)
+
+_Without Preserve Area enabled._
+
+![With Preserve Area enabled.](https://dev.epicgames.com/community/api/documentation/image/01e999a6-8892-4a21-a551-9db7259561a8)
+
+_With Preserve Area enabled._
 
 The Nanite Cluster visualization provides a clearer look at how the Preserve Area setting redistributes lost area.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26376715,
-  "caption_left": "Nanite Cluster Visualization without Preserve Area enabled.",
-  "image_right_id": 26376716,
-  "caption_right": "Nanite Cluster Visualization with Preserve Area enabled.",
-  "image_left": {
-    "id": 26376715,
-    "file_name": "unnamed (14).png",
-    "file_size": 1837772,
-    "content_type": "image/png",
-    "created_at": "2026-01-11T22:37:05.734+00:00",
-    "height": 757,
-    "width": 1600,
-    "storage_key": "6652ea11-e40e-460d-be6f-fc04001f6117",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26376716,
-    "file_name": "unnamed (15).png",
-    "file_size": 1955693,
-    "content_type": "image/png",
-    "created_at": "2026-01-11T22:37:09.214+00:00",
-    "height": 757,
-    "width": 1600,
-    "storage_key": "ff356a66-b723-4e69-b7f0-0c9ce382e340",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "6652ea11-e40e-460d-be6f-fc04001f6117",
-  "image_right_storage_key": "ff356a66-b723-4e69-b7f0-0c9ce382e340",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Nanite Cluster Visualization without Preserve Area enabled.](https://dev.epicgames.com/community/api/documentation/image/6652ea11-e40e-460d-be6f-fc04001f6117)
+
+_Nanite Cluster Visualization without Preserve Area enabled._
+
+![Nanite Cluster Visualization with Preserve Area enabled.](https://dev.epicgames.com/community/api/documentation/image/ff356a66-b723-4e69-b7f0-0c9ce382e340)
+
+_Nanite Cluster Visualization with Preserve Area enabled._
 
 Below are some recommendations when using and authoring foliage assets with Nanite in mind. We are still experimenting and learning ourselves what are the best approaches. So far, we have seen that foliage using Nanite should be authored differently than before, but if you play to its strengths, you can get faster, higher-quality results using Nanite.
 
 - Use Preserve Area (enabled in the Static Mesh editor).
 - Use geometry instead of masked cards. Masked materials are fairly expensive compared to Opaque ones. The fastest results are likely obtained by not using them at all. The traditional card approach (many elements are represented with a single card) with Nanite can be slower than non-Nanite. Do not expect that enabling Nanite on card-based foliage will always be a performance improvement. Masked-out pixels cost nearly as much as drawn pixels. Geometry foliage has shown to be faster with Nanite than card approaches, both Nanite cards and non-Nanite cards. It also looks better. The Megascans: Grass pack on Fab offers good examples for testing. The pack offers both masked and high-poly geometry where each element is independent and masked low-poly cards where many elements are represented by a single card.
 - When using World Position Offset (WPO), more vertices equal higher cost. WPO logic must be limited and monitored.
-- The issues explained in the [Aggregate Geometry](https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine?application_version=5.5) section of this page still apply. Dense forests (like the examples above) will render much slower than the same scene with all meshes replaced with solid shapes of the same triangle count.
+- The issues explained in the [Aggregate Geometry](nanite-virtualized-geometry-in-unreal-engine.md) section of this page still apply. Dense forests (like the examples above) will render much slower than the same scene with all meshes replaced with solid shapes of the same triangle count.
 
 ## Using Max World Position Offset Displacement with Nanite
 
@@ -197,28 +107,12 @@ You can find the Max World Position Offset Displacement setting under the materi
 
 [Video: V_R2W4V5](https://dev.epicgames.com/community/api/cms/videos/V_R2W4V5/embed.html)
 
-For details, see [Material Properties](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-properties?application_version=5.8).
+For details, see [Material Properties](unreal-engine-material-properties.md).
 
 ## Nanite Static Displacement Mapping
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This feature of Nanite is experimental.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> This feature of Nanite is experimental.
 
 The Static Mesh editor includes an option to add detail to Nanite-enabled meshes through an offline adaptive tessellator. The tessellator generates an optimized Nanite mesh using displacement maps baked into it. This texture-driven approach is non-destructive and gives you control over the amount of tessellation and displacement through scalar parameters.
 
@@ -234,24 +128,8 @@ In the Details panel under Nanite Settings, do the following:
 
 ## Nanite Tessellation
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This feature of Nanite is experimental.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> This feature of Nanite is experimental.
 
 Nanite tessellation is dynamic programmable displacement that provides a way to modify Nanite meshes at runtime using a displacement map or procedural material. Unlike World Position Offset which can only operate on the original mesh vertices, Nanite displacement tessellates the mesh at runtime into additional triangles to conform to the detail of the displacement map. Only as much triangle detail as required for the current pixel density is generated.
 
@@ -268,20 +146,12 @@ The benefits of Nanite tessellation include:
 
 To enable Nanite tessellation, you need to set the following console variables in the **ConsoleVariables.ini** or your project’s .ini configuration files:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "config",
-  "title": "",
-  "code_preview": "// This is read-only and must be set in the config file for the project.\nr.Nanite.AllowTessellation=1\n \n// This can be dynamically toggled at runtime.\nr.Nanite.Tessellation=1\n",
-  "lines_of_code": 5,
-  "id": 154980,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTQ5ODAsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTozNzoyMSswMDowMCJ9--1f99b019231993c293022d92963bc30e2477539cbbbd2a4f35909925347f953a",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```ini
+// This is read-only and must be set in the config file for the project.
+r.Nanite.AllowTessellation=1
+ 
+// This can be dynamically toggled at runtime.
+r.Nanite.Tessellation=1
 ```
 
 Once these variables are set, you can set up tessellation using the Material editor by following these steps:
@@ -292,28 +162,12 @@ Once these variables are set, you can set up tessellation using the Material edi
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/c2b01311-398e-43f9-85b1-5c79b4dff5f8)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "  The Displacement input value range is 0-1.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The Displacement input value range is 0-1.
 
 There are two settings to configure when using tessellation in a material:
 
-- Magnitude: This is the height of the displacement measured from min to max that the Displacement pin’s 0-1 range maps to. It also dictates the bounds that are used for culling, so only set this as large as is necessary.
+- Magnitude: This is the height of the displacement measured from min to max that the Displacement pin’s 0-1 range maps to. It also dictates the bounds that are used for culling, so only set this as large as is necessary. > [!WARNING] > This value has a significant impact on performance and can have other unintended effects. For more information, see the “Things to know” section below.
 
 - Center: This specifies what displacement value corresponds to no change from the base mesh. So if mid gray is the center and you want equal displacement both in and out of the mesh, use 0.5. If you want to only push outwards, set this to 0.
 
@@ -340,7 +194,7 @@ Things to know:
 
 ## Nanite Splines
 
-Spline meshes are used for deforming meshes along the shape of a spline, such as roads and paths over a landscape terrain. Nanite-enabled meshes support splines by default and you can create them as [Landscape Splines](https://dev.epicgames.com/documentation/en-us/unreal-engine/landscape-splines-in-unreal-engine) and [Blueprint Splines](https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprint-splines-in-unreal-engine).
+Spline meshes are used for deforming meshes along the shape of a spline, such as roads and paths over a landscape terrain. Nanite-enabled meshes support splines by default and you can create them as [Landscape Splines](landscape-splines-in-unreal-engine.md) and [Blueprint Splines](blueprint-splines-in-unreal-engine.md).
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/3bd940e6-b686-4b02-952e-bd74a6f266f2)
 

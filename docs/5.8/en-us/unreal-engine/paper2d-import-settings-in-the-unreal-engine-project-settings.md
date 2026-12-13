@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the Paper2D - Import section of the Unreal Engine Project Settings.
+
 ## Paper2D - Import
 
 ### New Asset Settings

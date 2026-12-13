@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of using runtime virtual textures with mesh terrain.
+
 Setting up functional runtime virtual textures (RVT) on mesh terrain requires a few steps:
 
 - Create RVT assets.

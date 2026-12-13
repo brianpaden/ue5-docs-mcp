@@ -1,6 +1,6 @@
 # Get Shape Transform
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetShapeTransform
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getshapetransform
 
 > Application Version: 5.8
 

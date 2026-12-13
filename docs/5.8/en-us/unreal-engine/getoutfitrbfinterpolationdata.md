@@ -1,6 +1,6 @@
 # GetOutfitRBFInterpolationData
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/GetOutfitRBFInterpolationData
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getoutfitrbfinterpolationdata
 
 > Application Version: 5.8
 

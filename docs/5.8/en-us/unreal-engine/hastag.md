@@ -1,6 +1,6 @@
 # Has Tag
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/HasTag
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/hastag
 
 > Application Version: 5.8
 

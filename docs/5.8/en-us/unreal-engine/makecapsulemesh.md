@@ -1,8 +1,10 @@
 # MakeCapsuleMesh
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/MakeCapsuleMesh
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/makecapsulemesh
 
 > Application Version: 5.8
+
+MakeCapsuleMesh (v2) Make a capsule mesh Output(s): Mesh - Output mesh
 
 ### Description
 

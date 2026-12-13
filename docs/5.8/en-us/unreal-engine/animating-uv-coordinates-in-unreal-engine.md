@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A guide for animating UV Coordinates in a Material
+
 The ability to add motion to your Materials is a vital skill, as it provides a way to recreate effects such as fire, water, or smoke. A very cheap and effective way to do this is to use the **Panner Material Expression** node. The Panner node generates UV coordinates that change over time, moving textures in either the U or V direction, or in a combination of both.
 
 ## What is Animating UV Coordinates
@@ -36,24 +38,8 @@ You can add a **Panner Material Expression** to the Material Graph by searching 
 
 Use the following steps to create a Material that uses UV panning to animate a texture.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This tutorial uses a texture found in the Unreal Engine <strong>Starter Content.</strong> If you did not include the Starter Content in your project, look at the <a data-document-id=\"3222908\" href=\"https://dev.epicgames.com/documentation/unreal-engine/migrating-assets-in-unreal-engine?application_version=5.8\">Migrating content</a> page for information about how to move content between projects. This way you can add the Starter Content to your project and not have to make a new one.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This tutorial uses a texture found in the Unreal Engine **Starter Content.** If you did not include the Starter Content in your project, look at the [Migrating content](migrating-assets-in-unreal-engine.md) page for information about how to move content between projects. This way you can add the Starter Content to your project and not have to make a new one.
 
 1. First create a new Material. **Right-click** in the Content Browser and select **Material** in the Create Basic Asset section of the context menu. ![Create Material](https://dev.epicgames.com/community/api/documentation/image/dfc7fe61-a895-44e8-bf7a-d77cbe9c19c9)
 2. **Double-click** the Material thumbnail in the Content Browser to open it in the Material Editor. ![Open Material](https://dev.epicgames.com/community/api/documentation/image/8d1c5358-9ebc-406e-8209-c117bb708008)

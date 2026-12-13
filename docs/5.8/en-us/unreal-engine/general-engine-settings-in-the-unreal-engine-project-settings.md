@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+General Engine Settings section of the Unreal Engine Project Settings.
+
 ## General Settings
 
 ### Fonts

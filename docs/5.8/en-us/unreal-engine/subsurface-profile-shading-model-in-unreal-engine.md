@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Description and technical details of the Subsurface Profile shading model available in Materials.
+
 Unreal Engine offers a specific shading method for rendering realistic skin or wax surfaces, which is called **Subsurface Profile** shading.
 
 The Subsurface Profile shading method is similar to the Subsurface method, but with a fundamental difference in how it renders: Subsurface Profile is based in **screen space**. This is because screen space rendering is a more effective to display the subtle subsurface effects seen in human skin, where backscattering is a secondary effect only seen in few cases, such as ears. In the following document will cover what Subsurface Profiles are and how you can use them in your work.
@@ -12,9 +14,9 @@ The Subsurface Profile shading method is similar to the Subsurface method, but w
 
 ![Using SubsurfaceProfile](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9be3a852-8ae8-4ccb-a262-3dd4754deb96/results_2.png)
 
-
-
-Special thanks to Lee Perry-Smith and his company [Infinite Realities](http://ir-ltd.net) for their assistance with this documentation, also for providing the 3D scanned head model.
+> [!NOTE]
+>
+> Special thanks to Lee Perry-Smith and his company [Infinite Realities](http://ir-ltd.net) for their assistance with this documentation, also for providing the 3D scanned head model.
 
 ## What is a Subsurface Profile
 
@@ -37,16 +39,18 @@ Once open, you can adjust the individual properties of the Subsurface Scattering
 
 To use a Subsurface Profile in a Material, you must first enable it by setting the Materials **Shading Model** to **Subsurface Profile** in the **Details** panel of the Material. Once enabled, you can override the default Subsurface Profile that is used by inputting a new one into the **Subsurface Profile** input.
 
-The default settings for the Subsurface Profile are close to the Caucasian skin type. Please note that this is just one component to getting a realistic looking skin. *Always make sure the base color of your texture fits your Subsurface scattering profile.*
+> [!TIP]
+>
+> The default settings for the Subsurface Profile are close to the Caucasian skin type. Please note that this is just one component to getting a realistic looking skin. *Always make sure the base color of your texture fits your Subsurface scattering profile.*
 
 ![Enable Subsurface Profile](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/851e40fb-a4bd-4207-a968-fa46cb71301f/select-subsurface-profile.png)
 
 The Subsurface Profile can also be overridden in a Material Instance. To do this go the **Details** pannel of the Material Instance and enable the **Override Subsurface Profile**. Once enabled, supply the Subsurface profile you want to use in the **Subsurface Profile** input.
 
 ![Override Subsurface Profile](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5473133f-62f8-47a5-9f2e-3459f865d968/override-subsurface-profile.png)
-
-
-Remember that the whole computation is energy-conserving, so it is not possible to create additional light through scattering.
+> [!NOTE]
+>
+> Remember that the whole computation is energy-conserving, so it is not possible to create additional light through scattering.
 
 ## Burley SubSurface Profile
 
@@ -58,7 +62,9 @@ Burley subsurface scattering uses a screen space model using the Burley algorith
 
 To use this subsurface scattering model, place a check next to **Enable Burley** in the SubSurface Profile Asset.
 
-This method requires Temporal Anti-Aliasing to display properly.
+> [!NOTE]
+>
+> This method requires Temporal Anti-Aliasing to display properly.
 
 ## Material Input Channels
 
@@ -68,7 +74,9 @@ The Screen Space Subsurface shading profile does not differ much from the Lit sh
 So, if a material should scatter in a specific color, it needs to be expressed as part of the Base Color.
 The Base Color should be the final color as if the material is viewed from a large distance where the scattering cannot be distinguished from diffuse lighting.
 
-Human skin is a thin layer that blocks a certain amount and color of light, and it covers vibrant, red-colored flesh below its surface. The visible scatter distance for light-colored human skin is about 1.2 CM.
+> [!NOTE]
+>
+> Human skin is a thin layer that blocks a certain amount and color of light, and it covers vibrant, red-colored flesh below its surface. The visible scatter distance for light-colored human skin is about 1.2 CM.
 
 **Metallic Input:** The Metallic input channel is not available when using a Subsurface Profile because the GBuffer space for the Metallic input has been repurposed to accommodate the Subsurface Profile data.
 
@@ -80,6 +88,8 @@ Areas in the mask Texture that have values closer to 1, or white, will have the 
 Adjusting the Subsurface Color will help to compensate if areas get too dark. Remember that using brighter colors results in more Subsurface scattering.
 
 Here you can see how the mask can be used to render two surface types with one material. Note that the transition is soft and not limited to triangle borders.
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2f17413b-539e-431b-abbf-e1b028f8bef0/4.png)
 
 Click for full image.
 
@@ -114,7 +124,9 @@ It's worth noting that the full-resolution skin shading is an approximation. It 
 
 These features will work, but you may notice differences in output compared to checkerboard due to the packed RGBA diffuse/specular encoding. It is possible to work around some issues when authoring materials by setting the **Opacity** to **0** in areas where skin shading is not desirable. Pixels with an Opacity of zero are treated as default lit for shading.
 
-Masking non-opaque pixels in this way is also worthwhile for performance reasons since these pixels are bypassed by the Subsurface Postprocess.
+> [!NOTE]
+>
+> Masking non-opaque pixels in this way is also worthwhile for performance reasons since these pixels are bypassed by the Subsurface Postprocess.
 
 ### Performance Considerations
 
@@ -124,7 +136,9 @@ If your title has a 64-bit scene color format, full-resolution Subsurface lighti
 
 Currently, e Subsurface scattering profile shading model does not differ much from Lit (Lambert diffuse, GGX for specular, no Metallic). Most of the effect happens in a post process after all lighting has been computed.
 
-The Subsurface scattering profile is based on work from [Jorge Jimenez](http://www.iryoku.com/). Make sure to check out his web page for useful tips on how to make your 3D images look more realistic.
+> [!NOTE]
+>
+> The Subsurface scattering profile is based on work from [Jorge Jimenez](http://www.iryoku.com/). Make sure to check out his web page for useful tips on how to make your 3D images look more realistic.
 
 We separate the non-specular (non-view dependent) lighting contributions to support a specular on top of Subsurface Material and down sample for better performance.
 Similar to a Gaussian blur, we filter the image with a two-pass (assuming a separable kernel) post process.
@@ -137,9 +151,13 @@ It successfully takes out the specular, but you get a more desaturated on view d
 
 Here we have an example where the Specular was removed before the blurring was applied. Notice how the Specular reflection is crisp and smooth in the end image (image on the far right). This is the effect we wanted to achieve.
 
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cda9561f-cedf-49b0-b908-77c3099e9799/good_combination.png)
+
 Click for full image.
 
 Here we have an example where the Specular was not removed before the blurring was applied. Notice how the Specular reflection is dull and looks a bit stretched in the end image (image on the far right). This is not the correct way to render this effect.
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/db3b80d1-8905-47f8-9194-b7e9323ee403/bad_combination.png)
 
 Click for full image.
 
@@ -170,6 +188,8 @@ Dragging the slider will show what happens when **r.SSS.Scale** is set from 0 to
 ![r.SSS.SampleSet = 1](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/acd8e5b0-f7b2-4fcf-bd1c-b521c0b05ebd/rsampleset_on.png)
 
 The following image shows a bit more of the internals of the system. This view can be enabled using **ShowFlag.VisualizeSSS 1**.
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9190ebec-54ef-4ced-932d-06098b27bbfd/5.png)
 
 Click for full image.
 

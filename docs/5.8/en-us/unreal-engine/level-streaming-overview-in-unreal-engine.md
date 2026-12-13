@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Streaming Levels can be loaded with Level Streaming Volumes or programmatically with Blueprints or C++.
+
 The Level Streaming feature makes it possible to load and unload map files into memory as well as toggle their visibility during play. This makes it possible to have worlds broken up
 into smaller chunks so that only the relevant parts of the world are taking up resources and being rendered at any point. If done properly, this allows for the creation of very
 large, seamless games that can make the player feel as if they are playing within a world that dwarfs them in size.
@@ -15,13 +17,13 @@ which Levels will be streamed in and out.
 
 ## Streaming Levels
 
-Streaming Levels are managed through the [**Levels** window](https://dev.epicgames.com/documentation/unreal-engine/managing-multiple-levels-in-unreal-engine?application_version=5.8). They can overlap your persistent Level, or be offset to create larger worlds. Each
+Streaming Levels are managed through the [**Levels** window](managing-multiple-levels-in-unreal-engine.md). They can overlap your persistent Level, or be offset to create larger worlds. Each
 streaming Level can be set to **Always Loaded** or **Blueprint** for the streaming type. This setting can be toggled in the **Levels** window by right-clicking on the sublevel.
 
 When a streaming Level is set to **Always Loaded**, it is loaded together with the persistent Level. It also becomes visible at the same time as the persistent Level.
 It ignores streaming volumes assigned to it, as well as any loading or unloading requests sent from Blueprints or C++. This type of sublevel is often used for splitting
 content that would ordinarily be in the persistent Level into multiple "layers", so artists can collaborate working in parallel without blocking each other. For more information on this workflow,
-see [Managing Multiple Levels](https://dev.epicgames.com/documentation/unreal-engine/managing-multiple-levels-in-unreal-engine?application_version=5.8). In game, an **Always Loaded** sublevel is never streamed out, unless the game changes the persistent Level.
+see [Managing Multiple Levels](managing-multiple-levels-in-unreal-engine.md). In game, an **Always Loaded** sublevel is never streamed out, unless the game changes the persistent Level.
 
 ![Persistent Level Alone](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/48802e5f-6745-452b-94ed-d5b4dd448b4c/persistentlevel.png)
 
@@ -45,8 +47,8 @@ Specifically, Level Streaming Volumes can be used in two ways:
 Volume-based level streaming is simple to use and does not require any scripting, making it an ideal way to control level streaming. Furthermore, volume-based level streaming is
 much easier to maintain than scripted streaming: when demands on the loading system change, Level loading/unloading behavior can be modified by simply resizing the streaming volumes.
 
-* [Level Streaming Volumes Reference](https://dev.epicgames.com/documentation/unreal-engine/level-streaming-volumes-reference-in-unreal-engine?application_version=5.8)
-* [Level Streaming using Volumes](https://dev.epicgames.com/documentation/unreal-engine/level-streaming-using-volumes-in-unreal-engine?application_version=5.8)
+* [Level Streaming Volumes Reference](level-streaming-volumes-reference-in-unreal-engine.md)
+* [Level Streaming using Volumes](level-streaming-using-volumes-in-unreal-engine.md)
 
 ### Scripted Level Streaming
 
@@ -57,5 +59,5 @@ In addition to **Load Stream Level** and **Unload Stream Level**, the **Get Stre
 to the actual level streaming object, you can modify and query its state. Using this function in combination with **Create Instance**, you can also create and stream in copies of a specific sublevel.
 By applying transforms and sending parameters to these copies, you can create procedural worlds.
 
-* [Loading and Unloading Levels using Blueprints](https://dev.epicgames.com/documentation/unreal-engine/loading-and-unloading-levels-using-blueprints-in-unreal-engine?application_version=5.8)
-* [Loading and Unloading Levels using C++](https://dev.epicgames.com/documentation/unreal-engine/loading-and-unloading-levels-using-cplusplus-in-unreal-engine?application_version=5.8)
+* [Loading and Unloading Levels using Blueprints](loading-and-unloading-levels-using-blueprints-in-unreal-engine.md)
+* [Loading and Unloading Levels using C++](loading-and-unloading-levels-using-cplusplus-in-unreal-engine.md)

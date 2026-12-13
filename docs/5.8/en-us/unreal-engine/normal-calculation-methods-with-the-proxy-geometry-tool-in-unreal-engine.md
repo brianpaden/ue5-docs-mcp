@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Adjusting the Normal Calculation Method for the simplified geometry.
+
 The Proxy Geometry tool will allow you to specify which method should be used when computing the Vertex Normals of a given Static Mesh. In the following How-To we will take a look at how you can change the Vertex Normal calculation method and the effect that will have on your generated Static Meshes.
 
 ## Steps
@@ -19,9 +21,15 @@ In the following section, we will take a look at how you can adjust the method t
 4. Set the **Screen Size** value to **50** and make sure that the **Normal Calculation Method** is set to **Angle Weighted**.  
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2c7624d2-9637-4af5-903c-2dd20dd5f016/normalcalculationmethod_04.png "NormalCalculationMethod_04.png")
 
-   By setting the Screen Size to a value of 50 we are telling the Proxy Geometry tool to reduce the amount of triangles used in the selected Static Mesh.
+   > [!NOTE]
+   >
+   > By setting the Screen Size to a value of 50 we are telling the Proxy Geometry tool to reduce the amount of triangles used in the selected Static Mesh.
 5. Next, click the **Merge Actors** button and input a name and location in the **Content Browser** for the newly created Static Mesh. Then click the **Save** button to start the merging process.
+
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bf45069c-ab14-4965-9aae-df0fa6226b26/gapfilling_06.png)
 6. Once that has completed, double-click the Static Mesh to open it in the **Static Mesh Editor**, where you can see the results.
+
+![NormalCalculationMethod_05.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2a2a2b77-d8e1-4b9f-8004-ddbafab2c30d/normalcalculationmethod_05.png)
 
 ## End Results
 

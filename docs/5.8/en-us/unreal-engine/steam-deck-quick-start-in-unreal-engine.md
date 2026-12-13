@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Get started with Steam Deck development in Unreal Engine
+
 This quick-start guide shows you how to build and run an Unreal Engine project on the Valve Steam Deck.
 
 After completing this guide you will be able to:
@@ -12,7 +14,9 @@ After completing this guide you will be able to:
 * Add a Steam Deck device to Unreal Engine.
 * Run an Unreal Engine project on your Steam Deck.
 
-Unreal Engine currently supports deploying to a Steam Deck from the Windows editor.
+> [!NOTE]
+>
+> Unreal Engine currently supports deploying to a Steam Deck from the Windows editor.
 
 Requirements:
 

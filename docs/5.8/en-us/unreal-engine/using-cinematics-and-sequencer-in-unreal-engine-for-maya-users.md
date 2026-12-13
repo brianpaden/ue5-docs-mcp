@@ -4,16 +4,18 @@
 
 > Application Version: 5.8
 
+An overview of Unreal Engine's cinematic tool Sequencer for Maya users.
+
 Unreal Engine contains robust cinematic tools enabling you to create animated and cinematic sequences where you can pilot cameras to create fly-throughs, animate characters, move and change properties for any actors in the scene, such as lights and other objects, and render out your sequences. **Sequencer** is at the core of a lot of workflows as a non-linear editing suite. It is the primary tool you’ll use to create animations and cinematic content in Unreal Engine.
 
-![Sequencer](https://dev.epicgames.com/community/api/documentation/image/54feef0a-e7d8-445b-a596-d36e6faaf05d)
+![Sequencer](https://dev.epicgames.com/community/api/documentation/image/beb92543-d985-4440-ae78-b626a2b21372)
 
 To get started with Sequencer, see the following topics:
 
-- [Sequencer Overview](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-sequencer-movie-tool-overview?application_version=5.8)
-- [Starting Out Topics for Sequencer](https://dev.epicgames.com/documentation/unreal-engine/cinematics-and-movie-making-in-unreal-engine?application_version=5.8)
-- **[Sequencer Editor Topics](https://dev.epicgames.com/documentation/unreal-engine/cinematics-and-movie-making-in-unreal-engine?application_version=5.8#sequencer-editor)**
-- [Workflow Guides and Examples](https://dev.epicgames.com/documentation/unreal-engine/cinematics-and-movie-making-in-unreal-engine?application_version=5.8#workflow-guides-and-examples)
+- [Sequencer Overview](unreal-engine-sequencer-movie-tool-overview.md)
+- [Starting Out Topics for Sequencer](cinematics-and-movie-making-in-unreal-engine.md)
+- **[Sequencer Editor Topics](cinematics-and-movie-making-in-unreal-engine.md#sequencer-editor)**
+- [Workflow Guides and Examples](cinematics-and-movie-making-in-unreal-engine.md#workflow-guides-and-examples)
 
 ## Key Benefits of Using Sequencer
 
@@ -34,13 +36,13 @@ The following is a list of different components you’ll use in Sequencer to cre
 
 | Unreal Engine Component | Description |
 | --- | --- |
-| **Sequencer Editor** | This is the main interface used to edit Level Sequence assets in order to create cinematic content using a timeline to create cinematics, cutscenes, animations, and scripted events. ![Level Sequence](https://dev.epicgames.com/community/api/documentation/image/691fb609-9f32-4fe6-8174-7f730111e816) |
-| **Level Sequence Asset** | This is a foundational asset used to create cinematic content for games and traditional animation in Unreal Engine. These assets are tied to specific levels and actors within them. These assets contain cameras, characters, and other game objects that you can animate for playback during game or rendering output. These can also include sub-sequences and shots to create more dynamic and complex cinematics. For more information, see “Level Sequences” in [Sequences, Shots, and Takes](https://dev.epicgames.com/documentation/unreal-engine/sequences-shots-and-takes-in-unreal-engine?application_version=5.5). |
-| **Level Sequence Actor** | These are actors placed in a level that is a container for the Level Sequence asset. You can use it to manage playback options for the assigned Level Sequence. For more information, see “Sequencer Asset and Actor” section of [Sequencer Overview](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-sequencer-movie-tool-overview?application_version=5.8). |
-| **Shots** | These are individual sequences within a Level Sequence that you can use to create more complex cinematics. Each shot corresponds to its own Sequence asset, which can be used for different Level Sequences. For more information, see “Shots” in [Sequences, Shots, and Takes](https://dev.epicgames.com/documentation/unreal-engine/sequences-shots-and-takes-in-unreal-engine?application_version=5.5). |
-| **Curve Editor** | This is used to control the way objects are animated by modifying and fine-tuning keyframes. Within the graph, you can create new keyframes, edit tangents, and use built-in tools to adjust the animation curves. ![Curve Editor](https://dev.epicgames.com/community/api/documentation/image/428fd1ad-1336-4d04-98d6-7e4955f02d4b) For more information, see [Curve Editor](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8). |
-| **Tracks** | This is a timeline component that represents a specific property or behavior of an object that you want to animate and control over time using keyframes to specify values at specific times. Each track controls a property for an actor, such as its transform, visibility, animation, material, lighting, and more. [Video: V_p93SK4](https://dev.epicgames.com/community/api/cms/videos/V_p93SK4/embed.html) For more information, see [Tracks](https://dev.epicgames.com/documentation/unreal-engine/sequencer-track-list-in-unreal-engine?application_version=5.5). |
-| **Render Output** | While Sequencer can be used to playback sequences in real-time during gameplay, it can also output images and video rendered at higher quality results when compared with traditional real-time rendering. With this rendering option, you can use additional settings and commands to significantly increase the quality, precision, and look for features like Lumen Global Illumination and Reflections, and improved motion blur with removed unwanted anti-aliasing artifacts. The engine offers several ways you can output images, which you can learn about by seeing the following topics: [Movie Render Pipeline](https://dev.epicgames.com/documentation/unreal-engine/movie-render-pipeline-in-unreal-engine?application_version=5.8) [Movie Render Queue](https://dev.epicgames.com/documentation/unreal-engine/movie-render-pipeline-in-unreal-engine?application_version=5.8) [Movie Render Graph](https://dev.epicgames.com/documentation/unreal-engine/movie-render-pipeline-in-unreal-engine?application_version=5.8#movie-render-graph) [(Legacy) Render Movie Options](https://dev.epicgames.com/documentation/unreal-engine/old-render-movie-in-unreal-engine?application_version=5.8) |
+| **Sequencer Editor** | This is the main interface used to edit Level Sequence assets in order to create cinematic content using a timeline to create cinematics, cutscenes, animations, and scripted events. ![Level Sequence](https://dev.epicgames.com/community/api/documentation/image/b31ee373-ece2-4958-9a79-b624a0dcaeed) |
+| **Level Sequence Asset** | This is a foundational asset used to create cinematic content for games and traditional animation in Unreal Engine. These assets are tied to specific levels and actors within them. These assets contain cameras, characters, and other game objects that you can animate for playback during game or rendering output. These can also include sub-sequences and shots to create more dynamic and complex cinematics. For more information, see “Level Sequences” in [Sequences, Shots, and Takes](sequences-shots-and-takes-in-unreal-engine.md). |
+| **Level Sequence Actor** | These are actors placed in a level that is a container for the Level Sequence asset. You can use it to manage playback options for the assigned Level Sequence. For more information, see “Sequencer Asset and Actor” section of [Sequencer Overview](unreal-engine-sequencer-movie-tool-overview.md). |
+| **Shots** | These are individual sequences within a Level Sequence that you can use to create more complex cinematics. Each shot corresponds to its own Sequence asset, which can be used for different Level Sequences. For more information, see “Shots” in [Sequences, Shots, and Takes](sequences-shots-and-takes-in-unreal-engine.md). |
+| **Curve Editor** | This is used to control the way objects are animated by modifying and fine-tuning keyframes. Within the graph, you can create new keyframes, edit tangents, and use built-in tools to adjust the animation curves. ![Curve Editor](https://dev.epicgames.com/community/api/documentation/image/44098d9d-d8e2-4613-80f6-77c4cd2209ff) For more information, see [Curve Editor](animation-curve-editor-in-unreal-engine.md). |
+| **Tracks** | This is a timeline component that represents a specific property or behavior of an object that you want to animate and control over time using keyframes to specify values at specific times. Each track controls a property for an actor, such as its transform, visibility, animation, material, lighting, and more. [Video: V_p93SK4](https://dev.epicgames.com/community/api/cms/videos/V_p93SK4/embed.html) For more information, see [Tracks](sequencer-track-list-in-unreal-engine.md). |
+| **Render Output** | While Sequencer can be used to playback sequences in real-time during gameplay, it can also output images and video rendered at higher quality results when compared with traditional real-time rendering. With this rendering option, you can use additional settings and commands to significantly increase the quality, precision, and look for features like Lumen Global Illumination and Reflections, and improved motion blur with removed unwanted anti-aliasing artifacts. The engine offers several ways you can output images, which you can learn about by seeing the following topics: [Movie Render Pipeline](movie-render-pipeline-in-unreal-engine.md) [Movie Render Queue](movie-render-pipeline-in-unreal-engine.md) [Movie Render Graph](movie-render-pipeline-in-unreal-engine.md#movie-render-graph) [(Legacy) Render Movie Options](old-render-movie-in-unreal-engine.md) |
 
 ## Constraints with Control Rigs
 
@@ -50,7 +52,7 @@ Constraints are established by creating a **Parent - Child** relationship betwee
 
 [Video: V_rLyHrB](https://dev.epicgames.com/community/api/cms/videos/V_rLyHrB/embed.html)
 
-For more information on their types and usage, see [Constraints](https://dev.epicgames.com/documentation/unreal-engine/animation-constraint-tools-in-unreal-engine?application_version=5.8).
+For more information on their types and usage, see [Constraints](animation-constraint-tools-in-unreal-engine.md).
 
 ## Deformers
 
@@ -58,7 +60,7 @@ Animation deformers are a way to adjust and distort the surfaces of your skeleta
 
 The Animator Kit plugin includes several utility rigs and deformers that you can use. Below are some examples:
 
-| [Video: V_xaIclp](https://dev.epicgames.com/community/api/cms/videos/V_xaIclp/embed.html) | ![Lattice Deformer](https://dev.epicgames.com/community/api/documentation/image/b40dfd8f-56b4-4be2-a3f0-d05a533b8242) | ![Camera Space Deformer](https://dev.epicgames.com/community/api/documentation/image/ffe6226e-9bf5-4021-9dc7-08b004c0d1ba) |
+| [Video: V_xaIclp](https://dev.epicgames.com/community/api/cms/videos/V_xaIclp/embed.html) | ![Lattice Deformer](https://dev.epicgames.com/community/api/documentation/image/ad3fa9ab-c13c-4628-8961-a7484c24bc3b) | ![Camera Space Deformer](https://dev.epicgames.com/community/api/documentation/image/c7f8386a-e0ad-426b-ba20-0db24ed04914) |
 | --- | --- | --- |
 | **Sculpt Deformer** | **Lattice Deformer** | **Camera Space Lattice Deformer** |
 
@@ -76,9 +78,9 @@ In this example below, you can see how applying a Transform track in Sequencer c
 
 | [Video: V_wwlpta](https://dev.epicgames.com/community/api/cms/videos/V_wwlpta/embed.html) | [Video: V_7JTcNK](https://dev.epicgames.com/community/api/cms/videos/V_7JTcNK/embed.html) |
 | --- | --- |
-| **Scaling applied to the Actor in Unreal engine.** | **Scaling Applied to the Rig, which causes it to break.** |
+| **Scaling applied to the Actor in Unreal Engine.** | **Scaling Applied to the Rig, which causes it to break.** |
 
-To learn more about the usage of tracks and the transform track in Sequencer, see [Transform and Property Tracks](https://dev.epicgames.com/documentation/unreal-engine/cinematic-transform-and-property-tracks-in-unreal-engine?application_version=5.8).
+To learn more about the usage of tracks and the transform track in Sequencer, see [Transform and Property Tracks](cinematic-transform-and-property-tracks-in-unreal-engine.md).
 
 ## Dockable Media Viewer
 
@@ -95,7 +97,7 @@ In Unreal Engine, Levels and Level Sequences are fundamentally different but are
 - A **Level** is a container that holds everything playable and editable in a real-time environment. This includes anything from geometry, lighting, cameras, sounds, logic, and more. This is where you’ll build the environment, place characters and props, and define gameplay through Blueprint, events, and triggers.
 - A **Level Sequence** is an asset used to create animations, cutscenes, or scripted events within a level using its actors. It uses the Sequencer editor to set up tracks to control when things happen within a level using a timeline. The timeline stores animated values with keyframes to trigger animations, camera cuts, Blueprint events, and more. Level Sequences can be used for creating cinematics, triggering scripted gameplay events, or playing pre-recorded camera moves and animations.
 
-For more information, see the “Level Sequences” section of [Sequences, Shots, and Takes](https://dev.epicgames.com/documentation/unreal-engine/sequences-shots-and-takes-in-unreal-engine?application_version=5.5).
+For more information, see the “Level Sequences” section of [Sequences, Shots, and Takes](sequences-shots-and-takes-in-unreal-engine.md).
 
 ## Movie Render Pipeline
 
@@ -106,7 +108,7 @@ There are two tools you can use to interface with the movie render pipeline. Eac
 - **Movie Render Graph** (MRG) is a graph-based interface where you can build logic to execute rendering operations.
 - **Movie Render Queue** (MRQ) is a tool where you can create presets and scripts to queue render processes and then export high-quality video and images.
 
-For more information on using either of these render output options, see [Movie Render Pipeline](https://dev.epicgames.com/documentation/unreal-engine/movie-render-pipeline-in-unreal-engine?application_version=5.8).
+For more information on using either of these render output options, see [Movie Render Pipeline](movie-render-pipeline-in-unreal-engine.md).
 
 ### Quick Render with Movie Render Queue
 
@@ -116,10 +118,10 @@ The **Quick Render** toolbar option enables you to quickly render the scene with
 
 The Quick Render dropdown menu includes options for what actions the Quick Render toolbar button should take and by what method it should use to do so.
 
-![Quick Render Menu](https://dev.epicgames.com/community/api/documentation/image/14e5c47e-045c-4b96-92ed-aaba5f0ac96e)
+![Quick Render Menu](https://dev.epicgames.com/community/api/documentation/image/ef850d30-f1de-4904-8b79-11c0a5a64766)
 
-For more information on rendering out scenes, see [Movie Render Queue](https://dev.epicgames.com/documentation/unreal-engine/movie-render-pipeline-in-unreal-engine?application_version=5.8).
+For more information on rendering out scenes, see [Movie Render Queue](movie-render-pipeline-in-unreal-engine.md).
 
 ## Next Page
 
-- [Related Document](en-us/unreal-engine/additional-features-and-resources-of-unreal-engine-for-maya-users.md)
+- [Additional Features and Resources of Unreal Engine for Maya Users](additional-features-and-resources-of-unreal-engine-for-maya-users.md) — A brief overview of additional features of Unreal Engine and useful resources for Maya users.

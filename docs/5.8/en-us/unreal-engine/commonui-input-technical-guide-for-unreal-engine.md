@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn the details of how CommonUI's input routing system works.
+
 **CommonUI's** input system manages cross-platform input support, especially for complex or multi-layered menus. This guide provides detailed information about how CommonUI's input system works, including:
 
 * Handling navigation with the **synthetic cursor**.
@@ -12,7 +14,9 @@
 * How individual widgets affect and respond to the Input Routing process.
 * Altering the way widgets respond to Input Routing.
 
-To set up Input Routing support for your project, refer to the instructions in the [CommonUI Quickstart guide](https://dev.epicgames.com/documentation/unreal-engine/common-ui-quickstart-guide-for-unreal-engine?application_version=5.8).
+> [!NOTE]
+>
+> To set up Input Routing support for your project, refer to the instructions in the [CommonUI Quickstart guide](common-ui-quickstart-guide-for-unreal-engine.md).
 
 ## Gamepad Navigation With Synthetic Cursors
 
@@ -34,7 +38,9 @@ FCommonAnalogCursor does not handle the input for standard 'Accept' actions on t
 
 At this point, this mouse event goes through a similar input processing process as regular clicks, and triggers the final click.
 
-To investigate the regular click input flow, add a breakpoint to `SButton:OnMouseButtonDown`.
+> [!TIP]
+>
+> To investigate the regular click input flow, add a breakpoint to `SButton:OnMouseButtonDown`.
 
 #### Troubleshooting Synthetic Cursor Clicks
 
@@ -47,7 +53,9 @@ The following are a few possible issues you could encounter:
 * When the click is processed in `FSlateApplication::ProcessMouseButtonDownEvent`, another widget that has capture is affecting the `FWidgetPath`. This can occur based on the `MouseCaptureMode` of your Input Config.
 * The `FWidgetPath` is generated naturally based on position using `FSlateApplication::LocateWindowUnderMouse`.
 
-`FWidgetPath` contains the list of widgets the input might be routed to.
+> [!NOTE]
+>
+> `FWidgetPath` contains the list of widgets the input might be routed to.
 
 ### How Synthetic Cursors and Gamepads Navigate and Focus
 
@@ -55,7 +63,9 @@ Speaking purely in terms of navigation, CommonUI does not behave differently tha
 
 As in the previous section, input starts with a platform-specific application. This section uses the example of an arrow key or analog movement. The Input Routing system routes this UI navigation input to a widget within the UI.
 
-In this example, when navigation occurs, assume that the widget isn't specialized to handle this specific navigation input.
+> [!NOTE]
+>
+> In this example, when navigation occurs, assume that the widget isn't specialized to handle this specific navigation input.
 
 ![Chart illustrating how CommonUI handles Navigation Focus](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/07409f22-d4cf-43d2-9cdc-e33c0828710d/navfocusrouting.png)
 
@@ -64,7 +74,9 @@ When navigation input occurs, the input is handled by the default `SWidget::OnKe
 1. The navigation method uses either `FSlateApplication::GetNavigationDirectionFromKey` or `FSlateApplication::GetNavigationDirectionFromAnalog` to translate the input into a navigation direction. It takes the Navigation Config for the widget into account when it runs this translation.
 2. The navigation direction is captured and included in the `FReply::Handled` reply, which is sent through `FReply::SetNavigation`.
 
-   `FReply` can carry a lot of contextual information. For more see the information on [FReply](https://dev.epicgames.com/documentation/unreal-engine/commonui-input-technical-guide-for-unreal-engine?application_version=5.8#changehowwidgetsrespondtoinput) in the Input Routing section below.
+   > [!TIP]
+   >
+   > `FReply` can carry a lot of contextual information. For more see the information on [FReply](commonui-input-technical-guide-for-unreal-engine.md#changehowwidgetsrespondtoinput) in the Input Routing section below.
 3. Slate starts processing the `FReply` using `FSlateApplication::ProcessReply`, which causes navigation to occur. If a navigation event is loosely defined by direction, then `_FSlateApplication::AttemptNavigation` \_attempts to find the correct widget to navigate to.
 4. If possible, `FSlateApplication::ExecuteNavigation` navigates to the destination widget.
 5. If the destination widget is valid, `FSlateApplication::SetUserFocus` is called on that widget. This happens whether the destination widget was specified directly, or found beforehand.
@@ -83,7 +95,9 @@ To create a custom cursor:
 
 `UCommonUIActionRouterBase::ShouldCreateSubsystem` does not create an instance of itself if you override it with your own action router class.
 
-Keep in mind that **Input Processors are run on all input**. This includes input for the Unreal Editor. You can use `FCommonAnalogCursor::IsGameViewportInFocusPathWithoutCapture` to help distinguish between your application and things outside of it.
+> [!NOTE]
+>
+> Keep in mind that **Input Processors are run on all input**. This includes input for the Unreal Editor. You can use `FCommonAnalogCursor::IsGameViewportInFocusPathWithoutCapture` to help distinguish between your application and things outside of it.
 
 ## CommonUI Input Routing
 
@@ -97,7 +111,7 @@ This process repeats recursively until all nodes are checked. The sections below
 
 ### Input Routing Execution Flow
 
-As described in the section on [Clicking With the Synthetic Cursror](https://dev.epicgames.com/documentation/unreal-engine/commonui-input-technical-guide-for-unreal-engine?application_version=5.8#clickingwiththesyntheticcursor), Input Processors get the first opportunity to handle input events before Input Routing occurs. If an input event is not handled by an Input Processor, it goes through CommonUI's input routing flow.
+As described in the section on [Clicking With the Synthetic Cursror](commonui-input-technical-guide-for-unreal-engine.md#clickingwiththesyntheticcursor), Input Processors get the first opportunity to handle input events before Input Routing occurs. If an input event is not handled by an Input Processor, it goes through CommonUI's input routing flow.
 
 #### Click Event Process
 
@@ -109,7 +123,9 @@ The Slate application then forwards the input event to a widget, based on the cu
 
 Finally, the scene viewport forwards the input to the InputKey method of the current game viewport client. In CommonUI's case, this is `UCommonGameViewportClient::InputKey`. This is why the game viewport class must be set to **CommonViewportClient** for CommonUI to function properly.
 
-Refer to the [CommonUI Quickstart guide](https://dev.epicgames.com/documentation/unreal-engine/common-ui-quickstart-guide-for-unreal-engine?application_version=5.8) for more information about setting the Viewport Client class.
+> [!NOTE]
+>
+> Refer to the [CommonUI Quickstart guide](common-ui-quickstart-guide-for-unreal-engine.md) for more information about setting the Viewport Client class.
 
 #### Action Router Process
 
@@ -118,9 +134,9 @@ CommonUI's specific implementation of Input Routing begins once input is forward
 If the input isn't handled, the game attempts to process the input through the normal method when the Common Game Viewport client calls `Super::InputKey`.
 
 ![Chart illustrating the Action Router process](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c0f66547-5adc-4715-aa7f-8409a8e72044/actionrouterprocess.png)
-
-
-Activatable Widgets are abstracted as nodes in a tree using `FActivatableRootNode`. Nodes are arranged in a hierarchy based on the hierarchy of Activatable Widgets in the UI's widget tree. Parent nodes act as **root nodes**, while their children are considered **child** or **leaf nodes**. Refer to the [CommonUI Overview](https://dev.epicgames.com/documentation/unreal-engine/overview-of-advanced-multiplatform-user-interfaces-with-common-ui-for-unreal-engine?application_version=5.8) for more information.
+> [!NOTE]
+>
+> Activatable Widgets are abstracted as nodes in a tree using `FActivatableRootNode`. Nodes are arranged in a hierarchy based on the hierarchy of Activatable Widgets in the UI's widget tree. Parent nodes act as **root nodes**, while their children are considered **child** or **leaf nodes**. Refer to the [CommonUI Overview](overview-of-advanced-multiplatform-user-interfaces-with-common-ui-for-unreal-engine.md) for more information.
 
 The Action Routermaintains the currently-active root node in the tree of Activatable Widgets. `UCommonUIActionRouterBase::ProcessInput` tells the root node to attempt to process the input by calling `FActivatableTreeNode::ProcessNormalInput`. This recursively tells all child nodes to attempt to process the input.
 
@@ -133,4 +149,6 @@ The following are the main methods you should use to change the Input Routing sy
 * Derive a new Viewport class from `UCommonGameViewportClient` and override any of its input handling methods. Then, in the Project Settings, set the game viewport to your derived class.
 * Derive a new class from `UCommonUIActionRouterBase` and override any of its virtual functions.For example, you could override `UCommonUIActionRouterBase::ApplyUIInputConfig` for custom [Input Config](https://dev.epicgames.com/documentation/404) settings.
 
-`UCommonUIActionRouterBase::ShouldCreateSubsystem` does not create an instance of the base Action Router if you override it with your own action router class.
+> [!TIP]
+>
+> `UCommonUIActionRouterBase::ShouldCreateSubsystem` does not create an instance of the base Action Router if you override it with your own action router class.

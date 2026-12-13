@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Blueprint struct variables allow you to store different data types that contain related information together.
+
 A struct is a collection of different types of data that are related and held together for easy access. You've probably used simple structs in Blueprints already, as
 Vectors, Rotators, and Transforms are all struct variables. For example, a Vector struct holds an X float, a Y float, and a Z float variable that are related to each other.
 
@@ -11,7 +13,7 @@ Structs can also nest their data. A Transform struct holds Location (a Vector st
 
 ## Creating Structs
 
-You add a struct variable to your Blueprint in the same way you add any other [Blueprint variable](https://dev.epicgames.com/documentation/unreal-engine/blueprint-variables-in-unreal-engine?application_version=5.8). Simple structs, like Vectors, Rotators, and Transforms, are listed in the top section of the variable type dropdown menu.
+You add a struct variable to your Blueprint in the same way you add any other [Blueprint variable](blueprint-variables-in-unreal-engine.md). Simple structs, like Vectors, Rotators, and Transforms, are listed in the top section of the variable type dropdown menu.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6342b9f4-9fbf-4f9b-99ce-9fe0e2d4c272/addsimplestruct.png)
 

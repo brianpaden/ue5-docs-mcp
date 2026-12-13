@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This page covers all necessary information about localizing text, including text literals, text formatting, text generation, string tables, and other topics.
+
 Text in **Unreal Engine (UE)** is the primary component for localization. It is a specialized string, represented by the `FText` type in C++. This should be used when you have user-facing text that needs to be localized.
 
 Internally, `FText` is implemented as a [`TSharedRef`](https://api.unrealengine.com/INT/API/Runtime/Core/Templates/TSharedRef/index.html) to an [`ITextData`](https://api.unrealengine.com/INT/API/Runtime/Core/Internationalization/ITextData/index.html). This makes it very cheap to copy, and the [`FTextSnapshot`](https://api.unrealengine.com/INT/API/Runtime/Core/Internationalization/FTextSnapshot/index.html) utility provides an efficient way to detect if a cached `FText` value has actually changed.
@@ -14,11 +16,13 @@ The data held within `FText` instances varies, depending on how the `FText` was 
 * Sending `FText` over the network.
 * Creating culture invariant sources.
 
-Converting `FText` to [`FString`](https://api.unrealengine.com/INT/API/Runtime/Core/Containers/FString/index.html) is typically a lossy operation, as it loses the text history. It should only be done if you no longer need the localization data. For example, if there is a lower-level API that works on strings, which is managed by a higher-level API that watches for text changes (such as [`STextBlock`](https://api.unrealengine.com/INT/API/Runtime/Slate/Widgets/Text/STextBlock/index.html)). This conversion can also be used when passing the data into an external API that only accepts strings.
+> [!NOTE]
+>
+> Converting `FText` to [`FString`](https://api.unrealengine.com/INT/API/Runtime/Core/Containers/FString/index.html) is typically a lossy operation, as it loses the text history. It should only be done if you no longer need the localization data. For example, if there is a lower-level API that works on strings, which is managed by a higher-level API that watches for text changes (such as [`STextBlock`](https://api.unrealengine.com/INT/API/Runtime/Slate/Widgets/Text/STextBlock/index.html)). This conversion can also be used when passing the data into an external API that only accepts strings.
 
-
-
-If you need text that not localizable (such as converting a player name from an external API into something you can display in your UI), you can use [`FText::AsCultureInvariant`](https://api.unrealengine.com/INT/API/Runtime/Core/Internationalization/FText/AsCultureInvariant/2/index.html), which produces an `FText` instance that has no localization data (and cannot be localized). The `INVTEXT` macro can do the same thing for literal strings.
+> [!TIP]
+>
+> If you need text that not localizable (such as converting a player name from an external API into something you can display in your UI), you can use [`FText::AsCultureInvariant`](https://api.unrealengine.com/INT/API/Runtime/Core/Internationalization/FText/AsCultureInvariant/2/index.html), which produces an `FText` instance that has no localization data (and cannot be localized). The `INVTEXT` macro can do the same thing for literal strings.
 
 ## Text Literals
 
@@ -69,15 +73,17 @@ Format placeholders can also specify a function (called an "argument modifier") 
 
 `"{NumCats} {NumCats}|plural(one=cat,other=cats)"`
 
-You can use the **backtick (`)** character to escape curly braces and pipes and avoid treating them as formatting markup. You can also use the backtick to escape itself to produce a literal ` character.
-
-**Example**:
-The following table assumes that the value of `Res` is an integer whose value is 10.
-
-| Input | Formatted Text Result |
-| --- | --- |
-| ``` 	Result `{ {Res} } ``` | ``` 	Result { 10 } ``` |
-| ``` 	Result \`\`{Res}\`\` ``` | ``` 	Result \`10\` ``` |
+> [!NOTE]
+>
+> You can use the **backtick (`)** character to escape curly braces and pipes and avoid treating them as formatting markup. You can also use the backtick to escape itself to produce a literal ` character.
+>
+> **Example**:
+> The following table assumes that the value of `Res` is an integer whose value is 10.
+>
+> | Input | Formatted Text Result |
+> | --- | --- |
+> | ``` 	Result `{ {Res} } ``` | ``` 	Result { 10 } ``` |
+> | ``` 	Result \`\`{Res}\`\` ``` | ``` 	Result \`10\` ``` |
 
 ### Text Formatting in C++
 
@@ -89,7 +95,9 @@ Text formatting in C++ is handled by the [`FText::Format`](https://api.unrealeng
 | [**FText::FormatOrdered**](https://api.unrealengine.com/INT/API/Runtime/Core/Internationalization/FText/FormatOrdered/index.html) | Variadic index-based formatting. | Accepts any arguments that [`FFormatArgumentValue`](https://api.unrealengine.com/INT/API/Runtime/Core/Internationalization/FFormatArgumentValue/index.html) can construct from. |
 | **[FText::FormatNamed](https://api.unrealengine.com/INT/API/Runtime/Core/Internationalization/FText/FormatNamed/index.html)** | Variadic name-based formatting. | Accepts consecutive name (anything that `FString` can construct from) then value (anything that `FFormatArgumentValue` can construct from) arguments. |
 
-You should consider pre-compiling format patterns you use frequently into an `FTextFormat` to improve formatting performance. The compiled pattern will automatically recompile if the active culture changes.
+> [!NOTE]
+>
+> You should consider pre-compiling format patterns you use frequently into an `FTextFormat` to improve formatting performance. The compiled pattern will automatically recompile if the active culture changes.
 
 ### Text Formatting in Blueprints
 
@@ -145,10 +153,12 @@ Hangul post-positions help you follow the grammar rules present in Korean, and w
 ### Text Formatting Best Practices
 
 * When injecting a number that affects the sentence, handle these variances using the plural forms argument modifiers, rather than branching in code. When you use plural forms, the sentence is correctly translated for languages that do not share the plural rules of your source language.
-* When injecting a personal noun, make sure you include an argument for the gender of the person. This is important for languages with grammar rules for gender, as it allows your translators to switch their translation based on the gender (see [Gender Forms](https://dev.epicgames.com/documentation/unreal-engine/text-localization-in-unreal-engine?application_version=5.8#genderforms)).
+* When injecting a personal noun, make sure you include an argument for the gender of the person. This is important for languages with grammar rules for gender, as it allows your translators to switch their translation based on the gender (see [Gender Forms](text-localization-in-unreal-engine.md#genderforms)).
 * Avoid injecting nouns for objects (such as "table," "door," or "chair"), or be prepared to make them localizable. These nouns might have one gender in one language, and a different gender in another language. This makes the format pattern string impossible to accurately localize without per-culture metadata. Ideally, you should include full sentences rather than just the noun. This will ensure accurate translations.
 
-  Future versions of UE might include a function for translators to use metadata to tag text that represents nouns, that they can later branch on in format patterns to produce accurate translations.
+  > [!NOTE]
+  >
+  > Future versions of UE might include a function for translators to use metadata to tag text that represents nouns, that they can later branch on in format patterns to produce accurate translations.
 * Avoid concatenating partial sentences. This can cause problems, as it is possible for each clause or part to be translated correctly and yet the translation of the whole could be incorrect. It is better to rewrite the text into full sentences, so you can ensure correct translation.
 
 ## Text Generation
@@ -205,7 +215,9 @@ Chronological generation in C++ is handled by the following functions.
 
 Most of the above take `EDateTimeStyle` to control the output (default is taken from the active locale, but may be set as "short", "medium", "long", or "full").
 
-Time generation expects to be given a UTC-based time by default (which it will convert to the local timezone). If the given time is not UTC-based (such as if it is already in local time), then you should pass `[FText::GetInvariantTimeZone()](https://api.unrealengine.com/INT/API/Runtime/Core/Internationalization/FText/GetInvariantTimeZone/index.html)` as the timezone argument.
+> [!NOTE]
+>
+> Time generation expects to be given a UTC-based time by default (which it will convert to the local timezone). If the given time is not UTC-based (such as if it is already in local time), then you should pass `[FText::GetInvariantTimeZone()](https://api.unrealengine.com/INT/API/Runtime/Core/Internationalization/FText/GetInvariantTimeZone/index.html)` as the timezone argument.
 
 #### Chronological Generation in Blueprints
 
@@ -247,7 +259,7 @@ Transformative generation in Blueprints is handled by the following nodes.
 
 **String Tables** provide a way to centralize your localized text into one (or several) known locations, and then reference the entries within a string table from other assets or code in a robust way that allows for easy re-use of localized text.
 
-String Tables can be defined in C++, loaded using a CSV file, or created as an Asset. See the [String Tables](https://dev.epicgames.com/documentation/unreal-engine/using-string-tables-for-text-in-unreal-engine?application_version=5.8) page for more information.
+String Tables can be defined in C++, loaded using a CSV file, or created as an Asset. See the [String Tables](using-string-tables-for-text-in-unreal-engine.md) page for more information.
 
 ## Text Value Marshalling
 
@@ -281,7 +293,9 @@ The following formats are supported:
 | `LOCGEN_FORMAT_ORDERED` | A piece of text generated from a formatting pattern using index-based arguments (see [`FText::FormatOrdered`](https://api.unrealengine.com/INT/API/Runtime/Core/Internationalization/FText/FormatOrdered/index.html)). |
 | `LOCGEN_FORMAT_NAMED` | A piece of text generated from a formatting pattern using name-based arguments (see [`FText::FormatNamed`](https://api.unrealengine.com/INT/API/Runtime/Core/Internationalization/FText/FormatNamed/index.html)). |
 
-"Raw" strings can also be imported, but a new key will be generated for each import. This produces unstable keys for localization.
+> [!NOTE]
+>
+> "Raw" strings can also be imported, but a new key will be generated for each import. This produces unstable keys for localization.
 
 ## Data Tables
 
@@ -302,7 +316,9 @@ Typically we use the data table name as the Namespace, and a combination of the 
 	}
 ```
 
-As of the 4.22 release, deterministic keys are already applied to any raw strings imported into a Data Table, but you can still override `OnPostDataImport` if you need custom keying behavior.
+> [!NOTE]
+>
+> As of the 4.22 release, deterministic keys are already applied to any raw strings imported into a Data Table, but you can still override `OnPostDataImport` if you need custom keying behavior.
 
 ## Polyglot Data
 
@@ -310,7 +326,9 @@ Polyglot data allows new localization data to be added at runtime, either to int
 
 Polyglot data is comprised of: a Namespace and Key (its identity); a Native String; the category of the text (such as game, engine, editor), to control when the polyglot data is used; an optional native culture (which will fallback to the native culture of the category if unset); and a series of per-culture translations.
 
-If you want to use polyglot data to override an existing translation, then you must ensure the Namespace, Key, and Native String of the polyglot data matches that of the source text you intend to replace.
+> [!NOTE]
+>
+> If you want to use polyglot data to override an existing translation, then you must ensure the Namespace, Key, and Native String of the polyglot data matches that of the source text you intend to replace.
 
 ### Polyglot Data in C++
 

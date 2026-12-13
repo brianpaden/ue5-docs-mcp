@@ -1,8 +1,10 @@
 # Union
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Union
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/union
 
 > Application Version: 5.8
+
+Merges two arrays while ensuring unique elements. Modifies the input array.
 
 ### Description
 

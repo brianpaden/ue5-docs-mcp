@@ -1,6 +1,6 @@
 # Get Physics Control Data
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetPhysicsControlData
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getphysicscontroldata
 
 > Application Version: 5.8
 

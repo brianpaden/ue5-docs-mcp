@@ -1,6 +1,6 @@
 # Add Spaces
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/AddSpaces
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/addspaces
 
 > Application Version: 5.8
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference document for the properties of the Level Snapshot default C++ filters
+
 Only the properties of the default C++ filters are described here. Custom filters created with Blueprints will have whatever properties you assign.
 
 ## Shared Filter Properties
@@ -33,7 +35,9 @@ Only the properties of the default C++ filters are described here. Custom filter
 
 ## Actor Dependent Property Filter Properties
 
-This filter is complex, and is based on other filters. It is intended for experienced users and should be used carefully.
+> [!NOTE]
+>
+> This filter is complex, and is based on other filters. It is intended for experienced users and should be used carefully.
 
 ![Actor Dependent Property filter properties](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bc9f5096-7251-4523-af25-7ab5624ee94b/02-actor-dependent-property.png)
 

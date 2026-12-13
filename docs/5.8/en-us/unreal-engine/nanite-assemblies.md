@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-**Nanite Assemblies** are a key component of the [Nanite Foliage](https://dev.epicgames.com/documentation/unreal-engine/nanite-foliage?application_version=5.8) system that is designed to efficiently handle the rendering of complex, repeatable geometry, such as the branches and fronds of a tree. It's a supplemental feature for both skeletal and static meshes, allowing for the "micro-instancing" of small, highly detailed parts.
+An overview of Nanite Assemblies and how you can create them to use with Nanite Foliage.
+
+**Nanite Assemblies** are a key component of the [Nanite Foliage](nanite-foliage.md) system that is designed to efficiently handle the rendering of complex, repeatable geometry, such as the branches and fronds of a tree. It's a supplemental feature for both skeletal and static meshes, allowing for the "micro-instancing" of small, highly detailed parts.
 
 [Video: V_sZwDvF](https://dev.epicgames.com/community/api/cms/videos/V_sZwDvF/embed.html)
 
@@ -45,24 +47,8 @@ The example below shows the triangles of the base mesh of the **Skeletal Assembl
 
 For Skeletal Mesh Assemblies, each part instance is bound to one or more bones on the Skeleton of the base mesh so that its pivot animates with the base mesh.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "At this time, the vertices of skeletal assembly parts are <b>not skinned</b>, so they only animate rigidly in their bind pose. ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> At this time, the vertices of skeletal assembly parts are **not skinned**, so they only animate rigidly in their bind pose.
 
 ![Example of a rendered tree and its assembly parts instanced.](https://dev.epicgames.com/community/api/documentation/image/432aae3d-16ad-450c-a1b1-f1ef30a20c04)
 
@@ -96,7 +82,7 @@ The plugin also includes level editor scripted actions to:
 
 ### Using Procedural Vegetation Editor for In-Editor Creation
 
-The **Procedural Vegetation Editor** (PVE) is a powerful, graph-based tool integrated with Unreal Engine and the [Procedural Content Generation](https://dev.epicgames.com/documentation/unreal-engine/procedural-content-generation-framework-in-unreal-engine?application_version=5.8) (PCG) framework. It enables users to create high-quality, Nanite-ready vegetation assets directly within the editor. PVE leverages real-world botanical principles, simulating plant generation based on hormone distribution and adaptive responses.
+The **Procedural Vegetation Editor** (PVE) is a powerful, graph-based tool integrated with Unreal Engine and the [Procedural Content Generation](procedural-content-generation-framework-in-unreal-engine.md) (PCG) framework. It enables users to create high-quality, Nanite-ready vegetation assets directly within the editor. PVE leverages real-world botanical principles, simulating plant generation based on hormone distribution and adaptive responses.
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/347038f5-25b0-456a-a388-bc498e618989)
 

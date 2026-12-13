@@ -4,26 +4,12 @@
 
 > Application Version: 5.8
 
+Explains the Landscape Edit Layers system that enables non-destructive landscape editing workflows.
+
 **Landscape Edit Layers** enable you to edit Landscape Heightmap and Weightmap data using non-destructive layers. Edit layers exist in a stack-based workflow and act as independent, non-destructive containers to separate editing data. Each layer represents a separate level of terrain information – such as height, paint, or visibility data that can be independently edited, reordered or hidden. This allows artists to experiment freely with terrain changes, combine procedural and manual edits, and integrate specialized deformation systems such as **Landscape Patches** and **Splines**, without permanently altering the underlying Landscape data.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Edit layers are automatically enabled while creating new landscapes.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Edit layers are automatically enabled while creating new landscapes.
 
 ![Enable edit layers when creating a new landscape](https://dev.epicgames.com/community/api/documentation/image/c07ec336-4462-4d5d-8423-79d57fd9a6e8)
 
@@ -79,7 +65,7 @@ Edit layers can be removed using the **Trash** icon. All edit layer data includi
 
 ### Edit Layer Inspector
 
-Edit layer features have continued to increase over time. As a result, a new **Edit Layer inspector panel** has been added. Click the **Cog icon** next to the Trash button. A new details panel will open showing all configurable settings for the edit layer type. Plugins that define custom edit layer classes may expose specific UI functionality by overriding the [details customization](https://dev.epicgames.com/documentation/en-us/unreal-engine/details-panel-customizations-in-unreal-engine) class for the new edit layer.
+Edit layer features have continued to increase over time. As a result, a new **Edit Layer inspector panel** has been added. Click the **Cog icon** next to the Trash button. A new details panel will open showing all configurable settings for the edit layer type. Plugins that define custom edit layer classes may expose specific UI functionality by overriding the [details customization](details-panel-customizations-in-unreal-engine.md) class for the new edit layer.
 
 ![Edit-layer-inspector-panel-with-tabs](https://dev.epicgames.com/community/api/documentation/image/56708f22-4735-4a3c-8b3b-8b6f5e2ab0ce)
 
@@ -131,7 +117,7 @@ To highlight your layer, you can turn on **Layer Contribution**. By highlighting
 
 Edit layers are designed to be multifunctional. Certain Landscape systems use specialized edit layers to apply procedural, feature specific modifications to the terrain. These layers are automatically managed and provide structured, non-destructive control over specific features.
 
-**Splines Edit Layer**: Landscape splines data can now be created and managed in a separate, non destructive layer. After adding a Spline Edit Layer you can edit, change, and move splines non-destructively with the landscape terraforming automatically. The Landscape Spline edit layer only supports procedural data. It cannot be sculpted or painted by hand. See [Landscape Splines](https://dev.epicgames.com/documentation/unreal-engine/landscape-splines-in-unreal-engine?application_version=5.8) for more information on using landscape splines.
+**Splines Edit Layer**: Landscape splines data can now be created and managed in a separate, non destructive layer. After adding a Spline Edit Layer you can edit, change, and move splines non-destructively with the landscape terraforming automatically. The Landscape Spline edit layer only supports procedural data. It cannot be sculpted or painted by hand. See [Landscape Splines](landscape-splines-in-unreal-engine.md) for more information on using landscape splines.
 
 **Patches Edit Layer**: Landscape patch data can now be created and managed in a separate, non destructive layer. After adding a Patch Edit Layer you can edit, change, and move patches non-destructively with the landscape terraforming automatically. The Landscape Patches edit layer only supports procedural data. It cannot be sculpted or painted by hand. See [Landscape Patch](https://dev.epicgames.com/documentation/unreal-engine/BlueprintAPI/LandscapePatch?application_version=5.7) for more information on using landscape patches.
 
@@ -139,4 +125,4 @@ Edit layers are designed to be multifunctional. Certain Landscape systems use sp
 
 There are additional features to Landscape Edit Layers that enable you to build on your landscape easily and non-destructively. See the following features for additional information:
 
-- [Landscape Blueprint Brushes](https://dev.epicgames.com/documentation/unreal-engine/landscape-blueprint-brushes-in-unreal-engine?application_version=5.8)
+- [Landscape Blueprint Brushes](landscape-blueprint-brushes-in-unreal-engine.md)

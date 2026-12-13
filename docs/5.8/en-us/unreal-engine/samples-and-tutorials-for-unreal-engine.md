@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
+Links to various example scenes, sample games, and tutorials.
+
 To help you understand the various ways you can use Unreal Engine (UE) and the assets you can create with it, Epic Games has assembled a collection of learning resources for you to download, play with, and deconstruct.
 
 ## Unreal Engine Templates
 
 When you create a new Unreal Engine project, you have the option to use one of the existing UE templates as a base for your game or application. Unreal Engine templates contain character controllers, Blueprints, and other features that work without the need for additional configuration.
 
-- [Related Document](en-us/unreal-engine/unreal-engine-templates-reference.md)
+- [Templates Reference](unreal-engine-templates-reference.md) — Templates available with Unreal Engine and how to use them.
 
 ## Learning Resource Projects
 
@@ -20,24 +22,8 @@ Epic Games offers sample projects to highlight and teach various engine features
 
 _Fab Library in the Epic Games Launcher._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Sample projects only appear in <strong>Fab Library</strong> when you have the compatible engine version installed.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Sample projects only appear in **Fab Library** when you have the compatible engine version installed.
 
 The Fab plugin, or Fab integration, for Unreal Engine, is available for versions 5.3 and above. If you have 5.3 or 5.4 already installed, you must download the plugin from the **Fab Library** in the Epic Games Launcher separately to start using it. For new engine installs or updates, the Fab plugin is automatically included.
 
@@ -54,10 +40,10 @@ _UE Samples in the Fab plugin._
 
 To learn more about searching, buying, and accessing Fab products, see [Purchasing and Downloading Assets](https://dev.epicgames.com/documentation/en-us/fab/purchasing-and-downloading-assets-in-fab).
 
-- [Related Document](en-us/unreal-engine/engine-feature-examples-for-unreal-engine.md)
+- [Engine Feature Examples](engine-feature-examples-for-unreal-engine.md) — Full scenes demonstrating particular features or approaches to specific challenges.
 
-- [Related Document](en-us/unreal-engine/content-examples-sample-project-for-unreal-engine.md)
+- [Content Examples](content-examples-sample-project-for-unreal-engine.md) — Sample project that demonstrates specific concepts and techniques to use in Unreal Engine.
 
-- [Related Document](en-us/unreal-engine/sample-game-projects-for-unreal-engine.md)
+- [Sample Game Projects](sample-game-projects-for-unreal-engine.md) — Full sample games demonstrating the implementation of various genres.
 
-- [Related Document](en-us/unreal-engine/free-epic-games-content-for-unreal-engine.md)
+- [Free Epic Games Content](free-epic-games-content-for-unreal-engine.md) — Companion documentation for free content distributed by Epic in Fab.

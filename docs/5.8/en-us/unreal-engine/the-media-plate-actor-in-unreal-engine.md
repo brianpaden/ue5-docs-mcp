@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Using the Media Plate Actor in Unreal Engine
+
 Unreal Engine’s **Media Plate** is a pre-built actor that you can add to your scene to play video, image sequences, and any URL towards a Media framework supported asset. The Media Plate actor is the easiest way to play a Media Source in your scene. You can use a Media Plate to display video backgrounds that sync with virtual cameras, making it valuable in virtual production for film or broadcasting. It’s useful for adding in-game TVs, screens, or billboards, where you want to dynamically play different media content.
 
 ![The Media Plate Actor shown streaming media in the Viewport](https://dev.epicgames.com/community/api/documentation/image/d876577a-db03-46b5-90fc-390dc1a623ef)
@@ -11,7 +13,7 @@ Unreal Engine’s **Media Plate** is a pre-built actor that you can add to your 
 The Media Plate Actor supports:
 
 - A simplified process for importing video
-- Optimized streaming for tiled EXR image sequences with the built-in [Sphere and Plane meshes](https://dev.epicgames.com/documentation/unreal-engine/the-media-plate-actor-in-unreal-engine?application_version=5.5#geometry). Requires DX12 or higher.
+- Optimized streaming for tiled EXR image sequences with the built-in [Sphere and Plane meshes](the-media-plate-actor-in-unreal-engine.md#geometry). Requires DX12 or higher.
 - Media Playlists
 - Drag and drop assets and Actors
 - Sequencer integration
@@ -25,14 +27,14 @@ There are multiple ways to create a Media Plate Actor.
 You can either:
 
 - Drag a media file (video file or an image from a sequence) directly into the Viewport.
-- Drag a [media source asset](https://dev.epicgames.com/documentation/unreal-engine/the-media-plate-actor-in-unreal-engine?application_version=5.5) from your Content Drawer into the Viewport.
-- Use [the Place Actors menu](https://dev.epicgames.com/documentation/unreal-engine/placing-actors-in-unreal-engine?application_version=5.8)
+- Drag a [media source asset](the-media-plate-actor-in-unreal-engine.md) from your Content Drawer into the Viewport.
+- Use [the Place Actors menu](placing-actors-in-unreal-engine.md)
 
 ## Importing Media Sources
 
 Media Plate supports a variety of Media Source assets, including video files, image sequences, and capture cards like the AJA Media Source, the Black Magic Media Source, the Rivermax Media Source, and other similar capture card Media Sources. Depending on which media type you use, there are different ways to import them and denote the reference path of the related assets in Unreal Editor.
 
-Common to all of these ways is that they immediately create the Media Plate Actor, which you can then configure using the [Media Plate Controls](https://dev.epicgames.com/documentation/unreal-engine/the-media-plate-actor-in-unreal-engine?application_version=5.5).
+Common to all of these ways is that they immediately create the Media Plate Actor, which you can then configure using the [Media Plate Controls](the-media-plate-actor-in-unreal-engine.md).
 
 ### Import Video Files
 
@@ -61,24 +63,8 @@ To import a capture card media source, including AJA, Blackmagic and Rivermax:
 2. Create and configure a new capture card Media Source asset.
 3. Drag the capture card Media Source asset from the Content Drawer into the **Viewport**. This creates the Media Plate actor.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Using capture card Media Source assets requires you to first install and configure a capture card. For more information on using a capture card, see the<a data-document-id=\"3233351\" href=\"https://dev.epicgames.com/documentation/unreal-engine/professional-video-io-in-unreal-engine?application_version=5.8\">Professional Video I/O</a> (for AJA and Blackmagic) and <a data-document-id=\"3233585\" href=\"https://dev.epicgames.com/documentation/unreal-engine/using-smpte-2110-with-ndisplay?application_version=5.8\">Using SMPTE 2110 with nDisplay</a> (for Rivermax) documentation.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Using capture card Media Source assets requires you to first install and configure a capture card. For more information on using a capture card, see the[Professional Video I/O](professional-video-io-in-unreal-engine.md) (for AJA and Blackmagic) and [Using SMPTE 2110 with nDisplay](using-smpte-2110-with-ndisplay.md) (for Rivermax) documentation.
 
 ## Play Media Files Using an Existing Media Plate Actor
 
@@ -95,47 +81,10 @@ To play an external media file directly on a Media Plate actor without importing
 
 ![Media Plate external file](https://dev.epicgames.com/community/api/documentation/image/7dcfa9f4-f62f-493f-a06e-11a70b457f7a)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can configure which media player to use to play external media files, under <b>Project Settings &gt; Electra Protron Factory</b>. You can select Protron as your preferred player when none is defined (for external files). This also directs the automatic schema of the File Media Source to prefer Protron over Electra or WMF players.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 26406552,
-      "caption": "",
-      "alt_text": "Electra Protron Factory plugin settings",
-      "image": {
-        "id": 26406552,
-        "file_name": "image.png",
-        "file_size": 16803,
-        "content_type": "image/png",
-        "created_at": "2026-01-22T19:41:13.802+00:00",
-        "height": 209,
-        "width": 951,
-        "storage_key": "b9aea1a1-a058-46d3-96cb-e50cfbd6722e",
-        "context": "documentation"
-      },
-      "storage_key": "b9aea1a1-a058-46d3-96cb-e50cfbd6722e",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You can configure which media player to use to play external media files, under **Project Settings > Electra Protron Factory**. You can select Protron as your preferred player when none is defined (for external files). This also directs the automatic schema of the File Media Source to prefer Protron over Electra or WMF players.
+>
+> ![Electra Protron Factory plugin settings](https://dev.epicgames.com/community/api/documentation/image/b9aea1a1-a058-46d3-96cb-e50cfbd6722e)
 
 ### Play a File Media Source Asset
 
@@ -167,7 +116,7 @@ The Media Plate has the following settings
 
 ### Transform
 
-In the **Transform section**, you can adjust the position, scale, and orientation of the Media Plate Actor. To read more about these settings, refer to [Transforming Actors in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/transforming-actors-in-unreal-engine?application_version=5.5).
+In the **Transform section**, you can adjust the position, scale, and orientation of the Media Plate Actor. To read more about these settings, refer to [Transforming Actors in Unreal Engine](transforming-actors-in-unreal-engine.md).
 
 ### Control
 
@@ -184,24 +133,8 @@ In the **Transform section**, you can adjust the position, scale, and orientatio
 
 Here, you can select whether to use a **Plane**, **Sphere**, or a **Custom** mesh. When you select one, the referenced mesh automatically appears and the relevant settings for that mesh type become available for you to configure.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you are using a tiled EXR image sequence and have DX12, or above, graphics capability, we recommend you select a <strong>Plane</strong> or <strong>Sphere</strong> mesh. Both these pre-built meshes use the Media Plate Actor's optimized streaming, so only the tiles visible to the camera are streamed. Custom meshes stream all tiles, regardless of their visibility to the camera. If you want to convert your media to the EXR format, you can use the <a data-document-id=\"3233255\" href=\"https://dev.epicgames.com/documentation/unreal-engine/convert-media-into-the-exr-format-with-the-process-exr-tool-in-unreal-engine?application_version=5.8\">Process EXR tool</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> If you are using a tiled EXR image sequence and have DX12, or above, graphics capability, we recommend you select a **Plane** or **Sphere** mesh. Both these pre-built meshes use the Media Plate Actor's optimized streaming, so only the tiles visible to the camera are streamed. Custom meshes stream all tiles, regardless of their visibility to the camera. If you want to convert your media to the EXR format, you can use the [Process EXR tool](convert-media-into-the-exr-format-with-the-process-exr-tool-in-unreal-engine.md).
 
 ### Playlist
 
@@ -233,24 +166,8 @@ To pick another material for the Media Plate Actor:
 
 ![A screenshot of the Details panel. The Select Media Plate Material dropdown is highlighted.](https://dev.epicgames.com/community/api/documentation/image/5d033b80-7b28-4546-8540-813041678230)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Media Plate Actor looks for a special <strong>Texture</strong> parameter called <strong>MediaTexture</strong>. This parameter must exist within the chosen Material so that it can bind and access the pixels received from the video decoder <strong>MediaTexture</strong>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The Media Plate Actor looks for a special **Texture** parameter called **MediaTexture**. This parameter must exist within the chosen Material so that it can bind and access the pixels received from the video decoder **MediaTexture**.
 
 Media Plate comes with the following default materials:
 
@@ -308,50 +225,18 @@ When **Visible Tiles & Mips Logic** is set to **Sphere**, the section includes a
 
 To help with temporal and anti-aliasing artifacts present while doing playback, Overlay Materials allow the Media Plate Actor to render the video frame in its own compositing pass. The actor does so without jitter into the after-motion-blur translucency render target, and composites back into scene color after Temporal Super Resolution (TSR). You can set the overlay material to the correct final resolution (after upscale) with **r.Translucency.SeparateResolution.Basis**.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Because the Overlay Materials technique uses the translucency render target, it is only effective on videos with no translucency.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Because the Overlay Materials technique uses the translucency render target, it is only effective on videos with no translucency.
 
 To apply Overlay Materials, follow these steps:
 
-1. [Create a Media Plate Actor](https://dev.epicgames.com/documentation/unreal-engine/the-media-plate-actor-in-unreal-engine?application_version=5.5) in your level.
+1. [Create a Media Plate Actor](the-media-plate-actor-in-unreal-engine.md) in your level.
 2. In the Level Editor, right-click on the Media Plate Actor and click **Apply Overlay Composite Materials**. This replaces the Base Material, adds an Overlay Material, and enables the translucency variable.
 
 ![Apply Overlay Composite Materials and Reset Default Materials](https://dev.epicgames.com/community/api/documentation/image/6dfe115e-e22e-4f3e-a91a-a45ffae483a9)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To remove the Overlay Composite Material from the Mediate Plate Actor, you can click Reset Default Materials.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> To remove the Overlay Composite Material from the Mediate Plate Actor, you can click Reset Default Materials.
 
 ## Sequencer integration
 
@@ -363,32 +248,16 @@ To add your Media Plate Actor to Sequencer:
 
 ![Drop the Actor into the Sequencer track](https://dev.epicgames.com/community/api/documentation/image/cae6c5cc-63dc-4e8d-a0a7-3a4227ca99cb)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For proper sync in Sequencer, you must disable audio in the Media Plate Controls (general settings &gt; uncheck Enable Audio) or any manually-created Blueprint using Electra Media Player.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For proper sync in Sequencer, you must disable audio in the Media Plate Controls (general settings > uncheck Enable Audio) or any manually-created Blueprint using Electra Media Player.
 
 ### Crossfade between clips
 
 Using the Sequencer, you can apply a crossfade to two Media Tracks:
 
-1. [Set the Media Plate Material](https://dev.epicgames.com/documentation/unreal-engine/the-media-plate-actor-in-unreal-engine?application_version=5.5#materials) to **M\_MediaPlateCrossFade**.
+1. [Set the Media Plate Material](the-media-plate-actor-in-unreal-engine.md#materials) to **M\_MediaPlateCrossFade**.
 2. In the **Details** panel, under **Materials**, click **Create Dynamic Material**. This requires the Virtual Production Utilities plugin.
-3. To open the Sequencer, in the main menu bar, go to **Window** > **Cinematics** > **Sequencer**. If the Sequencer is blank, you need to [create a level sequence](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-sequencer-movie-tool-overview?application_version=5.8).
+3. To open the Sequencer, in the main menu bar, go to **Window** > **Cinematics** > **Sequencer**. If the Sequencer is blank, you need to [create a level sequence](unreal-engine-sequencer-movie-tool-overview.md).
 4. From the **Outliner** panel, click and drag a **Media Plate Actor** into the **Sequencer** panel to create a **Media Track**. a. In the popup window, click **Yes** to disable autoplay.
 5. Repeat step 4 to create a second Media Track.
 
@@ -410,7 +279,7 @@ After you've created two Media tracks, you can either create a crossfade automat
 When you use the Media Plate Actor, be aware of the following considerations and limitations:
 
 - **Media Players**: Only Electra and IMGMedia Players support synchronization. By default, the engine picks the first player it finds. To guarantee sync playback, you can manually force Electra as your player by selecting it inside **FileMediaSource** > **Player Overrides** > **Windows** > **Electra player (ElectraPlayer)**.
-- **Genlock**: If you are using an nDisplay cluster setup and want to optimize image playback frame accuracy, you can use a custom timestep known as [Genlocked Fixed Rate](https://dev.epicgames.com/documentation/unreal-engine/the-media-plate-actor-in-unreal-engine?application_version=5.5).
+- **Genlock**: If you are using an nDisplay cluster setup and want to optimize image playback frame accuracy, you can use a custom timestep known as [Genlocked Fixed Rate](the-media-plate-actor-in-unreal-engine.md).
 - Real-time skylights and reflections: If you want to use the mips and tiles outside of your viewport to contribute to real-time skylights and reflections, you must use the [anchor link upscalehigherlevelmip] console variable.
 
 ### Genlocked Fixed Rate

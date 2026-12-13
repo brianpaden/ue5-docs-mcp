@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A quick guide on getting started with WaveTables.
+
 **WaveTables** store periodic wave data in lookup tables and provide a way to perform wavetable synthesis and sampling in **MetaSounds**.
 
 This guide teaches you how to create a MetaSound powered by two WaveTables with different Sample Modes.
@@ -12,6 +14,8 @@ This guide teaches you how to create a MetaSound powered by two WaveTables with 
 * **Fixed Sample Rate** - Enforces uniform sample rate for all WaveTables in the bank. This mode supports discrete audio playback at a shared speed, which is helpful for sampling and granulating.
 
 ## Create the Fixed Resolution WaveTable Bank
+
+![Fixed Resolution WaveTable Bank](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3963d580-0ec1-48f0-8d41-fa7971c543f8/fixed_resolution_bank.png)
 
 Click image for full size.
 
@@ -30,6 +34,8 @@ To create the Fixed Resolution WaveTable Bank:
 7. Close the **WaveTable Bank Editor**.
 
 ## Create the Fixed Sample Rate WaveTable Bank
+
+![Fixed Sample Rate WaveTable Bank](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/95c5e9c3-fead-46d6-b3e8-754e0132127c/fixed_sample_rate_bank.png)
 
 Click image for full size.
 
@@ -51,6 +57,8 @@ To create the Fixed Sample Rate WaveTable Bank:
 7. Close the **WaveTable Bank Editor**.
 
 ## Create the MetaSound Source
+
+![MetaSound Graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d0d8465f-2830-49b4-be53-501024e3846a/ms_graph.png)
 
 Click image for full size.
 
@@ -108,6 +116,6 @@ The WaveTables in `WTB_FixedSampleRate` alternate playback every second. The gai
 
 Now that you've finished this Quick Start, consider taking this project further. Below are some suggestions you can explore on your own.
 
-* Build a MetaSound with the WaveTable nodes not used in this guide, such as the **WaveTable Oscillator** node and **Evaluate WaveTable** node. For more information on WaveTable nodes, see [MetaSounds Reference Guide](https://dev.epicgames.com/documentation/unreal-engine/metasounds-reference-guide-in-unreal-engine?application_version=5.8).
-* Customize your WaveTable curves by setting the **Curve Type** to **Custom**. See [Curve Editor](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8) for more information about the toolbar and editing curves.
+* Build a MetaSound with the WaveTable nodes not used in this guide, such as the **WaveTable Oscillator** node and **Evaluate WaveTable** node. For more information on WaveTable nodes, see [MetaSounds Reference Guide](metasounds-reference-guide-in-unreal-engine.md).
+* Customize your WaveTable curves by setting the **Curve Type** to **Custom**. See [Curve Editor](animation-curve-editor-in-unreal-engine.md) for more information about the toolbar and editing curves.
 * Import audio files as a WaveTable by setting the **Curve Type** to **File** and the **Wave Table Settings > File Path.**

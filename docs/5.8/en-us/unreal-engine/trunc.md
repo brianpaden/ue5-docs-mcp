@@ -1,8 +1,10 @@
 # Trunc
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/Trunc
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/trunc
 
 > Application Version: 5.8
+
+Trunc (v1) Trunc ( 1.4 => 1.0 | 1.9 => 1.0 | -5.3 => -5.0)
 
 ### Description
 

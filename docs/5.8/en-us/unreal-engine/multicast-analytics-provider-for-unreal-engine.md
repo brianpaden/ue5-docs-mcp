@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A set of Blueprint nodes provided to allow you to communicate with analytics services.
+
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6d5b2369-8384-40e6-8097-9d10a69e74be/image00.png)
 
 The multicast provider sends analytics events to multiple providers. This allows you to use multiple analytics providers easily, since it will take the calls and hand them to each

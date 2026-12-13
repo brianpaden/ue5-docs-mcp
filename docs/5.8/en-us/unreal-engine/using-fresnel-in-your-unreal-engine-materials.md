@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This page explains how to use the Fresnel Material node.
+
 Often when creating a film or cinematic, you need a way to better highlight the silhouette of a character or set piece. This lighting technique is referred to as rim lighting, or edge lighting, and involves adding additional lights to help differentiate the character's silhouette from the background. While this works nicely for film, adding additional lights to any 3D scene adds extra complexity that can quickly become difficult to manage.
 
 Unreal Engine offers a solution to this at the Material level. Using **Fresnel**, artists can simulate rim lighting in the Material of a character or prop, giving them more control over the look and feel of the effect. Fresnel is an inherent property of many naturally occuring Materials, including glass, water, and some types of fabric and paint. The techniques in this tutorial will help you simulate those Materials more accurately.
@@ -17,7 +19,7 @@ Unreal Engine offers a solution to this at the Material level. Using **Fresnel**
 
 **Note how the glass in the picture frames is transparent when viewed straight on, and shows more reflections when viewed from the side.**
 
-In Unreal Engine, the **Fresnel Material Expression** calculates a falloff based on the [dot product](https://dev.epicgames.com/documentation/unreal-engine/math-material-expressions-in-unreal-engine?application_version=5.8#dotproduct) of the surface normal and the direction to the camera. When the surface normal points directly at the camera, a value of 0 is output meaning there should be no Fresnel effect happening. When the surface normal is perpendicular to the camera, a value of 1 is output meaning the full effect of the Fresnel should be taking place. The result is then clamped to [0, 1] so you do not have any negative color in the center. The following image demonstrates this concept.
+In Unreal Engine, the **Fresnel Material Expression** calculates a falloff based on the [dot product](math-material-expressions-in-unreal-engine.md#dotproduct) of the surface normal and the direction to the camera. When the surface normal points directly at the camera, a value of 0 is output meaning there should be no Fresnel effect happening. When the surface normal is perpendicular to the camera, a value of 1 is output meaning the full effect of the Fresnel should be taking place. The result is then clamped to [0, 1] so you do not have any negative color in the center. The following image demonstrates this concept.
 
 ![Fresnel viewing angle example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5a7ad170-4814-4658-8c39-6fdbe2cccb26/fn_caculation_example.png)
 
@@ -51,6 +53,8 @@ There are three ways to adjust the values in the Fresnel Material Expression.
 
   ![Fresnel input values](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0537807a-4397-4763-8e68-cfbc156f5789/fresnel-input-values.png)
 * You can attach a normal map to the **Normal** input to change the appearance of the fresnel effect. If you use a normal map texture, you must pass it through a **TransformVector** expression before connecting it to the Normal input. This will transform the normal map from Tangent Space to World Space. Without this Transform, the normal map may not influence the Fresnel the way you intend.
+
+  ![Fresnel with normal input](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/97474054-3f3e-419d-a47a-b6132e4597de/fresnel-with-normal.png)
 
   Click to enlarge image.
 
@@ -95,9 +99,9 @@ Use the following steps to create a Material that uses Fresnel.
    When completed, your Material Graph should look like this.
 
    ![Add all nodes to Material Graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/358f4a68-f376-4b6c-9f08-7b36406a4317/add-all-nodes.png)
-
-
-   When you search for the Fresnel Material Expression, you will find two different Fresnel nodes to choose from. This tutorial uses the Fresnel Material Expression found in the **Utility** category.
+   > [!NOTE]
+   >
+   > When you search for the Fresnel Material Expression, you will find two different Fresnel nodes to choose from. This tutorial uses the Fresnel Material Expression found in the **Utility** category.
 4. Rename all the Scalar and Vector Parameter nodes, and set their default values in the Details Panel.
 
    | Name | Default Value |
@@ -110,6 +114,8 @@ Use the following steps to create a Material that uses Fresnel.
    ![Rename parameter nodes](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b8ea172e-c9ee-459d-b231-d8cb0f6f5842/rename-parameter-nodes.png)
 5. Add a **Multiply** node to the graph and then connect all the Material Expressions, using the image below as a guide.
 
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/44749b6a-d103-47f5-9276-13674afc8076/fresnel-mat-wired.png)
+
    Click image to enlarge.
 6. Click **Apply** in the toolbar to compile the Material, and then click **Save**.
 
@@ -119,9 +125,13 @@ Use the following steps to create a Material that uses Fresnel.
    ![Create Material Instance](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/20c440bd-95a0-4787-8ae2-958ca2becc3e/create-instance.png)
 8. **Double-click** the Instance to open it in the Material Instance Editor. Enable the parameters you want to override by checking the box next to each parameter name. Once the parameters are enabled, you can modify the values to change color and appearance of the Fresnel effect.
 
-Remember that inputting larger numbers into **Fresnel Falloff** will push the Fresnel effect closer and closer to the edges, while lower numbers will bring the effect closer to the center. Here is an example of what happens when the **Fresnel Falloff** value is increased from 0 to 10. Notice how as the number increases, the blue color is pushed closer and closer to the edges of the sphere.
+   [Video: 1\_by3c7hnc](https://dev.epicgames.com/community/api/cms/videos/1_by3c7hnc/embed.html)
 
-![Fresnel falloff example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ff58ca7e-e3fe-4498-af00-8c1f23ed9f29/fn_different_fresnel_exp_values.png)
+> [!TIP]
+>
+> Remember that inputting larger numbers into **Fresnel Falloff** will push the Fresnel effect closer and closer to the edges, while lower numbers will bring the effect closer to the center. Here is an example of what happens when the **Fresnel Falloff** value is increased from 0 to 10. Notice how as the number increases, the blue color is pushed closer and closer to the edges of the sphere.
+>
+> ![Fresnel falloff example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ff58ca7e-e3fe-4498-af00-8c1f23ed9f29/fn_different_fresnel_exp_values.png)
 
 ## Fresnel and Normal Maps
 
@@ -145,6 +155,8 @@ The Material used in the comparison above was the same Material that was created
 * A new 2D Texture Sampler was added and plugged into the **Normal** input. **Tech\_Hex\_Tile\_N** from the Starter Content was used as the Normal texture.
 * A new Scalar Parameter was added and multiplied by a Texture Coordinates expression to implement some basic uniform titling on the Normal map.
 
+![Fresnel graph with normal map](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e8f24f20-7b40-498d-8afd-8d8ee1179e9d/fresnel-material-graph-with-normal-map.png)
+
 You can also pass a normal map into the **Normal** input on the Fresnel node. This is particularly useful if you want the normals of the Fresnel effect to be different from the normals of the underlying Material. For example, you could use the Fresnel node to display something like an energy shield on a Material, but still have that Material look normal when the shield is not active.
 
 To achieve this using the Material above, make the following modifications to the Material.
@@ -156,7 +168,11 @@ To achieve this using the Material above, make the following modifications to th
 
 When completed, your Material should look like the graph below.
 
+![Energy shield Material Graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3291e98c-fdc3-4a95-a26e-81a802561fa1/graph-without-intensity-control.png)
+
 Now the surface normals in the Fresnel node are completely different from the surface normals in the brick texture. The Fresnel effect looks like a translucent layer on top of the bricks. If you think the effect is too strong, you can go one step further by adding a Multiply node and Scalar Parameter to control the intensity of Fresnel effect. Here is how you can implement an intensity control in the Material.
+
+![Energy shield with intensity control](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0095a430-bbf1-4c2d-89d0-511ff0d4923d/graph-with-intensity-control.png)
 
 By adjusting the **Fresnel Intensity** parameter, you can control the intensity of the Fresnel effect on the surface. Setting the value to **0** turns off the effect, and setting it to anything else will gradually increase the visibility of the Fresnel effect like below.
 

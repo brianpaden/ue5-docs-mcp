@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A Tutorial on how to develop your own traces using Unreal Insights.
+
 **Trace** is a structured logging framework for tracing instrumentation events from a running process. The framework is designed to produce a stream of high-frequency traced events that are self-describing, easily consumed, and easily shared. The modules **TraceLog** and **TraceAnalysis** are the principal modules that constitute the framework.
 
 The major components of **Unreal Insights** are **Trace events**, the **Unreal Trace Server** which records and saves traces from the application, and **Timing Insights** which analyzes and visualizes the data.
@@ -35,9 +37,11 @@ The most common profiling task is measuring the performance of an application. I
 	// out of scope
 ```
 
-This code sample will produce a "Fancy work" timer that appears in the [Timing Insights](https://dev.epicgames.com/documentation/unreal-engine/timing-insights-in-unreal-engine?application_version=5.8) timeline. The example uses a static string. Dynamic strings are supported, but there is extra performance and memory overhead compared to static strings.
+This code sample will produce a "Fancy work" timer that appears in the [Timing Insights](timing-insights-in-unreal-engine.md) timeline. The example uses a static string. Dynamic strings are supported, but there is extra performance and memory overhead compared to static strings.
 
-Many built-in macros include the `TRACE_CPUPROFILER_EVENT_SCOPE`, for example, `SCOPE_CYCLE_COUNTER`, `QUICK_SCOPE_CYCLE_COUNTER`, and `SCOPED_NAMED_EVENT` (if `-statnamedevents` is set).
+> [!NOTE]
+>
+> Many built-in macros include the `TRACE_CPUPROFILER_EVENT_SCOPE`, for example, `SCOPE_CYCLE_COUNTER`, `QUICK_SCOPE_CYCLE_COUNTER`, and `SCOPED_NAMED_EVENT` (if `-statnamedevents` is set).
 
 ### Counters
 
@@ -56,13 +60,13 @@ For example:
 	}
 ```
 
-This code sample produces two counters (`AlienHits` and `AlienBytes`) which appear in the [Timing Insight](https://dev.epicgames.com/documentation/unreal-engine/timing-insights-in-unreal-engine?application_version=5.8)'s **Counters** tab.
+This code sample produces two counters (`AlienHits` and `AlienBytes`) which appear in the [Timing Insight](timing-insights-in-unreal-engine.md)'s **Counters** tab.
 
 ### Memory
 
 **Memory tracing** is implemented as a wrapper for **GMalloc** which covers allocations that are normally made. Additionally, the virtual allocator functions on relevant platforms. However, if you implement your own custom allocators, you can instrument them using the functions located in the `Source/Runtime/Core/Public/ProfilingDebugging/MemoryTrace.h` file.
 
-Memory tracing takes advantage of the [Low-Level Memory (LLM)](https://dev.epicgames.com/documentation/unreal-engine/memory-insights-in-unreal-engine?application_version=5.8) tagging system and implements code with `LLM_SCOPE` events that help allocation tracing to track tags. We recommend using those macros directly since both LLM and Memory tracing can take advantage of them. However, in specific cases the `Source/Runtime/Core/Public/ProfilingDebugging/TagTrace.h` file contains macros to add custom instrumentation for only memory tracing.
+Memory tracing takes advantage of the [Low-Level Memory (LLM)](memory-insights-in-unreal-engine.md) tagging system and implements code with `LLM_SCOPE` events that help allocation tracing to track tags. We recommend using those macros directly since both LLM and Memory tracing can take advantage of them. However, in specific cases the `Source/Runtime/Core/Public/ProfilingDebugging/TagTrace.h` file contains macros to add custom instrumentation for only memory tracing.
 
 ### Miscellaneous Utilities
 
@@ -108,7 +112,9 @@ The `EventName` and `FieldName` parameters define the event and specify a field 
 | `UE::Trace::Ansistring` | ANSI strings. | `<< FieldName(Ptr, NumChars*)` |
 | `Type[]` | Arrays. | `<< FieldName(Ptr, NumElements)` |
 
-`NumChars` in the above table refers to the number of characters excluding null terminator.
+> [!NOTE]
+>
+> `NumChars` in the above table refers to the number of characters excluding null terminator.
 
 Fields are written to the stream without padding. There is no support for nested structures or events as fields, but a common pattern is to refer to previous events by embedding a unique **id field** and resolving in analysis.
 
@@ -165,7 +171,7 @@ The following table lists the event flags available when you define an event:
 | **Event Flag** | **Description** |
 | --- | --- |
 | `NoSync` | By default, events are synchronized with events being traced on other threads. Events with the `NoSync` flag skip this synchronization. They're smaller and faster to trace at the expense of being uncoordinated with other threads during analysis. |
-| `Important` | Marks the event as important. See the [Important Events](https://dev.epicgames.com/documentation/unreal-engine/developer-guide-to-tracing-in-unreal-engine?application_version=5.8#importantevents) section below for more information on normal and important events. `Important` events also require the `NoSync` flag since they are processed out-of-band with normal events. |
+| `Important` | Marks the event as important. See the [Important Events](developer-guide-to-tracing-in-unreal-engine.md#importantevents) section below for more information on normal and important events. `Important` events also require the `NoSync` flag since they are processed out-of-band with normal events. |
 
 ##### Normal Events
 
@@ -187,11 +193,13 @@ Tracing can start and stop at any point in the runtime. However, some events are
 	UE_TRACE_CHANNEL(ItvChannel);
 ```
 
-There is also a `UE_TRACE_CHANNEL_EXTERN` and `UE_TRACE_CHANNEL_DEFINE` pair for more specific use cases. By default, channels are disabled and must be explicitly opted into. Refer to the [Trace](https://dev.epicgames.com/documentation/unreal-engine/trace-in-unreal-engine-5?application_version=5.8) for how to enable channels.
+There is also a `UE_TRACE_CHANNEL_EXTERN` and `UE_TRACE_CHANNEL_DEFINE` pair for more specific use cases. By default, channels are disabled and must be explicitly opted into. Refer to the [Trace](trace-in-unreal-engine-5.md) for how to enable channels.
 
 Channels can be combined in the log macro to gate tracing of an event with multiple channels. A `UE_TRACE_LOG(..., ItvChannel|BbcChannel)` will only emit an event if both the **Itv** and **Bbc** channels are enabled.
 
-Channels use the bitwise OR (`|`) operator to create a composite mask, similar to how a bitmask is constructed from different flags.
+> [!NOTE]
+>
+> Channels use the bitwise OR (`|`) operator to create a composite mask, similar to how a bitmask is constructed from different flags.
 
 ### Tracing Events
 
@@ -209,7 +217,7 @@ If the Channel **ItvChannel** is enabled, this adds a 'RainbowLogger.ZippyEvent'
 
 Not all fields need to be written, but there is no delta or run-length compression when tracing events. All defined fields are present, even if no data is written to them. There is no padding between fields. A traced event is essentially analogous to a struct declared with `#pragma pack(1)`. We recommend developers think strategically to use these features to their complete capability.
 
-While `UE_TRACE_LOG` represents a singular point in time, it is sometimes useful to represent a **time range**. `UE_TRACE_LOG_SCOPE` allows an event to be emitted as a start point and an end point. See the [Tracing Important Events](https://dev.epicgames.com/documentation/unreal-engine/developer-guide-to-tracing-in-unreal-engine?application_version=5.8#tracingimportantevents) section for details on how this can be used. The scope allows you to determine which other events occur inside the scope but does not provide timestamps. If you need to correlate with other events using time, you can use `UE_TRACE_LOG_SCOPE_T`.
+While `UE_TRACE_LOG` represents a singular point in time, it is sometimes useful to represent a **time range**. `UE_TRACE_LOG_SCOPE` allows an event to be emitted as a start point and an end point. See the [Tracing Important Events](developer-guide-to-tracing-in-unreal-engine.md#tracingimportantevents) section for details on how this can be used. The scope allows you to determine which other events occur inside the scope but does not provide timestamps. If you need to correlate with other events using time, you can use `UE_TRACE_LOG_SCOPE_T`.
 
 This system makes heavy use of macros to hide a large amount of boilerplate so that definitions and log sites compile to nothing when Trace is off without requiring developers to use `#if` and `#endif` pairs throughout their code.
 
@@ -311,7 +319,7 @@ The following table describes the logging macros provided in `Engine\Source\Deve
 | `UE_TRACE_ANALYSIS_DEBUG_API` | * 0: disabled (default) * 1: enabled | Enable debug API in `UE::Trace::IAnalyzer` class and sub-classes. | Enabling this should not add any impact on analysis performance or behavior. |
 | `UE_TRACE_ANALYSIS_DEBUG` | * 0: disabled (default) * 1: enabled | Enable debug functionality and logging in Trace Analysis code. | Enabling this can add significant impact on analysis performance and could alter behavior. |
 | `UE_TRACE_ANALYSIS_DEBUG_LOG_IMPL` | * 1: `printf` * 2: `printf` with `TAnsiStringBuilder` * 3: `GLog` * 4: `FPlatformMisc::LowLevelOutputDebugStringf` | Default implementation to use for the `UE_TRACE_ANALYSIS_DEBUG_LOG` API. |  |
-| `UE_TRACE_ANALYSIS_DEBUG_LOG` |  | See [Trace Analysis Log API](https://dev.epicgames.com/documentation/unreal-engine/developer-guide-to-tracing-in-unreal-engine?application_version=5.8#traceanalysislogapi) for information. |  |
+| `UE_TRACE_ANALYSIS_DEBUG_LOG` |  | See [Trace Analysis Log API](developer-guide-to-tracing-in-unreal-engine.md#traceanalysislogapi) for information. |  |
 | `UE_TRACE_ANALYSIS_DEBUG_LEVEL` | * 1: minimum * 2: normal (default) * 3: verbose * 4: very verbose | Level of trace analysis debug log verbosity. | Only used when `UE_TRACE_ANALYSIS_DEBUG` is enabled. |
 
 The implementation of the `UE_TRACE_ANALYSIS_LOG` API depends on the value of the `UE_TRACE_ANALYSIS_DEBUG_LOG_IMPL` macro.

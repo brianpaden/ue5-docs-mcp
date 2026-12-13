@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A guide to using the Mixed Reality Capture Calibration Tool.
+
 The goal of calibration is to have the virtual and physical cameras match up in the virtual world.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d240474c-660f-41f8-a588-c7f6b24ebff2/adjustingalignmentstep.png "AdjustingAlignmentStep.png")
@@ -29,7 +31,7 @@ Before you can start a Mixed Reality capture, you will need the right equipment
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0522ca96-6951-47ac-abd1-1312da194c69/mr_greenscreensetup.png "MR_GreenScreenSetup.png")
 
 1. **Video Camera**
-   UE4 only supports a very specific set of video capture devices; see [Supported Video Devices](https://dev.epicgames.com/documentation/unreal-engine/supported-video-devices-for-mixed-reality-capture-in-unreal-engine?application_version=5.8) for the current list of the supported devices. Using a device from the list, connect it to your PC for streaming.
+   UE4 only supports a very specific set of video capture devices; see [Supported Video Devices](supported-video-devices-for-mixed-reality-capture-in-unreal-engine.md) for the current list of the supported devices. Using a device from the list, connect it to your PC for streaming.
 2. **Chroma backdrop**
    For chroma keying, we generally use a green screen. When setting up the green screen you will want to make sure it's taut, minimizing any wrinkles, especially behind your subject. If you are setting up lighting, you will want to make sure not to cast shadows directly behind the subject. You want a smooth, flat color. The more shades of green that there are across the backdrop, the harder it is to chroma key. It helps if the subject is far away from the backdrop as possible. If you plan on filming the subject's feet, consider a green screen for the floor as well.
 3. **Camera Mount**
@@ -48,7 +50,9 @@ There are a few additional items required specifically for the calibration proce
 * **Printed Checkerboard Pattern**
   Print and attach a printed checkerboard pattern to a flat rigid surface (like a piece of cardboard). You can find an example of this checkerboard pattern included with the calibration tool download.
 
-  When taping down the checkerboard printout, make sure not to cover the checkerboard pattern itself with tape (even clear tape can cause specular reflections that make it hard for the camera to read).
+  > [!TIP]
+  >
+  > When taping down the checkerboard printout, make sure not to cover the checkerboard pattern itself with tape (even clear tape can cause specular reflections that make it hard for the camera to read).
 
 ## Steps
 
@@ -65,7 +69,9 @@ The calibration process is divided into distinct steps. The individual steps are
 
 During calibration, at the end of each step your progress is saved. So you can exit and return to the tool if needed. Once the calibration process is complete, the tool generates a settings file that you will then use to start a MRC session in other projects.
 
-Your calibration progress is recorded in the setting file. If you want to restart the calibration process, you will need to delete the settings file. The settings file is named *MrcCalibration.sav*, and can be found under the tool's */Saved/SaveGames/* directory.
+> [!TIP]
+>
+> Your calibration progress is recorded in the setting file. If you want to restart the calibration process, you will need to delete the settings file. The settings file is named *MrcCalibration.sav*, and can be found under the tool's */Saved/SaveGames/* directory.
 
 #### Shared Controls
 
@@ -78,7 +84,9 @@ While each step has its own distinct controls, there are some controls that are 
 * **R** : Reset altered settings
 * **Esc** : Exit
 
-The tool is rough around the edges, and usability can be improved in places. The tool is functional, but we plan on improving the usability of it in later releases. We welcome your feedback!
+> [!TIP]
+>
+> The tool is rough around the edges, and usability can be improved in places. The tool is functional, but we plan on improving the usability of it in later releases. We welcome your feedback!
 
 ## Calibration Process
 
@@ -90,7 +98,9 @@ If you have multiple video capture devices connected to your PC, you have to spe
 
 Additionally, each camera may have multiple formats and resolutions available to it. We try to auto-select the best format and resolution, but you can use **Left/Right** to change the selection.
 
-The resolution of the camera feed does not affect the output resolution of the Mixed Reality capture. The output resolution of the capture is controlled by the game project you will be capturing from. The resolution of the camera feed only controls how clear the feed is within the scene.
+> [!TIP]
+>
+> The resolution of the camera feed does not affect the output resolution of the Mixed Reality capture. The output resolution of the capture is controlled by the game project you will be capturing from. The resolution of the camera feed only controls how clear the feed is within the scene.
 
 #### Device Selection Controls
 
@@ -114,13 +124,17 @@ During this step, you will need a printout of the checkerboard image that you
 
 Hold the printout at different locations in front of the camera. Use different angles and depths, especially around the edges of your frame, so that the calibration tool gets a wide collection of samples. The text at the top of the screen will change to let you know when the calibration tool has collected enough samples.
 
-If your camera is set to auto-focus, you might find it helpful to disable auto-focus during this step.
+> [!TIP]
+>
+> If your camera is set to auto-focus, you might find it helpful to disable auto-focus during this step.
 
 #### Reprojection Error
 
 After the calibration tool has collected enough samples, the tool will show you a preview of the undistorted feed. If the feed looks acceptable, press **Enter** to continue. If needed, you can add more samples, or press **R** to reset and start over.
 
-A good way to tell if the undistortion process is working is to find elements in frame that should be straight (wall corners, doorways, etc.). Lens distortion will often warp straight edges (especially towards the edge of the frame).
+> [!TIP]
+>
+> A good way to tell if the undistortion process is working is to find elements in frame that should be straight (wall corners, doorways, etc.). Lens distortion will often warp straight edges (especially towards the edge of the frame).
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b6963566-4b20-4c4b-a20e-fbf45c5908ae/mr_reprojectionerror.png "MR_ReprojectionError.png")
 
@@ -134,7 +148,9 @@ The FOV determines how much of the world the camera can see, and it is important
 
 If you already know the FOV of your camera (in degrees), you can use the *mrc.FovOverride* console variable to set it.
 
-Most USB camera manufacturers list the diagonal-FOV (DFOV) for their devices. However, we are interested in the horizontal-FOV (in degrees). You can compute the horizontal-FOV from the diagonal-FOV with the below formula, using the height (h) & width (w) of the resolution you selected in the previous step.
+> [!TIP]
+>
+> Most USB camera manufacturers list the diagonal-FOV (DFOV) for their devices. However, we are interested in the horizontal-FOV (in degrees). You can compute the horizontal-FOV from the diagonal-FOV with the below formula, using the height (h) & width (w) of the resolution you selected in the previous step.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6e2db52f-0c47-4a68-a658-52be448cfae9/mr_fovformula.png "MR_FOVFormula.png")
 
@@ -142,7 +158,9 @@ There are also ways to calculate the horizontal-FOV for DSLR lenses.
 
 If you do not know your camera's specific FOV offhand, don't worry, this step will approximate it for you.
 
-If you have a camera with an adjustable lens, you will want to be very careful not to adjust the zoom after you've completed calibration. Adjusting the zoom will change the physical camera's field-of-view (FOV), but not the virtual one. The virtual camera will use the FOV that was used during calibration. If you adjust the camera's zoom after calibration, you will need to repeat the calibration process.
+> [!TIP]
+>
+> If you have a camera with an adjustable lens, you will want to be very careful not to adjust the zoom after you've completed calibration. Adjusting the zoom will change the physical camera's field-of-view (FOV), but not the virtual one. The virtual camera will use the FOV that was used during calibration. If you adjust the camera's zoom after calibration, you will need to repeat the calibration process.
 
 ### 3. Alignment Calibration
 
@@ -154,7 +172,9 @@ This step requires you to rerun the Align and Adjust phases until complete.
 2. Adjust the sampled alignment.
 3. Repeat.
 
-It is important to cover your headset's sensor, so that we can get accurate tracking data from your controllers.
+> [!TIP]
+>
+> It is important to cover your headset's sensor, so that we can get accurate tracking data from your controllers.
 
 For the HTC Vive, make sure that the controllers are on before you launch the tool. Otherwise, the calibration tool may not display models to align with (the tool needs to recognize the type of controllers that you are using).
 
@@ -194,9 +214,9 @@ As you take samples, the screen will show a series of color coded icons (a cross
 You can preview how the alignment is coming together by holding **P** (or the thumbstick). If you're happy with the results and wish to skip the rest of the alignment points, press the **End** key.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/42fb086f-915b-4cee-92e4-491060de099e/mr_previewresults.png "MR_PreviewResults.png")
-
-
-**Video Lag:**There will likely be some lag between the video feed and controller tracking. It can make it hard to tell if the two are properly aligned. To combat this, you can use the console variable, *mrc.TrackingLatencyOverride* to introduce delay so that they're more in sync.
+> [!TIP]
+>
+> **Video Lag:**There will likely be some lag between the video feed and controller tracking. It can make it hard to tell if the two are properly aligned. To combat this, you can use the console variable, *mrc.TrackingLatencyOverride* to introduce delay so that they're more in sync.
 
 ### 4. Alignment Adjustment
 
@@ -206,7 +226,9 @@ Up to this point, you've only adjusted the alignment one sample at a time. This 
 
 In this step, there are five white boxes on-screen. Move one of your controllers to each of the boxes and pull the trigger in each.
 
-You want to perform this process at the same depth (distance away from the camera) that you plan on filming from.
+> [!TIP]
+>
+> You want to perform this process at the same depth (distance away from the camera) that you plan on filming from.
 
 Each box will disappear when it's taken a sample for that region. The model tracking with your hands needs to be fully inside the box for it to take a sample.
 
@@ -233,7 +255,9 @@ Like in the previous alignment process, move, rotate, and scale the models to ma
 
 You can see how adjusting/optimizing for one sample can throw off the others.
 
-Rotating in this step is a little hard to wrap your head around, as you are moving all the models all at once in unison. Think of them together as a single model that you are rotating about their collective center. Try to keep the middle sample screen center, and align it first, using it as an anchor point.
+> [!TIP]
+>
+> Rotating in this step is a little hard to wrap your head around, as you are moving all the models all at once in unison. Think of them together as a single model that you are rotating about their collective center. Try to keep the middle sample screen center, and align it first, using it as an anchor point.
 
 ### 5. Compositing Calibration
 
@@ -274,7 +298,9 @@ Garbage matting is the process of blocking out areas that should always be cut o
 
 If your green screen doesn't cover your entire frame, you will need to complete this additional process to cut out those excess regions from the capture.
 
-This is the last step of the calibration process. If you don't have this problem or a need for it, you can skip this step and exit.
+> [!TIP]
+>
+> This is the last step of the calibration process. If you don't have this problem or a need for it, you can skip this step and exit.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/04448172-7ff3-46fc-a42f-771832b15661/mr_garbagematting.png "MR_GarbageMatting.png")
 
@@ -290,11 +316,13 @@ This is the only step in the tool that requires you to work in VR. Put your head
 
 ![Click to play animation](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/71b00378-4111-4c2d-a4cf-2293c7d8830c/mr_garbagemattingcontrols.gif)
 
-Similar to how our [VR world editor](https://dev.epicgames.com/documentation/unreal-engine/virtual-scouting-in-unreal-engine?application_version=5.8) works, you place and position 3D planes. Match the planes up with the real-world sections you want cut out of your capture.
+Similar to how our [VR world editor](virtual-scouting-in-unreal-engine.md) works, you place and position 3D planes. Match the planes up with the real-world sections you want cut out of your capture.
 
 There's a preview window in VR, so you can see the results as you modify the mattes. You may want to to move the camera around at this point (if it's attached to a tracker), to see how it looks from different angles.
 
-Getting the mattes aligned perfectly can be a difficult process. If you are having trouble, try standing where you want the mat to be, and bring it to yourself. Use the picture-in-picture to help guide your progress.
+> [!TIP]
+>
+> Getting the mattes aligned perfectly can be a difficult process. If you are having trouble, try standing where you want the mat to be, and bring it to yourself. Use the picture-in-picture to help guide your progress.
 
 Once you've matted out the areas you want, you can exit the app (**End** or **Esc**) - all of your settings will be saved. If necessary, you can start the tool back up again to tweak the settings.
 

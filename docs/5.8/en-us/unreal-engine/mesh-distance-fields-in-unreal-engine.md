@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of Mesh Distance Fields and its available features that you can use when developing your games.
+
 **Unreal Engine** leverages the power of **Distance Fields** to have dynamic ambient occlusion and shadowing for Static Mesh Actors in your games. In addition to that, the Mesh Distance Field representation of an Actor can be used for other features like GPU particle collision or even with the Material Editor to create dynamic flow maps and much more. Lumen Global Illumination and Reflections also uses Mesh Distance Fields for Software Ray Tracing.
 
 Continue reading below to learn how Mesh Distance Fields work and some of the ways you can use it in your games.
@@ -22,152 +24,24 @@ The second property that makes SDF useful is that when you trace a ray, by track
 
 ![Example of the tracking the closest distance a ray passed by an occluding object](https://dev.epicgames.com/community/api/documentation/image/28e77808-c2e8-46dc-84b2-bbdd3db54ca1)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can read further about <a href=\"http://iquilezles.org/www/articles/raymarchingdf/raymarchingdf.htm\">using Distance Fields for Lighting</a> here.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You can read further about [using Distance Fields for Lighting](http://iquilezles.org/www/articles/raymarchingdf/raymarchingdf.htm) here.
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 1298,
-  "excerpt_assignment_id": 4394,
-  "blocks": [
-    {
-      "type": "header",
-      "content": "Scene Representation",
-      "level": 2,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Each level that you create is made up of all these Mesh Distance Fields for your placed Actors. When Mesh Distance Fields are generate, they are done so \"offline\" using triangle raytracing that stores the results in a volume texture. Because of this, mesh distance field generation cannot be done at runtime. This method computes the Signed Distance Field rays in all directions to find the nearest surface and stores that information.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "You can visualize the Mesh Distance Fields that represent your scene by using the viewport and selecting <strong>Show &gt; Visualize &gt; Mesh Distance Fields</strong>.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_table",
-      "widths": null,
-      "rows": [
-        [
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": " ",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "enhanced_table_header",
-              "content": " ",
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ],
-        [
-          [
-            {
-              "type": "image",
-              "image_id": 24649188,
-              "caption": "Menu to Enable Visualization",
-              "alt_text": "Enabling of the Mesh Distance Field Visualization",
-              "image": {
-                "id": 24649188,
-                "file_name": "04-distance-field-enable-mdf-view-mode.png",
-                "file_size": 223645,
-                "content_type": "image/png",
-                "created_at": "2025-05-30T16:59:21.067+00:00",
-                "height": 590,
-                "width": 700,
-                "storage_key": "4aca17ce-2d8b-4ed0-9aa6-7988604965dc",
-                "context": "documentation"
-              },
-              "storage_key": "4aca17ce-2d8b-4ed0-9aa6-7988604965dc",
-              "context": "documentation",
-              "width": 400,
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "image",
-              "image_id": 24649189,
-              "caption": "Mesh Distance Field Visualization",
-              "alt_text": "Example of the scene using Mesh Distance Field Visualization",
-              "image": {
-                "id": 24649189,
-                "file_name": "05-distance-field-visualize-mdf.png",
-                "file_size": 2220785,
-                "content_type": "image/png",
-                "created_at": "2025-05-30T16:59:21.343+00:00",
-                "height": 902,
-                "width": 1907,
-                "storage_key": "294ee649-7227-4829-aa27-44df6770f3e5",
-                "context": "documentation"
-              },
-              "storage_key": "294ee649-7227-4829-aa27-44df6770f3e5",
-              "context": "documentation",
-              "width": 800,
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "When you see areas that are more white than gray, it means that many steps were needed to find the intersection of the mesh surface. Rays at grazing angles to surfaces took many more steps to intersect than would have for a simpler mesh.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "Z15",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+## Scene Representation
+
+Each level that you create is made up of all these Mesh Distance Fields for your placed Actors. When Mesh Distance Fields are generate, they are done so "offline" using triangle raytracing that stores the results in a volume texture. Because of this, mesh distance field generation cannot be done at runtime. This method computes the Signed Distance Field rays in all directions to find the nearest surface and stores that information.
+
+You can visualize the Mesh Distance Fields that represent your scene by using the viewport and selecting **Show > Visualize > Mesh Distance Fields**.
+
+|   |   |
+| --- | --- |
+| ![Enabling of the Mesh Distance Field Visualization](https://dev.epicgames.com/community/api/documentation/image/4aca17ce-2d8b-4ed0-9aa6-7988604965dc) | ![Example of the scene using Mesh Distance Field Visualization](https://dev.epicgames.com/community/api/documentation/image/294ee649-7227-4829-aa27-44df6770f3e5) |
+
+When you see areas that are more white than gray, it means that many steps were needed to find the intersection of the mesh surface. Rays at grazing angles to surfaces took many more steps to intersect than would have for a simpler mesh.
 
 ### Quality
 
-The quality of a Mesh Distance Field representation is controlled by its volume texture resolution. This can be modified using **Distance Field Resolution Scale** in the [Build Settings](https://dev.epicgames.com/documentation/unreal-engine/mesh-distance-fields-properties-in-unreal-engine?application_version=5.5) of the **Static Mesh Editor**.
+The quality of a Mesh Distance Field representation is controlled by its volume texture resolution. This can be modified using **Distance Field Resolution Scale** in the [Build Settings](mesh-distance-fields-properties-in-unreal-engine.md) of the **Static Mesh Editor**.
 
 ![Mesh Distance Field Visualization quality settings](https://dev.epicgames.com/community/api/documentation/image/b4017b7e-09fb-456c-91f2-c6dc3f6dac04)
 
@@ -193,138 +67,26 @@ For thin surfaces, they can only be represented with a negative texel inside the
 
 ### Global Distance Field
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 2929,
-  "excerpt_assignment_id": 4395,
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Global Distance Field is a low-resolution Distance Field that uses Signed Distance Fields occlusion in your levels while following the camera. It creates a cache of the per-object Mesh Distance Fields and composites them into a few volume textures centered around the camera, called clipmaps. Only newly visible areas or those affected by the scene modification need to be updated, so composition doesn't cost much.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "0Nm1",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+The Global Distance Field is a low-resolution Distance Field that uses Signed Distance Fields occlusion in your levels while following the camera. It creates a cache of the per-object Mesh Distance Fields and composites them into a few volume textures centered around the camera, called clipmaps. Only newly visible areas or those affected by the scene modification need to be updated, so composition doesn't cost much.
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 2930,
-  "excerpt_assignment_id": 4396,
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The lower resolution of the object Distance Field means that it can be used for everything, but when computing cone traces for sky occlusion, they are sampled near the point of being shaded while the Global Distance Field is sampled further away.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "You can visualize the Global Distance Field in the viewport by clicking <strong>Show &gt; Visualize &gt; Global Distance Field</strong>.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 27052540,
-      "caption": "",
-      "alt_text": "Thin surfaces are represented with a negative texel inside the mesh",
-      "image": {
-        "id": 27052540,
-        "file_name": "15-distance-field-enable-gdf-view-mode.png",
-        "file_size": 226690,
-        "content_type": "image/png",
-        "created_at": "2026-10-21T20:14:12.037+00:00",
-        "height": 590,
-        "width": 700,
-        "storage_key": "0082dcfc-2945-44c1-bbdc-6bca1ad3cd4d",
-        "context": "documentation"
-      },
-      "storage_key": "0082dcfc-2945-44c1-bbdc-6bca1ad3cd4d",
-      "context": "documentation",
-      "width": 500,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Below is a comparison of the per-object Mesh Distance Field visualization in comparison to the Global Distance Field visualization that combines them into clipmaps based on the camera view and distance.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "comparison_slider",
-      "image_left_id": 27052541,
-      "caption_left": "Mesh Distance Fields Visualization",
-      "image_right_id": 27052542,
-      "caption_right": "Global Distance Fields Visualization",
-      "image_left": {
-        "id": 27052541,
-        "file_name": "16-distance-field-mdf-visualization.png",
-        "file_size": 2220785,
-        "content_type": "image/png",
-        "created_at": "2026-10-21T20:14:12.291+00:00",
-        "height": 902,
-        "width": 1907,
-        "storage_key": "82292af1-34d6-40a0-bf95-d80666909abb",
-        "context": "documentation"
-      },
-      "image_right": {
-        "id": 27052542,
-        "file_name": "17-distance-field-gdf-visualization.png",
-        "file_size": 2087259,
-        "content_type": "image/png",
-        "created_at": "2026-10-21T20:14:12.480+00:00",
-        "height": 902,
-        "width": 1907,
-        "storage_key": "ee5d1a3e-142c-458b-9a3a-39c01350de10",
-        "context": "documentation"
-      },
-      "image_left_storage_key": "82292af1-34d6-40a0-bf95-d80666909abb",
-      "image_right_storage_key": "ee5d1a3e-142c-458b-9a3a-39c01350de10",
-      "context": "documentation",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "onLV",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+The lower resolution of the object Distance Field means that it can be used for everything, but when computing cone traces for sky occlusion, they are sampled near the point of being shaded while the Global Distance Field is sampled further away.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For more information, visit the <a data-document-id=\"3225041\" href=\"https://dev.epicgames.com/documentation/unreal-engine/distance-field-ambient-occlusion-in-unreal-engine?application_version=5.8\">Distance Field Ambient Occlusion</a> page.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+You can visualize the Global Distance Field in the viewport by clicking **Show > Visualize > Global Distance Field**.
+
+![Thin surfaces are represented with a negative texel inside the mesh](https://dev.epicgames.com/community/api/documentation/image/0082dcfc-2945-44c1-bbdc-6bca1ad3cd4d)
+
+Below is a comparison of the per-object Mesh Distance Field visualization in comparison to the Global Distance Field visualization that combines them into clipmaps based on the camera view and distance.
+
+![Mesh Distance Fields Visualization](https://dev.epicgames.com/community/api/documentation/image/82292af1-34d6-40a0-bf95-d80666909abb)
+
+_Mesh Distance Fields Visualization_
+
+![Global Distance Fields Visualization](https://dev.epicgames.com/community/api/documentation/image/ee5d1a3e-142c-458b-9a3a-39c01350de10)
+
+_Global Distance Fields Visualization_
+
+> [!NOTE]
+> For more information, visit the [Distance Field Ambient Occlusion](https://dev.epicgames.com/documentation/unreal-engine/distance-field-ambient-occlusion-in-unreal-engine?application_version=5.8) page.
 
 ### Foliage
 
@@ -334,7 +96,7 @@ Below are some options you should consider when using any foliage assets in your
 
 #### Two-Sided Distance Field
 
-For high-density meshes (like trees) where you have surface that are usually made up of a masked material that represents many holes for leaves or branches, these cannot adequately be represented as a solid surface. For this reason, you can enable the [Build Setting](https://dev.epicgames.com/documentation/unreal-engine/mesh-distance-fields-properties-in-unreal-engine?application_version=5.5#build-settings) for **Two-Sided Distance Field Generation** in the **Static Mesh Editor**. This option will work well for foliage but does come at a higher ray marching cost.
+For high-density meshes (like trees) where you have surface that are usually made up of a masked material that represents many holes for leaves or branches, these cannot adequately be represented as a solid surface. For this reason, you can enable the [Build Setting](mesh-distance-fields-properties-in-unreal-engine.md#build-settings) for **Two-Sided Distance Field Generation** in the **Static Mesh Editor**. This option will work well for foliage but does come at a higher ray marching cost.
 
 ![Enabling the Two-Sided Distance Field](https://dev.epicgames.com/community/api/documentation/image/c889acef-98b4-4522-9d49-aade172566a6)
 
@@ -346,7 +108,7 @@ Look at the example below. The tree on the left is using a default opaque Mesh D
 
 #### Foliage Tool Settings
 
-In the [Foliage Tool](https://dev.epicgames.com/documentation/unreal-engine/procedural-foliage-tool-in-unreal-engine?application_version=5.8), you must enable each foliage type that you want to use Distance Field lighting features for ambient occlusion and shadowing. By default, this setting is disabled because some foliage assets (like grass) where you would have thousands or tens of thousands of instances would overflow the tile culling buffer. When this happens, you can unsightly artifacts. So, only enable **Affect Distance Field Lighting** for the foliage assets that you need.
+In the [Foliage Tool](procedural-foliage-tool-in-unreal-engine.md), you must enable each foliage type that you want to use Distance Field lighting features for ambient occlusion and shadowing. By default, this setting is disabled because some foliage assets (like grass) where you would have thousands or tens of thousands of instances would overflow the tile culling buffer. When this happens, you can unsightly artifacts. So, only enable **Affect Distance Field Lighting** for the foliage assets that you need.
 
 ![Enable Affect Distance Field Lighting](https://dev.epicgames.com/community/api/documentation/image/c9ff5568-28fe-4224-bacc-05ee50a4174b)
 
@@ -366,43 +128,13 @@ When you enable this, you will be prompted to restart your project.
 
 Once completed, you can visualize the Mesh Distance Fields in the viewport by clicking **Show** \> **Visualize** \> **Mesh DistanceFields**. You should see a similar view to this.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27101721,
-  "caption_left": "Scene View",
-  "image_right_id": 27101722,
-  "caption_right": "Mesh Distance Fields Visualization",
-  "image_left": {
-    "id": 27101721,
-    "file_name": "25-distance-field-triangle-scene.png",
-    "file_size": 589545,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T18:00:17.220+00:00",
-    "height": 586,
-    "width": 788,
-    "storage_key": "508e070b-1717-4080-9be6-0df638300d36",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27101722,
-    "file_name": "26-distance-field-mdf-scene.png",
-    "file_size": 241859,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T18:00:17.281+00:00",
-    "height": 586,
-    "width": 788,
-    "storage_key": "1cce2865-98b2-46b9-8c88-49b9b41c429f",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "508e070b-1717-4080-9be6-0df638300d36",
-  "image_right_storage_key": "1cce2865-98b2-46b9-8c88-49b9b41c429f",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Scene View](https://dev.epicgames.com/community/api/documentation/image/508e070b-1717-4080-9be6-0df638300d36)
+
+_Scene View_
+
+![Mesh Distance Fields Visualization](https://dev.epicgames.com/community/api/documentation/image/1cce2865-98b2-46b9-8c88-49b9b41c429f)
+
+_Mesh Distance Fields Visualization_
 
 *The entirety of this level is represented by instanced Distance Fields that are stored in volume textures.*
 
@@ -411,7 +143,7 @@ Once completed, you can visualize the Mesh Distance Fields in the viewport by cl
 **Limitations of the Distance Fields technique:**
 
 - Support for feature level 5 platforms only (DX-11 and above)
-- Only casts shadows from rigid meshes. For Skeletal Meshes, you can use [Capsule Shadows](https://dev.epicgames.com/documentation/unreal-engine/capsule-shadows-in-unreal-engine?application_version=5.8) for indirectly lit areas with Distance Field Ambient Occlusion (DFAO) and soft direct shadowing.
+- Only casts shadows from rigid meshes. For Skeletal Meshes, you can use [Capsule Shadows](capsule-shadows-in-unreal-engine.md) for indirectly lit areas with Distance Field Ambient Occlusion (DFAO) and soft direct shadowing.
 - Materials that deform the mesh through World Position Offset or displacement may cause self-shadowing artifacts, as the Distance Field representation is generated offline and does not know about these deformations.
 
 **Limitations of the current implementation but can be improved in the future:**
@@ -425,4 +157,9 @@ Once completed, you can visualize the Mesh Distance Fields in the viewport by cl
 
 ## Essentials
 
-- [Related Document](en-us/unreal-engine/mesh-distance-fields-in-unreal-engine.md)
+- [Distance Field Ambient Occlusion](https://dev.epicgames.com/documentation/unreal-engine/distance-field-ambient-occlusion-in-unreal-engine?application_version=5.8) — An overview of using Mesh Distance Fields to create dynamic ambient occlusion for SkyLights.
+- [Distance Field Soft Shadows](distance-field-soft-shadows-in-unreal-engine.md) — An overview of using Mesh Distance Fields to create dynamic soft area shadowing.
+- [Using Distance Field Shadows](using-distance-field-shadows-in-unreal-engine.md) — How to set up and use Distance Field Shadowing.
+- [Using Distance Field Ambient Occlusion](using-distance-field-ambient-occlusion-in-unreal-engine.md) — How to set up and use Distance Field Ambient Occlusion.
+- [Using Distance Field Indirect Shadows](using-distance-field-indirect-shadows-in-unreal-engine.md) — How to setup and use Distance Field Indirect Shadows.
+- [Mesh Distance Fields Properties](mesh-distance-fields-properties-in-unreal-engine.md) — A reference page for all the Mesh Distance Field settings that can be found in the Project Settings, Light Components, Static Mesh Editor, and individual Actors.

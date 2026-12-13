@@ -1,6 +1,6 @@
 # Set Physics Control Angular Strength
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetPhysicsControlAngularStrength
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setphysicscontrolangularstrength
 
 > Application Version: 5.8
 

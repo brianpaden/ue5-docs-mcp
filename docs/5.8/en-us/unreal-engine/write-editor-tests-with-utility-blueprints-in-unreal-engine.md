@@ -4,14 +4,18 @@
 
 > Application Version: 5.8
 
-The **EditorTests** plugin is required. To enable it, follow these steps:
+Learn how to create Editor Tests with Blueprint.
 
-1. Select **Edit > Plugins** to open the **Plugin** panel.
-2. Use the search bar to find the plugin.
-3. Enable the corresponding checkbox.
-4. Restart Unreal Editor.
+> [!NOTE]
+>
+> The **EditorTests** plugin is required. To enable it, follow these steps:
+>
+> 1. Select **Edit > Plugins** to open the **Plugin** panel.
+> 2. Use the search bar to find the plugin.
+> 3. Enable the corresponding checkbox.
+> 4. Restart Unreal Editor.
 
-You can create scripts for automated tests in the Editor with [Editor Utility Blueprint](https://dev.epicgames.com/documentation/unreal-engine/scripting-the-unreal-editor-using-blueprints?application_version=5.8).
+You can create scripts for automated tests in the Editor with [Editor Utility Blueprint](scripting-the-unreal-editor-using-blueprints.md).
 
 ## Creating Editor Utility Blueprint Tests
 
@@ -28,7 +32,9 @@ Editor Utility Blueprints have two event suggestions by default:
 
 You must call **Finish Test**, or the test will timeout. You can set up additional instructions on test completion by overriding the **Finished Test** function. The code execution must be blocking.
 
-You can set timeouts and metadata in the asset's **Details** panel.
+> [!NOTE]
+>
+> You can set timeouts and metadata in the asset's **Details** panel.
 
 ## Testing Editor Utility Blueprint with Editor Utility Test
 
@@ -36,4 +42,6 @@ To automate testing, you can create an Editor Utility Test Blueprint that instan
 
 In the Blueprint graph, add the **Construct** node and set the **Class** to the relevant Editor Utility class. Afterward, you can call any class function.
 
-You can store the **Construct** node's return value in a variable to use multiple calls without re-instantiation.
+> [!TIP]
+>
+> You can store the **Construct** node's return value in a variable to use multiple calls without re-instantiation.

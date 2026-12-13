@@ -4,16 +4,20 @@
 
 > Application Version: 5.8
 
+Illustrates how you can override animations in a child Animation Blueprint.
+
 ## Overview
 
-When setting up characters and animation for those characters, there may be instances where you want to have one character perform an animation for an action and have another character perform a different animation for the same action. By using the **Asset Override Editor** inside of a child [Animation Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8), you can override any previously set animation asset used in a Sequence Player Node allowing you to quickly create variations of Animation Blueprints that each of your characters can use.
+When setting up characters and animation for those characters, there may be instances where you want to have one character perform an animation for an action and have another character perform a different animation for the same action. By using the **Asset Override Editor** inside of a child [Animation Blueprint](animation-blueprints-in-unreal-engine.md), you can override any previously set animation asset used in a Sequence Player Node allowing you to quickly create variations of Animation Blueprints that each of your characters can use.
 
-Be aware that the only functionality that should be changed via a Child Anim Blueprint is the animation sequences. Changing other properties such as the Skeleton or introducing Animation Layers is not supported.
+> [!WARNING]
+>
+> Be aware that the only functionality that should be changed via a Child Anim Blueprint is the animation sequences. Changing other properties such as the Skeleton or introducing Animation Layers is not supported.
 
 #### Prerequisites
 
 * For this guide, we are using the **Blueprint Third Person** template and included the **Infinity Blade: Warriors** and **Animation Starter Pack** assets which are available for free via the Marketplace.
-* We also performed some [Animation Retargeting](https://dev.epicgames.com/documentation/unreal-engine/using-retargeted-animations-in-unreal-engine?application_version=5.8) and retargeted the Animation Blueprint and Animations that came with the Animation Starter Pack for use with the Infinity Blade characters.
+* We also performed some [Animation Retargeting](using-retargeted-animations-in-unreal-engine.md) and retargeted the Animation Blueprint and Animations that came with the Animation Starter Pack for use with the Infinity Blade characters.
 
 ## Steps
 
@@ -40,5 +44,7 @@ Be aware that the only functionality that should be changed via a Child Anim Blu
 ## End Result
 
 Below is an example where a character's default movement (assigned as Jog) in the parent Animation Blueprint is overridden so that the character performs a Walk instead.
+
+[Video: 0\_3m351tmd](https://dev.epicgames.com/community/api/cms/videos/0_3m351tmd/embed.html)
 
 A prime usage case for this is if you have a character that performs a certain attack when a button is pressed but you want a different character to have the same general movement but perform a different motion when the attack button is pressed.

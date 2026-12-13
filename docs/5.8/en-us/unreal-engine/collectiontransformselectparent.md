@@ -1,6 +1,6 @@
 # CollectionTransformSelectParent
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/CollectionTransformSelectParent
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/collectiontransformselectparent
 
 > Application Version: 5.8
 

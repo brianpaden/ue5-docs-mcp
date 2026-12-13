@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
+Overview of the key elements of the Unreal Editor interface
+
 This introduction to the **Unreal Engine** **interface** describes the most common **buttons**, **panels**, and **toolbars** you’ll interact with in the **Unreal** **Editor**. In this page, you’ll learn more about what they do and how you can use them. While some of these elements are generally the same across various parts of the engine, you should spend some time getting familiar with their general purpose and functionality, especially if you are new to developing projects with Unreal Engine. You can also follow links throughout this page for a deeper dive into how you can use them.
 
 When you open the engine for the first time, the **Level Editor** opens. This provides the core creation functionality to the Unreal Editor and is used for designing and constructing levels and environments. It is where you’ll spend most of your time developing content for your project. There are different editors in Unreal Engine used for different purposes.
 
 Once your project opens, you will see the following layout, keeping in mind that what’s in the level will differ depending on the project you open. For this example, we are using the First Person template.
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/669481b3-c96f-4e63-9c89-2f8025e8210f)
+![Image](https://dev.epicgames.com/community/api/documentation/image/022a1a3f-e510-4899-b8e6-98c832d4746f)
 
 | Number | Name | Description |
 | --- | --- | --- |
@@ -27,28 +29,28 @@ Once your project opens, you will see the following layout, keeping in mind that
 
 Each editor in Unreal Engine has a **menu bar** that is located in the top-left of the editor window (Windows), or at the top-left of the display (macOS). Some of the menus, such as **File**, **Window**, and **Help**, are present in all editor windows, not just the Level Editor. Some other menus are specific to their own editors.
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/f4b51aec-4b51-478e-8ca8-a5bb81c8d3bc)
+![Image](https://dev.epicgames.com/community/api/documentation/image/a615d0aa-115b-4f25-8886-ff02730e8243)
 
 ## Main Toolbar
 
 The **Main Toolbar** contains shortcuts to some of the most used tools and commands in Unreal Editor. It is divided into the following areas:
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/96d4b7e3-0822-4752-b8e4-1eedf68053a1)
+![Image](https://dev.epicgames.com/community/api/documentation/image/6173e6cf-e8eb-47d0-9bb2-8435752a94dd)
 
 | Number | Name | Description |
 | --- | --- | --- |
 | 1 | Save button | Click this button to save the level that is currently open. |
 | 2 | Select the open level | Click this button to show the currently loaded level in the Content Browser. This will open the most recently used Content Browser, which can be the docked Content Drawer or standalone Content Browser panel. |
-| 3 | Mode selection | Contains shortcuts for quickly switching between different modes to edit content within your level. These modes also change the primary behavior of the Level Editor, which can include toolbar options designed for each mode specifically. You can click the links to go to their respective pages to learn more about a mode. [Selection](https://dev.epicgames.com/documentation/unreal-engine/select-mode-in-unreal-engine?application_version=5.8) Landscape [Foliage](https://dev.epicgames.com/documentation/unreal-engine/foliage-mode-in-unreal-engine?application_version=5.8) [Mesh Paint](https://dev.epicgames.com/documentation/unreal-engine/mesh-paint-mode-in-unreal-engine?application_version=5.8) [Modeling](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-quick-start-in-unreal-engine?application_version=5.8) [Fracture](https://dev.epicgames.com/documentation/unreal-engine/fracture-mode-selection-tools-user-guide?application_version=5.8) [Brush](https://dev.epicgames.com/documentation/unreal-engine/geometry-brush-actors-in-unreal-engine?application_version=5.8) [Animation](https://dev.epicgames.com/documentation/unreal-engine/animation-editor-mode-in-unreal-engine?application_version=5.8) |
+| 3 | Mode selection | Contains shortcuts for quickly switching between different modes to edit content within your level. These modes also change the primary behavior of the Level Editor, which can include toolbar options designed for each mode specifically. You can click the links to go to their respective pages to learn more about a mode. [Selection](select-mode-in-unreal-engine.md) [Landscape](landscape-sculpt-mode-in-unreal-engine.md) [Foliage](foliage-mode-in-unreal-engine.md) [Mesh Paint](mesh-paint-mode-in-unreal-engine.md) [Modeling](modeling-mode-quick-start-in-unreal-engine.md) [Fracture](fracture-mode-selection-tools-user-guide.md) [Brush](geometry-brush-actors-in-unreal-engine.md) [Animation](animation-editor-mode-in-unreal-engine.md) |
 | 4 | Content shortcuts | Contains shortcuts for adding and opening common types of content within the Level Editor. The **Create**button can be used to choose from a list of common **Actor Types** and **Recently Used** assets from the Content Browser to quickly add to your level. The **Blueprints** button can be used to create and access blueprints. The **Cinematics** button can be used to create and access a **Level Sequence** or **Master Sequence** cinematic. |
 | 5 | Play mode controls | Contains the shortcut buttons Play, Skip, Stop, and Eject for running your game in the editor. |
-| 6 | Platforms menu | Contains a series of options you can use to configure, prepare, and deploy your project to different platforms, such as desktop platforms such as Windows, macOS and Linux, mobile, and consoles. |
+| 6 | Platforms menu | Contains a series of options you can use to configure, prepare, and deploy your project to different platforms, such as desktop platforms such as Windows, macOS and Linux, mobile, and consoles. > [!NOTE] > Some platforms, such as mobile and console, require additional setup and configuration of your project. These can include their own software development kit (SDK) installations or non-disclosure agreements (NDAs) to access them. |
 
 ## Viewport Toolbar
 
 The Viewport Toolbar can be used to accomplish a number of tasks when building levels. It is located at the top of the Level Viewport, and its settings and tools are grouped into the following categories:
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/55cc5842-0874-4d8d-84fc-0f3fc2988797)
+![Image](https://dev.epicgames.com/community/api/documentation/image/faaca20d-0e3b-4ca5-ae4f-a5f06545ebdc)
 
 | Number | Name | Description |
 | --- | --- | --- |
@@ -58,7 +60,7 @@ The Viewport Toolbar can be used to accomplish a number of tasks when building l
 | 4 | Performance and Scalability tools | This dropdown can be used to reveal settings like Viewport Scalability and Material Quality Level. |
 | 5 | Viewport options | These options can be used to change viewport related settings, like mouse sensitivity in the Level Viewport. |
 
-To learn more about this toolbar, read the [Viewport Toolbar](https://dev.epicgames.com/documentation/unreal-engine/viewport-toolbar?application_version=5.8) documentation.
+To learn more about this toolbar, read the [Viewport Toolbar](viewport-toolbar.md) documentation.
 
 ## Level Viewport
 
@@ -73,7 +75,7 @@ The Level Viewport can generally display the contents of the Level in two differ
 
 | Perspective view | Top view | Right side view |
 | --- | --- | --- |
-| ![Image](https://dev.epicgames.com/community/api/documentation/image/eafa8ca5-da06-4c39-8914-6e81cc0573f1) | ![Image](https://dev.epicgames.com/community/api/documentation/image/8ab4d964-b22f-42f6-8829-b9ea33ab99a3) | ![Image](https://dev.epicgames.com/community/api/documentation/image/7b4be143-d77b-4612-8292-0b2e87ddf8e3) |
+| ![Image](https://dev.epicgames.com/community/api/documentation/image/87b2d8d8-9c12-4820-b1d2-c49a90b568ac) | ![Image](https://dev.epicgames.com/community/api/documentation/image/ac5312fa-3dbf-4cd3-b80f-abea0812a967) | ![Image](https://dev.epicgames.com/community/api/documentation/image/7ad9156f-d09f-4115-b3bf-bfa23d8fa0a5) |
 
 The **Viewport Type** can be changed between **Default** **Viewport** and **Cinematic Viewport**. Default Viewport displays gizmos and icons in the level like Camera actors, Collision Components, and the World Grid.
 
@@ -87,9 +89,9 @@ You can use the **Scalability** options to change the visual fidelity of which y
 
 | Low option | High option | Cinematic option |
 | --- | --- | --- |
-| ![Image](https://dev.epicgames.com/community/api/documentation/image/ef04c505-63e7-4174-b53b-1fbde47be74b) | ![Image](https://dev.epicgames.com/community/api/documentation/image/e5deea9c-e839-4b0b-8228-3f910ba3b14a) | ![Image](https://dev.epicgames.com/community/api/documentation/image/c7187af5-c647-44f2-be29-5780927c44a6) |
+| ![Image](https://dev.epicgames.com/community/api/documentation/image/870d8d9b-dee6-4de8-8c9c-a972df8d8c81) | ![Image](https://dev.epicgames.com/community/api/documentation/image/6b7b0d5d-43c4-4eae-96ac-9aaca4c515e7) | ![Image](https://dev.epicgames.com/community/api/documentation/image/6e107618-4237-4f37-9748-1682a7c606b1) |
 
-To learn more about the scalability options, see the Scalability Reference page.
+To learn more about the scalability options, see the [Scalability Reference](scalability-reference-for-unreal-engine.md) page.
 
 ## Navigating the Viewport
 
@@ -109,9 +111,9 @@ Once you have selected a tool, you can manipulate the object using the gizmo’s
 
 The viewport will have snapping enabled by default for every way of transforming your object. You can turn these off or change their snapping values by using the individual settings on the top-left side of the viewport.
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/a3453a28-9e0f-4e40-af53-501650f07c5e)
+![Image](https://dev.epicgames.com/community/api/documentation/image/5a6291ea-99f9-4a6c-a018-a807e4b1f1bf)
 
-For more information on how to navigate a level, see the [Viewport Controls](https://dev.epicgames.com/documentation/unreal-engine/viewport-controls-in-unreal-engine?application_version=5.8) page.
+For more information on how to navigate a level, see the [Viewport Controls](viewport-controls-in-unreal-engine.md) page.
 
 ## Content Drawer and Content Browser
 
@@ -125,7 +127,7 @@ The **Content Drawer**, located in the bottom-left corner of the Unreal Editor, 
 
 The **Bottom Toolbar** contains shortcuts and settings to various elements of the Unreal Editor. Depending on the Editor you are in (like the Viewport Editor), some of these options might not be available.
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/bda8f673-5f85-48e1-b434-527727894e44)
+![Image](https://dev.epicgames.com/community/api/documentation/image/2363025a-b5b8-4c52-8d9f-b393ee5c10c7)
 
 | Number | Name | Description |
 | --- | --- | --- |
@@ -133,8 +135,8 @@ The **Bottom Toolbar** contains shortcuts and settings to various elements of th
 | 2 | OutputLog Drawer and Command Prompt | Opening the Output Log and entering Console Commands, including changing between executing Unreal Commands and Python scripts. |
 | 3 | Tracing | Start tracing, save a Snapshot of the Current Trace Buffer, and change Trace settings. |
 | 4 | Stall Log | Opens the Stall Log. |
-| 5 | Derived Data | Provides [Derived Data](https://dev.epicgames.com/documentation/unreal-engine/derived-data-settings-in-the-unreal-engine-project-settings?application_version=5.8) functionality. |
-| 6 | Live Coding Compiler | Recompile and reload C++ code on the fly using Live Coding. |
+| 5 | Derived Data | Provides [Derived Data](derived-data-settings-in-the-unreal-engine-project-settings.md) functionality. |
+| 6 | Live Coding Compiler | Recompile and reload C++ code on the fly using Live Coding. > [!NOTE] > This option is only available in C++ projects, not Blueprint projects. |
 | 7 | Save Status | View the number of Levels with changes not yet saved. You can click on this option to view unsaved Levels. |
 | 8 | Revision Control | Connect to Revision Control and View Changes, Submit Content, or Check Out Modified Files. |
 
@@ -142,7 +144,7 @@ The **Bottom Toolbar** contains shortcuts and settings to various elements of th
 
 The **Outliner** panel displays a hierarchical view of all content in your level. It is located in the upper-right corner of the Unreal Editor window. You can have up to four different Outliners, each with its own column layout and filter configuration.
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/46e3571a-9cb5-423f-84a6-6a904a743209)
+![Image](https://dev.epicgames.com/community/api/documentation/image/a0b00dd9-7d8a-4566-87fa-70afcbef34c5)
 
 You can hide or reveal objects by clicking their associated **Eye** button. Accessing an object’s **context menu** can be done by right-clicking that object in the Outliner. You can then perform additional, actor-specific operations from that menu.
 
@@ -152,7 +154,7 @@ To keep your levels organized, you can create, move, and delete content folders.
 
 When you select an actor in the Level Viewport or the Outliner, the **Details** panel will show the settings and properties that affect the actor you selected. By default, it is located on the right side of the Unreal Editor window, under the Outliner panel.
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/491f8e6d-38cd-4973-8661-13dd3d5fe7bf)
+![Image](https://dev.epicgames.com/community/api/documentation/image/b2f21a95-177e-4405-be7e-fb12307298a1)
 
 As shown in the image above:
 
@@ -160,6 +162,6 @@ As shown in the image above:
 | --- | --- |
 | 1 | The ramp object in the Level is highlighted after being selected (clicked on). |
 | 2 | The ramp object is also highlighted in the **Outliner** panel automatically. Selecting an object through the Level Viewport or the Outliner Panel highlights it the same. |
-| 3 | The **Details** panel shows the components and properties of the ramp object. You can modify the properties of an object through the Details panel. To learn more about components, see the [Components Window](https://dev.epicgames.com/documentation/unreal-engine/components-window-in-unreal-engine?application_version=5.8) page. |
+| 3 | The **Details** panel shows the components and properties of the ramp object. You can modify the properties of an object through the Details panel. To learn more about components, see the [Components Window](components-window-in-unreal-engine.md) page. |
 
 You can filter the actor’s properties to view and change by selecting a specific Component at the top of the Details panel. You can lock the current selection into the Details panel, which you can use to highlight other objects while keeping the Details panel locked on the first object.

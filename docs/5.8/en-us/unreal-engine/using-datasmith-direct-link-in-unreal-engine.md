@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of Datasmith Direct Link technology in Unreal Engine.
+
 **Datasmith Direct Link** is a feature found in many Datasmith Exporter plugins that can incrementally update the viewport in an Unreal Engine-based application, such as **Twinmotion**, with the push of a button.
 
 |  |  |
@@ -23,7 +25,7 @@ This link updates your Unreal Engine Level or Twinmotion model, removing the nee
 
 Getting started with the Datasmith Direct Link workflow begins with creating the connection between your 3D application and your Unreal Engine-based application.
 
-1. Download and install the appropriate Datasmith Exporter plugin for your application. You can download the appropriate plugin [here](https://www.unrealengine.com/en-US/datasmith/plugins). For more information on using the Datasmith Exporter plugin with your application, see [Datasmith Software Interop Guides](https://dev.epicgames.com/documentation/unreal-engine/datasmith-software-interop-guides-for-unreal-engine?application_version=5.8).
+1. Download and install the appropriate Datasmith Exporter plugin for your application. You can download the appropriate plugin [here](https://www.unrealengine.com/en-US/datasmith/plugins). For more information on using the Datasmith Exporter plugin with your application, see [Datasmith Software Interop Guides](datasmith-software-interop-guides-for-unreal-engine.md).
 
    ![Archicad Plugin Install](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9d037de3-b9bb-4bb0-a515-59917f32753b/archicad-install.png "Archicad Plugin install")
 
@@ -35,7 +37,7 @@ Getting started with the Datasmith Direct Link workflow begins with creating the
 
    Datasmith options panel in the Collab Viewer template.
 
-   For example, when running a local session in a project setup with the **Collab Viewer** template, press and hold the **spacebar** and select the **Datasmith** options to add one or more Direct Link sources to the Level. For more information on using the Collab Viewer template, see [Collab Viewer Template Quick Start](https://dev.epicgames.com/documentation/unreal-engine/collab-viewer-template-quick-start-in-unreal-engine?application_version=5.8).
+   For example, when running a local session in a project setup with the **Collab Viewer** template, press and hold the **spacebar** and select the **Datasmith** options to add one or more Direct Link sources to the Level. For more information on using the Collab Viewer template, see [Collab Viewer Template Quick Start](collab-viewer-template-quick-start-in-unreal-engine.md).
 4. Back in your source application, sync your Direct Link connection by clicking the Synchronize with Direct Link button.
 
    ![Archicad Toolbar](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/664958cb-8824-447a-8e4d-800503b8d15b/archicad-toolbar.png "The Archicad Datasmith toolbar")
@@ -66,6 +68,6 @@ To use Direct Link in packaged projects, you must take an additional step to ena
 With the Direct Link connection established, you are now able to update your Unreal Engine or Twinmotion models with the push of a button.
 
 ![Direct Link Example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2e392544-d836-4b53-b80c-0194433ec9dc/directlink-example.gif "Example of Direct Link working between Archicad 24 and the Collab Viewer template.")
-
-
-Disabling the **Use Less CPU when in Background** option enables the engine to update the 3D viewport when the Unreal Engine window is not focused and when a Pawn in the level is not possessed. This option is found in the **Editor Preferences** under **General > Performance**.
+> [!TIP]
+>
+> Disabling the **Use Less CPU when in Background** option enables the engine to update the 3D viewport when the Unreal Engine window is not focused and when a Pawn in the level is not possessed. This option is found in the **Editor Preferences** under **General > Performance**.

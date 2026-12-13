@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A guide to set up a material and its mesh for use with texture color painting.
+
 The Texture Color painting mode uses a generated mesh paint texture for static mesh components. For them to correctly display onto a mesh, this requires some additional setup in their materials with the MeshPaintTextureObject material expression and for the static mesh to have a suitable UV setup that works well for mesh texture color painting.
 
 The sections below demonstrate how you should set up a material and mesh to work well with Texture Color painting.
@@ -12,7 +14,9 @@ The sections below demonstrate how you should set up a material and mesh to work
 
 Follow the sections below to set up a material to use the **MeshPaintTextureObject** and **MeshPaintTextureReplace** material expressions.
 
-To learn more about Texture Coloring and Mesh Paint Textures, see [Getting Started with Mesh Texture Color Painting](https://dev.epicgames.com/documentation/unreal-engine/getting-started-with-mesh-texture-color-painting-in-unreal-engine?application_version=5.8).
+> [!NOTE]
+>
+> To learn more about Texture Coloring and Mesh Paint Textures, see [Getting Started with Mesh Texture Color Painting](getting-started-with-mesh-texture-color-painting-in-unreal-engine.md).
 
 ### Adding a Mesh Paint Texture Object to a Material
 
@@ -29,7 +33,9 @@ Follow these steps to setup a material to sample a mesh paint texture associated
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cf4cf3e0-00c0-47e6-8aa0-e65bc58b3ffa/mp-tc-setuvsonmaterial.png)
 
-To learn more about how to set this up, see the section below for [“Setting Up a Mesh for Texture Color Painting”](https://dev.epicgames.com/documentation/unreal-engine/setting-up-a-material-and-mesh-for-texture-color-painting-in-unreal-engine?application_version=5.8#settingupameshfortexturecolorpainting).
+> [!NOTE]
+>
+> To learn more about how to set this up, see the section below for [“Setting Up a Mesh for Texture Color Painting”](setting-up-a-material-and-mesh-for-texture-color-painting-in-unreal-engine.md#settingupameshfortexturecolorpainting).
 
 Once this part is set up in the material graph, you can connect the **RGB** output of the **Texture Sample** node to the **Base Color** input of the main material node. This setup will use just the mesh paint texture for the mesh’s material.
 
@@ -80,7 +86,7 @@ Follow the sections below to set up a mesh to correctly use Texture Color painti
 
 The **UVs** value on the **Texture Sample**node using the **MeshPaintTextureObject** material expression should match the **Mesh Paint Texture Coordinate Index** of the static mesh. This ensures the correct UV of the static mesh is being used by its material to paint to the generated mesh paint texture.
 
-To learn more about the MeshPaintTextureObject material expression, see the section above for ["Setting Up a Texture Painting Material”](https://dev.epicgames.com/documentation/unreal-engine/setting-up-a-material-and-mesh-for-texture-color-painting-in-unreal-engine?application_version=5.8#settingupatexturepaintingmaterial).
+To learn more about the MeshPaintTextureObject material expression, see the section above for ["Setting Up a Texture Painting Material”](setting-up-a-material-and-mesh-for-texture-color-painting-in-unreal-engine.md#settingupatexturepaintingmaterial).
 
 ### Inspecting the Mesh UVs
 
@@ -125,7 +131,9 @@ To generate a new UV set in the Static Mesh Editor:
    * **Source Lightmap Index** uses this UV channel to generate a UV from. Some meshes may have more than one UV, so you can choose one that is most suitable for generating a new UV from. In most cases, UV0 is the best candidate for generating a new UV from.
 4. Set a value (UV Channel) you want to generate the lightmap UV for with the **Destination Lightmap Index**.
 
-   This should automatically be set to the next available UV channel slot to not affect any that are already created for the mesh. You can change this or use this value as needed for your mesh.
+   > [!NOTE]
+   >
+   > This should automatically be set to the next available UV channel slot to not affect any that are already created for the mesh. You can change this or use this value as needed for your mesh.
 5. Click **Apply Changes**.
 
 To see the results, you can use the **UVs** dropdown in the static mesh editor toolbar. Select the UV channel you want to view.
@@ -139,9 +147,9 @@ To set the UV that will be used for texture color painting:
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d2d74306-c958-450a-811e-c2eb997547f9/mp-tc-texturecoordinate.png)
 
-This coordinate index will need to be set on the **UVs** input of the **Texture Sample** node using the **MeshPaintTextureObject** material expression for this setup to be correctly utilized, see the section above for [“Setting Up a Texture Painting Material”](https://dev.epicgames.com/documentation/unreal-engine/setting-up-a-material-and-mesh-for-texture-color-painting-in-unreal-engine?application_version=5.8#settingupatexturepaintingmaterial) to get started.
+This coordinate index will need to be set on the **UVs** input of the **Texture Sample** node using the **MeshPaintTextureObject** material expression for this setup to be correctly utilized, see the section above for [“Setting Up a Texture Painting Material”](setting-up-a-material-and-mesh-for-texture-color-painting-in-unreal-engine.md#settingupatexturepaintingmaterial) to get started.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bee6b404-9ce9-471b-bdbc-eaef86f016de/mp-tc-tetxurecoordinatenode.png)
-
-
-If you’re seeing painting inconsistencies that look related to the UV, check that the **Mesh Paint Texture Coordinate Index** and **Texture Sample** node with the **MeshPaintTextureObject** expression is using the same UV coordinate.
+> [!TIP]
+>
+> If you’re seeing painting inconsistencies that look related to the UV, check that the **Mesh Paint Texture Coordinate Index** and **Texture Sample** node with the **MeshPaintTextureObject** expression is using the same UV coordinate.

@@ -1,6 +1,6 @@
 # Asin
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Asin
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/asin
 
 > Application Version: 5.8
 

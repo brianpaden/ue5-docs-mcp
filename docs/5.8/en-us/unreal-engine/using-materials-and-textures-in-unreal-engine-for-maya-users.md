@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of Unreal Engine's Material System and Textures for Maya users.
+
 The **Material** system in Unreal Engine offers a node-based material editor whereby you connect textures, math operations, parameters, and expressions to create the look of a surface. The material system optimizes and renders materials in real-time.
 
 For a Maya user, this workflow would be most similar to how you build out materials in Hypershade but with some key differences.
@@ -54,10 +56,10 @@ Below are some common input names used with Maya’s Hypershade materials and th
 
 For more information and examples of using these material properties and their inputs in materials, see the following topics:
 
-- [Material Blend Modes](https://dev.epicgames.com/documentation/unreal-engine/material-blend-modes-in-unreal-engine?application_version=5.8)
-- [Material Shading Models](https://dev.epicgames.com/documentation/unreal-engine/shading-models-in-unreal-engine?application_version=5.8)
-- [Material Inputs](https://dev.epicgames.com/documentation/unreal-engine/material-inputs-in-unreal-engine?application_version=5.8)
-- [Material Properties](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-properties?application_version=5.8)
+- [Material Blend Modes](material-blend-modes-in-unreal-engine.md)
+- [Material Shading Models](shading-models-in-unreal-engine.md)
+- [Material Inputs](material-inputs-in-unreal-engine.md)
+- [Material Properties](unreal-engine-material-properties.md)
 
 ### Material Graph
 
@@ -74,9 +76,9 @@ The common node types you’ll use are:
 
 For more information on using logic in the material graph and general functionality here, see the following topics:
 
-- [Using the Main Material Node in the Material Graph](https://dev.epicgames.com/documentation/unreal-engine/using-the-main-material-node-in-unreal-engine?application_version=5.8)
-- [Placing Material Expressions and Functions](https://dev.epicgames.com/documentation/unreal-engine/placing-material-expressions-and-functions-in-unreal-engine?application_version=5.8)
-- [Material Expressions Reference](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-expressions-reference?application_version=5.8)
+- [Using the Main Material Node in the Material Graph](using-the-main-material-node-in-unreal-engine.md)
+- [Placing Material Expressions and Functions](placing-material-expressions-and-functions-in-unreal-engine.md)
+- [Material Expressions Reference](unreal-engine-material-expressions-reference.md)
 
 ## Additional Notes for Materials and Textures
 
@@ -108,9 +110,9 @@ Materials generally require a higher initial setup time and are less performance
 
 For more information on using Materials with Material Instances in your project, see the following topics:
 
-- [Instanced Materials](https://dev.epicgames.com/documentation/unreal-engine/instanced-materials-in-unreal-engine?application_version=5.8)
-- [Material Instance Editor Interface](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-instance-editor-ui?application_version=5.8)
-- [Creating and Using Material Instances](https://dev.epicgames.com/documentation/unreal-engine/creating-and-using-material-instances-in-unreal-engine?application_version=5.8)
+- [Instanced Materials](instanced-materials-in-unreal-engine.md)
+- [Material Instance Editor Interface](unreal-engine-material-instance-editor-ui.md)
+- [Creating and Using Material Instances](creating-and-using-material-instances-in-unreal-engine.md)
 
 ### Textures
 
@@ -131,8 +133,8 @@ You can do the following to optimize and work more efficiently with textures in 
 
 For more information on using textures in Unreal Engine, see the following topics:
 
-- [Using Textures in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/textures-in-unreal-engine?application_version=5.8)
-- [Texture Asset Editor Overview](https://dev.epicgames.com/documentation/unreal-engine/texture-asset-editor-in-unreal-engine?application_version=5.8)
+- [Using Textures in Unreal Engine](textures-in-unreal-engine.md)
+- [Texture Asset Editor Overview](texture-asset-editor-in-unreal-engine.md)
 
 ### Substrate Material Framework
 
@@ -140,7 +142,7 @@ Unreal Engine’s **Substrate Material Framework** is an approach to authoring m
 
 ![Unreal Engine Substrate Material](https://dev.epicgames.com/community/api/documentation/image/6b730c6b-133d-409e-8000-51a85c913920)
 
-For more information on using Substrate in your projects and material creation workflows, see [Substrate Material Overview](https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-substrate-materials-in-unreal-engine).
+For more information on using Substrate in your projects and material creation workflows, see [Substrate Material Overview](overview-of-substrate-materials-in-unreal-engine.md).
 
 ### Physically Based Rendering with Materials
 
@@ -152,8 +154,8 @@ The key principles to think about when working with PBR materials in Unreal Engi
 - **Consistency**with materials to look correct across different scenes and lighting scenarios.
 - A **Simplified Workflow** whereby artists define materials by their physical properties instead of arbitrary values, which can reduce the guesswork of shading and lighting adjustments in a real-time environment with instant feedback in the scene.
 
-For more information, see [Physically Based Materials](https://dev.epicgames.com/documentation/unreal-engine/physically-based-materials-in-unreal-engine?application_version=5.8).
+For more information, see [Physically Based Materials](physically-based-materials-in-unreal-engine.md).
 
 ## Next Page
 
-- [Related Document](en-us/unreal-engine/lighting-and-rendering-in-unreal-engine-for-maya-users.md)
+- [Lighting and Rendering in Unreal Engine for Maya Users](lighting-and-rendering-in-unreal-engine-for-maya-users.md) — An overview of Unreal Engine's lighting and rendering features for Maya users.

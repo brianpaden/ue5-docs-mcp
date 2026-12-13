@@ -1,8 +1,10 @@
 # Inverse
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Inverse
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/inverse
 
 > Application Version: 5.8
+
+Returns the inverse value Returns the negative value Returns the inverted transform of the input
 
 ### Description
 

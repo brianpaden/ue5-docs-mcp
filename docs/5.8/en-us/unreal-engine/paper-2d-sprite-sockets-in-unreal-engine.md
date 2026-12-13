@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to attach objects to sockets defined in a Paper 2D Sprite.
+
 On this page you will learn how to add sockets to sprites then access those sockets from within a Blueprint which you can attach an object to. You can spawn particle effects from sprite sockets (such as a character on fire), attach a weapon to a character's hand (like a gun or sword) or any number of different items that you want to spawn and attach to a sprite's socket.
 
 For this example we will attach a hat to our character's head.
@@ -31,7 +33,9 @@ A quick way to do this would be to use the **Property Matrix**.
 
    By opening the **Property Matrix** we can modify each of these sprites at the same time which will save time.
 
-   We also selected the sprite which we already added a socket to for reference so all 8 frames are selected.
+   > [!NOTE]
+   >
+   > We also selected the sprite which we already added a socket to for reference so all 8 frames are selected.
 3. Inside the **Property Matrix**, select each of your sprites (which do not have sockets) then click the **+** to add sockets to them.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e8cf7f2a-9260-4a90-b44a-b0e9628783de/addsockets.png)
@@ -44,9 +48,9 @@ A quick way to do this would be to use the **Property Matrix**.
 6. Open up each of the sprites in your animation to ensure that a socket has been added to each.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ae10d348-fe6a-4a96-b016-818035e06fb8/addsockets4.png)
-
-
-   You may need to adjustment the socket location per sprite to ensure it is at the desired location for that frame.
+   > [!NOTE]
+   >
+   > You may need to adjustment the socket location per sprite to ensure it is at the desired location for that frame.
 
 Now that we have a socket attached to each frame of our Flipbook, we can tell our Blueprint to spawn an Actor at the socket location.
 
@@ -64,5 +68,7 @@ Now that we have a socket attached to each frame of our Flipbook, we can tell ou
 
    Your setup should look similar to above. For example we are just spawning a Blueprint called **Hat\_BP** which is a Blueprint containing a Sprite Component of a hat that we are attaching to our character at the **HatSocket** location we've created. The same process we took above for our idle frames, we've done for our run frames so that we end up with a character that wears a hat in our game (as seen below).
 6. Once you **Compile** and play in the editor, the Actor Class spawned will spawn at the socket location and become attached.
+
+   [Video: https://www.youtube.com/watch?v=\_UwQz20VxYc](https://www.youtube.com/watch?v=_UwQz20VxYc)
 
 You could add a socket to a sprite and attach any number of different things in that socket, whether or not the sprite is part of a Flipbook and is animated as well as what goes in the socket is entirely up to you.

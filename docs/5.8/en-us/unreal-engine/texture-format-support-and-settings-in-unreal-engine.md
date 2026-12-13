@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for supported texture formats and file types and their configuration.
+
 One of the biggest contributors to any digital projects memory footprint comes from the size and amount of Textures used. Luckily Unreal Engine has a very robust system for non-destructively reducing Texture size across all your projects Textures. In the following page we will take a look at these systems and how you can use them to reduce your projects Texture memory requirements.
 
 ## Texture Resolution
@@ -31,6 +33,8 @@ With the release of UE 4.8 you can now modify your projects to use Textures up t
 ```
 
 Once you have added the section you want to increase the size for, save the file and restart the Editor. When the Editor restarts any Textures that were imported at a size of 8192 should now show 8192 as the size of LOD 1, instead of being clamped to a maximum of 4096. In the following example image we have modified the BaseDeviceProfiles.ini file in a project to allow for the use of Textures that are up to 8192 in size. When the texture, Texture\_8k\_Test is loaded we can see that both the imported and displayed texture size are at 8192.
+
+![TextureLOD_8k.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/da1dde54-ed5e-4250-94ae-5d09d36242ac/texturelod_8k.png)
 
 Click image for full size.
 

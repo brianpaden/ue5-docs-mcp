@@ -1,8 +1,10 @@
 # AppendCollections
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/AppendCollections
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/appendcollections
 
 > Application Version: 5.8
+
+AppendCollections (v1) Description for this node
 
 ### Description
 

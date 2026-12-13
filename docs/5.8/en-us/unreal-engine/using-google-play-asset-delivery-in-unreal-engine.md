@@ -4,28 +4,14 @@
 
 > Application Version: 5.8
 
+API reference and implementation guidelines for the GooglePAD API
+
 **Google Play Asset Delivery (GooglePAD)** is the Google Play Store's solution for delivering asset packs to applications once they are installed on a device. This solution is intended for use alongside the **Android App Bundle** distribution format. While the App Bundle distributes a customized .apk to the end user, handling code and binaries for the initial installation, the Play Asset Delivery system provides models, textures, sounds, shaders, and other large asset files separately from the .apk. This makes it possible for apps distributed through Google Play to manage the space taken up by content by delivering content as it is needed.
 
 **Unreal Engine** includes GooglePAD integration through a plugin, making this system simple to implement in your own projects. This plugin provides a function library with calls for managing downloads and requesting information from the Play Asset Delivery system. `UGooglePADFunctionLibrary` is available in both C++ and Blueprint.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For additional information on shipping with Android App Bundles, see the page on <a data-document-id=\"3235551\" href=\"https://dev.epicgames.com/documentation/unreal-engine/packaging-android-projects-in-unreal-engine?application_version=5.8\">Packaging Android Projects</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For additional information on shipping with Android App Bundles, see the page on [Packaging Android Projects](https://dev.epicgames.com/documentation/unreal-engine/packaging-android-projects-in-unreal-engine?application_version=5.8).
 
 ## Enabling the GooglePAD Plugin
 
@@ -90,61 +76,41 @@ Replace [assetpackname] with the name of the asset pack that the chunks will be 
 
 Finally, you need to add a build.gradle file in the asset pack folder containing the following code:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "apply plugin: &#39;com.android.asset-pack&#39;\n\n\tdef fileparts = projectDir.absolutePath.replaceAll(&#39;\\\\\\\\&#39;, &#39;/&#39;).tokenize(&#39;/&#39;)\n\tdef assetPackName = fileparts[fileparts.size()-1]\n\tdef assetPackType = fileparts[fileparts.size()-2]\n\n\tassetPack {\n\t\tpackName = assetPackName\n\t\tdynamicDelivery {\n\t\t\tdeliveryType = assetPackType\n",
-  "lines_of_code": 13,
-  "id": 185501,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODU1MDEsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNzozMCswMDowMCJ9--9eb1179ddee670f4a2d57f713d769ead01d42270defaf25dd8dc2b7f13bd7518",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+apply plugin: 'com.android.asset-pack'
+
+	def fileparts = projectDir.absolutePath.replaceAll('\\\\', '/').tokenize('/')
+	def assetPackName = fileparts[fileparts.size()-1]
+	def assetPackType = fileparts[fileparts.size()-2]
+
+	assetPack {
+		packName = assetPackName
+		dynamicDelivery {
+			deliveryType = assetPackType
 ```
+
+<!-- truncated: 10 of 13 lines --> — see [source](using-google-play-asset-delivery-in-unreal-engine.md)
 
 After you have met these requirements, package the project as an app bundle again, and it will include each of these asset packs in your build. When you upload the App Bundle to the Google Play Store, the asset packs will be available for download using the GooglePAD API.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This workflow will be streamlined further in Unreal Engine 4.26.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This workflow will be streamlined further in Unreal Engine 4.26.
 
 ## Excluding Chunks From the OBB File
 
 By default, .pak files are included in the OBB file generated alongside your project. To exclude them, you need to open your `DefaultEngine.ini` file and filter them using OBB filters under Android Runtime Settings.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "[/Script/AndroidRuntimeSettings.AndroidRuntimeSettings]\n\t+ObbFilters=&quot;-*pakchunk1*&quot;\n\t+ObbFilters=&quot;-*pakchunk2*&quot;\n\t+ObbFilters=&quot;-*pakchunk3*&quot;\n\t+ObbFilters=&quot;-*pakchunk4*&quot;\n\t+ObbFilters=&quot;-*pakchunk5*&quot;\n\t+ObbFilters=&quot;-*pakchunk6*&quot;\n\t+ObbFilters=&quot;-*pakchunk7*&quot;\n\t+ObbFilters=&quot;-*pakchunk8*&quot;\n\t+ObbFilters=&quot;-*pakchunk9*&quot;",
-  "lines_of_code": 10,
-  "id": 185502,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODU1MDIsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNzozMCswMDowMCJ9--ab3b9d4e41418aa97263818ff3e3cd76123a1f8c73bc649bcbde484f8b326131",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+[/Script/AndroidRuntimeSettings.AndroidRuntimeSettings]
+	+ObbFilters="-*pakchunk1*"
+	+ObbFilters="-*pakchunk2*"
+	+ObbFilters="-*pakchunk3*"
+	+ObbFilters="-*pakchunk4*"
+	+ObbFilters="-*pakchunk5*"
+	+ObbFilters="-*pakchunk6*"
+	+ObbFilters="-*pakchunk7*"
+	+ObbFilters="-*pakchunk8*"
+	+ObbFilters="-*pakchunk9*"
 ```
 
 In the example above, the OBB filters will catch any .pak files containing any of the text provided. For instance, `+ObbFilters="-*pakchunk1*"` will omit any pak file whose name contains "pakchunk1".
@@ -203,7 +169,7 @@ The function `RequestInfo` takes in a `TArray` of asset pack names and returns a
 
 The function `RequestDownload` takes in a `TArray` of strings representing the names of the asset packs you would like to download, then sends a request to the remote service to begin downloading those asset packs. If `RequestDownload` shows no errors, the asset packs will be downloaded and transferred to the app asynchronously in the background.
 
-Because this functionality is asynchronous, the `RequestDownload` function does not return information about the downloaded asset pack, other than an error code denoting whether the request was successful. You must use the functions detailed in the [Monitoring Download Status](https://dev.epicgames.com/documentation/unreal-engine/using-google-play-asset-delivery-in-unreal-engine?application_version=5.8#monitoring-download-status) section below to check for the download's current status, and to access the asset pack itself you must use `GetAssetPackLocation` once the download is complete.
+Because this functionality is asynchronous, the `RequestDownload` function does not return information about the downloaded asset pack, other than an error code denoting whether the request was successful. You must use the functions detailed in the [Monitoring Download Status](using-google-play-asset-delivery-in-unreal-engine.md#monitoring-download-status) section below to check for the download's current status, and to access the asset pack itself you must use `GetAssetPackLocation` once the download is complete.
 
 The function `CancelDownload` also uses a list of asset pack names, and will cancel downloading the designated asset packs.
 

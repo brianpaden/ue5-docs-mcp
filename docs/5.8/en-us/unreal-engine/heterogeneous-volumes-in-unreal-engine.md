@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-The Heterogeneous Volume actor is used to render volume-domain materials that sample [Sparse Volume Textures](https://dev.epicgames.com/documentation/unreal-engine/sparse-volume-textures-in-unreal-engine?application_version=5.8). This actor supports rendering volumes in real-time and with the [Path Tracer](https://dev.epicgames.com/documentation/unreal-engine/path-tracer-in-unreal-engine?application_version=5.8). Heterogeneous Volume actors can render static or animated sparse volume texture materials.
+Use the Heterogeneous Volume component to render volume-domain materials that sample from Sparse Volume Textures.
+
+The Heterogeneous Volume actor is used to render volume-domain materials that sample [Sparse Volume Textures](sparse-volume-textures-in-unreal-engine.md). This actor supports rendering volumes in real-time and with the [Path Tracer](path-tracer-in-unreal-engine.md). Heterogeneous Volume actors can render static or animated sparse volume texture materials.
 
 [Video: V_nLswiz](https://dev.epicgames.com/community/api/cms/videos/V_nLswiz/embed.html)
 
@@ -14,9 +16,9 @@ The Heterogeneous Volume actor is used to render volume-domain materials that sa
 
 Use the following workflow to get using Heterogeneous Volumes in your project:
 
-- [Import a VDB to create a Sparse Volume Texture asset in Unreal Engine.](https://dev.epicgames.com/documentation/unreal-engine/heterogeneous-volumes-in-unreal-engine?application_version=5.8)
-- [Set up a Volume-domain material that samples an SVT asset.](https://dev.epicgames.com/documentation/unreal-engine/heterogeneous-volumes-in-unreal-engine?application_version=5.8)
-- [Add a Heterogeneous Volume Actor to the scene and assign an SVT material to it.](https://dev.epicgames.com/documentation/unreal-engine/heterogeneous-volumes-in-unreal-engine?application_version=5.8)
+- [Import a VDB to create a Sparse Volume Texture asset in Unreal Engine.](heterogeneous-volumes-in-unreal-engine.md)
+- [Set up a Volume-domain material that samples an SVT asset.](heterogeneous-volumes-in-unreal-engine.md)
+- [Add a Heterogeneous Volume Actor to the scene and assign an SVT material to it.](heterogeneous-volumes-in-unreal-engine.md)
 
 ### Importing VDB Files
 
@@ -35,49 +37,17 @@ You have the option of importing a static or animated VDB file. Static VDBs only
 
 VDBs can include different attributes stored with their data. These can be split between Attributes A and Attribute B. The general recommendation is to split the incoming data across two sampling attributes where the first attribute data is imported as 8-bit unorm and the second attribute data is 16-bit float.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For projects at Epic Games, we prefer to push density as an 8-bit unorm and pass all other data through the 16-bit float attribute list during import.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For projects at Epic Games, we prefer to push density as an 8-bit unorm and pass all other data through the 16-bit float attribute list during import.
 
 Imported transforms are applied automatically with a heterogeneous volume. If the transforms were authored with the pivot being at the origin, which is usually one of the corners of the volume, you can check the box for Pivot at Centroid to move the pivot to the center of the volume. However, be aware that forcing the pivot to the volume’s center may end up breaking transforms.
 
-For more information specific to importing and using sparse volume textures, see [Sparse Volume Textures](https://dev.epicgames.com/documentation/unreal-engine/sparse-volume-textures-in-unreal-engine?application_version=5.8).
+For more information specific to importing and using sparse volume textures, see [Sparse Volume Textures](sparse-volume-textures-in-unreal-engine.md).
 
 ### Setting up a SVT Material
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For detailed information about setting up a material with an SVT and using it within a material, see <a data-document-id=\"4987061\" href=\"https://dev.epicgames.com/documentation/unreal-engine/sparse-volume-textures-in-unreal-engine?application_version=5.8\">Sparse Volume Textures</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For detailed information about setting up a material with an SVT and using it within a material, see [Sparse Volume Textures](sparse-volume-textures-in-unreal-engine.md).
 
 Heterogeneous Volumes require a volume-based material that samples an sparse volume texture. These materials use the **Sparse Volume Texture Sample** node to sample an SVT, which you can use in conjunction with Heterogeneous Volumes, Volumetric Fog, and Volumetric Clouds, or any volume-based material.
 
@@ -152,30 +122,14 @@ To render heterogeneous volumes with the path tracer, enable the following:
 - **Project Settings** Set the Default RHI to **DirectX 12**. Enable **Heterogeneous Volumes** (on by default). Enable **Support Hardware Ray Tracing**. Enable **Path Tracing**
 - **Plugins** [Optional] Niagara Fluids
 
-For a complete list of specifications, see [Path Tracer](https://dev.epicgames.com/documentation/unreal-engine/path-tracer-in-unreal-engine?application_version=5.8).
+For a complete list of specifications, see [Path Tracer](path-tracer-in-unreal-engine.md).
 
 ### Heterogeneous Volumes with Niagara Fluids
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Niagara Fluids plugin must be enabled to use this feature. For more information, see <a data-document-id=\"3226914\" href=\"https://dev.epicgames.com/documentation/unreal-engine/niagara-fluids-in-unreal-engine?application_version=5.8\">Niagara Fluids</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> The Niagara Fluids plugin must be enabled to use this feature. For more information, see [Niagara Fluids](niagara-fluids-in-unreal-engine.md).
 
-To render with [Niagara Fluids](https://dev.epicgames.com/documentation/unreal-engine/niagara-fluids-in-unreal-engine?application_version=5.8), follow these steps:
+To render with [Niagara Fluids](niagara-fluids-in-unreal-engine.md), follow these steps:
 
 1. Create a new Niagara Fluid in the Content Browser.
 2. In the Niagara picker window, select **New system from a template or behavior example** and click **Next**.
@@ -188,7 +142,7 @@ To render with [Niagara Fluids](https://dev.epicgames.com/documentation/unreal-e
 
 ### Heterogeneous Volumes with Sparse Volume Textures
 
-To render with [Sparse Volume Textures](https://dev.epicgames.com/documentation/unreal-engine/sparse-volume-textures-in-unreal-engine?application_version=5.8), follow these steps:
+To render with [Sparse Volume Textures](sparse-volume-textures-in-unreal-engine.md), follow these steps:
 
 1. Import a VDB file and set up a sparse volume texture material to display it.
 2. In the Level editor, use the **Place Actors** panel to add a **Heterogeneous Volume** actor to the scene.
@@ -234,26 +188,10 @@ Heterogeneous Volume actors have the following project settings. These are found
 
 **Path Tracer:**
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This feature is experimental.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> This feature is experimental.
 
-- **Blocky or blurry heterogeneous volumes** The default shading rate for heterogeneous volume rendering is 4, to support interactive path tracing. Lowering the shading rate to 1 removes perceptible artifacts, but requires increased memory to correctly render. The recommended cinematic default shading rate is 1, and the recommended default memory limit is 512. We recommend setting these in the [Movie Render Queue](https://dev.epicgames.com/documentation/unreal-engine/movie-render-pipeline-in-unreal-engine?application_version=5.8) settings when rendering.
+- **Blocky or blurry heterogeneous volumes** The default shading rate for heterogeneous volume rendering is 4, to support interactive path tracing. Lowering the shading rate to 1 removes perceptible artifacts, but requires increased memory to correctly render. The recommended cinematic default shading rate is 1, and the recommended default memory limit is 512. We recommend setting these in the [Movie Render Queue](movie-render-pipeline-in-unreal-engine.md) settings when rendering.
 - **Missing voxels in renders** Lowering the shading rate of the world-space and frustum-aligned voxel grids may attempt to allocate more bottom-level voxels than allowed by the imposed memory limit. In these instances, voxels will not be allocated and portions of the volume will be missing. At this time, you must use more bottom-level memory or raise the shading rate.
 - **Overlapping heterogeneous volumes appear blocky** Bottom-level voxel data in the world-space voxel grid is aggregated if the region is determined to be homogeneous. Homogeneous detection is performed within the confines of a single volume and may be improperly aggregated in the presence of overlapping volumes within the same region. You can prevent aggregation by setting `r.HeterogeneousVolumes.Tessellation.BottomLevelGrid.HomogeneousAggregation` to `0` to disable it.
 - **Screen door effect with Niagara Fluid** Niagara systems only trigger path tracing invalidation events when the Niagara Editor is open. Having the editor open allows the animation to be viewed correctly in the path tracer. When the editor is closed, the path tracer continues to accumulate samples throughout the animation.
@@ -270,5 +208,5 @@ You can enable support for indirect lighting with heterogeneous volumes with the
 
 ## Additional Resources
 
-- Niagara Fluids Plugin The Niagara Fluids plugin includes examples that can be used with heterogeneous volume rendering. Enable the plugin in your project and create a new Niagara system from the provided templates. For more information, see [Niagara Fluids](https://dev.epicgames.com/documentation/unreal-engine/niagara-fluids-in-unreal-engine?application_version=5.8)
+- Niagara Fluids Plugin The Niagara Fluids plugin includes examples that can be used with heterogeneous volume rendering. Enable the plugin in your project and create a new Niagara system from the provided templates. For more information, see [Niagara Fluids](niagara-fluids-in-unreal-engine.md)
 - The VDB files used in the examples in this page are from JangaFX's free VDB set created with EmberGen. Download their free examples [here](https://jangafx.com/software/embergen/download/free-vdb-animations/).

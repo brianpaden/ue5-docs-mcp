@@ -1,6 +1,6 @@
 # Add Multiple Tags
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/AddMultipleTags
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/addmultipletags
 
 > Application Version: 5.8
 

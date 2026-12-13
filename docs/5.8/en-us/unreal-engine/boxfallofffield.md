@@ -1,8 +1,10 @@
 # BoxFalloffField
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/BoxFalloffField
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/boxfallofffield
 
 > Application Version: 5.8
+
+BoxFalloffField (v1) BoxFalloff Field Dataflow node
 
 ### Description
 

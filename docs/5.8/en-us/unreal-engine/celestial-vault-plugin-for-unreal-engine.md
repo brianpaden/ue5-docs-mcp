@@ -4,26 +4,12 @@
 
 > Application Version: 5.8
 
-The Sun Moon Day Sequence Actor provided in the **[Day Sequence](https://dev.epicgames.com/documentation/unreal-engine/day-sequence-time-of-day-plugin-for-unreal-engine?application_version=5.8)** plugin is ideal for artistic skies, but it lacks the exact locations of the celestial bodies, which are required for more accurate simulation or architectural projects.
+You can use the Celestial Vault plugin to implement a time of day system using an accurate representation of the day and night sky including the solar system.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This plugin is an implementation of a Day Sequence with more scientific considerations. Ensure you are familiar with <a data-document-id=\"3940519\" href=\"https://dev.epicgames.com/documentation/unreal-engine/day-sequence-time-of-day-plugin-for-unreal-engine?application_version=5.8\">Day Sequence</a> before using this plugin.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+The Sun Moon Day Sequence Actor provided in the **[Day Sequence](day-sequence-time-of-day-plugin-for-unreal-engine.md)** plugin is ideal for artistic skies, but it lacks the exact locations of the celestial bodies, which are required for more accurate simulation or architectural projects.
+
+> [!NOTE]
+> This plugin is an implementation of a Day Sequence with more scientific considerations. Ensure you are familiar with [Day Sequence](day-sequence-time-of-day-plugin-for-unreal-engine.md) before using this plugin.
 
 The **Celestial Vault** plugin offers the following additional considerations for more accurate representations of the sky:
 
@@ -33,24 +19,8 @@ The **Celestial Vault** plugin offers the following additional considerations 
 - The Moon, with its appropriate phases based on the Ephemeris. (Manual Control is still possible.)
 - All lighting units are set according to the real-life physical units, with a large luminance difference between Day and Night.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The focus has been set on the Solar System as seen from the Earth, using the same Geocentric approach as Plato. A Heliocentric approach allowing travel between planets has not yet been considered.&nbsp;",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The focus has been set on the Solar System as seen from the Earth, using the same Geocentric approach as Plato. A Heliocentric approach allowing travel between planets has not yet been considered.
 
 ## Enabling Celestial Vault Day Sequence in a Project
 
@@ -60,43 +30,11 @@ To start using the Celestial Vault Day Sequence Actor in your scene, you must fi
 
 _Enable the Celestial Vault Plugin_
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You don't need to enable the DaySequence plugin separately. Celestial Vault depends on it, so DaySequence is enabled along with Celestial Vault.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You don't need to enable the DaySequence plugin separately. Celestial Vault depends on it, so DaySequence is enabled along with Celestial Vault.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can enable the <a data-document-id=\"3224462\" href=\"https://dev.epicgames.com/documentation/unreal-engine/georeferencing-a-level-in-unreal-engine?application_version=5.8\">GeoReferencing</a> plugin to use in conjunction with the Celestial Vault plugin. When doing so, be sure to set them to the same referenced locations.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> You can enable the [GeoReferencing](georeferencing-a-level-in-unreal-engine.md) plugin to use in conjunction with the Celestial Vault plugin. When doing so, be sure to set them to the same referenced locations.
 
 ## Working with the Day Sequence Actor
 
@@ -127,106 +65,17 @@ Follow these steps to get started:
 
 _Create Celestial Vault Day Sequence Actor_
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This system uses physically accurate units for the lights' intensities and bodies' luminances. There is a huge dynamic range between night and Day (EV100 ranging from -7 to 14).&nbsp;",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "To accommodate this, special values of the HDR Eye adaptation and Local Exposure settings are needed. The actor already includes a preconfigured Postprocess Volume Component of infinite extent.&nbsp;",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "You can use it for your project, but if you want to have your own, make sure that you disable this one. Either the actor or the various materials allows you to work with other fake units.&nbsp;",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_table",
-      "widths": null,
-      "rows": [
-        [
-          [
-            {
-              "type": "image",
-              "image_id": 27101767,
-              "caption": "",
-              "alt_text": "",
-              "image": {
-                "id": 27101767,
-                "file_name": "image_3.png",
-                "file_size": 87652,
-                "content_type": "image/png",
-                "created_at": "2026-11-09T18:02:59.098+00:00",
-                "height": 1053,
-                "width": 856,
-                "storage_key": "31218c01-6e84-4c3b-8cc2-94b7743f619d",
-                "context": "documentation"
-              },
-              "storage_key": "31218c01-6e84-4c3b-8cc2-94b7743f619d",
-              "context": "documentation",
-              "width": null,
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ],
-          [
-            {
-              "type": "image",
-              "image_id": 27101768,
-              "caption": "",
-              "alt_text": "",
-              "image": {
-                "id": 27101768,
-                "file_name": "image_4.png",
-                "file_size": 101566,
-                "content_type": "image/png",
-                "created_at": "2026-11-09T18:02:59.190+00:00",
-                "height": 1232,
-                "width": 854,
-                "storage_key": "7bdbfb12-72eb-4a7f-b346-ba7b879fbfeb",
-                "context": "documentation"
-              },
-              "storage_key": "7bdbfb12-72eb-4a7f-b346-ba7b879fbfeb",
-              "context": "documentation",
-              "width": null,
-              "settings": {
-                "is_hidden": false
-              }
-            }
-          ]
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "And because the eye adaptation will take a while to adjust, consider increasing the Speed Up and Speed Down values when working.&nbsp;",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> This system uses physically accurate units for the lights' intensities and bodies' luminances. There is a huge dynamic range between night and Day (EV100 ranging from -7 to 14).
+>
+> To accommodate this, special values of the HDR Eye adaptation and Local Exposure settings are needed. The actor already includes a preconfigured Postprocess Volume Component of infinite extent.
+>
+> You can use it for your project, but if you want to have your own, make sure that you disable this one. Either the actor or the various materials allows you to work with other fake units.
+>
+> | ![Image](https://dev.epicgames.com/community/api/documentation/image/31218c01-6e84-4c3b-8cc2-94b7743f619d) | ![Image](https://dev.epicgames.com/community/api/documentation/image/7bdbfb12-72eb-4a7f-b346-ba7b879fbfeb) |
+> | --- | --- |
+>
+> And because the eye adaptation will take a while to adjust, consider increasing the Speed Up and Speed Down values when working.
 
 ### Working with the Actor Properties
 
@@ -252,7 +101,7 @@ The system automatically determines whether the current date falls within the DS
 | **Use Current Date** | When checked, the system will be initialized with the Year, Month, and Day of your computer. It won’t consider your Time Zone or Daylight Saving time, though. |
 | **Year** | A Year to display the sky for. |
 | **Month** | A Month to display the sky for. |
-| **Day** | A Day to display the sky for. |
+| **Day** | A Day to display the sky for. > [!NOTE] > A time is not required since it’s defined by the TOD Time scrubber. This is supposed to be the Local Time at the location. |
 | **Sequence Loop Count** | The number of days elapsed since the called to Play(). This is Read Only. |
 | Daylight Savings |   |
 | **Daylight Savings Mode** | Define how the Daylight Savings are taken into consideration: **None:** No DST is applied. **Automatic:** Use the Latitude property to determine the hemisphere you are in. **Northern Hemisphere:** Manually set the hemisphere rules. DST typically observed during April - October. Southern: Manually set the hemisphere rules. DST typically observed October - March. The following year is used to compute the end date. |
@@ -392,24 +241,8 @@ A Data Table for Planets needs to contain the following fields:
 - **Radius**: Planet radius (km)
 - **TextureColumnIndex**: Index of the planet texture in the global planets Atlas.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The planets are rendered using plane impostors, with a shader scaling them so that they always have a minimum size in pixels on screen. The Planets Scale property effect is visible only if the planet's true size is above this pixel size, depending on its radius, distance, and camera FOV.&nbsp;",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The planets are rendered using plane impostors, with a shader scaling them so that they always have a minimum size in pixels on screen. The Planets Scale property effect is visible only if the planet's true size is above this pixel size, depending on its radius, distance, and camera FOV.
 
 ![Results](https://dev.epicgames.com/community/api/documentation/image/eeb6408e-0001-4cf0-8fa4-84bde5247423)
 
@@ -433,7 +266,7 @@ It also enables you to set the base values for Sun and Moon directional lights.
 | **Planets Vault Percentage** | Percentage of the Vault Sphere radius where the Planets will be generated. |
 | **Moon Vault Percentage** | Percentage of the Vault Sphere radius where the Moon will be generated. |
 | **Observer Based Effects Movement Threshold** | Some effects are based on the Observer location. (SkyAtmosphere Radius, Light Directions, DeepSky Parallax-avoidance Location). We don't need to adjust them every frame, so we trigger an update only if the observer has moved by more than this threshold since the last update. |
-| **Adjust Sky Atmosphere To Local Radius** | When checked, the SkyAtmosphere radius is adjusted to the earth ellipsoid radius for the current observer's latitude and Longitude. |
+| **Adjust Sky Atmosphere To Local Radius** | When checked, the SkyAtmosphere radius is adjusted to the earth ellipsoid radius for the current observer's latitude and Longitude. > [!NOTE] > Not needed for applications staying close to the Origin. |
 | **Adjust Sky Atmosphere Fade Min Altitude** | When the observer is in space, we need to use the major ellipsoid radius for the atmosphere to avoid artifacts. This min value control the altitudes at which we’ll progressively fade the radius to its maximum. |
 | **Adjust Sky Atmosphere Fade Max Altitude** | When the observer is in space, we need to use the major ellipsoid radius for the atmosphere to avoid artifacts. This max value control the altitudes at which we’ll progressively fade the radius to its maximum. |
 | **Sun Light Intensity** | Physically correct Sun light intensity (default: 120000 Lux). |
@@ -466,52 +299,16 @@ The system is currently limited to Earth’s moon only, so options are limited.
 | **Moon Offset to Sun's Right Ascension** | Horizontal offset of the Moon location relative to the sun, in hours. (1 hour = 15°). If this offset is 3h, the Moon will follow the Sun with a 45° offset, passing the horizon 3 hours after the Sun. |
 | **Moon Offset to Sun's Declination** | Vertical offset of the Moon location relative to the sun, in Degrees. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "By default, the Moon location and phase are automatically computed, and nothing has to be done. But in some Training & Simulation use cases, it’s important to control the brightness at night, because visibility during a dark night or during a light night is very different!",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Finding the exact day on a calendar that would put the Moon in the right phase and at the right position is often cumbersome, so the Manual Control option helps to cover this use case.&nbsp;",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Having an offset to the Sun is the easiest way to do this from a user perspective. It’s intuitive, whatever your hemisphere, your latitude, the current day duration…&nbsp;",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "But note that it can have uncontrolled visual effects that you should be aware of: Let’s say you set an offset of 3h. The Moon will be on “the left side” of the Sun. In this case, the Sun light should produce a waxing crescent. So, avoid setting a Moon age value over 0.75. In the extreme case, you could have a full Moon located close to the Sun, which never happens. Take care of this if you want to have a minimum of realism.&nbsp;",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Because of the requirement for Manual control, the Moon is rendered using a plane with a custom material rather than a 3D Sphere.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> By default, the Moon location and phase are automatically computed, and nothing has to be done. But in some Training & Simulation use cases, it’s important to control the brightness at night, because visibility during a dark night or during a light night is very different!
+>
+> Finding the exact day on a calendar that would put the Moon in the right phase and at the right position is often cumbersome, so the Manual Control option helps to cover this use case.
+>
+> Having an offset to the Sun is the easiest way to do this from a user perspective. It’s intuitive, whatever your hemisphere, your latitude, the current day duration…
+>
+> But note that it can have uncontrolled visual effects that you should be aware of: Let’s say you set an offset of 3h. The Moon will be on “the left side” of the Sun. In this case, the Sun light should produce a waxing crescent. So, avoid setting a Moon age value over 0.75. In the extreme case, you could have a full Moon located close to the Sun, which never happens. Take care of this if you want to have a minimum of realism.
+>
+> Because of the requirement for Manual control, the Moon is rendered using a plane with a custom material rather than a 3D Sphere.
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/1134cb7b-92dd-4ba7-9853-927e39934a02)
 
@@ -544,24 +341,8 @@ The **MI\_CelestialVault** material is a multi-texture material that also contai
 | Grid Intensity | Brightness factor of the sole Celestial Grid texture |
 | Grid Texture | Replacement texture for the Celestial Grid. Needs to be in Celestial Coordinates. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Medium textures a provided with the system, but you can find higher resolutions here: https://svs.gsfc.nasa.gov/4851/&nbsp;",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Medium textures a provided with the system, but you can find higher resolutions here: https://svs.gsfc.nasa.gov/4851/
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/638aadbc-21b6-4df1-b0c2-eab2ad1b3a9b)
 
@@ -591,7 +372,7 @@ Ultimately, it has a more scientifically accurate result, and looks better, what
 | **Mask Falloff** | Exponential value applied to the Mask color and alpha to increase/decrease the contrast |
 | **Base Angular Size** | The Stars' size in 1/10th of a degree. This is used to compute a solid angle and to apply a proper scale factor based on the screen resolution. The star size is **not** dependent on the magnitude. Only the pixel's brightness is. |
 | **Maximum Pixel Size** | The upper clamping value for the star size (in pixels). |
-| **Minimum Pixel Size** | The lower clamping value for the star size (in pixels. |
+| **Minimum Pixel Size** | The lower clamping value for the star size (in pixels. > [!TIP] > Keep a minimum size of a few pixels to avoid TSR effects. |
 
 Additional notes about this material:
 
@@ -669,24 +450,8 @@ The Moon is rendered using a plane, and we reconstruct its volume on the MI\_Moo
 | **LightDark Transition Smoothness** | Artistic coefficient to control the smoothness of the lighting transition between the lit and unlit parts of the Moon's surface. |
 | **Normal Map Intensity** | Artistic coefficient to strengthen/soften the crater effects. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Medium textures are provide with this system for the Moon. But, you can find higher resolution options <a href=\"https://svs.gsfc.nasa.gov/4720/\">NASA Scientific Visualization Studio CGI Moon Kit</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Medium textures are provide with this system for the Moon. But, you can find higher resolution options [NASA Scientific Visualization Studio CGI Moon Kit](https://svs.gsfc.nasa.gov/4720/).
 
 ### Blueprint Functions and Queries
 

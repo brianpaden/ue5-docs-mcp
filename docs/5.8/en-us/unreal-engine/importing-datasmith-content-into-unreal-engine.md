@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to use Datasmith to bring files that you create in supported 3D design applications into Unreal Engine.
+
 This page describes how to use Datasmith to import content from a supported 3D design application or file format into Unreal Engine.
 
 ## Prerequisites
@@ -15,9 +17,11 @@ Before you can import content with Datasmith, you might have to enable some Unre
 To import content into Unreal Engine using Datasmith, your project must have the **Datasmith Importer** plugin enabled. If you don't enable the plugin, you won't see the Datasmith import options in Unreal Engine. Some supported file formats require additional plugins.
 
 * For a list of supported applications, file formats, and plugin requirements, see .
-* To learn how to enable plugins in Unreal Engins, see [Customizing Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/customizing-unreal-engine?application_version=5.8).
+* To learn how to enable plugins in Unreal Engins, see [Customizing Unreal Engine](customizing-unreal-engine.md).
 
-If you start your project from one of the **Architecture** or **Automotive, Product Design, and Manufacturing** templates, some or all of the Datasmith plugins are enabled by default.
+> [!TIP]
+>
+> If you start your project from one of the **Architecture** or **Automotive, Product Design, and Manufacturing** templates, some or all of the Datasmith plugins are enabled by default.
 
 ### Additional Software
 
@@ -37,23 +41,25 @@ To import some supported file formats, you must install additional software. The
 4. Select the file you want to import, and click **Open**. A file dialog opens.
 5. Choose a location in your project to store the imported content, and click **OK**. The **Datasmith Import Options** dialog opens.
 
-   To create a new top-level folder for your Datasmith content, right-click an empty area in the file dialog. To create a subfolder of an existing folder, right-click that folder.
+   > [!TIP]
+   >
+   > To create a new top-level folder for your Datasmith content, right-click an empty area in the file dialog. To create a subfolder of an existing folder, right-click that folder.
 6. In the **Datasmith Import Options** dialog, select the types of content that you want to import from your source file, and set the other import options as needed.
 
    ![Set import options](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0b85e645-e4fb-4d62-80c4-c09960dce9ae/unrealdsimportoptions-1.png "Set import options")
 
-   The **Datasmith Import Options** dialog displays different import options for different file types. For more information about import options, see [Datasmith Import Options](https://dev.epicgames.com/documentation/unreal-engine/datasmith-import-options-in-unreal-engine?application_version=5.8).
+   The **Datasmith Import Options** dialog displays different import options for different file types. For more information about import options, see [Datasmith Import Options](datasmith-import-options-in-unreal-engine.md).
 7. When you finish setting the import options, click **Import**. Datasmith Does the following:
 
    * Reads the imported file.
    * Creates new Assets in your project.
    * Places the Datasmith Scene into the current Level.
 
-   For more information about the import process, see the [Datasmith Overview](https://dev.epicgames.com/documentation/unreal-engine/datasmith-plugins-overview?application_version=5.8).
+   For more information about the import process, see the [Datasmith Overview](datasmith-plugins-overview.md).
 
 ## Customizing the Import Process
 
 You can customize the Datasmith import process in the following ways:
 
-* Use Blueprints visual scripting or Python scripts to automate the import. For details, see [Customizing the Datasmith Import Process](https://dev.epicgames.com/documentation/unreal-engine/customizing-the-datasmith-import-process-in-unreal-engine?application_version=5.8).
-* Use Dataprep to perform additional operations on the data at import time. You can save and reuse Dataprep import recipes to create your own set of Asset import pipelines. For details, see [Dataprep Import Customization](https://dev.epicgames.com/documentation/unreal-engine/dataprep-import-customization-in-unreal-engine?application_version=5.8).
+* Use Blueprints visual scripting or Python scripts to automate the import. For details, see [Customizing the Datasmith Import Process](customizing-the-datasmith-import-process-in-unreal-engine.md).
+* Use Dataprep to perform additional operations on the data at import time. You can save and reuse Dataprep import recipes to create your own set of Asset import pipelines. For details, see [Dataprep Import Customization](dataprep-import-customization-in-unreal-engine.md).

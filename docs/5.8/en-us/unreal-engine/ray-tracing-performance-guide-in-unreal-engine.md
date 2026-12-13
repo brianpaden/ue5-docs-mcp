@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A selection of topics for improving performance of ray tracing features in your projects.
+
 For projects that need to maintain a real-time performance budget, it's important to set a frame budget in order to achieve that target frame rate. Typically, that would be 30 or 60 frames per second (FPS). There are many opportunities for optimizing and improving performance of your projects by making adjustments to content or workflows.
 
 This guide covers some starting points for optimizing Ray Tracing features of Unreal Engine and ways you can pin-point trouble areas through debugging the scene and investigating those issues.
@@ -56,43 +58,11 @@ Geometry types which rebuild every frame include:
 - Procedural Mesh
 - Niagara Particle Systems
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "High polygon Skeletal Meshes are the most common cause of high BLAS build costs. Skeletal Meshes can use the property <strong>Ray Tracing Min LOD</strong> found in the <a data-document-id=\"3230657\" href=\"https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-animation-system-in-unreal-engine?application_version=5.8\">Skeletal Mesh Editor</a>, which prevents the highest LODs from being used for Ray Tracing features.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> High polygon Skeletal Meshes are the most common cause of high BLAS build costs. Skeletal Meshes can use the property **Ray Tracing Min LOD** found in the [Skeletal Mesh Editor](skeletal-mesh-animation-system-in-unreal-engine.md), which prevents the highest LODs from being used for Ray Tracing features.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Use the console command <code>D3D12.DumpRayTracingGeometries</code> when running a project with D3D12 to get a list of all the memory allocations for dynamic BLAS rebuilds dumped to the log. This list can be used to optimize your project.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Use the console command `D3D12.DumpRayTracingGeometries` when running a project with D3D12 to get a list of all the memory allocations for dynamic BLAS rebuilds dumped to the log. This list can be used to optimize your project.
 
 ### World Position Offset on Static Mesh Components
 
@@ -107,24 +77,8 @@ The following console variables control this. WPO evaluation is on by default, a
 
 The dynamic BLAS builds caused by WPO show up in the GPU profiler under `Scene > RayTracingGeometry > RayTracingDynamicGeometryUpdate`.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Instanced components, like Instanced Static Mesh Components, do not support WPO by default because of its extreme cost. Components that have a <strong>Evaluate World Position Offset</strong> toggle do not enable it by default. Toggling it on can significantly increase memory pressure and slow render times because it effectively converts every instance in a single mesh with a separate BLAS.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Instanced components, like Instanced Static Mesh Components, do not support WPO by default because of its extreme cost. Components that have a **Evaluate World Position Offset** toggle do not enable it by default. Toggling it on can significantly increase memory pressure and slow render times because it effectively converts every instance in a single mesh with a separate BLAS.
 
 ### Managing Ray Tracing Build Cost
 
@@ -191,24 +145,8 @@ GPU cost can be measured with the stat command `Stat GPU`. Look at entries for *
 
 ![GPU cost measured with stat GPU](https://dev.epicgames.com/community/api/documentation/image/51701683-a4bc-41ce-9f16-c2148b337699)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "In order to achieve a 30 frames per second target on next generation consoles, scenes should generally have 100,000 instances or fewer in the Ray Tracing Scene after culling. On Windows, the number of instances can vary significantly.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> In order to achieve a 30 frames per second target on next generation consoles, scenes should generally have 100,000 instances or fewer in the Ray Tracing Scene after culling. On Windows, the number of instances can vary significantly.
 
 ### Culling
 
@@ -231,26 +169,10 @@ Additionally, the **Radius** and **Angle** that the Ray Tracing Culling option u
 - `r.RayTracing.Culling.Radius`: Sets a distance around the camera beyond which objects are culled. Default radius is 30000 (300 meters).
 - `r.Raytracing.Culling.Angle`: Culls meshes whose projected angle is smaller than this value, in degrees. The default is 1.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For an open world project, such as City Sample, the culling <strong>Radius</strong> was increased to 15000 (150 meters), while the culling <strong>Angle</strong> was reduced to 0.5 (2.5 degrees) in account for large areas with lots of reflective surfaces that needed objects to be visible over farther distances.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> For an open world project, such as City Sample, the culling **Radius** was increased to 15000 (150 meters), while the culling **Angle** was reduced to 0.5 (2.5 degrees) in account for large areas with lots of reflective surfaces that needed objects to be visible over farther distances.
 
-Culling causes a lack of coverage in the Ray Tracing Scene and is best paired with the [Far Field](https://dev.epicgames.com/documentation/unreal-engine/lumen-technical-details-in-unreal-engine?application_version=5.8#far-field) to provide traces for distant geometry.
+Culling causes a lack of coverage in the Ray Tracing Scene and is best paired with the [Far Field](lumen-technical-details-in-unreal-engine.md#far-field) to provide traces for distant geometry.
 
 Mesh components tagged with a **Ray Tracing Group Id** greater than 0 can be culled as an aggregate using `r.RayTracing.Culling.UseGroupIds 1`. This method can be useful if your scene is built out of many disparate parts, but you'd like to cull them as a single object.
 
@@ -268,7 +190,7 @@ In practice those values should be derived from the actual game. Under the hood,
 
 ## Ray Traversal Cost
 
-Ray queries are spawned by features which use [Hardware Ray Tracing](https://dev.epicgames.com/documentation/unreal-engine/hardware-ray-tracing-in-unreal-engine?application_version=5.8), such as Ray Tracing Shadows, Lumen Global Illumination, and Lumen Reflections. GPUs solve these Ray queries with dedicated hardware that traverses the acceleration structures to find a hit.
+Ray queries are spawned by features which use [Hardware Ray Tracing](hardware-ray-tracing-in-unreal-engine.md), such as Ray Tracing Shadows, Lumen Global Illumination, and Lumen Reflections. GPUs solve these Ray queries with dedicated hardware that traverses the acceleration structures to find a hit.
 
 An example of ray traversal costs in the Profile GPU log output would be:
 
@@ -283,24 +205,8 @@ When meshes overlap, the ray must traverse them all independently to find the cl
 
 *Example of kitbashed assets used to layer rocks in the Unreal Engine 5 "Valley of the Ancients" technical demo.*
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "In order for scenes to be compatible with Hardware Ray Tracing, mesh overlap <strong>must</strong> be kept to a minimum.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> In order for scenes to be compatible with Hardware Ray Tracing, mesh overlap **must** be kept to a minimum.
 
 There are other common causes of high ray traversal costs, the first being skyboxes — they overlap the entire scene and must be traversed by every ray, even if they are not hit. Another is grass — it has large bounds and high geometry complexity.
 
@@ -308,43 +214,15 @@ In these cases (or any others that are similar), you can choose to have those ra
 
 ### Ray Traversal Debug Visualization Modes
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The following debug modes are currently only available on console platforms.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The following debug modes are currently only available on console platforms.
 
 There are two debug modes that are useful for investigating high traversal costs: Performance and Traversal.
 
 To enable these modes, you'll use the following commands:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "r.RayTracing.Visualize [mode]",
-  "lines_of_code": 1,
-  "id": 233644,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzM2NDQsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMDowOCswMDowMCJ9--45659bad7ac4cbdea3127e61aa7029a5a9b24f76b587c5b102932e1cc694616c",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+r.RayTracing.Visualize [mode]
 ```
 
 "[Mode]" is replaced by the visualization method you want to see. For example, it would be `r.RayTracing.Visualize Traversal Primary Node`to visualize the number of nodes intersected when tracing primary rays.
@@ -361,7 +239,7 @@ For Traversal debugging, choose from the following mode:
 
 | Traversal Debug mode | Command Name | Description | Visualization View |
 | --- | --- | --- | --- |
-| **Node Intersection Count** | `Traversal Primary Node` or `Traversal Secondary Node` | Used to investigate scene traversal costs. For example, when many instances are overlapping in TLAS. | ![Image](https://dev.epicgames.com/community/api/documentation/image/5e088703-5aff-4695-a59e-55eddb20133e) |
+| **Node Intersection Count** | `Traversal Primary Node` or `Traversal Secondary Node` | Used to investigate scene traversal costs. For example, when many instances are overlapping in TLAS. > [!NOTE] > These are BVH nodes in the internal, platform-specific representations of BLAS. | ![Image](https://dev.epicgames.com/community/api/documentation/image/5e088703-5aff-4695-a59e-55eddb20133e) |
 | **Triangle Intersection Count** | `Traversal Primary Triangle` or `Traversal Secondary Triangle` | Shows the hits of nodes that contain only triangles (leaf nodes). | ![Image](https://dev.epicgames.com/community/api/documentation/image/c4696288-c6fb-4893-9c94-89324ea325f7) |
 | **Total Intersection Count** | `Traversal Primary All` or `Traversal Secondary All` | Sum of BVH node hits and triangle node hits. | ![Image](https://dev.epicgames.com/community/api/documentation/image/0f165c56-801e-4ed0-960c-718585c8f3da) |
 
@@ -375,43 +253,13 @@ This visualization mode is enabled by entering the command `r.RayTracing.Visuali
 
 _Timings visualization options when enabled by r.RayTracing.Visualize.Timing command._
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27102095,
-  "caption_left": "Lit Scene View",
-  "image_right_id": 27102096,
-  "caption_right": "Ray Tracing Debug Visualization: Timings - Material",
-  "image_left": {
-    "id": 27102095,
-    "file_name": "Timing_Vis_0.png",
-    "file_size": 3237367,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T18:17:17.235+00:00",
-    "height": 1163,
-    "width": 2030,
-    "storage_key": "efaa4245-6e4f-47ac-9750-d71dc3103c34",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27102096,
-    "file_name": "Timing_Vis_1.png",
-    "file_size": 1562437,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T18:17:17.423+00:00",
-    "height": 1163,
-    "width": 2030,
-    "storage_key": "e37e4306-00d2-4a9e-a221-548ce702284b",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "efaa4245-6e4f-47ac-9750-d71dc3103c34",
-  "image_right_storage_key": "e37e4306-00d2-4a9e-a221-548ce702284b",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Lit Scene View](https://dev.epicgames.com/community/api/documentation/image/efaa4245-6e4f-47ac-9750-d71dc3103c34)
+
+_Lit Scene View_
+
+![Ray Tracing Debug Visualization: Timings - Material](https://dev.epicgames.com/community/api/documentation/image/e37e4306-00d2-4a9e-a221-548ce702284b)
+
+_Ray Tracing Debug Visualization: Timings - Material_
 
 The colors of the visualization go from purple (no cost) to yellow (high cost). The heatmaps scale can be adjusted to fit your project's needs using `r.RayTracing.Visualize.TimingScale` to adjust the scaling factor of the heat map visualization.
 
@@ -439,7 +287,7 @@ The **Normal** input contains all the logic needed for the material and is how i
 
 ### Far Field
 
-Ray Tracing supports a **Far Field** representation that extends Lumen Global Illumination and Reflections, and Megalights to one kilometer from the camera by default. The Far Field makes use of [Hierarchical Level of Detail (HLOD) meshes generated by World Partition](https://dev.epicgames.com/documentation/unreal-engine/world-partition-hierarchical-level-of-detail-in-unreal-engine?application_version=5.8) by default. The HLOD1 mesh is used for Far Field representation.
+Ray Tracing supports a **Far Field** representation that extends Lumen Global Illumination and Reflections, and Megalights to one kilometer from the camera by default. The Far Field makes use of [Hierarchical Level of Detail (HLOD) meshes generated by World Partition](world-partition-hierarchical-level-of-detail-in-unreal-engine.md) by default. The HLOD1 mesh is used for Far Field representation.
 
 For primitive components, including HLOD1 meshes, you can set whether they are included in the far field rather than the near field by setting **Ray Tracing Far Field** in its Details panel options.
 
@@ -447,24 +295,8 @@ For primitive components, including HLOD1 meshes, you can set whether they are i
 
 _Set whether this mesh is included in the ray tracing far field._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Currently, only Lumen and Megalights lighting features make use of <a data-anchor-id=\"19496\" data-document-id=\"4596165\" href=\"https://dev.epicgames.com/documentation/unreal-engine/ray-tracing-performance-guide-in-unreal-engine?application_version=5.7#far-field\">Far Field</a>, and only when enabled for the project with the command <code>r.LumenScene.FarField</code>&nbsp; and <code class=\"inline-code\">r.MegaLights.HardwareRayTracing.FarField</code>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Currently, only Lumen and Megalights lighting features make use of [Far Field](ray-tracing-performance-guide-in-unreal-engine.md#far-field), and only when enabled for the project with the command `r.LumenScene.FarField`  and `r.MegaLights.HardwareRayTracing.FarField`.
 
 In the editor, you can toggle between Near Field and Far Field visualization to inspect Far Field representation by selecting **Ray Tracing Debug** and choosing between **Near Field** and **Far Field**.
 
@@ -474,20 +306,8 @@ _Select the Far Field visualization under Ray Tracing Debug rollout menu._
 
 Alternatively, you can use the following command to visualize the Far FIeld representation:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "console_output",
-  "title": "",
-  "code_preview": "r.RayTracing.Visualize.FarField 1",
-  "lines_of_code": 1,
-  "id": 233645,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzM2NDUsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozMDowOCswMDowMCJ9--852d4b4fe447671c8fcc11e8d4091d418d90a294376c25fe552c510f2c0016f1",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```text
+r.RayTracing.Visualize.FarField 1
 ```
 
 In the visualization below, the far-field is the tinted red geometry using the HLOD1 meshes generated by World Partition. Anything closer to the camera is the high-detail geometry.
@@ -503,10 +323,10 @@ This is a list of console variables we suggest using to achieve 60 frames per se
 
 | Suggestion | Console Variables to Set |
 | --- | --- |
-| **Disable all geometry types that do not currently contribute to the Lumen Scene** |   |
-| **Set up WPO on Static Meshes** |   |
-| **Reduce the landscape update frequency** |   |
-| **Set up budget for dynamic geometry** |   |
+| **Disable all geometry types that do not currently contribute to the Lumen Scene** | ```ini r.RayTracing.Geometry.InstancedStaticMeshes=0 r.RayTracing.Geometry.NiagaraRibbons=0 r.RayTracing.Geometry.NiagaraSprites=0 r.RayTracing.Geometry.NiagaraMeshes=0 r.RayTracing.Geometry.SplineMeshes=0 r.RayTracing.Geometry.Text=0 r.RayTracing.Geometry.Cable=0 ``` |
+| **Set up WPO on Static Meshes** | ```ini r.RayTracing.Geometry.StaticMeshes.WPO.Culling=1 r.RayTracing.Geometry.StaticMeshes.WPO.CullingRadius=<desired radius> r.RayTracing.Geometry.NaniteProxies.WPO=0 ``` |
+| **Reduce the landscape update frequency** | ```ini r.RayTracing.Geometry.Landscape.FractionalLODUpdateThreshold=0.3 ``` |
+| **Set up budget for dynamic geometry** | ```ini r.RayTracing.Geometry.SkeletalMeshes.LODBias=2 r.RayTracing.DynamicGeometry.MaxUpdatePrimitivesPerFrame=20000 ``` |
 
 ## Additional Ray Tracing Debug Visualization Modes
 

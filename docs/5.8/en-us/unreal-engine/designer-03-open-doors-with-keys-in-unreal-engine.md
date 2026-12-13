@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Configure the BP\_DoorFrame blueprint so the doors can change color and only open with the matching BP\_Key.
+
 Now that the player can pick up keys in the game, you’ll add the functionality to unlock and open doors when the player has picked up the required key. In this part of the tutorial, you will modify the `BP_DoorFrame` blueprint and explore **Functions** in Blueprints.
 
 Unlockable doors provide a way to control the flow of the game and provide a sense of progression to the player. The project we are currently working on is divided into rooms. Therefore, picking up keys to unlock doors provides a logical progression path to the player.
@@ -12,12 +14,12 @@ Unlockable doors provide a way to control the flow of the game and provide a sen
 
 ## Before You Begin
 
-Make sure you understand these topics covered in the previous sections of the [Design a Puzzle Adventure](https://dev.epicgames.com/documentation/unreal-engine/design-a-puzzle-adventure-game-in-unreal-engine?application_version=5.8) tutorial series:
+Make sure you understand these topics covered in the previous sections of the [Design a Puzzle Adventure](design-a-puzzle-adventure-game-in-unreal-engine.md) tutorial series:
 
-- [Blueprint basics](https://dev.epicgames.com/documentation/unreal-engine/blueprint-foundations?application_version=5.8), including [Blueprint Interfaces](https://dev.epicgames.com/documentation/unreal-engine/blueprint-interface-in-unreal-engine?application_version=5.8).
+- [Blueprint basics](https://dev.epicgames.com/documentation/unreal-engine/blueprint-foundations?application_version=5.8), including [Blueprint Interfaces](blueprint-interface-in-unreal-engine.md).
 - Creating variants of an object using a Map variable.
 
-You’ll need the following assets created in the previous tutorial, [Create a Key](https://dev.epicgames.com/documentation/unreal-engine/designer-02-create-a-key-in-unreal-engine?application_version=5.8):
+You’ll need the following assets created in the previous tutorial, [Create a Key](designer-02-create-a-key-in-unreal-engine.md):
 
 - `BP_Key`
 - `BPL_FPGame` Blueprint Function library
@@ -54,7 +56,7 @@ To build the door’s KeyMap variable, follow these steps:
 2. Click this variable, and in the **Details** panel, click the **Container** dropdown and select **Map**.
 3. Change the map’s value type to **Struct Key Data**. ![Set Struct Key Data Type](https://dev.epicgames.com/community/api/documentation/image/f5dbf1cf-acdc-470c-b49a-8b34f8f6d497)
 4. **Compile** the blueprint to add KeyMap values.
-5. Under the map’s **Default Value** section, **Add** (**+**) 3 new elements to the **Key Map**. ![Add Key Map Entries](https://dev.epicgames.com/community/api/documentation/image/e7df8100-5737-485f-a9ec-79171f8a6f75)
+5. Under the map’s **Default Value** section, **Add** (**+**) 3 new elements to the **Key Map**. > [!TIP] > When you add the first entry, change the type to another color so you can keep adding new entries, you can’t add the same entry more than once. ![Add Key Map Entries](https://dev.epicgames.com/community/api/documentation/image/e7df8100-5737-485f-a9ec-79171f8a6f75)
 6. For each map element, add the corresponding **Key Material**: `M_BasicColor_Yellow` `M_BasicColor_Red` `M_BasicColor_Blue` ![Add materials to corresponding Key Map Index](https://dev.epicgames.com/community/api/documentation/image/63660e73-14e0-4fcb-b374-15fd6ce1da04)
 7. For each element, ensure the **Key Mesh** says **None**. To remove a mesh, click the dropdown and select **Clear** at the top of the list.
 8. **Save** and **Compile** the door blueprint.
@@ -68,13 +70,13 @@ First, you need to change the door to have red, blue, and yellow color options t
 To add the door’s color options, follow these steps:
 
 1. Navigate to the door’s **Construction Script** tab, where you can create functionality for when the door is created. In the graph, find the purple **Construction Script** node that starts off the logic in this function.
-2. On the **Sequence** node that’s connected to the **Construction Script**, use **Add pin**(**+**) to create one more pin, named **Then 2**, which you can use to build upon the chain. ![Sequence Node Add Pin](https://dev.epicgames.com/community/api/documentation/image/744e84b2-c936-4b40-bd02-ec78cc0a397a)
+2. On the **Sequence** node that’s connected to the **Construction Script**, use **Add pin**(**+**) to create one more pin, named **Then 2**, which you can use to build upon the chain. ![Sequence Node Add Pin](https://dev.epicgames.com/community/api/documentation/image/744e84b2-c936-4b40-bd02-ec78cc0a397a) > [!NOTE] > The **Sequence** node is used to build a sequence of actions, where **Then 0** gets executed first, **Then 1** after that, and so on, depending on how many pins you choose to add. They help organize your graph and prevent one chain of logic from getting too long.
 3. Drag the **Then 2** pin to an empty part of the graph and create a **Branch** node.
 4. Drag the **Condition** pin of the **Branch** node and create a **Get Use Key** node. Now, the Branch tests if the door should use keys or not. ![Branch Node Logic](https://dev.epicgames.com/community/api/documentation/image/e313562c-35a2-4382-a292-e4db858aa14e)
 5. Drag the **True** pin of the **Branch** node and create a **Fn BPLSet** Key node. This is the library function that applies a new material color (and mesh, if provided) to an array of static meshes.
 6. Drag the **Fn BPLSet Key** node’s **Static Mesh Array** pin and create a **Make Array** node.
 7. Click the **Add pin (+)** button on the **Make Array** node.
-8. From the **Make Array** node, drag the first pin, **[0]**, and create a **Get Door** node.
+8. From the **Make Array** node, drag the first pin, **[0]**, and create a **Get Door** node. > [!NOTE] > If you look in the **Variables** > **Components** list in the **My Blueprint** panel, you’ll see the door has **Door** and **Door2** static mesh components. These are what you want to change color.
 9. Drag the second pin, **[1]**, and create a **Get Door 2** node. This makes an array based on the two static mesh components, **Door** and **Door 2**.
 10. From the **Fn BPLSet Key** node, drag the **Key Map** pin and create a **Get Key Map** node. This is a reference to the door’s **KeyMap** variable.
 11. Then, drag the **Key** pin and create a **Get Required Key** node, which is a reference to the **RequiredKey** variable you added earlier.
@@ -88,40 +90,27 @@ _Final Door Blueprint Logic_
 
 Here's a copyable version of this logic:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "blueprint",
-  "title": "Door Construction Script",
-  "code_preview": "Begin Object Class=/Script/BlueprintGraph.K2Node_IfThenElse Name=&quot;K2Node_IfThenElse_3&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_IfThenElse&#39;/Game/LevelPrototyping/Interactable/Door/BP_DoorFrame.BP_DoorFrame:UserConstructionScript.K2Node_IfThenElse_3&#39;&quot;\n   NodePosX=736\n   NodePosY=896\n   NodeGuid=8BC6340843BC9EA444C6CBAA0C9620B9\n   CustomProperties Pin (PinId=6A8C24B540716DD50D3CE5A007B8032E,PinName=&quot;execute&quot;,PinType.PinCategory=&quot;exec&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_ExecutionSequence_0 7D281C82433DA16FF2012FA4045C79FD,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n   CustomProperties Pin (PinId=FD72D7314D271B22C0A1ABB2140DDADA,PinName=&quot;Condition&quot;,PinType.PinCategory=&quot;bool&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue=&quot;true&quot;,AutogeneratedDefaultValue=&quot;true&quot;,LinkedTo=(K2Node_VariableGet_24 51C968E1470C3A2E625E099DD8BCAFC9,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n   CustomProperties Pin (PinId=01BE085446295FD6D9585FA992951BE9,PinName=&quot;then&quot;,PinFriendlyName=NSLOCTEXT(&quot;K2Node&quot;, &quot;true&quot;, &quot;true&quot;),Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;exec&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_CallFunction_46 72FE519C4CD513F31B8203AD286B0262,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\n   CustomProperties Pin (PinId=F1B08B5943B47918D9E5889193F900F0,PinName=&quot;else&quot;,PinFriendlyName=NSLOCTEXT(&quot;K2Node&quot;, &quot;false&quot;, &quot;false&quot;),Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;exec&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\nEnd Object\nBegin Object Class=/Script/BlueprintGraph.K2Node_VariableGet Name=&quot;K2Node_VariableGet_24&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_VariableGet&#39;/Game/LevelPrototyping/Interactable/Door/BP_DoorFrame.BP_DoorFrame:UserConstructionScript.K2Node_VariableGet_24&#39;&quot;\n",
-  "lines_of_code": 83,
-  "id": 153167,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTMxNjcsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0NSswMDowMCJ9--f71f04ec65832a6974ec8045882a5b8b0f44909bcd975e6edc69a2ee5e7ffb5f",
-  "settings": {
-    "is_hidden": false
-  }
-}
+**Door Construction Script**
+
+_Blueprint graph snippet:_
+
+```text
+Begin Object Class=/Script/BlueprintGraph.K2Node_IfThenElse Name="K2Node_IfThenElse_3" ExportPath="/Script/BlueprintGraph.K2Node_IfThenElse'/Game/LevelPrototyping/Interactable/Door/BP_DoorFrame.BP_DoorFrame:UserConstructionScript.K2Node_IfThenElse_3'"
+   NodePosX=736
+   NodePosY=896
+   NodeGuid=8BC6340843BC9EA444C6CBAA0C9620B9
+   CustomProperties Pin (PinId=6A8C24B540716DD50D3CE5A007B8032E,PinName="execute",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_ExecutionSequence_0 7D281C82433DA16FF2012FA4045C79FD,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=FD72D7314D271B22C0A1ABB2140DDADA,PinName="Condition",PinType.PinCategory="bool",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,DefaultValue="true",AutogeneratedDefaultValue="true",LinkedTo=(K2Node_VariableGet_24 51C968E1470C3A2E625E099DD8BCAFC9,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=01BE085446295FD6D9585FA992951BE9,PinName="then",PinFriendlyName=NSLOCTEXT("K2Node", "true", "true"),Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_CallFunction_46 72FE519C4CD513F31B8203AD286B0262,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+   CustomProperties Pin (PinId=F1B08B5943B47918D9E5889193F900F0,PinName="else",PinFriendlyName=NSLOCTEXT("K2Node", "false", "false"),Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+End Object
+Begin Object Class=/Script/BlueprintGraph.K2Node_VariableGet Name="K2Node_VariableGet_24" ExportPath="/Script/BlueprintGraph.K2Node_VariableGet'/Game/LevelPrototyping/Interactable/Door/BP_DoorFrame.BP_DoorFrame:UserConstructionScript.K2Node_VariableGet_24'"
 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If copying and pasting this snippet into <code class=\"inline-code\">BP_DoorFrame’s Construction Script</code>, you’ll need to add a third pin to the existing <b>Sequence </b>node and then connect that pin to the <b>Branch</b> node’s exec pin.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+<!-- truncated: 10 of 83 lines --> — see [source](designer-03-open-doors-with-keys-in-unreal-engine.md)
+
+> [!NOTE]
+> If copying and pasting this snippet into `BP_DoorFrame’s Construction Script`, you’ll need to add a third pin to the existing **Sequence** node and then connect that pin to the **Branch** node’s exec pin.
 
 ### Test the Door Colors
 
@@ -131,24 +120,8 @@ In your level, select one of your `BP_DoorFrame` instances.
 
 In the **Details** panel, enter Key in the search field at the top. This reveals two options: **Use Key** and **Required Key**. Change the **Required Key** to a different key type. The door’s color should change to match the key type.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you toggle<b> Use Key</b> to <b>false</b>, the door’s color won’t update, since you set that as a condition in the blueprint.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If you toggle **Use Key** to **false**, the door’s color won’t update, since you set that as a condition in the blueprint.
 
 [Video: V_NQZ53P](https://dev.epicgames.com/community/api/cms/videos/V_NQZ53P/embed.html)
 
@@ -158,24 +131,8 @@ As a reminder, this is the benefit of using the **Construction Script** graph ta
 
 Next, you can build the functionality to check what keys the player has. For this, you will define a custom function named **fnHasKey** in the `BP_DoorFrame` blueprint that checks if the player has the required key.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": " A function is a reusable set of blueprint nodes that performs a specific task.  ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> A function is a reusable set of blueprint nodes that performs a specific task.
 
 ### Create a Function That Checks for Keys
 
@@ -187,7 +144,7 @@ To create a function with a local variable, follow these steps:
 2. Name the new function **fnHasKey**. ![Name the Function FnHasKey](https://dev.epicgames.com/community/api/documentation/image/b78b8e46-8833-410e-bad9-7b8d630e15df)
 3. Since a function can have its own set of nodes, it opens in its own **fnHasKey** tab with a separate node graph. If you close this tab and need to re-open it, double-click the function in the **Functions** list.
 4. In the **My Blueprint** panel, you will see a new section at the bottom that’s called **Local Variables (FnHasKey)**. Create a new **Local Variable** using **Add** (**+**) next to that section.
-5. Name the variable **HasRequiredKey** and set its type to **Boolean**. ![Has Required Key Variable](https://dev.epicgames.com/community/api/documentation/image/ba20411a-e8e6-41ca-96b9-63f22c5b6a33)
+5. Name the variable **HasRequiredKey** and set its type to **Boolean**. ![Has Required Key Variable](https://dev.epicgames.com/community/api/documentation/image/ba20411a-e8e6-41ca-96b9-63f22c5b6a33) > [!NOTE] > Local variables are similar to regular variables, but local to a particular function. They are useful for storing temporary values while the function runs. You can then pass this value back to the rest of the blueprint by using a **Return Node**.
 
 With the function set up, you can add logic that checks if the player has the right key.
 
@@ -198,7 +155,7 @@ To check if the actor in the door’s volume has the required key, follow these 
 3. Drag the **Target** pin of the **Fn BPIGet Keys** node and create a **Get Other Actor** node. Once you set up the door’s event graph, this variable will store the actor overlapping the door’s volume. ![FnKeys Logic](https://dev.epicgames.com/community/api/documentation/image/a15e8c58-2859-4c99-9590-8f86b35f95d5)
 4. Drag the **HasRequiredKey** local variable near the **Fn BPIGet Keys** node and select **Set**.
 5. Drag the **Exec** pin of the **FN BPIGet Keys** node and connect it to the **Set** **HasRequiredKey** node.
-6. From the Set **HasRequiredKey** node, drag the **HasRequiredKey** pin and create a **Contains Item** node, listed under the **Array** section of the search. This node checks if a specific item is in an array and returns true or false.
+6. From the Set **HasRequiredKey** node, drag the **HasRequiredKey** pin and create a **Contains Item** node, listed under the **Array** section of the search. This node checks if a specific item is in an array and returns true or false. > [!TIP] > You can also search for **Array Contains Item** to narrow down the search to that particular option.
 7. From the **Contains Item** node, drag the **Target Array** pin (the square pin) and connect it to the **Held Keys** pin of the **Fn BPIGet Keys** node.
 8. Drag the **Item to Find** pin (that looks like a circle) of the **Contains Item** node, and create a **Get Required Key** node.
 
@@ -222,40 +179,27 @@ To end the function with a **Return** node, follow these steps:
 
 The complete FnHasKey function graph should now look like the following:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "blueprint",
-  "title": "FnHasKey Function",
-  "code_preview": "Begin Object Class=/Script/BlueprintGraph.K2Node_FunctionEntry Name=&quot;K2Node_FunctionEntry_0&quot; ExportPath=&quot;/Script/BlueprintGraph.K2Node_FunctionEntry&#39;/Game/LevelPrototyping/Interactable/Door/BP_DoorFrame.BP_DoorFrame:FnHasKey.K2Node_FunctionEntry_0&#39;&quot;\n   LocalVariables(0)=(VarName=&quot;HasRequiredKey&quot;,VarGuid=BA52789E4082458C407C30ACB00E7DDA,VarType=(PinCategory=&quot;bool&quot;),FriendlyName=&quot;Has Required Key&quot;,Category=NSLOCTEXT(&quot;KismetSchema&quot;, &quot;Default&quot;, &quot;Default&quot;),PropertyFlags=5)\n   ExtraFlags=201457664\n   FunctionReference=(MemberName=&quot;FnHasKey&quot;)\n   bIsEditable=True\n   NodePosX=112\n   NodePosY=-80\n   NodeGuid=4FDCED0544DF70071CD1C8A8D384960C\n   CustomProperties Pin (PinId=88EB78FE4E03E70DC96ED9AEBB181C66,PinName=&quot;then&quot;,Direction=&quot;EGPD_Output&quot;,PinType.PinCategory=&quot;exec&quot;,PinType.PinSubCategory=&quot;&quot;,PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_ExecutionSequence_0 AF2806494E835CAF86D028A700D36C0D,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)\nEnd Object\n",
-  "lines_of_code": 212,
-  "id": 153168,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTMxNjgsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0NSswMDowMCJ9--2ad20231bd26c2863569654e54e887e8ad1ea7ae7ca3d62ed72c1d50f32296c9",
-  "settings": {
-    "is_hidden": false
-  }
-}
+**FnHasKey Function**
+
+_Blueprint graph snippet:_
+
+```text
+Begin Object Class=/Script/BlueprintGraph.K2Node_FunctionEntry Name="K2Node_FunctionEntry_0" ExportPath="/Script/BlueprintGraph.K2Node_FunctionEntry'/Game/LevelPrototyping/Interactable/Door/BP_DoorFrame.BP_DoorFrame:FnHasKey.K2Node_FunctionEntry_0'"
+   LocalVariables(0)=(VarName="HasRequiredKey",VarGuid=BA52789E4082458C407C30ACB00E7DDA,VarType=(PinCategory="bool"),FriendlyName="Has Required Key",Category=NSLOCTEXT("KismetSchema", "Default", "Default"),PropertyFlags=5)
+   ExtraFlags=201457664
+   FunctionReference=(MemberName="FnHasKey")
+   bIsEditable=True
+   NodePosX=112
+   NodePosY=-80
+   NodeGuid=4FDCED0544DF70071CD1C8A8D384960C
+   CustomProperties Pin (PinId=88EB78FE4E03E70DC96ED9AEBB181C66,PinName="then",Direction="EGPD_Output",PinType.PinCategory="exec",PinType.PinSubCategory="",PinType.PinSubCategoryObject=None,PinType.PinSubCategoryMemberReference=(),PinType.PinValueType=(),PinType.ContainerType=None,PinType.bIsReference=False,PinType.bIsConst=False,PinType.bIsWeakPointer=False,PinType.bIsUObjectWrapper=False,PinType.bSerializeAsSinglePrecisionFloat=False,LinkedTo=(K2Node_ExecutionSequence_0 AF2806494E835CAF86D028A700D36C0D,),PersistentGuid=00000000000000000000000000000000,bHidden=False,bNotConnectable=False,bDefaultValueIsReadOnly=False,bDefaultValueIsIgnored=False,bAdvancedView=False,bOrphanedPin=False,)
+End Object
 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you copy this snippet into your project, you need to connect the <b>FnHasKey</b> function entry node to the <b>Sequence </b>node.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+<!-- truncated: 10 of 212 lines --> — see [source](designer-03-open-doors-with-keys-in-unreal-engine.md)
+
+> [!NOTE]
+> If you copy this snippet into your project, you need to connect the **FnHasKey** function entry node to the **Sequence** node.
 
 ### Lock and Unlock Doors With Keys
 
@@ -271,7 +215,7 @@ So before it opens, the door must check for the following conditions:
 
 To test if the actor interacting with the door is the player, follow these steps:
 
-1. In `BP_DoorFrame`’s Event Graph, find the **Event ActorBeginOverlap** node. This collection of nodes controls what happens when a character steps into the door’s collision volume. You’ll add a blueprint interface and key requirement to this logic so the door won’t open unless the actor is the player and they have the right key.
+1. In `BP_DoorFrame`’s Event Graph, find the **Event ActorBeginOverlap** node. This collection of nodes controls what happens when a character steps into the door’s collision volume. You’ll add a blueprint interface and key requirement to this logic so the door won’t open unless the actor is the player and they have the right key. > [!NOTE] > You can use **Ctrl** + **F** to search for the name of a node. Click on the search result to go directly to it.
 2. Disconnect the **Event ActorBeginOverlap** node from the **Door Control** node by holding **Alt** and clicking the wire between the two nodes. Move the **Event** node back so you have space for more node actions before the **Door Control**. [Video: V_MYDxxk](https://dev.epicgames.com/community/api/cms/videos/V_MYDxxk/embed.html)
 3. From the **Event ActorBeginOverlap** node, drag its pin and add a **Set Other Actor** node. Connect the **Other Actor** pin of the **Event** node to the **Other Actor** pin of the **Set** node. ![Event Actor Begin Overlap Set Other Actor Variable](https://dev.epicgames.com/community/api/documentation/image/0a2dde42-2081-4465-a859-0619fc4d3720) This stores the actor that overlapped with the door area.
 4. From the **Set Other Actor** node, drag the blue **Value** pin and create a **Does Object Implement Interface** node. Set the **Interface** value to `BPI_PlayerKeys`. ![Does Object Implement Interface Node](https://dev.epicgames.com/community/api/documentation/image/406e3068-e75d-46ef-aa56-97bbc59b3c9a)
@@ -298,24 +242,8 @@ To ensure the door opens for NPCs and when keys aren’t required, follow these 
 
 Now, when the actor does not implement the key interface, or the door does not require keys (**UseKeys** = False), the door still opens.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "In this tutorial, we designed the doors to allow NPCs to pass through them. If you’d like your game to work differently, go ahead and try to change the graph yourself.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> In this tutorial, we designed the doors to allow NPCs to pass through them. If you’d like your game to work differently, go ahead and try to change the graph yourself.
 
 The new `BP_DoorFrame`  Event Graph logic should look like the following:
 
@@ -376,24 +304,8 @@ To display a debug message with Print String nodes, follow these steps:
 
 If something isn’t working as expected in a blueprint, you can add Print String nodes after calculations, event calls, or function calls to help track what’s happening with values and flow.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can also open a blueprint while the game is playing, its wires light up to show the logic running in real time. This <b>Execution Tracing</b> is a quick way to spot what’s happening alongside your Print String messages.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> You can also open a blueprint while the game is playing, its wires light up to show the logic running in real time. This **Execution Tracing** is a quick way to spot what’s happening alongside your Print String messages.
 
 ## Place Pickup Items
 
@@ -415,31 +327,32 @@ If you’d like to add the new pieces of the room designed in this part of the t
 
 This text snippet contains the ramp, recessed floor, column, and two platform meshes added to create the path to the yellow key.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "Starting Room Layout",
-  "code_preview": "Begin Map\n   Begin Level\n      Begin Actor Class=/Script/Engine.StaticMeshActor Name=Floor_168 Archetype=&quot;/Script/Engine.StaticMeshActor&#39;/Script/Engine.Default__StaticMeshActor&#39;&quot; ExportPath=&quot;/Script/Engine.StaticMeshActor&#39;/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.Floor_168&#39;&quot;\n         Begin Object Class=/Script/Engine.StaticMeshComponent Name=&quot;StaticMeshComponent0&quot; Archetype=&quot;/Script/Engine.StaticMeshComponent&#39;/Script/Engine.Default__StaticMeshActor:StaticMeshComponent0&#39;&quot; ExportPath=&quot;/Script/Engine.StaticMeshComponent&#39;/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.Floor_168.StaticMeshComponent0&#39;&quot;\n         End Object\n         Begin Object Name=&quot;StaticMeshComponent0&quot; ExportPath=&quot;/Script/Engine.StaticMeshComponent&#39;/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.Floor_168.StaticMeshComponent0&#39;&quot;\n            StaticMesh=&quot;/Script/Engine.StaticMesh&#39;/Engine/MapTemplates/SM_Template_Map_Floor.SM_Template_Map_Floor&#39;&quot;\n            bUseDefaultCollision=False\n            StaticMeshDerivedDataKey=&quot;STATICMESH_34081786561B425A9523C94540EA599D_359a029847e84730ba516769d0f19427Simplygon_5_5_2156_18f808c3cf724e5a994f57de5c83cc4b_680318F3495BDBDEBE4C11B39CD497CE000000000100000001000000000000000000803F0000803F00000000000000000000344203030300000000&quot;\n            MaterialStreamingRelativeBoxes(0)=4294901760\n",
-  "lines_of_code": 132,
-  "id": 153169,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTMxNjksInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDo0NSswMDowMCJ9--dcb7d902b42b2e09316b5c274b7583818708f0896555f715943af5df612bb126",
-  "settings": {
-    "is_hidden": false
-  }
-}
+**Starting Room Layout**
+
+```cpp
+Begin Map
+   Begin Level
+      Begin Actor Class=/Script/Engine.StaticMeshActor Name=Floor_168 Archetype="/Script/Engine.StaticMeshActor'/Script/Engine.Default__StaticMeshActor'" ExportPath="/Script/Engine.StaticMeshActor'/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.Floor_168'"
+         Begin Object Class=/Script/Engine.StaticMeshComponent Name="StaticMeshComponent0" Archetype="/Script/Engine.StaticMeshComponent'/Script/Engine.Default__StaticMeshActor:StaticMeshComponent0'" ExportPath="/Script/Engine.StaticMeshComponent'/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.Floor_168.StaticMeshComponent0'"
+         End Object
+         Begin Object Name="StaticMeshComponent0" ExportPath="/Script/Engine.StaticMeshComponent'/Game/AdventureGame/Designer/Lvl_Adventure.Lvl_Adventure:PersistentLevel.Floor_168.StaticMeshComponent0'"
+            StaticMesh="/Script/Engine.StaticMesh'/Engine/MapTemplates/SM_Template_Map_Floor.SM_Template_Map_Floor'"
+            bUseDefaultCollision=False
+            StaticMeshDerivedDataKey="STATICMESH_34081786561B425A9523C94540EA599D_359a029847e84730ba516769d0f19427Simplygon_5_5_2156_18f808c3cf724e5a994f57de5c83cc4b_680318F3495BDBDEBE4C11B39CD497CE000000000100000001000000000000000000803F0000803F00000000000000000000344203030300000000"
+            MaterialStreamingRelativeBoxes(0)=4294901760
 ```
+
+<!-- truncated: 10 of 132 lines --> — see [source](designer-03-open-doors-with-keys-in-unreal-engine.md)
 
 To Start Room’s new blockout shapes, follow these steps:
 
 - In Unreal Editor, remove all keys from **Start Room** so they don’t get lost in the new geometry.
 - Click **Copy Full Snippet**.
-- In Unreal Editor, ensure the viewport is the active panel (click anywhere in the viewport or **Outliner** and press **Esc**), and then press **Ctrl** + **V.**
+- In Unreal Editor, ensure the viewport is the active panel (click anywhere in the viewport or **Outliner** and press **Esc**), and then press **Ctrl** + **V.** > [!NOTE] > If you moved any of the blockout rooms from the previous part of this tutorial, the new meshes may not appear in the right place. Move them as needed.
 - Three floor pieces are covering the new recessed floor. In the viewport, click each and press **Delete**. ![Sample Copy Paste Demo](https://dev.epicgames.com/community/api/documentation/image/753d0a8f-d593-4971-82c4-c913743a802b)
 
 ## Next Up
 
 Your player character can pick up keys, but there’s no feedback to tell them what they have picked up so far. In the next section, you’ll create a heads-up display (HUD) for the player that shows them the keys in their inventory.
 
-- [Related Document](en-us/unreal-engine/designer-04-player-hud-in-unreal-engine.md)
+- [Player HUD](designer-04-player-hud-in-unreal-engine.md) — Create a simple heads-up-display (HUD) that updates when the player picks up an item.

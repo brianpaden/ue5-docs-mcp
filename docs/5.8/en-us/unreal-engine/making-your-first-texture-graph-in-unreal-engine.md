@@ -4,11 +4,15 @@
 
 > Application Version: 5.8
 
+Procedurally create a UV checker pattern texture with the Texture Graph Editor.
+
 The **Texture Graph Editor** is a node-based interface for procedurally creating textures in Unreal Engine. This guide steps you through making a texture graph that generates a custom UV checker pattern.
 
 The graph provides customization for the number of tiles, colors, grid lines, and arrows. Constructing this graph explores some core concepts and workflows associated with a texture graph.
 
-Before building your first graph, it is helpful to review the [Getting started with Texture Graph](https://dev.epicgames.com/documentation/unreal-engine/getting-started-with-texture-graph-in-unreal-engine?application_version=5.8) guide for an overview of the editor and some useful general concepts.
+> [!NOTE]
+>
+> Before building your first graph, it is helpful to review the [Getting started with Texture Graph](getting-started-with-texture-graph-in-unreal-engine.md) guide for an overview of the editor and some useful general concepts.
 
 ## Loading the Plugin
 
@@ -35,7 +39,9 @@ The base of the pattern is a two-by-two tile that you can repeat and edit.
 
 This guide builds the pattern from scratch to explore some workflows and user controls.
 
-If you need a quick checker pattern, you can explore the **Pattern** node, which has options for several standard pattern types.
+> [!TIP]
+>
+> If you need a quick checker pattern, you can explore the **Pattern** node, which has options for several standard pattern types.
 
 To start creating the checker pattern, follow these steps:
 

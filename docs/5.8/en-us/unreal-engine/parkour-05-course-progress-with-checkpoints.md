@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Build a Checkpoint gameplay object in C++ and Blueprints to track a player’s progress through a platforming obstacle course and set where they respawn.
+
 Now that you have a character that can traverse a platforming obstacle course, you’ll create two gameplay objects to:
 
 - Checkpoints that mark the player’s progress.
@@ -41,24 +43,8 @@ To create the Material Instance, follow these steps:
 3. In the **Details** panel, in the **Global Vector Parameter Values** section: Set **Base Color** to **Hex sRGB** = `4E67E9FF`. Set **Emissive Color** to **Hex sRGB** = `4E67E9FF`. ![Image](https://dev.epicgames.com/community/api/documentation/image/da1ed8de-51ef-4b97-ad0b-e18540d2e3d9)
 4. Save the Material Instance.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For the purposes of this tutorial, we’ve created basic Materials that act as placeholders for final art assets. You can customize your checkpoints as desired.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For the purposes of this tutorial, we’ve created basic Materials that act as placeholders for final art assets. You can customize your checkpoints as desired.
 
 ## Create a Checkpoint
 
@@ -76,7 +62,7 @@ To create the Checkpoint class’s base logic, follow these steps:
 2. In the **Add C++ Class** window, select **Actor** as the parent class and click **Next**.
 3. Name the class `CheckpointBase` then select **Create Class**.
 4. In `CheckpointBase.h`, delete all default code in the `public` and `protected` sections; you won’t need it.
-5. In the `public` section, add the following: An `ID` variable of type `int32`. In your level, you’ll assign an ID number to each checkpoint actor to indicate the order the player must collect the checkpoints in. A `SortCheckpointsByID` function that sorts all checkpoints by their IDs. Both should be available to Blueprints.
+5. In the `public` section, add the following: An `ID` variable of type `int32`. In your level, you’ll assign an ID number to each checkpoint actor to indicate the order the player must collect the checkpoints in. A `SortCheckpointsByID` function that sorts all checkpoints by their IDs. Both should be available to Blueprints. ```cpp // Copyright Epic Games, Inc. All Rights Reserved. #pragma once #include "CoreMinimal.h" #include "GameFramework/Actor.h" #include "CheckpointBase.generated.h" UCLASS() class PARKOURGAME_API ACheckpointBase : public AActor ``` <!-- truncated: 10 of 36 lines --> — see [source](parkour-05-course-progress-with-checkpoints.md)
 6. Save and compile your code.
 
 ## Create the Checkpoint Blueprint
@@ -101,13 +87,13 @@ To set up the Checkpoint Blueprint’s appearance, follow these steps:
 
 Your checkpoints will use an **Event Dispatcher** to tell your Game Mode when the player collects them.
 
-In Blueprints, an [Event Dispatcher](https://dev.epicgames.com/documentation/unreal-engine/event-dispatchers-in-unreal-engine?application_version=5.8) is like a notification system — it’s a way for one object to broadcast an event without needing to know who is listening. A listening object can bind to the broadcasted event and react when the event fires. Event Dispatchers are commonly used for UI updates and gameplay events.
+In Blueprints, an [Event Dispatcher](event-dispatchers-in-unreal-engine.md) is like a notification system — it’s a way for one object to broadcast an event without needing to know who is listening. A listening object can bind to the broadcasted event and react when the event fires. Event Dispatchers are commonly used for UI updates and gameplay events.
 
 To add the variables and Event Dispatcher the checkpoint needs for its Blueprint logic, follow these steps:
 
 1. In the **My Blueprint** panel, create a new variable named `BaseMaterial`: Set its type to **Material Interface**. Compile the Blueprint. In the **Details** panel, set the **Default Value** to **M\_BaseCheckpoint**. ![Image](https://dev.epicgames.com/community/api/documentation/image/6aaa1187-795d-45ad-8b7c-01cec15d4696)
 2. Create another new variable named `NextMaterial`, also of type **Material Interface**.
-3. Create a third new variable named `IsNext` of type **Boolean**.
+3. Create a third new variable named `IsNext` of type **Boolean**. > [!NOTE] > You’ll use **IsNext** to mark the next checkpoint in sequence and control how checkpoints are collected. When a BP\_Checkpoint instance has **IsNext** set to true, it gets a different material and is collectable by the player.
 4. Create a new **Event Dispatcher** named `OnCheckpointCollectedED`. ![Image](https://dev.epicgames.com/community/api/documentation/image/092c6887-5624-4ba4-84d4-ff7879eeed16) In the **Details** panel, add an input named `CheckpointCollected` of type **BP\_Checkpoint**. ![Image](https://dev.epicgames.com/community/api/documentation/image/d1298311-7af3-4e0d-9448-b73393bd46a7)
 
 When the player successfully collects a checkpoint, that checkpoint broadcasts this Event Dispatcher. Later in this tutorial, you’ll add an **OnCheckpointCollected** event to your Game Mode and bind it to each checkpoint’s Event Dispatcher so the Game Mode is notified each time a checkpoint is collected.
@@ -144,7 +130,7 @@ To implement BP\_Checkpoint’s **SetNext** function, follow these steps:
 2. In the function’s **Details** panel, add an input named `InIsNext` to indicate it’s the function-input version of **IsNext**. Set its type to **Boolean**.
 3. In the function’s node graph, drag off the function entry node and add a Set Is Next node. Connect In Is Next to Is Next. ![Image](https://dev.epicgames.com/community/api/documentation/image/90ec9004-295a-4e1e-b704-be1176e81099)
 4. After the **Set** node, add a **Branch** node that checks the value of **Is Next**.
-5. Add two **Set Material (Cylinder)** nodes, connecting one to the **Branch**’s **True** pin and one to the **False** pin.
+5. Add two **Set Material (Cylinder)** nodes, connecting one to the **Branch**’s **True** pin and one to the **False** pin. > [!TIP] > Both **Set Material** nodes should have the **Cylinder** component as their **Target**.
 6. For the **True** execution path, drag the **NextMaterial** variable onto the **Material** pin in that path’s **Set Material** node.
 7. For the **False** execution path, drag **BaseMaterial** onto that **Set Material** node’s **Material** pin. ![Image](https://dev.epicgames.com/community/api/documentation/image/483a39fa-c43e-488f-bfe6-ce1e93304afd)
 8. Save and compile the Blueprint.
@@ -158,10 +144,10 @@ To implement BP\_Checkpoint's **TryCollect** function, follow these steps:
 5. Drag off the **Branch** node’s **True** pin, add a **Cast To Pawn** node, and connect its **Object** to the function entry node's **For Actor** pin to cast the Actor as a Pawn.
 6. Use the **As Pawn** output pin with a **Get Controller** node to get the Player Controller.
 7. Continue execution flow from the **Cast To Pawn** node to a new **Cast To BP\_ParkourPlayerController** node, casting **Get Controller**’s **Return Value**. ![Image](https://dev.epicgames.com/community/api/documentation/image/b72a499b-bfe1-4d4d-9556-1ec87d5c39d1)
-8. After the second **Cast To** node, call **CollectCheckpoint**. (**CollectCheckpoint** is the empty function you declared in BP\_ParkourPlayerController.) For the **Target**, connect the **Cast To** node’s **BP\_ParkourPlayerController** output. For the **In Checkpoint**, drag off the pin and get a reference to **Self**. ![Image](https://dev.epicgames.com/community/api/documentation/image/b9cbeb03-4f06-49b1-81a5-b627a8f93d3a)
+8. After the second **Cast To** node, call **CollectCheckpoint**. (**CollectCheckpoint** is the empty function you declared in BP\_ParkourPlayerController.) > [!TIP] > If you don’t see this function in the node actions list, disable **Context Sensitive**. For the **Target**, connect the **Cast To** node’s **BP\_ParkourPlayerController** output. For the **In Checkpoint**, drag off the pin and get a reference to **Self**. ![Image](https://dev.epicgames.com/community/api/documentation/image/b9cbeb03-4f06-49b1-81a5-b627a8f93d3a)
 9. After **Collect Checkpoint**, call **SetNext**. The player has collected this checkpoint now and it’s no longer the next checkpoint, so set **In Is Next** to false.
 10. After **Set Next**, call **Toggle Visibility**. In the node, add a checkmark next to **Propagate to Children**.
-11. After **Toggle Visibility**, add a **Call On Checkpoint Collected** node to trigger the Event Dispatcher. Drag off the **Checkpoint Collected** pin and add a reference to **Self**. ![Image](https://dev.epicgames.com/community/api/documentation/image/9a11f73a-a0d6-499b-9ca0-0975f1c1aba1)
+11. After **Toggle Visibility**, add a **Call On Checkpoint Collected** node to trigger the Event Dispatcher. Drag off the **Checkpoint Collected** pin and add a reference to **Self**. ![Image](https://dev.epicgames.com/community/api/documentation/image/9a11f73a-a0d6-499b-9ca0-0975f1c1aba1) > [!NOTE] > When a checkpoint is collected, it broadcasts the Event Dispatcher. Later, you’ll set up your Game Mode to listen for this message.
 12. Save and compile the blueprint.
 
 The finished **TryCollect** function graph should look like this:
@@ -189,14 +175,14 @@ To track all checkpoints in the level with InitCheckpoints(), follow these steps
 
 1. In the **Content Browser**, in **Content > Parkour > Blueprints**, open your **BP\_ParkourGameMode** Blueprint.
 2. In the **My Blueprint** panel, create a variable named `Checkpoints` of type **BP\_Checkpoint**. In the **Details** panel, make it an array.
-3. In the Event Graph, right-click and search for **Add Custom Event** to add a new event node. Name the event `OnCheckpointCollected`. In the event’s **Details** panel, add an input named **Checkpoint Collected** of type **BP Checkpoint**. ![Image](https://dev.epicgames.com/community/api/documentation/image/f1cc9d64-3595-4558-aaa5-42797097c1ab)
+3. In the Event Graph, right-click and search for **Add Custom Event** to add a new event node. Name the event `OnCheckpointCollected`. In the event’s **Details** panel, add an input named **Checkpoint Collected** of type **BP Checkpoint**. ![Image](https://dev.epicgames.com/community/api/documentation/image/f1cc9d64-3595-4558-aaa5-42797097c1ab) > [!NOTE] > The **OnCheckpointCollected** event triggers when the game broadcasts the **OnCheckpointCollectedED** Event Dispatcher.
 4. Add a new function named `InitCheckpoints`.
 5. In the function’s node graph, drag off the function entry node and add a **Get All Actors of Class** node. In the node, change the **Actor Class** to **BP\_Checkpoint**. From the **My Blueprints** panel, drag the **Checkpoints** array variable onto the **Out Actors** pin. ![Image](https://dev.epicgames.com/community/api/documentation/image/fe2534be-fe52-4741-91db-82a04293660b)
 6. Check that the array isn’t empty: After the **Set** node, add a **Branch** node. For the **Condition**, add an **Is Not Empty (Array)** node. Connect the **Set** node’s array output pin to the **Is Not Empty** node’s input pin. ![Image](https://dev.epicgames.com/community/api/documentation/image/c3ef44b1-3837-4522-92e8-c01b7a88fd2b)
 7. Drag off the **Branch** node’s **True** pin and add a **Sequence** node to organize the graph.
 8. Drag off the **Then 0** pin and add a For Each Loop. Set up the loop to bind the Game Mode’s **OnCheckpointCollected** event to each BP\_Checkpoint’s **OnCheckpointCollectedED** Event Dispatcher: From the **My Blueprints** panel, drag the **Checkpoints** array variable onto the **Loop** node’s **Array** pin. ![Image](https://dev.epicgames.com/community/api/documentation/image/25b64ad7-29ff-4feb-bb32-21cac4540790) Drag off the **Loop Body** pin and add a **Bind Event to On Checkpoint Collected ED** node. Connect the **Array Element** pin to the **Bind Event** node’s **Target** pin. Drag off the **Bind Event** node’s **Event** pin and add a **Create Event** node. In the **Create Event** node, select the **OnCheckpointCollected** event in the dropdown list. ![Image](https://dev.epicgames.com/community/api/documentation/image/7258faec-1296-443e-aedd-e238781db70c)
 9. Drag off the **Sequence** node’s **Then 1** pin and call **Sort Checkpoints by ID**. This is the function you defined in the `CheckpointBase` C++ class. Drag the **Checkpoints** array variable onto the **Checkpoints** pin. ![Image](https://dev.epicgames.com/community/api/documentation/image/3cd339e7-d09a-4c03-a991-9c621c08ef34)
-10. Set the first element in the sorted array as the next checkpoint: After the **Sort** node, call **SetNext**. For the **Target** input, connect a **Get (a copy)** node. To set up the **Get** node, connect the array pin to the existing **Checkpoints** reference and keep the index **0**. In the **SetNext** function node, add a checkmark next to **In Is Next** to set it to true. ![Image](https://dev.epicgames.com/community/api/documentation/image/15b75cca-0f8f-4c03-9b7b-cf8be1e6c2e4)
+10. Set the first element in the sorted array as the next checkpoint: After the **Sort** node, call **SetNext**. > [!TIP] > To find this node, disable **Context Sensitive** in the node actions list. For the **Target** input, connect a **Get (a copy)** node. To set up the **Get** node, connect the array pin to the existing **Checkpoints** reference and keep the index **0**. In the **SetNext** function node, add a checkmark next to **In Is Next** to set it to true. ![Image](https://dev.epicgames.com/community/api/documentation/image/15b75cca-0f8f-4c03-9b7b-cf8be1e6c2e4)
 11. Save and compile the Blueprint.
 
 The finished **InitCheckpoints** graph should look like this:
@@ -241,4 +227,4 @@ In your obstacle course, it’s best to position checkpoints after the player re
 
 For the last module in this tutorial series, you’ll give the player the ability to respawn at checkpoints or at the start of the level. When you’ve finished implementing all gameplay mechanics, you’ll learn some tips for building an effective platforming obstacle course for the player.
 
-- [Related Document](en-us/unreal-engine/06-parkour-player-respawn-with-mover.md)
+- [Player Respawn With Mover](06-parkour-player-respawn-with-mover.md) — Use Mover to teleport the player to a respawn location.

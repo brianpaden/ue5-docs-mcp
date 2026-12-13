@@ -4,9 +4,13 @@
 
 > Application Version: 5.8
 
-**Composite** nodes define the root of a branch and the base rules for how that branch is executed. They can have [Decorators](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-behavior-tree-node-reference-decorators?application_version=5.8) applied to them to modify entry into their branch, or even cancel out mid-execution. Also, they can have [Services](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-behavior-tree-node-reference-services?application_version=5.8) attached to them that will only be active if the children of the Composite are being executed.
+Reference information for the Behavior Tree Composite nodes.
 
-Only Composite nodes can be attached to the Root node of a Behavior Tree.
+**Composite** nodes define the root of a branch and the base rules for how that branch is executed. They can have [Decorators](unreal-engine-behavior-tree-node-reference-decorators.md) applied to them to modify entry into their branch, or even cancel out mid-execution. Also, they can have [Services](unreal-engine-behavior-tree-node-reference-services.md) attached to them that will only be active if the children of the Composite are being executed.
+
+> [!NOTE]
+>
+> Only Composite nodes can be attached to the Root node of a Behavior Tree.
 
 ## Selector
 

@@ -1,8 +1,10 @@
 # fBm Float Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/fBmFloatSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/fbmfloatsampler
 
 > Application Version: 5.8
+
+fBm Float Sampler (v1) Output a fBm Noise float sampler
 
 ### Description
 

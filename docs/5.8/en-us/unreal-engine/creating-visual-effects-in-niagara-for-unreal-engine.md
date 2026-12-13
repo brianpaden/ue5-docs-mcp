@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use Unreal Engine's Niagara visual effects system to create and preview particle effects in real time.
+
 ![Niagara VFX Fluids](https://dev.epicgames.com/community/api/documentation/image/ed3ffc74-7fe5-429e-a5c8-41e438fa3f56)
 
 The **Niagara VFX System** is the primary tool to do visual effects (VFX) inside Unreal Engine 5 (UE5).
@@ -20,9 +22,9 @@ The Getting Started page will help you learn Niagara for the first time. Here yo
 
 To go a step further, check out more tutorials that will walk you step-by-step in creating a few projects. By practicing with some different effects, you can quickly get the hang of how to build Niagara systems.
 
-- [Related Document](en-us/unreal-engine/getting-started-in-niagara-effects-for-unreal-engine.md)
+- [Getting Started in Niagara](getting-started-in-niagara-effects-for-unreal-engine.md) — This page collects all the getting started learning materials for Niagara.
 
-- [Related Document](en-us/unreal-engine/tutorials-for-niagara-effects-in-unreal-engine.md)
+- [Niagara Tutorials](tutorials-for-niagara-effects-in-unreal-engine.md) — A collection of tutorials for creating projects with the Niagara visual effects system.
 
 ## Niagara Features
 
@@ -30,22 +32,22 @@ Explore these Niagara features in more depth to learn about the capabilities of 
 
 For advanced users, the modules that are supplied with Niagara to start with may not be sufficient to achieve the full effect you are looking for. You can use the Niagara Script Editor to adjust existing modules or create your own.
 
-- [Related Document](en-us/unreal-engine/niagara-fluids-in-unreal-engine.md)
+- [Niagara Fluids in Unreal Engine](niagara-fluids-in-unreal-engine.md) — Learn how to create real-time fluid effects like fire, smoke, gas, and more.
 
-- [Related Document](en-us/unreal-engine/collisions-in-niagara-for-unreal-engine.md)
+- [Collisions in Niagara](collisions-in-niagara-for-unreal-engine.md) — Learn all about collisions in Niagara.
 
-- [Related Document](en-us/unreal-engine/creating-custom-modules-in-niagara-effects-for-unreal-engine.md)
+- [Creating Custom Modules](creating-custom-modules-in-niagara-effects-for-unreal-engine.md) — This page collects all the pages that will teach you how to create custom modules in Niagara.
 
-- [Related Document](en-us/unreal-engine/niagara-lightweight-emitters.md)
+- [Niagara Lightweight Emitters](niagara-lightweight-emitters.md) — Documentation of Niagara Lightweight Emitters
 
 ## Debugging and Optimization in Niagara
 
 As you start to play around with the tools, you may want to start to refine your Niagara simulations. The Debug Drawing tool helps to visualize some components of supported modules. The Niagara Debugger runs real-time analyses of performance on simulations in your level.
 
-- [Related Document](en-us/unreal-engine/debugging-and-optimization-in-niagara-effects-for-unreal-engine.md)
+- [Debugging and Optimization in Niagara](debugging-and-optimization-in-niagara-effects-for-unreal-engine.md) — Learn how to debug and optimize your Niagara simulations.
 
 ## Reference
 
 Finally, for any detailed questions you may have about the user interface, specific buttons, or modules, check out the Reference pages.
 
-- [Related Document](en-us/unreal-engine/reference-for-niagara-effects-in-unreal-engine.md)
+- [Niagara Reference](reference-for-niagara-effects-in-unreal-engine.md) — This page collects all the reference pages for Niagara.

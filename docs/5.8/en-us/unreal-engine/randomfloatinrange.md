@@ -1,8 +1,10 @@
 # RandomFloatInRange
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/RandomFloatInRange
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/randomfloatinrange
 
 > Application Version: 5.8
+
+RandomFloatInRange (v1) Generates a random float between Min and Max
 
 ### Description
 

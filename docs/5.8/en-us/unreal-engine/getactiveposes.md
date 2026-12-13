@@ -1,6 +1,6 @@
 # Get Active Poses
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetActivePoses
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getactiveposes
 
 > Application Version: 5.8
 

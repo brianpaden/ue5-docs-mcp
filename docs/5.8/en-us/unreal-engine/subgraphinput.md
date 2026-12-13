@@ -1,8 +1,10 @@
 # SubGraphInput
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SubGraphInput
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/subgraphinput
 
 > Application Version: 5.8
+
+SubGraphInput (v1) This node represent the inputs of a dataflow subgraph
 
 ### Description
 

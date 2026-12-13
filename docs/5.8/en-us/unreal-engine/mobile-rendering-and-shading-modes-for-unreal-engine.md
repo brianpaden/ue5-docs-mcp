@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-UE provides both **forward** and **deferred** shading modes tailored for use on mobile devices, as well as experimental support for the **desktop renderer**. Each shading mode has different trade-offs for both performance and fidelity. This page provides an overview of the forward and desktop shading modes for Mobile, while the desktop renderer is covered in a [separate guide](https://dev.epicgames.com/documentation/unreal-engine/using-the-desktop-renderer-on-mobile-in-unreal-engine?application_version=5.8).
+Information about Mobile Forward, Deferred, and Desktop rendering paths.
+
+UE provides both **forward** and **deferred** shading modes tailored for use on mobile devices, as well as experimental support for the **desktop renderer**. Each shading mode has different trade-offs for both performance and fidelity. This page provides an overview of the forward and desktop shading modes for Mobile, while the desktop renderer is covered in a [separate guide](using-the-desktop-renderer-on-mobile-in-unreal-engine.md).
 
 ## How to Set Your Shading Mode
 
@@ -15,49 +17,19 @@ You can set which mobile shading model you want to use in your `Engine.ini` file
 | 0 | Mobile Forward Shading | Processes lighting and shadows at runtime. Preferred for projects that use precomputed lighting. |
 | 1 | Mobile Deferred Shading | Processes lighting and shadows |
 
-Alternatively, you can use the desktop rendereron high-end mobile devices, but bear in mind that this comes with significant performance costs. For more information about it, see the [Desktop Renderer for Mobile](https://dev.epicgames.com/documentation/unreal-engine/using-the-desktop-renderer-on-mobile-in-unreal-engine?application_version=5.8).
+Alternatively, you can use the desktop rendereron high-end mobile devices, but bear in mind that this comes with significant performance costs. For more information about it, see the [Desktop Renderer for Mobile](using-the-desktop-renderer-on-mobile-in-unreal-engine.md).
 
 See the sections below for more detailed information about these rendering modes.
 
 ## Which Shading Mode Should I Use?
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26944883,
-  "caption_left": "Reflections with mobile forward (old)",
-  "image_right_id": 26944884,
-  "caption_right": "Reflections with mobile deferred (new)",
-  "image_left": {
-    "id": 26944883,
-    "file_name": "MobileRenderingOld.png",
-    "file_size": 248365,
-    "content_type": "image/png",
-    "created_at": "2026-06-12T19:01:38.098+00:00",
-    "height": 295,
-    "width": 512,
-    "storage_key": "a1170246-21df-479c-aaa7-d46be672fb79",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26944884,
-    "file_name": "MobileRenderingNew.png",
-    "file_size": 1446802,
-    "content_type": "image/png",
-    "created_at": "2026-06-12T19:01:38.292+00:00",
-    "height": 800,
-    "width": 1390,
-    "storage_key": "5f838c81-1a7f-4e23-a019-7dfe521e9baf",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "a1170246-21df-479c-aaa7-d46be672fb79",
-  "image_right_storage_key": "5f838c81-1a7f-4e23-a019-7dfe521e9baf",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Reflections with mobile forward (old)](https://dev.epicgames.com/community/api/documentation/image/a1170246-21df-479c-aaa7-d46be672fb79)
+
+_Reflections with mobile forward (old)_
+
+![Reflections with mobile deferred (new)](https://dev.epicgames.com/community/api/documentation/image/5f838c81-1a7f-4e23-a019-7dfe521e9baf)
+
+_Reflections with mobile deferred (new)_
 
 Most devices that Unreal Engine supports will fulfill the hardware requirements for using Mobile Deferred shading, and it usually provides superior performance due to decreased material complexity, as well as superior lighting features.
 
@@ -89,7 +61,7 @@ Forward Shading is preferable for:
 
 ## Mobile Deferred Shading
 
-**Deferred shading** processes geometry and lighting/shading as separate passes instead of handling both of them at runtime. This provides support for high-quality reflections, multiple dynamic lights, lit decals, and other advanced lighting features that are not normally available in the default forward rendering mode for Mobile. See [Mobile Deferred Shading](https://dev.epicgames.com/documentation/unreal-engine/using-the-mobile-deferred-shading-mode-in-unreal-engine?application_version=5.8) for more details about both its fidelity and performance improvements.
+**Deferred shading** processes geometry and lighting/shading as separate passes instead of handling both of them at runtime. This provides support for high-quality reflections, multiple dynamic lights, lit decals, and other advanced lighting features that are not normally available in the default forward rendering mode for Mobile. See [Mobile Deferred Shading](using-the-mobile-deferred-shading-mode-in-unreal-engine.md) for more details about both its fidelity and performance improvements.
 
 ### Benefits
 
@@ -120,7 +92,7 @@ The Mobile Deferred shading mode provides the following lighting features:
 - Lit Decals
 - Increased local light rendering efficiency.
 
-For more details, see [Mobile Deferred Shading](https://dev.epicgames.com/documentation/unreal-engine/using-the-mobile-deferred-shading-mode-in-unreal-engine?application_version=5.8).
+For more details, see [Mobile Deferred Shading](using-the-mobile-deferred-shading-mode-in-unreal-engine.md).
 
 ### Rendering Limitations
 

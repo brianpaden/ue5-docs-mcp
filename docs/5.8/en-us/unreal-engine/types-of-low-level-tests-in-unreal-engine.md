@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Determine which type of test is best for your use case.
+
 The **Low-Level Tests (LLTs)** framework recognizes the following types of tests:
 
 * **Explicit**: Self-contained tests defined by a module build-target pair.
@@ -18,13 +20,15 @@ Follow these steps to create your explicit test:
 
 1. In the `Source/Programs` directory, create a new directory with the same name as the module you want to test and add the `.Build.cs` file in this directory.
 
-   To see an example, the directory `Engine/Source/Programs/LowLevelTests` contains an explicit test target named Foundation Tests.
+   > [!TIP]
+   >
+   > To see an example, the directory `Engine/Source/Programs/LowLevelTests` contains an explicit test target named Foundation Tests.
 2. Inherit your module class from `TestModuleRules`.
    * If you are writing a test for a plugin, place the new module inside a `Tests` directory at the same level as the plugin's `Source` directory.
    * If you are building a test module that does not use Catch2, inherit the base constructor with the second parameter set to false: `base(Target, false)`.
 3. Call `UpdateBuildGraphPropertiesFile` with a new `Metadata` object argument.
    * This information is used to generate BuildGraph script test metadata.
-   * For more information about BuildGraph script generation, see the [Generate BuildGraph Script Metadata](https://dev.epicgames.com/documentation/unreal-engine/types-of-low-level-tests-in-unreal-engine?application_version=5.8#generatebuildgraphscriptmetadatafiles) section.
+   * For more information about BuildGraph script generation, see the [Generate BuildGraph Script Metadata](types-of-low-level-tests-in-unreal-engine.md#generatebuildgraphscriptmetadatafiles) section.
 4. Suppose that you have an explicit test module titled `UEModuleTests`. Your explicit test `.Build.cs` file should look similar to this:
 
    UEModuleTests/UEModuleTests.Build.cs
@@ -70,7 +74,7 @@ Follow these steps to create your explicit test:
 
 #### Next Steps
 
-Now you can write C++ test files in the `Private` folder of the module and write Catch2 tests in these files. For testing tips and best practices, see the [Write Low-Level Tests](https://dev.epicgames.com/documentation/unreal-engine/write-low-level-tests-in-unreal-engine?application_version=5.8) documentation. Lastly, learn how to build and run your tests. There is more than one way to build and execute low-level tests. See the [Build and Run Low-Level Tests](https://dev.epicgames.com/documentation/unreal-engine/build-and-run-low-level-tests-in-unreal-engine?application_version=5.8) documentation to select the best method for your development needs.
+Now you can write C++ test files in the `Private` folder of the module and write Catch2 tests in these files. For testing tips and best practices, see the [Write Low-Level Tests](write-low-level-tests-in-unreal-engine.md) documentation. Lastly, learn how to build and run your tests. There is more than one way to build and execute low-level tests. See the [Build and Run Low-Level Tests](build-and-run-low-level-tests-in-unreal-engine.md) documentation to select the best method for your development needs.
 
 ### Generate BuildGraph Script Metadata Files
 
@@ -87,7 +91,9 @@ When you run `GenerateProjectFiles.bat`, test metadata `.xml` files are generate
 
 If the files already exist, they are updated according to the C#-described `Metadata` object. The folders and files that are accessed by project file generation must be writable. Typically, these files are read-only when under source control, so check them out or make them writeable before generation.
 
-To see an example, the directory `Engine/Build/LowLevelTests` contains an `.xml` file named Foundation. This is the generated BuildGraph metadata for the Foundation Tests.
+> [!TIP]
+>
+> To see an example, the directory `Engine/Build/LowLevelTests` contains an `.xml` file named Foundation. This is the generated BuildGraph metadata for the Foundation Tests.
 
 ### Explicit Tests Reference
 
@@ -108,7 +114,9 @@ The `TestModuleRules` class extends `ModuleRules` with `UpdateBuildGraphProperti
 | `PlatformCompilationExtraArgs` | Any extra compilation arguments that a platform might require. |
 | `PlatformsRunUnsupported` | Add an exception and can serve as a compilation safety net in the BuildGraph script until running support is implemented. For example, if a platform only supports compilation but lacks low-level test running capabilities. |
 
-`TestModuleRules` overrides many default UBT flags from its base class `ModuleRules`. This reduces compilation bloat and minimizes compilation times for most tests out of the box. You can always override these defaults in your `TestModuleRules` derived class, but they should not be changed in `TestModuleRules` directly.
+> [!WARNING]
+>
+> `TestModuleRules` overrides many default UBT flags from its base class `ModuleRules`. This reduces compilation bloat and minimizes compilation times for most tests out of the box. You can always override these defaults in your `TestModuleRules` derived class, but they should not be changed in `TestModuleRules` directly.
 
 #### Test Target Rules Reference
 
@@ -116,14 +124,16 @@ The `TestTargetRules` class extends `TargetRules` with the following:
 
 | **Flag** | **Description** |
 | --- | --- |
-| `bUsePlatformFileStub` | This causes the platform-dependent `FPlatformFile` runtime instance to be replaced with a mock that disables IO operations. Use this to disable asset loading when testing against the engine module.  Setting this property changes the value of `UE_LLT_USE_PLATFORM_FILE_STUB`, which tests can use to perform additional IO mocking. The `FPlatformFile` is saved using `SaveDefaultPlatformFile` and restored with `UseDefaultPlatformFile`, both of which require `#include "TestCommon/Initialization.h"`. |
-| `bMockEngineDefaults` | When testing with the engine module, certain resources are managed by default or loaded from asset files. These operations require cooking assets. Use this for tests that don't need to load assets; the effect is to mock engine default materials, world objects, and other resources.  Setting this property changes the value of `UE_LLT_WITH_MOCK_ENGINE_DEFAULTS`. |
+| `bUsePlatformFileStub` | This causes the platform-dependent `FPlatformFile` runtime instance to be replaced with a mock that disables IO operations. Use this to disable asset loading when testing against the engine module.  [!NOTE]  Setting this property changes the value of `UE_LLT_USE_PLATFORM_FILE_STUB`, which tests can use to perform additional IO mocking. The `FPlatformFile` is saved using `SaveDefaultPlatformFile` and restored with `UseDefaultPlatformFile`, both of which require `#include "TestCommon/Initialization.h"`. |
+| `bMockEngineDefaults` | When testing with the engine module, certain resources are managed by default or loaded from asset files. These operations require cooking assets. Use this for tests that don't need to load assets; the effect is to mock engine default materials, world objects, and other resources.  [!NOTE]  Setting this property changes the value of `UE_LLT_WITH_MOCK_ENGINE_DEFAULTS`. |
 | `bNeverCompileAgainstEngine` | The default behavior of the LLT Framework is to automatically set `bCompileAgainstEngine = true` whenever the engine module is in the build dependency graph. This property can stop this behavior such that we're not compiling with the engine even if the engine module is in the graph. |
 | `bNeverCompileAgainstCoreUObject` | Same as `bNeverCompileAgainstEngine`, but for `CoreUObject`. |
 | `bNeverCompileAgainstApplicationCore` | Same as `bNeverCompileAgainstEngine`, but for `ApplicationCore`. |
 | `bNeverCompileAgainstEditor` | Same as `bNeverCompileAgainstEngine`, but for `UnrealEd`. |
 
-Just like `TestModuleRules`, `TestTargetRules` sets default UBT flags. Notably it disables UE features such as UObjects, localizations, stats, and others.
+> [!WARNING]
+>
+> Just like `TestModuleRules`, `TestTargetRules` sets default UBT flags. Notably it disables UE features such as UObjects, localizations, stats, and others.
 
 ### Engine Tests
 
@@ -157,4 +167,6 @@ To do this, provide a `.cpp` file containing initialization events:
 
 ## Next Step
 
-Once you have decided which test is right for your needs, see the [Write Low-Level Tests](https://dev.epicgames.com/documentation/unreal-engine/write-low-level-tests-in-unreal-engine?application_version=5.8) documentation to learn how to write Low-Level Tests in Unreal Engine.
+Once you have decided which test is right for your needs, see the [Write Low-Level Tests](write-low-level-tests-in-unreal-engine.md) documentation to learn how to write Low-Level Tests in Unreal Engine.
+
+- [Write Low-Level Tests](write-low-level-tests-in-unreal-engine.md) — Learn how to write Low-Level Tests in Unreal Engine, including naming conventions and best practices.

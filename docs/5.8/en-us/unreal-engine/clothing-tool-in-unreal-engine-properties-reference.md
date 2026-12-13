@@ -1,8 +1,10 @@
 # Clothing Tool Properties Reference
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/clothing-tool-in-unreal-engine---properties-reference
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/clothing-tool-in-unreal-engine-properties-reference
 
 > Application Version: 5.8
+
+A reference page for the available properties used with Clothing Tool.
 
 The **Cloth Paint Tools** have many options and properties that you can use to make very specific clothing simulations. Below you'll find the details about the menu options you can use when creating your clothing assets and details about the Cloth Paint panel that you will use when selecting different painting tools to paint cloth values for your render mesh.
 
@@ -92,7 +94,7 @@ The **Config** properties enable you to adjust how your cloth reacts so that it 
 
 ### Import
 
-The **Import** option displays the file path of any [imported APEX files](https://dev.epicgames.com/documentation/unreal-engine/clothing-tool-in-unreal-engine---properties-reference?application_version=5.8#clothingdata).
+The **Import** option displays the file path of any [imported APEX files](clothing-tool-in-unreal-engine-properties-reference.md#clothingdata).
 
 ![The field where an imported clothing asset's original path is displayed in the clothing panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1f68360b-be00-4737-93b4-985e1ce9284d/import.png)
 
@@ -104,16 +106,16 @@ The **Import** option displays the file path of any [imported APEX files](https:
 
 The **Cloth Painting** section enables you to select between your different tools, such as brush, gradient, smooth, and fill.
 
-Before these properties can be populated, you must first select a clothing asset from your [Clothing Data](https://dev.epicgames.com/documentation/unreal-engine/clothing-tool-in-unreal-engine---properties-reference?application_version=5.8#clothingdata) window and then click the **Activate Paint Tools** button in the toolbar.
+Before these properties can be populated, you must first select a clothing asset from your [Clothing Data](clothing-tool-in-unreal-engine-properties-reference.md#clothingdata) window and then click the **Activate Paint Tools** button in the toolbar.
 
 ![The activate cloth pain button in the toolbar](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/859989f8-ccbe-4fb3-80e7-5dfc9856262c/activate-cloth-paint.png)
 
 The type of tool to use when painting cloth values.
 
-* [Brush](https://dev.epicgames.com/documentation/unreal-engine/clothing-tool-in-unreal-engine---properties-reference?application_version=5.8#brush)
-* [Gradient](https://dev.epicgames.com/documentation/unreal-engine/clothing-tool-in-unreal-engine---properties-reference?application_version=5.8#gradient)
-* [Smooth](https://dev.epicgames.com/documentation/unreal-engine/clothing-tool-in-unreal-engine---properties-reference?application_version=5.8#smooth)
-* [Fill](https://dev.epicgames.com/documentation/unreal-engine/clothing-tool-in-unreal-engine---properties-reference?application_version=5.8#fill)
+* [Brush](clothing-tool-in-unreal-engine-properties-reference.md#brush)
+* [Gradient](clothing-tool-in-unreal-engine-properties-reference.md#gradient)
+* [Smooth](clothing-tool-in-unreal-engine-properties-reference.md#smooth)
+* [Fill](clothing-tool-in-unreal-engine-properties-reference.md#fill)
 
 #### Brush
 

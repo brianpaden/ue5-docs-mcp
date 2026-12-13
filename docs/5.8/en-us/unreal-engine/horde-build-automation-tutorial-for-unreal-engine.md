@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A tutorial for using Horde build authentication with Unreal Engine.
+
 ## Introduction
 
 Horde implements a build automation system using BuildGraph as a scripting language, which supports Windows, Mac, and Linux. It integrates closely with Horde's remote execution capabilities, UnrealGameSync, and other tools in the Unreal Engine ecosystem.
@@ -12,7 +14,7 @@ The terms Continuous Integration (CI) and Continuous Delivery (CD) are common mo
 
 ## Prerequisites
 
-* Horde Server and one or more Horde Agents (see the [Horde Installation Tutorial](https://dev.epicgames.com/documentation/unreal-engine/horde-installation-tutorial-for-unreal-engine?application_version=5.8))
+* Horde Server and one or more Horde Agents (see the [Horde Installation Tutorial](horde-installation-tutorial-for-unreal-engine.md))
 * A configured Perforce server with a stream containing Unreal Engine 5.4 or later.
   + Legacy Perforce branches are not currently supported.
   + Horde may support other revision control systems in the future.
@@ -25,8 +27,8 @@ The terms Continuous Integration (CI) and Continuous Delivery (CD) are common mo
 2. Open the `globals.json` file.
 
    * This file is one of two main configuration files for the server. The `server.json` file configures settings specific to this machine (such as other servers to communicate with, logging settings, etc.), while the `globals.json` file configures settings shared by all server instances in a multi-machine installation.
-   * See [Configuration > Orientation](https://dev.epicgames.com/documentation/unreal-engine/horde-orientation-for-unreal-engine?application_version=5.8) for more information.
-   * See [Configuration > Schema > Globals.json](https://dev.epicgames.com/documentation/unreal-engine/horde-schema-for-unreal-engine?application_version=5.8#globals) for detailed information on all settings.
+   * See [Configuration > Orientation](horde-orientation-for-unreal-engine.md) for more information.
+   * See [Configuration > Schema > Globals.json](horde-schema-for-unreal-engine.md#globals) for detailed information on all settings.
 3. Configure your Perforce server in the `perforceClusters` section of the config file.
 
    * A default configuration is included but commented out - configure the `serverAndPort` and `credentials` entries as appropriate for your deployment.
@@ -84,4 +86,4 @@ The default page for the example stream shows tabs across the top of the page, w
 
 ## See Also
 
-* [Configuration > Build Automation](https://dev.epicgames.com/documentation/unreal-engine/horde-build-automation-for-unreal-engine?application_version=5.8)
+* [Configuration > Build Automation](horde-build-automation-for-unreal-engine.md)

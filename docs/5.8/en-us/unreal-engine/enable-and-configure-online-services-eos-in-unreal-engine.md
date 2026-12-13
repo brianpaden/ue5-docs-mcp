@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Access EOS Game Services and Epic Account services in your project through the Online Services EOSGS and EOS plugins.
+
 The Online Services plugins and their interfaces provide a common way to access the functionality of various online services, in particular, Epic Online Services (EOS). To take advantage of EOS through the Online Services plugins, you can use the Online Services EOSGS and Online Services EOS plugins. In addition to outlining the differences between these plugins and the interfaces each supports, this page describes how to enable and configure these plugins for use in your Unreal Engine project.
 
 ## Plugin Structure
@@ -51,7 +53,9 @@ To enable either Online Services EOSGS or Online Services EOS in your Unreal Eng
    * **Online Services EOS**
    * **Online Services EOSGS**
 
-A warning message should appear stating "You must restart Unreal Editor for your changes to take effect." If you have enabled all the plugins you want and you are ready to restart the Unreal Editor, click **Restart Now**.
+> [!NOTE]
+>
+> A warning message should appear stating "You must restart Unreal Editor for your changes to take effect." If you have enabled all the plugins you want and you are ready to restart the Unreal Editor, click **Restart Now**.
 
 The Online Services EOS plugins you previously enabled should now be ready for use in your Unreal Engine project.
 
@@ -131,6 +135,6 @@ For more information, see the following documentation pages:
   + [EOS Epic Account Services](https://dev.epicgames.com/docs/epic-account-services/)
   + [Epic Developer Portal](https://dev.epicgames.com/portal/)
 * Documentation on the Unreal Engine Documentation site:
-  + [Online Services Plugins](https://dev.epicgames.com/documentation/unreal-engine/online-services-in-unreal-engine?application_version=5.8)
+  + [Online Services Plugins](online-services-in-unreal-engine.md)
   + [Online Services Overview](https://dev.epicgames.com/documentation/404)
-  + [Use Online Services Plugins](https://dev.epicgames.com/documentation/unreal-engine/use-the-online-services-plugins-in-unreal-engine?application_version=5.8)
+  + [Use Online Services Plugins](use-the-online-services-plugins-in-unreal-engine.md)

@@ -1,6 +1,6 @@
 # Set Physics Control Enabled
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetPhysicsControlEnabled
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setphysicscontrolenabled
 
 > Application Version: 5.8
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of UBT Targets, including property descriptions.
+
 **Unreal Build Tool (UBT)** supports building several target types:
 
 - **Game**: A standalone game which requires cooked data to run.
@@ -18,20 +20,17 @@ The name of the class must match the name of the file it is declared in followed
 
 The typical structure for a target file is as follows:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "using UnrealBuildTool;\n\tusing System.Collections.Generic;\n\tpublic class MyProjectTarget : TargetRules\n\t{\n\t\tpublic MyProjectTarget(TargetInfo Target) : base(Target)\n\t\t{\n\t\t\tType = TargetType.Game;\n\t\t\t// Other properties go here\n\t\t}\n\t}",
-  "lines_of_code": 10,
-  "id": 186608,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxODY2MDgsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjo0MzoxMCswMDowMCJ9--7e74ee95efadfddfbd3703d0ac343f397405806e7250cb0b592e0c85eb245202",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+using UnrealBuildTool;
+	using System.Collections.Generic;
+	public class MyProjectTarget : TargetRules
+	{
+		public MyProjectTarget(TargetInfo Target) : base(Target)
+		{
+			Type = TargetType.Game;
+			// Other properties go here
+		}
+	}
 ```
 
 ### Read-Only Properties
@@ -459,8 +458,7 @@ $ bNeedsExtraShaderFormats
 default this is only enabled for Program and Editor targets.
 
 $ bCompileCustomSQLitePlatform
-(Boolean): Whether we should compile SQLite using the custom “Unreal”
-platform (true), or using the native platform (false).
+(Boolean): Whether we should compile SQLite using the custom “Unreal Engine” platform (true), or using the native platform (false).
 
 $ bUseCacheFreedOSAllocs (Boolean): Whether to utilize cache freed OS allocs with MallocBinned
 

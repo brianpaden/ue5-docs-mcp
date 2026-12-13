@@ -1,8 +1,10 @@
 # Log
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/Log
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/log
 
 > Application Version: 5.8
+
+Log (v1) Natural log ( Log(A) )
 
 ### Description
 

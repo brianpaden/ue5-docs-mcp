@@ -1,6 +1,6 @@
 # MakeSizedOutfit
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/MakeSizedOutfit
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/makesizedoutfit
 
 > Application Version: 5.8
 

@@ -1,6 +1,6 @@
 # Is Box Valid
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/IsBoxValid
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/isboxvalid
 
 > Application Version: 5.8
 

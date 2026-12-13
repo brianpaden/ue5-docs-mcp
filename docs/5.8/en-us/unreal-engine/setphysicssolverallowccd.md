@@ -1,6 +1,6 @@
 # Set Physics Solver Allow CCD
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetPhysicsSolverAllowCCD
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setphysicssolverallowccd
 
 > Application Version: 5.8
 

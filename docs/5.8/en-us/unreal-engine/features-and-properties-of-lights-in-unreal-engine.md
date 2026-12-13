@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-Lights in Unreal Engine contain a large set of properties to work with, which are partly dependent on the [Light's mobility and type](https://dev.epicgames.com/documentation/unreal-engine/light-types-and-their-mobility-in-unreal-engine?application_version=5.8).
+An overview of the various properties and features that lights support.
+
+Lights in Unreal Engine contain a large set of properties to work with, which are partly dependent on the [Light's mobility and type](light-types-and-their-mobility-in-unreal-engine.md).
 
 Light properties are found in the **Details** panel when a light is selected in the Level. The light's **Mobility** (**Static**, **Stationary**, or **Movable**) determines what features and properties of the light are supported for the selected light.
 
@@ -19,8 +21,8 @@ Before diving into the specific features and properties of Lights, you'll want t
 - What types of lights does your scene require to light it?
 - What Mobility should your lights have?
 - Lights with different mobilities can be mixed and matched as needed to light a scene. However, considerations must be considered for what that means for the lighting, shadows, and assets it affects within the Level. Not all properties support every mobility or light type.
-- [Shadowing](https://dev.epicgames.com/documentation/unreal-engine/shadowing-in-unreal-engine?application_version=5.8) is a broad subject with lighting. Mobilities, type of light, or even enabled lighting features in the Project Settings can affect how lighting works within the project.
-- Some types of lights complement other standalone features, such as one for [Environmental Lighting](https://dev.epicgames.com/documentation/unreal-engine/lighting-the-environment-in-unreal-engine?application_version=5.8).
+- [Shadowing](shadowing-in-unreal-engine.md) is a broad subject with lighting. Mobilities, type of light, or even enabled lighting features in the Project Settings can affect how lighting works within the project.
+- Some types of lights complement other standalone features, such as one for [Environmental Lighting](lighting-the-environment-in-unreal-engine.md).
 
 ## Setting Properties for Lights
 
@@ -38,38 +40,38 @@ Explore the topics below to learn about some of the features and properties you 
 
 A listing of general concepts and features related to all, or most, types of lights you can use. These can be individual features of lights you can use, or properties of lights that work with larger features, like Global Illumination.
 
-- [Related Document](en-us/unreal-engine/megalights-in-unreal-engine.md)
+- [MegaLights](megalights-in-unreal-engine.md) — A whole new direct lighting path to place many dynamic and shadowed area lights in a scene.
 
-- [Related Document](en-us/unreal-engine/using-physical-lighting-units-in-unreal-engine.md)
+- [Physical Lighting Units](using-physical-lighting-units-in-unreal-engine.md) — An overview of using physically based lighting units with light sources.
 
-- [Related Document](en-us/unreal-engine/global-illumination-in-unreal-engine.md)
+- [Global Illumination](global-illumination-in-unreal-engine.md) — A collection of topics on the global illumination options available to choose from.
 
-- [Related Document](en-us/unreal-engine/shadowing-in-unreal-engine.md)
+- [Shadowing](shadowing-in-unreal-engine.md) — An overview of available shadowing methods and the properties they support.
 
-- [Related Document](en-us/unreal-engine/reflections-environment-in-unreal-engine.md)
+- [Reflections Environment](reflections-environment-in-unreal-engine.md) — Systems for how reflections are captured and displayed on reflective surfaces.
 
-- [Related Document](en-us/unreal-engine/light-types-and-their-mobility-in-unreal-engine.md)
+- [Light Types and Their Mobility](light-types-and-their-mobility-in-unreal-engine.md) — The available types of lights to choose from and how their mobility settings affect lighting in the scene.
 
-- [Related Document](en-us/unreal-engine/mesh-distance-fields-in-unreal-engine.md)
+- [Mesh Distance Fields](mesh-distance-fields-in-unreal-engine.md) — An overview of Mesh Distance Fields and its available features that you can use when developing your games.
 
-- [Related Document](en-us/unreal-engine/using-lighting-channels-in-unreal-engine.md)
+- [Lighting Channels](using-lighting-channels-in-unreal-engine.md) — An overview of using channels of a light source to light specific surfaces.
 
-- [Related Document](en-us/unreal-engine/using-ies-light-profiles-in-unreal-engine.md)
+- [IES Light Profiles](using-ies-light-profiles-in-unreal-engine.md) — An overview of setting up and using IES textures with lights.
 
-- [Related Document](en-us/unreal-engine/using-light-functions-in-unreal-engine.md)
+- [Light Functions](using-light-functions-in-unreal-engine.md) — An overview of using materials to mask a light's projected area.
 
 ## Directional Light Features and Properties Topics
 
-The following features work with [Directional Lights](https://dev.epicgames.com/documentation/unreal-engine/directional-lights-in-unreal-engine?application_version=5.8).
+The following features work with [Directional Lights](directional-lights-in-unreal-engine.md).
 
-- [Related Document](en-us/unreal-engine/using-light-shafts-in-unreal-engine.md)
+- [Light Shafts](using-light-shafts-in-unreal-engine.md) — An overview of using Directional Light to simulate light scattering through the atmosphere.
 
-- [Related Document](en-us/unreal-engine/sky-atmosphere-component-in-unreal-engine.md)
+- [Sky Atmosphere Component](sky-atmosphere-component-in-unreal-engine.md) — A physically-based sky and atmosphere rendering system with time-of-day features and ground-to-space view transitions featuring aerial perspective.
 
-- [Related Document](en-us/unreal-engine/volumetric-cloud-component-in-unreal-engine.md)
+- [Volumetric Cloud Component](volumetric-cloud-component-in-unreal-engine.md) — Real-time cloud rendering using volumetric materials.
 
 ## Sky Light Features and Properties Topics
 
-The following features work with a [Sky Light](https://dev.epicgames.com/documentation/unreal-engine/sky-lights-in-unreal-engine?application_version=5.8).
+The following features work with a [Sky Light](sky-lights-in-unreal-engine.md).
 
-- [Related Document](en-us/unreal-engine/environmental-light-with-fog-clouds-sky-and-atmosphere-in-unreal-engine.md)
+- [Environmental Light with Fog, Clouds, Sky and Atmosphere](environmental-light-with-fog-clouds-sky-and-atmosphere-in-unreal-engine.md) — Components and tools that enable users to build immersive worlds with environment lighting from fog, clouds, sky and atmosphere.

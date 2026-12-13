@@ -4,24 +4,10 @@
 
 > Application Version: 5.8
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This guide refers to materials found in the Content Examples project available from the Epic Games Launcher under the Samples tab. While the materials are not required to do the steps below, setting up the landscape to function properly with painted landscape materials is. See the <a data-document-id=\"3224469\" href=\"https://dev.epicgames.com/documentation/unreal-engine/landscape-outdoor-terrain-in-unreal-engine?application_version=5.8\">Landscape Quick Start Guide</a> before continuing, or open the Content Examples project <strong>Landscapes</strong> map under the <strong>Samples</strong> tab for use with this guide.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+A walkthrough of setting up runtime virtual textures with a material applied to a landscape.
+
+> [!NOTE]
+> This guide refers to materials found in the Content Examples project available from the Epic Games Launcher under the Samples tab. While the materials are not required to do the steps below, setting up the landscape to function properly with painted landscape materials is. See the [Landscape Quick Start Guide](landscape-outdoor-terrain-in-unreal-engine.md) before continuing, or open the Content Examples project **Landscapes** map under the **Samples** tab for use with this guide.
 
 In this **Runtime Virtual Texturing** (RVT) quick start, we'll walk through the process of setting up and using RVT for your Landscape and non-Landscape components in your projects.
 
@@ -53,28 +39,12 @@ The **Runtime Virtual Texture** Asset contains the configuration details for the
 
 1. In the **Content Drawer**, use the right-click context menu or the **+Add** button to create a **Runtime Virtual Texture** Asset from the **Textures** category. ![Create a Runtime Virtual Texture Asset from the Materials andTextures category](https://dev.epicgames.com/community/api/documentation/image/67b3f171-4e26-4766-927e-47b7f0391cc3)
 2. Give the **Runtime Virtual Texture** Asset a name. For this guide, it is named `VT_Test`.
-3. Double-click the Asset to open the **Runtime Virtual Texture** Asset Editor where you can configure its properties. ![Double-click the Asset to open the Runtime Virtual Texture Asset Editor where you can configure its properties](https://dev.epicgames.com/community/api/documentation/image/89969dd6-f3e3-4aea-8899-92cfbae26e94) From this window, you can define the size, tile size, and type of Material Attributes the runtime virtual texture supports. These properties can be adjusted in real-time while working in the editor to see their changes take effect.
+3. Double-click the Asset to open the **Runtime Virtual Texture** Asset Editor where you can configure its properties. ![Double-click the Asset to open the Runtime Virtual Texture Asset Editor where you can configure its properties](https://dev.epicgames.com/community/api/documentation/image/89969dd6-f3e3-4aea-8899-92cfbae26e94) From this window, you can define the size, tile size, and type of Material Attributes the runtime virtual texture supports. These properties can be adjusted in real-time while working in the editor to see their changes take effect. > [!NOTE] > For details and usage of these settings, see [Virtual Texture Settings](virtual-texturing-settings-and-properties-in-unreal-engine.md) page.
 
 ## 3 - Creating a Runtime Virtual Texture Material
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For details and usage of these settings, see <a data-document-id=\"3226012\" href=\"https://dev.epicgames.com/documentation/unreal-engine/virtual-texturing-settings-and-properties-in-unreal-engine?application_version=5.8\">Virtual Texture Settings</a> page.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> For details and usage of these settings, see [Virtual Texture Settings](virtual-texturing-settings-and-properties-in-unreal-engine.md) page.
 
 In this step, we'll be using a simple Landscape material for runtime virtual texturing support. In addition, we'll set up logic using some RVT-specific Material Expressions that allow for the material to fall back to its original use when virtual texturing isn't available on a supported platform.
 
@@ -89,24 +59,8 @@ This example landscape material, taken from the **Content Examples** project, ha
 
 _Click the image for full size._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you're not using the material from Content Examples, you can recreate it as shown above. However, keep in mind that you'll still need to properly set up the Material for use with a Landscape. Follow the <a data-document-id=\"3224469\" href=\"https://dev.epicgames.com/documentation/unreal-engine/landscape-outdoor-terrain-in-unreal-engine?application_version=5.8\">Landscape Quick Start Guide</a> if you need a starting point.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If you're not using the material from Content Examples, you can recreate it as shown above. However, keep in mind that you'll still need to properly set up the Material for use with a Landscape. Follow the [Landscape Quick Start Guide](landscape-outdoor-terrain-in-unreal-engine.md) if you need a starting point.
 
 The sections that follow will break down parts of this Material to demonstrate how we're writing to and sampling from the RVT Asset.
 
@@ -166,7 +120,7 @@ Now that your material is set up to support runtime virtual texturing, you can m
 1. In the **Place Actors** panel, search for a **Runtime Virtual Texture Volume** under the **Volumes** category and drag it into the scene. ![Search for a Runtime Virtual Texture Volume under the Volumes category and drag it into the scene](https://dev.epicgames.com/community/api/documentation/image/85b6f3ce-319b-4bcd-b2c3-dc202b82bd03)
 2. With the RVT Volume selected, under the **Virtual Texture** section, set the **Virtual Texture** material assignment box to use the Runtime Virtual Texture Asset created in Step 2 of this guide. ![Set the Virtual Texture material assignment box to use the Runtime Virtual Texture Asset created in Step 2 of this guide](https://dev.epicgames.com/community/api/documentation/image/7b0e8577-b2f0-44f0-8a6b-f75ba7fe97cf)
 3. The RVT Volume is not yet properly scaled to cover the areas you want to apply the RVT material. Select the RVT Volume, and in its **Details** panel in the **Transform from Bounds** section, set the **Source Actor** to the one you want to use. In this example, **Landscape\_2** is used. ![In the Transform from Bounds section set the Source Actor to the one you want to use](https://dev.epicgames.com/community/api/documentation/image/795c62a5-779a-449e-888e-50be90029cc3)
-4. Click the **Set Bounds** button to scale the Runtime Virtual Texture Volume to the bounds of the selected Actor. ![Click the Set Bounds button to scale the Runtime Virtual Texture Volume to the bounds of the selected Actor](https://dev.epicgames.com/community/api/documentation/image/612e4458-9e91-433b-9c3c-adc7b1601ac8)
+4. Click the **Set Bounds** button to scale the Runtime Virtual Texture Volume to the bounds of the selected Actor. ![Click the Set Bounds button to scale the Runtime Virtual Texture Volume to the bounds of the selected Actor](https://dev.epicgames.com/community/api/documentation/image/612e4458-9e91-433b-9c3c-adc7b1601ac8) > [!NOTE] > Any Actor sampling from or writing to the Runtime Virtual Texture must be within the RVT Volume's bounds.
 5. Select the scene Actor (Landscape\_2) and in the **Details** panel under the **Virtual Texture** section, click the **Add Element** icon next to **Draw in Virtual Textures**. ![Click the Add Element icon next to Draw in Virtual Textures](https://dev.epicgames.com/community/api/documentation/image/97f8019d-993c-4810-b754-069e3536bbe1) Use the Asset assignment dropdown to select your **Runtime Virtual Texture Asset**. ![click the Add Element icon next to Draw in Virtual Textures](https://dev.epicgames.com/community/api/documentation/image/0e75de73-16b6-4868-a2fd-e13b9e7f9488)
 
 With the Runtime Virtual Texture Volume placed and scaled around the landscape terrain and the Runtime Virtual Texture Asset assigned to the landscape, the terrain material should immediately become visible. If something is not set up correctly, the landscape will render black.
@@ -175,29 +129,13 @@ With the Runtime Virtual Texture Volume placed and scaled around the landscape t
 
 With your landscape's material set up, other scene Actors can be set up to render into the runtime virtual texture, such as the road spline following the terrain. Any Actors that are set up to output to a runtime virtual texture and are within the placed RVT Volume will be captured and rendered as part of the Runtime Virtual Texture Asset applied to the landscape.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The spline in this section of the guide is a Landscape Spline that is already set up in Content Examples. The steps shown here can be applied to other scene Actors and their Materials to achieve the same effect.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The spline in this section of the guide is a Landscape Spline that is already set up in Content Examples. The steps shown here can be applied to other scene Actors and their Materials to achieve the same effect.
 
 1. Navigate to the **Modes** dropdown menu, select **Landscape**. ![Navigate to the Modes dropdown menu and select Landscape](https://dev.epicgames.com/community/api/documentation/image/0d9f9cad-515f-4726-a8d0-8f0f6a0de1f5)
 2. On the **Landscape** toolbar, click on **Splines**. ![Click on Splines](https://dev.epicgames.com/community/api/documentation/image/bb53f885-4de4-4399-bd11-ce80bc7002de)
 3. In the Level Viewport, select any part of the spline. In the level **Details** panel, click the **Segments** button to select all segments that make up this spline. ![Click the Segments button to select all segments that make up this spline](https://dev.epicgames.com/community/api/documentation/image/c91cc611-5208-4017-b520-35f79fd75921)
-4. Under the **Landscape Spline Meshes** category, expand the **Spline Meshes** array. The Static Mesh **SM\_Street** should be assigned. Double-click on it to open the Static Mesh Editor. ![The Static Mesh SM_Street should be assigned and double-click on it to open the Static Mesh Editor](https://dev.epicgames.com/community/api/documentation/image/d9f2bf4d-9c70-49f4-a8c9-6948b54b9757) Under its **Material Slots**, double-click on Element 0 **M\_Street** material to open it in the Material Editor. ![Double-click on Element 0 M_Street material to open it in the Material Editor](https://dev.epicgames.com/community/api/documentation/image/b24a66a1-e70a-4d7a-adfc-1ffc2bc58548)
+4. Under the **Landscape Spline Meshes** category, expand the **Spline Meshes** array. The Static Mesh **SM\_Street** should be assigned. Double-click on it to open the Static Mesh Editor. ![The Static Mesh SM_Street should be assigned and double-click on it to open the Static Mesh Editor](https://dev.epicgames.com/community/api/documentation/image/d9f2bf4d-9c70-49f4-a8c9-6948b54b9757) Under its **Material Slots**, double-click on Element 0 **M\_Street** material to open it in the Material Editor. ![Double-click on Element 0 M_Street material to open it in the Material Editor](https://dev.epicgames.com/community/api/documentation/image/b24a66a1-e70a-4d7a-adfc-1ffc2bc58548) > [!NOTE] > For this Static Mesh and Material assigned, Element 0 was chosen because it is the parent Material used for slots 0 and 1, with Element 1 being a child Material Instance of Element 0. Keep in mind that any Material that is to be rendered to the RVT Asset needs to be set up to render into a runtime virtual texture using the steps that follow.
 5. In the material graph, right-click and add a **Runtime Virtual Texture Output** node. Connect the **Color** and **Roughness** node outputs to the **BaseColor** and **Roughness** inputs on the Runtime Virtual Texture Output node. ![Connect the Color and Roughness node outputs to the BaseColor and Roughness inputs on the Runtime Virtual Texture Output node](https://dev.epicgames.com/community/api/documentation/image/5ed1ce4a-28a0-48f1-8aa7-72a6abd9ecb5)
 6. **Save and Close** for both the Material and Static Mesh Editors.
 7. In the Level Viewport, select any part of the Landscape Spline. In the **Details** panel, click the **Segments** button to select all attached spline segments. ![Click the Segments button to select all attached spline segments in the details panel](https://dev.epicgames.com/community/api/documentation/image/2768a0e6-e849-4636-a202-e1fdbcb2dd9d)
@@ -206,83 +144,23 @@ With your landscape's material set up, other scene Actors can be set up to rende
 
 In the Level Viewport when in Game View, the Landscape Spline should be rendered into the Runtime Virtual Texture Asset and applied to the terrain's surface, and the spline primitive should no longer be visible.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 24499708,
-  "caption_left": "Without Runtime Virtual Texturing",
-  "image_right_id": 24499709,
-  "caption_right": "With Runtime Virtual Texturing",
-  "image_left": {
-    "id": 24499708,
-    "file_name": "ue5_1-5-0-runtime-virtual-texture-actors-0.png",
-    "file_size": 2023999,
-    "content_type": "image/png",
-    "created_at": "2025-04-11T17:55:16.522+00:00",
-    "height": 848,
-    "width": 1451,
-    "storage_key": "64b345ba-a2b3-41f3-9caf-deef8f0c1acc",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 24499709,
-    "file_name": "ue5_1-5-0-runtime-virtual-texture-actors-1.png",
-    "file_size": 2023999,
-    "content_type": "image/png",
-    "created_at": "2025-04-11T17:55:16.660+00:00",
-    "height": 848,
-    "width": 1451,
-    "storage_key": "37477f1d-fa95-4197-81f1-c0e925cec1f2",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "64b345ba-a2b3-41f3-9caf-deef8f0c1acc",
-  "image_right_storage_key": "37477f1d-fa95-4197-81f1-c0e925cec1f2",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Without Runtime Virtual Texturing](https://dev.epicgames.com/community/api/documentation/image/64b345ba-a2b3-41f3-9caf-deef8f0c1acc)
+
+_Without Runtime Virtual Texturing_
+
+![With Runtime Virtual Texturing](https://dev.epicgames.com/community/api/documentation/image/37477f1d-fa95-4197-81f1-c0e925cec1f2)
+
+_With Runtime Virtual Texturing_
 
 Here's a closer look at the spline material being applied to the surface of the landscape using RVT.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 24499710,
-  "caption_left": "Without Runtime Virtual Texturing",
-  "image_right_id": 24499711,
-  "caption_right": "With Runtime Virtual Texturing",
-  "image_left": {
-    "id": 24499710,
-    "file_name": "ue5_1-5-0-runtime-virtual-texture-actors-0a.png",
-    "file_size": 2819043,
-    "content_type": "image/png",
-    "created_at": "2025-04-11T17:55:16.826+00:00",
-    "height": 846,
-    "width": 1525,
-    "storage_key": "a246e975-c76f-4aad-acd4-23115480cfe6",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 24499711,
-    "file_name": "ue5_1-5-0-runtime-virtual-texture-actors-1a.png",
-    "file_size": 2903844,
-    "content_type": "image/png",
-    "created_at": "2025-04-11T17:55:17.024+00:00",
-    "height": 843,
-    "width": 1523,
-    "storage_key": "72385f9b-d94f-43da-b6c6-d58ef6f11648",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "a246e975-c76f-4aad-acd4-23115480cfe6",
-  "image_right_storage_key": "72385f9b-d94f-43da-b6c6-d58ef6f11648",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Without Runtime Virtual Texturing](https://dev.epicgames.com/community/api/documentation/image/a246e975-c76f-4aad-acd4-23115480cfe6)
+
+_Without Runtime Virtual Texturing_
+
+![With Runtime Virtual Texturing](https://dev.epicgames.com/community/api/documentation/image/72385f9b-d94f-43da-b6c6-d58ef6f11648)
+
+_With Runtime Virtual Texturing_
 
 ## 6 - On Your Own!
 

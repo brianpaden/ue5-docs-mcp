@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
-**Property Access** allows you to access components and variables that are only accessible on the **Game Thread** anywhere within an Animation Blueprint. Calling a component or variable using Property Access takes a snapshot of its data, which you can use to drive function logic in the [Anim Graph](https://dev.epicgames.com/documentation/unreal-engine/graphing-in-animation-blueprints-in-unreal-engine?application_version=5.8#animgraph), [Animation Node Function](https://dev.epicgames.com/documentation/unreal-engine/graphing-in-animation-blueprints-in-unreal-engine?application_version=5.8#animation-node-function), a [Blueprint Thread Safe Function](https://dev.epicgames.com/documentation/unreal-engine/graphing-in-animation-blueprints-in-unreal-engine?application_version=5.8#threadsafeupdateanimation), or in the Event Graph. Using Property Access reduces the amount of work your project must evaluate on the **Game Thread**, and also reduces the amount of manual blueprint scripting you must perform, leading to increased game and workflow performance.
+Using Property Access Node Functions.
+
+**Property Access** allows you to access components and variables that are only accessible on the **Game Thread** anywhere within an Animation Blueprint. Calling a component or variable using Property Access takes a snapshot of its data, which you can use to drive function logic in the [Anim Graph](graphing-in-animation-blueprints-in-unreal-engine.md#animgraph), [Animation Node Function](graphing-in-animation-blueprints-in-unreal-engine.md#animation-node-function), a [Blueprint Thread Safe Function](graphing-in-animation-blueprints-in-unreal-engine.md#threadsafeupdateanimation), or in the Event Graph. Using Property Access reduces the amount of work your project must evaluate on the **Game Thread**, and also reduces the amount of manual blueprint scripting you must perform, leading to increased game and workflow performance.
 
 You can use the following documentation to learn more about using Property Access nodes, pins, and functions that you can use to optimize your project's animation system.
 
 ## Overview
 
-When creating logic in an [Animation Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8), you will typically use the [Event Graph](https://dev.epicgames.com/documentation/unreal-engine/graphing-in-animation-blueprints-in-unreal-engine?application_version=5.8) to set variables and interface with other Blueprints and Components. The Event Graph is always evaluated on your project's **Game Thread**.
+When creating logic in an [Animation Blueprint](animation-blueprints-in-unreal-engine.md), you will typically use the [Event Graph](graphing-in-animation-blueprints-in-unreal-engine.md) to set variables and interface with other Blueprints and Components. The Event Graph is always evaluated on your project's **Game Thread**.
 
 To increase your animation system's performance, you can run **Event Graph** functions on the same **Worker** **Thread** the Animation Graph is updating on, using **Property Access Functions**. For example, you can use Property Access to directly access the character's Velocity without the need to cast to the character blueprint and create a function node to extract the velocity vector.
 
@@ -20,13 +22,13 @@ To increase your animation system's performance, you can run **Event Graph** fun
 
 ## Property Access Functions
 
-Property Access works by evaluating a function graph to take a snapshot of a Game Thread variable's or component's data, and converting that data to be [Thread Safe compatible](https://dev.epicgames.com/documentation/unreal-engine/graphing-in-animation-blueprints-in-unreal-engine?application_version=5.8#threadsafeupdateanimation). When creating a Property Access node, or calling a Property Access function on an Animation Blueprint Node pin, you can select from a number of pre-generated functions that access your project's base components and variables.
+Property Access works by evaluating a function graph to take a snapshot of a Game Thread variable's or component's data, and converting that data to be [Thread Safe compatible](graphing-in-animation-blueprints-in-unreal-engine.md#threadsafeupdateanimation). When creating a Property Access node, or calling a Property Access function on an Animation Blueprint Node pin, you can select from a number of pre-generated functions that access your project's base components and variables.
 
 These functions can provide variables and components such as a character's velocity, movement direction, or a movement component reference, that you can use to drive animation pose selection or blending in the AnimGraph.
 
 ![property access node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/16f40105-e89f-4658-8af7-103c219ae59a/propertyaccessnode.png)
 
-For more information about binding Property Access nodes and pins, see the [Property Access Bindings](https://dev.epicgames.com/documentation/unreal-engine/property-access-in-unreal-engine?application_version=5.8#propertyaccessbindings) section.
+For more information about binding Property Access nodes and pins, see the [Property Access Bindings](property-access-in-unreal-engine.md#propertyaccessbindings) section.
 
 ### Custom Property Access Functions
 
@@ -44,7 +46,9 @@ Select the **Return Node** and enable the **Pure** property in the **Details** P
 
 Add a new Output value using **Add** (**+**) and name the output, `ReturnValue`.
 
-The Output must be named `ReturnValue` exactly. Any other name will result in the Property Access Function being inaccessible from a Property Access node or pin binding.
+> [!WARNING]
+>
+> The Output must be named `ReturnValue` exactly. Any other name will result in the Property Access Function being inaccessible from a Property Access node or pin binding.
 
 ![create function output](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/20dba6a8-6dcf-4d4d-9637-610ae055b60b/createoutput.png)
 
@@ -53,13 +57,13 @@ You can now build any logic to set the Return Node's Output pin, which will then
 You can now bind the Property Access Function to any Property Access node or pin by selecting the function using the Bind drop down-menu. Property Access Functions are color-coded depending on the data type of the Output.
 
 ![property node function](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cfb0b34d-a5c7-4f51-b65e-21f6a8f1b72a/pafunction2.png)
-
-
-For optimized performance, we recommend you enable the Thread Safe property for Property Access Functions. After enabling the function as thread safe, you will need to make all of your variable and component references using Property Access as well. By making custom Property Access functions Thread Safe, you can significantly increase your animation system's performance.
+> [!TIP]
+>
+> For optimized performance, we recommend you enable the Thread Safe property for Property Access Functions. After enabling the function as thread safe, you will need to make all of your variable and component references using Property Access as well. By making custom Property Access functions Thread Safe, you can significantly increase your animation system's performance.
 
 ## Property Access Bindings
 
-You can access default and custom Property Access Functions anywhere in an Animation Blueprint using either a Property Access [node](https://dev.epicgames.com/documentation/unreal-engine/property-access-in-unreal-engine?application_version=5.8#asanode), or [as a pin](https://dev.epicgames.com/documentation/unreal-engine/property-access-in-unreal-engine?application_version=5.8#asapin) binding on an existing Animation Blueprint node.
+You can access default and custom Property Access Functions anywhere in an Animation Blueprint using either a Property Access [node](property-access-in-unreal-engine.md#asanode), or [as a pin](property-access-in-unreal-engine.md#asapin) binding on an existing Animation Blueprint node.
 
 ### As a Node
 
@@ -97,8 +101,12 @@ The Property Access context-menu contains the following selections and propertie
 
 ## Additional Resources
 
-For more information about using Blueprint Thread Safe Functions and Property Access to optimize your animation system, see the [Animation Optimization](https://dev.epicgames.com/documentation/unreal-engine/animation-optimization-in-unreal-engine?application_version=5.8) documentation.
+For more information about using Blueprint Thread Safe Functions and Property Access to optimize your animation system, see the [Animation Optimization](animation-optimization-in-unreal-engine.md) documentation.
 
-For a workflow example of using Blueprint Thread Safe Functions and Property Access to get Animation Variables, see the [How to Get Animation Variables](https://dev.epicgames.com/documentation/unreal-engine/how-to-get-animation-variables-in-animation-blueprints-in-unreal-engine?application_version=5.8) documentation.
+- [Animation Optimization](animation-optimization-in-unreal-engine.md) — Use a variety of methods and techniques to optimize Animation Blueprint's performance and stability.
+
+For a workflow example of using Blueprint Thread Safe Functions and Property Access to get Animation Variables, see the [How to Get Animation Variables](how-to-get-animation-variables-in-animation-blueprints-in-unreal-engine.md) documentation.
+
+- [How to Get Animation Variables](how-to-get-animation-variables-in-animation-blueprints-in-unreal-engine.md) — How to get Animation Variables to animate characters in the Animation Blueprint Event Graph and Thread Safe Functions.
 
 For a workflow example of optimizing an Unreal Engine project to use Thread Safe functions, see the [Adapting Lyra's Animation System](https://www.unrealengine.com/en-US/tech-blog/adapting-lyra-animation-to-your-ue5-game) blog post.

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Replicate inputs from a mobile device on your workstation for testing.
+
 The Remote Session Plugin is meant to replicate the inputs from a mobile device, connected on the same network as your workstation, so you can test your game or app from the editor, or from a locally running packaged version of the game or app. The Unreal Engine Remote app works with the Remote Session Plugin to help you test your game or app.
 
 ## Getting the Unreal Engine Remote App for iOS

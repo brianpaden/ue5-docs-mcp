@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn how to run Gauntlet tests.
+
 ## RunUnreal Command: An Unreal Engine (UE) Tests Wrapper
 
 Gauntlet has UE-specific commands, tests, and classes to handle Engine specifics.
@@ -20,7 +22,7 @@ Some related tests are already implemented to drive common test workflows, inclu
 
 ### UE.Automation Tests
 
-The tests under `UE.Automation.cs` simplify how you run [C++](https://dev.epicgames.com/documentation/unreal-engine/write-cplusplus-tests-in-unreal-engine?application_version=5.8) and [functional](https://dev.epicgames.com/documentation/unreal-engine/functional-testing-in-unreal-engine?application_version=5.8) tests from a build system.
+The tests under `UE.Automation.cs` simplify how you run [C++](write-cplusplus-tests-in-unreal-engine.md) and [functional](functional-testing-in-unreal-engine.md) tests from a build system.
 
 Gauntlet includes a test to run UE functional tests in the Editor and a packaged game (Client): `UE.EditorAutomation` and `UE.TargetAutomation`.
 
@@ -42,7 +44,9 @@ RunUAT.bat RunUnreal -test=UE.TargetAutomation -runtest=Mytest.one -project=<pat
 RunUAT.bat RunUnreal -test=UE.TargetAutomation -runtest=Mytest.one -project=<path to uproject> -build=<path to packaged game> -platform=<platform> -device=<ip>:<platform>
 ```
 
-Gauntlet can only deploy console and mobile device builds if you implement the corresponding `ITargetDevice`, `IDeviceFactory`, `IDefaultDeviceSource`, `IAppInstall`, and `IAppInstance`
+> [!NOTE]
+>
+> Gauntlet can only deploy console and mobile device builds if you implement the corresponding `ITargetDevice`, `IDeviceFactory`, `IDefaultDeviceSource`, `IAppInstall`, and `IAppInstance`
 
 #### Resuming Tests on Failure
 
@@ -77,7 +81,7 @@ string MyValueFromArgumentLine = Globals.Params.ParseValue("ArgumentLine", "Defa
 
 ## Lyra Gauntlet Test
 
-This section guides you through running an existing Gauntlet test that is available in the [Lyra Sample Game](https://dev.epicgames.com/documentation/unreal-engine/lyra-sample-game-in-unreal-engine?application_version=5.8).
+This section guides you through running an existing Gauntlet test that is available in the [Lyra Sample Game](lyra-sample-game-in-unreal-engine.md).
 
 ### Boot Test Node Code
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Customize your builds with the BuildGraph scripting system.
+
 **BuildGraph** is a script-based build automation system that features graphs of building blocks common to **Unreal Engine (UE)** projects. BuildGraph integrates with **UnrealBuildTool**, **AutomationTool**, and the **Editor**. BuildGraph can also be extended and customized for your projects.
 
 BuildGraph scripts are written in XML, specifying a graph of user-defined nodes with dependencies between them. Each node consists of tasks executed in sequence to produce some sort of output (for example, compile this project, then cook, run this test, and so on). When asked to build a target (that is, a node or named output) BuildGraph will execute all of the nodes in the graph required to make that happen.
@@ -36,8 +38,11 @@ The syntax of elements used to define BuildGraph constructs is listed in the fol
 
 ## BuildGraph Scripting Reference
 
-- [Related Document](en-us/unreal-engine/buildgraph-script-anatomy-for-unreal-engine.md)
+- [BuildGraph Script Conditions](buildgraph-script-conditions-reference-for-unreal-engine.md) — Learn syntax to write BuildGraph script conditions.
+- [BuildGraph Script Types](buildgraph-script-types-reference-for-unreal-engine.md) — Learn about valid data types for BuildGraph attributes.
+- [BuildGraph Script Tasks](buildgraph-script-tasks-reference-for-unreal-engine.md) — Learn how BuildGraph can help you create custom tasks.
+- [BuildGraph Script Elements](buildgraph-script-elements-reference-for-unreal-engine.md) — Learn about BuildGraph Elements.
 
 ## Using BuildGraph
 
-- [Related Document](en-us/unreal-engine/how-to-use-buildgraph-for-unreal-engine.md)
+- [BuildGraph Usage](how-to-use-buildgraph-for-unreal-engine.md) — This page provides sample BuildGraph Script usage.

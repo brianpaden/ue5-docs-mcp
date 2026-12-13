@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Material expressions that output a vector value, such as a position or normal.
+
 This page documents the available Vector Material Expressions that output vector values mapped to RGBA. These are useful for many different spatial Material effects, including getting an object's position in world space so that the Material can react, or transitioning colors on a character when they enter a specific area. There are many others that enable you to control local Material effects that you can learn more about in the examples below.
 
 ## ActorPositionWS
@@ -14,13 +16,13 @@ This page documents the available Vector Material Expressions that output vector
 
 In this example, ActorPositionWS is passed directly into the Base Color of the Material. As a result, each of the objects with the Material applied to them show a different color as they are moved to different locations in 3D space. Note that the result of the ActorPositionWS node is being divided by 1600 to create a nice blend-in color, rather than an abrupt pop.
 
-
-
 ## CameraPositionWS
 
 The **CameraWorldPosition** expression outputs a three-channel vector value representing the camera's position in world space.
 
 In the example below, Camera Position is passed into the base color of the Material. Note how the preview sphere changes color as the camera position changes.
+
+[Video: 1\_m2euryvc](https://dev.epicgames.com/community/api/cms/videos/1_m2euryvc/embed.html)
 
 ## CameraVectorWS
 
@@ -44,9 +46,9 @@ The **Constant2Vector** expression outputs a two-channel vector value, in other 
 **Example Usage:** The Constant2Vector is useful for modifying texture scale or offset, as UV coordinates require two-channel values.
 
 ![Constant2Vector Example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/072b88b5-0c58-442e-aed9-0848ea268122/constant-2-example.png)
-
-
-To quickly create a Constant2Vector node, hold the **2** key and **left-click** anywhere in the background of the Material Graph.
+> [!TIP]
+>
+> To quickly create a Constant2Vector node, hold the **2** key and **left-click** anywhere in the background of the Material Graph.
 
 ## Constant3Vector
 
@@ -63,9 +65,9 @@ The **Constant3Vector** expression outputs a three-channel vector value, in othe
 In this example an Constant3Vector is multiplied by a Texture Sample to change the tint of the texture.
 
 ![Constant3Vector Example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9c6dd366-edf7-4e61-bc1a-1a2e78bc359e/color-tint-constant-3-vector.png)
-
-
-To quickly create a Constant3Vector node, hold **3** key and **left-click** anywhere in the Material Graph.
+> [!TIP]
+>
+> To quickly create a Constant3Vector node, hold **3** key and **left-click** anywhere in the Material Graph.
 
 ## Constant4Vector
 
@@ -83,9 +85,9 @@ The **Constant4Vector** expression outputs a four-channel vector value, in other
 In the example below, a Constant4Vector expression is used to define both the **Base Color** and **Opacity** of the Material. The top pin outputs the RGB color, while the bottom pin outputs the value in the alpha channel. The alpha value of 0.5 results in a semi-transparent Material.
 
 ![Constant4Vector Example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/80138764-eff2-4c09-91d0-699723a90df6/constant-4-example.png)
-
-
-To quickly create a Constant4Vector, hold the **4** key and **left-click** anywhere in the background of the Material Graph.
+> [!TIP]
+>
+> To quickly create a Constant4Vector, hold the **4** key and **left-click** anywhere in the background of the Material Graph.
 
 ## LightVector
 
@@ -95,13 +97,19 @@ If used with a **LightFunction** Material, the LightVector Material Expression o
 
 In other Material Domains, the LightVector expression is unused.
 
-The LightVector Material Expression should only be used with the **Deferred Decal** or **LightFunction** Material Domains.
+> [!WARNING]
+>
+> The LightVector Material Expression should only be used with the **Deferred Decal** or **LightFunction** Material Domains.
 
 ### Example
 
 You can use the LightVector Material Expression to create a linear falloff effect for a Deferred Decal. In the graph below, there are two parameters which control the depth and falloff of the blend between the decal and the receiving surface.
 
+![LightVector Deferred Decal](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/422e2b81-4352-4bd8-9ac3-ea3eeb615bf6/light-vector-decal-falloff.png)
+
 The result is shown below.
+
+[Video: 1\_kxout7sh](https://dev.epicgames.com/community/api/cms/videos/1_kxout7sh/embed.html)
 
 ## Object Bounds
 
@@ -111,14 +119,13 @@ The **Object Bounds** expression outputs the size of the object on which the Mat
 
 In the video below, note how the Material changes color when the object is scaled on each axis.
 
-
+[Video: 1\_pahialr2](https://dev.epicgames.com/community/api/cms/videos/1_pahialr2/embed.html)
 
 ## ObjectOrientation
 
 The **ObjectOrientation** expression outputs the world-space up vector of the object on which the Material is applied. In other words, the object's local positive z-axis is pointing in this direction.
 
 ![Object Orientation expression](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/20beb353-b166-46c5-8f6a-dd793edd3d3f/object-orientation.png)
-
 
 ## ObjectPositionWS
 
@@ -148,6 +155,8 @@ The **Pre-Skinned Local Normals** Vector Expression outputs a three-channel vect
 
 In this example, the Material below is using a tri-planar texture aligned to the mesh's local surface normal.
 
+![Pre-skinned local normal](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fc0d3e51-b754-4a27-a36b-3f20f8a45fce/preskinned-local-normal-full.png)
+
 Click to enlarge image.
 
 |  |  |
@@ -161,6 +170,8 @@ The **Pre-Skinned Local Position** Vector Expression outputs a three-channel vec
 per-vertex outputs. This enables you to have localized effects on an animated character. This vector expression can also be used with Static Meshes, which will return
 the standard local position.
 
+![Pre-skinned Local Position](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8281e5d2-d5f3-43e4-b042-169021c6cde6/pre-skinned-local-position.png)
+
 Click to enlarge image.
 
 In this example, the Skeletal Mesh's default pose is used for mapping versus the default UV mapping on the right.
@@ -172,16 +183,17 @@ In this example, the Skeletal Mesh's default pose is used for mapping versus the
 
 ## ReflectionVectorWS
 
-The **ReflectionVectorWS** expression is similar in spirit to [CameraVectorWS](https://dev.epicgames.com/documentation/unreal-engine/vector-material-expressions-in-unreal-engine?application_version=5.8#cameravectorws), but it outputs a three-channel vector value representing the camera direction reflected across the surface normal.
+The **ReflectionVectorWS** expression is similar in spirit to [CameraVectorWS](vector-material-expressions-in-unreal-engine.md#cameravectorws), but it outputs a three-channel vector value representing the camera direction reflected across the surface normal.
 
 **Example Usage:** ReflectionVector is commonly used in environment maps, where the Reflection Vector is passed into the UV coordinates of a cubemap texture. This enables you to create arbitrary reflections on a Material which do not match the physical environment. You can also use the Reflection Vector to create cheap, fake reflections on translucent Materials that do not have **Surface TranslucencyVolume** or **Surface ForwardShading** enabled.
 
 ![Fake translucent reflections](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ebd98987-9da8-4e4e-a0c5-cd2b7aa739b6/fake-translucent-reflections.png)
 
-
 ## VertexNormalWS
 
 The **VertexNormalWS** expression outputs the world-space vertex normal. It can only be used in material inputs that are executed in the vertex shader, like WorldPositionOffset. This is useful for making a mesh grow or shrink. Note that offsetting position along the normal will cause the geometry to split apart along UV seams.
+
+[Video: 1\_hddj6s9g](https://dev.epicgames.com/community/api/cms/videos/1_hddj6s9g/embed.html)
 
 In the example above, the preview sphere would seem to scale up and down with sinusoidal motion, as each of the vertices moved in their own normal directions.
 
@@ -214,7 +226,9 @@ The derivative-based operations **Perlin Curl** and **Perlin Gradient** can be a
 | **GradFrom3DDeriv** | Computes 3D gradient vector from result of Prepare3DDeriv/Compute3DDeriv. |
 | **CurlFrom3DDeriv** | Computes curl of a 3D vector field from result of Prepare3DDeriv/Compute3DDeriv. |
 
-These helper Material Functions use four evaluations of the base expression spaced in a tetrahedral pattern to approximate these derivative-based operations.
+> [!NOTE]
+>
+> These helper Material Functions use four evaluations of the base expression spaced in a tetrahedral pattern to approximate these derivative-based operations.
 
 Below you will find descriptions of the various noise functions you will find in the Vector Noise Material Expression.
 
@@ -230,10 +244,16 @@ Below you will find descriptions of the various noise functions you will find in
 
 * **Cell Noise** Material Example:
 
+  ![Cell Noise](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0e454821-a9d5-4fa7-a2a0-65a66d2e4362/cell-noise.png)
+
   Click for full image.
 * **Perlin Gradient** Material Example:
 
+  ![Perlin Gradient](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e1219517-934c-4c9e-8d0b-fa9032a7520b/perlin-gradient.png)
+
   Click for full image.
 * **Voronoi** Material Example:
+
+  ![Voronoi Noise](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/29e11eb3-bc31-4267-ab55-edb23d847135/voronoi-material.png)
 
   Click for full image.

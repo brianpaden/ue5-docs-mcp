@@ -1,6 +1,6 @@
 # VisualizeAttribute
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/VisualizeAttribute
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/visualizeattribute
 
 > Application Version: 5.8
 

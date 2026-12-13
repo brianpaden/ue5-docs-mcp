@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+These define a new class or type of Actor which can then be placed as instances that behave like any other type of Actor.
+
 A **Blueprint Class**, often shortened as **Blueprint**, is an asset that allows content creators to easily add functionality on top of existing gameplay classes.
 Blueprints are created inside of Unreal Editor visually, instead of by typing code, and saved as assets in a content package.
 These essentially define a new class or type of Actor which can then be placed into maps as instances that behave like any other type of Actor.
@@ -27,11 +29,17 @@ While the above are the most common, all existing classes can be used as the Par
 
 For example, say you created an **Actor Blueprint** called *Animals* and in it provided some script that all animals share such as *Hunger*, *Thirst*, *Energy*, or whatever script you wanted. Then you created another Blueprint called *Dogs* and selected your *Animals* Blueprint Class as the Parent Class; you can then provide specific functionality that applies to only dogs within the *Dogs* Blueprint such as *Play Fetch* or *Roll Over* while inheriting the functionality that all animals share from the *Animals* Blueprint.
 
-Depending upon the method used to [create a Blueprint Class](https://dev.epicgames.com/documentation/unreal-engine/creating-blueprint-classes-in-unreal-engine?application_version=5.8), a Parent Class may already be assigned upon creation.
+> [!NOTE]
+>
+> Depending upon the method used to [create a Blueprint Class](creating-blueprint-classes-in-unreal-engine.md), a Parent Class may already be assigned upon creation.
 
 ## Working with Blueprint Classes
 
 Refer to the sections below for information on working with **Blueprint Classes**:
+
+- [Blueprint Editor Blueprint Class UI](blueprints-visual-scripting-user-interface-for-blueprint-classes-in-unreal-engine.md) — A breakdown of the UI elements of the Blueprint Editor when working on Blueprint Classes.
+
+- [Creating Blueprint Classes](creating-blueprint-classes-in-unreal-engine.md) — A how-to guide on ways to create new Blueprint classes
 
 %programming-and-scripting/blueprints-visual-scripting/Editor:topic%
 

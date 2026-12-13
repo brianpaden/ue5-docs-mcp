@@ -4,15 +4,19 @@
 
 > Application Version: 5.8
 
+How to replicate actor properties between clients in a Multi-User Editing session.
+
 ## Overview
 
-Multi-User Replication offers real-time replication of actor properties between clients through [Multi-User Editing](https://dev.epicgames.com/documentation/unreal-engine/multi-user-editing-in-unreal-engine?application_version=5.8). This user guide will show how to use Multi-User Replication.
+Multi-User Replication offers real-time replication of actor properties between clients through [Multi-User Editing](multi-user-editing-in-unreal-engine.md). This user guide will show how to use Multi-User Replication.
 
-This feature is intended for replicating objects between editors. This system is not intended for gameplay replication.
+> [!NOTE]
+>
+> This feature is intended for replicating objects between editors. This system is not intended for gameplay replication.
 
 ## Prerequisites
 
-To use Multi-User Replication, you must configure your Unreal Engine project to use Multi-User Editing, be running a Multi-User Server, and have joined a session. For more information on this setup process, see [Getting Started with Multi-User Editing](https://dev.epicgames.com/documentation/unreal-engine/getting-started-with-multi-user-editing-in-unreal-engine?application_version=5.8).
+To use Multi-User Replication, you must configure your Unreal Engine project to use Multi-User Editing, be running a Multi-User Server, and have joined a session. For more information on this setup process, see [Getting Started with Multi-User Editing](getting-started-with-multi-user-editing-in-unreal-engine.md).
 
 ## Open The Replication Tab
 
@@ -49,7 +53,9 @@ The rate can be set to one of the following options:
 * **Realtime**: The component will replicate as fast as the engine is able to evaluate.
 * **Specified Rate**: The component will attempt to replicate at the rate specified in Replication Rate.
 
-If the editor is evaluating at a rate lower than the specified replication rate, the replication rate will be capped at the lower rate.
+> [!NOTE]
+>
+> If the editor is evaluating at a rate lower than the specified replication rate, the replication rate will be capped at the lower rate.
 
 ## Change the Property Author
 
@@ -60,9 +66,9 @@ To change the client acting as the author of the replication of all properties o
 To change the client acting as the author of the replication of a single property, navigate to that property in the bottom panel and click the **Author** dropdown to select a new author.
 
 ![Clicking the Author dropdown](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/46d5d841-efcb-4cb2-b490-7d3652b2637e/change-one-property.png)
-
-
-Multiple clients can replicate the same actor if the clients are assigned as the authors of different properties.
+> [!NOTE]
+>
+> Multiple clients can replicate the same actor if the clients are assigned as the authors of different properties.
 
 ## Using Multi-User Replication Presets
 
@@ -79,7 +85,9 @@ To create a Replication Preset, follow these steps:
    ![Saving a preset](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8eb14aa5-b5fc-4583-8960-c54d587718ad/preset.png)
 2. Save the preset.
 
-Do not forget to persist the preset asset if you plan to use it in different sessions in the future.
+> [!NOTE]
+>
+> Do not forget to persist the preset asset if you plan to use it in different sessions in the future.
 
 ### Load a Replication Preset
 

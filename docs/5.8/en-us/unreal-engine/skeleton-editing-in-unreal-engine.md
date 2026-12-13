@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
+Create and Edit Skeleton Assets using the Skeleton Editing tools.
+
 You can use Unreal Engine's Skeleton Editing tools to edit and modify existing skeletons, to perform actions such as renaming bones, editing the placement of bones, or changing the hierarchy of bones.
 
 You can also create new Skeleton assets for any Static Mesh without the need to import an FBX file using tools such as Bone Creation and Skin Weight Painting. In conjunction with tools such as Control Rig and Sequencer, you can use Unreal Engine to Skin and Animate Characters entirely within the editor.
 
 #### Prerequisites
 
-- Enable the **Skeletal Mesh Editing Tools** [Plugin](https://dev.epicgames.com/documentation/unreal-engine/working-with-plugins-in-unreal-engine?application_version=5.8). Navigate in the **Menu Bar** to **Edit > Plugins** and locate **Skeletal Mesh Editing Tools** in the **Animation** section, or use the **Search Bar**. Enable the Plugin and restart the editor.
+- Enable the **Skeletal Mesh Editing Tools** [Plugin](working-with-plugins-in-unreal-engine.md). Navigate in the **Menu Bar** to **Edit > Plugins** and locate **Skeletal Mesh Editing Tools** in the **Animation** section, or use the **Search Bar**. Enable the Plugin and restart the editor.
 
 - Your Project contains a Static Mesh object that you can create a Skeleton for or a Skeletal Mesh character you wish to edit the Skeleton asset.
 
@@ -18,15 +20,15 @@ You can also create new Skeleton assets for any Static Mesh without the need to 
 
 **Right-click** any Static Mesh object in the **Content Browser** and select the **Convert to Skeletal Mesh** option in the context menu.
 
-![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/c11ca7c6-032e-42c6-95bd-2e18078c7c9b)
+![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/e76e9f35-b7da-4033-9959-d631a3542b14)
 
 After selecting the Convert to Skeletal Mesh option, a menu will appear allowing you to select an existing Skeleton asset that will be bound to the Static Mesh, or you can select **Create New**, to create a new Skeleton asset.
 
-![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/fe66306b-4efe-4c6d-af3f-762e5afde932)
+![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/5b276aab-37df-4fbd-90f2-5939e3c14ce5)
 
 When creating a new Skeleton asset, a single `root` bone will be created at the origin point of the Static Mesh.
 
-![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/39b6b10f-fe0a-4e5f-8f4b-efbf707787a4)
+![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/dd635522-fa20-49f9-935e-318e8dc219b4)
 
 ## Editing a Skeleton Asset
 
@@ -34,7 +36,7 @@ After creating a new Skeleton asset, or selecting an existing asset you wish to 
 
 Here you can reference an overview of the tools and panels of the Skeleton Editor.
 
-![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/30087292-5f19-4fce-8f06-949bee735a4e)
+![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/f3e43db9-657c-4567-bc7e-6aa61d358bee)
 
 1. **Tools Panel**
 2. **Skeleton Tree**
@@ -44,7 +46,7 @@ Here you can reference an overview of the tools and panels of the Skeleton Edito
 
 To start creating bones, select the Skeleton mode in the Tools Panel.
 
-![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/47549ab4-9bf7-4d58-bcd5-ad2490db24ee)
+![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/24d49e8f-3240-4ff4-add2-38731f7dc7f8)
 
 Using the **Edit Skeleton** tool will let you place bones within the mesh in the viewport.
 
@@ -56,41 +58,10 @@ Activate the **Add** mode(**N**), then select a bone in the viewport and drag th
 
 After creating any new bones, select **Accept** to confirm the new bone and its placement.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Use the <strong>Axis Length</strong> and the <strong>Axis Thickness</strong> to visualize what direction the new bones are pointing.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "video",
-      "video_id": "V_YJIJC1",
-      "provider": "kaltura",
-      "caption": "",
-      "autoplay": false,
-      "loop": false,
-      "width": null,
-      "video": {
-        "height": 797,
-        "width": 1465,
-        "identifier": "V_YJIJC1"
-      },
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Use the **Axis Length** and the **Axis Thickness** to visualize what direction the new bones are pointing.
+>
+> [Video: V_YJIJC1](https://dev.epicgames.com/community/api/cms/videos/V_YJIJC1/embed.html)
 
 When enabled, **Update Children** property will move any bones parented to the selected bone when edited. This is useful for adjusting entire chains.
 
@@ -104,7 +75,7 @@ Bones can be reparented in the Skeleton hierarchy, by selecting bones in the Ske
 
 Bones can be **Renamed** (**F2**) by right-clicking on the bone and selecting the **Rename Bone** option from the context menu.
 
-![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/642ea0b2-67b1-49db-81bc-9208d52d5467)
+![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/beb86a82-742b-4e16-b1c7-da15fe8732ba)
 
 You can also bulk rename bones by multi-selecting a chain. Additionally you can use a hashtag (**#**) operator at the end of the name to rename many bones using a successive numeral. For example you can multi-select a chain and rename the first bone to `tail_##1`, and after entering the change, the first bone would become `tail_001` with its successive bones becoming `tail_002`, `tail_003`.
 
@@ -112,9 +83,9 @@ You can also bulk rename bones by multi-selecting a chain. Additionally you can 
 
 ### Edit Mode
 
-You can edit existing bones in the Skeleton by selecting the **Edit Mode**, using tools such as the [Orient Bones](https://dev.epicgames.com/documentation/unreal-engine/skeleton-editing-in-unreal-engine?application_version=5.8#orient-bones) and [Mirror Bones](https://dev.epicgames.com/documentation/unreal-engine/skeleton-editing-in-unreal-engine?application_version=5.8#mirror-bones) tools.
+You can edit existing bones in the Skeleton by selecting the **Edit Mode**, using tools such as the [Orient Bones](skeleton-editing-in-unreal-engine.md#orient-bones) and [Mirror Bones](skeleton-editing-in-unreal-engine.md#mirror-bones) tools.
 
-![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/38ca4791-28b7-453f-9703-668dda7fb533)
+![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/9b43f462-0113-4513-a027-d379f21870a7)
 
 ### Orient Bones
 
@@ -154,72 +125,26 @@ Here you can reference a list of the Mirror Bones properties and a description o
 
 When adding new bones to your Skeletal Mesh, the **Bind Skin** tool will help you add **Skin Weights** for those bones in order for the bones to have an influence on the geometry of the mesh.Skin Weights are values assigned to each vertex of the skeletal mesh's geometry that represent the influence a bone has to deform the vertex when the bone moves. Each vertex can be influenced by multiple bones in the skeleton. As a user, you need to assign a weight to each vertex for each bone to tell it which bones it should be attached to. Each vertex contains a value from `0.0` to 1.0 for every bone, where a value of `0` means that vertex is completely unaffected by the bone and a value of `1` means that vertex is fully attached to the bone. Values between `0` and `1` allow a vertex to be partially affected by a bone. It's not practical to set the Skin Weight for each vertex individually, so instead, painting skin weight maps provides a better solution to create elegant deformations on an entire character.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Skin Wight values for each vertex are normalized meaning the total weight on each vertex must equal <code>1</code>. This ensures that when the skeleton, as a whole, is translated, the vertices in the mesh move with it. If the total weight on a vertex were less than 1, the vertex movement would appear delayed from the skeleton's movement. Conversely, if the total value were greater than 1, the vertex would move more than the skeleton. For this reason, a total value of 1 is enforced by Unreal Engine by normalizing the Skin Weight values for each vertex of the mesh.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "For example, if a vertex on the elbow has a value of <code>0.7</code> on the forearm bone, then the remaining <code>0.3</code> weight<strong> </strong>will<em> </em>be assigned to one or more other bones. In this case, it likely belongs to the upper arm.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "When you edit a vertex weight, Unreal will automatically normalize the other weights to ensure that the total value is always equal to 1, which may result in Unreal Engine automatically adjusting values of Skin Weights.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "In the case that the vertex only has 1 influence, only 1 bone with a weight greater than zero, you cannot meaningfully modify the weight on that bone. Setting the weight to anything other than <code>1.0</code> will trigger the normalization procedure which will set the value back to <code>1.0</code>, regardless of the value you assign. Once a vertex has a non-zero weight assigned to multiple<em> </em>bones, the normalization procedure will dump extra weight onto the other influences as needed to achieve the weight set by the user.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Consider the previous example with a vertex with a weight of 0.7 on the forearm and 0.3 on the upper arm. If the user attempts to <em>remove </em>weight on the forearm, perhaps by setting it to a lower value of 0.6, then the normalization procedure will automatically change the upper arm value from 0.3 to 0.4, so as to maintain a total value of 1.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "It is best to only explicitly add<em> </em>vertex weights, allowing the normalization procedure to remove<em> </em>weight as needed to achieve the desired value.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "If you want a bone to have less<em> </em>influence, it is better to add additional weight to a different bone. This allows you to be explicit about where the influence belongs, rather than relying on normalization to split it evenly among the other influences.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Skin Wight values for each vertex are normalized meaning the total weight on each vertex must equal `1`. This ensures that when the skeleton, as a whole, is translated, the vertices in the mesh move with it. If the total weight on a vertex were less than 1, the vertex movement would appear delayed from the skeleton's movement. Conversely, if the total value were greater than 1, the vertex would move more than the skeleton. For this reason, a total value of 1 is enforced by Unreal Engine by normalizing the Skin Weight values for each vertex of the mesh.
+>
+> For example, if a vertex on the elbow has a value of `0.7` on the forearm bone, then the remaining `0.3` weightwillbe assigned to one or more other bones. In this case, it likely belongs to the upper arm.
+>
+> When you edit a vertex weight, Unreal Engine will automatically normalize the other weights to ensure that the total value is always equal to 1, which may result in Unreal Engine automatically adjusting values of Skin Weights.
+>
+> In the case that the vertex only has 1 influence, only 1 bone with a weight greater than zero, you cannot meaningfully modify the weight on that bone. Setting the weight to anything other than `1.0` will trigger the normalization procedure which will set the value back to `1.0`, regardless of the value you assign. Once a vertex has a non-zero weight assigned to multiplebones, the normalization procedure will dump extra weight onto the other influences as needed to achieve the weight set by the user.
+>
+> Consider the previous example with a vertex with a weight of 0.7 on the forearm and 0.3 on the upper arm. If the user attempts to *remove* weight on the forearm, perhaps by setting it to a lower value of 0.6, then the normalization procedure will automatically change the upper arm value from 0.3 to 0.4, so as to maintain a total value of 1.
+>
+> It is best to only explicitly addvertex weights, allowing the normalization procedure to removeweight as needed to achieve the desired value.
+>
+> If you want a bone to have lessinfluence, it is better to add additional weight to a different bone. This allows you to be explicit about where the influence belongs, rather than relying on normalization to split it evenly among the other influences.
 
 ### Binding Skin Weights
 
 To begin painting skin weights, select the Skin mode in the Tools panel, and then select the Bind Skin tool to set your assets baseline settings.
 
-![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/b9ca36ed-f81e-448e-bee2-594d712a2c3b)
+![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/040af1c4-7702-4642-a15d-09f5d24a62fa)
 
 Here you can reference a list of the Bind Skin tool's properties and a description of their functionality:
 
@@ -234,20 +159,20 @@ Here you can reference a list of the Bind Skin tool's properties and a descripti
 
 Once you have a set of base weights you can now paint skin weight maps to set the area of the mesh each bone has influence over. To beginpainting skin weight maps, select the **Edit Weights** buttonwithin the **Skin** mode.
 
-![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/411cfc58-15f1-41b7-81a2-89a8630b763c)
+![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/29a1a78b-e381-4932-b4e7-0f6cbc9994b2)
 
 You can then select which tool you want to use in order to paint skin weight maps on your mesh. There are two Weight Editing Modes:
 
-- [Brush](https://dev.epicgames.com/documentation/unreal-engine/skeleton-editing-in-unreal-engine?application_version=5.8#brush-mode): Uses a paint brush tool to paint weights on the entire mesh. This mode is primarily used for painting weights on large areas, or simple structures.
-- [Vertices](https://dev.epicgames.com/documentation/unreal-engine/skeleton-editing-in-unreal-engine?application_version=5.8#vertices-mode): Uses a selection tool that you can use to select individual vertices to edit skin weights. This mode is primarily used for detailed weight editing and masking.
+- [Brush](skeleton-editing-in-unreal-engine.md#brush-mode): Uses a paint brush tool to paint weights on the entire mesh. This mode is primarily used for painting weights on large areas, or simple structures.
+- [Vertices](skeleton-editing-in-unreal-engine.md#vertices-mode): Uses a selection tool that you can use to select individual vertices to edit skin weights. This mode is primarily used for detailed weight editing and masking.
 
-![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/89c1aeba-4d68-4497-baed-4a1e30d1f6fb)
+![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/8c9ae276-0ef7-473f-bd8c-7572977acb48)
 
 #### Brush Mode
 
 To begin painting weights using the Brush mode, select a bone from the hierarchy in the Skeleton Tree panel. This will then display the weights assigned to that bone on the mesh.
 
-![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/0c7c1c45-4768-44d5-b281-c04b4eb9afc6)
+![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/599fc16a-a567-4938-a21b-5134aa1af591)
 
 The Brush mode contains a set of brush **Operations** to help you edit weights:
 
@@ -275,79 +200,16 @@ Each brush can also be modified with the following settings:
 
 After selecting your brush and mode, you can begin to paint the skin weight map for the selected bone by clicking and dragging the brush tool on the mesh in the viewport.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The <strong>B </strong>hotkey<em> </em>can be used to visually edit the <strong>Brush Size</strong> and the <strong>Brush Strength.</strong>",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Hold down B and <strong>drag left & right</strong> to edit the <em>Radius </em>of the brush.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 24509411,
-      "caption": "",
-      "alt_text": "ImageAltText",
-      "image": {
-        "id": 24509411,
-        "file_name": "image_17.gif",
-        "file_size": 15626942,
-        "content_type": "image/gif",
-        "created_at": "2025-04-15T19:34:38.834+00:00",
-        "height": 709,
-        "width": 851,
-        "storage_key": "671f1870-3b6d-4845-8c12-90d4191be50c",
-        "context": "documentation"
-      },
-      "storage_key": "671f1870-3b6d-4845-8c12-90d4191be50c",
-      "context": "documentation",
-      "width": null,
-      "autoplay": true,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "Hold down B and <strong>drag up & down</strong> to edit the <em>Strength </em>of the brush.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "video",
-      "video_id": "V_7wvFOS",
-      "provider": "kaltura",
-      "caption": "",
-      "autoplay": false,
-      "loop": false,
-      "width": null,
-      "video": {
-        "height": 797,
-        "width": 1465,
-        "identifier": "V_7wvFOS"
-      },
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> The **B** hotkeycan be used to visually edit the **Brush Size** and the **Brush Strength.**
+>
+> Hold down B and **drag left & right** to edit the *Radius* of the brush.
+>
+> ![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/1876316f-7f08-4a66-8c77-17590a5bd298)
+>
+> Hold down B and **drag up & down** to edit the *Strength* of the brush.
+>
+> [Video: V_7wvFOS](https://dev.epicgames.com/community/api/cms/videos/V_7wvFOS/embed.html)
 
 When you are finished with your weight edits, hit **Accept** to finalize your new weights and exit the tool.
 
@@ -366,7 +228,7 @@ Here you can reference a list of the Vertices Mode operations and a description 
 | Operation | Description |
 | --- | --- |
 | **Mirroring** | Mirrors the currently selected bones and vertice weights to the other side based on the **Mirror Plane** direction. |
-| **Flood Weights** | Flood the selected weights using the **Brush Operations**. You can flood weights by selecting vertices and a bones and using the **Add** operation. [Video: V_pwBJrV](https://dev.epicgames.com/community/api/cms/videos/V_pwBJrV/embed.html) |
+| **Flood Weights** | Flood the selected weights using the **Brush Operations**. You can flood weights by selecting vertices and a bones and using the **Add** operation. [Video: V_pwBJrV](https://dev.epicgames.com/community/api/cms/videos/V_pwBJrV/embed.html) > [!NOTE] > If weights on a Bone are flooded to `0.0`, or no weight, that bones' weights will be sent back to the Root bone of the hierarchy. > > [Video: V_mKkWaS](https://dev.epicgames.com/community/api/cms/videos/V_mKkWaS/embed.html) |
 | **Prune Weights** | Weights below the given threshold value will be removed. This is particularly useful for improving performance. |
 
 To smooth hard perimeters of weight maps, select vertices, a bone, and use the **Relax** operation.
@@ -379,30 +241,14 @@ To expedite the skin weight painting workflow, you can mirror symmetrical struct
 
 [Video: V_SzBngO](https://dev.epicgames.com/community/api/cms/videos/V_SzBngO/embed.html)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When using the Vertices mode, if no vertices are selected the operations will run on all vertices affected by the selected bone. This can be useful for mirroring weights for the entire Left side of a character to the Right side",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> When using the Vertices mode, if no vertices are selected the operations will run on all vertices affected by the selected bone. This can be useful for mirroring weights for the entire Left side of a character to the Right side
 
 ### Paint Attribute Maps
 
-**Attribute Maps** are per-vertex weight maps that can be painted to send as data elsewhere in Unreal Engine, such as the [Deformer Graph](https://dev.epicgames.com/documentation/unreal-engine/deformer-graph-in-unreal-engine?application_version=5.8). To Create a new Attribute Map to begin painting on, navigate to the **Edit Attributes** tab, give your Map a new name, and execute **Add Weight Map Layer**.
+**Attribute Maps** are per-vertex weight maps that can be painted to send as data elsewhere in Unreal Engine, such as the [Deformer Graph](deformer-graph-in-unreal-engine.md). To Create a new Attribute Map to begin painting on, navigate to the **Edit Attributes** tab, give your Map a new name, and execute **Add Weight Map Layer**.
 
-![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/996aa4f6-072d-4a0d-8277-89d422ce52bd)
+![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/e3fb96b8-2598-441c-943b-13e42ca84d7f)
 
 This new map will now display in the **Vertex Attributes** section under the **Attributes Inspector.**
 
@@ -441,90 +287,48 @@ Here you can reference the Python API for the Skeleton Editing tools, that you c
 
 ### Accessing Bones and Weights
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "mesh_path = &quot;/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple&quot;\n\nasset_editor = unreal.EditorAssetLibrary()\n\nskel_mesh = asset_editor.load_asset(mesh_path)",
-  "lines_of_code": 5,
-  "id": 38907,
-  "url_signature": "eyJzbmlwcGV0X2lkIjozODkwNywidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjM4OjUzKzAwOjAwIn0=--ab0b98dbd6003cf898b4c9f58f1d4579d1a3d63f88070d9c52aa6560c37fd18f",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+mesh_path = "/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple"
+
+asset_editor = unreal.EditorAssetLibrary()
+
+skel_mesh = asset_editor.load_asset(mesh_path)
 ```
 
 ### Load the Modifier Libraries
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "# load the weight modifier\n\nweight_modifier = unreal.SkinWeightModifier()\n\n# load the skeleton modifier\n\nskeleton_modifier = unreal.SkeletonModifier()",
-  "lines_of_code": 7,
-  "id": 38908,
-  "url_signature": "eyJzbmlwcGV0X2lkIjozODkwOCwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjM4OjUzKzAwOjAwIn0=--2d42bdc59f21505c7dc47f71fd80b5a9911f24d104d07dca1319ab65d99bf521",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+# load the weight modifier
+
+weight_modifier = unreal.SkinWeightModifier()
+
+# load the skeleton modifier
+
+skeleton_modifier = unreal.SkeletonModifier()
 ```
 
 ### Creating New Bones
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "# Create two bones, a and b\n\nskeleton_modifier.set_skeletal_mesh(skel_mesh)\n\nskeleton_modifier.add_bones([&quot;a&quot;, &quot;b&quot;],[&quot;root&quot;, &quot;root&quot;], [unreal.Transform(), unreal.Transform()])",
-  "lines_of_code": 5,
-  "id": 38909,
-  "url_signature": "eyJzbmlwcGV0X2lkIjozODkwOSwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjM4OjUzKzAwOjAwIn0=--460d7742aa85f196c9a164deee9db2b001dd925617a16afdce2657eb74e98c9c",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+# Create two bones, a and b
+
+skeleton_modifier.set_skeletal_mesh(skel_mesh)
+
+skeleton_modifier.add_bones(["a", "b"],["root", "root"], [unreal.Transform(), unreal.Transform()])
 ```
 
 ### Parenting Bones
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "# Parent bone b to bone a\n\nskeleton_modifier.parent_bone(&quot;b&quot;, &quot;a&quot;)",
-  "lines_of_code": 3,
-  "id": 38910,
-  "url_signature": "eyJzbmlwcGV0X2lkIjozODkxMCwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjM4OjUzKzAwOjAwIn0=--9bdad56b1fe6de87b713dd17f3488630e94ea28f5ca40e4b4ca6ff45173aaff4",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+# Parent bone b to bone a
+
+skeleton_modifier.parent_bone("b", "a")
 ```
 
 ### Commit Changes
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "# Commit the changes\n\nskeleton_modifier.commit_skeleton_to_skeletal_mesh()",
-  "lines_of_code": 3,
-  "id": 38911,
-  "url_signature": "eyJzbmlwcGV0X2lkIjozODkxMSwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjM4OjUzKzAwOjAwIn0=--8c738e51cabc95467d36d037527075a6ed55df6d37bab2c2003ddc6ccf4ae665",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+# Commit the changes
+
+skeleton_modifier.commit_skeleton_to_skeletal_mesh()
 ```

@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-This page describes how **Datasmith** imports scenes from **McNeel Rhinoceros (Rhino)** into Unreal Engine. It follows the basic process outlined in the [Datasmith Overview](https://dev.epicgames.com/documentation/unreal-engine/datasmith-plugins-overview?application_version=5.8) and [Datasmith Import Process](https://dev.epicgames.com/documentation/unreal-engine/datasmith-import-process-in-unreal-engine?application_version=5.8), but adds some special translation behavior that is specific to Rhino. If you plan to use Datasmith to import scenes from Rhino into Unreal Editor, reading this page can help you understand how your scene is translated, and how you can work with the results in Unreal Editor.
+Describes special considerations that apply when you use Datasmith to import scenes from McNeel Rhinoceros 3D.
+
+This page describes how **Datasmith** imports scenes from **McNeel Rhinoceros (Rhino)** into Unreal Engine. It follows the basic process outlined in the [Datasmith Overview](datasmith-plugins-overview.md) and , but adds some special translation behavior that is specific to Rhino. If you plan to use Datasmith to import scenes from Rhino into Unreal Editor, reading this page can help you understand how your scene is translated, and how you can work with the results in Unreal Editor.
 
 ## Rhino Workflows
 
@@ -13,12 +15,12 @@ This page describes how **Datasmith** imports scenes from **McNeel Rhinoceros (R
 Datasmith uses an export workflow for Rhino. This means that to get your Rhino content into Unreal Engine using Datasmith, you need to:
 
 1. Install the Datasmith Exporter plugin for Rhino. See the **Installation Notes** section below.
-2. Export your Rhino content using the Save As or Export process. See [Exporting Datasmith Content from Rhino](https://dev.epicgames.com/documentation/unreal-engine/exporting-datasmith-content-from-rhino-to-unreal-engine?application_version=5.8).
-3. Use the Datasmith importer available in the Toolbar of the Unreal Editor to import your `.udatasmith` file. See [Importing Datasmith Content into Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/importing-datasmith-content-into-unreal-engine?application_version=5.8).
+2. Export your Rhino content using the Save As or Export process. See [Exporting Datasmith Content from Rhino](exporting-datasmith-content-from-rhino-to-unreal-engine.md).
+3. Use the Datasmith importer available in the Toolbar of the Unreal Editor to import your `.udatasmith` file. See [Importing Datasmith Content into Unreal Engine](importing-datasmith-content-into-unreal-engine.md).
 
 ### Direct Link Workflow
 
-To preview changes to your Rhino scene in Unreal Engine in real time, you can set up a Datasmith Direct Link between the two. This way, you don't need to manually re-import the entire scene into Unreal Engine every time you want to make a change. For more information, see [Using Datasmith Direct Link](https://dev.epicgames.com/documentation/unreal-engine/using-datasmith-direct-link-in-unreal-engine?application_version=5.8) documentation.
+To preview changes to your Rhino scene in Unreal Engine in real time, you can set up a Datasmith Direct Link between the two. This way, you don't need to manually re-import the entire scene into Unreal Engine every time you want to make a change. For more information, see [Using Datasmith Direct Link](using-datasmith-direct-link-in-unreal-engine.md) documentation.
 
 ## Using the Datasmith Toolbar
 
@@ -30,16 +32,20 @@ Datasmith Toolbar in Rhino
 
 You can trigger the same operations by entering their associated commands in Rhino's command line.
 
-To see all of Datasmith's commands, open the **Plugin Manager** window in Rhino (run PlugInManager in the command line), and select the **Datasmith Exporter** plugin.
+> [!TIP]
+>
+> To see all of Datasmith's commands, open the **Plugin Manager** window in Rhino (run PlugInManager in the command line), and select the **Datasmith Exporter** plugin.
 
 | Button | Description | Command Line |
 | --- | --- | --- |
-| **Synchronize** | Push the selected models through the Direct Link connection.  To quickly select everything in your scene, press **Ctrl + A** (Windows) or **Cmd + A** (Mac). | ` DatasmithDirectLinkSync` |
+| **Synchronize** | Push the selected models through the Direct Link connection.  [!TIP]  To quickly select everything in your scene, press **Ctrl + A** (Windows) or **Cmd + A** (Mac). | ` DatasmithDirectLinkSync` |
 | **Connections** | Launches the Connection Status dialog. | `DatasmithDirectLinkConnections` |
 | **Export 3D View** | Launches the existing `.udatasmith` exporter to save a `.udatasmith` file to disk. | `DatasmithExport` |
 | **Messages** | Launches the messages and logging window. This is useful for reporting errors, missing textures, and other information. | `DatasmithMessages` |
 
-After installing the plugin, Rhino will add the Datasmith toolbar to the interface. If you uninstall the plugin, this toolbar will automatically be removed. Any copy of the Datasmith toolbar added to your default toolbar by dragging from the **Toolbar** section of the **Options** menu will not be removed by the uninstall process and will need to be removed manually.
+> [!WARNING]
+>
+> After installing the plugin, Rhino will add the Datasmith toolbar to the interface. If you uninstall the plugin, this toolbar will automatically be removed. Any copy of the Datasmith toolbar added to your default toolbar by dragging from the **Toolbar** section of the **Options** menu will not be removed by the uninstall process and will need to be removed manually.
 
 ## Installation Notes
 
@@ -47,7 +53,9 @@ Before you can export Rhino content, you must download and install the **Datasmi
 
 To see what versions of Rhino the plugin supports, see .
 
-We encourage you to share the download link to the Datasmith Exporter plugins with any number of people, both inside and outside of your organization. Please note that you are not permitted to distribute the Datasmith Exporter plugins themselves.
+> [!TIP]
+>
+> We encourage you to share the download link to the Datasmith Exporter plugins with any number of people, both inside and outside of your organization. Please note that you are not permitted to distribute the Datasmith Exporter plugins themselves.
 
 Before you install the Datasmith Exporter for Rhino plugin, make sure that:
 
@@ -66,6 +74,8 @@ If you need to uninstall the Datasmith Exporter for Rhino plugin, you can do thi
 
 Datasmith creates a separate Static Mesh Asset for each separate mesh, solid, or surface in the Rhino file. If the object has its **Name** property set in the **Properties** panel in Rhino (shown on the left in the image below), Datasmith uses that name for the Static Mesh Asset (shown on the right in the image below). Any Actors that Datasmith creates in your Level that refer to that Static Mesh Asset also use the same name.
 
+![Rhino object name conversion](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bea4233e-2616-43dc-bb0a-d40c4ec288e6/rhino-datasmith-object-name.png)
+
 Click for full image.
 
 ### Instancing
@@ -79,6 +89,8 @@ For details, see the [Rhino documentation](https://wiki.mcneel.com/rhino/usingbl
 ### Tessellation and Render Meshes
 
 Unreal Engine always renders objects using triangular meshes. If you have objects in your Rhino file that are defined as parametric surfaces, or NURBS, these surfaces need to be transformed, or tessellated, into triangular meshes. Datasmith will utilize the Rhino tessellation options located in **File > Properties > Document Properties | Mesh**:
+
+![Rhino render properties](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fd856968-389a-4da5-bea2-012c83b8bd1c/datasmithrhinorenderproperties.png)
 
 Click for full image.
 
@@ -102,11 +114,15 @@ The following mesh modifiers are preserved when you export your data from Rhino 
 * [Curve Piping](https://docs.mcneel.com/rhino/6/help/en-us/index.htm#properties/curvepiping.htm)
 * [Thickness](https://docs.mcneel.com/rhino/6/help/en-us/index.htm#properties/thickness.htm)
 
+![Mesh modifiers](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f4f94618-92c5-48c7-b070-6442e4aa607e/mesh-displacement.png)
+
 Click for full image.
 
 ### Triangle Facing Direction
 
 The surface maintains orientation when exporting to Datasmith. A way to visualize surface orientation within Rhino is to set the colors of backfaces to a bright green color. Do this by opening the **Document Properties** and selecting **View > Display Modes > Rendered**. In that menu, in the **Shading Settings**, the options for **Backface settings** appear. Finally, change the **Single color for all backfaces** color to bright green:
+
+![Datasmith objects in Rhino with green backfaces](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b09a7991-70d4-4d01-a50a-22151c8cab58/datasmithrhinobackfacegreen.png)
 
 Click for full image.
 
@@ -116,20 +132,22 @@ This way you can check before exporting to Datasmith whether or not faces orient
 
 ![forward-facing](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e72cdc38-6dd5-402f-97a1-1d26d9723fc7/rhino-datasmith-facing-dir-good.png)
 
-For a complete discussion and recommended solutions, see [Datasmith Import Process](https://dev.epicgames.com/documentation/unreal-engine/datasmith-import-process-in-unreal-engine?application_version=5.8).
+For a complete discussion and recommended solutions, see .
 
 ## Rhino Materials
 
-For each different surface material that Datasmith finds in your Rhino scene, it creates a separate [Material Asset](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-materials?application_version=5.8) in Unreal Engine with the same name. Each Material is then placed in the `Materials` folder next to your Datasmith Scene Asset.
+For each different surface material that Datasmith finds in your Rhino scene, it creates a separate [Material Asset](unreal-engine-materials.md) in Unreal Engine with the same name. Each Material is then placed in the `Materials` folder next to your Datasmith Scene Asset.
 
-* Each Material in the `Materials` folder is a [Material Instance](https://dev.epicgames.com/documentation/unreal-engine/instanced-materials-in-unreal-engine?application_version=5.8) that exposes properties set in the Rhino file: color values, texture maps, and so on. You can change these exposed properties to modify the way the Material looks when applied to a surface. Datasmith assigns these Material Assets to the Static Mesh Assets it creates to shade their surfaces the same way they appear in your Rhino renders.
+* Each Material in the `Materials` folder is a [Material Instance](instanced-materials-in-unreal-engine.md) that exposes properties set in the Rhino file: color values, texture maps, and so on. You can change these exposed properties to modify the way the Material looks when applied to a surface. Datasmith assigns these Material Assets to the Static Mesh Assets it creates to shade their surfaces the same way they appear in your Rhino renders.
   Datasmith only imports materials from Rhino objects into the Unreal Engine. It ignores Rhino display colors completely. This makes the visual result of your import into the Unreal Engine match the result of rendering in Rhino as closely as possible.
 * Datasmith also creates a set of parent Materials in the `Materials/Master` folder. Each of these is the parent of at least one of the Material Assets in the Materials folder. You can edit these parent Materials if you want greater control over the Material graphs that define how each surface appears, expose additional parameters to child instances, or change the way the exposed parameters are taken into account during rendering.
-  Note that changing a parent Material also changes all Material Instances that inherit from that parent automatically. Consider duplicating a parent Material before you modify it, make your changes to the duplicate, then finally update specific Material Instances to use your new duplicate as their parent. For details, see [Modifying a Datasmith Master Material](https://dev.epicgames.com/documentation/unreal-engine/modifying-a-datasmith-master-material-in-unreal-engine?application_version=5.8).
+  Note that changing a parent Material also changes all Material Instances that inherit from that parent automatically. Consider duplicating a parent Material before you modify it, make your changes to the duplicate, then finally update specific Material Instances to use your new duplicate as their parent. For details, see [Modifying a Datasmith Master Material](modifying-a-datasmith-master-material-in-unreal-engine.md).
 
 ## Named Views
 
 **Named Views** in Rhino are the equivalent of Cameras in Unreal Engine. When imported into Unreal Engine via Datasmith, each Named View becomes a separate **CineCameraActor** in the Scene.
+
+![Datasmith Rhino Named Views](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c456b25e-30d3-4324-9445-d64d6c62f81a/named-views.png)
 
 Click for full image.
 
@@ -152,6 +170,10 @@ Datasmith builds its scene hierarchy from your Rhino model as follows:
 
 For example, in the image below, you can see that every layer in the Rhino hierarchy has a counterpart Actor in the Unreal Editor. Layers like lights > turn signals, which contain only geometry objects in Rhino, contain only the corresponding Static Mesh Actors in the Unreal Editor. The lights layer in Rhino also contains two block instances, named left\_headlight and right\_headlight. Each of these is represented by a nested Actor in the Unreal Editor that in turn contains the geometry objects that make up those blocks.
 
+![Rhino Datasmith hierarchy](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ae8b082e-f8bd-4f28-bf26-bf14e5721e12/rhino-datasmith-hierarchy.png)
+
 Click for full image.
 
-The model used on this page is courtesy of [Turbosquid](https://www.turbosquid.com/3d-models/3d-3dm-car-offroad-van/1137533) user [tomashorin.design](https://www.turbosquid.com/Search/Artists/tomashorin.design).
+> [!NOTE]
+>
+> The model used on this page is courtesy of [Turbosquid](https://www.turbosquid.com/3d-models/3d-3dm-car-offroad-van/1137533) user [tomashorin.design](https://www.turbosquid.com/Search/Artists/tomashorin.design).

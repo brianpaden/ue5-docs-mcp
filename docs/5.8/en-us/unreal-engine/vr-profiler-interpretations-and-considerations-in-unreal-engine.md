@@ -4,11 +4,15 @@
 
 > Application Version: 5.8
 
-While [profiling tools](https://dev.epicgames.com/documentation/unreal-engine/vr-profiling-tools-in-unreal-engine?application_version=5.8) can provide data about how your project is performing in VR, there are some points to consider when interpreting those values.
+Things to keep in mind when interpreting the data from profiling tools.
+
+While [profiling tools](vr-profiling-tools-in-unreal-engine.md) can provide data about how your project is performing in VR, there are some points to consider when interpreting those values.
 
 Delays can appear in odd places in the GPU and CPU profilers, most often as occlusion or scene graph traversal time. If those numbers are abnormally high, it's possible that it's a false positive.
 
-Often when profiling, you'll notice that you pop between 90 Hz and 45 Hz. The difference is accounted for because the Compositor acts much like a vsync. If you miss framerate, it delays you until the next frame entirely. So, you tend to go down in brackets of 90 / n, where n is a whole number. Because the fps reporting is an average, it won't always report as a whole number, unless the drop is sustained. If you're bouncing back and forth between making framerate and not, you may see some fraction of a jump.
+> [!TIP]
+>
+> Often when profiling, you'll notice that you pop between 90 Hz and 45 Hz. The difference is accounted for because the Compositor acts much like a vsync. If you miss framerate, it delays you until the next frame entirely. So, you tend to go down in brackets of 90 / n, where n is a whole number. Because the fps reporting is an average, it won't always report as a whole number, unless the drop is sustained. If you're bouncing back and forth between making framerate and not, you may see some fraction of a jump.
 
 If you'd like to remove this for testing, sometimes it's useful to run the game emulating stereo rendering, instead of running in the device itself. To do so:
 

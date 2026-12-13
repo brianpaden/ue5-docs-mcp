@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Information about Blueprint Function Libraries for C++ in Unreal Engine.
+
 Often during the development of your project, you may discover the need for a set of functions that make development easier. These functions typically are stateless and reused across a variety of gameplay code. This need may present itself when building with Blueprints. In a previous section of this manual, you saw how to expose your game objects' functions and properties to Blueprints. However, if you want to expose shared utility functions, you don't necessarily want to tie them to a specific gameplay object type. For those cases, we have **Blueprint Function Libraries**.
 
 Blueprint Function Libraries are a collection of static functions that provide utility functionality not tied to a particular gameplay object. These libraries can be grouped into logical function sets, e.g. AI Blueprint Library, or contain utility functions that provide access to many different functional areas, e.g. System Blueprint Library.
@@ -23,7 +25,9 @@ Creating a Blueprint Function Library is very similar to exposing functions to B
 
 As you can see in the example above, a Blueprint Function Library is indirectly a `UObject` derived and therefore requires the standard `UCLASS()` and `GENERATED_UCLASS_BODY()` macros. It decorates the functions that are to be callable from Blueprints with the `UFUNCTION()` macro. Functions in a Blueprint Function Library can be designated as BlueprintCallable or BlueprintPure depending on whether the calls have side effects or not.
 
-See `Engine/Plugins/Runtime/Analytics/AnalyticsBlueprintLibrary` for the full source code.
+> [!NOTE]
+>
+> See `Engine/Plugins/Runtime/Analytics/AnalyticsBlueprintLibrary` for the full source code.
 
 Below is the implementation of the `StartSession()` function:
 

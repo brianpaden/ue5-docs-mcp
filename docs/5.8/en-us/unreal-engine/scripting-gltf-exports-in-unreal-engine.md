@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to use scripting, and Blueprint, to export to glTF from the Unreal Editor, and at runtime
+
 This page explains how to use the **Export to glTF** function to export Levels or supported Assets from the Unreal Editor using **Blueprint** or **Python**, and how to export them at runtime.
 
 ## The Export to glTF Function
@@ -21,7 +23,7 @@ The Export to GLTF function takes the following inputs:
   | --- | --- |
   | JSON `.gltf` | Includes the following elements, saved separately in a directory you specify:  + **Full scene description:** saved as a JSON-formatted, human-readable UTF-8 text file with the `.gltf` extension. + **Texture files:** saved to the format you specify, `.png`, `.jpeg`, and so on. + **Binary data files:** saved separate files with a `.bin` file extension. |
   | Binary `.glb` | Combines the full scene description, all binary data, and all textures into a single self-contained binary file. |
-* The export options. For more information, see [glTF Export Options Reference](https://dev.epicgames.com/documentation/unreal-engine/exporting-unreal-engine-content-to-gltf?application_version=5.8#gltfexportoptionsreference).
+* The export options. For more information, see [glTF Export Options Reference](exporting-unreal-engine-content-to-gltf.md#gltfexportoptionsreference).
 
 The **Export to GLTF** function produces the following outputs:
 
@@ -65,7 +67,7 @@ The following code sample exports all Assets in the `/game/models/` subfolder as
 
 ## Exporting at Runtime
 
-You can use the Export to GLTF function to export glTF files at runtime. However, neither [Material baking](https://dev.epicgames.com/documentation/unreal-engine/how-the-gltf-exporter-handles-unreal-engine-content?application_version=5.8#materialbaking) nor [Material expression matching](https://dev.epicgames.com/documentation/unreal-engine/how-the-gltf-exporter-handles-unreal-engine-content?application_version=5.8#materialexpressionmatching) is possible at runtime, so you need to do one of the following to handle most materials:
+You can use the Export to GLTF function to export glTF files at runtime. However, neither [Material baking](how-the-gltf-exporter-handles-unreal-engine-content.md#materialbaking) nor [Material expression matching](how-the-gltf-exporter-handles-unreal-engine-content.md#materialexpressionmatching) is possible at runtime, so you need to do one of the following to handle most materials:
 
-* **Pre-bake materials:** in the editor, create glTF proxy Materials. The glTF exporter uses the proxy materials for runtime glTF exports. Proxy Materials automatically ship with your application because they are referenced in the User Data for your Unreal Engine Materials. For more information about creating proxy Materials, see [glTF Proxy Materials](https://dev.epicgames.com/documentation/unreal-engine/gltf-proxy-materials-in-unreal-engine?application_version=5.8).
+* **Pre-bake materials:** in the editor, create glTF proxy Materials. The glTF exporter uses the proxy materials for runtime glTF exports. Proxy Materials automatically ship with your application because they are referenced in the User Data for your Unreal Engine Materials. For more information about creating proxy Materials, see [glTF Proxy Materials](gltf-proxy-materials-in-unreal-engine.md).
 * In C++, use the **GLTFBuilder** API at runtime to modify the content of the glTF file before it is exported.

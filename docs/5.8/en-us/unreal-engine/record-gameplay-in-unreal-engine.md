@@ -4,20 +4,24 @@
 
 > Application Version: 5.8
 
+How-to use Take Recorder to record sequences with motion capture.
+
 Take Recorder enables the fast iteration of recording performances and quickly reviewing previous takes for virtual production workflows.
 You can easily record animations from motion capture linked to characters in the level, as well as actual Live Link data for future playback. By recording takes and adding them to Sequencer, productions of all sizes and any number of takes can easily be accommodated.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/67ac834d-29de-4fd5-871c-15663109eb82/takerecorder.png)
 
-The most common usage of Take Recorder will be with projects using [Live Link](https://dev.epicgames.com/documentation/unreal-engine/live-link-in-unreal-engine?application_version=5.8). Because Take Recorder enables you to quickly record performances, using Live Link is an easy way to update and iterate on previous takes.
+The most common usage of Take Recorder will be with projects using [Live Link](live-link-in-unreal-engine.md). Because Take Recorder enables you to quickly record performances, using Live Link is an easy way to update and iterate on previous takes.
 
-For this how-to, we use Live Link with the Face AR Sample. If you would like to follow along, see the [Face AR Sample documentation](https://dev.epicgames.com/documentation/unreal-engine/face-ar-sample-in-unreal-engine?application_version=5.8) for how-to set up Editor and Live Link.
+For this how-to, we use Live Link with the Face AR Sample. If you would like to follow along, see the [Face AR Sample documentation](face-ar-sample-in-unreal-engine.md) for how-to set up Editor and Live Link.
 
 ## Using Take Recorder
 
 With the connection established, we can now use Take Recorder to capture a sequence.
 
-Make sure you enable the Take Recorder plugin. You can do this by navigating to Edit > Plugins and searching for Take Recorder.
+> [!NOTE]
+>
+> Make sure you enable the Take Recorder plugin. You can do this by navigating to Edit > Plugins and searching for Take Recorder.
 
 1. In Unreal Engine, navigate to **Window** > **Take Recorder**.
 2. Select your Actor from the World Outliner. In Take Recorder, select **+ Source > From Actor > Add 'Actor Name'** .
@@ -30,6 +34,8 @@ Make sure you enable the Take Recorder plugin. You can do this by navigating to 
 5. When you are finished recording, click the Stop button in Take Recorder.
 
 You can record as many takes as you need by repeating this process.
+
+[Video: 0\_10msxk1b](https://dev.epicgames.com/community/api/cms/videos/0_10msxk1b/embed.html)
 
 ## Organizing and Reviewing Your Takes
 
@@ -73,3 +79,5 @@ Layered Take Recording allows you to add additional recorded tracks to an existi
    In this example, we hid Actor A from the viewport to record Actor B. You may or may not want to do this depending on what you are recording.
 
 You can record and stack as many takes into a single sequence as you want. When you are finished, your entire sequence is saved as a single file, and each individual take is saved into a subfolder.
+
+[Video: 0\_o9zncyjq](https://dev.epicgames.com/community/api/cms/videos/0_o9zncyjq/embed.html)

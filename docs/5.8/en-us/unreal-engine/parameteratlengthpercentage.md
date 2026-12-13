@@ -1,6 +1,6 @@
 # Parameter At Length Percentage
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/ParameterAtLengthPercentage
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/parameteratlengthpercentage
 
 > Application Version: 5.8
 

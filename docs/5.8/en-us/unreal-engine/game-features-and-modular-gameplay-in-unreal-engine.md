@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Build standalone features that you can quickly activate or deactivate.
+
 The **Game Features** and **Modular Gameplay** plugins help developers create standalone features for their projects. Building features with these plugins offers some of these benefits:
 
 - Keep your project's codebase clean and readable.
@@ -31,7 +33,7 @@ Your standalone feature is now set up to load when the engine starts. You can no
 | **Add Cheats** | Extend the Cheat Manager by creating new "cheat codes" or extending existing ones. Cheat codes are helpful for debugging and are automatically removed from shipping builds. The `~` (tilde) key opens the console where you can enter these codes while running your project. |
 | **Add Components** | Take a list of Actor subclasses and add a set of Components to them on an opt-in basis. This is the most common way to use the Game Features and Modular Gameplay plugins because Components are well-suited to encapsulating a wide range of behaviors. |
 | **Add Data Registry** | Add one or more [Data Registries](making-interactive-experiences/data-driven/data-registries) to the project. Data Registries are efficient places to store and retrieve globally-registered data. |
-| **Add Data Registry Source** | Add one or more [Data Tables](https://dev.epicgames.com/documentation/unreal-engine/data-driven-gameplay-elements-in-unreal-engine?application_version=5.8) to existing Data Registries. This action requires a DataTable Meta Source in the base registry. This action's name field is the unique name of the registry as defined in the registry asset and not its soft object path or asset name. |
+| **Add Data Registry Source** | Add one or more [Data Tables](data-driven-gameplay-elements-in-unreal-engine.md) to existing Data Registries. This action requires a DataTable Meta Source in the base registry. This action's name field is the unique name of the registry as defined in the registry asset and not its soft object path or asset name. |
 | **Add World Partition Content** | Add [World Partition Content](building-virtual-worlds/world-partition) to the feature. |
 
 ## Adding an Action
@@ -42,24 +44,8 @@ To add an Action, open the Data Asset you just created. Expand the **ACTIONS** c
 
 *Pictured above is one of each type of Action. You can have as many Actions as you need for any given plugin.*
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "After adding Actions, if your Game Feature does not function as expected, you may need to restart the editor once. GameFeatureData Assets load during editor startup, meaning that failure to restart after creating a new GameFeatureData Asset will result in that Asset not functioning. You will only need to do this after initially creating the Asset; updating it during later sessions will not require a restart.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> After adding Actions, if your Game Feature does not function as expected, you may need to restart the editor once. GameFeatureData Assets load during editor startup, meaning that failure to restart after creating a new GameFeatureData Asset will result in that Asset not functioning. You will only need to do this after initially creating the Asset; updating it during later sessions will not require a restart.
 
 ### Adding Cheats
 
@@ -75,118 +61,26 @@ To keep your feature fully encapsulated within the plugin, the Component(s) you 
 
 When you keep the required interaction with the project's Actor subclass to a minimum, it is easier to implement your feature in another project.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Using the base Actor class for an Add Components Action is unsupported. The system will ignore that part of the Action. Instead, we recommend you identify the most narrow subset of the Actor subclasses that require your Component and specify that class. If multiple classes should receive the Component and they do not have a common parent, then you can set up multiple Add Components Actions to cover all the appropriate base classes.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Using the base Actor class for an Add Components Action is unsupported. The system will ignore that part of the Action. Instead, we recommend you identify the most narrow subset of the Actor subclasses that require your Component and specify that class. If multiple classes should receive the Component and they do not have a common parent, then you can set up multiple Add Components Actions to cover all the appropriate base classes.
 
-```json
-{
-  "type": "switch",
-  "switch_type": "programming_language",
-  "switchable_blocks": {
-    "blueprint": [
-      {
-        "type": "include",
-        "excerpt_id": 2748,
-        "excerpt_assignment_id": 2763,
-        "blocks": [
-          {
-            "type": "paragraph",
-            "content": "To receive Components from Add Components Actions, your Actor must register itself with the <strong>Game Framework Component Manager</strong>, generally in its <strong>Begin Play</strong> event. You can do this by getting the global Game Framework Component Manager and calling its <strong>Add Receiver</strong> function, passing the Actor in as the <strong>Receiver</strong> parameter. Actors only need one <strong>Add Receiver</strong> call, regardless of the number of active Game Features. To remove all Components associated with Game Features from the Actor, use the Game Framework Component Manager's <strong>Remove Receiver</strong> function.",
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "image",
-            "image_id": 26917260,
-            "caption": "",
-            "alt_text": "",
-            "image": {
-              "id": 26917260,
-              "file_name": "AddReceiver.png",
-              "file_size": 75182,
-              "content_type": "image/png",
-              "created_at": "2026-05-12T14:39:16.933+00:00",
-              "height": 324,
-              "width": 683,
-              "storage_key": "6ed92a64-c5ee-486d-b8a3-62795c7e1efc",
-              "context": "documentation"
-            },
-            "storage_key": "6ed92a64-c5ee-486d-b8a3-62795c7e1efc",
-            "context": "documentation",
-            "width": null,
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "paragraph",
-            "content": "<em>Registering to receive Components in an Actor's Begin Play event.</em>",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        "excerpt_hash_id": "yWPy",
-        "settings": {
-          "is_hidden": false
-        }
-      }
-    ],
-    "cpp": [
-      {
-        "type": "include",
-        "excerpt_id": 2749,
-        "excerpt_assignment_id": 2764,
-        "blocks": [
-          {
-            "type": "paragraph",
-            "content": "To receive Components from Add Components Actions, your Actor must register itself with the <code>UGameFrameworkComponentManager</code> singleton instance, and pass itself into the <code>AddReceiver</code> function. This is generally done in <code>BeginPlay</code>. The code should look like this:",
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "code_snippet",
-            "description": null,
-            "snippet_type": "cpp_programming",
-            "title": null,
-            "code_preview": "if (UGameFrameworkComponentManager* ComponentManager = GetGameInstance()-&gt;GetSubsystem&lt;UGameFrameworkComponentManager&gt;())\n\t{\n\t\tComponentManager-&gt;AddReceiver(this);\n\t}",
-            "lines_of_code": 4,
-            "id": 182861,
-            "url_signature": "eyJzbmlwcGV0X2lkIjoxODI4NjEsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTozNTo0NSswMDowMCJ9--599ceee09c1e7aaa175163372df64617ee7a0a24b7d19dd9d0811b102efa3ff6",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        "excerpt_hash_id": "qXWl",
-        "settings": {
-          "is_hidden": false
-        }
-      }
-    ]
-  },
-  "settings": {
-    "is_hidden": false
-  }
-}
+### Blueprint
+
+To receive Components from Add Components Actions, your Actor must register itself with the **Game Framework Component Manager**, generally in its **Begin Play** event. You can do this by getting the global Game Framework Component Manager and calling its **Add Receiver** function, passing the Actor in as the **Receiver** parameter. Actors only need one **Add Receiver** call, regardless of the number of active Game Features. To remove all Components associated with Game Features from the Actor, use the Game Framework Component Manager's **Remove Receiver** function.
+
+![Image](https://dev.epicgames.com/community/api/documentation/image/6ed92a64-c5ee-486d-b8a3-62795c7e1efc)
+
+*Registering to receive Components in an Actor's Begin Play event.*
+
+### C++
+
+To receive Components from Add Components Actions, your Actor must register itself with the `UGameFrameworkComponentManager` singleton instance, and pass itself into the `AddReceiver` function. This is generally done in `BeginPlay`. The code should look like this:
+
+```cpp
+if (UGameFrameworkComponentManager* ComponentManager = GetGameInstance()->GetSubsystem<UGameFrameworkComponentManager>())
+	{
+		ComponentManager->AddReceiver(this);
+	}
 ```
 
 ### Adding Data Registries

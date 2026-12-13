@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of the current state and future vision for Audio in Unreal Engine 5.
+
 The **Audio Mixer** is Unreal Engine's fully-featured, multi-platform audio renderer. This powerful audio engine was first launched in Fortnite and was later added to Unreal Engine 4.24.
 
 Since its initial release, the Audio Mixer has continued to evolve its legacy feature set, and has added next-generation audio rendering features that provide unprecedented control and flexibility to audio designers working on real-time experiences.

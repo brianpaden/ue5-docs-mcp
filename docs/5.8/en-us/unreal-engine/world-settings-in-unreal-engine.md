@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+The World Settings panel is where you set and override Level-specific settings.
+
 Each Level can have unique settings applied to it from the **World Settings** panel. You can use this panel to do everything from making sure the right **Game Mode** is activated when you play the Level to adjusting how global illumination works for that Level.
 
 To open the World Settings panel, from the main menu, go to **Window**, then select **World Settings**.
@@ -26,7 +28,7 @@ You can adjust the following groups of settings:
 
 Precomputed visibility volumes reduce rendering thread time at the cost of runtime memory. This helps optimize your game's performance when you work with smaller levels or target a platform where dynamic occlusion culling may be limited depending on hardware, such as mobile. It doesn't scale well for larger, more complex environments.
 
-For more information, see [Precomputed Visibility Volumes](https://dev.epicgames.com/documentation/unreal-engine/precomputed-visibility-volumes-in-unreal-engine?application_version=5.8).
+For more information, see [Precomputed Visibility Volumes](precomputed-visibility-volumes-in-unreal-engine.md).
 
 ## Game Mode
 
@@ -47,7 +49,7 @@ To learn more about Lightmass, as well as the different settings you can configu
 These settings affect core aspects of your game world, like level bounds, navigation systems, and the depth an Actor can fall to before it is destroyed.
 
 For more information on different areas inside this section, see 
-[Level Streaming Volumes Reference](https://dev.epicgames.com/documentation/unreal-engine/level-streaming-volumes-reference-in-unreal-engine?application_version=5.8)
+[Level Streaming Volumes Reference](level-streaming-volumes-reference-in-unreal-engine.md)
 
 ## Physics
 
@@ -55,7 +57,7 @@ Use this section to override the World Gravity, which affects certain Z-axis act
 
 You can also specify more advanced settings here, such as a default physics volume class and a physics collision handler class.
 
-To learn more about physics in Unreal Engine 5, see [Physics](https://dev.epicgames.com/documentation/unreal-engine/physics-in-unreal-engine?application_version=5.8).
+To learn more about physics in Unreal Engine 5, see [Physics](physics-in-unreal-engine.md).
 
 ## Broadphase
 
@@ -78,13 +80,13 @@ In this section, you can enable Hierarchical Levels of Detail (HLODs).
 
 HLODs can replace multiple Static Mesh Actors with single, combined Static Mesh Actor at long view distances. This helps reduce the number of Actors that need to be rendered for the scene, increasing performance by lowering the number of draw calls per frame.
 
-To learn more about working with HLODs, see [Hierarchical Level of Detail](https://dev.epicgames.com/documentation/unreal-engine/hierarchical-level-of-detail-in-unreal-engine?application_version=5.8).
+To learn more about working with HLODs, see [Hierarchical Level of Detail](hierarchical-level-of-detail-in-unreal-engine.md).
 
 ## World Partition Setup and World Partition
 
 **World Partition** is a new data management and distance-based level streaming system that provides a complete solution for large world management. The system removes the previous need to divide large levels into sublevels by storing your world in a single persistent level separated into grid cells, and provides you with an automatic streaming system to load and unload those cells based on distance from a streaming source.
 
-To learn more about World Partition and how to configure its settings, refer to the [World Partition](https://dev.epicgames.com/documentation/unreal-engine/world-partition-in-unreal-engine?application_version=5.8) section of the Unreal Engine 5  documentation.
+To learn more about World Partition and how to configure its settings, refer to the [World Partition](world-partition-in-unreal-engine.md) section of the Unreal Engine 5  documentation.
 
 ## Navigation
 
@@ -96,9 +98,9 @@ Use the **World to Meters** variable to adjust the scale of your virtual world. 
 
 Assuming your content was built with 1 Unreal Unit = 1 cm, setting **World To Meters** to **10** will make the world appear to be very large, while setting World To Meters to **1000** will make the world appear very small.
 
-To learn more about scaling your VR experience, see [VR World Scale](https://dev.epicgames.com/documentation/unreal-engine/xr-best-practices-in-unreal-engine?application_version=5.8).
+To learn more about scaling your VR experience, see [VR World Scale](xr-best-practices-in-unreal-engine.md).
 
-For a general introduction to XR development in UE5, see [XR Development](https://dev.epicgames.com/documentation/unreal-engine/developing-for-xr-experiences-in-unreal-engine?application_version=5.8).
+For a general introduction to XR development in UE5, see [XR Development](developing-for-xr-experiences-in-unreal-engine.md).
 
 ## Rendering
 
@@ -110,41 +112,25 @@ For more information, see [Distance Field Ambient Occlusion](https://dev.epicgam
 
 Use the settings in this section to configure default sound behaviors in your Project, such as volume, reverb, and fade time.
 
-To learn more about audio and sound in Unreal Engine 5, see [Working with Audio](https://dev.epicgames.com/documentation/unreal-engine/working-with-audio-in-unreal-engine?application_version=5.8).
+To learn more about audio and sound in Unreal Engine 5, see [Working with Audio](working-with-audio-in-unreal-engine.md).
 
 ## Tick
 
 **Ticking** refers to running a piece of code or Blueprint script on an Actor or Component at regular intervals, usually once per frame. Ticking is generally enabled separately for each Actor or Component.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Unless your game is running legacy code that specifically requires the per-frame <code>Tick()</code> update function to run before the one-time initialization <code>BeginPlay()</code> function, you should disable this option to make sure that objects tick correctly.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Unless your game is running legacy code that specifically requires the per-frame `Tick()` update function to run before the one-time initialization `BeginPlay()` function, you should disable this option to make sure that objects tick correctly.
 
-To learn more about Ticking and Actor behaviors, see [Actor Ticking](https://dev.epicgames.com/documentation/unreal-engine/actor-ticking-in-unreal-engine?application_version=5.8).
+To learn more about Ticking and Actor behaviors, see [Actor Ticking](actor-ticking-in-unreal-engine.md).
 
 ## AI
 
 In this section, you can enable Unreal Engine 4's Artificial Intelligence (AI) system.
 
-To learn more about this system, see [Artificial Intelligence](https://dev.epicgames.com/documentation/unreal-engine/artificial-intelligence-in-unreal-engine?application_version=5.8).
+To learn more about this system, see [Artificial Intelligence](artificial-intelligence-in-unreal-engine.md).
 
 ## Cooking
 
 **Cooking** is part of the process of building your game and deploying it to a platform, such as PC or mobile These settings affect how the content in your Scene will be included in your built game.
 
-To learn more about this process, see [Packaging and Cooking Games](https://dev.epicgames.com/documentation/unreal-engine/packaging-and-cooking-games-in-unreal-engine?application_version=5.8).
+To learn more about this process, see [Packaging and Cooking Games](packaging-and-cooking-games-in-unreal-engine.md).

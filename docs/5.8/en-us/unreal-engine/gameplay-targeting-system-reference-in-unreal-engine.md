@@ -4,13 +4,17 @@
 
 > Application Version: 5.8
 
+A Debugging and Troubleshooting guide of the Gameplay Targeting System plugin framework in Unreal Engine.
+
 ### Gameplay Targeting System Reference
 
 #### TargetingRequestHandle
 
 A **handle** is created when a user begins an **Async Targeting Request**. The handle is used to interface with the targeting **Data stores**. Data stores are templated classes around generic data structs that the system and tasks use to accomplish a targeting request.
 
-When a targeting handle is created it will not implicitly release the handle. It is up to the creator to either grab an Async Task Data or Immediate Task Data and set a flag indicating the system should release the handle for them after the callback fires, otherwise it is up to you (the user) to release the handle when you are finished with it.
+> [!NOTE]
+>
+> When a targeting handle is created it will not implicitly release the handle. It is up to the creator to either grab an Async Task Data or Immediate Task Data and set a flag indicating the system should release the handle for them after the callback fires, otherwise it is up to you (the user) to release the handle when you are finished with it.
 
 #### TargetingSubsystem
 
@@ -22,7 +26,9 @@ The **Targeting Data Store** is a Templated struct that defines targeting data s
 
 This allows future growth in games to write tasks that are either new or extending off from the base framework archetypes to achieve the targeting goals they need.
 
-Creating your own custom data stores requires some boiler-plate code provided in `#define` libraries
+> [!NOTE]
+>
+> Creating your own custom data stores requires some boiler-plate code provided in `#define` libraries
 
 The targeting system has 3 mandatory data stores, and 1 is required for async targeting requests. These data stores need to be set up before the system can properly run a targeting request.
 

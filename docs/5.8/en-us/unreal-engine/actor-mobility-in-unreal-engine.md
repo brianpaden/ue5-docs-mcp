@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Setting that controls whether an Actor can move or change in some way during gameplay.
+
 The **Mobility** setting controls whether an Actor can move or change in some way during gameplay. This primarily applies to Static Mesh Actors and Light Actors. It is located in the Actor's **Details** panel, under the Actor's Transform coordinates.
 
 ![Mobility setting in an Actor's Details panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d0d9e0f0-28b7-4ed8-97cc-da4c33740e74/mobility-setting.png)
@@ -22,7 +24,7 @@ An Actor that supports this setting can have one of three mobility states:
 
 **Static Mesh** Actors whose mobility is set to Static have their shadows contribute to pre-calculated lightmaps that use [Lightmass](https://dev.epicgames.com/documentation/404) to generate and process them. This mobility makes them ideal for structural or decorative meshes that never need to relocate during gameplay. Note, however, that their Materials can still be animated.
 
-**Light** Actors whose mobility is set to Static contribute to pre-calculated lightmaps that use [Lightmass](https://dev.epicgames.com/documentation/404). They illuminate the Level for Static and Stationary Actors. For Movable Actors, they use an indirect lighting method like [Volumetric Lightmaps](https://dev.epicgames.com/documentation/unreal-engine/volumetric-lightmaps-in-unreal-engine?application_version=5.8).
+**Light** Actors whose mobility is set to Static contribute to pre-calculated lightmaps that use [Lightmass](https://dev.epicgames.com/documentation/404). They illuminate the Level for Static and Stationary Actors. For Movable Actors, they use an indirect lighting method like [Volumetric Lightmaps](volumetric-lightmaps-in-unreal-engine.md).
 
 For more information, refer to the  page.
 
@@ -34,7 +36,9 @@ For more information, refer to the  page.
 
 **Light** Actors whose mobility is set to Stationary can change in some way during gameplay, such as having their color or intensity changed (to be brighter or dimmer), or even being completely off. Stationary lights still contribute to pre-calculated lightmaps using [Lightmass](https://dev.epicgames.com/documentation/404) but can also cast dynamic shadows for moving objects.
 
-Too many Stationary Lights affecting the same Actor can have a significant impact on performance. Refer to the  page for more information.
+> [!NOTE]
+>
+> Too many Stationary Lights affecting the same Actor can have a significant impact on performance. Refer to the  page for more information.
 
 ## Movable Actors
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Expressions that sample and output textures.
+
 ## FontSample
 
 The **FontSample** expression enables you to sample the texture pages out of a font resource as regular 2D textures. The alpha channel of the font will contain the font outline value. Only valid font pages can be specified.
@@ -141,7 +143,7 @@ The **TextureObjectParameter** expression defines a texture parameter and output
 | **Sampler Type** | The type of data that will be sampled and output from the node. |
 | **MipValueMode** | Selects how to customize the sample's mip-level or derivatives from the default hardware computed. Affects the look and performance. |
 
-This node is used with [MaterialFunctions](https://dev.epicgames.com/documentation/unreal-engine/material-functions-in-unreal-engine?application_version=5.8).
+This node is used with [MaterialFunctions](material-functions-in-unreal-engine.md).
 
 ## TextureSampleParameter2D
 
@@ -168,7 +170,7 @@ The **TextureSampleParameter2D** expression is identical to the TextureSample ex
 
 ## TextureSampleParameterSubUV
 
-The **TextureSampleParameterSubUV** expression is identical to the [ParticleSubUV](https://dev.epicgames.com/documentation/unreal-engine/particle-material-expressions-in-unreal-engine?application_version=5.8#particlesubuv) except that it is a parameter that can be modified in instances of the material and through code.
+The **TextureSampleParameterSubUV** expression is identical to the [ParticleSubUV](particle-material-expressions-in-unreal-engine.md#particlesubuv) except that it is a parameter that can be modified in instances of the material and through code.
 
 | Item | Description |
 | --- | --- |

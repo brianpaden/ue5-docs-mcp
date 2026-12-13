@@ -1,6 +1,6 @@
 # Filter Items by Tags
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/FilterItemsbyTags
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/filteritemsbytags
 
 > Application Version: 5.8
 

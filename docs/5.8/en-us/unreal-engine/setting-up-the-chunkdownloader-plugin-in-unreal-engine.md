@@ -4,13 +4,19 @@
 
 > Application Version: 5.8
 
+How to set up a Project Settings and Plugins for working with ChunkDownloader
+
 The **ChunkDownloader** patching system is a built-in plugin for **Unreal Engine** that provides patching functionality. This page shows how to set up **Project Settings** and **Plugins** of your Unreal Engine project for using ChunkDowloader.
 
 This example uses **C++ project** based on **Blank template**. This project has name **PatchingDemo**.
 
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/44389e60-fc08-4b6b-98df-d7317199bffd/01_createproject.png)
+
 Click image to enlarge.
 
-This example uses **C++ project** based on **Blank template**. The project has name **PatchingDemo**.
+> [!NOTE]
+>
+> This example uses **C++ project** based on **Blank template**. The project has name **PatchingDemo**.
 
 ## Steps
 
@@ -39,4 +45,4 @@ This example uses **C++ project** based on **Blank template**. The project has n
 
 ## Final Result
 
-Now, ChunkDownloader is available to use in your project. You can proceed with implementing this in your game's code to download and mount packaging files (see [Preparing Assets for Chunking](https://dev.epicgames.com/documentation/unreal-engine/preparing-assets-for-chunking-in-unreal-engine?application_version=5.8)).
+Now, ChunkDownloader is available to use in your project. You can proceed with implementing this in your game's code to download and mount packaging files (see [Preparing Assets for Chunking](preparing-assets-for-chunking-in-unreal-engine.md)).

@@ -1,6 +1,6 @@
 # SmoothStep Vector Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SmoothStepVectorSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/smoothstepvectorsampler
 
 > Application Version: 5.8
 

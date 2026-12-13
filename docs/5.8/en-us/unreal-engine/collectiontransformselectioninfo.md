@@ -1,6 +1,6 @@
 # CollectionTransformSelectionInfo
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/CollectionTransformSelectionInfo
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/collectiontransformselectioninfo
 
 > Application Version: 5.8
 

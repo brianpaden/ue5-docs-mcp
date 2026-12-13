@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to create and display in game a Widget Blueprint.
+
 Once you have created and laid out your **Widget Blueprint**, in order for it to be displayed in-game, you will need call it by using the **Create Widget** and **Add to Viewport** nodes inside another Blueprint (**Level Blueprint** or a **Character Blueprint** for example).
 
 ![Blueprint script for displaying widget in game](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/aa8b31c0-d8ee-476f-8903-69ec242d8439/ue5_1-01-bpscript-create-widget.png "Blueprint script for displaying widget in game")
@@ -12,9 +14,11 @@ In the example above, the **Create Widget** node is calling the Widget Blueprint
 
 Additionally, the Return Value is being assigned to a variable titled Main Menu, which allows us to access the Widget Blueprint later instead of re-creating the Widget and, if needed, to remove the widget.
 
-To remove the Widget from being displayed, use the **Remove from Parent** node and specify the Target Widget Blueprint.
-
-![Blueprint script for removing widget from being displayed in game](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c1b79eee-41f0-4d78-ac62-d71175e644ce/ue5_1-02-bpscript-remove-widget.png "Blueprint script for removing widget from being displayed in game")
+> [!NOTE]
+>
+> To remove the Widget from being displayed, use the **Remove from Parent** node and specify the Target Widget Blueprint.
+>
+> ![Blueprint script for removing widget from being displayed in game](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c1b79eee-41f0-4d78-ac62-d71175e644ce/ue5_1-02-bpscript-remove-widget.png "Blueprint script for removing widget from being displayed in game")
 
 ## Set Input Mode and Show Cursor
 
@@ -40,4 +44,6 @@ You can add widgets to other widgets by creating a Parent-Child relationship whe
 
 The example above shows how a **Scroll Box** Widget called start\_Button is appended to a new Widget called Main Menu using the **Add Child** function.
 
-The **Add Child** node is for parenting one widget to another in a panel while the **Add to Viewport** adds the widget to the root viewport as if it is a new window. In order to remove a child widget, you need to get your Parent and call **RemoveChild**.
+> [!NOTE]
+>
+> The **Add Child** node is for parenting one widget to another in a panel while the **Add to Viewport** adds the widget to the root viewport as if it is a new window. In order to remove a child widget, you need to get your Parent and call **RemoveChild**.

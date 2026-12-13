@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Illustrates how you can pull live video captures and play it inside UE with the Media Framework tools.
+
 Media Framework in Unreal Engine (UE) supports video and audio capture devices as a form of media that can be played inside the Engine.
 For example, you can take a live video feed from your webcam and play it directly inside UE on a Static Mesh or as part of a HUD.
 Or, you can deploy your project to a mobile device and retrieve the front or rear camera video feed and play that back inside your application.
@@ -11,14 +13,16 @@ Or, you can deploy your project to a mobile device and retrieve the front or rea
 In this example, you take the video capture feed from a webcam and display it as part of a HUD during gameplay.
 
 ![Final Result](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2bad58d6-fad1-4581-8f3d-ab181d176bc3/01-final-result.png)
-
-
-The Electra Media Player does not currently support Live Video Capture playback.
+> [!NOTE]
+>
+> The Electra Media Player does not currently support Live Video Capture playback.
 
 ## Steps
 
-This tutorial is using the **Blueprint Third Person Template** project with **Starter Content** enabled.
-You must also have a webcam attached to your computer.
+> [!NOTE]
+>
+> This tutorial is using the **Blueprint Third Person Template** project with **Starter Content** enabled.
+> You must also have a webcam attached to your computer.
 
 1. Expand the **Sources** panel and create a folder called **Movies**, then inside it, create a **Media Player** and linked **Media Texture** asset called **MediaPlayer**.
 
@@ -26,16 +30,20 @@ You must also have a webcam attached to your computer.
 2. Open the **MediaPlayer** asset, then next to the **Media URL** field, click and expand the **Capture Devices** and find your camera under **Video**.
 
    ![Find Your Camera](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1b450372-2bc8-4626-9379-1f37099feeff/03-select-camera-path.png "Find Your Camera")
-
-
-   The number of capture devices and names displayed may differ from the screenshot based on your computer setup.
+   > [!NOTE]
+   >
+   > The number of capture devices and names displayed may differ from the screenshot based on your computer setup.
 
    When selecting your video capture device, video from the camera will be displayed inside the Media Editor Player.
 3. Highlight and right-click copy the **Media URL** string displayed in the Media URL field.
 
+   ![Copy the Media URL](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c413ee62-e3bb-4862-bba9-a947c6395252/04-copy-media-ulr.png)
+
    Click image to expand.
 
-   The URL string displayed may differ from the screenshot based on your computer setup.
+   > [!NOTE]
+   >
+   > The URL string displayed may differ from the screenshot based on your computer setup.
 4. Inside the **Content Browser**, right-click and under **User Interface** select **Widget Blueprint** and call it **HUD**.
 
    ![Create Widget Blueprint](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1442d587-5304-4727-84d1-9b384c02a278/05-create-widget-blueprint.png "Create Widget Blueprint")
@@ -51,20 +59,26 @@ You must also have a webcam attached to your computer.
    While you are not directly opening a Media Source and instead have copied the Media URL, you still need to open it in order for it to play at runtime.
 7. In the **My Blueprint** panel, create a variable called **Media Player** of the **Media Player Object Reference** type and assign your **Media Player**.
 
+   ![Assign Media Player](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/41e65bee-98f9-4d32-8d4f-6ab0dad2a040/08-media-player-compile_ue5.png)
+
    Click image to expand.
 
-   You may need to click **Compile** to compile the Blueprint before assigning the **Default Value** of the Media Player variable.
+   > [!NOTE]
+   >
+   > You may need to click **Compile** to compile the Blueprint before assigning the **Default Value** of the Media Player variable.
 8. Hold **Ctrl** and drag the **MediaPlayer** variable into the graph, then right-click and add an **Event BeginPlay** node.
 
    ![Drag the Media Player](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c4dea255-76d8-4f10-be5e-310c5a6c0649/09-add-player-to-graph.png "Drag the Media Player")
 
-   You have created a reference to your Media Player that you want to perform actions on, and an [Event](https://dev.epicgames.com/documentation/unreal-engine/events-in-unreal-engine?application_version=5.8) to signify the start of gameplay.
+   You have created a reference to your Media Player that you want to perform actions on, and an [Event](events-in-unreal-engine.md) to signify the start of gameplay.
 9. Right-click and add a **Create Widget** node (with **HUD** as the **Class**), then off the **Return Value** use **Add to Viewport** and connect as shown.
 
    ![Create the Widget Node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/684a6c02-7d2c-4b4d-a9e4-4dadf9a5f70b/10-create-hud-wiget.png "Create the Widget Node")
 
    Here you are saying when the game begins, create the HUD Widget Blueprint and add it to the player's viewport.
 10. Off the **Media Player** node in the graph, use **Open URL** and paste the URL copied from **Step 3** and connect as shown.
+
+    ![Use Open URL](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ed93db2c-9064-4f8d-b1cc-f7e04d4d86e5/11-add-open-url.png)
 
     Click image to expand.
 
@@ -93,6 +107,8 @@ You must also have a webcam attached to your computer.
     Here you are filtering for each of the enabled options to return the capture devices (you could exclude the ones you want to omit to narrow the list of returned devices).
 14. From the **Out Devices** use the **Get Copy** node and off its out pin, use the **Break MediaCpatureDevice** node and connect to an **Open URL** as shown below.
 
+    ![Break MediaCpatureDevice](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fe640cae-0229-4f3a-afcc-5f0cc3762666/16-use-break-media-capture-function.png)
+
     Click image to expand.
 
     This process will find the first available capture device and return its URL that is then used with Open URL to open the source for playback.
@@ -101,6 +117,8 @@ You must also have a webcam attached to your computer.
 ## End Result
 
 When you play in the Editor, the video feed from your camera will get pushed through to the Engine and appear on your HUD.
+
+[Video: 1\_u5i04ekl](https://dev.epicgames.com/community/api/cms/videos/1_u5i04ekl/embed.html)
 
 To get the Front or Rear camera on a mobile device:
 

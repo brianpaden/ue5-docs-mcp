@@ -4,13 +4,19 @@
 
 > Application Version: 5.8
 
-You can find similar information in video format in the Epic Developer Community site by watching the [Using the selection tools](https://dev.epicgames.com/community/learning/tutorials/k84m/chaos-destruction-fracture-and-clustering) tutorial.
+Overview of the various selection tools included in the Fracture Mode.
 
-The **Fracture Mode** is a [Level Editor Mode](https://dev.epicgames.com/documentation/unreal-engine/level-editor-modes-in-unreal-engine?application_version=5.8) that contains a variety of tools, including ones used by the Chaos Destruction System for creating, fracturing, and manipulating **Geometry Collections**, the asset type for simulating real-time fracturing in Unreal Engine.
+> [!NOTE]
+>
+> You can find similar information in video format in the Epic Developer Community site by watching the [Using the selection tools](https://dev.epicgames.com/community/learning/tutorials/k84m/chaos-destruction-fracture-and-clustering) tutorial.
+
+The **Fracture Mode** is a [Level Editor Mode](level-editor-modes-in-unreal-engine.md) that contains a variety of tools, including ones used by the Chaos Destruction System for creating, fracturing, and manipulating **Geometry Collections**, the asset type for simulating real-time fracturing in Unreal Engine.
 
 In this guide you will learn to use the various selection tools available in the Fracture Mode. These tools provide useful ways of selecting specific fractured pieces (also called Bones) in the Geometry Collection that can be further fractured or clustered.
 
-Before learning about the Fracture Mode, you should know how to create Geometry Collections from Actors in the Level. If you are not familiar with the process, refer to the [Geometry Collections User Guide](https://dev.epicgames.com/documentation/unreal-engine/geometry-collections-user-guide?application_version=5.8).
+> [!NOTE]
+>
+> Before learning about the Fracture Mode, you should know how to create Geometry Collections from Actors in the Level. If you are not familiar with the process, refer to the [Geometry Collections User Guide](geometry-collections-user-guide.md).
 
 ## Fracture a Geometry Collection
 
@@ -27,7 +33,9 @@ In this section, you will create and fracture a Geometry Collection so you can l
    ![The example below used the Slice and Uniform Voronoi fracture tools to fracture the Geometry Collection](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/da0262f7-9471-4626-bf9c-e8f832f2bd41/destruction-selection-20.png)
    ![The Geometry Collection is fractured](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8f63a7c8-1b71-4986-8854-acd09e7f9576/destruction-selection-8.png)
 
-Refer to the [Fracturing Geometry Collections User Guide](https://dev.epicgames.com/documentation/unreal-engine/fracturing-geometry-collections-user-guide?application_version=5.8) to learn more about fracturing Geometry Collections.
+> [!NOTE]
+>
+> Refer to the [Fracturing Geometry Collections User Guide](fracturing-geometry-collections-user-guide.md) to learn more about fracturing Geometry Collections.
 
 ## Use the Selection Tools
 
@@ -53,7 +61,9 @@ You will find the selection tools in the **Select** section with the following o
 | **Contact** | Selects all bones that are adjacent to any currently selected bones. |
 | **Interactive** | Enables an interactive selection mode where you can use marquee selection and filtering to select a desired number of bones in the Geometry Collection. |
 
-You can select multiple bones (fractured pieces) in the Geometry Collection by pressing **CTRL** and clicking them directly in the viewport.
+> [!NOTE]
+>
+> You can select multiple bones (fractured pieces) in the Geometry Collection by pressing **CTRL** and clicking them directly in the viewport.
 
 ### Select All Nodes
 
@@ -134,6 +144,8 @@ The interactive selection mode has the following options:
 | **Max Volume Fracture** | Determines the maximum bone volume considered for selection. |
 
 You can filter your selection by bone size by using the **Filter Settings**. Increasing **Max Volume Fracture** to **1** will include all bone sizes in the filter operation.
+
+![Increasing the Max Volume Fracture to 1 will include all bone sizes in the filter operation](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/76114b1f-7804-4a61-aa6b-6045aaf47778/destruction-selection-19.png)
 
 Click the image for full size.
 

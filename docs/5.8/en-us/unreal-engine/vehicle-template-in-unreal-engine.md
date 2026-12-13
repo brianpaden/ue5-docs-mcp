@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An introduction to the Vehicle game template.
+
 When you create a new project, Unreal Engine gives you a list of templates you can choose from. These templates contain some ready-to-use assets, such as level geometry, a character you can control, and simple character animations. Many tutorials use one of these templates as a starting point.
 
 In the **Vehicle** game template, the player sees the game from a camera behind or inside a vehicle. The vehicle can be driven around the play area.
@@ -48,7 +50,7 @@ The Vehicle template includes a set of variants to choose from located in the **
 | **Timetrial** | A template of a time trial racing game with the following contents: A vehicle that the player can move. A level with a racetrack with ramps and a tunnel. Checkpoints that the player can drive through that record the lap time. A user interface shows lap times and the current gear and speed of the vehicle. |
 | **Offroad** | A template of an offroad driving game with the following contents: A vehicle that the player can move. A level with procedurally-generated geometry. |
 
-For a deeper dive into the features of these variants, see [Game Template Variants](https://dev.epicgames.com/documentation/unreal-engine/variants-in-game-templates?application_version=5.8).
+For a deeper dive into the features of these variants, see [Game Template Variants](variants-in-game-templates.md).
 
 ### Timetrial Variant
 
@@ -80,7 +82,7 @@ The Offroad variant features an offroad car. The assets for the offroad car are 
 
 #### Landscape Terrain
 
-The offroad terrain is set up using the [Landscape](https://dev.epicgames.com/documentation/unreal-engine/landscape-overview?application_version=5.8) tool and [Runtime Virtual Texturing](https://dev.epicgames.com/documentation/unreal-engine/runtime-virtual-texturing-in-unreal-engine?application_version=5.8). The assets for the terrain are located in the `Content/VehicleTemplate/Maps/LandscapeInfo` folder. To improve memory cost when rendering the level, the Landscape also uses an [HLOD layer](https://dev.epicgames.com/documentation/unreal-engine/world-partition-hierarchical-level-of-detail-in-unreal-engine?application_version=5.8) located in the `Content/Variant_Offroad/Maps` folder.
+The offroad terrain is set up using the [Landscape](landscape-overview.md) tool and [Runtime Virtual Texturing](runtime-virtual-texturing-in-unreal-engine.md). The assets for the terrain are located in the `Content/VehicleTemplate/Maps/LandscapeInfo` folder. To improve memory cost when rendering the level, the Landscape also uses an [HLOD layer](world-partition-hierarchical-level-of-detail-in-unreal-engine.md) located in the `Content/Variant_Offroad/Maps` folder.
 
 #### User Interface
 
@@ -118,14 +120,14 @@ In the Offroad variant, the level, **Lvl\_Offroad**, is located in the `Content/
 
 Now that you have a playable level, you can import your own content and make changes to the game. Or, you can use the assets provided in the Content Browser with this project to build it out by dragging and dropping these assets into the level and placing them where you want.
 
-For more instructions on how to populate your level, see [Level Designer Quick Start](https://dev.epicgames.com/documentation/unreal-engine/level-designer-quick-start-in-unreal-engine?application_version=5.8).
+For more instructions on how to populate your level, see [Level Designer Quick Start](level-designer-quick-start-in-unreal-engine.md).
 
 ## What's Next?
 
 Now that you've gone through the basics of creating a vehicle-based game, here are some other things you can try:
 
-- Populate your level with content and props from [Fab](https://dev.epicgames.com/documentation/unreal-engine/fab-window-in-unreal-engine?application_version=5.3). You can build a variety of indoor and outdoor environments.
-- Create or modify the in-game heads-up display (HUD) with [Unreal Motion Graphics (UMG)](https://dev.epicgames.com/documentation/unreal-engine/umg-editor-reference-for-unreal-engine?application_version=5.8).
-- Use [Niagara](https://dev.epicgames.com/documentation/unreal-engine/creating-visual-effects-in-niagara-for-unreal-engine?application_version=5.8) to add or change visual effects in your game.
-- Add AI vehicles for the player to race against using [StateTrees](https://dev.epicgames.com/documentation/unreal-engine/overview-of-state-tree-in-unreal-engine?application_version=5.8) or [Behavior Trees](https://dev.epicgames.com/documentation/unreal-engine/behavior-tree-in-unreal-engine---overview?application_version=5.8).
-- Try building and adding a [modular vehicle](https://dev.epicgames.com/documentation/unreal-engine/chaos-modular-vehicles-overview?application_version=5.8) to your game.
+- Populate your level with content and props from [Fab](fab-window-in-unreal-engine.md). You can build a variety of indoor and outdoor environments.
+- Create or modify the in-game heads-up display (HUD) with [Unreal Motion Graphics (UMG)](umg-editor-reference-for-unreal-engine.md).
+- Use [Niagara](creating-visual-effects-in-niagara-for-unreal-engine.md) to add or change visual effects in your game.
+- Add AI vehicles for the player to race against using [StateTrees](overview-of-state-tree-in-unreal-engine.md) or [Behavior Trees](behavior-tree-in-unreal-engine-overview.md).
+- Try building and adding a [modular vehicle](chaos-modular-vehicles-overview.md) to your game.

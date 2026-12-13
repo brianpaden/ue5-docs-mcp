@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-You can create a new mesh using the **Create** category in **Modeling Mode**. The category provides a selection of predefined primitives to use as a starting base. To learn more about Modeling Mode and how to access it, see [Modeling Mode Overview](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8).
+Learn to create a new mesh using a selection of predefined primitives.
+
+You can create a new mesh using the **Create** category in **Modeling Mode**. The category provides a selection of predefined primitives to use as a starting base. To learn more about Modeling Mode and how to access it, see [Modeling Mode Overview](modeling-mode-in-unreal-engine.md).
 
 ## Using Predefined Shapes
 
@@ -17,13 +19,17 @@ You can choose between nine shapes, represented in the table below.
 |  |  |  |  |  |
 | Arrow | Rectangle | Disc | Stairs |  |
 
-You can select your desired shape and drag it into the scene for placement. After placing your mesh, you can still adjust the tool settings in the [Tool Properties](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8#accessingmodelingmode) panel. Once you have your desired settings, click **Accept**.
+You can select your desired shape and drag it into the scene for placement. After placing your mesh, you can still adjust the tool settings in the [Tool Properties](modeling-mode-in-unreal-engine.md#accessingmodelingmode) panel. Once you have your desired settings, click **Accept**.
+
+[Video: V\_23pWOf](https://dev.epicgames.com/community/api/cms/videos/V_23pWOf/embed.html)
 
 ## Tool Settings
 
 You use the **Tool Properties** panel to control settings such as the output type, dimensions, and material.
 
-As with other Modeling Mode tools, parameter values are remembered when reopening the tool.
+> [!NOTE]
+>
+> As with other Modeling Mode tools, parameter values are remembered when reopening the tool.
 
 ### Output Type
 
@@ -35,7 +41,7 @@ The **Output Type** sets the type of mesh you create. You can choose between the
 
 You can update the mesh type at any stage of the modeling process by various tools, such as **Convert** and **Transfer**, found in the **Transform** category.
 
-To learn more about these output types and asset management, refer to the [Working with Meshes](https://dev.epicgames.com/documentation/unreal-engine/working-with-meshes-in-unreal-engine?application_version=5.8) documentation.
+To learn more about these output types and asset management, refer to the [Working with Meshes](working-with-meshes-in-unreal-engine.md) documentation.
 
 ### Shape
 
@@ -49,7 +55,7 @@ In addition, you can configure the PolyGroups of your new mesh using the **PolyG
 | **Per Shape** | **Per Face** | **Per Quad** |
 | Outputs the entire mesh as a single group. | Automatically divide the mesh into recognizable face groups. | Automatically divide the mesh into a group for each quad. |
 
-To learn more about PolyGroups, refer to the [Understanding PolyGroups](https://dev.epicgames.com/documentation/unreal-engine/understanding-polygroups-in-unreal-engine?application_version=5.8) documentation.
+To learn more about PolyGroups, refer to the [Understanding PolyGroups](understanding-polygroups-in-unreal-engine.md) documentation.
 
 ### Positioning
 
@@ -57,11 +63,15 @@ You can position your mesh in your level based on your scene or the ground plane
 
 Choosing **On Scene** from **Target Surface** positions your mesh based on the surface normal of the geometry your cursor resides over.
 
+[Video: 1\_w2wcaw63](https://dev.epicgames.com/community/api/cms/videos/1_w2wcaw63/embed.html)
 
-
-If you set [Collision Presets](https://dev.epicgames.com/documentation/unreal-engine/setting-up-collisions-with-static-meshes-in-unreal-engine?application_version=5.8#simulatingphysicsandcollisionpresets) to **No Collision** for any object in your level, then **On Scene** will not detect the object.
+> [!NOTE]
+>
+> If you set [Collision Presets](setting-up-collisions-with-static-meshes-in-unreal-engine.md#simulatingphysicsandcollisionpresets) to **No Collision** for any object in your level, then **On Scene** will not detect the object.
 
 Choosing **Ground Plane** positions your mesh in the level with the Z-axis set to 0.
+
+[Video: 1\_44qi9iux](https://dev.epicgames.com/community/api/cms/videos/1_44qi9iux/embed.html)
 
 You can adjust the pivot location to the base, top, or center. You can visualize the position of the pivot by the cursor placement, highlighted in the table below.
 

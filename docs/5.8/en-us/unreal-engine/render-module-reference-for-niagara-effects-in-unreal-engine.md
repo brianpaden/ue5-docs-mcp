@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This document provides reference information for the Renderer group in a Niagara Emitter.
+
 Niagara Renderers describe how Unreal Engine should display each spawned particle. Note that this does not have to be visual. Unlike modules, the placement of the renderer in the stack is not necessarily relevant to draw order. These types of renderers are currently supported:
 
 * **Component Renderer**
@@ -19,7 +21,9 @@ The following sections list the parameters available in each type of renderer, a
 
 ## Component Renderer
 
-Features are sometimes made available in an Experimental state so you can try them out, provide feedback, and see what we are planning. **We do not recommend shipping projects with Experimental features.** Please keep in mind that we do not guarantee backward compatibility for assets created at the experimental stage, the APIs for these features are subject to change, and we may remove entire Experimental features or specific functionality at our discretion.
+> [!WARNING]
+>
+> Features are sometimes made available in an Experimental state so you can try them out, provide feedback, and see what we are planning. **We do not recommend shipping projects with Experimental features.** Please keep in mind that we do not guarantee backward compatibility for assets created at the experimental stage, the APIs for these features are subject to change, and we may remove entire Experimental features or specific functionality at our discretion.
 
 The **Component Renderer** provides a way for you to spawn any type of component, and update its properties with data from the particle simulation.
 
@@ -33,7 +37,9 @@ This example uses a Point Light component. The properties displayed vary accordi
 
 Because the configured bindings are evaluated and updated at the end of every tick after the particle simulation is finished, the Component Renderer can be an expensive operation to run. It should be used with caution.
 
-Currently, only basic Niagara data types can be bound (float, bool, vector, and so on). Structs, objects, and enum properties can be set dynamically.
+> [!NOTE]
+>
+> Currently, only basic Niagara data types can be bound (float, bool, vector, and so on). Structs, objects, and enum properties can be set dynamically.
 
 When using components in your Niagara systems, it's best to keep the component count as low as possible (unless you are working in an environment where performance is less of a concern, such as a cutscene rendered with Sequencer). Since each component has its own tick each frame in addition to the Niagara system, spawning a lot of effects with Component Renderers can impact performance.
 
@@ -42,6 +48,8 @@ In cases where a component does not expose properties, or the one you want to bi
 ![No suitable binding available message](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b1c40ca4-e523-46e4-a597-b6f014824358/5-2-030-no-suitable-binding.png "No suitable binding available message")
 
 However, you can subclass the Point Light component and add the channel properties yourself, then set the active light channels on the component's tick function, like the example below:
+
+![Adding channel properties in a blueprint](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d119bd59-7084-4ee5-aa59-60bdf18bae4c/5-2-040-event-graph-example.png)
 
 Click image for full size.
 
@@ -65,7 +73,7 @@ The Niagara Light Renderer module has the following base parameters.
 | Parameter | Description |
 | --- | --- |
 | Light Rendering |  |
-| **Use Inverse Squared** | This determines whether to use physically-based inverse squared falloff from the light. If this is unchecked, the value from the **Light Exponent Binding** is used instead.  When **Inverse Squared Falloff** is disabled, Linear Falloff is used. Linear Falloff is often easier to use, but can result in a too-bright result. Inverse Squared Falloff produces a more realistic level of brightness. |
+| **Use Inverse Squared** | This determines whether to use physically-based inverse squared falloff from the light. If this is unchecked, the value from the **Light Exponent Binding** is used instead.  [!NOTE]  When **Inverse Squared Falloff** is disabled, Linear Falloff is used. Linear Falloff is often easier to use, but can result in a too-bright result. Inverse Squared Falloff produces a more realistic level of brightness. |
 | **Affects Translucence** | This determines whether lights from this renderer affect translucency. Use with caution: if you enable this, create only a few particle lights; the larger and more numerous they are, the more it will cost. |
 | **Radius Scale** | This factor is used to scale each particle light radius. |
 | **Color Add** | This is a static color shift that is applied to each rendered light. You can set values for the **X**, **Y**, and **Z** axes. These axes correspond to the **R**, **G**, and **B** color values (**X=R, Y=G, Z=B**); they do not indicate position. |
@@ -116,7 +124,7 @@ The Niagara Ribbon Renderer has the following base parameters.
 | --- | --- |
 | Ribbon Rendering |  |
 | **Material** | Select the material used to render the ribbon. |
-| **Facing Mode** | This setting determines how the ribbon orients itself relative to the camera. Options are:   * **Screen**: The ribbon faces the screen. * **Custom**: This uses **Particles.RibbonFacing** as the facing vector. * **Custom Side Vector**: Use **Particles.RibbonFacing** as the side vector, and calculate the facing vector from that.  Using Ribbon Twist with this mode is not supported. |
+| **Facing Mode** | This setting determines how the ribbon orients itself relative to the camera. Options are:   * **Screen**: The ribbon faces the screen. * **Custom**: This uses **Particles.RibbonFacing** as the facing vector. * **Custom Side Vector**: Use **Particles.RibbonFacing** as the side vector, and calculate the facing vector from that.  [!NOTE] Using Ribbon Twist with this mode is not supported. |
 | **UV0 Tiling Distance** | This setting tiles UV channel 0 based on the distance traversed by the ribbon. This disables the offsetting of UVs by age. |
 | **UV0 Scale** | This setting defines the scale of UV channel 0 when you are using **Tiling Distance**. |
 | **UV0 Offset** | This setting defines the offset used for UV channel 0 when you are using **Tiling Distance**. |
@@ -201,7 +209,7 @@ The Niagara Sprite Renderer has the following base parameters.
 
 ## Decal Renderer
 
-Use the **Decal Renderer** to spawn and project decals onto surfaces. The Decal Renderer uses the same technology as the Decal Actor. For more information, see [Decal Actors](https://dev.epicgames.com/documentation/unreal-engine/decal-actors-in-unreal-engine?application_version=5.8).
+Use the **Decal Renderer** to spawn and project decals onto surfaces. The Decal Renderer uses the same technology as the Decal Actor. For more information, see [Decal Actors](decal-actors-in-unreal-engine.md).
 
 Because decals only show up when they are projected onto a surface, you will not see anything in the Preview window when you add a Decal Renderer. There are two ways around this.
 
@@ -209,6 +217,8 @@ Because decals only show up when they are projected onto a surface, you will not
 2. Add a floor in the Preview window.
 
 If you add the Niagara system to your level, you can open the Niagara Editor in a separate window and place the Niagara Editor and the Level Editor side-by-side to easily tweak the values.
+
+![Level Editor and Niagara Editor side by side](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9169e0fe-ced0-4cad-ba85-753e1f1c3750/5-2-050-level-editor-niagara-editor-side-by-side.png)
 
 Click image for full size.
 
@@ -230,7 +240,7 @@ Use the following bindings with the Decal Renderer. Each binding is linked to de
 | --- | --- |
 | **Position Binding** | Defines the center of the decal. It is bound to the variable `Particles.Position` by default. |
 | **Decal Orientation Binding** | Sets the orientation of the decal. It is bound to the variable `Particles.DecalOrientation` if it exists. If it does not, it defaults to the orientation X: -0.5, Y: 0.5, Z: 0.5, W: 0.5. |
-| **Decal Size Binding** | Defines the size of the decal. It is bound to the variable `Particles.DecalSize` if it exists. If it does not, it defaults to X: 50, Y: 50, Z: 50. In this case, X is the vertical size. For more information, see [Decal Actors](https://dev.epicgames.com/documentation/unreal-engine/decal-actors-in-unreal-engine?application_version=5.8) |
+| **Decal Size Binding** | Defines the size of the decal. It is bound to the variable `Particles.DecalSize` if it exists. If it does not, it defaults to X: 50, Y: 50, Z: 50. In this case, X is the vertical size. For more information, see [Decal Actors](decal-actors-in-unreal-engine.md) |
 | **Decal Fade Binding** | Defines the value for the decal's fade. You can query this value using the Decal Lifetime Opacity material node. This defaults to the variable `Particles.DecalFade` if it exists. If it does not, it defaults to 1. |
 | **Decal Color Binding** | Defines the color for the decals. This is bound to the variable `Particles.Color` by default. |
 | **Decal Visible Binding** | Defines whether the decal should be visible. This works together with `RendererVisibilityTagBinding` to determine visibility. Defaults to the variable `Particles.DecalVisible` if it exists. Otherwise, defaults to true. |

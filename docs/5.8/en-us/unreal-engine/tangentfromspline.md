@@ -1,6 +1,6 @@
 # Tangent From Spline
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/TangentFromSpline
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/tangentfromspline
 
 > Application Version: 5.8
 

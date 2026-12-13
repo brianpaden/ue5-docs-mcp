@@ -1,6 +1,6 @@
 # Distribute Rotation
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/DistributeRotation
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/distributerotation
 
 > Application Version: 5.8
 

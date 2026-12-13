@@ -1,8 +1,10 @@
 # SetFleshDefaultProperties
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SetFleshDefaultProperties
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setfleshdefaultproperties
 
 > Application Version: 5.8
+
+SetFleshDefaultProperties (v1) Set Flesh Default Properties Node
 
 ### Description
 

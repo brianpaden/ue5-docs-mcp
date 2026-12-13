@@ -1,8 +1,10 @@
 # BoundingSphere
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/BoundingSphere
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/boundingsphere
 
 > Application Version: 5.8
+
+BoundingSphere (v1) Compute the boudning sphere of the geometrry of a collection
 
 ### Description
 

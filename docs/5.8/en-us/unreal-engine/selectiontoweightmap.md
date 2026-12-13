@@ -1,6 +1,6 @@
 # SelectionToWeightMap
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SelectionToWeightMap
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/selectiontoweightmap
 
 > Application Version: 5.8
 

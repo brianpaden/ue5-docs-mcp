@@ -4,14 +4,16 @@
 
 > Application Version: 5.8
 
-The [Enhanced Input](https://dev.epicgames.com/documentation/unreal-engine/enhanced-input-in-unreal-engine?application_version=5.8) features of Unreal Engine is capable of managing a large number of actions and changing them dynamically. Inputs can change behavior depending on their current state. This means that you can assign more mappable keys than there are buttons for in the user interface. In this case, it's ideal for mapping inputs of hardware devices to virtual camera controls in Unreal Engine through the [Live Link VCAM](https://apps.apple.com/us/app/live-link-vcam/id1547309663) app.
+How to manage, edit, and configure inputs to virtual camera controls.
+
+The [Enhanced Input](enhanced-input-in-unreal-engine.md) features of Unreal Engine is capable of managing a large number of actions and changing them dynamically. Inputs can change behavior depending on their current state. This means that you can assign more mappable keys than there are buttons for in the user interface. In this case, it's ideal for mapping inputs of hardware devices to virtual camera controls in Unreal Engine through the [Live Link VCAM](https://apps.apple.com/us/app/live-link-vcam/id1547309663) app.
 
 This page covers how to:
 
-* [Map hardware inputs to virtual camera actions.](https://dev.epicgames.com/documentation/unreal-engine/controlling-inputs-to-virtual-camera-controls-in-unreal-engine?application_version=5.8#mappinghardwareinputstovirtualcameraactions)
-* [Create an Input Profile for customized workflows and device actions.](https://dev.epicgames.com/documentation/unreal-engine/controlling-inputs-to-virtual-camera-controls-in-unreal-engine?application_version=5.8#creatinganinputprofile)
-* [Set an Input Profile for all Virtual Camera Actors and for individual ones.](https://dev.epicgames.com/documentation/unreal-engine/controlling-inputs-to-virtual-camera-controls-in-unreal-engine?application_version=5.8#settinganinputprofile)
-* [Specify type of input for a Virtual Camera Actor.](https://dev.epicgames.com/documentation/unreal-engine/controlling-inputs-to-virtual-camera-controls-in-unreal-engine?application_version=5.8#specifyingtypeofinputfromadevice)
+* [Map hardware inputs to virtual camera actions.](controlling-inputs-to-virtual-camera-controls-in-unreal-engine.md#mappinghardwareinputstovirtualcameraactions)
+* [Create an Input Profile for customized workflows and device actions.](controlling-inputs-to-virtual-camera-controls-in-unreal-engine.md#creatinganinputprofile)
+* [Set an Input Profile for all Virtual Camera Actors and for individual ones.](controlling-inputs-to-virtual-camera-controls-in-unreal-engine.md#settinganinputprofile)
+* [Specify type of input for a Virtual Camera Actor.](controlling-inputs-to-virtual-camera-controls-in-unreal-engine.md#specifyingtypeofinputfromadevice)
 
 ## Mapping Hardware Inputs to Virtual Camera Actions
 
@@ -35,7 +37,9 @@ To add a hardware input to a virtual camera action:
    1. Click the **Keyboard** icon and then press the key / button you want to handle the input..
    2. Use the dropdown and search for the key / button / action you want to handle the input.
 
-When choosing an input to map, the desired button is listed as long as it provides the correct type of input to handle that action. For example, the input "NextLens" requires a bool (button) input and cannot be mapped to a float (joystick).
+> [!NOTE]
+>
+> When choosing an input to map, the desired button is listed as long as it provides the correct type of input to handle that action. For example, the input "NextLens" requires a bool (button) input and cannot be mapped to a float (joystick).
 
 ### Creating an Input Profile
 
@@ -48,9 +52,9 @@ To create an **Input Profile**:
 3. **Add** (+) elements to the **Mappable Overrides** array.
 
    ![Add mappable key overrides to your Input Profile.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ce9bd45f-7c37-428e-8119-99a06afc1500/vcam-add-mappable-key-overrides.png)
-
-
-   Each element that you add must be named before another can be added. If you intend to use the mappings of the Default VCam Actor profile as a starting point, you can right-click on the list, choose **Copy** and then **Paste** it onto your custom input profile.
+   > [!NOTE]
+   >
+   > Each element that you add must be named before another can be added. If you intend to use the mappings of the Default VCam Actor profile as a starting point, you can right-click on the list, choose **Copy** and then **Paste** it onto your custom input profile.
 4. Expand **Mappable Key Overrides**. Add new inputs or look for one to edit if you copied the ones from the default Input Profile.
 
    ![Add mappable key override elements to the list Input Profile list.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d1868f82-de34-40b5-bfc2-b7a0f1a489a0/vcam-add-and-edit-mappable-key-overrides.png)
@@ -92,6 +96,8 @@ To specify input for a virtual camera:
 1. Select a **Virtual Camera** Actor in your scene.
 2. In the **Details** panel under **Virtual Camera**, expand the **Input Device Settings**.
 3. Remove the checkmark from **Allow All Input Devices**. A new property called **Allow Input Device Ids** will appear.
+
+   ![Disable all all input devices checkbox on virtual camera actor.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/280fd817-6183-4aa0-a89d-61948425321f/vcam-allow-all-input-devices.png)
 
    Click image for full size.
 4. Click the **Add (+)** icon to add a device to the array.

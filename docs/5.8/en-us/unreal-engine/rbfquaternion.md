@@ -1,6 +1,6 @@
 # RBF Quaternion
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/RBFQuaternion
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/rbfquaternion
 
 > Application Version: 5.8
 

@@ -1,6 +1,6 @@
 # ExtractClothSelectionSet
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/ExtractClothSelectionSet
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/extractclothselectionset
 
 > Application Version: 5.8
 

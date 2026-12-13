@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+An overview of using Horde and UnrealGameSync together.
+
 UnrealGameSync (**UGS**) is a tool designed to simplify syncing from Perforce, supporting retrieval of pre-built editor binaries for artists or correctly versioning the local build so engineers can modify content. It is a convenient hub for surfacing build health, flagging issues, and scripting common workflow tasks outside Unreal Editor.
 
-For more information on UGS, see the [UnrealGameSync](https://dev.epicgames.com/documentation/unreal-engine/unreal-game-sync-ugs-for-unreal-engine?application_version=5.8) docs.
+For more information on UGS, see the [UnrealGameSync](unreal-game-sync-ugs-for-unreal-engine.md) docs.
 
 Horde includes an updated version of the legacy MetadataServer IIS web app that ships alongside UGS, integrating seamlessly with Horde's CI functionality.
 

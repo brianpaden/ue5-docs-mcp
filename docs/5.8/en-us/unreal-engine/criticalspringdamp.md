@@ -1,6 +1,6 @@
 # Critical Spring Damp
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/CriticalSpringDamp
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/criticalspringdamp
 
 > Application Version: 5.8
 

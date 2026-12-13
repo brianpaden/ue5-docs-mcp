@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Outlines the different types of nodes available when working in the Behavior Tree Editor.
+
 Behavior Tree Nodes (base class ) perform the main work of Behavior Trees, including tasks, logic flow control, and data updates.
 
 ## Behavior Tree Node Types
@@ -16,10 +18,10 @@ Aside from Root Nodes, there are four types of Behavior Tree nodes:
 
 | Node Type | Description |
 | --- | --- |
-| [Composite Nodes](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-behavior-tree-node-reference-composites?application_version=5.8) | These are the nodes that define the root of a branch and the base rules for how that branch is executed. |
-| [Task Nodes](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-behavior-tree-node-reference-tasks?application_version=5.8) | These are the leaves of the Behavior Tree, these nodes are the actionable things to do and don't have an output connection. |
-| [Decorator Nodes](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-behavior-tree-node-reference-decorators?application_version=5.8) | Also known as conditionals. These attach to another node and make decisions on whether or not a branch in the tree, or even a single node, can be executed. |
-| [Service Nodes](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-behavior-tree-node-reference-services?application_version=5.8) | These attach to Composite nodes and will execute at their defined frequency as long as their branch is being executed. These are often used to make checks and to update the Blackboard. These take the place of traditional Parallel nodes in other Behavior Tree systems. |
+| [Composite Nodes](unreal-engine-behavior-tree-node-reference-composites.md) | These are the nodes that define the root of a branch and the base rules for how that branch is executed. |
+| [Task Nodes](unreal-engine-behavior-tree-node-reference-tasks.md) | These are the leaves of the Behavior Tree, these nodes are the actionable things to do and don't have an output connection. |
+| [Decorator Nodes](unreal-engine-behavior-tree-node-reference-decorators.md) | Also known as conditionals. These attach to another node and make decisions on whether or not a branch in the tree, or even a single node, can be executed. |
+| [Service Nodes](unreal-engine-behavior-tree-node-reference-services.md) | These attach to Composite nodes and will execute at their defined frequency as long as their branch is being executed. These are often used to make checks and to update the Blackboard. These take the place of traditional Parallel nodes in other Behavior Tree systems. |
 
 ## Behavior Tree Node Instancing Policy
 

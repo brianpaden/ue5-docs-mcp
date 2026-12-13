@@ -4,15 +4,17 @@
 
 > Application Version: 5.8
 
+Using in-app purchases to offer additional paid content for your game.
+
 In-app purchases enable you to offer additional content and features to users. You can use this as a means to monetize a free application or to provide additional paid content for your application.
 
 ## General Mobile Stores Information
 
 Some information here is summarized. Refer to the [Google Play Billing Library documentation](https://developer.android.com/google/play/billing/integrate) or the [Apple StoreKit documentation](https://developer.apple.com/documentation/storekit) for more information. Some additional details are provided for each platform on their respective pages:
 
-- [Related Document](en-us/unreal-engine/how-to-use-inapp-purchases-in-unreal-engine-projects-on-android.md)
+- [Using In-App Purchases on Android](how-to-use-inapp-purchases-in-unreal-engine-projects-on-android.md) — Using in-app purchases to offer additional paid content for your Android game.
 
-- [Related Document](en-us/unreal-engine/how-to-use-inapp-purchases-in-unreal-engine-projects-on-ios.md)
+- [Using In-App Purchases on iOS](how-to-use-inapp-purchases-in-unreal-engine-projects-on-ios.md) — Using in-app purchases to offer additional paid content for your iOS game.
 
 The regular flow for using in-app purchases on mobile stores is:
 
@@ -49,21 +51,20 @@ Using the **Read In App purchase Information2** blueprint.
 
 _Blueprint example of querying for product information and adding the known product IDs to a combo box._
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "// null checks ommited for simplicity\n\nFUniqueNetIdRepl PlayerNetId = ...;\nTArray&lt;FString&gt;&amp; ProductIDs = ...;\n\nIOnlineSubsystem* OnlineSub = IOnlineSubsystem::Get();\nIOnlineStoreV2Ptr StoreInterface = OnlineSub-&gt;GetStoreV2Interface();\n\t\t\t\t\nStoreInterface-&gt;QueryOffersById(*PlayerNetId, \n                                ProductIDs, \n",
-  "lines_of_code": 22,
-  "id": 121368,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMjEzNjgsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNzo1NiswMDowMCJ9--fba8bdff687fca18409618c44b6fd8e7ec6f01e73ef44262c051fc1980663bfc",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+// null checks ommited for simplicity
+
+FUniqueNetIdRepl PlayerNetId = ...;
+TArray<FString>& ProductIDs = ...;
+
+IOnlineSubsystem* OnlineSub = IOnlineSubsystem::Get();
+IOnlineStoreV2Ptr StoreInterface = OnlineSub->GetStoreV2Interface();
+				
+StoreInterface->QueryOffersById(*PlayerNetId, 
+                                ProductIDs, 
 ```
+
+<!-- truncated: 10 of 22 lines --> — see [source](using-inapp-purchases-in-unreal-engine-projects-for-mobile-devices.md)
 
 ### Initiating a Purchase Using a Given Product ID
 
@@ -73,21 +74,19 @@ You can start the purchase flow by using the **Start an in-App Purchase** bluepr
 
 _Example of starting an in-app purchase for the given Product ID and breaking the receipt data._
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "// null checks ommited for simplicity\n\nFUniqueNetIdRepl PlayerNetId = ...;\nTArray&lt;FString&gt;&amp; ProductIDs = ...;\n\nIOnlineSubsystem* OnlineSub = IOnlineSubsystem::Get();\nIOnlinePurchasePtr PurchaseInterface = OnlineSub-&gt;GetPurchaseInterface();\n\t\t\t\t\nFPurchaseCheckoutRequest CheckoutRequest;\n\n",
-  "lines_of_code": 21,
-  "id": 121369,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMjEzNjksInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNzo1NiswMDowMCJ9--1863e2e0839d69f233e942ae10fa2baabbcc4d2869a89bf1e8d4126b012e7557",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+// null checks ommited for simplicity
+
+FUniqueNetIdRepl PlayerNetId = ...;
+TArray<FString>& ProductIDs = ...;
+
+IOnlineSubsystem* OnlineSub = IOnlineSubsystem::Get();
+IOnlinePurchasePtr PurchaseInterface = OnlineSub->GetPurchaseInterface();
+				
+FPurchaseCheckoutRequest CheckoutRequest;
 ```
+
+<!-- truncated: 9 of 21 lines --> — see [source](using-inapp-purchases-in-unreal-engine-projects-for-mobile-devices.md)
 
 ### Final Purchase Flow Steps
 
@@ -95,21 +94,20 @@ _Example of starting an in-app purchase for the given Product ID and breaking th
 
 _Complete flow example with blueprints. Validate Purchase and Grant Product is a node that should be provided by the game since this has business logic details._
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "// null checks ommited for simplicity\n\nFUniqueNetIdRepl PlayerNetId = ...;\nconst TSharedRef&lt;FPurchaseReceipt&gt;&amp; Receipt = ...\n\n// Games should provide a way to validate the receipt using the ValidationInfo field in FPurchaseReceipt\n\n...\n\n// Games should provide a way to grant and persist the purchased product only once\n",
-  "lines_of_code": 23,
-  "id": 121370,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMjEzNzAsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNzo1NiswMDowMCJ9--e3172cddb59a92cecf0c3654fc8e2410c1023c594b01477f1ae4f7059e776b71",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+// null checks ommited for simplicity
+
+FUniqueNetIdRepl PlayerNetId = ...;
+const TSharedRef<FPurchaseReceipt>& Receipt = ...
+
+// Games should provide a way to validate the receipt using the ValidationInfo field in FPurchaseReceipt
+
+...
+
+// Games should provide a way to grant and persist the purchased product only once
 ```
+
+<!-- truncated: 10 of 23 lines --> — see [source](using-inapp-purchases-in-unreal-engine-projects-for-mobile-devices.md)
 
 ### Querying and Completing Unfinished Transactions
 
@@ -117,21 +115,20 @@ _Complete flow example with blueprints. Validate Purchase and Grant Product is a
 
 _Full blueprint example requesting owned products.Validate Purchase and Grant Product is a node that should be provided by the game since this has business logic details._
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "// null checks ommited for simplicity\nFUniqueNetIdRepl PlayerNetId = ...;\n\nIOnlineSubsystem* OnlineSub = IOnlineSubsystem::Get();\nIOnlinePurchasePtr PurchaseInterface = OnlineSub-&gt;GetPurchaseInterface();\n\nPurchaseInterface-&gt;QueryReceipts(*PlayerNetId, \n                                 false, \n                                 FOnQueryReceiptsComplete::CreateLambda([PlayerNetId](const FOnlineError&amp; Result) {\n    if (Result.WasSuccessful())\n",
-  "lines_of_code": 37,
-  "id": 121371,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMjEzNzEsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNzo1NiswMDowMCJ9--7d7e10defafa21b6e44a1c43405a0f4d89bf086311a6bf5e9e7ae8a4cd0d1a9a",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+// null checks ommited for simplicity
+FUniqueNetIdRepl PlayerNetId = ...;
+
+IOnlineSubsystem* OnlineSub = IOnlineSubsystem::Get();
+IOnlinePurchasePtr PurchaseInterface = OnlineSub->GetPurchaseInterface();
+
+PurchaseInterface->QueryReceipts(*PlayerNetId, 
+                                 false, 
+                                 FOnQueryReceiptsComplete::CreateLambda([PlayerNetId](const FOnlineError& Result) {
+    if (Result.WasSuccessful())
 ```
+
+<!-- truncated: 10 of 37 lines --> — see [source](using-inapp-purchases-in-unreal-engine-projects-for-mobile-devices.md)
 
 ### Handling Asynchronous Transaction Notifications
 
@@ -140,20 +137,16 @@ In some cases, a transaction might complete some time after it is initially noti
 To detect when an asynchronous result arrived, you can register to the `OnUnexpectedPurchaseReceipt` delegate in 
 `IOnlinePurchase`.
 
-```json
+```cpp
+// null checks ommited for simplicity
+
+IOnlineSubsystem* OnlineSub = IOnlineSubsystem::Get();
+IOnlinePurchasePtr PurchaseInterface = OnlineSub->GetPurchaseInterface();
+
+DelegateHandle = PurchaseInterface->AddOnUnexpectedPurchaseReceiptDelegate_Handle(FOnUnexpectedPurchaseReceiptDelegate::CreateLambda([](const FUniqueNetId& UserId)
 {
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "// null checks ommited for simplicity\n\nIOnlineSubsystem* OnlineSub = IOnlineSubsystem::Get();\nIOnlinePurchasePtr PurchaseInterface = OnlineSub-&gt;GetPurchaseInterface();\n\nDelegateHandle = PurchaseInterface-&gt;AddOnUnexpectedPurchaseReceiptDelegate_Handle(FOnUnexpectedPurchaseReceiptDelegate::CreateLambda([](const FUniqueNetId&amp; UserId)\n{\n    // Query receipts and handle new transactions or mark it to do later\n});\n",
-  "lines_of_code": 9,
-  "id": 121372,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxMjEzNzIsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNzo1NiswMDowMCJ9--618236943e93614ae207cffe3c2a9fd34ce3bda9851a00789cbd1fd7602bd4bc",
-  "settings": {
-    "is_hidden": false
-  }
-}
+    // Query receipts and handle new transactions or mark it to do later
+});
 ```
 
 ### Subscription Handling

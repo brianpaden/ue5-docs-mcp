@@ -4,26 +4,12 @@
 
 > Application Version: 5.8
 
+An overview of using the Oodle Texture encoding solution to optimize textures in your project.
+
 **Oodle Texture** provides fast, high quality encoding of textures to the various BCn/DXTn formats. Once Oodle Texture is configured it will operate automatically in the background. You can set Oodle Texture globally, and then define it more specifically for LOD groups and individual textures.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Oodle Texture does not encode ASTC or other mobile formats.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Oodle Texture does not encode ASTC or other mobile formats.
 
 ## Enabling Oodle Texture
 
@@ -33,40 +19,16 @@ The plugin for Oodle Texture is enabled by default in Unreal Engine.
 
 In addition to the plugin, Oodle Texture requires a setting in the `DefaultEngine.ini` file.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "\\Engine\\Config\\DefaultEngine.ini\n    [AlternateTextureCompression]\n    TextureCompressionFormat=&quot;TextureFormatOodle&quot;\n    TextureFormatPrefix=&quot;OODLE_&quot;\n    bEnableInEditor=True",
-  "lines_of_code": 5,
-  "id": 45827,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NTgyNywidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjQ0OjI2KzAwOjAwIn0=--d2ba7cc2945eef7cc66cb5af28bd336341e5f60f811b61b39271844fde72d25d",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+\Engine\Config\DefaultEngine.ini
+    [AlternateTextureCompression]
+    TextureCompressionFormat="TextureFormatOodle"
+    TextureFormatPrefix="OODLE_"
+    bEnableInEditor=True
 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "As Oodle Texture is enabled by default in <strong>Unreal Engine</strong>, these lines should already be present in your <code>BaseEngine.ini</code> file.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> As Oodle Texture is enabled by default in **Unreal Engine**, these lines should already be present in your `BaseEngine.ini` file.
 
 We strongly recommend leaving `bEnableInEditor=true` to maintain consistent behavior between the editor and packaged builds. If set to `false`, artists reviewing encoding results in the Editor will see different results than the cook system produces.
 You can verify Oodle Texture is enabled by examining the log:
@@ -97,24 +59,8 @@ Lambda can be set between 0 and 100, with lower numbers representing lower disto
 
 Generally speaking, we expect lambda to be set globally and not often overridden. Determining a value appropriate for your project will be a collaborative effort based on distribution size needs. It is best to have your global lambda be your highest value (lowest quality) one, and selectively set higher quality / lower lambda on LOD groups or specific textures, as needed.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Textures other than diffuse / albedo maps will likely require a lower lambda (usually 5-20), especially normal maps, as distortion that is not visible to the naked eye can be more noticeable with textures like specular highlights.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Textures other than diffuse / albedo maps will likely require a lower lambda (usually 5-20), especially normal maps, as distortion that is not visible to the naked eye can be more noticeable with textures like specular highlights.
 
 ## Configuring Oodle Texture
 
@@ -124,20 +70,14 @@ Oodle Texture is primarily configured using the `DefaultEngine.ini` file, but al
 
 The `TextureFormatOodle` section in the `DefaultEngine.ini file` contains the global settings for Oodle Texture.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "\\Engine\\Config\\DefaultEngine.ini\n    [TextureFormatOodle]\n    DefaultRDOLambda=30\n    GlobalLambdaMultiplier=1.0\n    bForceAllBC23ToBC7=False\n    bForceRDOOff=False\n    bDebugColor=False",
-  "lines_of_code": 7,
-  "id": 45828,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NTgyOCwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjQ0OjI2KzAwOjAwIn0=--8cd428393e1435c4159576a45f730f5242bbbe31feb6d31d6fa97e6f2fb049df",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+\Engine\Config\DefaultEngine.ini
+    [TextureFormatOodle]
+    DefaultRDOLambda=30
+    GlobalLambdaMultiplier=1.0
+    bForceAllBC23ToBC7=False
+    bForceRDOOff=False
+    bDebugColor=False
 ```
 
 | Setting | Definition |
@@ -152,20 +92,8 @@ The `TextureFormatOodle` section in the `DefaultEngine.ini file` contains the gl
 
 The LOD Group parameter representing RDO lambda is called **Lossy Compression Amount**. This parameter is defined for LOD groups in the `DefaultDeviceProfiles.ini` file.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "TextureLODGroups=(Group=TEXTUREGROUP_WorldNormalMap,MinLODSize=1,MaxLODSize=8192,LODBias=0,MinMagFilter=aniso,MipFilter=point,MipGenSettings=TMGS_SimpleAverage,**LossyCompressionAmount=TLCA_Low**)",
-  "lines_of_code": 1,
-  "id": 45829,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NTgyOSwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjQ0OjI2KzAwOjAwIn0=--e04d36ea3f978c8e69b841de2393deba10da5ee4b0a84922d5fcaf9e7754946b",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+TextureLODGroups=(Group=TEXTUREGROUP_WorldNormalMap,MinLODSize=1,MaxLODSize=8192,LODBias=0,MinMagFilter=aniso,MipFilter=point,MipGenSettings=TMGS_SimpleAverage,**LossyCompressionAmount=TLCA_Low**)
 ```
 
 Lossy Compression Amount can take the following values:

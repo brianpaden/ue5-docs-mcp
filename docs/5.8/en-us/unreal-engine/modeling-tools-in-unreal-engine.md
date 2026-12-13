@@ -4,24 +4,28 @@
 
 > Application Version: 5.8
 
+Learn about the different tools for in-engine modeling.
+
 **Modeling Mode** provides various tools for creating and editing geometry. These tools are organized into specific categories to help guide you through your modeling process.
 
-The [Create](https://dev.epicgames.com/documentation/unreal-engine/modeling-tools-in-unreal-engine?application_version=5.8#create) category can get you started with building a new mesh. To edit and inspect properties of your mesh you can use the following categories:
+The [Create](modeling-tools-in-unreal-engine.md#create) category can get you started with building a new mesh. To edit and inspect properties of your mesh you can use the following categories:
 
-* [Select](https://dev.epicgames.com/documentation/unreal-engine/modeling-tools-in-unreal-engine?application_version=5.8#select): Edit element selections.
-* [Transform](https://dev.epicgames.com/documentation/unreal-engine/modeling-tools-in-unreal-engine?application_version=5.8#xform): Adjust the placement or representation of a mesh.
-* [Deform](https://dev.epicgames.com/documentation/unreal-engine/modeling-tools-in-unreal-engine?application_version=5.8#deform): Sculpt or distort a mesh as a whole or in specific areas.
-* [Model](https://dev.epicgames.com/documentation/unreal-engine/modeling-tools-in-unreal-engine?application_version=5.8#model): Perform granular mesh editing.
-* [Mesh](https://dev.epicgames.com/documentation/unreal-engine/modeling-tools-in-unreal-engine?application_version=5.8#mesh): Mesh processing for inspecting, optimizing, and editing a mesh's geometry.
-* [Voxel](https://dev.epicgames.com/documentation/unreal-engine/modeling-tools-in-unreal-engine?application_version=5.8#voxel): Convert a mesh into voxels to perform volumetric operations before converting it back into a mesh.
-* [Bake](https://dev.epicgames.com/documentation/unreal-engine/modeling-tools-in-unreal-engine?application_version=5.8#bake): Generate textures and vertex color data for meshes.
-* [UVs](https://dev.epicgames.com/documentation/unreal-engine/modeling-tools-in-unreal-engine?application_version=5.8#uvs): Edit the UV coordinates of a mesh.
-* [Attribs](https://dev.epicgames.com/documentation/unreal-engine/modeling-tools-in-unreal-engine?application_version=5.8#attribs): Inspect and adjust the secondary properties of a mesh.
-* [Misc](https://dev.epicgames.com/documentation/unreal-engine/modeling-tools-in-unreal-engine?application_version=5.8#misc): Additional utility tools such as managing LODs and volume conversion.
+* [Select](modeling-tools-in-unreal-engine.md#select): Edit element selections.
+* [Transform](modeling-tools-in-unreal-engine.md#xform): Adjust the placement or representation of a mesh.
+* [Deform](modeling-tools-in-unreal-engine.md#deform): Sculpt or distort a mesh as a whole or in specific areas.
+* [Model](modeling-tools-in-unreal-engine.md#model): Perform granular mesh editing.
+* [Mesh](modeling-tools-in-unreal-engine.md#mesh): Mesh processing for inspecting, optimizing, and editing a mesh's geometry.
+* [Voxel](modeling-tools-in-unreal-engine.md#voxel): Convert a mesh into voxels to perform volumetric operations before converting it back into a mesh.
+* [Bake](modeling-tools-in-unreal-engine.md#bake): Generate textures and vertex color data for meshes.
+* [UVs](modeling-tools-in-unreal-engine.md#uvs): Edit the UV coordinates of a mesh.
+* [Attribs](modeling-tools-in-unreal-engine.md#attribs): Inspect and adjust the secondary properties of a mesh.
+* [Misc](modeling-tools-in-unreal-engine.md#misc): Additional utility tools such as managing LODs and volume conversion.
 
-Each tool per category opens a specific toolset and settings in the [Tool Properties](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8#accessingmodelingmode) panel. Refer to the categories below to learn how to implement them in your workflow.
+Each tool per category opens a specific toolset and settings in the [Tool Properties](modeling-mode-in-unreal-engine.md#accessingmodelingmode) panel. Refer to the categories below to learn how to implement them in your workflow.
 
-The modeling tools are usable when working on various types of actors in Unreal Engine, for example, a static mesh, dynamic mesh, or volume. These are collectively referred to as "a mesh" or "meshes", except when a tool is only usable for a specific actor type.
+> [!NOTE]
+>
+> The modeling tools are usable when working on various types of actors in Unreal Engine, for example, a static mesh, dynamic mesh, or volume. These are collectively referred to as "a mesh" or "meshes", except when a tool is only usable for a specific actor type.
 
 ## Create
 
@@ -33,33 +37,37 @@ Build new meshes from predefined primitives, paths, or splines. The following pr
  *Rectangle* Disc
  *Stairs* Capsule
 
-To learn more about these primitives, see [Predefined Shapes](https://dev.epicgames.com/documentation/unreal-engine/predefined-shapes-in-unreal-engine?application_version=5.8).
+To learn more about these primitives, see [Predefined Shapes](predefined-shapes-in-unreal-engine.md).
 
-Several tools, such as **Extrude Polygon** and **Extrude Path**, use a grid to draw shapes. To control the position of the grid, **Ctrl + Click** your desired location.
+> [!TIP]
+>
+> Several tools, such as **Extrude Polygon** and **Extrude Path**, use a grid to draw shapes. To control the position of the grid, **Ctrl + Click** your desired location.
 
 | Tool | Description |
 | --- | --- |
-| **CubeGrid** | Creates blockout meshes using a repositionable grid. To learn more about this tool, see the [CubeGrid](https://dev.epicgames.com/documentation/unreal-engine/cubegrid-tool-in-unreal-engine?application_version=5.8) overview. |
+| **CubeGrid** | Creates blockout meshes using a repositionable grid. To learn more about this tool, see the [CubeGrid](cubegrid-tool-in-unreal-engine.md) overview. |
 | **Extrude Polygon** | Draws and extrudes polygons freehand or from a selection of predefined shapes. |
 | **Extrude Path** | Draws and extrudes **PolyPaths** to create new meshes such as walls and ramps. |
 | **Revolve Path** | Draws and revolves pathways around an axis to create a symmetrical mesh. |
 | **Revolve Path** | Draws and revolvse 2D paths to create a new mesh. |
 | **Revolve Spline** | Revolves a spline to create a new mesh. |
-| **Draw Spline** | Draws a spline in the level. To learn more about this tool, see [Draw Spline](https://dev.epicgames.com/documentation/unreal-engine/draw-spline-tool-in-unreal-engine?application_version=5.8). |
+| **Draw Spline** | Draws a spline in the level. To learn more about this tool, see [Draw Spline](draw-spline-tool-in-unreal-engine.md). |
 | **Mesh Spline** | Triangulates the spline components of the selected actors to create new meshes. |
 
 ## Select
 
 Edit element selections.
 
-**Mesh Element Select** must be enabled in the **Modeling Mode Quick Settings**.
+> [!NOTE]
+>
+> **Mesh Element Select** must be enabled in the **Modeling Mode Quick Settings**.
 
 | Tool | Description |
 | --- | --- |
 | **Delete** | Removes the current mesh selection. |
 | **Extrude** | Protrudes geometry from the set of selected faces by moving and stitching them. |
 | **Offset** | Protrudes selected faces similar to the Extrude operation, but defaults to moving faces along vertex normals instead of a single direction. Mouse movement controls the offset distance. Click in the viewport to complete the offset. |
-| **Push Pull** | Faces can cut away the mesh or bridge mesh parts. To learn more, see [Push Pull](https://dev.epicgames.com/documentation/unreal-engine/push-pull-tool-in-unreal-engine?application_version=5.8). |
+| **Push Pull** | Faces can cut away the mesh or bridge mesh parts. To learn more, see [Push Pull](push-pull-tool-in-unreal-engine.md). |
 | **Inset** | Insets the current set of selected faces. Mouse movement controls the inset distance. Click in the viewport to complete the inset. |
 | **Outset** | Expands the set of selected faces out. Mouse movement controls the outset distance. Click in the viewport to confirm the outset distance. |
 | **Cut** | Divides the selected PolyGroup faces at the drawn line, as if cutting them with a plane through that line. Click the face to draw the cutting line. New PolyGroups are formed at the border of the cut. |
@@ -77,7 +85,7 @@ Adjust the placement or representation of a mesh.
 | **Align** | Repositions the selected meshes in relation to one another. |
 | **Merge** | Combines multiple meshes into one, keeping intersecting geometry. |
 | **Duplicate** | Duplicates a single mesh, creating a new actor. |
-| **Edit Pivot** | Edit the pivot point placement on the selected mesh. To learn more about this tool, see the [Edit Pivot](https://dev.epicgames.com/documentation/unreal-engine/edit-pivot-tool-in-unreal-engine?application_version=5.8) overview. |
+| **Edit Pivot** | Edit the pivot point placement on the selected mesh. To learn more about this tool, see the [Edit Pivot](edit-pivot-tool-in-unreal-engine.md) overview. |
 | **Bake Transform** | Bakes the scale and rotation values into the mesh. By default, scale is uniformly set to 1, while rotation is uniformly set to 0. |
 | **Transfer** | Transfers the data of one mesh to a target mesh or a specific LOD used by the target mesh. |
 | **Convert** | Change the Output Type of a mesh between a Static Mesh, Dynamic Mesh, or Volume. |
@@ -93,12 +101,12 @@ Sculpt or distort a mesh as a whole or in specific areas.
 | --- | --- |
 | **Vertex Sculpt** | Sculpts the selected mesh (adjusting its vertices) using various brushes. To learn more, see the [Vertex Sculpt Tool](https://dev.epicgames.com/documentation/unreal-engine/vertex-sculpt-tool-in-unreal-engine?application_version=5.8) overview. |
 | **Dynamic Sculpt** | Sculpts the selected mesh using various brushes and dynamically adds new geometry to the mesh through remeshing. To learn more, see the [Dynamic Sculpt Tool](https://dev.epicgames.com/documentation/unreal-engine/dynamic-sculpt-tool-in-unreal-engine?application_version=5.8) overview. |
-| **Smooth** | Even out the surface of the mesh, helping remove jagged artifacts. To learn more, see the [Smooth Tool](https://dev.epicgames.com/documentation/unreal-engine/smooth-tool-in-unreal-engine?application_version=5.8) overview. |
-| **Offset** | Adjust the positioning of the mesh's vertices by a specified amount along their normal. To learn more, see the [Offset Tool](https://dev.epicgames.com/documentation/unreal-engine/offset-tool-in-unreal-engine?application_version=5.8) overview. |
-| **Warp** | Reshape a mesh using non-linear transforms such as **Blend**, **Flare**, and **Twist**. To learn more, see the [Warp Tool](https://dev.epicgames.com/documentation/unreal-engine/warp-tool-in-unreal-engine?application_version=5.8) overview. |
+| **Smooth** | Even out the surface of the mesh, helping remove jagged artifacts. To learn more, see the [Smooth Tool](smooth-tool-in-unreal-engine.md) overview. |
+| **Offset** | Adjust the positioning of the mesh's vertices by a specified amount along their normal. To learn more, see the [Offset Tool](offset-tool-in-unreal-engine.md) overview. |
+| **Warp** | Reshape a mesh using non-linear transforms such as **Blend**, **Flare**, and **Twist**. To learn more, see the [Warp Tool](warp-tool-in-unreal-engine.md) overview. |
 | **Lattice** | Edit a mesh via its vertices using a structure of points. To learn more, see the [Lattice Tool](https://dev.epicgames.com/documentation/unreal-engine/lattice-tool-in-unreal-engine?application_version=5.8) overview. |
 | **Displace** | Distort the vertices of a mesh based on preset algorithms, user-generated weight maps, or texture maps. To learn more, see the [Displace Tool](https://dev.epicgames.com/documentation/unreal-engine/displace-tool-in-unreal-engine?application_version=5.8) overview. |
-| **Deform PolyGroups** | Opens tools to deform meshes via their PolyGroups. To learn more about this tool, see the [Deform PolyGroups Tool](https://dev.epicgames.com/documentation/unreal-engine/deform-polygroups-tool-in-unreal-engine?application_version=5.8) overview. |
+| **Deform PolyGroups** | Opens tools to deform meshes via their PolyGroups. To learn more about this tool, see the [Deform PolyGroups Tool](deform-polygroups-tool-in-unreal-engine.md) overview. |
 
 ## Model
 
@@ -106,20 +114,22 @@ Perform granular mesh editing.
 
 | Tool | Description |
 | --- | --- |
-| **PolyGroup Edit** | Opens tools, such as **Extrude**, **Bevel**, and **Edge Loop**, to edit meshes via PolyGroups. To learn more about this tool, see the [PolyGroup Edit](https://dev.epicgames.com/documentation/unreal-engine/polygroup-edit-tool-in-unreal-engine?application_version=5.8) overview. |
-| **Subdivide** | Increases the resolution of a mesh by PolyGroups or triangles. To learn more about this tool, see the [Subdivide](https://dev.epicgames.com/documentation/unreal-engine/subdivide-tool-in-unreal-engine?application_version=5.8) overview. |
-| **Boolean** | Subtracts or adds mesh pairs. To learn more about this tool, see the [Boolean](https://dev.epicgames.com/documentation/unreal-engine/boolean-tool-in-unreal-engine?application_version=5.8) overview. |
+| **PolyGroup Edit** | Opens tools, such as **Extrude**, **Bevel**, and **Edge Loop**, to edit meshes via PolyGroups. To learn more about this tool, see the [PolyGroup Edit](polygroup-edit-tool-in-unreal-engine.md) overview. |
+| **Subdivide** | Increases the resolution of a mesh by PolyGroups or triangles. To learn more about this tool, see the [Subdivide](subdivide-tool-in-unreal-engine.md) overview. |
+| **Boolean** | Subtracts or adds mesh pairs. To learn more about this tool, see the [Boolean](boolean-tool-in-unreal-engine.md) overview. |
 | **PolyCut** | Cuts the selected mesh with extrude polygon and open tools to define the new mesh. |
 | **Plane Cut** | Cuts the selected mesh on a plane. |
 | **Mirror** | Reflects a mesh along a given plane to create new geometry. |
-| **Mesh Cut** | Splits one mesh into parts using a second mesh. To learn more about this tool, see the [Mesh Cut](https://dev.epicgames.com/documentation/unreal-engine/mesh-cut-tool-in-unreal-engine?application_version=5.8) overview. |
+| **Mesh Cut** | Splits one mesh into parts using a second mesh. To learn more about this tool, see the [Mesh Cut](mesh-cut-tool-in-unreal-engine.md) overview. |
 | **Trim** | Trims or cuts selected meshes with a second mesh. |
 
 ## Mesh
 
 Mesh processing for optimizing and editing a mesh's geometry.
 
-When using the following tools for optimization, it is helpful to change the [View Mode](https://dev.epicgames.com/documentation/unreal-engine/viewport-modes-in-unreal-engine?application_version=5.8) and enable **Mesh Edges** under [Show](https://dev.epicgames.com/documentation/unreal-engine/viewport-show-flags-in-unreal-engine?application_version=5.8) > **Advance**.
+> [!TIP]
+>
+> When using the following tools for optimization, it is helpful to change the [View Mode](viewport-modes-in-unreal-engine.md) and enable **Mesh Edges** under [Show](viewport-show-flags-in-unreal-engine.md) > **Advance**.
 
 | Tool | Description |
 | --- | --- |
@@ -149,7 +159,9 @@ Convert a mesh into voxels to perform volumetric operations before converting it
 
 Generate textures and vertex color data for meshes.
 
-The source mesh(es) and target mesh must overlap for proper baking.
+> [!TIP]
+>
+> The source mesh(es) and target mesh must overlap for proper baking.
 
 | Tool | Description |
 | --- | --- |
@@ -160,7 +172,7 @@ The source mesh(es) and target mesh must overlap for proper baking.
 
 ## UVs
 
-Edit the UV coordinates of a mesh, changing how textures are mapped to the surface. To learn more about this category, see [UVs Category](https://dev.epicgames.com/documentation/unreal-engine/uvs-category-in-unreal-engine?application_version=5.8).
+Edit the UV coordinates of a mesh, changing how textures are mapped to the surface. To learn more about this category, see [UVs Category](uvs-category-in-unreal-engine.md).
 
 | Tool | Description |
 | --- | --- |
@@ -187,7 +199,7 @@ Inspect and adjust a mesh's secondary properties, such as normals and PolyGroups
 | **Edit Attributes** | Edit the mesh's different attributes, including UVs, and add new attributes. |
 | **Edit Materials** | Assign multiple materials and new material elements to triangles selected via brushstrokes. |
 | **Paint Vertex Colors** | Adds color values to the vertices of a mesh (including nanite meshes). To learn more about this tool, see [Paint Vertex Colors](https://dev.epicgames.com/documentation/404). |
-| **Paint Maps** | Paint on specific Weight Map Layers, which you first must generate with the Edit Attribute tool. To learn more about this tool, see [Paint Maps](https://dev.epicgames.com/documentation/unreal-engine/paint-maps-tool-in-unreal-engine?application_version=5.8). |
+| **Paint Maps** | Paint on specific Weight Map Layers, which you first must generate with the Edit Attribute tool. To learn more about this tool, see [Paint Maps](paint-maps-tool-in-unreal-engine.md). |
 | **Inspect Collision** | Inspect physics geometry for the selected mesh. |
 | **Simple Collision Editor** | Edit the simple collision shape of the selected mesh. |
 | **Mesh To Collision** | Convert the selected mesh to Simple Collision Geometry for the last selected mesh. |

@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+How to setup a scene with a level sequence and animate a control rigged character.
+
 Now that you've got Unreal Engine installed and a new project setup, you'll learn walk through the process of creating a new level, a Level Sequence where you'll animate actors in your scene, and how using a control rigged object can make animating inside of Unreal Editor that much simpler.
 
 ## Recommended Reading
 
-If you're new to Unreal Engine, or using a real-time engine, we recommend starting with our guided tour of the [Unreal Editor and Features Overview for Maya Users](https://dev.epicgames.com/documentation/unreal-engine/unreal-editor-and-features-overview-for-maya-users?application_version=5.8). This guide can help provide needed context and workflows for some of the features and tools you'll use in this guide to animating in Unreal Engine.
+If you're new to Unreal Engine, or using a real-time engine, we recommend starting with our guided tour of the [Unreal Editor and Features Overview for Maya Users](unreal-editor-and-features-overview-for-maya-users.md). This guide can help provide needed context and workflows for some of the features and tools you'll use in this guide to animating in Unreal Engine.
 
 ## Create a New Level
 
@@ -28,7 +30,7 @@ _A newly created Open World Level._
 2. In the **Save Asset As** window, give the Level Sequence asset a name (1), and click **Save** (2). For the purposes of this guide, the level sequence is named “MyLevelSequence”. ![Image](https://dev.epicgames.com/community/api/documentation/image/35b0dc35-4473-4e58-8f3b-69ad4eac9fce) The level sequence will automatically open and add the Sequencer panel at the bottom of the level editor viewport. ![Sequencer panel with an open Level Sequence.](https://dev.epicgames.com/community/api/documentation/image/0b093214-a52e-418d-8f5d-869e6a783e8b)
 3. In the **Content Browser**, navigate to the **ControlRig > Props > CardBox** folder, and drag the asset named **CR\_Cardbox** into the scene. [Video: V_YmfmNd](https://dev.epicgames.com/community/api/cms/videos/V_YmfmNd/embed.html)
 
-Once the Control Rig for Cardboard Box prop is dragged into the scene, a couple of things happen: the [Level Editor Mode](https://dev.epicgames.com/documentation/unreal-engine/level-editor-modes-in-unreal-engine?application_version=5.8) automatically switches to **Animation** mode to better work with and animate the Control Rig, and the cardboard box control rig is automatically added to the level sequence you created earlier.
+Once the Control Rig for Cardboard Box prop is dragged into the scene, a couple of things happen: the [Level Editor Mode](level-editor-modes-in-unreal-engine.md) automatically switches to **Animation** mode to better work with and animate the Control Rig, and the cardboard box control rig is automatically added to the level sequence you created earlier.
 
 Before the next section, you can choose to move the cardboard box prop over to be out of the way of any other actors in the scene. Pressing the F keyboard shortcut will quickly focus the camera view on the actor you have selected.
 
@@ -112,24 +114,8 @@ The third option — the one this guide will use in later steps — uses **Proxy
 
 [Video: V_lp4Ob7](https://dev.epicgames.com/community/api/cms/videos/V_lp4Ob7/embed.html)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you don’t see the green proxy controller, you can use the <b>Anim Outliner</b> panel to select it from the list of controls.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> If you don’t see the green proxy controller, you can use the **Anim Outliner** panel to select it from the list of controls.
 
 With these different ways of animating your objects using a Control Rig with Sequencer, we’re going to look at this third option that uses these controllers and proxy controls to do a short animation with a handful of keyframes. We’ll use the proxy and controllers setup in the Control Rig to perform some actions like rocking the box back and forth, then having it jump to a new location, and finally using the squash and stretch controllers for more refined action in between.
 
@@ -139,31 +125,10 @@ We’ll break these steps down in the following ways to build off each other:
 - Use the Squash and Stretch controllers to add a little bit of personality to the animation.
 - Use some tools in Sequencer and Animation editor mode that can improve the smoothness and look of the animation.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The goal of this guide is not to replicate this exactly as shown. Instead, using this simplistic animation, we want to show key features of animation tools and Sequencer in Unreal Engine that will make your animation process simpler. ",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "For the best results in following this guide, see the Optional and Recommend Settings section of this page to better match your editor with what is being demonstrated in the sections below.\n\n",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The goal of this guide is not to replicate this exactly as shown. Instead, using this simplistic animation, we want to show key features of animation tools and Sequencer in Unreal Engine that will make your animation process simpler.
+>
+> For the best results in following this guide, see the Optional and Recommend Settings section of this page to better match your editor with what is being demonstrated in the sections below.
 
 ### Setting the Initial Key Frames for the Animation
 
@@ -237,49 +202,14 @@ In the Curve Editor, you can create new keyframes, edit tangents, and use its bu
 
 _The Curve Editor._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Use the selection panel on the left-hand side to select specific controls to edit only those keyframes for finer control.<br><br>",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 25720543,
-      "caption": "Use Ctrl + LMB to select multiple tracks at once.",
-      "alt_text": "Use Ctrl + LMB to select multiple tracks at once.",
-      "image": {
-        "id": 25720543,
-        "file_name": "33.png",
-        "file_size": 111547,
-        "content_type": "image/png",
-        "created_at": "2025-06-06T16:49:48.845+00:00",
-        "height": 361,
-        "width": 1739,
-        "storage_key": "2c258905-9d0a-42a8-a6c9-48d3b7c1d3f7",
-        "context": "documentation"
-      },
-      "storage_key": "2c258905-9d0a-42a8-a6c9-48d3b7c1d3f7",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Use the selection panel on the left-hand side to select specific controls to edit only those keyframes for finer control.
+>
+> ![Use Ctrl + LMB to select multiple tracks at once.](https://dev.epicgames.com/community/api/documentation/image/2c258905-9d0a-42a8-a6c9-48d3b7c1d3f7)
+>
+> _Use Ctrl + LMB to select multiple tracks at once._
 
-For more information on using this editor and familiarizing yourself with its tool, see [Curve Editor](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8) documentation.
+For more information on using this editor and familiarizing yourself with its tool, see [Curve Editor](animation-curve-editor-in-unreal-engine.md) documentation.
 
 The **Tween Tools** are an integral part of any animator’s toolbox as it can be used to adjust the interpolation between selected keyframes and their neighboring keyframes in a variety of ways.
 
@@ -310,7 +240,7 @@ Additionally, you can select several keyframes at once to adjust.
 
 _Selecting multiple keyframes and using the Tweens Tool._
 
-For more information about these tools, see the “Tween Tools” section of the [Animation Mode](https://dev.epicgames.com/documentation/unreal-engine/animation-editor-mode-in-unreal-engine?application_version=5.8) documentation.
+For more information about these tools, see the “Tween Tools” section of the [Animation Mode](animation-editor-mode-in-unreal-engine.md) documentation.
 
 Now that you have a general overview of these tools you can use, you can give them a try with your own animation to make edits yourself.
 
@@ -322,4 +252,4 @@ In the example below, the Curve Editor was used to change a bit of the rotation 
 
 Now that you have a simple animation to work from, the next step is to add some lighting and other environment elements to the scene to make it look interesting. You’ll add some lights, props, and fog elements to the scene and learn how you can make edit them to create interesting and different looks for your scene in real-time.
 
-- [Related Document](en-us/unreal-engine/how-to-add-lighting-and-effects-to-a-scene.md)
+- [How to Add Lighting and Actors to a Scene](how-to-add-lighting-and-effects-to-a-scene.md) — How to add lights and other actors to a scene while working in real-time.

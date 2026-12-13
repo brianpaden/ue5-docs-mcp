@@ -4,16 +4,18 @@
 
 > Application Version: 5.8
 
+The Animation Track enables the adding of Animation Sequences to your Skeletal Mesh track.
+
 The Animation track applies animation to your Skeletal Mesh Actors using Animation Sequence assets in Sequencer. This guide provides an overview of the usage of this track and its properties.
 
 #### Prerequisites
 
-* You have an understanding of [Sequencer](https://dev.epicgames.com/documentation/unreal-engine/how-to-make-movies-in-unreal-engine?application_version=5.8) and its [Interface](https://dev.epicgames.com/documentation/404).
-* Your project has a [Skeletal Mesh](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-assets-in-unreal-engine?application_version=5.8) actor and can play [Animation Sequences](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8) in it.
+* You have an understanding of [Sequencer](how-to-make-movies-in-unreal-engine.md) and its [Interface](https://dev.epicgames.com/documentation/404).
+* Your project has a [Skeletal Mesh](skeletal-mesh-assets-in-unreal-engine.md) actor and can play [Animation Sequences](animation-sequences-in-unreal-engine.md) in it.
 
 ## Creation
 
-By default, the Animation track is [automatically created](https://dev.epicgames.com/documentation/unreal-engine/cinematic-editor-and-project-settings-in-unreal-engine?application_version=5.8#projectsettings) under your Actor's track when a Skeletal Mesh Actor class is added to Sequencer. If you have added a different Actor class that supports animation, or have deleted the track, then you can add the track manually by clicking **Add Track (+) > Animation** on the Actor's track, and selecting an **Animation Sequence**.
+By default, the Animation track is [automatically created](cinematic-editor-and-project-settings-in-unreal-engine.md#projectsettings) under your Actor's track when a Skeletal Mesh Actor class is added to Sequencer. If you have added a different Actor class that supports animation, or have deleted the track, then you can add the track manually by clicking **Add Track (+) > Animation** on the Actor's track, and selecting an **Animation Sequence**.
 
 ![add animation track](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/69844670-3162-49d7-8619-1cc405ef4e05/add1.png)
 
@@ -25,27 +27,27 @@ Doing this creates the Animation track with an Animation Sequence section at the
 
 Once an Animation track is created, you can add animations to it. You can do this in the following ways:
 
-Click **Add Animation (+)** on the Animation track and select an Animation Sequence. The animations listed here are filtered to only display [compatible](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8#compatibleskeletons) animations for the Skeletal Mesh.
+Click **Add Animation (+)** on the Animation track and select an Animation Sequence. The animations listed here are filtered to only display [compatible](skeletons-in-unreal-engine.md#compatibleskeletons) animations for the Skeletal Mesh.
 
 ![add animation sequencer](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/860dacef-29f3-4dbd-acb1-69adde8d3569/addanim.png)
 
 You can also drag Animation Sequences from the  into the timeline area of Sequencer. This operation will preview the clip's length and drop points as you drag along the Animation track.
 
 ![drag drop add animation sequencer](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e87b6df9-56c7-41db-94d9-123b4c315187/dragdropanimcb.gif)
-
-
-Dragging onto another clip will create a separate track for the animation.
+> [!NOTE]
+>
+> Dragging onto another clip will create a separate track for the animation.
 
 ## Usage
 
 ### Animation Mode
 
-When a Skeletal Mesh is animated in Sequencer, its **Animation Mode** property will switch to **Use Custom Mode**. This is done to ensure Sequencer drives the Actor's animation using a special [Animation Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8).
+When a Skeletal Mesh is animated in Sequencer, its **Animation Mode** property will switch to **Use Custom Mode**. This is done to ensure Sequencer drives the Actor's animation using a special [Animation Blueprint](animation-blueprints-in-unreal-engine.md).
 
 ![animation custom mode](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1b20a6a4-1277-4351-9e73-70aa04dbaca0/custommode.png)
-
-
-Animation Mode will not switch to **Use Custom Mode** if an Animation Blueprint is already assigned. In that case, you should ensure the Animation Blueprint contains a [Slot](https://dev.epicgames.com/documentation/unreal-engine/animation-slots-in-unreal-engine?application_version=5.8) to receive animation from Sequencer.
+> [!NOTE]
+>
+> Animation Mode will not switch to **Use Custom Mode** if an Animation Blueprint is already assigned. In that case, you should ensure the Animation Blueprint contains a [Slot](animation-slots-in-unreal-engine.md) to receive animation from Sequencer.
 
 ### Layers and Blending
 
@@ -77,7 +79,6 @@ Right-clicking a blend curve reveals blend-specific context menu commands.
 
 ![blend curve menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5e939a01-4ae3-4f8e-95c9-a54fc480332d/blendcurvemenu.png)
 
-
 | Name | Description |
 | --- | --- |
 | **Easing Length** | The length of the blend curve. Enabling **Auto** causes the blend curve to return to the default behavior and support automatic length calculation when sections are intersecting. blend curve length |
@@ -95,9 +96,9 @@ Selecting either edge of the section and dragging inward will trim the section.
 You can also split a selected animation section at the current playhead time by pressing **Ctrl + /**.
 
 ![sequencer split cut animation](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5d148956-4776-47db-9678-e01876159c0e/split.gif)
-
-
-Trim and split commands are also located in the **Edit** menu when right-clicking a section.
+> [!NOTE]
+>
+> Trim and split commands are also located in the **Edit** menu when right-clicking a section.
 
 Sections can be looped by dragging the right-side edge outward. Loop segments are indicated by notches in the section.
 
@@ -110,9 +111,9 @@ Holding **Ctrl** when hovering on a section edge will engage the **Play Rate** m
 Once the **Play Rate** modifier is engaged, dragging the clip edge will scale the clip's playback rate instead of looping or trimming.
 
 ![sequencer play rate animation](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/835350c5-a284-496a-b561-9b0c49e3f71c/ctrlscale.gif)
-
-
-If you have trimmed or looped an animation and want to restore it to its original length, you can right-click it and select **Edit > Auto Size**.
+> [!NOTE]
+>
+> If you have trimmed or looped an animation and want to restore it to its original length, you can right-click it and select **Edit > Auto Size**.
 
 ## Properties
 
@@ -128,21 +129,23 @@ Animation tracks display the following properties when right-clicking them and n
 | **Timecode Source** | The timecode information for the clip, if timecode is being used. You can also specify delta frames here to control offset information. |
 | **Is Active** | Activates the selected section. This is similar to [**Muting Tracks**](https://dev.epicgames.com/documentation/404), but is used for sections instead of tracks. |
 | **Is Locked** | Locks the selected section. This is similar to [**Locking Tracks**](https://dev.epicgames.com/documentation/404), but for sections instead of tracks. |
-| **Pre/Post Roll Frames** | Specifies the extra padding to apply to the start and end regions of your animation track. This padding causes the first and last frame of the animation to be held for the specified duration. The roll visual can be enabled or disabled in **[Sequencer's Editor Preferences](https://dev.epicgames.com/documentation/unreal-engine/cinematic-editor-and-project-settings-in-unreal-engine?application_version=5.8#editorpreferences)** to preview this padding in the timeline. pre post roll hold start end frame |
-| **Animation** | The **[Animation Sequence](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8)** asset being referenced. |
+| **Pre/Post Roll Frames** | Specifies the extra padding to apply to the start and end regions of your animation track. This padding causes the first and last frame of the animation to be held for the specified duration. The roll visual can be enabled or disabled in **[Sequencer's Editor Preferences](cinematic-editor-and-project-settings-in-unreal-engine.md#editorpreferences)** to preview this padding in the timeline. pre post roll hold start end frame |
+| **Animation** | The **[Animation Sequence](animation-sequences-in-unreal-engine.md)** asset being referenced. |
 | **First Loop Start Frame Offset** | When the sequence is being looped, this property controls the amount of start trim to apply to the first loop of the sequence. Subsequent loops will be full length.  When holding **Shift**, you can also change this value directly by dragging your mouse left and right. first loop start frame offset |
 | **Start/End Frame Offsets** | The frame offset properties control the amount of offset to apply to the start and end of a section. The result is an effect similar to trimming, but looping will now respect these trimmed regions as the new loop segments. |
 | **Play Rate** | The playback speed of the section. A value of **1.0** will result in normal-speed playback, lower values will playback more slowly, and higher numbers will playback more quickly. |
 | **Reverse** | Enabling this will cause the sequence to play backwards, reversing the animation. |
-| **Slot Name** | Specifies the [Animation Slot](https://dev.epicgames.com/documentation/unreal-engine/animation-slots-in-unreal-engine?application_version=5.8) to play animation from. In order to use **Slot Name** you must also set the **Animation Mode** of your Skeletal Mesh to use the appropriate Animation Blueprint. sequencer animation slot |
-| **Mirror Data Table** | [Mirrors](https://dev.epicgames.com/documentation/unreal-engine/mirroring-animation-in-unreal-engine?application_version=5.8) this animation according to the assigned Mirror Data Table Asset. |
-| **Skip Anim Notifiers** | When enabled, any **[Animation Notifies](https://dev.epicgames.com/documentation/unreal-engine/animation-notifies-in-unreal-engine?application_version=5.8)** for this animation are ignored. |
+| **Slot Name** | Specifies the [Animation Slot](animation-slots-in-unreal-engine.md) to play animation from. In order to use **Slot Name** you must also set the **Animation Mode** of your Skeletal Mesh to use the appropriate Animation Blueprint. sequencer animation slot |
+| **Mirror Data Table** | [Mirrors](mirroring-animation-in-unreal-engine.md) this animation according to the assigned Mirror Data Table Asset. |
+| **Skip Anim Notifiers** | When enabled, any **[Animation Notifies](animation-notifies-in-unreal-engine.md)** for this animation are ignored. |
 | **Force Custom Mode** | When enabled, the Skeletal Mesh's **Animation Mode** will be forced into using **Custom Mode** for the duration of this animation. |
 | **Swap Root Bone** | Options for making the root bone of the Skeletal Mesh swap with the following:   * **Component**, which causes the Skeletal Mesh Component to follow the root bone. * **Actor**, which causes the Actor to follow the root bone. * **None**, which does not swap the root bone. |
 | **Start Location Offset** | Specifies the location offset to apply to the Actor at the beginning of its animation when using root motion. |
 | **Start Rotation Offset** | Specifies the rotation offset to apply to the Actor at the beginning of its animation when using root motion. |
-| **Show Skeleton** | Draws a skeleton in the viewport for this animation sequence. Multiple animation sequence skeletons can also be enabled at once, allowing for the display of multiple skeletons per animation on the same character. This is useful when using Sequencer's **[Motion Blending](https://dev.epicgames.com/documentation/unreal-engine/motion-blending-tools-in-unreal-engine?application_version=5.8)**. sequencer show skeleton animation |
+| **Show Skeleton** | Draws a skeleton in the viewport for this animation sequence. Multiple animation sequence skeletons can also be enabled at once, allowing for the display of multiple skeletons per animation on the same character. This is useful when using Sequencer's **[Motion Blending](motion-blending-tools-in-unreal-engine.md)**. sequencer show skeleton animation |
 
 ## Blending Tools
 
-The Animation Track also supports aligning bones in order to better support dynamic blending. Visit the **[Motion Blending](https://dev.epicgames.com/documentation/unreal-engine/motion-blending-tools-in-unreal-engine?application_version=5.8)** page to learn more about this feature.
+The Animation Track also supports aligning bones in order to better support dynamic blending. Visit the **[Motion Blending](motion-blending-tools-in-unreal-engine.md)** page to learn more about this feature.
+
+- [Motion Blending](motion-blending-tools-in-unreal-engine.md) — Use Motion Blending tools to seamlessly transition animation motion between animations clips in Sequencer.

@@ -1,6 +1,6 @@
 # GetMeshData
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/GetMeshData
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getmeshdata
 
 > Application Version: 5.8
 

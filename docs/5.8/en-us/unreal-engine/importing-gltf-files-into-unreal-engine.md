@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to import glTF files into Unreal Engine
+
 You import **glTF** content into Unreal Engine the same way you import other types of content. You can import an entire scene, or specific Assets.
 
 You can import the following glTF formats:
@@ -18,8 +20,8 @@ You can import the following glTF formats:
 You can import glTF Assets into Unreal Engine the same way you import other Assets.
 
 1. In the **Content Browser**, do one of the following:
-   * In the **+Add** menu, use the **Import to** command. For detailed instructions see [Importing from the Content Browser](https://dev.epicgames.com/documentation/unreal-engine/importing-assets-directly-into-unreal-engine?application_version=5.8#importingfromthecontentbrowser).
-   * Drag and drop a glTF Asset into the Content Browser. For detailed instructions see [Importing Using Drag and Drop](https://dev.epicgames.com/documentation/unreal-engine/importing-assets-directly-into-unreal-engine?application_version=5.8#importingusingdraganddrop).
+   * In the **+Add** menu, use the **Import to** command. For detailed instructions see [Importing from the Content Browser](importing-assets-directly-into-unreal-engine.md#importingfromthecontentbrowser).
+   * Drag and drop a glTF Asset into the Content Browser. For detailed instructions see [Importing Using Drag and Drop](importing-assets-directly-into-unreal-engine.md#importingusingdraganddrop).
      Whichever workflow you use opens the **The Interchange Pipeline Configuration (Import Content)** dialog box.
 2. Set the import options as needed, and click **Import**.
 

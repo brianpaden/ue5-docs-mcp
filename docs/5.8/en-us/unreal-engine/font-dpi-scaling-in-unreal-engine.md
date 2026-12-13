@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Configure the way text size is calculated in your project.
+
 ![The letters ](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7e285d40-a28b-418e-96d2-0a8c7b73bbb0/font-size-demonstration.png)
 
 **UMG** calculates the size of characters in text using a global **Font Resolution** value, represented as DPI (dots per inch):
@@ -18,7 +20,9 @@ For example, a 12-point font displayed at 72 DPI would be 12/72 of an inch. In *
 * Technical information about how font scaling is handled.
 * Best practices for managing font sizes.
 
-The above computation is simplified for the purpose of explaining the relationship between font point size and DPI. The actual pixel size is computed based on more factors, such as scaling. While Font Resolution changes the way Font Sizes are interpreted for the benefit of your team, the final calculation for on-screen pixel size includes a conversion to Unreal Engine's native 96 DPI. Refer to Font Resolution and Font Size for more information.
+> [!NOTE]
+>
+> The above computation is simplified for the purpose of explaining the relationship between font point size and DPI. The actual pixel size is computed based on more factors, such as scaling. While Font Resolution changes the way Font Sizes are interpreted for the benefit of your team, the final calculation for on-screen pixel size includes a conversion to Unreal Engine's native 96 DPI. Refer to Font Resolution and Font Size for more information.
 
 ## Configure Global Font Resolution (DPI)
 
@@ -43,9 +47,9 @@ When **Use Custom DPI** is unchecked, use the **Font Resolution** dropdown to ch
 When **Use Custom DPI** is checked, the Font Resolution dropdown is replaced with an integer value slider. Use this to set your Font Resolution to any integer DPI between 1 and 1000.
 
 ![The Font Resolution field is now an integer field that can take any value between 1 and 1000.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/54f0c402-530c-4708-8b80-6365836d58b0/custom-dpi.png)
-
-
-Using non-standard font resolutions risks creating rounding errors when calculating the size of your text. See Font Resolution and Font Size below for more information.
+> [!NOTE]
+>
+> Using non-standard font resolutions risks creating rounding errors when calculating the size of your text. See Font Resolution and Font Size below for more information.
 
 ## Font Resolution and Font Size
 
@@ -59,7 +63,9 @@ For example, if you set Font Resolution to 72 DPI and set a text element to 12 p
 
 This conversion makes it possible to maintain the onscreen size of text elements throughout your project even when you change the global Font Resolution, and ensures backwards compatibility with older projects that have not yet adopted the 72 DPI standard. This also facilitates use of fractional font sizes, such as 12.5 or 12.2-point fonts.
 
-This approach can create rounding errors which result in unexpected font sizes. We recommend that you determine your team's preferred DPI early.
+> [!NOTE]
+>
+> This approach can create rounding errors which result in unexpected font sizes. We recommend that you determine your team's preferred DPI early.
 
 ## Font Size Best Practices
 

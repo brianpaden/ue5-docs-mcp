@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Add a Surface Type in Unreal Engine
+
 The following steps detail how to add a **Physical Surface Type** to your project.
 
 1. In the main menu, click on **Edit -> Project Settings... -> Physics -> Physical Surface Category**.

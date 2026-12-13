@@ -4,8 +4,12 @@
 
 > Application Version: 5.8
 
+Describes how to add measurements at runtime in the Collab Viewer Template.
+
 You and others on your team can take measurements within your collaborative view.
 You can use the **Shift** key to snap a measurement to the x-, y-, or z-axis.
+
+[Video: 1\_run1nnuo](https://dev.epicgames.com/community/api/cms/videos/1_run1nnuo/embed.html)
 
 ## Measuring
 
@@ -16,8 +20,12 @@ To measure:
    In VR mode, press the shoulder buttons on the right-hand controller.)
 3. In the Interaction Menu, highlight **Measurement**, then select **Add**.
 
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a6c01480-d2c3-4eee-aca0-78f7de06d091/interaction-menu-measurement-add.png)
+
    Click for full image.
 4. Select the start point for the measurement, then select the end point for the measurement.
+
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/903b8ec7-2863-467c-ac40-77d905545711/add-measurement-endpoints.png)
 
    Click for full image.
 
@@ -35,6 +43,8 @@ This option is available only in desktop mode.
 
 To measure from an object that is obscured by other objects, before you begin your measurement, in the Interaction Menu, highlight **Xray**, then select **Apply**. Select the objects that obscure the object that you want to use as your end point.
 
+[Video: 1\_ydpum885](https://dev.epicgames.com/community/api/cms/videos/1_ydpum885/embed.html)
+
 ## Deleting a Measurement
 
 To delete a measurement:
@@ -42,3 +52,5 @@ To delete a measurement:
 1. Open the Interaction Menu. (In desktop mode, press **Spacebar**. In VR mode, press the shoulder buttons on the right-hand controller.)
 2. Highlight **Measurement**, then select **Delete**.
 3. Point your laser at the measurement that you want to delete, then select it.
+
+[Video: 1\_cq9duolv](https://dev.epicgames.com/community/api/cms/videos/1_cq9duolv/embed.html)

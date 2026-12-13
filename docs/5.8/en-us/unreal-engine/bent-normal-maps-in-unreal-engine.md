@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of using Bent Normal maps in Unreal Engine.
+
 ![Non Bent Normal](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b5c616b0-b831-4753-b136-75085441bac3/no_bentnormal_00.png)
 
 ![Bent Normal](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fcebad25-bc2c-4327-ab80-7f5efa4b82c1/bentnormal_00.png)
@@ -39,6 +41,8 @@ To get the highest quality Bent Normal map, and to match Unreal Engine's assumpt
 ## Using Bent Normals in Unreal Engine
 
 Using Bent Normal maps inside of a Material is very similar to setting up and using Normal maps. All you need to do is add the **Bent Normal** custom output node to the Material graph and then connect your Bent Normal map to the input like in the following image. Also, make sure that there is an AO map input into the **Ambient Occlusion** input.
+
+![Bent normal map graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/adbcd400-1706-46b3-a667-df388298faaf/bent-normal-graph.png)
 
 Click for full image.
 

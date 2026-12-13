@@ -4,12 +4,14 @@
 
 > Application Version: 5.8
 
+A beginner's guide at how to add character animation in Sequencer.
+
 This page provides a beginner's overview of how to animate Skeletal Meshes in Sequencer, and is intended for those who are new to Sequencer and Unreal Engine.
 
 #### Prerequisites
 
-* You have read through the [Sequencer Basics](https://dev.epicgames.com/documentation/unreal-engine/how-to-make-movies-in-unreal-engine?application_version=5.8) page and have already created and opened a **Level Sequence** in your Level.
-* Your project contains a [Skeletal Mesh](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-assets-in-unreal-engine?application_version=5.8) and [Animation Sequence](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8). If not, you can create a project using the [Third Person template](https://dev.epicgames.com/documentation/404), which provides sample Skeletal Meshes and animations.
+* You have read through the [Sequencer Basics](how-to-make-movies-in-unreal-engine.md) page and have already created and opened a **Level Sequence** in your Level.
+* Your project contains a [Skeletal Mesh](skeletal-mesh-assets-in-unreal-engine.md) and [Animation Sequence](animation-sequences-in-unreal-engine.md). If not, you can create a project using the [Third Person template](https://dev.epicgames.com/documentation/404), which provides sample Skeletal Meshes and animations.
 
 ## Adding a Character to Sequencer
 
@@ -20,9 +22,9 @@ Start by adding a character to your Level. Do this from the [Content Browser](ht
 Next, with your sequence open and the character selected, click **Add Track (+)** and select **Actor to Sequencer > Add 'SKM\_Manny2'**. This will add a track referencing the character into your sequence.
 
 ![character add sequencer](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7174834d-7c6b-4baa-8bf9-82d17b7ef9e2/addchar2.png)
-
-
-When the Skeletal Mesh track is added to the sequence, it [automatically adds](https://dev.epicgames.com/documentation/unreal-engine/cinematic-actor-tracks-in-unreal-engine?application_version=5.8#automatictrackcreation) commonly used tracks for this Actor. In this example, [Animation](https://dev.epicgames.com/documentation/unreal-engine/cinematic-animation-track-in-unreal-engine?application_version=5.8) and [Transform](https://dev.epicgames.com/documentation/unreal-engine/cinematic-transform-and-property-tracks-in-unreal-engine?application_version=5.8) tracks are automatically created.
+> [!NOTE]
+>
+> When the Skeletal Mesh track is added to the sequence, it [automatically adds](cinematic-actor-tracks-in-unreal-engine.md#automatictrackcreation) commonly used tracks for this Actor. In this example, [Animation](cinematic-animation-track-in-unreal-engine.md) and [Transform](cinematic-transform-and-property-tracks-in-unreal-engine.md) tracks are automatically created.
 
 ## Applying Animation to a Character
 

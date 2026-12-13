@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of using screen space shadowing to harden shadow contact points.
+
 When creating scenery and characters for your application, there are times when you'll want to add visual depth to
 the rendering. Adding **Contact Shadows** is a great way to improve the visual depth and fidelity of your scene
 because they provide a more accurate approximation of shadowing, allowing you to add a contoured shadow that
@@ -11,49 +13,19 @@ might not be achieved with other shadowing algorithms.
 
 ## Adding Detail to your Characters
 
-One use case for enabling Contact Shadows for a given [Point Light](https://dev.epicgames.com/documentation/unreal-engine/point-lights-in-unreal-engine?application_version=5.8)
+One use case for enabling Contact Shadows for a given [Point Light](point-lights-in-unreal-engine.md)
 is to render an additional Level of Detail (LOD) for your characters. The following images should give you a good idea of
 what Contact Shadows can add to a character. As you drag the comparison slider from right to left, you'll notice that the
 character located within the radius of a Point Light with enabled Contact Shadows exhibits additional details that aren't
 present when Contact Shadows are turned off.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 27104773,
-  "caption_left": "Contact Shadow Off",
-  "image_right_id": 27104774,
-  "caption_right": "Light's Contact Shadow Length = 0.1",
-  "image_left": {
-    "id": 27104773,
-    "file_name": "ContactShadow_Off.png",
-    "file_size": 1992929,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T23:39:26.622+00:00",
-    "height": 792,
-    "width": 1201,
-    "storage_key": "08805be0-e892-41d4-8605-d0a9c8918d7e",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 27104774,
-    "file_name": "ContactShadow_On.png",
-    "file_size": 2008047,
-    "content_type": "image/png",
-    "created_at": "2026-11-09T23:39:26.716+00:00",
-    "height": 792,
-    "width": 1201,
-    "storage_key": "e5f65d06-84c9-454e-8308-6d4c8f418028",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "08805be0-e892-41d4-8605-d0a9c8918d7e",
-  "image_right_storage_key": "e5f65d06-84c9-454e-8308-6d4c8f418028",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Contact Shadow Off](https://dev.epicgames.com/community/api/documentation/image/08805be0-e892-41d4-8605-d0a9c8918d7e)
+
+_Contact Shadow Off_
+
+![Light's Contact Shadow Length = 0.1](https://dev.epicgames.com/community/api/documentation/image/e5f65d06-84c9-454e-8308-6d4c8f418028)
+
+_Light's Contact Shadow Length = 0.1_
 
 When you turn on Contact Shadows, you're directing the renderer to execute a per-pixel screen space algorithm on a
 per-light basis. This means that the Contact Shadow algorithm is executing a light computation pass,
@@ -68,24 +40,8 @@ occlusion mapping materials with and without Contact Shadows enabled.
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/6176e4cd-1111-49e6-a1a4-b6492bd891ac)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "It's important to note that your parallax occlusion mapping materials should output the pixel depth offset.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> It's important to note that your parallax occlusion mapping materials should output the pixel depth offset.
 
 The following is an example of Contact Shadows interacting with a parallax occlusion mapping material.
 

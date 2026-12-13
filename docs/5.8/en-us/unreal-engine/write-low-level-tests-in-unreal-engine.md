@@ -4,36 +4,40 @@
 
 > Application Version: 5.8
 
+Learn how to write Low-Level Tests in Unreal Engine, including naming conventions and best practices.
+
 This document discusses the following:
 
-* [Write Low-Level Tests](https://dev.epicgames.com/documentation/unreal-engine/write-low-level-tests-in-unreal-engine?application_version=5.8#writelow-leveltests), including:
-  + [Behavior Driven Development (BDD) Test Example](https://dev.epicgames.com/documentation/unreal-engine/write-low-level-tests-in-unreal-engine?application_version=5.8#behaviordrivendevelopmenttestexample)
-  + [Test Driven Development (TDD) Test Example](https://dev.epicgames.com/documentation/unreal-engine/write-low-level-tests-in-unreal-engine?application_version=5.8#testdrivendevelopmenttestexample)
-* [Additional Low-Level Test Features](https://dev.epicgames.com/documentation/unreal-engine/write-low-level-tests-in-unreal-engine?application_version=5.8#additionallow-leveltestsfeatures)
-* [Guidelines and Best Practices](https://dev.epicgames.com/documentation/unreal-engine/write-low-level-tests-in-unreal-engine?application_version=5.8#guidelinesforwritingandorganizingtests)
+* [Write Low-Level Tests](write-low-level-tests-in-unreal-engine.md#writelow-leveltests), including:
+  + [Behavior Driven Development (BDD) Test Example](write-low-level-tests-in-unreal-engine.md#behaviordrivendevelopmenttestexample)
+  + [Test Driven Development (TDD) Test Example](write-low-level-tests-in-unreal-engine.md#testdrivendevelopmenttestexample)
+* [Additional Low-Level Test Features](write-low-level-tests-in-unreal-engine.md#additionallow-leveltestsfeatures)
+* [Guidelines and Best Practices](write-low-level-tests-in-unreal-engine.md#guidelinesforwritingandorganizingtests)
 
 ## Write Low-Level Tests
 
 This page primarily discusses structure, guidelines, and best practices for writing **Low-Level Tests (LLTs)** with Catch2 in the context of **Unreal Engine (UE)**. See the [Catch2 GitHub Repository](https://github.com/catchorg/Catch2) for information specific to Catch2. For a complete guide on writing tests, see the [Catch2 Reference](https://github.com/catchorg/Catch2/tree/devel/docs).
 
-Be sure to use Unreal C++ coding conventions for tests. See the [Unreal Coding Standard](https://dev.epicgames.com/documentation/unreal-engine/epic-cplusplus-coding-standard-for-unreal-engine?application_version=5.8) for more information.
+> [!TIP]
+>
+> Be sure to use Unreal C++ coding conventions for tests. See the [Unreal Coding Standard](epic-cplusplus-coding-standard-for-unreal-engine.md) for more information.
 
 ### Before You Begin
 
-Review the [Types of Low-Level Tests](https://dev.epicgames.com/documentation/unreal-engine/types-of-low-level-tests-in-unreal-engine?application_version=5.8) documentation for the following items:
+Review the [Types of Low-Level Tests](types-of-low-level-tests-in-unreal-engine.md) documentation for the following items:
 
 * Ensure that your directories match the ones outlined in that document's steps.
 
 Once you are ready to start writing test `.cpp` files, follow these steps:
 
 1. Give your `.cpp` test file a descriptive name, such as `<NAME_OF_FILE>Test.cpp`
-   * See the [Naming Conventions](https://dev.epicgames.com/documentation/unreal-engine/write-low-level-tests-in-unreal-engine?application_version=5.8#namingconventionsforfilesandfolders) section of this document for more information.
+   * See the [Naming Conventions](write-low-level-tests-in-unreal-engine.md#namingconventionsforfilesandfolders) section of this document for more information.
 2. Include all necessary header files.
    * At minimum, you need to have optional `#include "CoreMinimal.h"` and `#include "TestHarness.h"`.
    * After you include the minimum headers, include only the headers that are necessary to complete your tests.
 3. Now you can write your test using either the **TDD (Test-Driven Development)** or **BDD (Behavior-Driven Development)** paradigms.
-   * [BDD Test Example](https://dev.epicgames.com/documentation/unreal-engine/write-low-level-tests-in-unreal-engine?application_version=5.8#behaviordrivendevelopmenttestexample)
-   * [TDD Test Example](https://dev.epicgames.com/documentation/unreal-engine/write-low-level-tests-in-unreal-engine?application_version=5.8#testdrivendevelopmenttestexample)
+   * [BDD Test Example](write-low-level-tests-in-unreal-engine.md#behaviordrivendevelopmenttestexample)
+   * [TDD Test Example](write-low-level-tests-in-unreal-engine.md#testdrivendevelopmenttestexample)
 
 ### Behavior Driven Development Test Example
 
@@ -131,7 +135,7 @@ The examples contained in this section are not exhaustive of all the features of
 
 ### More Examples
 
-There are several UE-specific Low-Level Test examples in the engine directory `Engine/Source/Runtime/Core/Tests`. To continue the example from the [Types of Low-Level Tests](https://dev.epicgames.com/documentation/unreal-engine/types-of-low-level-tests-in-unreal-engine?application_version=5.8), you can see an example of TDD-style tests in the file `ArchiveReplaceObjectRefTests.cpp` located in `Engine/Source/Programs/LowLevelTests/FoundationTests/Tests`.
+There are several UE-specific Low-Level Test examples in the engine directory `Engine/Source/Runtime/Core/Tests`. To continue the example from the [Types of Low-Level Tests](types-of-low-level-tests-in-unreal-engine.md), you can see an example of TDD-style tests in the file `ArchiveReplaceObjectRefTests.cpp` located in `Engine/Source/Programs/LowLevelTests/FoundationTests/Tests`.
 
 ## Additional Low-Level Tests Features
 
@@ -245,11 +249,13 @@ When **Unreal Build Tool (UBT)** runs the platform deploy step, UBT copies this 
 * Ensure test code supports all platforms that the tested module requires.
   + For example, when working with the platform file system, use the `FPlatformFileManager` class, don't assume the test will run exclusively on a desktop platform.
 * Use test groups and lifecycle events to initialize certain tests independently from others.
-  + Refer to the [test groups and lifecycle events](https://dev.epicgames.com/documentation/unreal-engine/write-low-level-tests-in-unreal-engine?application_version=5.8#testgroupsandlifecycleevents) section.
+  + Refer to the [test groups and lifecycle events](write-low-level-tests-in-unreal-engine.md#testgroupsandlifecycleevents) section.
 * Follow best practices for each type of test.
   + For example, unit tests should use mocking and not rely on external dependencies (other modules, a local database etc) and should not have order dependencies.
-  + See the [Low-Level Tests Overview](https://dev.epicgames.com/documentation/unreal-engine/lowlevel-tests-in-unreal-engine?application_version=5.8) for more information on different types of tests and their characteristics.
+  + See the [Low-Level Tests Overview](lowlevel-tests-in-unreal-engine.md) for more information on different types of tests and their characteristics.
 
 ## Next Step
 
 Once you are finished writing your tests, see the Build and Run Low-Level Tests documentation to execute them.
+
+- [Build and Run Low-Level Tests](build-and-run-low-level-tests-in-unreal-engine.md) — Learn about the different ways to build and run Low-Level Tests.

@@ -1,8 +1,10 @@
 # RandomFloat
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/RandomFloat
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/randomfloat
 
 > Application Version: 5.8
+
+RandomFloat (v1) Generates a random float
 
 ### Description
 

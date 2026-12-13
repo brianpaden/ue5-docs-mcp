@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-**Services** attach to [Composite](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-behavior-tree-node-reference-composites?application_version=5.8) or [Task](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-behavior-tree-node-reference-tasks?application_version=5.8) nodes and will execute at their defined frequency as long as their branch is being executed. These are often used to make checks and to update the Blackboard. These take the place of traditional Parallel nodes in other Behavior Tree systems.
+Reference information for the Behavior Tree Service nodes.
+
+**Services** attach to [Composite](unreal-engine-behavior-tree-node-reference-composites.md) or [Task](unreal-engine-behavior-tree-node-reference-tasks.md) nodes and will execute at their defined frequency as long as their branch is being executed. These are often used to make checks and to update the Blackboard. These take the place of traditional Parallel nodes in other Behavior Tree systems.
 
 ## Default Focus
 
@@ -21,7 +23,7 @@ The **Default Focus** creates a shortcut to accessing an Actor in your **Bluepri
 
 ![The Run EQS Service node can be used to regularly execute an Environmental Query System (EQS) template at assigned intervals and can update a specified Blackboard Key](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/509caf29-e42a-4284-841e-66c130985c09/run-eqs-image.png)
 
-The **Run EQS** Service node can be used to regularly execute an [Environmental Query System (EQS)](https://dev.epicgames.com/documentation/unreal-engine/environment-query-system-in-unreal-engine?application_version=5.8) template at assigned intervals and can update a specified Blackboard Key.
+The **Run EQS** Service node can be used to regularly execute an [Environmental Query System (EQS)](environment-query-system-in-unreal-engine.md) template at assigned intervals and can update a specified Blackboard Key.
 
 | Property | Description |
 | --- | --- |
@@ -44,9 +46,9 @@ The **Run EQS** Service node can be used to regularly execute an [Environmental 
 You can create **Services** by clicking the **New Service** button from the toolbar that contains Blueprint logic and (or) parameters.
 
 ![You can create Services by clicking the New Service button from the toolbar](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8dd8eb50-a1ad-42aa-8d71-c10389119944/new-custom-service.png)
-
-
-Blueprint Services are less performant than C++ Services. If optimization is a concern, you may want to use native Services.
+> [!NOTE]
+>
+> Blueprint Services are less performant than C++ Services. If optimization is a concern, you may want to use native Services.
 
 The following properties are also available when creating a Service.
 

@@ -4,59 +4,31 @@
 
 > Application Version: 5.8
 
-Characters in **Unreal Engine** are created using multiple unique assets that render the visual geometry, play animations, and construct logic that control the character's behaviors in real time. The foundational asset for characters in Unreal Engine is the **Skeletal Mesh** asset, which contains the character's visual mesh, or geometric model render of the character, and the character's [skeleton](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8) that contains bone data, which is used to animate the character.
+Create characters in Unreal Engine using Skeletal Mesh assets.
 
-A Skeletal Mesh asset is created in external **Digital Content Creation** (**DCC**) software and exported as an `.fbx` file. FBX files are then [imported into Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/importing-skeletal-meshes-using-fbx-in-unreal-engine?application_version=5.8) projects. After importing a character into Unreal Engine, you can view and edit the components of the Skeletal Mesh asset in the [Skeletal Mesh Editors](https://dev.epicgames.com/documentation/unreal-engine/animation-editors-in-unreal-engine?application_version=5.8), such as the characters [Mesh](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-editor-in-unreal-engine?application_version=5.8), [Skeleton](https://dev.epicgames.com/documentation/unreal-engine/skeleton-editor-in-unreal-engine?application_version=5.8), [physics asset](https://dev.epicgames.com/documentation/unreal-engine/physics-asset-editor-in-unreal-engine?application_version=5.8) and [animation sequence](https://dev.epicgames.com/documentation/unreal-engine/animation-sequence-editor-in-unreal-engine?application_version=5.8) properties.
+Characters in **Unreal Engine** are created using multiple unique assets that render the visual geometry, play animations, and construct logic that control the character's behaviors in real time. The foundational asset for characters in Unreal Engine is the **Skeletal Mesh** asset, which contains the character's visual mesh, or geometric model render of the character, and the character's [skeleton](skeletons-in-unreal-engine.md) that contains bone data, which is used to animate the character.
+
+A Skeletal Mesh asset is created in external **Digital Content Creation** (**DCC**) software and exported as an `.fbx` file. FBX files are then [imported into Unreal Engine](importing-skeletal-meshes-using-fbx-in-unreal-engine.md) projects. After importing a character into Unreal Engine, you can view and edit the components of the Skeletal Mesh asset in the [Skeletal Mesh Editors](animation-editors-in-unreal-engine.md), such as the characters [Mesh](skeletal-mesh-editor-in-unreal-engine.md), [Skeleton](skeleton-editor-in-unreal-engine.md), [physics asset](physics-asset-editor-in-unreal-engine.md) and [animation sequence](animation-sequence-editor-in-unreal-engine.md) properties.
 
 For more information about importing character FBX files into Unreal Engine, refer to the following documentation:
 
-- [Related Document](en-us/unreal-engine/importing-skeletal-meshes-using-fbx-in-unreal-engine.md)
+- [Importing Skeletal Meshes Using FBX](importing-skeletal-meshes-using-fbx-in-unreal-engine.md) — Learn how to import skeletal meshes.
 
-FBX files imported into Unreal Engine as Skeletal Mesh assets will contain the character's model, and skeleton. The character's skeleton will be imported as an additional asset called a [Skeleton asset](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8), which you can view and edit in the [Skeleton Editor](https://dev.epicgames.com/documentation/unreal-engine/skeleton-editor-in-unreal-engine?application_version=5.8).
+FBX files imported into Unreal Engine as Skeletal Mesh assets will contain the character's model, and skeleton. The character's skeleton will be imported as an additional asset called a [Skeleton asset](skeletons-in-unreal-engine.md), which you can view and edit in the [Skeleton Editor](skeleton-editor-in-unreal-engine.md).
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 24618776,
-  "caption_left": "ImageAltText",
-  "image_right_id": 24618777,
-  "caption_right": "ImageAltText",
-  "image_left": {
-    "id": 24618776,
-    "file_name": "Ghost.png",
-    "file_size": 1868954,
-    "content_type": "image/png",
-    "created_at": "2025-05-19T19:23:32.642+00:00",
-    "height": 1117,
-    "width": 2174,
-    "storage_key": "b3d98715-44ec-4bf5-a800-4edcb5f85c7d",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 24618777,
-    "file_name": "Bones.png",
-    "file_size": 1638952,
-    "content_type": "image/png",
-    "created_at": "2025-05-19T19:23:32.859+00:00",
-    "height": 1117,
-    "width": 2165,
-    "storage_key": "a66c1356-1294-49fc-823e-096ae4ac2ecf",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "b3d98715-44ec-4bf5-a800-4edcb5f85c7d",
-  "image_right_storage_key": "a66c1356-1294-49fc-823e-096ae4ac2ecf",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/b3d98715-44ec-4bf5-a800-4edcb5f85c7d)
 
-FBX files can also contain animations for the character, and are imported along with the character model, as [Animation Sequence assets](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8). Animation Sequences can be viewed and edited using the [Animation Sequence Editor](https://dev.epicgames.com/documentation/unreal-engine/animation-sequence-editor-in-unreal-engine?application_version=5.8). Animation Sequence assets can be dynamically played on a characters using [Character](https://dev.epicgames.com/documentation/unreal-engine/characters-in-unreal-engine?application_version=5.8) and [Animation Blueprints](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8) at runtime, as well as used in authored cinematics using [Sequencer](https://dev.epicgames.com/documentation/unreal-engine/cinematics-and-movie-making-in-unreal-engine?application_version=5.8).
+_ImageAltText_
+
+![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/a66c1356-1294-49fc-823e-096ae4ac2ecf)
+
+_ImageAltText_
+
+FBX files can also contain animations for the character, and are imported along with the character model, as [Animation Sequence assets](animation-sequences-in-unreal-engine.md). Animation Sequences can be viewed and edited using the [Animation Sequence Editor](animation-sequence-editor-in-unreal-engine.md). Animation Sequence assets can be dynamically played on a characters using [Character](characters-in-unreal-engine.md) and [Animation Blueprints](animation-blueprints-in-unreal-engine.md) at runtime, as well as used in authored cinematics using [Sequencer](cinematics-and-movie-making-in-unreal-engine.md).
 
 ![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/0ada8a59-3d5c-4437-a3bf-b8de581e395c)
 
-After importing a character's Skeletal Mesh asset, along with its accompanying Skeleton asset and Animation Sequences, you can add the Skeletal Mesh asset directly into a level. In order to control a Skeletal Mesh asset, as a Character or other non-playable characters and objects, you must create a Character blueprint and add the Skeletal Mesh as a [Mesh component](https://dev.epicgames.com/documentation/unreal-engine/anatomy-of-a-blueprint-in-unreal-engine?application_version=5.8) to build game and animation logic to govern its behaviors and assemble its parts.
+After importing a character's Skeletal Mesh asset, along with its accompanying Skeleton asset and Animation Sequences, you can add the Skeletal Mesh asset directly into a level. In order to control a Skeletal Mesh asset, as a Character or other non-playable characters and objects, you must create a Character blueprint and add the Skeletal Mesh as a [Mesh component](anatomy-of-a-blueprint-in-unreal-engine.md) to build game and animation logic to govern its behaviors and assemble its parts.
 
 ## Create a Character Blueprint
 
@@ -96,7 +68,7 @@ You can create gameplay controls and behaviors using the Character Blueprint's *
 
 For more information about setting up a character in Unreal Engine, refer to the following documentation:
 
-- [Related Document](en-us/unreal-engine/setting-up-a-character-in-unreal-engine.md)
+- [Setting Up a Character](setting-up-a-character-in-unreal-engine.md) — A high-level overview of how to set up a basic character or Skeletal Mesh in Unreal Engine.
 
 ### Modular characters
 
@@ -106,7 +78,7 @@ Some characters are built using multiple skeletal meshes that represent pieces o
 
 For more information about creating modular characters in Unreal Engine, see the following documentation:
 
-- [Related Document](en-us/unreal-engine/working-with-modular-characters-in-unreal-engine.md)
+- [Working with Modular Characters](working-with-modular-characters-in-unreal-engine.md) — Create characters by combining multiple skeletal mesh components.
 
 ## Animating Skeletal Meshes
 
@@ -118,13 +90,13 @@ After saving and compiling the blueprint, this animation will play on the charac
 
 ### Animation Blueprints
 
-Using an [animation blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8), you can create animation logic, such as [blend spaces](https://dev.epicgames.com/documentation/unreal-engine/blend-spaces-in-unreal-engine?application_version=5.8), to play animation sequence on the character model in the level.
+Using an [animation blueprint](animation-blueprints-in-unreal-engine.md), you can create animation logic, such as [blend spaces](blend-spaces-in-unreal-engine.md), to play animation sequence on the character model in the level.
 
 To create an Animation Blueprint for a Skeletal Mesh, open the content browser, and select **Add** (**+**) > **Animation** > **Animation Blueprint**, and select the skeleton asset imported with your skeletal mesh.
 
 ![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/c8288c15-aad8-4a37-ae41-745510d733aa)
 
-You now have access to an [Anim Graph](https://dev.epicgames.com/documentation/unreal-engine/animation-workflow-guides-and-examples-in-unreal-engine?application_version=5.8) that can dynamically select Animation Sequences to play back on the character based on blueprint logic.
+You now have access to an [Anim Graph](animation-workflow-guides-and-examples-in-unreal-engine.md) that can dynamically select Animation Sequences to play back on the character based on blueprint logic.
 
 ![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/7133c2ef-1df3-4631-87eb-e0bab42f58d5)
 
@@ -134,7 +106,7 @@ Multiple Skeletal Meshes assets can be linked when they share the same or very s
 
 ![ImageAltText](https://dev.epicgames.com/community/api/documentation/image/a2f30018-b66c-4f83-a1e6-76756488db8a)
 
-For more information about skeleton compatibility and sharing animations across multiple meshes, refer to the [Sharing Skeletons section of the Skeleton Asset](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8#sharing-skeletons) documentation.
+For more information about skeleton compatibility and sharing animations across multiple meshes, refer to the [Sharing Skeletons section of the Skeleton Asset](skeletons-in-unreal-engine.md#sharing-skeletons) documentation.
 
 ### Non-Skeleton Animation
 
@@ -142,4 +114,4 @@ In addition to Animation Sequences, you can animate the mesh of Skeletal Mesh as
 
 For more information about animating Skeletal Meshes using deformers, see the following documentation:
 
-- [Related Document](en-us/unreal-engine/morph-target-previewer.md)
+- [Morph Target Previewer](morph-target-previewer.md) — User guide for the editing modes available in the Animation Editor.

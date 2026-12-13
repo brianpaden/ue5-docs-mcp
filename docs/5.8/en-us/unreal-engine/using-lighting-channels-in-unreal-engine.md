@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of using channels of a light source to light specific surfaces.
+
 **Lighting Channels** allow dynamic lights to only affect objects when their lighting channels overlap. This is primarily intended for cinematic use to give users powerful control over how **Actors** are lit. At the moment, **Unreal Engine** supports up to 3 lighting channels.
 
 ## Usage

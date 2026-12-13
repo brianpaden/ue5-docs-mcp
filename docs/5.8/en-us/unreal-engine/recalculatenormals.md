@@ -1,6 +1,6 @@
 # RecalculateNormals
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/RecalculateNormals
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/recalculatenormals
 
 > Application Version: 5.8
 

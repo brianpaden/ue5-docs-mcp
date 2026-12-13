@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+Sequencer's Property Tracks are used to animate an Actor's common variables or properties such as transform, floats, or color.
+
 Sequencer contains various **Property Tracks** you can use to animate Actors' common property types. Using these tracks, you can animate properties such as Transform, Color, or Booleans. This guide provides an overview of the various Property Track types that exist in Sequencer.
 
 #### Prerequisites
 
-* You have an understanding of [Sequencer](https://dev.epicgames.com/documentation/unreal-engine/how-to-make-movies-in-unreal-engine?application_version=5.8) and its [Interface](https://dev.epicgames.com/documentation/404).
+* You have an understanding of [Sequencer](how-to-make-movies-in-unreal-engine.md) and its [Interface](https://dev.epicgames.com/documentation/404).
 
 ## Transform Track
 
@@ -18,14 +20,14 @@ One of the most commonly-used tracks in Sequencer is the **Transform track**. Yo
 
 ### Creation
 
-By default, whenever a [Static Mesh](https://dev.epicgames.com/documentation/unreal-engine/static-meshes?application_version=5.8), [Skeletal Mesh](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-assets-in-unreal-engine?application_version=5.8), or [Camera](https://dev.epicgames.com/documentation/unreal-engine/cinematic-cameras-in-unreal-engine?application_version=5.8) is added to Sequencer, a Transform track will automatically be added under them.
+By default, whenever a [Static Mesh](static-meshes.md), [Skeletal Mesh](skeletal-mesh-assets-in-unreal-engine.md), or [Camera](cinematic-cameras-in-unreal-engine.md) is added to Sequencer, a Transform track will automatically be added under them.
 
-To manually add a Transform track, click **Add Track (+)** on your [Actor Track](https://dev.epicgames.com/documentation/unreal-engine/cinematic-actor-tracks-in-unreal-engine?application_version=5.8), and select **Transform**.
+To manually add a Transform track, click **Add Track (+)** on your [Actor Track](cinematic-actor-tracks-in-unreal-engine.md), and select **Transform**.
 
 ![add transform track](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/faaa497c-31b1-458b-868e-b119d2dc20db/addtransform.png)
-
-
-The automatic adding of the Transform track under certain tracks is enabled from the **Project Settings**, and can be customized to occur for other Actor class types under the [Track Setting Project Setting](https://dev.epicgames.com/documentation/unreal-engine/cinematic-editor-and-project-settings-in-unreal-engine?application_version=5.8#projectsettings).
+> [!NOTE]
+>
+> The automatic adding of the Transform track under certain tracks is enabled from the **Project Settings**, and can be customized to occur for other Actor class types under the [Track Setting Project Setting](cinematic-editor-and-project-settings-in-unreal-engine.md#projectsettings).
 
 ### Usage
 
@@ -33,7 +35,7 @@ Transform tracks can be expanded to view individual channels or axes. Selecting 
 
 ![expand transform track channel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c4872872-ebd9-428f-9c62-c63f83ed57bd/expandtransform.gif)
 
-Channels and axes can also be disabled and removed from view if you don't need them. To do this, right-click the transform section and enable or disable channels under the **Active Channels** category. Removing any channel or axis will cause those tracks to not be evaluated by Sequencer and to not respond to [Auto Keying](https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-toolbar-in-unreal-engine?application_version=5.8#autokey).
+Channels and axes can also be disabled and removed from view if you don't need them. To do this, right-click the transform section and enable or disable channels under the **Active Channels** category. Removing any channel or axis will cause those tracks to not be evaluated by Sequencer and to not respond to [Auto Keying](sequencer-cinematic-toolbar-in-unreal-engine.md#autokey).
 
 ![transform track channels](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f2551821-7f9f-4a3c-8daf-154307e09103/channels.png)
 
@@ -60,11 +62,13 @@ These options include:
 * **Always,** which will always draw the trajectory regardless of selection.
 * **Never,** which will never draw the trajectory.
 
-Regardless of the chosen trajectory setting, the trajectory will always hide when [Game View](https://dev.epicgames.com/documentation/unreal-engine/using-editor-viewports-in-unreal-engine?application_version=5.8#gameview) is enabled.
+> [!NOTE]
+>
+> Regardless of the chosen trajectory setting, the trajectory will always hide when [Game View](using-editor-viewports-in-unreal-engine.md#gameview) is enabled.
 
 ## Property Tracks
 
-Sequencer supports the animating of various properties. Properties can be added to your [Actor Track](https://dev.epicgames.com/documentation/unreal-engine/cinematic-actor-tracks-in-unreal-engine?application_version=5.8) in Sequencer by clicking **Add Track (+)** on your Actor and choosing one from the **Properties** category.
+Sequencer supports the animating of various properties. Properties can be added to your [Actor Track](cinematic-actor-tracks-in-unreal-engine.md) in Sequencer by clicking **Add Track (+)** on your Actor and choosing one from the **Properties** category.
 
 ![sequencer property track](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ea381420-00b9-41ca-8b38-e597324d88fc/addproperties.png)
 
@@ -111,9 +115,9 @@ The Color track is used to animate color-specific properties in Sequencer, such 
 To help with color selection, you can double-click a Color track keyframe to bring up the **Color Picker**. Once a color is selected, click the **OK** button and the keyframe will now be set to that color.
 
 ![sequencer color picker](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/22a53e3f-d36f-40d9-876f-b051e69424de/colorpicker.gif)
-
-
-The Color track supports animating both **Color** and **Linear Color** spaces.
+> [!NOTE]
+>
+> The Color track supports animating both **Color** and **Linear Color** spaces.
 
 ### String
 
@@ -135,7 +139,7 @@ The Object Track is used to animate different Object and Asset values. Object va
 
 ### UMG Properties
 
-Sequencer supports animating properties from UI Elements in the [Creating User Interfaces](https://dev.epicgames.com/documentation/unreal-engine/creating-user-interfaces-with-umg-and-slate-in-unreal-engine?application_version=5.8). The two main tracks used for UMG are the **Margin** and **Widget Transform Tracks**.
+Sequencer supports animating properties from UI Elements in the [Creating User Interfaces](creating-user-interfaces-with-umg-and-slate-in-unreal-engine.md). The two main tracks used for UMG are the **Margin** and **Widget Transform Tracks**.
 
 ![sequencer umg ui property tracks](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/66f5a503-6bf3-4e7f-98bd-22cecc0a0d76/umg.png)
 
@@ -144,22 +148,22 @@ Sequencer supports animating properties from UI Elements in the [Creating User I
 Some properties can be overridden to output animation data other than normal keyframes or curves. For example, you can override float channels or individual X/Y/Z channels on transform axes to output random perlin noise. This can be useful to create procedural noise-based animation, rather than manually animating noise.
 
 ![sequencer animate noise](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a4618e5d-2b07-48e0-8b4e-1c7c9f57ddf9/override4.gif)
+> [!NOTE]
+>
+> Currently only float/double and transform tracks support overridable channels.
 
-
-Currently only float/double and transform tracks support overridable channels.
-
-To override a channel navigate either to a [Float Track](https://dev.epicgames.com/documentation/unreal-engine/cinematic-transform-and-property-tracks-in-unreal-engine?application_version=5.8#float) or an individual axis channel of a [Transform Track](https://dev.epicgames.com/documentation/unreal-engine/cinematic-transform-and-property-tracks-in-unreal-engine?application_version=5.8#transformtrack), right-click the track and select **Override with Double Perlin Noise**.
+To override a channel navigate either to a [Float Track](cinematic-transform-and-property-tracks-in-unreal-engine.md#float) or an individual axis channel of a [Transform Track](cinematic-transform-and-property-tracks-in-unreal-engine.md#transformtrack), right-click the track and select **Override with Double Perlin Noise**.
 
 ![override with double perlin noise](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e28f7960-5cc2-4ce7-b8c9-ce4ed63a0138/override1.png)
 
 You can modify noise parameters by right-clicking the track and navigating to **Double Perlin Noise Parameters**, where both the **Frequency** and **Amplitude** can be edited.
 
 ![double perlin noise parameters](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2b714ce0-9870-4871-9976-23c3b7ed6afc/override2.png)
-
-
-Noise channels animate relative to a value of **0**. If you want your noise to animate between certain value ranges, such as between **100 - 200**, then you can create extra additive [Sections](https://dev.epicgames.com/documentation/unreal-engine/creating-animation-keyframes-in-unreal-engine?application_version=5.8#sections), and convert those channels to noise. This way, you can have the base section at a specific value, and then noise will apply additively to that base.
-
-![layer additive noise](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cae8954a-181b-4994-91b7-400fed010872/override3.png)
+> [!NOTE]
+>
+> Noise channels animate relative to a value of **0**. If you want your noise to animate between certain value ranges, such as between **100 - 200**, then you can create extra additive [Sections](creating-animation-keyframes-in-unreal-engine.md#sections), and convert those channels to noise. This way, you can have the base section at a specific value, and then noise will apply additively to that base.
+>
+> ![layer additive noise](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cae8954a-181b-4994-91b7-400fed010872/override3.png)
 
 If you have overridden multiple channels within a section, you can right-click on the section and edit all noise parameters at the same time under the **Perlin Noise Channels** menu.
 

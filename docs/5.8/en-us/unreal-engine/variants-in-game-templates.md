@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Variations that are available for different types of game template projects.
+
 When creating a new project, you can optionally choose a **Variant** of the template you're creating. Not all templates will have a variant to choose from, but the ones that do offer different types of gameplay and content for a base template project.
 
 For example, when creating a Third Person template project, you can choose from the standard template, or its variants for Combat, Platforming, and Side Scroller.
@@ -151,7 +153,7 @@ Features include:
 
 ## Vehicle Variants
 
-The **Vehicle** variants are the starting point for creating driving and racing games. Vehicle models have been modularized into static mesh pieces attached to an empty skeleton to simplify customization. [Runtime Virtual Texturing](https://dev.epicgames.com/documentation/unreal-engine/runtime-virtual-texturing-in-unreal-engine?application_version=5.8) (RVT) has also been enabled and set up for each map.
+The **Vehicle** variants are the starting point for creating driving and racing games. Vehicle models have been modularized into static mesh pieces attached to an empty skeleton to simplify customization. [Runtime Virtual Texturing](runtime-virtual-texturing-in-unreal-engine.md) (RVT) has also been enabled and set up for each map.
 
 The following variants are included:
 

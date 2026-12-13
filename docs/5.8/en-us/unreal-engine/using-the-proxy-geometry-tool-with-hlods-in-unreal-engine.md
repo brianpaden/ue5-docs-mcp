@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
-In the following How-To, we will take a look at using the Proxy Geometry Tool in conjunction with the [Hierarchical Level of Detail](https://dev.epicgames.com/documentation/unreal-engine/hierarchical-level-of-detail-in-unreal-engine?application_version=5.8) (HLOD) system. Using these two tools together will help increase your Unreal Engine 4 (UE4) project's rendering performance by reducing both draw calls and number of triangles drawn to the screen per frame.
+How to use the Proxy Geometry Tool with the Hierarchical Level of Detail (HLOD) system.
+
+In the following How-To, we will take a look at using the Proxy Geometry Tool in conjunction with the [Hierarchical Level of Detail](hierarchical-level-of-detail-in-unreal-engine.md) (HLOD) system. Using these two tools together will help increase your Unreal Engine 4 (UE4) project's rendering performance by reducing both draw calls and number of triangles drawn to the screen per frame.
 
 ## Steps
 
-1. Go to your project's [World Settings](https://dev.epicgames.com/documentation/unreal-engine/world-settings-in-unreal-engine?application_version=5.8) and display the **LODSystem** menu option.
+1. Go to your project's [World Settings](world-settings-in-unreal-engine.md) and display the **LODSystem** menu option.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a92da9ca-a0d5-4e21-9f04-b9c95c41d9c4/proxy_geo_ht_whlod_01.png)
 2. In the LODSystem menu, enable the following two options:

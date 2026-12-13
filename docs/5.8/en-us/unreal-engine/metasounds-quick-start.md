@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
+A quick guide on getting started with MetaSounds.
+
 **MetaSound** is a high-performance audio system that provides audio designers with complete control over a Digital Signal Processing (DSP) graph to generate sound sources.
 
 In this guide, you will learn how to create two gameplay-driven **MetaSound Sources**: a bomb sound effect and ambient wind.
 
 ## Prerequisites
 
-Before creating your first MetaSounds with this guide, you must create a new [First Person Template](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-templates-reference?application_version=5.8) project with **Starter Content**.
+Before creating your first MetaSounds with this guide, you must create a new [First Person Template](unreal-engine-templates-reference.md) project with **Starter Content**.
 
 ## 1 - Create the Bomb MetaSound
 
@@ -34,6 +36,8 @@ Because this will be a sound source within 3D space, start by creating a MetaSou
    4. Give the newly created Asset a name (such as SA\_Bomb), then save it.
 
 ### 1B - Build the MetaSound Graph
+
+![Bomb MetaSound Graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/59995c9c-c8db-44a9-b324-7d90081bb692/bomb_ms_graph.png)
 
 Click image for full size.
 
@@ -150,6 +154,8 @@ Before building the graph, adjust the default properties of the MetaSound to sup
 
 ### 3C - Build the MetaSound Graph
 
+![Wind MetaSound Graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/34b917dc-6cb1-4e2b-bd9c-08c78d80825c/wind_ms_graph.png)
+
 Click image for full size.
 
 Build the **MetaSound Graph** that controls how your MetaSound Source sounds. Follow the instructions below to create the graph shown above.
@@ -206,6 +212,8 @@ To open the Level Blueprint, click the **Blueprint** button in the **Level Edito
 
 ### 4B - Build the Blueprint Graph
 
+![Wind Blueprint Graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/da3c6278-432a-4d5e-8c01-8bb4920cbfd1/wind_bp_graph.png)
+
 Click image for full size.
 
 Build the Blueprint Graph to control the wind MetaSound based on Player movement.
@@ -245,7 +253,7 @@ The wind sound will play at a low volume when idle and grow louder as your veloc
 
 Now that you've finished creating two basic MetaSounds, consider taking this project even further. Below are some suggestions you can explore on your own:
 
-* Alter your MetaSounds with some additional nodes. See the [MetaSounds Reference Guide](https://dev.epicgames.com/documentation/unreal-engine/metasounds-reference-guide-in-unreal-engine?application_version=5.8) for information on the node library and other MetaSound features.
+* Alter your MetaSounds with some additional nodes. See the [MetaSounds Reference Guide](metasounds-reference-guide-in-unreal-engine.md) for information on the node library and other MetaSound features.
 * Replace the default rifle firing sound with a MetaSound. Consider altering the sound dynamically based on the rate of fire, shot angle, or other variables.
 * Add MetaSounds for player actions such as walking, jumping, and item pickup.
-* Improve on the simple wind implementation you created with this guide. See the [Lyra Sample Game](https://dev.epicgames.com/documentation/unreal-engine/lyra-sample-game-in-unreal-engine?application_version=5.8) project for an example of an advanced implementation that supports additional features, such as panning and environment response.
+* Improve on the simple wind implementation you created with this guide. See the [Lyra Sample Game](lyra-sample-game-in-unreal-engine.md) project for an example of an advanced implementation that supports additional features, such as panning and environment response.

@@ -1,8 +1,10 @@
 # Set At
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetAt
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setat
 
 > Application Version: 5.8
+
+Sets an element of an array by index. Modifies the input array.
 
 ### Description
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Creating a release versioned project with cooked content for distribution.
+
 Use **Unreal Editor** for packaging a release version of you project for distribution. This page shows you how to package a release-versioned project on the example of packaging project for Windows Platform. Follow the steps below to package your project via the **Project Launcher**. Packaging process details depend on the platform for which you make a project: a Windows game, shipping a mobile project, or targeting another platform. The steps you take with the finished packaged content will be different.
 
 This is an example of packaging a 1.0 release of ThirdPersonGame, aimed at Windows 64-bit, localized in English.
@@ -89,8 +91,12 @@ Set the build to **Package & store locally**.
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/37d70265-4259-4d7e-a910-37ae1fd86657/18_packagingprocessdone.png)
 6. Save the asset registry and pak file from `[ProjectName]\Releases[ReleaseVersion][Platform]`. In this example, this is `ThirdPersonGame\Releases\1.0\WindowsNoEditor`.
 
-   The asset registry and pak file will be needed for any future patches or DLC to check against.
+   > [!TIP]
+   >
+   > The asset registry and pak file will be needed for any future patches or DLC to check against.
 7. On Windows, you can test running the project from `[ProjectName]\Saved\StagedBuilds\WindowsNoEditor`.
 
-While Steam will allow you to upload full packages of your game and do the updating process for you, using release versions as outlined here is still the recommended practice
-when distributing through Steam. This will make the process smoother if you decide to add additional supported platforms or distribution methods later on.
+> [!NOTE]
+>
+> While Steam will allow you to upload full packages of your game and do the updating process for you, using release versions as outlined here is still the recommended practice
+> when distributing through Steam. This will make the process smoother if you decide to add additional supported platforms or distribution methods later on.

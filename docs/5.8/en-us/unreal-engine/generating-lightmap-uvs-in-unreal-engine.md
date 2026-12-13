@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-[Unwrapping UVs for lightmaps](https://dev.epicgames.com/documentation/unreal-engine/understanding-lightmapping-in-unreal-engine?application_version=5.8) is time-consuming and one way you can mitigate this is to use Unreal Engine 5's (UE5) auto-generation tool to generate a lightmap UV from your existing texture UVs on import or through the **Static Mesh Editor**.
+An overview of generating your own lightmap UVs in Unreal Engine.
+
+[Unwrapping UVs for lightmaps](understanding-lightmapping-in-unreal-engine.md) is time-consuming and one way you can mitigate this is to use Unreal Engine 5's (UE5) auto-generation tool to generate a lightmap UV from your existing texture UVs on import or through the **Static Mesh Editor**.
 
 ## Caveats and Considerations
 
@@ -20,17 +22,25 @@ Consider the following when creating an auto-generated lightmap UV.
 
 During import, a lightmap UV will be generated for any static mesh by default when **Generate Lightmap UVs** is enabled. The lightmap UV will be generated from UV Index 1 of your Static Mesh (UV Channel 0 in UE5) and assigned to **Lightmap Coordinate Index**1.
 
+![Import Options Generate Lightmap UVs](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4861bf69-6d30-4242-bc27-3186ff67d86d/01-import-options-gen-lmuv.png)
+
 Click image for full size.
 
-You can inspect your generated lightmap UV using the Static Mesh Editor. See [Unwrapping UVs for Lightmaps](https://dev.epicgames.com/documentation/unreal-engine/understanding-lightmapping-in-unreal-engine?application_version=5.8) for more information.
+> [!NOTE]
+>
+> You can inspect your generated lightmap UV using the Static Mesh Editor. See [Unwrapping UVs for Lightmaps](understanding-lightmapping-in-unreal-engine.md) for more information.
 
 ## Lightmap Generation Settings
 
 The Static Mesh Editor **Build Settings** contains settings to generate and repack lightmap UVs. These options enable you to generate a lightmap UV without having to do so during import or post import if you want to refine the generated lightmap UV.
 
+![Build Settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0a209978-db85-47ab-8ed8-bb6a78a45eb7/02-build-settings.png)
+
 Click image for full size.
 
 Enable **Generate Lightmap UVs** to use the UV generation options detailed below in the table to control how the Lightmap UV is generated and repacked:
+
+![Generate Lightmap UVs](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/882f74c7-0767-4fcc-beb8-b4b4cf2e3e32/03-generate-lightmap-uvs.png)
 
 Click image for full size.
 
@@ -46,8 +56,12 @@ The following steps walk through the process of generating a new lightmap UV fro
 
 1. Open the **Static Mesh Editor**. In the **Details** panel, navigate to the **Build Settings** of **LOD0**.
 
+   ![Open Static Mesh Editor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/dd5fb4c9-1c29-4d04-8cc0-27a691a30449/04-open-sm-editor.png)
+
    Click image for full size.
 2. Generate lightmap UVs with the following settings:
+
+   ![Generate Lightmap Settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/730e70aa-152f-4275-a25c-f379c0b9723b/05-generate-lightmap-settings.png)
 
    Click image for full size.
 
@@ -57,6 +71,8 @@ The following steps walk through the process of generating a new lightmap UV fro
    * The **Destination Lightmap Index** sets the UV channel to create or store the lightmap UV in. It can be any value (where value represents the actual number of current UV channels for this Static Mesh) plus one.
 3. Click **Apply Changes**.
 4. In the **Details** panel under **General Settings**, set the following:
+
+   ![General Settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f2de2964-d10d-4035-8772-642792ade505/06-general-settings.png)
 
    Click image for full size.
 
@@ -82,6 +98,8 @@ The following steps demonstrate regenerating a custom UV from an imported static
 
 1. Open the **Static Mesh Editor**. In the **Details** panel, navigate to the **Build Settings** of **LOD0** to set the following options:
 
+   ![Repack Src Dest Values](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/82c598e4-c4b2-47c5-85bb-bb75ab74b2a8/09-repack-src-dest-values-1.png)
+
    Click image for full size.
 
    * **Optional** Set the **Min Lightmap Resolution** to a new value that is higher or lower. This adjusts how much padding should be between the UV charts.
@@ -95,6 +113,6 @@ Below is a comparison of the custom lightmap UV that was originally imported wit
 
 ![Re-packed Lightmap with | Min Lightmap Resolution of 256](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/33c32c04-f420-4b96-bd28-d11b4606b3fd/11-re-packed-min-lightmap-resolution-256.png "Re-packed Lightmap with Min Lightmap Resolution of 256")
 
-
-
-It is worth noting that the custom lightmap UV focuses more on having coverage for smaller pieces that the player will see more closely. By increasing coverage of some pieces, the lightmap resolution can be lower to get the same result as the repacked lightmap resolution. You can use your judgment if this is something that you should resolve outside of UE5 for your particular assets.
+> [!NOTE]
+>
+> It is worth noting that the custom lightmap UV focuses more on having coverage for smaller pieces that the player will see more closely. By increasing coverage of some pieces, the lightmap resolution can be lower to get the same result as the repacked lightmap resolution. You can use your judgment if this is something that you should resolve outside of UE5 for your particular assets.

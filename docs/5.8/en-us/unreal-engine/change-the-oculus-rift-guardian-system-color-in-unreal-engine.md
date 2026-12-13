@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Changing the color of the Rift Guardian system.
+
 Skill\_family: Tutorial Level 2
 Version: 5.0
 Parent: sharing-and-releasing-projects/xr-development/supported-xr-platforms/developing-for-oculus/OculusHowTo
@@ -18,15 +20,19 @@ prereq:sharing-and-releasing-projects/xr-development/supported-xr-platforms/deve
 
 The Oculus Guardian system is used to display the boundaries of the VR interaction area. As a tracked device approaches the boundaries, the Oculus Runtime automatically provides visual cues notifying the user of this. In the following tutorial we will take a look at changing the color the Oculus Guardian system uses to display the VR interaction area.
 
-For the Guardian system to work, you will need to make sure you have set it up using the Oculus App. For more information on how to do this, please see the official [Oculus Guardian System](https://developer.oculus.com/documentation/pcsdk/latest/concepts/dg-guardian-system/) Setup pages.
+> [!NOTE]
+>
+> For the Guardian system to work, you will need to make sure you have set it up using the Oculus App. For more information on how to do this, please see the official [Oculus Guardian System](https://developer.oculus.com/documentation/pcsdk/latest/concepts/dg-guardian-system/) Setup pages.
 
-
-
-It is **NOT** possible nor advisable to disable the Guardian system from inside UE. You can, however, adjust how UE will react to the user getting close to the boundaries.
+> [!WARNING]
+>
+> It is **NOT** possible nor advisable to disable the Guardian system from inside UE. You can, however, adjust how UE will react to the user getting close to the boundaries.
 
 ## Steps
 
-Make sure that your Pawn has an **OculusRiftBoundary** added to it or the following will not work. If you are not certain how to do this, please see the [Setting Up Guardian System](https://dev.epicgames.com/documentation/unreal-engine/set-up-the-oculus-rift-guardian-system-in-unreal-engine?application_version=5.8) pages for more information on how to do this.
+> [!NOTE]
+>
+> Make sure that your Pawn has an **OculusRiftBoundary** added to it or the following will not work. If you are not certain how to do this, please see the [Setting Up Guardian System](set-up-the-oculus-rift-guardian-system-in-unreal-engine.md) pages for more information on how to do this.
 
 1. Create a new **Variable** called **Oculus Rift Boundary Color** and set its type to **Linear Color** and its color to **Red**.
 
@@ -41,6 +47,8 @@ Make sure that your Pawn has an **OculusRiftBoundary** added to it or the follow
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/168d482d-58da-40d4-a154-e082b24ac778/htguardian_system_05.png)
 5. Connect the output of the Set Tracking Origin node to the input of the Set Outer Boundary Color node and when completed your Event Graph should look like the following.
+
+   ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/69b6c9b4-9508-43ee-bc92-41307d845454/htguardian_system_06.png)
 
    Click for full image.
 

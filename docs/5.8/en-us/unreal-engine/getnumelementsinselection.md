@@ -1,6 +1,6 @@
 # GetNumElementsInSelection
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/GetNumElementsInSelection
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getnumelementsinselection
 
 > Application Version: 5.8
 

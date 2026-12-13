@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the World Partition Settings section of the Unreal Engine Project Settings.
+
 ## World Partition
 
 ### Map Conversion

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Using the Ability System Component with Gameplay Attributes and Attribute Sets
+
 The **Ability System Component** (`UAbilitySystemComponent`) is the bridge between Actors and the **Gameplay Ability System**. Any Actor that intends to interact with the Gameplay Ability System needs its own Ability System Component, or access to an Ability System Component on a PlayerState or Pawn.
 
 Make sure that your project is set up to use the [Gameplay Ability System Plugin][making-interactive-experiences\GameplayAbilitySystem] before attempting to use the Ability System Component.
@@ -51,4 +53,6 @@ The following procedure will help you to get started with a simple but common pa
 
 You can set up an Actor to use an Ability System Component that belongs to another Actor, such as a Pawn that uses an Ability System Component that its Player State owns. To do this, the Actor's `GetAbilitySystemComponent` function must retrieve the Ability System Component from the owner, or you must cache it on the Actor in advance. This happens most often in projects where player-controlled Actors can be destroyed and respawned, and the player needs certain Gameplay Ability System information, such as money, points, or long ability cooldowns, to persist. It can also be used in projects where Actors attach other Actors to themselves to represent equipment or modular machine or body parts; in these cases, Gameplay Ability System interactions with the attached Actors can route to the main Actor's Ability System Component. A simple way to accomplish this to have the attached Actor's `GetAbilitySystemComponent` function pass through to the the main Actor; for better performance, consider maintaining a cached pointer while your Actor is attached to (or possessed by) another Actor.
 
-Although the Gameplay Ability System supports multiple Actors sharing a single Ability System Component, it does not support a single Actor having multiple Ability System Components. Doing this would result in ambiguity when querying, applying changes to an Actor's Ability System Component, or even retrieving the Component from the Actor.
+> [!WARNING]
+>
+> Although the Gameplay Ability System supports multiple Actors sharing a single Ability System Component, it does not support a single Actor having multiple Ability System Components. Doing this would result in ambiguity when querying, applying changes to an Actor's Ability System Component, or even retrieving the Component from the Actor.

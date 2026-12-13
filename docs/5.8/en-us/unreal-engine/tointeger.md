@@ -1,6 +1,6 @@
 # To Integer
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/ToInteger
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/tointeger
 
 > Application Version: 5.8
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the Windows section of the Unreal Engine Project Settings.
+
 ## Windows
 
 ### Targeted RHIs
@@ -44,8 +46,8 @@
 | **Number of Buffers To Enqueue** | The number of buffers to keep enqueued.  More buffers increase latency but can compensate for variable compute availability in audio callbacks on some platforms. |
 | **Max Channels** | The maximum number of channels (voices) to limit for this platform.  If you specify Max Channels both here and in your global audio quality settings, your application will use the smaller of the two values.  If this is set to 0, Unreal Engine will use all the channels available. |
 | **Number of Source Workers** | The number of workers to use to compute source audio.  Will only use up to max number of sources (Max Channels value).  Will evenly divide sources to each source worker. |
-| **Compression Overrides** | See the [Compression Overrides](https://dev.epicgames.com/documentation/unreal-engine/windows-settings-in-the-unreal-engine-project-settings?application_version=5.8#compressionoverrides) table below. |
-| **Cook Overrides** | See the [Cook Overrides](https://dev.epicgames.com/documentation/unreal-engine/windows-settings-in-the-unreal-engine-project-settings?application_version=5.8#cookoverrides) table below. |
+| **Compression Overrides** | See the [Compression Overrides](windows-settings-in-the-unreal-engine-project-settings.md#compressionoverrides) table below. |
+| **Cook Overrides** | See the [Cook Overrides](windows-settings-in-the-unreal-engine-project-settings.md#cookoverrides) table below. |
 | **Spatialization Plugin** | Defines which of the currently enabled spatialization plugins to use.  If your desired spatialization isn't found in the dropdown menu, make sure it's enabled in the **Plugins** window (main menu: **Edit > Plugins**).  You can choose from the following options:   * **Built-In Spatialization** * **Resonance Audio** * **Other** |
 | **Reverb Plugin** | Defines which of the currently enabled reverb plugins to use.  If your desired reverb plugin isn't found in the dropdown menu, make sure it's enabled in the **Plugins** window (main menu: **Edit > Plugins**).  You can choose from the following options:   * **Built-In Reverb** * **Resonance Audio** * **Other** |
 | **Occlusion Plugin** | Defines which of the currently enabled occlusion plugins to use.  If your desired occlusion plugin isn't found in the dropdown menu, make sure it's enabled in the **Plugins** window (main menu: **Edit > Plugins**).  You can choose from the following options:   * **Built-In Occlusion** * **Other** |
@@ -60,7 +62,7 @@
 | **Maximum Branches on Random SoundCue Nodes** | On this platform, any random nodes on Sound Cues will automatically only preload this number of branches and dispose of any others on load.  This can drastically reduce memory usage.  If set to 0, no branches are culled. |
 | **Quality Index for Sound Cues** | On this platform, use the specified quality at this index to override the quality used for SoundCues. |
 
-Return to the [Audio](https://dev.epicgames.com/documentation/unreal-engine/windows-settings-in-the-unreal-engine-project-settings?application_version=5.8#audio) table.
+Return to the [Audio](windows-settings-in-the-unreal-engine-project-settings.md#audio) table.
 
 #### Cook Overrides
 
@@ -68,10 +70,10 @@ Return to the [Audio](https://dev.epicgames.com/documentation/unreal-engine/wind
 | --- | --- |
 | **Resample for Device** | Enables audio resampling on this platform using the given Resampling Quality Sample Rates. |
 | **Compression Quality Modifier** | Scales all compression qualities when cooking to this platform.  For example, 0.5 will halve all compression qualities, and 1.0 will leave them unchanged. |
-| **Stream Caching** | See the [Stream Caching](https://dev.epicgames.com/documentation/unreal-engine/windows-settings-in-the-unreal-engine-project-settings?application_version=5.8#streamcaching) table below. |
-| **Resampling Quality** | See the [Resampling Quality](https://dev.epicgames.com/documentation/unreal-engine/windows-settings-in-the-unreal-engine-project-settings?application_version=5.8#resamplingquality) table below. |
+| **Stream Caching** | See the [Stream Caching](windows-settings-in-the-unreal-engine-project-settings.md#streamcaching) table below. |
+| **Resampling Quality** | See the [Resampling Quality](windows-settings-in-the-unreal-engine-project-settings.md#resamplingquality) table below. |
 
-Return to the [Audio](https://dev.epicgames.com/documentation/unreal-engine/windows-settings-in-the-unreal-engine-project-settings?application_version=5.8#audio) table.
+Return to the [Audio](windows-settings-in-the-unreal-engine-project-settings.md#audio) table.
 
 ##### Stream Caching
 
@@ -80,7 +82,7 @@ Return to the [Audio](https://dev.epicgames.com/documentation/unreal-engine/wind
 | **Max Cache Size (KB)** | This determines the maximum amount of memory that should be used for the cache at any given time.  If set low (<= 8 MB), it lowers the size of individual chunks of audio during cooking. |
 | **Max Chunk Size Override (KB)** | Overrides the default maximum chunk size used when chunking audio for stream caching (ignored if < 0). |
 
-Return to the [Cook Overrides](https://dev.epicgames.com/documentation/unreal-engine/windows-settings-in-the-unreal-engine-project-settings?application_version=5.8#cookoverrides) table.
+Return to the [Cook Overrides](windows-settings-in-the-unreal-engine-project-settings.md#cookoverrides) table.
 
 ##### Resampling Quality
 
@@ -92,4 +94,4 @@ Return to the [Cook Overrides](https://dev.epicgames.com/documentation/unreal-en
 | **Low Sample Rate** | Resampling quality low sample rate. |
 | **Min Sample Rate** | Resampling quality minimum sample rate. |
 
-Return to the [Cook Overrides](https://dev.epicgames.com/documentation/unreal-engine/windows-settings-in-the-unreal-engine-project-settings?application_version=5.8#cookoverrides) table.
+Return to the [Cook Overrides](windows-settings-in-the-unreal-engine-project-settings.md#cookoverrides) table.

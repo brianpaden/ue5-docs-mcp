@@ -1,8 +1,10 @@
 # Intersect Plane
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/IntersectPlane
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/intersectplane
 
 > Application Version: 5.8
+
+2 nodes with name Intersect Plane
 
 ## Intersect Plane (FRigVMFunction\_MathRayIntersectPlane)
 

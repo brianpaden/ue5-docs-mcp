@@ -4,58 +4,64 @@
 
 > Application Version: 5.8
 
+Tutorials demonstrating various aspects of Material creation in Unreal Engine.
+
 The following step-by-step guides walk you through a wide range of topics designed to help you create and use Materials in your projects.
 
 ## Starting Out
 
-The tutorials in this section provide an introduction to the [Unreal Engine Material Editor](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-editor-user-guide?application_version=5.8), covering the basic tools and processes needed to create Materials in Unreal.
+The tutorials in this section provide an introduction to the [Unreal Engine Material Editor](unreal-engine-material-editor-user-guide.md), covering the basic tools and processes needed to create Materials in Unreal Engine.
 
-- [Related Document](en-us/unreal-engine/unreal-engine-material-editor-user-guide.md)
+- [Material Editor UI](unreal-engine-material-editor-ui.md) — A breakdown of the Material Editor user interface.
+- [Placing Material Expressions and Functions](placing-material-expressions-and-functions-in-unreal-engine.md) — Guide for placing Material Expressions and Functions inside the Material graph.
+- [Using the Main Material Node](using-the-main-material-node-in-unreal-engine.md) — Guide for setting up and using the Main Material Node
+- [Previewing and Applying your Materials](previewing-and-applying-your-materials-in-unreal-engine.md) — A guide for previewing Materials and applying them to Actors.
+- [Organizing a Material Graph](organizing-a-material-graph-in-unreal-engine.md) — How to use commenting, reroutes, and other strategies to organize Material Graphs and keep them easy to read and edit.
 
 ## Essential Material Workflows
 
-These pages continue to introduce foundational principles in Unreal Material creation. [Material Instances](https://dev.epicgames.com/documentation/unreal-engine/instanced-materials-in-unreal-engine?application_version=5.8) provide a way to quickly and easily customize Materials, and the rest of the tutorials in this section provide information about how to create a few common Material types.
+These pages continue to introduce foundational principles in Unreal Material creation. [Material Instances](instanced-materials-in-unreal-engine.md) provide a way to quickly and easily customize Materials, and the rest of the tutorials in this section provide information about how to create a few common Material types.
 
-- [Related Document](en-us/unreal-engine/creating-and-using-material-instances-in-unreal-engine.md)
+- [Creating and Using Material Instances](creating-and-using-material-instances-in-unreal-engine.md) — Guide for setting up and using Material Instances.
 
-- [Related Document](en-us/unreal-engine/creating-and-using-material-functions-in-unreal-engine.md)
+- [Creating and Using Material Functions](creating-and-using-material-functions-in-unreal-engine.md) — A guide to the process of creating and using Material Functions.
 
-- [Related Document](en-us/unreal-engine/using-texture-masks-in-unreal-engine.md)
+- [Using Texture Masks](using-texture-masks-in-unreal-engine.md) — This page describes how to use Texture Masking in your Materials.
 
-- [Related Document](en-us/unreal-engine/using-the-emissive-material-input-in-unreal-engine.md)
+- [Using the Emissive Material Input](using-the-emissive-material-input-in-unreal-engine.md) — A tutorial for using the Emissive Material input inside the Material Editor.
 
-- [Related Document](en-us/unreal-engine/using-transparency-in-unreal-engine-materials.md)
+- [Using Transparency in Materials](using-transparency-in-unreal-engine-materials.md) — This page explains how to use transparency in your Materials.
 
-- [Related Document](en-us/unreal-engine/using-refraction-in-unreal-engine.md)
+- [Using Refraction](using-refraction-in-unreal-engine.md) — A guide for using Refraction in your Materials.
 
-- [Related Document](en-us/unreal-engine/creating-shiny-materials-in-unreal-engine.md)
+- [Creating Shiny Materials](creating-shiny-materials-in-unreal-engine.md) — A guide for making shiny Materials
 
 ## Doing More with Materials
 
 The tutorials in this section move further into the principles of Material logic, introducing workflows and techniques to create more sophisticated and interesting Materials.
 
-- [Related Document](en-us/unreal-engine/animating-uv-coordinates-in-unreal-engine.md)
+- [Animating UV Coordinates](animating-uv-coordinates-in-unreal-engine.md) — A guide for animating UV Coordinates in a Material
 
-- [Related Document](en-us/unreal-engine/using-bump-offset-in-unreal-engine.md)
+- [Using Bump Offset](using-bump-offset-in-unreal-engine.md) — Guide for using the Bump Offset node in your Materials.
 
-- [Related Document](en-us/unreal-engine/using-dual-normals-with-clear-coat-in-unreal-engine.md)
+- [Using Dual Normals with Clear Coat](using-dual-normals-with-clear-coat-in-unreal-engine.md) — A guide for using dual Normal Maps in your Clear Coat Materials.
 
-- [Related Document](en-us/unreal-engine/using-colored-translucent-shadows-in-unreal-engine.md)
+- [Using Colored Translucent Shadows](using-colored-translucent-shadows-in-unreal-engine.md) — Guide for setting up and using Colored Translucent Shadows
 
-- [Related Document](en-us/unreal-engine/adding-detail-textures-to-unreal-engine-materials.md)
+- [Adding Detail Textures](adding-detail-textures-to-unreal-engine-materials.md) — A guide for using detail textures in Materials to improve appearance at close distances.
 
-- [Related Document](en-us/unreal-engine/using-mesh-decals-in-unreal-engine.md)
+- [Mesh Decals](using-mesh-decals-in-unreal-engine.md) — A guide to working with and using mesh decals in your projects.
 
-- [Related Document](en-us/unreal-engine/creating-layered-materials-in-unreal-engine.md)
+- [Creating Layered Materials](creating-layered-materials-in-unreal-engine.md) — An introductory document on the Layered Materials technique in Unreal Engine.
 
-- [Related Document](en-us/unreal-engine/subsurface-profile-shading-model-in-unreal-engine.md)
+- [Subsurface Profile Shading Model](subsurface-profile-shading-model-in-unreal-engine.md) — Description and technical details of the Subsurface Profile shading model available in Materials.
 
-- [Related Document](en-us/unreal-engine/using-subsurface-scattering-in-unreal-engine-materials.md)
+- [Using Subsurface Scattering](using-subsurface-scattering-in-unreal-engine-materials.md) — Guide for using the Subsurface Shading Model in your Materials.
 
 ## Putting It All Together
 
-- [Related Document](en-us/unreal-engine/using-fresnel-in-your-unreal-engine-materials.md)
+- [Using Fresnel in Your Materials](using-fresnel-in-your-unreal-engine-materials.md) — This page explains how to use the Fresnel Material node.
 
-- [Related Document](en-us/unreal-engine/using-radial-motion-blur-in-unreal-engine.md)
+- [Using Radial Motion Blur](using-radial-motion-blur-in-unreal-engine.md) — This page describes how to set up Radial Motion Blur in a Material.
 
-- [Related Document](en-us/unreal-engine/creating-human-skin-in-unreal-engine.md)
+- [Creating Human Skin](creating-human-skin-in-unreal-engine.md) — Guide for setting up Human Skin Materials.

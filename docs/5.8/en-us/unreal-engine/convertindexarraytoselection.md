@@ -1,6 +1,6 @@
 # ConvertIndexArrayToSelection
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/ConvertIndexArrayToSelection
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/convertindexarraytoselection
 
 > Application Version: 5.8
 

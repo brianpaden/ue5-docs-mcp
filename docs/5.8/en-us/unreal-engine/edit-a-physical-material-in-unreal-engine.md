@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Tutorial on how to edit Physical Material in Unreal Engine
+
 The following steps detail how to edit an already existing **Physical Material**.
 
 1. Double-click the **Physical Material** to edit its properties.
@@ -14,4 +16,4 @@ The following steps detail how to edit an already existing **Physical Material**
    ![Adjust the Properties](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9b613aef-afed-4a81-a92f-029787cc37a2/adjust-properties.png)
 3. Click **Save**.
 
-See the **[Physical Material](https://dev.epicgames.com/documentation/unreal-engine/physical-materials-reference-for-unreal-engine?application_version=5.8)** for information on the properties in the Physical Material.
+See the **[Physical Material](physical-materials-reference-for-unreal-engine.md)** for information on the properties in the Physical Material.

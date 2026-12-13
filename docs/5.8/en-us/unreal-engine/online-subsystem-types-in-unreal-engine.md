@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Description of the major types defined in the online subsystem
+
 This document serves to define the different data structures that are used throughout the online subsystem.
 
 ### IOnlinePlatformData
@@ -15,9 +17,9 @@ There are often platform-specific representations of various constructs that, wh
 
 Classes deriving from IOnlinePlatformData:
 
-* [FUniqueNetId](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-types-in-unreal-engine?application_version=5.8#funiquenetid)
-* [FSharedContentHandle](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-types-in-unreal-engine?application_version=5.8#fsharedcontenthandle)
-* [FSessionInfo](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-types-in-unreal-engine?application_version=5.8#fsessioninfo)
+* [FUniqueNetId](online-subsystem-types-in-unreal-engine.md#funiquenetid)
+* [FSharedContentHandle](online-subsystem-types-in-unreal-engine.md#fsharedcontenthandle)
+* [FSessionInfo](online-subsystem-types-in-unreal-engine.md#fsessioninfo)
 
 #### Functions
 
@@ -61,7 +63,7 @@ Classes deriving from IOnlinePlatformData:
 
 **FSessionInfo** contains a session's platform-specific info. In most cases, this would be information such as a session identifier, host address, or other means of identifying and connecting to a created session.
 
-See: [Session Interface](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-session-interface-in-unreal-engine?application_version=5.8)
+See: [Session Interface](online-subsystem-session-interface-in-unreal-engine.md)
 
 ### FEmsFile
 
@@ -81,7 +83,7 @@ Contains the following elements:
 Contains the following elements:
 
 * Filename - the filename as downloaded.
-* Async state - the state of the downloaded file. (see: [Async States](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-types-in-unreal-engine?application_version=5.8#eonlineasynctaskstate) )
+* Async state - the state of the downloaded file. (see: [Async States](online-subsystem-types-in-unreal-engine.md#eonlineasynctaskstate) )
 * Data - a buffer containing the file contents.
 
 ### EOnlineAsyncTaskState

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Hierarchical LOD Settings section of the Unreal Engine Project Settings.
+
 ## Hierarchical LOD
 
 ### HLODSystem

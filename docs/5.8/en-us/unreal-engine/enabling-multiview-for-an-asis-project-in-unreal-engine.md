@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+Learn how to enable and set up multiview in your ASIS project.
+
 The ASIS template project includes multi-view functionality without any additional setup.
 
 The project includes two extra cameras that are used as extra views. It also includes Blueprint calls for registering the cameras, which can be found in the Level Blueprint.
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/9ce83143-e18a-4503-8d57-1250f5668ace)
+![Image](https://dev.epicgames.com/community/api/documentation/image/00459f30-3a97-4c41-bc37-cfb9910fdade)
 
 _Camera registration calls found in the Level Blueprint._
 
@@ -18,24 +20,8 @@ Open the example client Android application project located in the `{Project}\Bi
 
 The location of the course code for the client app is `{Project_Name}\Binaries\Android\ExampleUseCase_{Project_Name}\.`
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This application is <b>not </b>the packaged Unreal project.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This application is **not** the packaged project.
 
 You need to switch from standard ASIS to Multiview. To do this, follow these steps:
 
@@ -46,4 +32,4 @@ You need to switch from standard ASIS to Multiview. To do this, follow these st
 
 Once you’ve made this change, install the updated APK. The expected result will look like the example running below:
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/e8837713-11b4-4630-a088-800ca7357b26)
+![Image](https://dev.epicgames.com/community/api/documentation/image/e9c89a6e-f220-4c56-989e-b2534fd0e95b)

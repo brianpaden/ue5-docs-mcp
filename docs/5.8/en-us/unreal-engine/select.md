@@ -1,6 +1,6 @@
 # Select
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Select
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/select
 
 > Application Version: 5.8
 

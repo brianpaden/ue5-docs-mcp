@@ -1,6 +1,6 @@
 # Get Physics Control Exists
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetPhysicsControlExists
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getphysicscontrolexists
 
 > Application Version: 5.8
 

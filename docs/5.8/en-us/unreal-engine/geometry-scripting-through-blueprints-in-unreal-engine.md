@@ -4,7 +4,11 @@
 
 > Application Version: 5.8
 
-Geometry Scripting provides Blueprint and Python functions for creating custom modeling tools and workflows. This guide covers the fundamentals of using Geometry Scripting through Blueprints. The steps below go through generating a procedural mesh tool for level design, similar to the geometry tools created for the [Lyra sample project](https://dev.epicgames.com/documentation/unreal-engine/lyra-geometry-tools-in-unreal-engine?application_version=5.8).
+Build a fundamental understanding of using Geometry Scripting through Blueprints by generating a procedural mesh.
+
+Geometry Scripting provides Blueprint and Python functions for creating custom modeling tools and workflows. This guide covers the fundamentals of using Geometry Scripting through Blueprints. The steps below go through generating a procedural mesh tool for level design, similar to the geometry tools created for the [Lyra sample project](lyra-geometry-tools-in-unreal-engine.md).
+
+[Video: V\_lglRHI](https://dev.epicgames.com/community/api/cms/videos/V_lglRHI/embed.html)
 
 This guide shows you how to:
 
@@ -24,10 +28,12 @@ Additional workflows you can create besides procedural generation include:
 
 To understand and use the content on this page, you must:
 
-* Have a fundamental understanding of [Blueprints](https://dev.epicgames.com/documentation/unreal-engine/introduction-to-blueprints-visual-scripting-in-unreal-engine?application_version=5.8).
-* Be familiar with the introductory topic of [Geometry Scripting](https://dev.epicgames.com/documentation/unreal-engine/geometry-scripting-users-guide-in-unreal-engine?application_version=5.8), specifically the new object types introduced.
+* Have a fundamental understanding of [Blueprints](introduction-to-blueprints-visual-scripting-in-unreal-engine.md).
+* Be familiar with the introductory topic of [Geometry Scripting](geometry-scripting-users-guide-in-unreal-engine.md), specifically the new object types introduced.
 
-This guide uses the [Third Person template](https://dev.epicgames.com/documentation/404). However, you can use any project to follow along.
+> [!NOTE]
+>
+> This guide uses the [Third Person template](https://dev.epicgames.com/documentation/404). However, you can use any project to follow along.
 
 ## Enabling Plugin
 
@@ -35,7 +41,7 @@ Using Geometry Scripting requires having the associated plugin enabled.
 
 To enable the plugin or verify that it is already enabled, follow these steps:
 
-1. In the **[menu bar](https://dev.epicgames.com/documentation/unreal-engine/level-editor-in-unreal-engine?application_version=5.8#menubar)**, select **Edit** > **Plugins**.
+1. In the **[menu bar](level-editor-in-unreal-engine.md#menubar)**, select **Edit** > **Plugins**.
 2. In the search bar, type "geometry script".
 
    ![Enable Geometry Scripting Plugin](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/63cad38d-766f-4f92-8e59-d4a96797dc29/enable-plugin.png)
@@ -54,7 +60,9 @@ To select a Blueprint class, follow these steps:
    ![Generated Dynamic Mesh Actor Class](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f8e2cf57-f0d5-4e35-ac94-7632694a2a68/generated-dynamic-mesh-actor.png)
 3. Name the Blueprint **BP\_ProceduralGen**.
 
-If you do not see **GeneratedDynamicMeshActor** as an option, the Geometry Scripting plugin is not enabled.
+> [!NOTE]
+>
+> If you do not see **GeneratedDynamicMeshActor** as an option, the Geometry Scripting plugin is not enabled.
 
 ### Event Setup
 
@@ -107,9 +115,9 @@ To add interactive controls, follow these steps:
 You can now generate a cube mesh and dynamically adjust the dimensions. Each adjustment with the widget generates a new dynamic mesh of the set size versus scaling the mesh.
 
 ![Dynamic Mesh](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6be9062d-f41b-41a9-a54c-c44ab9547dc6/dynamic-mesh-widget.gif)
-
-
-For the widget to appear you must be in **Selection Mode**.
+> [!NOTE]
+>
+> For the widget to appear you must be in **Selection Mode**.
 
 ## Editing with Booleans
 
@@ -132,7 +140,9 @@ To create a boolean operation, follow these steps:
 9. Set the Operation type in the Apply Mesh Boolean node to **Subtract**.
 10. **Compile** (Ctrl + Alt) and **Save** (Ctrl + S).
 
-When you compile and view the Blueprint in the Level Editor, you might not see the boolean effect because it's too small. To see the effect, you can manually set the size of the boolean mesh or dynamically adjust it using widgets.
+> [!TIP]
+>
+> When you compile and view the Blueprint in the Level Editor, you might not see the boolean effect because it's too small. To see the effect, you can manually set the size of the boolean mesh or dynamically adjust it using widgets.
 
 ### Adding Widgets
 
@@ -191,7 +201,11 @@ To create the function, follow these steps:
 
 With the Bake Static Mesh function and procedural mesh script, you can use a dynamic mesh to update the static meshes in your level continually.
 
+![Procedural Mesh Blueprint Script](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1133e01e-7ccc-48d7-af68-5ae77d8cf9e8/procedural-mesh-blueprint-5-5.png)
+
 Final procedural mesh script. Click to expand.
+
+[Video: V\_lglRHI](https://dev.epicgames.com/community/api/cms/videos/V_lglRHI/embed.html)
 
 ## On Your Own
 

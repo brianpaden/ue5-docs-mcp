@@ -4,20 +4,24 @@
 
 > Application Version: 5.8
 
-Placing samples accurately in the [Blend Graph](https://dev.epicgames.com/documentation/unreal-engine/blend-spaces-in-unreal-engine?application_version=5.8#blendgraph) can be slow and tedious, especially if you are not sure exactly what characteristics the animations have. **Blend Space Analysis** can be used to calculate a range of relevant properties, and to then automatically place your samples in the Blend Space.
+Accurately calculate and place your Blend Space samples using Blend Space Analysis.
+
+Placing samples accurately in the [Blend Graph](blend-spaces-in-unreal-engine.md#blendgraph) can be slow and tedious, especially if you are not sure exactly what characteristics the animations have. **Blend Space Analysis** can be used to calculate a range of relevant properties, and to then automatically place your samples in the Blend Space.
 
 This document provides an overview of the Blend Space Analysis system in Blend Spaces.
 
 #### Prerequisites
 
-* You have an understanding of [Blend Spaces](https://dev.epicgames.com/documentation/unreal-engine/blend-spaces-in-unreal-engine?application_version=5.8).
+* You have an understanding of [Blend Spaces](blend-spaces-in-unreal-engine.md).
 * Your project has a Skeletal Mesh character with the necessary imported animations to use as samples in the Blend Space graph.
 
-Blend Space Analysis cannot be used for Blend Space nodes created in Animation Blueprints.
+> [!NOTE]
+>
+> Blend Space Analysis cannot be used for Blend Space nodes created in Animation Blueprints.
 
 ## Enabling Analysis
 
-Blend Space Analysis can be enabled for all [Blend Space types](https://dev.epicgames.com/documentation/unreal-engine/blend-spaces-in-unreal-engine?application_version=5.8#blendspacecreationandtypes) by setting the analysis axis function properties located in the **Asset Details** panel. Setting the **Axis Function** to a value other than **None** will enable Blend Space Analysis, and the value to select depends on the kind of Blend Space you are creating. For example, if you are creating an [Aim Offset](https://dev.epicgames.com/documentation/unreal-engine/aim-offset-in-unreal-engine?application_version=5.8), then typically you may want to select **Orientation**.
+Blend Space Analysis can be enabled for all [Blend Space types](blend-spaces-in-unreal-engine.md#blendspacecreationandtypes) by setting the analysis axis function properties located in the **Asset Details** panel. Setting the **Axis Function** to a value other than **None** will enable Blend Space Analysis, and the value to select depends on the kind of Blend Space you are creating. For example, if you are creating an [Aim Offset](aim-offset-in-unreal-engine.md), then typically you may want to select **Orientation**.
 
 ![blend space analysis](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a94d67cb-75d4-4d03-b1b2-471eed556f49/enableanalysis.png)
 
@@ -61,13 +65,13 @@ The following are some examples of how you can use Blend Space Analysis to popul
 
 ### Aim Offset
 
-If you want to automatically place your [Aim Offset](https://dev.epicgames.com/documentation/unreal-engine/aim-offset-in-unreal-engine?application_version=5.8) samples, you can use Blend Space Analysis in the following way. This example will assume you have already created an Aim Offset Asset.
+If you want to automatically place your [Aim Offset](aim-offset-in-unreal-engine.md) samples, you can use Blend Space Analysis in the following way. This example will assume you have already created an Aim Offset Asset.
 
 In the Aim Offset Asset Details panel, locate both the **Horizontal Axis Function** and **Vertical Axis Function** properties and set them to **Orientation**.
 
 ![aim offset analysis orientation](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fc93321e-3feb-4677-b047-8a1dc1856fbe/aimoffset1.png)
 
-Additional [analysis properties](https://dev.epicgames.com/documentation/unreal-engine/automatic-blend-space-creation-in-unreal-engine?application_version=5.8#analysisproperties) will appear under each Axis Function. Under **Horizontal Axis**, set the following properties:
+Additional [analysis properties](automatic-blend-space-creation-in-unreal-engine.md#analysisproperties) will appear under each Axis Function. Under **Horizontal Axis**, set the following properties:
 
 * Set **Axis** to **Yaw**, which will analyze the selected Bone or Socket along its yaw (sideways) axis.
 * Set **Bone/Socket** to your character's **weapon** or **prop Bone** that the weapon attaches to. In most cases this will be the weapon bone on the right hand.
@@ -92,9 +96,9 @@ You can now drag in your samples from the **Asset Browser**. Doing this will ana
 Press **Ctrl** and move your cursor in the graph to preview the results.
 
 ![preview analysis results](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f9fceb7f-d47f-411b-ab90-ce342430326a/aimoffset5.gif)
-
-
-After analyzing your samples, you may need to adjust the axis ranges for your Blend Space so that they encompass your samples more accurately.
+> [!NOTE]
+>
+> After analyzing your samples, you may need to adjust the axis ranges for your Blend Space so that they encompass your samples more accurately.
 
 ### Locomotion
 

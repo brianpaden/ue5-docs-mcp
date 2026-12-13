@@ -1,6 +1,6 @@
 # Forwards Solve
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/ForwardsSolve
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/forwardssolve
 
 > Application Version: 5.8
 

@@ -1,6 +1,6 @@
 # Lerp Sampler
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/LerpSampler
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/lerpsampler
 
 > Application Version: 5.8
 

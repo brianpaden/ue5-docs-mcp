@@ -8,30 +8,14 @@
 
 This document provides an overview of using mipmapping for image sequences.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "As of 5.1, you can use the <a data-document-id=\"3233255\" href=\"https://dev.epicgames.com/documentation/unreal-engine/convert-media-into-the-exr-format-with-the-process-exr-tool-in-unreal-engine?application_version=5.8\">Process EXR tool</a> to generate <code>.exr</code> files with the correct settings to use with the <a href=\"working-with-media/integrating-media/media-plate\\\">Media Plate Actor</a>",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> As of 5.1, you can use the [Process EXR tool](convert-media-into-the-exr-format-with-the-process-exr-tool-in-unreal-engine.md) to generate `.exr` files with the correct settings to use with the [Media Plate Actor](working-with-media/integrating-media/media-plate\)
 
 ## Mipmaps
 
 Mipmaps are used in image sequences to reduce the amount of data loaded in.
 
-Mipmaps are not imported into the Engine as a normal texture, therefore there will not be a UAsset created for the EXR mipmaps. Due to this behavior, the mip levels need to be generated manually before using them in the Engine. See [Using Nuke and Python Scripts to Create EXR Mipmaps](https://dev.epicgames.com/documentation/unreal-engine/image-sequence-mipmapping-in-unreal-engine?application_version=5.8) for how to generate your own mipmaps.
+Mipmaps are not imported into the Engine as a normal texture, therefore there will not be a UAsset created for the EXR mipmaps. Due to this behavior, the mip levels need to be generated manually before using them in the Engine. See [Using Nuke and Python Scripts to Create EXR Mipmaps](image-sequence-mipmapping-in-unreal-engine.md) for how to generate your own mipmaps.
 
 ### Limitations
 
@@ -46,20 +30,10 @@ Mipmaps are not imported into the Engine as a normal texture, therefore there wi
 
 The mipmap file directory structure should look like this, which follows the Cineon naming convention and is the industry standard.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "Smoke_Element/2048x2048/Smoke_Element.00001.exr\n\tSmoke_Element/1024x1024/Smoke_Element.00001.exr\n\tSmoke_Element/512x512/Smoke_Element.00001.exr",
-  "lines_of_code": 3,
-  "id": 232940,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzI5NDAsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyOTowOSswMDowMCJ9--7f586647f2a3c6a3a0701bea6226ea2b037aa14c858bc9c9db96b04ff845469d",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+Smoke_Element/2048x2048/Smoke_Element.00001.exr
+	Smoke_Element/1024x1024/Smoke_Element.00001.exr
+	Smoke_Element/512x512/Smoke_Element.00001.exr
 ```
 
 File and folder names must follow these rules:
@@ -99,41 +73,39 @@ Nuke and Python scripts are available to aid you in the auto-generation of your 
 
 nukeMipMap.py
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "# All sequences need to live in a folder named after the resolution of the images.\n\t# Example - D:/Perforce/EXR_Sequences/Smoke/2048x2048/\n\t            D:/Perforce/EXR_Sequences/Smoke/1024x1024/\n\t\t\t\tD:/Perforce/EXR_Sequences/Smoke/512x512/\n\n\t# For GPU optimized streaming into Unreal all Exr image Sequences should be uncompressed.\n\t# You will only Get GPU acceleration for loading Exr files if they are uncompressed.\n\t# For faster loading into Unreal, the uncompressed format is preferable.\n\t# All mip levels need to be either compressed or uncompressed. Having one level compressed and another uncompressed will break the chain.\n\t# All mip levels need to be named exactly the same as the source.\n",
-  "lines_of_code": 98,
-  "id": 232941,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzI5NDEsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyOTowOSswMDowMCJ9--603bbbc3fa5bebe84d3a82e373f33fa444292feee85d9e0a5cb0d63addf82dd4",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+# All sequences need to live in a folder named after the resolution of the images.
+	# Example - D:/Perforce/EXR_Sequences/Smoke/2048x2048/
+	            D:/Perforce/EXR_Sequences/Smoke/1024x1024/
+				D:/Perforce/EXR_Sequences/Smoke/512x512/
+
+	# For GPU optimized streaming into Unreal all Exr image Sequences should be uncompressed.
+	# You will only Get GPU acceleration for loading Exr files if they are uncompressed.
+	# For faster loading into Unreal, the uncompressed format is preferable.
+	# All mip levels need to be either compressed or uncompressed. Having one level compressed and another uncompressed will break the chain.
+	# All mip levels need to be named exactly the same as the source.
 ```
+
+<!-- truncated: 10 of 98 lines --> — see [source](image-sequence-mipmapping-in-unreal-engine.md)
 
 [Unreal\_ExrMipMap\_GenerationExample.nk](https://d1iv7db44yhgxn.cloudfront.net/documentation/attachments/8deba72f-020a-4bbf-a8f8-3470395d8dd4/unreal_exrmipmap_generationexample.zip) is an example Nuke script with a tree already created for you. It demonstrates what folder structure is required for the mipmapping to generate the proper LOD scaling and displays the write node configuration without compression.
 
 Unreal\_ExrMipMap\_GenerationExample.nk
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "#! C:/Program Files/Nuke12.0v3/nuke-12.0.3.dll -nx\n\tversion 12.0 v3\n\tdefine_window_layout_xml {&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;\n\t&lt;layout version=&quot;1.0&quot;&gt;\n\t\t&lt;window x=&quot;-1&quot; y=&quot;-8&quot; w=&quot;2560&quot; h=&quot;1377&quot; maximized=&quot;1&quot; screen=&quot;0&quot;&gt;\n\t\t\t&lt;splitter orientation=&quot;1&quot;&gt;\n\t\t\t\t&lt;split size=&quot;40&quot;/&gt;\n\t\t\t\t\t&lt;dock id=&quot;&quot; hideTitles=&quot;1&quot; activePageId=&quot;Toolbar.1&quot;&gt;\n\t\t\t\t\t&lt;page id=&quot;Toolbar.1&quot;/&gt;\n\t\t\t\t\t&lt;/dock&gt;\n",
-  "lines_of_code": 175,
-  "id": 232942,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzI5NDIsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyOTowOSswMDowMCJ9--6dfd261677868a550602407adba1d032ab0611b8b5a618e9d0579f3c30220132",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+#! C:/Program Files/Nuke12.0v3/nuke-12.0.3.dll -nx
+	version 12.0 v3
+	define_window_layout_xml {<?xml version="1.0" encoding="UTF-8"?>
+	<layout version="1.0">
+		<window x="-1" y="-8" w="2560" h="1377" maximized="1" screen="0">
+			<splitter orientation="1">
+				<split size="40"/>
+					<dock id="" hideTitles="1" activePageId="Toolbar.1">
+					<page id="Toolbar.1"/>
+					</dock>
 ```
+
+<!-- truncated: 10 of 175 lines --> — see [source](image-sequence-mipmapping-in-unreal-engine.md)
 
 The generated image below displays an example screenshot of the `Unreal_ExrMipMap_GenerationExample.nk` script.
 
@@ -141,39 +113,21 @@ The generated image below displays an example screenshot of the `Unreal_ExrMipMa
 
 [autoGenEXR\_mipmap.py](https://d1iv7db44yhgxn.cloudfront.net/documentation/attachments/b2d3c781-5627-42ce-bc40-7a85d704677b/autogenexr_mipmap.zip) is a script for users who do not have Nuke. This Python script will automatically create the necessary folders in addition to scaling and writing out the mip levels to the disk.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "In order for this script to work, you will need to install the following free python modules <a href=\"https://pypi.org/project/numpy/\">numpy</a>,<a href=\"https://pypi.org/project/opencv-python/\">opencv</a>, and <a href=\"https://pypi.org/project/pytest-shutil/\">shutil</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> In order for this script to work, you will need to install the following free python modules [numpy](https://pypi.org/project/numpy/),[opencv](https://pypi.org/project/opencv-python/), and [shutil](https://pypi.org/project/pytest-shutil/).
 
 autoGenEXR\_mipmap.py
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "import os\n\tos.environ[&quot;OPENCV_IO_ENABLE_OPENEXR&quot;]=&quot;1&quot;\n\timport cv2 as cv\n\timport numpy as np\n\timport glob\n\timport shutil\n\n\tsetMipLevel = 3\n\tfileInDir = glob.glob(&quot;C:\\\\Users\\\\User\\\\Desktop\\\\smokeCards\\\\*.exr&quot;)\n\n",
-  "lines_of_code": 65,
-  "id": 232943,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMzI5NDMsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyOTowOSswMDowMCJ9--aeb7780e313d0b20317397231952ea533b3866e8f59c08ac457d503aa3547e9f",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+import os
+	os.environ["OPENCV_IO_ENABLE_OPENEXR"]="1"
+	import cv2 as cv
+	import numpy as np
+	import glob
+	import shutil
+
+	setMipLevel = 3
+	fileInDir = glob.glob("C:\\Users\\User\\Desktop\\smokeCards\\*.exr")
 ```
+
+<!-- truncated: 9 of 65 lines --> — see [source](image-sequence-mipmapping-in-unreal-engine.md)

@@ -4,28 +4,14 @@
 
 > Application Version: 5.8
 
+An overview of using Oodle Data to optimize delivering your package files to users.
+
 **Oodle Data** provides a compression format for `.pak` files and IOStore files. It is supplied as a plugin which should be enabled by default.
 
-![The Oodle Data plugin](https://dev.epicgames.com/community/api/documentation/image/3d351c36-e896-40ce-b4fa-bd08e49ba46e)
+![The Oodle Data plugin](https://dev.epicgames.com/community/api/documentation/image/4a22d722-44e2-4f5b-9e11-fee905a97968)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The parameters and settings for using Oodle Data with IOStore files are identical to those for .pak files in <strong>Unreal Engine</strong>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The parameters and settings for using Oodle Data with IOStore files are identical to those for .pak files in **Unreal Engine**.
 
 When packaging, you will know you are using Oodle Data if you see a log similar to the following, with your specific settings listed for method and level:
 
@@ -42,24 +28,8 @@ Oodle Data exposes two controls for managing the output: The **compression metho
 - The compression *method* trades off how small the data gets with how fast it is to decode.
 - The compression *level* determines how long it takes to encode the data.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The decoder at  runtime never needs to know what method was used.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The decoder at runtime never needs to know what method was used.
 
 ### Compression Methods
 
@@ -97,26 +67,10 @@ Compression Level is a number between -4 and 9, representing encoding speed. Com
 
 Due to various overrides, there are several different places where you need to enable and configure Oodle Data. The baseline method for enabling it is using the **Packaging** settings in the **Project Settings** window.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "In the Project Packaging settings, you will have to expand the <strong>Advanced</strong> parameters to see these.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> In the Project Packaging settings, you will have to expand the **Advanced** parameters to see these.
 
-![The Advanced Packaging Project settings that apply to Oodle Data](https://dev.epicgames.com/community/api/documentation/image/f41b4d20-b1fc-430d-b77c-34af90d6c778)
+![The Advanced Packaging Project settings that apply to Oodle Data](https://dev.epicgames.com/community/api/documentation/image/333c5894-eb1a-4da3-be8f-0e6efec22187)
 
 These settings can also be edited directly in your `BaseGame.ini` file under the `[/Script/UnrealEd.ProjectPackagingSettings]` header.
 
@@ -126,7 +80,7 @@ These are the relevant properties in the Project Packaging area, with the equiva
 
 | Property | .ini File Setting | Description |
 | --- | --- | --- |
-| Create compressed cooked packages | bCompressed | When enabled, Unreal will compress output packages unless overridden. |
+| Create compressed cooked packages | bCompressed | When enabled, the engine will compress output packages unless overridden. |
 | Pak File Compression Format(s) | PakFileCompressionFormats | Sets the list of compression formats. Set it to Oodle to use Oodle Data. |
 | Pak File Compression Commandline Options | PackageAdditionalCompressionOptions | Specifies additional options to pass to the compression format. For Oodle, we recommend this be set to `-compressionblocksize=256KB`. |
 | Use this Compression Format not hardware override | bForceUseProjectCompressionFormatIgnoreHardwareOverride | If set, the `HardwareCompressionFormat` in the `DataDrivenPlatformInfo.ini` file will be ignored, and these settings will be used. So, you could set things up using the above settings, use `HardwareCompressionFormat` to ignore them, and then ignore THAT with this setting, getting back to where you started. |
@@ -139,40 +93,25 @@ These are the relevant properties in the Project Packaging area, with the equiva
 
 In your `BaseGame.ini` file, this is a representative set of settings:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "[/Script/UnrealEd.ProjectPackagingSettings]\n    bCompressed=True\n    PakFileCompressionFormats=Oodle\n    PackageAdditionalCompressionOptions=-compressionblocksize=256KB\n    PackageCompressionMethod=Kraken\n    PackageCompressionLevel_Distribution=7\n    PackageCompressionLevel_TestShipping=5\n    PackageCompressionLevel_DebugDevelopment=3\n    bForceUseProjectCompressionFormatIgnoreHardwareOverride=False",
-  "lines_of_code": 9,
-  "id": 45819,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NTgxOSwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjQ0OjM1KzAwOjAwIn0=--d4023ff7b5a29cd363249b66164bdea6eaa18ed6419475c2cb38d6fd5a062556",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+[/Script/UnrealEd.ProjectPackagingSettings]
+    bCompressed=True
+    PakFileCompressionFormats=Oodle
+    PackageAdditionalCompressionOptions=-compressionblocksize=256KB
+    PackageCompressionMethod=Kraken
+    PackageCompressionLevel_Distribution=7
+    PackageCompressionLevel_TestShipping=5
+    PackageCompressionLevel_DebugDevelopment=3
+    bForceUseProjectCompressionFormatIgnoreHardwareOverride=False
 ```
 
 ### Platform-Specific Exceptions
 
 If a given target platform supports hardware data compression, it is likely exposed in the `DataDrivenPlatformInfo.ini` file in the platform's configuration directory, for example:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "[DataDrivenPlatformInfo]\n    HardwareCompressionFormat=Zlib",
-  "lines_of_code": 2,
-  "id": 45820,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NTgyMCwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjQ0OjM1KzAwOjAwIn0=--cce7d9873f5842d9bb512bce23144ccc8da83f2c847b4599a83c2df5e600c0b6",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+[DataDrivenPlatformInfo]
+    HardwareCompressionFormat=Zlib
 ```
 
 However, if you want to bypass the hardware data compression and use Oodle Data anyway, you can set `bForceUseProjectCompressionFormatIgnoreHardwareOverride=True` in the platform's `(Platform)Game.ini` file settings.

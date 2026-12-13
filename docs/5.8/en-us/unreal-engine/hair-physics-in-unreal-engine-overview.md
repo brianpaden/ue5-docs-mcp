@@ -1,8 +1,10 @@
 # Hair Physics Overview
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/hair-physics-in-unreal-engine---overview
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/hair-physics-in-unreal-engine-overview
 
 > Application Version: 5.8
+
+Learn about physics settings to use for hair simulation on grooms attached to your characters.
 
 Unreal Engine's Hair rendering and simulation system uses a strand-based workflow to render each individual strand of hair with physically accurate motion. It enables artists to simulate and render hundreds of thousands (or more) photoreal hairs in real-time for grooms created in DCC packages.
 Real hair and fur moves in a specific way when reacting to head and body movement, wind, gravity, and other forces. Achieving realistic hair and fur animation is generally accomplished by using a physics-based simulation. Running such a complex simulation at runtime can be very computationally expensive.
@@ -21,9 +23,11 @@ Simulation guides drive the shape and motion of the associated strands during ph
 
 Guides can be created in an external DCC package or inside the Unreal Engine editor. To automatically generate a guide, select the appropriate option in the **Import Options** window and select the percentage of strands that will be used for the guide.
 
-Unreal Engine will select a random sample from the total strands when auto-generating the rendering guide. Manually creating the guides can significantly improve the quality of the deformation.
+> [!NOTE]
+>
+> Unreal Engine will select a random sample from the total strands when auto-generating the rendering guide. Manually creating the guides can significantly improve the quality of the deformation.
 
-
+![Hair groom showing the lit and guide influences for the simulation](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a560db39-707f-416e-8033-227b10b7641f/hp-overview-2.png)
 
 Hair simulation in Unreal Engine is implemented as part of the Niagara Visual Effects system. The simulation is performed on the GPU, and the solver is based on the XPBD (Position-Based Simulation of Compliant Dynamics) method.
 
@@ -41,4 +45,6 @@ The system uses a mathematical model that best approximates the realistic behavi
 
 These models control how the strands will stretch, bend, and twist during simulation. The Cosserat Rod and Angular Spring methods are available within the groom asset physics properties.
 
-Learn more about hair simulation by going to the [Hair Rendering and Simulation](https://dev.epicgames.com/documentation/unreal-engine/hair-rendering-and-simulation-in-unreal-engine?application_version=5.8) documentation page.
+> [!NOTE]
+>
+> Learn more about hair simulation by going to the [Hair Rendering and Simulation](hair-rendering-and-simulation-in-unreal-engine.md) documentation page.

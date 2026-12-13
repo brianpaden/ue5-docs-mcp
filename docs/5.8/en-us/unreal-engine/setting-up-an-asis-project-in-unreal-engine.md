@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn how to set up your project using the ASIS template or adding ASIS to an existing project.
+
 When setting up your project to use Android Single Instance Service (ASIS) in your project, there are a couple of ways you can do this by:
 
 - Creating a new project from the **ASIS Template**.
@@ -15,8 +17,8 @@ Below you’ll find examples of both of these setups.
 
 ASIS-enabled projects require the following:
 
-- A source build of Unreal Engine 5.8 or later. ASIS cannot be used with a launcher (binary) install of the engine. The plugin modifies the engine’s Android platform code base (engine Android runtime and Java GameActivity-level integration. For licensees, you can access the source code through Perforce with your credentials, or for non-licensees, you can access source code through the Epic Games GitHub repository. Additionally, the plugin itself is located here, which is only present in a source build: `Engine\Restricted\LimitedAccess\Plugins\HMI`. For information on this procedure, see [Building Unreal Engine from Source](https://dev.epicgames.com/documentation/unreal-engine/building-unreal-engine-from-source?application_version=5.8).
-- Android SDK / NDK / JDK Setup the Android toolchain using these guides: [Automated Android SDK, NDK, and JDK Setup](https://dev.epicgames.com/documentation/unreal-engine/automated-android-sdk-ndk-and-jdk-setup-in-unreal-engine?application_version=5.8) (recommended) [Manual Android SDK Setup with Android Studio](https://dev.epicgames.com/documentation/unreal-engine/manual-android-sdk-setup-with-android-studio-for-unreal-engine?application_version=5.8)
+- A source build of Unreal Engine 5.8 or later. ASIS cannot be used with a launcher (binary) install of the engine. The plugin modifies the engine’s Android platform code base (engine Android runtime and Java GameActivity-level integration. For licensees, you can access the source code through Perforce with your credentials, or for non-licensees, you can access source code through the Epic Games GitHub repository. Additionally, the plugin itself is located here, which is only present in a source build: `Engine\Restricted\LimitedAccess\Plugins\HMI`. For information on this procedure, see [Building Unreal Engine from Source](building-unreal-engine-from-source.md).
+- Android SDK / NDK / JDK Setup the Android toolchain using these guides: [Automated Android SDK, NDK, and JDK Setup](automated-android-sdk-ndk-and-jdk-setup-in-unreal-engine.md) (recommended) [Manual Android SDK Setup with Android Studio](manual-android-sdk-setup-with-android-studio-for-unreal-engine.md)
 
 ## Create a New Project from the ASIS Template
 
@@ -40,31 +42,10 @@ The generated project will include these settings and plugins already set up for
 
 For more specifics about each of these, see the sections below.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If the HMI category does not appear in the Epic Games Project Browser, confirm you are running a source build that contains the ASIS plugin by checking if it’s there in the <code class=\"inline-code\">Engine/Restricted/LimitedAccess/Plugins/HMI/AndroidSingleInstanceService/</code> folder. ",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "The template only becomes available when the plugin is present in this folder.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> If the HMI category does not appear in the Epic Games Project Browser, confirm you are running a source build that contains the ASIS plugin by checking if it’s there in the `Engine/Restricted/LimitedAccess/Plugins/HMI/AndroidSingleInstanceService/` folder.
+>
+> The template only becomes available when the plugin is present in this folder.
 
 ## Add ASIS to an Existing Project
 
@@ -79,7 +60,7 @@ If you already have a project you want to use, you can set up the ASIS plugin ma
 
 Follow these steps to enable ASIS plugins for your project:
 
-1. Go to the main menu and select **Edit > Plugins**. Search for **AndroidSingleInstanceService** and enable it.
+1. Go to the main menu and select **Edit > Plugins**. Search for **AndroidSingleInstanceService** and enable it. > [!NOTE] > Enabling this plugin will automatically enable **MultiWindow** and **ModularViewports** plugins. These are required to use ASIS.
 2. Restart the editor when prompted.
 
 ### Configuring Staging Remap Settings
@@ -88,81 +69,28 @@ Because restricted plugins live under `Engine/Restricted/LimitedAccess/`, and th
 
 Locate your DefaultGame.ini configuration file in your `{Project}/Config/` folder and add the following under `[Staging]`:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "config",
-  "title": "",
-  "code_preview": "[Staging]\n+RemapDirectories=(From=&quot;Engine/Restricted/LimitedAccess/Plugins/HMI/AndroidSingleInstanceService&quot;, To=&quot;Engine/Plugins/HMI/AndroidSingleInstanceService&quot;)\n+RemapDirectories=(From=&quot;Engine/Restricted/LimitedAccess/Plugins/HMI/MultiWindow&quot;, To=&quot;Engine/Plugins/HMI/MultiWindow&quot;)",
-  "lines_of_code": 3,
-  "id": 225266,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMjUyNjYsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo1Mjo0NCswMDowMCJ9--b94535c548db642ce8d8abec766f2b0bb47ab04d88a624f6a33dd9837d6f95ea",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```ini
+[Staging]
++RemapDirectories=(From="Engine/Restricted/LimitedAccess/Plugins/HMI/AndroidSingleInstanceService", To="Engine/Plugins/HMI/AndroidSingleInstanceService")
++RemapDirectories=(From="Engine/Restricted/LimitedAccess/Plugins/HMI/MultiWindow", To="Engine/Plugins/HMI/MultiWindow")
 ```
 
 ### Selecting the ASIS Game Engine
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This is required for Render-Interval Control. ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> This is required for Render-Interval Control.
 
 In order to use the extra-view frame skipping that is implemented by `UGameEngine` subclass, you’ll need to edit the **DefaultEngine.ini** configuration file.
 
 Locate the DefaultEngine.ini configuration file in your `{Project}/Config/` folder, and add the following to `[/Script/Engine.Engine]`:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "config",
-  "title": "",
-  "code_preview": "[/Script/Engine.Engine]\nGameEngine=/Script/AndroidSingleInstanceService.AsisGameEngine",
-  "lines_of_code": 2,
-  "id": 225267,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMjUyNjcsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo1Mjo0NCswMDowMCJ9--0bb3655242216c30fabcd734e85fa3300bb72fe4383da782de020095372dc21f",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```ini
+[/Script/Engine.Engine]
+GameEngine=/Script/AndroidSingleInstanceService.AsisGameEngine
 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If your project already ships a custom GameEngine, derive it from <code class=\"inline-code\">UAsisGameEngine</code> instead of <code class=\"inline-code\">UGameEngine</code>. This will ensure that per-view render intervals are still honored. ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If your project already ships a custom GameEngine, derive it from `UAsisGameEngine` instead of `UGameEngine`. This will ensure that per-view render intervals are still honored.
 
 ### Configuring the Plugin Setting
 
@@ -176,37 +104,12 @@ In the main menu under **Edit > Project Settings** in the Plugins category, loca
 | **Compile ASISProject** | Also builds the standalone example client (`ExampleUseCase_{Project}`) during packaging. |
 | **Enable asis libs generation** | Emits the `asiscommon` / `asisclientlib` AARs (and source JARs) that clients link against. |
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "These settings also map to the <code class=\"inline-code\">UAndroidSingleInstanceServiceRuntimeSettings</code> section and are written to the <b>DefaultEngine.ini</b> configuration file. ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> These settings also map to the `UAndroidSingleInstanceServiceRuntimeSettings` section and are written to the **DefaultEngine.ini** configuration file.
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "config",
-  "title": "",
-  "code_preview": "[/Script/AndroidSingleInstanceServiceEditor.AndroidSingleInstanceServiceRuntimeSettings]\nbEnableASISPlugin=True\nbCompileASISProject=True\nbEnableAsisLibGeneration=True",
-  "lines_of_code": 4,
-  "id": 225268,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMjUyNjgsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo1Mjo0NCswMDowMCJ9--8de8420a62901a112ccfe15e38a9f3df8466e8588a1c81c4cec14139a82d3f73",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```ini
+[/Script/AndroidSingleInstanceServiceEditor.AndroidSingleInstanceServiceRuntimeSettings]
+bEnableASISPlugin=True
+bCompileASISProject=True
+bEnableAsisLibGeneration=True
 ```

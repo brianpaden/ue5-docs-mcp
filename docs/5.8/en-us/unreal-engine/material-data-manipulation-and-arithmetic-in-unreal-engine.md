@@ -4,12 +4,14 @@
 
 > Application Version: 5.8
 
-The [Material Data Types](https://dev.epicgames.com/documentation/unreal-engine/material-data-types-in-unreal-engine?application_version=5.8) page introduced the four ways data is represented in the Material Editor. To create Materials effectively it is necessary not only to know these data types, but also how to manipulate data and control the way information travels through your Material Graph.
+Techniques for manipulating data types, and performing arithmetic in a Material graph.
+
+The [Material Data Types](material-data-types-in-unreal-engine.md) page introduced the four ways data is represented in the Material Editor. To create Materials effectively it is necessary not only to know these data types, but also how to manipulate data and control the way information travels through your Material Graph.
 
 Two topics are discussed in this document.
 
-1. [Manipulating data types](https://dev.epicgames.com/documentation/unreal-engine/material-data-manipulation-and-arithmetic-in-unreal-engine?application_version=5.8#manipulatingdatatypes): How to combine floats into a multi-channel vector, and conversely, how to isolate information out of a larger data type.
-2. [Material Graph arithmetic](https://dev.epicgames.com/documentation/unreal-engine/material-data-manipulation-and-arithmetic-in-unreal-engine?application_version=5.8#materialgrapharithmetic): Rules and processes for performing arithmetic operations in a Material with different data types.
+1. [Manipulating data types](material-data-manipulation-and-arithmetic-in-unreal-engine.md#manipulatingdatatypes): How to combine floats into a multi-channel vector, and conversely, how to isolate information out of a larger data type.
+2. [Material Graph arithmetic](material-data-manipulation-and-arithmetic-in-unreal-engine.md#materialgrapharithmetic): Rules and processes for performing arithmetic operations in a Material with different data types.
 
 ## Manipulating Data Types
 
@@ -49,13 +51,15 @@ The AppendVector expression combines data in the order it is attached to the nod
 
 ### AppendMany
 
-**AppendMany** is a [Material Function](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-functions-overview?application_version=5.8) that works the same way as the AppendVector expression, but can combine up to four separate float/scalar values into a multi-channel vector.
+**AppendMany** is a [Material Function](unreal-engine-material-functions-overview.md) that works the same way as the AppendVector expression, but can combine up to four separate float/scalar values into a multi-channel vector.
 
 ![AppendMany Material Function](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6ea0ecf5-3da3-4554-877d-05fc547ced71/append-many.png)
 
 One added benefit of the AppendMany function is that it provides three different output pins. This gives you access to some or all of the appended channels, depending on what you need for a given situation.
 
-The AppendMany node only accepts float/scalar values on its inputs. If you pass a float2, float3, or float4 into the AppendMany node, all but the first value is discarded.
+> [!NOTE]
+>
+> The AppendMany node only accepts float/scalar values on its inputs. If you pass a float2, float3, or float4 into the AppendMany node, all but the first value is discarded.
 
 ### Component Mask
 
@@ -164,5 +168,5 @@ Since the float is now the top number in the subtraction node, each arithmetic o
 
 The concepts and techniques on this page are a key component in most of the Material Graph logic you will use to create Materials. The reference pages linked below can help you increase your understanding of math and data manipulation operations in the Material Editor.
 
-* [Math Material Expressions](https://dev.epicgames.com/documentation/unreal-engine/math-material-expressions-in-unreal-engine?application_version=5.8)
-* [Vector Operation Expressions](https://dev.epicgames.com/documentation/unreal-engine/vector-operation-material-expressions-in-unreal-engine?application_version=5.8)
+* [Math Material Expressions](math-material-expressions-in-unreal-engine.md)
+* [Vector Operation Expressions](vector-operation-material-expressions-in-unreal-engine.md)

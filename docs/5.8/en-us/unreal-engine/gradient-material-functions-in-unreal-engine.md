@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Procedurally generated gradients to add to your materials, eliminating the need for textures and saving memory.
+
 The Gradient functions produce procedurally generated gradients made from Texture coordinate expressions. They save memory over having to create a texture-based gradient.
 
 ## Gradient Functions

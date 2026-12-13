@@ -1,6 +1,6 @@
 # LawOfCosine
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/LawOfCosine
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/lawofcosine
 
 > Application Version: 5.8
 

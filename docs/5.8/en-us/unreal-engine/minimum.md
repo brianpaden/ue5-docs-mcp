@@ -1,8 +1,10 @@
 # Minimum
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Minimum
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/minimum
 
 > Application Version: 5.8
+
+Returns the smaller of the two values Returns the smaller of the two values for each component
 
 ### Description
 

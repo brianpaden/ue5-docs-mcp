@@ -4,49 +4,16 @@
 
 > Application Version: 5.8
 
+A run down of all the features and settings of Lightmass.
+
 ![Banner image](https://dev.epicgames.com/community/api/documentation/image/04e35fba-d160-422d-a728-ab754db65f41)
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 2977,
-  "excerpt_assignment_id": 4452,
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<strong>Lightmass</strong> creates lightmaps with complex light interactions like area shadowing and diffuse interreflection.  It is used to precompute portions of the lighting contribution of lights with stationary and static mobility.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "17WG",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+**Lightmass** creates lightmaps with complex light interactions like area shadowing and diffuse interreflection. It is used to precompute portions of the lighting contribution of lights with stationary and static mobility.
 
 Communication between the Editor and Lightmass is handled by the **Swarm Agent**, which manages the lighting build locally and can also distribute the lighting build to remote machines. The Swarm Agent, which opens minimized by default, also tracks lighting build progress and keeps you up to date with which machines are working for you, what they are working on, and how many threads each one is using.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To build lighting with Lightmass, your project needs <strong>Allow Static Lighting</strong> enabled in <strong>Project Settings &gt; Engine &gt; Rendering</strong>. Projects created without a template have it disabled.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> To build lighting with Lightmass, your project needs **Allow Static Lighting** enabled in **Project Settings > Engine > Rendering**. Projects created without a template have it disabled.
 
 A sample image of the Swarm Agent is pictured below (the bar near the bottom shows how much of the build is complete).
 
@@ -82,7 +49,7 @@ Bounced lighting picks up the diffuse color of the underlying material, as you c
 
 ### Character lighting
 
-Lightmass places samples in a uniform 3d grid inside the [Lightmass Importance Volume](https://dev.epicgames.com/documentation/unreal-engine/cpu-lightmass-global-illumination-in-unreal-engine?application_version=5.8#lightmass-importance-volume) at a low resolution, and also on top of upward facing surfaces that characters are likely to walk on, at a higher resolution. Each lighting sample captures indirect lighting from all directions, but not direct lighting.
+Lightmass places samples in a uniform 3d grid inside the [Lightmass Importance Volume](cpu-lightmass-global-illumination-in-unreal-engine.md#lightmass-importance-volume) at a low resolution, and also on top of upward facing surfaces that characters are likely to walk on, at a higher resolution. Each lighting sample captures indirect lighting from all directions, but not direct lighting.
 
 The first image is a debug visualization of lighting samples placed above the floor, the second image is the same scene in Lit mode. Notice how the samples above the red tapestry picked up the red bounced light. The samples are visualized as a single color, but they really capture lighting from all directions.
 
@@ -94,26 +61,10 @@ The Indirect Lighting Cache then interpolates the indirect lighting for a movabl
 
 ![Enabling Volume Lightning Samples in the Viewport](https://dev.epicgames.com/community/api/documentation/image/7f0cc4e0-19c1-416d-b9c4-fcd3b531b940)
 
-For more information, see the [Indirect Lighting Cache](https://dev.epicgames.com/documentation/unreal-engine/indirect-lighting-cache-in-unreal-engine?application_version=5.8) documentation.
+For more information, see the [Indirect Lighting Cache](indirect-lighting-cache-in-unreal-engine.md) documentation.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "This section describes the <strong>Sparse Volume Lighting Samples</strong> method. By default, levels use Volumetric Lightmaps instead, which place samples throughout the Lightmass Importance Volume and interpolate them on the GPU. You can change the method with the <strong>Volume Lighting Method</strong> in World Settings.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> This section describes the **Sparse Volume Lighting Samples** method. By default, levels use Volumetric Lightmaps instead, which place samples throughout the Lightmass Importance Volume and interpolate them on the GPU. You can change the method with the **Volume Lighting Method** in World Settings.
 
 #### Limitations
 
@@ -164,11 +115,11 @@ Lightmass takes the opacity mask of BLEND\_Masked Materials into account when ca
 
 ### Bent Normal sky occlusion
 
-Lightmass generates directional occlusion in the form of a bent normal whenever a [Sky Light](https://dev.epicgames.com/documentation/unreal-engine/sky-lights-in-unreal-engine?application_version=5.8) with Stationary Mobility is enabled.
+Lightmass generates directional occlusion in the form of a bent normal whenever a [Sky Light](sky-lights-in-unreal-engine.md) with Stationary Mobility is enabled.
 
 ### Distance field shadowmaps
 
-Lightmass computes distance field shadowmaps for [Stationary Lights](https://dev.epicgames.com/documentation/unreal-engine/stationary-light-mobility-in-unreal-engine?application_version=5.8). Distance field shadow maps maintain their curvy shape very well even under lower resolutions; however they do not support area shadowing or translucent shadows.
+Lightmass computes distance field shadowmaps for [Stationary Lights](stationary-light-mobility-in-unreal-engine.md). Distance field shadow maps maintain their curvy shape very well even under lower resolutions; however they do not support area shadowing or translucent shadows.
 
 ## Features for Static Lights Only
 
@@ -248,24 +199,8 @@ The **Unlit** view mode is useful for viewing the Diffuse term. The scene in the
 
 Using the editor's color picker on several parts of the unlit image, we can see that the scene in the first image has diffuse values around 0.5, while the scene in the second image has diffuse values around 0.08. Looking at the histogram of these unlit images in Photoshop gives a good idea of the distribution of the diffuse textures.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Photoshop shows you color values in gamma space, so a value of 186 (.73) is actually halfway between black and white, NOT a value of 127 (.5).* The first image shows what the histogram should look like to get noticeable lighting.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Photoshop shows you color values in gamma space, so a value of 186 (.73) is actually halfway between black and white, NOT a value of 127 (.5).\* The first image shows what the histogram should look like to get noticeable lighting.
 
 ![Histogram](https://dev.epicgames.com/community/api/documentation/image/e09b0fc4-e33a-4a95-a4a7-e438ddf9d0bb)
 
@@ -291,7 +226,7 @@ Using texture lightmaps with high resolution is the best way to get detailed, qu
 There are several ways to improve your Lightmass build times:
 
 *Only have high resolution lightmaps in areas that have high-frequency (quickly changing) lighting. Reduce the lightmap resolution for Brush surfaces and Static Meshes that are not in direct lighting or affected by sharp indirect shadows. This will give you high resolution shadows in the areas that are most noticeable.* Surfaces that are never visible to the player should be set to the lowest possible lightmap resolution.
- *Use a [Lightmass Importance Volume](https://dev.epicgames.com/documentation/unreal-engine/cpu-lightmass-global-illumination-in-unreal-engine?application_version=5.8#lightmass-importance-volume) to contain the areas that are most important (just around the playable area).* Optimize the lightmap resolutions across the map so that build time for meshes is more even. The lighting build can never be faster than the slowest single object, regardless of how many machines are doing the distributed build. Avoid large continuous meshes that surround a large part of the level and with high lightmap resolution. You will get better build times if you break these up into more modular pieces, especially on machines with many cores.
+ *Use a [Lightmass Importance Volume](cpu-lightmass-global-illumination-in-unreal-engine.md#lightmass-importance-volume) to contain the areas that are most important (just around the playable area).* Optimize the lightmap resolutions across the map so that build time for meshes is more even. The lighting build can never be faster than the slowest single object, regardless of how many machines are doing the distributed build. Avoid large continuous meshes that surround a large part of the level and with high lightmap resolution. You will get better build times if you break these up into more modular pieces, especially on machines with many cores.
 \* Meshes with a lot of self-occlusion will take longer to build, for example a rug with many layers parallel to each other will take much longer to build than a flat floor.
 
 The **Lighting Build Info** dialog is a very important tool for improving lighting build times. First, build lighting in the level that you want to see stats for. Then, open the dialog under **Build > Lighting Info > Lighting StaticMesh Info**. Change the drop down to **Lighting Build Info**. This will show a sorted list of meshes and how long they took to compute lighting for.
@@ -302,26 +237,7 @@ The **Lighting Build Info** dialog is a very important tool for improving lighti
 
 ### Lightmass Importance Volume
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 2978,
-  "excerpt_assignment_id": 4453,
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Many maps have meshes out to the edge of the grid in the editor, but the actual playable area that needs high quality lighting is much smaller. Lightmass emits photons based on the size of the level, so those background meshes will greatly increase the number of photons that need to be emitted, and lighting build times will increase. The Lightmass Importance Volume controls the area that Lightmass emits photons in, allowing you to concentrate it only on the area that needs detailed indirect lighting. Areas outside the importance volume get only one bounce of indirect lighting at a lower quality.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "gXv9",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+Many maps have meshes out to the edge of the grid in the editor, but the actual playable area that needs high quality lighting is much smaller. Lightmass emits photons based on the size of the level, so those background meshes will greatly increase the number of photons that need to be emitted, and lighting build times will increase. The Lightmass Importance Volume controls the area that Lightmass emits photons in, allowing you to concentrate it only on the area that needs detailed indirect lighting. Areas outside the importance volume get only one bounce of indirect lighting at a lower quality.
 
 An overhead wireframe view of a multiplayer map is shown in the first image. The actual playable area that needs high quality lighting is the small green blob at the center.
 
@@ -331,116 +247,19 @@ In the second image, a close-up of the playable area of the multiplayer map is s
 | --- | --- |
 | ![An overhead wireframe view of a multiplayer map](https://dev.epicgames.com/community/api/documentation/image/612dcf6f-8f30-431c-afd9-1cbf9454da27) | ![A close-up of the playable area of the multiplayer map](https://dev.epicgames.com/community/api/documentation/image/9fe3f49a-d6af-4f4a-84da-a1ded33837f2) |
 
-```json
-{
-  "type": "include",
-  "excerpt_id": 2979,
-  "excerpt_assignment_id": 4454,
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can add a Lightmass Importance Volume to a level by dragging a <strong>Lightmass Importance Volume</strong> object from the <strong>Volumes</strong> tab of the <strong>Place Actors</strong> panel into the level then scaling it to the needed size.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 27102753,
-      "caption": "",
-      "alt_text": "Adding a Lightmass Importance Volume to a level",
-      "image": {
-        "id": 27102753,
-        "file_name": "37-lightmass-global-illum-add-lightmass-volume.png",
-        "file_size": 304855,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T21:52:09.214+00:00",
-        "height": 400,
-        "width": 900,
-        "storage_key": "9d2edac5-2226-497c-9995-c691d9018078",
-        "context": "documentation"
-      },
-      "storage_key": "9d2edac5-2226-497c-9995-c691d9018078",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "You can also convert a Brush into a Lightmass Importance Volume by clicking the <strong>Convert Actor</strong> drop down box inside the <strong>Details</strong> panel under <strong>Actor</strong>.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 27102754,
-      "caption": "",
-      "alt_text": "Convert a Bush into a Lightmass Importance Volume",
-      "image": {
-        "id": 27102754,
-        "file_name": "38-lightmass-global-illum-convert-brush-actor.png",
-        "file_size": 29177,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T21:52:09.493+00:00",
-        "height": 410,
-        "width": 450,
-        "storage_key": "6c3a4af3-5dc2-48db-85b1-81875937daa7",
-        "context": "documentation"
-      },
-      "storage_key": "6c3a4af3-5dc2-48db-85b1-81875937daa7",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "After clicking the drop down box, a menu will appear where you can select the type of Actor to replace the Brush with.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 27102755,
-      "caption": "",
-      "alt_text": "The drop down box of convert settings",
-      "image": {
-        "id": 27102755,
-        "file_name": "39-lightmass-global-illum-convert-dropdown.png",
-        "file_size": 21119,
-        "content_type": "image/png",
-        "created_at": "2026-11-09T21:52:09.568+00:00",
-        "height": 494,
-        "width": 280,
-        "storage_key": "32ca1b3d-7514-4f18-9c4c-da8deb5c2945",
-        "context": "documentation"
-      },
-      "storage_key": "32ca1b3d-7514-4f18-9c4c-da8deb5c2945",
-      "context": "documentation",
-      "width": null,
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "If you place multiple Lightmass Importance Volumes, most of the lighting work will be done with a bounding box that contains all of them.  However, Volume Lighting Samples are only placed inside the smaller volumes.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "excerpt_hash_id": "Mg7o",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+You can add a Lightmass Importance Volume to a level by dragging a **Lightmass Importance Volume** object from the **Volumes** tab of the **Place Actors** panel into the level then scaling it to the needed size.
+
+![Adding a Lightmass Importance Volume to a level](https://dev.epicgames.com/community/api/documentation/image/9d2edac5-2226-497c-9995-c691d9018078)
+
+You can also convert a Brush into a Lightmass Importance Volume by clicking the **Convert Actor** drop down box inside the **Details** panel under **Actor**.
+
+![Convert a Bush into a Lightmass Importance Volume](https://dev.epicgames.com/community/api/documentation/image/6c3a4af3-5dc2-48db-85b1-81875937daa7)
+
+After clicking the drop down box, a menu will appear where you can select the type of Actor to replace the Brush with.
+
+![The drop down box of convert settings](https://dev.epicgames.com/community/api/documentation/image/32ca1b3d-7514-4f18-9c4c-da8deb5c2945)
+
+If you place multiple Lightmass Importance Volumes, most of the lighting work will be done with a bounding box that contains all of them. However, Volume Lighting Samples are only placed inside the smaller volumes.
 
 ### World Settings
 
@@ -514,7 +333,7 @@ Below are Lightmass settings that can be adjusted on a **Brush** added from the 
 
 Below are the Lightmass settings that can be adjusted inside a Material for the Base Node under the **Details** panel.
 
-For more information on the Material Editor, see the [Material Editor User Guide](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-editor-user-guide?application_version=5.8).
+For more information on the Material Editor, see the [Material Editor User Guide](unreal-engine-material-editor-user-guide.md).
 
 ![Lightmass settings for the Materials](https://dev.epicgames.com/community/api/documentation/image/f4dbea41-2e3a-4e3c-ac8b-6f03c0480f2b)
 

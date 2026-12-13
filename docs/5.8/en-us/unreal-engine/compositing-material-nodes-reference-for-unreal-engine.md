@@ -4,20 +4,26 @@
 
 > Application Version: 5.8
 
+Product documentation including reference and guides for Unreal Engine
+
 To make compositing easier, UE5 has a series of nodes to serve some of the most common compositing operations. Here, each one is briefly highlighted and has an explanation of its purpose.
+
+![Material Nodes Example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d4b7e60f-2676-4418-a5a7-5aeafb354682/01-composure-element-blueprint.png)
 
 Click image to expand.
 
-The compositing material nodes expect a **float4** input, so make sure you're passing in **RGBA** and not just **RGB**.
+> [!NOTE]
+>
+> The compositing material nodes expect a **float4** input, so make sure you're passing in **RGBA** and not just **RGB**.
 
 ## Over
 
 This node layers one image (A) over another (B), using the alpha from input A.
 
 ![Over Node](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/aa1a91a7-2377-492f-8a38-55cd7c98f259/02-over-node.png "Over Node")
-
-
-This node expects that the input color channels are pre-multiplied with the image's alpha.
+> [!NOTE]
+>
+> This node expects that the input color channels are pre-multiplied with the image's alpha.
 
 ## In
 

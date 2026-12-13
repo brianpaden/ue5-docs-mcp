@@ -4,15 +4,23 @@
 
 > Application Version: 5.8
 
+Console commands specific to displaying game statistics
+
 To profile their **Unreal Engine (UE)** projects, developers can enter the following **stat commands** into the console while running their game in **Play In Editor (PIE)** mode.
+
+![stat-in-pie.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9d19c6fd-781e-4bad-a041-5e092919d33d/stat-in-pie.png)
 
 Click for full image.
 
 To locate a stat command from the Editor's **Stat** menu, select the dropdown arrow next to the **Viewport Setting** button.
 
+![stat-editor.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0fc13b97-5375-442e-923c-1fd9d74f7b96/stat-editor.png)
+
 Click for full image.
 
-Running the editor with the `LOG` command enables developers to record useful information from a stat **dump**, and to do so, enable the editor (game project) to generate a log file by running it with the `LOG` command (for example, `UnrealEditor.exe -silent LOG=MyLog.txt`).
+> [!NOTE]
+>
+> Running the editor with the `LOG` command enables developers to record useful information from a stat **dump**, and to do so, enable the editor (game project) to generate a log file by running it with the `LOG` command (for example, `UnrealEditor.exe -silent LOG=MyLog.txt`).
 
 ## Stat Command Table
 
@@ -52,7 +60,7 @@ Type `stat` followed by a space and any of these commands to activate them:
 | **InitViews** | Displays information on how long visibility culling took and how effective it was. Visible section count is the single most important stat with respect to rendering thread performance, and that is dominated by Visible Static Mesh Elements under STAT INITVIEWS; however, Visible Dynamic Primitives also factors in. |
 | **KismetCompiler** | Displays Kismet Compiler information. |
 | **KismetReinstancer** | Displays Kismet Reinstancer information. |
-| **[Levels](https://dev.epicgames.com/documentation/unreal-engine/stat-commands-in-unreal-engine?application_version=5.8#levels)** | Displays Level Streaming information. |
+| **[Levels](stat-commands-in-unreal-engine.md#levels)** | Displays Level Streaming information. |
 | **LightRendering** | Gives feedback on how long lighting and shadows are taking to render. |
 | **LinkerCount** | Displays Linker counter. |
 | **LinkerLoad** | Displays Linker Load information. |
@@ -99,9 +107,9 @@ Type `stat` followed by a space and any of these commands to activate them:
 | **Sounds** | `<?> <sort=distance|class|name|waves|default> <-debug> <off>`   Shows active SoundCues and SoundWaves. |
 | **SoundWaves** | Shows active SoundWaves. |
 | **SplitScreen** | Shows Split Screen information. |
-| **[StartFile](https://dev.epicgames.com/documentation/unreal-engine/stat-commands-in-unreal-engine?application_version=5.8#startfile)** | Starts a statistics capture, creating a new file in the Profiling directory.  Stop this operation with the **stat StopFile** command. |
+| **[StartFile](stat-commands-in-unreal-engine.md#startfile)** | Starts a statistics capture, creating a new file in the Profiling directory.  [!NOTE]  Stop this operation with the **stat StopFile** command. |
 | **StatSystem** | Shows performance and memory information for the Stat System. |
-| **[StopFile](https://dev.epicgames.com/documentation/unreal-engine/stat-commands-in-unreal-engine?application_version=5.8#stopfile)** | Finishes statistics capture that was started by the **stat StartFile** command, closing the file that was created in the Profiling directory. |
+| **[StopFile](stat-commands-in-unreal-engine.md#stopfile)** | Finishes statistics capture that was started by the **stat StartFile** command, closing the file that was created in the Profiling directory. |
 | **Streaming** | Displays basic statistics on streaming assets, like how much memory streaming textures are using, or how many streaming textures there are in the scene. |
 | **StreamingDetails** | More detailed statistics on streaming, like breaking down general texture streaming into more specific groups (lightmaps, static textures, and dynamic textures). |
 | **StreamingOverview** | Shows an overview of statistics on streaming assets. |
@@ -115,7 +123,7 @@ Type `stat` followed by a space and any of these commands to activate them:
 | **Tickables** | Shows performance statistics for Tickables. |
 | **TickGroups** | Shows performance statistics for Tick groups. |
 | **UI** | Shows UI performance information. |
-| **[Unit](https://dev.epicgames.com/documentation/unreal-engine/stat-commands-in-unreal-engine?application_version=5.8#unit)** | Overall frame time as well as the game thread, rendering thread, and GPU times.  This is a great stat command to start with because it helps developers focus their profiling work. |
+| **[Unit](stat-commands-in-unreal-engine.md#unit)** | Overall frame time as well as the game thread, rendering thread, and GPU times.  [!NOTE]  This is a great stat command to start with because it helps developers focus their profiling work. |
 | **UnitGraph** | To see a graph with the stat unit data, use **stat Raw** to see the unfiltered data. |
 | **UObjectHash** | Displays hashed UObject information. |
 | **UObjects** | Shows performance statistics for UObjects in the game. |
@@ -132,7 +140,7 @@ This command is useful for developers wanting to view a list of currently activ
 
 #### Usage
 
-To view streaming level information, enter `stat levels` into **PIE Console**. To determine what state a level is in, refer to the [Level Color Codes](https://dev.epicgames.com/documentation/unreal-engine/stat-commands-in-unreal-engine?application_version=5.8#levelcolorcodes) table below.
+To view streaming level information, enter `stat levels` into **PIE Console**. To determine what state a level is in, refer to the [Level Color Codes](stat-commands-in-unreal-engine.md#levelcolorcodes) table below.
 
 ##### Level Color Codes
 
@@ -149,6 +157,8 @@ To view streaming level information, enter `stat levels` into **PIE Console**. T
 
 ### StartFile
 
+![stat-startfile.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5abe90f6-6fec-47fe-a9ac-d24b2057a5f4/stat-startfile.png)
+
 Click for full image.
 
 The **stat startfile** command starts a statistics capture, and creates a new file in a **Profiling** directory. Typically, the engine saves statistics captures under `<PROJECT_DIRECTORY>\Saved\Profiling\UnrealStats`.
@@ -161,7 +171,9 @@ To profile a project's performance with **Session Frontend Profiler,** capture s
 
 To capture and log statistics to a `*.uestats` file, enter `stat startfile` into **PIE Console**.
 
-To prevent `StartFile` from bloating the disk with large `uestats` files, run `stat StopFile`. Additionally, even if PIE Mode is closed, `StartFile` continues running in the background, which can result in bloated log files, so make sure to run the `StopFile` command to stop logging the project's performance.
+> [!WARNING]
+>
+> To prevent `StartFile` from bloating the disk with large `uestats` files, run `stat StopFile`. Additionally, even if PIE Mode is closed, `StartFile` continues running in the background, which can result in bloated log files, so make sure to run the `StopFile` command to stop logging the project's performance.
 
 #### Loading Statistics
 
@@ -174,9 +186,13 @@ To load statistics into **Session Frontend Profiler**:
 
 ##### End Result
 
-After **Session Frontend** loads the file, the capture data is visible in the **Profiler** for further analysis. Read the [Profiler Tool Reference](https://dev.epicgames.com/documentation/unreal-engine/using-the-unreal-frontend-tool?application_version=5.8) to learn more about reviewing profile captures in **Session Frontend**.
+After **Session Frontend** loads the file, the capture data is visible in the **Profiler** for further analysis. Read the [Profiler Tool Reference](using-the-unreal-frontend-tool.md) to learn more about reviewing profile captures in **Session Frontend**.
+
+- [Unreal Frontend](using-the-unreal-frontend-tool.md) — Tool for managing applications and deploying to consoles.
 
 ### StopFile
+
+![stat-stopfile.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e4ae5636-a7c5-402f-a082-e1111fb08f15/stat-stopfile.png)
 
 Click for full image.
 
@@ -195,6 +211,8 @@ To stop capturing and logging statistics, enter `stat stopfile` into **PIE C
 #### Use Case
 
 Typically, developers want to determine if a bottleneck (negative performance impact) exists in the **Game** thread, in the **Draw** (rendering) thread, or on the **GPU**.
+
+![stat-unit.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f8f994a8-9026-4b3b-9be3-3ea5110fdbf5/stat-unit.png)
 
 Click for full image.
 

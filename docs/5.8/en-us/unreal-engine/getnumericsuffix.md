@@ -1,6 +1,6 @@
 # Get Numeric Suffix
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetNumericSuffix
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getnumericsuffix
 
 > Application Version: 5.8
 

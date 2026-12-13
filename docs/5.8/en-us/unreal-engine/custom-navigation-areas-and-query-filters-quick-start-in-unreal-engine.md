@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This guide shows how to use Custom Areas and Query Filters with the Navigation System.
+
 ## Overview
 
 Unreal Engine's **Navigation System** allows Agents to traverse the Level using a **Navigation Mesh** for pathfinding.

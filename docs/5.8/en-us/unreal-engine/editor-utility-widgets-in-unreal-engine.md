@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview and usage instructions for Editor Utility Widgets.
+
 If you want to modify the User Interface (UI) of the **Unreal Editor**, you can use **Editor Utility Widgets** to add new UI elements. Editor Utility Widgets are based on **Unreal Motion Graphics** (UMG), so you can set up Widgets in a Blueprint like you would for any other UMG Widget Blueprint.
 
 These Widgets are specifically for the Editor UI, and you can use them to create custom Editor tabs. You can then select these custom tabs from the Windows menu, like you would select existing Editor tabs.
@@ -17,6 +19,8 @@ These Widgets are specifically for the Editor UI, and you can use them to create
 
    ![Name your Editor Utility Widget Asset](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bff14ee9-2a4e-44f9-a6cd-7c1eb03cdfb1/ue5_1-02-name-asset.png "Name your Editor Utility Widget Asset")
 3. Edit your Widget Blueprint as needed.
+
+   ![Edit your Widget Blueprint as needed](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0fb050e6-17c5-4962-b68b-d52fe45e0bd4/ue5_1-03-edit-widget-blueprint.png)
 4. Right-click the **Editor Utility Widget Asset** and select **Run Editor Utility Widget** to open an Editor tab with your Editor Utility displayed. The tab is only dockable with Level Editor tabs.
 
    ![Run Editor Utility Widget](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/dc4a3195-88a9-4d5e-af10-e62e8cfe84f0/ue5_1-04-run-editor-utility-widget.png "Run Editor Utility Widget")

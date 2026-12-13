@@ -1,6 +1,6 @@
 # LessEqual
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/LessEqual
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/lessequal
 
 > Application Version: 5.8
 

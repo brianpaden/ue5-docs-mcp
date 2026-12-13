@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A collection of topics on the global illumination options available to choose from.
+
 **Global illumination** (sometimes referred to as indirect lighting and indirect illumination) simulates lighting interactions with geometry and material surfaces to add accurate lighting to scenes. Global illumination also takes into account absorption and reflectiveness of the materials in which it interacts.
 
 Simulating the way in which light behaves in a 3D world is handled in one of two ways: using lighting that supports movement and interaction, or precomputed lighting that doesn't require scenes to be overly dynamic or interactive with lighting.
@@ -19,47 +21,31 @@ For comparison, the list below highlights some of the benefits of choosing a pre
 
 The light baking system in Unreal Engine computes lighting data on the CPU, or GPU, using the Lightmass Global Illumination system. This method of precomputing lighting is used to achieve high-quality results that aren't compromised by real-time limitations by storing the information in textures that are then applied to geometry. This method of lighting cannot be changed dynamically and is ideal for projects where lighting doesn't need to change, or for mobile projects where dynamic lighting is limited.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Projects created without a template have static lighting turned off, so you can't build lighting in them until you enable <strong>Allow Static Lighting</strong> in <strong>Project Settings &gt; Engine &gt; Rendering</strong> and restart the editor. World Partition levels also turn off precomputed lighting by default.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Projects created without a template have static lighting turned off, so you can't build lighting in them until you enable **Allow Static Lighting** in **Project Settings > Engine > Rendering** and restart the editor. World Partition levels also turn off precomputed lighting by default.
 
-- **CPU-based Lightmass** uses the CPU with a separate program called [Unreal Swarm](https://dev.epicgames.com/documentation/unreal-engine/unreal-swarm-in-unreal-engine?application_version=5.8) to compute and generate lighting data. This method can use a single machine or distribute lighting data to build farms.
+- **CPU-based Lightmass** uses the CPU with a separate program called [Unreal Swarm](unreal-swarm-in-unreal-engine.md) to compute and generate lighting data. This method can use a single machine or distribute lighting data to build farms.
 - **GPU-based Lightmass** is a plugin that uses your machine's GPU to compute and generate lighting data. It requires DirectX 12 and a GPU that supports hardware ray tracing.
 
 ### Precomputed Global Illumination Methods
 
-- [Related Document](en-us/unreal-engine/cpu-lightmass-global-illumination-in-unreal-engine.md)
+- [CPU Lightmass Global Illumination](cpu-lightmass-global-illumination-in-unreal-engine.md) — A run down of all the features and settings of Lightmass.
 
-- [Related Document](en-us/unreal-engine/gpu-lightmass-global-illumination-in-unreal-engine.md)
+- [GPU Lightmass Global Illumination](gpu-lightmass-global-illumination-in-unreal-engine.md) — Learn about the GPU-based system for generating precomputed lighting data.
 
 ### Precomputed Global Illumination Supporting Topics
 
-- [Related Document](en-us/unreal-engine/indirect-lighting-cache-in-unreal-engine.md)
+- [Indirect Lighting Cache](indirect-lighting-cache-in-unreal-engine.md) — Cached indirect lighting samples used for global illumination of dynamic objects and unbuilt scene preview.
 
-- [Related Document](en-us/unreal-engine/volumetric-lightmaps-in-unreal-engine.md)
+- [Volumetric Lightmaps](volumetric-lightmaps-in-unreal-engine.md) — Volumetric lighting samples used for global illumination of dynamic objects and unbuild scene previews.
 
-- [Related Document](en-us/unreal-engine/lightmass-portals-in-unreal-engine.md)
+- [Lightmass Portals](lightmass-portals-in-unreal-engine.md) — Help increase the quality of baked interior lighting.
 
-- [Related Document](en-us/unreal-engine/unreal-swarm-in-unreal-engine.md)
+- [Unreal Swarm](unreal-swarm-in-unreal-engine.md) — An overview of Unreal Swarm, our task distribution system for computationally expensive applications, including Unreal Lightmass, the high-quality static global illumination solver.
 
-- [Related Document](en-us/unreal-engine/lightmass-basics-in-unreal-engine.md)
+- [Lightmass Basics](lightmass-basics-in-unreal-engine.md) — High level introduction to Lightmass.
 
-- [Related Document](en-us/unreal-engine/using-precomputed-lighting-scenarios-in-unreal-engine.md)
+- [Precomputed Lighting Scenarios](using-precomputed-lighting-scenarios-in-unreal-engine.md) — An overview of using multiple lighting setups for a single scene.
 
 ## Dynamic Global Illumination
 
@@ -71,8 +57,8 @@ The dynamic global illumination methods in Unreal Engine provide real-time scala
 
 ### Dynamic Global Illumination Topics
 
-- [Related Document](en-us/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine.md)
+- [Lumen Global Illumination and Reflections](lumen-global-illumination-and-reflections-in-unreal-engine.md) — Take a look at a high-level overview of Lumen's dynamic global illumination and reflections features.
 
-- Related Document
+- [Screen Space Global Illumination](https://dev.epicgames.com/documentation/unreal-engine/screen-space-global-illumination-in-unreal-engine?application_version=5.5) — An overview of dynamic global illumination using a screen space effect.
 
-- [Related Document](en-us/unreal-engine/hardware-ray-tracing-in-unreal-engine.md)
+- [Hardware Ray Tracing](hardware-ray-tracing-in-unreal-engine.md) — An overview of the features that use hardware to render real-time ray traced results.

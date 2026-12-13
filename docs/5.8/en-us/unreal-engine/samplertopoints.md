@@ -1,6 +1,6 @@
 # SamplerToPoints
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SamplerToPoints
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/samplertopoints
 
 > Application Version: 5.8
 

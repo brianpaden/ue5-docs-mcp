@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Content guide to creating and setting up collision geometry.
+
 ### Steps
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b2daad4b-624d-41b4-bef1-613c1b297249/colref_collisionmenu_kdop.png)

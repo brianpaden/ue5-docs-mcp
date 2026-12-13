@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A guide explaines how to bind properties inside UMG.
+
 One of the most useful aspects inside UMG is the ability to bind properties of your Widgets to Functions or Properties inside the Blueprint. By binding a property to a Function or Property Variable in your Blueprint, anytime that Function is called or Property is updated, it will be reflected in the Widget.
 
 ## Function Binding
@@ -40,4 +42,6 @@ On the **Graph** tab for this Widget Blueprint, you could then create a **Boolea
 
 With this variable bound to the **IsEnabled** Behavior, you could then set this whenever your game is started by checking if a save file is present and if so, Casting to this Widget Blueprint to access and set the **DoesSaveExist** variable to *True* which would then enable the button.
 
-If you bind a property of a Widget and then directly call the **Set** function on that Widget, it will break the binding.
+> [!NOTE]
+>
+> If you bind a property of a Widget and then directly call the **Set** function on that Widget, it will break the binding.

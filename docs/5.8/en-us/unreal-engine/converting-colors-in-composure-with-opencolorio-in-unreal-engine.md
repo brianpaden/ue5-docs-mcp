@@ -4,14 +4,16 @@
 
 > Application Version: 5.8
 
-This page explains how to apply [OpenColorIO](https://dev.epicgames.com/documentation/unreal-engine/color-management-with-opencolorio-in-unreal-engine?application_version=5.8) (**OCIO**) color conversions to input and output media in [Composure](https://dev.epicgames.com/documentation/404).
+Apply color transformation to a Composure Element and to the composited output with OpenColorIO in Unreal Engine.
+
+This page explains how to apply [OpenColorIO](color-management-with-opencolorio-in-unreal-engine.md) (**OCIO**) color conversions to input and output media in [Composure](https://dev.epicgames.com/documentation/404).
 
 ## Prerequisites
 
 You must set up the following in your project to complete the sections below:
 
-* An **OpenColorIO Configuration Asset**. Refer to the [OpenColorIO Quick Start](https://dev.epicgames.com/documentation/unreal-engine/opencolorio-quick-start-for-unreal-engine?application_version=5.8) for steps on creating this Asset.
-* A **Composure Element** set up with a valid **Media Source** and an **Output**. Refer to the [Real-Time Compositing Quick Start](https://dev.epicgames.com/documentation/unreal-engine/realtime-compositing-quick-start-for-unreal-engine?application_version=5.8) for steps on setting these up.
+* An **OpenColorIO Configuration Asset**. Refer to the [OpenColorIO Quick Start](opencolorio-quick-start-for-unreal-engine.md) for steps on creating this Asset.
+* A **Composure Element** set up with a valid **Media Source** and an **Output**. Refer to the [Real-Time Compositing Quick Start](realtime-compositing-quick-start-for-unreal-engine.md) for steps on setting these up.
 
 ## Converting a Media Element in Composure
 

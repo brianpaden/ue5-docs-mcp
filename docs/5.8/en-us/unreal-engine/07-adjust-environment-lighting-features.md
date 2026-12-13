@@ -4,39 +4,25 @@
 
 > Application Version: 5.8
 
-In this section, you’ll take a closer look at environmental lighting. In [Light a Scene](https://dev.epicgames.com/documentation/unreal-engine/artist-02-light-a-scene?application_version=5.8), you learned to adjust the lighting that’s applied across the entire level. Now, you’ll learn to deepen the atmospheric elements in targeted parts of your level by:
+Learn to enhance your level's atmospheric elements by adding denser fog in low-lying areas and adding storm clouds in the sky.
+
+In this section, you’ll take a closer look at environmental lighting. In [Light a Scene](artist-02-light-a-scene.md), you learned to adjust the lighting that’s applied across the entire level. Now, you’ll learn to deepen the atmospheric elements in targeted parts of your level by:
 
 - Adding a second layer of fog in low-lying areas, boosting the realism and atmosphere in your level.
 - Adjusting the Volumetric Cloud actor's material to create stormy clouds with lightning effects.
 
 [Video: V_7cvpgD](https://dev.epicgames.com/community/api/cms/videos/V_7cvpgD/embed.html)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "As you complete this tutorial, you can choose to follow along with the example property values or experiment with different values to achieve the look and feel you want in your level.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> As you complete this tutorial, you can choose to follow along with the example property values or experiment with different values to achieve the look and feel you want in your level.
 
 ## Before You Begin
 
-Make sure you understand these topics covered in previous sections of the [Art Pass for a Puzzle Adventure Game](https://dev.epicgames.com/documentation/unreal-engine/art-pass-for-a-puzzle-adventure-game?application_version=5.8) tutorial series:
+Make sure you understand these topics covered in previous sections of the [Art Pass for a Puzzle Adventure Game](art-pass-for-a-puzzle-adventure-game.md) tutorial series:
 
 - Unreal Editor basics, including transforming actors and using viewports.
 
-You’ll work with the following assets in the [sample project file](https://dev.epicgames.com/documentation/unreal-engine/artist-01-project-setup-and-content-import?application_version=5.8):
+You’ll work with the following assets in the [sample project file](artist-01-project-setup-and-content-import.md):
 
 - ExponentialHeightFog actor
 - VolumetricCloud actor
@@ -49,71 +35,25 @@ To create this effect, you’ll use the Exponential Height Fog actor's Second Fo
 
 The combination of Exponential Height Fog layers creates a consistent amount of fog across the level for very far distances and a secondary layer of fog that can independently increase fog density in low-lying areas like the valley in the example below. You can see in the first image that there is a fog layer and then see how a second layer of dense fog covering the valley changes the scene.
 
-```json
-{
-  "type": "comparison_slider",
-  "image_left_id": 26325575,
-  "caption_left": "Exponential Height Fog: Single Fog Layer",
-  "image_right_id": 26325576,
-  "caption_right": "Exponential Height Fog: Added Second Fog Layer",
-  "image_left": {
-    "id": 26325575,
-    "file_name": "image2.png",
-    "file_size": 3937864,
-    "content_type": "image/png",
-    "created_at": "2025-12-05T16:47:33.862+00:00",
-    "height": 1014,
-    "width": 1916,
-    "storage_key": "f4c83ee1-b0c3-4b70-bfd3-3a19f63bbb07",
-    "context": "documentation"
-  },
-  "image_right": {
-    "id": 26325576,
-    "file_name": "image1.png",
-    "file_size": 3845450,
-    "content_type": "image/png",
-    "created_at": "2025-12-05T16:47:34.168+00:00",
-    "height": 1014,
-    "width": 1916,
-    "storage_key": "99170a70-7879-420b-b4c0-e8b20502de65",
-    "context": "documentation"
-  },
-  "image_left_storage_key": "f4c83ee1-b0c3-4b70-bfd3-3a19f63bbb07",
-  "image_right_storage_key": "99170a70-7879-420b-b4c0-e8b20502de65",
-  "context": "documentation",
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+![Exponential Height Fog: Single Fog Layer](https://dev.epicgames.com/community/api/documentation/image/f4c83ee1-b0c3-4b70-bfd3-3a19f63bbb07)
+
+_Exponential Height Fog: Single Fog Layer_
+
+![Exponential Height Fog: Added Second Fog Layer](https://dev.epicgames.com/community/api/documentation/image/99170a70-7879-420b-b4c0-e8b20502de65)
+
+_Exponential Height Fog: Added Second Fog Layer_
 
 ### Add a Second Fog Layer
 
 In the sample level, you’ll use the Exponential Height Fog actor to apply a denser layer of fog in the lower pit areas with traps in Room 1. The secondary fog layer also applies to any other low areas of the level, such as the spike pit in Start Room.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You could create this effect in several ways, such as with materials or local fog volumes, but for the scale of the sample level, you’ll use only the Exponential Height Fog.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You could create this effect in several ways, such as with materials or local fog volumes, but for the scale of the sample level, you’ll use only the Exponential Height Fog.
 
 To add a second layer of fog to low areas in your level, follow these steps:
 
-1. In the **Outliner**, select the **Exponential Height Fog** actor. ![Image](https://dev.epicgames.com/community/api/documentation/image/24ee1f7e-72b9-4550-b70c-312e48ab67ad)
-2. In the **Details** panel, under **Exponential Height Fog Component > Second Fog Data**, change the following values: **Fog Density**: `0.3` **Fog Height Falloff**: `1.8` **Fog Height Offset**: `7500`
+1. In the **Outliner**, select the **Exponential Height Fog** actor. ![Image](https://dev.epicgames.com/community/api/documentation/image/24ee1f7e-72b9-4550-b70c-312e48ab67ad) > [!TIP] > To find this actor, use the **Outliner** search box. Or, click **Settings** (gear icon) in the top-right corner of the **Outliner**, select **Collapse All**, and expand the **Level** folder.
+2. In the **Details** panel, under **Exponential Height Fog Component > Second Fog Data**, change the following values: **Fog Density**: `0.3` **Fog Height Falloff**: `1.8` **Fog Height Offset**: `7500` > [!TIP] > The **Fog Height Falloff** is how quickly the fog fades as it moves upwards, and the **Fog Height Offset** is where the fog layer sits vertically in the world.
 
 After adjusting the secondary fog properties, the pit should look similar to this:
 
@@ -136,13 +76,13 @@ In this section, you’ll add a non-shadow-casting light to boost the glow withi
 To light and color the fog, follow these steps:
 
 1. In the main toolbar, open the **Create** menu and select **Lights > Point Light**.
-2. Drag and place the light within or just below the pillar in the middle of the room. ![Image](https://dev.epicgames.com/community/api/documentation/image/e110062f-9c98-44d3-ac8a-99b320f0f5cb)
-3. With the **Point Light** selected, in the **Details** panel, change the following properties:
+2. Drag and place the light within or just below the pillar in the middle of the room. ![Image](https://dev.epicgames.com/community/api/documentation/image/e110062f-9c98-44d3-ac8a-99b320f0f5cb) > [!NOTE] > The height you place the light at affects how visible it is as the player walks into the room. Find a placement that works best for the look and feel of your level.
+3. With the **Point Light** selected, in the **Details** panel, change the following properties: | **Property** | **Value** | **Notes** | | --- | --- | --- | | Intensity | 10 | | | Light Color | HEX RGB = FF6E36FF (light orange) | If you use a different color, you may need to adjust the light Intensity depending on the color's wavelength (blues require a higher light intensity than reds and greens). | | Attenuation Radius | 1300 | This value makes the light illuminate all of Room 1. | | Cast Shadows | Off | The Point Light should act as a “fill” light to only light the fog and not cast shadows. | | Advanced > Use Inverse Squared Falloff | Off | Disable this property when you want to use a light to uniformly fill an area. Turning this off removes the bright, reflective spot near the center of the light source. | | Advanced > Light Falloff Exponent | 3.0 | Lowering the default value makes the light fill more of the area within the **Attenuation Radius**, but can make the light look less realistic (in real life, light sources can only cast light a certain distance). |
 4. Optional: Adjust **Volumetric Scattering Intensity** to increase or decrease the amount of light contribution added to the volumetric fog. (The default value is 1.0.) ![Image](https://dev.epicgames.com/community/api/documentation/image/bb93fc7f-3197-4c20-96bf-da2fdc11bd5e)
 
 ### Fix Volumetric Intensity of Spot Lights
 
-In [Light a Scene](https://dev.epicgames.com/documentation/unreal-engine/artist-02-light-a-scene?application_version=5.8), you placed Spot Lights over the key and each door in the Start Room and increased the Volumetric Scattering Intensity of those lights. Increasing their volumetric intensity made the cones of light brighter and more defined without increasing the density of fog throughout the level.
+In [Light a Scene](artist-02-light-a-scene.md), you placed Spot Lights over the key and each door in the Start Room and increased the Volumetric Scattering Intensity of those lights. Increasing their volumetric intensity made the cones of light brighter and more defined without increasing the density of fog throughout the level.
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/be245dc2-047d-4185-81ca-21ed92997eb1)
 
@@ -159,24 +99,8 @@ Using the suggested values above, the lights should look something like this:
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/02562a71-6cbd-4475-9ad4-05b2af142ddb)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To add fog to specific sections of a level instead, try using <a data-document-id=\"3224769\" href=\"https://dev.epicgames.com/documentation/unreal-engine/local-fog-volumes-in-unreal-engine?application_version=5.5\">Local Fog Volumes</a>.  ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> To add fog to specific sections of a level instead, try using [Local Fog Volumes](local-fog-volumes-in-unreal-engine.md).
 
 ## Create Stormy Clouds with the Volumetric Cloud Component
 
@@ -190,24 +114,8 @@ In this section, you’ll create a copy of the existing Volumetric Cloud Materia
 
 Because the Volumetric Cloud Material is contained in the Engine Content, make a copy of it within your own project first. This way, the original remains unchanged in the **Engine > Content** folder as a backup.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Always make a copy of assets in <b>Engine &gt; Content</b> before working with them. Assets in this folder are shared across all of your Unreal Engine projects, so any changes to assets in this folder will affect your other projects and levels. ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> Always make a copy of assets in **Engine > Content** before working with them. Assets in this folder are shared across all of your Unreal Engine projects, so any changes to assets in this folder will affect your other projects and levels.
 
 To create and use a copy of the Volumetric Cloud Material Instance, follow these steps:
 
@@ -224,10 +132,10 @@ Now that you have your own Volumetric Cloud Material Instance applied to your le
 
 To create storm clouds in the Volumetric Cloud Material, follow these steps:
 
-1. In the **Content Browser**, open `MI_MyVolumetricCloud`. The Material Instance’s parameters are divided into **Cloud Layout**, **Shape**, **Storm**, and **Multiscatter** groups. ![Image](https://dev.epicgames.com/community/api/documentation/image/b8ad05c4-6aea-4b74-9bb9-33abb18f49fa)
-2. Expand the **02 - Storm** category, enable **StormClouds**, and set its value to a number between `0.3` and `0.5` to start. You can increase or decrease this value to adjust the amount of cloud coverage in the sky. [Video: V_xScwIu](https://dev.epicgames.com/community/api/cms/videos/V_xScwIu/embed.html)
+1. In the **Content Browser**, open `MI_MyVolumetricCloud`. The Material Instance’s parameters are divided into **Cloud Layout**, **Shape**, **Storm**, and **Multiscatter** groups. ![Image](https://dev.epicgames.com/community/api/documentation/image/b8ad05c4-6aea-4b74-9bb9-33abb18f49fa) > [!TIP] > Work with the Material Instance undocked in its own window so you can observe how changing the parameter values affects the level in the viewport.
+2. Expand the **02 - Storm** category, enable **StormClouds**, and set its value to a number between `0.3` and `0.5` to start. You can increase or decrease this value to adjust the amount of cloud coverage in the sky. [Video: V_xScwIu](https://dev.epicgames.com/community/api/cms/videos/V_xScwIu/embed.html) > [!TIP] > In the viewport, position the camera where the player stands so you can test the clouds’ appearance from the player’s point of view.
 3. Under **02-Storm**, enable **Storm\_LightningMasks** and expand its parameters.
-4. Under **Storm\_LightningMasks**, adjust the **LightingMaskBias**to a value between `1` and `0` (for example, try `0.5` to start). As the value gets closer to 0, you’ll see the lightning become more visible behind the clouds. [Video: V_6MGFnS](https://dev.epicgames.com/community/api/cms/videos/V_6MGFnS/embed.html)
+4. Under **Storm\_LightningMasks**, adjust the **LightingMaskBias**to a value between `1` and `0` (for example, try `0.5` to start). As the value gets closer to 0, you’ll see the lightning become more visible behind the clouds. [Video: V_6MGFnS](https://dev.epicgames.com/community/api/cms/videos/V_6MGFnS/embed.html) > [!TIP] > If you’re having trouble seeing the lightning effect in the viewport, ensure **Realtime Viewport** is enabled and move the camera to point a little above the horizon as the effect tends to appear lower in the sky. > > ![Image](https://dev.epicgames.com/community/api/documentation/image/f692206d-a69f-4317-b5b8-ab93af1a7f0b)
 
 These parameter values give you a starting point for creating storm-like clouds with lightning effects behind the clouds. You can match the material parameters to the values suggested in this tutorial, or experiment with different values to create the look you want in your level.
 
@@ -244,7 +152,7 @@ Here’s an example of the results you can expect after changing the Volumetric 
 
 [Video: V_path8x](https://dev.epicgames.com/community/api/cms/videos/V_path8x/embed.html)
 
-For more examples and information on using the Volumetric Cloud Material to create various types of cloud formations, see [Volumetric Cloud Material](https://dev.epicgames.com/documentation/unreal-engine/volumetric-cloud-material-in-unreal-engine?application_version=5.5).
+For more examples and information on using the Volumetric Cloud Material to create various types of cloud formations, see [Volumetric Cloud Material](volumetric-cloud-material-in-unreal-engine.md).
 
 ## Adjust Light Properties with Light Mixers
 
@@ -264,10 +172,10 @@ Open the **Environment Light Mixer** from the main menu by selecting **Window > 
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/d1b7795c-41a0-48bb-999a-8bff790b3f97)
 
-To learn more about working with these editor windows, see [Light Mixer](https://dev.epicgames.com/documentation/unreal-engine/using-the-light-mixer-in-unreal-engine?application_version=5.5) and [Environment Light Mixer](https://dev.epicgames.com/documentation/unreal-engine/environment-light-mixer-in-unreal-engine?application_version=5.5).
+To learn more about working with these editor windows, see [Light Mixer](using-the-light-mixer-in-unreal-engine.md) and [Environment Light Mixer](environment-light-mixer-in-unreal-engine.md).
 
 ## Next Up
 
 In the next section, you’ll start adding sound to your game. You’ll learn to create a Sound Cue and make the sample level’s fire traps play a looping sound effect.
 
-- [Related Document](en-us/unreal-engine/artist-09-adding-sounds-to-fire-traps-artist-track-unreal-engine.md)
+- [Add Sounds to Fire Traps](artist-09-adding-sounds-to-fire-traps-artist-track-unreal-engine.md) — Learn how to add a sound effect to a Blueprint.

@@ -4,7 +4,11 @@
 
 > Application Version: 5.8
 
-**Pivot Painter** Material Functions allow you to tap into the [Pivot Painter MAXScript](https://dev.epicgames.com/documentation/unreal-engine/pivot-painter-tool-in-unreal-engine?application_version=5.8), which stores rotation information within the vertices of a mesh. This is a great way to handle dynamic motion on Static Meshes.
+Material Functions designed to allow utilization of the Pivot Painter MAXScript.
+
+[Video: 1\_aj5fqs6i](https://dev.epicgames.com/community/api/cms/videos/1_aj5fqs6i/embed.html)
+
+**Pivot Painter** Material Functions allow you to tap into the [Pivot Painter MAXScript](pivot-painter-tool-in-unreal-engine.md), which stores rotation information within the vertices of a mesh. This is a great way to handle dynamic motion on Static Meshes.
 
 Although the data provided by Pivot Painter can be utilized without these functions, they do make the process much easier.
 
@@ -33,9 +37,9 @@ This particular function is specifically designed to work with object hierarchie
 | **Object Black Mask** | (Currently non-functional) Returns a black value for surfaces that are painted black by the Pivot Painter tool. |
 
 ![HierarchyData](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6347b815-a361-421c-8319-755656c505f3/hierarchydata.png)
-
-
-The outputs labeled "-----------------" exist as separators in the list and are not intended to be used.
+> [!NOTE]
+>
+> The outputs labeled "-----------------" exist as separators in the list and are not intended to be used.
 
 ### PivotPainter\_PerObjectData
 
@@ -109,6 +113,6 @@ The outputs starting with *tree* process the model's UV information as it would 
 | **Black Mask** | Returns a black value for surfaces that are painted black by the pivot painter tool. This mask only works in the vertex shader. |
 
 ![TreeData](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/93af6959-87af-43ca-869b-adf9a847a921/treedata.png)
-
-
-The outputs labeled "-----------------" exist as separators in the list and are not intended to be used.
+> [!NOTE]
+>
+> The outputs labeled "-----------------" exist as separators in the list and are not intended to be used.

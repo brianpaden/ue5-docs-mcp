@@ -1,6 +1,6 @@
 # Switch
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Switch
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/switch
 
 > Application Version: 5.8
 

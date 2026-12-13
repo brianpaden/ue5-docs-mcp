@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the Mesh Simplification section of the Unreal Engine Project Settings.
+
 ## Mesh Simplification
 
 ### General

@@ -1,6 +1,6 @@
 # Transform From Spline
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/TransformFromSpline
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/transformfromspline
 
 > Application Version: 5.8
 

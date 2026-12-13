@@ -1,6 +1,6 @@
 # SimAccessoryMeshNode
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SimAccessoryMeshNode
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/simaccessorymeshnode
 
 > Application Version: 5.8
 

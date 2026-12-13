@@ -1,6 +1,6 @@
 # Get Control Rotator
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetControlRotator
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getcontrolrotator
 
 > Application Version: 5.8
 

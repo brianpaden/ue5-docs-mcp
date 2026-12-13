@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A guide to setting up a project with the Handheld AR Template and preparing your mobile device to test it
+
 The Handheld AR Template is available for Unreal Engine projects using UE 4.27 or later. This template provides a simple base for augmented reality projects targeting Android and iOS devices, which you can modify to suit your project's needs.
 
 This guide walks you through the features the AR Template comes with, how to launch and navigate it on a mobile device, and where you can locate its features in the Unreal Editor so you can begin creating your own handheld AR applications.
@@ -55,9 +57,9 @@ To use the AR Template, you need to create a project using the template as a bas
 1. Open **Unreal Editor**. In the **Select or Create New Project** menu, scroll down to **New Project Categories** and select **Games**, then click **Next**.
 
 ![Creating a new project using the Games category](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5f1713c9-5f2e-41d8-9e42-9ac1fd34de25/newprojectcategory.png)
-
-
-The AR template is also available using Architecture, Engineering, and Construction as well as Automotive, Product Design, and Manufacturing.
+> [!NOTE]
+>
+> The AR template is also available using Architecture, Engineering, and Construction as well as Automotive, Product Design, and Manufacturing.
 
 1. In the **Select Template** menu, choose the **Handheld AR** template. Choose a **Name** and **Location** for your project. In this example, the project is called **ARTemplateGame**. Once you have finalized your settings, click **Create Project**.
 
@@ -110,7 +112,9 @@ When the Handheld AR Template launches, it uses your device's camera to display 
 
 Click the **Begin Scan** button to start. This gathers the data needed to build the 3D scene for virtual objects.
 
-The application asks you to allow permissions to take pictures and record video. These permissions are required for the camera to scan and display the environment.
+> [!NOTE]
+>
+> The application asks you to allow permissions to take pictures and record video. These permissions are required for the camera to scan and display the environment.
 
 Once your mobile device has finished scanning, the application displays several **planes** and prompt you to select one by tapping it on your screen. Planes are displayed with colored waves across the surface. The application only displays one plane at a time to reduce visual noise, and sets the closest plane to being visible.
 
@@ -140,7 +144,9 @@ By default, the Handheld AR Template's UI is displayed at the bottom of the scre
 
 The **Snapshot** button takes a picture with your virtual objects displayed on the screen and saves it to your device's camera roll. A prompt displaying the text **Snapshot Saved** confirms that the snapshot was successfully taken.
 
-As of 4.27, the Handheld AR Template saves screenshots to the camera roll on Android, but not on iOS.
+> [!NOTE]
+>
+> As of 4.27, the Handheld AR Template saves screenshots to the camera roll on Android, but not on iOS.
 
 #### Reset
 
@@ -178,7 +184,7 @@ All assets for the Handheld AR Template are located in the **Handheld AR** folde
 | BP\_Plane | HandheldAR/Blueprints/Placeable/BP\_Plane | A plane that placeable objects can be placed on. These are set up by the AR Pawn after scanning the environment. |
 | BP\_Placeable | HandheldAR/Blueprints/Placeable/BP\_Placeable | A base Blueprint class for placeable objects that the user can interact with. |
 
-For more information about these actors and where to look for key functionality, refer to the [Handheld AR Template Reference](https://dev.epicgames.com/documentation/unreal-engine/handheld-ar-template-technical-reference?application_version=5.8) page.
+For more information about these actors and where to look for key functionality, refer to the [Handheld AR Template Reference](handheld-ar-template-technical-reference.md) page.
 
 ## 7. On Your Own
 

@@ -4,13 +4,15 @@
 
 > Application Version: 5.8
 
+Tool for interactively choosing colors to assign to color properties of actors.
+
 The **Color Picker** allows you to easily adjust a color value for a color property in the Unreal Editor. You can adjust colors by RGBA (red, green, blue, alpha), HSV (hue, saturation, value), and Hex (ARGB). Alternatively you can select a color by clicking anywhere in the color wheel or by capturing the color under your mouse, anywhere on your monitors.
 
 ![ColorPicker](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/133be832-2f5a-4b04-909e-61110329e5a5/colorpicker.png)
 
 | Item | Description |
 | --- | --- |
-| Themes & sRGB | Allows for [Theme](https://dev.epicgames.com/documentation/unreal-engine/color-picker-in-unreal-engine?application_version=5.8#themes) selection and **sRGB** previews (see note below). |
+| Themes & sRGB | Allows for [Theme](color-picker-in-unreal-engine.md#themes) selection and **sRGB** previews (see note below). |
 | Color Wheel | A Color wheel that allows a color to be selected graphically by clicking and dragging with the mouse. Additional adjustments can be made by using the two vertical bars. Instead of Color Wheel, a Color Spectrum may be used if the option is toggled on. |
 | Color Swatches | Displays the color currently assigned (Old) to the property and the color currently selected in the Color Picker (New). Colors can be dragged from either the *Old* or *New* sections to the **Themes** bar to save them for reuse later on. |
 | Picker Options | Toggles between the Color Wheel or Color Spectrum (left image). The **Eye Dropper** (right image) can be used for selecting a colored pixel from any window inside or outside of Unreal Engine. |
@@ -25,9 +27,11 @@ The **Color Picker** allows you to easily adjust a color value for a color prope
 
 When working with the Color Picker, it does not assume a straight inverse gamma conversion from colors sampled on the screen using the Eye Dropper. Instead, sRGB is the assumed space all colors are sampled in, making sampling colors from Photoshop the identical version of the color converted into linear space. When transformed back into sRGB space, it will be the same color you saw in Photoshop.
 
-`FColor` and `FLinearColor` can also default to the sRGB space using a UPROPERTY meta tag of **sRGB=true** (or **false**), you can force a specific default checking of the sRGB checkbox.
-
-Several places in [Unreal Motion Graphics (UMG)](https://dev.epicgames.com/documentation/unreal-engine/creating-user-interfaces-with-umg-and-slate-in-unreal-engine?application_version=5.8) now force this default since sRGB is the space UMG will be rendered in (on PC). Additional work will be needed on Mac where the final rendering space is gamma 2.2.
+> [!NOTE]
+>
+> `FColor` and `FLinearColor` can also default to the sRGB space using a UPROPERTY meta tag of **sRGB=true** (or **false**), you can force a specific default checking of the sRGB checkbox.
+>
+> Several places in [Unreal Motion Graphics (UMG)](creating-user-interfaces-with-umg-and-slate-in-unreal-engine.md) now force this default since sRGB is the space UMG will be rendered in (on PC). Additional work will be needed on Mac where the final rendering space is gamma 2.2.
 
 ## Themes
 

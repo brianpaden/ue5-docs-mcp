@@ -4,15 +4,17 @@
 
 > Application Version: 5.8
 
+A high-level overview of the rendering paths available for Skeletal Meshes.
+
 There are several ways that Skeletal Meshes are rendered in Unreal Engine using different paths. In this page, you will learn about these different paths and how to use them in your projects.
 
 ## How Skeletal Meshes are Rendered
 
 Skeletal Meshes have three rendering paths:
 
-* [GPUSkinVertexFactory](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-rendering-paths-in-unreal-engine?application_version=5.8#gpuskinnedvertexfactory)
-* [Skin Cache System](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-rendering-paths-in-unreal-engine?application_version=5.8#skincachesystem)
-* [Mesh Deformer with Deformer Graph Plugin](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-rendering-paths-in-unreal-engine?application_version=5.8#deformergraphplugin)
+* [GPUSkinVertexFactory](skeletal-mesh-rendering-paths-in-unreal-engine.md#gpuskinnedvertexfactory)
+* [Skin Cache System](skeletal-mesh-rendering-paths-in-unreal-engine.md#skincachesystem)
+* [Mesh Deformer with Deformer Graph Plugin](skeletal-mesh-rendering-paths-in-unreal-engine.md#deformergraphplugin)
 
 ### Sections and Chunks
 
@@ -54,15 +56,15 @@ By default, the maximum bones per Section is set to 65536. Mobile platforms have
 You can override this setting per-platform by clicking the **Add** (**+**) icon and selecting a platform from the list.
 
 ![Add maximum bones per Sections per platform](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fc4b45fe-eafb-4c6f-82ef-072dd2175db1/skelmesh-max-bones-per-section-platform-overrides.png)
+> [!NOTE]
+>
+> The per-platform is clamped to the global setting `Compat.MAX_GPUSKIN_Bones`. By default, it is set to 65536 and should not exceed this value. If 16-bit index mode is not enabled, the limit is clamped to 256 (or an 8-bit bone index).
 
-
-The per-platform is clamped to the global setting `Compat.MAX_GPUSKIN_Bones`. By default, it is set to 65536 and should not exceed this value. If 16-bit index mode is not enabled, the limit is clamped to 256 (or an 8-bit bone index).
-
-
-
-Use the console command `SkeletalMeshReport` to output a log of stats that breaks down each Skeletal Mesh in the project. The breakdown includes information about their set up and memory usage.
-
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8e20d968-ac79-416f-b90b-66d6a6fcc46b/skelmesh-summary-report.png)
+> [!TIP]
+>
+> Use the console command `SkeletalMeshReport` to output a log of stats that breaks down each Skeletal Mesh in the project. The breakdown includes information about their set up and memory usage.
+>
+> ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8e20d968-ac79-416f-b90b-66d6a6fcc46b/skelmesh-summary-report.png)
 
 ## GPU Skinned Vertex Factory
 
@@ -82,11 +84,15 @@ There are two settings that must be set:
 * **Use Unlimited Bone Influences** enables any newly imported (or re-imported) Skeletal Mesh to use the unlimited bone buffer instead of the default maximum bone influences for rendering. This setting cannot be changed at runtime and requires a restart of the editor when enabled.
 * **Unlimited Bone Influences Threshold** uses a fixed bone influence per buffer until the max default bone influence of the mesh exceeds that limit.
 
-While the maximum number of influences per vertex is unlimited, in theory, in practice the maximum number of influences is capped to 12 because of the way Skeletal Mesh source data is stored.
+> [!NOTE]
+>
+> While the maximum number of influences per vertex is unlimited, in theory, in practice the maximum number of influences is capped to 12 because of the way Skeletal Mesh source data is stored.
 
-   
-
-When using this mode, we recommend enabling **Unlimited Bone Influences** and setting the **Unlimited Bone Influences Threshold** to **8**. Skeletal Meshes with bone influences between 9 and 12 are rendered with the Unlimited Bone Influences path, and bone influences between 0 to 8 are rendered with the fixed 4 / 8 bone influences path.
+> [!TIP]
+>
+>   
+>
+> When using this mode, we recommend enabling **Unlimited Bone Influences** and setting the **Unlimited Bone Influences Threshold** to **8**. Skeletal Meshes with bone influences between 9 and 12 are rendered with the Unlimited Bone Influences path, and bone influences between 0 to 8 are rendered with the fixed 4 / 8 bone influences path.
 
 ### Setting Bone Influence Limits
 
@@ -153,7 +159,7 @@ Choose between:
 
 ### Ray Tracing and Hair Strand Skin Cache Rendering Requirements
 
-Rendering features such as [Hardware Ray Tracing](https://dev.epicgames.com/documentation/404) and [Hair Strand rendering](https://dev.epicgames.com/documentation/unreal-engine/hair-rendering-and-simulation-in-unreal-engine?application_version=5.8) require the Skin Cache path for rendering. However, the Skin Cache path isn't used when a Deformer Graph is used to drive displacement. Ray Tracing and Hair Strand rendering will still work whenever a Deformer Graph is used.
+Rendering features such as [Hardware Ray Tracing](https://dev.epicgames.com/documentation/404) and [Hair Strand rendering](hair-rendering-and-simulation-in-unreal-engine.md) require the Skin Cache path for rendering. However, the Skin Cache path isn't used when a Deformer Graph is used to drive displacement. Ray Tracing and Hair Strand rendering will still work whenever a Deformer Graph is used.
 
 With Hardware Ray Tracing, all Skeletal Meshes automatically go through the Skin Cache path and are rendered into ray tracing effects. You can disable Skeletal Meshes for Hardware Ray Tracing with `r.RayTracing.Geometry.SupportSkeletalMeshes`, which saves GPU memory and time resources. This cannot be changed at runtime.
 
@@ -188,7 +194,9 @@ Choose from the following:
 * **All:** Recompute tangents for all color channels and use recomputed results.
 * **Red / Green / Blue:** Recompute tangents and lerp with skinned results using R/G/B vertex color buffer channel as a blending mask.
 
-One limitation of Recompute Tangents is that each Chunk is processed independently from other Chunks of the mesh. Therefore, the vertices of a Chunk connected with adjacent Chunk(s) have no awareness of their connectivity. As a result, along the borders of two Chunks, there can be visible seams.
+> [!NOTE]
+>
+> One limitation of Recompute Tangents is that each Chunk is processed independently from other Chunks of the mesh. Therefore, the vertices of a Chunk connected with adjacent Chunk(s) have no awareness of their connectivity. As a result, along the borders of two Chunks, there can be visible seams.
 
 ### Tips for Debugging Skin Cache
 
@@ -210,9 +218,9 @@ Use the following to debug Skin Caching in your project.
 Use the **View Modes** dropdown to one of the debug visualizations from the **GPU Skin Cache** list to visualize individual Skeletal Meshes with colorization..
 
 ![Skin Cache debugging visualizations menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c4592285-9809-4b22-84ef-9853a688f266/skelmesh-skin-cache-debug-view-modes.png)
-
-
-You can use these visualization modes when launching the project with the `-game` command line argument when entering the console command `r.SkinCache.Visualize` followed by `Overview`, `Memory`, or `RayTracingLODOffset`. Disable the visualization by following the command with `None`. These view modes are disabled in packaged builds.
+> [!NOTE]
+>
+> You can use these visualization modes when launching the project with the `-game` command line argument when entering the console command `r.SkinCache.Visualize` followed by `Overview`, `Memory`, or `RayTracingLODOffset`. Disable the visualization by following the command with `None`. These view modes are disabled in packaged builds.
 
 #### Overview Visualization
 
@@ -233,18 +241,18 @@ The **Memory** visualization shows low, mid, and high Skin Cache memory usages f
 The top-left of the viewport displays Skin Cache memory information.
 
 ![Skin Cache Memory debugging visualization stats.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/df72f3f3-a14e-44ee-81f8-8eff544a8a80/skelmesh-skin-cache-debug-vis-memory-stats.png)
-
-
-You can override the memory threshold per project by editing the values for `GPUSkinCacheVisualizationLowMemoryThresholdInMB` and `GPUSkinCacheVisualizationHighMemoryThresholdInMB` under the `[/Script/Engine.Engine]` section of the **DefaultEngine.ini** configuration file.
+> [!NOTE]
+>
+> You can override the memory threshold per project by editing the values for `GPUSkinCacheVisualizationLowMemoryThresholdInMB` and `GPUSkinCacheVisualizationHighMemoryThresholdInMB` under the `[/Script/Engine.Engine]` section of the **DefaultEngine.ini** configuration file.
 
 #### RayTracingLODOffset Visualization
 
 The **RayTracingLODOffset** visualization shows the LOD index difference between a ray-traced Skin Cache entry and a raster Skin Cache entry, which is useful when ray tracing uses separate LODs from ones used for rasterization.
 
 ![Skin Cache RayTracingLOD Offset debugging visualization.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fd24a6c7-3807-414e-8b20-b08b06e522ac/skelmesh-skin-cache-debug-vis-raytracinglodoffset.png)
-
-
-This visualization mode is only available when [Hardware Ray Tracing](https://dev.epicgames.com/documentation/404) is enabled in the Project Settings.
+> [!NOTE]
+>
+> This visualization mode is only available when [Hardware Ray Tracing](https://dev.epicgames.com/documentation/404) is enabled in the Project Settings.
 
 The top-left of the viewport displays the color codes for the ray tracing LOD offset for the Actors in the scene.
 
@@ -252,7 +260,9 @@ The top-left of the viewport displays the color codes for the ray tracing LOD of
 
 ## Deformer Graph Plugin
 
-This feature is currently in Beta.
+> [!NOTE]
+>
+> This feature is currently in Beta.
 
 The **Deformer Graph** plugin is an editor that enables you to construct vertex deformation pipelines that run exclusively on the GPU. It provides graph editing features for plug-and-play and setting up the required data flow to modify mesh vertex points according to some input it receives.
 

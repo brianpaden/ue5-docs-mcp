@@ -1,6 +1,6 @@
 # Box from Array
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/BoxfromArray
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/boxfromarray
 
 > Application Version: 5.8
 

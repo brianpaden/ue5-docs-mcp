@@ -4,28 +4,14 @@
 
 > Application Version: 5.8
 
+An introductory document on the Layered Materials technique in Unreal Engine.
+
 This tutorial demonstrates the process of creating a simple **Layered Material** comprised of two layers: chrome and snow. The final Layered Material uses a world-aligned blend to automatically place snow on the upward facing surfaces of the mesh, effectively switching between the two Materials. The blend function always checks for the top surface, meaning even as you rotate the object, the snow Material remains on top, as shown in the image below:
 
 ![World aligned layered Material](https://dev.epicgames.com/community/api/documentation/image/8f02005a-481d-4e82-84f5-c72b6e27d352)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Generally when creating Layered Materials, it is common to create each layer as a Material and copy/paste your node network into a new  Material Function. To save time, this tutorial builds each layer within Functions to begin with.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Generally when creating Layered Materials, it is common to create each layer as a Material and copy/paste your node network into a new Material Function. To save time, this tutorial builds each layer within Functions to begin with.
 
 ## Simple Chrome
 
@@ -59,7 +45,7 @@ See the following notes explaining the four comment blocks in the Material Graph
 3. **Roughness** - Roughness should generally be very low for a chrome Material, but some subtle variation can add depth to the overall look of the Material. In this case, the red channel of the chrome texture is used to LERP between values of 0.2 and 0.4. This means darker areas on the texture map will have slightly higher roughness than the light areas.
 4. **Customizable Normal** - This network simply takes in a tangent space normal map and separates the green and red channels, which control the bulk of the map's detail. Each channel is multiplied by a value supplied from another Function Input. This input is set to a Scalar type and named **Normal Multiplier**, with a default value of 1.0. Using an **AppendVector node**, the results are appended together and then appended to the blue channel of the normal map. The result is that the user has the power to adjust the height of the normal by changing the Normal Multiplier value.
 
-Make sure you compile and save your [Material Function](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-material-functions-overview?application_version=5.8) when finished.
+Make sure you compile and save your [Material Function](unreal-engine-material-functions-overview.md) when finished.
 
 ## Simple Snow
 

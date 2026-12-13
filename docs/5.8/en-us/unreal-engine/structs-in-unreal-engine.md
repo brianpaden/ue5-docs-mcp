@@ -4,10 +4,12 @@
 
 > Application Version: 5.8
 
-A **struct** is a data structure that helps you organize and manipulate its member properties. Unreal Engine's reflection system recognizes structs as a `UStruct`, but they are not part of the [UObject](https://dev.epicgames.com/documentation/unreal-engine/objects-in-unreal-engine?application_version=5.8) ecosystem, and cannot be used inside of [UClasses](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/UObject/UClass?application_version=5.5).
+Reference to creating and implementing structs for gameplay classes.
+
+A **struct** is a data structure that helps you organize and manipulate its member properties. Unreal Engine's reflection system recognizes structs as a `UStruct`, but they are not part of the [UObject](objects-in-unreal-engine.md) ecosystem, and cannot be used inside of [UClasses](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/UObject/UClass?application_version=5.5).
 
 - A `UStruct` is faster to create than a `UObject` with the same data layout.
-- UStruct supports [UProperty](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-uproperties?application_version=5.8), but are not managed by the Garbage Collection system and cannot provide the functionality of a [UFunction](https://dev.epicgames.com/documentation/unreal-engine/ufunctions-in-unreal-engine?application_version=5.8).
+- UStruct supports [UProperty](unreal-engine-uproperties.md), but are not managed by the Garbage Collection system and cannot provide the functionality of a [UFunction](ufunctions-in-unreal-engine.md).
 
 ## Implement a UStruct
 
@@ -19,40 +21,16 @@ To make a struct into a `UStruct`, follow the steps below:
 
 The result should look like the following example:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "USTRUCT([Specifier, Specifier, ...])\n\tstruct FStructName\n\t{\n\t\tGENERATED_BODY()\n\t};",
-  "lines_of_code": 5,
-  "id": 150615,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTA2MTUsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNDoyNCswMDowMCJ9--951f99cc791b71e852e0b9d5b7c6ef8a9c6326220686b943898d8b90f9175d5f",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+USTRUCT([Specifier, Specifier, ...])
+	struct FStructName
+	{
+		GENERATED_BODY()
+	};
 ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can tag the struct's member variables with <code>UPROPERTY</code> to make them visible to the Unreal Reflection System and Blueprint Scripting. See the list of <a data-document-id=\"3227224\" href=\"https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-uproperties?application_version=5.8\">UProperty Specifiers</a> to learn how the property can behave in various <a data-document-id=\"3228447\" href=\"https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-modules?application_version=5.8\">Modules</a> of the Engine and Editor.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You can tag the struct's member variables with `UPROPERTY` to make them visible to the Unreal Reflection System and Blueprint Scripting. See the list of [UProperty Specifiers](unreal-engine-uproperties.md) to learn how the property can behave in various [Modules](unreal-engine-modules.md) of the Engine and Editor.
 
 ## Struct Specifiers
 
@@ -68,7 +46,7 @@ The result should look like the following example:
 
 Below are some helpful tips to remember when you use `UStruct`:
 
-1. `UStruct` can use Unreal Engine's [smart pointer](https://dev.epicgames.com/documentation/unreal-engine/smart-pointers-in-unreal-engine?application_version=5.8) and garbage collection systems to prevent garbage collection from removing`UObjects`.
+1. `UStruct` can use Unreal Engine's [smart pointer](smart-pointers-in-unreal-engine.md) and garbage collection systems to prevent garbage collection from removing`UObjects`.
 2. Structs are best used for simple data types. For more complicated interactions in your project, you might want to make a `UObject` or `AActor` subclass instead.
 3. `UStructs` **ARE NOT** considered for replication. However, `UProperty` variables **ARE** considered for replication.
 4. Unreal Engine can automatically create Make and Break functions for Structs. Make appears for any `UStruct` with the `BlueprintType` tag. Break appears if you have at least one `BlueprintReadOnly` or `BlueprintReadWrite` property in the UStruct. The pure node that Break creates provides one output pin for each property tagged as `BlueprintReadOnly` or `BlueprintReadWrite`.

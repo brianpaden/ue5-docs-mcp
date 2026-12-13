@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Interface for the Compiler Results panel of the Blueprint Editor.
+
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a23211af-b3ea-4938-8a8d-04f85e87a33c/compilerwindow.png)
 
 The **Compiler Results** panel provides feedback on the compiling of your Blueprint scripts, telling you whether a Blueprint script compile was successful or if there were errors or warnings. Whenever errors or warnings are found, the **Compiler Results** panel gives information on the error and provides hyperlink access, enabling you to jump the graph view directly to the source of the problem.

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A set of Blueprint nodes provided to allow you to communicate with analytics services
+
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e04d1249-b8c1-4d37-a7d8-535d844ea304/flurry.png)
 
 [Flurry](http://www.flurry.com) is a widely used free analytics service. Because it is so widely used, it can compare your app's data to other applications in the same category. This lets you quickly get a feeling of how your game is doing and areas you might need to do some work. To use their service, you must register at their site, get an application key that uniquely identifies your app, and download the libraries which get compiled into the Flurry plugin. See the plugin's corresponding `<PlatformAndName>.Build.cs` file to see where the libraries and headers are expected to be placed.

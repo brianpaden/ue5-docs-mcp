@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
-With [Blueprints](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-in-unreal-engine?application_version=5.8), you can customize the Virtual Scouting tools by extending the classes and actors defined by the XR Creative Framework.
+Instructions on customizing the Virtual Scouting tools by extending the classes and actors defined by the XR Creative Framework.
 
-The XR Creative Framework is designed to share design patterns with the Unreal Gameplay framework. For more information, see [Gameplay Framework](https://dev.epicgames.com/documentation/unreal-engine/gameplay-framework-in-unreal-engine?application_version=5.8).
+With [Blueprints](blueprints-visual-scripting-in-unreal-engine.md), you can customize the Virtual Scouting tools by extending the classes and actors defined by the XR Creative Framework.
+
+The XR Creative Framework is designed to share design patterns with the Unreal Gameplay framework. For more information, see [Gameplay Framework](gameplay-framework-in-unreal-engine.md).
 
 ![XR Creative Framework class diagram](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4282bb1f-a0aa-45f6-b2da-9aede8c56a06/xr-creative-framework.png)
 
@@ -76,7 +78,7 @@ Using **XRCreativeToolActor** provides a tool that works only at runtime. To mak
 
 #### Creating Tools For Both Editor and Runtime
 
-Unreal Engine provides two asset factories for Blueprint actors: regular actors, and Editor Utility actors. Editor Utility actors have access to the Editor subsystems that provide editor scripting. Regular actors do not. Editor Utility actors cannot be packaged into a game because they reference editor-only modules that are not available to a packaged game. To learn more, see [Scripting the Unreal Editor using Blueprints](https://dev.epicgames.com/documentation/unreal-engine/scripting-the-unreal-editor-using-blueprints?application_version=5.8).
+Unreal Engine provides two asset factories for Blueprint actors: regular actors, and Editor Utility actors. Editor Utility actors have access to the Editor subsystems that provide editor scripting. Regular actors do not. Editor Utility actors cannot be packaged into a game because they reference editor-only modules that are not available to a packaged game. To learn more, see [Scripting the Unreal Editor using Blueprints](scripting-the-unreal-editor-using-blueprints.md).
 
 It is possible to create tools for both runtime packaging and in-editor workflows. An example of how to approach this is in the Virtual Scouting Sequencer tool. It includes the following components in the tool actor:
 
@@ -95,11 +97,11 @@ The tool uses the `GetControlComponent` function to select the component it must
 
 You can make new input actions and add them to **Input Mapping Contexts** with the input bindings you want. You can add and use `Input_Actions` to your Tool Actors and to your XRCreativeAvatar. Both of these classes are pre-registered for input on creation.
 
-For more information, see [Enhanced Input](https://dev.epicgames.com/documentation/unreal-engine/enhanced-input-in-unreal-engine?application_version=5.8).
+For more information, see [Enhanced Input](enhanced-input-in-unreal-engine.md).
 
 ### Create a Tool Viewmodel
 
-XR Creative uses UMG [Viewmodels](https://dev.epicgames.com/documentation/unreal-engine/umg-viewmodel-for-unreal-engine?application_version=5.8) as a means to pass data between in-world objects like tool actors and the UMG palette menu. Viewmodels have the following features:
+XR Creative uses UMG [Viewmodels](umg-viewmodel-for-unreal-engine.md) as a means to pass data between in-world objects like tool actors and the UMG palette menu. Viewmodels have the following features:
 
 * A common class for all the variables which define the current state of your tool.
 * The field notification system. UMG MVVM has a feature where you can bind (subscribe) to an event that fires each time a variable is updated. This allows you to make variable updates event-based, bindable delegates and avoid casting or interfaces to communicate and share data between the classes that make up your tool.
@@ -184,4 +186,4 @@ Instead of using `VRMode Scouting_Default`, when you launch into VRPie you must 
 
 ### Packaging a Game
 
-You can package XR Creative experiences into a game using standard VR development processes. The previously mentioned consideration about [editor utility actors and regular actors](https://dev.epicgames.com/documentation/unreal-engine/customizing-virtual-scouting-in-unreal-engine?application_version=5.8#createatoolactor) applies when packaging for runtime.
+You can package XR Creative experiences into a game using standard VR development processes. The previously mentioned consideration about [editor utility actors and regular actors](customizing-virtual-scouting-in-unreal-engine.md#createatoolactor) applies when packaging for runtime.

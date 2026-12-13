@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of networked physics in Unreal Engine.
+
 ![Networked Physics](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/90edb613-9164-41ad-8745-b335deabeb0b/networked-physics-4.gif)
 
 ## Overview
@@ -14,7 +16,7 @@ Networking, or replication in games, refers to the ability to communicate gamepl
 
 The biggest challenge with traditional networked physics is interactions between simulating objects when they collide. Replicating such interactions becomes more difficult the faster an object travels and the higher the network latency (speed of the network connection). These challenges set a limit to what can be practically simulated in games.
 
-For a more detailed explanation of networking in Unreal Engine, refer to the [Networking and Multiplayer](https://dev.epicgames.com/documentation/unreal-engine/networking-and-multiplayer-in-unreal-engine?application_version=5.8) section of the documentation.
+For a more detailed explanation of networking in Unreal Engine, refer to the [Networking and Multiplayer](networking-and-multiplayer-in-unreal-engine.md) section of the documentation.
 
 ## Default Replication Mode
 

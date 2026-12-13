@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of Networking Insights, the network performance profiling tool
+
 **Networking Insights** is a telemetry capture and analysis tool you can use to analyze, optimize, and debug network traffic. Networking Insights is part of the **Unreal Insights** suite of tools.
 
 Users can record trace information to visualize network behavior with the following features:
@@ -16,7 +18,7 @@ Users can record trace information to visualize network behavior with the follow
 
 ## Setup
 
-In order to use Networking Insights, you must first ensure that [Unreal Insights](https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.8) is running.
+In order to use Networking Insights, you must first ensure that [Unreal Insights](unreal-insights-in-unreal-engine.md) is running.
 
 ## Using Networking Insights
 
@@ -30,6 +32,8 @@ These command-line options specify different settings for Networking Insights. T
 
 ## Networking Insights Window
 
+![Overview of the entire Networking Insights window.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/63e8672a-c007-4b02-9157-1199d69dcfba/insights-panels.png)
+
 The Networking Insights window features multiple panels providing various functionality.
 
 The Networking Insights window is where you'll find networking session data, including:
@@ -40,9 +44,13 @@ The Networking Insights window is where you'll find networking session data, inc
 4. **Net Stats** panel shows trace events for selected packets, including statistics about the total, maximum, and average exclusive (or inclusive) packet sizes.
 5. **Net Stats Counters** panel tracks stats associated to a particular frame or packet.
 
-For additional commands, tips, and information on other Unreal Insights windows , refer to the [Reference](https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-reference-in-unreal-engine-5?application_version=5.8) documentation.
+> [!NOTE]
+>
+> For additional commands, tips, and information on other Unreal Insights windows , refer to the [Reference](unreal-insights-reference-in-unreal-engine-5.md) documentation.
 
 ### Packet Overview Panel
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7019d480-0caf-4c99-bbcd-e25069dc01a8/packet-overview.png)
 
 The Packet Overview panel displays a bar graph that shows the size (in bits) for every packet received or transmitted. This is useful for identifying large packets that need further investigation. Left-click the bar to select a packet.
 
@@ -57,7 +65,9 @@ Hovering over a packet displays its information. This information includes:
 * The connection state in which the packet was received
 * Engine frame number of when the packet was sent or received
 
-The reported size of each packet is before compression, so the actual data on the wire may be smaller than what the report shows.
+> [!WARNING]
+>
+> The reported size of each packet is before compression, so the actual data on the wire may be smaller than what the report shows.
 
 Dropped packets are displayed in red. To select multiple packets, click to select an inital packet, then hold the **Shift** key and click other packets. You can highlight an event in the Packet View, to help you see how many bits that specific event is using in the packet. This makes it possible to quickly see how much bandwidth an event is using relative to other data.
 
@@ -67,6 +77,8 @@ You can choose to highlight either:
 * The maximum bitcount used by a single event.
 
 ### Packet Content Panel
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6856b77b-6178-4867-97f8-0187c41f7e64/packet-contents.png)
 
 The packet content panel displaying bunches of data contained in a packet. This includes information about replicated objects and properties.
 
@@ -80,7 +92,9 @@ Events further down the event hierarchy display replicated properties and RPCs, 
 
 Hovering over an event displays all of the event's information.
 
-The panel features controls to find a packet, or to find events belonging to a specific NetId.
+> [!TIP]
+>
+> The panel features controls to find a packet, or to find events belonging to a specific NetId.
 
 #### Filtering
 
@@ -88,11 +102,17 @@ You can filter packet contents by NetId and event type in combination. This is u
 
 To filter by `NetId`, check the box next to **By NetId:** in the packet contents panel, then enter the `NetId` you want to filter by in the text box.
 
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/12c220ea-8009-4a51-ad3c-dc02c084c2c2/filter-by-netid.png)
+
 To filter by packet type, check the box next to **By Type:** in the packet contents panel, then select a packet type within the packet contents panel. The text box next to the filter **By Type:** box will populate with the type of packet content you chose. You can further filter by selecting **Highlight**, which highlights any packets that match your filter criteria.
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8638a82e-d615-43bf-9970-7d75140efd1d/filter-by-type.png)
 
 You can navigate the Packet Content Panel and Packet Overview Panel using your keyboard. The up and down arrow keys will move between levels. The left and right arrow keys will move between events on the same level. If you hold the CTRL or CMD key and press the left or right arrow keys, you will move between packets.
 
 ### Connection Selection Panel
+
+![connection-drop-down-list](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a4de7087-f1d2-43da-9cb5-196ed0cd5be8/connection-selection.png)
 
 The connection dropdown lists located at the top of the Packet Overview panel. This example shows Player 0's connection in a client game instance to a localhost server instance with incoming data selected.
 
@@ -107,6 +127,8 @@ Three dropdown lists are available in the Connection Selection panel:
 | **Connection Mode** | This dropdown controls whether to visualize incoming our outgoing data. |
 
 ### Net Stats Panel
+
+![close-up-of-the-net-stats-panel-displaying-multiple-levels-of-data](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/35b8f228-978e-4ffc-9933-03725664487c/net-stats.png)
 
 The Net Stats panel with events grouped by level.
 
@@ -141,9 +163,13 @@ Grouping by Level helps users understand their data better because the same name
 | **3** | Reports events when serializing properties. |
 | **4** | Reports additional events when serializing properties, array content, and more. |
 
-The Net Stats panel features a **!0** toggle to filter out event types that have no data in the selected range.
+> [!NOTE]
+>
+> The Net Stats panel features a **!0** toggle to filter out event types that have no data in the selected range.
 
 ### Net Stats Counters
+
+![net-stats-counters-tab](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bd69eade-4407-4466-bb12-498617b7f0f7/net-stats-counters.png)
 
 The **Net Stats Counters** panel is where you can view stats counters related to the replication system for the selected packet or range of packets.
 
@@ -174,28 +200,39 @@ To better understand the data that Networking Insights visualizes, we offer the 
 
 ### Replicated Objects
 
+![Initial replication of a new Actor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/936c18d7-0bfc-4b7e-93f3-ae7d45564a19/replicatedobjects.png)
+
 This is the initial replication of a new Actor--ReplicationGraphDebugActor, NetGUID 10.
 
 Before the bunch containing the new actor, there is a NetGUID bunch containing all of the exported references from the new Actor, including NetGUIDS.
 
 ### RPCs
 
+![Example of an RPC called ClientAckGoodMove, which is part of a Character's movement system](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e33a7ee2-b49c-4dcf-8622-0f0ff7465015/rpcs.png)
+
 This is an RPC named ClientAckGoodMove that targets PlayerPawn\_C with NetGUID 14.
 
-GUIDs must be mapped.
+> [!NOTE]
+>
+> GUIDs must be mapped.
 
 ### Split Bunches
 
 Event data generated from transmitting a split bunch report with the first part--when receiving a split bunch, parts are reported first, and when all parts are received, events are reported with the final part.
 
+![Example of an outgoing bunch.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7c9e45ab-b039-4efb-a5aa-b85d4bf67288/splitbunches_1.png)
+
 This is a split outgoing bunch. Note that the events in the bunch are larger than the Bunch.
 
 The next few packets look like the following:
 
-
-
-Incoming split bunches exhibit the opposite pattern, where events report with the last partial bunch.
+![Example of a packet providing the rest of the data for the split bunch.](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/56383105-d483-483f-b3b0-12574aa26c58/splitbunches_2.png)
+> [!NOTE]
+>
+> Incoming split bunches exhibit the opposite pattern, where events report with the last partial bunch.
 
 ### Sub-Objects
+
+![Example of sub-objects sharing the same bunch as their owner](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/42d9fab9-1162-4140-bee0-e902922b8ed1/subobjects.png)
 
 This is a SubObject example--note that the second Actor after BotPawn\_C shares the same bunch.

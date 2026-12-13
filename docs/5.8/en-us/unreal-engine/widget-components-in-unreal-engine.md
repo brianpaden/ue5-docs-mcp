@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-Widget Components allow you to manifest 3D UI elements created through [Unreal Motion Graphics](https://dev.epicgames.com/documentation/unreal-engine/specialized-blueprint-visual-scripting-node-groups-in-unreal-engine?application_version=5.8) in your game world. The **Widget** Component itself is a 3D instance of a Widget Blueprint that you can interact with in your game world. Once you place the Actor that contains the WidgetComponent in your level, the Widget Class Blueprint is displayed in the world.
+Overview of Widget Components that you can use to add an interactable widget to your Level.
+
+Widget Components allow you to manifest 3D UI elements created through [Unreal Motion Graphics](specialized-blueprint-visual-scripting-node-groups-in-unreal-engine.md) in your game world. The **Widget** Component itself is a 3D instance of a Widget Blueprint that you can interact with in your game world. Once you place the Actor that contains the WidgetComponent in your level, the Widget Class Blueprint is displayed in the world.
 
 ![Add the Widget Component to the Actor Blueprint](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ec495227-97a2-412b-b483-4cbedf296837/ue5_1-add-widget-component.png "Add the Widget Component to the Actor Blueprint")
 

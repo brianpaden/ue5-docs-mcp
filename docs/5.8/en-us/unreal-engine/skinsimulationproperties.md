@@ -1,8 +1,10 @@
 # SkinSimulationProperties
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SkinSimulationProperties
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/skinsimulationproperties
 
 > Application Version: 5.8
+
+SkinSimulationProperties (v1) Set triangle mesh to simulate using skin constraints
 
 ### Description
 

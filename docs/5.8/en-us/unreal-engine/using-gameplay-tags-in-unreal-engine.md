@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of the hierarchical label system.
+
 **Gameplay Tags** are user-defined strings that function as conceptual, hierarchical labels. You can apply Gameplay Tags to objects in your project and evaluate them to drive your gameplay implementation, similarly to checking for booleans or flags.
 
 You can use them to communicate many different concepts, including the following:
@@ -39,28 +41,12 @@ To add a tag in **Project Settings**, do the following:
 
 You can rename, delete, duplicate, or add a new sub-tag to a tag by right-clicking it in the list and selecting the option from the context menu. Tags from sources other than `.ini` files cannot be renamed or deleted in the **Gameplay Tag Manager** window.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can edit the tag <code>.ini</code> source files with a text editor, but you must restart the editor to load the changes.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You can edit the tag `.ini` source files with a text editor, but you must restart the editor to load the changes.
 
 ### Importing Tags from Data Table Assets
 
-You can import Gameplay Tags from [Data Table](https://dev.epicgames.com/documentation/unreal-engine/data-driven-gameplay-elements-in-unreal-engine?application_version=5.8) assets with the row type `GameplayTagTableRow`. With this approach, you can:
+You can import Gameplay Tags from [Data Table](data-driven-gameplay-elements-in-unreal-engine.md) assets with the row type `GameplayTagTableRow`. With this approach, you can:
 
 - Manage tags in the **Data Table Editor**.
 - Make changes to Data Tables while the editor is running.
@@ -80,44 +66,20 @@ You can define Gameplay Tags with C++ by using the following macros defined in `
 - `UE_DEFINE_GAMEPLAY_TAG_COMMENT`: Used in a `.cpp` file to define a tag declared in a `.h` file with a tooltip comment.
 - `UE_DEFINE_GAMEPLAY_TAG_STATIC`: Used in a `.cpp` file to define a tag only available to the defining file. Unlike the other `DEFINE` macros, this should not be paired with a `DECLARE` macro call.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You must add the <code>GameplayTags</code> module to your project's <code>Build.cs</code> file to access Gameplay Tags functionality in C++.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You must add the `GameplayTags` module to your project's `Build.cs` file to access Gameplay Tags functionality in C++.
 
 #### Example Implementation
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "// In .h file\nUE_DECLARE_GAMEPLAY_TAG_EXTERN(Movement_Mode_Walking);\n\n// In .cpp file\nUE_DEFINE_GAMEPLAY_TAG_COMMENT(Movement_Mode_Walking, &quot;Movement.Mode.Walking&quot;, &quot;Default Character movement tag&quot;);",
-  "lines_of_code": 5,
-  "id": 150860,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTA4NjAsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyNDoxMSswMDowMCJ9--9624070acea6684a31acd234bc70c027b6af4a03f05b914052235cedf8ed69fe",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+// In .h file
+UE_DECLARE_GAMEPLAY_TAG_EXTERN(Movement_Mode_Walking);
+
+// In .cpp file
+UE_DEFINE_GAMEPLAY_TAG_COMMENT(Movement_Mode_Walking, "Movement.Mode.Walking", "Default Character movement tag");
 ```
 
-For a more detailed example implementation, see `LyraGameplayTags.h` and `LyraGameplayTags.cpp` in the [Lyra Sample Game](https://dev.epicgames.com/documentation/unreal-engine/lyra-sample-game-in-unreal-engine?application_version=5.8) project.
+For a more detailed example implementation, see `LyraGameplayTags.h` and `LyraGameplayTags.cpp` in the [Lyra Sample Game](lyra-sample-game-in-unreal-engine.md) project.
 
 ## Using Defined Gameplay Tags
 
@@ -132,24 +94,8 @@ Apply tags to objects by doing the following:
 
 You can also remove tags from a container with the Remove Gameplay Tag ([RemoveTag](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/GameplayTags/FGameplayTagContainer/RemoveTag?application_version=5.5)) function and append Gameplay Tag Containers together using the Append Gameplay Tag Containers ([AppendTags](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/GameplayTags/FGameplayTagContainer/AppendTags?application_version=5.5)) function.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can use a Gameplay Tag (<a data-document-id=\"3635815\" href=\"https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/GameplayTags/FGameplayTag?application_version=5.5\">FGameplayTag</a>) type variable directly, but objects frequently have multiple tags, so Gameplay Tag Containers are often required.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You can use a Gameplay Tag ([FGameplayTag](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/GameplayTags/FGameplayTag?application_version=5.5)) type variable directly, but objects frequently have multiple tags, so Gameplay Tag Containers are often required.
 
 ### Evaluating Tags with Conditional Functions
 
@@ -161,24 +107,8 @@ You can drive your gameplay implementation based on an object's tags. To evaluat
 
 See the [FGameplayTagContainer](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/GameplayTags/FGameplayTagContainer?application_version=5.5) C++ API reference and the [GameplayTags](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/GameplayTags?application_version=5.5) Blueprint API reference for more information.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Calling a conditional function with an empty Gameplay Tag Container as the input parameter returns false, except for the <code>All</code> functions such as <code>HasAll</code>. This is because no tags in the container are missing from the source set.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Calling a conditional function with an empty Gameplay Tag Container as the input parameter returns false, except for the `All` functions such as `HasAll`. This is because no tags in the container are missing from the source set.
 
 #### Gameplay Tag Queries
 
@@ -209,24 +139,8 @@ To restrict editing, set the following settings in the **Project Settings** unde
 
 If a user (other than the listed owners) attempts to edit a restricted tag, a warning message displays, asking the user to confirm that they have permission from the owners to make any edits. If the user does not confirm, the edit is not made.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Restricted tags cannot be deleted in the editor once they are created. To delete a restricted tag, you must edit the <code>.ini</code> file directly.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Restricted tags cannot be deleted in the editor once they are created. To delete a restricted tag, you must edit the `.ini` file directly.
 
 ### Streamlining Tag Access in C++
 
@@ -237,4 +151,4 @@ You can improve your Gameplay Tag implementation by using the [IGameplayTagAsset
 
 Implementing the interface and overriding the [GetOwnedGameplayTags](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/GameplayTags/IGameplayTagAssetInterface/GetOwnedGameplayTags?application_version=5.5) function creates a Blueprint-accessible method to populate a Gameplay Tag Container with the tags associated with that object. In most cases, this means copying the tags from the base class into a new container, but your implementation could gather tags from multiple containers or call a Blueprint function to access Blueprint-declared tags or whatever your object requires.
 
-For an example implementation, see the `ALyraTaggedActor` class in the [Lyra Sample Game](https://dev.epicgames.com/documentation/unreal-engine/lyra-sample-game-in-unreal-engine?application_version=5.8) project.
+For an example implementation, see the `ALyraTaggedActor` class in the [Lyra Sample Game](lyra-sample-game-in-unreal-engine.md) project.

@@ -4,9 +4,13 @@
 
 > Application Version: 5.8
 
+How to set up and play different animations for a 2D character based on different states.
+
 On this page you will learn how to set up an Animation State machine for a 2D character which will allow the character to cycle between different Flipbook animations based on your defined criteria.
 
-This tutorial assumes you have a Paper 2D character that is already set up for movement and have some Flipbook animations that you want the character to switch between. If you do not have a character or Flipbook animations, see the [Paper 2D Top Down Tutorial](https://dev.epicgames.com/documentation/unreal-engine/paper-2d-example-in-unreal-engine?application_version=5.8) for information on setting up a Paper 2D character and applying movement as well as a link to the sample assets used in this tutorial.
+> [!WARNING]
+>
+> This tutorial assumes you have a Paper 2D character that is already set up for movement and have some Flipbook animations that you want the character to switch between. If you do not have a character or Flipbook animations, see the [Paper 2D Top Down Tutorial](paper-2d-example-in-unreal-engine.md) for information on setting up a Paper 2D character and applying movement as well as a link to the sample assets used in this tutorial.
 
 With your project open and Paper 2D character ready to go, follow the steps below.
 
@@ -124,6 +128,8 @@ Now that our function is complete, we will call it as part of our Update Animati
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/19bf8225-7ae2-411c-829f-743921cc80bf/animation21.png)
 5. **Compile** and **Save** then play in the editor.
+
+   [Video: https://www.youtube.com/watch?v=umA8BlEjgF8](https://www.youtube.com/watch?v=umA8BlEjgF8)
 
    You will now have a character that cycles between the two states based on your condition of whether or not the character is moving.
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This document contains an overview of how to edit Timeline nodes in Blueprints.
+
 **Timelines** can be edited by **Double-clicking** on the Timeline node in the **Graph** tab or on the Timeline in the **My Blueprint** tab. This opens the **Timeline Editor** in a new tab.
 
 ## Timeline Editor
@@ -38,7 +40,7 @@ Press **Enter** to save the name for your new float track.
 
 Once you have tracks in place, you can then start adding keys to define your animation.
 
-For more information on working with keys and curves in Timelines, please see the [Keys and Curves page](https://dev.epicgames.com/documentation/unreal-engine/keys-and-curves-in-unreal-engine?application_version=5.8).
+For more information on working with keys and curves in Timelines, please see the [Keys and Curves page](keys-and-curves-in-unreal-engine.md).
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/5fb5d0f7-cb05-4521-b3e3-130c2d62bdb3)
 

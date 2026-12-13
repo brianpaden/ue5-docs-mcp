@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-**Streaming Virtual Texturing** (SVT) is an alternative way to stream textures in your project from disk. SVT has several advantages—along with some disadvantages—when compared to existing mip-based [Texture Streaming](https://dev.epicgames.com/documentation/unreal-engine/texture-streaming-in-unreal-engine?application_version=5.8) in Unreal Engine.
+An overview of the streaming virtual texturing method.
+
+**Streaming Virtual Texturing** (SVT) is an alternative way to stream textures in your project from disk. SVT has several advantages—along with some disadvantages—when compared to existing mip-based [Texture Streaming](texture-streaming-in-unreal-engine.md) in Unreal Engine.
 
 Traditional mip-based texture streaming performs offline analysis of material UV usage and then at runtime decides which mip levels of a texture to load based on object visibility and distance. This process can be limiting because streaming data considered is the full texture mip levels.
 
@@ -23,7 +25,7 @@ Choose from the options below to properly set up your textures and materials for
 ### Conversion Menu Option
 
 1. Select any Texture Asset in the Content Browser that you want to convert to use SVT.
-2. Right-click to open the context menu and select **Convert to Virtual Texture**. ![Image](https://dev.epicgames.com/community/api/documentation/image/9112912a-6adc-4ddd-8e75-6d6686889547)
+2. Right-click to open the context menu and select **Convert to Virtual Texture**. ![Image](https://dev.epicgames.com/community/api/documentation/image/9112912a-6adc-4ddd-8e75-6d6686889547) > [!NOTE] > This menu option also enables you to convert from a virtual texture to a regular texture as well.
 3. The **Convert To** window lists any Texture(s) that you have selected and any Materials that reference them. ![Image](https://dev.epicgames.com/community/api/documentation/image/e080bea5-44c9-47f6-9ccc-38ad43c941c6)
 4. Click **Ok** to start the conversion process.
 
@@ -34,7 +36,7 @@ During the conversion process, Texture Assets will have **Virtual Texture Stream
 1. Open the **Texture Editor** for a given Texture Asset by double-clicking it in the Content Browser.
 2. In the **Details** panel under **Texture**, enable **Virtual Texture Streaming**. ![Image](https://dev.epicgames.com/community/api/documentation/image/af57e1d9-dd32-48db-9097-2784e3d36932)
 
-Enabling this without using the [conversion menu option](https://dev.epicgames.com/documentation/unreal-engine/streaming-virtual-texturing-in-unreal-engine?application_version=5.8) above will immediately invalidate any existing Materials that reference a converted texture. You should open any Materials that reference the offending texture and set the Texture Sample node to use the correct **Virtual** Sampler Type. For example, a virtual texture should use a Sampler Type of **Virtual Color** instead of **Color**.
+Enabling this without using the [conversion menu option](streaming-virtual-texturing-in-unreal-engine.md) above will immediately invalidate any existing Materials that reference a converted texture. You should open any Materials that reference the offending texture and set the Texture Sample node to use the correct **Virtual** Sampler Type. For example, a virtual texture should use a Sampler Type of **Virtual Color** instead of **Color**.
 
 When you encounter a Texture Sample node that is not using the correct Sampler Type, UE will display an error message in the **Stats** panel and along the bottom of the node, like this:
 
@@ -44,24 +46,8 @@ When you encounter a Texture Sample node that is not using the correct Sampler T
 2. Change the Texture Sample's **Sampler Type** to be one of the **Virtual** types.
 3. The VT Texture Sample correctly renders, indicated by the "VT" in the lower-right of the expression.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When adding a virtual texture to a Material Graph, UE assigns the Virtual sampler type automatically. However, should you make the expression a Texture Sample Parameter that you can use in Material Instances, keep in mind that the base material applies the Virtual sampler type to all child instances. Remember that you cannot assign a virtual texture to a texture parameter slot that's not already of Virtual type in the base Material.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> When adding a virtual texture to a Material Graph, UE assigns the Virtual sampler type automatically. However, should you make the expression a Texture Sample Parameter that you can use in Material Instances, keep in mind that the base material applies the Virtual sampler type to all child instances. Remember that you cannot assign a virtual texture to a texture parameter slot that's not already of Virtual type in the base Material.
 
 ## UDIM Support
 
@@ -74,59 +60,19 @@ Virtual texturing support for UDIMs is beneficial for a couple of reasons:
 
 For example, if you import a UDIM virtual texture made up of four image files—two 2048x2048 and two 128x128 textures—arranged in a 2x2 pattern, the virtual texture logically samples these images like a single 4098x4098 texture. UE will stretch the smaller 128x128 images to fill the same area as the larger 2048x2048 images without disk or runtime memory usage affected. Having the smaller 128x128 textures fill a 2048x2048 texture resolution doesn't consume any memory in this case.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For additional information on UDIM workflows, see <a href=\"https://learn.foundry.com/modo/901/content/help/pages/uving/udim_workflow.html\">The Foundry's UDIM Workflow</a> tutorial.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For additional information on UDIM workflows, see [The Foundry's UDIM Workflow](https://learn.foundry.com/modo/901/content/help/pages/uving/udim_workflow.html) tutorial.
 
 Start using UDIM textures with virtual texturing in your own projects by using this naming convention:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "BaseName.####.[Support Image Format]",
-  "lines_of_code": 1,
-  "id": 47837,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NzgzNywidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjMxOjI3KzAwOjAwIn0=--c50b1bee2dabde234788f68feca067908445a6af5ff900025b4f0784017b7a88",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+BaseName.####.[Support Image Format]
 ```
 
 For example:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "MyTexture.1001.png",
-  "lines_of_code": 1,
-  "id": 47838,
-  "url_signature": "eyJzbmlwcGV0X2lkIjo0NzgzOCwidXJsX2V4cGlyZXNfYXQiOiIyMDI2LTEyLTA2VDAyOjMxOjI3KzAwOjAwIn0=--cc47e5277a419a9e79350abe558aec980813188b7f0e4e44b51544f1fbaff4f7",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+MyTexture.1001.png
 ```
 
 When UE imports an image matching this naming convention, it scans the source folder for any additional images matching the same **BaseName** followed by a different coordinate number. For each image that is located, the four-digit number defines the location where UE should map the image. Importing traditional textures map to the mesh UVs in the range of 0-1, however, UDIM image maps to a UV 0-1 space based on its defined UV coordinate.

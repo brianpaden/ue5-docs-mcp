@@ -4,39 +4,38 @@
 
 > Application Version: 5.8
 
+Setting up, exporting, and importing Skeletal Meshes using the FBX content pipeline.
+
 *Skeletal Mesh* support in the FBX import pipeline provides a streamlined workflow for getting animated meshes
-from 3D applications into Unreal for use in games. In addition to the meshes being imported, animations and
+from 3D applications into Unreal Engine for use in games. In addition to the meshes being imported, animations and
 morph targets can be transferred using the FBX format all within the same file if desired. Also, the textures
 (diffuse and normal map only) used in the materials applied to those meshes in the 3D application will be
 imported and materials will be automatically created and applied to the imported meshes.
 
 Features supported for importing Skeletal Meshes using FBX:
 
-* [Materials including textures](https://dev.epicgames.com/documentation/unreal-engine/fbx-skeletal-mesh-pipeline-in-unreal-engine?application_version=5.8#materials)
-* [Animations](https://dev.epicgames.com/documentation/unreal-engine/fbx-skeletal-mesh-pipeline-in-unreal-engine?application_version=5.8#animations)
-* [Morph Targets](https://dev.epicgames.com/documentation/unreal-engine/fbx-skeletal-mesh-pipeline-in-unreal-engine?application_version=5.8#morphtargets)
-* Multiple UV sets
-* Smoothing groups
-* [Vertex colors](https://dev.epicgames.com/documentation/unreal-engine/fbx-skeletal-mesh-pipeline-in-unreal-engine?application_version=5.8#vertexcolors)
-* [LODs](https://dev.epicgames.com/documentation/unreal-engine/fbx-skeletal-mesh-pipeline-in-unreal-engine?application_version=5.8#skeletalmeshlods)
+- [Materials including textures](fbx-skeletal-mesh-pipeline-in-unreal-engine.md#materials)
+- [Animations](fbx-skeletal-mesh-pipeline-in-unreal-engine.md#animations)
+- [Morph Targets](fbx-skeletal-mesh-pipeline-in-unreal-engine.md#morph-targets)
+- Multiple UV sets
+- Smoothing groups
+- [Vertex colors](fbx-skeletal-mesh-pipeline-in-unreal-engine.md#vertex-colors)
+- [LODs](fbx-skeletal-mesh-pipeline-in-unreal-engine.md#skeletal-mesh-lo-ds)
 
-Currently, only a single animation for each *Skeletal Mesh* can be imported in a single file. Multiple morph
-targets can be transferred for a *Skeletal Mesh* in one file, though.
+> [!NOTE]
+> Currently, only a single animation for each *Skeletal Mesh* can be imported in a single file. Multiple morph
+> targets can be transferred for a *Skeletal Mesh* in one file, though.
 
-This page is a technical overview of using the FBX content pipeline to import Skeletal Meshes into Unreal.
+This page is a technical overview of using the FBX content pipeline to import Skeletal Meshes into Unreal Engine.
 
-The Unreal Engine FBX import pipeline uses **FBX 2020.2**. Using a different version during export may result in incompatibilities.
+> [!WARNING]
+> The Unreal Engine FBX import pipeline uses **FBX 2020.2**. Using a different version during export may result in incompatibilities.
 
+> [!TIP]
+> In any case below where the document tells you to use the **Import Asset** button, you can also just click and drag an FBX file in from your OS's file browser.
 
-
-In any case below where the document tells you to use the **Import Asset** button, you can also just click and drag an FBX file in from your OS's file browser.
-
-
-
-This page includes information on both Autodesk Maya and Autodesk 3ds Max, please choose your preferred content creation tool below and the information relevant only to the chosen tool will be displayed:
-
-Autodesk Maya
-Autodesk 3ds Max
+> [!TIP]
+> This page includes information on both Autodesk Maya and Autodesk 3ds Max, please choose your preferred content creation tool below and the information relevant only to the chosen tool will be displayed:
 
 ## General Setup
 
@@ -45,7 +44,7 @@ Autodesk 3ds Max
 *Skeletal Meshes* can be comprised of a single, contiguous mesh or they can be made up of several separate meshes
 all skinned to the same skeleton.
 
-![multipart.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d007f24a-cf2f-425b-beb2-d2fa9a791489/multipart.png)
+![multipart.png](https://dev.epicgames.com/community/api/documentation/image/3a7a5427-25c8-44e7-94ec-38edf54977e3)
 
 Using multiple meshes makes it possible to LOD individual parts differently as well as exporting parts separately
 for use in modular character systems. There is no performance penalty for creating your *Skeletal Meshes* this way.
@@ -57,80 +56,72 @@ Rigging refers to the binding of a mesh to a skeletal hierarchy of bones/joints.
 
 #### Skeleton
 
+### Autodesk Maya
+
 In Maya, you will generally use the *Joint Tool* to create the skeleton for your *Skeletal Mesh*. Again, there are
 endless tutorials on using this tool and creating rigs in Maya. The Maya help is also a good source of information
 on the subject.
 
+![maya_rig.png](https://dev.epicgames.com/community/api/documentation/image/8ebf8e57-b036-41d8-8ac9-c383fae3dc29)
 
+### Autodesk 3Ds Max
 
 How you go about creating skeletal hierarchies in 3dsMax is up to you. You may use the standard *Bones Tools* as
 they work quite well, or create your own hierarchy of objects to allow for completely custom geometry and controls.
 There are many ways to skin a cat (pardon the pun) and tons of tutorials out there that show how to create animation
 rigs for game characters. You can also refer to the 3dsMax Help for complete details on how the tools work.
 
-![max_rig.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1ba97377-0c10-40e6-b0db-1cbacc6133b8/max_rig.png)
+![max_rig.png](https://dev.epicgames.com/community/api/documentation/image/b9f68aac-e1f7-43ce-94ab-7f3ecc4008a3)
 
 #### Binding
+
+### Autodesk Maya
 
 In Maya, the mesh(es) are bound to the skeleton using the *Smooth Bind* command. The process is the same whether
 the *Skeletal Mesh* consists of a single complete mesh or is made up of multiple mesh parts.
 
-1. Select the mesh(es) to be bound.
-2. **Shift** + Select the root joint of the skeleton.
-3. Select *Smooth Bind* from the *Skin > Bind Skin* menu.
+1. Select the mesh(es) to be bound. ![maya_skin_1.png](https://dev.epicgames.com/community/api/documentation/image/df09b70d-468b-4f18-bab2-4d8eb09cfe2f)
+2. **Shift** + Select the root joint of the skeleton. ![maya_skin_2.png](https://dev.epicgames.com/community/api/documentation/image/740e6a7f-c9de-47ca-9447-8f2753fbe95d)
+3. Select *Smooth Bind* from the *Skin > Bind Skin* menu. ![maya_skin_3.jpg](https://dev.epicgames.com/community/api/documentation/image/61759c74-282a-4e7b-b51a-4cda6794dd58)
+4. Now you can adjust the weights of the vertices of the mesh for each joint to determine which vertices are influenced by which bones and to what degree. This can be done using the *Paint Skin Weights Tool* or whichever method you prefer. ![maya_skin_4.png](https://dev.epicgames.com/community/api/documentation/image/26772166-2c47-49b1-b0cb-97a476608dde)
 
-   ![maya_skin_3.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/01f6a4ca-1f9f-4a09-8a78-02d0d3ae8c05/maya_skin_3.jpg)
-4. Now you can adjust the weights of the vertices of the mesh for each joint to determine which vertices are influenced by which bones and to what degree. This can be done using the *Paint Skin Weights Tool* or whichever method you prefer.
-
-
+### Autodesk 3Ds Max
 
 In 3dsMax, the mesh(es) must be bound to the skeleton using the *Skin* modifier. The process is the same whether the
 *Skeletal Mesh* consists of a single complete mesh or is made up of multiple mesh parts.
 
-1. Select the mesh to be bound.
-
-   ![max_skin_1.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c441e520-ec2a-4452-8723-a47f3332bc9d/max_skin_1.png)
-2. Add a *Skin* modifier from the *Modifier List*.
-
-   ![max_skin_2.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9fbecf4a-223f-4b93-99b7-c266b5b636a9/max_skin_2.jpg)
-3. In the Parameters rollout of the *Skin* modifier, click the ![skin_add_button.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/59733006-8003-4607-a23a-1abfc95734f6/skin_add_button.jpg) button to add the bones that will influence the mesh. The **Select Bones** window will open.
-
-   ![max_skin_3.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ea044fe3-ea79-45ae-8a80-ff284c33a5e4/max_skin_3.jpg)
-4. Select the bones in the **Select Bones** window and click the **Select** button to add the bones.
-
-   ![max_skin_4.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/42145553-eacc-48fa-9821-a90c932c0c37/max_skin_4.jpg)
-5. The bones are now displayed in the *Bones* list of the modifier.
-
-   ![max_skin_5.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e67aa392-f8ef-4e7a-8466-2975b063dd4c/max_skin_5.jpg)
-6. Now you can adjust the weights of the vertices of the mesh for each bone to determine which vertices are influenced by which bones and to what degree. This can be done using envelopes, directly entering the weights for the vertices, or whichever method you prefer.
-
-   ![max_skin_6.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/08eae762-09d4-44d7-a55a-89aa788c8a23/max_skin_6.png)
+1. Select the mesh to be bound. ![max_skin_1.png](https://dev.epicgames.com/community/api/documentation/image/ff4f48d5-c1ba-4463-a8e9-cc385241ef93)
+2. Add a *Skin* modifier from the *Modifier List*. ![max_skin_2.jpg](https://dev.epicgames.com/community/api/documentation/image/3cdcd042-122d-49ae-b0fd-5775f6182ce3)
+3. In the Parameters rollout of the *Skin* modifier, click the button to add the bones that will influence the mesh. The **Select Bones** window will open. ![max_skin_3.jpg](https://dev.epicgames.com/community/api/documentation/image/2aaa24f2-24ff-466c-b25f-cf59a3f7fcd3)
+4. Select the bones in the **Select Bones** window and click the **Select** button to add the bones. ![max_skin_4.jpg](https://dev.epicgames.com/community/api/documentation/image/0fd3459b-c115-4ef8-8fb0-2bc63d568945)
+5. The bones are now displayed in the *Bones* list of the modifier. ![max_skin_5.jpg](https://dev.epicgames.com/community/api/documentation/image/c1e7baca-1589-4fe3-adb7-e00f0dc899ed)
+6. Now you can adjust the weights of the vertices of the mesh for each bone to determine which vertices are influenced by which bones and to what degree. This can be done using envelopes, directly entering the weights for the vertices, or whichever method you prefer. ![max_skin_6.png](https://dev.epicgames.com/community/api/documentation/image/f79b06d0-ebcc-40c4-b5b4-5c54d6132538)
 
 ### Pivot Point
 
 The pivot point of the mesh in Unreal Engine determines the point around which any transformations (translation,
 rotation, scale) will be performed.
 
-![pivot.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/96a72932-2232-4d6e-9586-c81aa86deeec/pivot.png)
+![pivot.png](https://dev.epicgames.com/community/api/documentation/image/534f54f5-1c2d-48c2-8507-474ca6f676d7)
 
 The pivot point of a *Skeletal Mesh* is always located at the root bone/joint of the skeleton. This means it does
 not matter where the root of the skeleton is located within the scene. It will be as though it is at the origin
 (0,0,0) when exporting from a 3D modeling application.
 
-![pivot_root.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/41a460f1-7953-415e-8475-21f0b988e7e9/pivot_root.png)
+![pivot_root.png](https://dev.epicgames.com/community/api/documentation/image/a7e2debe-b83b-46b2-bdec-34053a1d6e99)
 
 ### Triangulation
 
 Meshes in Unreal Engine must be triangulated as the graphics hardware only deals with triangles.
 
-![tris.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/20df74a5-388d-40cf-aa7f-0f3cefa2691f/tris.jpg)
+![tris.jpg](https://dev.epicgames.com/community/api/documentation/image/5ead045f-eab0-45a7-90b7-98989694880a)
 
 There are several ways you can ensure your mesh is triangulated.
 
-* Model the mesh with only tris - best solution, provides the most control over the end result.
-* Triangulate the mesh in the 3D app - good solution, allows cleanup and modification before export.
-* Allow the importer to triangulate the mesh - okay solution, allows no cleanup but can work for simple meshes.
-* Allow the FBX exporter to triangulate the mesh - okay solution, allows no cleanup but can work for simple meshes.
+- Model the mesh with only tris - best solution, provides the most control over the end result.
+- Triangulate the mesh in the 3D app - good solution, allows cleanup and modification before export.
+- Allow the importer to triangulate the mesh - okay solution, allows no cleanup but can work for simple meshes.
+- Allow the FBX exporter to triangulate the mesh - okay solution, allows no cleanup but can work for simple meshes.
 
 **Note:** Allowing the FBX exporter to triangulate the mesh results in completely random smoothing when Split Non-Matching
 Triangles is checked. Importing an FBX-triangulated mesh back into Maya and re-exporting shows proper smoothing.
@@ -138,83 +129,55 @@ Triangles is checked. Importing an FBX-triangulated mesh back into Maya and re-e
 It will always be best to manually triangulate the mesh in the 3D application, controlling the direction and placement of
 edges. Automatic triangulation can lead to undesirable results.
 
-![tris_bad.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/592115b6-6502-440e-9539-14abcdb05abb/tris_bad.jpg)
+![tris_bad.jpg](https://dev.epicgames.com/community/api/documentation/image/a6082024-1e9b-4111-98f2-4b039b38bedc)
 
 ### Creating Normal Maps
 
 Normal maps can be created for your meshes directly inside of most modeling applications by creating both a low-res render mesh and a high-res detail mesh.
 
-![SideBySide.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ae16c9cf-e40c-474f-88c4-50e72789d348/sidebyside.jpg)
+![SideBySide.jpg](https://dev.epicgames.com/community/api/documentation/image/15f459bb-167f-4596-bd7f-ff6b67f753ea)
 
-The geometry of the high-res detail mesh is used to generate the normals for the normal map. Epic uses a workflow internally that introduces XNormal into the process and generally results in much better normals when rendering inside of Unreal Engine 4. For details on this process, see [Textures](https://dev.epicgames.com/documentation/unreal-engine/textures-in-unreal-engine?application_version=5.8).
+The geometry of the high-res detail mesh is used to generate the normals for the normal map. Epic uses a workflow internally that introduces XNormal into the process and generally results in much better normals when rendering inside of Unreal Engine. For details on this process, see .
 
 ### Materials
 
-The materials applied to meshes modeled in external applications will be exported along with the mesh and then imported into
-Unreal. This streamlines the process as textures do not need to be imported separately in Unreal Ed, materials do not need
+The materials applied to meshes modeled in external applications will be exported along with the mesh and then imported into Unreal Engine. This streamlines the process as textures do not need to be imported separately in Unreal Editor, materials do not need
 to be created and applied, etc. The import process is capable of performing all of these actions when using the FBX pipeline.
 
 These materials also need to be set up in a specific way, especially when the mesh has multiple materials or the order of the
 materials on the mesh is important (i.e. for character models where material 0 needs to be the body and material 1 needs to be
 the head).
 
-For complete details of setting up materials for export, see the [**FBX Material Pipeline**](https://dev.epicgames.com/documentation/unreal-engine/fbx-material-pipeline-in-unreal-engine?application_version=5.8) page.
+For complete details of setting up materials for export, see the [**FBX Material Pipeline**](working-with-content/fbx-content-pipeline/fbx-materials-pipeline) page.
 
 ### Vertex Colors
 
 Vertex colors (one set only) for *Skeletal Meshes* can be transferred using the FBX pipeline. No special setup is necessary.
 
-![vertex_color.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/17360e39-7759-4104-b87d-c872d7f8f60e/vertex_color.jpg)
+![vertex_color.jpg](https://dev.epicgames.com/community/api/documentation/image/48d3b21e-398d-45f8-aa77-bb469d81a06e)
 
 ## Export Mesh from 3D App
 
 *Skeletal Meshes* can be exported individually or multiple meshes can be exported to a single FBX file. The import pipeline will separate multiple *Skeletal Meshes* into multiple assets within the destination package.
 
-1. Select the mesh(es) and joints to be exported in the viewport.
+### Autodesk Maya
 
-   ![meshAndJointsSel.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/602453e5-bf0a-4369-9104-3af0dffec120/meshandjointssel.png)
-2. In the *File* menu choose *Export Selection* (or *Export All* if you want to export everything in the scene regardless of selection).
+1. Select the mesh(es) and joints to be exported in the viewport. ![meshAndJointsSel.png](https://dev.epicgames.com/community/api/documentation/image/9f2a3f97-8994-4f74-8a77-110ed7529c7f)
+2. In the *File* menu choose *Export Selection* (or *Export All* if you want to export everything in the scene regardless of selection). ![maya_export_2.jpg](https://dev.epicgames.com/community/api/documentation/image/12946476-1a82-4ead-9229-768708ef6b7e)
+3. Choose the location and name for the FBX file to export the mesh(es) to and set the appropriate options in the **FBX Export** dialog and then click the button to create the FBX file containing the mesh(es). ![maya_export_3.jpg](https://dev.epicgames.com/community/api/documentation/image/df0efc2f-6b48-4ea6-b0fe-eba66bdea829)
 
-   ![maya_export_2.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2167b9b1-0cb7-4523-9962-d630d1886fdc/maya_export_2.jpg)
-3. Choose the location and name for the FBX file to export the mesh(es) to and set the appropriate options in the **FBX Export** dialog and then click the ![maya_export_button.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/09d01e10-a9ee-4269-a8c1-7b5b068b741b/maya_export_button.jpg) button to create the FBX file containing the mesh(es).
+### Autodesk 3Ds Max
 
-   ![maya_export_3.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/76afa621-6fa7-482c-893b-7cc5c5b1be92/maya_export_3.jpg)
-
-
-
-1. Select the mesh(es) and bones to be exported in the viewport.
-
-   ![max_export_1.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4bc331ff-4e3f-47c9-b635-46c24587f036/max_export_1.png)
-2. In the *File* menu, choose *Export Selected* (or *Export All* if you want to export everything in the scene regardless of selection).
-
-   ![max_export_2.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6d0b005f-a543-4d75-930e-dd74dc98da49/max_export_2.jpg)
-3. Choose the location and name for the FBX file to export the mesh(es) to and click the ![max_save_button.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8ca264d4-7ca8-4e59-9030-025beb7229f1/max_save_button.jpg) button.
-
-   ![max_export_3.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a2d1f95a-cc0f-45a4-9692-21e00448f723/max_export_3.jpg)
-4. Set the appropriate options in the **FBX Export** dialog and then click the ![max_ok_button.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/382e0b58-7622-487a-a2ca-07a00d227b9d/max_ok_button.jpg) button to create the FBX file containing the mesh(es).
-
-   ![max_export_4.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/207f2370-295a-4412-8a0d-8cc3de6043a8/max_export_4.jpg)
+1. Select the mesh(es) and bones to be exported in the viewport. ![max_export_1.png](https://dev.epicgames.com/community/api/documentation/image/0a479f09-67b3-462d-a21a-cca450accf3c)
+2. In the *File* menu, choose *Export Selected* (or *Export All* if you want to export everything in the scene regardless of selection). ![max_export_2.jpg](https://dev.epicgames.com/community/api/documentation/image/ce5cd36d-d066-4493-afb9-83ff4a27b328)
+3. Choose the location and name for the FBX file to export the mesh(es) to and click the button. ![max_export_3.jpg](https://dev.epicgames.com/community/api/documentation/image/b57a4be7-18ef-4239-b62c-8ae2bc5c0939)
+4. Set the appropriate options in the **FBX Export** dialog and then click the button to create the FBX file containing the mesh(es). ![max_export_4.jpg](https://dev.epicgames.com/community/api/documentation/image/ec839ece-1254-40fa-85fd-2aa0847f26b7)
 
 ## Import Mesh
 
-1. Click the ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/df4fcc05-8f59-4bbd-9b98-87e945f31121/import_button.png) button in the **Content Browser**. Navigate to and select the FBX file you want to import in the file browser that opens. **Note:** you may want to select ![import_fbxformat.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/54d73166-d9a8-462c-844e-8cea23d8317e/import_fbxformat.jpg) in the dropdown to filter out unwanted files.
-
-   ![import_file.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2e937aa3-7874-4795-9034-f877058fa8a4/import_file.jpg)
-
-
-   The path of the imported asset depends on the current location of the **Content Browser** while importing. Make sure to navigate to the appropriate folder prior to performing the import. You may also drag the imported assets into a new folder once import is complete.
-2. Choose the appropriate settings in the **FBX Import Options** dialog. The defaults should be sufficient when importing a mesh that does not share an existing Skeleton. See the [**FBX Import Dialog**](https://dev.epicgames.com/documentation/unreal-engine/fbx-import-options-reference-in-unreal-engine?application_version=5.8) section for complete details of all of the settings.
-
-   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0e6bfcf8-2de0-482d-97b1-b7a8a0e8de04/skeletalmeshfbxoptions.png)
-
-   If the *Skeletal Mesh* being imported shares an existing Skeleton, click the **Select Skeleton** dropdown menu and select the Skeleton asset from the list.
-
-   ![FBX Skeletal Mesh Skeleton Browser](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b81c63e4-9c37-4b93-bb34-ce2e9267bd9a/import_settings_skeletonbrowser.png)
-3. Click the ![Import Button](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5d7ce826-7814-4b35-b40b-729e87bc2d0a/button_import.png) button to import the mesh(es). The resulting mesh (as well as materials and textures if those options were enabled) are displayed in the **Content Browser** if the process was successful.
-
-   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ce259758-1272-45a0-a4bb-4433a82c4e37/importedcharacter.png)
-
-   By viewing the imported mesh within Persona, you can determine that the process worked as expected.
+1. Click the button in the **Content Browser**. Navigate to and select the FBX file you want to import in the file browser that opens. **Note:** you may want to select in the dropdown to filter out unwanted files. ![import_file.jpg](https://dev.epicgames.com/community/api/documentation/image/2546b8ce-441a-4bab-be39-14da460fa5f8) > [!NOTE] > The path of the imported asset depends on the current location of the **Content Browser** while importing. Make sure to navigate to the appropriate folder prior to performing the import. You may also drag the imported assets into a new folder once import is complete.
+2. Choose the appropriate settings in the **FBX Import Options** dialog. The defaults should be sufficient when importing a mesh that does not share an existing Skeleton. See the [**FBX Import Dialog**](working-with-content/fbx-content-pipeline/fbx-import-options-reference) section for complete details of all of the settings. ![Image](https://dev.epicgames.com/community/api/documentation/image/0bffe598-8795-47c8-b545-e55612a57160) If the *Skeletal Mesh* being imported shares an existing Skeleton, click the **Select Skeleton** dropdown menu and select the Skeleton asset from the list. ![FBX Skeletal Mesh Skeleton Browser](https://dev.epicgames.com/community/api/documentation/image/a696e1fa-02cb-496a-8840-bde763d9622a)
+3. Click the button to import the mesh(es). The resulting mesh (as well as materials and textures if those options were enabled) are displayed in the **Content Browser** if the process was successful. ![Image](https://dev.epicgames.com/community/api/documentation/image/033ee784-38f0-4885-96d7-e0cc719e62cd) By viewing the imported mesh within Persona, you can determine that the process worked as expected. ![Image](https://dev.epicgames.com/community/api/documentation/image/5c03ddcb-4bf1-4276-926e-c3328d8a0965)
 
 ## Skeletal Mesh LODs
 
@@ -234,27 +197,17 @@ in different LODs while other parts continue to use higher detail versions. Each
 assigned, including different amounts of materials. This means the base mesh could use multiple materials to give the desired
 amount of detail up close, but the lower-detail meshes could use a single material since details will be less noticeable.
 
-1. Select all of the meshes (base plus LODs) in order from the base LOD down to the last LOD. This is important so that they are added in the correct order in terms of complexity. Then select the *Level of Detail > Group* command from the *Edit* menu.
+### Autodesk Maya
 
-   ![maya_lod_group.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7acac2a7-306e-41b5-a1ba-9f09e30c20ba/maya_lod_group.jpg)
-2. You should now have the meshes all grouped under the LOD Group.
+1. Select all of the meshes (base plus LODs) in order from the base LOD down to the last LOD. This is important so that they are added in the correct order in terms of complexity. Then select the *Level of Detail > Group* command from the *Edit* menu. ![maya_lod_group.jpg](https://dev.epicgames.com/community/api/documentation/image/be1daf33-0578-4a1b-868e-6123d2783608)
+2. You should now have the meshes all grouped under the LOD Group. ![maya_lod_contents.jpg](https://dev.epicgames.com/community/api/documentation/image/a9250549-350e-4b99-9b77-52e1f0c51990)
 
-   ![maya_lod_contents.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bab02f5f-8386-488f-8707-37913ae7246e/maya_lod_contents.jpg)
+### Autodesk 3Ds Max
 
-
-
-1. Select all of the meshes (base plus LODs - the order is not important) and then select the *Group* command from the *Group* menu.
-
-   ![max_lod_group.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bee3b9a4-9622-42d6-8697-0bbe5704f2c7/max_lod_group.jpg)
-2. Enter a name for the new group in the dialog that opens and the click the ![max_lod_ok_button.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/89a622f1-a2c3-4698-99f8-67f2ce039476/max_lod_ok_button.jpg) button to create the group.
-
-   ![max_lod_group_name.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/efb9d5a1-a52b-4c5b-90d7-3a521fe82c55/max_lod_group_name.jpg)
-3. Click the ![max_utilities_button.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b3d54375-35fc-440a-bdf7-320a9336bc92/max_utilities_button.jpg) button to view the *Utilities* panel and then choose the *Level of Detail* utility. **Note:** You may need to click ![max_utility_more_button.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/09f1e412-11e2-4fb7-ae44-9365e5c49842/max_utility_more_button.jpg) and select it from the list.
-
-   ![max_lod_utility.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/96b49d42-a879-4b23-9573-dc4326a85099/max_lod_utility.jpg)
-4. With the group selected, click the ![max_lod_create_button.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/88153aaa-cbdf-4a6b-9413-2a4ac90dd394/max_lod_create_button.jpg) button to create a new LOD Set and add the meshes in the selected group to it. The meshes will automatically be ordered according to their complexity.
-
-   ![max_lod_contents.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fa72d169-3a59-487b-a5a4-0ff215533023/max_lod_contents.jpg)
+1. Select all of the meshes (base plus LODs - the order is not important) and then select the *Group* command from the *Group* menu. ![max_lod_group.jpg](https://dev.epicgames.com/community/api/documentation/image/16323d5d-c914-4844-b43d-75bcdc5034fc)
+2. Enter a name for the new group in the dialog that opens and the click the button to create the group. ![max_lod_group_name.jpg](https://dev.epicgames.com/community/api/documentation/image/7e383721-669b-4993-97dc-37578d52f3c3)
+3. Click the button to view the *Utilities* panel and then choose the *Level of Detail* utility. **Note:** You may need to click and select it from the list. ![max_lod_utility.jpg](https://dev.epicgames.com/community/api/documentation/image/b986bb7d-4a2d-4a38-854f-0aff22369583)
+4. With the group selected, click the button to create a new LOD Set and add the meshes in the selected group to it. The meshes will automatically be ordered according to their complexity. ![max_lod_contents.jpg](https://dev.epicgames.com/community/api/documentation/image/50eb5883-e1eb-4b14-946e-96cba892e2a1)
 
 #### Multi-Part LODs
 
@@ -266,67 +219,49 @@ is identical to the process outlined above.
 
 To export the *Skeletal Mesh* LODs:
 
-1. Select the LOD Group(s) and the joints to be exported.
+### Autodesk Maya
 
-   ![meshAndJointsSel.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7963bc12-9332-4fb2-9e05-7b9c61b123ce/meshandjointssel.png)
-2. Follow the same export steps used for the base mesh (described above in the [Export Mesh](https://dev.epicgames.com/documentation/unreal-engine/fbx-skeletal-mesh-pipeline-in-unreal-engine?application_version=5.8#exportmesh) section).
+1. Select the LOD Group(s) and the joints to be exported. ![meshAndJointsSel.png](https://dev.epicgames.com/community/api/documentation/image/585e9888-9545-4b61-860b-1c7a0cb78c0c)
+2. Follow the same export steps used for the base mesh (described above in the [Export Mesh](fbx-skeletal-mesh-pipeline-in-unreal-engine.md) section).
 
+### Autodesk 3Ds Max
 
-
-1. Select the Group(s) of meshes that comprise the LOD Set and the bones to be exported.
-
-   ![max_export_1.png](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3a49f7dd-5ac5-4e14-922b-5f6e23ed6b32/max_export_1.png)
-2. Follow the same export steps used for the base mesh (described above in the [Export Mesh](https://dev.epicgames.com/documentation/unreal-engine/fbx-skeletal-mesh-pipeline-in-unreal-engine?application_version=5.8#exportmesh) section).
+1. Select the Group(s) of meshes that comprise the LOD Set and the bones to be exported. ![max_export_1.png](https://dev.epicgames.com/community/api/documentation/image/f53e1b91-8046-4feb-be2a-b2f80dbfbe4c)
+2. Follow the same export steps used for the base mesh (described above in the [Export Mesh](fbx-skeletal-mesh-pipeline-in-unreal-engine.md) section).
 
 ### Import LODs
 
 **Skeletal Mesh** LODs can be imported easily through the **Mesh Details** panel in **Persona** under **LOD Settings**.
 
 1. Open the **Skeletal Mesh** you wish to apply an LOD to in **Persona** and go to the **Mesh** Tab.
-2. In the **Mesh Details** panel, scroll down and find the **LOD Settings** section and click the **LOD Import** option.
-
-   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e0eb3d80-01dc-4085-b7f2-fda30dbfe3d6/lod_import.png)
-3. Navigate to and select the FBX file you want to import in the file browser that opens.
-
-   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c4505704-1539-465c-a6ce-4904aa419414/importfilebrowser.png)
+2. In the **Mesh Details** panel, scroll down and find the **LOD Settings** section and click the **LOD Import** option. ![Image](https://dev.epicgames.com/community/api/documentation/image/eea273f2-496d-4d81-887b-ff9f366ff508)
+3. Navigate to and select the FBX file you want to import in the file browser that opens. ![Image](https://dev.epicgames.com/community/api/documentation/image/50c8f737-623f-4d83-b3f0-913c065a08e2)
 4. The imported LOD will be added to the **Mesh Details** panel.
 
-![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2858dde9-1a1b-4855-b717-92a6b946806d/lod_added.png)
+![Image](https://dev.epicgames.com/community/api/documentation/image/d07b93f7-409d-43c2-88e7-661fe8aa9043)
 
-1. Under each LOD, the **Screen Size** setting indicates when to use the LOD.
-
-   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fcaf0e7d-44b2-4fa5-ab9c-f210e57b9cad/lods_set.png)
-
-   **Note:** Using a smaller number means use the LOD when further away while larger numbers mean use the LOD when closer.
-   In the image above, LOD0 is used when closer to the **Skeletal Mesh** while LOD1 is used when further away.
-2. When importing or adding LODs, **Reduction Settings** can also be adjusted for the LOD.
-
-   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b2d1630b-6c72-43e1-bcdc-a5703cc8e903/lod_reductionsettings.png)
+1. Under each LOD, the **Screen Size** setting indicates when to use the LOD. ![Image](https://dev.epicgames.com/community/api/documentation/image/487e4da3-92d0-4462-a3ee-813b5904717f) **Note:** Using a smaller number means use the LOD when further away while larger numbers mean use the LOD when closer. In the image above, LOD0 is used when closer to the **Skeletal Mesh** while LOD1 is used when further away.
+2. When importing or adding LODs, **Reduction Settings** can also be adjusted for the LOD. ![Image](https://dev.epicgames.com/community/api/documentation/image/26bb32cd-8e77-46a3-8c7b-98aed3baca59)
 
 ## Export to FBX from Unreal Editor
 
 *Skeletal Meshes* previously imported into Unreal Editor can be exported back to an FBX file from within the **Content Browser**.
 
-Assets in cooked packages cannot be exported as the source data which has been cooked out is required for the export process.
+> [!NOTE]
+> Assets in cooked packages cannot be exported as the source data which has been cooked out is required for the export process.
 
-1. In the **Content Browser**, select the *Skeletal Mesh* you want to export.
-
-   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9990b338-17b8-47e8-b101-4c39c0fe88de/selectskeletalmesh.png)
-2. **Right-click** on the *Skeletal Mesh* and choose **Asset Actions** > **Export**.
-
-   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e2815b4a-c0b1-4596-aa44-1cae602c9e05/exportmenu.png)
-3. Choose a location and name for the file to export in the file browser that appears. **Note:** make sure *FBX File (\*.FBX)* is selected as the file type.
-
-   ![export_file.jpg](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/940912dc-32cd-459f-adec-7d4193fc030e/export_file.jpg)
+1. In the **Content Browser**, select the *Skeletal Mesh* you want to export. ![Image](https://dev.epicgames.com/community/api/documentation/image/fa387d96-c81f-41b2-979b-8ae021ff6d7c)
+2. **Right-click** on the *Skeletal Mesh* and choose **Asset Actions** > **Export**. ![Image](https://dev.epicgames.com/community/api/documentation/image/392f1aec-dda1-4107-ada5-08242fde829f)
+3. Choose a location and name for the file to export in the file browser that appears. **Note:** make sure *FBX File (\*.FBX)* is selected as the file type. ![export_file.jpg](https://dev.epicgames.com/community/api/documentation/image/7b90b7e5-a5e6-4a75-a2e8-af52f0566754)
 
 ## Physics Assets
 
-For complete details on using the Physics Asset Tool (PhAT), see the [**Physics Asset Tool**](https://dev.epicgames.com/documentation/unreal-engine/physics-asset-editor-in-unreal-engine?application_version=5.8) user documentation.
+For complete details on using the Physics Asset Tool (PhAT), see the [**Physics Asset Tool**](making-interactive-experiences/Physics/physics-asset-editor) user documentation.
 
 ## Animations
 
-For complete details on using the FBX content pipeline to create and import animations, see the [**FBX Animation Pipeline**](https://dev.epicgames.com/documentation/unreal-engine/fbx-animation-pipeline-in-unreal-engine?application_version=5.8) page.
+For complete details on using the FBX content pipeline to create and import animations, see the [**FBX Animation Pipeline**](working-with-content/fbx-content-pipeline/fbx-animation-pipeline) page.
 
 ## Morph Targets
 
-For complete details on using the FBX content pipeline to create and import morph targets, see the [**FBX Morph Target Pipeline**](https://dev.epicgames.com/documentation/unreal-engine/fbx-morph-target-pipeline-in-unreal-engine?application_version=5.8) page.
+For complete details on using the FBX content pipeline to create and import morph targets, see the [**FBX Morph Target Pipeline**](working-with-content/fbx-content-pipeline/fbx-morph-target-pipeline) page.

@@ -1,6 +1,6 @@
 # Is Inside Box
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/IsInsideBox
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/isinsidebox
 
 > Application Version: 5.8
 

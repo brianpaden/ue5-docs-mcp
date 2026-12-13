@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Centralize text into a table that can be referenced throughout your application.
+
 **String Tables** provide a way to centralize your localized text into one (or several) known locations, and then reference the entries within a string table from other assets or code in a robust way that allows for easy re-use of localized text.
 
 ## Creating String Tables
@@ -55,16 +57,18 @@ Quotes in CSV files are escaped using two sets of quotes ("") rather than C-styl
 
 CSV string tables loaded using the `LOCTABLE_FROMFILE_X` macros are monitored for changes, and are automatically re-imported if they change on the disk (this is for Editor builds only).
 
-CSV string tables aren't staged automatically. It is recommended that you place your CSV string tables in a known folder and then add them to the **Additional Non-Asset Directories to Package** in your project's **Packaging** settings.
+> [!NOTE]
+>
+> CSV string tables aren't staged automatically. It is recommended that you place your CSV string tables in a known folder and then add them to the **Additional Non-Asset Directories to Package** in your project's **Packaging** settings.
 
 ### Creating a String Table Asset
 
 String Table assets can be created using the **Content Browser** (**Add > Miscellaneous > String Table**), and can be managed through the String Table editor. The String Table editor cannot currently edit meta-data, however any meta-data imported from a CSV file is preserved.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/90d3eabf-1059-4e4c-9f41-1ca2f76347b6/stringtables-01.png)
-
-
-String Table assets are binary, so they cannot be resolved if a merge conflict happens. We recommend that you keep the String Table assets more granular than when you are using C++ or CSV to minimize your conflict domain.
+> [!NOTE]
+>
+> String Table assets are binary, so they cannot be resolved if a merge conflict happens. We recommend that you keep the String Table assets more granular than when you are using C++ or CSV to minimize your conflict domain.
 
 ## Referencing a String Table
 

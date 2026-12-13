@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A detailed description of low-level Actor replication.
+
 **Actor Replication** is a detailed, multi-step process where the **Network Driver** (Net Driver) determines what actors need to replicate to which connections in what order. This page provides an overview of the actor replication process.
 
 The majority of actor replication happens inside the [UNetDriver::ServerReplicateActors](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/Engine/UNetDriver/ServerReplicateActors?application_version=5.5) function. This is where the server first gathers all actors it has determined to be relevant for each client, then sends any properties that have changed since the last time each connected client was updated. The [UActorChannel::ReplicateActor](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/Engine/UActorChannel/ReplicateActor?application_version=5.5) function then handles the details of actor replication to a specific channel.
@@ -60,130 +62,14 @@ For each actor in this connection's considered replication list:
 
 For any actor that passes all of the above, the actor is replicated to the connection with a call to `UActorChannel::ReplicateActor`.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You can control how many clients <code>UNetDriver::ServerReplicateActors</code> replicates per call in a few different ways:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "ordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "Engine configuration and command-line arguments:",
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "enhanced_list",
-            "style": "ordered",
-            "items": [
-              [
-                {
-                  "type": "paragraph",
-                  "content": "Launch your project with the <code>-limitclientticks</code> command-line argument.",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ],
-              [
-                {
-                  "type": "paragraph",
-                  "content": "Change the value of <code>NetClientTicksPerSecond</code> in the <code>[/Script/Engine.Engine]</code> engine configuration category.",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ]
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "Command-line arguments:",
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "enhanced_list",
-            "style": "ordered",
-            "items": [
-              [
-                {
-                  "type": "paragraph",
-                  "content": "Launch your project with the command-line arguments: <code>-limitclientticks -ini:Engine:[/Script/Engine.Engine]:NetClientTicksPerSecond=&lt;VALUE&gt;</code>, where <code>&lt;VALUE&gt;</code> is the number of client ticks per second you want to use.",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ]
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "Console variables:",
-            "settings": {
-              "is_hidden": false
-            }
-          },
-          {
-            "type": "enhanced_list",
-            "style": "ordered",
-            "items": [
-              [
-                {
-                  "type": "paragraph",
-                  "content": "Set the <code>net.MaxConnectionsToTickPerServerFrame</code> console variable",
-                  "settings": {
-                    "is_hidden": false
-                  }
-                }
-              ]
-            ],
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "See <code>UNetDriver::ServerReplicateActors_PrepConnections</code> for more information.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> You can control how many clients `UNetDriver::ServerReplicateActors` replicates per call in a few different ways:
+>
+> 1. Engine configuration and command-line arguments: Launch your project with the `-limitclientticks` command-line argument. Change the value of `NetClientTicksPerSecond` in the `[/Script/Engine.Engine]` engine configuration category.
+> 2. Command-line arguments: Launch your project with the command-line arguments: `-limitclientticks -ini:Engine:[/Script/Engine.Engine]:NetClientTicksPerSecond=<VALUE>`, where `<VALUE>` is the number of client ticks per second you want to use.
+> 3. Console variables: Set the `net.MaxConnectionsToTickPerServerFrame` console variable
+>
+> See `UNetDriver::ServerReplicateActors_PrepConnections` for more information.
 
 ##### Replicate an Actor to a Connection
 

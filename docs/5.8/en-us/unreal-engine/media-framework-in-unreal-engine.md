@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Working with Media Playback functionality in Unreal Engine.
+
 [Video: V_WLmIM1](https://dev.epicgames.com/community/api/cms/videos/V_WLmIM1/embed.html)
 
 While there is currently a **Startup Movie Player** system in UE, it can only be used for playing startup movies while the Engine loads up. It cannot be used to play movies in-game,
@@ -27,4 +29,10 @@ This page contains several links to additional documentation regarding Media Fra
 
 ## Essentials
 
-- [Related Document](en-us/unreal-engine/media-framework-in-unreal-engine.md)
+- [Electra Media Player](electra-media-player-in-unreal-engine.md) — An overview of how to use the Electra Media Player.
+- [Media Framework Overview](media-framework-overview-for-unreal-engine.md) — Describes the core features and functionality for video playback using the Media Framework tools in UE5.
+- [Media Framework Quick Start](media-framework-quick-start-for-unreal-engine.md) — A guide on how to quickly add and play videos inside your game levels with the Media Framework tools.
+- [Media Framework Tutorials](media-framework-unreal-engine-tutorials.md) — Links to step-by-step guides for working with Media Framework in Unreal Engine 5.
+- [Media Editor Reference](media-editor-reference-for-unreal-engine.md) — Breaks down the interface elements and options within the Media Editor used with Media Framework.
+- [Media Framework Technical Reference](media-framework-technical-reference-for-unreal-engine.md) — Technical information regarding Media Framework in Unreal Engine 5.
+- [Media Asset Reference](media-asset-reference-for-unreal-engine.md) — Information about Media asset settings.

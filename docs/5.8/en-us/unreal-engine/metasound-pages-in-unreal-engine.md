@@ -4,11 +4,15 @@
 
 > Application Version: 5.8
 
+Learn how to scale MetaSound playback performance.
+
 **MetaSound Pages** are MetaSound variations you can use to support different hardware performance levels. With pages, you can define a set of MetaSound input values or an entirely different MetaSound graph, and then swap between the pages based on platform targets or runtime logic.
 
 Platforms are not one-to-one with pages, so you can map them based on complexity, CPU usage, memory usage, or anything else.
 
-You cannot use pages to modify active MetaSound instances, as paged data swaps occur before a MetaSound instance executes.
+> [!NOTE]
+>
+> You cannot use pages to modify active MetaSound instances, as paged data swaps occur before a MetaSound instance executes.
 
 ## Using Pages
 
@@ -23,12 +27,14 @@ You can create pages and adjust their settings in Project Settings.
 3. Modify the following settings under the **Pages (Experimental)** section:
    1. Click the **Add** button for **Page Settings** to add a page to the array.
    2. Expand the new array element.
-   3. Set the **Name**, such as "Low," "High," or "Mobile." The order of the pages in the array is important. See [Fallback Handling](https://dev.epicgames.com/documentation/unreal-engine/metasound-pages-in-unreal-engine?application_version=5.8#fallbackhandling) for more information.
+   3. Set the **Name**, such as "Low," "High," or "Mobile." The order of the pages in the array is important. See [Fallback Handling](metasound-pages-in-unreal-engine.md#fallbackhandling) for more information.
    4. If **Targetable** is true, the page targets all platforms. If you want to target a specific platform, click the **Add** button for **Targetable** and select the target platform. Repeat this step to set multiple.
    5. If you want to exclude the page from cooking on specific platforms, click the **Add** button for **Exclude from Cook** and select the excluded platforms. Repeat this step to set multiple.
-   6. If you want to target a page other than "Default," set the **Target Page Name** to your desired page. See [Target Page Name](https://dev.epicgames.com/documentation/unreal-engine/metasound-pages-in-unreal-engine?application_version=5.8#targetpagename) for more information on this setting.
+   6. If you want to target a page other than "Default," set the **Target Page Name** to your desired page. See [Target Page Name](metasound-pages-in-unreal-engine.md#targetpagename) for more information on this setting.
 
-The **Default** page cannot be deleted or renamed.
+> [!NOTE]
+>
+> The **Default** page cannot be deleted or renamed.
 
 #### Fallback Handling
 
@@ -46,9 +52,9 @@ You can set the Target Page Name in the following ways:
 * In Blueprint or C++, during runtime
 
 ![Target Page Name](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/28dba24c-5004-4cec-bf76-3f803888b3b4/02.png)
-
-
-The Target Page Name is also reflected in the **MetaSound Editor** by default, but you can audition with other platforms and pages, too. See [Auditioning Pages in Editor](https://dev.epicgames.com/documentation/unreal-engine/metasound-pages-in-unreal-engine?application_version=5.8#auditioningpagesineditor) for more information.
+> [!NOTE]
+>
+> The Target Page Name is also reflected in the **MetaSound Editor** by default, but you can audition with other platforms and pages, too. See [Auditioning Pages in Editor](metasound-pages-in-unreal-engine.md#auditioningpagesineditor) for more information.
 
 ### Paging MetaSound Graphs
 
@@ -66,7 +72,9 @@ If you add a page, the existing graph is copied to the new page. Afterward, any 
 
 All pages share the same input and output members, including interfaces. However, variables are set per graph.
 
-You can see the currently focused page in the bottom-left corner of the **MetaSound Graph** panel.
+> [!TIP]
+>
+> You can see the currently focused page in the bottom-left corner of the **MetaSound Graph** panel.
 
 ### Paging MetaSound Inputs
 
@@ -91,7 +99,9 @@ For example, you can use a "Low" paged input on a "Medium" page's graph by doing
    1. Create the "Medium" paged graph.
    2. Create a "Low" paged input.
 
-See [Fallback Handling](https://dev.epicgames.com/documentation/unreal-engine/metasound-pages-in-unreal-engine?application_version=5.8#fallbackhandling) for more information.
+> [!NOTE]
+>
+> See [Fallback Handling](metasound-pages-in-unreal-engine.md#fallbackhandling) for more information.
 
 ### Auditioning Pages in Editor
 
@@ -106,7 +116,9 @@ However, you can override this functionality in the **Audition** menu, where you
 
 If the page is not a target page for the selected Audition platform, the **Play** button will turn yellow with a warning icon and relevant tooltip. However, you can still play it.
 
-The Audition menu's settings are reflected in **Editor Preferences > MetaSound Editor**.
+> [!TIP]
+>
+> The Audition menu's settings are reflected in **Editor Preferences > MetaSound Editor**.
 
 ## Limitations
 

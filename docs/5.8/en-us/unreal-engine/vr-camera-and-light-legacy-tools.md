@@ -4,7 +4,11 @@
 
 > Application Version: 5.8
 
-The [Virtual Scouting Legacy tools](https://dev.epicgames.com/documentation/unreal-engine/virtual-scouting-legacy-tools?application_version=5.8) described on this page will be sunset and deprecated in a future engine release. We encourage users to move to the [new Virtual Scouting tools](https://dev.epicgames.com/documentation/unreal-engine/virtual-scouting-in-unreal-engine?application_version=5.8). Unused VREditor code and modules will be fully deprecated in a future engine release.
+How to use the VR camera and light tools for virtual scouting.
+
+> [!NOTE]
+>
+> The [Virtual Scouting Legacy tools](virtual-scouting-legacy-tools.md) described on this page will be sunset and deprecated in a future engine release. We encourage users to move to the [new Virtual Scouting tools](virtual-scouting-in-unreal-engine.md). Unused VREditor code and modules will be fully deprecated in a future engine release.
 
 ## Viewfinder
 
@@ -17,7 +21,7 @@ With the **Viewfinder** tool you can view the environment through a virtual lens
 The initial viewport monitor has a few features available from the trackpad or thumbstick on your motion controller.
 
 * The upper-left and upper-right sections of the Vive motion controller's trackpad can be clicked to change the lens: left switches to a shorter lens and right switches to a longer lens.
-* Moving the Rift thumbstick left or down switches to a shorter lens and right or up switches to a longer lens. The lens selections are determined by the [Lens Kit](https://dev.epicgames.com/documentation/unreal-engine/vr-camera-and-light-legacy-tools?application_version=5.8#howtochangelenskitinformation).
+* Moving the Rift thumbstick left or down switches to a shorter lens and right or up switches to a longer lens. The lens selections are determined by the [Lens Kit](vr-camera-and-light-legacy-tools.md#howtochangelenskitinformation).
 * The bottom area of the Vive Trackpad or the Rift's B or Y buttons takes a snapshot of the current viewfinder display. This is helpful when wanting to show other users in a Multi-User scouting session with you a particular composition.
 * Snapshots are also saved to the Content/Snapshots/[Level Name] folder on your computer. These snapshots can be useful for storyboards or shot planning.
 
@@ -51,10 +55,12 @@ You can make changes to the camera's settings directly in VR with the Camera Con
 * **Focal Length**: Opens an additional HUD with lens options for the camera.
 * **F-Stop**: Opens an additional HUD with aperture options that can be used to adjust the focus range on the camera.
 
-  F-Stop adjustments do not affect exposure.
+  > [!NOTE]
+  >
+  > F-Stop adjustments do not affect exposure.
 * **Snapshot**: Takes a snapshot image from the camera's current position.
 
-If using the Focal Length or F-Stop context menu options, click the left or right sections on the Vive motion controller's trackpad or move the Oculus Touch controller's thumbstick to the left or right. This adjusts the camera's settings using what is in the [Lens Kit](https://dev.epicgames.com/documentation/unreal-engine/vr-camera-and-light-legacy-tools?application_version=5.8#howtochangelenskitinformation) settings.
+If using the Focal Length or F-Stop context menu options, click the left or right sections on the Vive motion controller's trackpad or move the Oculus Touch controller's thumbstick to the left or right. This adjusts the camera's settings using what is in the [Lens Kit](vr-camera-and-light-legacy-tools.md#howtochangelenskitinformation) settings.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9a684543-7c99-45d9-8933-12b7defb78fb/fstop1.png)
 
@@ -139,9 +145,9 @@ With the **Dolly** tool active, you can create a dolly track in VR and have the 
 * After the rails have been spawned, the dolly points can be edited to adjust the shape and path of the track. To edit the dolly points, select a dolly point and press the trigger on the motion controller.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/721b9b97-af77-43a5-90ec-f5b0d99f9296/image_57.png)
-
-
-In order to connect cameras to the dolly track, you must parent the camera to the rails in the Editor. This cannot be done in VR.
+> [!NOTE]
+>
+> In order to connect cameras to the dolly track, you must parent the camera to the rails in the Editor. This cannot be done in VR.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2f35bf85-6434-429b-ba62-1072a90205d9/image_58_cropped.png)
 
@@ -189,9 +195,9 @@ Any virtual camera added to the level with the Viewfinder tool is going to have 
 3. Edit the DefaulFilmbackPresetName to change the default film back for the Viewfinder tool.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/baef043a-f808-4d58-b6c8-9a49500d2829/image_67.png)
-
-
-If the preset values are edited, it is recommended to distribute that DefaultEngine.ini to any other machines that are going to be used together for a Multi-User Virtual Scouting session.
+> [!NOTE]
+>
+> If the preset values are edited, it is recommended to distribute that DefaultEngine.ini to any other machines that are going to be used together for a Multi-User Virtual Scouting session.
 
 ### How to Change Lens Kit Information
 
@@ -204,9 +210,9 @@ Any virtual camera added to the level with the Viewfinder tool is going to have 
 3. Edit the **DefaultLensPresetName** within the lens kit array to change the default lens for the Viewfinder tool.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/683bb5ae-c198-4ab9-8bc9-e96829da8981/image_68.png)
-
-
-Prime and Zoom lenses can be defined but the Viewfinder tool will only switch between the possible Prime lens options.
+> [!NOTE]
+>
+> Prime and Zoom lenses can be defined but the Viewfinder tool will only switch between the possible Prime lens options.
 
 ## Gaffer
 

@@ -1,62 +1,58 @@
-# Unreal Engine Documentation Corpus (versioned) + Hybrid RAG MCP Server
+# Unreal Engine Documentation Corpus (Versioned) + Hybrid RAG MCP Server
 
-This repository contains the official Unreal Engine documentation, per engine version, converted to clean Markdown, plus tooling to scrape it, index it, and serve it to LLMs over MCP.
-
-## Purpose
-
-Provides ~3,600 Markdown pages per Unreal Engine version (currently 5.8 and 5.7), scraped from Epic Games' official documentation site, for LLM context, RAG pipelines, offline reading, and AI-assisted Unreal Engine development.
+This repository contains official Unreal Engine documentation per release (`docs/5.8/`, `docs/5.7/`) converted to clean Markdown, plus Python tooling (`ue5_docs_mcp`) to scrape, audit, index, build guides, and serve it over MCP.
 
 ## Access via MCP Server (Recommended)
 
 ```bash
 uv sync
 uv run ue5-docs index --version 5.8
-claude mcp add --scope user ue5-docs -- uv run --directory /path/to/ue5-docs-mcp ue5-docs serve
+# Run over stdio (or pass --transport streamable-http --port 8080):
+uv run ue5-docs serve
 ```
 
-Available tools once installed:
-- `search_docs(query, max_results, section, mode, version)`: hybrid BM25 + semantic search returning ranked chunks
-- `get_doc(slug, section, offset, max_chars, version)`: full page, a specific heading, or a paginated slice
-- `list_sections(parent, depth, version)`: browse the official ToC hierarchy
-- `list_versions()`: available UE versions and RAG index status
+### Tools (all read-only annotated)
+- `search_docs(query, max_results=8, section="", mode="hybrid", version="")` — hybrid FTS5 BM25 + `sqlite-vec` cosine search (`hybrid`, `semantic`, `keyword`)
+- `get_doc(slug, section="", offset=0, max_chars=8000, version="")` — full page, heading jump, or paginated slice
+- `list_sections(parent="", depth=2, version="")` — browse the official `toc-tree.json` hierarchy
+- `list_versions()` — list local UE versions and RAG index status
+- `compare_doc_versions(slug, version_a, version_b, max_lines=120)` — unified diff of a page across two UE versions
+
+### Resources & Prompts
+- Resources: `ue5://versions`, `ue5://toc/{version}`, `ue5://docs/{version}/{slug}`
+- Prompts: `explain_ue_topic`, `compare_ue_versions`, `ue_cpp_api_lookup`
+
+## Agent Integration Files
+
+- `AGENTS.md` — repository rules and commands for coding agents (referenced by `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md`)
+- `.agents/skills/ue5-docs/SKILL.md` — portable skill for querying UE docs via MCP
+- `plugins/ue5-docs/` — Antigravity plugin bundle (`plugin.json`, `mcp_config.json`, `skills/ue5-docs/SKILL.md`)
+- `LLM_INTEGRATION.md` — setup configs for Antigravity, Gemini CLI, Claude Code, GitHub Copilot (VS Code), Cursor, Windsurf, and Codex CLI
+
+## CLI Commands (`ue5-docs`)
+
+- `serve` (`ue5-docs-mcp` alias) — start the MCP server
+- `index` — build/update `<docs_dir>/rag-index.db`
+- `scrape` — fetch Epic docs (`--save-raw`, `--raw-only`, rate-limit aware; requires `scrape` extra)
+- `render` — re-render Markdown offline from `docs/<ver>/raw/*.json`
+- `guide` — generate `GUIDE_INDEX.md`, `GUIDE_BOOK.md`, or `mkdocs.yml`
+- `audit` — audit scrape fidelity vs. raw JSON (and optional `--live-sample N` via `browser` extra)
+- `eval` — `generate` known-item queries, `run` RAG/MCP benchmarks, `compare` reports
+- `versions` — list local UE versions
 
 ## File Organization
 
-Documentation lives in `docs/<version>/en-us/unreal-engine/` as flat Markdown files named by slug (e.g. `docs/5.8/en-us/unreal-engine/niagara-overview.md`).
+Documentation lives under `docs/<version>/en-us/unreal-engine/<slug>.md` (currently 3,603 pages for UE 5.8, 3,693 for UE 5.7), with `toc-tree.json`, `INDEX.md`, and `FAILURES.md` at `docs/<version>/`.
 
-Each version folder also contains:
-- `toc-tree.json`: official hierarchical table of contents
-- `INDEX.md`: flat page listing with links
-- `FAILURES.md`: pages that could not be scraped (usually removed upstream)
-
-## Key Topics Available
-
-- Gameplay Framework (Actors, Components, GameMode, GameState, PlayerController)
-- Gameplay Ability System (GAS, Attributes, Effects, Abilities)
-- Blueprints (Visual Scripting, Variables, Events, Functions)
-- C++ Programming (Classes, Reflection, UFUNCTION, UPROPERTY)
-- Rendering (Materials, Shaders, Lumen, Nanite, Post Processing)
-- Networking (Replication, RPCs, Actor Relevancy, Network Roles)
-- Animation (Skeleton, AnimBP, AnimMontage, IK, Physics Assets)
-- Physics (Collision, Constraints, Chaos Physics, Vehicles)
-- AI (Behavior Trees, Blackboard, Navigation Mesh, Environment Query System)
-- Input (Enhanced Input, Input Actions, Input Mapping Context)
-- Audio (MetaSound, Sound Cues, Attenuation, Submixes)
-- UI / UMG (Widgets, Slate, HUD, Canvas)
-- Tools (Niagara, PCG, Control Rig, World Partition, Level Instances, Unreal MCP)
-- Platform (iOS, Android, Console, XR/VR/AR)
-- Packaging and Distribution
-
-## Metadata Format
-
-Each Markdown file contains:
+Each Markdown file begins with:
 ```markdown
 # Page Title
+
 > Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/...
+
 > Application Version: 5.8
-[content]
 ```
 
-## Source
+## Source & License
 
-Scraped from https://dev.epicgames.com/documentation/en-us/unreal-engine using the included scraper (`uv run ue5-docs scrape`, module `ue5_docs_mcp.scraper`). Content copyright Epic Games, Inc.
+Tooling in `src/ue5_docs_mcp/` is MIT-licensed. Documentation content in `docs/` is the intellectual property of Epic Games, Inc., scraped from https://dev.epicgames.com/documentation/en-us/unreal-engine using `ue5-docs scrape`.

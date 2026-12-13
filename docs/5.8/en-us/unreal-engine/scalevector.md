@@ -1,6 +1,6 @@
 # ScaleVector
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/ScaleVector
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/scalevector
 
 > Application Version: 5.8
 

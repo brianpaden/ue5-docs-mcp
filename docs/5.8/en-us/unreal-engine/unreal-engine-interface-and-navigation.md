@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of Unreal Engine's editor interface and navigation controls for Maya users.
+
 In this section of the guide, you’ll learn about the Unreal Engine’s editor interface and how you can use it to navigate the scene.
 
 ## Unreal Editor Interface
@@ -18,22 +20,22 @@ These are the primary parts of the level editor interface you’ll want to famil
 
 | Number | Name | Description |
 | --- | --- | --- |
-| 1 | **Menu Bar** | Uses these menus to access common application actions, like saving, and creating new levels. You’ll also find options for opening editor windows and tools that are useful for specific functions like debugging and more. For more information on this panel, see the "Menu Bar" section of [Unreal Editor Interface](https://dev.epicgames.com/documentation/unreal-engine/unreal-editor-interface?application_version=5.8). |
-| 2 | **Main Toolbar** | Contains shortcuts for some of the most common tools and editors in Unreal Engine. Also includes options to enter **Play-in-Editor** mode — to run a game from the editor window — and options to deploy the project to other platforms for testing. For more information on this panel, see the “Main Toolbar” section of [Unreal Editor Interface](https://dev.epicgames.com/documentation/unreal-engine/unreal-editor-interface?application_version=5.8). |
-| 3 | **Viewport Toolbar** | Includes common tools used to manipulate objects in the level by moving, rotating, and scaling them, as well as snapping tools for moving objects along a grid, rotation angle, or scaling amount. It also includes perspective and orthographic views along with debugging and visualization view mode and other settings you can use while working in the viewport. For more information on the tools found in this toolbar, see [Viewport Toolbar](https://dev.epicgames.com/documentation/unreal-engine/viewport-toolbar?application_version=5.8). |
-| 4 | **Level Viewport** | A real-time editor window that displays content in your level, such as cameras, characters, game objects, lighting, and more. For more information on this panel, see the “Level Viewport” section of [Unreal Editor Interface](https://dev.epicgames.com/documentation/unreal-engine/unreal-editor-interface?application_version=5.8). |
-| 5 | **Outliner** | Displays a hierarchical tree view of all content in the currently loaded level. Selecting objects in this list or directly in the level will display their properties in the Details panel. For more information on this panel, see the “Outliner” section of [Unreal Editor Interface](https://dev.epicgames.com/documentation/unreal-engine/unreal-editor-interface?application_version=5.8). |
-| 6 | **Details Panel** | Displays various properties of selected actors in the scene, such as transform data for position in the level, rendering, mesh, physics options, and more. Listed properties depend on the asset selected. For more information on this panel, see the “Details Panel” section of [Unreal Editor Interface](https://dev.epicgames.com/documentation/unreal-engine/unreal-editor-interface?application_version=5.8). |
-| 7 | **Content Drawer** | Opens a temporary Content Browser which will dismiss when it loses focus. The Content Browser is where any assets (textures, materials, skeletal and static meshes, Blueprints, and more) are stored in a folder structure. For more information on managing and organizing content for your project, see [Content Browser](https://dev.epicgames.com/documentation/unreal-engine/content-browser-in-unreal-engine?application_version=5.5). |
-| 8 | **Bottom Toolbar** | Contains shortcuts to the Command Console, Output Log, derived data cache systems, and revision control options. For more information on this panel, see the “Bottom Toolbar” section of [Unreal Editor Interface](https://dev.epicgames.com/documentation/unreal-engine/unreal-editor-interface?application_version=5.8). |
+| 1 | **Menu Bar** | Uses these menus to access common application actions, like saving, and creating new levels. You’ll also find options for opening editor windows and tools that are useful for specific functions like debugging and more. For more information on this panel, see the "Menu Bar" section of [Unreal Editor Interface](unreal-editor-interface.md). |
+| 2 | **Main Toolbar** | Contains shortcuts for some of the most common tools and editors in Unreal Engine. Also includes options to enter **Play-in-Editor** mode — to run a game from the editor window — and options to deploy the project to other platforms for testing. For more information on this panel, see the “Main Toolbar” section of [Unreal Editor Interface](unreal-editor-interface.md). |
+| 3 | **Viewport Toolbar** | Includes common tools used to manipulate objects in the level by moving, rotating, and scaling them, as well as snapping tools for moving objects along a grid, rotation angle, or scaling amount. It also includes perspective and orthographic views along with debugging and visualization view mode and other settings you can use while working in the viewport. For more information on the tools found in this toolbar, see [Viewport Toolbar](viewport-toolbar.md). |
+| 4 | **Level Viewport** | A real-time editor window that displays content in your level, such as cameras, characters, game objects, lighting, and more. For more information on this panel, see the “Level Viewport” section of [Unreal Editor Interface](unreal-editor-interface.md). |
+| 5 | **Outliner** | Displays a hierarchical tree view of all content in the currently loaded level. Selecting objects in this list or directly in the level will display their properties in the Details panel. For more information on this panel, see the “Outliner” section of [Unreal Editor Interface](unreal-editor-interface.md). |
+| 6 | **Details Panel** | Displays various properties of selected actors in the scene, such as transform data for position in the level, rendering, mesh, physics options, and more. Listed properties depend on the asset selected. For more information on this panel, see the “Details Panel” section of [Unreal Editor Interface](unreal-editor-interface.md). |
+| 7 | **Content Drawer** | Opens a temporary Content Browser which will dismiss when it loses focus. The Content Browser is where any assets (textures, materials, skeletal and static meshes, Blueprints, and more) are stored in a folder structure. For more information on managing and organizing content for your project, see [Content Browser](content-browser-in-unreal-engine.md). |
+| 8 | **Bottom Toolbar** | Contains shortcuts to the Command Console, Output Log, derived data cache systems, and revision control options. For more information on this panel, see the “Bottom Toolbar” section of [Unreal Editor Interface](unreal-editor-interface.md). |
 
-For a broader overview of the areas highlighted above and in the sections below, see the [Unreal Editor Interface](https://dev.epicgames.com/documentation/unreal-engine/unreal-editor-interface?application_version=5.8).
+For a broader overview of the areas highlighted above and in the sections below, see the [Unreal Editor Interface](unreal-editor-interface.md).
 
 ### Level Editor Viewport Navigation and Selection
 
 The Level Viewport is where you’ll spend most of your time working with your assets. This can include setting up a scene by dragging and dropping assets around, setting up characters for animations with Sequencer, changing lighting and post processing settings, and much more.
 
-Navigating the viewport is similar to Maya or any other 3D application with a viewport, but there are some subtle and not so subtle differences. For a full list of navigation controls to familiarize yourself with, see the [Viewport Controls](https://dev.epicgames.com/documentation/unreal-engine/viewport-controls-in-unreal-engine?application_version=5.8) page.
+Navigating the viewport is similar to Maya or any other 3D application with a viewport, but there are some subtle and not so subtle differences. For a full list of navigation controls to familiarize yourself with, see the [Viewport Controls](viewport-controls-in-unreal-engine.md) page.
 
 Below is a highlight of some of the common default controls:
 
@@ -91,7 +93,7 @@ For example, the **Arcball Rotation** and **Screenspace Rotation** checkboxes ex
 
 ### Customizing the Unreal Engine Interface
 
-The Unreal Editor’s layout is fully customizable. You can drag and drop tabs, dock them into the main window, change the color scheme, save these layouts, and more. To learn more about how you can do all of these things, see [Customizing Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/customizing-unreal-engine?application_version=5.8).
+The Unreal Editor’s layout is fully customizable. You can drag and drop tabs, dock them into the main window, change the color scheme, save these layouts, and more. To learn more about how you can do all of these things, see [Customizing Unreal Engine](customizing-unreal-engine.md).
 
 ## Level Editor Modes
 
@@ -105,12 +107,12 @@ Below is a quick reference table of how you can use these in your real-time scen
 
 | UE Level Editor Mode | Maya Mode Equivalence | Description and Primary Uses |
 | --- | --- | --- |
-| **Selection Mode** | **Object Mode** | (Default Mode) Used to select, move, rotate, and scale objects in the viewport. For more information, see [Select Mode](https://dev.epicgames.com/documentation/unreal-engine/select-mode-in-unreal-engine?application_version=5.8). |
-| **Landscape Mode** | **Sculpt Geometry Tool** | Used to create and sculpt terrain and paint it using a material setup to paint layered materials. You can also import height maps from external tools. For more information, see [Landscape Mode](https://dev.epicgames.com/documentation/unreal-engine/landscape-outdoor-terrain-in-unreal-engine?application_version=5.8). |
-| **Foliage Mode** | **MASH / Scatter Objects** | Used to paint foliage meshes, like grass, trees, rocks, or any assigned geometry, onto surfaces as instances of these objects. Supports multiple meshes, and tools for density, randomization, alignment to surfaces, and more. For more information, see [Foliage Mode](https://dev.epicgames.com/documentation/unreal-engine/foliage-mode-in-unreal-engine?application_version=5.8). |
-| **Mesh Paint Mode** | **Vertex Painting** | Used to paint directly onto a mesh with color data painted directly into the vertices or its assigned texture. This is useful for painting blended areas on a mesh between different layers to create variety in look with dirt and wear. For more information, see [Mesh Paint Mode](https://dev.epicgames.com/documentation/unreal-engine/mesh-paint-mode-in-unreal-engine?application_version=5.8). |
-| **Modeling Mode** | **Basic Poly Modeling / Modeling Tool Kit** | Used for in-editor geometry creation and editing with a suite of tools found in common modeling applications. For more information, see [Modeling Mode](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8). |
-| **Fracture Mode** | **Shatter Tool** | Used to fracture meshes for destruction effects using a suite of tools to define the look and level of fracturing that occurs, with the engine handling simulation and physics in real-time. For more information, see [Fracture Mode](https://dev.epicgames.com/documentation/unreal-engine/chaos-destruction-in-unreal-engine?application_version=5.8). |
+| **Selection Mode** | **Object Mode** | (Default Mode) Used to select, move, rotate, and scale objects in the viewport. For more information, see [Select Mode](select-mode-in-unreal-engine.md). |
+| **Landscape Mode** | **Sculpt Geometry Tool** | Used to create and sculpt terrain and paint it using a material setup to paint layered materials. You can also import height maps from external tools. For more information, see [Landscape Mode](landscape-outdoor-terrain-in-unreal-engine.md). |
+| **Foliage Mode** | **MASH / Scatter Objects** | Used to paint foliage meshes, like grass, trees, rocks, or any assigned geometry, onto surfaces as instances of these objects. Supports multiple meshes, and tools for density, randomization, alignment to surfaces, and more. For more information, see [Foliage Mode](foliage-mode-in-unreal-engine.md). |
+| **Mesh Paint Mode** | **Vertex Painting** | Used to paint directly onto a mesh with color data painted directly into the vertices or its assigned texture. This is useful for painting blended areas on a mesh between different layers to create variety in look with dirt and wear. For more information, see [Mesh Paint Mode](mesh-paint-mode-in-unreal-engine.md). |
+| **Modeling Mode** | **Basic Poly Modeling / Modeling Tool Kit** | Used for in-editor geometry creation and editing with a suite of tools found in common modeling applications. For more information, see [Modeling Mode](modeling-mode-in-unreal-engine.md). |
+| **Fracture Mode** | **Shatter Tool** | Used to fracture meshes for destruction effects using a suite of tools to define the look and level of fracturing that occurs, with the engine handling simulation and physics in real-time. For more information, see [Fracture Mode](chaos-destruction-in-unreal-engine.md). |
 
 ## Content Drawer and Content Browser
 
@@ -130,8 +132,8 @@ The content browser includes the following:
 - Dockable panel for different workspace layouts.
 - Multiple browser windows.
 
-For more detailed information about how you can use and navigate the Content Browser in your project, see [Content Browser](https://dev.epicgames.com/documentation/unreal-engine/content-browser-in-unreal-engine?application_version=5.5) and [Content Browser Interface](https://dev.epicgames.com/documentation/unreal-engine/content-browser-interface-in-unreal-engine?application_version=5.8).
+For more detailed information about how you can use and navigate the Content Browser in your project, see [Content Browser](content-browser-in-unreal-engine.md) and [Content Browser Interface](content-browser-interface-in-unreal-engine.md).
 
 ## Next Page
 
-- [Related Document](en-us/unreal-engine/importing-content-into-unreal-engine-from-maya.md)
+- [Importing Content into Unreal Engine from Maya](importing-content-into-unreal-engine-from-maya.md) — An overview of importing content into Unreal Engine for Maya users.

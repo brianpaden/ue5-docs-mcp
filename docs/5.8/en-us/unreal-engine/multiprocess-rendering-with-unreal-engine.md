@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn about multi-process rendering and how it differs from multi-GPU rendering.
+
 ## What is Multi-Process Rendering?
 
 **Multi-Process Rendering** is a method of using the power of multiple GPUs for nDisplay rendering. This approach means specific viewports can be rendered simultaneously on each GPU. For example, the outer frustum could be rendered on the primary GPU while the inner frustum is rendered on a secondary GPU.
@@ -26,18 +28,19 @@ The two methods can be compared in the following table:
 - **SLI must be disabled** ([see Nvidia documentation](https://www.nvidia.com/content/Control-Panel-Help/vLatest/en-us/index.htm) for configuring SLI)
 - If using Nvidia Mosaic, ensure that it is not set to Premium Mosaic, as this enables SLI
 - **Disable Intel Hyper-Threading / AMD Simultaneous Multi-Threading.** We recommend doing this to ensure the best performance. Please note that disabling either of these may impact performance for other software you are using. You may experience longer shader compile times.
-- The currently supported NVIDIA drivers and control panel settings, including synchronization. This information can be found on our [nDisplay Synchronisation with NVIDIA GPUs page](https://dev.epicgames.com/documentation/unreal-engine/synchronization-in-ndisplay-in-unreal-engine?application_version=5.8).
+- The currently supported NVIDIA drivers and control panel settings, including synchronization. This information can be found on our [nDisplay Synchronisation with NVIDIA GPUs page](synchronization-in-ndisplay-in-unreal-engine.md).
 
 ## Knowledge Prerequisites
 
-- Familiar with the concepts in the [ICVFX quickstart guide](https://dev.epicgames.com/documentation/unreal-engine/in-camera-vfx-quick-start-for-unreal-engine?application_version=5.8), including how to create a new config.
+- Familiar with the concepts in the [ICVFX quickstart guide](https://dev.epicgames.com/documentation/unreal-engine/incamera-vfx-quick-start-for-unreal-engine?application_version=5.8), including how to create a new config.
 
 ## Additional Topics
 
-- [Related Document](en-us/unreal-engine/multiprocess-rendering-with-unreal-engine.md)
+- [Converting from mGPU to Multi-Processing Rendering](converting-from-mgpu-to-multi-process-rendering-in-unreal-engine.md) — Convert an existing multi-GPU config for multi-process rendering.
+- [Getting Started with Multi-Process Rendering](getting-started-with-multiprocess-rendering-in-unreal-engine.md) — Learn how to set up multi-process rendering.
 
 ## Useful Links
 
 - [NVIDIA Documentation](https://nvidia.com/content/Control-Panel-Help/vLatest/en-us/index.htm)
-- [nDisplay Synchronization with NVIDIA GPUs](https://dev.epicgames.com/documentation/unreal-engine/synchronization-in-ndisplay-in-unreal-engine?application_version=5.8)
-- [In-Camera VFX Quick Start](https://dev.epicgames.com/documentation/unreal-engine/in-camera-vfx-quick-start-for-unreal-engine?application_version=5.8)
+- [nDisplay Synchronization with NVIDIA GPUs](synchronization-in-ndisplay-in-unreal-engine.md)
+- [In-Camera VFX Quick Start](https://dev.epicgames.com/documentation/unreal-engine/incamera-vfx-quick-start-for-unreal-engine?application_version=5.8)

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn how to create Sound Wave assets by importing audio files.
+
 Unreal Engine provides several features for you to create the desired audio for your project. **Sound Wave** assets are representations of audio files and are one of the basic building blocks required to work with many of those features. You can create Sound Waves by importing audio files into the Unreal Editor.
 
 ### Supported Audio Files
@@ -15,7 +17,9 @@ Unreal Engine provides several features for you to create the desired audio for 
 | **Sample Rate** | Any |
 | **Speaker Channels** | Mono, Stereo, 4.0, 5.1, 7.1 |
 
-All imported audio files are converted to 16-bit `.wav` files internally. As such, exporting (by right-clicking a Sound Wave and selecting **Asset Actions > Export...**) will produce the converted file and not the originally imported file. Additionally, 24-bit files are not dithered during conversion so importing 16-bit files is recommended.
+> [!NOTE]
+>
+> All imported audio files are converted to 16-bit `.wav` files internally. As such, exporting (by right-clicking a Sound Wave and selecting **Asset Actions > Export...**) will produce the converted file and not the originally imported file. Additionally, 24-bit files are not dithered during conversion so importing 16-bit files is recommended.
 
 ### How to Import an Audio File
 
@@ -34,11 +38,13 @@ All imported audio files are converted to 16-bit `.wav` files internally. As suc
 
    ![Sound Wave Details Panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/940e1c34-3aa0-4345-9723-9d6e95b0bb29/details_panel.png)
 
-You can also import audio files by dragging them from Windows Explorer directly into the **Content Browser**.
+> [!TIP]
+>
+> You can also import audio files by dragging them from Windows Explorer directly into the **Content Browser**.
 
-
-
-Unreal Engine also supports importing first-order ambisonic files. See [Native Soundfield Ambisonics Rendering](https://dev.epicgames.com/documentation/unreal-engine/native-soundfield-ambisonics-rendering-in-unreal-engine?application_version=5.8) for information on importing and using ambisonic assets.
+> [!NOTE]
+>
+> Unreal Engine also supports importing first-order ambisonic files. See [Native Soundfield Ambisonics Rendering](native-soundfield-ambisonics-rendering-in-unreal-engine.md) for information on importing and using ambisonic assets.
 
 ### Compression
 

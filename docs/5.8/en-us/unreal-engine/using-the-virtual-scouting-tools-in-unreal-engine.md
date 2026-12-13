@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-The Virtual Scouting tools are similar to editor modes in the [Level Editor](https://dev.epicgames.com/documentation/unreal-engine/level-editor-modes-in-unreal-engine?application_version=5.8). You can only select one tool at a time, except for the Navigation tool, which is always available.`
+Instructions on using the Virtual Scouting tools to navigate and edit virtual production environments.
+
+The Virtual Scouting tools are similar to editor modes in the [Level Editor](level-editor-modes-in-unreal-engine.md). You can only select one tool at a time, except for the Navigation tool, which is always available.`
 
 ## Main Menu Palette
 
@@ -296,7 +298,7 @@ To create a Placement Tool collection, follow these steps:
 
    ![A Placement tool collection](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/efe82ee0-7b15-46b4-94fb-e447fcda8701/create-placement-collection.png)
 
-   To learn more about content browser collections, see [Creating Collections](https://dev.epicgames.com/documentation/en-us/unreal-engine/filters-and-collections-in-unreal-engine#creatingcollections).
+   To learn more about content browser collections, see [Creating Collections](filters-and-collections-in-unreal-engine.md#creatingcollections).
 4. In **Project Settings** > **Virtual Scouting Settings**, input the name of your collection into the **Placement Tool Collection** field.
 
    ![The Placement Tool Collection field](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f17e3169-bc6e-403d-b3e3-9327e5b267ad/placement-collection-setting.png)

@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-Within the Environmental Query System (EQS), **Generators**are used to produce the locations or Actors (referred to as **Items**) that will be tested and weighted, with the highest weight location or Actor being returned to the [Behavior Tree](https://dev.epicgames.com/documentation/unreal-engine/behavior-trees-in-unreal-engine?application_version=5.8). There are different types of Generators that you can use to retrieve information and they can be created either in Blueprint or C++.
+Describes how Generators are used within the EQS system.
+
+Within the Environmental Query System (EQS), **Generators**are used to produce the locations or Actors (referred to as **Items**) that will be tested and weighted, with the highest weight location or Actor being returned to the [Behavior Tree](behavior-trees-in-unreal-engine.md). There are different types of Generators that you can use to retrieve information and they can be created either in Blueprint or C++.
 
 ## Actors of Class
 
@@ -18,7 +20,7 @@ The **Actors of Class**Generator finds all of the Actors of a given class withi
 | --- | --- |
 | **Searched Actor Class** | The Actor class to look for (for example, Pawn, Character). |
 | **Generate Only Actors in Radius** | If enabled, this will only return Actors of the specified **Searched Actor Class** within the **Search Radius.**If disabled, it will return all Actors of the specified **Searched Actor Class**in the game world. You can also optionally include user-defined **Data Bindings**to go along with this option. |
-| **Search Radius** | The max distance to look for the specified **Searched Actor Class**. |
+| **Search Radius** | The max distance to look for the specified **Searched Actor Class**. > [!NOTE] > Zero and negative values will never return any results. |
 | **Search Center** | The context to center to search for, such as from the Querier or perhaps some other context. |
 | **Option Name** | This property is inherited from the base class of the Generator ActorsOfClass. It is mostly used when displaying the Name of this Generator (for example, HUDs or output messages). |
 | **Auto Sort Tests** | If enabled, Tests will automatically be sorted for best performance before the query is run. |
@@ -34,7 +36,7 @@ When setting up an EQS Query, there may be instances where you want to include m
 | Property | Description |
 | --- | --- |
 | **Generators** | Enables you to add multiple Generators to include in the test. |
-| **Allow Different Item Types** | This allows tests to be performed on Generators with different Item types. |
+| **Allow Different Item Types** | This allows tests to be performed on Generators with different Item types. > [!WARNING] > The generator will use **ForcedItemType** for raw data and you must ensure the proper memory layout of child Generators as they write to memory blocks through their Item types. For example, data must fit into blocks allocated by **ForcedItemType** while Tests will read item location/properties through **ForcedItemType**. |
 | **Forced Item Type** | The Item type to use in Tests. For example Actor, Direction, or Point. |
 | **Option Name** | This property is inherited from the base class of the Generator ActorsOfClass. It is mostly used when displaying the name of this Generator (for example, HUDs or output messages). |
 | **Auto Sort Tests** | If enabled, Tests will automatically be sorted for best performance before the query is run. |
@@ -59,24 +61,8 @@ In addition to the Generator types provided by the Engine, you can create your c
 
 ![Custom Generators](https://dev.epicgames.com/community/api/documentation/image/9df205e2-8615-4c21-bd2c-ca333f306477)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Generators developed in C++ will execute generally faster than that developed through Blueprint.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Generators developed in C++ will execute generally faster than that developed through Blueprint.
 
 Once created, your custom Generator will be available within an Environmental Query:
 
@@ -138,7 +124,7 @@ The **Points: Cone** radiates a trace out from the **Center Actor**in the shap
 | **Angle Step** | The step of the angle increase. Angle step must be greater than or equal to one. Smaller values generate fewer Items. |
 | **Range** | Distance to generate the cone from the context. |
 | **Center Actor** | The Actor (or Actors) that will generate a cone in their facing direction. |
-| **Include Context Location** | Whether to include **Center Actor**locations when generating Items. |
+| **Include Context Location** | Whether to include **Center Actor**locations when generating Items. > [!NOTE] > This option skips the **MinAngledPointsDistance** parameter. |
 | **Projection Data** | If the resulting Items should be projected onto the NavMesh (and which NavMesh data set to use). |
 | **Option Name** | This property is inherited from the base class of the Generator ActorsOfClass. It is mostly used when displaying the Name of this Generator (for example, HUDs or output messages). |
 | **Auto Sort Tests** | If enabled, Tests will automatically be sorted for best performance before the query is run. |
@@ -178,7 +164,7 @@ The **Points: Grid**Generator will generate a grid of Items around the specifie
 | **GridHalfSize** | The height and width of the grid of Items to generate. |
 | **Space Between** | The distance between the grid Items. |
 | **Generate Around** | The context used to generate the grid around. |
-| **Projection Data** | If the resulting Items should be projected onto the NavMesh (and which NavMesh data set to use). |
+| **Projection Data** | If the resulting Items should be projected onto the NavMesh (and which NavMesh data set to use). > [!NOTE] > This will move Items that may be inside walls or blocked, back onto the NavMesh, which can create bunching if a grid line happens to be just beyond the edge of the NavMesh. |
 | **Option Name** | This property is inherited from the base class of the Generator ActorsOfClass. It is mostly used when displaying the Name of this Generator (for example, HUDs or output messages). |
 | **Auto Sort Tests** | If enabled, Tests will automatically be sorted for best performance before the query is run. |
 
@@ -197,7 +183,7 @@ You can use **Points: Pathing Grid**to generate a grid around the given Cont
 | **GridHalfSize** | Half of square's extent (edge distance). |
 | **Space Between** | Defines the generation density of points on the grid. |
 | **Generate Around** | The context used to generate the grid around. |
-| **Projection Data** | If the resulting Items should be projected onto the NavMesh (and which NavMesh data set to use). |
+| **Projection Data** | If the resulting Items should be projected onto the NavMesh (and which NavMesh data set to use). > [!NOTE] > This will move Items that may be inside walls or blocked, back onto the NavMesh, which can create bunching if a grid line happens to be just beyond the edge of the NavMesh. |
 | **Option Name** | This property is inherited from the base class of the Generator ActorsOfClass. It is mostly used when displaying the Name of this Generator (for example, HUDs or output messages). |
 | **Auto Sort Tests** | If enabled, Tests will automatically be sorted for best performance before the query is run. |
 | **Scan Range Multiplier** | Multiplier for the max distance between point and context. |

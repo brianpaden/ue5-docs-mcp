@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn about Nanite's virtualized geometry system and how it achieves pixel scale detail and high object counts.
+
 Nanite is Unreal Engine's virtualized geometry system which uses an internal mesh format and rendering technology to render pixel scale detail and high object counts. It intelligently does work on only the detail that is visible on-screen and no more. Nanite's data format is also highly compressed and supports fine-grained streaming with automatic level of detail.
 
 ![Example Scenes with Nanite](https://dev.epicgames.com/community/api/documentation/image/fa3c3c0a-8291-43a1-a956-04db7d4646b2)
@@ -17,24 +19,8 @@ Nanite is Unreal Engine's virtualized geometry system which uses an internal mes
 - Level of Detail (LOD) is automatically handled and no longer requires manual setup for individual mesh's LODs
 - Loss of quality is rare or non-existent, especially with LOD transitions
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Although the advantages can be game-changing, practical limits still remain. For example, instance counts, triangles per mesh, material complexity, output resolution, and performance should be carefully measured for any combination of content and hardware. As Nanite continues to mature, we will expand its capabilities and improve performance.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Although the advantages can be game-changing, practical limits still remain. For example, instance counts, triangles per mesh, material complexity, output resolution, and performance should be carefully measured for any combination of content and hardware. As Nanite continues to mature, we will expand its capabilities and improve performance.
 
 ## Differences Between a Nanite Mesh and Static Mesh
 
@@ -42,26 +28,10 @@ Nanite meshes are just Static Meshes that have Nanite enabled on them, but there
 
 - **Nanite meshes are triangle meshes.** A mesh that has Nanite enabled is essentially still a triangle mesh at its core, only with a lot of level of detail and compression applied to its data. Nanite uses a system for rendering that data format in an extremely efficient way when compared to traditional rendering of mesh data.
 - **Requires a flag to be set on the mesh itself.** Authoring content for Nanite is no different than traditional meshes, except that Nanite can handle orders of magnitude more triangles and instances than is possible for traditionally rendered geometry — move the camera close enough and Nanite will draw the original source triangles that were imported.
-- **Supports multiple UVs and vertex colors.** Materials are assigned to sections of the mesh such that those materials can use different shading models and dynamic effects, which can be done in the shaders. Material assignments can be swapped dynamically, just like any other mesh geometry, and Nanite doesn’t require any process to bake down materials. [Virtual textures](https://dev.epicgames.com/documentation/unreal-engine/virtual-texturing-in-unreal-engine?application_version=5.8) are not required for use with Nanite, but they are highly recommended. Virtual textures are an orthogonal Unreal Engine feature with similar goals for texture data that Nanite achieves with mesh data.
+- **Supports multiple UVs and vertex colors.** Materials are assigned to sections of the mesh such that those materials can use different shading models and dynamic effects, which can be done in the shaders. Material assignments can be swapped dynamically, just like any other mesh geometry, and Nanite doesn’t require any process to bake down materials. [Virtual textures](virtual-texturing-in-unreal-engine.md) are not required for use with Nanite, but they are highly recommended. Virtual textures are an orthogonal Unreal Engine feature with similar goals for texture data that Nanite achieves with mesh data.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Working with Nanite should be familiar to workflows for Static Meshes, but there are many things not yet supported. See the <a data-document-id=\"3225913\" href=\"https://dev.epicgames.com/documentation/unreal-engine/nanite-virtualized-geometry-in-unreal-engine?application_version=5.5\">Supported Features</a> section of this page for more details.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Working with Nanite should be familiar to workflows for Static Meshes, but there are many things not yet supported. See the [Supported Features](nanite-virtualized-geometry-in-unreal-engine.md) section of this page for more details.
 
 ## How does Nanite work?
 
@@ -70,24 +40,8 @@ Nanite integrates as seamlessly as possible into existing engine workflows while
 - During import, meshes are analyzed and broken down into hierarchical clusters of triangle groups.
 - During rendering, clusters are swapped on the fly at varying levels of detail based on the camera view and connect perfectly without cracks to neighboring clusters within the same object. Data is streamed in on demand so that only visible detail needs to reside in memory. Nanite runs in its own rendering pass that completely bypasses traditional draw calls. You can use various Nanite visualization modes to inspect the Nanite pipeline.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Since Nanite relies on the ability to rapidly stream mesh data from disk on demand, we recommend solid state drives (SSDs) for runtime storage.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Since Nanite relies on the ability to rapidly stream mesh data from disk on demand, we recommend solid state drives (SSDs) for runtime storage.
 
 ## What Types of Meshes Should Nanite Be Used For?
 
@@ -98,55 +52,25 @@ More specifically, a mesh is an especially good candidate for Nanite if it:
 - Contains many triangles, or has triangles that will be very small on screen
 - Has many instances in the scene
 - Acts as a major occluder of other Nanite geometry
-- Casts shadows using [Virtual Shadow Maps](https://dev.epicgames.com/documentation/unreal-engine/virtual-shadow-maps-in-unreal-engine?application_version=5.5)
+- Casts shadows using [Virtual Shadow Maps](virtual-shadow-maps-in-unreal-engine.md)
 
 An example of an exception to these rules is something like a sky sphere; its triangles will be large on screen, it doesn't occlude anything, and there is only one in the scene. Typically, these exceptions are rare and performance loss for using Nanite with them is fairly minimal so don't be overly concerned about where Nanite shouldn't be enabled if Nanite supports the use case.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Some use cases are not supported by Nanite currently. See the <a data-document-id=\"3225913\" href=\"https://dev.epicgames.com/documentation/unreal-engine/nanite-virtualized-geometry-in-unreal-engine?application_version=5.5\">Supported Features</a> section of this page for more details.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Some use cases are not supported by Nanite currently. See the [Supported Features](nanite-virtualized-geometry-in-unreal-engine.md) section of this page for more details.
 
 ## Enabling Nanite Support on Meshes
 
 Nanite can be enabled on supported geometry in the following ways:
 
-- [On import](https://dev.epicgames.com/documentation/unreal-engine/nanite-virtualized-geometry-in-unreal-engine?application_version=5.5)
-- [Using individual mesh editors](https://dev.epicgames.com/documentation/unreal-engine/nanite-virtualized-geometry-in-unreal-engine?application_version=5.5)
-- [Batched selection in the Content Browser](https://dev.epicgames.com/documentation/unreal-engine/nanite-virtualized-geometry-in-unreal-engine?application_version=5.5)
+- [On import](nanite-virtualized-geometry-in-unreal-engine.md)
+- [Using individual mesh editors](nanite-virtualized-geometry-in-unreal-engine.md)
+- [Batched selection in the Content Browser](nanite-virtualized-geometry-in-unreal-engine.md)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Converting geometry to Nanite requires some processing time for each mesh. On large projects, use of a shared Derived Data Cache (DDC) is especially helpful if there are many Nanite Assets. <br><br>For more information, see <a data-document-id=\"3234030\" href=\"https://dev.epicgames.com/documentation/unreal-engine/using-derived-data-cache-in-unreal-engine?application_version=5.8\">Shared DDC</a> .",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Converting geometry to Nanite requires some processing time for each mesh. On large projects, use of a shared Derived Data Cache (DDC) is especially helpful if there are many Nanite Assets.   
+>
+> For more information, see [Shared DDC](using-derived-data-cache-in-unreal-engine.md) .
 
 ### Importing a Mesh
 
@@ -154,24 +78,8 @@ When importing a mesh intended for us with Nanite, check the box for **Build Nan
 
 ![Nanite FBX Import Options](https://dev.epicgames.com/community/api/documentation/image/f531becc-9ad3-4bda-adbc-d586bf549762)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "When not using precomputed (built) lighting with <a data-document-id=\"3224866\" href=\"https://dev.epicgames.com/documentation/unreal-engine/global-illumination-in-unreal-engine?application_version=5.5\">Lightmass for global illumination</a>, we recommend disabling Generate Lightmap UVs. When Build Nanite is enabled, highly detailed geometry adds significant time to importing and building static mesh data. This property also adds an additional UV channel, which includes a significant amount of data for very dense meshes. If your project doesn't require baked lighting, there's no need to incur either cost.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> When not using precomputed (built) lighting with [Lightmass for global illumination](global-illumination-in-unreal-engine.md), we recommend disabling Generate Lightmap UVs. When Build Nanite is enabled, highly detailed geometry adds significant time to importing and building static mesh data. This property also adds an additional UV channel, which includes a significant amount of data for very dense meshes. If your project doesn't require baked lighting, there's no need to incur either cost.
 
 ### Enabling Nanite on Assets
 
@@ -212,7 +120,7 @@ These are some features of Nanite that you can use
 
 Nanite for static meshes uses no LODs, scaling dynamically the number of polygons they use based on the resolution of the screen being used. Nanite static meshes fully support Lumen global illumination and reflections, and virtual shadow maps to have highly detailed scenes with lots of instances.
 
-For more information, see [Working with Nanite-Enabled Content](https://dev.epicgames.com/documentation/unreal-engine/working-with-naniteenabled-content?application_version=5.8).
+For more information, see [Working with Nanite-Enabled Content](working-with-naniteenabled-content.md).
 
 ### Nanite Skeletal Mesh
 
@@ -226,15 +134,15 @@ Nanite Skeletal Meshes include support for:
 - No geometry LODs. Nanite Skeletal Mesh uses animation LODs.
 - Instancing with animation banks.
 
-For more information, see [Working with Nanite-Enabled Content](https://dev.epicgames.com/documentation/unreal-engine/working-with-naniteenabled-content?application_version=5.8).
+For more information, see [Working with Nanite-Enabled Content](working-with-naniteenabled-content.md).
 
 ### Nanite with Landscapes
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/f77a7bee-373d-445b-be0a-7366afbfb1f0)
 
-Nanite can be enabled for landscape terrain to improve performance with Nanite rendering, especially when used in conjunction with [Virtual Shadows](https://dev.epicgames.com/documentation/unreal-engine/virtual-shadow-maps-in-unreal-engine?application_version=5.5).
+Nanite can be enabled for landscape terrain to improve performance with Nanite rendering, especially when used in conjunction with [Virtual Shadows](virtual-shadow-maps-in-unreal-engine.md).
 
-For more information, see [Using Nanite with Landscapes](https://dev.epicgames.com/documentation/unreal-engine/using-nanite-with-landscapes-in-unreal-engine?application_version=5.8).
+For more information, see [Using Nanite with Landscapes](using-nanite-with-landscapes-in-unreal-engine.md).
 
 ### Nanite Foliage
 
@@ -242,17 +150,17 @@ For more information, see [Using Nanite with Landscapes](https://dev.epicgames.c
 
 Nanite Foliage is a set of integral systems using Nanite's virtualized geometry rendering to achieve dense, highly detailed foliage at scale by making use of old and new techniques to render these types of large open vistas at higher quality and at a fraction of the original frame cost. It uses a combination of instancing, skinned meshes, voxelization, animation, and material characteristics to achieve lifelike animated foliage.
 
-For more information, see [Nanite Foliage](https://dev.epicgames.com/documentation/unreal-engine/nanite-foliage?application_version=5.8).
+For more information, see [Nanite Foliage](nanite-foliage.md).
 
 ### Nanite Splines
 
-Spline meshes are used for deforming meshes along the shape of a spline, such as roads and paths over a landscape terrain. Nanite-enabled meshes support splines by default and can be created as [Landscape Splines](https://dev.epicgames.com/documentation/unreal-engine/landscape-splines-in-unreal-engine?application_version=5.8) and [Blueprint Splines](https://dev.epicgames.com/documentation/unreal-engine/blueprint-splines-in-unreal-engine?application_version=5.8).
+Spline meshes are used for deforming meshes along the shape of a spline, such as roads and paths over a landscape terrain. Nanite-enabled meshes support splines by default and can be created as [Landscape Splines](landscape-splines-in-unreal-engine.md) and [Blueprint Splines](blueprint-splines-in-unreal-engine.md).
 
 ![Nanite Spline Example](https://dev.epicgames.com/community/api/documentation/image/b686f97c-33ce-40bd-b65a-778d63d96cd4)
 
 _Example scene with Nanite mesh in foreground and Nanite Spline. This scene shows the Lit and Nanite Triangles visualization._
 
-For more information, see [Working with Nanite-Enabled Content](https://dev.epicgames.com/documentation/unreal-engine/working-with-naniteenabled-content?application_version=5.8).
+For more information, see [Working with Nanite-Enabled Content](working-with-naniteenabled-content.md).
 
 ### Nanite Static Displacement Mapping
 
@@ -260,7 +168,7 @@ The Static Mesh Editor includes an option to add detail to Nanite-enabled meshes
 
 ![Examples with and without Nanite Static Displacement mapping](https://dev.epicgames.com/community/api/documentation/image/13d2f287-2828-42d4-b99b-b6d3c75e47d2)
 
-For more information, see [Working with Nanite-Enabled Content](https://dev.epicgames.com/documentation/unreal-engine/working-with-naniteenabled-content?application_version=5.8).
+For more information, see [Working with Nanite-Enabled Content](working-with-naniteenabled-content.md).
 
 ### Nanite Tessellation
 
@@ -277,7 +185,7 @@ The benefits of Nanite tessellation include:
 - Material-driven and animated displacement.
 - Creating detailed Nanite landscapes.
 
-For more information, see [Working with Nanite-Enabled Content](https://dev.epicgames.com/documentation/unreal-engine/working-with-naniteenabled-content?application_version=5.8).
+For more information, see [Working with Nanite-Enabled Content](working-with-naniteenabled-content.md).
 
 ## Supported Features of Nanite
 
@@ -285,7 +193,7 @@ This section describes how best to work with Nanite in an Unreal Engine project 
 
 ### Geometry
 
-Nanite can be enabled on Static Meshes and [Geometry Collections](https://dev.epicgames.com/documentation/unreal-engine/geometry-collections-user-guide?application_version=5.8).
+Nanite can be enabled on Static Meshes and [Geometry Collections](geometry-collections-user-guide.md).
 
 A Nanite-enabled mesh can be used with the following Component types:
 
@@ -320,7 +228,7 @@ Nanite supports materials that have their **Blend Mode** set to **Opaque** and *
 
 Additional material features notes:
 
-- Nanite-enabled meshes can receive decals projected onto their surfaces but do not support [Mesh Decals](https://dev.epicgames.com/documentation/unreal-engine/using-mesh-decals-in-unreal-engine?application_version=5.8), which require materials to use a **Translucent** Blend Mode.
+- Nanite-enabled meshes can receive decals projected onto their surfaces but do not support [Mesh Decals](using-mesh-decals-in-unreal-engine.md), which require materials to use a **Translucent** Blend Mode.
 - **Wireframe** checkbox is not supported.
 - The **Vertex Interpolator** node and **Custom UVs** are supported but will be evaluated three times per pixel. However, Custom UV0 and 1 are hardware interpolated in hardware rasterization.
 - **Custom** expression nodes, or any nodes that use them (such as the `ParallaxOcclusionMapping` material function) might result in artifacts with Nanite. This is expected since Nanite doesn't yet have analytic derivative support yet.
@@ -335,13 +243,13 @@ The following rendering features are not currently supported:
 - Multisampling Anti-Aliasing (MSAA)
 - Lighting Channels
 - Ray-tracing against Nanite meshes The Fallback Mesh is used for Nanite-enabled meshes by default. Lower the **Fallback Relative Error** parameter in the Static Mesh Editor to use more of the source mesh's triangles. (Experimental) Initial support for native ray-tracing of Nanite meshes is enabled with the console variable `r.RayTracing.Nanite.Mode 1`. This preserves all detail while using significantly less GPU memory than zero-error Fallback Meshes.
-- Some visualization view modes do not yet support displaying Nanite meshes
+- Some visualization view modes do not yet support displaying Nanite meshes > [!WARNING] > Use caution with some visualization modes in the Static Mesh editor when viewing highly detailed geometry. Viewing normals and UVs can cause problems with editor performance as it tries to display all this data on screen at once.
 
 ### Supported Platforms
 
 Nanite supports current console and desktop platforms with graphics cards using the latest drivers with DirectX 12 with Shader Model 6 (SM6).
 
-For additional information about hardware and software specifications recommended by Epic Games, see [Hardware and Software Specifications](https://dev.epicgames.com/documentation/unreal-engine/hardware-and-software-requirements-for-container-deployments-in-unreal-engine?application_version=5.8).
+For additional information about hardware and software specifications recommended by Epic Games, see [Hardware and Software Specifications](hardware-and-software-requirements-for-container-deployments-in-unreal-engine.md).
 
 ## Nanite Project Settings
 
@@ -351,4 +259,4 @@ Settings for Nanite can be found in the **Project Settings** under the **Engine 
 
 Asset editors that support Nanite, such as the static and skeletal meshes will have their own Nanite settings to configure in their Details panels.
 
-For more information on these settings, see [Nanite Technical Details](https://dev.epicgames.com/documentation/unreal-engine/nanite-technical-details?application_version=5.8).
+For more information on these settings, see [Nanite Technical Details](nanite-technical-details.md).

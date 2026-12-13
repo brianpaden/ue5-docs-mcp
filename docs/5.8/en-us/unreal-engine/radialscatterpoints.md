@@ -1,6 +1,6 @@
 # RadialScatterPoints
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/RadialScatterPoints
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/radialscatterpoints
 
 > Application Version: 5.8
 

@@ -4,27 +4,13 @@
 
 > Application Version: 5.8
 
+Overview of the achievements interface
+
 Achievements give developers a way to incentivize, reward, or challenge players, guide them to experience more of what the game has to offer, increase the game's replay value, or even support rivalries between players and their friends.
 Many online services offer the ability to award Achievements, and the Online Subsystem provides the **Achievements Interface** to support this.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Although the term achievements is not common to every online service, the Unreal Engine uses this term to describe this concept and its support systems.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Although the term achievements is not common to every online service, the Unreal Engine uses this term to describe this concept and its support systems.
 
 The Online Subsystem provides in-game functionality for using the Achievement system, but does not handle functionality related to creating, deleting, or otherwise modifying the Achievements themselves.
 Each online service has its own backend systems to support Achievement management.
@@ -66,34 +52,11 @@ Most online services will reject attempts to change a player's completion percen
 During development and testing, the `ResetAchievements` function will reset all of the provided player's Achievements for the current title.
 Although policies can vary between online services, this function should not be expected to work outside of a testing environment.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "In Shipping builds, this function does not exist, so be sure to remove any code that calls it, or use compile-time logic to mask that code out, like this:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "code_snippet",
-      "description": "",
-      "snippet_type": "cpp_programming",
-      "title": "",
-      "code_preview": "#if !UE_BUILD_SHIPPING\n // Call to ResetAchievements\n #endif",
-      "lines_of_code": 3,
-      "id": 149558,
-      "url_signature": "eyJzbmlwcGV0X2lkIjoxNDk1NTgsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNjo0NCswMDowMCJ9--444c931c9d1b726714ec6b7f3da808559a07bfa9c5aa114789847052a206e5f7",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> In Shipping builds, this function does not exist, so be sure to remove any code that calls it, or use compile-time logic to mask that code out, like this:
+>
+> ```cpp
+> #if !UE_BUILD_SHIPPING
+>  // Call to ResetAchievements
+>  #endif
+> ```

@@ -1,6 +1,6 @@
 # GetBoxAverageExtents
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/GetBoxAverageExtents
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getboxaverageextents
 
 > Application Version: 5.8
 

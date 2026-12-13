@@ -1,6 +1,6 @@
 # CollectionSelectionConvert
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/CollectionSelectionConvert
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/collectionselectionconvert
 
 > Application Version: 5.8
 

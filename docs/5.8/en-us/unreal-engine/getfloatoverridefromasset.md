@@ -1,8 +1,10 @@
 # GetFloatOverrideFromAsset
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/GetFloatOverrideFromAsset
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getfloatoverridefromasset
 
 > Application Version: 5.8
+
+GetFloatOverrideFromAsset (v1) Get Float Override from Asset Dataflow Node
 
 ### Description
 

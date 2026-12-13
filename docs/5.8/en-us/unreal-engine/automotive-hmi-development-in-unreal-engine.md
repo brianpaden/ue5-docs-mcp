@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn about the unique development considerations for automotive HMI developers, as well as Unreal Engine's specialized tools for supporting them.
+
 **Automotive Human-Machine Interface** **(HMI)** projects in **Unreal Engine** **(UE)** are highly-optimized mobile applications with many unique considerations. Vehicle controls and displays demand a high level of responsiveness, stability, and reliability, as failures in any of these areas can result in both frustration and safety issues for users. Additionally, HMI teams have a unique cross-disciplinary makeup, with developers from different industries and working environments all contributing to a project.
 
 This section of the UE documentation provides guides tailored for automotive HMI projects, including:
@@ -40,9 +42,9 @@ This makeup of teams introduces unique challenges for a UE project, as each of t
 To set up your project for success, follow these guides to get your development environment set up and prepare to distribute projects to your team:
 
 - [Non-Game Licensee Onboarding Guide](https://dev.epicgames.com/documentation/unreal-engine/onboarding-guide-for-unreal-engine-nongames-licensees?application_version=5.5)
-- [Resources for Scaling Your Team](https://dev.epicgames.com/documentation/unreal-engine/resources-for-scaling-your-unreal-engine-team?application_version=5.8)
-- [Source Control in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/source-control-in-unreal-engine?application_version=5.8)
-- [Create an Installed Build](https://dev.epicgames.com/documentation/unreal-engine/create-an-installed-build-of-unreal-engine?application_version=5.5)
+- [Resources for Scaling Your Team](resources-for-scaling-your-unreal-engine-team.md)
+- [Source Control in Unreal Engine](source-control-in-unreal-engine.md)
+- [Create an Installed Build](create-an-installed-build-of-unreal-engine.md)
 
 ## Manage Your Application's Performance
 
@@ -52,34 +54,34 @@ Automotive HMI projects must hit a high bar of reliability, responsiveness, and 
 
 These pages provide an overview of the concepts behind performance profiling as well as overviews of optimization considerations in a variety of contexts.
 
-- [Introduction to Performance Profiling and Configuration](https://dev.epicgames.com/documentation/unreal-engine/introduction-to-performance-profiling-and-configuration-in-unreal-engine?application_version=5.8)
-- [Common Performance Considerations](https://dev.epicgames.com/documentation/unreal-engine/common-memory-and-cpu-performance-considerations-in-unreal-engine?application_version=5.8)
-- [Rendering Optimization on Mobile](https://dev.epicgames.com/documentation/unreal-engine/optimization-and-development-best-practices-for-mobile-projects-in-unreal-engine?application_version=5.8)
-- [Optimization Guidelines for UMG](https://dev.epicgames.com/documentation/unreal-engine/optimization-guidelines-for-umg-in-unreal-engine?application_version=5.8)
+- [Introduction to Performance Profiling and Configuration](introduction-to-performance-profiling-and-configuration-in-unreal-engine.md)
+- [Common Performance Considerations](common-memory-and-cpu-performance-considerations-in-unreal-engine.md)
+- [Rendering Optimization on Mobile](optimization-and-development-best-practices-for-mobile-projects-in-unreal-engine.md)
+- [Optimization Guidelines for UMG](optimization-guidelines-for-umg-in-unreal-engine.md)
 
 ### Profiling Tools
 
 These pages provide guides for each of the tools you can use to analyze your project's performance.
 
-- [Unreal Insights](https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.8)
-- [RenderDoc](https://dev.epicgames.com/documentation/unreal-engine/using-renderdoc-with-unreal-engine?application_version=5.8)
-- [Stat Commands](https://dev.epicgames.com/documentation/unreal-engine/stat-commands-in-unreal-engine?application_version=5.8)
+- [Unreal Insights](unreal-insights-in-unreal-engine.md)
+- [RenderDoc](using-renderdoc-with-unreal-engine.md)
+- [Stat Commands](stat-commands-in-unreal-engine.md)
 
 ### Performance Scaling Resources
 
 These pages provide information about systems you can use to fine-tune performance for your application, including how to do so on individual devices.
 
-- [Scalability Settings](https://dev.epicgames.com/documentation/unreal-engine/scalability-in-unreal-engine?application_version=5.8)
-- [Customizing Android Device Profiles](https://dev.epicgames.com/documentation/unreal-engine/customizing-device-profiles-and-scalability-in-unreal-engine-projects-for-android?application_version=5.8)
+- [Scalability Settings](scalability-in-unreal-engine.md)
+- [Customizing Android Device Profiles](customizing-device-profiles-and-scalability-in-unreal-engine-projects-for-android.md)
 
 ## Technical Art
 
 This section contains resources tailored to technical artists working on models, materials, and other assets for HMI projects. It is especially important to consider your project's **shading mode** in the mobile renderer, as this impacts both the lighting quality and the way UE processes materials.
 
 - [Mobile Previewer](https://dev.epicgames.com/documentation/unreal-engine/using-the-mobile-previewer-in-unreal-engine?application_version=5.5)
-- [Mobile Shading Modes](https://dev.epicgames.com/documentation/unreal-engine/mobile-rendering-and-shading-modes-for-unreal-engine?application_version=5.8)
-- [Mobile Deferred Shading Mode](https://dev.epicgames.com/documentation/unreal-engine/using-the-mobile-deferred-shading-mode-in-unreal-engine?application_version=5.8)
-- [Rendering Optimization on Mobile](https://dev.epicgames.com/documentation/unreal-engine/optimization-and-development-best-practices-for-mobile-projects-in-unreal-engine?application_version=5.8)
+- [Mobile Shading Modes](mobile-rendering-and-shading-modes-for-unreal-engine.md)
+- [Mobile Deferred Shading Mode](using-the-mobile-deferred-shading-mode-in-unreal-engine.md)
+- [Rendering Optimization on Mobile](optimization-and-development-best-practices-for-mobile-projects-in-unreal-engine.md)
 
 ## UI Development
 
@@ -87,20 +89,20 @@ This section contains resources tailored for UI developers working on the fronte
 
 ### Working With UMG
 
-- [UMG Quickstart Guide](https://dev.epicgames.com/documentation/unreal-engine/umg-ui-designer-quick-start-guide-in-unreal-engine?application_version=5.8)
-- [UMG Editor Reference](https://dev.epicgames.com/documentation/unreal-engine/umg-editor-reference-for-unreal-engine?application_version=5.8)
-- [Animating UMG Widgets](https://dev.epicgames.com/documentation/unreal-engine/animating-umg-widgets-in-unreal-engine?application_version=5.8)
-- [UMG Viewmodel Plugin](https://dev.epicgames.com/documentation/unreal-engine/umg-viewmodel-for-unreal-engine?application_version=5.8)
+- [UMG Quickstart Guide](umg-ui-designer-quick-start-guide-in-unreal-engine.md)
+- [UMG Editor Reference](umg-editor-reference-for-unreal-engine.md)
+- [Animating UMG Widgets](animating-umg-widgets-in-unreal-engine.md)
+- [UMG Viewmodel Plugin](umg-viewmodel-for-unreal-engine.md)
 
 ### Improving UI Performance
 
-- [Optimization Guidelines for UMG](https://dev.epicgames.com/documentation/unreal-engine/optimization-guidelines-for-umg-in-unreal-engine?application_version=5.8)
+- [Optimization Guidelines for UMG](optimization-guidelines-for-umg-in-unreal-engine.md)
 
 ### MacOS
 
 - [Xcode](https://dev.epicgames.com/documentation/unreal-engine/using-the-xcode-ios-simulator-with-unreal-engine-projects?application_version=5.5)
-- [Modern Xcode Workflow](https://dev.epicgames.com/documentation/unreal-engine/using-modern-xcode-in-unreal-engine?application_version=5.8)
-- [Supporting Mac Workflows from Windows](https://dev.epicgames.com/documentation/unreal-engine/working-on-ios-projects-using-a-windows-machine-in-unreal-engine?application_version=5.8)
+- [Modern Xcode Workflow](using-modern-xcode-in-unreal-engine.md)
+- [Supporting Mac Workflows from Windows](working-on-ios-projects-using-a-windows-machine-in-unreal-engine.md)
 
 ## HMI Engineering and Debugging Resources
 
@@ -108,11 +110,11 @@ This section contains resources tailored for integration engineers working on th
 
 ### Linux Development Environment
 
-- [Visual Studio Code](https://dev.epicgames.com/documentation/unreal-engine/setting-up-visual-studio-code-for-unreal-engine?application_version=5.8)
+- [Visual Studio Code](setting-up-visual-studio-code-for-unreal-engine.md)
 
 ### Debugging Resources
 
-- [Debugging in Android Studio](https://dev.epicgames.com/documentation/unreal-engine/debugging-unreal-engine-projects-for-android-using-android-studio?application_version=5.8)
-- [Setting Up Your Android Device for Development](https://dev.epicgames.com/documentation/unreal-engine/setting-up-your-android-device-for-developing-applications-in-unreal-engine?application_version=5.8)
-- [Using the Android Emulator With Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/debugging-unreal-engine-projects-with-virtual-devices-using-the-android-emulator?application_version=5.8)
-- [Automated Testing](https://dev.epicgames.com/documentation/unreal-engine/automation-test-framework-in-unreal-engine?application_version=5.8)
+- [Debugging in Android Studio](debugging-unreal-engine-projects-for-android-using-android-studio.md)
+- [Setting Up Your Android Device for Development](setting-up-your-android-device-for-developing-applications-in-unreal-engine.md)
+- [Using the Android Emulator With Unreal Engine](debugging-unreal-engine-projects-with-virtual-devices-using-the-android-emulator.md)
+- [Automated Testing](automation-test-framework-in-unreal-engine.md)

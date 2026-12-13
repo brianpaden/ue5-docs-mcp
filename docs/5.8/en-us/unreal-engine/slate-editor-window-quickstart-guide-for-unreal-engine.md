@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Build a simple editor window using Slate.
+
 This is a step-by-step guide on how to create a simple editor window that responds to user input using **Slate**, Unreal Engine's UI framework. This page does not provide a comprehensive guide on how Slate interacts with other systems. Rather, it focuses on the fundamentals of how Slate's syntax relates to the layout of your UI, and the basics of making your UI respond to events.
 
 ## 1. Project Setup
@@ -19,9 +21,13 @@ You can also follow this guide using an existing project. This project does not 
 
 To get started on your new editor window quickly, open the **Edit** > **Plugins** window, then click the **+ Add** button to create a new plugin. Choose **Editor Standalone Window** as the plugin type, then call it **SlateQuickstartWindow**. Click **Create Plugin** to finish.
 
+![Creating a plugin](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1829e1ff-43b4-4e68-b19e-1b0269adfb32/create_plugin.png)
+
 Click to enlarge image.
 
 This automatically creates the Plugin module with the necessary C++ classes to support a basic editor window. Close the editor and recompile your project, then open the project again. You can find your new editor window under the **Window** dropdown.
+
+![Accessing the new editor window](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/56a2c1eb-933a-4e8c-a358-1b4655691eef/custom_editor.png)
 
 Click to enlarge image.
 
@@ -70,11 +76,13 @@ This function performs the following steps:
 
 The best way to understand how this works is to think of how you would create a similar user interface in UMG. To re-create this in UMG, you would drag a box widget onto the stage as the root UI element, then place a Text widget inside of it and change its alignment to center. The stage and hierarchy would resemble the following image.
 
+![Example of Slate widget hierarchy in UMG](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/89083069-ae19-4aab-ad72-6333778eebfa/widget_hierarchy_umg.png)
+
 Click to enlarge image.
 
 In the case of the `SlateQuickstartWindow`, the viewport stage is replaced with the `SDockTab` widget. When you review the code, the square brackets define what elements are nested inside a given widget, while periods set the value of the parameters you would see in the Details panel.
 
-For more information about Slate's declarative syntax, refer to the [Slate Overview](https://dev.epicgames.com/documentation/unreal-engine/slate-overview-for-unreal-engine?application_version=5.8).
+For more information about Slate's declarative syntax, refer to the [Slate Overview](slate-overview-for-unreal-engine.md).
 
 ## 3. Creating a Slate Widget For the Menu
 
@@ -82,9 +90,13 @@ You can add Slate widgets directly to the `FSlateQuickstartWindowModule` class g
 
 1. In the Content Drawer, click the **C++ Classes** folder, then right-click and click **New C++ Class**.
 
+   ![Creating a new Slate Widget C++ class](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/91dbdf51-9e35-452d-8542-f7a8f2ee5a1b/new_class.png)
+
    Click to enlarge image.
 2. In the **Add C++ Class** window, select **Slate Widget**, then click **Next**.
 3. Change your new C++ class's settings as follows:
+
+   ![Slate Quickstart Window Menu class settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d38b152f-3c37-46ad-86e5-842f1d17935b/class_settings.png)
 
    Click to enlarge image.
 
@@ -94,7 +106,9 @@ You can add Slate widgets directly to the `FSlateQuickstartWindowModule` class g
 
    Click **Create Class** to finish.
 
-Make sure you set the Module drop-down to the `SlateQuickstartWindow` module before you click Create Class. This adds the class to your plugin's code. If you don't do this, the wizard will put it in your game's code, and your Slate widget will not be visible to the plugin.
+> [!NOTE]
+>
+> Make sure you set the Module drop-down to the `SlateQuickstartWindow` module before you click Create Class. This adds the class to your plugin's code. If you don't do this, the wizard will put it in your game's code, and your Slate widget will not be visible to the plugin.
 
 The wizard creates a new C++ class called `SQuickStartWindowMenu` in your plugin's Source folder, then regenerates your project's Visual Studio solution.
 
@@ -159,7 +173,9 @@ Follow these steps to populate the window:
             ]
    ```
 
-   Whenever you display user-facing text, you should use `FText` instead of `FString` or other methods of displaying text, as it provides support for localization. For more information, refer to [Text Localization](https://dev.epicgames.com/documentation/unreal-engine/localizing-content-in-unreal-engine?application_version=5.8).
+   > [!NOTE]
+   >
+   > Whenever you display user-facing text, you should use `FText` instead of `FString` or other methods of displaying text, as it provides support for localization. For more information, refer to [Text Localization](localizing-content-in-unreal-engine.md).
 5. In the second horizontal slot, add a new `SButton` widget. Set its `.Text` to `FText::FromString("Press Me")`.
 
    ```
@@ -235,7 +251,9 @@ Follow these steps to populate the window:
    ```
 8. Save and compile your code, then open your project in Unreal Editor and open your window.
 
-   You can't compile Slate windows while Live Coding is active and your project is open in Unreal Editor. Make sure to close Unreal Editor before trying to compile your code.
+   > [!NOTE]
+   >
+   > You can't compile Slate windows while Live Coding is active and your project is open in Unreal Editor. Make sure to close Unreal Editor before trying to compile your code.
 
    When you open your window, it should look like this:
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use Xcode to launch your project on device and debug with break points and LLDB commands.
+
 You need a **macOS** device running **Xcode** to launch debugging builds of **Unreal Engine (UE)** applications on iOS, tvOS, and iPadOS devices for testing. However, you need to cook content with the Unreal Editor to fully package and finalize a build. To fulfill these requirements, you need to use a specialized workflow to prepare a build for debugging before you return to Xcode to launch it, rather than packaging and launching all in one step.
 
 This page explains this workflow and the tools UE provides to streamline this process, including a method for launching your debug build without needing to create an editor build first.
@@ -13,7 +15,7 @@ This page explains this workflow and the tools UE provides to streamline this pr
 The debugging workflow for iOS requires the following:
 
 * A macOS machine with Xcode installed. Both macOS and Xcode must be up to date with the [Development Requirements](https://dev.epicgames.com/documentation/404) for iOS.
-* A **code signing certificate** and **provisioning profile** for your application. Your build will fail to deploy to your iOS device without these. Refer to [iOS Provisioning](https://dev.epicgames.com/documentation/unreal-engine/setting-up-ios-tvos-and-ipados-provisioning-profiles-and-signing-certificates-for-unreal-engine-projects?application_version=5.8) for more information on this process.
+* A **code signing certificate** and **provisioning profile** for your application. Your build will fail to deploy to your iOS device without these. Refer to [iOS Provisioning](setting-up-ios-tvos-and-ipados-provisioning-profiles-and-signing-certificates-for-unreal-engine-projects.md) for more information on this process.
 * An Xcode project (`.xcodeproj`) for your application. If you do not already have one, locate your project's `.uproject` file, right-click it, and select **Generate Xcode Project**.
 * If you want to skip creating an editor build, you will need cooked data from another computer to inject into your build. This data must be contained in the **Binaries/iOS** or **Binaries/tvOS** folder of your project.
 
@@ -57,7 +59,7 @@ You can also use the `RunUAT.command` script to run the `BuildCookRun` command f
 RunUAT.sh BuildCookRun -project=[ProjectName] -platform=iOS -build -cook -stage -pak -package -skipbuild
 ```
 
-Refer to [Build Operations and Cooking Content](https://dev.epicgames.com/documentation/unreal-engine/build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine?application_version=5.8) for more information.
+Refer to [Build Operations and Cooking Content](build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine.md) for more information.
 
 ## 4. Prepare for Debugging
 
@@ -68,7 +70,9 @@ The **Prepare for Debugging** command injects previously-cooked data into your b
 
 To use the Prepare for Debugging command, you can either run it through the **Platforms** dropdown menu in Unreal Editor, or you can run it from the **Turnkey command line** in **Unreal Automation Tool (UAT)**. Both processes are detailed below.
 
-Prepare for Debugging is designed to work with the remote Mac workflow, and is especially helpful for saving time with debugging with a secondary remote Mac. Refer to the [Remote Mac Builds](https://dev.epicgames.com/documentation/unreal-engine/creating-remote-builds-of-unreal-engine-projects-for-ios?application_version=5.8) for more details.
+> [!TIP]
+>
+> Prepare for Debugging is designed to work with the remote Mac workflow, and is especially helpful for saving time with debugging with a secondary remote Mac. Refer to the [Remote Mac Builds](creating-remote-builds-of-unreal-engine-projects-for-ios.md) for more details.
 
 ### 4A. Prepare for Debugging Using a Command Line
 
@@ -109,9 +113,9 @@ If you do not have access to the Prepare for Debugging Command, you can manually
 2. Click the **Run** category, then change your **Build Configuration** to **DebugGame**.
 
    ![The DebugGame configuration](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/29243734-26bc-447c-9668-6dd47d49f56e/debuggameconfig.png)
-
-
-   If you are using a source code build of Unreal Engine, you can use the **Debug** configuration to debug the engine code.
+   > [!TIP]
+   >
+   > If you are using a source code build of Unreal Engine, you can use the **Debug** configuration to debug the engine code.
 3. Change the target device from **My Mac** to the **iPhone** you have connected.
 
    ![Change the target device to your test device](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5349c7b4-c1a8-45fe-9cf8-bfd773b2d594/changetargetdevice.png)

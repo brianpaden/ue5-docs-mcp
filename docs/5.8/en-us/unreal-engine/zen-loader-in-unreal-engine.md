@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An Overview of Unreal Engine 5's runtime loader.
+
 **Zen Loader** is the new runtime loader for **Unreal Engine 5**(**UE5**). Zen Loader reduces CPU overhead by using an optimized package and object dependency graph that is computed offline during the staging phase. Instead of packing all assets into one or more .pak file(s), Zen Loader packages all package data, bulk data and shader data into a set of `.utoc` and `.ucas` container files.
 
 The `.pak` files are used for loose files that are accessed less frequently. When a Pak file is mounted, then the corresponding container file will be mounted too. The `.utoc` file describes the container file, including chunk size and offset, compression format, and whether the chunks are encrypted. The `.uca` file contains the actual data.Using container files avoids file system abstractions and provides the loader with the ability to find data chunks with minimal CPU overhead using a new I/O abstraction layer called the I/O dispatcher. It uses platform specific backends to benefit from hardware capabilities and APIs.
@@ -14,7 +16,9 @@ The `.pak` files are used for loose files that are accessed less frequently. Whe
 
 The container files are produced by default during staging with the **Unreal Automation Tool**(**UAT**), and the presence of these container files will activate the Zen loader in runtime.
 
-See the [Unreal Automation Overview](https://dev.epicgames.com/documentation/unreal-engine/unreal-automation-tool-overview-for-unreal-engine?application_version=5.8) for additional information on how to run commands for your project.
+> [!NOTE]
+>
+> See the [Unreal Automation Overview](unreal-automation-tool-overview-for-unreal-engine.md) for additional information on how to run commands for your project.
 
 The **Event Driven Loader**(**EDL**) runtime loader is deprecated and will be removed in future releases, but you can still use it with UAT during staging by using the command:
 
@@ -29,11 +33,13 @@ Alternatively, you can navigate to your `C:\MyProject\Config\DefaultGame.ini` fi
 	bUseIoStore=False
 ```
 
-Setting the `bUseIoStore` boolean to the value of `False` will tell the Zen Loader to not use IOStore.
+> [!NOTE]
+>
+> Setting the `bUseIoStore` boolean to the value of `False` will tell the Zen Loader to not use IOStore.
 
 ### Limitations
 
-The **I/O Dispatcher** is a new I/O abstraction layer that loads data addressed by a chunk ID, this means that the data can't be loaded or searched for using the standard file/directory format that is based in the I/O API. The [Asset Registry](https://dev.epicgames.com/documentation/unreal-engine/asset-registry-in-unreal-engine?application_version=5.8) supports similar capabilities for searching for assets in directories.
+The **I/O Dispatcher** is a new I/O abstraction layer that loads data addressed by a chunk ID, this means that the data can't be loaded or searched for using the standard file/directory format that is based in the I/O API. The [Asset Registry](asset-registry-in-unreal-engine.md) supports similar capabilities for searching for assets in directories.
 When using the Zen loader, it is no longer possible for Bulkdata to load inline data after the initial serialization has finished, which means that once data is unloaded it cannot be retrieved again. Any data set that requires frequent access needs to be stored as non-inline data during the cooking phase.
 The Zen loader performs offline preprocessing of object dependencies at stage time. This prevents any required package redirects at runtime, and systems like core redirects and delegate resolvers are ignored during loading.
 
@@ -92,7 +98,9 @@ You can locate this command, and others from the **UAT** log file located in you
 
 The Zen loader is based on the **Event Driven Loader**(**EDL**) and requires the same output types from the cooker such as name tables, import / export maps, and preload dependencies. The legacy EDL runtime logic has been moved offline and is produced during the staging phase.
 
-This optimization to offline preprocessing reduces the amount of time it takes for the runtime package dependency tracking to process from seconds down to milliseconds.
+> [!NOTE]
+>
+> This optimization to offline preprocessing reduces the amount of time it takes for the runtime package dependency tracking to process from seconds down to milliseconds.
 
 Additional changes Include:
 

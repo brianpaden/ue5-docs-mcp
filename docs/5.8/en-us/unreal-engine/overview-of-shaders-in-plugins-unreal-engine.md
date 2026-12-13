@@ -4,11 +4,17 @@
 
 > Application Version: 5.8
 
-Please note that this document **is not** a guide on how to write HLSL code or GPU efficient shaders but merely to show you how to create a new shader using the Plugin system.
+Going over creating shaders in Plugins.
+
+> [!WARNING]
+>
+> Please note that this document **is not** a guide on how to write HLSL code or GPU efficient shaders but merely to show you how to create a new shader using the Plugin system.
 
 Adding new shaders for use in Unreal Engine can now be achieved via the Plugin system. Creating a shader via the Plugin system allows you to quickly and easily share what you have created with the one you want. In the following document, we will take a high-level look at what needs to done to create shaders in plugins.
 
-For additional help, you can directly look at **//Engine/Plugins/Compositing/LensDistortion's** Plugin.
+> [!NOTE]
+>
+> For additional help, you can directly look at **//Engine/Plugins/Compositing/LensDistortion's** Plugin.
 
 ## Plugin Creation Tips
 
@@ -212,7 +218,9 @@ You can customize locally using ConsoleVariables.ini to change some settings in 
 * **r.ShaderDevelopmentMode = 1** To get detailed logs on shader compiles and the opportunity to retry on errors.
 * **r.DumpShaderDebugInfo = 1** To dump preprocessed shaders in the Saved folder.
 
-  Warning: leaving this on for a while will fill your hard drive with many small files and folders so make sure to disable it when you are done.
+  > [!WARNING]
+  >
+  > Warning: leaving this on for a while will fill your hard drive with many small files and folders so make sure to disable it when you are done.
 
 ## Troubleshooting
 
@@ -240,7 +248,9 @@ In the renderer, we tend to have a convention on naming shader classes and shade
 
 For example, in a C++ file, the call to **FLensDistortionUVGenerationVS** has VS at the end signaling that it is a Vertex Shader. Inside of a USF file the **void MainVS(...)** ends with a VS signaling that it is going to use the Vertex Shader. When dealing with Struct's in HLSL, the struct name should start with **F** like FBasePassInterpolators for example.
 
-To read more about coding standards in Unreal Engine check out the [Unreal Engine Coding Standards document](https://dev.epicgames.com/documentation/unreal-engine/epic-cplusplus-coding-standard-for-unreal-engine?application_version=5.8) for more information.
+> [!NOTE]
+>
+> To read more about coding standards in Unreal Engine check out the [Unreal Engine Coding Standards document](epic-cplusplus-coding-standard-for-unreal-engine.md) for more information.
 
 ## Additional Links
 

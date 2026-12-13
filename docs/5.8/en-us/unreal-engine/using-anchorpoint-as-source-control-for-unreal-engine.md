@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+How to use Anchorpoint to manage version control for Unreal Engine.
+
 **[Anchorpoint](https://www.anchorpoint.app/)** is a Git-based version control application built for artists and game teams that is integrated with Unreal Engine. It adds file locking, Git LFS management, and a metadata layer on top of standard Git, and supports any Git hosting provider, including GitHub, GitLab, Gitea, and Azure DevOps.
 
 You can use Anchorpoint for your Unreal Engine projects by installing the following:

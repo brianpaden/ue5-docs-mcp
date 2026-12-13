@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+Framework for Functional Testing.
+
 ## Creating a Test
 
-Setting up a test is done by placing a [**Functional Test**](https://dev.epicgames.com/documentation/unreal-engine/API/Developer/FunctionalTesting/AFunctionalTest?application_version=5.8) **Actor** in a Level. That Actor can then be scripted to run a set of tests by the **Level Script** in the [Level Blueprint](https://dev.epicgames.com/documentation/unreal-engine/blueprints-visual-scripting-editor-user-interface-for-level-blueprints-in-unreal-engine?application_version=5.8). The test itself can be built into the Functional Test itself (as a child code class or Blueprint), or assembled directly in the **Level Script**.
+Setting up a test is done by placing a [**Functional Test**](https://dev.epicgames.com/documentation/unreal-engine/API/Developer/FunctionalTesting/AFunctionalTest?application_version=5.8) **Actor** in a Level. That Actor can then be scripted to run a set of tests by the **Level Script** in the [Level Blueprint](blueprints-visual-scripting-editor-user-interface-for-level-blueprints-in-unreal-engine.md). The test itself can be built into the Functional Test itself (as a child code class or Blueprint), or assembled directly in the **Level Script**.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/046ad262-30ec-46df-98ec-a625a3f78b75/functionaltest_levelbp.png)
 
@@ -37,7 +39,9 @@ The Functional Test class also provides the following support features:
 
 To run a Functional Test in the Level Script, first place a Functional Test Actor in the Level. With the Functional Test selected, open the Level Script and place the `OnTestStart` delegate and a reference to your Functional Test. By dragging off of the Functional Test's pin, you can create one or more `FinishTest` nodes. At this point, you can build your test so that it connects the `OnTestStart` delegate to the `FinishTest` node (or nodes, if your test contains branches). You may also create the `OnTestFinished` function if your test has done anything that requires cleanup. When this setup is complete, the Automation System will be able to run this test properly. This method is acceptable for simple tests, generally those that require little to no setup, and don't need to be run multiple times or on more than one Level.
 
-Adding events or references to an Actor (such as your Functional Test Actor) within the Level Script requires that the Actor in question is selected in the **Level Editor** or **World Outliner**.
+> [!TIP]
+>
+> Adding events or references to an Actor (such as your Functional Test Actor) within the Level Script requires that the Actor in question is selected in the **Level Editor** or **World Outliner**.
 
 ### Testing Via Child Class Method
 
@@ -56,11 +60,15 @@ The concept of **Ground Truth Data**, implemented in the `UGroundTruthData` clas
 * Spawn a "test" golf ball at a certain location and initial velocity. Give it a fixed amount of time to travel. At this point, your golf ball should be in the ideal position. You can now attempt to load the "correct" golf ball from the Ground Truth Data for this test.
 * If the Ground Truth Data does not return an acceptable Object (the returned Object is null or the wrong class, for example), then save the test golf ball we created to the Ground Truth Data as the expected result. If it turns out that the golf ball didn't land where it should have, the Ground Truth Data can always be reset by manually setting its `ResetGroundTruth` variable to `false` in the Blueprint Editor.
 
-  After checking the `ResetGroundTruth` box in the Blueprint Editor, it will automatically uncheck itself, but your data will be reset.
+  > [!NOTE]
+  >
+  > After checking the `ResetGroundTruth` box in the Blueprint Editor, it will automatically uncheck itself, but your data will be reset.
 * If the Ground Truth Data does return an Object which can be cast to the desired class (in this example, Actor is sufficient), a comparison between that Object and the test golf ball can be made to evaluate whether or not the test should pass.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3a5e42b0-21c5-488d-94a3-cd1095175176/groundtruthexample.png)
 
 This test checks for consistent location of a "test golf ball" that has been given four seconds of travel time.
 
-Tests set up in this manner can run the test and set the expected test result with the same script. The expected result can be reset by editing the Ground Truth Data in the Editor.
+> [!TIP]
+>
+> Tests set up in this manner can run the test and set the expected test result with the same script. The expected result can be reset by editing the Ground Truth Data in the Editor.

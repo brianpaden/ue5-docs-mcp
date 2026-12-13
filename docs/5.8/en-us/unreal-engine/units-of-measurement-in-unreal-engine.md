@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Measure quantities of interest.
+
 Unreal Engine (UE) defaults to the following International System (SI) units for measurement:
 
 | **Quantity** | **Unit** |
@@ -17,7 +19,7 @@ Unreal Engine (UE) defaults to the following International System (SI) units for
 | Force | Newtons (N) |
 | Torque | Newton Meters (N • m) |
 
-For more information about all units available in UE, see the [Available Units](https://dev.epicgames.com/documentation/unreal-engine/units-of-measurement-in-unreal-engine?application_version=5.8#availableunits) section below.
+For more information about all units available in UE, see the [Available Units](units-of-measurement-in-unreal-engine.md#availableunits) section below.
 
 ### Change Default Units
 
@@ -28,9 +30,13 @@ You can change the units for any of these quantities in your project in the Unre
 3. Expand the category under **Units > Advanced**.
 4. You should now see all the quantities of measurement along with their units. To change a quantity, select a new unit from the dropdown menu located next to the quantity you wish to change.
 
+![Editor Units](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/36cfbd05-918d-4087-acf3-4d9f10f1c08a/change-units.png)
+
 View or change units in Unreal Editor.
 
-Distance/Length, Mass, and Time can use compound units.
+> [!NOTE]
+>
+> Distance/Length, Mass, and Time can use compound units.
 
 ### Available Units
 

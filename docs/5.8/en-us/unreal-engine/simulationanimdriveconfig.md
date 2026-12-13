@@ -1,8 +1,10 @@
 # SimulationAnimDriveConfig
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SimulationAnimDriveConfig
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/simulationanimdriveconfig
 
 > Application Version: 5.8
+
+SimulationAnimDriveConfig (v1) Anim drive properties configuration node.
 
 ### Description
 

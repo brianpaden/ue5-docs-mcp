@@ -1,6 +1,6 @@
 # AddToMaterialArray
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/AddToMaterialArray
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/addtomaterialarray
 
 > Application Version: 5.8
 

@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-Blend Spaces are assets that allow multiple animations or poses to be blended by plotting them onto either a one or two-dimensional graph. This graph can then be referenced within [Animation Blueprints](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8) where the blending can be controlled by gameplay input or other variables. By using Blend Spaces, virtually any type of blending arrangement can be used for your animations.
+Blend Spaces are graphs where you can plot any number of animations to be blended between based on the values of multiple inputs.
+
+Blend Spaces are assets that allow multiple animations or poses to be blended by plotting them onto either a one or two-dimensional graph. This graph can then be referenced within [Animation Blueprints](animation-blueprints-in-unreal-engine.md) where the blending can be controlled by gameplay input or other variables. By using Blend Spaces, virtually any type of blending arrangement can be used for your animations.
 
 This document provides an overview of Blend Spaces, their different types, and their setup.
 
@@ -20,7 +22,7 @@ Blend Spaces are assets where you specify animations along a graph at various po
 
 ## Blend Space Creation and Types
 
-There are different types of Blend Spaces, which provide different functionality in either the asset editor, or how they are used within [Animation Blueprints](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8).
+There are different types of Blend Spaces, which provide different functionality in either the asset editor, or how they are used within [Animation Blueprints](animation-blueprints-in-unreal-engine.md).
 
 The following Blend Space types can be created by clicking on the **Add (+)** button in the Content Browser, then selecting from the **Animation** menu:
 
@@ -43,16 +45,18 @@ Aim Offsets are Blend Spaces meant to contain mesh-space additive animations as 
 
 ![aim offset type](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d179e665-a5d9-459b-8233-a97212ca7334/typeaim.png)
 
-Refer to the [Aim Offsets](https://dev.epicgames.com/documentation/unreal-engine/aim-offset-in-unreal-engine?application_version=5.8) page for more information on how to use them.
+Refer to the [Aim Offsets](aim-offset-in-unreal-engine.md) page for more information on how to use them.
+
+- [Aim Offset](aim-offset-in-unreal-engine.md) — An Aim Offset is a type of Blend Space that uses additive poses, typically for creating aim-spaces.
 
 ### 1D
 
 Both Blend Spaces and Aim Offsets also support single-axis (1D) variants. Typically these Blend Spaces are used when you only need a single axis of blending. In the case of Blend Space 1D or Aim Offset 1D, the graph only provides a horizontal axis.
 
 ![blend space 1d](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8eb29b2b-5764-4dd6-bb9f-152c26d1fa15/1danim.png)
-
-
-Although 1D Blend Spaces are available, normal 2D graphs can also be used in a one-dimensional way by only using a single axis for your sample placement. This way, you can expand the Blend Space from 1D to 2D if needed.
+> [!NOTE]
+>
+> Although 1D Blend Spaces are available, normal 2D graphs can also be used in a one-dimensional way by only using a single axis for your sample placement. This way, you can expand the Blend Space from 1D to 2D if needed.
 
 ## Blend Space Setup
 
@@ -67,20 +71,20 @@ In most cases, you will want to define the names and value ranges of the axes us
 * **Maximum Axis Value**
 
 ![blend space axis value](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0c5e6dbc-0e06-4245-9acc-e7a5e2fad6c1/axis.png)
-
-
-Depending on the type of Blend Space, you may want to use different value scales, such as **-90** to **90**, or **-180** to **180** if you are creating an Aim Offset and want your grid to match rotation values.
+> [!NOTE]
+>
+> Depending on the type of Blend Space, you may want to use different value scales, such as **-90** to **90**, or **-180** to **180** if you are creating an Aim Offset and want your grid to match rotation values.
 
 ### Adding Animations to the Graph
 
 You can populate the graph with animations by dragging them from the **Asset Browser** or **Content Browser** onto the graph. Holding **Shift** will cause the animations to snap to the grid points which can be useful for alignment. Depending on what kind of Blend Space you want to create, these can either be looping animations or static poses.
 
 ![blend space add animation](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d95b78c6-d26f-4104-9f9a-75487f66e195/addanims.gif)
-
-
-Because 1D Blend Spaces only have a single axis for input, you can only apply animations along that single axis.
-
-![blend space 1d graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6ad55cec-4645-40d3-a573-db083f7b9158/1danim.png)
+> [!NOTE]
+>
+> Because 1D Blend Spaces only have a single axis for input, you can only apply animations along that single axis.
+>
+> ![blend space 1d graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6ad55cec-4645-40d3-a573-db083f7b9158/1danim.png)
 
 In this example, the vertical and horizontal axes are mapped to the direction and speed, respectively. Several cycle-based animations are then set up to blend appropriately based on the values of these inputs resulting in the final pose you see in-game.
 
@@ -88,11 +92,13 @@ In this example, the vertical and horizontal axes are mapped to the direction an
 
 ### Referencing in Animation Blueprints
 
-Once you have a completed graph, you can reference and manipulate the [Blend Space in Animation Blueprints](https://dev.epicgames.com/documentation/unreal-engine/blend-spaces-in-animation-blueprints-in-unreal-engine?application_version=5.8). To add your Blend Space, right-click in the **AnimGraph** and locate your Blend Space. You can also drag it from the **Content Browser** into the graph. Doing this creates a **Blend Space player**, which references the asset
+Once you have a completed graph, you can reference and manipulate the [Blend Space in Animation Blueprints](blend-spaces-in-animation-blueprints-in-unreal-engine.md). To add your Blend Space, right-click in the **AnimGraph** and locate your Blend Space. You can also drag it from the **Content Browser** into the graph. Doing this creates a **Blend Space player**, which references the asset
 
 ![blend space animation blueprints](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0fcb0385-8329-479f-bf0a-82d8a954a532/animbp1.png)
 
-Refer to the [Blend Spaces in Animation Blueprints](https://dev.epicgames.com/documentation/unreal-engine/blend-spaces-in-animation-blueprints-in-unreal-engine?application_version=5.8) page to learn more about using Blend Spaces in [Animation Blueprints](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8).
+Refer to the [Blend Spaces in Animation Blueprints](blend-spaces-in-animation-blueprints-in-unreal-engine.md) page to learn more about using Blend Spaces in [Animation Blueprints](animation-blueprints-in-unreal-engine.md).
+
+- [Blend Spaces in Animation Blueprints](blend-spaces-in-animation-blueprints-in-unreal-engine.md) — Start using Blend Spaces in Unreal Engine by referencing or creating them in Animation Blueprints.
 
 ## Editor Overview
 
@@ -100,10 +106,10 @@ Regardless of the Blend Space type being used, the following editor is displayed
 
 ![blend space editor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e130f4a0-3d70-43f0-a992-dc6311b4d1b4/editoroverview.png)
 
-1. [**Asset Details**](https://dev.epicgames.com/documentation/unreal-engine/blend-spaces-in-unreal-engine?application_version=5.8#assetdetails), where you can set properties and other settings for this Blend Space.
+1. [**Asset Details**](blend-spaces-in-unreal-engine.md#assetdetails), where you can set properties and other settings for this Blend Space.
 2. **Viewport**, which displays the Skeletal Mesh and current playing animation according to the graph.
 3. **Asset Browser**, which can be used as a convenient location to drag animations into the graph.
-4. [**Blend Graph**](https://dev.epicgames.com/documentation/unreal-engine/blend-spaces-in-unreal-engine?application_version=5.8#blendgraph), where you plot your animations along either a one or two-dimensional graph and preview the blending functionality.
+4. [**Blend Graph**](blend-spaces-in-unreal-engine.md#blendgraph), where you plot your animations along either a one or two-dimensional graph and preview the blending functionality.
 
 ### Asset Details
 
@@ -126,13 +132,13 @@ The Asset Details panel contains properties and other settings for this Blend Sp
 | **Smoothing Type** | Determines which easing function is used if Smoothing Time is used. You can select from the following:   * Averaged * Linear * Cubic * Ease In/Out * Exponential * Spring Damper |
 | **Damping Ratio** | When using **Spring Damper** for the **Smoothing Type**, this determines how much damping there is. Values less than **1** will result in overshoot, which can make some motions look more natural. blend space damping ratio |
 | **Max Speed** | The maximum rate of change of this axis value when smoothing. Only used when the **Smoothing Type** is set to **Spring Damper** or **Exponential**. If set to **0**, then blending speeds can be limitless. |
-| **Analysis** | You can specify a function to be used per axis to analyze and automatically place the samples in the Blend Space. Refer to the [Blend Space Analysis](https://dev.epicgames.com/documentation/unreal-engine/automatic-blend-space-creation-in-unreal-engine?application_version=5.8) page for more information. |
+| **Analysis** | You can specify a function to be used per axis to analyze and automatically place the samples in the Blend Space. Refer to the [Blend Space Analysis](automatic-blend-space-creation-in-unreal-engine.md) page for more information.  - [Blend Space Analysis](automatic-blend-space-creation-in-unreal-engine.md) — Accurately calculate and place your Blend Space samples using Blend Space Analysis. |
 | **Blend Samples** | This section lists all the samples involved in the Blend Space, allowing their details to be modified or deleted. You can also preview these same properties by right-clicking on the sample in the Blend Graph. |
 | **Weight Speed** | This controls the speed at which the individual sample weights can change. A value of **2.0** means that a sample can have its weight change from zero to one in half a second. A value of **0.0** disables this feature, unless you are using **Per Bone Overrides**. In general, do not use this in conjunction with **Smoothing Time** or **Smoothing Type**. |
 | **Smoothing** | Enables easing in and out of the Weight Speed. In general, do not use this in conjunction with **Smoothing Time** or **Smoothing Type**. |
 | **Per Bone Overrides** | An array where you can specify different Weight Speeds for Bones to blend at a different rate. Bones specified here will also include all descendants. |
 | **Preview Base Pose** | If you are using additive animations in a Blend Space or Aim Offset, then you can specify a base animation here to preview the additive animations from. |
-| **Notify Trigger Mode** | The current mode used by this Blend Space to control how [Animation Notifies](https://dev.epicgames.com/documentation/unreal-engine/animation-notifies-in-unreal-engine?application_version=5.8) trigger when blending between multiple samples. You can select from the following:   * **All Animations**, which will trigger all notifies. * **Highest Weighted Animation**, which will only trigger the notifies from the sample with the highest weight. * **None**, which will cause no notifies to trigger. |
+| **Notify Trigger Mode** | The current mode used by this Blend Space to control how [Animation Notifies](animation-notifies-in-unreal-engine.md) trigger when blending between multiple samples. You can select from the following:   * **All Animations**, which will trigger all notifies. * **Highest Weighted Animation**, which will only trigger the notifies from the sample with the highest weight. * **None**, which will cause no notifies to trigger. |
 
 ### Blend Graph
 
@@ -157,11 +163,11 @@ You can stretch the graph to fit the panel by clicking **Stretch Grid to Fit**. 
 If a sample is selected, it will display its axis coordinates in the toolbar, which can be manipulated.
 
 ![blend space sample values](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9dd1f23d-e3e2-408c-a6bd-a74736ec7ad4/sampletoolbar.png)
-
-
-These toolbar settings are also accessible in the context menu when right-clicking in the graph.
-
-![blend space graph context menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/020229cf-fa2d-492d-8b43-e77fe8139523/toolbarcontext.png)
+> [!NOTE]
+>
+> These toolbar settings are also accessible in the context menu when right-clicking in the graph.
+>
+> ![blend space graph context menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/020229cf-fa2d-492d-8b43-e77fe8139523/toolbarcontext.png)
 
 #### Interaction
 
@@ -185,7 +191,7 @@ Holding **CTRL + ALT** will also enable an influence display, where you can see 
 
 #### Debugging
 
-If samples are placed in such a way that it will cause very thin triangulation between points, then that triangle will display in red to denote that it should be adjusted. Typically this can happen when performing a [Blend Space Analysis](https://dev.epicgames.com/documentation/unreal-engine/automatic-blend-space-creation-in-unreal-engine?application_version=5.8).
+If samples are placed in such a way that it will cause very thin triangulation between points, then that triangle will display in red to denote that it should be adjusted. Typically this can happen when performing a [Blend Space Analysis](automatic-blend-space-creation-in-unreal-engine.md).
 
 ![blend space debugging](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/5c974825-7d61-436a-bd1c-fb1f2fc2e3e0/error1.png)
 

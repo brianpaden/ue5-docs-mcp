@@ -4,16 +4,18 @@
 
 > Application Version: 5.8
 
-[Python scripting](https://dev.epicgames.com/documentation/404) can be used to automate and control various parts of animating your **Control Rig** in **Sequencer**. This document provides an overview of the main ways to use Python with animating your Control Rig, [Animation Mode](https://dev.epicgames.com/documentation/unreal-engine/animation-editor-mode-in-unreal-engine?application_version=5.8), and other various animation workflows.
+Drive and extend your Control Rig animation workflow using Python scripting.
+
+[Python scripting](https://dev.epicgames.com/documentation/404) can be used to automate and control various parts of animating your **Control Rig** in **Sequencer**. This document provides an overview of the main ways to use Python with animating your Control Rig, [Animation Mode](animation-editor-mode-in-unreal-engine.md), and other various animation workflows.
 
 #### Prerequisites
 
-* You have some experience with [Python scripting in Unreal Engine](https://dev.epicgames.com/documentation/404), as well as [scripting in Sequencer](https://dev.epicgames.com/documentation/unreal-engine/python-scripting-in-sequencer-in-unreal-engine?application_version=5.8).
-* You have an understanding of creating and using [Control Rigs](https://dev.epicgames.com/documentation/unreal-engine/control-rig-in-unreal-engine?application_version=5.8).
+* You have some experience with [Python scripting in Unreal Engine](https://dev.epicgames.com/documentation/404), as well as [scripting in Sequencer](python-scripting-in-sequencer-in-unreal-engine.md).
+* You have an understanding of creating and using [Control Rigs](control-rig-in-unreal-engine.md).
 
 ## Create an FK Control Rig Track
 
-Creating a Control Rig track is slightly different from normally [creating Tracks in Sequencer](https://dev.epicgames.com/documentation/unreal-engine/python-scripting-in-sequencer-in-unreal-engine?application_version=5.8#creatingtracksandsections). A Control Rig track needs to have a Control Rig class defined to be created. To create a Control Rig Track, use the following commands:
+Creating a Control Rig track is slightly different from normally [creating Tracks in Sequencer](python-scripting-in-sequencer-in-unreal-engine.md#creatingtracksandsections). A Control Rig track needs to have a Control Rig class defined to be created. To create a Control Rig Track, use the following commands:
 
 ```
 # Get the Editor world
@@ -378,11 +380,11 @@ unreal.ControlRigSequencerLibrary.load_anim_sequence_into_control_rig_section(cr
 
 ## Animation Mode
 
-[Animation Mode Tools](https://dev.epicgames.com/documentation/unreal-engine/animation-editor-mode-in-unreal-engine?application_version=5.8#animationmodetools) can also be affected with Python scripting. The following examples are provided.
+[Animation Mode Tools](animation-editor-mode-in-unreal-engine.md#animationmodetools) can also be affected with Python scripting. The following examples are provided.
 
 ### Tween Tool
 
-The following commands can be used for the [Tween Tool](https://dev.epicgames.com/documentation/unreal-engine/animation-editor-mode-in-unreal-engine?application_version=5.8#tweenstool):
+The following commands can be used for the [Tween Tool](animation-editor-mode-in-unreal-engine.md#tweenstool):
 
 ```
 # Set tween value between -1 - 1
@@ -395,7 +397,7 @@ unreal.ControlRigSequencerLibrary.tween_control_rig(level_sequence, rig, tween_v
 
 ### Snapper Tool
 
-The following commands can be used for the [Snapper Tool](https://dev.epicgames.com/documentation/unreal-engine/animation-editor-mode-in-unreal-engine?application_version=5.8#snappertool). If the driver object is animated, then the driver object has to be added to the active sequence.
+The following commands can be used for the [Snapper Tool](animation-editor-mode-in-unreal-engine.md#snappertool). If the driver object is animated, then the driver object has to be added to the active sequence.
 
 ```
 # Get the Control Rigs in Sequencer - returns a list of ControlRigSequencerBindingProxy
@@ -453,7 +455,7 @@ unreal.ControlRigSequencerLibrary.snap_control_rig(level_sequence, start_frame, 
 
 ### Space Switching
 
-The following commands and examples can be used for [Space Switching](https://dev.epicgames.com/documentation/unreal-engine/re-parent-control-rig-controls-in-real-time-in-unreal-engine?application_version=5.8).
+The following commands and examples can be used for [Space Switching](re-parent-control-rig-controls-in-real-time-in-unreal-engine.md).
 
 To start space switching, you will need to create space keyframes. You can set a control's space to its default parent, world space, or to another control at any given frame number.
 
@@ -564,7 +566,7 @@ unreal.ControlRigSequencerLibrary.bake_control_rig_space(level_sequence, rig, co
 
 ### Animation Mode Settings
 
-[Animation Mode Settings](https://dev.epicgames.com/documentation/unreal-engine/python-scripting-for-animating-with-control-rig-in-unreal-engine?application_version=5.8#animationmodesettings) can be edited using Python scripting. Each property uses the following terminology:
+[Animation Mode Settings](python-scripting-for-animating-with-control-rig-in-unreal-engine.md#animationmodesettings) can be edited using Python scripting. Each property uses the following terminology:
 
 | Name | Description |
 | --- | --- |

@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-The Unreal Engine [**Mesh Drawing Pipeline**](https://dev.epicgames.com/documentation/unreal-engine/mesh-drawing-pipeline-in-unreal-engine?application_version=5.8) implements a mesh auto-instancing feature that merges draw calls, which can greatly improve graphics performance. This functionality is now available for mobile devices with some additional settings configuration.
+How to enable mesh auto-instancing on mobile.
+
+The Unreal Engine [**Mesh Drawing Pipeline**](mesh-drawing-pipeline-in-unreal-engine.md) implements a mesh auto-instancing feature that merges draw calls, which can greatly improve graphics performance. This functionality is now available for mobile devices with some additional settings configuration.
 
 ## Steps
 
@@ -19,7 +21,9 @@ The Unreal Engine [**Mesh Drawing Pipeline**](https://dev.epicgames.com/document
 
    Save your changes and close the file.
 
-Enabling this feature will cause shaders to be rebuilt for mobile platforms. If you have Unreal Editor set to Android Preview mode, the editor will recompile shaders accordingly. Large projects may have a long iteration time.
+> [!NOTE]
+>
+> Enabling this feature will cause shaders to be rebuilt for mobile platforms. If you have Unreal Editor set to Android Preview mode, the editor will recompile shaders accordingly. Large projects may have a long iteration time.
 
 ## Result
 
@@ -27,9 +31,9 @@ By enabling the above settings for your project, auto-instancing will be enabled
 
 ## Limitations
 
-In addition to the limitations mentioned for draw call merging on the [Mesh-Drawing Pipeline](https://dev.epicgames.com/documentation/unreal-engine/mesh-drawing-pipeline-in-unreal-engine?application_version=5.8) page, there are some limitations to auto-instancing that are specific to mobile devices:
+In addition to the limitations mentioned for draw call merging on the [Mesh-Drawing Pipeline](mesh-drawing-pipeline-in-unreal-engine.md) page, there are some limitations to auto-instancing that are specific to mobile devices:
 
 * Auto-instancing on mobile mainly benefits projects that are heavily CPU-bound rather than GPU-bound. While it is unlikely that enabling auto-instancing will harm a GPU-bound project, you are less likely to see significant performance improvements from using it.
 * If a game is heavily memory-bound, it may be more beneficial to turn off `r.Mobile.UseGPUSceneTexture` and use the buffer instead, with the understanding that it will not work on Mali devices.
 
-The effectiveness of auto-instancing is highly dependent on the exact specifications of your project. Therefore, we recommend that you create a build with auto-instancing enabled and profile it in order to determine whether you will see substantial performance gains. For more information about profiling, refer to the [Performance and Profiling](https://dev.epicgames.com/documentation/unreal-engine/testing-and-optimizing-your-content?application_version=5.8) section.
+The effectiveness of auto-instancing is highly dependent on the exact specifications of your project. Therefore, we recommend that you create a build with auto-instancing enabled and profile it in order to determine whether you will see substantial performance gains. For more information about profiling, refer to the [Performance and Profiling](testing-and-optimizing-your-content.md) section.

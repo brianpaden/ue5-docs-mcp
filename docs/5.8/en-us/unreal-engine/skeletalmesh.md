@@ -1,8 +1,10 @@
 # SkeletalMesh
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SkeletalMesh
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/skeletalmesh
 
 > Application Version: 5.8
+
+SkeletalMesh (v1) Get Skeletal Mesh Dataflow Node
 
 ### Description
 

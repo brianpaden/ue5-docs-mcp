@@ -1,8 +1,10 @@
 # MakeLiteralFloat
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/MakeLiteralFloat
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/makeliteralfloat
 
 > Application Version: 5.8
+
+MakeLiteralFloat (v2) Make a float value
 
 ### Description
 

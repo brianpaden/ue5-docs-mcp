@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Build a Movement Modifier with Mover in C++ that changes the character’s movement to sprinting speed.
+
 With the Mover plugin, you can build **Movement Modifiers** that change an Actor’s movement independently of the active Movement Mode. Movement Modifiers are useful for temporary gameplay effects such as sprinting, slowing movement, or buffs that adjust movement behavior.
 
 In this part of the tutorial series, you’ll finish implementing the Pawn’s Sprint action by creating a new Movement Modifier class that temporarily changes the maximum speed of the Pawn.
@@ -42,7 +44,7 @@ To turn the class into a struct that inherits from MovementModifier, follow thes
 4. Because this type now uses Unreal Engine’s reflection system, add `SprintModifier.generated.h` as the last include in the file as required by Unreal Engine.
 5. Inside the struct, before the public section, add `GENERATED_BODY()`.
 6. In the class and constructor declaration lines, rename your struct to `FSprintModifier` so it matches Unreal Engine naming conventions for structs.
-7. Delete the destructor in the public section.
+7. Delete the destructor in the public section. ```cpp // Copyright Epic Games, Inc. All Rights Reserved. #pragma once #include "CoreMinimal.h" #include "MovementModifier.h" #include "SprintModifier.generated.h" USTRUCT(BlueprintType) struct PARKOURGAME_API FSprintModifier : public FMovementModifierBase ``` <!-- truncated: 10 of 16 lines --> — see [source](mover-02-sprint-movement-modifier.md)
 8. Save your files and close VS. In Unreal Editor, refresh your Visual Studio project to generate the new files, and then open VS again.
 9. Rebuild your solution.
 
@@ -50,27 +52,26 @@ Take some time to look at the definition of the `FMovementModifierBase` struct i
 
 To finish setting up the header file with the overrides you need for sprinting, follow these steps:
 
-1. Override the `OnStart`, `OnEnd`, and `Clone` functions.
-2. Declare the two protected functions that you’ll call to apply or remove temporary movement settings: `void ApplyMovementSettings(UMoverComponent* MoverComp)` `void RevertMovementSettings(UMoverComponent* MoverComp)`
+1. Override the `OnStart`, `OnEnd`, and `Clone` functions. ```cpp USTRUCT(BlueprintType) struct PARKOURGAME_API FSprintModifier : public FMovementModifierBase { GENERATED_BODY() public: FSprintModifier(); virtual void OnStart(UMoverComponent* MoverComp, const FMoverTimeStep& TimeStep, const FMoverSyncState& SyncState, const FMoverAuxStateContext& AuxState) override; ``` <!-- truncated: 9 of 14 lines --> — see [source](mover-02-sprint-movement-modifier.md) > [!NOTE] > Mover calls `OnStart()` when code or the Blueprint queues the modifier, and Mover calls `OnEnd()` when you remove the modifier.
+2. Declare the two protected functions that you’ll call to apply or remove temporary movement settings: `void ApplyMovementSettings(UMoverComponent* MoverComp)` `void RevertMovementSettings(UMoverComponent* MoverComp)` ```cpp USTRUCT(BlueprintType) struct PARKOURGAME_API FSprintModifier : public FMovementModifierBase { GENERATED_BODY() public: FSprintModifier(); virtual void OnStart(UMoverComponent* MoverComp, const FMoverTimeStep& TimeStep, const FMoverSyncState& SyncState, const FMoverAuxStateContext& AuxState) override; ``` <!-- truncated: 9 of 19 lines --> — see [source](mover-02-sprint-movement-modifier.md)
 3. Declare a public `float` variable named `SprintMaxSpeed`. Add a `UPROPERTY` macro with `EditAnywhere`, `BlueprintReadWrite`, and a category named `“Movement Modifier”`. Set its default value to `1600`. You’ll use this property to customize sprint speed from the level editor.
 
 The complete header file should look like this:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "// Copyright Epic Games, Inc. All Rights Reserved.\n\n#pragma once\n\n#include &quot;CoreMinimal.h&quot;\n#include &quot;MovementModifier.h&quot;\n#include &quot;SprintModifier.generated.h&quot;\n\nUSTRUCT(BlueprintType)\nstruct PARKOURGAME_API FSprintModifier : public FMovementModifierBase\n",
-  "lines_of_code": 32,
-  "id": 196455,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxOTY0NTUsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo1MjozOCswMDowMCJ9--141af79596f2507bac1018f2dbc34881a96e9e69f3af22d8b5e9099624b8eb09",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+// Copyright Epic Games, Inc. All Rights Reserved.
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "MovementModifier.h"
+#include "SprintModifier.generated.h"
+
+USTRUCT(BlueprintType)
+struct PARKOURGAME_API FSprintModifier : public FMovementModifierBase
 ```
+
+<!-- truncated: 10 of 32 lines --> — see [source](mover-02-sprint-movement-modifier.md)
 
 ### Implement the OnStart and OnEnd Functions
 
@@ -80,55 +81,37 @@ To set up `SprintModifier.cpp`, follow these steps:
 
 1. In `SprintModifier.cpp`, delete the destructor.
 2. In the class constructor, add the `F` prefix in front of `SprintModifier`.
-3. Add the following include statements after the `SprintModifier.h` include:
+3. Add the following include statements after the `SprintModifier.h` include: ```cpp #include "MoverComponent.h" #include "DefaultMovementSet/Settings/CommonLegacyMovementSettings.h" #include "DefaultMovementSet/Settings/StanceSettings.h" #include "Engine/Blueprint.h" #include "GameFramework/Pawn.h" #include "MoveLibrary/MovementUtils.h" ```
 
 To implement your OnStart function override, follow these steps:
 
 1. In `SprintModifier.cpp`, add a function definition for `OnStart()`.
-2. Inside the function, check that the Mover Component has valid stance settings that you can modify. Add an `if` statement with a condition that calls `FindSharedSettings_Mutable<t>` to get the component’s shared stance settings object and save it in a new `UStanceSettings` object pointer.
-3. In the `if` statement, call `ApplyMovementSettings`, passing the `MoverComponent`.
+2. Inside the function, check that the Mover Component has valid stance settings that you can modify. Add an `if` statement with a condition that calls `FindSharedSettings_Mutable<t>` to get the component’s shared stance settings object and save it in a new `UStanceSettings` object pointer. ```cpp void FSprintModifier::OnStart(UMoverComponent* MoverComp, const FMoverTimeStep& TimeStep, const FMoverSyncState& SyncState, const FMoverAuxStateContext& AuxState) { if (UStanceSettings* StanceSettings = MoverComp->FindSharedSettings_Mutable<UStanceSettings>()) { } } ``` > [!NOTE] > Shared settings are configuration objects owned by the MoverComponent (not just a specific modifier or mode) that store movement parameters used by different movement behaviors.
+3. In the `if` statement, call `ApplyMovementSettings`, passing the `MoverComponent`. ```cpp void FSprintModifier::OnStart(UMoverComponent* MoverComp, const FMoverTimeStep& TimeStep, const FMoverSyncState& SyncState, const FMoverAuxStateContext& AuxState) { if (UStanceSettings* StanceSettings = MoverComp->FindSharedSettings_Mutable<UStanceSettings>()) { ApplyMovementSettings(MoverComp); } } ```
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you expand this project with additional stances like crouching, OnStart is where you can check that the player is in an acceptable stance before applying sprint settings. Use the SyncState passed to OnStart to check the Pawn’s current stance. You’ll learn more about working with stances and Movement Modes when implementing the Grappling Hook and Wall Running Movement Modes.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> If you expand this project with additional stances like crouching, OnStart is where you can check that the player is in an acceptable stance before applying sprint settings. Use the SyncState passed to OnStart to check the Pawn’s current stance. You’ll learn more about working with stances and Movement Modes when implementing the Grappling Hook and Wall Running Movement Modes.
 
 To implement `OnEnd()`, follow these steps:
 
 1. Add a function definition for `OnEnd()`.
-2. In the function, call `RevertMovementSettings`, passing the `MoverComponent`.
+2. In the function, call `RevertMovementSettings`, passing the `MoverComponent`. ```cpp void FSprintModifier::OnEnd(UMoverComponent* MoverComp, const FMoverTimeStep& TimeStep, const FMoverSyncState& SyncState, const FMoverAuxStateContext& AuxState) { RevertMovementSettings(MoverComp); } ```
 
 `SprintModifier.cpp` should now look like this:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "// Copyright Epic Games, Inc. All Rights Reserved.\n\n#include &quot;SprintModifier.h&quot;\n#include &quot;MoverComponent.h&quot;\n#include &quot;DefaultMovementSet/Settings/CommonLegacyMovementSettings.h&quot;\n#include &quot;DefaultMovementSet/Settings/StanceSettings.h&quot;\n#include &quot;Engine/Blueprint.h&quot;\n#include &quot;GameFramework/Pawn.h&quot;\n#include &quot;MoveLibrary/MovementUtils.h&quot;\n\n",
-  "lines_of_code": 26,
-  "id": 196460,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxOTY0NjAsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo1MjozOCswMDowMCJ9--a4474f052bff0a52f4dc82a9894ea16ab5c3906f4b65af66ebd72b1378d00899",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+// Copyright Epic Games, Inc. All Rights Reserved.
+
+#include "SprintModifier.h"
+#include "MoverComponent.h"
+#include "DefaultMovementSet/Settings/CommonLegacyMovementSettings.h"
+#include "DefaultMovementSet/Settings/StanceSettings.h"
+#include "Engine/Blueprint.h"
+#include "GameFramework/Pawn.h"
+#include "MoveLibrary/MovementUtils.h"
 ```
+
+<!-- truncated: 9 of 26 lines --> — see [source](mover-02-sprint-movement-modifier.md)
 
 ### Implement the Clone Function
 
@@ -137,7 +120,7 @@ When you queue (or apply) a Movement Modifier, Mover creates a new copy of the m
 Add a function definition for `Clone()` and add the following code:
 
 1. Create a new `FSprintModifier` by copying the current one and store the pointer in `CopyPtr`.
-2. Return the copy.
+2. Return the copy. ```cpp FMovementModifierBase* FSprintModifier::Clone() const { FSprintModifier* CopyPtr = new FSprintModifier(*this); return CopyPtr; } ```
 
 ### Apply and Revert Sprint Movement Speed
 
@@ -147,8 +130,8 @@ In `ApplyMovementSettings()`, you’ll get the Common Legacy Movement Settings o
 
 Add a function definition for `ApplyMovementSettings()` and add the following code:
 
-1. Add an `if` statement to check if the Mover Component’s legacy movement settings are valid. The condition should call `FindSharedSettings_Mutable` to get `MoverComp`’s Common Legacy Movement Settings and save it in a new `UCommonLegacyMovementSettings` pointer.
-2. Inside the `if` statement, apply the `SprintMaxSpeed` to the `MaxSpeed` setting in `MovementSettings`.
+1. Add an `if` statement to check if the Mover Component’s legacy movement settings are valid. The condition should call `FindSharedSettings_Mutable` to get `MoverComp`’s Common Legacy Movement Settings and save it in a new `UCommonLegacyMovementSettings` pointer. > [!NOTE] > `CommonLegacyMovementSettings` is a shared settings object that stores the core movement parameters used by the traditional `CharacterMovementComponent` model, such as maximum speed and acceleration.
+2. Inside the `if` statement, apply the `SprintMaxSpeed` to the `MaxSpeed` setting in `MovementSettings`. ```cpp //Applying SprintMaxSpeed setting. void FSprintModifier::ApplyMovementSettings(UMoverComponent* MoverComp) { if (UCommonLegacyMovementSettings* MovementSettings = MoverComp->FindSharedSettings_Mutable<UCommonLegacyMovementSettings>()) { MovementSettings->MaxSpeed = SprintMaxSpeed; } } ```
 
 `RevertMovementSettings()` should:
 
@@ -163,30 +146,28 @@ To get the original Mover Component and its configuration, retrieve it from the 
 
 Add a function definition for `RevertMovementSettings()` and add the following code:
 
-1. Add an `if` statement that retrieves the original default Mover Component (the CDO) and checks that it’s valid. The condition should declare a new const `UMoverComponent` pointer and set it to the result of calling `UMovementUtils::GetOriginalComponentType<UMoverComponent>` on the owning Actor.
-2. In the `if` statement, declare a new const `UCommonLegacyMovementSettings` pointer to store the Mover Component’s original settings. To retrieve those settings, call `FindSharedSettings` on `CDOMoverComp`.
-3. Declare a `MovementSettings` pointer to capture the current, modified movement settings. It should be the same as `MovementSetting`’s declaration in `ApplyMovementSettings()`.
-4. Declare an `if` statement that checks if the original and current movement settings are not null.
-5. In the `if` statement, make the current `MovementSettings`’s `MaxSpeed` value equal to `OriginalMovementSettings`’ `MaxSpeed` value.
+1. Add an `if` statement that retrieves the original default Mover Component (the CDO) and checks that it’s valid. The condition should declare a new const `UMoverComponent` pointer and set it to the result of calling `UMovementUtils::GetOriginalComponentType<UMoverComponent>` on the owning Actor. ```cpp //Reverting Settings to Original Settings void FSprintModifier::RevertMovementSettings(UMoverComponent* MoverComp) { if (const UMoverComponent* CDOMoverComp = UMovementUtils::GetOriginalComponentType<UMoverComponent>(MoverComp->GetOwner())) { } } ``` > [!NOTE] > GetOriginalComponentType returns the MoverComponent that exists on the Actor’s default template, not the runtime instance.
+2. In the `if` statement, declare a new const `UCommonLegacyMovementSettings` pointer to store the Mover Component’s original settings. To retrieve those settings, call `FindSharedSettings` on `CDOMoverComp`. ```cpp if (const UMoverComponent* CDOMoverComp = UMovementUtils::GetOriginalComponentType<UMoverComponent>(MoverComp->GetOwner())) { // --- New Code Start --- const UCommonLegacyMovementSettings* OriginalMovementSettings = CDOMoverComp->FindSharedSettings<UCommonLegacyMovementSettings>(); // --- New Code Start --- } ```
+3. Declare a `MovementSettings` pointer to capture the current, modified movement settings. It should be the same as `MovementSetting`’s declaration in `ApplyMovementSettings()`. ```cpp if (const UMoverComponent* CDOMoverComp = UMovementUtils::GetOriginalComponentType<UMoverComponent>(MoverComp->GetOwner())) { const UCommonLegacyMovementSettings* OriginalMovementSettings = CDOMoverComp->FindSharedSettings<UCommonLegacyMovementSettings>(); // --- New Code Start --- UCommonLegacyMovementSettings* MovementSettings = MoverComp->FindSharedSettings_Mutable<UCommonLegacyMovementSettings>(); // --- New Code End --- } ```
+4. Declare an `if` statement that checks if the original and current movement settings are not null. ```cpp if (const UMoverComponent* CDOMoverComp = UMovementUtils::GetOriginalComponentType<UMoverComponent>(MoverComp->GetOwner())) { const UCommonLegacyMovementSettings* OriginalMovementSettings = CDOMoverComp->FindSharedSettings<UCommonLegacyMovementSettings>(); UCommonLegacyMovementSettings* MovementSettings = MoverComp->FindSharedSettings_Mutable<UCommonLegacyMovementSettings>(); // --- New Code Start --- if (MovementSettings && OriginalMovementSettings) { ``` <!-- truncated: 9 of 13 lines --> — see [source](mover-02-sprint-movement-modifier.md)
+5. In the `if` statement, make the current `MovementSettings`’s `MaxSpeed` value equal to `OriginalMovementSettings`’ `MaxSpeed` value. ```cpp if (MovementSettings && OriginalMovementSettings) { MovementSettings->MaxSpeed = OriginalMovementSettings->MaxSpeed; } ```
 6. Build your project.
 
 The final cpp should look like this:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "// Copyright Epic Games, Inc. All Rights Reserved.\n\n#include &quot;SprintModifier.h&quot;\n#include &quot;MoverComponent.h&quot;\n#include &quot;DefaultMovementSet/Settings/CommonLegacyMovementSettings.h&quot;\n#include &quot;DefaultMovementSet/Settings/StanceSettings.h&quot;\n#include &quot;Engine/Blueprint.h&quot;\n#include &quot;GameFramework/Pawn.h&quot;\n#include &quot;MoveLibrary/MovementUtils.h&quot;\n\n",
-  "lines_of_code": 57,
-  "id": 196468,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxOTY0NjgsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo1MjozOCswMDowMCJ9--d1e8b7c60d47261c01af088739ebbc9a5675e7873d2982fd0d9c59b7e44c3572",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+// Copyright Epic Games, Inc. All Rights Reserved.
+
+#include "SprintModifier.h"
+#include "MoverComponent.h"
+#include "DefaultMovementSet/Settings/CommonLegacyMovementSettings.h"
+#include "DefaultMovementSet/Settings/StanceSettings.h"
+#include "Engine/Blueprint.h"
+#include "GameFramework/Pawn.h"
+#include "MoveLibrary/MovementUtils.h"
 ```
+
+<!-- truncated: 9 of 57 lines --> — see [source](mover-02-sprint-movement-modifier.md)
 
 ## Add Sprint to the Character’s Blueprint
 
@@ -197,7 +178,7 @@ To apply the movement modifier when the Sprint action starts, follow these steps
 1. In Unreal Editor, open your Pawn’s Blueprint and go to the **Event Graph**.
 2. In the **My Blueprint** panel, expand **EventGraph** and double-click **EnhancedInputAction IA\_Dash** to go to the area of the graph with input action events.
 3. Above the **Capture Dashing Inputs** group, right-click in the empty area of the graph, search for `IA_Sprint`, and create a new **IA\_Sprint Enhanced Action Event** node. ![Image](https://dev.epicgames.com/community/api/documentation/image/50784e22-84ab-4cd8-a32f-20bb60374095)
-4. Click the arrow at the bottom of the node to see more options. When IA\_Sprint starts, you want to activate your Sprint Movement Modifier. So, from the **Started** exec pin, create a **Queue Movement Modifier** node. Unreal Engine automatically adds the Pawn’s **Mover Component** as the **Target**. ![Image](https://dev.epicgames.com/community/api/documentation/image/7c7c8f69-b44b-40f4-8255-e3b24061862d)
+4. Click the arrow at the bottom of the node to see more options. When IA\_Sprint starts, you want to activate your Sprint Movement Modifier. So, from the **Started** exec pin, create a **Queue Movement Modifier** node. Unreal Engine automatically adds the Pawn’s **Mover Component** as the **Target**. ![Image](https://dev.epicgames.com/community/api/documentation/image/7c7c8f69-b44b-40f4-8255-e3b24061862d) > [!TIP] > **Started** fires once when the input first becomes active, while **Triggered** fires every frame while the input is active.
 5. Set up a new variable for your SprintModifier struct: In the **My Blueprint** panel, in the **Variables** section, click **+** to add a new variable. Name it `MySprintModifier`. Change its type to **Sprint Modifier**. Drag it onto the **Queue Movement Modifier** node’s **Movement Modifier** pin.
 6. The **Queue Movement Modifier** node returns a Movement Modifier Handle which is an identifier for that modifier. You’ll need to use it elsewhere in the graph, so set up a new variable to store this handle: Right-click the **Queue Movement Modifier** node’s **Return Value** pin and select **Promote to Variable**. In the **Variables** list, change the new **Movement Modifier Handle** variable’s name to `SprintModifierHandle`. ![Image](https://dev.epicgames.com/community/api/documentation/image/528479da-f7d1-4f33-8f73-56b3d1660441)
 
@@ -237,4 +218,4 @@ Try it out! Play your game and hold left **Shift** when running forward to make 
 
 You’ve learned how to use a Movement Modifier to change a setting in existing movement modes. Next, you’ll learn to add a new movement mode and implement the grappling hook action.
 
-- [Related Document](en-us/unreal-engine/mover-03-grappling-hook-movement-mode.md)
+- [Grappling Hook Movement Mode](mover-03-grappling-hook-movement-mode.md) — Build a Movement Mode in C++ that gives a character the ability to grapple towards a target.

@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+How to use Enhanced Input in the Parrot game.
+
 ## Enhanced Input
 
 Enhanced Input is a first-party plugin created by Epic Games that we’re using in Parrot. If you are using the latest version of Unreal Engine 5, it should be enabled by default. You can verify it is enabled by going to **Edit > Plugins** and selecting the checkbox.
 
-Enhanced Input replaces the default input system of Unreal Engine and is the standard for complex input handling or runtime control remapping. The [official documentation](https://dev.epicgames.com/documentation/unreal-engine/enhanced-input-in-unreal-engine?application_version=5.8) from Epic Games has an excellent overview of the system along with how to set up your input assets.
+Enhanced Input replaces the default input system of Unreal Engine and is the standard for complex input handling or runtime control remapping. The [official documentation](enhanced-input-in-unreal-engine.md) from Epic Games has an excellent overview of the system along with how to set up your input assets.
 
 ## Core Concepts
 
@@ -67,7 +69,7 @@ The action starts when the player presses the button and is completed when the p
 
 ## Runtime Input Remapping
 
-Enhanced Input has the ability to remap keys bound to Input Actions at runtime. It is worth noting that while this feature does work, it is still experimental so use caution when trying to ship with this feature. In Parrot, we have a **Key Bindings** screen that allows the player to remap their keys. To accomplish this, we pair Enhanced Input with Epic Games' Common UI plugin to provide the correct metadata to the screen’s widgets. Common UI setup is covered in the [User Interface](https://dev.epicgames.com/documentation/unreal-engine/user-interface-for-parrot-in-unreal-engine?application_version=5.8) documentation and you should read that section before proceeding further. With that plugin set up, you can also display platform-specific UI elements.
+Enhanced Input has the ability to remap keys bound to Input Actions at runtime. It is worth noting that while this feature does work, it is still experimental so use caution when trying to ship with this feature. In Parrot, we have a **Key Bindings** screen that allows the player to remap their keys. To accomplish this, we pair Enhanced Input with Epic Games' Common UI plugin to provide the correct metadata to the screen’s widgets. Common UI setup is covered in the [User Interface](user-interface-for-parrot-in-unreal-engine.md) documentation and you should read that section before proceeding further. With that plugin set up, you can also display platform-specific UI elements.
 
 To start, enable User Settings for Enhanced Input in our project settings. This is located under **Edit > Project Settings > Engine > Enhanced Input**. Set your settings as follows
 
@@ -85,7 +87,7 @@ Verify that when you add your input mapping context on the player controller blu
 
 ![Add mapping Context node for Parrot Game](https://dev.epicgames.com/community/api/documentation/image/90d30d30-0fb9-4195-9c4e-eaba693420c7)
 
-The next part will cover how we can tie Enhanced Input actions in with Common UI. We will cover what is required for Input Remapping in Parrot but this documentation is supplementary to the official [Common UI quickstart guide](https://dev.epicgames.com/documentation/unreal-engine/common-ui-quickstart-guide-for-unreal-engine?application_version=5.8).
+The next part will cover how we can tie Enhanced Input actions in with Common UI. We will cover what is required for Input Remapping in Parrot but this documentation is supplementary to the official [Common UI quickstart guide](common-ui-quickstart-guide-for-unreal-engine.md).
 
 For our next step, we created a new IMC: `IMC_UI_Generic` under `Content/Input/UI`.
 
@@ -105,7 +107,7 @@ Next, under **Edit > Project Settings > Common Input Settings**, set the input d
 
 With the important fields set, you can move on to setting up your widget screens. You start with a basic Parrot Screen class for static screens and an activatable one for others. Static screens would be something like the HUD, where you don’t need to worry about UI navigation. An activatable example would be the Pause Menu, since it needs to know when the back button is pressed and it exists on the Menu layer in the game layout.
 
-The screen hierarchy is covered in the [User Interface](https://dev.epicgames.com/documentation/unreal-engine/user-interface-for-parrot-in-unreal-engine?application_version=5.8) documentation but for reference it’s repeated here:
+The screen hierarchy is covered in the [User Interface](user-interface-for-parrot-in-unreal-engine.md) documentation but for reference it’s repeated here:
 
 ![Activatable screen class hierarchy](https://dev.epicgames.com/community/api/documentation/image/b1a4ec01-1cba-4ede-8af0-a7e0d7e7602d)
 

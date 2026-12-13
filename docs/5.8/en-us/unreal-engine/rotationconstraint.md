@@ -1,6 +1,6 @@
 # Rotation Constraint
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/RotationConstraint
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/rotationconstraint
 
 > Application Version: 5.8
 

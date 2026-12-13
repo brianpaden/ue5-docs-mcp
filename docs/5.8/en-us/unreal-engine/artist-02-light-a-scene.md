@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn to light your level and set the mood with Spot Lights, Point Lights, and Rect Lights.
+
 Unreal Engine’s lighting system simulates how light interacts with objects in the scene. These can be materials applied to surfaces, shadowing of geometry, reflections, atmosphere and clouds, fog, and much more. All of these elements combine to create realistic and stylized visuals for your games to define mood, readability, and visual quality.
 
 In this guide, you’ll start by looking at the following:
@@ -14,12 +16,12 @@ In this guide, you’ll start by looking at the following:
 
 ## Before You Begin
 
-Make sure you understand these topics covered in the [Unreal Engine for New Users](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-for-new-users?application_version=5.8) documentation:
+Make sure you understand these topics covered in the [Unreal Engine for New Users](unreal-engine-for-new-users.md) documentation:
 
 - Unreal Editor basics, including transforming actors and using viewports.
 - Adding and editing Blueprint components.
 
-You’ll work with the following assets in the [sample project file](https://dev.epicgames.com/documentation/unreal-engine/artist-01-project-setup-and-content-import?application_version=5.8):
+You’ll work with the following assets in the [sample project file](artist-01-project-setup-and-content-import.md):
 
 - `BP_TrapSpikes` Blueprint
 
@@ -42,24 +44,8 @@ Placeable light actors you can use to light the scene can be broken up into two
 
 Common light actor adjustments include light intensity, color, light-source size, and temperature (warm or cool light). Additionally, each light type has its own properties specific to its function. For example, you can control the cone angle of a Spot Light or the size and angle of a Rect Light.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "With <b>Lumen Global Illumination</b>, you can use emissive materials as another type of light source, where supported.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> With **Lumen Global Illumination**, you can use emissive materials as another type of light source, where supported.
 
 ## Lighting for Gameplay
 
@@ -71,79 +57,26 @@ Lights also communicate mood and storytelling to the player. Adjusting the inten
 
 First, adjust the environmental lighting in your level so the localized lighting you’ll add is visible.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To hide blocking volumes in the level editor while you’re working, click the eye button (<b>Show Flags</b>) in the viewport toolbar, go to <b>Volumes</b>, and disable <b>Blocking</b>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> To hide blocking volumes in the level editor while you’re working, click the eye button (**Show Flags**) in the viewport toolbar, go to **Volumes**, and disable **Blocking**.
 
 To darken the level to prepare it for localized lighting, follow these steps:
 
 1. Add a Post Process Volume: Use the **Create** dropdown menu to add a **Post Process Volume** to the scene. In its **Details** panel, in the **Post Process Volume Settings** category, enable Infinite **Extent (Unbound)**. In the **Lens > Exposure** category, set the **Min EV100** and **Max EV100** to `1.0`. Optional: Move the volume out of the way so you don’t accidentally select it while working with other level objects. This volume applies to the entire level, so it doesn’t matter where you place it.
-2. Adjust the Directional Light: In the **Outliner**, search for and select the **DirectionalLight**. Lower the **Intensity** to `0.75` to make it easier to work with other lighting effects in the scene. Intensity sets how much light should be emitted.
+2. Adjust the Directional Light: In the **Outliner**, search for and select the **DirectionalLight**. > [!TIP] > To find this actor, use the Outliner search box. Or, to view all environmental lighting actors in the level, click Settings (gear icon) in the top-right corner of the Outliner, select Collapse All, and expand the Level folder. Lower the **Intensity** to `0.75` to make it easier to work with other lighting effects in the scene. Intensity sets how much light should be emitted.
 3. Enable Volumetric Fog: In the **Outliner**, search for and select the **ExponentialHeightFog**. In the **Details** panel under the **Volumetric Fog** category, enable **Volumetric Fog**. This doesn’t change the look of your scene now, but sets up the environment so you can scatter light through the air, creating beams of light or a soft atmospheric glow.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "A Post Process Volume adjusts how the scene is rendered and appears on camera after all other lighting and materials are drawn. By setting a minimum and maximum exposure threshold that is the same value, you stabilize the lighting and prevent the engine’s auto-exposure adjustments from brightening and darkening the scene within this range.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "You’ll learn more about volumetric fog, environmental lighting, and post-processing effects in later parts of this tutorial series.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> A Post Process Volume adjusts how the scene is rendered and appears on camera after all other lighting and materials are drawn. By setting a minimum and maximum exposure threshold that is the same value, you stabilize the lighting and prevent the engine’s auto-exposure adjustments from brightening and darkening the scene within this range.
+>
+> You’ll learn more about volumetric fog, environmental lighting, and post-processing effects in later parts of this tutorial series.
 
 ![Start-room-no-lighting](https://dev.epicgames.com/community/api/documentation/image/fbae4337-515a-44c7-9db3-47adfdb6f0bb)
 
 Next, you’re going to add three types of lights to the Starting Room to explore how you can use them to achieve different results. While these three examples with three different lights and behaviors are something you can follow, you are not limited to only using these three lights in this scene. You can place multiple lights in this room or others as you see fit.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Throughout this tutorial, you can follow along or adjust each light’s settings to achieve the desired look for your project.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Throughout this tutorial, you can follow along or adjust each light’s settings to achieve the desired look for your project.
 
 ## Add a Spot Light Over the Keys
 
@@ -153,29 +86,13 @@ Spot Lights emit light from a single point and shine directional light in a cone
 
 To guide the player’s attention to the key and reinforce its importance, add a Spot Light so it casts down on the key in the Start Room.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To learn more about a light’s properties, hover over the property name in the <b>Details</b> panel. A tooltip appears with information about that property.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> To learn more about a light’s properties, hover over the property name in the **Details** panel. A tooltip appears with information about that property.
 
 To add a Spot Light to your level, follow these steps:
 
 1. In the **Level Editor** toolbar, use the **Create > Lights** menu to add a **Spot Light** to the scene.
-2. Place this above the column where the first key is located. Try to center it above the pillar and raise it directly above.
+2. Place this above the column where the first key is located. Try to center it above the pillar and raise it directly above. > [!TIP] > You can use the **Top Orthographic** view to help position your objects, or select the **BP\_Key** blueprint and copy its **Location** into the **Light’s Location** in the **Details** panel.
 
 ![Placing-a-light-above-a-column](https://dev.epicgames.com/community/api/documentation/image/9b3623de-1e01-4836-bccd-306f3196dcda)
 
@@ -208,55 +125,15 @@ To adjust the spike trap’s glow, follow these steps:
 
 1. In the `BP_SpikeTrap`, with the **PointLight** component selected, change the following properties in the **Details** panel: **Intensity**: 40 **Attenuation Radius**: 300 **Source Radius**: 5 **Use Temperature**: Enabled **Temperature**: 1700 This changes the color of the light (warm or cool) based on a Kelvin color temperature scale. **Volumetric Scattering Intensity**: 40 This property interacts with the Volumetric Fog you enabled earlier. ![Trap-spikes-with-a-more-intense-glow](https://dev.epicgames.com/community/api/documentation/image/01b85d81-521b-4008-a311-55cc6941ef93) **Intensity Units**: Lumens - Luminous Flux, Normalized
 2. To make the spike pit look more sinister, select all **Cone** mesh components, click the Scale gizmo, and scale the spikes up on the Z (blue) axis. The sharper spikes produce more contextual shadows that can relay danger or harm in this area. [Video: V_o6QF6U](https://dev.epicgames.com/community/api/cms/videos/V_o6QF6U/embed.html)
-3. Select the **InvisFloor** mesh component and move it up to match the height of the spikes. This invisible platform prevents the player’s mesh from getting stuck between the spikes.
+3. Select the **InvisFloor** mesh component and move it up to match the height of the spikes. This invisible platform prevents the player’s mesh from getting stuck between the spikes. > [!NOTE] > To make the floor visible in the viewport, in the **Details** panel, go to the **Rendering** section and enable **Visible**. Remember to disable this when you’re done editing the blueprint.
 4. Select the **TrapTrigger** component and adjust its size and position to extend beyond the top of your spikes. This ensures the player triggers the spike’s damage effect when they land on the trap. ![Configure-the-trap-trigger](https://dev.epicgames.com/community/api/documentation/image/29fcbd98-a79d-47f2-96c2-81120f61f4f8)
 5. **Compile** and **Save** the blueprint.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Play your game to test the new spikes. Ensure you have successfully done the following: ",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "Positioned the invisible floor so that the player doesn't get stuck in the spikes.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "Sized the TrapTrigger collision box so the player still takes damage when standing on the trap.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Play your game to test the new spikes. Ensure you have successfully done the following:
+>
+> - Positioned the invisible floor so that the player doesn't get stuck in the spikes.
+> - Sized the TrapTrigger collision box so the player still takes damage when standing on the trap.
 
 ## Add Spot Lights Over Doorways
 
@@ -301,7 +178,7 @@ With Rect Lights, you can assign a **Source Texture** to color the light and add
 To add a source texture to a Rect Light, follow these steps:
 
 1. Select the **Rect Light**. In the **Details** panel, in the **Light** category, go to the **Source Texture** asset assignment slot.
-2. Click the dropdown menu and search for and select the **ColorGradingWheelGradient** texture. ![Color-grading-wheel-gradient](https://dev.epicgames.com/community/api/documentation/image/a8d940b7-6252-45df-908f-a77010b3f93f)
+2. Click the dropdown menu and search for and select the **ColorGradingWheelGradient** texture. ![Color-grading-wheel-gradient](https://dev.epicgames.com/community/api/documentation/image/a8d940b7-6252-45df-908f-a77010b3f93f) > [!NOTE] > This texture is included with Engine Content and should automatically appear in the dropdown list.
 
 Multicolored light now casts into the room:
 
@@ -317,8 +194,8 @@ To create an emissive material, follow these steps:
 
 1. In the Content Browser, go to your Content > AdventureGame > Artist folder.
 2. In the Artist folder, create another new folder named `Materials`.
-3. In the **Content Browser**, in the **AdventureGame > Artist > Materials** folder, right-click an empty area in the folder or click the **Add** button, and select **Material**.
-4. Name the material asset `M_Emissive` and double-click it to open it.
+3. In the **Content Browser**, in the **AdventureGame > Artist > Materials** folder, right-click an empty area in the folder or click the **Add** button, and select **Material**. > [!NOTE] > This tutorial assumes you’re using the asset directory structure used in the tutorial sample level and [Design a Puzzle Adventure](design-a-puzzle-adventure-game-in-unreal-engine.md).
+4. Name the material asset `M_Emissive` and double-click it to open it. > [!NOTE] > We recommend naming assets with prefixes to help identify assets at a glance. For example, the tutorial’s sample project uses `M_` with material names as a naming convention.
 5. In the **Material Graph**, on the **M\_Emissive** material node, click the color swatch next to the **Emissive Color** input and set a color. To follow along with the sample level, change **Hex sRGB** to `00FF0000`. ![Emissive-color-gradient-wheel](https://dev.epicgames.com/community/api/documentation/image/14ce25df-22e3-4eb1-be99-cf536518f0cf)
 6. Click **OK** to accept the new color and close the **Color Picker** window.
 7. In the Material, click **Apply** and **Save**. ![Image](https://dev.epicgames.com/community/api/documentation/image/31393c77-fd92-47d0-99d0-33adc888a18a)
@@ -330,24 +207,8 @@ To use the emissive material in the level, follow these steps:
 1. From the **Content Browser**, in **Content > LevelPrototyping > Meshes**, add two `SM_Cylinder` meshes to the room you’ve been working in. Resize and position them to be thin columns in the remaining dark corners of the room. If you’re using the sample level, duplicate two columns next to the yellow and blue doors and move them to the front corners of the room. ![Duplicating-the-emissive-columns](https://dev.epicgames.com/community/api/documentation/image/0c96a9a6-199b-4b92-839a-77f2bafc5b8e)
 2. Open the **Content Browser** and drag `M_Emissive` onto the two columns to apply that material to the mesh shapes. The changes may take a few seconds to load. [Video: V_ymv0t3](https://dev.epicgames.com/community/api/cms/videos/V_ymv0t3/embed.html)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To use a material as a light source, you must have Lumen enabled for the project. Emissive materials as light sources also produce more ghosting effects and don’t work well with small, bright light sources. We recommend using emissive materials subtly, keeping these limitations in mind.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> To use a material as a light source, you must have Lumen enabled for the project. Emissive materials as light sources also produce more ghosting effects and don’t work well with small, bright light sources. We recommend using emissive materials subtly, keeping these limitations in mind.
 
 Your room should look similar to this:
 
@@ -357,4 +218,4 @@ Your room should look similar to this:
 
 In the next section, you’ll learn about working with materials in more detail, including how to use instancing to make flexible materials that can change color and brightness dynamically at runtime, giving you more power to make changes to the scene.
 
-- [Related Document](en-us/unreal-engine/artist-03-create-materials-and-material-instances.md)
+- [Create Materials and Material Instances](artist-03-create-materials-and-material-instances.md) — Use materials and material instances to surface a level.

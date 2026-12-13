@@ -1,6 +1,6 @@
 # Find Closest Item
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/FindClosestItem
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/findclosestitem
 
 > Application Version: 5.8
 

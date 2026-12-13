@@ -4,13 +4,17 @@
 
 > Application Version: 5.8
 
+Shows how to animate variables on anim instances through possessables
+
 Within Sequencer, it is possible to animate variables on Anim Instances through Possessables, enabling you direct control of Anim Blueprint variables, functions and other content. By adding a Skeletal Mesh Component Track, you can gain access to the Anim Instance Track where any variables that are exposed to cinematics will be shown and available to keyframe.
 
 In this how-to, we blend between multiple animation poses that are defined within an Animation Blueprint by keyframing those changes inside Sequencer.
 
 ## Steps
 
-For this guide we are using a new **Blueprint Third Person** template project.
+> [!NOTE]
+>
+> For this guide we are using a new **Blueprint Third Person** template project.
 
 1. In the **Content/Mannequin/Character/Mesh** folder, right-click the **SK\_Mannequin** then select **Anim Blueprint** under **Create** and give it any name.
 
@@ -59,3 +63,5 @@ For this guide we are using a new **Blueprint Third Person** template project.
 ## End Result
 
 When you Play or Simulate, the Level Sequence will play back and change the character's state based on the key framed property **Move Type** defined in the Sequence. Animating variable properties is useful in the event that you have characters that have Animation Blueprints that drive their animation logic, however you want to control what animation the character enters through a Sequence.
+
+[Video: 0\_mcdde1eb](https://dev.epicgames.com/community/api/cms/videos/0_mcdde1eb/embed.html)

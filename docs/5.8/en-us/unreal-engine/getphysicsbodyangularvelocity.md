@@ -1,6 +1,6 @@
 # Get Physics Body Angular Velocity
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetPhysicsBodyAngularVelocity
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getphysicsbodyangularvelocity
 
 > Application Version: 5.8
 

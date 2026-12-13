@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of Horde Conditions.
+
 ## Introduction
 
 In several parts of Horde, you can specify a query condition to select particular agents for an operation. These condition strings are stored in JSON configuration flies as a string and have a C-like syntax.

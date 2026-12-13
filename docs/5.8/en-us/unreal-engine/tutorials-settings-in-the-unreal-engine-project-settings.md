@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the Tutorials Settings section of the Unreal Engine Project Settings.
+
 ## Tutorials
 
 ### Tutorials

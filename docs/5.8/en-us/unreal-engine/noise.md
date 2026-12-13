@@ -1,6 +1,6 @@
 # Noise
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Noise
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/noise
 
 > Application Version: 5.8
 

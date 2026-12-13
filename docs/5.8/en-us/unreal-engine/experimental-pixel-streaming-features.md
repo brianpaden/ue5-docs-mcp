@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+New and exciting features in Pixel Streaming that are still in development, but ready for play!
+
 The below features are exciting new tools we've implemented into Pixel Streaming. Though they provide new possibilities, it's important to note that these are unstable and should be used with caution.
 We recommend you do not build critical components of your product on them as they may change or be removed in subsequent releases of Unreal Engine.
 
@@ -21,24 +23,8 @@ At this stage, VCam is mostly intended for virtual production use cases. It can 
 4. As soon as the actor is added, it will start streaming. You can start and stop this via the Pixel Streaming Toolbar. ![Image](https://dev.epicgames.com/community/api/documentation/image/caecdaf2-0ce5-4ea8-91ff-238bcb46a58d)
 5. Once started, open a local browser and navigate to 127.0.0.1 to see your streamed display, or open the Live Link iOS application and navigate to your computer's IP address and press connect. ![Image](https://dev.epicgames.com/community/api/documentation/image/75e85f07-03f3-452a-8fee-08776354923b)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If you want to interact with the stream through the browser, open the control panel in-browser and change the Control Scheme to Hovering.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> If you want to interact with the stream through the browser, open the control panel in-browser and change the Control Scheme to Hovering.
 
 ## Use Microphone
 
@@ -51,24 +37,8 @@ Making your project microphone compatible is simple and only requires a single a
 1. Enable the Pixel Streaming Plugin.
 2. On any Actor in scene, add the `PixelStreamingAudio` component. You can leave its settings as the default. ![Image](https://dev.epicgames.com/community/api/documentation/image/d99bc5e0-b864-4fde-8b51-6025026a236e)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Each audio component associates itself with a particular Pixel Streaming player/peer (using the the Pixel Streaming Player ID)",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Each audio component associates itself with a particular Pixel Streaming player/peer (using the the Pixel Streaming Player ID)
 
 ### Using Microphone in Stream
 
@@ -78,24 +48,8 @@ Making your project microphone compatible is simple and only requires a single a
 4. Your browser may ask permission to use your microphone, ensure you allow access. ![Image](https://dev.epicgames.com/community/api/documentation/image/be908424-d59a-41aa-bc01-4407b92ea8da)
 5. Speak into your microphone, you should hear your voice played back through the stream!
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "For cloud streaming you’ll need HTTPS set up for this to work, see steps to create a HTTPS certificate in the VR guide below. Additionally, Firefox requires HTTPS for successful microphone capture in both local and cloud deployments.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> For cloud streaming you’ll need HTTPS set up for this to work, see steps to create a HTTPS certificate in the VR guide below. Additionally, Firefox requires HTTPS for successful microphone capture in both local and cloud deployments.
 
 ## Pixel Streaming in Virtual Reality
 
@@ -115,24 +69,8 @@ If you’re using Pixel Streaming 2, you can also **EnableHMD** in the PixelStre
 
 ![Enable-HMD-in-plugin](https://dev.epicgames.com/community/api/documentation/image/432f3bd7-2c5a-4f38-b184-e966b6c2b031)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "You only need to specify the vertical resolution, as the horizontal resolution automatically adjusts to suit the device's aspect ratio. Set the best resolution for your performance-to-quality ratio.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> You only need to specify the vertical resolution, as the horizontal resolution automatically adjusts to suit the device's aspect ratio. Set the best resolution for your performance-to-quality ratio.
 
 ### Creating the Required Certificates
 
@@ -147,24 +85,8 @@ For this example, we'll be setting up a basic certificate via Gitbash. If you do
 
 You should now be ready to run and test your VR application!
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The certificate created above is only for testing purposes. For full cloud deployment, you will need to organize a proper certificate.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The certificate created above is only for testing purposes. For full cloud deployment, you will need to organize a proper certificate.
 
 ### Joining the VR Stream
 
@@ -180,43 +102,11 @@ For this example, we'll be using the Meta Quest 2.
 
 The Pixel Streaming Player allows you to display active Pixel Streams within your Unreal Engine project on a display within 3D space. With this, you can display cloud-hosted content as a media source within local applications.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "warning",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Pixel Streaming Player is an experimental feature with an API currently under development. As of 5.4, the Pixel Streaming Player is compatible with H264, VPX, and AV1 encoders.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!WARNING]
+> The Pixel Streaming Player is an experimental feature with an API currently under development. As of 5.4, the Pixel Streaming Player is compatible with H264, VPX, and AV1 encoders.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Setting up the Pixel Streaming Player has changed in Pixel Streaming 2. For more information, please refer to <a data-document-id=\"3919551\" href=\"https://dev.epicgames.com/documentation/unreal-engine/pixel-streaming-2-overview-in-unreal-engine?application_version=5.8\">Pixel Streaming 2 Overview</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Setting up the Pixel Streaming Player has changed in Pixel Streaming 2. For more information, please refer to [Pixel Streaming 2 Overview](pixel-streaming-2-overview-in-unreal-engine.md).
 
 ### Setting up your Pixel Streaming Player
 

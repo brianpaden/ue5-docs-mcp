@@ -1,6 +1,6 @@
 # Get Pose Bone Names
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetPoseBoneNames
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getposebonenames
 
 > Application Version: 5.8
 

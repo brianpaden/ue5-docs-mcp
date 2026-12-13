@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A tutorial for using Horde analytics with Unreal Engine.
+
 ## Introduction
 
 **Horde** implements a telemetry collector which can receive and process events sent by the Unreal Editor.
@@ -14,7 +16,7 @@ Horde aggregates telemetry events into **metrics** for discrete time intervals, 
 
 ## Prerequisites
 
-* Horde Server installation (see [Getting Started: Install Horde](https://dev.epicgames.com/documentation/unreal-engine/horde-installation-tutorial-for-unreal-engine?application_version=5.8)).
+* Horde Server installation (see [Getting Started: Install Horde](horde-installation-tutorial-for-unreal-engine.md)).
 * An Unreal Engine project targetting Unreal Engine 5.5 or later.
 
 ## Steps
@@ -33,7 +35,7 @@ Horde aggregates telemetry events into **metrics** for discrete time intervals, 
    ```
 
    Make sure to replace the value for `APIServerET` with the address of your Horde Server.
-3. Configure a telemetry store to aggregate metrics from your telemetry events. There are some default metrics and charts included with the Horde installation, which can be added by adding the following snippet to your [globals.json](https://dev.epicgames.com/documentation/unreal-engine/horde-orientation-for-unreal-engine?application_version=5.8) file:
+3. Configure a telemetry store to aggregate metrics from your telemetry events. There are some default metrics and charts included with the Horde installation, which can be added by adding the following snippet to your [globals.json](horde-orientation-for-unreal-engine.md) file:
 
    ```
             // Define the 'Engine' telemetry store and create some standard metrics within it.
@@ -60,4 +62,4 @@ Horde aggregates telemetry events into **metrics** for discrete time intervals, 
 
 ## See Also
 
-* [Configuration > Analytics](https://dev.epicgames.com/documentation/unreal-engine/horde-analytics-for-unreal-engine?application_version=5.8)
+* [Configuration > Analytics](horde-analytics-for-unreal-engine.md)

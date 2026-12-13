@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Breaks down the interface elements and options within the Media Editor used with Media Framework.
+
 When opening a **Media Player** asset, the **Media Editor** window will open presenting you with options for playing back and controlling different aspects of your **Media Source** assets.
 In the Media Editor, you can define the player Plug-in used for a Media Source, select between different audio/video tracks (if applicable) as well as define settings for the Media Player itself.
 The **Info** tab inside this editor will also display information about the type of media you are accessing which can be used to debug any potential playback problems.
@@ -15,7 +17,9 @@ Please refer to each of the sections below for more information and a breakdown 
 
 The **Toolbar** section of the Media Editor enables you to control the playback of media.
 
-You must first select a valid Media Source from the **Media Library** window that you want to play for the playback options to become available.
+> [!NOTE]
+>
+> You must first select a valid Media Source from the **Media Library** window that you want to play for the playback options to become available.
 
 | Option | Description |
 | --- | --- |
@@ -44,7 +48,7 @@ To the left of the URL field, via the drop-down menu, are the **Capture Devices*
 
 ![Capture Devices](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c9cca56b-782f-4868-8cec-e49c3d95ec35/13-capture-devices_ue5.png)
 
-The **Capture Devices** menu and options are available when you have a connected and [supported device](https://dev.epicgames.com/documentation/unreal-engine/media-framework-technical-reference-for-unreal-engine?application_version=5.8) attached to your computer.
+The **Capture Devices** menu and options are available when you have a connected and [supported device](media-framework-technical-reference-for-unreal-engine.md) attached to your computer.
 These options enable you to test different audio and capture devices where the URL will update with the selected device. Capture Devices are slightly different the other Media Sources in that you can have multiple devices connected.
 You can use Blueprint (or C++) code to enumerate and filter for specific devices.
 
@@ -55,9 +59,9 @@ Above, in a Blueprint, you can search for enumerate or capture devices to see th
 In the example below, a sample setup using the **Enumerate Video Capture Devices** node is shown to filter for specified devices that we can use to obtain the URL to open.
 
 ![Enumerate Example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/f6adead9-3a14-45f9-91f0-13acd4d89302/15-enumerate-video-capture-devices_ue5.png)
-
-
-Please see the [Playing Live Video Captures](https://dev.epicgames.com/documentation/unreal-engine/playing-live-video-captures-in-unreal-engine?application_version=5.8) page for more information.
+> [!NOTE]
+>
+> Please see the [Playing Live Video Captures](playing-live-video-captures-in-unreal-engine.md) page for more information.
 
 ### Playback Options
 

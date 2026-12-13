@@ -1,6 +1,6 @@
 # BoxProjectUV
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/BoxProjectUV
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/boxprojectuv
 
 > Application Version: 5.8
 

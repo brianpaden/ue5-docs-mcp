@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+A how-to guide on ways to create new Blueprint classes
+
 You can create **Blueprint Assets** through the **Content Browser** or the **Level Editor** using any of the methods described in this document.
 
 ## Creating Blueprint Assets in the Content Browser
@@ -18,10 +20,10 @@ The Content Browser features a dedicated **Add New** button for creating new Blu
 2. Select **Blueprint Class** from the **Create Basic Asset** section of the dropdown menu.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/846ba685-3440-4abb-b515-7fc74402a95a/contentbrowserdropdown.png)
-
-
-   You can create several different [types of Blueprint Assets](https://dev.epicgames.com/documentation/unreal-engine/types-of-blueprints-in-unreal-engine?application_version=5.8) from the **Blueprints** option under **Create Advanced Asset**.
-3. Choose a **Parent Class** for your Blueprint Asset. See [Parent Classes](https://dev.epicgames.com/documentation/unreal-engine/blueprint-class-assets-in-unreal-engine?application_version=5.8#parentclasses) for more information.
+   > [!NOTE]
+   >
+   > You can create several different [types of Blueprint Assets](types-of-blueprints-in-unreal-engine.md) from the **Blueprints** option under **Create Advanced Asset**.
+3. Choose a **Parent Class** for your Blueprint Asset. See [Parent Classes](blueprint-class-assets-in-unreal-engine.md#parentclasses) for more information.
 
    ![Choose a Parent Class](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b4cc035a-4fad-4b19-90d2-39d538604814/new_asset_parent_class.png)
 
@@ -34,9 +36,9 @@ The Content Browser features a dedicated **Add New** button for creating new Blu
 3. Choose a **Parent Class** for your Blueprint.
 
    ![Choose a Parent Class](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/dbecd6e0-a405-4a5e-9765-4d4dec294a90/new_asset_parent_class.png)
-
-
-   See [Parent Classes](https://dev.epicgames.com/documentation/unreal-engine/blueprint-class-assets-in-unreal-engine?application_version=5.8#parentclasses) for more information on selecting a Parent Class.
+   > [!NOTE]
+   >
+   > See [Parent Classes](blueprint-class-assets-in-unreal-engine.md#parentclasses) for more information on selecting a Parent Class.
 
 ### Using the Asset Tree
 
@@ -47,9 +49,9 @@ The Content Browser features a dedicated **Add New** button for creating new Blu
 3. Choose a **Parent Class** for your Blueprint.
 
    ![Choose a Parent Class](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/97646f0f-04a5-4745-a18d-6d1c7aef9d87/new_asset_parent_class.png)
-
-
-   See [Parent Classes](https://dev.epicgames.com/documentation/unreal-engine/blueprint-class-assets-in-unreal-engine?application_version=5.8#parentclasses) for more information on selecting a Parent Class.
+   > [!NOTE]
+   >
+   > See [Parent Classes](blueprint-class-assets-in-unreal-engine.md#parentclasses) for more information on selecting a Parent Class.
 
 ## Creating in the Level Editor
 
@@ -62,11 +64,11 @@ You can create a **Blueprint Asset** from one or more selected **Actors** in the
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2e8c559d-0628-4823-87cb-1150f19c6ef4/bpdropdownbutton.png)
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/27071b84-9b69-4be1-8c18-4d7080874a0d/convertselectiontobp.png)
-
-
-   If you have only one Actor selected, the **Blueprint/Add Script** button will appear in the **Details** panel. Since creating a Blueprint Asset from a single Actor requires less information from the user, you can use this button to save time by skipping directly to the [New Subclass](https://dev.epicgames.com/documentation/unreal-engine/creating-blueprint-classes-in-unreal-engine?application_version=5.8#newsubclass) menu.
-
-   ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ed3a96d2-d9c7-4b8e-87b7-41baa444a54f/bpaddscriptbutton.png)
+   > [!TIP]
+   >
+   > If you have only one Actor selected, the **Blueprint/Add Script** button will appear in the **Details** panel. Since creating a Blueprint Asset from a single Actor requires less information from the user, you can use this button to save time by skipping directly to the [New Subclass](creating-blueprint-classes-in-unreal-engine.md#newsubclass) menu.
+   >
+   > ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/ed3a96d2-d9c7-4b8e-87b7-41baa444a54f/bpaddscriptbutton.png)
 3. At this point, the editor will present three methods for creating a new Blueprint Asset from the selected Actor or Actors: **New Subclass**, **Child Actors**, and **Harvest Components**.
 
    ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3384f5c1-6cc1-4b4f-bb11-b76167840f88/createbpfromselection.png)
@@ -85,7 +87,9 @@ You can create a **Blueprint Asset** from one or more selected **Actors** in the
 
 The **Child Actors** method creates a Blueprint Asset based on any Actor class. The new Actor will have its default Components, and one additional **Child Actor Component** for each selected Actor in the Level Editor viewport. These Child Actor Components will preserve the changes you have made to the properties of the selected Actors.
 
-Typically, users of this method choose the base Actor class, as this will not introduce any new behaviors or unneeded Components.
+> [!TIP]
+>
+> Typically, users of this method choose the base Actor class, as this will not introduce any new behaviors or unneeded Components.
 
 ### Harvest Components
 
@@ -93,7 +97,7 @@ The **Harvest Components** method creates a single Blueprint Asset based on any 
 
 ### Creating in the Class Viewer
 
-The [Class Viewer](https://dev.epicgames.com/documentation/unreal-engine/class-viewer-in-unreal-engine?application_version=5.8) can also create Blueprint Assets. When using the Class Viewer, it can be helpful to filter the displayed classes as follows:
+The [Class Viewer](class-viewer-in-unreal-engine.md) can also create Blueprint Assets. When using the Class Viewer, it can be helpful to filter the displayed classes as follows:
 
 1. In the **Class Viewer** toolbar, select **Filters**.
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for the Widget Designer (Team) section of the Unreal Engine Project Settings.
+
 ## Widget Designer (Team)
 
 Widgets are classes that represent individual menus or on-screen elements. You can define them in the Content Browser and build them in UMG, which has both a WYSIWYG (What You See Is What You Get) designer and a Blueprint graph.

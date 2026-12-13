@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-The [Physics Asset Editor](https://dev.epicgames.com/documentation/unreal-engine/physics-asset-editor-in-unreal-engine?application_version=5.8) provides several different ways in which you can simulate physics bodies including the ability to have kinematic physics bodies with simulated parents.
+This tutorial covers setting up kinematic physics bodies with simulated parents.
+
+The [Physics Asset Editor](physics-asset-editor-in-unreal-engine.md) provides several different ways in which you can simulate physics bodies including the ability to have kinematic physics bodies with simulated parents.
 This enables you to define child bodies that can be driven by animation data while the parents of those bodies are driven by physics simulation data.
 This can be useful if you have a character that you want to perform a physics-based reaction while playing a hanging idle or hanging traversal animation.
 
@@ -14,7 +16,9 @@ In this How-to, we use kinematic bodies with simulated parents to generate the e
 
 ## Steps
 
-For this guide, we are using the **Blueprint Third Person Template** project with **Starter Content** enabled.
+> [!NOTE]
+>
+> For this guide, we are using the **Blueprint Third Person Template** project with **Starter Content** enabled.
 
 1. In your project in the **Content/Mannequin/Character/Mesh** folder, open the **SK\_Mannequin\_PhysicsAsset**.
 
@@ -26,6 +30,8 @@ For this guide, we are using the **Blueprint Third Person Template** project wit
    By setting these bones to Kinematic, they will not simulate physics and will follow any animation data.
 
    Alternatively, you can right-click bones in the hierarchy list and expand **Physics Type** in the Context Menu, then set their **Body Physics Type** to **Kinematic**.
+
+   ![Set their Body Physics Type to Kinematic](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1edc5e00-cc48-4ebf-9bc1-45255daa0ff3/kinematic-how-to-04.png)
 
    This option enables you to set the **Physics Type** property for children's bodies below the current bone.
 3. Click on a space within the viewport to deselect all bones, then in the **Details** panel, change the **Physics Update Mode** to **Component Transform is Kinematic**.
@@ -59,7 +65,11 @@ For this guide, we are using the **Blueprint Third Person Template** project wit
 
 Below we've placed the character near a ledge when we run and bump into it, it reacts to physics while the hands appear slightly fixed.
 
+[Video: 1\_pzzak6x6](https://dev.epicgames.com/community/api/cms/videos/1_pzzak6x6/embed.html)
+
 While the animation we used above is not ideal, below we apply the same concept to an animation of a character hanging and traversing a ledge.
+
+[Video: 0\_769iufqe](https://dev.epicgames.com/community/api/cms/videos/0_769iufqe/embed.html)
 
 The arms and head are set to Kinematic (denoted below with Gold Boxes) while the rest is being simulated.
 

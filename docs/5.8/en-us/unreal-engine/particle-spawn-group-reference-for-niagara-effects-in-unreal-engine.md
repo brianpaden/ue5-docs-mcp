@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This page provides reference information for modules in the Particle Spawn group.
+
 **Particle Spawn** modules occur once for each created particle. Modules in this section set up initial values for each particle. If **Use Interpolated Spawning** is set, some Particle Spawn modules will be updated in the Spawn stage instead of in the Particle Update stage. Modules are executed in order from the top to the bottom of the stack.
 
 Each of the module types in the Particle Spawn group has its own section in this document, with tables that list and describe the default options available for that type of module. Keep in mind that you can create custom modules for any part of the Niagara Emitter. The ones listed here are just the ones that are automatically included with Unreal Engine 4.
@@ -38,7 +40,7 @@ Each of the module types in the Particle Spawn group has its own section in this
 
 | Module | Description |
 | --- | --- |
-| **Generate Location Event** | This generates an event that contains the position of the particle. The event payload for each particle also contains the particle velocity, a particle ID which can be used to create a Ribbon ID per particle, the age of the particle generating the event, and a random number that can be used in various ways.  This module is placed after the Solve Forces and Velocity module, so that the event can contain both position and velocity data. |
+| **Generate Location Event** | This generates an event that contains the position of the particle. The event payload for each particle also contains the particle velocity, a particle ID which can be used to create a Ribbon ID per particle, the age of the particle generating the event, and a random number that can be used in various ways.  [!NOTE]  This module is placed after the Solve Forces and Velocity module, so that the event can contain both position and velocity data. |
 
 ## Forces Modules
 
@@ -71,7 +73,7 @@ Each of the module types in the Particle Spawn group has its own section in this
 | Module | Description |
 | --- | --- |
 | **Kill Particles** | This switch kills all particles if set to True (the box is checked). It allows for particles to be dynamically killed, based on this boolean, at any point in the execution stack. |
-| **Kill Particles in Volume** | Kill particles if they are inside of a series of analytical shapes. It can compare against a box, a plane, a slab (two planes facing inward), or a sphere. The result can also be inverted.  If this module is used in Particle Update, you should have **Interpolated Spawn** turned on. Otherwise the particles will spawn for one frame and then die. |
+| **Kill Particles in Volume** | Kill particles if they are inside of a series of analytical shapes. It can compare against a box, a plane, a slab (two planes facing inward), or a sphere. The result can also be inverted.  [!NOTE]  If this module is used in Particle Update, you should have **Interpolated Spawn** turned on. Otherwise the particles will spawn for one frame and then die. |
 
 ## Location Modules
 
@@ -116,7 +118,7 @@ Each of the module types in the Particle Spawn group has its own section in this
 
 | Module | Description |
 | --- | --- |
-| **Initialize Mesh Reproduction Sprite** | This module first chooses a random location on a skeletal mesh. Then, using the chosen triangle, it calculates an ideal particle size, UV scale, sprite alignment, and so on. To properly align a particle to a mesh surface, set the sprite's **Render Alignment** to **Custom Alignment**, and set the **Facing Mode** to **Custom Facing**. Then set the **Custom Facing Vector Mask** to **1, 1, 1**.  If the mesh does not animate, you can check the box for **Overwrite Intrinsic Variables** to set all of the particle system's intrinsic parameters. If you want the Facing Mode to update during the effect, do not check the **Overwrite Intrinsic Variables** box. Instead, add the **Update Mesh Reproduction Sprite** module to the Particle Update group. Within your material, use **Niagara\_MeshReproductionSpriteUVs** to sample the mesh's UVs.  Both the **Initialize Mesh Reproduction Sprite** module and the **Update Mesh Reproduction Sprite** module assume that the skeletal mesh UVs are square, and not compressed on one axis. |
+| **Initialize Mesh Reproduction Sprite** | This module first chooses a random location on a skeletal mesh. Then, using the chosen triangle, it calculates an ideal particle size, UV scale, sprite alignment, and so on. To properly align a particle to a mesh surface, set the sprite's **Render Alignment** to **Custom Alignment**, and set the **Facing Mode** to **Custom Facing**. Then set the **Custom Facing Vector Mask** to **1, 1, 1**.  If the mesh does not animate, you can check the box for **Overwrite Intrinsic Variables** to set all of the particle system's intrinsic parameters. If you want the Facing Mode to update during the effect, do not check the **Overwrite Intrinsic Variables** box. Instead, add the **Update Mesh Reproduction Sprite** module to the Particle Update group. Within your material, use **Niagara\_MeshReproductionSpriteUVs** to sample the mesh's UVs.  [!NOTE]  Both the **Initialize Mesh Reproduction Sprite** module and the **Update Mesh Reproduction Sprite** module assume that the skeletal mesh UVs are square, and not compressed on one axis. |
 | **Sample Skeletal Mesh Skeleton** | This module samples the bone or socket positions of a skeletal mesh, and then writes those sampled values to particle parameters. These particle parameters can then be used later in the stack. |
 | **Sample Skeletal Mesh Surface** | This module samples the surface of a skeletal mesh, and then writes those sampled values to particle parameters. Those particle parameters can then be used later in the stack. |
 | **Sample Static Mesh** | This module samples a static mesh, and then writes those sampled values to particle parameters. Those particle parameters can then be used later in the stack. |
@@ -148,7 +150,7 @@ Each of the module types in the Particle Spawn group has its own section in this
 | Module | Description |
 | --- | --- |
 | **Sample Pseudo Volume Texture** | This module samples the color of a pseudo volume texture, based on UVW coordinates. |
-| **Sample Texture** | This samples a texture at a specific UV location, and returns the color of that part of the texture.  This module is only supported in GPU simulations. |
+| **Sample Texture** | This samples a texture at a specific UV location, and returns the color of that part of the texture.  [!NOTE]  This module is only supported in GPU simulations. |
 | **Sub UV Texture Sample** | This module samples a single texture pixel in a row-by-column fashion. This module takes a phase 0-1 and finds the row by column index from it, then samples a pixel in a texture with that UV index. |
 | **World Aligned Texture Sample** | This module samples a texture's color based on particle position, much like a world-aligned texture does in the Material Editor. |
 
@@ -158,7 +160,7 @@ Each of the module types in the Particle Spawn group has its own section in this
 | --- | --- |
 | **Do Once** | This module keeps track of whether its trigger condition has ever been true in a previous frame. If not, **Particles.Module.Execute** returns True. If the trigger condition has returned True in a previous frame, **Particles.Module.Execute** returns False. |
 | **Increment Over Time** | This module increases a value each frame. The counter variable increments using the tick delta value and multiplying it by a user-specified rate. |
-| **Update MS Vertex Animation Tools Morph Targets** | This module reads morph target texture data, and outputs positions and normal vectors for a given pixel-per-particle index. Pipe the module's world space normal output into the asset's material, with tangent space normals disabled within the material in order to reproduce the mesh's surface.  For more information on generating morph target textures, see [Vertex Animation Tool](https://dev.epicgames.com/documentation/unreal-engine/vertex-animation-tool-in-unreal-engine?application_version=5.8).  This module can directly set a particle's position. If you use it this way, do not use another module that directly sets a particle's position. |
+| **Update MS Vertex Animation Tools Morph Targets** | This module reads morph target texture data, and outputs positions and normal vectors for a given pixel-per-particle index. Pipe the module's world space normal output into the asset's material, with tangent space normals disabled within the material in order to reproduce the mesh's surface.  For more information on generating morph target textures, see [Vertex Animation Tool](vertex-animation-tool-in-unreal-engine.md).  [!TIP]  This module can directly set a particle's position. If you use it this way, do not use another module that directly sets a particle's position. |
 
 ## Vector Field Modules
 
@@ -191,7 +193,9 @@ Selecting this item from the **Add** (Plus sign) menu places a **Set Parameter**
 
 When you select **Add Parameter**, you select from the parameters listed. This adds that parameter to the **Set Parameter** module in the Particle Spawn group.
 
-Some of these parameters can be set or modified in other modules. Some are only set using a Set Parameter module.
+> [!NOTE]
+>
+> Some of these parameters can be set or modified in other modules. Some are only set using a Set Parameter module.
 
 | Parameter | Description |
 | --- | --- |
@@ -260,10 +264,10 @@ When you select **Create New Parameter**, you select from the parameters listed.
 | **Mesh Tri Coordinate** | **Struct** | This is a simple struct containing a triangle index along with a barycentric coordinate on the face of that triangle. |
 | **Neighbor Grid3D** | **Data Interface** | This is used with simulation stages. It enables the user to read or write to a 3D array of data, and then iterate over each pixel in the volume during a simulation stage. |
 | **Niagara ID** | **Struct** | This is a two-part struct used to track particles. It allows fast access to this particle's data. It is always unique among currently living particles, but will be reused after the particle dies. **AcquireTag** is a unique tag for when this ID was acquired. It allows us to differentiate between particles when one dies and another particle reuses the dead particle's index. |
-| **Occlusion Query** | **Data Interface** | This adds a new Occlusion Query data interface module to the emitter. The data interface is used to read depth buffer occlusion information.  This can only be used with GPU emitters. |
+| **Occlusion Query** | **Data Interface** | This adds a new Occlusion Query data interface module to the emitter. The data interface is used to read depth buffer occlusion information.  [!NOTE]  This can only be used with GPU emitters. |
 | **Particle Attribute Reader** | **Data Interface** | This adds a new Particle Attribute Reader data interface to the emitter. The data interface can be used to query particle payload values from other emitters, and can sometimes be easier to use than Events. |
 | **Quat** | **Primitive** | This creates a quaternion variable, used to represent rotations. |
-| **Simple Counter** | **Data Interface** | This adds a new Simple Counter data interface module to the emitter. This data interface enables you to increment a thread-safe counter.  This can only be used with CPU emitters. |
+| **Simple Counter** | **Data Interface** | This adds a new Simple Counter data interface module to the emitter. This data interface enables you to increment a thread-safe counter.  [!NOTE]  This can only be used with CPU emitters. |
 | **Skeletal Mesh** | **Data Interface** | This is a data interface with functions to interact with a skeletal mesh's bones/sockets and skinned geometry. |
 | **Spawn Info** | **Struct** | This is a structure used in spawning to specify the **Count** of particles to create, **InterpStartDt** or offset from the current frame begin time to start spawning, **IntervalDt** defining the time gap between particles being spawned, and **SpawnGroup** allowing spawned particles to belong to different categories. |
 | **Spline** | **Data Interface** | This is a data interface that interacts with a Spline Asset. |

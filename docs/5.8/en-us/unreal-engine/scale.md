@@ -1,8 +1,10 @@
 # Scale
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/Scale
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/scale
 
 > Application Version: 5.8
+
+Scales a quaternion's angle Returns the product of the vector and the float value
 
 ### Description
 

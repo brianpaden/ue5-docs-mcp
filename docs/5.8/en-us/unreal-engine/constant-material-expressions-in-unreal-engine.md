@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Material Expressions whose outputs generally do not change once set in the Editor or when play begins.
+
 %Description%
 
 ## Constant
@@ -19,11 +21,9 @@ For instance, if you connect a Constant to an input expecting a 3-channel vector
 **Examples:** 0.7, -0.24, 1.1
 
 ![Constant Example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4fe1453b-3ff8-4ab9-9e7c-dd58844de6c7/constant-1-example.png)
-
-
-You can quickly create a Constant expression by holding the **1** key and **left-clicking** in the background of the Material Graph in the Material Editor.
-
-
+> [!TIP]
+>
+> You can quickly create a Constant expression by holding the **1** key and **left-clicking** in the background of the Material Graph in the Material Editor.
 
 ## Constant2Vector
 
@@ -39,11 +39,9 @@ The **Constant2Vector** expression outputs a two-channel vector value, in other 
 **Example Usage:** The Constant2Vector is useful for modifying texture scale or offset, as UV coordinates require two-channel values.
 
 ![Constant2Vector Example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/072b88b5-0c58-442e-aed9-0848ea268122/constant-2-example.png)
-
-
-To quickly create a Constant2Vector node, hold the **2** key and **left-click** anywhere in the background of the Material Graph.
-
-
+> [!TIP]
+>
+> To quickly create a Constant2Vector node, hold the **2** key and **left-click** anywhere in the background of the Material Graph.
 
 ## Constant3Vector
 
@@ -60,11 +58,9 @@ The **Constant3Vector** expression outputs a three-channel vector value, in othe
 In this example an Constant3Vector is multiplied by a Texture Sample to change the tint of the texture.
 
 ![Constant3Vector Example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9c6dd366-edf7-4e61-bc1a-1a2e78bc359e/color-tint-constant-3-vector.png)
-
-
-To quickly create a Constant3Vector node, hold **3** key and **left-click** anywhere in the Material Graph.
-
-
+> [!TIP]
+>
+> To quickly create a Constant3Vector node, hold **3** key and **left-click** anywhere in the Material Graph.
 
 ## Constant4Vector
 
@@ -82,11 +78,9 @@ The **Constant4Vector** expression outputs a four-channel vector value, in other
 In the example below, a Constant4Vector expression is used to define both the **Base Color** and **Opacity** of the Material. The top pin outputs the RGB color, while the bottom pin outputs the value in the alpha channel. The alpha value of 0.5 results in a semi-transparent Material.
 
 ![Constant4Vector Example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/80138764-eff2-4c09-91d0-699723a90df6/constant-4-example.png)
-
-
-To quickly create a Constant4Vector, hold the **4** key and **left-click** anywhere in the background of the Material Graph.
-
-
+> [!TIP]
+>
+> To quickly create a Constant4Vector, hold the **4** key and **left-click** anywhere in the background of the Material Graph.
 
 ## Distance Cull Fade
 
@@ -97,6 +91,8 @@ In this example, a sphere is placed within a **CullDistanceVolume** with a cull 
 ![DistanceCullFade Example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/db2671ce-b8b0-4ab8-84b5-b527c20f2686/distance-cull-example.png)
 
 When playing the level in the Editor, the sphere smoothly fades in and out as the camera moves in and out of the cull distance.
+
+[Video: 1\_xusitesm](https://dev.epicgames.com/community/api/cms/videos/1_xusitesm/embed.html)
 
 ## ParticleColor
 
@@ -155,7 +151,7 @@ In this example, you can see the particle relative time fed into the emissive co
 The **Particle Size** expression outputs the X and Y size of a particle sprite. This can then be used to drive some aspect of a Material.
 
 ![Particle Size Example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0f61f9d8-db86-4c3f-9ed5-b02d0d228869/particlesize.png)
-
+![Particle Size graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/455ac57f-1ed9-48f7-8545-5bc61642b9ff/particle-size.png)
 
 *Click image for full view.*
 
@@ -179,9 +175,11 @@ This rock Material uses the **Translucent** Blend Mode, with a **PerInstanceFade
 
 Note how the rock instances fade out with distance when the camera flies over the scene. This improves performance in levels with heavy amounts of foliage.
 
+[Video: 1\_xo1loyuz](https://dev.epicgames.com/community/api/cms/videos/1_xo1loyuz/embed.html)
 
-
-This only works when applied to an InstancedStaticMesh Actor or other Actor which utilizes InstancedStaticMeshComponents.
+> [!NOTE]
+>
+> This only works when applied to an InstancedStaticMesh Actor or other Actor which utilizes InstancedStaticMeshComponents.
 
 ## PerInstanceRandom
 
@@ -193,15 +191,15 @@ The output value is a whole number between 0 and RAND\_MAX for the target platfo
 
 When the Material is applied to a sphere and instanced with the foliage system, each instance of the sphere has a different emissive value.
 
+[Video: 1\_gjbp01wz](https://dev.epicgames.com/community/api/cms/videos/1_gjbp01wz/embed.html)
 
-
-This only works when applied to an InstancedStaticMesh Actor or other Actor which utilizes InstancedStaticMeshComponents.
-
-
+> [!NOTE]
+>
+> This only works when applied to an InstancedStaticMesh Actor or other Actor which utilizes InstancedStaticMeshComponents.
 
 ## Time
 
-The **Time** node is used to add the passage of time to a Material. It is used with Material Expressions that change over time, such as a [Panner](https://dev.epicgames.com/documentation/unreal-engine/coordinates-material-expressions-in-unreal-engine?application_version=5.8#panner), [Cosine](https://dev.epicgames.com/documentation/unreal-engine/math-material-expressions-in-unreal-engine?application_version=5.8#cosine), or other time-dependent operations.
+The **Time** node is used to add the passage of time to a Material. It is used with Material Expressions that change over time, such as a [Panner](coordinates-material-expressions-in-unreal-engine.md#panner), [Cosine](math-material-expressions-in-unreal-engine.md#cosine), or other time-dependent operations.
 
 | Property | Description |
 | --- | --- |
@@ -211,6 +209,8 @@ The **Time** node is used to add the passage of time to a Material. It is used w
 ![Time Expression](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b702a3f4-fd32-4060-9856-044a6e6b4e19/time-expression.png)
 
 The Material network shown in the image above creates a Material that changes over time, constantly exhibiting a sinusoidal transition between white and black. When **period** is enabled, setting period to 0 effectively stops the transition. A value of 1 is the same as if the period property is false. Setting the number closer to 0 makes the Material change at a more rapid pace. The results of the graph are shown in the video below.
+
+[Video: 1\_k5ndj6ac](https://dev.epicgames.com/community/api/cms/videos/1_k5ndj6ac/embed.html)
 
 ## TwoSidedSign
 
@@ -245,6 +245,8 @@ The VertexColor node is often used as an alpha mask to blend between two or more
 
 This network uses the red channel of the Vertex Colors to Lerp between the two Texture Samples. When you paint on the red channel in **Mesh Paint Mode** the gravel texture is revealed.
 
+[Video: 1\_464byv1c](https://dev.epicgames.com/community/api/cms/videos/1_464byv1c/embed.html)
+
 ## View Property
 
 The **ViewProperty** expression outputs a view dependant constant property such as the field of view or render target size. You can configure which View Property is accessed by selecting the node and using the drop-down menu in the Details Panel.
@@ -259,7 +261,9 @@ The data type of the output depends on the property selected in the Details Pane
 
 The **PrecomputedAOMask** node provides access to Lightmass-calculated ambient occlusion (AO) in your Material. This is useful for procedural texturing or for adding in aging effects and dirt in areas where it would slowly accumulate over time.
 
-The Precomputed AO Mask only works with baked lighting. Before you can see the results of the Precomputed AO Mask, you need to build the lighting of the level with Lightmass.
+> [!NOTE]
+>
+> The Precomputed AO Mask only works with baked lighting. Before you can see the results of the Precomputed AO Mask, you need to build the lighting of the level with Lightmass.
 
 ![Ambient Occlusion Example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1f804355-0fb0-4645-a54a-336fb0181852/precompitedaomas_00.png)
 
@@ -274,5 +278,7 @@ You can access the AO in any Material by using the **PrecomputedAOMask** Materia
 The PrecomputedAOMask works as a 0 to 1 mask with 1 denoting areas that are affected by AO and 0 for areas that are not.
 
 The image below shows how to set up a Material to use the Precomputed AO Mask.
+
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d58bd551-61ab-4d22-9114-ed088811cd4b/precomputed-ao-graph.png)
 
 Click image to enlarge.

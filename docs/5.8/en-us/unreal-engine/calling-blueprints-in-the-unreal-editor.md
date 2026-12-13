@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Describes how to call Blueprint events and functions on Actors while working in the Editor.
+
 You can call **Blueprint Custom Events** and **Blueprint Custom Functions** on demand in the **Unreal Editor**. This can be especially useful any time you need to run the same **Blueprint Graph** both at runtime and in the Editor. For example, you can test or preview your runtime gameplay within the **Editor UI**. However, it can also be a simple way to trigger Blueprints within the Editor that require an **Actor** or a location in 3D space as a context.
 
 ## Supported Blueprint Classes
@@ -13,7 +15,9 @@ Not all **Blueprint Classes** allow their Custom Events and Functions to run in 
 * The steps described below work for any Blueprint Class that you can place in a Level—that is, any class that derives directly or indirectly from **Actor**.
 * If you need access to Editor-only features like working with **Assets** in the **Content Browser**, you can derive your Blueprint Class from a placeable Editor-only base class, such as `EditorUtilityActor`. However, keep in mind that you won't be able to trigger your Blueprint at runtime when you use an Editor-only base class, because Editor-only classes are not included in packaged Unreal Engine applications.
 
-**Editor Utility Blueprint** classes that derive from the **Actor** base class don't expose buttons in the **Details** panel for any Functions or Custom Events that are marked as callable in the Editor. If you absolutely need to use a button in the Details panel to drive your Blueprint logic, create your graphs in a normal Blueprint class and not in an Editor Utility Blueprint class. However, for a much more flexible and powerful approach to creating a custom UI to drive Blueprint logic in the Unreal Editor, consider using an [Editor Utility Widget](https://dev.epicgames.com/documentation/unreal-engine/editor-utility-widgets-in-unreal-engine?application_version=5.8) instead.
+> [!NOTE]
+>
+> **Editor Utility Blueprint** classes that derive from the **Actor** base class don't expose buttons in the **Details** panel for any Functions or Custom Events that are marked as callable in the Editor. If you absolutely need to use a button in the Details panel to drive your Blueprint logic, create your graphs in a normal Blueprint class and not in an Editor Utility Blueprint class. However, for a much more flexible and powerful approach to creating a custom UI to drive Blueprint logic in the Unreal Editor, consider using an [Editor Utility Widget](editor-utility-widgets-in-unreal-engine.md) instead.
 
 ## Steps
 
@@ -28,7 +32,7 @@ Not all **Blueprint Classes** allow their Custom Events and Functions to run in 
 3. Select the **Blueprint Actor** in the **Level Viewport** or in the **World Outliner**. The Details panel shows a button for each of the **Call in Editor** events and functions you've set up. You'll typically find them in the **Default** section, where Blueprint Classes also expose variables that are marked as Instance Editable.
 
    ![Custom event in the Details panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1a28f4fd-877a-41b9-a89b-cf89fbeea798/03_bpdefaultcall.png "Custom event in the Details panel")
-
-
-   If your Custom Event or function has any inputs, it will not be shown in the Details panel.
+   > [!NOTE]
+   >
+   > If your Custom Event or function has any inputs, it will not be shown in the Details panel.
 4. Click these buttons to trigger execution of the Event Graphs starting from your Custom Event nodes, or to trigger your custom functions.

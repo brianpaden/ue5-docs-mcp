@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use the Procedural Vegetation Editor to generate realistic, high-quality, Nanite-ready vegetation.
+
 PVE is a node-based vegetation creation tool built on PCG. You use it to create vegetation assets from scratch using one of three creation workflows.
 
 ## Supported creation workflows
@@ -12,58 +14,13 @@ PVE is a node-based vegetation creation tool built on PCG. You use it to create 
 - **Recursive Growth (Grafting)** — distributes pregrown plant structures (grafts) onto a host skeleton.
 - **Import** — import existing vegetation meshes and extract PVE data from them.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The Grower node is the primary workflow: a pseudo-botanical simulator that produces highly realistic results. Recursive scattering is also available through the Grafting node.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "In addition, PVE includes a broad selection of nodes for manipulating the skeletal output, most of which are non-destructive, procedural operations:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "<b>The Mesh Builder</b> dynamically constructs the mesh.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "<b>The Foliage Palette and Foliage Distributor</b> together provide a flexible, non-destructive system for placing foliage on the trunk mesh.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The Grower node is the primary workflow: a pseudo-botanical simulator that produces highly realistic results. Recursive scattering is also available through the Grafting node.
+>
+> In addition, PVE includes a broad selection of nodes for manipulating the skeletal output, most of which are non-destructive, procedural operations:
+>
+> - **The Mesh Builder** dynamically constructs the mesh.
+> - **The Foliage Palette and Foliage Distributor** together provide a flexible, non-destructive system for placing foliage on the trunk mesh.
 
 The output of the system is a Nanite asset that uses the latest Nanite Foliage technology, including instancing, GPU-based skeletal-driven animation, and voxel representation in the distance.
 
@@ -73,24 +30,8 @@ The output of the system is a Nanite asset that uses the latest Nanite Foliage t
 - **Importing foliage from an external source has been removed**. It is now handled by the more capable Foliage Distributor.
 - **5.7 assets are not compatible with 5.8.** As a result of the changes above, assets made for PVE in UE 5.7 cannot be opened in 5.8.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "alert",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "PVE is experimental. Substantial architectural changes can occur between releases. The 5.8 release was a significant departure from the previous release; maintaining parity with earlier releases would have compromised further development.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> PVE is experimental. Substantial architectural changes can occur between releases. The 5.8 release was a significant departure from the previous release; maintaining parity with earlier releases would have compromised further development.
 
 ## Node categories
 
@@ -125,24 +66,8 @@ PVE graphs are assets created from the Content Browser.
 2. In the menu that appears, select a pre-made sample graph, or select **Create New Procedural Vegetation** to create a blank graph.
 3. Double-click the new asset to open it. The editor opens in its own window.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "PVE graph output is viewable directly in the graph. Do not drop PVE graph output into the world — only exported assets should be added to the world.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> PVE graph output is viewable directly in the graph. Do not drop PVE graph output into the world — only exported assets should be added to the world.
 
 ## PVE Graph UI
 
@@ -150,11 +75,11 @@ PVE graphs are assets created from the Content Browser.
 
 The 5 main UI panels for PVE:
 
-1. [The Graph](https://dev.epicgames.com/documentation/unreal-engine/procedural-vegetation-editor-in-unreal-engine?application_version=5.8#the-graph)
-2. [The Viewport](https://dev.epicgames.com/documentation/unreal-engine/procedural-vegetation-editor-in-unreal-engine?application_version=5.8#the-viewport)
-3. [Viewport Settings](https://dev.epicgames.com/documentation/unreal-engine/procedural-vegetation-editor-in-unreal-engine?application_version=5.8#4-3-nbsp-viewport-settings)
-4. [Details Panel and Graph Parameters](https://dev.epicgames.com/documentation/unreal-engine/procedural-vegetation-editor-in-unreal-engine?application_version=5.8#details-panel-and-graph-parameters)
-5. [Embedded SubGraphs](https://dev.epicgames.com/documentation/unreal-engine/procedural-vegetation-editor-in-unreal-engine?application_version=5.8#embedded-sub-graphs)
+1. [The Graph](procedural-vegetation-editor-in-unreal-engine.md#the-graph)
+2. [The Viewport](procedural-vegetation-editor-in-unreal-engine.md#the-viewport)
+3. [Viewport Settings](procedural-vegetation-editor-in-unreal-engine.md#4-3-nbsp-viewport-settings)
+4. [Details Panel and Graph Parameters](procedural-vegetation-editor-in-unreal-engine.md#details-panel-and-graph-parameters)
+5. [Embedded SubGraphs](procedural-vegetation-editor-in-unreal-engine.md#embedded-sub-graphs)
 
 ### The Graph
 
@@ -241,7 +166,7 @@ The Grower is the most important addition in UE 5.8. It provides a botanical gro
 
 ### Point Scatter
 
-A general-purpose node that uses a PCG graph to scatter points. In PVE 5.8, its purpose is to initiate points for the Grower so that multiple plants can be grown at the same time. For more details, see [Seed Generator](https://dev.epicgames.com/documentation/unreal-engine/procedural-vegetation-editor-in-unreal-engine?application_version=5.8#seed-generator).
+A general-purpose node that uses a PCG graph to scatter points. In PVE 5.8, its purpose is to initiate points for the Grower so that multiple plants can be grown at the same time. For more details, see [Seed Generator](procedural-vegetation-editor-in-unreal-engine.md#seed-generator).
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/6c6d57e3-2af4-4336-96b6-fe76040f1ed6)
 
@@ -332,24 +257,8 @@ A support node for the Foliage Distributor. Selects the foliage to instance and 
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/94e2ee58-ea37-4109-9842-c496d6a28ab2)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Empty (null) instances can be spawned: opt out of selecting a mesh and enable Use as Mask. This is useful for creating negative space. For example, if all foliage has a height value of 0.5 and the null instance has 0.0, the lower section of the tree picks the null instance (when the height condition is enabled in the Foliage Distributor), leaving the lower plant bare.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Empty (null) instances can be spawned: opt out of selecting a mesh and enable Use as Mask. This is useful for creating negative space. For example, if all foliage has a height value of 0.5 and the null instance has 0.0, the lower section of the tree picks the null instance (when the height condition is enabled in the Foliage Distributor), leaving the lower plant bare.
 
 ### Graft Distributor
 
@@ -393,24 +302,8 @@ Like Extract From Image, produces a native PVE skeleton usable like any other PV
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/cf5c41ce-fd7a-41c9-997d-1e47e96295d5)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "If the mesh has foliage, the foliage and trunk must use separate materials; select the trunk material to act as a mask for what the skeleton is extracted from. The node does not extract the foliage itself for reuse as instances — it focuses purely on skeletal data.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> If the mesh has foliage, the foliage and trunk must use separate materials; select the trunk material to act as a mask for what the skeleton is extracted from. The node does not extract the foliage itself for reuse as instances — it focuses purely on skeletal data.
 
 ### Post Growth Modifiers
 
@@ -430,24 +323,8 @@ Brings external objects/geometry into the graph and lets the skeleton interact w
 - **Trim Outside** — removes any part of the skeleton not enclosed by the geometry. Useful for fitting a plant within a shape the Grower could not achieve. Note: if a branch lower in the hierarchy is culled, its children are also removed.
 - **Trim Inside** — the inverse of Trim Outside; removes branches inside a mesh. The mesh need not be solid — it only checks whether a point is closer to the front or back — so a plane is also valid.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Input mesh transforms do not need to be set manually. Viewport interaction is available — click the collision mesh to interact with, and a transformation gizmo appears.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Input mesh transforms do not need to be set manually. Viewport interaction is available — click the collision mesh to interact with, and a transformation gizmo appears.
 
 ##### Manual Edit
 
@@ -455,24 +332,8 @@ Allows direct manipulation of the skeleton in multiple ways, providing a more ar
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/d10545ed-a542-4595-9dfe-3628ad6a801d)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Manual edits are generally destructive; modifying data upstream is not intended.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Manual edits are generally destructive; modifying data upstream is not intended.
 
 **Modes:**
 
@@ -485,24 +346,8 @@ A companion to the extraction nodes. Extraction nodes attempt to extract radius 
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/05ecb45d-454d-4143-852c-6cbe6134f816)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Radius can be reshaped in the Mesh Builder, but when pairing with a Grower and resuming growth, it is generally better to modify the radius before resuming growth so it is evaluated correctly in the subsequent simulation.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Radius can be reshaped in the Mesh Builder, but when pairing with a Grower and resuming growth, it is generally better to modify the radius before resuming growth so it is evaluated correctly in the subsequent simulation.
 
 ##### Rotate Branches
 
@@ -516,24 +361,8 @@ The final companion node to the extraction nodes. Extraction can produce a very 
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/eba8a6b2-1581-4f20-ab4e-448fb79f5c17)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Uses a path-simplification algorithm to remove points that do not contribute to the overall shape, bringing the skeleton in line with the Grower’s output. High-frequency detail is better added later in the Mesh Builder.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Uses a path-simplification algorithm to remove points that do not contribute to the overall shape, bringing the skeleton in line with the Grower’s output. High-frequency detail is better added later in the Mesh Builder.
 
 #### Carried over from 5.7
 
@@ -549,24 +378,8 @@ Applies a simplified gravity model as a post-operation — useful for adding gra
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/f7dd1f88-72f6-43e9-960e-3f5391f92b33)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Adjusting gravity in the Grower produces more realistic structures because it occurs during the simulation and affects how the plant grows, but it also makes results change drastically. The Gravity node adds gravity in a more parametric way that, while lower quality, behaves more predictably and is easier for minor modifications or tool building.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Adjusting gravity in the Grower produces more realistic structures because it occurs during the simulation and affects how the plant grows, but it also makes results change drastically. The Gravity node adds gravity in a more parametric way that, while lower quality, behaves more predictably and is easier for minor modifications or tool building.
 
 ##### Slope
 
@@ -600,24 +413,8 @@ Similar to, but not the same as, the Simplify node. Bone Reduction is not relate
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/4afcb63f-1ed7-4458-b353-72c641ca7361)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Uses a path-simplification algorithm; the only parameter is the delta that controls when a bone is removed.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Uses a path-simplification algorithm; the only parameter is the delta that controls when a bone is removed.
 
 ### Save Grower Preset
 
@@ -625,24 +422,8 @@ The method for generating custom presets. The preset is written to a data asset 
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/17b66ac3-a336-47fb-9683-56d81ce95887)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Connects to the params output pin of a Grower node (visible by expanding the Grower node). It reads all parameters and evaluates any connected override nodes to get the final values written to the preset.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Connects to the params output pin of a Grower node (visible by expanding the Grower node). It reads all parameters and evaluates any connected override nodes to get the final values written to the preset.
 
 ### Profile Loader
 

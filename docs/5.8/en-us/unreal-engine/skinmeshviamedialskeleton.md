@@ -1,6 +1,6 @@
 # SkinMeshViaMedialSkeleton
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SkinMeshViaMedialSkeleton
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/skinmeshviamedialskeleton
 
 > Application Version: 5.8
 

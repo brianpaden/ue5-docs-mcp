@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Technical guide for gameplay programmers exposing gameplay elements to Blueprints.
+
 As a programmer, working with Blueprints offers you many benefits by making your code extremely flexible. For
 example, a gameplay designer might want a new type of weapon implemented in the game. As the programmer, you
 code the weapon as you traditionally would except that you expose some important functionality, such as the
@@ -13,7 +15,7 @@ game, the designer can simply go into the Blueprint and change the fire rate dir
 and the programmer time.
 
 For more details about optimizing the C++/Blueprints distribution in your project, or tips to keep in mind when
-creating an API exposed to Blueprints, see the [Exposing C++ to Blueprints](https://dev.epicgames.com/documentation/unreal-engine/exposing-cplusplus-to-blueprints-visual-scripting-in-unreal-engine?application_version=5.8).
+creating an API exposed to Blueprints, see the [Exposing C++ to Blueprints](exposing-cplusplus-to-blueprints-visual-scripting-in-unreal-engine.md).
 
 ## Making Classes Blueprintable
 

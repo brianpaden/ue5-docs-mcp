@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+Learn about the Online Services Interfaces and how to configure them for use in Unreal Engine.
+
 The **Online Services** plugin and its interfaces provide a common way to access the functionality of various online services such as Playstation Network, Xbox Live, Epic, Steam, and so on. The design of the Online Services plugin ensures that the only changes developers need to make when working on a game that ships on multiple platforms, or supports multiple online services, are configuration adjustments for each supported service.
 
 ## Design Philosophy
 
-The Online Services plugin is organized into modular, service-specific **Interfaces** that group supported features. For a list of interfaces and the feature groups each supports, refer to the [Interfaces](https://dev.epicgames.com/documentation/unreal-engine/overview-of-online-services-in-unreal-engine?application_version=5.8#interfaces) table on this page.
+The Online Services plugin is organized into modular, service-specific **Interfaces** that group supported features. For a list of interfaces and the feature groups each supports, refer to the [Interfaces](overview-of-online-services-in-unreal-engine.md#interfaces) table on this page.
 
 The Online Services plugin is designed to handle asynchronous communication with a variety of services. Interactions with these systems take an unpredictable amount of time due to fluctuating network connection speeds, server delays, and unknown backend services times. To overcome these problems, the Online Services Interfaces return a `TOnlineAsyncOpHandle` for all remote operations that guarantees the `OnComplete` event callback to the handle will be called.
 
@@ -28,38 +30,14 @@ This last point is important as it removes the need for developers to write cust
 
 Depending on the way developers pass in the parameters for the `OnComplete` callback (the event callback of Online Services) or event listening, the appropriate delegate is constructed automatically. Different delegate-creation functions will be called depending on the type of `this` in the following example using the `QueryStats` function from the Stats Interface:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "Stats-&gt;QueryStats(MoveTemp(Params)).OnComplete(this, &amp;MyClass::OnQueryStatsComplete);",
-  "lines_of_code": 1,
-  "id": 149999,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNDk5OTksInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNjozMSswMDowMCJ9--f1dfa7a0d9c1530ca9145134a971919c1262ae07014e95a182045a3d7fc4d712",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+Stats->QueryStats(MoveTemp(Params)).OnComplete(this, &MyClass::OnQueryStatsComplete);
 ```
 
 Or in this example using `OnStatsUpdated`:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "Stats-&gt;OnStatsUpdated().Add(this, &amp;MyClass::OnStatsUpdated);",
-  "lines_of_code": 1,
-  "id": 150000,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTAwMDAsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNjozMSswMDowMCJ9--8d96110853ba0cfb57b07659c6c29f11ed27436b96a0095b093a64e830a5488d",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+Stats->OnStatsUpdated().Add(this, &MyClass::OnStatsUpdated);
 ```
 
 In either of these examples, we have the following behavior:
@@ -76,25 +54,25 @@ The following interfaces are included in the Online Services plugin.
 
 | Interface | Feature group description |
 | --- | --- |
-| [Achievements](https://dev.epicgames.com/documentation/unreal-engine/achievements-interface-in-unreal-engine?application_version=5.5) | List all achievements in a game, unlock achievements, and check your own unlocked achievements, as well as those of other users. |
-| [Auth](https://dev.epicgames.com/documentation/unreal-engine/auth-interface-in-unreal-engine?application_version=5.5) | Authenticate and verify a local user with the online services. |
-| [Commerce](https://dev.epicgames.com/documentation/unreal-engine/commerce-interface-in-unreal-engine?application_version=5.5) | Retrieve the categories and specific offers available for in-game purchase. |
-| [Connectivity](https://dev.epicgames.com/documentation/unreal-engine/connectivity-interface-in-unreal-engine?application_version=5.5) | Get or get notified of the connection status of online services. |
-| [ExternalUI](https://dev.epicgames.com/documentation/unreal-engine/external-ui-interface-in-unreal-engine?application_version=5.5) | Open the built-in user interfaces for specific hardware platforms or online services. In some cases, services grant access to certain core features exclusively through this interface. |
-| [Leaderboard](https://dev.epicgames.com/documentation/unreal-engine/leaderboards-interface-in-unreal-engine?application_version=5.5) | Access online leaderboards, including registering your own scores and checking leaderboards for scores from your friends list or other players from around the world. |
-| [Lobbies](https://dev.epicgames.com/documentation/unreal-engine/lobbies-interface-in-unreal-engine?application_version=5.5) | Create and join lobbies to play with friends. |
-| [Presence](https://dev.epicgames.com/documentation/unreal-engine/presence-interface-in-unreal-engine?application_version=5.5) | Set the way that a user's online status and joinability will appear to other users. Status' include "Online", "Offline", "Away", and so on. |
-| [Privileges](https://dev.epicgames.com/documentation/unreal-engine/privileges-interface-in-unreal-engine?application_version=5.5) | Query the privileges of a user such as age restrictions, communication restrictions, crossplay settings, and so on. |
-| [Session](https://dev.epicgames.com/documentation/unreal-engine/sessions-interface-in-unreal-engine?application_version=5.5) | Create, destroy, and manage online game sessions, including searching for sessions and matchmaking systems. |
-| [Social](https://dev.epicgames.com/documentation/unreal-engine/social-interface-in-unreal-engine?application_version=5.5) | Add users to your friends list, block users, unblock users, and list players you have recently met online. |
-| [Stats](https://dev.epicgames.com/documentation/unreal-engine/stats-interface-in-unreal-engine?application_version=5.5) | Upload stats to the backend to complete corresponding features such as stats queries, achievements progress, leaderboards standings, and so on. |
-| [Title File](https://dev.epicgames.com/documentation/unreal-engine/title-file-interface-in-unreal-engine?application_version=5.5) | Enable titles to read files that are not packaged with the shipping title, but are uploaded to the backend services and downloaded to the current title at runtime. |
-| [User File](https://dev.epicgames.com/documentation/unreal-engine/user-file-interface-in-unreal-engine?application_version=5.5) | Interface with user file storage. |
-| [User Info](https://dev.epicgames.com/documentation/unreal-engine/user-info-interface-in-unreal-engine?application_version=5.5) | Collect metadata about a user. |
+| [Achievements](achievements-interface-in-unreal-engine.md) | List all achievements in a game, unlock achievements, and check your own unlocked achievements, as well as those of other users. |
+| [Auth](auth-interface-in-unreal-engine.md) | Authenticate and verify a local user with the online services. |
+| [Commerce](commerce-interface-in-unreal-engine.md) | Retrieve the categories and specific offers available for in-game purchase. |
+| [Connectivity](connectivity-interface-in-unreal-engine.md) | Get or get notified of the connection status of online services. |
+| [ExternalUI](external-ui-interface-in-unreal-engine.md) | Open the built-in user interfaces for specific hardware platforms or online services. In some cases, services grant access to certain core features exclusively through this interface. |
+| [Leaderboard](leaderboards-interface-in-unreal-engine.md) | Access online leaderboards, including registering your own scores and checking leaderboards for scores from your friends list or other players from around the world. |
+| [Lobbies](lobbies-interface-in-unreal-engine.md) | Create and join lobbies to play with friends. |
+| [Presence](presence-interface-in-unreal-engine.md) | Set the way that a user's online status and joinability will appear to other users. Status' include "Online", "Offline", "Away", and so on. |
+| [Privileges](privileges-interface-in-unreal-engine.md) | Query the privileges of a user such as age restrictions, communication restrictions, crossplay settings, and so on. |
+| [Session](sessions-interface-in-unreal-engine.md) | Create, destroy, and manage online game sessions, including searching for sessions and matchmaking systems. |
+| [Social](social-interface-in-unreal-engine.md) | Add users to your friends list, block users, unblock users, and list players you have recently met online. |
+| [Stats](stats-interface-in-unreal-engine.md) | Upload stats to the backend to complete corresponding features such as stats queries, achievements progress, leaderboards standings, and so on. |
+| [Title File](title-file-interface-in-unreal-engine.md) | Enable titles to read files that are not packaged with the shipping title, but are uploaded to the backend services and downloaded to the current title at runtime. |
+| [User File](user-file-interface-in-unreal-engine.md) | Interface with user file storage. |
+| [User Info](user-info-interface-in-unreal-engine.md) | Collect metadata about a user. |
 
 ## Functions
 
-Each interface contains a variety of synchronous and asynchronous functions. We now give a brief overview on how to pass parameters to a function and process the result when a function returns. For more detailed information about specific interface functions, refer to the [Online Services Interface](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/OnlineServicesInterface?application_version=5.5) module in the [Unreal Engine C++ API Reference](https://dev.epicgames.com/documentation/unreal-engine/API?application_version=5.5).
+Each interface contains a variety of synchronous and asynchronous functions. We now give a brief overview on how to pass parameters to a function and process the result when a function returns. For more detailed information about specific interface functions, refer to the [Online Services Interface](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/OnlineServicesInterface?application_version=5.5) module in the [Unreal Engine C++ API Reference](api.md).
 
 ### Parameters
 
@@ -130,26 +108,15 @@ The Online Services plugins have not been tested in shipping titles. As of UE 5.
 
 ### Online Subsystem
 
-Use the [Online Subsystem](https://dev.epicgames.com/documentation/unreal-engine/online-subsystem-in-unreal-engine?application_version=5.8) for any title shipping in the near future, or when you do not plan to incorporate any engine upgrades beyond UE 5.1 into the project.
+Use the [Online Subsystem](online-subsystem-in-unreal-engine.md) for any title shipping in the near future, or when you do not plan to incorporate any engine upgrades beyond UE 5.1 into the project.
 
 ## Configuration
 
 The base module for the Online Services plugins is `OnlineServices`. This module defines and registers service-specific modules with UE. All access to online services will go through this module. `OnlineServices` tries to load the default online service module specified in `DefaultEngine.ini` during initialization. Add the following code to your `DefaultEngine.ini` file to enable online services and specify a default online service:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "[OnlineServices]\nDefaultServices=&lt;DEFAULT_PLATFORM_IDENTIFIER&gt;",
-  "lines_of_code": 2,
-  "id": 150001,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTAwMDEsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNjozMSswMDowMCJ9--c0c0e5dab028dd024047d507932ba97f2d5474d835ad3271f94a21129146d283",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+[OnlineServices]
+DefaultServices=<DEFAULT_PLATFORM_IDENTIFIER>
 ```
 
 `DEFAULT_PLATFORM_IDENTIFIER` is a variable that you must substitute with one of the following supported platform identifiers:
@@ -170,20 +137,8 @@ The base module for the Online Services plugins is `OnlineServices`. This module
 
 The `DefaultServices` specified in `DefaultEngine.ini` is available using the function [UE::Online::GetServices](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/OnlineServicesInterface/Online/UE__Online__GetServices?application_version=5.5) when no parameter is specified:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "TSharedPtr&lt;IOnlineServices&gt; GetServices(EOnlineServices OnlineServices = EOnlineServices::Default, FName InstanceName = NAME_None);",
-  "lines_of_code": 1,
-  "id": 150002,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTAwMDIsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNjozMSswMDowMCJ9--a44a73f82eba1f4641d55849de46145b62c1c371ca1d6f2412ec43ec0b3cbe8f",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+TSharedPtr<IOnlineServices> GetServices(EOnlineServices OnlineServices = EOnlineServices::Default, FName InstanceName = NAME_None);
 ```
 
 Additional online services are loaded on-demand when a call to `UE::Online::GetServices` requests them. Invalid identifiers or failure to load the module will return `null`.
@@ -192,20 +147,8 @@ Additional online services are loaded on-demand when a call to `UE::Online::GetS
 
 The header files for the various Online Services interfaces are located in the engine directory:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "UNREAL_ENGINE_ROOT/Engine/Plugins/Online/OnlineServices/Source/OnlineServicesInterface/Public/Online",
-  "lines_of_code": 1,
-  "id": 150003,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTAwMDMsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjozNjozMSswMDowMCJ9--715cae61c2478f6c9d8b4c9f9ad20eeb966e275040c61807670eb13c8b7af394",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+UNREAL_ENGINE_ROOT/Engine/Plugins/Online/OnlineServices/Source/OnlineServicesInterface/Public/Online
 ```
 
 We encourage you to consult the header files in this directory for more information about Online Services and its various interfaces.
@@ -214,6 +157,6 @@ Each of the Online Services Interface documentation pages contains either code e
 
 ### Run an Interface with a Console Command
 
-You can also run an Online Services Interface using a console command. See the [Online Services Console Commands](https://dev.epicgames.com/documentation/unreal-engine/online-services-console-commands-in-unreal-engine?application_version=5.8) documentation for more information about using Online Services plugin console commands and the syntax they use.
+You can also run an Online Services Interface using a console command. See the [Online Services Console Commands](online-services-console-commands-in-unreal-engine.md) documentation for more information about using Online Services plugin console commands and the syntax they use.
 
-- [Related Document](en-us/unreal-engine/console-commands-for-network-debugging-in-unreal-engine.md)
+- [Console Commands](console-commands-for-network-debugging-in-unreal-engine.md) — Specify networking settings and obtain valuable debug information at runtime.

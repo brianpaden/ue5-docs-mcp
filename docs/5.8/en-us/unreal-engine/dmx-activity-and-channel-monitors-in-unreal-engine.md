@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use the DMX Activity and Channel Monitors to track your DMX installations.
+
 # Introduction
 
 The **DMX Monitors** are tools to visualize DMX input and output.

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This guide shows how to use Navigation Invokers.
+
 ## Overview
 
 Unreal Engine's **Navigation System** allows Agents to navigate the Level using a **Navigation Mesh** for pathfinding. In addition to the various **Runtime Generation** methods for the Navigation Mesh, the system also includes a way to only build the navigation locally around specific targets.
@@ -118,9 +120,9 @@ In this section, you created a new Level and configured the Navigation System to
 18. Drag several **BP\_NPC\_Invoker** Blueprints to your Level and click **Simulate** to see the navigation generating around each Agent.
 
     ![Drag several BP_NPC_Invoker Blueprints to your Level](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/561ce11b-6aab-4aa5-ade9-03d3f5f30a39/invokers-npc-drag-a.png)
-
-
-    If you don't see the navigation, press P on your keyboard to visualize the Navigation Mesh.
+    > [!NOTE]
+    >
+    > If you don't see the navigation, press P on your keyboard to visualize the Navigation Mesh.
 
     ![Your Agents are now moving in the Level](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/7e3117d2-95db-41f6-b734-cbf128585cb0/invokers-agents-walking-a.gif)
 

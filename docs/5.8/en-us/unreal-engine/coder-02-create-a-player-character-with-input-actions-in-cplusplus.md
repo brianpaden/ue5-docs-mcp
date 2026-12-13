@@ -4,9 +4,11 @@
 
 > Application Version: 5.8
 
+Learn how to start building a C++ character with Input Actions.
+
 ## Before You Begin
 
-Ensure you've completed these objectives from the previous section,  [Set Up and Compile Your Project](https://dev.epicgames.com/documentation/unreal-engine/coder-01-set-up-and-compile-a-cplusplus-project-in-unreal-engine?application_version=5.8):
+Ensure you've completed these objectives from the previous section,  [Set Up and Compile Your Project](coder-01-set-up-and-compile-a-cplusplus-project-in-unreal-engine.md):
 
 - Created a project based on the First Person template with a custom Game Mode C++ class.
 - Verified your project is using the Enhanced Input system.
@@ -17,14 +19,14 @@ You’ve set up a new C++ project with a custom Game Mode. Now, you’ll add a n
 
 ### Create a C++ Character Class
 
-Actor assets are any object that can be placed in a level. Pawns are Actors that can be controlled by players or AI, and Characters are a special type of Pawn that are used as player characters. To learn more about these Actor classes, see the [Actors](https://dev.epicgames.com/documentation/unreal-engine/actors-in-unreal-engine?application_version=5.8), [Pawns](https://dev.epicgames.com/documentation/unreal-engine/pawn-in-unreal-engine?application_version=5.8), and Characters class information in UE’s Gameplay Framework documentation.
+Actor assets are any object that can be placed in a level. Pawns are Actors that can be controlled by players or AI, and Characters are a special type of Pawn that are used as player characters. To learn more about these Actor classes, see the [Actors](actors-in-unreal-engine.md), [Pawns](pawn-in-unreal-engine.md), and Characters class information in UE’s Gameplay Framework documentation.
 
 To create a new Character class and add C++ to your project, follow these steps:
 
 1. In the editor’s main menu, go to **Tools** > **New C++ Class**.
 2. In the **Choose Parent Class** window, select **Character**, and click **Next**. ![Image](https://dev.epicgames.com/community/api/documentation/image/3ba4e2c2-e3ee-4eee-882b-25fa249a9e3c)
 3. Enter a name for the new class (this tutorial uses `AdventureCharacter`), select **Public**, then click **Create Class**. ![Image](https://dev.epicgames.com/community/api/documentation/image/818f26e0-1af2-4c8d-9c5b-788bd67db7ef)
-4. Unreal Engine automatically opens the new class files in Visual Studio (VS). Return to VS to find your new files.
+4. Unreal Engine automatically opens the new class files in Visual Studio (VS). Return to VS to find your new files. > [!NOTE] > If VS doesn’t automatically prompt you to refresh your project, in Unreal Editor, go to **Tools**> **Refresh Visual Studio**.
 
 ### Extend Your C++ Character to Blueprints
 
@@ -43,7 +45,7 @@ To set your Character as the default player character, follow these steps:
 
 1. If your Game Mode Blueprint isn’t already open, in the **Content Browser**, double-click your GameMode Blueprint to open it in the Blueprint Editor.
 2. In the Blueprint’s **Details** panel, expand **Classes**. This is where you can set different default classes for this Game Mode to use.
-3. Change **Default Pawn Class** to your Character Blueprint (`BP_AdventureCharacter`). ![Image](https://dev.epicgames.com/community/api/documentation/image/38463170-18d3-4c6f-9868-5f846ba88031)
+3. Change **Default Pawn Class** to your Character Blueprint (`BP_AdventureCharacter`). ![Image](https://dev.epicgames.com/community/api/documentation/image/38463170-18d3-4c6f-9868-5f846ba88031) > [!TIP] > If your Blueprint isn't in the list, go back to the **Content Browser**, select your Character Blueprint, then in the Game Mode Blueprint, click **Use Selected Asset in Content Browser** next to **Default Pawn Class**. > > ![Image](https://dev.epicgames.com/community/api/documentation/image/0b515029-4529-4001-b289-32324e93996c)
 4. In the top-left corner of the window, click **Compile**, and click **Save**. ![Image](https://dev.epicgames.com/community/api/documentation/image/62d398a3-260d-47d1-9b67-376dc712b15a)
 
 If you return to the level editor and play the game, you won't be able to move or look around. This is because your new character doesn't have a body, camera, or actions yet. You'll use C++ to add these features in the following sections of this tutorial series.
@@ -161,27 +163,11 @@ To create your own IMC based on the default player’s mapping contexts, follow 
 7. Expand the **Index [0]** modifier and deselect **X** and **Z**. This modifier should only negate the Y axis.
 8. Click **Save** and close the mapping context.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "To invert your camera controls, you can add or remove Negate modifiers from your thumbstick or mouse control bindings.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> To invert your camera controls, you can add or remove Negate modifiers from your thumbstick or mouse control bindings.
 
 ## Next Up
 
 In the next section, you’ll learn how the default character's Blueprint connects player input to character movement and start to recreate this in code.
 
-- [Related Document](en-us/unreal-engine/coder-03-configure-character-movement-with-cplusplus-in-unreal-engine.md)
+- [Configure Character Movement](coder-03-configure-character-movement-with-cplusplus-in-unreal-engine.md) — Learn how to bind player input to character movement in C++.

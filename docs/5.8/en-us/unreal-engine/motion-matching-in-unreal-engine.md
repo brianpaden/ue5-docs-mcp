@@ -4,7 +4,9 @@
 
 > Application Version: 5.8
 
-**Motion Matching** in Unreal Engine is a query-based animation pose selection system. Contained within the **Pose Search** plugin, you can use the Motion Matching [Animation Blueprint](https://dev.epicgames.com/documentation/unreal-engine/animation-blueprints-in-unreal-engine?application_version=5.8) node as a dynamic alternative to [State Machines](https://dev.epicgames.com/documentation/unreal-engine/state-machines-in-unreal-engine?application_version=5.8), or [Blendspaces](https://dev.epicgames.com/documentation/unreal-engine/blend-spaces-in-unreal-engine?application_version=5.8). Unlike traditional animation systems, Motion Matching can make informed animation pose selections from a set of animation data, to create a responsive and reactive animation system, without the need to set up transition or blending logic between [Animation Sequences](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8).
+Use Motion Matching to create responsive animation systems, that select animation poses from a database, to match a dynamicsystem query at runtime.
+
+**Motion Matching** in Unreal Engine is a query-based animation pose selection system. Contained within the **Pose Search** plugin, you can use the Motion Matching [Animation Blueprint](animation-blueprints-in-unreal-engine.md) node as a dynamic alternative to [State Machines](state-machines-in-unreal-engine.md), or [Blendspaces](blend-spaces-in-unreal-engine.md). Unlike traditional animation systems, Motion Matching can make informed animation pose selections from a set of animation data, to create a responsive and reactive animation system, without the need to set up transition or blending logic between [Animation Sequences](animation-sequences-in-unreal-engine.md).
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4fa4ef04-5866-42ba-8825-28c76b33d0ae/image_000.gif)
 
@@ -18,15 +20,15 @@ This document provides an overview of Motion Matching in Unreal Engine as well a
 
 #### Prerequisites
 
-* Enable the **Pose Search** [Plugin](https://dev.epicgames.com/documentation/unreal-engine/working-with-plugins-in-unreal-engine?application_version=5.8). Navigate in the **Menu Bar** to **Edit > Plugins** and locate the in the **Animation** section, or use the **Search Bar**. Enable the Plugin and restart the editor.
+* Enable the **Pose Search** [Plugin](working-with-plugins-in-unreal-engine.md). Navigate in the **Menu Bar** to **Edit > Plugins** and locate the in the **Animation** section, or use the **Search Bar**. Enable the Plugin and restart the editor.
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1bb23912-4193-4005-9dd4-e305391be619/image_100.png)
 
-* Your project contains a Character, with a set of locomotion (walking, running and turning) animations. If you do not have these, you can download the Game Animation Sample Project, from the Unreal Engine Marketplace. For more information about this sample project see the [Game Animation Sample Project](https://dev.epicgames.com/documentation/unreal-engine/game-animation-sample-project-in-unreal-engine?application_version=5.8) documentation.
+* Your project contains a Character, with a set of locomotion (walking, running and turning) animations. If you do not have these, you can download the Game Animation Sample Project, from the Unreal Engine Marketplace. For more information about this sample project see the [Game Animation Sample Project](game-animation-sample-project-in-unreal-engine.md) documentation.
 
 ## Motion Matching Setup
 
-Here you can follow an example workflow about how to set up a simple locomotion based Motion Matching system in your project. For a more detailed and advanced setup, see the [Game Animation Sample project](https://dev.epicgames.com/documentation/unreal-engine/game-animation-sample-project-in-unreal-engine?application_version=5.8) documentation.
+Here you can follow an example workflow about how to set up a simple locomotion based Motion Matching system in your project. For a more detailed and advanced setup, see the [Game Animation Sample project](game-animation-sample-project-in-unreal-engine.md) documentation.
 
 ### Create a Pose Search Schema Asset
 
@@ -42,15 +44,17 @@ After creating a new Pose Search Schema asset, you will be prompted to select yo
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c67dccf1-86ba-4ea3-863a-c21dd3690d8b/image_400.png)
 
-New Pose Search Schema assets come preconfigured for a locomotion setup, with two channels, the [Trajectory Channel](https://dev.epicgames.com/documentation/unreal-engine/motion-matching-in-unreal-engine?application_version=5.8#trajectorychannel) and the [Pose Search Channel](https://dev.epicgames.com/documentation/unreal-engine/motion-matching-in-unreal-engine?application_version=5.8#posesearchchannel). With the Trajectory channel you can set points on the Motion Trajectory Component to sample in order to make pose selections. The default settings will work for this example workflow, however you can add additional samples using (**+**) **Add** in the **Samples** property, to provide more usable data for the Motion Matching system to make selections.
+New Pose Search Schema assets come preconfigured for a locomotion setup, with two channels, the [Trajectory Channel](motion-matching-in-unreal-engine.md#trajectorychannel) and the [Pose Search Channel](motion-matching-in-unreal-engine.md#posesearchchannel). With the Trajectory channel you can set points on the Motion Trajectory Component to sample in order to make pose selections. The default settings will work for this example workflow, however you can add additional samples using (**+**) **Add** in the **Samples** property, to provide more usable data for the Motion Matching system to make selections.
 
-It is recommended that you use as few samples as possible. While more samples can provide the Motion Matching node with more accurate data, it can distort the system’s results.
+> [!WARNING]
+>
+> It is recommended that you use as few samples as possible. While more samples can provide the Motion Matching node with more accurate data, it can distort the system’s results.
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/21c4c2ec-1c28-49db-a1f5-45c64fe98489/image_500.png)
 
 #### Trajectory Channel
 
-Each Index within the Trajectory Channel, you can assign Flags, to determine what type of data the sample point will look for when querying the Motion Trajectory Channel. The default values will work for this workflow example. For more information about the Trajectory Channel’s settings and Flags, see the [Trajectory Channel Reference](https://dev.epicgames.com/documentation/unreal-engine/motion-matching-in-unreal-engine?application_version=5.8#trajectorychannel) section.
+Each Index within the Trajectory Channel, you can assign Flags, to determine what type of data the sample point will look for when querying the Motion Trajectory Channel. The default values will work for this workflow example. For more information about the Trajectory Channel’s settings and Flags, see the [Trajectory Channel Reference](motion-matching-in-unreal-engine.md#trajectorychannel) section.
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4b2a3d1a-8c02-46dc-98fa-807b36c566b0/image_600.png)
 
@@ -60,13 +64,15 @@ With the **Pose Channel**, you can set bone definitions for the Motion Matching 
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4df72bbd-3fc8-4d60-9dec-80e83288d68d/image_700.png)
 
-You can also set Flags for each sampled bone to determine what type of data from the sampled bone the motion matching system will look at in order to make selections. For more information about the Pose Channel’s settings and the difference Flags, see the [Pose Channel](https://dev.epicgames.com/documentation/unreal-engine/motion-matching-in-unreal-engine?application_version=5.8#posechannel) section.
+You can also set Flags for each sampled bone to determine what type of data from the sampled bone the motion matching system will look at in order to make selections. For more information about the Pose Channel’s settings and the difference Flags, see the [Pose Channel](motion-matching-in-unreal-engine.md#posechannel) section.
 
-The Pose Channel can use any bone as a reference point. For a locomotion motion matching animation system, you will want to select a pair of bones that will be useful to track motion data related to motion, such as the characters feet. In an alternative system, such as a climbing system, you will want to select bones that make more sense in containing valuable data, such as the characters' hand bones.
+> [!NOTE]
+>
+> The Pose Channel can use any bone as a reference point. For a locomotion motion matching animation system, you will want to select a pair of bones that will be useful to track motion data related to motion, such as the characters feet. In an alternative system, such as a climbing system, you will want to select bones that make more sense in containing valuable data, such as the characters' hand bones.
 
-
-
-More channels can be added to the Motion Database Config asset, but the more channels and samples within the channels you have, the more performance it will take to run.
+> [!WARNING]
+>
+> More channels can be added to the Motion Database Config asset, but the more channels and samples within the channels you have, the more performance it will take to run.
 
 For this workflow example, the default values will provide good locomotion results.
 
@@ -80,7 +86,7 @@ Here you can reference a list of the Pose Search asset’s properties and settin
 | **Mirror Data Table** | Here you can set a Mirror Data Table asset to provide mirrored animation sequences for the Motion Matching node to use when making animation selections. |
 | **Data Preprocessor** | Set the type of operation performed to the full pose features dataset. You can select from the following options:   * **None**: This option will not apply any data preprocessing. * **Normalize**: This option will normalize all data against its deviation. Additionally, all weights will be normalized to be a unitary vector value. * **Normalize Only by Deviation**: This option will only normalize all data against its deviation, without normalizing weight values. |
 | **Sample Rate** | Set the update rate at which the animation data is sampled in the database. The higher the Sample Rate the more refined animation pose searches will be, but will increase the memory cost of the system. |
-| **Channels** | Here you can add and set Channels for the Motion Matching system to use when Querying, Searching, and Matching animation poses at runtime. Channels itemize the cost breakdown of the Pose Search Schema asset into simpler parts such as the position or velocity of samples bones, or phases of limbs. The total cost of a query against an indexed database pose will be the sum of the combined channel costs. You can add a channel using (+) Add and selecting a channel from the drop down menu. Adding additional channels will detail your search of the motion matching system but will require more memory and performance cost.  It is recommended to use as few channels as necessary to achieve your animations system’s goals.  For more information about the individual channels and their specific properties, see the [Channels](https://dev.epicgames.com/documentation/unreal-engine/motion-matching-in-unreal-engine?application_version=5.8#channels) section. |
+| **Channels** | Here you can add and set Channels for the Motion Matching system to use when Querying, Searching, and Matching animation poses at runtime. Channels itemize the cost breakdown of the Pose Search Schema asset into simpler parts such as the position or velocity of samples bones, or phases of limbs. The total cost of a query against an indexed database pose will be the sum of the combined channel costs. You can add a channel using (+) Add and selecting a channel from the drop down menu. Adding additional channels will detail your search of the motion matching system but will require more memory and performance cost.  [!WARNING]  It is recommended to use as few channels as necessary to achieve your animations system’s goals.  For more information about the individual channels and their specific properties, see the [Channels](motion-matching-in-unreal-engine.md#channels) section. |
 | **Number of Permutations** | Set the number of times the animation assets from the associated database will be indexed while making selections. |
 | **Permutations Time Offset** | Set a value that will represent the starting offset of the **PermutationTime** from the **Sampling Time** of the first permutation. Subsequent permutations will use the flowing formula to determine the Permutation Time Offset: `PermutationTime = SamplingTime + PermutationTimeOffset + PermutationIndex / PermutationSampleRate`. |
 | **Add Data Padding** | When enabled, a padding channel will be added to the Motion Database Config asset to make sure the data is aligned 16 bytes and padded to facilitate performance improvements at cost of eventual additional memory. |
@@ -198,7 +204,9 @@ Here you can reference a list of the Velocity Channel’s properties and a descr
 
 Here you can reference a list of the Experimental Pose Search Schema channels and a description of their functionality:
 
-The following channels are experimental, and their functionality should not be relied upon in production.
+> [!WARNING]
+>
+> The following channels are experimental, and their functionality should not be relied upon in production.
 
 #### Crashing Legs (Experimental)
 
@@ -238,21 +246,23 @@ Pose Search Databases are where you can add and edit the list animation assets a
 
 You can now add your animation assets to the Motion Database asset. In this workflow example, a set of locomotion assets, such as loops, pivots, and stops are used.
 
-Animations used in a Motion Matching setup for locomotion must contain root motion, and the Animation Sequences must have the Root Motion property enabled.
+> [!NOTE]
+>
+> Animations used in a Motion Matching setup for locomotion must contain root motion, and the Animation Sequences must have the Root Motion property enabled.
 
 You can use any amount of animation assets as you need to achieve your desired fidelity, the more animations assets you provide the more data the Motion Matching node will have to make selections from.
 
 To add an animation asset, you can use (**+**) **Add** in the **Asset List** panel, or drag and drop assets using the **Content Browser** or **Asset Browser** panels.
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3396644d-11e3-486b-8988-6bd1f7ce0e3e/image_1100.gif)
+> [!TIP]
+>
+> Pose Search Database assets support a variety of animation asset types, while [Animation Sequence](animation-sequences-in-unreal-engine.md) assets are the default asset you can use, you can optionally use [Animation Composite](animation-composites-in-unreal-engine.md), [Blendspace](blend-spaces-in-unreal-engine.md).
+> ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/502f173b-c43c-47a0-8227-a10ee74f0cdb/image_1200.png)
 
-
-Pose Search Database assets support a variety of animation asset types, while [Animation Sequence](https://dev.epicgames.com/documentation/unreal-engine/animation-sequences-in-unreal-engine?application_version=5.8) assets are the default asset you can use, you can optionally use [Animation Composite](https://dev.epicgames.com/documentation/unreal-engine/animation-composites-in-unreal-engine?application_version=5.8), [Blendspace](https://dev.epicgames.com/documentation/unreal-engine/blend-spaces-in-unreal-engine?application_version=5.8).
-![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/502f173b-c43c-47a0-8227-a10ee74f0cdb/image_1200.png)
-
-
-
-While [Animation Montage](https://dev.epicgames.com/documentation/unreal-engine/animation-montage-in-unreal-engine?application_version=5.8) are not supported in Animation Blueprints, and are therefore not usable with the Motion Matching node, Montage assets can be used and played back in Motion Matching setups using the experimental Motion Matching function in the Character Blueprint.
+> [!NOTE]
+>
+> While [Animation Montage](animation-montage-in-unreal-engine.md) are not supported in Animation Blueprints, and are therefore not usable with the Motion Matching node, Montage assets can be used and played back in Motion Matching setups using the experimental Motion Matching function in the Character Blueprint.
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d325f1fc-87d6-467e-9e41-9de817d8cb51/image_1300.gif)
 
@@ -269,12 +279,12 @@ After adding animations to the Pose Search Database, you can select one, or mult
 | **Exclude from Database Parameters** | Here you can set how far beyond the first and last frame in an Animation should be evaluated. This property can be used to trim starting and ending frames of the animations in the database to preserve transition poses while blending between the current and next selected animation, such as preventing the very last frames of the animation when blending out. A value of `0.0` will not perform any trimming, while negative frames will trim the animation on either end depending on the property used. |
 | **Additional Extrapolation Time** | Here you can set values that will determine any additional extrapolation time that will be used when blending the animation in or out. You can set a minimum or maximum value that will be used in the following formulas that will be used to clamp each animation’s extrapolation time:  `MinimumExtrapolationTime = AnimationAssetTimeStart + AdditionalExtrapolationTime.Min` `MaximumExtrapolationTime = AnimationAssetTimeEnd + AdditionalExtrapolationTime.Max` |
 | **Tags** | Here you can set an array of tags that can be used as metadata for the Pose Search Database asset. You can add a new element to the array using (**+**) **Add**. After adding an array element you will be able to add a text value to the index element. |
-| **Normalization Set** | Here you can set a Pose Search Normalization Set asset that will define a list of Pose Search Database assets you want to normalize selection with. While setting a Normalization Set is not required for a functional Motion Matching setup, splitting animation sets up by type and using a Normalization Set to compare sets against each other can yield more accurate and efficient results. For more information about using Normalization Sets, see the [Pose Search Normalization Sets](https://dev.epicgames.com/documentation/unreal-engine/motion-matching-in-unreal-engine?application_version=5.8#posesearchnormalizationsets) section of this document. |
+| **Normalization Set** | Here you can set a Pose Search Normalization Set asset that will define a list of Pose Search Database assets you want to normalize selection with. While setting a Normalization Set is not required for a functional Motion Matching setup, splitting animation sets up by type and using a Normalization Set to compare sets against each other can yield more accurate and efficient results. For more information about using Normalization Sets, see the [Pose Search Normalization Sets](motion-matching-in-unreal-engine.md#posesearchnormalizationsets) section of this document. |
 | **Preview Mesh** | Here you can set a Skeletal Mesh asset that will be used in the viewport when playing back animations. If left undefined, the editor will use the Skeletal Mesh associated with the animation assets you have added. You can select a new preview Skeletal Mesh, using the property’s asset selection drop down menu, and selecting any skeleton that is compatible with the Database’s animation assets. |
-| **Pose Search Mode** | Set the mode in which the database will perform searches of the animation data. Using the drop down menu you can select from the following options:   * **Brute Force**: Database searches will be evaluated extensively. The system will evaluate all the indexed poses to search for the best one. * **PCAKDTree**: This is the optimized search mode. The database projects its poses into a PCA (Principal Component Analysis) space using only the most significant dimension derived from the **\*\*Number Of Principal Components** **property, and constructs a** **KDTree** \*\*(a space-partitioning data structure) to facilitate the search. * **VPTree**: This is an optimized search mode that uses a vantage point tree.   This mode is an experimental mode and therefore its functionality should not be relied upon in a production. |
-| **Pose Pruning Similarity Threshold** | Here you can set a value to determine the threshold for saving similar poses under the same index. For example, if two poses have the same selection values, such as when the multi-dimensional point with the schema cardinality are similar, and these values are closer than the value set for the Pose Pruning Similarity Threshold property, only one will be saved into the database and accessed by the two different pose indexes. This property is useful to set thresholds where multiple poses can be selected for a given value, in order to save memory.  This Property is only accessible when the **Pose Search Mode** property is set to **PCAKDTree**. |
-| **Number Of Principal Components** | Set the number of dimensions used to create the KDTree, when the **Pose Search Mode** property is set to **PCAKDTree**. Higher values will result in more dimensions, which allows for a better explanation of the variance of the dataset. More dimensions usually results in better search results, but will also result in more memory usage and worse performance for your project.  This Property is only accessible when the **Pose Search Mode** property is set to **PCAKDTree**. |
-| **KDTree Max Leaf Size** | Set the maximum number of leaves each branch in the KDTree will have.  This Property is only accessible when the **Pose Search Mode** property is set to **PCAKDTree**. |
+| **Pose Search Mode** | Set the mode in which the database will perform searches of the animation data. Using the drop down menu you can select from the following options:   * **Brute Force**: Database searches will be evaluated extensively. The system will evaluate all the indexed poses to search for the best one. * **PCAKDTree**: This is the optimized search mode. The database projects its poses into a PCA (Principal Component Analysis) space using only the most significant dimension derived from the **\*\*Number Of Principal Components** **property, and constructs a** **KDTree** \*\*(a space-partitioning data structure) to facilitate the search. * **VPTree**: This is an optimized search mode that uses a vantage point tree.   [!WARNING]  This mode is an experimental mode and therefore its functionality should not be relied upon in a production. |
+| **Pose Pruning Similarity Threshold** | Here you can set a value to determine the threshold for saving similar poses under the same index. For example, if two poses have the same selection values, such as when the multi-dimensional point with the schema cardinality are similar, and these values are closer than the value set for the Pose Pruning Similarity Threshold property, only one will be saved into the database and accessed by the two different pose indexes. This property is useful to set thresholds where multiple poses can be selected for a given value, in order to save memory.  [!NOTE]  This Property is only accessible when the **Pose Search Mode** property is set to **PCAKDTree**. |
+| **Number Of Principal Components** | Set the number of dimensions used to create the KDTree, when the **Pose Search Mode** property is set to **PCAKDTree**. Higher values will result in more dimensions, which allows for a better explanation of the variance of the dataset. More dimensions usually results in better search results, but will also result in more memory usage and worse performance for your project.  [!NOTE]  This Property is only accessible when the **Pose Search Mode** property is set to **PCAKDTree**. |
+| **KDTree Max Leaf Size** | Set the maximum number of leaves each branch in the KDTree will have.  [!NOTE]  This Property is only accessible when the **Pose Search Mode** property is set to **PCAKDTree**. |
 | **KNNQuerryNumNeighbors** | When using a KDTree search, results will have only an approximate cost, so the database search will select a few poses to perform the full cost analysis, and be able to select the best pose. Set a value in this property to set the number of poses that will be selected for a full cost analysis from the KDTree search. This property can also be used to set the number of poses from a VPTree search, to perform a full cost analysis of, when using the **VPTree Pose Search Mode**. |
 
 ### Create the simplest setup: Motion Matching Node and Pose History Node
@@ -341,16 +351,16 @@ Here you can see two Rewind Debugger recordings of the same character gameplay s
 To implement Anim Notify Filtering, select the Motion Matching node in your character’s Animation Blueprint, and enable the **Should Filter Notifies** property in the **Details** panel. You can then set the duration of time in seconds a notify will be filtered out using the **Notify Recency Time Out** property.
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bac032bc-d5de-4632-a71e-f136c9bff2f7/image_2500.png)
-
-
-The default value of `0.2` can be used as a baseline as it was designed to be the most useful for biped locomotion, however your project may require a different value for your intended results.
+> [!NOTE]
+>
+> The default value of `0.2` can be used as a baseline as it was designed to be the most useful for biped locomotion, however your project may require a different value for your intended results.
 
 When enabling the **Should Filter Notifies** property, all Anim Notifies will be treated the same, filtering out any repeat instances of the same notify for the set value set in the **Notify Recency Time Out** property. If your animations contain a notify that you do not want filtered out, select the Notify in your Animation Sequence or Montage, and disable the **Can Be Filtered Via Request** property in the notify’s **Details** panel. By default this property is enabled for all Anim Notifies.
 
 ![ImageAltText](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d8b58c63-8726-4a0a-96a8-ab7fe516861c/image_2600.png)
-
-
-Anim Notify Filtering is only applicable to Anim Notifies, and will not work with Anim Notify States.
+> [!NOTE]
+>
+> Anim Notify Filtering is only applicable to Anim Notifies, and will not work with Anim Notify States.
 
 ### Pose Search Schema Channel Weights
 
@@ -360,11 +370,15 @@ You can control how much influence each channel has over the selection process u
 
 The **Weight** property for each channel in the Pose Search Schema asset tells the Motion Matching system how much each channel should influence the selecting of animation frames in the Database.
 
-In the workflow example above, the Pose channel weight set to `1.0` and the Trajectory channel weight set to `3.0`. This means the system will be influenced three times as much about differences in trajectory than it will about differences in the pose.
+> [!NOTE]
+>
+> In the workflow example above, the Pose channel weight set to `1.0` and the Trajectory channel weight set to `3.0`. This means the system will be influenced three times as much about differences in trajectory than it will about differences in the pose.
 
 Individual properties within each Channel can also be given weight to further tune the factors influencing the animation selection. For example, the History and Prediction Horizon properties can also be given weights to bias scoring toward the past or future. This allows you to distribute what elements of a channel are used to determine its influence amongst other channels in the Pose Search Schema.
 
-Regardless of what values you give to these various weights, the system will automatically normalize them. To prevent weights from being normalized, set the **Data Processor** property to **None**.
+> [!NOTE]
+>
+> Regardless of what values you give to these various weights, the system will automatically normalize them. To prevent weights from being normalized, set the **Data Processor** property to **None**.
 
 However, weights will not always solve incorrect pose selection. For example, if your movement model is moving at 5 meters a second, but your data is averaged around 4 meters a second, this could result in a Motion Matching system that consistently chooses the maximum value animation poses. Adjusting weight values to devalue the maximum value animation poses may correct this repeated selection but can result in some channel criteria being ignored completely, resulting in gaps in your animation system.
 
@@ -400,9 +414,11 @@ You can implement Animation Warping nodes in conjunction with Motion Matching to
 
 For more information about animation warping, see the following documentation:
 
+- [Motion Warping](motion-warping-in-unreal-engine.md) — An in depth look at Motion Warping for animations in Unreal Engine.
+
 ## Motion Matching Debugging
 
-For more information about debugging and optimizing your Motion Matching animation system, see the [Motion Matching Debugging](https://dev.epicgames.com/documentation/unreal-engine/motion-matching-debugging-in-unreal-engine?application_version=5.8) documentation.
+For more information about debugging and optimizing your Motion Matching animation system, see the [Motion Matching Debugging](motion-matching-debugging-in-unreal-engine.md) documentation.
 
 ## More Information
 
@@ -413,3 +429,5 @@ For more information about Motion Matching in Unreal Engine, see the [Motion Mat
 You can download and explore the Game Animation Sample project, to access a suite of high-quality animation assets and a fully built Motion Matching setup for character locomotion.
 
 For more information about the Motion Matching sample project, see the following documentation:
+
+- [Game Animation Sample Project](game-animation-sample-project-in-unreal-engine.md) — The Game Animation Sample project is an example project that you can use to observe and learn about high quality and responsive animation systems in Unreal Engine.

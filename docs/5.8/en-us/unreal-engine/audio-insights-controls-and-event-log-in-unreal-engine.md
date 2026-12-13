@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Get a tour of Audio Insights' toolbars, timeline controls, and Event Log.
+
 Audio Insight's toolbars and Event Log are used across every other dashboard. The main toolbar controls whether data is being gathered and saved and the cache timeline controls below it let you pause, move through, and replay that data.
 
 The Event Log works closely with the cache timeline — it lists every audio event chronologically, and selecting an audio event jumps the cache playhead to the event's timestamp, giving you a second way to navigate cached data.
@@ -79,51 +81,11 @@ You can use the **Add Filter** menu to filter the events by type. The event type
 
 ![Image](https://dev.epicgames.com/community/api/documentation/image/7a6d0053-4c6e-4ee3-b421-534ff503332d)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "info",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Unreal Engine's Sound Concurrency system limits how many sounds can play at once within a defined group and resolves conflicts by priority when that limit is hit. This system produces two different <b>Event Log</b> entries, depending on which sound loses:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "enhanced_list",
-      "style": "unordered",
-      "items": [
-        [
-          {
-            "type": "paragraph",
-            "content": "<b>Stop Requests</b> <b>&gt; Concurrency</b>: An already-playing sound is stopped to free up a slot for a new, higher-priority sound.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ],
-        [
-          {
-            "type": "paragraph",
-            "content": "<b>Play Errors &gt; Concurrency</b>: A new sound never starts, because the group is already full and it didn't have enough priority to take a slot.",
-            "settings": {
-              "is_hidden": false
-            }
-          }
-        ]
-      ],
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Unreal Engine's Sound Concurrency system limits how many sounds can play at once within a defined group and resolves conflicts by priority when that limit is hit. This system produces two different **Event Log** entries, depending on which sound loses:
+>
+> - **Stop Requests** **> Concurrency**: An already-playing sound is stopped to free up a slot for a new, higher-priority sound.
+> - **Play Errors > Concurrency**: A new sound never starts, because the group is already full and it didn't have enough priority to take a slot.
 
 #### Custom Event Types
 

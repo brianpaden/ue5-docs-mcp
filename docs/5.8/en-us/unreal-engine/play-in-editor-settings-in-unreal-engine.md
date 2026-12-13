@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Set up window sizes and other options for the Play In feature.
+
 Windows
 macOS
 Linux
@@ -12,14 +14,20 @@ There are two ways to open the **Play** settings panel.
 
 * Open the **Play** settings panel by clicking **Edit** > **Editor Preferences**.
 
+  ![PIE Settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cf634d0c-e34a-42bc-9698-d0a80c51f68e/01-pie-settings.png)
+
   Click image for full size.
 
-
+  ![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/4a84e12a-5dbb-46ef-9a0f-14a6c61e622e/piesettings_mac.png)
 
   Then, select the **Play** in the Editor Preferences window.
 
+  ![PIE Setting from Preferences](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/1a51a0b7-8230-4ebb-969a-50284ea00bb5/02-pie-setting-from-preferences.png)
+
   Click image for full size.
 * Or, from the **Play** dropdown menu, click **Advanced Settings**.
+
+  ![PIE Settings from Play Button Menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9d31689f-5562-49d3-8ebd-cc89336ac977/03-pie-settings-from-play-button-menu.png)
 
   Click image for full size.
 
@@ -70,7 +78,7 @@ When starting a Play In Editor session that displays in a standalone game window
 
 ## Multiplayer Options
 
-These are basic and advanced options for [Play In Editor Multiplayer Options](https://dev.epicgames.com/documentation/unreal-engine/play-in-editor-multiplayer-options-in-unreal-engine?application_version=5.8). In addition to the number of players and dedicated server options
+These are basic and advanced options for [Play In Editor Multiplayer Options](play-in-editor-multiplayer-options-in-unreal-engine.md). In addition to the number of players and dedicated server options
 from the **Play** dropdown menu, there are settings for URL parameters, gamepad routing, and reverting to the multiple-process testing method.
 
 | **Setting** | **Description** |
@@ -90,7 +98,9 @@ from the **Play** dropdown menu, there are settings for URL parameters, gamepad 
 | **Launch Configuration** | Uses the selected build configuration when launching on a device:   * **Same as Editor**: Launches on device with the same build confoguration as the editor. * **Debug**: Launches on device with a Debug build configuration. * **Development**: Launches on device with a Development build configuration. * **Test**: Launches on device with a Test build configuration. * **Shipping**: Launches on device with a Shipping build configuration. |
 | **Auto Compile Blueprints on Launch** | Recompiles dirty Blueprints before launching. |
 
-For more information on build configurations, please see the [Build Configurations Reference](https://dev.epicgames.com/documentation/404) page.
+> [!NOTE]
+>
+> For more information on build configurations, please see the [Build Configurations Reference](https://dev.epicgames.com/documentation/404) page.
 
 ## Multiplayer Options (Server Debug Settings)
 

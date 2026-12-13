@@ -4,17 +4,19 @@
 
 > Application Version: 5.8
 
+A tutorial for using the Horde device manager with Unreal Engine.
+
 ## Introduction
 
-Horde includes a [device manager](https://dev.epicgames.com/documentation/unreal-engine/horde-devices-for-unreal-engine?application_version=5.8) for maintaining mobile and console development kit resources. Managed devices are reserved by automated tests using a simple REST api. Additionally, devices may be partitioned into user pools that support checkouts of shared remote devices for manual testing and development.
+Horde includes a [device manager](horde-devices-for-unreal-engine.md) for maintaining mobile and console development kit resources. Managed devices are reserved by automated tests using a simple REST api. Additionally, devices may be partitioned into user pools that support checkouts of shared remote devices for manual testing and development.
 
 The device manager includes a dashboard UI which makes it easy to administer and monitor devices. Device usage generates telemetry which can be viewed to help allocate and schedule tests. The Horde device manager is used extensively at Epic and is battle tested with features such as automatic problem reporting, kit rollover on errors, and integration with Slack.
 
-While the device manager is integreated with Horde [build automation](https://dev.epicgames.com/documentation/unreal-engine/horde-build-automation-for-unreal-engine?application_version=5.8), it is possible to use it in isolation via the REST api.
+While the device manager is integreated with Horde [build automation](horde-build-automation-for-unreal-engine.md), it is possible to use it in isolation via the REST api.
 
 ## Prerequisites
 
-* Horde Server and an Android phone or tablet (see the [Horde Installation Tutorial](https://dev.epicgames.com/documentation/unreal-engine/horde-installation-tutorial-for-unreal-engine?application_version=5.8)).
+* Horde Server and an Android phone or tablet (see the [Horde Installation Tutorial](horde-installation-tutorial-for-unreal-engine.md)).
 
 ## Steps
 

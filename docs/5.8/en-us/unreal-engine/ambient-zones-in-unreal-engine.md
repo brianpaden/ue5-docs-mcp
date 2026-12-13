@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview on creating ambient audio zones using the Ambient Zones properties of Audio Volumes.
+
 **Ambient Zones** are an inexpensive interior/exterior ambient audio solution. Benefits of Ambient Zones include:
 
 * Makes the transition from interior to exterior areas sound good.
@@ -69,4 +71,6 @@ You can access the **Ambient Zone Settings** from the **Details** panel of an **
     * Now the Ambient Sound that was outside the **Audio Volume** is restored to its previous volume and **LPF** settings.
     * The Ambient Sound inside the Audio Volume now has a volume multiplier and LPF multiplier of .2 applied, making it very quiet.
 
-When placing a **Sound Actor** inside of an **Ambient Zone** volume, you must rebuild the level's geometry, as this is when the check is performed on the **Sound Actor** to determine its location. After geometry has been rebuilt, all **Ambient Zone** parameters can be freely changed in the editor.
+> [!NOTE]
+>
+> When placing a **Sound Actor** inside of an **Ambient Zone** volume, you must rebuild the level's geometry, as this is when the check is performed on the **Sound Actor** to determine its location. After geometry has been rebuilt, all **Ambient Zone** parameters can be freely changed in the editor.

@@ -4,18 +4,22 @@
 
 > Application Version: 5.8
 
+An Overview of the Tasks System.
+
 **Tasks System** is a job manager that provides the capability to execute your gameplay code asynchronously. It supports building and running a directed acyclic graph of dependent tasks. It improves on the **TaskGraph**, the job manager used in **Unreal Engine (UE)**. Tasks System and TaskGraph both use the same backend (the scheduler and worker threads).
 
 The main features are:
 
-* [Launching](https://dev.epicgames.com/documentation/unreal-engine/tasks-systems-in-unreal-engine?application_version=5.8#launching) a task by providing a callable object that needs to be executed asynchronously.
-* [Waiting](https://dev.epicgames.com/documentation/unreal-engine/tasks-systems-in-unreal-engine?application_version=5.8#waitingfortaskcompletion) for task completion and/or retrieving the task execution result.
-* Specifying task [prerequisites](https://dev.epicgames.com/documentation/unreal-engine/tasks-systems-in-unreal-engine?application_version=5.8#prerequisites) — other tasks that must be completed before the task execution starts.
-* Launching [nested tasks](https://dev.epicgames.com/documentation/unreal-engine/tasks-systems-in-unreal-engine?application_version=5.8#nestedtasks) from inside a task. A parent task is not completed until all its nested tasks are completed.
-* Building task chains, also known as [pipes](https://dev.epicgames.com/documentation/unreal-engine/tasks-systems-in-unreal-engine?application_version=5.8#pipes).
-* Using [task events](https://dev.epicgames.com/documentation/unreal-engine/tasks-systems-in-unreal-engine?application_version=5.8#taskevents) for synchronization and signaling between tasks.
+* [Launching](tasks-systems-in-unreal-engine.md#launching) a task by providing a callable object that needs to be executed asynchronously.
+* [Waiting](tasks-systems-in-unreal-engine.md#waitingfortaskcompletion) for task completion and/or retrieving the task execution result.
+* Specifying task [prerequisites](tasks-systems-in-unreal-engine.md#prerequisites) — other tasks that must be completed before the task execution starts.
+* Launching [nested tasks](tasks-systems-in-unreal-engine.md#nestedtasks) from inside a task. A parent task is not completed until all its nested tasks are completed.
+* Building task chains, also known as [pipes](tasks-systems-in-unreal-engine.md#pipes).
+* Using [task events](tasks-systems-in-unreal-engine.md#taskevents) for synchronization and signaling between tasks.
 
-All code samples assume using the namespace `UE::Tasks` for brevity.
+> [!NOTE]
+>
+> All code samples assume using the namespace `UE::Tasks` for brevity.
 
 ## Launching
 
@@ -74,7 +78,7 @@ A lambda function is typically used as a task body, though any callable object c
 
 Releasing a task handle doesn't immediately lead to task destruction. The system holds its own reference used to execute the task. This reference is released after task completion.
 
-Refer to [Launch](https://dev.epicgames.com/documentation/unreal-engine/tasks-systems-in-unreal-engine?application_version=5.8#launching) for additional information.
+Refer to [Launch](tasks-systems-in-unreal-engine.md#launching) for additional information.
 
 ## Waiting for Task Completion
 
@@ -88,7 +92,9 @@ You may often need to know if a task is completed, to wait for its completion, o
 | Wait until all tasks are completed | Example:   ``` 	TArray<FTask> Tasks = …; 	Wait(Tasks); ``` |
 | Retrieve task execution result. The call is blocked until the task is completed and its result is ready. | Example:   ``` 	TTask<int> Task = Launch 	(UE_SOURCE_LOCATION, []{ return 42; }); 	int Result = Task.GetResult(); ``` |
 
-Waiting should be avoided if possible, as it limits scalability. Instead, we recommend you build task graphs by defining dependencies between tasks and designing task-based asynchronous APIs. See [Wait](https://dev.epicgames.com/documentation/unreal-engine/tasks-system-references-in-unreal-engine?application_version=5.8#wait), and [`GetResult()`](https://dev.epicgames.com/documentation/unreal-engine/tasks-system-references-in-unreal-engine?application_version=5.8#getresult) for more information.
+> [!NOTE]
+>
+> Waiting should be avoided if possible, as it limits scalability. Instead, we recommend you build task graphs by defining dependencies between tasks and designing task-based asynchronous APIs. See [Wait](tasks-system-references-in-unreal-engine.md#wait), and [`GetResult()`](tasks-system-references-in-unreal-engine.md#getresult) for more information.
 
 ## Busy-waiting and Oversubscription
 
@@ -122,7 +128,7 @@ The main advantage of using task dependencies is that it doesn't block the worke
 		FTask Subsequent = Launch(UE_SOURCE_LOCATION, []{}, Prerequisite);
 ```
 
-In the code example below, the [`Prerequisites()`](https://dev.epicgames.com/documentation/unreal-engine/tasks-system-references-in-unreal-engine?application_version=5.8) is a helper function:
+In the code example below, the [`Prerequisites()`](tasks-system-references-in-unreal-engine.md) is a helper function:
 
 ![task-diagram-flow-example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e6f9f208-4b97-478c-b60d-ea5023c4dd44/diagram.png)
 
@@ -133,7 +139,7 @@ In the code example below, the [`Prerequisites()`](https://dev.epicgames.com/doc
 		FTask D = Launch(UE_SOURCE_LOCATION, []{}, Prerequisites(B, C));
 ```
 
-Refer to [Launch](https://dev.epicgames.com/documentation/unreal-engine/tasks-systems-in-unreal-engine?application_version=5.8#launching) for additional information.
+Refer to [Launch](tasks-systems-in-unreal-engine.md#launching) for additional information.
 
 ## Nested Tasks
 
@@ -168,7 +174,7 @@ The solution is to use nested tasks. In our example, task A is a parent task, an
 
 AddNested adds the given task as nested to the task being executed by the current thread. It asserts if it isn't called from inside a task.
 
-Refer to [`AddNested()`](https://dev.epicgames.com/documentation/unreal-engine/tasks-system-references-in-unreal-engine?application_version=5.8#addnested) for more information.
+Refer to [`AddNested()`](tasks-system-references-in-unreal-engine.md#addnested) for more information.
 
 ## Pipes
 
@@ -224,7 +230,7 @@ You can consider pipes to be **green threads**. Those green threads are executed
 * Pipe objects are non-copyable and non-movable.
 * It is not possible to launch a task in multiple pipes.
 
-Refer to [FPipe](https://dev.epicgames.com/documentation/unreal-engine/tasks-system-references-in-unreal-engine?application_version=5.8) for additional information.
+Refer to [FPipe](tasks-system-references-in-unreal-engine.md) for additional information.
 
 ## Task Events
 
@@ -236,10 +242,10 @@ Below is a table that provides some examples of what can be done using Task Even
 | --- | --- |
 | Launch a task but hold its execution until explicitly released. | Example:   ``` 	FTaskEvent Event{ UE_SOURCE_LOCATION }; 	FTask Task = Launch(UE_SOURCE_LOCATION, []{}, Event); 	Event.Trigger(); ```   The event is used as a prerequisite for the task. Initially, the event is in a non-signaled state, therefore it hasn't been completed, which means that the task has a pending dependency and won't be scheduled and executed until it is resolved. Task events are switched to the signaled state by triggering them. |
 | Use a task event as a joiner task. | Example:   ``` 	FTask TaskA = Launch(UE_SOURCE_LOCATION, []{}); 	FTask TaskB = Launch(UE_SOURCE_LOCATION, []{}); 	FTaskEvent Joiner{ UE_SOURCE_LOCATION }; 	Joiner.AddPrerequisites(Prerequisites(TaskA, TaskB)); 	Joiner.Trigger(); 	... 	Joiner.Wait(); ```   The joiner depends on TaskA and TaskB. Waiting for it means waiting for all its dependencies instead of waiting for them individually.  `Prerequisites()` is a helper function. |
-| Stop task execution in the middle and wait for an event to happen. | Example:   ``` 	FTaskEvent Event{ UE_SOURCE_LOCATION }; 	FTask Task = Launch(UE_SOURCE_LOCATION, 	    [&Event] 	    { 			... 	        Event.Wait(); 			... 	    }); 	... 	 Event.Trigger(); ```   In general, waiting in the middle of a task is not the best idea for performance and scalability reasons. If you find yourself in such a situation, consider redesigning with prerequisites if possible. |
+| Stop task execution in the middle and wait for an event to happen. | Example:   ``` 	FTaskEvent Event{ UE_SOURCE_LOCATION }; 	FTask Task = Launch(UE_SOURCE_LOCATION, 	    [&Event] 	    { 			... 	        Event.Wait(); 			... 	    }); 	... 	 Event.Trigger(); ```   [!NOTE]  In general, waiting in the middle of a task is not the best idea for performance and scalability reasons. If you find yourself in such a situation, consider redesigning with prerequisites if possible. |
 | Execute a task but don't flag it as completed automatically. Instead, "complete" it explicitly when it's convenient | Example:   ``` 	FTaskEvent Event{ UE_SOURCE_LOCATION }; 	FTask Task = Launch(UE_SOURCE_LOCATION, 	    [&Event] 	    { 		AddNested(Event); 	    }); 	... 	Event.Trigger(); ``` |
 
-See also: [FTaskEvent](https://dev.epicgames.com/documentation/unreal-engine/tasks-system-references-in-unreal-engine?application_version=5.8#ftaskevent)
+See also: [FTaskEvent](tasks-system-references-in-unreal-engine.md#ftaskevent)
 
 ## Debugging and Profiling
 
@@ -247,6 +253,8 @@ Every task, task event, or pipe has a user-provided debug name. This allows the 
 
 **Unreal Insights** adds the task trace channel that enables visualization of tasks and their lifetime events. Such as when a task was launched, scheduled, executed, and completed.
 
-Refer to the [Unreal Insights documentation](https://dev.epicgames.com/documentation/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.8) for details.
+Refer to the [Unreal Insights documentation](unreal-insights-in-unreal-engine.md) for details.
 
-Debugging and profiling are active areas of development and will be further improved in the future.
+> [!NOTE]
+>
+> Debugging and profiling are active areas of development and will be further improved in the future.

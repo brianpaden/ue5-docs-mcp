@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This tutorial covers the procedure for welding two physics bodies together in the Physics Asset Editor.
+
 This how-to guide contains the procedures to **Weld** two or more **Physics Bodies** together in the **Physics Asset Editor**.
 
 ### Welding

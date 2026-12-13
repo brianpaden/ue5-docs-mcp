@@ -1,0 +1,852 @@
+{
+  "version": "5.8",
+  "notes": "Drafted from real UE5 developer tasks and mapped to verified 5.8 slugs for user review.",
+  "queries": [
+    {
+      "id": "howto-001",
+      "category": "how-to",
+      "query": "How do I set up Enhanced Input assets like Input Actions and Input Mapping Contexts?",
+      "section": "",
+      "relevant": {
+        "enhanced-input-in-unreal-engine": 2,
+        "coder-01-set-up-and-compile-a-cplusplus-project-in-unreal-engine": 1
+      },
+      "expected_heading": "Creating Enhanced Input Assets",
+      "answer_keywords": ["Input Action", "Input Mapping Context"]
+    },
+    {
+      "id": "howto-002",
+      "category": "how-to",
+      "query": "How do I add a replicated property and OnRep callback on an Actor in C++?",
+      "section": "",
+      "relevant": {
+        "replicate-actor-properties-in-unreal-engine": 2,
+        "detailed-actor-replication-flow-in-unreal-engine": 1
+      },
+      "expected_heading": "Add a Replicated Using Property",
+      "answer_keywords": ["ReplicatedUsing", "GetLifetimeReplicatedProps"]
+    },
+    {
+      "id": "howto-003",
+      "category": "how-to",
+      "query": "How do I replicate properties on an Actor Component?",
+      "section": "",
+      "relevant": {
+        "replicating-actor-components-in-unreal-engine": 2,
+        "replicate-actor-properties-in-unreal-engine": 1
+      },
+      "expected_heading": "Replicate Actor Component Properties",
+      "answer_keywords": ["SetIsReplicated", "component"]
+    },
+    {
+      "id": "howto-004",
+      "category": "how-to",
+      "query": "How do I set up an AbilitySystemComponent and Gameplay Attributes on a Character?",
+      "section": "",
+      "relevant": {
+        "gameplay-ability-system-component-and-gameplay-attributes-in-unreal-engine": 2,
+        "gameplay-attributes-and-attribute-sets-for-the-gameplay-ability-system-in-unreal-engine": 1
+      },
+      "expected_heading": "Basic Requirements",
+      "answer_keywords": ["AbilitySystemComponent", "AttributeSet"]
+    },
+    {
+      "id": "howto-005",
+      "category": "how-to",
+      "query": "How do I convert an existing level to use World Partition and Data Layers?",
+      "section": "",
+      "relevant": {
+        "world-partition-in-unreal-engine": 2,
+        "world-partition-data-layers-in-unreal-engine": 2
+      },
+      "expected_heading": "Converting Existing Levels to Use World Partition",
+      "answer_keywords": ["World Partition"]
+    },
+    {
+      "id": "howto-006",
+      "category": "how-to",
+      "query": "How do I enable Lumen Global Illumination and Reflections in Project Settings?",
+      "section": "",
+      "relevant": {
+        "lumen-global-illumination-and-reflections-in-unreal-engine": 2,
+        "lumen-technical-details-in-unreal-engine": 1
+      },
+      "expected_heading": "Lumen Project Settings",
+      "answer_keywords": ["Dynamic Global Illumination", "Reflection Method"]
+    },
+    {
+      "id": "howto-007",
+      "category": "how-to",
+      "query": "How do I get started enabling Nanite on static meshes in Unreal Engine?",
+      "section": "",
+      "relevant": {
+        "nanite-in-unreal-engine": 2,
+        "nanite-technical-details": 1
+      },
+      "expected_heading": "",
+      "answer_keywords": ["Nanite"]
+    },
+    {
+      "id": "howto-008",
+      "category": "how-to",
+      "query": "How do I save and load player game state using a SaveGame object?",
+      "section": "",
+      "relevant": {
+        "saving-and-loading-your-game-in-unreal-engine": 2
+      },
+      "expected_heading": "Saving A Game",
+      "answer_keywords": ["SaveGame"]
+    },
+    {
+      "id": "howto-009",
+      "category": "how-to",
+      "query": "How do I create a custom GameMode and configure it for a level?",
+      "section": "",
+      "relevant": {
+        "setting-up-a-game-mode-in-unreal-engine": 2,
+        "game-mode-and-game-state-in-unreal-engine": 1
+      },
+      "expected_heading": "",
+      "answer_keywords": ["GameMode"]
+    },
+    {
+      "id": "howto-010",
+      "category": "how-to",
+      "query": "How do I build a Behavior Tree with Blackboard keys for AI?",
+      "section": "",
+      "relevant": {
+        "behavior-tree-in-unreal-engine-quick-start-guide": 2,
+        "behavior-tree-in-unreal-engine-user-guide": 1,
+        "behavior-tree-in-unreal-engine-overview": 1
+      },
+      "expected_heading": "",
+      "answer_keywords": ["Blackboard", "Behavior Tree"]
+    },
+    {
+      "id": "howto-011",
+      "category": "how-to",
+      "query": "How do I set up and run a StateTree asset?",
+      "section": "",
+      "relevant": {
+        "statetree-quick-start-guide": 2,
+        "state-tree-in-unreal-engine": 1,
+        "overview-of-state-tree-in-unreal-engine": 1
+      },
+      "expected_heading": "",
+      "answer_keywords": ["StateTree"]
+    },
+    {
+      "id": "howto-012",
+      "category": "how-to",
+      "query": "How do I package and cook an Unreal Engine project for release?",
+      "section": "",
+      "relevant": {
+        "packaging-and-cooking-games-in-unreal-engine": 2,
+        "build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine": 2
+      },
+      "expected_heading": "",
+      "answer_keywords": ["Package", "Cook"]
+    },
+    {
+      "id": "howto-013",
+      "category": "how-to",
+      "query": "How do I create and use Material Instances with parameters?",
+      "section": "",
+      "relevant": {
+        "creating-and-using-material-instances-in-unreal-engine": 2
+      },
+      "expected_heading": "Material Instancing",
+      "answer_keywords": ["Material Instance", "Parameter"]
+    },
+    {
+      "id": "howto-014",
+      "category": "how-to",
+      "query": "How do I add Animation Notifies to trigger events during an animation?",
+      "section": "",
+      "relevant": {
+        "animation-notifies-in-unreal-engine": 2
+      },
+      "expected_heading": "Animation Notify Types",
+      "answer_keywords": ["Notify"]
+    },
+    {
+      "id": "howto-015",
+      "category": "how-to",
+      "query": "How do I set up Chaos Modular Vehicles with cluster union pawns?",
+      "section": "",
+      "relevant": {
+        "chaos-modular-vehicles-quickstart": 2,
+        "chaos-modular-vehicles-overview": 1
+      },
+      "expected_heading": "Enable the Chaos Modular Vehicle Plugin",
+      "answer_keywords": ["Chaos Modular Vehicle"]
+    },
+    {
+      "id": "conc-001",
+      "category": "conceptual",
+      "query": "What is the difference between AGameModeBase, AGameMode, and GameState?",
+      "section": "",
+      "relevant": {
+        "game-mode-and-game-state-in-unreal-engine": 2
+      },
+      "expected_heading": "AGameModeBase",
+      "answer_keywords": ["AGameModeBase", "AGameMode"]
+    },
+    {
+      "id": "conc-002",
+      "category": "conceptual",
+      "query": "How does the Unreal Engine Actor Lifecycle work from Load from Disk to Spawning?",
+      "section": "",
+      "relevant": {
+        "unreal-engine-actor-lifecycle": 2
+      },
+      "expected_heading": "Lifecycle Break Down",
+      "answer_keywords": ["Spawning", "BeginPlay"]
+    },
+    {
+      "id": "conc-003",
+      "category": "conceptual",
+      "query": "How does Unreal Engine garbage collection and automatic UObject reference updating work?",
+      "section": "",
+      "relevant": {
+        "unreal-object-handling-in-unreal-engine": 2,
+        "incremental-garbage-collection-in-unreal-engine": 1
+      },
+      "expected_heading": "Automatic Updating of References",
+      "answer_keywords": ["Garbage Collection", "UObject"]
+    },
+    {
+      "id": "conc-004",
+      "category": "conceptual",
+      "query": "How do Primary Assets and the Asset Manager work for asynchronous loading?",
+      "section": "",
+      "relevant": {
+        "asset-management-in-unreal-engine": 2,
+        "asynchronous-asset-loading-in-unreal-engine": 2
+      },
+      "expected_heading": "Primary and Secondary Assets",
+      "answer_keywords": ["Primary", "Asset Manager"]
+    },
+    {
+      "id": "conc-005",
+      "category": "conceptual",
+      "query": "How does Actor Network Dormancy work in multiplayer replication?",
+      "section": "",
+      "relevant": {
+        "actor-network-dormancy-in-unreal-engine": 2
+      },
+      "expected_heading": "Network Dormancy States",
+      "answer_keywords": ["DORM_"]
+    },
+    {
+      "id": "conc-006",
+      "category": "conceptual",
+      "query": "How do Virtual Shadow Maps work and how do they differ from previous shadow methods?",
+      "section": "",
+      "relevant": {
+        "virtual-shadow-maps-in-unreal-engine": 2
+      },
+      "expected_heading": "Goals of Virtual Shadow Maps",
+      "answer_keywords": ["Virtual Shadow Map"]
+    },
+    {
+      "id": "conc-007",
+      "category": "conceptual",
+      "query": "How does Substrate material Blendable vs Adaptive GBuffer work?",
+      "section": "",
+      "relevant": {
+        "overview-of-substrate-materials-in-unreal-engine": 2,
+        "programming-with-substrate-gbuffer-formats": 1
+      },
+      "expected_heading": "GBuffer Format for Visual Fidelity",
+      "answer_keywords": ["Substrate", "GBuffer"]
+    },
+    {
+      "id": "conc-008",
+      "category": "conceptual",
+      "query": "How does the Mass Entity framework organize entities, fragments, and processors?",
+      "section": "",
+      "relevant": {
+        "overview-of-mass-entity-in-unreal-engine": 2
+      },
+      "expected_heading": "Basic Concepts",
+      "answer_keywords": ["Mass", "Fragments"]
+    },
+    {
+      "id": "conc-009",
+      "category": "conceptual",
+      "query": "How does Mover compare to CharacterMovementComponent for networked movement?",
+      "section": "",
+      "relevant": {
+        "comparing-mover-and-character-movement-component-in-unreal-engine": 2
+      },
+      "expected_heading": "Replication Model Differences",
+      "answer_keywords": ["Mover", "CharacterMovementComponent"]
+    },
+    {
+      "id": "conc-010",
+      "category": "conceptual",
+      "query": "How does the Iris replication system work and how is it enabled?",
+      "section": "",
+      "relevant": {
+        "introduction-to-iris-in-unreal-engine": 2,
+        "iris-replication-system-in-unreal-engine": 1
+      },
+      "expected_heading": "Use Iris in Your Project",
+      "answer_keywords": ["Iris"]
+    },
+    {
+      "id": "conc-011",
+      "category": "conceptual",
+      "query": "How are Behavior Trees event-driven in Unreal Engine compared to traditional polling?",
+      "section": "",
+      "relevant": {
+        "behavior-tree-in-unreal-engine-overview": 2
+      },
+      "expected_heading": "Behavior Trees are Event-Driven",
+      "answer_keywords": ["Event-Driven"]
+    },
+    {
+      "id": "conc-012",
+      "category": "conceptual",
+      "query": "How does partitioned and hierarchical generation work in PCG?",
+      "section": "",
+      "relevant": {
+        "using-pcg-generation-modes-in-unreal-engine": 2
+      },
+      "expected_heading": "Using Partitioned Generation",
+      "answer_keywords": ["Partitioned", "Hierarchical"]
+    },
+    {
+      "id": "api-001",
+      "category": "api-lookup",
+      "query": "SpawnActorDeferred finish spawning lifecycle order",
+      "section": "",
+      "relevant": {
+        "unreal-engine-actor-lifecycle": 2
+      },
+      "expected_heading": "Deferred Spawn",
+      "answer_keywords": ["SpawnActorDeferred", "FinishSpawning"]
+    },
+    {
+      "id": "api-002",
+      "category": "api-lookup",
+      "query": "UCharacterMovementComponent PerformMovement client prediction and server replication",
+      "section": "",
+      "relevant": {
+        "understanding-networked-movement-in-the-character-movement-component-for-unreal-engine": 2
+      },
+      "expected_heading": "PerformMovement and Movement Physics",
+      "answer_keywords": ["PerformMovement"]
+    },
+    {
+      "id": "api-003",
+      "category": "api-lookup",
+      "query": "Defining Gameplay Tags in C++ with UE_DEFINE_GAMEPLAY_TAG",
+      "section": "",
+      "relevant": {
+        "using-gameplay-tags-in-unreal-engine": 2
+      },
+      "expected_heading": "Defining Tags with C++",
+      "answer_keywords": ["GameplayTag"]
+    },
+    {
+      "id": "api-004",
+      "category": "api-lookup",
+      "query": "UFUNCTION declaration and function specifiers in Unreal Engine C++",
+      "section": "",
+      "relevant": {
+        "ufunctions-in-unreal-engine": 2
+      },
+      "expected_heading": "UFunction Declaration",
+      "answer_keywords": ["UFUNCTION"]
+    },
+    {
+      "id": "api-005",
+      "category": "api-lookup",
+      "query": "UPROPERTY declaration and core integer floating point data types",
+      "section": "",
+      "relevant": {
+        "unreal-engine-uproperties": 2
+      },
+      "expected_heading": "Property Declaration",
+      "answer_keywords": ["UPROPERTY"]
+    },
+    {
+      "id": "api-006",
+      "category": "api-lookup",
+      "query": "RPC types Server Client NetMulticast Reliable execution",
+      "section": "",
+      "relevant": {
+        "remote-procedure-calls-in-unreal-engine": 2
+      },
+      "expected_heading": "Types of RPC",
+      "answer_keywords": ["Server", "Client", "NetMulticast"]
+    },
+    {
+      "id": "api-007",
+      "category": "api-lookup",
+      "query": "FTimerManager SetTimer ClearTimer PauseTimer gameplay timers",
+      "section": "",
+      "relevant": {
+        "gameplay-timers-in-unreal-engine": 2,
+        "quick-start-guide-to-variables-timers-and-events-in-unreal-engine-cpp": 1
+      },
+      "expected_heading": "Setting and Clearing Timers",
+      "answer_keywords": ["SetTimer"]
+    },
+    {
+      "id": "api-008",
+      "category": "api-lookup",
+      "query": "UE::Tasks::Launch prerequisites and waiting for task completion",
+      "section": "",
+      "relevant": {
+        "tasks-systems-in-unreal-engine": 2,
+        "tasks-system-references-in-unreal-engine": 1
+      },
+      "expected_heading": "Launching",
+      "answer_keywords": ["Launch", "Task"]
+    },
+    {
+      "id": "api-009",
+      "category": "api-lookup",
+      "query": "LineTraceByChannel trace inputs and outputs",
+      "section": "",
+      "relevant": {
+        "linetracebytracechannel": 2,
+        "add-a-custom-trace-type-to-your-project-in-unreal-engine": 1
+      },
+      "expected_heading": "Description",
+      "answer_keywords": ["Trace"]
+    },
+    {
+      "id": "api-010",
+      "category": "api-lookup",
+      "query": "Custom HLSL node kernel types for PCG GPU processing",
+      "section": "",
+      "relevant": {
+        "using-pcg-with-gpu-processing-in-unreal-engine": 2
+      },
+      "expected_heading": "Custom HLSL Node",
+      "answer_keywords": ["HLSL"]
+    },
+    {
+      "id": "api-011",
+      "category": "api-lookup",
+      "query": "Control Rig Blueprint Node accessing variables and controls",
+      "section": "",
+      "relevant": {
+        "control-rig-in-animation-blueprints-in-unreal-engine": 2,
+        "animating-with-control-rig-in-unreal-engine": 1
+      },
+      "expected_heading": "Control Rig Blueprint Node",
+      "answer_keywords": ["Control Rig"]
+    },
+    {
+      "id": "api-012",
+      "category": "api-lookup",
+      "query": "MetaSound Builder API for constructing graphs dynamically",
+      "section": "",
+      "relevant": {
+        "metasound-builder-api-in-unreal-engine": 2
+      },
+      "expected_heading": "",
+      "answer_keywords": ["MetaSound"]
+    },
+    {
+      "id": "trbl-001",
+      "category": "troubleshooting",
+      "query": "How do I profile Lumen passes with Stat GPU and ProfileGPU?",
+      "section": "",
+      "relevant": {
+        "lumen-performance-guide-for-unreal-engine": 2
+      },
+      "expected_heading": "Profiling Lumen",
+      "answer_keywords": ["Stat GPU", "ProfileGPU"]
+    },
+    {
+      "id": "trbl-002",
+      "category": "troubleshooting",
+      "query": "How do I inspect CPU frame spikes using the Timing Insights Frames and Timing panels?",
+      "section": "",
+      "relevant": {
+        "timing-insights-in-unreal-engine": 2,
+        "unreal-insights-in-unreal-engine": 1
+      },
+      "expected_heading": "Timing Panel",
+      "answer_keywords": ["Timing"]
+    },
+    {
+      "id": "trbl-003",
+      "category": "troubleshooting",
+      "query": "How do I scale down Lumen performance or switch to Lumen Lite?",
+      "section": "",
+      "relevant": {
+        "lumen-performance-guide-for-unreal-engine": 2
+      },
+      "expected_heading": "Lumen Lite",
+      "answer_keywords": ["Lumen"]
+    },
+    {
+      "id": "trbl-004",
+      "category": "troubleshooting",
+      "query": "How do I configure Nanite fallback mesh precision and vertex precision?",
+      "section": "",
+      "relevant": {
+        "nanite-technical-details": 2
+      },
+      "expected_heading": "Nanite Fallback Mesh and Precision Settings",
+      "answer_keywords": ["Fallback Mesh", "Precision"]
+    },
+    {
+      "id": "trbl-005",
+      "category": "troubleshooting",
+      "query": "How do I debug StateTree execution using the StateTree Debugger?",
+      "section": "",
+      "relevant": {
+        "statetree-debugger-quick-start-guide": 2
+      },
+      "expected_heading": "",
+      "answer_keywords": ["Debugger", "StateTree"]
+    },
+    {
+      "id": "trbl-006",
+      "category": "troubleshooting",
+      "query": "How do I use Live Coding to recompile C++ changes at runtime?",
+      "section": "",
+      "relevant": {
+        "using-live-coding-to-recompile-unreal-engine-applications-at-runtime": 2
+      },
+      "expected_heading": "How to Use Live Coding",
+      "answer_keywords": ["Live Coding"]
+    },
+    {
+      "id": "trbl-007",
+      "category": "troubleshooting",
+      "query": "How do I profile sound and audio bugs with Audio Insights?",
+      "section": "",
+      "relevant": {
+        "audio-insights-in-unreal-engine": 2,
+        "getting-started-with-audio-insights-in-unreal-engine": 1
+      },
+      "expected_heading": "",
+      "answer_keywords": ["Audio Insights"]
+    },
+    {
+      "id": "trbl-008",
+      "category": "troubleshooting",
+      "query": "How do I debug Control Rig graphs during animation playback?",
+      "section": "",
+      "relevant": {
+        "control-rig-debugging-in-unreal-engine": 2
+      },
+      "expected_heading": "",
+      "answer_keywords": ["Control Rig"]
+    },
+    {
+      "id": "trbl-009",
+      "category": "troubleshooting",
+      "query": "How do I capture physics simulation frames with Chaos Visual Debugger?",
+      "section": "",
+      "relevant": {
+        "capturing-data-with-chaos-visual-debugger": 2
+      },
+      "expected_heading": "",
+      "answer_keywords": ["Chaos Visual Debugger"]
+    },
+    {
+      "id": "trbl-010",
+      "category": "troubleshooting",
+      "query": "How do I optimize UMG widget invalidation and Slate performance?",
+      "section": "",
+      "relevant": {
+        "invalidation-in-slate-and-umg-for-unreal-engine": 2,
+        "optimization-guidelines-for-umg-in-unreal-engine": 2
+      },
+      "expected_heading": "",
+      "answer_keywords": ["Invalidation", "UMG"]
+    },
+    {
+      "id": "ue58-001",
+      "category": "new-in-5.8",
+      "query": "What is new in Unreal Engine 5.8 Rendering, Animation, and Worldbuilding?",
+      "section": "",
+      "relevant": {
+        "unreal-engine-5-8-release-notes": 2
+      },
+      "expected_heading": "What's New?",
+      "answer_keywords": ["5.8"]
+    },
+    {
+      "id": "ue58-002",
+      "category": "new-in-5.8",
+      "query": "How do I enable the Unreal MCP plugin in Unreal Editor 5.8 and generate a client config?",
+      "section": "",
+      "relevant": {
+        "unreal-mcp-in-unreal-editor": 2
+      },
+      "expected_heading": "Setup",
+      "answer_keywords": ["Unreal MCP", "GenerateClientConfig"]
+    },
+    {
+      "id": "ue58-003",
+      "category": "new-in-5.8",
+      "query": "How do I generate PCG graphs using LLMs and Unreal MCP?",
+      "section": "",
+      "relevant": {
+        "working-with-pcg-and-llms-using-unreal-mcp-in-unreal-engine": 2
+      },
+      "expected_heading": "Recommended Workflow",
+      "answer_keywords": ["PCG", "MCP"]
+    },
+    {
+      "id": "ue58-004",
+      "category": "new-in-5.8",
+      "query": "How do I build single-architecture and combined Windows Arm64 packages in UE 5.8?",
+      "section": "",
+      "relevant": {
+        "windows-arm64-support-in-unreal-engine-5-8": 2
+      },
+      "expected_heading": "Building via RunUAT BuildCookRun",
+      "answer_keywords": ["Arm64"]
+    },
+    {
+      "id": "ue58-005",
+      "category": "new-in-5.8",
+      "query": "How do I import X-Rite AxF materials as Substrate materials?",
+      "section": "",
+      "relevant": {
+        "xrite-axf-as-substrate-materials-in-unreal-engine": 2
+      },
+      "expected_heading": "Enable Substrate Settings",
+      "answer_keywords": ["AxF", "Substrate"]
+    },
+    {
+      "id": "ue58-006",
+      "category": "new-in-5.8",
+      "query": "How do I configure Pelvis Motion and FK Chains in the 5.8 Retargeting Operation Stack?",
+      "section": "",
+      "relevant": {
+        "retargeting-operation-stack-in-unreal-engine-5-8": 2
+      },
+      "expected_heading": "Operations List",
+      "answer_keywords": ["Pelvis Motion", "FK Chains"]
+    },
+    {
+      "id": "para-001",
+      "category": "paraphrased",
+      "query": "prevent the garbage collector from deleting a C++ pointer to an engine object",
+      "section": "",
+      "relevant": {
+        "unreal-object-handling-in-unreal-engine": 2
+      },
+      "expected_heading": "Automatic Updating of References",
+      "answer_keywords": ["UPROPERTY", "Garbage"]
+    },
+    {
+      "id": "para-002",
+      "category": "paraphrased",
+      "query": "send a function call from the client to execute on the authoritative server",
+      "section": "",
+      "relevant": {
+        "remote-procedure-calls-in-unreal-engine": 2
+      },
+      "expected_heading": "Types of RPC",
+      "answer_keywords": ["Server"]
+    },
+    {
+      "id": "para-003",
+      "category": "paraphrased",
+      "query": "divide a huge open map into streaming grid cells that load around the camera",
+      "section": "",
+      "relevant": {
+        "world-partition-in-unreal-engine": 2
+      },
+      "expected_heading": "Enabling World Partition",
+      "answer_keywords": ["grid", "streaming"]
+    },
+    {
+      "id": "para-004",
+      "category": "paraphrased",
+      "query": "smoothly interpolate character animations based on speed and angle",
+      "section": "",
+      "relevant": {
+        "blend-spaces-in-unreal-engine": 2,
+        "blend-spaces-in-animation-blueprints-in-unreal-engine": 1
+      },
+      "expected_heading": "Blend Space Overview",
+      "answer_keywords": ["Blend Space"]
+    },
+    {
+      "id": "para-005",
+      "category": "paraphrased",
+      "query": "stop sending network updates for idle objects far away until something wakes them",
+      "section": "",
+      "relevant": {
+        "actor-network-dormancy-in-unreal-engine": 2
+      },
+      "expected_heading": "Network Dormancy States",
+      "answer_keywords": ["Dormant"]
+    },
+    {
+      "id": "para-006",
+      "category": "paraphrased",
+      "query": "reuse one master shader with swapped colors and textures without recompiling",
+      "section": "",
+      "relevant": {
+        "creating-and-using-material-instances-in-unreal-engine": 2
+      },
+      "expected_heading": "Material Instancing",
+      "answer_keywords": ["Material Instance"]
+    },
+    {
+      "id": "para-007",
+      "category": "paraphrased",
+      "query": "make two physical bodies block each other or fire overlap events",
+      "section": "",
+      "relevant": {
+        "collision-in-unreal-engine": 2
+      },
+      "expected_heading": "Essentials",
+      "answer_keywords": ["Collision"]
+    },
+    {
+      "id": "para-008",
+      "category": "paraphrased",
+      "query": "initialize variables on a newly created actor before BeginPlay runs",
+      "section": "",
+      "relevant": {
+        "unreal-engine-actor-lifecycle": 2
+      },
+      "expected_heading": "Deferred Spawn",
+      "answer_keywords": ["Deferred"]
+    },
+    {
+      "id": "sec-001",
+      "category": "section-filtered",
+      "query": "Actor network dormancy states and waking actors",
+      "section": "Networking",
+      "relevant": {
+        "actor-network-dormancy-in-unreal-engine": 2
+      },
+      "expected_heading": "Network Dormancy States",
+      "answer_keywords": ["DORM_"]
+    },
+    {
+      "id": "sec-002",
+      "category": "section-filtered",
+      "query": "Particle collisions in Niagara simulations",
+      "section": "Niagara",
+      "relevant": {
+        "collisions-in-niagara-for-unreal-engine": 2
+      },
+      "expected_heading": "",
+      "answer_keywords": ["Collision"]
+    },
+    {
+      "id": "sec-003",
+      "category": "section-filtered",
+      "query": "IK Rig retargeting chains between skeletons",
+      "section": "Animation",
+      "relevant": {
+        "ik-rig-animation-retargeting-in-unreal-engine": 2,
+        "retargeting-bipeds-with-ik-rig-in-unreal-engine": 1
+      },
+      "expected_heading": "Retarget Chains",
+      "answer_keywords": ["Retarget"]
+    },
+    {
+      "id": "sec-004",
+      "category": "section-filtered",
+      "query": "Audio Insights analyzers and output metering",
+      "section": "Audio",
+      "relevant": {
+        "analyzers-and-output-metering-in-audio-insights-in-unreal-engine": 2,
+        "audio-insights-in-unreal-engine": 1
+      },
+      "expected_heading": "",
+      "answer_keywords": ["Audio Insights"]
+    },
+    {
+      "id": "sec-005",
+      "category": "section-filtered",
+      "query": "EQS generators and tests for AI spatial queries",
+      "section": "Environment Query",
+      "relevant": {
+        "environment-query-system-overview-in-unreal-engine": 2,
+        "eqs-node-reference-generators-in-unreal-engine": 1,
+        "eqs-node-reference-tests-in-unreal-engine": 1
+      },
+      "expected_heading": "EQS Basics",
+      "answer_keywords": ["EQS"]
+    },
+    {
+      "id": "sec-006",
+      "category": "section-filtered",
+      "query": "Hair groom rendering and hair card generation",
+      "section": "Rendering",
+      "relevant": {
+        "hair-card-generator-for-grooms-in-unreal-engine": 2,
+        "creating-hair-cards-and-lods-using-hair-card-generator": 1
+      },
+      "expected_heading": "",
+      "answer_keywords": ["Hair"]
+    },
+    {
+      "id": "neg-001",
+      "category": "negative",
+      "query": "Unity MonoBehaviour Start and Update lifecycle methods",
+      "section": "",
+      "relevant": {}
+    },
+    {
+      "id": "neg-002",
+      "category": "negative",
+      "query": "Godot GDScript _physics_process delta parameter",
+      "section": "",
+      "relevant": {}
+    },
+    {
+      "id": "neg-003",
+      "category": "negative",
+      "query": "Unity URP ScriptableRenderPass Execute method",
+      "section": "",
+      "relevant": {}
+    },
+    {
+      "id": "neg-004",
+      "category": "negative",
+      "query": "Unreal Engine 6 Nanite 2.0 release date",
+      "section": "",
+      "relevant": {}
+    },
+    {
+      "id": "neg-005",
+      "category": "negative",
+      "query": "How to write a React useEffect hook with cleanup",
+      "section": "",
+      "relevant": {}
+    },
+    {
+      "id": "neg-006",
+      "category": "negative",
+      "query": "Unreal Engine UQuantumTeleportationSystemComponent API",
+      "section": "",
+      "relevant": {}
+    },
+    {
+      "id": "neg-007",
+      "category": "negative",
+      "query": "Blender Geometry Nodes Mesh to Curve node",
+      "section": "",
+      "relevant": {}
+    },
+    {
+      "id": "neg-008",
+      "category": "negative",
+      "query": "Rust borrow checker lifetime elision rules",
+      "section": "",
+      "relevant": {}
+    }
+  ]
+}

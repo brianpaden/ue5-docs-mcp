@@ -4,18 +4,20 @@
 
 > Application Version: 5.8
 
+Tweak your keyframes and curves by using the Curve Editor and tools within it.
+
 When you want more control over the way your objects are animated, the Curve Editor can be used to modify and fine-tune your keyframes. Using the Curve Editor's graph, you can create new keyframes, edit tangents, and use various built-in tools to adjust your animation curves.
 
-The Curve Editor is used in other tools across the Unreal Editor, such as [Niagara](https://dev.epicgames.com/documentation/unreal-engine/creating-visual-effects-in-niagara-for-unreal-engine?application_version=5.8), Curve Assets, and [Animation Curves](https://dev.epicgames.com/documentation/unreal-engine/animation-curves-in-unreal-engine?application_version=5.8). This guide provides an overview of how to use the Curve Editor within Sequencer, however, many of the features and functions shown will still be compatible within other areas of the editor as well.
+The Curve Editor is used in other tools across the Unreal Editor, such as [Niagara](creating-visual-effects-in-niagara-for-unreal-engine.md), Curve Assets, and [Animation Curves](animation-curves-in-unreal-engine.md). This guide provides an overview of how to use the Curve Editor within Sequencer, however, many of the features and functions shown will still be compatible within other areas of the editor as well.
 
 #### Prerequisites
 
-* You have an understanding of [Sequencer](https://dev.epicgames.com/documentation/unreal-engine/how-to-make-movies-in-unreal-engine?application_version=5.8) and its [Interface](https://dev.epicgames.com/documentation/404).
-* You have an understanding of [Keyframing in Sequencer](https://dev.epicgames.com/documentation/unreal-engine/creating-animation-keyframes-in-unreal-engine?application_version=5.8).
+* You have an understanding of [Sequencer](how-to-make-movies-in-unreal-engine.md) and its [Interface](https://dev.epicgames.com/documentation/404).
+* You have an understanding of [Keyframing in Sequencer](creating-animation-keyframes-in-unreal-engine.md).
 
 ## Curve Editor Overview
 
-The Curve Editor can be opened from Sequencer by clicking the **Curve Editor** button in the [Sequencer Toolbar](https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-toolbar-in-unreal-engine?application_version=5.8).
+The Curve Editor can be opened from Sequencer by clicking the **Curve Editor** button in the [Sequencer Toolbar](sequencer-cinematic-toolbar-in-unreal-engine.md).
 
 ![open curve editor sequencer](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/626a97a0-44f3-430d-9f77-0cd9e819f0ba/opence.png)
 
@@ -23,9 +25,9 @@ Once the Curve Editor is opened, you will see the following view:
 
 ![curve editor](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e559b3cc-c08c-49a3-8609-cfdfe0c70fab/ceoverview.png)
 
-1. [Toolbar](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8#toolbar)
-2. [Outliner](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8#outliner)
-3. [Graph](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8#graph)
+1. [Toolbar](animation-curve-editor-in-unreal-engine.md#toolbar)
+2. [Outliner](animation-curve-editor-in-unreal-engine.md#outliner)
+3. [Graph](animation-curve-editor-in-unreal-engine.md#graph)
 
 ### Toolbar
 
@@ -36,18 +38,18 @@ The Curve Editor Toolbar contains various commands, tools, and options. These ca
 | Name | Icon | Description |
 | --- | --- | --- |
 | **Save** | save | Saves the current sequence and any subscenes or shots. |
-| **View Modes** | view mode | Opens a dropdown menu for the Curve Editor [View Modes](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8#viewmodes). |
+| **View Modes** | view mode | Opens a dropdown menu for the Curve Editor [View Modes](animation-curve-editor-in-unreal-engine.md#viewmodes). |
 | **Zoom to Fit** | zoom to fit | Frames and zooms in on the selected keyframes. If no keyframes are selected, then all viewable keyframes within the Graph view will be framed. You can also use the **F** hotkey for this command. |
 | **Focus Playhead** | focus playhead | Focuses the graph view on the [Playhead](https://dev.epicgames.com/documentation/404) without changing zoom level. You can also use the **A** hotkey for this command. |
 | **Zoom to Playback Range** | zoom to playback range | Focuses the graph view so that all keyframes are visible, including the start and end frames of the sequence. |
-| **Curve Options** | curve options | Opens a menu where you can set the following commands:   * **Tangent Visibility**, which controls how [Tangents](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8#editing tangents) are drawn in the graph. You can choose from:    + **All Tangents**, which causes all keyframes to display their tangents, regardless of whether they are selected or not.   + **Selected Keys**, which only displays tangents on selected keyframes.   + **No Tangents**, which disables all drawing of tangents. * **Auto Frame Curves**, which causes automatic framing and zooming of all visible keyframes on a curve when it is selected from the [Outliner](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8#outliner). * **Snap Time to Selection**, which moves the Playhead to the selected keyframe's time. If multiple keyframes are selected, the Playhead moves to the left-most keyframe. * **Buffered Curves**, which enables or disables drawing [buffered curves](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8#buffercurves) in the graph. * **Curve Tooltips**, which shows a tooltip for a curve's name, time, and value when hovering your cursor over it in the graph. curve tooltips |
+| **Curve Options** | curve options | Opens a menu where you can set the following commands:   * **Tangent Visibility**, which controls how [Tangents](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8#editing tangents) are drawn in the graph. You can choose from:    + **All Tangents**, which causes all keyframes to display their tangents, regardless of whether they are selected or not.   + **Selected Keys**, which only displays tangents on selected keyframes.   + **No Tangents**, which disables all drawing of tangents. * **Auto Frame Curves**, which causes automatic framing and zooming of all visible keyframes on a curve when it is selected from the [Outliner](animation-curve-editor-in-unreal-engine.md#outliner). * **Snap Time to Selection**, which moves the Playhead to the selected keyframe's time. If multiple keyframes are selected, the Playhead moves to the left-most keyframe. * **Buffered Curves**, which enables or disables drawing [buffered curves](animation-curve-editor-in-unreal-engine.md#buffercurves) in the graph. * **Curve Tooltips**, which shows a tooltip for a curve's name, time, and value when hovering your cursor over it in the graph. curve tooltips |
 | **Time and Value Fields** | time and value | These property fields display the **Time** and **Value** of the selected keyframe. You can edit these properties directly by typing in new values. |
 | **Selection Mode** | select | Enables normal keyframe and tangent selection and editing. You can also use the **Q** hotkey for this command. |
-| **Transform Mode** | transform | Enables the [Transform Tool](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8#transformtool) for editing keyframes. You can also use the **Ctrl + T** hotkey for this command. |
-| **Retime Mode** | retime | Enables the [Retime Tool](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8#retimetool), which activates a lattice manipulation mode for adjusting keyframe times. You can also use the **Ctrl + E** hotkey to enable this command. |
-| **Multi Select Mode** | multi select | Enables the [Multi Select Tool](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8#multiselecttool), which activates a scaling mode for selected groups of keyframes based on an adjustable pivot. You can also use the **Ctrl + M** hotkey to enable this command. |
-| **Time Snapping** | time snap | Enables keyframe [snapping](https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-toolbar-in-unreal-engine?application_version=5.8#snapping) on horizontal (time) increments in the graph.  The snap increments are based on Sequencer's [Frames Per Second](https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-toolbar-in-unreal-engine?application_version=5.8#framespersecond) if you are using the Curve Editor from Sequencer. Otherwise, you can click the nearby dropdown menu to select a custom time-based snapping increment. curve editor time snapping |
-| **Value Snapping** | value snap | Enables keyframe [snapping](https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-toolbar-in-unreal-engine?application_version=5.8#snapping) on vertical (value) increments in the graph. You can select the nearby dropdown menu to select a custom value-based snapping increment, as well as adjust the display of the graph lines. curve editor value snapping |
+| **Transform Mode** | transform | Enables the [Transform Tool](animation-curve-editor-in-unreal-engine.md#transformtool) for editing keyframes. You can also use the **Ctrl + T** hotkey for this command. |
+| **Retime Mode** | retime | Enables the [Retime Tool](animation-curve-editor-in-unreal-engine.md#retimetool), which activates a lattice manipulation mode for adjusting keyframe times. You can also use the **Ctrl + E** hotkey to enable this command. |
+| **Multi Select Mode** | multi select | Enables the [Multi Select Tool](animation-curve-editor-in-unreal-engine.md#multiselecttool), which activates a scaling mode for selected groups of keyframes based on an adjustable pivot. You can also use the **Ctrl + M** hotkey to enable this command. |
+| **Time Snapping** | time snap | Enables keyframe [snapping](sequencer-cinematic-toolbar-in-unreal-engine.md#snapping) on horizontal (time) increments in the graph.  The snap increments are based on Sequencer's [Frames Per Second](sequencer-cinematic-toolbar-in-unreal-engine.md#framespersecond) if you are using the Curve Editor from Sequencer. Otherwise, you can click the nearby dropdown menu to select a custom time-based snapping increment. curve editor time snapping |
+| **Value Snapping** | value snap | Enables keyframe [snapping](sequencer-cinematic-toolbar-in-unreal-engine.md#snapping) on vertical (value) increments in the graph. You can select the nearby dropdown menu to select a custom value-based snapping increment, as well as adjust the display of the graph lines. curve editor value snapping |
 | **Lock Axis** | lock axis | Opens a dropdown menu for selecting which axis to lock keyframe movements to.   * **Both** is the default value and allows keyframe movement in all directions in the graph. * **X Only** restricts keyframe movement along the horizontal (time) axis only. * **Y Only** restricts keyframe movement along the vertical (value) axis only. |
 | **Cubic (Auto) Tangent** | auto tangent | Sets the selected keyframes to interpolate automatically, causing the curve's tangents to adjust based on the location of neighboring keyframes in the graph. curve editor cubic auto tangent |
 | **Cubic (User) Tangent** | custom tangent | Sets the selected keyframes to use user-defined tangent angles. Whenever you adjust a tangent angle, the keyframe will automatically switch to this mode. curve editor cubic user tangent |
@@ -55,11 +57,11 @@ The Curve Editor Toolbar contains various commands, tools, and options. These ca
 | **Linear Tangent** | linear tangent | Sets the selected keyframes to use linear tangent angles. This causes the incoming and outgoing tangents to always face their respective neighbors, resulting in abrupt changes when reaching each keyframe. curve editor linear tangent |
 | **Constant Tangent** | stepped tangent | Sets the selected keyframe to use stepped tangent angles, causing keyframes to maintain their value until reaching the next keyframe. curve editor constant tangent |
 | **Weighted Tangents** | weighted tangent | Sets the selected keyframe to use weighted tangent angles, causing tangents to use user-defined lengths which determines the influence that tangent angle exerts over its neighboring keyframe tangents. curve editor weighted tangent |
-| **Pre Infinity Settings** | pre infinity | Opens a dropdown menu for selecting the [Pre-Infinity](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8#preandpostinfinity) behavior of the selected keyframe or curve. |
-| **Post Infinity Settings** | post infinity | Opens a dropdown menu for selecting the [Post-Infinity](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8#preandpostinfinity) behavior of the selected keyframe or curve. |
+| **Pre Infinity Settings** | pre infinity | Opens a dropdown menu for selecting the [Pre-Infinity](animation-curve-editor-in-unreal-engine.md#preandpostinfinity) behavior of the selected keyframe or curve. |
+| **Post Infinity Settings** | post infinity | Opens a dropdown menu for selecting the [Post-Infinity](animation-curve-editor-in-unreal-engine.md#preandpostinfinity) behavior of the selected keyframe or curve. |
 | **Flatten Tangent** | flatten tangent | Flattens the tangents of the selected keyframes horizontally. curve editor flatten tangent |
 | **Straighten Tangent** | straighten tangent | When using **Broken Tangents** on a keyframe, selecting this will straighten the tangent angles, but not unbreak them. The angles will straighten along an average angle between the two broken tangents. |
-| **Filter Tool** | filter | Opens the [Filter Tool](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8#filtertool) window, where you can **bake**, **simplify**, and perform other curve functions. |
+| **Filter Tool** | filter | Opens the [Filter Tool](animation-curve-editor-in-unreal-engine.md#filtertool) window, where you can **bake**, **simplify**, and perform other curve functions. |
 
 ### Outliner
 
@@ -67,7 +69,7 @@ The Curve Editor Outliner contains header information for all animatable tracks 
 
 ![curve editor outliner](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e8eec432-df76-47a0-8e35-415f409a4151/outliner.png)
 
-Selecting entries from the list automatically filters and frames the [Graph View](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8#graph) to only display curves from that selection and any children. You can disable the auto-framing behavior by disabling **Auto Frame Curves** from the **Curve Options** toolbar menu.
+Selecting entries from the list automatically filters and frames the [Graph View](animation-curve-editor-in-unreal-engine.md#graph) to only display curves from that selection and any children. You can disable the auto-framing behavior by disabling **Auto Frame Curves** from the **Curve Options** toolbar menu.
 
 ![outliner filter selection](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6d1b1dd4-e6c5-4c75-a492-071deb861165/outlinerselectfilter.gif)
 
@@ -78,9 +80,9 @@ You can also use the search bar to search for entries to narrow down the list. A
 Contents displayed in the outliner are determined by what tracks you have selected from Sequencer. Selecting tracks in the Sequencer window will cause only the selected tracks to appear in the Curve Editor Outliner. Deselecting all tracks in Sequencer will cause all contents to appear in the Curve Editor.
 
 ![outliner sequencer select filter](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/de6a7e70-29d5-408f-86ab-8e57dbacf310/outlinerselectfilter2.gif)
-
-
-You can disable this selection matching and filtering behavior by disabling **Synchronize Curve Editor Selection** and **Isolate Curve Editor to Selection** in the [Sequencer Editor Preferences](https://dev.epicgames.com/documentation/unreal-engine/cinematic-editor-and-project-settings-in-unreal-engine?application_version=5.8) window.
+> [!NOTE]
+>
+> You can disable this selection matching and filtering behavior by disabling **Synchronize Curve Editor Selection** and **Isolate Curve Editor to Selection** in the [Sequencer Editor Preferences](cinematic-editor-and-project-settings-in-unreal-engine.md) window.
 
 ### Graph
 
@@ -90,7 +92,7 @@ The Curve Editor Graph contains a two-dimensional display of your keyframes, and
 
 ## Graph Navigation
 
-There are several ways to navigate within the graph, as well as different [View Modes](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8#viewmodes) you can use for representing curve data.
+There are several ways to navigate within the graph, as well as different [View Modes](animation-curve-editor-in-unreal-engine.md#viewmodes) you can use for representing curve data.
 
 ### Panning
 
@@ -174,7 +176,7 @@ When copying and pasting keys, they will paste at their original value and relat
 
 ![copy paste curve keys](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/734f6d56-5686-414b-bd56-d00e1c034204/copypaste1.gif)
 
-Depending on which curve you have selected and filtered in the [Outliner](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8#outliner), the paste operation will occur on all curves within the current view.
+Depending on which curve you have selected and filtered in the [Outliner](animation-curve-editor-in-unreal-engine.md#outliner), the paste operation will occur on all curves within the current view.
 
 ![copy paste all curves](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/fdbd9fc8-432d-4337-985d-d2b25c629d7c/copypaste2.gif)
 
@@ -187,11 +189,11 @@ If multiple curves are within the current view and you want to paste on only one
 When selecting your keyframes, they will display their **tangent** information. Tangents are lines that control the incoming and outgoing direction of the curve as it reaches the keyframe. You can select either side of the tangent handle and edit them to control the curve trajectory from that keyframe.
 
 ![tangents](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e65287a9-44ad-4875-ac9a-de33ebdbf3c8/tangents.png)
-
-
-Depending on your **Tangent Visibility** settings in the **Curve Options** menu, your tangents may be displayed differently. Ensure this is set to **Selected Keys** for the default behavior.
-
-![tangent visibility](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bfab5d17-9af8-4ec1-a6be-6a78800a02e6/tangentsettings.png)
+> [!NOTE]
+>
+> Depending on your **Tangent Visibility** settings in the **Curve Options** menu, your tangents may be displayed differently. Ensure this is set to **Selected Keys** for the default behavior.
+>
+> ![tangent visibility](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/bfab5d17-9af8-4ec1-a6be-6a78800a02e6/tangentsettings.png)
 
 To edit a Tangent, first select a keyframe, then select the tangent handle and drag it around in the graph. Similar to moving keyframes, you can also use the **MMB** to move the tangent relative to your cursor position.
 
@@ -209,7 +211,7 @@ Holding the **Shift** key while moving your tangents will snap them to the neare
 
 ![snap tangent angle](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a2ef4373-2a30-49e7-a587-8fbc472e3f13/edittangent3.gif)
 
-Various tangent modes are located in the **toolbar**, and can be used to change the tangent angle of the selected keyframe. Reference the [Toolbar](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8#toolbar) section in this document to view their behaviors.
+Various tangent modes are located in the **toolbar**, and can be used to change the tangent angle of the selected keyframe. Reference the [Toolbar](animation-curve-editor-in-unreal-engine.md#toolbar) section in this document to view their behaviors.
 
 ![tangent mode](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/95323132-15b5-40fe-ab6a-e5b18f95b2c3/tangentmodes.png)
 
@@ -236,9 +238,9 @@ After a curve is stored, you can make any edits you want to the curve. Keyframes
 You can also **Swap** your curves, which restores the curve but also stores the changes you just made. To do this, right-click the curve and select **Swap Buffered Curves onto Selected Curves**.
 
 ![swap buffered curve](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/205ec306-acf4-459b-8e8a-a3ad836004a9/storecurve6.gif)
-
-
-Stored curves are lost whenever you close the Sequencer window.
+> [!NOTE]
+>
+> Stored curves are lost whenever you close the Sequencer window.
 
 ### Pre and Post Infinity
 
@@ -246,7 +248,7 @@ Curves also contain rules for how they should behave in the timeframes before an
 
 ![pre post infinity](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/b4fdf7ed-0a64-4219-b389-0c8dac51f516/infinity1.png)
 
-You can access the Pre and Post Infinity settings for your curves by clicking the **Pre** or **Post Infinity** buttons in the [**Toolbar**](https://dev.epicgames.com/documentation/unreal-engine/animation-curve-editor-in-unreal-engine?application_version=5.8#toolbar), or by right-clicking a curve segment and selecting **Pre-Infinity** and **Post-Infinity**. Both methods require you have a keyframe selected from the curve you want to adjust .
+You can access the Pre and Post Infinity settings for your curves by clicking the **Pre** or **Post Infinity** buttons in the [**Toolbar**](animation-curve-editor-in-unreal-engine.md#toolbar), or by right-clicking a curve segment and selecting **Pre-Infinity** and **Post-Infinity**. Both methods require you have a keyframe selected from the curve you want to adjust .
 
 ![pre post infinity menu](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/9f9847d7-4422-4685-baf5-cd47af2b5461/infinity2.png)
 
@@ -351,24 +353,24 @@ The **Pivot Type** property controls the placement of the scale pivot point, whi
 The Filter Tool contains various filters and commands with which you can **Bake**, **Smooth**, and perform other operations to your curves. To open the Filter Tool window, click the **Filter Tool** button in the toolbar.
 
 ![curve editor filter tool](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/6ffa6baf-0a16-4f79-a985-9a8ff63416f6/filtertool.png)
-
-
-When performing filter commands, the commands will only apply to the keyframes and curves you have selected in the graph.
+> [!NOTE]
+>
+> When performing filter commands, the commands will only apply to the keyframes and curves you have selected in the graph.
 
 #### Bake
 
 Baking causes new linear keyframes to be created along your curve selection at a specified interval when clicking **Apply**.
 
 ![curve editor bake keyframes](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/13287799-365e-4de8-b1c5-ee5b3bc0d615/bake1.gif)
-
-
-When baking a curve section, only the section between your keyframe selections will be baked. In the above example you can see curve sections outside of the selection are not being baked.
+> [!NOTE]
+>
+> When baking a curve section, only the section between your keyframe selections will be baked. In the above example you can see curve sections outside of the selection are not being baked.
 
 Bake has the following properties:
 
 | Name | Description |
 | --- | --- |
-| **Use Frame Bake** | If this is enabled, then keyframes will be baked according to the [Frames Per Second](https://dev.epicgames.com/documentation/unreal-engine/sequencer-cinematic-toolbar-in-unreal-engine?application_version=5.8#framespersecond) value of the sequence. |
+| **Use Frame Bake** | If this is enabled, then keyframes will be baked according to the [Frames Per Second](sequencer-cinematic-toolbar-in-unreal-engine.md#framespersecond) value of the sequence. |
 | **Bake Interval in Frames** | The interval to bake keyframes relative to the framerate of the sequence. A value of **1** will bake every frame, and higher number values will skip that number of frames. |
 | **Bake Interval in Seconds** | If **Use Frame Bake** is disabled, then this will be the seconds-based interval to bake keyframes. |
 

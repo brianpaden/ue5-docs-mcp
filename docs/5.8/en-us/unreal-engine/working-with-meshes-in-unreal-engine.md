@@ -4,11 +4,13 @@
 
 > Application Version: 5.8
 
+A guide on how Modeling Mode creates and handles meshes.
+
 **Modeling Mode** is an editor mode that provides you with the tools to create and edit your own 3D mesh directly in Unreal Engine. Although Modeling Mode works similarly to other modeling software, there are a few key differences in how the editor mode creates new meshes and handles editing that you should know before you begin working with it.
 
 #### Prerequisite Topics
 
-To better understand and use the content of this page, familiarize yourself with Modeling Mode by reading the [Modeling Mode Overview](https://dev.epicgames.com/documentation/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.8) documentation.
+To better understand and use the content of this page, familiarize yourself with Modeling Mode by reading the [Modeling Mode Overview](modeling-mode-in-unreal-engine.md) documentation.
 
 ## Output Type
 
@@ -22,7 +24,7 @@ Unreal Engine uses the **Output Type** specified in the **Modeling** panel when 
 
 ### Static Mesh
 
-A [Static Mesh](https://dev.epicgames.com/documentation/unreal-engine/static-mesh-actors-in-unreal-engine?application_version=5.8) is a type of **Actor** that represents 3D geometry. When you select Static Mesh as the type, the Actor is saved in your **Content Browser** as an **Asset**, and an Actor instance is placed in the Level.
+A [Static Mesh](static-mesh-actors-in-unreal-engine.md) is a type of **Actor** that represents 3D geometry. When you select Static Mesh as the type, the Actor is saved in your **Content Browser** as an **Asset**, and an Actor instance is placed in the Level.
 
 ![Static Mesh Instance in Modeling Mode](https://dev.epicgames.com/community/api/documentation/image/a784c7d7-4362-42f2-8e0b-4344f5fa3d50)
 
@@ -32,11 +34,11 @@ When you accept new edits, the original Static Mesh is updated. These updates ap
 
 To properly create a copy saved separately in the Content Browser, you can use the **MshDup** (Mesh Duplicate) tool. Using this tool to clone your Static Mesh before you start modeling will ensure that the original Asset remains intact and make it possible to change only individual Static Meshes in your world as needed.
 
-Modeling Mode saves new Static Mesh based on the settings in the Modeling Mode section of the [Project Settings](https://dev.epicgames.com/documentation/unreal-engine/working-with-meshes-in-unreal-engine?application_version=5.8#modeling-mode-project-settings). You can quickly customize settings using the [New Asset Location](https://dev.epicgames.com/documentation/unreal-engine/working-with-meshes-in-unreal-engine?application_version=5.8#modeling-mode-quick-settings) property in the Modeling Mode Quick Settings.
+Modeling Mode saves new Static Mesh based on the settings in the Modeling Mode section of the [Project Settings](working-with-meshes-in-unreal-engine.md#modeling-mode-project-settings). You can quickly customize settings using the [New Asset Location](working-with-meshes-in-unreal-engine.md#modeling-mode-quick-settings) property in the Modeling Mode Quick Settings.
 
 ### Dynamic Mesh
 
-A [Dynamic Mesh](https://dev.epicgames.com/documentation/unreal-engine/geometry-scripting-users-guide-in-unreal-engine?application_version=5.8#dynamic-mesh-actor) is an Actor that visually represents a Static Mesh; however, their functions differ. Dynamic Meshes are saved in the **Level** instead of the Content Browser since it is not an [Asset](https://dev.epicgames.com/documentation/unreal-engine/assets-and-content-packs-in-unreal-engine?application_version=5.8).
+A [Dynamic Mesh](geometry-scripting-users-guide-in-unreal-engine.md#dynamic-mesh-actor) is an Actor that visually represents a Static Mesh; however, their functions differ. Dynamic Meshes are saved in the **Level** instead of the Content Browser since it is not an [Asset](assets-and-content-packs-in-unreal-engine.md).
 
 [Video: 1_abab1hfh](https://dev.epicgames.com/community/api/cms/videos/1_abab1hfh/embed.html)
 
@@ -57,7 +59,7 @@ You can use the **Convert** tool to change a Dynamic Mesh to a Static Mesh or Vo
 
 A **Volume** is a type of Actor you can use to alter the behavior of areas in your Level. When selected, the standard **Volume Types** become available.
 
-To learn about the Volume Types, refer to the [Volume Actors in Unreal Engine](https://dev.epicgames.com/documentation/unreal-engine/volume-actors-in-unreal-engine?application_version=5.8) documentation.
+To learn about the Volume Types, refer to the [Volume Actors in Unreal Engine](volume-actors-in-unreal-engine.md) documentation.
 
 When creating a new Volume using either the Shapes or Create category, the mesh appears similar to a Static or Dynamic Mesh. Once you select Accept, the mesh is represented as a traditional Volume (a 3D outline).
 
@@ -120,7 +122,7 @@ _Click image for full size._
 | **Enable Ray Tracing While Editing** | Enables Ray Tracing when using Modeling Mode tools. This affects the performance of tools with real time feedback, such as 3D Sculpting. |
 | **Enable Ray Tracing** | Enables Ray Tracing for new assets created using the Modeling Mode tools, if support is optional. |
 | **Enable Collision** | Enables collision for new meshes created using the Modeling Mode tools. |
-| **Collision Mode** | Determines the default Collision Mode for new meshes created using the Modeling Mode tools. The following options are available: Project Default Simple and Complex Use Simple as Complex Use Complex as Simple For more information on these settings, refer to [Simple versus Complex Collision](https://dev.epicgames.com/documentation/unreal-engine/simple-versus-complex-collision-in-unreal-engine?application_version=5.8). |
+| **Collision Mode** | Determines the default Collision Mode for new meshes created using the Modeling Mode tools. The following options are available: Project Default Simple and Complex Use Simple as Complex Use Complex as Simple For more information on these settings, refer to [Simple versus Complex Collision](simple-versus-complex-collision-in-unreal-engine.md). |
 
 ## Modeling Mode Quick Settings
 

@@ -1,6 +1,6 @@
 # Set Control Vector
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/SetControlVector
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/setcontrolvector
 
 > Application Version: 5.8
 

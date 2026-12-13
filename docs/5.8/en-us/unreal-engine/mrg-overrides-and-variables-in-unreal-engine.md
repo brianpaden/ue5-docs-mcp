@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn how parameters are set and how you can override them at different levels.
+
 ## Settings Override
 
 Each node has its own set of applicable parameters.

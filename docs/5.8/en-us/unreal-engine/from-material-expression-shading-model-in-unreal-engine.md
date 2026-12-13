@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Using the From Material Expression Shading Model to combine multiple shading models in a single Material.
+
 The **From Material Expression** Shading Model is an advanced feature enabling you to combine multiple Shading Models within a single Material (or Material Instance) through logic in the Material Graph.
 
 ![From Material Expression](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/edea5490-4370-4e01-9663-df8beee5fda7/lead-image.png)
@@ -14,7 +16,7 @@ When the **From Material Expression** Shading Model is enabled, you can blend be
 
 To use multiple Shading Models in a single Material, you must first set the Shading Model property to **From Material Expression** in the Details panel.
 
-1. Click anywhere in the background of the Material Graph, or select the [Main Material Node](https://dev.epicgames.com/documentation/unreal-engine/using-the-main-material-node-in-unreal-engine?application_version=5.8) to display the Material Properties in the Details panel.
+1. Click anywhere in the background of the Material Graph, or select the [Main Material Node](using-the-main-material-node-in-unreal-engine.md) to display the Material Properties in the Details panel.
 2. In the **Details Panel**, use the **Shading Model** drop-down menu to select **From Material Expression.** When From Material Expression is selected, the **Shading Model** pin on the Main Material Node changes to white, indicating that it is enabled.
 
    ![Shading Model From Material Expression](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2699a05c-5fad-4506-8d9c-bc58274c89f0/shading-model-pin.png)
@@ -38,7 +40,9 @@ When multiple Shading Models are used in your Material Graph, they are convienen
 
 This example shows a Material that is using both the Default Lit and Clear Coat Shading Models.
 
-Keep in mind that this list only shows Shading Models set in the Material Graph and does not always represent what is actually compiled. **Switch** nodes can be used to remove entire parts of the graph, including Shading Models. For examples of this, see the [Material Switch Nodes](https://dev.epicgames.com/documentation/unreal-engine/from-material-expression-shading-model-in-unreal-engine?application_version=5.8#switchnodes) section below.
+> [!NOTE]
+>
+> Keep in mind that this list only shows Shading Models set in the Material Graph and does not always represent what is actually compiled. **Switch** nodes can be used to remove entire parts of the graph, including Shading Models. For examples of this, see the [Material Switch Nodes](from-material-expression-shading-model-in-unreal-engine.md#switchnodes) section below.
 
 ## Blending Multiple Shading Models
 
@@ -48,9 +52,13 @@ The following sections provide three different ways to blend between Shading Mod
 
 The most straightforward way to create a per-pixel blend between two different Shading Models is to use a **Set Material Attributes** expression to define each surface, and then blend them using the **BlendMaterialAttriutes** node.
 
-This example assumes some knowledge of how to use the **Material Attributes** workflow to define the physical attributes of a Material. If you are unfamilar with this process, read the documentation on [Material Attributes Expressions](https://dev.epicgames.com/documentation/unreal-engine/material-attributes-expressions-in-unreal-engine?application_version=5.8).
+> [!NOTE]
+>
+> This example assumes some knowledge of how to use the **Material Attributes** workflow to define the physical attributes of a Material. If you are unfamilar with this process, read the documentation on [Material Attributes Expressions](material-attributes-expressions-in-unreal-engine.md).
 
 In the example below, a checkerboard texture is plugged into the **Alpha** input on the **BlendMaterialAttriubtes** node to mask between the **Default Lit** and **Clear Coat** Shading Models in each set of Material Attributes.
+
+![Blend Material Attriubes example](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/129d77aa-8ae2-47ae-a721-07d0ad857986/blend-material-attributes-example.png)
 
 Click image for full size.
 
@@ -63,7 +71,11 @@ Use the following steps to create a Material like the one above.
    ![Material Properties settings](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/8de75c92-dbd4-407c-8200-19a4f451fa24/material-properties.png)
 2. Use the **SetMaterialAttributes** Expression to define each of the two surface types. Select the **SetMaterialAttributes** node in the Material Graph, and click the **Add Element** icon in the Details panel. Add a **Shading Model** input pin to both SetMaterialAttributes nodes in your graph. After you define both Materials, add a **BlendMaterialAttributes** node to blend between the two sets of attributes. Connect the **BlendMaterialAttributes** expression to the **Material Attributes** output node. This process is shown in the video below.
 
-The full Material Graph used in this example is pictured below. The carbon fiber normal map texture used in the **Clear Coat** part of the graph is available for download on the [Clear Coat with Dual Normals](https://dev.epicgames.com/documentation/unreal-engine/using-dual-normals-with-clear-coat-in-unreal-engine?application_version=5.8) page.
+   [Video: 1\_hl89c4pp](https://dev.epicgames.com/community/api/cms/videos/1_hl89c4pp/embed.html)
+
+The full Material Graph used in this example is pictured below. The carbon fiber normal map texture used in the **Clear Coat** part of the graph is available for download on the [Clear Coat with Dual Normals](using-dual-normals-with-clear-coat-in-unreal-engine.md) page.
+
+![Per-pixel blend Material Graph](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2a7c1e29-6152-4790-8c9d-8efc5076860e/full-material-graph.png)
 
 Click image for full size.
 
@@ -74,9 +86,9 @@ When the Material is applied to a Static Mesh, it uses only a single draw call t
 You can also use an **If** Material Expression to blend between Shading Models within the same set of Material Attributes. The **If** expression compares the float values in the **A and B** inputs, and outputs a different results based on whether the value in A is greater than, equal to, or less than B. In the example below, this logic is used to select between the two Shading Models in the graph.
 
 ![Per-pixel blend with If expression](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0729f1b8-493f-4d6e-a6ad-ac2aafd88aba/shading-model-if-blend.png)
-
-
-If no value is set for **B**, it defaults to a value of **0**. You can set a hardcoded value in the **Details** panel, use another float vlaue derived from a texture, constant, or Scalar parameter for the **B** input to control it within a Material Instance. This example uses a Constant value of 0.5 for the **B** value.
+> [!TIP]
+>
+> If no value is set for **B**, it defaults to a value of **0**. You can set a hardcoded value in the **Details** panel, use another float vlaue derived from a texture, constant, or Scalar parameter for the **B** input to control it within a Material Instance. This example uses a Constant value of 0.5 for the **B** value.
 
 In the comparison below, the If expression evaluates the value of **B** against **A** to set the shading model to either **Default Lit** or **Clear Coat**. If the float value of **A** is greater than that of **B**, **Default Lit** is used, if **A** is less than **B**, **Clear Coat** is used.
 
@@ -97,6 +109,8 @@ Use the available **Switch** nodes below to control functionality and quality of
 
 In the graph and comparison below, a **Static Switch** expression sets the shading model to **Default Lit** when set to `True` and **Clear Coat** when set to `False`.
 
+![Image](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e94b978e-1e07-49b3-9d49-96df34136db1/staticswitch_mat.png)
+
 Click image for full size.
 
 ![Static Switch = True | Default Lit Shading Model](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/c18eab7c-4cf2-4768-a980-684f9ede971a/staticswitch_truea.png)
@@ -107,7 +121,9 @@ Click image for full size.
 
 Material Instancing is fully supported enabling you to setup and use logic in your Material Graph to drive parameters and variables to set which shading model(s) is used.
 
-Keep in mind that the Material Instance's shading model is shown as **From Material Expression** and it can be overridden to a static shading model. However, you cannot override a Material Instance's shading model to be **From Material Expression.** It will silently fail and do nothing.
+> [!NOTE]
+>
+> Keep in mind that the Material Instance's shading model is shown as **From Material Expression** and it can be overridden to a static shading model. However, you cannot override a Material Instance's shading model to be **From Material Expression.** It will silently fail and do nothing.
 
 ## Additional Information
 

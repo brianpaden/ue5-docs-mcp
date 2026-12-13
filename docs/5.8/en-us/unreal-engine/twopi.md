@@ -1,6 +1,6 @@
 # TwoPi
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/TwoPi
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/twopi
 
 > Application Version: 5.8
 

@@ -1,8 +1,10 @@
 # LogX
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/LogX
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/logx
 
 > Application Version: 5.8
+
+LogX (v1) Log for a specific base ( Log[Base](A) ) If base is negative or zero returns 0
 
 ### Description
 

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Information to help you package and run your ASIS project on an android device.
+
 Once you’ve got your Android Single Instance Service (ASIS) project setup, you’ll want to package its contents.
 
 ## Package the Project
@@ -34,58 +36,24 @@ The example client app — when **Compile ASISProject** is checked in the projec
 
 You can open the Example Client in Android Studio, or build it from the command line using the following command:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "cd {Project}\\Binaries\\Android\\ExampleUseCase_{Project}\\\ngradlew assembleDebug\n",
-  "lines_of_code": 2,
-  "id": 223558,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMjM1NTgsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo1Mjo0MiswMDowMCJ9--29f9246804e4a4604f34938a51020e797b3115af51cd579d15622872ccadd7ec",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+cd {Project}\Binaries\Android\ExampleUseCase_{Project}\
+gradlew assembleDebug
 ```
 
 Output APK:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "console_output",
-  "title": "",
-  "code_preview": "{Project}\\Binaries\\Android\\ExampleUseCase_{Project}\\app\\build\\outputs\\apk\\debug\\app-debug.apk\n",
-  "lines_of_code": 1,
-  "id": 223559,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMjM1NTksInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo1Mjo0MiswMDowMCJ9--c530f48c7813f1fddff2e2b113b34e1c7d78d2ac8f6665a841cbecb8bb1a1549",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```text
+{Project}\Binaries\Android\ExampleUseCase_{Project}\app\build\outputs\apk\debug\app-debug.apk
 ```
 
 Install both APKs on the device:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "command_line",
-  "title": "",
-  "code_preview": "adb install {Project}.apk\nadb install app-debug.apk",
-  "lines_of_code": 2,
-  "id": 223560,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoyMjM1NjAsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMTo1Mjo0MiswMDowMCJ9--acbc5d2bed17b4539edc083f19455c888202ce235125a1945d28efa50b6f67d5",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```shell
+adb install {Project}.apk
+adb install app-debug.apk
 ```
 
-Now, you can launch the client. Use its controls (such as Activate View1, Activate View2, and so on) to bind surfaces to the running Unreal service. It’ll allow you to see multiple views rendered by the single engine instance that is running.
+Now, you can launch the client. Use its controls (such as Activate View1, Activate View2, and so on) to bind surfaces to the running Unreal Engine service. It’ll allow you to see multiple views rendered by the single engine instance that is running.
 
-![Image](https://dev.epicgames.com/community/api/documentation/image/634e6787-bb42-48d0-8634-1b21c96907ed)
+![Image](https://dev.epicgames.com/community/api/documentation/image/e91a7247-c4e0-4bb2-aacb-1f03b977d799)

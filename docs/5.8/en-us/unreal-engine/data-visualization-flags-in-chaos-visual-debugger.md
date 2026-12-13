@@ -4,44 +4,25 @@
 
 > Application Version: 5.8
 
-To help you identify unusual physics behavior, **[Chaos Visual Debugger](https://dev.epicgames.com/documentation/unreal-engine/chaos-visual-debugger-in-unreal-engine?application_version=5.8)** (**CVD**) provides debug draw tools to visualize aspects of your application that are not normally visible during runtime.
+Understand data visualization flags in Chaos Visual Debugger.
+
+To help you identify unusual physics behavior, **[Chaos Visual Debugger](chaos-visual-debugger-in-unreal-engine.md)** (**CVD**) provides debug draw tools to visualize aspects of your application that are not normally visible during runtime.
 
 You can control which debug draw tools are visualized in the viewport by toggling data flags. Data flags are organized into the following categories:
 
-- [Collision Data](https://dev.epicgames.com/documentation/unreal-engine/data-visualization-flags-in-chaos-visual-debugger?application_version=5.8#collisions)
-- [Scene Queries](https://dev.epicgames.com/documentation/unreal-engine/data-visualization-flags-in-chaos-visual-debugger?application_version=5.8#scene-queries)
-- [Particle Data](https://dev.epicgames.com/documentation/unreal-engine/data-visualization-flags-in-chaos-visual-debugger?application_version=5.8#particle-data)
-- [Joint Constraints](https://dev.epicgames.com/documentation/unreal-engine/data-visualization-flags-in-chaos-visual-debugger?application_version=5.8#joint-constraints)
-- [Character Ground Constraints](https://dev.epicgames.com/documentation/unreal-engine/data-visualization-flags-in-chaos-visual-debugger?application_version=5.8#character-ground-constraints)
-- [Generic Debug Draw Data](https://dev.epicgames.com/documentation/unreal-engine/data-visualization-flags-in-chaos-visual-debugger?application_version=5.8#generic-debug-draw-data)
-- [Acceleration Structures](https://dev.epicgames.com/documentation/unreal-engine/data-visualization-flags-in-chaos-visual-debugger?application_version=5.8#acceleration-structures-data)
-- [Common Show Flags](https://dev.epicgames.com/documentation/unreal-engine/data-visualization-flags-in-chaos-visual-debugger?application_version=5.8#common-show-flags)
+- [Collision Data](data-visualization-flags-in-chaos-visual-debugger.md#collisions)
+- [Scene Queries](data-visualization-flags-in-chaos-visual-debugger.md#scene-queries)
+- [Particle Data](data-visualization-flags-in-chaos-visual-debugger.md#particle-data)
+- [Joint Constraints](data-visualization-flags-in-chaos-visual-debugger.md#joint-constraints)
+- [Character Ground Constraints](data-visualization-flags-in-chaos-visual-debugger.md#character-ground-constraints)
+- [Generic Debug Draw Data](data-visualization-flags-in-chaos-visual-debugger.md#generic-debug-draw-data)
+- [Acceleration Structures](data-visualization-flags-in-chaos-visual-debugger.md#acceleration-structures-data)
+- [Common Show Flags](data-visualization-flags-in-chaos-visual-debugger.md#common-show-flags)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Certain flags, such as <b>Center of Mass</b>, can have a performance impact on CVD. If the debug draw limit is reached, a warning appears in the viewport reading:",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "paragraph",
-      "content": "<code class=\"inline-code\">Max Debug Draw lines limit reached! Try selecting fewer debug draw categories or focus the camera in a narrower area.</code>",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> Certain flags, such as **Center of Mass**, can have a performance impact on CVD. If the debug draw limit is reached, a warning appears in the viewport reading:
+>
+> `Max Debug Draw lines limit reached! Try selecting fewer debug draw categories or focus the camera in a narrower area.`
 
 ## Collision Data
 
@@ -59,28 +40,12 @@ The visualization settings include the following options:
 - **Depth Priority:** Draws data in **worldspace** or in the **foreground** (always on top of any other scene components).
 - **Options for Scale and Radius:** Control the size of debug draw elements, making them easier to see in the viewport.
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "Most data flags include visualization settings that contain similar toggleable features. ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> Most data flags include visualization settings that contain similar toggleable features.
 
 ## Scene Queries
 
-Visualized [scene queries](https://dev.epicgames.com/documentation/unreal-engine/traces-in-unreal-engine---overview?application_version=5.8) (line traces, sweeps, and overlaps) can help you debug cases where you performed a query during runtime but the query didn't find an expected object.
+Visualized [scene queries](traces-in-unreal-engine-overview.md) (line traces, sweeps, and overlaps) can help you debug cases where you performed a query during runtime but the query didn't find an expected object.
 
 To enable scene query data, follow these steps:
 
@@ -98,104 +63,33 @@ To enable particle data, follow these steps:
 2. Choose from the list of data flags to toggle on or off. ![Particle Data Flags](https://dev.epicgames.com/community/api/documentation/image/8d48d5b9-6dd0-47ed-958e-fb3db934b5c3)
 3. Click **Particle Data Visualization Settings** to customize how the data is drawn in the viewport. ![Particle Visualization Settings](https://dev.epicgames.com/community/api/documentation/image/53b5db12-2911-44cc-98fd-6b483b13bf02)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "CVD only records and visualizes <b>physics thread</b> particle data, not <b>game thread</b> particle data. Game thread particle data is not visualized.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> CVD only records and visualizes **physics thread** particle data, not **game thread** particle data. Game thread particle data is not visualized.
 
 ### Geometry
 
-Most particles have both [simple and complex collision geometry](https://dev.epicgames.com/documentation/unreal-engine/simple-versus-complex-collision-in-unreal-engine?application_version=5.8), but only one is used for collision detection.
+Most particles have both [simple and complex collision geometry](simple-versus-complex-collision-in-unreal-engine.md), but only one is used for collision detection.
 
 Options for toggling between simple and complex geometry, and other geometry visualization flags, are located in the Viewport Toolbar under **Show > Geometry Flags** menu.
 
 ![Geometry Visualization Flags](https://dev.epicgames.com/community/api/documentation/image/827f8506-06a4-4562-9ab1-15f250a3e89b)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "tip",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "<b>Query Only</b> geometry is visualized with translucent material. You can click through translucent materials by pressing <b>T </b>(or click <b>Allow Translucent Selection</b> in the Hamburger Menu) to enable or disable translucent selects. ",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!TIP]
+> **Query Only** geometry is visualized with translucent material. You can click through translucent materials by pressing **T** (or click **Allow Translucent Selection** in the Hamburger Menu) to enable or disable translucent selects.
 
 ### Particle Colorization
 
 To increase draw visibility, you can choose to colorize particles using the following modes:
 
 - **None:** Draws particles in default gray.
-- **State:** Colorizes based on a [physics body’s state](https://dev.epicgames.com/documentation/unreal-engine/physics-bodies-reference-for-unreal-engine?application_version=5.8) in a simulation (dynamic, sleeping, kinematic, or static).
-- **Shape Type:** Colorizes based on [collision geometry type](https://dev.epicgames.com/documentation/unreal-engine/simple-versus-complex-collision-in-unreal-engine?application_version=5.8) (simple shapes, convex, heightfield, or trimesh).
+- **State:** Colorizes based on a [physics body’s state](physics-bodies-reference-for-unreal-engine.md) in a simulation (dynamic, sleeping, kinematic, or static).
+- **Shape Type:** Colorizes based on [collision geometry type](simple-versus-complex-collision-in-unreal-engine.md) (simple shapes, convex, heightfield, or trimesh).
 - **Client Server:** Colorizes based on client or server-spawned particles.
 
-```json
-{
-  "type": "sequence_slider",
-  "caption": "State and Default Gray",
-  "images": [
-    {
-      "image_id": 25947768,
-      "storage_key": "e27a71d1-eff0-4a3f-9cd8-44e7e4152095",
-      "context": "documentation",
-      "image": {
-        "id": 25947768,
-        "file_name": "switcher-2.png",
-        "file_size": 739333,
-        "content_type": "image/png",
-        "created_at": "2025-08-18T14:56:54.250+00:00",
-        "height": 680,
-        "width": 1600,
-        "storage_key": "e27a71d1-eff0-4a3f-9cd8-44e7e4152095",
-        "context": "documentation"
-      }
-    },
-    {
-      "image_id": 25947769,
-      "storage_key": "d1e27353-843d-400a-bf20-3f6e08ab3cd0",
-      "context": "documentation",
-      "image": {
-        "id": 25947769,
-        "file_name": "switcher-1.png",
-        "file_size": 723293,
-        "content_type": "image/png",
-        "created_at": "2025-08-18T14:56:54.462+00:00",
-        "height": 680,
-        "width": 1600,
-        "storage_key": "d1e27353-843d-400a-bf20-3f6e08ab3cd0",
-        "context": "documentation"
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+_State and Default Gray_
+
+1. ![Step 1](https://dev.epicgames.com/community/api/documentation/image/e27a71d1-eff0-4a3f-9cd8-44e7e4152095)
+2. ![Step 2](https://dev.epicgames.com/community/api/documentation/image/d1e27353-843d-400a-bf20-3f6e08ab3cd0)
 
 To change the mode and customize the colors, follow these steps:
 
@@ -228,51 +122,14 @@ To enable joint constraint data, follow these steps:
 2. Choose from the list of data flags to toggle on or off. ![Joint Constraint Flags](https://dev.epicgames.com/community/api/documentation/image/0ba4e021-5d82-48c7-ae94-795dfe8ba02e)
 3. Click **Joint Constraint Visualization Settings** to customize how the data is drawn in the viewport. ![Joint Constraint Visualization Flags](https://dev.epicgames.com/community/api/documentation/image/415f01aa-cb92-4bcd-8d97-3ff38b6ee6b7)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "CVD doesn’t record joint constraints by default. To enable it, click the <b>Data Channel</b> dropdown menu in the main toolbar, and check <b>JointConstraints</b>.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 25947755,
-      "caption": "",
-      "alt_text": "Enable Join Constraints",
-      "image": {
-        "id": 25947755,
-        "file_name": "enable-joint-constraints.png",
-        "file_size": 421140,
-        "content_type": "image/png",
-        "created_at": "2025-08-18T14:56:51.905+00:00",
-        "height": 615,
-        "width": 1600,
-        "storage_key": "386e084f-8088-449f-88d7-bc52f9d1cd8e",
-        "context": "documentation"
-      },
-      "storage_key": "386e084f-8088-449f-88d7-bc52f9d1cd8e",
-      "context": "documentation",
-      "width": 1200,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> CVD doesn’t record joint constraints by default. To enable it, click the **Data Channel** dropdown menu in the main toolbar, and check **JointConstraints**.
+>
+> ![Enable Join Constraints](https://dev.epicgames.com/community/api/documentation/image/386e084f-8088-449f-88d7-bc52f9d1cd8e)
 
 ## Character Ground Constraints
 
-CVD can record the state of character ground constraints used by Unreal Engine’s Character Movement System, called [Mover 2.0](https://dev.epicgames.com/documentation/unreal-engine/mover-in-unreal-engine?application_version=5.8). Using this flag, you can identify and debug unusual behavior such as characters floating above or clipping through a ground plane.
+CVD can record the state of character ground constraints used by Unreal Engine’s Character Movement System, called [Mover 2.0](mover-in-unreal-engine.md). Using this flag, you can identify and debug unusual behavior such as characters floating above or clipping through a ground plane.
 
 To enable character ground constraint data, follow these steps:
 
@@ -280,51 +137,14 @@ To enable character ground constraint data, follow these steps:
 2. Choose from the list of data flags to toggle on or off. ![Ground Constraint Flags](https://dev.epicgames.com/community/api/documentation/image/5e2ba581-b962-4d0f-85fc-225c00161e1e)
 3. Click **Character Ground Constraints Visualization Settings**, to customize how the data is drawn in the viewport. ![Ground Constraint Visualization Flags](https://dev.epicgames.com/community/api/documentation/image/ae67fadb-923f-4623-a516-a169629f5514)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "CVD doesn’t record character ground constraints by default. To enable it, click the <b>Data Channel</b> dropdown menu in the main toolbar, and check <b>Character Ground Constraints</b>.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 25947759,
-      "caption": "",
-      "alt_text": "Data Channels Ground Constraints",
-      "image": {
-        "id": 25947759,
-        "file_name": "data-channels-not-default (1).png",
-        "file_size": 818525,
-        "content_type": "image/png",
-        "created_at": "2025-08-18T14:56:52.538+00:00",
-        "height": 1105,
-        "width": 2876,
-        "storage_key": "dde73ca5-6cf5-4e78-bda8-81bfa8031f82",
-        "context": "documentation"
-      },
-      "storage_key": "dde73ca5-6cf5-4e78-bda8-81bfa8031f82",
-      "context": "documentation",
-      "width": 1200,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> CVD doesn’t record character ground constraints by default. To enable it, click the **Data Channel** dropdown menu in the main toolbar, and check **Character Ground Constraints**.
+>
+> ![Data Channels Ground Constraints](https://dev.epicgames.com/community/api/documentation/image/dde73ca5-6cf5-4e78-bda8-81bfa8031f82)
 
 ## Generic Debug Draw Data
 
-The following C++ macros and Blueprint [nodes](https://dev.epicgames.com/documentation/unreal-engine/nodes-in-unreal-engine?application_version=5.8) record debug draw shapes directly in CVD. Debug draw shapes can offer context when debugging physics calculations.
+The following C++ macros and Blueprint [nodes](nodes-in-unreal-engine.md) record debug draw shapes directly in CVD. Debug draw shapes can offer context when debugging physics calculations.
 
 For example, if you use two points in space to calculate a force applied to a physics body, CVD only shows the body before and after the force is applied. If something looks off, you can use generic debug draw macros (or Blueprint nodes) to visualize the two points, and the force, frame-by-frame. This workflow can provide context on how the force was calculated and help you to correct it.
 
@@ -355,7 +175,7 @@ The following generic debug draw macros can also be implemented as function node
 
 ![Event Graph](https://dev.epicgames.com/community/api/documentation/image/62a34414-91df-4c83-8ff8-5961173e1297)
 
-For more information about each node, see the Chaos Visual Debugger section of [Unreal Engine Blueprint API Reference](https://dev.epicgames.com/documentation/unreal-engine/BlueprintAPI?application_version=5.6).
+For more information about each node, see the Chaos Visual Debugger section of [Unreal Engine Blueprint API Reference](blueprintapi.md).
 
 #### Enable Generic Debug Draw Data
 
@@ -378,47 +198,10 @@ To customize which acceleration structure data flags are drawn, follow these ste
 1. In the **Viewport, click Show > Acceleration Structure Data Flags**, and select your desired data flags. ![Acceleration Structure Data Flags](https://dev.epicgames.com/community/api/documentation/image/9a13ca39-2994-4867-b21f-ae3065f639aa)
 2. Click **Acceleration Structure Visualization Settings** to customize how the data is drawn in the viewport. ![Acceleration Structure Visualization Settings](https://dev.epicgames.com/community/api/documentation/image/5494ebf5-786f-4931-b178-5fbe4aa850a5)
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "CVD doesn’t record acceleration structures by default. To enable it, click the <b>Data Channel</b> dropdown menu in the Main Toolbar, and check <b>Acceleration Structures Data</b>.",
-      "settings": {
-        "is_hidden": false
-      }
-    },
-    {
-      "type": "image",
-      "image_id": 25947766,
-      "caption": "",
-      "alt_text": "Enable Acceleration Structure Data Channel",
-      "image": {
-        "id": 25947766,
-        "file_name": "data-channels-not-default (2).png",
-        "file_size": 818811,
-        "content_type": "image/png",
-        "created_at": "2025-08-18T14:56:53.975+00:00",
-        "height": 1105,
-        "width": 2876,
-        "storage_key": "6cc18ae6-9aa9-4c9f-87f0-ed81380d628c",
-        "context": "documentation"
-      },
-      "storage_key": "6cc18ae6-9aa9-4c9f-87f0-ed81380d628c",
-      "context": "documentation",
-      "width": 1200,
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> CVD doesn’t record acceleration structures by default. To enable it, click the **Data Channel** dropdown menu in the Main Toolbar, and check **Acceleration Structures Data**.
+>
+> ![Enable Acceleration Structure Data Channel](https://dev.epicgames.com/community/api/documentation/image/6cc18ae6-9aa9-4c9f-87f0-ed81380d628c)
 
 ## Common Show Flags
 
@@ -430,6 +213,6 @@ To customize which flags are enabled, in the Viewport Toolbar, click the **Show 
 
 ## Next Up
 
-- [Related Document](en-us/unreal-engine/data-inspectors-in-chaos-visual-debugger.md)
+- [Data Inspectors](data-inspectors-in-chaos-visual-debugger.md) — Understand data inspectors in Chaos Visual Debugger.
 
-- [Related Document](en-us/unreal-engine/capturing-data-with-chaos-visual-debugger.md)
+- [Capturing Data with Chaos Visual Debugger](capturing-data-with-chaos-visual-debugger.md) — Capture and play back recordings with Chaos Visual Debugger.

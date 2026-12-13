@@ -1,8 +1,10 @@
 # SelectionToVertexList
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SelectionToVertexList
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/selectiontovertexlist
 
 > Application Version: 5.8
+
+SelectionToVertexList (v1) Selection to Vertex List Dataflow Node
 
 ### Description
 

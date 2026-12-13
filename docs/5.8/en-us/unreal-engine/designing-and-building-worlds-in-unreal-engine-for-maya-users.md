@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+An overview of Unreal Engine's design tools to build scenes for Maya users.
+
 Unreal Engine includes tools and features that are useful for building worlds of any size, from small confined spaces to large open worlds. The engine’s world building features are designed to work well together with other features of Unreal Engine, such as the lighting system with dynamic global illumination and cinematic quality shadows, visually dense high quality geometry with Nanite Virtualized Geometry, physics interactions with cloth and destruction, and more.
 
 Having these tools work well together means you can build out impressively sprawling cinematic worlds down to small compact spaces with as little or as much detail as you’d like.
@@ -35,11 +37,11 @@ Below are some of the modes that are most useful for building out and editing co
 
 | Viewport Tool Mode | Description |
 | --- | --- |
-| **Selection Mode** | This is the default mode in the editor. Use this mode to place and edit objects in a level. For more information on using this mode, see [Selection Mode](https://dev.epicgames.com/documentation/unreal-engine/select-mode-in-unreal-engine?application_version=5.8). |
-| **Landscape** | This mode includes a set of tools for managing, sculpting, and painting landscape terrain. You can create terrain from scratch or import heightmaps to create a base landscape to work from. This mode also includes a spline tool to place roads or repeatable objects along a path. For more information on using this mode, see [Landscape Outdoor Terrain](https://dev.epicgames.com/documentation/unreal-engine/landscape-outdoor-terrain-in-unreal-engine?application_version=5.8). |
-| **Foliage** | This mode includes a set of tools to paint or erase sets of static meshes on different types of geometry in a level based on filters. Each type of paintable mesh includes settings to define how it’s painted in the level. This includes settings for how it aligns to the surface of the meshing being painted on, its density, randomization options, and more. Good examples for what you can paint with this would be grass, trees, bushes, and rocks. For more information on using this mode, see [Foliage Mode](https://dev.epicgames.com/documentation/unreal-engine/foliage-mode-in-unreal-engine?application_version=5.8). |
-| **Mesh Paint** | Use this mode to apply color and texture to meshes directly in the level viewport using painting tools. The Mesh Paint mode includes several options for how you paint to meshes, such as applying color to vertices of the mesh, or painting directly to the mesh’s texture. For more information on using this mode, see [Mesh Paint Mode](https://dev.epicgames.com/documentation/unreal-engine/mesh-paint-mode-in-unreal-engine?application_version=5.8). |
-| **Modeling** | This is a comprehensive suite of modeling tools and functions made up of artist-friendly tools for creating and editing 3D geometry. For more information on using this mode, see [Modeling Mode](https://dev.epicgames.com/documentation/unreal-engine/modeling-and-geometry-scripting-in-unreal-engine?application_version=5.8). |
+| **Selection Mode** | This is the default mode in the editor. Use this mode to place and edit objects in a level. For more information on using this mode, see [Selection Mode](select-mode-in-unreal-engine.md). |
+| **Landscape** | This mode includes a set of tools for managing, sculpting, and painting landscape terrain. You can create terrain from scratch or import heightmaps to create a base landscape to work from. This mode also includes a spline tool to place roads or repeatable objects along a path. For more information on using this mode, see [Landscape Outdoor Terrain](landscape-outdoor-terrain-in-unreal-engine.md). |
+| **Foliage** | This mode includes a set of tools to paint or erase sets of static meshes on different types of geometry in a level based on filters. Each type of paintable mesh includes settings to define how it’s painted in the level. This includes settings for how it aligns to the surface of the meshing being painted on, its density, randomization options, and more. Good examples for what you can paint with this would be grass, trees, bushes, and rocks. For more information on using this mode, see [Foliage Mode](foliage-mode-in-unreal-engine.md). |
+| **Mesh Paint** | Use this mode to apply color and texture to meshes directly in the level viewport using painting tools. The Mesh Paint mode includes several options for how you paint to meshes, such as applying color to vertices of the mesh, or painting directly to the mesh’s texture. For more information on using this mode, see [Mesh Paint Mode](mesh-paint-mode-in-unreal-engine.md). |
+| **Modeling** | This is a comprehensive suite of modeling tools and functions made up of artist-friendly tools for creating and editing 3D geometry. For more information on using this mode, see [Modeling Mode](modeling-and-geometry-scripting-in-unreal-engine.md). |
 
 ## Placing Objects in the World
 
@@ -49,9 +51,9 @@ Use the table below to learn more about each of these options:
 
 | Option | In-Editor View | Description |
 | --- | --- | --- |
-| **Content Browser** | ![Content Browser Filtering](https://dev.epicgames.com/community/api/documentation/image/946bcb1c-ec32-4bc3-ba61-b5158af43b41) | This is the primary area of the Unreal Editor for creating, importing, organizing, viewing, and managing content within the project. Most assets here can be placed directly in levels or applied to assets that live in a level. For more information, see [Content Browser](https://dev.epicgames.com/documentation/unreal-engine/content-browser-in-unreal-engine?application_version=5.5). |
-| **Create Toolbar Menu** | ![Create Menu](https://dev.epicgames.com/community/api/documentation/image/31194376-e111-4104-94a8-c8afc569358a) | This menu contains a list of common actor types, recently used assets and actor types, and quick links to content you can add to your level. The actor types in this menu are level-specific actors not found as assets in the Content Browser, such as lights, volumes, and environment features like clouds. You can use this menu to drag and drop actors into the level to place them. For more information, see [Unreal Editor Interface](https://dev.epicgames.com/documentation/unreal-engine/unreal-editor-interface?application_version=5.8). |
-| **Place Actor Panel** | ![Place Actor Panel](https://dev.epicgames.com/community/api/documentation/image/90cd8a7d-a08c-49e6-96d6-40bcc60723dc) | This is a dockable panel with common actor types you can drag and drop into a level. Its functionality is similar to the Create toolbar menu. For more information, see [Placing Actors](https://dev.epicgames.com/documentation/unreal-engine/placing-actors-in-unreal-engine?application_version=5.8). |
+| **Content Browser** | ![Content Browser Filtering](https://dev.epicgames.com/community/api/documentation/image/946bcb1c-ec32-4bc3-ba61-b5158af43b41) | This is the primary area of the Unreal Editor for creating, importing, organizing, viewing, and managing content within the project. Most assets here can be placed directly in levels or applied to assets that live in a level. For more information, see [Content Browser](content-browser-in-unreal-engine.md). |
+| **Create Toolbar Menu** | ![Create Menu](https://dev.epicgames.com/community/api/documentation/image/31194376-e111-4104-94a8-c8afc569358a) | This menu contains a list of common actor types, recently used assets and actor types, and quick links to content you can add to your level. The actor types in this menu are level-specific actors not found as assets in the Content Browser, such as lights, volumes, and environment features like clouds. You can use this menu to drag and drop actors into the level to place them. For more information, see [Unreal Editor Interface](unreal-editor-interface.md). |
+| **Place Actor Panel** | ![Place Actor Panel](https://dev.epicgames.com/community/api/documentation/image/90cd8a7d-a08c-49e6-96d6-40bcc60723dc) | This is a dockable panel with common actor types you can drag and drop into a level. Its functionality is similar to the Create toolbar menu. For more information, see [Placing Actors](placing-actors-in-unreal-engine.md). |
 
 ## Assembling Environments with Modularity and Scale in Mind
 
@@ -96,4 +98,4 @@ You will now have a new folder in your Content Browser called “Starter Content
 
 ## Next Page
 
-- [Related Document](en-us/unreal-engine/animating-in-unreal-engine-for-maya-users.md)
+- [Animating in Unreal Engine for Maya Users](animating-in-unreal-engine-for-maya-users.md) — An overview of Unreal Engine's animation system and its core features as they relate to a Maya user.

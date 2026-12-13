@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+This page contains reference information for the System Settings group in a Niagara system.
+
 The System Settings group contains **User Parameters**, and **System Properties**.
 
 ## User Parameters
@@ -21,14 +23,14 @@ By default, the **System Properties** item is included in every created system, 
 | **Dump Debug Emitter Info** | This checkbox indicates whether the debug information for the Emitter is written to the log each frame. This is useful for tracking down really strange behavior but is very verbose. |
 | System |  |
 | **Effect Type** | Click the dropdown to select an Effect Type to apply to the system. Effect Types are a useful way of organizing settings for a class of visual effects. For example, you might want to control the scalability settings for all Weapon Impacts, and those settings can be stored in a Weapon Impact Effect Type asset. |
-| **Scalability Overrides** | This is where you can set overrides related to performance on different platforms. These are overrides of the defaults specified in the Effect Type above. |
+| **Scalability Overrides** | This is where you can set overrides related to performance on different platforms.  [!NOTE] These are overrides of the defaults specified in the Effect Type above. |
 | **Fixed Bounds** | This checkbox enables or disables fixed bounds. If this is enabled, you can set the minimum and maximum fixed bounds for the entire system. It is also possible to set fixed bounds for individual emitters in their Emitter Properties item. |
 | Performance |  |
 | **Auto Deactivate** | This checkbox enables or disables automatic deactivation of emitters in the system. If enabled, it will deactivate the system if all the emitters in the system are not spawning particles, regardless of particle lifetime settings. |
 | **Max Pool Size** | This value is the maximum number of components of this system that are kept resident in the world component pool. |
 | Warmup |  |
-| **Warmup Time** | This is the system warmup time in seconds. This value is used to calculate the Warmup Tick Count setting, if Warmup Tick Count is not set manually. It rounds down to the nearest multiple of the Warmup Tick Delta value. Be careful using this, because it can lead to hitches. |
-| **Warmup Tick Count** | This is the number of ticks to process for warmup. You can set this manually, or have it set by using the Warmup Time setting. Be careful using this, because it can lead to hitches. |
+| **Warmup Time** | This is the system warmup time in seconds. This value is used to calculate the Warmup Tick Count setting, if Warmup Tick Count is not set manually. It rounds down to the nearest multiple of the Warmup Tick Delta value.  [!NOTE] Be careful using this, because it can lead to hitches. |
+| **Warmup Tick Count** | This is the number of ticks to process for warmup. You can set this manually, or have it set by using the Warmup Time setting.  [!NOTE] Be careful using this, because it can lead to hitches. |
 | **Warmup Tick Delta** | This is the delta time to use for Warmup Ticks. |
 | Asset Options |  |
 | **Expose to Library** | If this setting is enabled, this system is exposed to the library. This means that by default it will show up in the menu when you add a module. |

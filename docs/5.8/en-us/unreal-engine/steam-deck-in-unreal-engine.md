@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Learn how to develop and publish Unreal Engine games for Steam Deck
+
 Unreal Engine supports building and publishing games to the Valve Steam Deck. This section contains guides for setting up your Steam Deck development environment, how to use Steam Deck features, and how to package and publish your game for the Steam Deck.
 
-- [Related Document](en-us/unreal-engine/steam-deck-in-unreal-engine.md)
+- [Steam Deck Quick Start](steam-deck-quick-start-in-unreal-engine.md) — Get started with Steam Deck development in Unreal Engine

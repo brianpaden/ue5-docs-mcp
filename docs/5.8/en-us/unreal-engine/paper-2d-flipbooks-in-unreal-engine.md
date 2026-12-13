@@ -4,17 +4,20 @@
 
 > Application Version: 5.8
 
+Description of Paper 2D Flipbooks and how to create them.
+
 ![The best way to think of Paper 2D Flipbooks is in the form of hand-drawn animation](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/d009820d-98dc-42f8-9963-169de93cffed/flipbook-banner-2.png)
 
-
-The best way to think of **Paper 2D Flipbooks** (or **Flipbooks** for short) is in the form of hand-drawn animation, where a series of images that are slightly different are "flipped" through to produce what appears to be motion. In Unreal Engine, Flipbooks consist of a series of keyframes, each of which contains a [Sprite](https://dev.epicgames.com/documentation/unreal-engine/how-to-import-and-use-paper-2d-sprites-in-unreal-engine?application_version=5.8) to be displayed and a duration (in frames) to display it.
+The best way to think of **Paper 2D Flipbooks** (or **Flipbooks** for short) is in the form of hand-drawn animation, where a series of images that are slightly different are "flipped" through to produce what appears to be motion. In Unreal Engine, Flipbooks consist of a series of keyframes, each of which contains a [Sprite](how-to-import-and-use-paper-2d-sprites-in-unreal-engine.md) to be displayed and a duration (in frames) to display it.
 A **Frames Per Second** option determines how fast the frames will be displayed, indicating how many animation "beats" will occur in a second and the keyframes themselves can be edited in the **Details** panel or by using a **Timeline** which can be found at the bottom of the **Flipbook Editor**.
 
 ## Creating a Flipbook
 
 There are a couple of ways you can go about creating a Flipbook. You can either create a blank Flipbook that you populate with sprites yourself or you can auto-generate a Flipbook based off a series of selected sprites.
 
-You can import a JSON-formatted sprite sheet description, which will import associated textures and create sprites and a Flipbook for the described frames as well. See [Paper 2D Import Options](https://dev.epicgames.com/documentation/unreal-engine/import-sprites-in-unreal-engine?application_version=5.8) for more information.
+> [!NOTE]
+>
+> You can import a JSON-formatted sprite sheet description, which will import associated textures and create sprites and a Flipbook for the described frames as well. See [Paper 2D Import Options](import-sprites-in-unreal-engine.md) for more information.
 
 ### Blank Flipbooks
 
@@ -25,9 +28,9 @@ Creating a blank Flipbook can be achieved by following the steps below.
 1. Click the **+Add** button, then in the context menu under *Animation*, select the **Paper Flipbook** option.
 
    ![In the context menu under Animation select the Paper Flipbook option](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2b6acf07-a9b3-4ba6-892d-56e7b9384f25/flipbook-create-1.png)
-
-
-   You can also **Right-click** inside the **Content Drawer** to open the context menu instead of clicking **Add New**.
+   > [!NOTE]
+   >
+   > You can also **Right-click** inside the **Content Drawer** to open the context menu instead of clicking **Add New**.
 2. You will then be prompted to enter a name for your new Flipbook.
 
    ![New Flipbook](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/90695073-73a0-438a-95f2-1531c519e588/flipbook-create-2.png)
@@ -58,4 +61,6 @@ To create an automatically generated Flipbook, follow the steps below.
 
    When you mouse over the Flipbook in the **Content Drawer**, you will also be able to preview the Flipbook animation.
 
-When auto-generating a Flipbook, the naming convention you use for the sprites included is **very important** as the sprites will be added to the Flipbook in alphabetical order. In the example above, we've named each of our sprites for creating an Idle to **Idle\_x** where X is the order in which we want the sequence to appear.
+> [!WARNING]
+>
+> When auto-generating a Flipbook, the naming convention you use for the sprites included is **very important** as the sprites will be added to the Flipbook in alphabetical order. In the example above, we've named each of our sprites for creating an Idle to **Idle\_x** where X is the order in which we want the sequence to appear.

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Use AGDE to debug Android projects in Visual Studio
+
 **Unreal Engine (UE)** supports debugging with the [**Android Game Development Extension (AGDE) Plugin**](https://developer.android.com/games/agde) for **Visual Studio**, which provides debugging and profiling tools for Android projects in Visual Studio without the need to switch environments to Android Studio. This is the recommended debugging environment for Android projects in UE for Windows users.
 
 This guide will walk you through the process of downloading and enabling this plugin, and provide links to helpful resources for using it.
@@ -33,11 +35,11 @@ If you need to maintain an installation of an earlier version of Unreal Engine, 
 
 AGDE can debug or attach to Unreal Engine applications on your Android device. This requires you to set some configuration options in Visual Studio, and you also need to package an APK before using AGDE, as it can compile your Android project's code but can not cook content. Follow these steps to launch your project on your device.
 
-1. Use the **BuildCookRun** command to package your project for Android. You can also use **Turnkey** or the **Platforms** dropdown in **Unreal Editor**. ![Click the Platforms dropdown to package your project from the editor](https://dev.epicgames.com/community/api/documentation/image/dfb1a19e-d294-48b3-9891-47b23e758acb)
+1. Use the **BuildCookRun** command to package your project for Android. You can also use **Turnkey** or the **Platforms** dropdown in **Unreal Editor**. ![Click the Platforms dropdown to package your project from the editor](https://dev.epicgames.com/community/api/documentation/image/dfb1a19e-d294-48b3-9891-47b23e758acb) > [!TIP] > Refer to Build Operations and Cooking Content for more information about the cooking and packaging process.
 2. Open your project's Visual Studio solution.
 3. Set your **Solution Configuration** to **DebugGame** and your **Solution Platform** to **Android**.
-4. Plug the Android device you want to test with into your computer with a USB cable. When the device asks if you want to grant permission for USB debugging or permission for the computer to access the device's data, grant it.
-5. The button to build and debug your project should now display the device's name. Either click it or press **F5** to begin debugging. You may need to wait for the debugger.
+4. Plug the Android device you want to test with into your computer with a USB cable. When the device asks if you want to grant permission for USB debugging or permission for the computer to access the device's data, grant it. > [!TIP] > When using a USB connection, make sure the cable and port on your computer both support data.
+5. The button to build and debug your project should now display the device's name. Either click it or press **F5** to begin debugging. You may need to wait for the debugger. > [!NOTE] > If you encounter a SIGILL error, press F5 to skip through the error and continue running AGDE.
 
 The project will build and launch on your device, and you will be able to use Visual Studio's debugging tools just like you would for a Windows application.
 
@@ -59,6 +61,6 @@ This section provides fixes and troubleshooting tips for issues that can occur w
 AGDE may throw an assert when running on Android 14 devices. To fix this assert, follow these steps:
 
 1. In Visual Studio, Open your project's **Configuration Properties** and click **Debugging**.
-2. In LLDB Post Attach Commands, add the following: LLDB Post Attach Commands ![LL DB Post Attach Commands](https://dev.epicgames.com/community/api/documentation/image/90a4098b-d979-4144-a9bb-30310a47b3db) *Under Configuration Properties > Debugging, fill LLDB Post Attach Commands with the text above.*
+2. In LLDB Post Attach Commands, add the following: LLDB Post Attach Commands ```cpp process handle --pass true --stop false --notify true SIGBUS ``` ![LL DB Post Attach Commands](https://dev.epicgames.com/community/api/documentation/image/90a4098b-d979-4144-a9bb-30310a47b3db) *Under Configuration Properties > Debugging, fill LLDB Post Attach Commands with the text above.*
 
 ##

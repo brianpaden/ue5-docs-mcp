@@ -1,6 +1,6 @@
 # Get Component
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetComponent
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getcomponent
 
 > Application Version: 5.8
 

@@ -1,6 +1,6 @@
 # Remove Tag
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/RemoveTag
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/removetag
 
 > Application Version: 5.8
 

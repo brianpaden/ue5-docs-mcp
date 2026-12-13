@@ -1,6 +1,6 @@
 # SimplifyMedialSkeleton
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/Dataflow/SimplifyMedialSkeleton
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/simplifymedialskeleton
 
 > Application Version: 5.8
 

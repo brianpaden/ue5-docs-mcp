@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Cooking Content and Building .pak Files for Distribution
+
 When you **cook** your project, **Unreal Engine** can divide up your game's assets into separate **chunks** that can be independently distributed, such as with DLC and patches. A chunk is a numbered collection of assets recognized by the engine's asset management system, and when a project cooks, each chunk generates a **.pak** file which you can then distribute through a content delivery system.
 
 You can designate assets as belonging to specific chunks using the **[Asset Manager](setting-up-your-production-pipeline/asset-management)** or using **Primary Asset Labels**. Both use a system of rules and metadata to construct chunks, which are then read during the cooking process. The sections below outline how to use these tools and how to interact with chunks in the editor.
@@ -46,20 +48,11 @@ _Editing Primary Asset Rules in the Asset Manager's settings. Click image to enl
 
 **Rules Overrides** in configs can be used to establish the priority and chunk settings for a specific primary asset. To build our three-chunk setup for ShooterGame using Rules Overrides instead of Primary Asset Labels, the following section should be created in `DefaultGame.ini`:
 
-```json
-{
-  "type": "code_snippet",
-  "description": "",
-  "snippet_type": "cpp_programming",
-  "title": "",
-  "code_preview": "[/Script/Engine.AssetManagerSettings]\n\t+PrimaryAssetRules=(PrimaryAssetId=&quot;Map:/Game/Maps/Sanctuary&quot;,Rules=(Priority=-1,ChunkId=1,CookRule=Unknown))\n\t+PrimaryAssetRules=(PrimaryAssetId=&quot;Map:/Game/Maps/Highrise&quot;,Rules=(Prority=-1,ChunkId=2,CookRule=Unknown))\n\t+PrimaryAssetRules=(PrimaryAssetId=&quot;Map:/Game/Maps/ShooterEntry&quot;,Rules=(Priority=-1,ChunkId=0,CookRule=AlwaysCook))",
-  "lines_of_code": 4,
-  "id": 150772,
-  "url_signature": "eyJzbmlwcGV0X2lkIjoxNTA3NzIsInVybF9leHBpcmVzX2F0IjoiMjAyNi0xMi0wNlQwMjoyMjowMyswMDowMCJ9--7ced323000334a501982f9858457e83f7421f26e71db7fb4d5932032aba3e277",
-  "settings": {
-    "is_hidden": false
-  }
-}
+```cpp
+[/Script/Engine.AssetManagerSettings]
+	+PrimaryAssetRules=(PrimaryAssetId="Map:/Game/Maps/Sanctuary",Rules=(Priority=-1,ChunkId=1,CookRule=Unknown))
+	+PrimaryAssetRules=(PrimaryAssetId="Map:/Game/Maps/Highrise",Rules=(Prority=-1,ChunkId=2,CookRule=Unknown))
+	+PrimaryAssetRules=(PrimaryAssetId="Map:/Game/Maps/ShooterEntry",Rules=(Priority=-1,ChunkId=0,CookRule=AlwaysCook))
 ```
 
 *Cooking and chunking rules in the DefaultGame.ini file. We have added an explicit reference to the startup map, "ShooterEntry", in this example.*
@@ -160,7 +153,7 @@ _The context menu for the "loading screen" texture asset. Click image to enlarge
 
 ### Reference Viewer
 
-The [Reference Viewer](https://dev.epicgames.com/documentation/unreal-engine/reference-viewer-in-unreal-engine?application_version=5.8) generates a graph which represents inter-asset references as a network of connections between the assets themselves. Chunks and individual assets can be examined with this tool. In our ShooterGame example, examining chunk 1 reveals only two directly connected assets: The "Sanctuary" map, and the Primary Asset Label associated with chunk 1.
+The [Reference Viewer](reference-viewer-in-unreal-engine.md) generates a graph which represents inter-asset references as a network of connections between the assets themselves. Chunks and individual assets can be examined with this tool. In our ShooterGame example, examining chunk 1 reveals only two directly connected assets: The "Sanctuary" map, and the Primary Asset Label associated with chunk 1.
 
 ![The reference graph for Chunk 1](https://dev.epicgames.com/community/api/documentation/image/44005b1a-6a8d-4dba-864c-1210ded3007e)
 
@@ -172,23 +165,7 @@ Right-clicking a node in the Content Browser or Reference Viewer and selecting *
 
 _Examination of ShooterGame's "Sanctuary" map (part of chunk 1) in the Reference Viewer. Click image to enlarge._
 
-```json
-{
-  "type": "callout",
-  "callout_type": "note",
-  "blocks": [
-    {
-      "type": "paragraph",
-      "content": "The graph shown above is not complete. It has been limited by the options set in the Reference Viewer. Limiting the scope of the graph can greatly reduce the time taken by the Engine in building it. For detailed information on those options, see the <a data-document-id=\"3222953\" href=\"https://dev.epicgames.com/documentation/unreal-engine/reference-viewer-in-unreal-engine?application_version=5.8\">Reference Viewer page</a>.",
-      "settings": {
-        "is_hidden": false
-      }
-    }
-  ],
-  "settings": {
-    "is_hidden": false
-  }
-}
-```
+> [!NOTE]
+> The graph shown above is not complete. It has been limited by the options set in the Reference Viewer. Limiting the scope of the graph can greatly reduce the time taken by the Engine in building it. For detailed information on those options, see the [Reference Viewer page](reference-viewer-in-unreal-engine.md).
 
 Crawling through references in this way, you can see exactly why a given asset is associated with another asset, or a chunk. This can help to discover and remove unnecessary asset references, or adjust your chunking strategy to better fit your project's needs.

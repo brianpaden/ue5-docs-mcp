@@ -4,6 +4,10 @@
 
 > Application Version: 5.8
 
+Describes how to enable and use the Live Link Plugin and features within the animation system in Unreal Engine.
+
+[Video: V\_URjqO2](https://dev.epicgames.com/community/api/cms/videos/V_URjqO2/embed.html)
+
 The purpose of Live Link is to provide a common interface for streaming and consuming animation data from external sources (for example, DDC tools or Mocap Servers) into Unreal Engine. It is designed to be extensible through Unreal Plugins, allowing third parties to develop new features—hopefully with no need to make, then maintain Engine changes.
 
 With DDC tools like Motionbuilder, Live Link provides a way for you to edit animations externally while seeing a preview of your work inside Unreal Engine in real-time. Motion Capture Systems can also use Live Link to stream data into the Engine that can be previewed in real-time.
@@ -48,7 +52,9 @@ If you want to receive data from the Live Link Message Bus Source on Network Ada
 
 The ":0" specifies that all ports should be listed to.
 
-UDP Messaging is not enabled by default in -game. You can enable it by adding `-messaging` in a packaged game (shipping target is not supported).
+> [!NOTE]
+>
+> UDP Messaging is not enabled by default in -game. You can enable it by adding `-messaging` in a packaged game (shipping target is not supported).
 
 ## Enabling Live Link
 
@@ -74,9 +80,9 @@ That instance is sending three subjects to the Editor: two Camera subjects (one 
 You can add sources through the **+ Source** button and select the type of source you want to connect with Live Link.
 
 ![](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/77dcfb4c-a5b2-4bb7-b1d8-17dbd36f6f76/addsourcetype.png)
-
-
-Your external application will need to be set up to push data to Unreal Engine through Live Link for it to be displayed as a source to connect to. See the [Live Link Plugin Development](https://dev.epicgames.com/documentation/unreal-engine/live-link-plugin-development-in-unreal-engine?application_version=5.8) page for more information.
+> [!NOTE]
+>
+> Your external application will need to be set up to push data to Unreal Engine through Live Link for it to be displayed as a source to connect to. See the [Live Link Plugin Development](live-link-plugin-development-in-unreal-engine.md) page for more information.
 
 In addition to receiving data through a Message Bus Source, Live Link supports **Hand Tracking** sources for devices like Magic Leap, as well as the ability to create **Virtual Subjects** that allow you to combine multiple Subjects into one "Virtual Subject".
 For example, you could take the lower body from Character A and the upper body from Character B, then combine them into a new Subject. Or you could use the camera tracking data from one source and combine just the translation from another tracked object and drive it manually.
@@ -104,7 +110,7 @@ Once you establish an active connection, the following settings can be used to d
 
 | Property | Description |
 | --- | --- |
-| Evaluation Mode | Determines how to create the frame snapshot.   * **Engine Time**: The source will use the Engine's time to evaluate its subjects. This mode is most useful when smooth animation is desired. * **Latest**: The source will use the latest frame available to evaluate its subjects. This mode will not attempt any type of interpolation or time synchronization. * **Timecode**: The source will use the Engine's timecode to evaluate its subjects. This mode is most useful when sources need to be synchronized with multiple other external inputs (such as video or other time synchronizes sources).  Do not use when the Engine is not set up with a Timecode provider. |
+| Evaluation Mode | Determines how to create the frame snapshot.   * **Engine Time**: The source will use the Engine's time to evaluate its subjects. This mode is most useful when smooth animation is desired. * **Latest**: The source will use the latest frame available to evaluate its subjects. This mode will not attempt any type of interpolation or time synchronization. * **Timecode**: The source will use the Engine's timecode to evaluate its subjects. This mode is most useful when sources need to be synchronized with multiple other external inputs (such as video or other time synchronizes sources).  [!NOTE]  Do not use when the Engine is not set up with a Timecode provider. |
 | Valid Engine Time | If the frame is older than ValidTIme, remove it from the buffer list (in seconds). |
 | Engine Time Offset | When evaluating with time, how far back from current time should the buffer be read (in seconds). |
 | Timecode Frame Rate | When evaluating with timecode, what is the expected frame rate of the timecode. |
@@ -137,6 +143,8 @@ When the Live Link plugin is enabled, the Preview Controller option can be chang
 * **Enable Camera Sync**: Enables syncing of the Unreal Editor camera with an external editor. Internally this looks at Live Link for a subject called **EditorActiveCamera**. Our internally developed Motionbuilder plugin supports this.
 * **Retarget Asset**: This specifies the Retarget Asset to apply to the Live Link data that will be applied to the Preview Mesh.
 
+[Video: 0\_jf1kfyg7](https://dev.epicgames.com/community/api/cms/videos/0_jf1kfyg7/embed.html)
+
 ### Live Link Components
 
 The **Live Link Controller** and **Live Link Skeletal Animation** components can be added to an Actor in order to drive its parameters with Live Link from a connected external source.
@@ -148,9 +156,11 @@ To use these components, click the **Add Component** button and use the Live Lin
 For the Live Link Controller, in the **Details** panel, you can use the **Subject Representation** property and select from your connected Subjects. Based on the Subject, a role will automatically be assigned (you can change if needed). The **Component to Control** is what will actually be driven through Live Link.
 In the example below, we have a Cine Camera Actor with a Live Link Controller component that allows us to move the camera and change the Focal Length from MotionBuilder. We also use the Live Link Skeletal Animation component on a Skeletal Mesh and stream in animation data. To achieve this, the **Live Link Pose** node has been added to our Animation Blueprint and our Subject has been selected.
 
+[Video: 1\_73mu6xby](https://dev.epicgames.com/community/api/cms/videos/1_73mu6xby/embed.html)
 
-
-The Live Link Controller can control Animation, however, it is recommended that the Live Link Skeletal Animation component be used for Animation for best results.
+> [!NOTE]
+>
+> The Live Link Controller can control Animation, however, it is recommended that the Live Link Skeletal Animation component be used for Animation for best results.
 
 ### Live Link in Blueprint
 
@@ -173,7 +183,9 @@ This is achieved by creating a **Live Link Pose** node inside the AnimGraph of a
 
 The output of the Live Link Pose node is a normal pose like any other pose node in an Anim Blueprint, and therefore can be manipulated like other poses (fed into Modifier or Blend nodes for instance).
 
-While you can drive animation without the Live Link Pose node in the Editor, if you want to drive animation at runtime, you will need the Live Link Pose node set up in your Animation Blueprint.
+> [!NOTE]
+>
+> While you can drive animation without the Live Link Pose node in the Editor, if you want to drive animation at runtime, you will need the Live Link Pose node set up in your Animation Blueprint.
 
 ## Plugin Development
 
@@ -187,7 +199,9 @@ This is the recommended approach for anyone that already has their own streaming
 
 This is the approach we have taken for our Motionbuilder plugin.
 
-For more information, please see the [Live Link Plugin Development](https://dev.epicgames.com/documentation/unreal-engine/live-link-plugin-development-in-unreal-engine?application_version=5.8) page.
+> [!NOTE]
+>
+> For more information, please see the [Live Link Plugin Development](live-link-plugin-development-in-unreal-engine.md) page.
 
 ## Motionbuilder Live Link Plugin
 
@@ -199,4 +213,6 @@ Objects can be selected from the current scene and added to the streamed list (a
 
 You can download the [Motionbuilder Live Link Plugin](https://github.com/ue4plugins/MobuLiveLink) binaries from the Unreal Engine 4 GitHub repository.
 
-For a step-by-step guide on how to set up the Motionbuilder Live Link plugin, please see the [Connecting Unreal Engine to Motionbuilder with Live Link](https://dev.epicgames.com/documentation/unreal-engine/live-link-stream-motionbuilder-to-unreal-engine?application_version=5.8) How-to guide.
+> [!NOTE]
+>
+> For a step-by-step guide on how to set up the Motionbuilder Live Link plugin, please see the [Connecting Unreal Engine to Motionbuilder with Live Link](live-link-stream-motionbuilder-to-unreal-engine.md) How-to guide.

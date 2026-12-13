@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Save CPU usage by marking widgets to selectively recalculate and repaint when changes happen.
+
 **Invalidation** is a system that reduces the CPU usage of UI by limiting how often it repaints widgets. When widgets within the Invalidation system change their layout within the UI, they are marked as **invalidated**. After that, only invalidated widgets and their children are repainted.
 
 There are two ways to use Invalidation in your projects:

@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Reference for creating, converting, and comparing FNames in Unreal Engine.
+
 FNames are a lightweight type used for efficient string handling. Specifically, Unreal Engine maintains a global table of unique strings, and an FName stores an instance number and an index reference to a given string, facilitating quick lookup and access.
 
 Additionally, the FName subsystem uses a hash table to provide fast string-to-FName conversions.
@@ -27,18 +29,20 @@ FNames can only be converted to FStrings and FText, and can only be converted fr
 | From | To | Example |
 | --- | --- | --- |
 | FName | FString | `TestHUDString = TestHUDName.ToString();` |
-| FName | FText | `TestHUDText = FText::FromName(TestHUDName);`  FName -> FText is valid in some cases, but be aware that the FNames's content will not benefit from the FText's "auto localization". |
+| FName | FText | `TestHUDText = FText::FromName(TestHUDName);`  [!WARNING]  FName -> FText is valid in some cases, but be aware that the FNames's content will not benefit from the FText's "auto localization". |
 
 ### To FName
 
 | From | To | Example |
 | --- | --- | --- |
-| FString | FName | `TestHUDName = FName(*TestHUDString);`  FString -> FName is dangerous as the conversion is lossy as FName's are case insensitive. |
-| FText | FName | There is no direct conversion from FText to FName. Instead, convert to FString and then to FName.  FText -> FString -> FName is dangerous as the conversion is lossy as FName's are case insensitive. |
+| FString | FName | `TestHUDName = FName(*TestHUDString);`  [!WARNING]  FString -> FName is dangerous as the conversion is lossy as FName's are case insensitive. |
+| FText | FName | There is no direct conversion from FText to FName. Instead, convert to FString and then to FName.  [!WARNING]  FText -> FString -> FName is dangerous as the conversion is lossy as FName's are case insensitive. |
 
-When doing these conversions, be aware that they may contain characters that are not valid for the type of FName you are creating.
-The `INVALID_NAME_CHARACTERS` macro in `NameTypes.h` defines which characters are invalid for FNames, and several functions within
-FName (such as `IsValidObjectName()`) check the validity of FNames for particular use cases.
+> [!NOTE]
+>
+> When doing these conversions, be aware that they may contain characters that are not valid for the type of FName you are creating.
+> The `INVALID_NAME_CHARACTERS` macro in `NameTypes.h` defines which characters are invalid for FNames, and several functions within
+> FName (such as `IsValidObjectName()`) check the validity of FNames for particular use cases.
 
 ## Comparisons
 

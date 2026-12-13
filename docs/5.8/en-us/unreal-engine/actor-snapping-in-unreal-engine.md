@@ -4,6 +4,8 @@
 
 > Application Version: 5.8
 
+Overview of Actor snapping in Unreal Engine.
+
 **Snapping** is a feature that allows you to easily position an Actor by aligning it with a grid or another object. When snapping is enabled, the Actor will jump to fixed positions when transformed.
 
 **Unreal Engine** implements snapping in several different ways:
@@ -16,6 +18,8 @@
 
 **Surface snapping** makes Actors align to the floor or another surface. Enable surface snapping from the **Level Viewport** toolbar: click the **Surface Snapping** button, then enable the **Surface Snapping** option.
 
+![Surface Snapping options](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3054a4ff-6086-4e79-abc4-ec3f24ced32a/01-surface-snapping-option.png)
+
 Click image for full size.
 
 Surface Snapping button and options in the Level Viewport toolbar.
@@ -27,7 +31,9 @@ After you enable surface snapping, you can also set the following options:
 | **Rotate to Surface Normal** | If enabled, Actors will automatically rotate to match the alignment of the surface they snap to. |
 | **Surface Offset** | Modify this value to configure the distance between the Actor and the surface it snaps to. |
 
-If you select an Actor and press the **End** key, the Actor snaps to the nearest surface - for example, your Level's floor plane.
+> [!TIP]
+>
+> If you select an Actor and press the **End** key, the Actor snaps to the nearest surface - for example, your Level's floor plane.
 
 ## Grid Snapping
 
@@ -41,7 +47,7 @@ Unreal Engine uses a separate grid for each transformation:
 
 |  |  |  |
 | --- | --- | --- |
-| Click image for full size. | Click image for full size. | Click image for full size. |
+| Drag Grid Click image for full size. | Rotation Grid Click image for full size. | Scale Grid Click image for full size. |
 | Drag Grid | Rotation Grid | Scale Grid |
 
 Each snapping grid is activated by clicking its icon in the **Level Viewport** toolbar. When a grid is active, its icon will be highlighted. You can change each grid's increments from the dropdown to the right of its activation button.
@@ -49,6 +55,8 @@ Each snapping grid is activated by clicking its icon in the **Level Viewport** t
 ### Snapping Preferences
 
 The settings for the Drag Grid, Rotation Grid, and Scale Grid can all be configured from within the **Editor Preferences** panel, along with additional options for snap behavior. To access these preferences, from the main menu, select **Edit > Editor Preferences > Viewports**, then scroll down to the **Snap** category.
+
+![Snapping Preferences](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/2148498d-cd15-487c-ae8c-f0fd8de44784/05-snapping-preferences.png)
 
 Click image for full size.
 
@@ -79,5 +87,7 @@ You can set the following options:
 To use vertex snapping, hold down the **V** key while using the translation gizmo. While you hold down the **V** key, as soon as you start moving an object, you will see the polygon vertices you can snap that object to. This is especially useful when used in conjunction with pivot adjustment: you can snap the pivot directly to a vertex, then use that as a means to snap the object to a vertex on another object.
 
 The video below demonstrates how to snap two pipes together precisely using this technique. Note also where the two Static Meshes' pivot points are located.
+
+[Video: 1\_01dr9401](https://dev.epicgames.com/community/api/cms/videos/1_01dr9401/embed.html)
 
 This technique is useful for walkways, walls, doors, or any other object that needs to be placed precisely in relation to another object.

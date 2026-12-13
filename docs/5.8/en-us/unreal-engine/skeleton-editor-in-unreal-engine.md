@@ -4,40 +4,42 @@
 
 > Application Version: 5.8
 
-In Unreal Engine, [Skeleton Assets](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine?application_version=5.8) are the foundation for all animation work with **Skeletal Meshes**. The **Skeleton Editor Mode** is the visual editor where you can find the tools and properties to make changes to **Skeleton Assets**.
+An in depth look at the Skeleton Editor mode in Unreal Engine.
 
-In this editor you can manipulate individual bones and bone structures, attach [Skeletal Mesh Sockets](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-sockets-in-unreal-engine?application_version=5.8), and preview any **Animation Curves** and **Animation Notifies** associated with your skeleton. The Skeleton Editor is also where you can find the **Retargeting Manager**, a tool for managing meshes associated with the current Skeleton Asset.
+In Unreal Engine, [Skeleton Assets](skeletons-in-unreal-engine.md) are the foundation for all animation work with **Skeletal Meshes**. The **Skeleton Editor Mode** is the visual editor where you can find the tools and properties to make changes to **Skeleton Assets**.
+
+In this editor you can manipulate individual bones and bone structures, attach [Skeletal Mesh Sockets](skeletal-mesh-sockets-in-unreal-engine.md), and preview any **Animation Curves** and **Animation Notifies** associated with your skeleton. The Skeleton Editor is also where you can find the **Retargeting Manager**, a tool for managing meshes associated with the current Skeleton Asset.
 
 Below is the Skeleton Editor window with the following tools and Panels:
 
 ![skeleton editor overview window](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/3d788844-ca7c-4399-b1de-22baa4ed8705/skeletoneditoroverview.png)
 
-1. [Toolbar](https://dev.epicgames.com/documentation/unreal-engine/skeleton-editor-in-unreal-engine?application_version=5.8#toolbar)
-2. [Skeleton Tree / Retarget Sources](https://dev.epicgames.com/documentation/unreal-engine/skeleton-editor-in-unreal-engine?application_version=5.8#skeletontree/retargetsources)
-3. [Viewport](https://dev.epicgames.com/documentation/unreal-engine/skeleton-editor-in-unreal-engine?application_version=5.8#viewport)
-4. [Preview Scene Settings / Details](https://dev.epicgames.com/documentation/unreal-engine/skeleton-editor-in-unreal-engine?application_version=5.8#previewscenesettings/details)
-5. [Anim Curves / Animation Notifies](https://dev.epicgames.com/documentation/unreal-engine/skeleton-editor-in-unreal-engine?application_version=5.8#animcurves/animationnotifies)
+1. [Toolbar](skeleton-editor-in-unreal-engine.md#toolbar)
+2. [Skeleton Tree / Retarget Sources](skeleton-editor-in-unreal-engine.md#skeletontree/retargetsources)
+3. [Viewport](skeleton-editor-in-unreal-engine.md#viewport)
+4. [Preview Scene Settings / Details](skeleton-editor-in-unreal-engine.md#previewscenesettings/details)
+5. [Anim Curves / Animation Notifies](skeleton-editor-in-unreal-engine.md#animcurves/animationnotifies)
 
 ## Toolbar
 
-The Toolbar found in the Skeletal Mesh Editor is similar to the **Toolbar** found across Unreal Engine's many editors and windows. For general Animation Editor functions refer to the [Animation Editors Overview's Toolbar Section](https://dev.epicgames.com/documentation/unreal-engine/animation-editors-in-unreal-engine?application_version=5.8#toolbar) for more information. The following are features unique to the Skeletal Mesh Editor Mode.
+The Toolbar found in the Skeletal Mesh Editor is similar to the **Toolbar** found across Unreal Engine's many editors and windows. For general Animation Editor functions refer to the [Animation Editors Overview's Toolbar Section](animation-editors-in-unreal-engine.md#toolbar) for more information. The following are features unique to the Skeletal Mesh Editor Mode.
 
 ![skeleton editor toolbar](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/36918827-f69f-4929-89ca-96c96f52cf50/toolbar.png)
 
 | Name | Icon | Description |
 | --- | --- | --- |
 | **Anim Notifies** | animation notifies animnotifies icon button | Opens the [Animation Notifies](https://dev.epicgames.com/documentation/unreal-engine/skeleton-editor-in-unreal-engine?application_version=5.8#animation notifies) panel where you can manage the animation notifies associated with the skeleton. |
-| **Retarget Sources** | retarget sources icon button | Will open the [Retarget Sources](https://dev.epicgames.com/documentation/unreal-engine/skeleton-editor-in-unreal-engine?application_version=5.8#retargetsources) panel where you can manage retarget sources and setups with the current skeleton asset. |
+| **Retarget Sources** | retarget sources icon button | Will open the [Retarget Sources](skeleton-editor-in-unreal-engine.md#retargetsources) panel where you can manage retarget sources and setups with the current skeleton asset. |
 | **Import Mesh** | import mesh icon button | Imports a new mesh for this skeleton. |
 | **Make Static Mesh** | make static mesh icon button | Makes a new static mesh out of the preview's current pose. |
 
 ## Skeleton Tree / Retarget Sources
 
-This panel features the Skeleton Tree tab by default. After clicking Retarget Sources in the Toolbar, the [Retarget Sources](https://dev.epicgames.com/documentation/unreal-engine/skeleton-editor-in-unreal-engine?application_version=5.8#retargetsources) tab will also appear here.
+This panel features the Skeleton Tree tab by default. After clicking Retarget Sources in the Toolbar, the [Retarget Sources](skeleton-editor-in-unreal-engine.md#retargetsources) tab will also appear here.
 
 ### Skeleton Tree
 
-Skeleton Tree tab displays the **Skeletal Hierarchy** of the current Skeleton Asset, which allows you to create and edit [Skeleton Sockets](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-sockets-in-unreal-engine?application_version=5.8) and define settings related to [Animation Retargeting](https://dev.epicgames.com/documentation/unreal-engine/skeleton-editor-in-unreal-engine?application_version=5.8#retargetsource).
+Skeleton Tree tab displays the **Skeletal Hierarchy** of the current Skeleton Asset, which allows you to create and edit [Skeleton Sockets](skeletal-mesh-sockets-in-unreal-engine.md) and define settings related to [Animation Retargeting](skeleton-editor-in-unreal-engine.md#retargetsource).
 
 ![skeleton tree window](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/e8867c4a-95fc-40fa-8655-f9c2a4b6fc78/skeletontree.png)
 
@@ -79,23 +81,23 @@ The **Bone Manipulation** tool is useful for previewing animations with altered 
 To use the Bone Manipulation Mode, select the desired Bone in the Skeletal Tree Window. You can now see the highlighted bone has a **Manipulator** in the Viewport and you can now manipulate the Bone through **Transform** (**W**), **Rotation** (**E**) and **Scale** (**R**).
 
 ![bone manipulation window](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/a5f6cefb-ebdd-4535-b693-a47321cbf9c0/bonemanipulationmode.png)
-
-
-After you have manipulated a bone, the manipulation persists when you select different animation assets, so you can preview the change with different animations. Any modified bones will return to their default translation, rotation, or scale when you close and re-open the Animation Editor.
+> [!NOTE]
+>
+> After you have manipulated a bone, the manipulation persists when you select different animation assets, so you can preview the change with different animations. Any modified bones will return to their default translation, rotation, or scale when you close and re-open the Animation Editor.
 
 ### Retarget Sources
 
-The **Retarget Sources** tool in the toolbar will open a panel which stores and manages a list of your retarget sources. Retarget sources are used to import animations on authored characters with different proportions, a method called [Animation Retargeting](https://dev.epicgames.com/documentation/unreal-engine/animation-retargeting-in-unreal-engine?application_version=5.8).
+The **Retarget Sources** tool in the toolbar will open a panel which stores and manages a list of your retarget sources. Retarget sources are used to import animations on authored characters with different proportions, a method called [Animation Retargeting](animation-retargeting-in-unreal-engine.md).
 
 ![retarget sources window panel](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/415447a1-703b-4e4a-9686-2ee8b8d934e1/retargetsources.png)
 
 ## Viewport
 
-The [Viewport](https://dev.epicgames.com/documentation/unreal-engine/editor-viewports-in-unreal-engine?application_version=5.8) window allows you to preview your selected Skeletal Mesh and provides information about your assets.
+The [Viewport](editor-viewports-in-unreal-engine.md) window allows you to preview your selected Skeletal Mesh and provides information about your assets.
 
 ![viewport window](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/cca2f47c-c77b-433a-a8bb-4ffa202eb7d9/viewport.png)
 
-For more information about the unique animation centric features of the viewport, refer to the [Animation Editors Overview](https://dev.epicgames.com/documentation/unreal-engine/animation-editors-in-unreal-engine?application_version=5.8) page.
+For more information about the unique animation centric features of the viewport, refer to the [Animation Editors Overview](animation-editors-in-unreal-engine.md) page.
 
 ## Preview Scene Settings / Details
 
@@ -103,7 +105,7 @@ This panel has two tabs, **Preview Scene Settings** and **Details**.
 
 ### Preview Scene Settings
 
-Located in this section is a tab for [Preview Scene Settings](https://dev.epicgames.com/documentation/unreal-engine/animation-editors-in-unreal-engine?application_version=5.8#previewscenesettings) which you can use to control the preview settings such as the selected animation, applied Skeletal Meshes, Viewport lighting, and Post Process settings.
+Located in this section is a tab for [Preview Scene Settings](animation-editors-in-unreal-engine.md#previewscenesettings) which you can use to control the preview settings such as the selected animation, applied Skeletal Meshes, Viewport lighting, and Post Process settings.
 
 ![preview scene settings window](https://d1iv7db44yhgxn.cloudfront.net/documentation/images/0bd59e2f-632a-4e96-b320-d58eaaa9cddd/previewscenesettings.png)
 
@@ -137,7 +139,7 @@ Using the **Anim Curves** panel, you can create and manage curve values for **Mo
 
 You can filter the visible curves to show only active curves by clicking **All Curves** to deselect it, then you can toggle filters by checking the boxes next to Morph Target, Attribute, and Material curves.
 
-For more information about Animation Curves and the **Curve Editor**, refer to the [Animation Curves](https://dev.epicgames.com/documentation/unreal-engine/animation-curves-in-unreal-engine?application_version=5.8) page.
+For more information about Animation Curves and the **Curve Editor**, refer to the [Animation Curves](animation-curves-in-unreal-engine.md) page.
 
 ### Animation Notifies
 
@@ -147,4 +149,4 @@ For more information about Animation Curves and the **Curve Editor**, refer to t
 
 Here you can create and manage the Notifies associated with the current skeleton asset.
 
-For more information about Animation Notifies and workflow examples, refer to the [Animation Notifies](https://dev.epicgames.com/documentation/unreal-engine/animation-notifies-in-unreal-engine?application_version=5.8) page.
+For more information about Animation Notifies and workflow examples, refer to the [Animation Notifies](animation-notifies-in-unreal-engine.md) page.

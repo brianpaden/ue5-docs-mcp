@@ -1,6 +1,6 @@
 # Get Physics Body Exists
 
-> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/node-reference/ControlRig/GetPhysicsBodyExists
+> Source: https://dev.epicgames.com/documentation/en-us/unreal-engine/getphysicsbodyexists
 
 > Application Version: 5.8
 

@@ -4,7 +4,11 @@
 
 > Application Version: 5.8
 
+Overview of the Chaos Flesh system in Unreal Engine.
+
 ## Introducing the Chaos Flesh System
+
+[Video: V\_IODR8V](https://dev.epicgames.com/community/api/cms/videos/V_IODR8V/embed.html)
 
 The **Chaos Flesh** system provides high-quality, real-time simulation of deformable (soft) bodies in Unreal Engine. Unlike rigid body simulation, the shape of soft bodies can change during simulation based on their properties.
 
@@ -28,6 +32,8 @@ Simulations are managed through a connected **Solver Actor**. The standalone Act
 
 #### Tetrahedral Meshing tools
 
+[Video: V\_Lng9wp](https://dev.epicgames.com/community/api/cms/videos/V_Lng9wp/embed.html)
+
 To begin simulating soft bodies, you must first convert an object's surface representation, such as a triangulated Static or Skeletal Mesh, into a volumetric representation of the same object. The Chaos Flesh system converts a Static or Skeletal Mesh into its equivalent tetrahedral geometry representation for use during simulations.
 
 The Chaos Flesh system comes with the following methods for generating tetrahedral geometry from closed Skeletal and Static Mesh geometry:
@@ -38,6 +44,8 @@ The Chaos Flesh system comes with the following methods for generating tetrahedr
 
 #### Tetrahedral Simulation
 
+[Video: V\_LdbLnX](https://dev.epicgames.com/community/api/cms/videos/V_LdbLnX/embed.html)
+
 The Chaos Flesh system uses its generated tetrahedral geometry to run a physically-based simulation in real-time.
 
 The system uses kinematic constraints to bind the tetrahedral geometry to the Skeletal Mesh to match its animation. In addition, the system uses weak constraints to bind the tetrahedral geometry to the simulation vertices.
@@ -45,6 +53,8 @@ The system uses kinematic constraints to bind the tetrahedral geometry to the Sk
 Using the system, you can set per-particle simulation properties, such as damping and mass values. In addition, the system comes with limited local space simulation support and provides uniform incompressibility and rest state adjustment settings.
 
 #### World Solver Interactions
+
+[Video: V\_FMhSlL](https://dev.epicgames.com/community/api/cms/videos/V_FMhSlL/embed.html)
 
 The Chaos Flesh simulations can interact with the environment in real-time. The system uses ray casts to detect environmental interactions against its tetrahedral (complex) geometry.
 
@@ -56,6 +66,8 @@ You can also configure the game tick order to set deformable simulations before 
 
 #### Rendering Features
 
+[Video: V\_8HDPce](https://dev.epicgames.com/community/api/cms/videos/V_8HDPce/embed.html)
+
 While the tetrahedral mesh is a good volumetric structure for simulation, it is usually not an ideal surface for rendering. Since the primary concern is making the rendering surface look good, the system transfers the simulation results onto an optimized surface for rendering.
 
 The Chaos Flesh system also has the ability to visualize its tetrahedral geometry within the editor for debugging purposes. In addition, it comes with a Skeletal Mesh deformer visualization.
@@ -63,6 +75,8 @@ The Chaos Flesh system also has the ability to visualize its tetrahedral geometr
 Nanite meshes are also supported via Nanite displacement map deformations on static geometry.
 
 #### Caching the Simulation
+
+[Video: V\_oKm2tf](https://dev.epicgames.com/community/api/cms/videos/V_oKm2tf/embed.html)
 
 Flesh simulations can be computationally expensive to run in realtime. For this reason, the Chaos Flesh System comes with the ability to cache its simulation results for smoother run-time playback.
 
